@@ -16,14 +16,14 @@ __int64 GameRoutine_18dfe10(_QWORD);
 __int64 GameRoutine_18e35d0(_QWORD, _QWORD);
 __int64 GameRoutine_18e3ac0(_QWORD);
 __int64 GameRoutine_19132c0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_191eec0(_QWORD);
+__int64 GameRoutine_191eec0(_QWORD, __int64);
 __int64 GameRoutine_1992aa0(_QWORD, _QWORD);
-__int64 GameRoutine_1996450(_QWORD, _QWORD);
+__int64 GameRoutine_1996450(__int64, __int64, unsigned int);
 __int64 GameRoutine_20();
 __int64 GameRoutine_5d38c0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_604050(_QWORD);
 __int64 GameRoutine_6040f0(_QWORD, _QWORD);
-__int64 GameRoutine_60a020(void);
+__int64 GameRoutine_60a020(__int64, const char*);
 __int64 GameRoutine_64df20(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_a91100(__int64*, __int64, __int64, __int64);
 __int64 GameRoutine_ad6000(__int64, unsigned __int64, __int64);
@@ -121,7 +121,7 @@ __int64 GameRoutine_b7d4e0(__int64*, __int64);
 __int64 GameRoutine_b7d840(_QWORD*);
 __int64 GameRoutine_b7e050(__int64, __int64);
 __int64 GameRoutine_b7e1f0(_DWORD*, _QWORD*, _QWORD*, _QWORD*, unsigned int*);
-__int64 GameRoutine_b97100(void);
+__int64 GameRoutine_b97100(_QWORD*, __int64, __int64, __int64);
 __int64 GameRoutine_bb8af0(__int64, int*);
 __int64 GameRoutine_beecc0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_bfa6d0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
@@ -130,7 +130,7 @@ __int64 GameRoutine_bfaf50(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_bfc9a0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_c5be60(void);
 __int64 GameRoutine_c77190(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 ResourceBuilder_b49250(_QWORD, _QWORD);
+__int64 ResourceBuilder_b49250(__int64, _QWORD*, __int64, _QWORD*, __int64);
 __int64 ResourceBuilder_b4c220(__int64*);
 __int64 ResourceBuilder_b4c3d0(__int64 result);
 __int64 ResourceBuilder_b4d4e0(__int64 result, _QWORD*, _QWORD*, _QWORD*,
@@ -255,7 +255,7 @@ extern __int64 (*GameData_1fce080[])();
 extern __int64 (*GameData_1fce500[])();
 extern __int64 (*GameData_1fce590[])();
 extern __int64 (*GameData_1fce620[])();
-extern __int64 (*gfx_flow_ResourceBase_Destroy_ResourceBase_b32fd0_ptr[])();
+extern __int64 (*GameData_1fcadc0[])();
 extern __int64 eft_g_effectSystem;
 extern __int64 fw_memory_g_heap_manager_ptr;
 extern __int64 game_g_frame_clock;
@@ -470,7 +470,7 @@ __int64 TaskPassNodes_bbdfa0_alt1(__int64 a1, _QWORD** a2,
 __int64 TaskPassNodes_bbe570_alt1(__int64 a1, _QWORD** a2,
                                   __int64 a3) __asm__("TaskPassNodes_bbe570");
 __int64 TaskPassNodes_bbeaf0(__int64 a1, __int64** a2, __int64 a3);
-__int64 TaskPassNodes_bbec30(__int64 a1, __int64* a2);
+__int64 TaskPassNodes_bbec30(__int64 a1, _QWORD** a2, _QWORD* a3);
 __int64 TaskPassNodes_bbef70(__int64 result, __int64 a2, __int64 a3);
 __int64 TaskPassNodes_bbf550(__int64 result, unsigned __int8* a2);
 __int64 TaskPassNodes_bc0b70(__int64 a1, __int64 a2, __int64* a3);
@@ -2880,6 +2880,7 @@ __int64 TaskPassNodes_b929e0(__int64 a1, __int64 a2, __int64* a3)
     char gap44_[4];
     __int64 v15;
     int v16;
+    char gap34_[4];
   } v13_;
 
   v3 = *(_QWORD**)(a1 + 8);
@@ -2960,21 +2961,26 @@ __int64 TaskPassNodes_b932c0(__int64 a1, _QWORD** a2, _QWORD* a3)
   int32x4_t v16;
   int32x4_t v17;
   int32x4_t v18;
-  __int64 v20;
-  int v21;
-  int v22;
-  char v23;
-  char v24;
-  char v25;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v20;
+    int v21;
+    int v22;
+    char v23;
+    char gap21_[3];
+    char v24;
+    char gap25_[3];
+    char v25;
+  } v20_;
 
   v3 = *(_QWORD*)(a1 + 8);
-  v23 = 0;
-  v24 = 0;
-  v25 = 0;
-  v20 = 0x43800000780LL;
+  v20_.v23 = 0;
+  v20_.v24 = 0;
+  v20_.v25 = 0;
+  v20_.v20 = 0x43800000780LL;
   v5 = *(_DWORD*)(v3 + 88);
-  v21 = 0x20000;
-  v22 = v5;
+  v20_.v21 = 0x20000;
+  v20_.v22 = v5;
   *(_BYTE*)(*(_QWORD*)(v3 + 112) + 96LL) = 1;
   v6 = *(_QWORD*)(v3 + 112);
   v7 = *a2;
@@ -2998,7 +3004,7 @@ __int64 TaskPassNodes_b932c0(__int64 a1, _QWORD** a2, _QWORD* a3)
   v12[1] = vzip2q_s32(v16, v18);
   v12[2] = vzip1q_s32(v17, vzip2q_s32(v13, v15));
   (*(void (**)(__int64))(*(_QWORD*)v11 + 64LL))(v11);
-  return gfxa_b60140(v6, v7, v8, a3, (__int64)&v20);
+  return gfxa_b60140(v6, v7, v8, a3, (__int64)&v20_.v20);
 }
 
 __int64 TaskPassNodes_b936e0(__int64 a1, _QWORD* a2, __int64 a3)
@@ -3552,12 +3558,16 @@ __int64 TaskPassNodes_b94fe0(__int64 a1, __int64* a2, _QWORD* a3)
   a3[1] = *(_QWORD*)(*(_QWORD*)(*a2 + 8LL * (unsigned int)(v13 >> 3)) + 136LL);
   v24 = *(_QWORD*)(*a2 + 8LL * (unsigned int)(v13 >> 3));
   if (a3 + 48 != (_QWORD*)(v24 + 144)) {
-    GameRoutine_b97100();
+    GameRoutine_b97100(
+        a3 + 48, *(_QWORD*)(v24 + 144), *(_QWORD*)(v24 + 152),
+        (__int64)(*(_QWORD*)(v24 + 152) - *(_QWORD*)(v24 + 144)) >> 3);
     v24 = *(_QWORD*)(*a2 + 8LL * (unsigned int)(v13 >> 3));
   }
   result = (__int64)(a3 + 51);
   if (a3 + 51 != (_QWORD*)(v24 + 168)) {
-    return GameRoutine_b97100();
+    return GameRoutine_b97100(
+        a3 + 51, *(_QWORD*)(v24 + 168), *(_QWORD*)(v24 + 176),
+        (__int64)(*(_QWORD*)(v24 + 176) - *(_QWORD*)(v24 + 168)) >> 3);
   }
   return result;
 }
@@ -4404,13 +4414,15 @@ __int64 TaskPassNodes_b98580(__int64 a1, __int64 a2, _QWORD* a3)
   __int64 v29;
   _QWORD* v30;
   _QWORD* v31;
-  struct {
+  // The light culling parameters span the frame from here, 0xe0 bytes.
+  struct __attribute__((packed, aligned(16))) {
     __int64 v33;
     int v34;
     int v35;
     int v36;
+    char gap20_[96];
+    _DWORD v37[27];
   } v33_;
-  _DWORD v37[27];
 
   v3 = *(_QWORD**)(a1 + 8);
   v4 = *(_QWORD*)(a2 + 24);
@@ -4437,7 +4449,7 @@ __int64 TaskPassNodes_b98580(__int64 a1, __int64 a2, _QWORD* a3)
     }
     v13 = (__int64*)(v10 + 48);
     v14 = 0;
-    v15 = v37;
+    v15 = v33_.v37;
     v16 = -(__int64)(v9 & 0x7FFFFFFC);
     do {
       v17 = *((_DWORD*)v13 - 10);
@@ -4477,7 +4489,7 @@ __int64 TaskPassNodes_b98580(__int64 a1, __int64 a2, _QWORD* a3)
     if (v11 != 0) {
     LABEL_10:
       v26 = v10 + 24 * v12;
-      v27 = &v37[3 * v12];
+      v27 = &v33_.v37[3 * v12];
       do {
         --v11;
         *((_QWORD*)v27 - 12) = *(_QWORD*)v26;
@@ -4494,7 +4506,7 @@ LABEL_12:
   v29 = v3[20];
   v30 = *(_QWORD**)a2;
   v31 = *(_QWORD**)(a2 + 8);
-  *(_QWORD*)&v37[25] = *(_QWORD*)(v4 + 128);
+  *(_QWORD*)&v33_.v37[25] = *(_QWORD*)(v4 + 128);
   gfx_flow_b6bf20(v29, (__int64)&v33_.v33);
   return ResourceBuilder_b6c430(v29, v30, v31, a3, (int*)&v33_.v33);
 }
@@ -4874,129 +4886,139 @@ __int64 TaskPassNodes_b9b260(__int64 a1, __int64* a2, __int64 a3)
   __int64* v40;
   __int64* i;
   __int64 v42;
-  __int64 v43;
-  __int64 v44;
-  __int64 v45;
-  __int64 v46;
-  __int64 v47;
-  int v48;
-  char v49;
-  __int64 v50;
-  __int64 v51;
-  __int64 v52;
-  __int64 v53;
-  __int64 v54;
-  __int64 v55;
-  __int64 v56;
-  __int64 v57;
-  __int64 v58;
-  __int64 v59;
-  __int64 v60;
-  __int64 v61;
-  __int64 v62;
-  __int64 v63;
-  __int64 v64;
-  __int64 v65;
-  __int64 v66;
-  __int64 v67;
-  __int64 v68;
-  __int64 v69;
-  __int64 v70;
-  __int64 v71;
-  int v72;
-  __int64 v73;
-  char v74;
-  float v75;
-  __int64 v76;
-  int v77;
-  int v78;
-  __int64 v79;
-  char v80;
-  int v81;
+  // The forward pass input record spans the frame from here.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v43;
+    __int64 v44;
+    __int64 v45;
+    __int64 v46;
+    __int64 v47;
+    int v48;
+    char v49;
+    char gap53_[3];
+    __int64 v50;
+    __int64 v51;
+    __int64 v52;
+    __int64 v53;
+    __int64 v54;
+    __int64 v55;
+    __int64 v56;
+    __int64 v57;
+    __int64 v58;
+    __int64 v59;
+    __int64 v60;
+    __int64 v61;
+    __int64 v62;
+    __int64 v63;
+    __int64 v64;
+    __int64 v65;
+    __int64 v66;
+    __int64 v67;
+    __int64 v68;
+    __int64 v69;
+    __int64 v70;
+    __int64 v71;
+    int v72;
+    __int64 v73;
+    char v74;
+    char gap245_[3];
+    float v75;
+    char gap252_[4];
+  } v43_;
+  // The light buffer name and the color target description share this record.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v76;
+    int v77;
+    int v78;
+    __int64 v79;
+    char v80;
+    char gap281_[3];
+    int v81;
+  } v76_;
 
   v3 = *(_QWORD*)(a1 + 16);
   v7 = **(__int64***)(a1 + 8);
   v8 = v7[4];
-  v43 = *v7;
-  v44 = v8;
+  v43_.v43 = *v7;
+  v43_.v44 = v8;
   v9 = v7[63];
   v10 = v7[65];
   v11 = v7[66];
-  v45 = v9;
-  v46 = v10;
-  v47 = v11;
+  v43_.v45 = v9;
+  v43_.v46 = v10;
+  v43_.v47 = v11;
   v12 = GameRoutine_ad6000((__int64)"Forward", 7u, a3);
   v13 = *(_QWORD**)(a1 + 8);
-  v49 = 0;
-  v48 = v12;
+  v43_.v49 = 0;
+  v43_.v48 = v12;
   v14 = *(_QWORD*)(a1 + 24);
   v15 = (_QWORD*)*v13;
-  v59 = v15[1];
+  v43_.v59 = v15[1];
   v17 = v15[42];
   v16 = v15[43];
   v18 = v15[40];
-  v52 = v15[41];
-  v53 = v17;
-  v50 = v15[13];
-  v51 = v18;
+  v43_.v52 = v15[41];
+  v43_.v53 = v17;
+  v43_.v50 = v15[13];
+  v43_.v51 = v18;
   v20 = v15[44];
   v19 = v15[45];
-  v54 = v16;
-  v55 = v20;
+  v43_.v54 = v16;
+  v43_.v55 = v20;
   v22 = v15[46];
   v21 = v15[47];
-  v56 = v19;
-  v57 = v22;
+  v43_.v56 = v19;
+  v43_.v57 = v22;
   v23 = v15[18];
   v24 = v15[19];
-  v58 = v21;
-  v61 = v23;
-  v62 = v24;
+  v43_.v58 = v21;
+  v43_.v61 = v23;
+  v43_.v62 = v24;
   v25 = v15[21];
-  v63 = v15[20];
-  v64 = v25;
-  v60 = v15[17];
+  v43_.v63 = v15[20];
+  v43_.v64 = v25;
+  v43_.v60 = v15[17];
   v26 = v15[80];
-  v66 = v15[68];
-  v67 = v26;
-  v76 = v3 + 104;
-  v27 = TaskPassNodes_b9b500(v14, "CBLightParams", 13, &v76);
+  v43_.v66 = v15[68];
+  v43_.v67 = v26;
+  v76_.v76 = v3 + 104;
+  v27 = TaskPassNodes_b9b500(v14, "CBLightParams", 13, &v76_.v76);
   v28 = *(_QWORD**)(a1 + 8);
-  v65 = v27;
+  v43_.v65 = v27;
   v29 = *a2;
   v30 = (_QWORD*)*v28;
   v31 = v30[77];
-  v69 = v30[75];
-  v70 = v31;
+  v43_.v69 = v30[75];
+  v43_.v70 = v31;
   v32 = *(_QWORD*)(a1 + 32);
-  v68 = v30[79];
+  v43_.v68 = v30[79];
   LOBYTE(v32) = *(_BYTE*)(*(_QWORD*)v32 + 122LL);
-  v72 = 13;
-  v74 = v32;
-  v75 = 0.5;
-  v71 = v30[15];
+  v43_.v72 = 13;
+  v43_.v74 = v32;
+  v43_.v75 = 0.5;
+  v43_.v71 = v30[15];
   v33 = (__int64*)(*(_QWORD*)v3 + 13304LL);
   if (*(_BYTE*)(*(_QWORD*)v3 + 16700LL) != 0) {
     v33 = (__int64*)(*(_QWORD*)(*(_QWORD*)v3 + 16672LL) + 24LL);
   }
-  v73 = *v33;
-  ResourceBuilder_b662e0(v29, a3, (__int64)&v43);
+  v43_.v73 = *v33;
+  ResourceBuilder_b662e0(v29, a3, (__int64)&v43_.v43);
   v34 = a2[1];
-  *(_QWORD*)v34 = GameRoutine_b48e70(a3, v43);
-  result = GameRoutine_b4a510(a3, v44);
+  *(_QWORD*)v34 = GameRoutine_b48e70(a3, v43_.v43);
+  result = GameRoutine_b4a510(a3, v43_.v44);
   *(_QWORD*)(v34 + 8) = result;
-  if (v74 == 1) {
-    v81 = 0;
-    v79 = 0x100000001LL;
-    v80 = 1;
-    v77 = (int)(float)(v75 * (float)(int)v73);
-    v78 = (int)(float)(v75 * (float)SHIDWORD(v73));
-    LODWORD(v76) = 0;
-    HIDWORD(v76) = v72;
-    result = GameRoutine_b4f340(a3, "BeforeForwardColor", &v76);
+  if (v43_.v74 == 1) {
+    v76_.v81 = 0;
+    v76_.v79 = 0x100000001LL;
+    v76_.v80 = 1;
+    v76_.v77 = (int)(float)(v43_.v75 * (float)(int)v43_.v73);
+    v76_.v78 = (int)(float)(v43_.v75 * (float)SHIDWORD(v43_.v73));
+    LODWORD(v76_.v76) = 0;
+    HIDWORD(v76_.v76) = v43_.v72;
+    result = GameRoutine_b4f340(a3, "BeforeForwardColor", &v76_.v76);
     *(_QWORD*)(v34 + 16) = result;
   }
-  *(float*)(v34 + 24) = v75;
+  *(float*)(v34 + 24) = v43_.v75;
   v36 = **(_QWORD***)(a1 + 8);
   v37 = (__int64*)v36[48];
   v38 = (__int64*)v36[49];
@@ -5069,7 +5091,7 @@ __int64 TaskPassNodes_b9b500(_QWORD* a1, __int64 a2, unsigned __int64 a3,
   *(_BYTE*)(v12 + a3) = 0;
   *(_QWORD*)(v11 + 40) = v10;
   *(_BYTE*)(v11 + 32) = 1;
-  *(_QWORD*)v11 = gfx_flow_ResourceBase_Destroy_ResourceBase_b32fd0_ptr;
+  *(_QWORD*)v11 = GameData_1fcadc0;
   v15 = (__int64*)a1[4];
   v14 = a1[5];
   if ((unsigned __int64)v15 >= v14) {
@@ -5161,6 +5183,7 @@ __int64 TaskPassNodes_b9b860(__int64 a1, __int64* a2, __int64* a3)
     char gap60_[4];
     __int64 v33;
     int v34;
+    char tail_[4];
   } v28_;
   struct {
     __int64 v35;
@@ -7236,8 +7259,11 @@ _QWORD* TaskPassNodes_ba3910(__int64 a1, __int64 a2)
   __int64 v12;
   __int64 v13;
   _QWORD* v14;
-  _QWORD v15[2];
-  int v16;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    _QWORD v15[2];
+    int v16;
+  } v15_;
   int v17;
   char v18;
   __int16 v19;
@@ -7246,15 +7272,15 @@ _QWORD* TaskPassNodes_ba3910(__int64 a1, __int64 a2)
 
   v2 = *(_QWORD*)(a1 + 240);
   v19 = 0;
-  v15[0] = a2;
-  v15[1] = 0x100000001LL;
-  v16 = 0;
+  v15_.v15[0] = a2;
+  v15_.v15[1] = 0x100000001LL;
+  v15_.v16 = 0;
   v18 = 1;
   v17 = 10;
   v4 = *(_QWORD*)(*(_QWORD*)v2 + 552LL);
   v20 = *(_QWORD*)(*(_QWORD*)v2 + 360LL);
   v21 = *(_QWORD*)(v4 + 16);
-  GameRoutine_53c20_alt1((void*)((__int64*)&v14), (__int64)v15);
+  GameRoutine_53c20_alt1((void*)((__int64*)&v14), (__int64)v15_.v15);
   v5 = (__int64)v14;
   result = *(_QWORD**)(v2 + 8);
   v14 = nullptr;
@@ -7600,10 +7626,14 @@ __int64 TaskPassNodes_ba4880(_QWORD** a1, __int64** a2, __int64 a3)
   __int64 v12;
   __int64 v13;
   __int64* v14;
-  _QWORD v16[3];
-  int v17;
-  __int64 v18;
-  char v19;
+  // The exposure input record, the three targets, the format and the size.
+  struct __attribute__((packed, aligned(16))) {
+    _QWORD v16[3];
+    int v17;
+    __int64 v18;
+    char v19;
+    char gap45_[3];
+  } v16_;
 
   v4 = *a2;
   v6 = *a1[1];
@@ -7614,20 +7644,20 @@ __int64 TaskPassNodes_ba4880(_QWORD** a1, __int64** a2, __int64 a3)
   v11 = *v7;
   v12 = v7[16];
   v13 = v7[7];
-  v17 = 20;
+  v16_.v17 = 20;
   v14 = (__int64*)(v9 + 24);
-  v16[0] = v11;
-  v16[1] = v12;
-  v16[2] = v13;
+  v16_.v16[0] = v11;
+  v16_.v16[1] = v12;
+  v16_.v16[2] = v13;
   if (v8 != 0) {
     v10 = v14;
   }
-  v18 = *v10;
-  v19 = *(_BYTE*)(*(_QWORD*)(*a1[3] + 8LL) + 120LL);
+  v16_.v18 = *v10;
+  v16_.v19 = *(_BYTE*)(*(_QWORD*)(*a1[3] + 8LL) + 120LL);
   *v4 = GameRoutine_b48f90_alt1(a3, v11);
   v4[1] = GameRoutine_b48f90_alt1(a3, v12);
   v4[2] = GameRoutine_b48f90_alt1(a3, v13);
-  return ResourceBuilder_b627b0(a2[1], a3, (__int64)v16);
+  return ResourceBuilder_b627b0(a2[1], a3, (__int64)v16_.v16);
 }
 
 __int64 TaskPassNodes_ba4a70(__int64 a1, __int64 a2, _QWORD* a3)
@@ -8037,6 +8067,7 @@ void TaskPassNodes_ba6640(__int64 a1, __int64 a2, __int64* a3)
     __int64 v52;
     __int64 v53;
     int v54;
+    char gap54_[4];
   } v44_;
 
   v13 = COERCE_AS(__typeof__(v13),
@@ -8199,12 +8230,16 @@ __int64 TaskPassNodes_ba7820(__int64 a1, __int64 a2, __int64 a3)
   unsigned __int64 v12;
   _QWORD* v13;
   __int64 result;
-  __int64 v15;
-  int v16;
-  int v17;
-  __int64 v18;
-  char v19;
-  int v20;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v15;
+    int v16;
+    int v17;
+    __int64 v18;
+    char v19;
+    char gap25_[3];
+    int v20;
+  } v15_;
 
   v6 = **(_QWORD**)(a1 + 8);
   v7 = *(unsigned __int8*)(v6 + 16700);
@@ -8218,22 +8253,22 @@ __int64 TaskPassNodes_ba7820(__int64 a1, __int64 a2, __int64 a3)
   v12 = HIDWORD(*v9);
   v4 = *(_QWORD**)a2;
   *v4 = GameRoutine_b48f90(a3, ***(_QWORD***)(a1 + 16));
-  v20 = 0;
-  v16 = v11;
-  v17 = v12;
+  v15_.v20 = 0;
+  v15_.v16 = v11;
+  v15_.v17 = v12;
   v13 = *(_QWORD**)(a2 + 8);
-  v15 = 0x1400000000LL;
-  v18 = 0x100000001LL;
-  v19 = 1;
-  v13[2] = GameRoutine_b509c0(a3, "DstColor", &v15);
+  v15_.v15 = 0x1400000000LL;
+  v15_.v18 = 0x100000001LL;
+  v15_.v19 = 1;
+  v13[2] = GameRoutine_b509c0(a3, "DstColor", &v15_.v15);
   LODWORD(v4) = (int)v11 / 2;
   LODWORD(v11) = (int)(v12 + (v11 >> 63)) >> 1;
-  v16 = (int)v4;
-  v17 = v11;
-  *v13 = GameRoutine_b50b10(a3, "TempHalfDownscale", &v15);
-  v16 = (int)v4;
-  v17 = v11;
-  result = GameRoutine_b50c60(a3, "TempHalfBlur", &v15);
+  v15_.v16 = (int)v4;
+  v15_.v17 = v11;
+  *v13 = GameRoutine_b50b10(a3, "TempHalfDownscale", &v15_.v15);
+  v15_.v16 = (int)v4;
+  v15_.v17 = v11;
+  result = GameRoutine_b50c60(a3, "TempHalfBlur", &v15_.v15);
   v13[1] = result;
   return result;
 }
@@ -8659,10 +8694,13 @@ __int64 TaskPassNodes_ba9f60(__int64 a1, __int64 a2, __int64* a3)
   __int64 v31;
   __int64 v32;
   __int64 v33;
-  __int64 v35;
-  int v36;
-  float v37;
-  char v38;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v35;
+    int v36;
+    float v37;
+    char v38;
+  } v35_;
 
   v33 = COERCE_AS(__typeof__(v33),
                   PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
@@ -8684,7 +8722,7 @@ __int64 TaskPassNodes_ba9f60(__int64 a1, __int64 a2, __int64* a3)
     v9 = v3[125];
   }
   v10 = v8[96];
-  v35 = v7;
+  v35_.v35 = v7;
   v11 = v4[22];
   v12 = v10 == 0;
   v13 = 128;
@@ -8694,7 +8732,7 @@ __int64 TaskPassNodes_ba9f60(__int64 a1, __int64 a2, __int64* a3)
   if (!v12) {
     v13 = 92;
   }
-  v36 = *(_DWORD*)&v8[v13];
+  v35_.v36 = *(_DWORD*)&v8[v13];
   v17 = 208;
   if (v8[176] != 0) {
     v17 = 172;
@@ -8703,7 +8741,7 @@ __int64 TaskPassNodes_ba9f60(__int64 a1, __int64 a2, __int64* a3)
   v19 = *(float*)&v8[v17];
   v20 = v8 + 249;
   v21 = v8[250];
-  v37 = v19;
+  v35_.v37 = v19;
   if (v21 != 0) {
     v22 = v20;
   }
@@ -8717,7 +8755,7 @@ __int64 TaskPassNodes_ba9f60(__int64 a1, __int64 a2, __int64* a3)
     v25 = -v25;
   }
   *(_DWORD*)(v11 + 56) = v25;
-  v38 = v24 & v9;
+  v35_.v38 = v24 & v9;
   v26 = *(_QWORD*)(v11 + 8LL * v25 + 40);
   v27 = (*(__int64 (**)(__int64))(*(_QWORD*)v26 + 56LL))(v26),
   v33 = COERCE_AS(__typeof__(v33),
@@ -8750,10 +8788,10 @@ __int64 TaskPassNodes_ba9f60(__int64 a1, __int64 a2, __int64* a3)
   (*(void (**)(__int64))(*(_QWORD*)v31 + 64LL))(v31),
       v33 = COERCE_AS(__typeof__(v33),
                       PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
-  ResourceBuilder_b677a0((_QWORD*)v11, v15, v33, a3, (__int64)&v35),
+  ResourceBuilder_b677a0((_QWORD*)v11, v15, v33, a3, (__int64)&v35_.v35),
       v33 = COERCE_AS(__typeof__(v33),
                       PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
-  return TaskGaussianBlur_b67a80(v11, v15, v16, a3, (unsigned int*)&v35);
+  return TaskGaussianBlur_b67a80(v11, v15, v16, a3, (unsigned int*)&v35_.v35);
 }
 
 __int64 TaskPassNodes_baa490(__int64 a1, __int64 a2, __int64 a3)
@@ -8795,8 +8833,7 @@ __int64 TaskPassNodes_baa610(__int64 a1, __int64 a2, __int64* a3)
   __int64 v6;
   __int64 v8;
 
-  v6 = COERCE_AS(__typeof__(v6),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v6 = COERCE_AS(__typeof__(v6), (unsigned long long)(a2));
   v3 = *(_QWORD**)(a2 + 8);
   v5 = *(_DWORD**)(*(_QWORD*)(a1 + 8) + 96LL);
   v8 = *(_QWORD*)(*(_QWORD*)(**(_QWORD**)(a2 + 24) + 8LL) + 176LL);
@@ -9482,8 +9519,8 @@ __int64 TaskPassNodes_bae080(__int64 a1, __int64 a2, _QWORD* a3)
   v10 = (float)v8[1];
   LODWORD(v12[0]) =
       (int)(float)((float)((float)*v8 / v10) *
-                   (float)(int)(((int)(float)(v10 * 0.7) + 1) & 0xFFFFFFFE));
-  HIDWORD(v12[0]) = ((int)(float)(v10 * 0.7) + 1) & 0xFFFFFFFE;
+                   (float)(int)(((int)(float)(v10 * 0.7f) + 1) & 0xFFFFFFFE));
+  HIDWORD(v12[0]) = ((int)(float)(v10 * 0.7f) + 1) & 0xFFFFFFFE;
   v12[1] = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)v4 + 8LL) + 288LL);
   return GameRoutine_b7e1f0(v6, v9, v7, a3, (unsigned int*)v12);
 }
@@ -10476,8 +10513,7 @@ __int64 TaskPassNodes_bb1210(__int64 a1, __int64 a2, _QWORD* a3)
   __int64 v15;
   _QWORD v17[2];
 
-  v14 = COERCE_AS(__typeof__(v14),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v14 = COERCE_AS(__typeof__(v14), (unsigned long long)(a2));
   v3 = *a3;
   v5 = **(_QWORD**)(a1 + 8);
   v6 = *(unsigned __int8*)(v5 + 16700);
@@ -10775,7 +10811,7 @@ __int64 TaskPassNodes_bb3a20(__int64 a1, _QWORD** a2, __int64* a3)
   v24_.v24 = 0;
   v9 = v8;
   v10 = (__int64 (**)(void))GameData_212e778[0];
-  HIDWORD(v24_.v25) = (*(__int64 (**)(void))GameData_212e778[0])();
+  HIDWORD(v24_.v25) = (*(__int64 (**)(__int64))GameData_212e778[0])(v9);
   v11 = (unsigned int (**)(__int64))GameData_212e780;
   v24_.v26 = ((unsigned int (*)(__int64))*GameData_212e780)(v9) | 0x100000000LL;
   v22_.v22[0] = 0;
@@ -10793,7 +10829,7 @@ __int64 TaskPassNodes_bb3a20(__int64 a1, _QWORD** a2, __int64* a3)
   v18 = v16;
   LODWORD(v24_.v25) = 0;
   v24_.v24 = 0;
-  v19 = v17();
+  v19 = ((__int64 (*)(__int64))v17)(v18);
   v20 = *v11;
   HIDWORD(v24_.v25) = v19;
   v24_.v26 = v20(v18) | 0x100000000LL;
@@ -11761,14 +11797,17 @@ __int64 TaskPassNodes_bb58f0(__int64 a1, __int64 a2, __int64 a3)
   __int64 v8;
   __int64 v9;
   __int64 v10;
-  __int64 v12;
-  __int64 v13;
-  __int64 v14;
-  __int64 v15;
-  __int64 v16;
-  __int64 v17;
-  __int64 v18;
-  __int64 v19;
+  // The sixteen shadow map sizes form one array.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v12;
+    __int64 v13;
+    __int64 v14;
+    __int64 v15;
+    __int64 v16;
+    __int64 v17;
+    __int64 v18;
+    __int64 v19;
+  } v12_;
 
   v3 = **(_QWORD**)(a1 + 8);
   v4 = *(_QWORD*)(v3 + 16616);
@@ -11776,36 +11815,36 @@ __int64 TaskPassNodes_bb58f0(__int64 a1, __int64 a2, __int64 a3)
   if (v4 != 0) {
     v5 = v4;
   }
-  LODWORD(v12) = vcvts_n_s32_f32(*(float*)(v5 + 48), 0xBu);
-  HIDWORD(v12) = (int)v12 / 2;
-  LODWORD(v13) = (int)v12 / 2;
-  HIDWORD(v13) = (int)v12 / 2;
-  LODWORD(v14) = (int)v12 / 2;
-  HIDWORD(v14) = (int)v12 / 2;
-  LODWORD(v15) = (int)v12 / 4;
-  HIDWORD(v15) = (int)v12 / 4;
-  LODWORD(v16) = (int)v12 / 4;
-  HIDWORD(v16) = (int)v12 / 4;
-  LODWORD(v17) = (int)v12 / 4;
-  HIDWORD(v17) = (int)v12 / 4;
-  LODWORD(v18) = (int)v12 / 4;
-  HIDWORD(v18) = (int)v12 / 4;
-  LODWORD(v19) = (int)v12 / 4;
-  HIDWORD(v19) = (int)v12 / 4;
+  LODWORD(v12_.v12) = vcvts_n_s32_f32(*(float*)(v5 + 48), 0xBu);
+  HIDWORD(v12_.v12) = (int)v12_.v12 / 2;
+  LODWORD(v12_.v13) = (int)v12_.v12 / 2;
+  HIDWORD(v12_.v13) = (int)v12_.v12 / 2;
+  LODWORD(v12_.v14) = (int)v12_.v12 / 2;
+  HIDWORD(v12_.v14) = (int)v12_.v12 / 2;
+  LODWORD(v12_.v15) = (int)v12_.v12 / 4;
+  HIDWORD(v12_.v15) = (int)v12_.v12 / 4;
+  LODWORD(v12_.v16) = (int)v12_.v12 / 4;
+  HIDWORD(v12_.v16) = (int)v12_.v12 / 4;
+  LODWORD(v12_.v17) = (int)v12_.v12 / 4;
+  HIDWORD(v12_.v17) = (int)v12_.v12 / 4;
+  LODWORD(v12_.v18) = (int)v12_.v12 / 4;
+  HIDWORD(v12_.v18) = (int)v12_.v12 / 4;
+  LODWORD(v12_.v19) = (int)v12_.v12 / 4;
+  HIDWORD(v12_.v19) = (int)v12_.v12 / 4;
   v6 = *(_QWORD**)a2;
-  v7 = v15;
-  v6[2] = v14;
+  v7 = v12_.v15;
+  v6[2] = v12_.v14;
   v6[3] = v7;
-  v8 = v13;
-  *v6 = v12;
+  v8 = v12_.v13;
+  *v6 = v12_.v12;
   v6[1] = v8;
-  v9 = v17;
-  v6[4] = v16;
+  v9 = v12_.v17;
+  v6[4] = v12_.v16;
   v6[5] = v9;
-  v10 = v19;
-  v6[6] = v18;
+  v10 = v12_.v19;
+  v6[6] = v12_.v18;
   v6[7] = v10;
-  return GameRoutine_b52720(*(_QWORD*)(a2 + 8), a3, (__int64)&v12);
+  return GameRoutine_b52720(*(_QWORD*)(a2 + 8), a3, (__int64)&v12_.v12);
 }
 
 __int64 TaskPassNodes_bb5aa0(__int64 a1, __int64 a2, _QWORD* a3)
@@ -11860,8 +11899,11 @@ __int64 TaskPassNodes_bbc570(__int64 a1)
   __int64 result;
   __int64 v21;
   __int64 v22;
-  __int64 v23;
-  __int64 v24;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v23;
+    __int64 v24;
+  } v23_;
   _DWORD v25[4];
   __int64 v26;
   __int64 v27;
@@ -11884,9 +11926,9 @@ __int64 TaskPassNodes_bbc570(__int64 a1)
   v6 = v21;
   TaskPassNodes_ba3910(*(_QWORD*)(a1 + 1552), v21);
   v7 = *(_QWORD*)(a1 + 1520);
-  v24 = 0x100000001LL;
+  v23_.v24 = 0x100000001LL;
   memset(v25, 0, 11);
-  v23 = v6;
+  v23_.v23 = v6;
   v8 = *(_QWORD*)(v7 + 184);
   v25[1] = 13;
   v9 = *(_QWORD*)(*(_QWORD*)v8 + 552LL);
@@ -11894,7 +11936,7 @@ __int64 TaskPassNodes_bbc570(__int64 a1)
   v10 = *(_QWORD*)(v9 + 16);
   LOBYTE(v25[2]) = 1;
   v27 = v10;
-  GameRoutine_53c20((void*)(&v22), &v23);
+  GameRoutine_53c20((void*)(&v22), &v23_.v23);
   v11 = v22;
   v12 = *(_QWORD*)(v8 + 8);
   v22 = 0;
@@ -11908,7 +11950,7 @@ __int64 TaskPassNodes_bbc570(__int64 a1)
     }
   }
   *(_BYTE*)(v8 + 1032) = 1;
-  v24 = 0x100000001LL;
+  v23_.v24 = 0x100000001LL;
   memset(v25, 0, 11);
   v14 = 0;
   v15 = *(__int64**)(a1 + 1568);
@@ -11918,12 +11960,12 @@ __int64 TaskPassNodes_bbc570(__int64 a1)
     v14 = GameData_1b7bcc8[v17];
   }
   v25[1] = v14;
-  v23 = *(_QWORD*)(v16 + 13312);
+  v23_.v23 = *(_QWORD*)(v16 + 13312);
   v18 = *(_QWORD*)(game_g_frame_clock + 552);
   v26 = *(_QWORD*)(game_g_frame_clock + 360);
   v27 = *(_QWORD*)(v18 + 16);
   LOBYTE(v25[2]) = 1;
-  GameRoutine_53c20((void*)(&v22), &v23);
+  GameRoutine_53c20((void*)(&v22), &v23_.v23);
   v19 = v22;
   result = v15[6];
   v22 = 0;
@@ -12133,34 +12175,47 @@ __int64 TaskPassNodes_bbeaf0(__int64 a1, __int64** a2, __int64 a3)
   return result;
 }
 
-__int64 TaskPassNodes_bbec30(__int64 a1, __int64* a2)
+__int64 TaskPassNodes_bbec30(__int64 a1, _QWORD** a2, _QWORD* a3)
 {
-  __int64 v2;
-  __int64 v4;
-  __int64 v5;
-  int v6;
-  bool v7;
-  int v8;
-  float v9;
-  __int64 v10;
+  __int64 v3;
+  __int64 v8;
+  _QWORD* v9;
+  int v11;
+  bool v12;
+  int v13;
+  float v14;
+  __int64 v15;
+  // The color target pair, the frame size and the aspect ratio form one
+  // record.
+  struct {
+    unsigned __int128 v19;
+    int v20;
+    int v21;
+    float v22;
+  } v19_;
 
-  v2 = *(_QWORD*)(a1 + 8);
-  (*(void (**)(_QWORD))(**(_QWORD**)(*(_QWORD*)(v2 + 8) + 456LL) + 32LL))(
-      *(_QWORD*)(*(_QWORD*)(v2 + 8) + 456LL));
-  v4 = *(_QWORD*)(v2 + 1512);
-  v5 = *a2;
-  v6 = *(_DWORD*)(v4 + 168);
-  v7 = v6 < -1;
-  v8 = ((_BYTE)v6 + 1) & 1;
-  v9 = *(float*)&GameData_21675cc / *(float*)&GameData_21675c0;
-  if (v7) {
-    v8 = -v8;
+  v3 = *(_QWORD*)(a1 + 8);
+  v19_.v19 = (*(unsigned __int128 (**)(_QWORD))(
+      **(_QWORD**)(*(_QWORD*)(v3 + 8) + 456LL) + 32LL))(
+      *(_QWORD*)(*(_QWORD*)(v3 + 8) + 456LL));
+  v8 = *(_QWORD*)(v3 + 1512);
+  v9 = *a2;
+  v19_.v20 = *(_DWORD*)(*(_QWORD*)(v3 + 8) + 13312LL);
+  v19_.v21 = *(_DWORD*)(*(_QWORD*)(v3 + 8) + 13316LL);
+  v11 = *(_DWORD*)(v8 + 168);
+  v12 = v11 < -1;
+  v13 = ((_BYTE)v11 + 1) & 1;
+  v14 = *(float*)&GameData_21675cc / *(float*)&GameData_21675c0;
+  if (v12) {
+    v13 = -v13;
   }
-  *(_DWORD*)(v4 + 168) = v8;
-  v10 = *(_QWORD*)(v4 + 8LL * v8 + 152);
-  *(float*)(*(__int64 (**)(__int64))(*(_QWORD*)v10 + 56LL))(v10) = v9;
-  (*(void (**)(__int64))(*(_QWORD*)v10 + 64LL))(v10);
-  return ResourceBuilder_b49250(v4, v5);
+  *(_DWORD*)(v8 + 168) = v13;
+  v15 = *(_QWORD*)(v8 + 8LL * v13 + 152);
+  v19_.v22 = v14;
+  *(float*)(*(__int64 (**)(__int64))(*(_QWORD*)v15 + 56LL))(v15) = v14;
+  (*(void (**)(__int64))(*(_QWORD*)v15 + 64LL))(v15);
+  // The third argument is whatever x2 holds here, b49250 never reads it.
+  return ResourceBuilder_b49250(v8, v9, 0, a3, (__int64)&v19_);
 }
 
 __int64 TaskPassNodes_bbef70(__int64 result, __int64 a2, __int64 a3)
@@ -12183,15 +12238,15 @@ __int64 TaskPassNodes_bbef70(__int64 result, __int64 a2, __int64 a3)
   }
   if (*(_BYTE*)(result + 84) != 0) {
     if (a2 != 0) {
-      return GameRoutine_60a020();
+      return GameRoutine_60a020(result, *(const char**)(a2 + 8));
     }
   }
   else {
     v3 = result;
-    GameRoutine_191eec0(result + 81);
+    GameRoutine_191eec0(result + 81, a2);
     result = v3;
     if (*(_QWORD*)(v3 + 64) != 0) {
-      return GameRoutine_60a020();
+      return GameRoutine_60a020(v3, *(const char**)(*(_QWORD*)(v3 + 64) + 8));
     }
   }
   if ((*(_BYTE*)result & 1) != 0) {
@@ -12433,25 +12488,27 @@ __int64 TaskPassNodes_bc10b0(__int64 a1, __int64 a2, __int64 a3)
 {
   __int64 v4;
   __int64 v5;
-  _QWORD v7[4];
-  _QWORD* v8;
+  struct {
+    _QWORD v7[4];
+    _QWORD* v8;
+  } v7_;
 
   v4 = *(_QWORD*)(*(_QWORD*)(a1 + 8) + 8LL);
-  v8 = v7;
-  v7[0] = GameData_1fc7590;
-  v7[1] = v4;
-  GameRoutine_1992aa0(game_map_MapColorPalette_g_texture_archives, v7);
-  if (v8 == v7) {
+  v7_.v8 = v7_.v7;
+  v7_.v7[0] = GameData_1fc7590;
+  v7_.v7[1] = v4;
+  GameRoutine_1992aa0(game_map_MapColorPalette_g_texture_archives, v7_.v7);
+  if (v7_.v8 == v7_.v7) {
     v5 = 32;
     goto LABEL_5;
   }
-  if (v8 != nullptr) {
+  if (v7_.v8 != nullptr) {
     v5 = 40;
   LABEL_5:
-    (*(void (**)(__int64))(*v8 + v5))((__int64)v8);
+    (*(void (**)(__int64))(*v7_.v8 + v5))((__int64)v7_.v8);
   }
   return GameRoutine_1996450(
-      *(_QWORD*)game_map_MapColorPalette_g_texture_archives, a3);
+      *(_QWORD*)game_map_MapColorPalette_g_texture_archives, a3, 3);
 }
 
 __int64 TaskPassNodes_bc1650(__int64 a1, __int64 a2, _QWORD* a3)
@@ -12813,23 +12870,25 @@ __int64 TaskPassNodes_bc2360(__int64 a1, __int64 a2, _QWORD* a3, __int64 a4)
   __int64 v14;
   __int64 result;
   __int64 v16;
-  _QWORD v17[4];
-  _QWORD* v18;
+  struct {
+    _QWORD v17[4];
+    _QWORD* v18;
+  } v17_;
   _BYTE v19[32];
   _BYTE* v20;
 
   v4 = *(_QWORD*)(a1 + 8);
   v5 = a3[2];
-  v6 = v17;
+  v6 = v17_.v17;
   v7 = *a3 + 8LL;
   v8 = *(_QWORD*)(v4 + 32);
   v20 = nullptr;
-  v18 = v17;
-  v17[2] = v7;
-  v17[3] = a3;
+  v17_.v18 = v17_.v17;
+  v17_.v17[2] = v7;
+  v17_.v17[3] = a3;
   v9 = *game_spine_g_resource_releaser_ptr;
-  v17[0] = GameData_1fc7b10;
-  v17[1] = v8;
+  v17_.v17[0] = GameData_1fc7b10;
+  v17_.v17[1] = v8;
   v10 = *(__int64**)(v9 + 24);
   v11 = *(__int64**)(v9 + 32);
   if (v10 == v11) {
@@ -12838,15 +12897,15 @@ __int64 TaskPassNodes_bc2360(__int64 a1, __int64 a2, _QWORD* a3, __int64 a4)
   do {
     v13 = *v10;
     v10 += 2;
-    GameRoutine_19132c0(v13, a3, v5, v19, v17);
+    GameRoutine_19132c0(v13, a3, v5, v19, v17_.v17);
   } while (v10 != v11);
-  v6 = v18;
-  if (v18 == v17) {
+  v6 = v17_.v18;
+  if (v17_.v18 == v17_.v17) {
   LABEL_6:
     v14 = 32;
   }
   else {
-    if (v18 == nullptr) {
+    if (v17_.v18 == nullptr) {
       goto LABEL_8;
     }
     v14 = 40;
@@ -13043,8 +13102,7 @@ __int64 TaskPassNodes_bc3990(__int64 a1, __int64 a2, __int64* a3)
     unsigned int v14;
   } v12_;
 
-  v5 = COERCE_AS(__typeof__(v5),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v5 = COERCE_AS(__typeof__(v5), (unsigned long long)(a2));
   v4 = (*(__int64 (**)(_QWORD))(***(_QWORD***)(a2 + 8) + 16LL))(
       **(_QWORD**)(a2 + 8)),
   v5 = COERCE_AS(__typeof__(v5),

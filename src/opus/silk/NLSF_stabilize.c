@@ -25,118 +25,502 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 
-#ifdef HAVE_CONFIG_H
-#include "config.h"
-#endif
+#include "decomp/pseudo_helpers.h"
 
-/* NLSF stabilizer:                                         */
-/*                                                          */
-/* - Moves NLSFs further apart if they are too close        */
-/* - Moves NLSFs away from borders if they are too close    */
-/* - High effort to achieve a modification with minimum     */
-/*     Euclidean distance to input vector                   */
-/* - Output are sorted NLSF coefficients                    */
-/*                                                          */
+#pragma GCC visibility push(hidden)
 
-#include "SigProc_FIX.h"
+__int64 silk_insertion_sort_increasing_all_values_int16(_QWORD, _QWORD);
+__int64 silk_NLSF_stabilize(__int16* a1, __int16* a2, int a3);
 
-/* Constant Definitions */
-#define MAX_LOOPS        20
-
-/* NLSF stabilizer, for a single input data vector */
-void silk_NLSF_stabilize(
-          opus_int16            *NLSF_Q15,          /* I/O   Unstable/stabilized normalized LSF vector in Q15 [L]       */
-    const opus_int16            *NDeltaMin_Q15,     /* I     Min distance vector, NDeltaMin_Q15[L] must be >= 1 [L+1]   */
-    const opus_int              L                   /* I     Number of NLSF parameters in the input vector              */
-)
+__int64 silk_NLSF_stabilize(__int16* a1, __int16* a2, int a3)
 {
-    opus_int   i, I=0, k, loops;
-    opus_int16 center_freq_Q15;
-    opus_int32 diff_Q15, min_diff_Q15, min_center_Q15, max_center_Q15;
+  __int64 v4;
+  __int64 v5;
+  __int64 v6;
+  unsigned __int64 v7;
+  int v10;
+  __int16* v11;
+  __int16* v12;
+  __int16* v13;
+  __int16* v14;
+  __int64 v15;
+  __int64 v16;
+  int v17;
+  __int64 result;
+  int v19;
+  __int64 v20;
+  __int64 v21;
+  __int16* v22;
+  __int16* v23;
+  int v24;
+  int v25;
+  bool v26;
+  int v27;
+  int v28;
+  int v29;
+  int v30;
+  int v31;
+  int v32;
+  int v33;
+  int v34;
+  int v35;
+  int v36;
+  int v37;
+  int v38;
+  int v39;
+  int v40;
+  int v41;
+  int v42;
+  __int64 v43;
+  int v44;
+  int v45;
+  __int64 v46;
+  int v47;
+  __int64 v48;
+  __int64 v49;
+  __int16* v50;
+  int v51;
+  int v52;
+  int v53;
+  __int16* v54;
+  int v55;
+  int v56;
+  __int64 v57;
+  unsigned __int64 v58;
+  __int16* v59;
+  int v60;
+  int v61;
+  __int64 v62;
+  __int16* v63;
+  int v64;
+  __int16* v65;
+  __int64 v66;
+  int v67;
+  int v68;
+  int v69;
+  int v70;
+  int v71;
+  int v72;
+  __int16 v73;
+  int v74;
+  unsigned int v75;
+  int v76;
+  __int64 v77;
+  __int64 v78;
+  int v79;
+  unsigned __int64 v80;
+  __int16* v81;
+  __int16* v82;
+  int v83;
+  int v84;
+  int v85;
+  int v86;
+  int v87;
+  int v88;
+  int v89;
+  __int16* v90;
+  __int16* v91;
+  int v92;
+  int v93;
+  __int64 v94;
+  __int64 v95;
+  __int64 v96;
+  __int16* v97;
+  __int16* v98;
+  __int64 v99;
+  __int16* v100;
+  int v101;
+  int v102;
+  int v103;
+  int v104;
+  int v105;
+  int v106;
+  int v107;
 
-    /* This is necessary to ensure an output within range of a opus_int16 */
-    silk_assert( NDeltaMin_Q15[L] >= 1 );
-
-    for( loops = 0; loops < MAX_LOOPS; loops++ ) {
-        /**************************/
-        /* Find smallest distance */
-        /**************************/
-        /* First element */
-        min_diff_Q15 = NLSF_Q15[0] - NDeltaMin_Q15[0];
-        I = 0;
-        /* Middle elements */
-        for( i = 1; i <= L-1; i++ ) {
-            diff_Q15 = NLSF_Q15[i] - ( NLSF_Q15[i-1] + NDeltaMin_Q15[i] );
-            if( diff_Q15 < min_diff_Q15 ) {
-                min_diff_Q15 = diff_Q15;
-                I = i;
-            }
-        }
-        /* Last element */
-        diff_Q15 = ( 1 << 15 ) - ( NLSF_Q15[L-1] + NDeltaMin_Q15[L] );
-        if( diff_Q15 < min_diff_Q15 ) {
-            min_diff_Q15 = diff_Q15;
-            I = L;
-        }
-
-        /***************************************************/
-        /* Now check if the smallest distance non-negative */
-        /***************************************************/
-        if( min_diff_Q15 >= 0 ) {
-            return;
-        }
-
-        if( I == 0 ) {
-            /* Move away from lower limit */
-            NLSF_Q15[0] = NDeltaMin_Q15[0];
-
-        } else if( I == L) {
-            /* Move away from higher limit */
-            NLSF_Q15[L-1] = ( 1 << 15 ) - NDeltaMin_Q15[L];
-
-        } else {
-            /* Find the lower extreme for the location of the current center frequency */
-            min_center_Q15 = 0;
-            for( k = 0; k < I; k++ ) {
-                min_center_Q15 += NDeltaMin_Q15[k];
-            }
-            min_center_Q15 += silk_RSHIFT( NDeltaMin_Q15[I], 1 );
-
-            /* Find the upper extreme for the location of the current center frequency */
-            max_center_Q15 = 1 << 15;
-            for( k = L; k > I; k-- ) {
-                max_center_Q15 -= NDeltaMin_Q15[k];
-            }
-            max_center_Q15 -= silk_RSHIFT( NDeltaMin_Q15[I], 1 );
-
-            /* Move apart, sorted by value, keeping the same center frequency */
-            center_freq_Q15 = (opus_int16)silk_LIMIT_32( silk_RSHIFT_ROUND( (opus_int32)NLSF_Q15[I-1] + (opus_int32)NLSF_Q15[I], 1 ),
-                min_center_Q15, max_center_Q15 );
-            NLSF_Q15[I-1] = center_freq_Q15 - silk_RSHIFT( NDeltaMin_Q15[I], 1 );
-            NLSF_Q15[I] = NLSF_Q15[I-1] + NDeltaMin_Q15[I];
-        }
+  v4 = a3;
+  v5 = (unsigned int)a3 - 1LL;
+  v6 = a3;
+  v7 = (unsigned int)a3 - 2LL;
+  v10 = 0;
+  v11 = a2 + 4;
+  v12 = a2 + 8;
+  v13 = a1 + 8;
+  v14 = &a1[v4];
+  v15 = ((_BYTE)a3 - 1) & 7;
+  v16 = (__int64)&a2[v4 - 3];
+  do {
+    v17 = *a2;
+    LODWORD(result) = *a1 - v17;
+    if (a3 < 2) {
+      v19 = 0;
+      goto LABEL_37;
     }
-
-    /* Safe and simple fall back method, which is less ideal than the above */
-    if( loops == MAX_LOOPS )
-    {
-        /* Insertion sort (fast for already almost sorted arrays):   */
-        /* Best case:  O(n)   for an already sorted array            */
-        /* Worst case: O(n^2) for an inversely sorted array          */
-        silk_insertion_sort_increasing_all_values_int16( &NLSF_Q15[0], L );
-
-        /* First NLSF should be no less than NDeltaMin[0] */
-        NLSF_Q15[0] = silk_max_int( NLSF_Q15[0], NDeltaMin_Q15[0] );
-
-        /* Keep delta_min distance between the NLSFs */
-        for( i = 1; i < L; i++ )
-            NLSF_Q15[i] = silk_max_int( NLSF_Q15[i], silk_ADD_SAT16( NLSF_Q15[i-1], NDeltaMin_Q15[i] ) );
-
-        /* Last NLSF should be no higher than 1 - NDeltaMin[L] */
-        NLSF_Q15[L-1] = silk_min_int( NLSF_Q15[L-1], (1<<15) - NDeltaMin_Q15[L] );
-
-        /* Keep NDeltaMin distance between the NLSFs */
-        for( i = L-2; i >= 0; i-- )
-            NLSF_Q15[i] = silk_min_int( NLSF_Q15[i], NLSF_Q15[i+1] - NDeltaMin_Q15[i+1] );
+    if (v7 < 7) {
+      v19 = 0;
+      v20 = 1;
+      if (v15 == 0) {
+        goto LABEL_37;
+      }
+    LABEL_33:
+      v43 = v5 & 7;
+      do {
+        if (a1[v20] - (a1[v20 - 1] + a2[v20]) < (int)result) {
+          v19 = v20;
+          LODWORD(result) = a1[v20] - (a1[v20 - 1] + a2[v20]);
+        }
+        ++v20;
+        --v43;
+      } while (v43 != 0);
+      goto LABEL_37;
     }
+    v19 = 0;
+    v21 = 0;
+    v22 = v13;
+    v23 = v12;
+    do {
+      v24 = *(v22 - 7);
+      v25 = v24 - (*(v22 - 8) + *(v23 - 7));
+      v26 = v25 < (int)result;
+      if (v25 < (int)result) {
+        LODWORD(result) = v24 - (*(v22 - 8) + *(v23 - 7));
+      }
+      v27 = *(v22 - 6);
+      if (v26) {
+        v19 = v21 + 1;
+      }
+      v28 = v27 - (v24 + *(v23 - 6));
+      if (v28 < (int)result) {
+        v19 = v21 + 2;
+        LODWORD(result) = v28;
+      }
+      v29 = *(v22 - 5);
+      v30 = v29 - (v27 + *(v23 - 5));
+      if (v30 < (int)result) {
+        v19 = v21 + 3;
+        LODWORD(result) = v30;
+      }
+      v31 = *(v22 - 4);
+      v32 = v31 - (v29 + *(v23 - 4));
+      if (v32 < (int)result) {
+        v19 = v21 + 4;
+        LODWORD(result) = v32;
+      }
+      v33 = *(v22 - 3);
+      v34 = v33 - (v31 + *(v23 - 3));
+      if (v34 < (int)result) {
+        v19 = v21 + 5;
+        LODWORD(result) = v34;
+      }
+      v35 = *(v22 - 2);
+      v36 = v35 - (v33 + *(v23 - 2));
+      if (v36 < (int)result) {
+        v19 = v21 + 6;
+        LODWORD(result) = v36;
+      }
+      v37 = *(v22 - 1);
+      v38 = v21 + 7;
+      v21 += 8;
+      v39 = v37 - (v35 + *(v23 - 1));
+      if (v39 < (int)result) {
+        v19 = v38;
+      }
+      v40 = *v23;
+      if (v39 < (int)result) {
+        LODWORD(result) = v39;
+      }
+      v41 = *v22;
+      v23 += 8;
+      v22 += 8;
+      v42 = v41 - (v37 + v40);
+      if (v42 < (int)result) {
+        v19 = v21;
+        LODWORD(result) = v42;
+      }
+    } while (v21 != (v5 & 0xFFFFFFFFFFFFFFF8LL));
+    v20 = v21 + 1;
+    if (v15 != 0) {
+      goto LABEL_33;
+    }
+  LABEL_37:
+    v44 = a2[v6];
+    v45 = 0x8000 - (*(v14 - 1) + v44);
+    if (v45 >= (int)result) {
+      result = (unsigned int)result;
+    }
+    else {
+      v19 = a3;
+      result = (unsigned int)v45;
+    }
+    if ((result & 0x80000000) == 0) {
+      return result;
+    }
+    if (v19 == 0) {
+      *a1 = v17;
+      goto LABEL_3;
+    }
+    if (v19 == a3) {
+      *(v14 - 1) = 0x8000 - v44;
+      goto LABEL_3;
+    }
+    if (v19 < 1) {
+      v47 = 0;
+    }
+    else {
+      if ((unsigned int)v19 >= 8) {
+        v49 = 0;
+        v47 = 0;
+        v50 = v11;
+        do {
+          v49 -= 8;
+          v51 = v50[3];
+          v52 = v47 + *(v50 - 4) + *(v50 - 3) + *(v50 - 2) + *(v50 - 1) + *v50 +
+                v50[1];
+          v53 = v50[2];
+          v50 += 8;
+          v47 = v52 + v53 + v51;
+        } while (-(__int64)(v19 & 0x7FFFFFF8) != v49);
+        v46 = -v49;
+        v48 = v19 & 7;
+        if ((v19 & 7) == 0) {
+          goto LABEL_54;
+        }
+      LABEL_52:
+        v54 = &a2[v46];
+        do {
+          v55 = *v54++;
+          --v48;
+          v47 += v55;
+        } while (v48 != 0);
+        goto LABEL_54;
+      }
+      v46 = 0;
+      v47 = 0;
+      v48 = v19 & 7;
+      if ((v19 & 7) != 0) {
+        goto LABEL_52;
+      }
+    }
+  LABEL_54:
+    if (a3 <= v19) {
+      v56 = 0x8000;
+    }
+    else {
+      if ((unsigned __int64)(v19 - v6) <= 0xFFFFFFFFFFFFFFF8LL) {
+        v58 = (v6 - v19) & 0xFFFFFFFFFFFFFFF8LL;
+        v56 = 0x8000;
+        v59 = (__int16*)v16;
+        v57 = v6;
+        do {
+          v57 -= 8;
+          v58 -= 8LL;
+          v60 = v59[3] + v59[2] + v59[1] + *v59 + *(v59 - 1) + *(v59 - 2) +
+                *(v59 - 3);
+          v61 = *(v59 - 4);
+          v59 -= 8;
+          v56 = v56 - v61 - v60;
+        } while (v58 != 0);
+      }
+      else {
+        v56 = 0x8000;
+        v57 = v6;
+      }
+      v62 = ((_BYTE)v6 - (_BYTE)v19) & 7;
+      if ((((_BYTE)v6 - (_BYTE)v19) & 7) != 0) {
+        v63 = &a2[v57];
+        do {
+          v64 = *v63--;
+          --v62;
+          v56 -= v64;
+        } while (v62 != 0);
+      }
+    }
+    v65 = &a1[v19];
+    v66 = v19;
+    v67 = a2[v66] >> 1;
+    v68 = *v65 + *(v65 - 1);
+    v69 = v47 + v67;
+    v70 = v56 - v67;
+    v71 = (v68 & 1) + (v68 >> 1);
+    if (v69 <= v70) {
+      v72 = v70;
+    }
+    else {
+      v72 = v69;
+    }
+    if (v69 >= v70) {
+      v69 = v70;
+    }
+    if (v71 > v69) {
+      LOWORD(v69) = v71;
+    }
+    if (v71 > v72) {
+      LOWORD(v69) = v72;
+    }
+    v73 = v69 - v67;
+    *(v65 - 1) = v73;
+    *v65 = v73 + a2[v66];
+  LABEL_3:
+    ++v10;
+  } while (v10 != 20);
+  result =
+      silk_insertion_sort_increasing_all_values_int16(a1, (unsigned int)a3);
+  v74 = *a1;
+  if (v74 <= *a2) {
+    LOWORD(v74) = *a2;
+  }
+  *a1 = v74;
+  v75 = a3 - 2;
+  if (a3 < 2) {
+    v79 = *(v14 - 1);
+    if (v79 >= 0x8000 - a2[v6]) {
+      LOWORD(v79) = 0x8000 - a2[v6];
+    }
+    *(v14 - 1) = v79;
+  }
+  else {
+    LOWORD(v76) = *a1;
+    v77 = v5 & 3;
+    if (v7 >= 3) {
+      v80 = v5 & 0xFFFFFFFFFFFFFFFCLL;
+      v81 = a2 + 4;
+      v82 = a1 + 4;
+      v78 = 1;
+      do {
+        v78 += 4;
+        v83 = *(v81 - 3) + (__int16)v76;
+        if (v83 >= 0x7FFF) {
+          v83 = 0x7FFF;
+        }
+        if (v83 <= *(v82 - 3)) {
+          v83 = *(v82 - 3);
+        }
+        v84 = *(v82 - 2);
+        if (v83 <= -32768) {
+          v83 = -32768;
+        }
+        *(v82 - 3) = v83;
+        v85 = *(v81 - 2) + v83;
+        if (v85 >= 0x7FFF) {
+          v85 = 0x7FFF;
+        }
+        if (v85 <= v84) {
+          v85 = v84;
+        }
+        v86 = *(v82 - 1);
+        if (v85 <= -32768) {
+          v85 = -32768;
+        }
+        *(v82 - 2) = v85;
+        v87 = *(v81 - 1) + v85;
+        if (v87 >= 0x7FFF) {
+          v87 = 0x7FFF;
+        }
+        if (v87 <= v86) {
+          v87 = v86;
+        }
+        v88 = *v82;
+        if (v87 <= -32768) {
+          v87 = -32768;
+        }
+        *(v82 - 1) = v87;
+        v89 = *v81;
+        v81 += 4;
+        v76 = v89 + v87;
+        if (v76 >= 0x7FFF) {
+          v76 = 0x7FFF;
+        }
+        if (v76 <= v88) {
+          v76 = v88;
+        }
+        if (v76 <= -32768) {
+          LOWORD(v76) = 0x8000;
+        }
+        v80 -= 4LL;
+        *v82 = v76;
+        v82 += 4;
+      } while (v80 != 0);
+    }
+    else {
+      v78 = 1;
+    }
+    if ((v5 & 3) != 0) {
+      v90 = &a2[v78];
+      v91 = &a1[v78];
+      do {
+        v92 = *v90++;
+        v76 = v92 + (__int16)v76;
+        if (v76 >= 0x7FFF) {
+          v76 = 0x7FFF;
+        }
+        if (v76 <= *v91) {
+          v76 = *v91;
+        }
+        if (v76 <= -32768) {
+          LOWORD(v76) = 0x8000;
+        }
+        --v77;
+        *v91++ = v76;
+      } while (v77 != 0);
+    }
+    v93 = *(v14 - 1);
+    if (v93 >= 0x8000 - a2[v6]) {
+      LOWORD(v93) = 0x8000 - a2[v6];
+    }
+    *(v14 - 1) = v93;
+    LOWORD(v93) = a1[v75 + 1];
+    if ((~(_BYTE)v75 & 3) != 0) {
+      v94 = (unsigned int)(a3 - 2);
+      v95 = ((_BYTE)a3 - 1) & 3;
+      do {
+        v96 = v94--;
+        v93 = (__int16)v93 - a2[v96 + 1];
+        if (a1[v96] < v93) {
+          LOWORD(v93) = a1[v96];
+        }
+        --v95;
+        a1[v96] = v93;
+      } while (v95 != 0);
+    }
+    else {
+      v94 = (unsigned int)(a3 - 2);
+    }
+    if (v75 >= 3) {
+      v97 = &a1[v94];
+      v98 = &a2[v94];
+      v99 = v94 + 1;
+      v100 = v97 - 1;
+      do {
+        v101 = (__int16)v93 - v98[1];
+        if (v100[1] < v101) {
+          LOWORD(v101) = v100[1];
+        }
+        v102 = *v100;
+        v100[1] = v101;
+        v103 = (__int16)v101 - *v98;
+        if (v102 < v103) {
+          LOWORD(v103) = v102;
+        }
+        v104 = *(v100 - 1);
+        *v100 = v103;
+        v105 = (__int16)v103 - *(v98 - 1);
+        if (v104 < v105) {
+          LOWORD(v105) = v104;
+        }
+        v106 = *(v100 - 2);
+        *(v100 - 1) = v105;
+        v107 = *(v98 - 2);
+        v98 -= 4;
+        v93 = (__int16)v105 - v107;
+        if (v106 < v93) {
+          LOWORD(v93) = v106;
+        }
+        v99 -= 4;
+        *(v100 - 2) = v93;
+        v100 -= 4;
+      } while (v99 != 0);
+    }
+  }
+  return result;
 }
+
+#pragma GCC visibility pop

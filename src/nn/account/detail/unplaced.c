@@ -2,11 +2,9 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 nn_account_detail_ClientUserHandleStore_Clear_plt(_QWORD);
 __int64 nn_account_detail_ObjectHolder_AcquireForApplication_plt(_QWORD);
 __int64 nn_account_detail_ObjectHolder_GetForApplication_plt(_QWORD);
-__int64 nn_account_detail_ObjectHolder_ObjectHolder_plt(_QWORD);
 __int64 nn_applet_GetStorageSize_plt(_QWORD);
 __int64 nn_applet_ReadFromStorage_plt(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 nn_applet_ReleaseStorage_plt(_QWORD);
@@ -30,10 +28,7 @@ extern __int64 SdkData_ebb8b0;
 extern int SdkData_ea1b80;
 __int64 nn_account_detail_InitializeForApplication(void* this_);
 __int64 nn_account_detail_InitializeForMicroApplication();
-__int64 nn_account_detail_1b53c0();
 __int64 nn_account_detail_1b5f30(__int64 a1);
-extern _UNKNOWN* SdkData_e4c300;
-extern __int64 SdkData_e87158;
 
 __int64 nn_account_detail_InitializeForApplication(void* this_)
 {
@@ -178,13 +173,6 @@ __int64 nn_account_detail_InitializeForMicroApplication()
   }
   SdkData_ea1b80 = v1 + 1;
   return nn_os_SdkMutexType_Unlock_plt(&SdkData_ea1b84);
-}
-
-__int64 nn_account_detail_1b53c0()
-{
-  nn_account_detail_ObjectHolder_ObjectHolder_plt(&SdkData_ebb738);
-  return fw_rtld_RegisterCrtDestructor(SdkData_e87158, (__int64)&SdkData_ebb738,
-                                       (__int64)&SdkData_e4c300);
 }
 
 __int64 nn_account_detail_1b5f30(__int64 a1)

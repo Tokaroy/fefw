@@ -6868,7 +6868,8 @@ long Cluster::GetEntry(long index, const mkvparser::BlockEntry*& pEntry) const {
   if (index < 0)
     return -1;  // generic error
 
-  if (m_entries_count < 0)
+  // The SDK copy also treats a cluster with no entries yet as not loaded.
+  if (m_entries_count <= 0)
     return E_BUFFER_NOT_FULL;
 
   assert(m_entries);

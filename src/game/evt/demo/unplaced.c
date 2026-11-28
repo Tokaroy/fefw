@@ -65,7 +65,8 @@ __int64 memcpy(_QWORD, _QWORD, _QWORD);
 __int64 memmove(_QWORD, _QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-__int64 snd_findSound(__int64);
+__attribute__((swiftcall)) void
+snd_findSound_alt1(PSEUDO_X8, __int64) __asm__("snd_findSound");
 __int64 snd_mute(__int64*, __int64);
 __int64 snd_resumeMute(__int64*, __int64);
 __int64 snd_startSlotVolume_100b50(int*, __int64, float);
@@ -9800,7 +9801,7 @@ __int64 game_evt_demo_115f430(__int64 a1)
     char* v15;
   } v14_;
   _QWORD v16[25];
-  __int64 v17;
+  __int64 v17[2];
 
   v1 = *(_QWORD*)(a1 + 120);
   if ((*(_BYTE*)v1 & 1) != 0) {
@@ -9845,9 +9846,9 @@ __int64 game_evt_demo_115f430(__int64 a1)
       else {
         v11 = (char*)v14_.v14 + 1;
       }
-      snd_findSound((__int64)v11);
+      snd_findSound_alt1(v17, (__int64)v11);
       snd_Fade_Fade_10c830((__int64)v16, v10);
-      snd_mute(&v17, (__int64)v16);
+      snd_mute(v17, (__int64)v16);
       snd_Fade_Destroy_Fade(v16);
       if ((v14_.v14[0] & 1) != 0 && v14_.v15 != nullptr) {
         v12 = 128;
@@ -9884,7 +9885,7 @@ __int64 game_evt_demo_115f570(__int64 a1)
     char* v15;
   } v14_;
   _QWORD v16[25];
-  __int64 v17;
+  __int64 v17[2];
 
   v1 = *(_QWORD*)(a1 + 120);
   if ((*(_BYTE*)v1 & 1) != 0) {
@@ -9929,9 +9930,9 @@ __int64 game_evt_demo_115f570(__int64 a1)
       else {
         v11 = (char*)v14_.v14 + 1;
       }
-      snd_findSound((__int64)v11);
+      snd_findSound_alt1(v17, (__int64)v11);
       snd_Fade_Fade_10c830((__int64)v16, v10);
-      snd_resumeMute(&v17, (__int64)v16);
+      snd_resumeMute(v17, (__int64)v16);
       snd_Fade_Destroy_Fade(v16);
       if ((v14_.v14[0] & 1) != 0 && v14_.v15 != nullptr) {
         v12 = 128;
@@ -9974,7 +9975,7 @@ __int64 game_evt_demo_115f6b0(__int64 a1)
     char* v21;
   } v20_;
   _QWORD v22[25];
-  __int64 v23;
+  __int64 v23[2];
 
   v1 = *(_QWORD*)(a1 + 120);
   if ((*(_BYTE*)v1 & 1) != 0) {
@@ -10050,9 +10051,9 @@ __int64 game_evt_demo_115f6b0(__int64 a1)
       else {
         v17 = (char*)v20_.v20 + 1;
       }
-      snd_findSound((__int64)v17);
+      snd_findSound_alt1(v23, (__int64)v17);
       snd_Fade_Fade_10c830((__int64)v22, v16);
-      snd_startVolume_ffe30(&v23, (__int64)v22, v10);
+      snd_startVolume_ffe30(v23, (__int64)v22, v10);
       snd_Fade_Destroy_Fade(v22);
       if ((v20_.v20[0] & 1) != 0 && v20_.v21 != nullptr) {
         v18 = 128;

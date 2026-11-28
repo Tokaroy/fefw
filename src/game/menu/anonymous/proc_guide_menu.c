@@ -10,10 +10,10 @@ __int64 GameRoutine_155ea30(_QWORD);
 __int64 GameRoutine_16dcd30(__int64, __int64, _QWORD*, __int64);
 __int64 GameRoutine_16ddaa0(__int64 result, int);
 __int64 GameRoutine_1713a00(_QWORD, _QWORD);
-__int64 GameRoutine_634d80(_QWORD);
+__int64 GameRoutine_634d80(_QWORD, _QWORD);
 __int64 GameRoutine_657850(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_657a50(_QWORD, _QWORD);
-__int64 GuideBaseMenu_Unknown139(void);
+__int64 GuideBaseMenu_Unknown139(__int64, __int64*);
 __int64 _ZN4game4menu9BasicMenu13Unknown16dea40Ebbb(__int64 result, char,
                                                     unsigned __int8,
                                                     unsigned __int8);
@@ -61,7 +61,7 @@ __int64 ProcGuideMenu_Unknown92(__int64 a1);
 __int64 ProcGuideMenu_Unknown96(__int64 a1);
 __int64 ProcGuideMenu_Unknown104(__int64 a1, char a2);
 __int64 ProcGuideMenu_Unknown106(__int64 a1, char a2);
-__int64 ProcGuideMenu_Unknown139_17137e0(__int64 result);
+__int64 ProcGuideMenu_Unknown139_17137e0(__int64 result, __int64* a2);
 __int64 ProcGuideMenu_1713f50(__int64 result, _QWORD* a2);
 __int64 ProcGuideMenu_1713fe0(__int64 a1, char a2);
 __int64 ProcGuideMenu_Destructor(_QWORD* a1);
@@ -278,11 +278,13 @@ void ProcGuideMenu_Unknown84(__int64* a1)
     __int64 v60;
     __int64 v61;
   } v60_;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     _QWORD v62[2];
     const char* v63;
     char gap56_[8];
     __int64 v64;
+    char gap72_[160];
   } v62_;
 
   snd_Fade_Fade_10c830_alt1((__int64)v62_.v62, 0x0.0p+0f);
@@ -770,10 +772,10 @@ __int64 ProcGuideMenu_Unknown106(__int64 a1, char a2)
   return 13;
 }
 
-__int64 ProcGuideMenu_Unknown139_17137e0(__int64 result)
+__int64 ProcGuideMenu_Unknown139_17137e0(__int64 result, __int64* a2)
 {
   if (*(_BYTE*)(result + 1070) == 1) {
-    return GuideBaseMenu_Unknown139();
+    return GuideBaseMenu_Unknown139(result, a2);
   }
   return result;
 }
@@ -1349,7 +1351,7 @@ __int64 ProcGuideMenu_Destructor(_QWORD* a1)
   v4 = a1[141];
   a1[140] = game_gameui_ImageLoader_vtable;
   if (v4 != 0) {
-    GameRoutine_634d80(*(_QWORD*)(v4 + 8));
+    GameRoutine_634d80(*(_QWORD*)(v4 + 8), v4);
     a1[141] = 0;
   }
   v5 = a1[134];
@@ -1402,7 +1404,7 @@ __int64 ProcGuideMenu_DeletingDestructor(_QWORD* a1)
   v4 = a1[141];
   a1[140] = game_gameui_ImageLoader_vtable;
   if (v4 != 0) {
-    GameRoutine_634d80(*(_QWORD*)(v4 + 8));
+    GameRoutine_634d80(*(_QWORD*)(v4 + 8), v4);
     a1[141] = 0;
   }
   v5 = a1[134];

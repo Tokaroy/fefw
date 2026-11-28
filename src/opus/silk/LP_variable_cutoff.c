@@ -25,111 +25,112 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 
-#ifdef HAVE_CONFIG_H
-#include "config.h"
-#endif
+#include "decomp/pseudo_helpers.h"
 
-/*
-    Elliptic/Cauer filters designed with 0.1 dB passband ripple,
-    80 dB minimum stopband attenuation, and
-    [0.95 : 0.15 : 0.35] normalized cut off frequencies.
-*/
+#pragma GCC visibility push(hidden)
 
-#include "main.h"
+__int64 silk_biquad_alt_stride1(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, int);
+extern _UNALIGNED_QWORD SdkData_c1ef14[4];
+extern _UNKNOWN* SdkData_e877d8;
+__int64 silk_LP_variable_cutoff(__int64 result, __int64 a2, int a3);
 
-/* Helper function, interpolates the filter taps */
-static OPUS_INLINE void silk_LP_interpolate_filter_taps(
-    opus_int32           B_Q28[ TRANSITION_NB ],
-    opus_int32           A_Q28[ TRANSITION_NA ],
-    const opus_int       ind,
-    const opus_int32     fac_Q16
-)
+__int64 silk_LP_variable_cutoff(__int64 result, __int64 a2, int a3)
 {
-    opus_int nb, na;
+  int v2;
+  int v3;
+  int v4;
+  __int64 v5;
+  int* v6;
+  __int64 v7;
+  int v8;
+  __int64 v9;
+  int v10;
+  int* v11;
+  unsigned int v12;
+  unsigned int v13;
+  __int64 v14;
+  char* v15;
+  __int64 v16;
+  __int64 v17;
+  int v18;
+  __int64 v19;
+  __int64 v20;
+  int* v21;
+  int v22;
+  unsigned __int64 v23;
+  // The B_Q28 taps the biquad reads as three words.
+  struct {
+    __int64 v24;
+    int v25;
+  } v24_;
 
-    if( ind < TRANSITION_INT_NUM - 1 ) {
-        if( fac_Q16 > 0 ) {
-            if( fac_Q16 < 32768 ) { /* fac_Q16 is in range of a 16-bit int */
-                /* Piece-wise linear interpolation of B and A */
-                for( nb = 0; nb < TRANSITION_NB; nb++ ) {
-                    B_Q28[ nb ] = silk_SMLAWB(
-                        silk_Transition_LP_B_Q28[ ind     ][ nb ],
-                        silk_Transition_LP_B_Q28[ ind + 1 ][ nb ] -
-                        silk_Transition_LP_B_Q28[ ind     ][ nb ],
-                        fac_Q16 );
-                }
-                for( na = 0; na < TRANSITION_NA; na++ ) {
-                    A_Q28[ na ] = silk_SMLAWB(
-                        silk_Transition_LP_A_Q28[ ind     ][ na ],
-                        silk_Transition_LP_A_Q28[ ind + 1 ][ na ] -
-                        silk_Transition_LP_A_Q28[ ind     ][ na ],
-                        fac_Q16 );
-                }
-            } else { /* ( fac_Q16 - ( 1 << 16 ) ) is in range of a 16-bit int */
-                silk_assert( fac_Q16 - ( 1 << 16 ) == silk_SAT16( fac_Q16 - ( 1 << 16 ) ) );
-                /* Piece-wise linear interpolation of B and A */
-                for( nb = 0; nb < TRANSITION_NB; nb++ ) {
-                    B_Q28[ nb ] = silk_SMLAWB(
-                        silk_Transition_LP_B_Q28[ ind + 1 ][ nb ],
-                        silk_Transition_LP_B_Q28[ ind + 1 ][ nb ] -
-                        silk_Transition_LP_B_Q28[ ind     ][ nb ],
-                        fac_Q16 - ( (opus_int32)1 << 16 ) );
-                }
-                for( na = 0; na < TRANSITION_NA; na++ ) {
-                    A_Q28[ na ] = silk_SMLAWB(
-                        silk_Transition_LP_A_Q28[ ind + 1 ][ na ],
-                        silk_Transition_LP_A_Q28[ ind + 1 ][ na ] -
-                        silk_Transition_LP_A_Q28[ ind     ][ na ],
-                        fac_Q16 - ( (opus_int32)1 << 16 ) );
-                }
-            }
-        } else {
-            silk_memcpy( B_Q28, silk_Transition_LP_B_Q28[ ind ], TRANSITION_NB * sizeof( opus_int32 ) );
-            silk_memcpy( A_Q28, silk_Transition_LP_A_Q28[ ind ], TRANSITION_NA * sizeof( opus_int32 ) );
-        }
-    } else {
-        silk_memcpy( B_Q28, silk_Transition_LP_B_Q28[ TRANSITION_INT_NUM - 1 ], TRANSITION_NB * sizeof( opus_int32 ) );
-        silk_memcpy( A_Q28, silk_Transition_LP_A_Q28[ TRANSITION_INT_NUM - 1 ], TRANSITION_NA * sizeof( opus_int32 ) );
+  v2 = *(_DWORD*)(result + 12);
+  if (v2 == 0) {
+    return result;
+  }
+  v3 = *(_DWORD*)(result + 8);
+  v24_.v25 = 0;
+  v23 = 0;
+  v24_.v24 = 0;
+  v4 = (0x40000 - (v3 << 10)) >> 16;
+  if (v4 > 3) {
+    v24_.v24 = 0xAA4FADA0552B622LL;
+    v24_.v25 = 89306658;
+    v14 = 0x36BDF0A021DA4EDLL;
+  }
+  else {
+    v5 = (unsigned __int16)(-1024 * v3);
+    if (-1024 * (_WORD)v3 != 0) {
+      v6 = (int*)((char*)SdkData_e877d8 + 12 * v4);
+      v7 = v6[1];
+      if ((unsigned int)v5 >= 0x8000) {
+        v17 = v6[2];
+        v18 = v6[3] +
+              ((unsigned __int64)((__int16)v5 * (v6[3] - (__int64)*v6)) >> 16);
+        v20 = v6[4];
+        v19 = v6[5];
+        LODWORD(v24_.v24) = v18;
+        HIDWORD(v24_.v24) =
+            v20 + ((unsigned __int64)((__int16)v5 * (v20 - v7)) >> 16);
+        v24_.v25 = v19 + ((unsigned __int64)((__int16)v5 * (v19 - v17)) >> 16);
+        v21 = (int*)&SdkData_c1ef14[v4];
+        v12 =
+            v21[2] +
+            ((unsigned __int64)((__int16)v5 * (v21[2] - (__int64)*v21)) >> 16);
+        v13 = v21[3] +
+              ((unsigned __int64)((__int16)v5 * (v21[3] - (__int64)v21[1])) >>
+               16);
+      }
+      else {
+        v8 = *v6 + ((unsigned __int64)((v6[3] - (__int64)*v6) * v5) >> 16);
+        v9 = v6[4];
+        v10 = v6[2] + ((unsigned __int64)((v6[5] - (__int64)v6[2]) * v5) >> 16);
+        LODWORD(v24_.v24) = v8;
+        HIDWORD(v24_.v24) = v7 + ((unsigned __int64)((v9 - v7) * v5) >> 16);
+        v24_.v25 = v10;
+        v11 = (int*)&SdkData_c1ef14[v4];
+        v12 = *v11 + ((unsigned __int64)((v11[2] - (__int64)*v11) * v5) >> 16);
+        v13 = v11[1] +
+              ((unsigned __int64)((v11[3] - (__int64)v11[1]) * v5) >> 16);
+      }
+      v23 = __PAIR64__(v13, v12);
+      goto LABEL_11;
     }
+    v15 = (char*)SdkData_e877d8 + 12 * v4;
+    v16 = *(_QWORD*)v15;
+    LODWORD(v15) = *((_DWORD*)v15 + 2);
+    v24_.v24 = v16;
+    v24_.v25 = (int)v15;
+    v14 = SdkData_c1ef14[v4];
+  }
+  v23 = v14;
+LABEL_11:
+  v22 = (v3 + v2) & ~((v3 + v2) >> 31);
+  if (v22 >= 256) {
+    v22 = 256;
+  }
+  *(_DWORD*)(result + 8) = v22;
+  return silk_biquad_alt_stride1(a2, &v24_.v24, &v23, result, a2, a3);
 }
 
-/* Low-pass filter with variable cutoff frequency based on  */
-/* piece-wise linear interpolation between elliptic filters */
-/* Start by setting psEncC->mode <> 0;                      */
-/* Deactivate by setting psEncC->mode = 0;                  */
-void silk_LP_variable_cutoff(
-    silk_LP_state               *psLP,                          /* I/O  LP filter state                             */
-    opus_int16                  *frame,                         /* I/O  Low-pass filtered output signal             */
-    const opus_int              frame_length                    /* I    Frame length                                */
-)
-{
-    opus_int32   B_Q28[ TRANSITION_NB ], A_Q28[ TRANSITION_NA ], fac_Q16 = 0;
-    opus_int     ind = 0;
-
-    silk_assert( psLP->transition_frame_no >= 0 && psLP->transition_frame_no <= TRANSITION_FRAMES );
-
-    /* Run filter if needed */
-    if( psLP->mode != 0 ) {
-        /* Calculate index and interpolation factor for interpolation */
-#if( TRANSITION_INT_STEPS == 64 )
-        fac_Q16 = silk_LSHIFT( TRANSITION_FRAMES - psLP->transition_frame_no, 16 - 6 );
-#else
-        fac_Q16 = silk_DIV32_16( silk_LSHIFT( TRANSITION_FRAMES - psLP->transition_frame_no, 16 ), TRANSITION_FRAMES );
-#endif
-        ind      = silk_RSHIFT( fac_Q16, 16 );
-        fac_Q16 -= silk_LSHIFT( ind, 16 );
-
-        silk_assert( ind >= 0 );
-        silk_assert( ind < TRANSITION_INT_NUM );
-
-        /* Interpolate filter coefficients */
-        silk_LP_interpolate_filter_taps( B_Q28, A_Q28, ind, fac_Q16 );
-
-        /* Update transition frame number for next frame */
-        psLP->transition_frame_no = silk_LIMIT( psLP->transition_frame_no + psLP->mode, 0, TRANSITION_FRAMES );
-
-        /* ARMA low-pass filtering */
-        silk_assert( TRANSITION_NB == 3 && TRANSITION_NA == 2 );
-        silk_biquad_alt_stride1( frame, B_Q28, A_Q28, psLP->In_LP_State, frame, frame_length);
-    }
-}
+#pragma GCC visibility pop

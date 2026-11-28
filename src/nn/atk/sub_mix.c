@@ -14,6 +14,8 @@ extern __int64 GameData_2135520[5];
 extern __int64* GameData_2134b60;
 void GameRoutine_651250(void*, unsigned __int64);
 __int64 SubMix_Unknown4(__int64 a1, int a2);
+__int64 SubMix_Unknown5(__int64 a1);
+__int64 SubMix_Unknown7(__int64 a1);
 __int64 SubMix_Unknown8(__int64 a1, int a2, int a3);
 __int64 SubMix_Unknown9(__int64 a1, int a2);
 __int64 SubMix_2b79e0(__int64 a1, __int64 a2, int a3, int a4);
@@ -250,6 +252,13 @@ LABEL_47:
 __int64 SubMix_Unknown4(__int64 a1, int a2)
 {
   return *(unsigned __int8*)(*(_QWORD*)(a1 + 152) + a2);
+}
+
+__int64 SubMix_Unknown5(__int64 a1) { return *(unsigned int*)(a1 + 168); }
+
+__int64 SubMix_Unknown7(__int64 a1)
+{
+  return (unsigned int)(*(_DWORD*)(a1 + 168) * *(_DWORD*)(a1 + 172));
 }
 
 __int64 SubMix_Unknown8(__int64 a1, int a2, int a3)

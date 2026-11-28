@@ -26,7 +26,6 @@ template <typename T>
   U32, U32);
 [[gnu::visibility("hidden")]] U64 SdkRoutine_1beb60(U64, U64, U32, U32, U32);
 [[gnu::visibility("hidden")]] extern U8 SdkData_e03d0[];
-[[gnu::visibility("hidden")]] extern U8 SdkData_f01178[];
 [[gnu::visibility("hidden")]] extern U8 SdkData_e4c300[];
 [[gnu::visibility("hidden")]] U64 SdkRoutine_2d0(U64, U64, U64);
 [[gnu::visibility("hidden")]] extern U8 SdkData_f012a8[];
@@ -47,8 +46,6 @@ template <typename T>
 [[gnu::visibility("hidden")]] extern U8 SdkData_ea37a8[];
 [[gnu::visibility("hidden")]] extern U8 SdkData_f64818[];
 [[gnu::visibility("hidden")]] U64 SdkRoutine_58bd60(U64, U64, U32, U32, U32);
-[[gnu::visibility("hidden")]] extern U8 SdkData_f65100[];
-[[gnu::visibility("hidden")]] extern U8 SdkData_f65598[];
 [[gnu::visibility("hidden")]] U64 SdkRoutine_860a00(U32);
 [[gnu::visibility("hidden")]] extern U8 SdkData_f65e38[];
 [[gnu::visibility("hidden")]] U64 SdkRoutine_8591f0(U64, U64);
@@ -118,13 +115,6 @@ template <typename T>
 
 [[gnu::visibility("hidden")]] U64 SdkStub_1be340(U64 object, U64 a1, U32 a2) {
   return SdkRoutine_1beb60(object + 0x8, a1, 0x1000u, a2, 0x123u);
-}
-
-[[gnu::visibility("hidden")]] U64 SdkStub_1e20d0(U64 object) {
-  const U64 value0 = reinterpret_cast<U64>(SdkData_e03d0);
-  const U64 value1 = reinterpret_cast<U64>(SdkData_f01178);
-  const U64 value2 = reinterpret_cast<U64>(SdkData_e4c300);
-  return SdkRoutine_2d0(value0, value1, value2);
 }
 
 [[gnu::visibility("hidden")]] U64 SdkStub_1e2690(U64 object) {
@@ -228,20 +218,6 @@ template <typename T>
 
 [[gnu::visibility("hidden")]] U64 SdkStub_589fc0(U64 object, U64 a1, U32 a2) {
   return SdkRoutine_58bd60(object + 0x8, a1, 0x1438u, a2, 0x38u);
-}
-
-[[gnu::visibility("hidden")]] U64 SdkStub_58da60(U64 object) {
-  const U64 value0 = reinterpret_cast<U64>(SdkData_e03d0);
-  const U64 value1 = reinterpret_cast<U64>(SdkData_f65100);
-  const U64 value2 = reinterpret_cast<U64>(SdkData_e4c300);
-  return SdkRoutine_2d0(value0, value1, value2);
-}
-
-[[gnu::visibility("hidden")]] U64 SdkStub_5957f0(U64 object) {
-  const U64 value0 = reinterpret_cast<U64>(SdkData_e03d0);
-  const U64 value1 = reinterpret_cast<U64>(SdkData_f65598);
-  const U64 value2 = reinterpret_cast<U64>(SdkData_e4c300);
-  return SdkRoutine_2d0(value0, value1, value2);
 }
 
 [[gnu::visibility("hidden")]] U64 SdkStub_596ee4(U64 object) {

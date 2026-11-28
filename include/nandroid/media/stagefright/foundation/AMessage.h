@@ -92,6 +92,7 @@ struct AMessage : public RefBase {
     uint32_t what() const;
 
     void setTarget(const sp<const AHandler> &handler);
+    ALooper::handler_id target() const;
 
     void clear();
 

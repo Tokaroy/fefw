@@ -25,66 +25,184 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 
-#ifdef HAVE_CONFIG_H
-#include "config.h"
-#endif
+#include "decomp/pseudo_helpers.h"
 
-#include "main_FIX.h"
+#pragma GCC visibility push(hidden)
 
-void silk_LTP_analysis_filter_FIX(
-    opus_int16                      *LTP_res,                               /* O    LTP residual signal of length MAX_NB_SUBFR * ( pre_length + subfr_length )  */
-    const opus_int16                *x,                                     /* I    Pointer to input signal with at least max( pitchL ) preceding samples       */
-    const opus_int16                LTPCoef_Q14[ LTP_ORDER * MAX_NB_SUBFR ],/* I    LTP_ORDER LTP coefficients for each MAX_NB_SUBFR subframe                   */
-    const opus_int                  pitchL[ MAX_NB_SUBFR ],                 /* I    Pitch lag, one for each subframe                                            */
-    const opus_int32                invGains_Q16[ MAX_NB_SUBFR ],           /* I    Inverse quantization gains, one for each subframe                           */
-    const opus_int                  subfr_length,                           /* I    Length of each subframe                                                     */
-    const opus_int                  nb_subfr,                               /* I    Number of subframes                                                         */
-    const opus_int                  pre_length                              /* I    Length of the preceding samples starting at &x[0] for each subframe         */
-)
+__int64 silk_LTP_analysis_filter_FIX(__int64 result, __int64 a2, __int64 a3,
+                                     __int64 a4, __int64 a5, int a6, int a7,
+                                     int a8);
+
+__int64 silk_LTP_analysis_filter_FIX(__int64 result, __int64 a2, __int64 a3,
+                                     __int64 a4, __int64 a5, int a6, int a7,
+                                     int a8)
 {
-    const opus_int16 *x_ptr, *x_lag_ptr;
-    opus_int16   Btmp_Q14[ LTP_ORDER ];
-    opus_int16   *LTP_res_ptr;
-    opus_int     k, i;
-    opus_int32   LTP_est;
+  unsigned int v8;
+  __int64 v9;
+  __int64 v10;
+  __int64 v11;
+  __int64 v12;
+  __int16* v13;
+  int v14;
+  int v15;
+  int v16;
+  __int16* v17;
+  int v18;
+  int v19;
+  __int64 v20;
+  unsigned __int64 v21;
+  __int16* v22;
+  _WORD* v23;
+  __int16* v24;
+  int v25;
+  int v26;
+  int v27;
+  int v28;
+  int v29;
+  int v30;
+  int v31;
+  int v32;
+  __int64 v33;
+  __int64 v34;
+  __int16* v35;
+  int v36;
+  int v37;
+  int v38;
 
-    x_ptr = x;
-    LTP_res_ptr = LTP_res;
-    for( k = 0; k < nb_subfr; k++ ) {
-
-        x_lag_ptr = x_ptr - pitchL[ k ];
-
-        Btmp_Q14[ 0 ] = LTPCoef_Q14[ k * LTP_ORDER ];
-        Btmp_Q14[ 1 ] = LTPCoef_Q14[ k * LTP_ORDER + 1 ];
-        Btmp_Q14[ 2 ] = LTPCoef_Q14[ k * LTP_ORDER + 2 ];
-        Btmp_Q14[ 3 ] = LTPCoef_Q14[ k * LTP_ORDER + 3 ];
-        Btmp_Q14[ 4 ] = LTPCoef_Q14[ k * LTP_ORDER + 4 ];
-
-        /* LTP analysis FIR filter */
-        for( i = 0; i < subfr_length + pre_length; i++ ) {
-            LTP_res_ptr[ i ] = x_ptr[ i ];
-
-            /* Long-term prediction */
-            LTP_est = silk_SMULBB( x_lag_ptr[ LTP_ORDER / 2 ], Btmp_Q14[ 0 ] );
-            LTP_est = silk_SMLABB_ovflw( LTP_est, x_lag_ptr[ 1 ], Btmp_Q14[ 1 ] );
-            LTP_est = silk_SMLABB_ovflw( LTP_est, x_lag_ptr[ 0 ], Btmp_Q14[ 2 ] );
-            LTP_est = silk_SMLABB_ovflw( LTP_est, x_lag_ptr[ -1 ], Btmp_Q14[ 3 ] );
-            LTP_est = silk_SMLABB_ovflw( LTP_est, x_lag_ptr[ -2 ], Btmp_Q14[ 4 ] );
-
-            LTP_est = silk_RSHIFT_ROUND( LTP_est, 14 ); /* round and -> Q0*/
-
-            /* Subtract long-term prediction */
-            LTP_res_ptr[ i ] = (opus_int16)silk_SAT16( (opus_int32)x_ptr[ i ] - LTP_est );
-
-            /* Scale residual */
-            LTP_res_ptr[ i ] = silk_SMULWB( invGains_Q16[ k ], LTP_res_ptr[ i ] );
-
-            x_lag_ptr++;
+  if (a7 >= 1) {
+    v8 = a8 + a6;
+    if (a8 + a6 >= 1) {
+      v9 = 0;
+      v10 = (unsigned int)a7;
+      v11 = 2LL * (int)v8;
+      v12 = 2LL * a6;
+      while (1) {
+        v13 = (__int16*)(a3 + 10 * v9);
+        v14 = v13[1];
+        v15 = v13[2];
+        v16 = v13[3];
+        v17 = (__int16*)(a2 - 2LL * *(int*)(a4 + 4 * v9));
+        v18 = *v13;
+        v19 = v13[4];
+        if (v8 >= 4) {
+          break;
         }
-
-        /* Update pointers */
-        LTP_res_ptr += subfr_length + pre_length;
-        x_ptr       += subfr_length;
+        v20 = 0;
+        if ((v8 & 3) != 0) {
+          goto LABEL_27;
+        }
+      LABEL_4:
+        a2 += v12;
+        ++v9;
+        result += v11;
+        if (v9 == v10) {
+          return result;
+        }
+      }
+      v21 = 0;
+      v20 = 0;
+      do {
+        v22 = (__int16*)(a2 + v21);
+        v23 = (_WORD*)(result + v21);
+        v24 = &v17[v21 / 2];
+        v20 += 4;
+        v25 = *(__int16*)(a2 + v21);
+        v21 += 8LL;
+        *v23 = v25;
+        v26 = v25 - ((((v24[2] * v18 + v24[1] * v14 + *v24 * v15 +
+                        *(v24 - 1) * v16 + *(v24 - 2) * v19) >>
+                       13) +
+                      1) >>
+                     1);
+        if (v26 <= -32768) {
+          v26 = -32768;
+        }
+        if (v26 >= 0x7FFF) {
+          v26 = 0x7FFF;
+        }
+        *v23 = v26;
+        *v23 = (unsigned int)(v26 * *(_DWORD*)(a5 + 4 * v9)) >> 16;
+        v27 = v22[1];
+        v23[1] = v27;
+        v28 = v27 - ((((v24[3] * v18 + v24[2] * v14 + v24[1] * v15 +
+                        *v24 * v16 + *(v24 - 1) * v19) >>
+                       13) +
+                      1) >>
+                     1);
+        if (v28 <= -32768) {
+          v28 = -32768;
+        }
+        if (v28 >= 0x7FFF) {
+          v28 = 0x7FFF;
+        }
+        v23[1] = v28;
+        v23[1] = (unsigned int)(v28 * *(_DWORD*)(a5 + 4 * v9)) >> 16;
+        v29 = v22[2];
+        v23[2] = v29;
+        v30 = v29 - ((((v24[4] * v18 + v24[3] * v14 + v24[2] * v15 +
+                        v24[1] * v16 + *v24 * v19) >>
+                       13) +
+                      1) >>
+                     1);
+        if (v30 <= -32768) {
+          v30 = -32768;
+        }
+        if (v30 >= 0x7FFF) {
+          v30 = 0x7FFF;
+        }
+        v23[2] = v30;
+        v23[2] = (unsigned int)(v30 * *(_DWORD*)(a5 + 4 * v9)) >> 16;
+        v31 = v22[3];
+        v23[3] = v31;
+        v32 = v31 - ((((v24[5] * v18 + v24[4] * v14 + v24[3] * v15 +
+                        v24[2] * v16 + v24[1] * v19) >>
+                       13) +
+                      1) >>
+                     1);
+        if (v32 <= -32768) {
+          v32 = -32768;
+        }
+        if (v32 >= 0x7FFF) {
+          v32 = 0x7FFF;
+        }
+        v23[3] = v32;
+        v23[3] = (unsigned int)(v32 * *(_DWORD*)(a5 + 4 * v9)) >> 16;
+      } while ((v11 & 0xFFFFFFF8) != v21);
+      v17 = (__int16*)((char*)v17 + v21);
+      if ((v8 & 3) == 0) {
+        goto LABEL_4;
+      }
+    LABEL_27:
+      v33 = 2 * v20;
+      v34 = v8 & 3;
+      v35 = v17;
+      do {
+        v36 = *(__int16*)(a2 + v33);
+        *(_WORD*)(result + v33) = *(_WORD*)(a2 + v33);
+        v37 = v35[1];
+        ++v35;
+        v38 = v36 - ((((v17[2] * v18 + v37 * v14 + *v17 * v15 +
+                        *(v17 - 1) * v16 + *(v17 - 2) * v19) >>
+                       13) +
+                      1) >>
+                     1);
+        if (v38 <= -32768) {
+          v38 = -32768;
+        }
+        if (v38 >= 0x7FFF) {
+          v38 = 0x7FFF;
+        }
+        --v34;
+        *(_WORD*)(result + v33) = v38;
+        *(_WORD*)(result + v33) =
+            (unsigned int)(v38 * *(_DWORD*)(a5 + 4 * v9)) >> 16;
+        v33 += 2;
+        v17 = v35;
+      } while (v34 != 0);
+      goto LABEL_4;
     }
+  }
+  return result;
 }
 
+#pragma GCC visibility pop

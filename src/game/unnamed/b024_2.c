@@ -96,7 +96,7 @@ __int64 GameRoutine_12b51c0(_QWORD, _QWORD);
 __int64 GameRoutine_136a920(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_136ac50(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_136ad70(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_136afb0(_QWORD, _QWORD);
+__int64 GameRoutine_136afb0(__int64, unsigned int, char*);
 __int64 GameRoutine_136afb0_alt1(__int64, unsigned int,
                                  char*) __asm__("GameRoutine_136afb0");
 __int64 GameRoutine_155dbf0(_QWORD);
@@ -2852,7 +2852,10 @@ __int64 GameHr_1840e20(__int64 a1, __int64 a2)
     GameRoutine_1a0b940(v9, v6, v8);
   }
   v9[v8] = 0;
-  if ((GameRoutine_136afb0(GameData_22416f0 + 1264, 6) & 1) != 0) {
+  if ((GameRoutine_136afb0(GameData_22416f0 + 1264, 6,
+                           (v18[0] & 1) != 0 ? (char*)v18[2]
+                                             : (char*)v18 + 1) &
+       1) != 0) {
     v11 = 6;
     v12 = a1;
     v13 = GameData_22416f0 + 1264;
@@ -2871,7 +2874,8 @@ __int64 GameHr_1840e20(__int64 a1, __int64 a2)
   }
   v15 = *(_BYTE**)(a2 + 48);
   if (v15 != nullptr && *v15 != 0 &&
-      (GameRoutine_136afb0_alt1(GameData_22416f0 + 1264, 5, v14) & 1) != 0) {
+      (GameRoutine_136afb0_alt1(GameData_22416f0 + 1264, 5, (char*)v15) & 1) !=
+          0) {
     v14 = *(char**)(a2 + 48);
     v12 = a1;
     v11 = 5;
@@ -3667,7 +3671,10 @@ LABEL_28:
 LABEL_37:
   v12[v11] = 0;
   v6 = 0;
-  if ((GameRoutine_136afb0(GameData_22416f0 + 1264, 7) & 1) != 0) {
+  if ((GameRoutine_136afb0(GameData_22416f0 + 1264, 7,
+                           (v17[0] & 1) != 0 ? (char*)v17[2]
+                                             : (char*)v17 + 1) &
+       1) != 0) {
     if ((v17[0] & 1) != 0) {
       v14 = ((char*)v17[2]);
     }
@@ -3820,7 +3827,10 @@ LABEL_28:
 LABEL_37:
   v12[v11] = 0;
   v6 = 0;
-  if ((GameRoutine_136afb0(GameData_22416f0 + 1264, 7) & 1) != 0) {
+  if ((GameRoutine_136afb0(GameData_22416f0 + 1264, 7,
+                           (v17[0] & 1) != 0 ? (char*)v17[2]
+                                             : (char*)v17 + 1) &
+       1) != 0) {
     if ((v17[0] & 1) != 0) {
       v14 = ((char*)v17[2]);
     }
@@ -4091,7 +4101,10 @@ __int64 GameHr_18438a0(__int64 a1, int a2)
 LABEL_15:
   v8[v7] = 0;
   v4 = 0;
-  if ((GameRoutine_136afb0(GameData_22416f0 + 1264, 8) & 1) != 0) {
+  if ((GameRoutine_136afb0(GameData_22416f0 + 1264, 8,
+                           (v13[0] & 1) != 0 ? (char*)v13[2]
+                                             : (char*)v13 + 1) &
+       1) != 0) {
     if ((v13[0] & 1) != 0) {
       v10 = ((char*)v13[2]);
     }

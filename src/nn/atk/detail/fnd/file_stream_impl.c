@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_2b3520(void);
+__int64 GameRoutine_2b3520(__int64);
 __int64 GameRoutine_2b3860(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_2b3f60(_QWORD);
 __int64 GameRoutine_2b3fb0(_QWORD);
@@ -23,9 +23,12 @@ __int64 FileStreamImpl_2b3530(__int64 a1);
 __int64 FileStreamImpl_Unknown12(__int64 a1, __int64 a2, int a3);
 __int64 FileStreamImpl_Unknown2(__int64 a1);
 __int64 FileStreamImpl_Unknown13(_QWORD* a1);
+__int64 FileStreamImpl_Unknown3(__int64 a1);
 __int64 FileStreamImpl_Unknown8(__int64 a1);
+bool FileStreamImpl_2b3730(__int64 a1);
 __int64 FileStreamImpl_2b3740(__int64 a1, __int64 a2, __int64 a3, int* a4);
 __int64 FileStreamImpl_2b37d0(_QWORD* a1, __int64 a2, __int64 a3, int* a4);
+void FileStreamImpl_Destructor();
 __int64 FileStreamImpl_Unknown7(__int64 a1);
 bool FileStreamImpl_Unknown16(_QWORD* a1);
 __int64 FileStreamImpl_2b3740_alt1(_QWORD, _QWORD, _QWORD,
@@ -164,6 +167,11 @@ __int64 FileStreamImpl_Unknown13(_QWORD* a1)
   return result;
 }
 
+__int64 FileStreamImpl_Unknown3(__int64 a1)
+{
+  return *(_BYTE*)(a1 + 16);
+}
+
 __int64 FileStreamImpl_Unknown8(__int64 a1)
 {
   __int64 result;
@@ -186,6 +194,13 @@ __int64 FileStreamImpl_Unknown8(__int64 a1)
   return result;
 }
 
+// IDA counts it into 0x2b36e0, whose abort comes right before it. The
+// FileStreamImpl table points here from 0x1f804b8.
+bool FileStreamImpl_2b3730(__int64 a1)
+{
+  return true;
+}
+
 __int64 FileStreamImpl_2b3740(__int64 a1, __int64 a2, __int64 a3, int* a4)
 {
   __int64 v8;
@@ -193,7 +208,7 @@ __int64 FileStreamImpl_2b3740(__int64 a1, __int64 a2, __int64 a3, int* a4)
   int v10;
   __int64 v12;
 
-  GameRoutine_2b3520();
+  GameRoutine_2b3520(a1);
   v8 = *(_QWORD*)(a1 + 8);
   v9 = *(_QWORD*)(a1 + 32);
   v12 = 0;
@@ -220,7 +235,7 @@ __int64 FileStreamImpl_2b37d0(_QWORD* a1, __int64 a2, __int64 a3, int* a4)
   int v10;
   int v12;
 
-  GameRoutine_2b3520();
+  GameRoutine_2b3520((__int64)a1);
   v8 = a1[1];
   v9 = a1[4];
   v12 = 0;
@@ -288,6 +303,8 @@ __int64 FileStreamImpl_2b3860(_QWORD* a1, __int64 a2, int a3)
   a1[4] = v8;
   return 0;
 }
+
+void FileStreamImpl_Destructor() {}
 
 __int64 FileStreamImpl_Unknown7(__int64 a1)
 {

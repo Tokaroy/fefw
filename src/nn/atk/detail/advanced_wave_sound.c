@@ -15,6 +15,7 @@ __int64 AdvancedWaveSound_Unknown3(__int64 a1, unsigned __int64 a2, __int64 a3);
 __int64 AdvancedWaveSound_Unknown4(__int64 result, __int64 a2);
 __int64 AdvancedWaveSound_27f1d0(__int64 a1, _QWORD* a2);
 __int64 AdvancedWaveSound_Unknown9(__int64 result);
+void AdvancedWaveSound_Unknown7();
 __int64 AdvancedWaveSound_Unknown5(__int64 a1);
 
 __int64 AdvancedWaveSound_DeletingDestructor(__int64 a1)
@@ -146,6 +147,8 @@ __int64 AdvancedWaveSound_Unknown9(__int64 result)
   *v8 = v11;
   return result;
 }
+
+void AdvancedWaveSound_Unknown7() {}
 
 __int64 AdvancedWaveSound_Unknown5(__int64 a1)
 {

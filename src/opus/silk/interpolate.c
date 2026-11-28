@@ -25,27 +25,74 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 
-#ifdef HAVE_CONFIG_H
-#include "config.h"
-#endif
+#include "decomp/pseudo_helpers.h"
 
-#include "main.h"
+#pragma GCC visibility push(hidden)
 
-/* Interpolate two vectors */
-void silk_interpolate(
-    opus_int16                  xi[ MAX_LPC_ORDER ],            /* O    interpolated vector                         */
-    const opus_int16            x0[ MAX_LPC_ORDER ],            /* I    first vector                                */
-    const opus_int16            x1[ MAX_LPC_ORDER ],            /* I    second vector                               */
-    const opus_int              ifact_Q2,                       /* I    interp. factor, weight on 2nd vector        */
-    const opus_int              d                               /* I    number of parameters                        */
-)
+__int64 silk_interpolate(__int64 result, __int64 a2, __int64 a3, __int16 a4,
+                         int a5);
+
+__int64 silk_interpolate(__int64 result, __int64 a2, __int64 a3, __int16 a4,
+                         int a5)
 {
-    opus_int i;
+  __int64 v5;
+  __int64 v6;
+  _WORD* v7;
+  _WORD* v8;
+  _WORD* v9;
+  __int64 v10;
+  __int16 v11;
+  __int16 v12;
+  _WORD* v13;
+  __int16* v14;
+  __int16* v15;
+  __int16 v16;
+  __int16 v17;
+  __int16 v18;
 
-    celt_assert( ifact_Q2 >= 0 );
-    celt_assert( ifact_Q2 <= 4 );
-
-    for( i = 0; i < d; i++ ) {
-        xi[ i ] = (opus_int16)silk_ADD_RSHIFT( x0[ i ], silk_SMULBB( x1[ i ] - x0[ i ], ifact_Q2 ), 2 );
+  if (a5 >= 1) {
+    v5 = a5 & 3;
+    if ((unsigned int)a5 < 4) {
+      v6 = 0;
+      if ((a5 & 3) == 0) {
+        return result;
+      }
+      goto LABEL_8;
     }
+    v7 = (_WORD*)(result + 4);
+    v8 = (_WORD*)(a2 + 4);
+    v9 = (_WORD*)(a3 + 4);
+    v10 = 0;
+    do {
+      v10 -= 4;
+      *(v7 - 2) = *(v8 - 2) +
+                  ((unsigned int)(a4 * (__int16)(*(v9 - 2) - *(v8 - 2))) >> 2);
+      *(v7 - 1) = *(v8 - 1) +
+                  ((unsigned int)(a4 * (__int16)(*(v9 - 1) - *(v8 - 1))) >> 2);
+      *v7 = *v8 + ((unsigned int)(a4 * (__int16)(*v9 - *v8)) >> 2);
+      v11 = v8[1];
+      v12 = v9[1];
+      v8 += 4;
+      v9 += 4;
+      v7[1] = v11 + ((unsigned int)(a4 * (__int16)(v12 - v11)) >> 2);
+      v7 += 4;
+    } while (-(__int64)(a5 & 0x7FFFFFFC) != v10);
+    v6 = -v10;
+    if ((a5 & 3) != 0) {
+    LABEL_8:
+      v13 = (_WORD*)(result + 2 * v6);
+      v14 = (__int16*)(a3 + 2 * v6);
+      v15 = (__int16*)(a2 + 2 * v6);
+      do {
+        v17 = *v15++;
+        v16 = v17;
+        v18 = *v14++;
+        --v5;
+        *v13++ = v16 + ((unsigned int)(a4 * (__int16)(v18 - v16)) >> 2);
+      } while (v5 != 0);
+    }
+  }
+  return result;
 }
+
+#pragma GCC visibility pop

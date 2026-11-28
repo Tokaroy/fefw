@@ -310,7 +310,11 @@ ForceContinueBGMBinder_1488120(PSEUDO_X8 x8_, __int64 result, _QWORD* a2,
     float32x4_t v14;
     unsigned __int32 v15;
   } v14_;
-  int8x16_t v16;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
+  struct {
+    int8x16_t v16;
+    char gap16_[184];
+  } v16_;
 
   if (a2 == nullptr) {
     *(_QWORD*)a4 = 0;
@@ -333,20 +337,20 @@ ForceContinueBGMBinder_1488120(PSEUDO_X8 x8_, __int64 result, _QWORD* a2,
                               memory_order_relaxed);
   }
   v10 = *(_QWORD*)(v6 + 24);
-  LANES128(v16).n128_u64[0] = *(_QWORD*)(v6 + 16);
-  LANES128(v16).n128_u64[1] = v10;
-  game_13f9200((void*)(&v14_.v14), &v16);
-  SceneCharacterMovement_1417860((void*)(&v16), v6);
+  LANES128(v16_.v16).n128_u64[0] = *(_QWORD*)(v6 + 16);
+  LANES128(v16_.v16).n128_u64[1] = v10;
+  game_13f9200((void*)(&v14_.v14), &v16_.v16);
+  SceneCharacterMovement_1417860((void*)(&v16_.v16), v6);
   if (game_sound_g_game_sound != 0) {
-    v11 = vaddq_f32(v14_.v14, v16);
+    v11 = vaddq_f32(v14_.v14, v16_.v16);
     LANES128(v14_.v14).n128_u64[1] = LANES128(v11).n128_u64[0];
     v14_.v15 = LANES128(v11).n128_u32[2];
     LANES128(v14_.v14).n128_u64[0] =
         (unsigned __int64)(GameData_212d1e0[0] + 2);
-    snd_Fade_Fade_10c830((__int64)&v16, 0x0.0p+0f);
-    snd_playAt_ff5f0(v9, v9, (__int64)&v14_.v14, (__int64)&v16, 0, 0x10001u, 0,
-                     0x0.0p+0f, 0x1.0000000000000p+0f);
-    snd_Fade_Destroy_Fade(&v16);
+    snd_Fade_Fade_10c830((__int64)&v16_.v16, 0x0.0p+0f);
+    snd_playAt_ff5f0(v9, v9, (__int64)&v14_.v14, (__int64)&v16_.v16, 0,
+                     0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f);
+    snd_Fade_Destroy_Fade(&v16_.v16);
     if (v5 == 0) {
       goto LABEL_14;
     }
@@ -371,8 +375,8 @@ LABEL_14:
   if ((result & 1) != 0) {
     v12 = (_QWORD*)a2[1];
     LANES128(v14_.v14).n128_u64[0] = 0;
-    LANES128(v16).n128_u64[0] = (unsigned __int64)&v14_.v14;
-    result = (__int64)GameRoutine_1403e20(&v16, (__int64)&v16, v12);
+    LANES128(v16_.v16).n128_u64[0] = (unsigned __int64)&v14_.v14;
+    result = (__int64)GameRoutine_1403e20(&v16_.v16, (__int64)&v16_.v16, v12);
     v13 = LANES128(v14_.v14).n128_u64[0];
     if (LANES128(v14_.v14).n128_u64[0] != 0 &&
         *(_DWORD*)((char*)((_UNKNOWN*)0x60LL) +

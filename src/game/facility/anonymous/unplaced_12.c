@@ -84,12 +84,14 @@ __int64 game_facility_anonymous_16c0c20(__int64 a1)
   unsigned __int8* v43;
   unsigned int v44;
   _QWORD v45[2];
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     char gap0_[24];
     char* v46;
     __int64 v47;
     __int64 v48;
     __int64 v49;
+    char gap56_[184];
   } f_;
 
   v1 = *(_QWORD*)(a1 + 160);

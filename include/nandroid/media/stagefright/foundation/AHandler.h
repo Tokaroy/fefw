@@ -55,6 +55,7 @@ protected:
 
 private:
     friend struct AMessage;      // deliverMessage()
+    friend struct ALooper;       // Calls setID and onMessageReceived.
     friend struct ALooperRoster; // setID()
 
     ALooper::handler_id mID;

@@ -99,12 +99,14 @@ __int64 game_menu_anonymous_1463660(__int64 a1)
   __int64 v34;
   __int64 v35;
   __int64 v36;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     char* v37;
     _QWORD v38[2];
     char* v39;
     _QWORD v40[4];
     _QWORD* v41;
+    char gap72_[160];
   } f_;
 
   if (*(_BYTE*)(a1 + 1064) == 1) {

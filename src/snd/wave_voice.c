@@ -124,9 +124,11 @@ __int64 WaveVoice_18d880(__int64 a1, __int64 a2)
   int v62;
   __int64 v63;
   __int64 v64;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v65;
     int v66;
+    char gap12_[188];
   } v65_;
 
   v4 = Voice_1446e0(a1);
@@ -529,7 +531,7 @@ __int64 WaveVoice_Destructor(__int64 a1)
   v3 = snd_fnd_WeakHandle_get(a1 + 6072);
   if (v3 != 0) {
     v4 = v3;
-    snd_Fade_Fade_10c830(v11);
+    snd_Fade_Fade_10c830_alt1((__int64)v11, 0x0.0p+0f);
     (*(void (**)(__int64, _BYTE*))(*(_QWORD*)(v4 - 5552) + 1312LL))(v4 - 5552,
                                                                     v11);
     snd_Fade_Destroy_Fade(v11);

@@ -463,11 +463,19 @@ void WavePlayer::updateScrubbing() {
   }
 }
 
+bool WavePlayer::isScrubbing() const {
+  return false;
+}
+
 bool WavePlayer::isRendering() const {
   if (finished_ || silent_ || hold_) {
     return false;
   }
   return static_cast<unsigned>(state_ - kStatePlaying) < 5;
+}
+
+void WavePlayer::updateParam(float ms) {
+  Param::update(ms);
 }
 
 void WavePlayer::render(int16_t* buffer, int blocks, uint32_t frames,

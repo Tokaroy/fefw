@@ -16,10 +16,6 @@ template <typename T>
 [[gnu::visibility("hidden")]] extern U8 SdkData_c57445[];
 [[gnu::visibility("hidden")]] extern U8 SdkData_e69948[];
 [[gnu::visibility("hidden")]] extern U8 SdkData_c57b0d[];
-[[gnu::visibility("hidden")]] extern const U64 SdkSlot_e88eb8;
-[[gnu::visibility("hidden")]] extern U8 SdkData_ea37d8[];
-[[gnu::visibility("hidden")]] extern U8 SdkData_e4c300[];
-[[gnu::visibility("hidden")]] U64 SdkRoutine_2d0(U64, U64, U64);
 [[gnu::visibility("hidden")]] extern U8 SdkData_c75e2b[];
 [[gnu::visibility("hidden")]] extern U8 SdkData_c75e84[];
 [[gnu::visibility("hidden")]] extern U8 SdkData_c75edd[];
@@ -129,11 +125,6 @@ template <typename T>
   using Method = void (*)(U64, U64, U64, U64);
   const U64 target = At<U64>(object, 0x8);
   At<Method>(At<U64>(target, 0), 0x10)(target, a1, a2, a3);
-}
-
-[[gnu::visibility("hidden")]] U64 SdkStub_5cb4a0() {
-  return SdkRoutine_2d0(SdkSlot_e88eb8, reinterpret_cast<U64>(SdkData_ea37d8),
-    reinterpret_cast<U64>(SdkData_e4c300));
 }
 
 [[gnu::visibility("hidden")]] U64 SdkStub_623ad0(U64 object, U64 type) {

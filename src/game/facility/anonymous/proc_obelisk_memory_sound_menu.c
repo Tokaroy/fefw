@@ -734,7 +734,8 @@ __int64 ProcObeliskMemorySoundMenu_Unknown100(__int64 a1)
   __int64 v31;
   __int64 v33;
   int v34;
-  // One record in the original frame.
+  // One record in the original frame. It holds a snd::Fade, which is 0xc8
+  // bytes.
   struct __attribute__((packed, aligned(16))) {
     _QWORD v35[4];
     _QWORD* v36;
@@ -751,6 +752,7 @@ __int64 ProcObeliskMemorySoundMenu_Unknown100(__int64 a1)
     __int64 v47;
     __int64 v48;
     __int64 v49;
+    char gap144_[56];
   } v35_;
   const char* v50;
 

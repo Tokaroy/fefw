@@ -5299,7 +5299,7 @@ __int64 GameHr_1366120(__int64 a1, int a2, __int64 a3)
           BYTE3(GameData_21759e0) == 72 && BYTE2(GameData_21759e0) == 45 &&
           BYTE1(GameData_21759e0) == 104 &&
           (unsigned __int8)GameData_21759e0 == 122;
-    v12 = 0.6;
+    v12 = 0.6f;
     if (!v11) {
       v12 = 0.5;
     }

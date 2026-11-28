@@ -3279,7 +3279,7 @@ __int64 GameHr_d8bf80(__int64 a1)
   }
   else {
     v7 = *(_QWORD**)(v3 + 24);
-    *(float*)(v3 + 1120) = fmaxf(*(float*)(v3 + 1120), 0.2);
+    *(float*)(v3 + 1120) = fmaxf(*(float*)(v3 + 1120), 0.2f);
     GameRoutine_ceca80(v7, 0x100000, 1);
     if (*(_DWORD*)(v3 + 1112) == 3 && *(_QWORD*)(v3 + 56) != 0) {
       GameRoutine_10c8e20(*(_QWORD*)(v3 + 56));

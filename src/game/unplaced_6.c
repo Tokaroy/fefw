@@ -145,7 +145,8 @@ __int64 nn_os_LockMutex(_QWORD);
 __int64 nn_os_UnlockMutex(_QWORD);
 __int64 nn_util_SNPrintf(_QWORD, _QWORD, const char*, ...);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-__int64 snd_findSound(__int64);
+__attribute__((swiftcall)) void
+snd_findSound_alt1(PSEUDO_X8, __int64) __asm__("snd_findSound");
 __int64 snd_resumeMute(__int64*, __int64);
 __int64 snd_startSlotVolume_100b50(int*, __int64, float);
 __int64 snd_startVolume_ffe30(__int64*, __int64, float);
@@ -527,7 +528,7 @@ __int64 game_113a9b0(__int64 a1, __int64* a2)
     char* v12;
   } v11_;
   _QWORD v13[25];
-  __int64 v14;
+  __int64 v14[2];
 
   v6 = COERCE_AS(__typeof__(v6), PSEUDO_REGISTER(float, "s0", "=w"));
   v2 = *a2;
@@ -553,11 +554,11 @@ __int64 game_113a9b0(__int64 a1, __int64* a2)
   else {
     v8 = (char*)v11_.v11 + 1;
   }
-  snd_findSound((__int64)v8),
+  snd_findSound_alt1((void*)(v14), (__int64)v8),
       v6 = COERCE_AS(__typeof__(v6), PSEUDO_REGISTER(float, "s0", "=w"));
   snd_Fade_Fade_10c830((__int64)v13, v7),
       v6 = COERCE_AS(__typeof__(v6), PSEUDO_REGISTER(float, "s0", "=w"));
-  snd_resumeMute(&v14, (__int64)v13),
+  snd_resumeMute(v14, (__int64)v13),
       v6 = COERCE_AS(__typeof__(v6), PSEUDO_REGISTER(float, "s0", "=w"));
   snd_Fade_Destroy_Fade(v13),
       v6 = COERCE_AS(__typeof__(v6), PSEUDO_REGISTER(float, "s0", "=w"));
@@ -595,7 +596,7 @@ __int64 game_113aaa0(__int64 a1, __int64* a2)
     char* v18;
   } v17_;
   _QWORD v19[25];
-  __int64 v20;
+  __int64 v20[2];
 
   v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(float, "s0", "=w"));
   v2 = *a2;
@@ -653,11 +654,11 @@ __int64 game_113aaa0(__int64 a1, __int64* a2)
   else {
     v14 = (char*)v17_.v17 + 1;
   }
-  snd_findSound((__int64)v14),
+  snd_findSound_alt1((void*)(v20), (__int64)v14),
       v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(float, "s0", "=w"));
   snd_Fade_Fade_10c830((__int64)v19, v13),
       v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(float, "s0", "=w"));
-  snd_startVolume_ffe30(&v20, (__int64)v19, v11),
+  snd_startVolume_ffe30(v20, (__int64)v19, v11),
       v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(float, "s0", "=w"));
   snd_Fade_Destroy_Fade(v19),
       v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(float, "s0", "=w"));

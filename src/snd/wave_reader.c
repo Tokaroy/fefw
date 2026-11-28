@@ -23,11 +23,17 @@ __int64 WaveReader_Unknown6(__int64 a1, __int64 a2, char a3, char a4, char a5);
 __int64 WaveReader_Unknown8(__int64 a1, int a2, int a3);
 __int64 WaveReader_Unknown9(__int64, __int64, __int64);
 __int64 WaveReader_Unknown10(__int64 a1, __int64 a2, int a3);
+__int64 WaveReader_Unknown12();
 __int64 WaveReader_Unknown13(__int64 result);
 __int64 WaveReader_188ee0(__int64 a1);
 __int64 WaveReader_1897c0(_QWORD* a1, unsigned int a2);
 __int64 snd_fnd_WeakHandle_get_alt1(__int64) __asm__("snd_fnd_WeakHandle_get");
 __int64 WaveReader_Unknown14(__int64 a1, int a2);
+__int64 WaveReader_Unknown15();
+__int64 WaveReader_Unknown16();
+__int64 WaveReader_Unknown17();
+__int64 WaveReader_Unknown18();
+__int64 WaveReader_Unknown20(__int64 a1);
 __int64 GameRoutine_190260_alt1(unsigned __int8*, unsigned __int8*,
                                 unsigned __int64) __asm__("GameRoutine_190260");
 unsigned __int64
@@ -189,6 +195,8 @@ __int64 WaveReader_Unknown6(__int64 a1, __int64 a2, char a3, char a4, char a5)
   return result;
 }
 
+bool WaveReader_isLoaded(__int64 a1) { return *(_DWORD*)(a1 + 72) == 3; }
+
 __int64 WaveReader_Unknown8(__int64 a1, int a2, int a3)
 {
   int v4;
@@ -246,6 +254,8 @@ __int64 WaveReader_Unknown10(__int64 a1, __int64 a2, int a3)
   WaveReader_188d70(a1, a2, a3);
   return 1;
 }
+
+__int64 WaveReader_Unknown12() { return 0; }
 
 __int64 WaveReader_Unknown13(__int64 result)
 {
@@ -355,6 +365,19 @@ __int64 WaveReader_1897c0(_QWORD* a1, unsigned int a2)
   else {
     return 99999;
   }
+}
+
+__int64 WaveReader_Unknown15() { return 0; }
+
+__int64 WaveReader_Unknown16() { return 0; }
+
+__int64 WaveReader_Unknown17() { return 0; }
+
+__int64 WaveReader_Unknown18() { return 0; }
+
+__int64 WaveReader_Unknown20(__int64 a1)
+{
+  return *(_BYTE*)(a1 + 41);
 }
 
 #pragma GCC visibility pop

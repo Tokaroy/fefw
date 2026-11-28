@@ -106,10 +106,8 @@ extern _UNKNOWN SdkData_f26f38;
 extern _UNKNOWN SdkData_f28470;
 extern _UNKNOWN SdkData_f2847c;
 extern __int64 (*SdkData_e5f940[])();
-extern _UNKNOWN SdkData_f16388;
 extern char __dso_handle;
 __int64 nn_fs_e03d0(__int64*);
-void SdkRoutine_1f1120(void*);
 void SdkRoutine_22f670(void*);
 void SdkRoutine_2346b0(void*);
 extern __int64 SdkData_e873c0;
@@ -145,7 +143,6 @@ __int64 nn_audio_GetDspStatisticsParameter(__int64 a1);
 __int64 nn_audio_GetAppletStateSummaries(__int64 a1, int a2);
 __int64 nn_audio_1ee110(__int64 a1, _QWORD* a2, __int64* a3);
 __int64 nn_audio_1ee2e0(_DWORD* a1);
-__int64 nn_audio_1f12e0();
 __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result);
 __int64 nn_audio_detail_FftInPlaceProcessComplexDoubleCommon(__int64 result,
                                                              __int64 a2,
@@ -691,12 +688,6 @@ __int64 nn_audio_1ee2e0(_DWORD* a1)
     *(_QWORD*)a1 = 0;
   }
   return nn_os_SdkMutexType_Unlock_plt(a1 + 2);
-}
-
-__int64 nn_audio_1f12e0()
-{
-  return fw_rtld_RegisterCrtDestructor(SdkRoutine_1f1120, &SdkData_f16388,
-                                       &__dso_handle);
 }
 
 __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)

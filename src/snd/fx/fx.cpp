@@ -774,6 +774,10 @@ void** FxCompressor::getRegistry() {
 void FxCompressor::setParam(const void* param, float scale) {
 }
 
+void FxPCMPlayer::destroy() {
+  FxBase::destroy();
+}
+
 void FxPCMPlayer::mainUnlocked() {
 }
 

@@ -2,7 +2,6 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 ConstructSet(__int64);
 __int64 GameRoutine_17c740(_QWORD*);
 __int64 GameRoutine_186740(__int64, int, int*, _DWORD*);
 __int64 GameRoutine_187a80(__int64);
@@ -12,6 +11,7 @@ __int64 WavePlayer_184430(__int64 result);
 __int64 WavePlayer_184510(_DWORD*);
 __int64 WavePlayer_184f20(_QWORD*);
 __int64 WavePlayer_186880(__int64, int);
+__int64 WavePlayer_Destructor(__int64);
 __int64 WaveReader_188ee0(__int64);
 __int64 nn_os_LockMutex(_QWORD);
 __int64 nn_os_UnlockMutex(_QWORD);
@@ -20,6 +20,7 @@ __int64 snd_Fade_Fade_10c830(_QWORD);
 void GameRoutine_651250(void*, unsigned __int64);
 void WavePlayer_184480(__int64);
 void WavePlayer_186800(__int64, __int64, __int64*);
+__int64 WaveStreamPlayer_Destructor(__int64 a1);
 void WaveStreamPlayer_189ee0(__int64 a1);
 __int64 WaveStreamPlayer_189f20(__int64 result);
 void WaveStreamPlayer_189fe0(__int64 a1);
@@ -27,9 +28,14 @@ void WaveStreamPlayer_18a260(_BYTE* a1);
 __int64 WaveStreamPlayer_18a450(__int64 a1);
 __int64 WaveStreamPlayer_18a490(_BYTE* a1);
 
+__int64 WaveStreamPlayer_Destructor(__int64 a1)
+{
+  return WavePlayer_Destructor(a1);
+}
+
 void WaveStreamPlayer_189ee0(__int64 a1)
 {
-  ConstructSet(a1 - 5552);
+  WaveStreamPlayer_Destructor(a1 - 5552);
   GameRoutine_651250((void*)(a1 - 5552), 0x2B98u);
 }
 

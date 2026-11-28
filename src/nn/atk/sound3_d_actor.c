@@ -15,6 +15,8 @@ __int64 SoundActor_Unknown7(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                             _QWORD);
 extern __int64* GameData_2135018[6];
 __int64 Sound3DActor_Destructor(__int64 a1);
+void Sound3DActor_DeletingDestructor(__int64 a1);
+void GameRoutine_651250(void*, unsigned __int64);
 __int64 Sound3DActor_Unknown5_alt1(__int64 a1, __int64* a2, unsigned int a3,
                                    __int64 a4,
                                    __int64 a5) __asm__("Sound3DActor_Unknown5");
@@ -55,6 +57,12 @@ __int64 Sound3DActor_Destructor(__int64 a1)
     *(_WORD*)(a1 + 273) = 256;
   }
   return SoundActor_Destructor(a1);
+}
+
+void Sound3DActor_DeletingDestructor(__int64 a1)
+{
+  Sound3DActor_Destructor(a1);
+  GameRoutine_651250((void*)a1, 0x120u);
 }
 
 __int64 Sound3DActor_276ce0(_QWORD* a1, __int64 a2, char a3)

@@ -682,6 +682,9 @@ __int64 GameHr_55bfe0(__int64 result)
   return result;
 }
 
+// physx::PxSListImpl::~PxSListImpl, empty on Switch.
+void GameHr_55bff0() {}
+
 // physx::PxSListImpl::getSize.
 __int64 GameHr_55c0e0() { return 0x10; }
 

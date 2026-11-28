@@ -23,88 +23,12 @@ __int64 asCDataType_Destroy_asCDataType(_QWORD);
 __int64 asCExprValue_SetDummy(__int64);
 __int64 asCString_Destroy_asCString(__int64 result);
 __int64 asCString_asCString_25f730(unsigned int*, __int64);
-__int64 memcpy(_QWORD, _QWORD, _QWORD);
-__int64 memset(_QWORD, _QWORD, _QWORD);
-__int64 nn_os_LockMutex(_QWORD);
-__n128 nn_os_UnlockMutex(_QWORD);
-extern __int64 snd_g_proxy_ptr[2];
 extern char* GameData_1f7a368[12];
-__int64 asCArray_SetLength(__int64 a1);
 __int64 asCCompiler_CompileOverloadedDualOperator(__int64 a1,
                                                   unsigned __int64 a2,
                                                   __int64 a3, __int64 a4,
                                                   __int64 a5, __int64 a6,
                                                   __int64 a7, __int64 a8);
-
-__int64 asCArray_SetLength(__int64 a1)
-{
-  _DWORD* v5;
-  __int64 v6;
-  int v7;
-  __int64 v8;
-  _DWORD* v9;
-  __int64 v10;
-  __int64 v11;
-  unsigned __int64 v12;
-  __int64 v13;
-  _DWORD* v14;
-  int v15;
-  unsigned int v16;
-  const char* v17;
-
-  nn_os_LockMutex(a1 + 120);
-  if (*(int*)(a1 + 272) < 1) {
-    v17 = "#SoundLibrary : WaveStreamReader request buffer underflow !!\n";
-    goto LABEL_13;
-  }
-  **(_DWORD**)(a1 + 168) = *(_DWORD*)(a1 + 176 + 12LL * *(int*)(a1 + 276));
-  *(_DWORD*)(*(_QWORD*)(a1 + 168) + 4LL) =
-      *(_DWORD*)(a1 + 176 + 12LL * *(int*)(a1 + 276) + 4);
-  v5 = *(_DWORD**)(a1 + 168);
-  v6 = *(_QWORD*)(a1 + 424 + 8LL * *(int*)(a1 + 448));
-  v7 = *(_DWORD*)(v6 + 8);
-  // The original compares the wrapped words as signed.
-  if ((int)*v5 < v7 ||
-      (v8 = (int)v5[1], (int)(*(_DWORD*)(v6 + 12) + v7) < (int)(v8 + *v5)) ||
-      *(_BYTE*)(v6 + 40) != 1) {
-    v11 = *(_QWORD*)(v6 + 32);
-    *(_DWORD*)(v6 + 24) = 0;
-    *(_QWORD*)(v6 + 8) = 0;
-    *(_QWORD*)(v6 + 16) = 0;
-    memset(v11, 0, 0x20000);
-    *(_BYTE*)(v6 + 40) = 0;
-    v12 = (*(int*)(a1 + 448) + 1LL) % 3uLL;
-    *(_DWORD*)(a1 + 448) = v12;
-    v13 = *(_QWORD*)(a1 + 424 + 8 * v12);
-    v14 = *(_DWORD**)(a1 + 168);
-    v15 = *(_DWORD*)(v13 + 8);
-    if ((int)*v14 >= v15) {
-      v8 = (int)v14[1];
-      if ((int)(*(_DWORD*)(v13 + 12) + v15) >= (int)(v8 + *v14) &&
-          *(_BYTE*)(v13 + 40) == 1) {
-        v9 = v14 + 3;
-        v10 = *(_QWORD*)(v13 + 32) + (int)(*v14 - v15);
-        goto LABEL_10;
-      }
-    }
-    v17 = "#SoundLibrary : WaveStreamReader exchange buffer no hit cache !!\n";
-  LABEL_13:
-    (*(void (**)(_QWORD, const char*))(**(_QWORD**)snd_g_proxy_ptr[0] + 392LL))(
-        *(_QWORD*)snd_g_proxy_ptr[0], v17);
-    v16 = 0;
-    goto LABEL_14;
-  }
-  v9 = v5 + 3;
-  v10 = *(_QWORD*)(v6 + 32) + (int)(*v5 - v7);
-LABEL_10:
-  memcpy(v9, v10, v8);
-  v16 = 1;
-  *(_DWORD*)(a1 + 276) = ((unsigned __int8)*(_DWORD*)(a1 + 276) + 1) & 7;
-  --*(_DWORD*)(a1 + 272);
-LABEL_14:
-  nn_os_UnlockMutex(a1 + 120);
-  return v16;
-}
 
 __int64 asCCompiler_CompileOverloadedDualOperator(__int64 a1,
                                                   unsigned __int64 a2,

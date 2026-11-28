@@ -31,15 +31,12 @@
 #include <nandroid/media/stagefright/foundation/AAtomizer.h>
 #include <nandroid/media/stagefright/foundation/ABuffer.h>
 #include <nandroid/media/stagefright/foundation/ADebug.h>
-#include <nandroid/media/stagefright/foundation/ALooperRoster.h>
 #include <nandroid/media/stagefright/foundation/AHandler.h>
 #include <nandroid/media/stagefright/foundation/AString.h>
 
 #include <nandroid/media/stagefright/foundation/hexdump.h>
 
 namespace nandroid {
-
-extern ALooperRoster gLooperRoster;
 
 status_t AReplyToken::setReply(const sp<AMessage> &reply) {
     if (mReplied) {
@@ -74,6 +71,10 @@ void AMessage::setWhat(uint32_t what) {
 
 uint32_t AMessage::what() const {
     return mWhat;
+}
+
+ALooper::handler_id AMessage::target() const {
+    return mTarget;
 }
 
 void AMessage::setTarget(const sp<const AHandler> &handler) {

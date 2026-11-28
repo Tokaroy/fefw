@@ -2,6 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
+void Font_Destructor();
 void __attribute__((noreturn)) Font_Unknown2();
 __int64 GameRoutine_55d8a0();
 __int64 GameRoutine_55d920();
@@ -9,6 +10,8 @@ __int64 GameRoutine_55d940();
 extern __int64 (*GameData_2135ee8[3])();
 __attribute__((swiftcall)) void Font_55d700(PSEUDO_X8 x8_, __int64 a1);
 __attribute__((swiftcall)) void Font_55d7a0(PSEUDO_X8 x8_, __int64 a1);
+void Font_Destructor() {}
+
 void __attribute__((noreturn)) Font_Unknown2() { __udf(0x8002u); }
 
 __attribute__((swiftcall)) void Font_55d700(PSEUDO_X8 x8_, __int64 a1)

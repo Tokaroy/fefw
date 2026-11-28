@@ -83,7 +83,7 @@ __int64 GameRoutine_cae2c0(__int64, __int64*);
 __int64 GameRoutine_dbec20(__int64, __int64, __int64, char);
 __int64 GameRoutine_e22300(__int64, __int64, __int64*);
 __int64 GameRoutine_f71d40(__int64, __int64, __int64);
-__int64 GameRoutine_f72090(__int64);
+__int64 GameRoutine_f72090(__int64, __int64);
 __int64 __cxa_guard_acquire(_QWORD);
 __int64 __cxa_guard_release(_QWORD);
 __int64 fw_memory_HeapManager_Allocate_alt1(
@@ -894,7 +894,7 @@ __attribute__((swiftcall)) void hub_event_GetCharaExitPosNearest(
     if (v15 != v16) {
       v47 = v15;
       v48 = GameData_212ee30[0];
-      v49 = 3.4028e38f;
+      v49 = 3.4028235e38f;
       while (1) {
         v50 = *v48;
         v52 = *(_QWORD**)(*v48 + 56);
@@ -953,11 +953,8 @@ __attribute__((swiftcall)) void hub_event_GetCharaExitPosNearest(
               v70 = vmulq_f32(v69, v69);
               LANES128(v70).n128_u64[0] =
                   LANES64_OF(
-                      vadd_f32(
-                          COERCE_AS(
-                              float32x2_t,
-                              LANES128_OF(vextq_s8(v70, v70, 8u)).n128_u64[0]),
-                          COERCE_AS(float32x2_t, LANES128(v70).n128_u64[0])))
+                      vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v70)),
+                               vget_low_f32(COERCE_AS(float32x4_t, v70))))
                       .n64_u64[0];
               v71 = v58 +
                     LANES64_OF(
@@ -969,11 +966,8 @@ __attribute__((swiftcall)) void hub_event_GetCharaExitPosNearest(
               v73 = vmulq_f32(v72, v72);
               LANES128(v73).n128_u64[0] =
                   LANES64_OF(
-                      vadd_f32(
-                          COERCE_AS(
-                              float32x2_t,
-                              LANES128_OF(vextq_s8(v73, v73, 8u)).n128_u64[0]),
-                          COERCE_AS(float32x2_t, LANES128(v73).n128_u64[0])))
+                      vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v73)),
+                               vget_low_f32(COERCE_AS(float32x4_t, v73))))
                       .n64_u64[0];
               v74 = v65[-1];
               v75 = vsubq_f32(v68, v74);
@@ -988,19 +982,13 @@ __attribute__((swiftcall)) void hub_event_GetCharaExitPosNearest(
               v79 = vmulq_f32(v75, v75);
               LANES128(v79).n128_u64[0] =
                   LANES64_OF(
-                      vadd_f32(
-                          COERCE_AS(
-                              float32x2_t,
-                              LANES128_OF(vextq_s8(v79, v79, 8u)).n128_u64[0]),
-                          COERCE_AS(float32x2_t, LANES128(v79).n128_u64[0])))
+                      vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v79)),
+                               vget_low_f32(COERCE_AS(float32x4_t, v79))))
                       .n64_u64[0];
               LANES128(v77).n128_u64[0] =
                   LANES64_OF(
-                      vadd_f32(
-                          COERCE_AS(
-                              float32x2_t,
-                              LANES128_OF(vextq_s8(v77, v77, 8u)).n128_u64[0]),
-                          COERCE_AS(float32x2_t, LANES128(v77).n128_u64[0])))
+                      vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v77)),
+                               vget_low_f32(COERCE_AS(float32x4_t, v77))))
                       .n64_u64[0];
               v80 =
                   (float)(v78 +
@@ -1023,11 +1011,8 @@ __attribute__((swiftcall)) void hub_event_GetCharaExitPosNearest(
               v86 = vmulq_f32(v84, v84);
               LANES128(v85).n128_u64[0] =
                   LANES64_OF(
-                      vadd_f32(
-                          COERCE_AS(
-                              float32x2_t,
-                              LANES128_OF(vextq_s8(v85, v85, 8u)).n128_u64[0]),
-                          COERCE_AS(float32x2_t, LANES128(v85).n128_u64[0])))
+                      vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v85)),
+                               vget_low_f32(COERCE_AS(float32x4_t, v85))))
                       .n64_u64[0];
               v87 = v80 +
                     LANES64_OF(
@@ -1037,11 +1022,8 @@ __attribute__((swiftcall)) void hub_event_GetCharaExitPosNearest(
                         .n64_f32[0];
               LANES128(v85).n128_u64[0] =
                   LANES64_OF(
-                      vadd_f32(
-                          COERCE_AS(
-                              float32x2_t,
-                              LANES128_OF(vextq_s8(v86, v86, 8u)).n128_u64[0]),
-                          COERCE_AS(float32x2_t, LANES128(v86).n128_u64[0])))
+                      vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v86)),
+                               vget_low_f32(COERCE_AS(float32x4_t, v86))))
                       .n64_u64[0];
               v88 = v65[3];
               v62 = v65[4];
@@ -1050,11 +1032,8 @@ __attribute__((swiftcall)) void hub_event_GetCharaExitPosNearest(
               v90 = vmulq_f32(v89, v89);
               LANES128(v90).n128_u64[0] =
                   LANES64_OF(
-                      vadd_f32(
-                          COERCE_AS(
-                              float32x2_t,
-                              LANES128_OF(vextq_s8(v90, v90, 8u)).n128_u64[0]),
-                          COERCE_AS(float32x2_t, LANES128(v90).n128_u64[0])))
+                      vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v90)),
+                               vget_low_f32(COERCE_AS(float32x4_t, v90))))
                       .n64_u64[0];
               v91 =
                   (float)(v87 +
@@ -1073,11 +1052,8 @@ __attribute__((swiftcall)) void hub_event_GetCharaExitPosNearest(
               v93 = vmulq_f32(v92, v92);
               LANES128(v93).n128_u64[0] =
                   LANES64_OF(
-                      vadd_f32(
-                          COERCE_AS(
-                              float32x2_t,
-                              LANES128_OF(vextq_s8(v93, v93, 8u)).n128_u64[0]),
-                          COERCE_AS(float32x2_t, LANES128(v93).n128_u64[0])))
+                      vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v93)),
+                               vget_low_f32(COERCE_AS(float32x4_t, v93))))
                       .n64_u64[0];
               v58 = v91 +
                     LANES64_OF(
@@ -1106,12 +1082,8 @@ __attribute__((swiftcall)) void hub_event_GetCharaExitPosNearest(
             v96 = vsubq_f32(v62, v95);
             v97 = vmulq_f32(v96, v96);
             LANES128(v97).n128_u64[0] =
-                LANES64_OF(
-                    vadd_f32(
-                        COERCE_AS(
-                            float32x2_t,
-                            LANES128_OF(vextq_s8(v97, v97, 8u)).n128_u64[0]),
-                        COERCE_AS(float32x2_t, LANES128(v97).n128_u64[0])))
+                LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v97)),
+                                    vget_low_f32(COERCE_AS(float32x4_t, v97))))
                     .n64_u64[0];
             v58 = v58 +
                   LANES64_OF(
@@ -1539,7 +1511,9 @@ _QWORD* hub_event_SetMid(__int64 a1, unsigned __int8* a2)
       *(_DWORD*)(v18 + 1208) = 0;
       v19 = *(_QWORD*)GameData_212dbb8[0];
       v20 = GameData_212ebb0[0];
-      if ((GameRoutine_f72090(*GameData_212ebb0[0]) & 1) != 0) {
+      if ((GameRoutine_f72090(*GameData_212ebb0[0],
+                              *(_QWORD*)GameData_212dbb8[0] + 64LL) &
+           1) != 0) {
         if (*(_BYTE*)(v18 + 80) == 1) {
           v22 = *(_QWORD*)(v18 + 72);
           LODWORD(v21) = *(_DWORD*)(v18 + 268);
@@ -1748,8 +1722,7 @@ void hub_event_AddEventAccess(__int64 a1, unsigned __int8* a2)
   } v42_;
   unsigned __int64 v44;
 
-  v19 = COERCE_AS(__typeof__(v19),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v19 = COERCE_AS(__typeof__(v19), (unsigned long long)(a2));
   v4 = *as_g_script_manager_ptr;
   v5 = *(
       _QWORD*)(v4 +
@@ -1949,8 +1922,7 @@ void HubEventNatives_d63b00(__int64 a1, unsigned __int8* a2, __int64** a3)
     unsigned __int64 v34;
   } v27_;
 
-  v10 = COERCE_AS(__typeof__(v10),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v10 = COERCE_AS(__typeof__(v10), (unsigned long long)(a2));
   v3 = *(_DWORD*)(a1 + 256);
   LOWORD(v27_.v27[0]) = 0;
   v27_.v29 = 0;
@@ -2879,10 +2851,12 @@ __int64 HubEventNatives_d65310(__int64 a1, __int64 a2, __int64 a3)
   __int64 v22;
   __int64 v23;
   _QWORD v24[3];
-  _QWORD v25[2];
-  char* v26;
-  _QWORD v27[2];
-  char* v28;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    _QWORD v25[2];
+    char* v26;
+  } v25_;
+  _QWORD v27[3];
 
   v6 = *as_g_script_manager_ptr;
   v7 = *(
@@ -2934,7 +2908,7 @@ LABEL_9:
     v14 = (char*)fw_memory_HeapManager_Allocate(fw_memory_g_heap_manager, v15,
                                                 16, 0);
     v27[1] = v13;
-    v28 = v14;
+    v27[2] = (_QWORD)(v14);
     v27[0] = v15 | 1;
     goto LABEL_20;
   }
@@ -2965,13 +2939,13 @@ LABEL_9:
     }
     v19 = (char*)fw_memory_HeapManager_Allocate(fw_memory_g_heap_manager, v20,
                                                 16, 0);
-    v25[1] = v18;
-    v26 = v19;
-    v25[0] = v20 | 1;
+    v25_.v25[1] = v18;
+    v25_.v26 = v19;
+    v25_.v25[0] = v20 | 1;
   }
   else {
-    LOBYTE(v25[0]) = 2 * v17;
-    v19 = (char*)v25 + 1;
+    LOBYTE(v25_.v25[0]) = 2 * v17;
+    v19 = (char*)v25_.v25 + 1;
     if (v17 == 0) {
       goto LABEL_33;
     }
@@ -2981,22 +2955,22 @@ LABEL_9:
 LABEL_33:
   v19[v18] = 0;
   memset(v24, 0, sizeof(v24));
-  result = HubEventNatives_d64dc0_alt1(a1, v27, v25, v24);
-  if ((v25[0] & 1) != 0 && v26 != nullptr) {
+  result = HubEventNatives_d64dc0_alt1(a1, v27, v25_.v25, v24);
+  if ((v25_.v25[0] & 1) != 0 && v25_.v26 != nullptr) {
     v22 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v22 = 56;
     }
     result = nn_mem_StandardAllocator_Free(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v22, v26);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v22, v25_.v26);
   }
-  if ((v27[0] & 1) != 0 && v28 != nullptr) {
+  if ((v27[0] & 1) != 0 && ((char*)v27[2]) != nullptr) {
     v23 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v23 = 56;
     }
     return nn_mem_StandardAllocator_Free(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v23, v28);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v23, ((char*)v27[2]));
   }
   return result;
 }
@@ -3355,10 +3329,12 @@ __int64 hub_event_PushArrangementCharaAnimOnetime(__int64 a1, __int64 a2,
   __int64 result;
   __int64 v23;
   __int64 v24;
-  _QWORD v25[2];
-  char* v26;
-  _QWORD v27[2];
-  char* v28;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    _QWORD v25[2];
+    char* v26;
+  } v25_;
+  _QWORD v27[3];
 
   v6 = *as_g_script_manager_ptr;
   v7 = *(
@@ -3410,7 +3386,7 @@ LABEL_9:
     v15 = (char*)fw_memory_HeapManager_Allocate(fw_memory_g_heap_manager, v16,
                                                 16, 0);
     v27[1] = v14;
-    v28 = v15;
+    v27[2] = (_QWORD)(v15);
     v27[0] = v16 | 1;
     goto LABEL_20;
   }
@@ -3441,13 +3417,13 @@ LABEL_9:
     }
     v20 = (char*)fw_memory_HeapManager_Allocate(fw_memory_g_heap_manager, v21,
                                                 16, 0);
-    v25[1] = v19;
-    v26 = v20;
-    v25[0] = v21 | 1;
+    v25_.v25[1] = v19;
+    v25_.v26 = v20;
+    v25_.v25[0] = v21 | 1;
   }
   else {
-    LOBYTE(v25[0]) = 2 * v18;
-    v20 = (char*)v25 + 1;
+    LOBYTE(v25_.v25[0]) = 2 * v18;
+    v20 = (char*)v25_.v25 + 1;
     if (v18 == 0) {
       goto LABEL_33;
     }
@@ -3455,22 +3431,22 @@ LABEL_9:
   memmove(v20, v17, v19);
 LABEL_33:
   v20[v19] = 0;
-  result = GameRoutine_e224c0(v11, v27, v25, a3);
-  if ((v25[0] & 1) != 0 && v26 != nullptr) {
+  result = GameRoutine_e224c0(v11, v27, v25_.v25, a3);
+  if ((v25_.v25[0] & 1) != 0 && v25_.v26 != nullptr) {
     v23 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v23 = 56;
     }
     result = nn_mem_StandardAllocator_Free(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v23, v26);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v23, v25_.v26);
   }
-  if ((v27[0] & 1) != 0 && v28 != nullptr) {
+  if ((v27[0] & 1) != 0 && ((char*)v27[2]) != nullptr) {
     v24 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v24 = 56;
     }
     return nn_mem_StandardAllocator_Free(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v24, v28);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v24, ((char*)v27[2]));
   }
   return result;
 }
@@ -4523,8 +4499,7 @@ _QWORD* HubEventNatives_d67df0(__int64 a1, __int64 a2)
   char* v16;
   __int64 v17;
   __int64 v18;
-  _QWORD v19[2];
-  char* v20;
+  _QWORD v19[3];
 
   v4 = *as_g_script_manager_ptr;
   v5 = *(
@@ -4583,7 +4558,7 @@ _QWORD* HubEventNatives_d67df0(__int64 a1, __int64 a2)
     v16 = (char*)fw_memory_HeapManager_Allocate(fw_memory_g_heap_manager, v17,
                                                 16, 0);
     v19[1] = v15;
-    v20 = v16;
+    v19[2] = (_QWORD)(v16);
     v19[0] = v17 | 1;
   }
   else {
@@ -4598,13 +4573,13 @@ _QWORD* HubEventNatives_d67df0(__int64 a1, __int64 a2)
 LABEL_24:
   v16[v15] = 0;
   result = (_QWORD*)GameRoutine_fb6f80(v12, v19);
-  if ((v19[0] & 1) != 0 && v20 != nullptr) {
+  if ((v19[0] & 1) != 0 && ((char*)v19[2]) != nullptr) {
     v18 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v18 = 56;
     }
     return (_QWORD*)nn_mem_StandardAllocator_Free(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v18, v20);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v18, ((char*)v19[2]));
   }
   return result;
 }

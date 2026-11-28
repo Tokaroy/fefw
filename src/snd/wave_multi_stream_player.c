@@ -2,7 +2,6 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 ConstructSet(_QWORD);
 __int64 GameRoutine_112180(_QWORD, _QWORD);
 __int64 GameRoutine_17c140(_QWORD*);
 __int64 GameRoutine_17edc0(_QWORD);
@@ -10,6 +9,7 @@ __int64 GameRoutine_180060(_QWORD);
 __int64 GameRoutine_186740(__int64, int, int*, _DWORD*);
 __int64 WavePlayer_184430(_QWORD);
 __int64 WaveReader_188ee0(__int64);
+__int64 WaveStreamPlayer_Destructor(_QWORD);
 __int64 __cxa_guard_acquire(_QWORD);
 __int64 __cxa_guard_release(_QWORD);
 __int64 memset(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
@@ -82,7 +82,7 @@ __int64 WaveMultiStreamPlayer_Destructor(__int64** a1)
     (*(void (**)(__int64, __int64))(*(_QWORD*)snd_g_memory + 24LL))(
         snd_g_memory, (__int64)v3);
   }
-  return ConstructSet(a1);
+  return WaveStreamPlayer_Destructor(a1);
 }
 
 void WaveMultiStreamPlayer_Unknown142(__int64 a1)

@@ -144,7 +144,7 @@ __int64 CudaDriverRoutine_e4ea0(__int64, int*, __int64, _DWORD**, char, char,
 unsigned int CudaDriverRoutine_e6320(__int64, __int64, __int64, __int64,
                                      __int64, __int64, __int64);
 __int64 CudaDriverRoutine_e7540(__int64, __int64, __int64, __int64);
-unsigned int CudaDriverRoutine_e96c0(__int64, __int64, _QWORD*);
+__int64 CudaDriverRoutine_e96c0(__int64, __int64, _QWORD*);
 __int64 CudaDriverRoutine_e9900(__int64, __int64, _QWORD*);
 __int64 CudaDriverRoutine_ea960();
 __int64 CudaDriverRoutine_ea9a0();
@@ -6728,7 +6728,7 @@ __int64 cuda_driver_ea9e0(_QWORD* a1, __int64 a2, __int64 a3)
       return *(unsigned int*)(a2 + 4180 + 4LL * **(unsigned int**)(a3 + 64));
     }
     else if (*((_BYTE*)&CudaDriverRoutine_71c8 +
-               (_QWORD)CudaDriverData_1422118) != 0) {
+               (_QWORD)CudaDriverData_1422118 + 1) != 0) {
       result = CudaDriverRoutine_e96c0(a2, a3, &v9);
       if ((_DWORD)result == 0) {
         *a1 = v9;

@@ -233,6 +233,10 @@ void EffectReverb::SetDryGain(float gain) {
   });
 }
 
+int EffectReverb::GetChannelSettingCountMax() const {
+  return 6;
+}
+
 void EffectI3dl2Reverb::RemoveEffect(nn::audio::AudioRendererConfig* config,
   OutputMixer* mixer) {
   Remove(m_IsActive, mixer, [&](auto* mix) {

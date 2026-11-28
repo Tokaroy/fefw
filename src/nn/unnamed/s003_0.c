@@ -39,9 +39,9 @@ __int64 SdkRoutine_5fa020(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
 __int64 SdkRoutine_5fa220(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                           _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _DWORD);
 __int64 SdkRoutine_5feb50();
-__int64 SdkRoutine_602790(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 SdkRoutine_602840(_QWORD, _QWORD, _QWORD);
-__int64 SdkRoutine_602d30(_QWORD, _QWORD, _QWORD, _QWORD);
+__int64 SdkRoutine_602790(__int64, int, int, int, int);
+__int64 SdkRoutine_602840(__int64, int, int);
+__int64 SdkRoutine_602d30(__int64, unsigned int, int, int);
 __int64 SdkRoutine_617a60(__int64);
 __int64 SdkRoutine_617a70(_QWORD);
 __int64 SdkRoutine_619420(_QWORD, _QWORD, _QWORD, _QWORD);

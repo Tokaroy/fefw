@@ -1016,7 +1016,7 @@ a8790,56,verified,src/nvidia/dlss/rel/source/frameworks/cubin/hovi/ngx_cubin_nvn
 a87d0,56,verified,src/nvidia/dlss/rel/source/frameworks/cubin/hovi/ngx_cubin_nvn.c,WriteStagingBufferToDisk
 a8810,48,verified,src/nvidia/ngx_trivial_thunks.cpp,_Z13NgxStub_a8810m
 a8840,380,verified,src/nvidia/dlss/unplaced.c,nvidia_dlss_a8840
-a89c0,812,verified,src/nvidia/dlss/unplaced.c,nvidia_dlss_a89c0
+a89c0,816,verified,src/nvidia/dlss/unplaced.c,nvidia_dlss_a89c0
 a8d00,340,verified,src/nvidia/dlss/unplaced.c,nvidia_dlss_a8d00
 a8e60,116,verified,src/nvidia/dlss/unplaced.c,nvidia_dlss_a8e60
 a8ee0,400,verified,src/nvidia/unnamed/n000_1.c,NgxHr_a8ee0
@@ -1067,7 +1067,7 @@ ac080,248,verified,src/nvidia/dlss/unplaced.c,nvidia_dlss_ac080
 ac180,12,verified,src/nvidia/dlss/unplaced.c,nvidia_dlss_ac180
 ac1a0,1320,verified,src/nvidia/dlss/unplaced.c,nvidia_dlss_ac1a0
 ac720,1236,verified,src/nvidia/dlss/unplaced_2.c,nvidia_dlss_ac720
-acc20,812,verified,src/nvidia/dlss/unplaced.c,nvidia_dlss_acc20
+acc20,816,verified,src/nvidia/dlss/unplaced.c,nvidia_dlss_acc20
 acf70,172,verified,src/nvidia/dlss/unplaced.c,nvidia_dlss_acf70
 ad020,140,verified,src/nvidia/dlss/unplaced.c,nvidia_dlss_ad020
 ad0c0,1528,verified,src/nvidia/dlss/unplaced.c,InvalidParam

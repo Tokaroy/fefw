@@ -26,6 +26,13 @@
 #include <nandroid/utils/RefBase.h>
 #include <nandroid/utils/threads.h>
 
+namespace nn::movie::detail {
+
+struct HeapContext;
+struct ThreadInfo;
+
+}
+
 namespace nandroid {
 
 struct AHandler;
@@ -74,14 +81,19 @@ private:
 
     List<Event> mEventQueue;
 
-    struct LooperThread;
-    sp<LooperThread> mThread;
-    bool mRunningLocally;
-
     // use a separate lock for reply handling, as it is always on another thread
     // use a central lock, however, to avoid creating a mutex for each reply
     Mutex mRepliesLock;
     Condition mRepliesCondition;
+
+    // The SDK has no ALooperRoster, each looper keeps its own handlers.
+    int64_t mNextHandlerID;
+    KeyedVector<handler_id, wp<AHandler> > mHandlers;
+
+    void *mThreadStack;
+    nn::movie::detail::ThreadInfo *mThread;
+    bool mRunning;
+    nn::movie::detail::HeapContext *mHeap;
 
     // START --- methods used only by AMessage
 
@@ -103,6 +115,8 @@ private:
 
     DISALLOW_EVIL_CONSTRUCTORS(ALooper);
 };
+
+static_assert(sizeof(ALooper) == 0xd8);
 
 } // namespace nandroid
 

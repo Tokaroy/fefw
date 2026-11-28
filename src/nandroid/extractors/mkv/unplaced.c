@@ -4,7 +4,7 @@
 
 __int64 mkvparser_Block_GetTime_plt(__int64, __int64);
 __int64 mkvparser_Block_IsKey_plt(__int64);
-__int64 mkvparser_Cluster_AddRef_plt(void);
+__int64 mkvparser_Cluster_AddRef_plt(__int64);
 __int64 mkvparser_Cluster_DecRef_plt(__int64);
 __int64 mkvparser_Cluster_EOS_plt(__int64);
 __int64 mkvparser_CuePoint_Find_plt(__int64, __int64);
@@ -219,7 +219,7 @@ __int64 nandroid_extractors_mkv_4e1180(void* this_, __int64 a2, char a3,
   v39 = mkvparser_Track_GetType_plt(v46) == 1;
   *((_QWORD*)this_ + 3) =
       mkvparser_Segment_FindOrPreloadCluster_plt(v48, *(_QWORD*)(v50 + 8), v39);
-  mkvparser_Cluster_AddRef_plt();
+  mkvparser_Cluster_AddRef_plt(*((_QWORD*)this_ + 3));
   v40 = *((_QWORD*)this_ + 3);
   *((_QWORD*)this_ + 4) = 0;
   *((_QWORD*)this_ + 5) = 0;

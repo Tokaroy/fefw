@@ -25,91 +25,158 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 
-#ifdef HAVE_CONFIG_H
-#include "config.h"
-#endif
+#include "decomp/pseudo_helpers.h"
 
-#include "main.h"
+#pragma GCC visibility push(hidden)
 
-/* Decode parameters from payload */
-void silk_decode_parameters(
-    silk_decoder_state          *psDec,                         /* I/O  State                                       */
-    silk_decoder_control        *psDecCtrl,                     /* I/O  Decoder control                             */
-    opus_int                    condCoding                      /* I    The type of conditional coding to use       */
-)
+__int64 memcpy_plt(__int64, __int64, unsigned __int64);
+__int64 memset_plt(__int64, int, unsigned __int64);
+__int64 opus_silk_2fa2a0(__int64 result, char, __int64, int, unsigned int);
+__int64 silk_NLSF2A(__int64, __int64, unsigned int);
+__int64 silk_NLSF_decode(__int64, char*, __int64);
+__int64 silk_bwexpander(__int64 result, int, int);
+__int64 silk_gains_dequant(__int64 result, char*, _BYTE*, int, int);
+extern _UNKNOWN* SdkData_e878a8;
+extern _UNKNOWN** SdkData_e878a0;
+__int64 silk_decode_parameters(__int64 a1, __int64 a2, int a3);
+
+__int64 silk_decode_parameters(__int64 a1, __int64 a2, int a3)
 {
-    opus_int   i, k, Ix;
-    opus_int16 pNLSF_Q15[ MAX_LPC_ORDER ], pNLSF0_Q15[ MAX_LPC_ORDER ];
-    const opus_int8 *cbk_ptr_Q7;
+  int v3;
+  int v6;
+  signed int v7;
+  __int64 v8;
+  __int64 v9;
+  __int16* v10;
+  __int64 v11;
+  _WORD* v12;
+  __int16* v13;
+  __int16 v14;
+  int v15;
+  int v16;
+  int v17;
+  int v18;
+  _WORD* v19;
+  __int16* v20;
+  __int16* v21;
+  int v22;
+  int v23;
+  int v24;
+  __int64 v25;
+  __int64 result;
+  _WORD* v27;
+  __int64 v28;
+  char* v29;
+  __int64 v30;
+  int v31;
+  struct {
+    _QWORD v32[4];
+    _QWORD v33[4];
+  } v32_;
 
-    /* Dequant Gains */
-    silk_gains_dequant( psDecCtrl->Gains_Q16, psDec->indices.GainsIndices,
-        &psDec->LastGainIndex, condCoding == CODE_CONDITIONALLY, psDec->nb_subfr );
-
-    /****************/
-    /* Decode NLSFs */
-    /****************/
-    silk_NLSF_decode( pNLSF_Q15, psDec->indices.NLSFIndices, psDec->psNLSF_CB );
-
-    /* Convert NLSF parameters to AR prediction filter coefficients */
-    silk_NLSF2A( psDecCtrl->PredCoef_Q12[ 1 ], pNLSF_Q15, psDec->LPC_order, psDec->arch );
-
-    /* If just reset, e.g., because internal Fs changed, do not allow interpolation */
-    /* improves the case of packet loss in the first frame after a switch           */
-    if( psDec->first_frame_after_reset == 1 ) {
-        psDec->indices.NLSFInterpCoef_Q2 = 4;
+  v3 = *(_DWORD*)(a1 + 2324);
+  memset(v32_.v33, 0, sizeof(v32_.v33));
+  memset(v32_.v32, 0, sizeof(v32_.v32));
+  silk_gains_dequant(a2 + 16, (char*)(a1 + 2760), (_BYTE*)(a1 + 2312), a3 == 2,
+                     v3);
+  silk_NLSF_decode((__int64)v32_.v33, (char*)(a1 + 2768),
+                   *(_QWORD*)(a1 + 2752));
+  silk_NLSF2A(a2 + 64, (__int64)v32_.v33, *(_DWORD*)(a1 + 2340));
+  if (*(_DWORD*)(a1 + 2376) == 1) {
+    *(_BYTE*)(a1 + 2791) = 4;
+  LABEL_8:
+    memcpy_plt(a2 + 32, a2 + 64, 2LL * *(int*)(a1 + 2340));
+    goto LABEL_15;
+  }
+  v6 = *(char*)(a1 + 2791);
+  if (v6 > 3) {
+    goto LABEL_8;
+  }
+  v7 = *(_DWORD*)(a1 + 2340);
+  if (v7 >= 1) {
+    v8 = v7 & 3;
+    if ((unsigned int)v7 >= 4) {
+      v10 = (__int16*)(a1 + 2350);
+      v11 = 0;
+      v12 = (_WORD*)v32_.v32 + 2;
+      v13 = (__int16*)v32_.v33 + 2;
+      do {
+        v11 -= 4;
+        v14 =
+            *(v10 - 2) + ((unsigned int)((*(v13 - 1) - *(v10 - 2)) * v6) >> 2);
+        v15 = *(v10 - 1);
+        v16 = *v13;
+        *(v12 - 2) =
+            *(v10 - 3) + ((unsigned int)((*(v13 - 2) - *(v10 - 3)) * v6) >> 2);
+        *(v12 - 1) = v14;
+        v17 = *v10;
+        v18 = v13[1];
+        v10 += 4;
+        v13 += 4;
+        *v12 = v15 + ((unsigned int)((v16 - v15) * v6) >> 2);
+        v12[1] = v17 + ((unsigned int)((v18 - v17) * v6) >> 2);
+        v12 += 4;
+      } while (-(__int64)(v7 & 0x7FFFFFFC) != v11);
+      v9 = -v11;
+      if ((v7 & 3) == 0) {
+        goto LABEL_14;
+      }
     }
-
-    if( psDec->indices.NLSFInterpCoef_Q2 < 4 ) {
-        /* Calculation of the interpolated NLSF0 vector from the interpolation factor, */
-        /* the previous NLSF1, and the current NLSF1                                   */
-        for( i = 0; i < psDec->LPC_order; i++ ) {
-            pNLSF0_Q15[ i ] = psDec->prevNLSF_Q15[ i ] + silk_RSHIFT( silk_MUL( psDec->indices.NLSFInterpCoef_Q2,
-                pNLSF_Q15[ i ] - psDec->prevNLSF_Q15[ i ] ), 2 );
-        }
-
-        /* Convert NLSF parameters to AR prediction filter coefficients */
-        silk_NLSF2A( psDecCtrl->PredCoef_Q12[ 0 ], pNLSF0_Q15, psDec->LPC_order, psDec->arch );
-    } else {
-        /* Copy LPC coefficients for first half from second half */
-        silk_memcpy( psDecCtrl->PredCoef_Q12[ 0 ], psDecCtrl->PredCoef_Q12[ 1 ], psDec->LPC_order * sizeof( opus_int16 ) );
+    else {
+      v9 = 0;
+      if ((v7 & 3) == 0) {
+        goto LABEL_14;
+      }
     }
-
-    silk_memcpy( psDec->prevNLSF_Q15, pNLSF_Q15, psDec->LPC_order * sizeof( opus_int16 ) );
-
-    /* After a packet loss do BWE of LPC coefs */
-    if( psDec->lossCnt ) {
-        silk_bwexpander( psDecCtrl->PredCoef_Q12[ 0 ], psDec->LPC_order, BWE_AFTER_LOSS_Q16 );
-        silk_bwexpander( psDecCtrl->PredCoef_Q12[ 1 ], psDec->LPC_order, BWE_AFTER_LOSS_Q16 );
+    v19 = (_WORD*)v32_.v32 + v9;
+    v20 = (__int16*)v32_.v33 + v9;
+    v21 = (__int16*)(a1 + 2 * v9 + 2344);
+    do {
+      v23 = *v21++;
+      v22 = v23;
+      v24 = *v20++;
+      --v8;
+      *v19++ = v22 + ((unsigned int)((v24 - v22) * v6) >> 2);
+    } while (v8 != 0);
+  }
+LABEL_14:
+  silk_NLSF2A(a2 + 32, (__int64)v32_.v32, v7);
+LABEL_15:
+  v25 = *(int*)(a1 + 2340);
+  memcpy_plt(a1 + 2344, (__int64)v32_.v33, 2 * v25);
+  if (*(_DWORD*)(a1 + 4184) != 0) {
+    silk_bwexpander(a2 + 32, v25, 63570);
+    silk_bwexpander(a2 + 64, *(_DWORD*)(a1 + 2340), 63570);
+  }
+  if (*(_BYTE*)(a1 + 2789) == 2) {
+    result =
+        opus_silk_2fa2a0(*(unsigned __int16*)(a1 + 2786), *(_BYTE*)(a1 + 2788),
+                         a2, *(_DWORD*)(a1 + 2316), *(_DWORD*)(a1 + 2324));
+    if (*(int*)(a1 + 2324) >= 1) {
+      v27 = (_WORD*)(a2 + 104);
+      v28 = 0;
+      v29 = (char*)SdkData_e878a0[*(char*)(a1 + 2792)];
+      do {
+        v30 = *(char*)(a1 + 2764 + v28++);
+        v30 *= 5;
+        *(v27 - 4) = v29[v30] << 7;
+        *(v27 - 3) = v29[v30 + 1] << 7;
+        *(v27 - 2) = v29[v30 + 2] << 7;
+        *(v27 - 1) = v29[v30 + 3] << 7;
+        *v27 = v29[v30 + 4] << 7;
+        v27 += 5;
+      } while (v28 < *(int*)(a1 + 2324));
     }
-
-    if( psDec->indices.signalType == TYPE_VOICED ) {
-        /*********************/
-        /* Decode pitch lags */
-        /*********************/
-
-        /* Decode pitch values */
-        silk_decode_pitch( psDec->indices.lagIndex, psDec->indices.contourIndex, psDecCtrl->pitchL, psDec->fs_kHz, psDec->nb_subfr );
-
-        /* Decode Codebook Index */
-        cbk_ptr_Q7 = silk_LTP_vq_ptrs_Q7[ psDec->indices.PERIndex ]; /* set pointer to start of codebook */
-
-        for( k = 0; k < psDec->nb_subfr; k++ ) {
-            Ix = psDec->indices.LTPIndex[ k ];
-            for( i = 0; i < LTP_ORDER; i++ ) {
-                psDecCtrl->LTPCoef_Q14[ k * LTP_ORDER + i ] = silk_LSHIFT( cbk_ptr_Q7[ Ix * LTP_ORDER + i ], 7 );
-            }
-        }
-
-        /**********************/
-        /* Decode LTP scaling */
-        /**********************/
-        Ix = psDec->indices.LTP_scaleIndex;
-        psDecCtrl->LTP_scale_Q14 = silk_LTPScales_table_Q14[ Ix ];
-    } else {
-        silk_memset( psDecCtrl->pitchL,      0,             psDec->nb_subfr * sizeof( opus_int   ) );
-        silk_memset( psDecCtrl->LTPCoef_Q14, 0, LTP_ORDER * psDec->nb_subfr * sizeof( opus_int16 ) );
-        psDec->indices.PERIndex  = 0;
-        psDecCtrl->LTP_scale_Q14 = 0;
-    }
+    v31 = *((__int16*)SdkData_e878a8 + *(char*)(a1 + 2793));
+  }
+  else {
+    memset_plt(a2, 0, 4LL * *(int*)(a1 + 2324));
+    result = memset_plt(a2 + 96, 0, 10LL * *(int*)(a1 + 2324));
+    v31 = 0;
+    *(_BYTE*)(a1 + 2792) = 0;
+  }
+  *(_DWORD*)(a2 + 136) = v31;
+  return result;
 }
+
+#pragma GCC visibility pop

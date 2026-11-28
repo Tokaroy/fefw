@@ -151,7 +151,8 @@ __int64 nn_os_LockMutex(_QWORD);
 __int64 nn_os_UnlockMutex(_QWORD);
 __int64 snd_Fade_Destroy_Fade(_QWORD);
 __int64 snd_Fade_Destroy_Fade_alt1(_QWORD*) __asm__("snd_Fade_Destroy_Fade");
-__int64 snd_findSound(__int64);
+__attribute__((swiftcall)) void
+snd_findSound_alt1(PSEUDO_X8, __int64) __asm__("snd_findSound");
 __int64 snd_mute(__int64*, __int64);
 __int64 snd_play_ff2d0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, double,
                        float);
@@ -18779,7 +18780,7 @@ __int64 game_113a8c0(__int64 a1, __int64* a2)
     char* v12;
   } v11_;
   _QWORD v13[25];
-  __int64 v14;
+  __int64 v14[2];
 
   v6 = COERCE_AS(__typeof__(v6), PSEUDO_REGISTER(float, "s0", "=w"));
   v2 = *a2;
@@ -18805,11 +18806,11 @@ __int64 game_113a8c0(__int64 a1, __int64* a2)
   else {
     v8 = (char*)v11_.v11 + 1;
   }
-  snd_findSound((__int64)v8),
+  snd_findSound_alt1((void*)(v14), (__int64)v8),
       v6 = COERCE_AS(__typeof__(v6), PSEUDO_REGISTER(float, "s0", "=w"));
   snd_Fade_Fade_10c830_alt1((__int64)v13, v7),
       v6 = COERCE_AS(__typeof__(v6), PSEUDO_REGISTER(float, "s0", "=w"));
-  snd_mute(&v14, (__int64)v13),
+  snd_mute(v14, (__int64)v13),
       v6 = COERCE_AS(__typeof__(v6), PSEUDO_REGISTER(float, "s0", "=w"));
   snd_Fade_Destroy_Fade_alt1(v13),
       v6 = COERCE_AS(__typeof__(v6), PSEUDO_REGISTER(float, "s0", "=w"));

@@ -36,6 +36,7 @@ extern __int64* snd_s_target_ptr;
 extern char GameData_1a9f09e;
 __int64 WaveMultiVoice_Destructor(__int64 a1);
 _BYTE* WaveMultiVoice_Unknown11(_BYTE* result);
+__int64 WaveMultiVoice_Unknown96(__int64 a1, char a2);
 __int64 WaveMultiVoice_Unknown16(__int64 a1);
 __int64 WaveMultiVoice_182ed0(__int64 a1, __int64 a2);
 __int64 WaveMultiVoice_183050(__int64 a1, int a2, int a3, __int64 a4,
@@ -102,6 +103,15 @@ __int64 nn_os_UnlockMutex_alt1(__int64) __asm__("nn_os_UnlockMutex");
 __int64
 snd_fnd_WeakHandle_reset_alt1(__int64) __asm__("snd_fnd_WeakHandle_reset");
 int rand_alt1() __asm__("rand");
+__int64 Crc32List_1212c0(__int64, unsigned __int8*);
+__int64 Voice_1447d0(_QWORD*, char);
+__int64 Voice_144910(__int64 result);
+__int64 snd_120f10(__int64, __int64);
+bool snd_(__int64);
+bool snd_Param_isEnvelopeEnded_alt1(__int64) __asm__(
+    "snd_Param_isEnvelopeEnded");
+bool snd_Voice_hasFeature6(__int64);
+bool snd_Voice_hasFeature8(__int64);
 
 __int64 WaveMultiVoice_180fb0(__int64 a1)
 {
@@ -147,9 +157,11 @@ __int64 WaveMultiVoice_180fb0(__int64 a1)
   __int64 v39;
   unsigned int v40;
   __int64 v41;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v42;
     int v43;
+    char gap12_[188];
   } v42_;
 
   v2 = Voice_1446e0(a1);
@@ -523,6 +535,200 @@ _BYTE* WaveMultiVoice_Unknown11(_BYTE* result)
       WavePlayer_187420_alt1((__int64)(v20 - 5552), 4, v25);
       v26 = snd_Voice_getChannelId_alt1(v11, 5);
       return (_BYTE*)WavePlayer_187420_alt1((__int64)(v20 - 5552), 5, v26);
+    }
+  }
+  return result;
+}
+
+__int64 WaveMultiVoice_Unknown96(__int64 a1, char a2)
+{
+
+#pragma clang fp contract(off)
+  _BYTE* v2;
+  char v4;
+  __int64 result;
+  __int64 v7;
+  __int64 v8;
+  _QWORD* v9;
+  char v10;
+  __int64 v11;
+  _QWORD* v12;
+  int v13;
+  __int64 v14;
+  _QWORD v15[25];
+
+  if (*(_QWORD*)(a1 + 32) == 0) {
+    return 0;
+  }
+  v2 = (_BYTE*)(a1 + 4096);
+  v4 = *(_BYTE*)(a1 + 5919);
+  *(_BYTE*)(a1 + 5919) = 1;
+  if ((*(_BYTE*)(a1 + 5885) & 1) != 0) {
+    return 0;
+  }
+  if (*(_BYTE*)(a1 + 5895) == 1 ||
+      *(_BYTE*)(a1 + 5888) == 1 &&
+          (snd_fnd_WeakHandle_isValid_alt1((__int64*)(a1 + 5864)) & 1) == 0) {
+    goto LABEL_4;
+  }
+  v7 = snd_fnd_WeakHandle_get(a1 + 5848);
+  if ((v2[1820] & 1) != 0) {
+    if (v7 != 0) {
+      if (v2[1790] == 1 && *(_BYTE*)(v7 + 68) != 1) {
+        (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+            *(_QWORD*)(v7 - 5592) + 112LL))((void*)(v15), v7 - 5592);
+        v12 = (_QWORD*)(a1 + 40);
+        v11 = *(_QWORD*)(a1 + 40);
+        goto LABEL_22;
+      }
+      v8 = v7;
+      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+          *(_QWORD*)(v7 - 5592) + 96LL))((void*)(v15), v7 - 5592);
+      v9 = (_QWORD*)(a1 + 40);
+      (*(void (**)(__int64, _QWORD*))(*(_QWORD*)(a1 + 40) + 1040LL))(a1 + 40,
+                                                                     v15);
+      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+          *(_QWORD*)(v8 - 5592) + 112LL))((void*)(v15), v8 - 5592);
+    }
+    else {
+      v9 = (_QWORD*)(a1 + 40);
+      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+          *(_QWORD*)(a1 + 40) + 1048LL))((void*)(v15), a1 + 40);
+    }
+    v11 = *v9;
+    v12 = v9;
+  LABEL_22:
+    (*(void (**)(_QWORD*, _QWORD*))(v11 + 1072))(v12, v15);
+    snd_120f10(*(_QWORD*)(a1 + 32), a1);
+  LABEL_23:
+    v10 = a2;
+    goto LABEL_24;
+  }
+  v10 = a2;
+  if (v7 != 0) {
+    if (v2[1790] != 1 || (v2[1791] & 1) != 0 || (*(_BYTE*)(v7 + 68) & 1) != 0) {
+      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+          *(_QWORD*)(v7 - 5592) + 96LL))((void*)(v15), v7 - 5592);
+      (*(void (**)(__int64, _QWORD*))(*(_QWORD*)(a1 + 40) + 1040LL))(a1 + 40,
+                                                                     v15);
+    }
+    else {
+      (*(void (**)(__int64, __int64))(*(_QWORD*)(v7 - 5592) + 80LL))(v7 - 5592,
+                                                                     a1 + 2864);
+    }
+    goto LABEL_23;
+  }
+LABEL_24:
+  if (((v10 & 1) != 0 || (v4 & 1) == 0) &&
+      (*(float (**)(__int64))(*(_QWORD*)(a1 + 40) + 328LL))(a1 + 40) <=
+          0x0.0p+0f) {
+    if (snd_Voice_hasFeature6(a1) && (Voice_1447d0((_QWORD*)a1, 1) & 1) != 0) {
+      return 0;
+    }
+    if (((*(__int64 (**)(__int64))(*(_QWORD*)a1 + 728LL))(a1) & 1) == 0) {
+      goto LABEL_4;
+    }
+  }
+  v13 = *(_DWORD*)(a1 + 5792);
+  if (v13 != 2) {
+    if (v13 != 1) {
+      goto LABEL_36;
+    }
+    (*(void (**)(__int64))(*(_QWORD*)a1 + 128LL))(a1);
+    *(_DWORD*)(a1 + 5792) = 2;
+  }
+  if (((*(__int64 (**)(__int64))(*(_QWORD*)a1 + 144LL))(a1) & 1) != 0) {
+    *(_DWORD*)(a1 + 5792) = 3;
+    goto LABEL_38;
+  }
+  v13 = *(_DWORD*)(a1 + 5792);
+LABEL_36:
+  if (v13 != 4) {
+    if (v13 != 3) {
+      goto LABEL_42;
+    }
+  LABEL_38:
+    (*(void (**)(__int64))(*(_QWORD*)a1 + 168LL))(a1);
+    *(_DWORD*)(a1 + 5792) = 4;
+  }
+  if (((*(__int64 (**)(__int64))(*(_QWORD*)a1 + 184LL))(a1) & 1) != 0 &&
+      ((*(__int64 (**)(__int64))(*(_QWORD*)a1 + 216LL))(a1) & 1) == 0) {
+    *(_DWORD*)(a1 + 5792) = 5;
+    if (!((*(float (**)(__int64))(*(_QWORD*)(a1 + 40) + 328LL))(a1 + 40) <=
+          0x0.0p+0f)) {
+      goto LABEL_44;
+    }
+    goto LABEL_56;
+  }
+  v13 = *(_DWORD*)(a1 + 5792);
+LABEL_42:
+  if (v13 != 5 || !((*(float (**)(__int64))(*(_QWORD*)(a1 + 40) + 328LL))(
+                        a1 + 40) <= 0x0.0p+0f)) {
+  LABEL_44:
+    (*(void (**)(__int64))(*(_QWORD*)a1 + 784LL))(a1);
+    result = 1;
+    if ((a2 & 1) != 0) {
+      return result;
+    }
+    goto LABEL_45;
+  }
+LABEL_56:
+  if (snd_Voice_hasFeature6(a1) && (Voice_1447d0((_QWORD*)a1, 1) & 1) != 0) {
+    return 0;
+  }
+  if (((*(__int64 (**)(__int64))(*(_QWORD*)a1 + 728LL))(a1) & 1) == 0) {
+    goto LABEL_4;
+  }
+  if (!snd_Voice_hasFeature8(a1)) {
+    Crc32List_1212c0(*(_QWORD*)(a1 + 32), (unsigned __int8*)a1);
+  }
+  (*(void (**)(_QWORD, __int64))(**(_QWORD**)snd_g_proxy_ptr[0] + 440LL))(
+      *(_QWORD*)snd_g_proxy_ptr[0], a1);
+  (*(void (**)(__int64))(*(_QWORD*)a1 + 192LL))(a1);
+  *(_DWORD*)(a1 + 5792) = 6;
+  (*(void (**)(__int64))(*(_QWORD*)a1 + 784LL))(a1);
+  result = 1;
+  if ((a2 & 1) == 0) {
+  LABEL_45:
+    if (*(_DWORD*)(a1 + 5792) == 6) {
+      (*(void (**)(_QWORD, __int64))(**(_QWORD**)snd_g_proxy_ptr[0] + 448LL))(
+          *(_QWORD*)snd_g_proxy_ptr[0], a1);
+      v14 = *(_QWORD*)(a1 + 5648);
+      if (!(*(float*)(v14 + 256) >= 0x0.0p+0f)) {
+        goto LABEL_49;
+      }
+      if (snd_(a1 + 40)) {
+        v14 = *(_QWORD*)(a1 + 5648);
+      LABEL_49:
+        if (*(_DWORD*)(v14 + 120) != 0 && *(_DWORD*)(v14 + 124) != 0 &&
+                !snd_(a1 + 40) ||
+            !snd_Param_isEnvelopeEnded_alt1(a1 + 40) &&
+                (snd_fnd_WeakHandle_isValid_alt1((__int64*)(a1 + 6072)) & 1) !=
+                    0) {
+        LABEL_64:
+          if (!snd_Voice_hasFeature6(a1) || snd_(a1 + 40) ||
+              (Voice_1447d0((_QWORD*)a1, 1) & 1) == 0) {
+            if (v2[1904] != 1 ||
+                (snd_fnd_WeakHandle_isValid_alt1((__int64*)(a1 + 5984)) & 1) !=
+                    0) {
+              return 1;
+            }
+            v2[1904] = 0;
+            snd_Fade_Fade_10c830_alt1((__int64)v15, 0x0.0p+0f);
+            (*(void (**)(__int64, _QWORD*, _QWORD, double))(
+                *(_QWORD*)a1 + 248LL))(a1, v15, 0, 0x0.0p+0);
+            snd_Fade_Destroy_Fade_alt1(v15);
+          }
+          return 0;
+        }
+        goto LABEL_4;
+      }
+      if (v2[1801] != 1) {
+        goto LABEL_64;
+      }
+    LABEL_4:
+      Voice_144910(a1);
+      return 0;
     }
   }
   return result;

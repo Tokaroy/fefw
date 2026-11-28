@@ -25,27 +25,68 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 
-#ifdef HAVE_CONFIG_H
-#include "config.h"
-#endif
+#include "decomp/pseudo_helpers.h"
 
-#include "SigProc_FIX.h"
+#pragma GCC visibility push(hidden)
 
-/* Chirp (bandwidth expand) LP AR filter */
-void silk_bwexpander(
-    opus_int16                  *ar,                /* I/O  AR filter to be expanded (without leading 1)                */
-    const opus_int              d,                  /* I    Length of ar                                                */
-    opus_int32                  chirp_Q16           /* I    Chirp factor (typically in the range 0 to 1)                */
-)
+__int64 silk_bwexpander(__int64 result, int a2, int a3);
+
+__int64 silk_bwexpander(__int64 result, int a2, int a3)
 {
-    opus_int   i;
-    opus_int32 chirp_minus_one_Q16 = chirp_Q16 - 65536;
+  int v3;
+  int v4;
+  __int64 v5;
+  __int64 v6;
+  __int16* v7;
+  __int64 v8;
+  int v9;
+  int v10;
+  int v11;
+  int v12;
+  __int16* v13;
 
-    /* NB: Dont use silk_SMULWB, instead of silk_RSHIFT_ROUND( silk_MUL(), 16 ), below.  */
-    /* Bias in silk_SMULWB can lead to unstable filters                                */
-    for( i = 0; i < d - 1; i++ ) {
-        ar[ i ]    = (opus_int16)silk_RSHIFT_ROUND( silk_MUL( chirp_Q16, ar[ i ]             ), 16 );
-        chirp_Q16 +=             silk_RSHIFT_ROUND( silk_MUL( chirp_Q16, chirp_minus_one_Q16 ), 16 );
+  v3 = a2 - 1;
+  if (a2 >= 2) {
+    v4 = a3 - 0x10000;
+    v5 = v3 & 3;
+    if ((unsigned int)(a2 - 2) < 3) {
+      v6 = 0;
+      if ((v3 & 3) == 0) {
+        goto LABEL_10;
+      }
+      goto LABEL_8;
     }
-    ar[ d - 1 ] = (opus_int16)silk_RSHIFT_ROUND( silk_MUL( chirp_Q16, ar[ d - 1 ] ), 16 );
+    v7 = (__int16*)(result + 4);
+    v8 = 0;
+    do {
+      v9 = *(v7 - 1);
+      v8 -= 4;
+      *(v7 - 2) = (((unsigned int)(a3 * *(v7 - 2)) >> 15) + 1) >> 1;
+      v10 = a3 + ((((a3 * v4) >> 15) + 1) >> 1);
+      *(v7 - 1) = (((unsigned int)(v10 * v9) >> 15) + 1) >> 1;
+      v11 = v10 + ((((v10 * v4) >> 15) + 1) >> 1);
+      *v7 = (((unsigned int)(v11 * *v7) >> 15) + 1) >> 1;
+      v12 = v11 + ((((v11 * v4) >> 15) + 1) >> 1);
+      v7[1] = (((unsigned int)(v12 * v7[1]) >> 15) + 1) >> 1;
+      v7 += 4;
+      a3 = v12 + ((((v12 * v4) >> 15) + 1) >> 1);
+    } while (-(__int64)(v3 & 0x7FFFFFFC) != v8);
+    v6 = -v8;
+    if ((v3 & 3) != 0) {
+    LABEL_8:
+      v13 = (__int16*)(result + 2 * v6);
+      do {
+        --v5;
+        *v13 = (((unsigned int)(a3 * *v13) >> 15) + 1) >> 1;
+        ++v13;
+        a3 += (((a3 * v4) >> 15) + 1) >> 1;
+      } while (v5 != 0);
+    }
+  }
+LABEL_10:
+  *(_WORD*)(result + 2LL * v3) =
+      (((unsigned int)(a3 * *(__int16*)(result + 2LL * v3)) >> 15) + 1) >> 1;
+  return result;
 }
+
+#pragma GCC visibility pop

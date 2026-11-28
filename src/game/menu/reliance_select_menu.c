@@ -1134,6 +1134,7 @@ __int64 RelianceSelectMenu_Unknown112(__int64 a1)
   __int64 v24;
   __int64 v25;
   __int64 v26;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     char gap0_[8];
     __int64* v27;
@@ -1144,6 +1145,7 @@ __int64 RelianceSelectMenu_Unknown112(__int64 a1)
     char gap49_[7];
     __int64 v32[2];
     _QWORD v33[2];
+    char gap88_[184];
   } f_;
   _QWORD v34[23];
 

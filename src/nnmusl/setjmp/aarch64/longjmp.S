@@ -1,33 +1,31 @@
-// The saved return address is signed with the b key and sp. A pacga
-// checksum of the saved registers, sp and the d8 to d15 xor goes to +0x60.
-.global __setjmp
-.global _setjmp
-.global setjmp
-.type __setjmp,%function
-.type _setjmp,%function
-.type setjmp,%function
-__setjmp:
-_setjmp:
-setjmp:
-	mov x1, x30
-	eor x30, x30, #0x1
-	pacib x30, sp
-	and x16, x30, #0x3
-	cmp x16, #0x1
-	b.eq 1f
-	udf #0x800c
-1:	stp x19, x20, [x0,#0]
-	stp x21, x22, [x0,#16]
-	stp x23, x24, [x0,#32]
-	stp x25, x26, [x0,#48]
-	stp x27, x28, [x0,#64]
-	stp x29, x30, [x0,#80]
-	mov x2, sp
-	str x2, [x0,#104]
-	stp  d8,  d9, [x0,#112]
-	stp d10, d11, [x0,#128]
-	stp d12, d13, [x0,#144]
-	stp d14, d15, [x0,#160]
+// Recomputes the setjmp checksum and traps when the buffer was changed.
+
+#ifdef __APPLE__
+#define SYMBOL(x) _##x
+#else
+#define SYMBOL(x) x
+#endif
+
+.global SYMBOL(_longjmp)
+.global SYMBOL(longjmp)
+#ifndef __APPLE__
+.type _longjmp,%function
+.type longjmp,%function
+#endif
+SYMBOL(_longjmp):
+SYMBOL(longjmp):
+	ldp x19, x20, [x0,#0]
+	ldp x21, x22, [x0,#16]
+	ldp x23, x24, [x0,#32]
+	ldp x25, x26, [x0,#48]
+	ldp x27, x28, [x0,#64]
+	ldp x29, x30, [x0,#80]
+	ldr x2, [x0,#104]
+	mov sp, x2
+	ldp  d8,  d9, [x0,#112]
+	ldp d10, d11, [x0,#128]
+	ldp d12, d13, [x0,#144]
+	ldp d14, d15, [x0,#160]
 
 	mrs x17, tpidrro_el0
 	movk x17, #0x8000, lsl #48
@@ -71,9 +69,13 @@ setjmp:
 	orr x6, x6, x7, lsr #32
 	eor x2, x2, x6
 	eor x2, x2, x4
-	str x2, [x0,#96]
+	ldr x3, [x0,#96]
+	cmp x2, x3
+	b.eq 1f
+	udf #0x8008
 
-	mov x0, #0
+1:	cmp w1, 0
+	csinc w0, w1, wzr, ne
 	autib x30, sp
 	eor x30, x30, #0x1
-	ret
+	br x30

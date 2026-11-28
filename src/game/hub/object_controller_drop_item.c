@@ -4,6 +4,10 @@
 
 #pragma GCC visibility push(hidden)
 
+struct PseudoSret {
+  _QWORD words[3];
+};
+
 __attribute__((swiftcall)) void GameRoutine_e1b4d0(PSEUDO_X8);
 __attribute__((swiftcall)) void GameRoutine_e1bfe0(PSEUDO_X8, _QWORD, _QWORD,
                                                    _QWORD);
@@ -75,7 +79,7 @@ __int64 ObjectControllerDropItem_dfca40(__int64 a1, __int64 a2, float a3);
 __int64 game_14a3920(__int64 result);
 void game_hub_ObjectControllerDropItem_PlayGetItem_lambda0_Invoke(__int64 a1,
                                                                   __int64** a2);
-__attribute__((swiftcall)) void game_hub_e1b4d0(PSEUDO_X8);
+__attribute__((swiftcall)) void game_hub_e1b4d0(PSEUDO_X8, _QWORD, int);
 __attribute__((swiftcall)) void game_hub_e1bfe0(PSEUDO_X8, __int64, __int64,
                                                 __int64*);
 __int64 GameHr_14a1520(__int64*, char);
@@ -92,8 +96,6 @@ void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
 void ObjectControllerDropItem_DeletingDestructor(_QWORD* a1);
 _QWORD* GameRoutine_ccc9b0(_QWORD* result, _QWORD*);
 _QWORD* game_hub_e1cee0(__int64*, _QWORD*);
-__attribute__((swiftcall)) void
-    game_hub_e1b4d0_alt1(PSEUDO_X8, _QWORD, _QWORD) __asm__("game_hub_e1b4d0");
 __int64 GameHr_17cbee0(__int64, int);
 __int64 GameHr_17cbfa0(__int64, int);
 __int64 GameHr_dbc2c0(_QWORD*, __int64);
@@ -119,9 +121,9 @@ float powf(float, float);
 void GameRoutine_dfa900(__int64);
 void snd_Fade_Fade_10c830(__int64, float);
 __int64 game_hub_ObjectControllerDropItem_PlayGetItem(__int64 a1);
-__int64 snd_play_ff2d0_alt1(__int64, __int64, __int64, unsigned int,
-                            unsigned int, int, float,
-                            float) __asm__("snd_play_ff2d0");
+struct PseudoSret snd_play_ff2d0_alt1(__int64, __int64, __int64, unsigned int,
+                                      unsigned int, int, float,
+                                      float) __asm__("snd_play_ff2d0");
 void game_hub_dfa900(__int64);
 __int64* HandlePtr_Unknown24_d5bee0_alt2(__int64* result, __int64);
 __int64 HubEventNatives_d5bb40_alt2(__int64*, __int64);
@@ -308,7 +310,8 @@ __int64 ObjectControllerDropItem_dfca40(__int64 a1, __int64 a2, float a3)
       if (v9 != nullptr) {
         if (v9 == v19_.v19) {
           v10[6] = v10 + 2;
-          (*(void (**)(__int64))(*(_QWORD*)v9 + 24LL))((__int64)v9);
+          (*(void (**)(__int64, void*))(*(_QWORD*)v9 + 24LL))((__int64)v9,
+                                                              (void*)(v10 + 2));
           v11 = *(__int64 (***)(void))v12;
         }
         else {
@@ -551,7 +554,7 @@ __int64 ObjectControllerDropItem_Unknown6(__int64 a1)
   }
   v13 = (__int64*)(v12 + 960);
 LABEL_25:
-  game_hub_e1b4d0((void*)(&v41_.v41));
+  game_hub_e1b4d0((void*)(&v41_.v41), v8, v8 == 2 ? 10 : 9);
   game_hub_e1bfe0((void*)(&v39_.v39), v11, (__int64)&v41_.v41, v13);
   if ((v41_.v41 & 1) != 0 && v41_.v43 != nullptr) {
     v15 = 128;
@@ -841,6 +844,7 @@ __int64 game_hub_ObjectControllerDropItem_PlayGetItem(__int64 a1)
   float v132;
   float32x4_t v133;
   __int64 v134[3];
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     char gap0_[96];
     __int64* v135;
@@ -859,6 +863,7 @@ __int64 game_hub_ObjectControllerDropItem_PlayGetItem(__int64 a1)
     __int64 v146;
     char gap264_[8];
     _QWORD* v147;
+    char gap280_[160];
   } f_;
 
   v29 = COERCE_AS(__typeof__(v29), PSEUDO_REGISTER(__n128, "v0", "=w"));
@@ -1389,7 +1394,7 @@ LABEL_42:
                               PSEUDO_REGISTER(__n128, "v0", "=w"));
         }
       }
-      game_hub_e1b4d0_alt1((void*)(f_.v145), v85, 11),
+      game_hub_e1b4d0((void*)(f_.v145), v85, 11),
           v29 = COERCE_AS(__typeof__(v29), PSEUDO_REGISTER(__n128, "v0", "=w"));
       game_hub_e1bfe0((void*)(&f_.v143), v87, (__int64)f_.v145,
                       (__int64*)&GameData_21a6120),
@@ -1503,7 +1508,8 @@ LABEL_42:
         if (f_.v142 != nullptr) {
           if (f_.v142 == f_.v141) {
             f_.v138 = f_.v137;
-            (*(void (**)(__int64))(*f_.v142 + 24LL))((__int64)f_.v142),
+            (*(void (**)(__int64, __int64))(*f_.v142 + 24LL))(
+                (__int64)f_.v142, (__int64)(f_.v137)),
                 v29 = COERCE_AS(__typeof__(v29),
                                 PSEUDO_REGISTER(__n128, "v0", "=w"));
           }
@@ -1533,7 +1539,8 @@ LABEL_42:
           if (f_.v138 != nullptr) {
             if (f_.v138 == f_.v137) {
               v97[6] = (__int64*)(v97 + 2);
-              (*(void (**)(_BYTE*))(*(_QWORD*)f_.v138 + 24LL))(f_.v138),
+              (*(void (**)(_BYTE*, _BYTE*))(*(_QWORD*)f_.v138 + 24LL))(
+                  f_.v138, (_BYTE*)((__int64*)(v97 + 2))),
                   v29 = COERCE_AS(__typeof__(v29),
                                   PSEUDO_REGISTER(__n128, "v0", "=w"));
             }

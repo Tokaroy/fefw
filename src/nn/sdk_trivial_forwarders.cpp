@@ -12,8 +12,6 @@ template <typename T>
 
 [[gnu::visibility("hidden")]] U64 SdkRoutine_857220(U64, U32);
 [[gnu::visibility("hidden")]] U64 SdkRoutine_85a0b0(U64, U32);
-[[gnu::visibility("hidden")]] extern U8 SdkData_f2b190[];
-[[gnu::visibility("hidden")]] U64 SdkRoutine_868b70(U64);
 [[gnu::visibility("hidden")]] U64 SdkRoutine_86f7e0(U64, U32);
 [[gnu::visibility("hidden")]] extern U8 SdkData_e731d0[];
 [[gnu::visibility("hidden")]] extern U8 SdkData_e4be67[];
@@ -78,10 +76,6 @@ template <typename T>
 
 [[gnu::visibility("hidden")]] U64 SdkStub_3f5790(U64 object) {
   return SdkRoutine_857220(object, 0x40);
-}
-
-[[gnu::visibility("hidden")]] U64 SdkStub_3fe910() {
-  return SdkRoutine_868b70(reinterpret_cast<U64>(SdkData_f2b190));
 }
 
 [[gnu::visibility("hidden")]] U64 SdkStub_456870(U64 object) {

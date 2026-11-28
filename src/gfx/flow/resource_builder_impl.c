@@ -126,7 +126,8 @@ extern __int64 (*GameData_212e730)();
 extern __int64 (*GameData_2178500)(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                                    _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                                    _QWORD);
-extern __int64 (*gfx_flow_ResourceBase_Destroy_ResourceBase_b32fd0_ptr[])();
+extern __int64 (*GameData_1fc5ca0[])();
+extern __int64 (*GameData_1fc5508[])();
 extern __int64 GameData_2203088;
 extern __int64 GameData_22030a0;
 extern __int64 GameData_22030a8;
@@ -426,8 +427,7 @@ __int64 ResourceBuilder_b49250(__int64 a1, _QWORD* a2, __int64 a3, __int64* a4,
   unsigned int v13;
   __int64 v14;
 
-  v13 = COERCE_AS(__typeof__(v13),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v13 = COERCE_AS(__typeof__(v13), (unsigned long long)(a2));
   ((void (*)(__int64, __int64))*GameData_212e738)(*a4 + 8, 18),
       v13 = COERCE_AS(__typeof__(v13),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -857,7 +857,7 @@ __int64 ResourceBuilder_b49f50(_QWORD* a1, __int64 a2, unsigned __int64 a3,
   }
   *(_BYTE*)(v11 + a3) = 0;
   *(_BYTE*)(v10 + 32) = 0;
-  *(_QWORD*)v10 = gfx_flow_ResourceBase_Destroy_ResourceBase_b32fd0_ptr;
+  *(_QWORD*)v10 = GameData_1fc5508;
   v13 = *a4;
   v14 = a4[1];
   *(_QWORD*)(v10 + 40) = 0;
@@ -983,8 +983,10 @@ __int64 ResourceBuilder_b4a630(__int64 a1, __int64 a2)
   __int64* v4;
   __int64 result;
   __int64 v6;
-  _QWORD v7[4];
-  _QWORD* v8;
+  struct {
+    _QWORD v7[4];
+    _QWORD* v8;
+  } v7_;
   _QWORD v9[4];
 
   *(_QWORD*)(a1 + 32) = 0;
@@ -1008,26 +1010,26 @@ __int64 ResourceBuilder_b4a630(__int64 a1, __int64 a2)
   GameRoutine_a91100(v3, *(_QWORD*)(*(_QWORD*)a1 + 312LL),
                      *(_QWORD*)(*(_QWORD*)(*(_QWORD*)a1 + 552LL) + 16LL), 12);
   memset(v9, 0, sizeof(v9));
-  v7[0] = GameData_1fc55d8;
-  v8 = v7;
+  v7_.v7[0] = GameData_1fc55d8;
+  v7_.v8 = v7_.v7;
   GameRoutine_5fc230(v9);
-  if (v8 != nullptr) {
-    (*(void (**)(_QWORD*, _QWORD*))(*v8 + 48LL))(v8, v9);
+  if (v7_.v8 != nullptr) {
+    (*(void (**)(_QWORD*, _QWORD*))(*v7_.v8 + 48LL))(v7_.v8, v9);
   }
   v4 = game_g_frame_clock_ptr[0];
   GameRoutine_604060(a1 + 80, *game_g_frame_clock_ptr[0] + 568, v9);
   *(_QWORD*)(a1 + 200) = GameRoutine_615760(*(_QWORD*)(*v4 + 552), a1 + 80);
-  result = (__int64)v8;
-  if (v8 == v7) {
+  result = (__int64)v7_.v8;
+  if (v7_.v8 == v7_.v7) {
     v6 = 32;
   }
   else {
-    if (v8 == nullptr) {
+    if (v7_.v8 == nullptr) {
       return result;
     }
     v6 = 40;
   }
-  return (*(__int64 (**)(__int64))(*v8 + v6))((__int64)v8);
+  return (*(__int64 (**)(__int64))(*v7_.v8 + v6))((__int64)v7_.v8);
 }
 
 bool ResourceBuilder_b4ae00(__int64 a1, __int64 a2)
@@ -1493,12 +1495,18 @@ unsigned __int64 ResourceBuilder_b4dd70(__int64 a1, __int64 a2, __int64 a3,
   __int64 v12;
   __int64 v13;
   __int64 v14;
-  _QWORD v15[4];
-  _QWORD* v16;
-  _QWORD v17[4];
-  _QWORD* v18;
-  _QWORD v19[4];
-  _QWORD* v20;
+  struct {
+    _QWORD v15[4];
+    _QWORD* v16;
+  } v15_;
+  struct {
+    _QWORD v17[4];
+    _QWORD* v18;
+  } v17_;
+  struct {
+    _QWORD v19[4];
+    _QWORD* v20;
+  } v19_;
 
   result = Config_bc7c20(*eft_g_effectSystem_ptr[0]);
   if (HIDWORD(result) == 0) {
@@ -1506,50 +1514,51 @@ unsigned __int64 ResourceBuilder_b4dd70(__int64 a1, __int64 a2, __int64 a3,
   }
   v10 = result;
   ResourceBuilder_b4dee0(a1, a5);
-  v15[2] = a2;
-  v15[3] = a3;
-  v15[0] = GameData_1fc5890;
-  v15[1] = a1;
-  v16 = v15;
-  v20 = v19;
-  v18 = v17;
+  v15_.v15[2] = a2;
+  v15_.v15[3] = a3;
+  v15_.v15[0] = GameData_1fc5890;
+  v15_.v15[1] = a1;
+  v15_.v16 = v15_.v15;
+  v19_.v20 = v19_.v19;
+  v17_.v18 = v17_.v17;
   v11 = *(_QWORD*)(*game_g_frame_clock_ptr[0] + 16664);
-  v19[0] = GameData_2109ae8;
-  v17[0] = GameData_2109b78;
+  v19_.v19[0] = GameData_2109ae8;
+  v17_.v17[0] = GameData_2109b78;
   ((void (*)(__int64, _QWORD*, _QWORD*, _QWORD*, __int64, _QWORD,
-             _QWORD))GameRoutine_beefc0)(v11, v15, v19, v17, 5, v10, 0);
-  if (v18 == v17) {
+             _QWORD))GameRoutine_beefc0)(v11, v15_.v15, v19_.v19, v17_.v17, 5,
+                                         v10, 0);
+  if (v17_.v18 == v17_.v17) {
     v12 = 32;
   }
   else {
-    if (v18 == nullptr) {
+    if (v17_.v18 == nullptr) {
       goto LABEL_7;
     }
     v12 = 40;
   }
-  (*(void (**)(__int64))(*v18 + v12))((__int64)v18);
+  (*(void (**)(__int64))(*v17_.v18 + v12))((__int64)v17_.v18);
 
 LABEL_7:
-  if (v20 == v19) {
+  if (v19_.v20 == v19_.v19) {
     v13 = 32;
     goto LABEL_11;
   }
-  if (v20 != nullptr) {
+  if (v19_.v20 != nullptr) {
     v13 = 40;
   LABEL_11:
-    (*(void (**)(__int64))(*v20 + v13))((__int64)v20);
+    (*(void (**)(__int64))(*v19_.v20 + v13))((__int64)v19_.v20);
   }
-  result = (unsigned __int64)v16;
-  if (v16 == v15) {
+  result = (unsigned __int64)v15_.v16;
+  if (v15_.v16 == v15_.v15) {
     v14 = 32;
   }
   else {
-    if (v16 == nullptr) {
+    if (v15_.v16 == nullptr) {
       return result;
     }
     v14 = 40;
   }
-  return (*(__int64 (**)(__int64))(*v16 + v14))((__int64)v16);
+  return (*(__int64 (**)(__int64))(*v15_.v16 + v14))((__int64)v15_.v16);
 }
 
 __int64 ResourceBuilder_b4dee0(_DWORD* a1, __int64 a2)
@@ -1594,7 +1603,7 @@ __int64 ResourceBuilder_b4dee0(_DWORD* a1, __int64 a2)
   *(float*)v10 = v8;
   *(float*)(v10 + 4) = v8 - v9;
   *(float*)(v10 + 8) = v9 + v9;
-  *(float*)(v10 + 12) = 0.25 / (float)(v9 + 0.00001);
+  *(float*)(v10 + 12) = 0.25 / (float)(v9 + 1.0e-5f);
   (*(void (**)(__int64))(*(_QWORD*)v7 + 64LL))(v7);
   v11 = a1 + 76;
   for (i = 0; i != 4; ++i) {
@@ -2103,14 +2112,10 @@ __int64 ResourceBuilder_b52130(int* a1, _QWORD* a2, _QWORD* a3, __int64* a4,
   } v46_;
   _QWORD v48[6];
 
-  v11 = COERCE_AS(__typeof__(v11),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v15 = COERCE_AS(__typeof__(v15),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v19 = COERCE_AS(__typeof__(v19),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v22 = COERCE_AS(__typeof__(v22),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v11 = COERCE_AS(__typeof__(v11), (unsigned long long)(a2)),
+  v15 = COERCE_AS(__typeof__(v15), (unsigned long long)(a2)),
+  v19 = COERCE_AS(__typeof__(v19), (unsigned long long)(a2)),
+  v22 = COERCE_AS(__typeof__(v22), (unsigned long long)(a2));
   ((void (*)(__int64, __int64))*GameData_212e738)(*a4 + 8, 49),
       v11 = COERCE_AS(__typeof__(v11),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -2664,7 +2669,7 @@ __int64 ResourceBuilder_b53170(_QWORD* a1, __int64 a2, unsigned __int64 a3,
   }
   *(_BYTE*)(v11 + a3) = 0;
   *(_BYTE*)(v10 + 32) = 0;
-  *(_QWORD*)v10 = gfx_flow_ResourceBase_Destroy_ResourceBase_b32fd0_ptr;
+  *(_QWORD*)v10 = GameData_1fc5ca0;
   v13 = *a4;
   v14 = a4[1];
   *(_QWORD*)(v10 + 40) = 0;
@@ -2842,8 +2847,7 @@ __int64 ResourceBuilder_b538b0(__int64 a1, __int64 a2, __int64 a3, __int64* a4,
     _QWORD* v27;
   } v26_;
 
-  v20 = COERCE_AS(__typeof__(v20),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v20 = COERCE_AS(__typeof__(v20), (unsigned long long)(a2));
   ((void (*)(__int64, __int64))*GameData_212e738)(*a4 + 8, 49),
       v20 = COERCE_AS(__typeof__(v20),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -3489,7 +3493,7 @@ __int64 ResourceBuilder_b56a20(__int64 a1, __int64 a2, _QWORD* a3, _QWORD* a4)
   v9 = COERCE_AS(__typeof__(v9),
                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v10 = v9;
-  v11 = (*(__int64 (**)(void))GameData_212e778[0])(),
+  v11 = (*(__int64 (**)(__int64))GameData_212e778[0])(v8),
   v9 = COERCE_AS(__typeof__(v9),
                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v12 = ((__int64 (*)(__int64))*GameData_212e780)(v8),
@@ -3657,8 +3661,7 @@ __int64 ResourceBuilder_b594d0(_QWORD* a1, _QWORD* a2, __int64* a3,
     _QWORD* v25;
   } v24_;
 
-  v9 = COERCE_AS(__typeof__(v9),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v9 = COERCE_AS(__typeof__(v9), (unsigned long long)(a2));
   v7 = (*(__int64 (**)(_QWORD))(*(_QWORD*)*a2 + 16LL))(*a2),
   v9 = COERCE_AS(__typeof__(v9),
                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -4152,11 +4155,17 @@ __int64 ResourceBuilder_b5ed80(__int64 a1, __int64* a2, _QWORD* a3, _QWORD* a4,
   unsigned int (*v43)(__int64);
   int v44;
   unsigned int (*v45)(__int64);
-  _QWORD v46[2];
-  __int64 v47;
-  __int64 v48;
-  __int64 v49;
-  __int64 v50;
+  // The source region of the copy, its origin then its size.
+  struct __attribute__((packed, aligned(16))) {
+    _QWORD v46[2];
+    __int64 v47;
+  } v46_;
+  // The target region of the copy.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v48;
+    __int64 v49;
+    __int64 v50;
+  } v48_;
 
   result = ((__int64 (*)(__int64, __int64))*GameData_212e738)(*a2 + 8, 49);
   v10 = eft_g_effectSystem_ptr[0];
@@ -4199,22 +4208,22 @@ __int64 ResourceBuilder_b5ed80(__int64 a1, __int64* a2, _QWORD* a3, _QWORD* a4,
     v23 = (*(__int64 (**)(__int64))(*(_QWORD*)v22 + 40LL))(v22);
     v24 = *v13;
     v25 = v23;
-    LODWORD(v49) = 0;
-    v48 = 0;
-    v26 = v24();
+    LODWORD(v48_.v49) = 0;
+    v48_.v48 = 0;
+    v26 = ((__int64 (*)(__int64))v24)(v25);
     v27 = *v14;
-    HIDWORD(v49) = v26;
-    v50 = v27(v25) | 0x100000000LL;
-    v46[0] = 0;
-    v46[1] = v49;
-    v47 = v50;
+    HIDWORD(v48_.v49) = v26;
+    v48_.v50 = v27(v25) | 0x100000000LL;
+    v46_.v46[0] = 0;
+    v46_.v46[1] = v48_.v49;
+    v46_.v47 = v48_.v50;
     v28 = ((__int64 (*)(__int64))*v13)(v21);
     v29 = *v14;
-    HIDWORD(v46[1]) = v28;
-    LODWORD(v47) = v29(v21);
+    HIDWORD(v46_.v46[1]) = v28;
+    LODWORD(v46_.v47) = v29(v21);
     result = (*(__int64 (**)(__int64, __int64, _QWORD, _QWORD*, __int64, _QWORD,
                              __int64*, _QWORD))GameData_212e870[0])(
-        v11 + 8, v21, 0, v46, v25, 0, &v48, 0);
+        v11 + 8, v21, 0, v46_.v46, v25, 0, &v48_.v48, 0);
   }
 
 LABEL_11:
@@ -4254,22 +4263,22 @@ LABEL_11:
     v39 = (*(__int64 (**)(__int64))(*(_QWORD*)v38 + 32LL))(v38);
     v40 = *v13;
     v41 = v39;
-    LODWORD(v49) = 0;
-    v48 = 0;
+    LODWORD(v48_.v49) = 0;
+    v48_.v48 = 0;
     v42 = ((__int64 (*)(__int64))v40)(v37);
     v43 = *v14;
-    HIDWORD(v49) = v42;
-    v50 = v43(v37) | 0x100000000LL;
-    v46[0] = v48;
-    v46[1] = v49;
-    v47 = v50;
+    HIDWORD(v48_.v49) = v42;
+    v48_.v50 = v43(v37) | 0x100000000LL;
+    v46_.v46[0] = v48_.v48;
+    v46_.v46[1] = v48_.v49;
+    v46_.v47 = v48_.v50;
     v44 = ((__int64 (*)(__int64))*v13)(v41);
     v45 = *v14;
-    HIDWORD(v46[1]) = v44;
-    LODWORD(v47) = v45(v41);
+    HIDWORD(v46_.v46[1]) = v44;
+    LODWORD(v46_.v47) = v45(v41);
     return (*(__int64 (**)(__int64, __int64, _QWORD, _QWORD*, __int64, _QWORD,
                            __int64*, _QWORD))GameData_212e870[0])(
-        v11 + 8, v41, 0, v46, v37, 0, &v48, 0);
+        v11 + 8, v41, 0, v46_.v46, v37, 0, &v48_.v48, 0);
   }
   return result;
 }
@@ -4992,8 +5001,11 @@ __int64 ResourceBuilder_b61dc0(__int64 a1, __int64 a2, _QWORD** a3, __int64* a4)
   void (*v41)(__int64, __int64, _QWORD, __int64*, __int64, _QWORD, __int64*,
               _QWORD);
   __int64 result;
-  __int64 v43;
-  __int128 v44;
+  // The source region, its origin then its size.
+  struct __attribute__((packed)) {
+    __int64 v43;
+    __int128 v44;
+  } v43_;
   struct {
     char gap16_[8];
     __int64 v45;
@@ -5035,7 +5047,7 @@ __int64 ResourceBuilder_b61dc0(__int64 a1, __int64 a2, _QWORD** a3, __int64* a4)
   v17 = (__int64 (**)(void))GameData_212e778[0],
   v38 = COERCE_AS(__typeof__(v38),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  DWORD1(v45_.v46) = (*(__int64 (**)(void))GameData_212e778[0])(),
+  DWORD1(v45_.v46) = (*(__int64 (**)(__int64))GameData_212e778[0])(v16),
   v38 = COERCE_AS(__typeof__(v38),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v18 = (__int64 (**)(__int64))GameData_212e780,
@@ -5045,19 +5057,19 @@ __int64 ResourceBuilder_b61dc0(__int64 a1, __int64 a2, _QWORD** a3, __int64* a4)
     1) = ((unsigned int (*)(__int64))*GameData_212e780)(v16) | 0x100000000LL,
     v38 = COERCE_AS(__typeof__(v38),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v43 = 0;
-  v44 = v45_.v46;
+  v43_.v43 = 0;
+  v43_.v44 = v45_.v46;
   v19 = ((__int64 (*)(__int64))*v17)(v13),
   v38 = COERCE_AS(__typeof__(v38),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v20 = *v18;
-  DWORD1(v44) = v19;
-  DWORD2(v44) = v20(v13),
+  DWORD1(v43_.v44) = v19;
+  DWORD2(v43_.v44) = v20(v13),
   v38 = COERCE_AS(__typeof__(v38),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v21 = GameData_212e870[0];
   (*(void (**)(__int64, __int64, _QWORD, __int64*, __int64, _QWORD, __int64*,
-               _QWORD))GameData_212e870[0])(v7 + 8, v13, 0, &v43, v16, 0,
+               _QWORD))GameData_212e870[0])(v7 + 8, v13, 0, &v43_.v43, v16, 0,
                                             &v45_.v45, 0),
       v38 = COERCE_AS(__typeof__(v38),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -5077,21 +5089,22 @@ __int64 ResourceBuilder_b61dc0(__int64 a1, __int64 a2, _QWORD** a3, __int64* a4)
   v27 = v25;
   LODWORD(v45_.v46) = 0;
   v45_.v45 = 0;
-  v28 = v26(), v38 = COERCE_AS(__typeof__(v38),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v28 = ((__int64 (*)(__int64))v26)(v27),
+  v38 = COERCE_AS(__typeof__(v38),
+                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v29 = *v18;
   DWORD1(v45_.v46) = v28;
   DWORD2(v45_.v46) = v29(v27),
   v38 = COERCE_AS(__typeof__(v38),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   DWORD3(v45_.v46) = 1;
-  v43 = v45_.v45;
-  v44 = v45_.v46;
+  v43_.v43 = v45_.v45;
+  v43_.v44 = v45_.v46;
   v30 = ((__int64 (*)(__int64))*v17)(v23),
   v38 = COERCE_AS(__typeof__(v38),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v31 = *v18;
-  DWORD1(v44) = v30;
+  DWORD1(v43_.v44) = v30;
   v32 = v31(v23),
   v38 = COERCE_AS(__typeof__(v38),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -5099,8 +5112,8 @@ __int64 ResourceBuilder_b61dc0(__int64 a1, __int64 a2, _QWORD** a3, __int64* a4)
                   _QWORD))*v21,
   v38 = COERCE_AS(__typeof__(v38),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  DWORD2(v44) = v32;
-  v33(v7 + 8, v23, 0, &v43, v27, 0, &v45_.v45, 0),
+  DWORD2(v43_.v44) = v32;
+  v33(v7 + 8, v23, 0, &v43_.v43, v27, 0, &v45_.v45, 0),
       v38 = COERCE_AS(__typeof__(v38),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v34 = (*(__int64 (**)(_QWORD*))(*a3[10] + 16LL))(a3[10]),
@@ -5114,24 +5127,25 @@ __int64 ResourceBuilder_b61dc0(__int64 a1, __int64 a2, _QWORD** a3, __int64* a4)
   LODWORD(v23) = v38;
   LODWORD(v45_.v46) = 0;
   v45_.v45 = 0;
-  v39 = v36(), v38 = COERCE_AS(__typeof__(v38),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v39 = ((__int64 (*)(__int64))v36)(v37),
+  v38 = COERCE_AS(__typeof__(v38),
+                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v40 = *v18;
   DWORD1(v45_.v46) = v39;
   DWORD2(v45_.v46) = v40(v37),
   v38 = COERCE_AS(__typeof__(v38),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   DWORD3(v45_.v46) = 1;
-  v44 = v45_.v46;
+  v43_.v44 = v45_.v46;
   v41 = (void (*)(__int64, __int64, _QWORD, __int64*, __int64, _QWORD, __int64*,
                   _QWORD))*v21,
   v38 = COERCE_AS(__typeof__(v38),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  *(_QWORD*)((char*)&v44 + 4) = v11;
-  v43 = v45_.v45;
+  *(_QWORD*)((char*)&v43_.v44 + 4) = v11;
+  v43_.v43 = v45_.v45;
   result = ((__int64 (*)(__int64, __int64, _QWORD, __int64*, __int64, _QWORD,
-                         __int64*, _QWORD))v41)(v7 + 8, v9, 0, &v43, v37, 0,
-                                                &v45_.v45, 0),
+                         __int64*, _QWORD))v41)(v7 + 8, v9, 0, &v43_.v43, v37,
+                                                0, &v45_.v45, 0),
   v38 = COERCE_AS(__typeof__(v38),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   *(_QWORD*)(*eft_g_effectSystem_ptr[0] + 152) = (int)v23;
@@ -5150,21 +5164,25 @@ __int64 ResourceBuilder_b627b0(__int64* a1, __int64 a2, __int64 a3)
     char gap25_[3];
     int v12;
   } v8_;
-  int v13;
-  __int64 v14;
-  int v15;
-  __int64 v16;
-  char v17;
-  int v18;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    int v13;
+    __int64 v14;
+    int v15;
+    __int64 v16;
+    char v17;
+    char gap57_[3];
+    int v18;
+  } v13_;
 
   v3 = *(_QWORD*)(a3 + 24);
-  v18 = 0;
-  v13 = 0;
-  v16 = 0x100000001LL;
-  v17 = 1;
-  v14 = v3;
-  v15 = *(_DWORD*)(a3 + 32);
-  result = GameRoutine_b54ca0_alt1(a2, "ExposureCompDst", (__int64*)&v13);
+  v13_.v18 = 0;
+  v13_.v13 = 0;
+  v13_.v16 = 0x100000001LL;
+  v13_.v17 = 1;
+  v13_.v14 = v3;
+  v13_.v15 = *(_DWORD*)(a3 + 32);
+  result = GameRoutine_b54ca0_alt1(a2, "ExposureCompDst", (__int64*)&v13_.v13);
   *a1 = result;
   if (*(_BYTE*)(a3 + 36) == 1) {
     v8_.v11 = 1;
@@ -5750,8 +5768,10 @@ __int64 ResourceBuilder_b66660(__int64 a1, __int64 a2)
   __int64* v3;
   __int64* v4;
   __int64 v5;
-  _QWORD v7[4];
-  _QWORD* v8;
+  struct {
+    _QWORD v7[4];
+    _QWORD* v8;
+  } v7_;
   _QWORD v9[4];
 
   *(_QWORD*)a1 = a2;
@@ -5767,28 +5787,28 @@ __int64 ResourceBuilder_b66660(__int64 a1, __int64 a2)
   *(_QWORD*)(a1 + 184) = -1;
   GameRoutine_604020(a1 + 192);
   *(_QWORD*)(a1 + 312) = -1;
-  memset(v7, 0, sizeof(v7));
-  GameRoutine_5fc230(v7);
+  memset(v7_.v7, 0, sizeof(v7_.v7));
+  GameRoutine_5fc230(v7_.v7);
   v4 = game_g_frame_clock_ptr[0];
-  GameRoutine_604060(a1 + 64, *game_g_frame_clock_ptr[0] + 568, v7);
+  GameRoutine_604060(a1 + 64, *game_g_frame_clock_ptr[0] + 568, v7_.v7);
   *(_QWORD*)(a1 + 184) = GameRoutine_615760(*(_QWORD*)(*v4 + 552), a1 + 64);
-  v8 = v7;
+  v7_.v8 = v7_.v7;
   memset(v9, 0, sizeof(v9));
-  v7[0] = GameData_1fc6a50;
+  v7_.v7[0] = GameData_1fc6a50;
   GameRoutine_5fc230(v9);
-  if (v8 != nullptr) {
-    (*(void (**)(_QWORD*, _QWORD*))(*v8 + 48LL))(v8, v9);
+  if (v7_.v8 != nullptr) {
+    (*(void (**)(_QWORD*, _QWORD*))(*v7_.v8 + 48LL))(v7_.v8, v9);
   }
   GameRoutine_604060(a1 + 192, *v4 + 568, v9);
   *(_QWORD*)(a1 + 312) = GameRoutine_615760(*(_QWORD*)(*v4 + 552), a1 + 192);
-  if (v8 == v7) {
+  if (v7_.v8 == v7_.v7) {
     v5 = 32;
     goto LABEL_7;
   }
-  if (v8 != nullptr) {
+  if (v7_.v8 != nullptr) {
     v5 = 40;
   LABEL_7:
-    (*(void (**)(__int64))(*v8 + v5))((__int64)v8);
+    (*(void (**)(__int64))(*v7_.v8 + v5))((__int64)v7_.v8);
   }
   return GameRoutine_a91100(v3, *(_QWORD*)(*(_QWORD*)a1 + 312LL),
                             *(_QWORD*)(*(_QWORD*)(*(_QWORD*)a1 + 552LL) + 16LL),
@@ -6989,7 +7009,7 @@ _QWORD* ResourceBuilder_b677a0(_QWORD* result, _QWORD* a2, __int64 a3,
       v39_.v41[0] = 0;
       *(_DWORD*)((char*)v39_.v41 + 7) = 0;
       v11 = (__int64 (**)(void))GameData_212e778[0];
-      LODWORD(v39_.v39) = (*(__int64 (**)(void))GameData_212e778[0])();
+      LODWORD(v39_.v39) = (*(__int64 (**)(__int64))GameData_212e778[0])(v10);
       v12 = (unsigned int (**)(__int64))GameData_212e780;
       HIDWORD(v39_.v39) = ((__int64 (*)(__int64))*GameData_212e780)(v10);
       v13 = ((__int64 (*)(__int64))*GameData_212e8a8)(v10);
@@ -7041,7 +7061,7 @@ _QWORD* ResourceBuilder_b677a0(_QWORD* result, _QWORD* a2, __int64 a3,
       v35 = v33;
       LODWORD(v39_.v40) = 0;
       v39_.v39 = 0;
-      v36 = v34();
+      v36 = ((__int64 (*)(__int64))v34)(v35);
       v37 = *v12;
       HIDWORD(v39_.v40) = v36;
       v39_.v41[0] = v37(v35) | 0x100000000LL;
@@ -7608,8 +7628,10 @@ __int64 ResourceBuilder_b6cef0(__int64* a1, __int64 a2)
   __int64* v6;
   __int64* v7;
   __int64 v8;
-  _QWORD v10[4];
-  _QWORD* v11;
+  struct {
+    _QWORD v10[4];
+    _QWORD* v11;
+  } v10_;
   _QWORD v12[4];
 
   *a1 = a2;
@@ -7631,23 +7653,23 @@ __int64 ResourceBuilder_b6cef0(__int64* a1, __int64 a2)
   a1[24] = 0;
   a1[25] = 0;
   *((_DWORD*)a1 + 52) = 0;
-  v11 = v10;
-  v10[0] = GameData_1fc6f90;
+  v10_.v11 = v10_.v10;
+  v10_.v10[0] = GameData_1fc6f90;
   GameRoutine_5fc230(v12);
-  if (v11 != nullptr) {
-    (*(void (**)(_QWORD*, _QWORD*))(*v11 + 48LL))(v11, v12);
+  if (v10_.v11 != nullptr) {
+    (*(void (**)(_QWORD*, _QWORD*))(*v10_.v11 + 48LL))(v10_.v11, v12);
   }
   v4 = game_g_frame_clock_ptr[0];
   GameRoutine_604060(v2, *game_g_frame_clock_ptr[0] + 568, v12);
   a1[16] = GameRoutine_615760(*(_QWORD*)(*v4 + 552), v2);
-  if (v11 == v10) {
+  if (v10_.v11 == v10_.v10) {
     v5 = 32;
     goto LABEL_7;
   }
-  if (v11 != nullptr) {
+  if (v10_.v11 != nullptr) {
     v5 = 40;
   LABEL_7:
-    (*(void (**)(__int64))(*v11 + v5))((__int64)v11);
+    (*(void (**)(__int64))(*v10_.v11 + v5))((__int64)v10_.v11);
   }
   v6 = a1 + 24;
   GameRoutine_a91100(a1 + 17, *(_QWORD*)(*a1 + 312),
@@ -7723,8 +7745,10 @@ __int64 ResourceBuilder_b6e230(__int64 a1, __int64 a2)
   __int64* v5;
   __int64 result;
   __int64 v7;
-  _QWORD v8[4];
-  _QWORD* v9;
+  struct {
+    _QWORD v8[4];
+    _QWORD* v9;
+  } v8_;
   _QWORD v10[4];
 
   *(_QWORD*)a1 = a2;
@@ -7749,26 +7773,26 @@ __int64 ResourceBuilder_b6e230(__int64 a1, __int64 a2)
   GameRoutine_a91100((__int64*)(a1 + 64), *(_QWORD*)(*(_QWORD*)a1 + 312LL),
                      *(_QWORD*)(*(_QWORD*)(*(_QWORD*)a1 + 552LL) + 16LL), 72);
   memset(v10, 0, sizeof(v10));
-  v8[0] = GameData_1fc7110;
-  v9 = v8;
+  v8_.v8[0] = GameData_1fc7110;
+  v8_.v9 = v8_.v8;
   GameRoutine_5fc230(v10);
-  if (v9 != nullptr) {
-    (*(void (**)(_QWORD*, _QWORD*))(*v9 + 48LL))(v9, v10);
+  if (v8_.v9 != nullptr) {
+    (*(void (**)(_QWORD*, _QWORD*))(*v8_.v9 + 48LL))(v8_.v9, v10);
   }
   v5 = game_g_frame_clock_ptr[0];
   GameRoutine_604060(a1 + 120, *game_g_frame_clock_ptr[0] + 568, v10);
   *(_QWORD*)(a1 + 240) = GameRoutine_615760(*(_QWORD*)(*v5 + 552), a1 + 120);
-  result = (__int64)v9;
-  if (v9 == v8) {
+  result = (__int64)v8_.v9;
+  if (v8_.v9 == v8_.v8) {
     v7 = 32;
   }
   else {
-    if (v9 == nullptr) {
+    if (v8_.v9 == nullptr) {
       return result;
     }
     v7 = 40;
   }
-  return (*(__int64 (**)(__int64))(*v9 + v7))((__int64)v9);
+  return (*(__int64 (**)(__int64))(*v8_.v9 + v7))((__int64)v8_.v9);
 }
 
 __int64 ResourceBuilder_b6e370(__int64 a1, __int64 a2)
@@ -7930,22 +7954,14 @@ __int64 ResourceBuilder_b6e4e0(__int64 a1, _QWORD* a2, _QWORD* a3, __int64* a4,
     _QWORD* v69;
   } v68_;
 
-  v12 = COERCE_AS(__typeof__(v12),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v16 = COERCE_AS(__typeof__(v16),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v35 = COERCE_AS(__typeof__(v35),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v39 = COERCE_AS(__typeof__(v39),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v43 = COERCE_AS(__typeof__(v43),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v47 = COERCE_AS(__typeof__(v47),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v55 = COERCE_AS(__typeof__(v55),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v59 = COERCE_AS(__typeof__(v59),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v12 = COERCE_AS(__typeof__(v12), (unsigned long long)(a2)),
+  v16 = COERCE_AS(__typeof__(v16), (unsigned long long)(a2)),
+  v35 = COERCE_AS(__typeof__(v35), (unsigned long long)(a2)),
+  v39 = COERCE_AS(__typeof__(v39), (unsigned long long)(a2)),
+  v43 = COERCE_AS(__typeof__(v43), (unsigned long long)(a2)),
+  v47 = COERCE_AS(__typeof__(v47), (unsigned long long)(a2)),
+  v55 = COERCE_AS(__typeof__(v55), (unsigned long long)(a2)),
+  v59 = COERCE_AS(__typeof__(v59), (unsigned long long)(a2));
   v10 = (*(__int64 (**)(_QWORD))(*(_QWORD*)*a3 + 16LL))(*a3),
   v12 = COERCE_AS(__typeof__(v12),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -9066,10 +9082,8 @@ __int64 ResourceBuilder_b6f2d0(_QWORD* a1, _QWORD* a2, __int64* a3,
     _QWORD* v31;
   } v30_;
 
-  v10 = COERCE_AS(__typeof__(v10),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v14 = COERCE_AS(__typeof__(v14),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v10 = COERCE_AS(__typeof__(v10), (unsigned long long)(a2)),
+  v14 = COERCE_AS(__typeof__(v14), (unsigned long long)(a2));
   v8 = (*(__int64 (**)(_QWORD))(*(_QWORD*)*a2 + 16LL))(*a2),
   v10 = COERCE_AS(__typeof__(v10),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -9416,12 +9430,9 @@ __int64 ResourceBuilder_b71010(__int64 result, _QWORD* a2, __int64* a3,
   _QWORD* v29;
   _QWORD v30[6];
 
-  v16 = COERCE_AS(__typeof__(v16),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v19 = COERCE_AS(__typeof__(v19),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v23 = COERCE_AS(__typeof__(v23),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v16 = COERCE_AS(__typeof__(v16), (unsigned long long)(a2)),
+  v19 = COERCE_AS(__typeof__(v19), (unsigned long long)(a2)),
+  v23 = COERCE_AS(__typeof__(v23), (unsigned long long)(a2));
   if (*(_DWORD*)a4 != 3) {
     v30[4] = v4;
     v30[5] = v5;
@@ -10030,14 +10041,10 @@ __int64 ResourceBuilder_b76e40(__int64 a1, _QWORD* a2, _QWORD* a3,
   __int64 v27;
   unsigned int v28;
 
-  v12 = COERCE_AS(__typeof__(v12),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v19 = COERCE_AS(__typeof__(v19),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v23 = COERCE_AS(__typeof__(v23),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v28 = COERCE_AS(__typeof__(v28),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v12 = COERCE_AS(__typeof__(v12), (unsigned long long)(a2)),
+  v19 = COERCE_AS(__typeof__(v19), (unsigned long long)(a2)),
+  v23 = COERCE_AS(__typeof__(v23), (unsigned long long)(a2)),
+  v28 = COERCE_AS(__typeof__(v28), (unsigned long long)(a2));
   ((void (*)(__int64, __int64))*GameData_212e738)(*a3 + 8LL, 18),
       v12 = COERCE_AS(__typeof__(v12),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),

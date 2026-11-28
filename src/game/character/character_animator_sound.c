@@ -45,8 +45,10 @@ __int64 snd_fnd_WeakHandle_get(_QWORD, long double);
 __int64 snd_fnd_WeakHandle_isValid(_QWORD);
 __int64 snd_isMuted(__int64*);
 __int64 snd_mute(__int64*, __int64);
-__int64 snd_playAt_ff4e0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
-                         long double, float, float, double, float);
+__attribute__((swiftcall)) void snd_playAt_ff4e0(PSEUDO_X8, _QWORD, _QWORD,
+                                                 _QWORD, _QWORD, _QWORD, _QWORD,
+                                                 long double, float, float,
+                                                 double, float);
 __int64 snd_resumeMute(__int64*, __int64);
 __int64 strstr(_QWORD, _QWORD);
 extern char GameData_1a9f09e;
@@ -315,7 +317,8 @@ LABEL_23:
             if (v60_.v62 != nullptr) {
               if (v60_.v62 == v60_.v60) {
                 *(_QWORD*)(v17 + 64) = v17 + 32;
-                (*(void (**)(_QWORD*))(*v29 + 24LL))(v29);
+                (*(void (**)(_QWORD*, __int64))(*v29 + 24LL))(
+                    v29, (__int64)(v17 + 32));
               }
               else {
                 *(_QWORD*)(v17 + 64) = (*(__int64 (**)(__int64))(
@@ -371,7 +374,8 @@ LABEL_23:
           if (v60_.v62 != nullptr) {
             if (v60_.v62 == v60_.v60) {
               *(_QWORD*)(v34 + 64) = v34 + 32;
-              (*(void (**)(_QWORD*))(*v43 + 24LL))(v43);
+              (*(void (**)(_QWORD*, __int64))(*v43 + 24LL))(
+                  v43, (__int64)(v34 + 32));
             }
             else {
               *(_QWORD*)(v34 + 64) = (*(__int64 (**)(__int64))(
@@ -415,8 +419,8 @@ LABEL_23:
             if (v51 != 0) {
               if (v49 + 32 == v51) {
                 *(_QWORD*)(v50 + 64) = v50 + 32;
-                (*(void (**)(_QWORD))(**(_QWORD**)(v49 + 64) + 24LL))(
-                    *(_QWORD*)(v49 + 64));
+                (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(v49 + 64) + 24LL))(
+                    *(_QWORD*)(v49 + 64), (_QWORD)(v50 + 32));
               }
               else {
                 *(_QWORD*)(v50 + 64) = v51;
@@ -881,7 +885,8 @@ __int64 CharacterAnimatorSound_10f7820(__int64* a1, int* a2, __int64* a3,
     LABEL_13:
       if (v20 == a4) {
         *(_QWORD*)(v17 + 64) = v17 + 32;
-        (*(void (**)(__int64))(*(_QWORD*)v20 + 24LL))(v20);
+        (*(void (**)(_QWORD*, __int64))(*(_QWORD*)v20 + 24LL))(
+            v20, (__int64)(v17 + 32));
         if (v19 == 0) {
           goto LABEL_19;
         }
@@ -972,7 +977,8 @@ void CharacterAnimatorSound_10f7a60(__int64* a1, _QWORD* a2)
       if (v10 != nullptr) {
         if (v8 + 4 == v10) {
           *(_QWORD*)(v9 + 64) = v9 + 32;
-          (*(void (**)(_QWORD))(*(_QWORD*)v8[8] + 24LL))(v8[8]);
+          (*(void (**)(_QWORD, _QWORD))(*(_QWORD*)v8[8] + 24LL))(
+              v8[8], (_QWORD)(v9 + 32));
         }
         else {
           *(_QWORD*)(v9 + 64) = v10;
@@ -1062,7 +1068,7 @@ game_character_CharacterAnimatorSound_CharacterAnimatorSound_lambda0_Invoke(
   unsigned __int8* v34;
   __int64 v35;
   int v36;
-  __int64 v37[2];
+  __int64 v37[25];
   char* v38;
   int v39;
 
@@ -1102,8 +1108,8 @@ game_character_CharacterAnimatorSound_CharacterAnimatorSound_lambda0_Invoke(
         HIDWORD(*(_QWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 8) + 8LL) + 304LL));
     LODWORD(v12) = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 8) + 8LL) + 312LL);
     snd_Fade_Fade_10c830(v37, 0.0);
-    snd_playAt_ff4e0(&GameData_1a9f09e, v8, v37, 0, 65537, 0, v30, v11, v12,
-                     0.0, 1.0);
+    snd_playAt_ff4e0((void*)v31, &GameData_1a9f09e, v8, v37, 0, 65537, 0, v30,
+                     v11, v12, 0.0, 1.0);
     snd_Fade_Destroy_Fade(v37);
     result = GameRoutine_112180(&v35, v31);
     v39 = 4;

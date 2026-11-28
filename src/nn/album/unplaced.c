@@ -21,7 +21,6 @@ extern __int64 SdkData_ebc0f8;
 extern char SdkData_ea1b88;
 __int64 nn_album_1c3300(__int64* a1);
 __int64 nn_album_1c35c0(__int64 a1);
-__int64 nn_album_1c3840();
 __int64 nn_album_1c4930();
 extern _UNKNOWN* SdkData_e4c300;
 extern __int64 SdkData_efd008;
@@ -170,13 +169,6 @@ __int64 nn_album_1c35c0(__int64 a1)
   result = nn_os_SdkRecursiveMutexType_Unlock_plt(*(void**)a1);
   *(_BYTE*)(a1 + 8) = 0;
   return result;
-}
-
-__int64 nn_album_1c3840()
-{
-  return fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_e03d0,
-                                       (__int64)&SdkData_ebc0f8,
-                                       (__int64)&SdkData_e4c300);
 }
 
 __int64 nn_album_1c4930()

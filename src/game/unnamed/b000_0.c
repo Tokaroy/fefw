@@ -7825,7 +7825,7 @@ __int64 GameHr_112550(__int64 a1, __int64 a2, __int64 a3, unsigned int a4,
   (*(void (**)(_QWORD, float))(**(_QWORD**)(a1 + 5624) + 48LL))(
       *(_QWORD*)(a1 + 5624), 5.0);
   (*(void (**)(_QWORD, float))(**(_QWORD**)(a1 + 5624) + 24LL))(
-      *(_QWORD*)(a1 + 5624), 0.8);
+      *(_QWORD*)(a1 + 5624), 0.8f);
   return (*(__int64 (**)(_QWORD, float))(**(_QWORD**)(a1 + 5624) + 16LL))(
       *(_QWORD*)(a1 + 5624), 0.5);
 }

@@ -252,7 +252,7 @@ __int64 SdkRoutine_86da20(_QWORD);
 
 __int64 SdkRoutine_86dba0(_QWORD, _QWORD);
 
-__int64 SdkRoutine_86dca0(_QWORD, _QWORD);
+__int64 SdkRoutine_86dca0(_QWORD, _QWORD, bool, unsigned __int64);
 
 __int64 SdkRoutine_86dcb0(_QWORD);
 
@@ -1268,14 +1268,15 @@ char* SdkHr_4d3740(__int64* a1, char* a2, char* a3, char* a4, __int64 a5)
   return v12;
 }
 
-__int64 SdkHr_4d3c20(__int64 a1, __int64* a2)
+// The acquire_buffer callback hands nonBlocking and requestedSize on.
+__int64 SdkHr_4d3c20(__int64 a1, __int64* a2, bool a3, unsigned __int64 a4)
 {
   __int64 v3;
   __int64 v4;
   __int64 v6;
 
   v6 = 0;
-  v3 = SdkRoutine_86dca0(a1, &v6);
+  v3 = SdkRoutine_86dca0(a1, &v6, a3, a4);
   v4 = 0;
   if ((_DWORD)v3 == 0 && v6 != 0) {
     v4 = SdkRoutine_4d3c80(v6);

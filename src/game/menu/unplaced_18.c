@@ -740,6 +740,7 @@ __int64 game_menu_184c900(__int64 a1)
   __int64 v21;
   __int64 v22;
   __int64 v23;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     _BYTE v24[32];
     _BYTE* v25;
@@ -753,6 +754,7 @@ __int64 game_menu_184c900(__int64 a1)
     __int64* v31;
     char gap136_[8];
     __int64* v32;
+    char gap152_[160];
   } f_;
 
   v1 = *(_QWORD*)(a1 + 336);

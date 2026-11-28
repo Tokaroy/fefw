@@ -25,23 +25,80 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 
-#ifdef HAVE_CONFIG_H
-#include "config.h"
-#endif
+#include "decomp/pseudo_helpers.h"
 
-#include "SigProc_FIX.h"
+#pragma GCC visibility push(hidden)
 
-opus_int32 silk_inner_prod_aligned_scale(
-    const opus_int16 *const     inVec1,             /*    I input vector 1                                              */
-    const opus_int16 *const     inVec2,             /*    I input vector 2                                              */
-    const opus_int              scale,              /*    I number of bits to shift                                     */
-    const opus_int              len                 /*    I vector lengths                                              */
-)
+__int64 silk_inner_prod_aligned_scale(__int64 a1, __int64 a2, char a3, int a4);
+
+__int64 silk_inner_prod_aligned_scale(__int64 a1, __int64 a2, char a3, int a4)
 {
-    opus_int   i;
-    opus_int32 sum = 0;
-    for( i = 0; i < len; i++ ) {
-        sum = silk_ADD_RSHIFT32( sum, silk_SMULBB( inVec1[ i ], inVec2[ i ] ), scale );
+  __int64 v4;
+  __int64 v5;
+  unsigned int v6;
+  __int16* v8;
+  __int16* v9;
+  __int64 v10;
+  int v11;
+  int v12;
+  int v13;
+  int v14;
+  int v15;
+  int v16;
+  int v17;
+  __int16* v18;
+  __int16* v19;
+  int v20;
+  int v21;
+  int v22;
+
+  if (a4 >= 1) {
+    v4 = a4 & 7;
+    if ((unsigned int)a4 >= 8) {
+      v8 = (__int16*)(a2 + 8);
+      v9 = (__int16*)(a1 + 8);
+      v10 = 0;
+      v6 = 0;
+      do {
+        v10 -= 8;
+        v11 = ((*(v8 - 2) * *(v9 - 2)) >> a3) +
+              ((*(v8 - 3) * *(v9 - 3)) >> a3) +
+              ((*(v8 - 4) * *(v9 - 4)) >> a3) + v6;
+        v12 = v8[3];
+        v13 = ((v8[1] * v9[1]) >> a3) + ((*v8 * *v9) >> a3) +
+              ((*(v8 - 1) * *(v9 - 1)) >> a3);
+        v14 = v8[2];
+        v8 += 8;
+        v15 = v13 + v11;
+        v16 = v14 * v9[2];
+        v17 = v9[3];
+        v9 += 8;
+        v6 = ((v12 * v17) >> a3) + (v16 >> a3) + v15;
+      } while (-(__int64)(a4 & 0x7FFFFFF8) != v10);
+      v5 = -v10;
+      if ((a4 & 7) == 0) {
+        return v6;
+      }
     }
-    return sum;
+    else {
+      v5 = 0;
+      v6 = 0;
+      if ((a4 & 7) == 0) {
+        return v6;
+      }
+    }
+    v18 = (__int16*)(a2 + 2 * v5);
+    v19 = (__int16*)(a1 + 2 * v5);
+    do {
+      v21 = *v19++;
+      v20 = v21;
+      v22 = *v18++;
+      --v4;
+      v6 += (v22 * v20) >> a3;
+    } while (v4 != 0);
+    return v6;
+  }
+  return 0;
 }
+
+#pragma GCC visibility pop

@@ -583,6 +583,7 @@ void game_combat_10a51c0(float32x4_t* a1, float a2)
   __int64 v201;
   float32x4_t v202;
   int8x16_t v203;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     char gap0_[176];
     float32x4_t v204;
@@ -591,6 +592,7 @@ void game_combat_10a51c0(float32x4_t* a1, float a2)
     int8x16_t v206;
     __int64 v207;
     __int64 v208;
+    char gap240_[168];
   } f_;
 
   v3 = (__int64)a1;

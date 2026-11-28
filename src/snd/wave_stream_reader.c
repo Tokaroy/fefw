@@ -34,10 +34,12 @@ WaveStreamReader_Unknown9_alt1(__int64 a1, __int64 a2, int a3, __int64 a4,
                                __int64 a5,
                                __int64 a6) __asm__("WaveStreamReader_Unknown9");
 bool WaveStreamReader_Unknown11(__int64 a1, int a2);
+__int64 WaveStreamReader_Unknown12(__int64 a1);
 __int64 WaveStreamReader_Unknown13(__int64 a1);
 __int64 WaveStreamReader_Unknown14(__int64 a1, int a2);
-bool WaveStreamReader_GetSubTypeCount(__int64 a1, int a2, int a3, int a4);
+bool WaveStreamReader_Unknown15(__int64 a1, int a2, int a3, int a4);
 __int64 WaveStreamReader_18d1e0(__int64 a1);
+__int64 WaveStreamReader_Unknown17(__int64 a1);
 __int64 WaveStreamReader_Unknown10_alt1(
     __int64 a1, __int64 a2, int a3, __int64 a4, __int64 a5,
     __int64 a6) __asm__("WaveStreamReader_Unknown10");
@@ -64,7 +66,7 @@ __int64 memset_alt1(__int64, int, unsigned __int64) __asm__("memset");
 __int64 WaveStreamReader_Unknown9(__int64 a1, __int64 a2, int a3);
 __int64 WaveStreamReader_Unknown10(__int64 a1, __int64 a2, int a3);
 __int64 memset_alt2(_QWORD, _QWORD, _QWORD) __asm__("memset");
-__int64 WaveStreamReader_GetInterfaceCount(__int64 a1);
+__int64 WaveStreamReader_Unknown16(__int64 a1);
 __int64 nn_os_LockMutex_alt2(__int64);
 __int64 nn_os_UnlockMutex_alt3(__int64);
 __int64 snd_fnd_WeakHandle_get_alt2(__int64);
@@ -294,6 +296,8 @@ __int64 WaveStreamReader_Unknown6(__int64 a1, __int64 a2, char a3, char a4,
   GameRoutine_17ca30(v10);
   return nn_os_UnlockMutex(a1 + 120);
 }
+
+bool WaveStreamReader_isLoaded(__int64 a1) { return *(_DWORD*)(a1 + 72) == 3; }
 
 __int64 WaveStreamReader_Unknown8(__int64 a1, int a2, int a3)
 {
@@ -674,6 +678,76 @@ LABEL_47:
   return v44 < 8;
 }
 
+__int64 WaveStreamReader_Unknown12(__int64 a1)
+{
+  _DWORD* v5;
+  __int64 v6;
+  int v7;
+  __int64 v8;
+  _DWORD* v9;
+  __int64 v10;
+  __int64 v11;
+  unsigned __int64 v12;
+  __int64 v13;
+  _DWORD* v14;
+  int v15;
+  unsigned int v16;
+  const char* v17;
+
+  nn_os_LockMutex(a1 + 120);
+  if (*(int*)(a1 + 272) < 1) {
+    v17 = "#SoundLibrary : WaveStreamReader request buffer underflow !!\n";
+    goto LABEL_13;
+  }
+  **(_DWORD**)(a1 + 168) = *(_DWORD*)(a1 + 176 + 12LL * *(int*)(a1 + 276));
+  *(_DWORD*)(*(_QWORD*)(a1 + 168) + 4LL) =
+      *(_DWORD*)(a1 + 176 + 12LL * *(int*)(a1 + 276) + 4);
+  v5 = *(_DWORD**)(a1 + 168);
+  v6 = *(_QWORD*)(a1 + 424 + 8LL * *(int*)(a1 + 448));
+  v7 = *(_DWORD*)(v6 + 8);
+  // The original compares the wrapped words as signed.
+  if ((int)*v5 < v7 ||
+      (v8 = (int)v5[1], (int)(*(_DWORD*)(v6 + 12) + v7) < (int)(v8 + *v5)) ||
+      *(_BYTE*)(v6 + 40) != 1) {
+    v11 = *(_QWORD*)(v6 + 32);
+    *(_DWORD*)(v6 + 24) = 0;
+    *(_QWORD*)(v6 + 8) = 0;
+    *(_QWORD*)(v6 + 16) = 0;
+    memset_alt1(v11, 0, 0x20000u);
+    *(_BYTE*)(v6 + 40) = 0;
+    v12 = (*(int*)(a1 + 448) + 1LL) % 3uLL;
+    *(_DWORD*)(a1 + 448) = v12;
+    v13 = *(_QWORD*)(a1 + 424 + 8 * v12);
+    v14 = *(_DWORD**)(a1 + 168);
+    v15 = *(_DWORD*)(v13 + 8);
+    if ((int)*v14 >= v15) {
+      v8 = (int)v14[1];
+      if ((int)(*(_DWORD*)(v13 + 12) + v15) >= (int)(v8 + *v14) &&
+          *(_BYTE*)(v13 + 40) == 1) {
+        v9 = v14 + 3;
+        v10 = *(_QWORD*)(v13 + 32) + (int)(*v14 - v15);
+        goto LABEL_10;
+      }
+    }
+    v17 = "#SoundLibrary : WaveStreamReader exchange buffer no hit cache !!\n";
+  LABEL_13:
+    (*(void (**)(_QWORD, const char*))(**(_QWORD**)snd_g_proxy_ptr[0] + 392LL))(
+        *(_QWORD*)snd_g_proxy_ptr[0], v17);
+    v16 = 0;
+    goto LABEL_14;
+  }
+  v9 = v5 + 3;
+  v10 = *(_QWORD*)(v6 + 32) + (int)(*v5 - v7);
+LABEL_10:
+  memcpy_alt1((__int64)v9, v10, v8);
+  v16 = 1;
+  *(_DWORD*)(a1 + 276) = ((unsigned __int8)*(_DWORD*)(a1 + 276) + 1) & 7;
+  --*(_DWORD*)(a1 + 272);
+LABEL_14:
+  nn_os_UnlockMutex(a1 + 120);
+  return v16;
+}
+
 __int64 WaveStreamReader_Unknown13(__int64 a1)
 {
   __int64 v2;
@@ -783,7 +857,7 @@ __int64 WaveStreamReader_Unknown14(__int64 a1, int a2)
   return nn_os_UnlockMutex(a1 + 120);
 }
 
-bool WaveStreamReader_GetSubTypeCount(__int64 a1, int a2, int a3, int a4)
+bool WaveStreamReader_Unknown15(__int64 a1, int a2, int a3, int a4)
 {
   __int64 v8;
   __int64 v9;
@@ -969,7 +1043,7 @@ LABEL_62:
   return v39 < 8;
 }
 
-__int64 WaveStreamReader_GetInterfaceCount(__int64 a1)
+__int64 WaveStreamReader_Unknown16(__int64 a1)
 {
   __int64 v5;
   _DWORD* v6;
@@ -1780,6 +1854,11 @@ __int64 WaveStreamReader_18d1e0(__int64 a1)
       goto LABEL_33;
     }
   }
+}
+
+__int64 WaveStreamReader_Unknown17(__int64 a1)
+{
+  return *(_DWORD*)(a1 + 272);
 }
 
 #pragma GCC visibility pop

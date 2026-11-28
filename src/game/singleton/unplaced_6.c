@@ -122,6 +122,7 @@ __int64 game_singleton_f56f40(float32x4_t* a1)
   float32x4_t* v85;
   __int64 v86;
   __int64 v87;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     union {
       float32x4_t v88;
@@ -145,6 +146,7 @@ __int64 game_singleton_f56f40(float32x4_t* a1)
     __int128 v98;
     __int64 v99;
     __int64 v100;
+    char gap160_[120];
   } f_;
 
   v43 = COERCE_AS(__typeof__(v43),

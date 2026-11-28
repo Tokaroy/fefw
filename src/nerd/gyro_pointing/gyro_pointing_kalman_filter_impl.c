@@ -2033,21 +2033,21 @@ void nerd_gyro_pointing_GyroPointingKalmanFilter_ApplyCorrection(__int64 a1,
   *(_BYTE*)(v9 + v8) = 1;
   v13 = sqrtf((float)((float)((float)(v10 * v10) + (float)(v11 * v11)) +
                       (float)(v12 * v12)) +
-              1.1755e-38f) *
+              1.1754944e-38f) *
         0.5f;
   if ((float)(v13 * v13) <= 0.04f) {
     v14 =
         (float)((float)((float)((float)((float)((float)((float)((float)((float)((float)(v13 *
                                                                                         v13) *
-                                                                                -0.000000025052f) +
-                                                                        0.0000027557f) *
+                                                                                -2.5052108e-8f) +
+                                                                        2.7557319e-6f) *
                                                                 (float)(v13 *
                                                                         v13)) +
-                                                        -0.00019841f) *
+                                                        -0.0001984127f) *
                                                 (float)(v13 * v13)) +
                                         0x1.111112p-7f) *
                                 (float)(v13 * v13)) +
-                        -0.16667f) *
+                        -0.16666667f) *
                 (float)(v13 * v13)) +
         1.0f;
   }
@@ -2343,21 +2343,21 @@ void nerd_gyro_pointing_GyroPointingKalmanFilter_ApplyCorrection(__int64 a1,
   *(_BYTE*)(v9 + v153) = 1;
   v157 = sqrtf((float)((float)((float)(v154 * v154) + (float)(v155 * v155)) +
                        (float)(v156 * v156)) +
-               1.1755e-38f) *
+               1.1754944e-38f) *
          0.5f;
   if ((float)(v157 * v157) <= 0.04f) {
     v158 =
         (float)((float)((float)((float)((float)((float)((float)((float)((float)((float)(v157 *
                                                                                         v157) *
-                                                                                -0.000000025052f) +
-                                                                        0.0000027557f) *
+                                                                                -2.5052108e-8f) +
+                                                                        2.7557319e-6f) *
                                                                 (float)(v157 *
                                                                         v157)) +
-                                                        -0.00019841f) *
+                                                        -0.0001984127f) *
                                                 (float)(v157 * v157)) +
                                         0x1.111112p-7f) *
                                 (float)(v157 * v157)) +
-                        -0.16667f) *
+                        -0.16666667f) *
                 (float)(v157 * v157)) +
         1.0f;
   }

@@ -55,7 +55,7 @@ __int64 GameSubquestData_125b8e0(_QWORD*, const char*, unsigned __int8);
 __int64 GameSubquestData_1267be0(__int64, __int64, __int64, _BYTE*);
 __int64 ProcInst_657850(__int64, __int64, __int64, char, __int64);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
-char* GameRoutine_a4dbe0(__int64, _BYTE*, char);
+char* GameRoutine_a4dbe0(__int64, _BYTE*, char, void*);
 extern _UNKNOWN* GameData_2130b30;
 extern __int64 (*GameData_20fb5d8[])();
 extern __int64 (*GameData_20fb658[])();
@@ -219,7 +219,7 @@ __int64 ReportMenuItem_Yes_Unknown25(__int64 a1)
       v34_.v37 = 0xFFFF0006FFFF0005LL;
       v34_.v51 = 8;
       v34_.v38 = (__int64*)0xFFFF0008FFFF0007LL;
-      v26 = GameRoutine_a4dbe0(v25, v23, 0);
+      v26 = GameRoutine_a4dbe0(v25, v23, 0, &v34_.v34);
       a1 = v24;
     }
     else {
@@ -329,8 +329,12 @@ __int64 ReportMenuItem_Yes_187f3c0(__int64 a1)
   __int64 v7;
   int v8;
   _QWORD v10[2];
-  _QWORD v11[4];
-  _QWORD* v12;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
+  struct {
+    _QWORD v11[4];
+    _QWORD* v12;
+    char gap40_[160];
+  } v11_;
 
   v1 = *(_QWORD*)(a1 + 8);
   if (*(_QWORD*)(v1 + 152) != 0) {
@@ -341,37 +345,37 @@ __int64 ReportMenuItem_Yes_187f3c0(__int64 a1)
     goto LABEL_14;
   }
   v4 = v3;
-  v11[0] = GameData_20fb6d8;
-  v11[1] = a1;
-  v12 = v11;
-  game_ProcList_Call_9bcfa0(v3, v11);
-  if (v12 == v11) {
+  v11_.v11[0] = GameData_20fb6d8;
+  v11_.v11[1] = a1;
+  v11_.v12 = v11_.v11;
+  game_ProcList_Call_9bcfa0(v3, v11_.v11);
+  if (v11_.v12 == v11_.v11) {
     v5 = 32;
     goto LABEL_8;
   }
-  if (v12 != nullptr) {
+  if (v11_.v12 != nullptr) {
     v5 = 40;
   LABEL_8:
-    (*(void (**)(__int64))(*v12 + v5))((__int64)v12);
+    (*(void (**)(__int64))(*v11_.v12 + v5))((__int64)v11_.v12);
   }
-  v11[0] = GameData_20fb758;
-  v11[1] = a1;
-  v12 = v11;
-  game_ProcList_Call_9bcfa0(v4, v11);
-  if (v12 == v11) {
+  v11_.v11[0] = GameData_20fb758;
+  v11_.v11[1] = a1;
+  v11_.v12 = v11_.v11;
+  game_ProcList_Call_9bcfa0(v4, v11_.v11);
+  if (v11_.v12 == v11_.v11) {
     v6 = 32;
     goto LABEL_13;
   }
-  if (v12 != nullptr) {
+  if (v11_.v12 != nullptr) {
     v6 = 40;
   LABEL_13:
-    (*(void (**)(__int64))(*v12 + v6))((__int64)v12);
+    (*(void (**)(__int64))(*v11_.v12 + v6))((__int64)v11_.v12);
   }
 LABEL_14:
-  snd_Fade_Fade_10c830(v11, 0.0f);
-  snd_play_ff2d0((void*)(v10), "SE_SYS_Decide_M", "SE_SYS_Decide_M", v11, 0,
-                 65537, 0, 0.0f, 1.0f);
-  snd_Fade_Destroy_Fade(v11);
+  snd_Fade_Fade_10c830(v11_.v11, 0.0f);
+  snd_play_ff2d0((void*)(v10), "SE_SYS_Decide_M", "SE_SYS_Decide_M", v11_.v11,
+                 0, 65537, 0, 0.0f, 1.0f);
+  snd_Fade_Destroy_Fade(v11_.v11);
   (*(void (**)(__int64, __int64))(*(_QWORD*)a1 + 56LL))(a1, 1);
   *(_DWORD*)(*(_QWORD*)(a1 + 8) + 356LL) |= 4u;
   *(_BYTE*)(a1 + 78) = 1;
@@ -379,10 +383,10 @@ LABEL_14:
   v8 = *(_DWORD*)(v7 + 356);
   *(_BYTE*)(v7 + 648) = 0;
   *(_DWORD*)(v7 + 356) = v8 | 2;
-  snd_Fade_Fade_10c830(v11, 0.0f);
-  snd_play_ff2d0((void*)(v10), "SE_SYS_Stamp", "SE_SYS_Stamp", v11, 0, 65537, 0,
-                 0.0f, 1.0f);
-  return snd_Fade_Destroy_Fade(v11);
+  snd_Fade_Fade_10c830(v11_.v11, 0.0f);
+  snd_play_ff2d0((void*)(v10), "SE_SYS_Stamp", "SE_SYS_Stamp", v11_.v11, 0,
+                 65537, 0, 0.0f, 1.0f);
+  return snd_Fade_Destroy_Fade(v11_.v11);
 }
 
 __int64

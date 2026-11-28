@@ -16,8 +16,8 @@ template <typename T>
 [[gnu::visibility("hidden")]] extern U8 GameData_21774d0[];
 [[gnu::visibility("hidden")]] void GameRoutine_c6490();
 [[gnu::visibility("hidden")]] void GameRoutine_1a09f60();
-[[gnu::visibility("hidden")]] void GameRoutine_ec160();
-[[gnu::visibility("hidden")]] void GameRoutine_ebc60();
+[[gnu::visibility("hidden")]] void GameRoutine_ec160(U64 object);
+[[gnu::visibility("hidden")]] void GameRoutine_ebc60(U64 object);
 [[gnu::visibility("hidden")]] void GameRoutine_eb4e0();
 [[gnu::visibility("hidden")]] void GameRoutine_ebfc0();
 [[gnu::visibility("hidden")]] void GameRoutine_ec280();
@@ -1077,12 +1077,12 @@ template <typename T>
   GameRoutine_1a09f60();
 }
 
-[[gnu::visibility("hidden")]] void GameStub_eb3f0() {
-  GameRoutine_ec160();
+[[gnu::visibility("hidden")]] void GameStub_eb3f0(U64 object) {
+  GameRoutine_ec160(object);
 }
 
-[[gnu::visibility("hidden")]] void GameStub_eb400() {
-  GameRoutine_ebc60();
+[[gnu::visibility("hidden")]] void GameStub_eb400(U64 object) {
+  GameRoutine_ebc60(object);
 }
 
 [[gnu::visibility("hidden")]] void GameStub_ebfb0() {
@@ -1973,10 +1973,6 @@ template <typename T>
   return 0;
 }
 
-[[gnu::visibility("hidden")]] bool GameStub_188c80(U64 object) {
-  return At<U32>(object, 0x48) == 3u;
-}
-
 [[gnu::visibility("hidden")]] U32 GameStub_188ea0() {
   return 1;
 }
@@ -2147,6 +2143,11 @@ template <typename T>
 
 [[gnu::visibility("hidden")]] U64 GameStub_194210(U64 object) {
   return At<U64>(object, 0x18);
+}
+
+[[gnu::visibility("hidden")]] U32 GameStub_1bdf20(U64 object) {
+  U64 type = At<U64>(object, 0x8);
+  return type != 0 ? At<U32>(type, 0x38) : 4u;
 }
 
 [[gnu::visibility("hidden")]] U64 GameStub_1c33e0() {
@@ -2372,6 +2373,10 @@ template <typename T>
   return At<U64>(object, 0x0) != 0;
 }
 
+[[gnu::visibility("hidden")]] U64 GameStub_283a90(U64 object) {
+  return At<U64>(object, 0x8);
+}
+
 [[gnu::visibility("hidden")]] U64 GameStub_283aa0(U64 object) {
   return At<U64>(object, 0x10);
 }
@@ -2398,6 +2403,14 @@ template <typename T>
 
 [[gnu::visibility("hidden")]] bool GameStub_283cd0(U64 object) {
   return At<U64>(object, 0x20) != 0;
+}
+
+[[gnu::visibility("hidden")]] U64 GameStub_283ce0(U64 object) {
+  return At<U64>(object, 0x28);
+}
+
+[[gnu::visibility("hidden")]] U64 GameStub_283cf0(U64 object) {
+  return At<U64>(object, 0x28);
 }
 
 [[gnu::visibility("hidden")]] bool GameStub_283d50(U64 object) {
@@ -2936,6 +2949,9 @@ template <typename T>
   GameRoutine_2afd50();
 }
 
+[[gnu::visibility("hidden")]] void GameStub_2b3250() {
+}
+
 [[gnu::visibility("hidden")]] void GameStub_2b3260() {
 }
 
@@ -2956,6 +2972,9 @@ template <typename T>
 
 [[gnu::visibility("hidden")]] U64 GameStub_2b3cb0(U64 object) {
   return At<U64>(At<U64>(object, 0x8), 0x20);
+}
+
+[[gnu::visibility("hidden")]] void GameStub_2b4940() {
 }
 
 [[gnu::visibility("hidden")]] void GameStub_2b4a10() {

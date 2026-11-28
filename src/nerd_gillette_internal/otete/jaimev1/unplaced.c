@@ -727,7 +727,7 @@ bool nerd_gillette_internal_otete_jaimev1_Serialize_744460(float* a1,
           LABEL_39:
             *a1 = (float)((float)((float)(v41 | v39 |
                                           (unsigned __int64)(4 * v40)) *
-                                  0.0000038147f) *
+                                  3.814712e-6f) *
                           143900.0f) +
                   100.0f;
             return v5 > 0x11;

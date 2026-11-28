@@ -25,31 +25,64 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 
-#ifdef HAVE_CONFIG_H
-#include "config.h"
-#endif
+#include "decomp/pseudo_helpers.h"
 
-#include "SigProc_FIX.h"
-#include "resampler_private.h"
+#pragma GCC visibility push(hidden)
 
-/* Second order AR filter with single delay elements */
-void silk_resampler_private_AR2(
-    opus_int32                      S[],            /* I/O  State vector [ 2 ]          */
-    opus_int32                      out_Q8[],       /* O    Output signal               */
-    const opus_int16                in[],           /* I    Input signal                */
-    const opus_int16                A_Q14[],        /* I    AR coefficients, Q14        */
-    opus_int32                      len             /* I    Signal length               */
-)
+int* silk_resampler_private_AR2(int* result, __int64 a2, __int64 a3,
+                                __int16* a4, int a5);
+
+int* silk_resampler_private_AR2(int* result, __int64 a2, __int64 a3,
+                                __int16* a4, int a5)
 {
-    opus_int32    k;
-    opus_int32    out32;
+  int v5;
+  __int64 v6;
+  __int16* v7;
+  _DWORD* v8;
+  int v9;
+  int v10;
+  int v11;
+  int v12;
+  int v13;
+  int v14;
 
-    for( k = 0; k < len; k++ ) {
-        out32       = silk_ADD_LSHIFT32( S[ 0 ], (opus_int32)in[ k ], 8 );
-        out_Q8[ k ] = out32;
-        out32       = silk_LSHIFT( out32, 2 );
-        S[ 0 ]      = silk_SMLAWB( S[ 1 ], out32, A_Q14[ 0 ] );
-        S[ 1 ]      = silk_SMULWB( out32, A_Q14[ 1 ] );
+  if (a5 >= 1) {
+    v5 = *result;
+    if (a5 == 1) {
+      v6 = 0;
     }
+    else {
+      v7 = (__int16*)(a3 + 2);
+      v8 = (_DWORD*)(a2 + 4);
+      v6 = 0;
+      do {
+        v6 += 2;
+        v9 = v5 + (*(v7 - 1) << 8);
+        *(v8 - 1) = v9;
+        v9 *= 4;
+        v10 = result[1] + ((unsigned __int64)(*a4 * (__int64)v9) >> 16);
+        *result = v10;
+        result[1] = (unsigned __int64)(a4[1] * (__int64)v9) >> 16;
+        v11 = *v7;
+        v7 += 2;
+        v12 = v10 + (v11 << 8);
+        *v8 = v12;
+        v8 += 2;
+        v13 = 4 * v12;
+        v5 = result[1] + ((unsigned __int64)(*a4 * (__int64)(4 * v12)) >> 16);
+        *result = v5;
+        result[1] = (unsigned __int64)(a4[1] * (__int64)v13) >> 16;
+      } while ((a5 & 0x7FFFFFFE) != v6);
+    }
+    if ((a5 & 1) != 0) {
+      v14 = v5 + (*(__int16*)(a3 + 2 * v6) << 8);
+      *(_DWORD*)(a2 + 4 * v6) = v14;
+      v14 *= 4;
+      *result = result[1] + ((unsigned __int64)(*a4 * (__int64)v14) >> 16);
+      result[1] = (unsigned __int64)(a4[1] * (__int64)v14) >> 16;
+    }
+  }
+  return result;
 }
 
+#pragma GCC visibility pop

@@ -22,6 +22,8 @@
 
 #include <nandroid/utils/Log.h>
 
+#include <nn/movie/detail/movie_thread_manager.hpp>
+#include <nn/os/thread_info.hpp>
 #include <nn/os/time.hpp>
 
 #include <sys/time.h>
@@ -29,43 +31,37 @@
 #include <nandroid/media/stagefright/foundation/ALooper.h>
 
 #include <nandroid/media/stagefright/foundation/AHandler.h>
-#include <nandroid/media/stagefright/foundation/ALooperRoster.h>
 #include <nandroid/media/stagefright/foundation/AMessage.h>
 
 namespace nandroid {
 
-ALooperRoster gLooperRoster;
+using nn::movie::detail::HeapContext;
+using nn::movie::detail::HeapMemoryManager;
+using nn::movie::detail::ThreadInfo;
+using nn::movie::detail::ThreadManager;
 
-struct ALooper::LooperThread : public Thread {
-    LooperThread(ALooper *looper, bool canCallJava)
-        : Thread(canCallJava),
-          mLooper(looper),
-          mThreadId(NULL) {
+// Every looper thread takes the priority and core mask of this component.
+static const ThreadInfo::ComponentType kLooperComponentType =
+        static_cast<ThreadInfo::ComponentType>(4);
+static const size_t kThreadStackSize = 0x8000;
+static const size_t kThreadStackAlignment = 4096;
+
+static void *allocateThreadStack(HeapContext *heap) {
+    if (ThreadManager::GetInstance()->_IsStackAllocatorConfigured()) {
+        return ThreadManager::GetInstance()->_StackAllocate(
+                kThreadStackSize, kThreadStackAlignment);
     }
+    return nn::movie::detail::AllocateFromHeap(
+            kThreadStackAlignment, kThreadStackSize, heap);
+}
 
-    virtual status_t readyToRun() {
-        mThreadId = androidGetThreadId();
-
-        return Thread::readyToRun();
+static void freeThreadStack(void *stack, HeapContext *heap) {
+    if (ThreadManager::GetInstance()->_IsStackAllocatorConfigured()) {
+        ThreadManager::GetInstance()->_StackFree(stack);
+    } else {
+        nn::movie::detail::FreeToHeap(stack, heap);
     }
-
-    virtual bool threadLoop() {
-        return mLooper->loop();
-    }
-
-    bool isCurrentThread() const {
-        return mThreadId == androidGetThreadId();
-    }
-
-protected:
-    virtual ~LooperThread() {}
-
-private:
-    ALooper *mLooper;
-    android_thread_id_t mThreadId;
-
-    DISALLOW_EVIL_CONSTRUCTORS(LooperThread);
-};
+}
 
 // static
 int64_t ALooper::GetNowUs() {
@@ -73,96 +69,126 @@ int64_t ALooper::GetNowUs() {
 }
 
 ALooper::ALooper()
-    : mRunningLocally(false) {
-    // clean up stale AHandlers. Doing it here instead of in the destructor avoids
-    // the side effect of objects being deleted from the unregister function recursively.
-    gLooperRoster.unregisterStaleHandlers();
+    : mNextHandlerID(0),
+      mThreadStack(NULL),
+      mThread(NULL),
+      mRunning(false),
+      mHeap(NULL) {
+    mHeap = HeapMemoryManager::GetInstance().GetCurrentHeap();
 }
 
 ALooper::~ALooper() {
     stop();
-    // stale AHandlers are now cleaned up in the constructor of the next ALooper to come along
 }
 
 void ALooper::setName(const char *name) {
     mName = name;
+
+    if (mRunning) {
+        nn::os::ThreadType *thread = &mThread->thread;
+        const char *threadName = mName.c_str();
+        if (threadName != NULL) {
+            nn::os::SetThreadName(thread, threadName);
+        }
+    }
 }
 
 ALooper::handler_id ALooper::registerHandler(const sp<AHandler> &handler) {
-    return gLooperRoster.registerHandler(this, handler);
+    Mutex::Autolock autoLock(mLock);
+
+    handler->setID(mNextHandlerID++, this);
+    mHandlers.add(handler->id(), handler);
+
+    return handler->id();
 }
 
 void ALooper::unregisterHandler(handler_id handlerID) {
-    gLooperRoster.unregisterHandler(handlerID);
-}
-
-status_t ALooper::start(bool runOnCallingThread, bool canCallJava) {
-    int32_t priority = PRIORITY_DEFAULT;
-    if (runOnCallingThread) {
-        {
-            Mutex::Autolock autoLock(mLock);
-
-            if (mThread != NULL || mRunningLocally) {
-                return INVALID_OPERATION;
-            }
-
-            mRunningLocally = true;
-        }
-
-        do {
-        } while (loop());
-
-        return OK;
-    }
-
     Mutex::Autolock autoLock(mLock);
 
-    if (mThread != NULL || mRunningLocally) {
+    ssize_t index = mHandlers.indexOfKey(handlerID);
+    if (index < 0) {
+        return;
+    }
+
+    sp<AHandler> handler = mHandlers.valueAt(index).promote();
+    if (handler != NULL) {
+        // The SDK leaves the looper in the handler and only clears its id.
+        handler->setID(0, this);
+    }
+
+    mHandlers.removeItemsAt(index);
+}
+
+// The SDK always runs the loop on a thread of its own and ignores both flags.
+status_t ALooper::start(bool, bool) {
+    Mutex::Autolock autoLock(mLock);
+
+    if (mThread != NULL) {
         return INVALID_OPERATION;
     }
 
-    mThread = new LooperThread(this, canCallJava);
-
-    status_t err = mThread->run(
-            mName.empty() ? "ALooper" : mName.c_str(), priority);
-    if (err != OK) {
-        mThread.clear();
+    void *stack = allocateThreadStack(mHeap);
+    mThreadStack = stack;
+    if (stack == NULL) {
+        return NO_MEMORY;
     }
 
-    return err;
+    int priority = ThreadManager::GetInstance()
+            ->_GetThreadPriorityByComponentType(kLooperComponentType);
+    const char *name = mName.c_str();
+    uint64_t coreMask = ThreadManager::GetInstance()
+            ->_GetThreadCoreMaskByComponentType(kLooperComponentType);
+
+    // The looper thread allocates from the heap of the thread that built
+    // the looper.
+    void (*entry)(void *) = [](void *me) {
+        ALooper *looper = static_cast<ALooper *>(me);
+        HeapMemoryManager::SetCurrentHeap(looper->mHeap);
+        while (looper->loop()) {
+        }
+    };
+
+    if (ThreadManager::_StaticCreate(kLooperComponentType, &mThread, entry,
+            this, stack, kThreadStackSize, priority, name, coreMask,
+            this) != 0 || mThread == NULL) {
+        if (mThreadStack != NULL) {
+            freeThreadStack(mThreadStack, mHeap);
+            mThreadStack = NULL;
+        }
+        return UNKNOWN_ERROR;
+    }
+
+    nn::os::StartThread(&mThread->thread);
+    mRunning = true;
+
+    return OK;
 }
 
 status_t ALooper::stop() {
-    sp<LooperThread> thread;
-    bool runningLocally;
-
-    {
-        Mutex::Autolock autoLock(mLock);
-
-        thread = mThread;
-        runningLocally = mRunningLocally;
-        mThread.clear();
-        mRunningLocally = false;
-    }
-
-    if (thread == NULL && !runningLocally) {
+    if (mThread == NULL) {
         return INVALID_OPERATION;
     }
 
-    if (thread != NULL) {
-        thread->requestExit();
-    }
-
-    mQueueChangedCondition.signal();
     {
-        Mutex::Autolock autoLock(mRepliesLock);
-        mRepliesCondition.broadcast();
+        Mutex::Autolock autoLock(mLock);
+        mRunning = false;
     }
 
-    if (!runningLocally && !thread->isCurrentThread()) {
-        // If not running locally and this thread _is_ the looper thread,
-        // the loop() function will return and never be called again.
-        thread->requestExitAndWait();
+    if (mThread != NULL) {
+        mQueueChangedCondition.signal();
+        nn::os::WaitThread(&mThread->thread);
+        ThreadManager::GetInstance()->_Destroy(mThread);
+        mThread = NULL;
+    }
+
+    if (mThreadStack != NULL) {
+        freeThreadStack(mThreadStack, mHeap);
+        mThreadStack = NULL;
+    }
+
+    {
+        Mutex::Autolock autoLock(mLock);
+        mHandlers.clear();
     }
 
     return OK;
@@ -201,7 +227,7 @@ bool ALooper::loop() {
 
     {
         Mutex::Autolock autoLock(mLock);
-        if (mThread == NULL && !mRunningLocally) {
+        if (!mRunning) {
             return false;
         }
         if (mEventQueue.empty()) {
@@ -213,9 +239,6 @@ bool ALooper::loop() {
 
         if (whenUs > nowUs) {
             int64_t delayUs = whenUs - nowUs;
-            if (delayUs > INT64_MAX / 1000) {
-                delayUs = INT64_MAX / 1000;
-            }
             mQueueChangedCondition.waitRelative(mLock, delayUs * 1000ll);
 
             return true;
@@ -225,12 +248,24 @@ bool ALooper::loop() {
         mEventQueue.erase(mEventQueue.begin());
     }
 
-    event.mMessage->deliver();
+    sp<AHandler> handler;
 
-    // NOTE: It's important to note that at this point our "ALooper" object
-    // may no longer exist (its final reference may have gone away while
-    // delivering the message). We have made sure, however, that loop()
-    // won't be called again.
+    {
+        Mutex::Autolock autoLock(mLock);
+
+        ssize_t index = mHandlers.indexOfKey(event.mMessage->target());
+        if (index < 0) {
+            return true;
+        }
+
+        handler = mHandlers.valueAt(index).promote();
+        if (handler == NULL) {
+            mHandlers.removeItemsAt(index);
+            return true;
+        }
+    }
+
+    handler->onMessageReceived(event.mMessage);
 
     return true;
 }
@@ -242,6 +277,15 @@ sp<AReplyToken> ALooper::createReplyToken() {
 
 // to be called by AMessage::postAndAwaitResponse only
 status_t ALooper::awaitResponse(const sp<AReplyToken> &replyToken, sp<AMessage> *response) {
+    // The looper thread would wait for a message it has to deliver itself,
+    // so the SDK returns OK at once and leaves the response unchanged.
+    ThreadInfo *thread = mThread;
+    if (thread != NULL
+            && nn::os::GetThreadId(nn::os::GetCurrentThread())
+                    == nn::os::GetThreadId(&thread->thread)) {
+        return OK;
+    }
+
     // return status in case we want to handle an interrupted wait
     Mutex::Autolock autoLock(mRepliesLock);
     CHECK(replyToken != NULL);

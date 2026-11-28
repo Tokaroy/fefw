@@ -251,7 +251,8 @@ __int64 StreamSoundPlayer_Unknown2(__int64 a1, __int64 a2, __int64 a3)
       *v16 = *v15;
       *(_QWORD*)(v17 + 8) = v15;
       *v15 = v17;
-      *(_QWORD*)(a1 + 256) = v15 - 1738;
+      v8 = (__int64)(v15 - 1738);
+      *(_QWORD*)(a1 + 256) = v8;
     LABEL_2:
       GameRoutine_29b9e0(v8);
     }

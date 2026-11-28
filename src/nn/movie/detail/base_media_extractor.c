@@ -669,8 +669,7 @@ __int64 nn_movie_detail_BaseMediaExtractor_GetCacheConfig(__int64 a1,
   __int64 v7;
   __int64 v9;
   __int64 v10;
-  _BYTE v11[8];
-  __int64 v12;
+  _QWORD v11[2];
 
   v2 = *(_QWORD*)(a1 + 1328);
   v10 = 0;
@@ -682,9 +681,9 @@ __int64 nn_movie_detail_BaseMediaExtractor_GetCacheConfig(__int64 a1,
                                                       v5, 0) != -12) {
     nandroid_String8_String8_plt_86d890(&v9, "x-cache-config");
     nandroid_String8_String8_plt_86d8a0(v11, &v9);
-    nandroid_String8_String8_plt_86d8a0(&v12, &v10);
+    nandroid_String8_String8_plt_86d8a0(&v11[1], &v10);
     v7 = nandroid_SortedVectorImpl_add_plt(a2, v11);
-    nandroid_String8_Destroy_String8_plt(&v12);
+    nandroid_String8_Destroy_String8_plt(&v11[1]);
     nandroid_String8_Destroy_String8_plt(v11);
     nandroid_String8_Destroy_String8_plt(&v9);
     if (v7 == -12) {

@@ -2,6 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
+void GameRoutine_2afd50(void);
 __int64 GameRoutine_2afd90(__int64, __int64);
 __int64 SoundVoiceNX_14e360(_QWORD);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
@@ -37,6 +38,9 @@ __int64 nn_os_UnlockMutex_alt2(__int64) __asm__("nn_os_UnlockMutex");
 void nn_detail_UnexpectedDefaultImpl_alt1() __asm__(
     "nn_detail_UnexpectedDefaultImpl");
 __int64 EffectLightLimiter_Unknown2(__int64 a1);
+void EffectLightLimiter_Destructor();
+
+void EffectLightLimiter_Destructor() { GameRoutine_2afd50(); }
 
 __int64 EffectLightLimiter_Unknown2(__int64 a1)
 {

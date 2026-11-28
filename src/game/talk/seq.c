@@ -5529,8 +5529,8 @@ __int64 game_talk_Seq_BindFaceEyeBlinkSync_lambda0_Invoke(__int64 a1)
     if (result != 0) {
       v7 = result;
       spine_TrackEntry_setMixDuration(0.0);
-      spine_TrackEntry_setDelay(v7, 0.07);
-      return spine_TrackEntry_setAnimationEnd(v7, 0.3);
+      spine_TrackEntry_setDelay(v7, 0.07f);
+      return spine_TrackEntry_setAnimationEnd(v7, 0.3f);
     }
   }
   return result;

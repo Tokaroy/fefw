@@ -5,6 +5,8 @@
 __int64 GameRoutine_2b3520(_QWORD);
 __int64 nn_fs_ReadFile_1a0a620(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 nn_fs_WriteFile(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
+void GameRoutine_651250(void*, unsigned __int64);
+void DirectStream_DeletingDestructor(__int64 a1);
 __int64 DirectStream_Unknown3_2b3a80(__int64 a1);
 __int64 DirectStream_Unknown4_2b3a90(__int64 a1, __int64 a2, __int64 a3,
                                      int* a4);
@@ -13,6 +15,11 @@ __int64 DirectStream_Unknown8_2b3cc0(__int64 a1);
 __int64 DirectStream_Unknown9_2b3cd0(__int64 a1);
 __int64 DirectStream_Unknown10_2b3ce0(__int64 a1);
 __int64 DirectStream_Unknown11_2b3cf0(__int64 a1);
+
+void DirectStream_DeletingDestructor(__int64 a1)
+{
+  GameRoutine_651250((void*)a1, 0x10u);
+}
 
 __int64 DirectStream_Unknown3_2b3a80(__int64 a1)
 {

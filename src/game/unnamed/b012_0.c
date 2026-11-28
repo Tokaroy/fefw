@@ -11698,9 +11698,9 @@ float GameHr_e339c0(__int64 a1)
     }
     if (v58 <= 1) {
       *(float*)(*(_QWORD*)(a1 + 8) + 224LL) =
-          fmaxf(*(float*)(*(_QWORD*)(a1 + 8) + 224LL), 0.05);
+          fmaxf(*(float*)(*(_QWORD*)(a1 + 8) + 224LL), 0.05f);
     }
-    result = fmaxf(*(float*)(v2 + 224), 0.05);
+    result = fmaxf(*(float*)(v2 + 224), 0.05f);
     *(float*)(v2 + 224) = result;
     return result;
   }

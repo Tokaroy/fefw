@@ -129,7 +129,8 @@ __int64 memset_plt_alt1(void* this_, void*, int) __asm__("memset_plt");
 __int64 memset_plt_alt2(__int64, int, unsigned __int64) __asm__("memset_plt");
 __int64 nandroid_AMediaFormat_fromMsg_plt(_QWORD);
 __int64 nandroid_AMessage_AMessage_plt_86da50(void);
-__int64 nandroid_MediaBufferGroup_init_plt(void);
+__int64 nandroid_MediaBufferGroup_init_plt(__int64, unsigned __int64,
+                                           unsigned __int64, unsigned __int64);
 __int64 nandroid_RefBase_decStrong_plt(_QWORD, _QWORD);
 __int64 nandroid_RefBase_incStrong_plt(_QWORD, _QWORD);
 __int64 nandroid_SortedVectorImpl_Destroy_SortedVectorImpl_plt(_QWORD);
@@ -316,7 +317,8 @@ __int64 nn_2c57fc(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4);
 __int64 nn_2c853c(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4);
 __int64 nn_4d33c0(_QWORD* a1);
 bool nn_4d36c0(__int64 a1, __int64 a2, unsigned __int64 a3);
-__int64 nn_4d3c00();
+__int64 nn_4d3c00(__int64 a1, unsigned __int64 a2, unsigned __int64 a3,
+                  unsigned __int64 a4);
 __int64 nn_4d3c80(__int64 a1);
 __int64 nn_4d3e30(__int64 a1, __int64 a2);
 __int64 nn_4d9db0(_QWORD* a1);
@@ -628,9 +630,10 @@ bool nn_4d36c0(__int64 a1, __int64 a2, unsigned __int64 a3)
   return v5 > -1 && a3 > v5;
 }
 
-__int64 nn_4d3c00()
+__int64 nn_4d3c00(__int64 a1, unsigned __int64 a2, unsigned __int64 a3,
+                  unsigned __int64 a4)
 {
-  nandroid_MediaBufferGroup_init_plt();
+  nandroid_MediaBufferGroup_init_plt(a1, a2, a3, a4);
   return 1;
 }
 

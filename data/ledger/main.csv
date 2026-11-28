@@ -6198,11 +6198,11 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 18d490,56,verified,src/snd/wave_stream_reader/cache_buffer.c,CacheBuffer_Destructor
 18d4d0,100,verified,src/snd/wave_stream_reader/cache_buffer.c,CacheBuffer_DeletingDestructor
 18d540,828,verified,src/game/unnamed/b001_0.c,GameHr_18d540
-18d880,2316,verified,src/snd/wave_voice.c,WaveVoice_18d880
+18d880,2320,verified,src/snd/wave_voice.c,WaveVoice_18d880
 18e190,496,verified,src/game/unnamed/b001_1.c,GameHr_18e190
 18e380,680,verified,src/game/unnamed/b001_1.c,GameHr_18e380
 18e630,320,verified,src/snd/wave_voice.c,WaveVoice_18e630
-18e770,304,verified,src/angelscript/angelscript/source/as_typeinfo_impl.c,asCTypeInfo_SetUserData_18e770
+18e770,304,verified,src/snd/wave_voice.c,WaveVoice_Destructor
 18e8a0,8,verified,src/snd/wave_voice.cpp,_ZThn40_N3snd9WaveVoiceD1Ev
 18e8b0,12,verified,src/snd/wave_voice.cpp,_ZThn5592_N3snd9WaveVoiceD1Ev
 18e8c0,48,verified,src/memory/new_delete.cpp,deleting destructor at 0x18e8c0
@@ -8313,8 +8313,8 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 282440,8,verified,src/game/game_trivial.cpp,_Z15GameStub_282440mf
 282450,8,verified,src/game/game_trivial.cpp,_Z15GameStub_282450mf
 282460,12,verified,src/nn/atk/detail/basic_sound.c,BasicSound_282460
-282480,152,verified,src/recastnavigation/Recast/Source/Recast_impl.c,rcCreateHeightfield
-282520,420,verified,src/recastnavigation/Recast/Source/unplaced.c,recastnavigation_Recast_Source_282520
+282480,152,verified,src/nn/atk/detail/basic_sound.c,BasicSound_282480
+282520,420,verified,src/nn/atk/detail/basic_sound.c,BasicSound_282520
 2826d0,116,verified,src/nn/atk/detail/basic_sound.c,BasicSound_2826d0
 282750,116,verified,src/nn/atk/detail/basic_sound.c,BasicSound_282750
 2827d0,108,verified,src/nn/atk/detail/basic_sound.c,BasicSound_2827d0
@@ -8323,7 +8323,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 282880,8,verified,src/game/game_trivial.cpp,_Z15GameStub_282880mm
 282890,28,verified,src/nn/atk/detail/basic_sound.c,BasicSound_DeletingDestructor
 2828b0,4,verified,src/nn/atk/detail/basic_sound.c,BasicSound_Unknown2
-2828c0,4,verified,src/recastnavigation/Recast/Source/Recast.cpp,_ZN9rcContextD2Ev
+2828c0,4,verified,src/nn/atk/detail/basic_sound.c,BasicSound_Unknown9
 2828d0,160,verified,src/game/unnamed/b001_1.c,GameHr_2828d0
 282970,64,verified,src/nn/atk/detail/driver/basic_sound_player.c,BasicSoundPlayer_Unknown2
 2829c0,208,verified,src/nn/atk/detail/driver/basic_sound_player.c,BasicSoundPlayer_Unknown3
@@ -15527,7 +15527,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 566350,12,verified,src/game/game_trivial.cpp,_Z15GameStub_566350v
 566360,280,verified,src/game/unnamed/b002_2.c,GameHr_566360
 5664a0,304,verified,src/game/unnamed/b002_2.c,GameHr_5664a0
-5665e0,980,disputed,src/nn/font/unplaced.c,nn_font_5665e0
+5665e0,472,disputed,src/nn/font/unplaced.c,nn_font_5665e0
 566d50,148,verified,src/game/unnamed/b002_2.c,GameHr_566d50
 566df0,136,verified,src/game/unnamed/b002_2.c,GameHr_566df0
 566e80,2188,verified,src/nn/font/unplaced.c,nn_font_566e80
@@ -15541,7 +15541,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 567d40,12,verified,src/game/game_trivial.cpp,_Z15GameStub_567d40v
 567d60,284,verified,src/game/unnamed/b002_2.c,GameHr_567d60
 567ea0,308,verified,src/game/unnamed/b002_2.c,GameHr_567ea0
-567fe0,1056,verified,src/nn/font/unplaced.c,nn_font_567fe0
+567fe0,1700,verified,src/nn/font/unplaced.c,nn_font_567fe0
 568750,148,verified,src/game/unnamed/b002_2.c,GameHr_568750
 5687f0,136,verified,src/game/unnamed/b002_2.c,GameHr_5687f0
 568880,2200,verified,src/nn/font/unplaced.c,nn_font_568880
@@ -17904,7 +17904,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 632a80,552,verified,src/fs/manager.c,Manager_632a80
 632cc0,8,verified,src/fs/manager.c,Manager_ThreadExecutor_Unknown4
 632cd0,188,verified,src/game/unnamed/b004_1.c,GameHr_632cd0
-632da0,1840,verified,src/game/unnamed/r001_0.c,GameHr_632da0
+632da0,2024,verified,src/game/unnamed/r001_0.c,GameHr_632da0
 633840,320,verified,src/game/unnamed/e001_1.c,GameHr_633840
 633980,324,verified,src/game/unnamed/e001_1.c,GameHr_633980
 633ae0,1244,verified,src/fs/unplaced_11.c,fs_633ae0
@@ -48594,7 +48594,7 @@ fc9c70,4,verified,src/game/facility/anonymous/showman_seq_base.c,ShowmanSeqBase_
 fc9c80,172,verified,src/game/unnamed/r005_0.c,GameHr_fc9c80
 fc9d30,216,verified,src/game/unnamed/b014_0.c,GameHr_fc9d30
 fc9e10,8,verified,src/game/game_trivial.cpp,_Z15GameStub_fc9e10v
-fc9e20,116,verified,src/game/facility/anonymous/unplaced.c,game_facility_anonymous_fc9e20
+fc9e20,156,verified,src/game/facility/anonymous/unplaced.c,game_facility_anonymous_fc9e20
 fc9ec0,4,verified,src/game/game_trivial.cpp,_Z15GameStub_fc9ec0v
 fc9ee0,172,verified,src/game/unnamed/e005_4.c,GameHr_fc9ee0
 fca040,172,verified,src/game/unnamed/e005_4.c,GameHr_fca040
@@ -83323,7 +83323,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1885bc0,232,verified,src/ui/control/element_impl.c,Element_1885bc0
 1885dc0,312,verified,src/ui/control/element.c,Element_1885dc0
 1885f00,264,verified,src/ui/control/element_impl.c,Element_1885f00
-1886020,600,verified,src/ui/control/element.c,Element_1886020
+1886020,604,verified,src/ui/control/element.c,Element_1886020
 1886280,8,verified,src/game/game_trivial.cpp,_Z16GameStub_1886280m
 1886290,324,verified,src/ui/control/element_impl.c,Element_1886290
 18863e0,396,verified,src/ui/control/element_impl.c,Element_18863e0
@@ -84219,7 +84219,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 18c12f0,668,verified,src/game/gameui/control/battle_popup_blaze.c,BattlePopupBlaze_18c12f0
 18c1590,124,verified,src/game/gameui/control/battle_popup_blaze.c,BattlePopupBlaze_18c1590
 18c1610,72,verified,src/game/gameui/control/battle_popup_blaze.c,BattlePopupBlaze_18c1610
-18c1660,3680,verified,src/game/gameui/control/battle_popup_blaze.c,BattlePopupBlaze_18c1660
+18c1660,3704,verified,src/game/gameui/control/battle_popup_blaze.c,BattlePopupBlaze_18c1660
 18c25b0,88,verified,src/game/templates/smart_pointer.cpp,_ZNSt3__110shared_ptrIN4game11UnrecoveredILj109EEEED2B8nn210108Ev
 18c2610,16,verified,src/game/game_trivial.cpp,_Z16GameStub_18c2610m
 18c2620,472,verified,src/game/unplaced_26.c,game_18c2620

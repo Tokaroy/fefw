@@ -4,7 +4,7 @@
 
 __int64 memcpy_plt(__int64, __int64, unsigned __int64);
 __int64 memset_plt(__int64, int, unsigned __int64);
-__int64 opus_silk_2f67c0(__int64 result, int, int);
+__int64 silk_bwexpander(__int64 result, int, int);
 __int64 silk_LPC_analysis_filter(__int64, __int64, __int16*, int, int);
 __int64 silk_PLC_energy(__int64, __int64, __int64, __int64, __int64, int*, int,
                         int);
@@ -197,9 +197,9 @@ __int64 opus_silk_2f4420(__int64 a1, int* a2, __int64 a3, int a4)
   LODWORD(f_.v173) = a4;
   f_.v163 = a3;
   v8 = 4LL * (v5 + (int)v4);
-  v9 = (char*)&f_.v160 - ((v8 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+  v9 = (char*)__builtin_alloca((v8 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   v10 = 2 * v4;
-  v11 = (char*)&f_.v160 - ((2 * v4 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+  v11 = (char*)__builtin_alloca((2 * v4 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   v12 = (unsigned int)(*(int*)(a1 + 4272) >> 6);
   f_.v175[0] = *(int*)(a1 + 4268) >> 6;
   f_.v175[1] = v12;
@@ -253,7 +253,7 @@ __int64 opus_silk_2f4420(__int64 a1, int* a2, __int64 a3, int a4)
   }
   v21 = *(__int16*)&v20[v19];
   v22 = *(unsigned __int16*)&v20[v19];
-  opus_silk_2f67c0(a1 + 4210, v15, 64881);
+  silk_bwexpander(a1 + 4210, v15, 64881);
   v23 = *(int*)(a1 + 2340);
   memcpy_plt((__int64)&f_.v176, a1 + 4210, 2 * v23);
   v29 = *(_DWORD*)(a1 + 4184);
@@ -333,8 +333,7 @@ __int64 opus_silk_2f4420(__int64 a1, int* a2, __int64 a3, int a4)
   else {
     v51 = v50;
   }
-  result =
-      memset_plt((__int64)&f_.v160 - ((v8 + 15) & 0xFFFFFFFFFFFFFFF0LL), 0, v8);
+  result = memset_plt((__int64)v9, 0, v8);
   v53 = *(int*)(a1 + 2336);
   v54 = f_.v165;
   v55 = *(int*)(a1 + 2340) + (__int64)v39;

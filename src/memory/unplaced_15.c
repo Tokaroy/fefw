@@ -118,6 +118,7 @@ void memory_e20800(__int64 a1, __int64* a2)
   __int64 v72;
   int v73;
   __int64 v74;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     union {
       float32x4_t v75;
@@ -128,6 +129,7 @@ void memory_e20800(__int64 a1, __int64* a2)
     __int64 v79;
     _QWORD v80[2];
     __int128 v81;
+    char gap64_[168];
   } f_;
 
   v29 = COERCE_AS(__typeof__(v29), PSEUDO_REGISTER(__n128, "v0", "=w"));

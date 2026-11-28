@@ -1921,8 +1921,8 @@ aeab0,20,verified,src/nn/sdk_trivial_wrappers.cpp,_Z13SdkStub_aeab0mm
 aead0,136,verified,src/nn/unplaced_8.c,nn_aead0
 aeb60,104,verified,src/nn/unplaced_8.c,nn_aeb60
 aebd0,64,verified,src/nn/unnamed/s000_0.c,SdkHr_aebd0
-aec40,260,verified,src/nnmusl/setjmp/aarch64/setjmp.s,setjmp
-aed50,228,verified,src/nnmusl/setjmp/aarch64/longjmp.s,longjmp
+aec40,260,verified,src/nnmusl/setjmp/aarch64/setjmp.S,setjmp
+aed50,228,verified,src/nnmusl/setjmp/aarch64/longjmp.S,longjmp
 aee50,208,verified,src/nn/unplaced_3.c,nn_aee50
 aef20,240,verified,src/nn/unplaced_3.c,nn_aef20
 af010,16,verified,src/nnmusl/time/clock_source.c,__nnmusl_clock_unavailable
@@ -4340,7 +4340,6 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 1327a0,96,verified,src/nn/htc/htc_api.cpp,_ZN2nn3htc13GetBridgeDhcpEPiPb
 132800,80,verified,src/nn/htc/htc_api.cpp,_ZN2nn3htc13SetBridgeDhcpEb
 132850,104,verified,src/nn/htc/htc_api.cpp,_ZN2nn3htc23GetBridgeProgramVersionEPiPjm
-1328c0,24,verified,src/nn/htc/unplaced.c,nn_htc_1328c0
 1328e0,444,verified,src/nn/htc/htc_target_environment_variable.cpp,_ZN2nn3htc34GetTargetEnvironmentVariableLengthEPmPKc
 132aa0,184,verified,src/nn/htc/htc_target_environment_variable_impl.c,htc_target_environment_variable_132aa0
 132b80,472,verified,src/nn/htc/htc_target_environment_variable.cpp,_ZN2nn3htc28GetTargetEnvironmentVariableEPmPcmPKc
@@ -5632,7 +5631,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 170660,404,verified,src/nn/os/reader_writer_lock.cpp,_ZN2nn2os6detail29ReaderWriterLockImplByHorizon16AcquireWriteLockEPNS0_20ReaderWriterLockTypeE
 170800,120,verified,src/nn/os/reader_writer_lock.cpp,_ZN2nn2os6detail29ReaderWriterLockImplByHorizon19TryAcquireWriteLockEPNS0_20ReaderWriterLockTypeE
 170880,204,verified,src/nn/os/reader_writer_lock.cpp,_ZN2nn2os6detail29ReaderWriterLockImplByHorizon16ReleaseWriteLockEPNS0_20ReaderWriterLockTypeE
-170d3c,108,verified,src/nn/os/unplaced.c,nn_os_170d3c
+170d3c,188,verified,src/nn/os/unplaced.c,nn_os_170d3c
 170f90,124,verified,src/nn/os/memory_queries.cpp,_ZN2nn2os20GetRemoteMemoryUsageEv
 171020,388,verified,src/nn/os/remote_region.cpp,_ZN2nn2os6detail19RemoteRegionManager18MapAtRandomAddressEPPvPFNS_6ResultEjPKvmEPFvjS7_mEjmm
 1711c0,168,verified,src/nn/nlibsdk/posix_tls.cpp,pthread_key_create
@@ -5797,12 +5796,13 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 176890,32,verified,src/nn/unnamed/s000_1.c,SdkHr_176890
 1768b0,92,verified,src/nn/unnamed/s000_1.c,SdkHr_1768b0
 176920,8,verified,src/nn/sdk_trivial_forwarders.cpp,_Z14SdkStub_176920m
-176940,72,verified,src/nn/ro/unplaced.c,nn_ro_detail_FindModuleHeader
+176940,116,verified,src/nn/ro/unplaced.c,nn_ro_detail_FindModuleHeader
 176b20,876,verified,src/nn/ro/unplaced.c,unplaced_176b20
 176ee0,760,verified,src/nn/ro/unplaced.c,unplaced_176ee0
 177220,112,verified,src/nn/ro/unplaced.c,unplaced_177220
 177290,16,verified,src/nn/ro/unplaced.c,unplaced_177290
-1774c0,92,verified,src/nn/ro/unplaced.c,unplaced_1774c0
+1772a0,172,verified,src/nn/ro/unplaced.c,_ZN2nn2ro6detail24GetModuleNamePointerImplEPPKcPmm
+1774c0,172,verified,src/nn/ro/unplaced.c,unplaced_1774c0
 177880,364,verified,src/nn/ro/unplaced.c,unplaced_177880
 177a00,24,verified,src/nn/ro/unplaced.c,unplaced_177a00
 177a20,372,verified,src/nn/ro/unplaced.c,nn_ro_ProtectRelro
@@ -9891,6 +9891,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 2345a0,140,verified,src/nn/audio/voice_info_manager.cpp,_ZN2nn5audio16VoiceInfoManager20UpdateVoiceOutStatusEPKNS0_8renderer3ipc5Voice10StatusDataILi0EEE
 2346b0,8,verified,src/nn/sdk_trivial.cpp,_Z14SdkStub_2346b0m
 2346d0,192,verified,src/nn/audio/unplaced.c,nn_audio_2346d0
+234790,8,verified,src/nn/sdk_trivial.cpp,_Z14SdkStub_234790mmm
 2347a0,52,verified,src/nn/audio/unplaced.c,nn_audio_2347a0
 2347e0,48,verified,src/nn/audio/unplaced.c,nn_audio_2347e0
 234810,52,verified,src/nn/audio/unplaced.c,nn_audio_234810
@@ -12048,7 +12049,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 307660,668,verified,src/opus/silk/fixed/find_LTP_FIX.c,silk_find_LTP_FIX
 307a00,1116,verified,src/opus/silk/fixed/find_pitch_lags_FIX.c,silk_find_pitch_lags_FIX
 307e80,1112,verified,src/opus/silk/fixed/find_pred_coefs_FIX.c,silk_find_pred_coefs_FIX
-3083a0,452,verified,src/opus/silk/fixed/unplaced_4.c,opus_silk_fixed_3083a0
+3083a0,452,verified,src/opus/silk/fixed/k2a_FIX.c,silk_k2a
 3085a0,592,verified,src/opus/silk/fixed/unplaced.c,opus_silk_fixed_3085a0
 308800,3796,verified,src/opus/silk/fixed/noise_shape_analysis_FIX.c,silk_noise_shape_analysis_FIX
 309c80,3448,verified,src/opus/silk/fixed/pitch_analysis_core_FIX.c,silk_pitch_analysis_core
@@ -12057,7 +12058,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 30c6a0,796,verified,src/opus/silk/fixed/process_gains_FIX.c,silk_process_gains_FIX
 30c9c0,628,verified,src/opus/silk/fixed/residual_energy_FIX.c,silk_residual_energy_FIX
 30cc40,1004,verified,src/opus/silk/fixed/schur64_FIX.c,silk_schur64
-30d080,636,verified,src/opus/silk/fixed/unplaced_6.c,opus_silk_fixed_30d080
+30d080,636,verified,src/opus/silk/fixed/schur_FIX.c,silk_schur
 30d5e0,244,verified,src/opus/silk/fixed/unplaced.c,opus_silk_fixed_30d5e0
 30d6e0,4,verified,src/opus/silk/fixed/vector_ops_FIX.c,silk_inner_prod_aligned
 30d700,236,verified,src/opus/unplaced.c,opus_30d700
@@ -17260,7 +17261,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 4d74e0,956,verified,src/nn/movie/detail/hls_media_extractor.c,nn_movie_detail_HlsMediaExtractor_SeekTo
 4d78c0,412,verified,src/nn/movie/detail/hls_media_extractor.c,nn_movie_detail_HlsMediaExtractor_GetSampleBufferSize
 4d7a60,716,verified,src/nn/movie/detail/hls_media_extractor.c,nn_movie_detail_HlsMediaExtractor_AdvanceTrack
-4d7dc0,552,verified,src/nn/movie/detail/hls_media_extractor.c,nn_movie_detail_HlsMediaExtractor_ReadSamples
+4d7dc0,644,verified,src/nn/movie/detail/hls_media_extractor.c,nn_movie_detail_HlsMediaExtractor_ReadSamples
 4d8080,408,verified,src/nn/movie/detail/hls_media_extractor.c,nn_movie_detail_HlsMediaExtractor_GetSampleTime
 4d8220,444,verified,src/nn/movie/detail/hls_media_extractor.c,nn_movie_detail_HlsMediaExtractor_GetSampleProperties
 4d8430,88,verified,src/nn/movie/detail/hls_media_extractor.c,nn_movie_detail_HlsMediaExtractor_GetCacheRangeCount
@@ -17383,8 +17384,8 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 4de290,240,verified,src/nandroid/libstagefright/foundation/ALooper.cpp,_ZN8nandroid7ALooper16createReplyTokenEv
 4de380,284,verified,src/nandroid/libstagefright/foundation/ALooper_impl.c,nandroid_ALooper_awaitResponse
 4de4d0,96,verified,src/nandroid/libstagefright/foundation/ALooper_impl.c,nandroid_ALooper_postReply
-4de530,60,verified,src/nandroid/libstagefright/foundation/ALooper.cpp,_ZN8nandroid12SortedVectorINS_16key_value_pair_tIiNS_13ALooperRoster11HandlerInfoEEEED2Ev
-4de570,164,verified,src/nandroid/libstagefright/foundation/ALooper.cpp,_ZN8nandroid12SortedVectorINS_16key_value_pair_tIiNS_13ALooperRoster11HandlerInfoEEEED0Ev
+4de530,60,verified,src/nandroid/libstagefright/foundation/ALooper.cpp,_ZN8nandroid12SortedVectorINS_16key_value_pair_tIiNS_2wpINS_8AHandlerEEEEEED2Ev
+4de570,164,verified,src/nandroid/libstagefright/foundation/ALooper.cpp,_ZN8nandroid12SortedVectorINS_16key_value_pair_tIiNS_2wpINS_8AHandlerEEEEEED0Ev
 4de620,108,verified,src/nandroid/libstagefright/sorted_vector.c,nandroid_SortedVector_do_construct
 4de6a0,84,verified,src/nandroid/libstagefright/sorted_vector.c,nandroid_SortedVector_do_destroy
 4de700,116,verified,src/nandroid/libstagefright/sorted_vector.c,nandroid_SortedVector_do_copy
@@ -18625,7 +18626,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 537860,1216,verified,src/nandroid/libstagefright/mpeg2ts/ATSParser.cpp,_ZN8nandroid9ATSParser6Stream8parsePESEPNS_10ABitReaderEPNS0_9SyncEventE
 537d40,1152,verified,src/nandroid/libstagefright/mpeg2ts/ATSParser.cpp,_ZN8nandroid9ATSParser6Stream13onPayloadDataEjmmjPKhmiPNS0_9SyncEventE
 538340,332,verified,src/nandroid/libstagefright/mpeg2ts/ATSParser.cpp,_ZN8nandroid9ATSParser6Stream23getPesScramblingControlEPNS_10ABitReaderEPi
-538490,688,verified,src/nandroid/libstagefright/mpeg2ts/ATSParser_impl.c,nandroid_ATSParser_Stream_addAudioPresentations
+538490,696,verified,src/nandroid/libstagefright/mpeg2ts/ATSParser_impl.c,nandroid_ATSParser_Stream_addAudioPresentations
 538860,184,verified,src/nandroid/libstagefright/mpeg2ts/ATSParser.cpp,_ZN8nandroid9ATSParser6Stream13getSourceTypeEv
 538920,344,verified,src/nandroid/libstagefright/mpeg2ts/ATSParser.cpp,_ZN8nandroid9ATSParserC2Ej
 538a80,144,verified,src/nandroid/libstagefright/mpeg2ts/ATSParser.cpp,_ZN8nandroid9ATSParserD2Ev
@@ -19559,7 +19560,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 577700,304,verified,src/nandroid/libstagefright/mpeg2ts/AnotherPacketSource.cpp,_ZN8nandroid19AnotherPacketSource28getEstimatedBufferDurationUsEv
 577860,60,verified,src/nn/sdk_trivial_thunks.cpp,_Z14SdkStub_577860m
 5778a0,360,verified,src/nandroid/libstagefright/mpeg2ts/AnotherPacketSource_impl.c,nandroid_AnotherPacketSource_getEstimatedDurationUs
-577a20,360,verified,src/nandroid/libstagefright/mpeg2ts/AnotherPacketSource_impl.c,nandroid_AnotherPacketSource_getBufferedDurationUs_l
+577a20,368,verified,src/nandroid/libstagefright/mpeg2ts/AnotherPacketSource_impl.c,nandroid_AnotherPacketSource_getBufferedDurationUs_l
 577ba0,100,verified,src/nandroid/libstagefright/mpeg2ts/AnotherPacketSource_impl.c,nandroid_AnotherPacketSource_isTargetDurationAvailable
 577c20,104,verified,src/nandroid/libstagefright/mpeg2ts/AnotherPacketSource_impl.c,nandroid_AnotherPacketSource_getBufferedBytes
 577ca0,188,verified,src/nandroid/libstagefright/mpeg2ts/AnotherPacketSource.cpp,_ZN8nandroid19AnotherPacketSource14nextBufferTimeEPl
@@ -23823,7 +23824,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 5f9ed0,332,verified,src/nn/sf/cmif/client/cmif_client_extra_message.cpp,_ZN2nn2sf4hipc6client18Hipc2ProxyKindBaseILNS1_6detail11MessageTypeE6EE7ProcessILb0EJNS0_4cmif6client6detail8InHandleILb0EEENSA_5InRawIjEENSA_6OutRawIjEEEEENS_6ResultEPKNS6_14ProxyKindStateEDpNT0_9ParameterEi
 5fa020,480,verified,src/nn/sf/cmif/client/unplaced_3.c,nn_sf_cmif_client_5fa020
 5fa220,480,verified,src/nn/sf/cmif/client/unplaced_3.c,nn_sf_cmif_client_5fa220
-5fa470,100,disputed,src/nn/unnamed/s003_0.c,SdkHr_5fa470
+5fa470,100,verified,src/nn/unnamed/s003_0.c,SdkHr_5fa470
 5fa4e0,176,verified,src/nn/sf/cmif/client/unplaced_3.c,nn_sf_cmif_client_5fa4e0
 5fa590,504,verified,src/nn/sf/cmif/client/unplaced_3.c,nn_sf_cmif_client_5fa590
 5fa7a0,268,verified,src/nn/unnamed/s003_0.c,SdkHr_5fa7a0
@@ -24051,10 +24052,10 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 601e90,136,verified,src/nvidia/unplaced_2.c,nvidia_601e90
 601f20,244,verified,src/nvidia/unplaced_2.c,nvidia_601f20
 602020,116,verified,src/nvidia/unplaced_2.c,nvidia_602020
-6020a0,28,disputed,src/nn/unnamed/s003_0.c,SdkHr_6020a0
+6020a0,28,verified,src/nn/unnamed/s003_0.c,SdkHr_6020a0
 6020c0,320,verified,src/nvidia/unplaced_2.c,nvidia_6020c0
 6020e0,84,verified,src/nvidia/unplaced_2.c,nvidia_6020e0
-602100,28,disputed,src/nn/unnamed/s003_0.c,SdkHr_602100
+602100,28,verified,src/nn/unnamed/s003_0.c,SdkHr_602100
 602120,292,verified,src/nvidia/unplaced_2.c,nvidia_602120
 602260,128,verified,src/nvidia/unplaced_2.c,nvidia_602260
 6022e0,16,verified,src/nvidia/unplaced_2.c,nvidia_6022e0
@@ -28480,7 +28481,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 6d3c80,564,verified,src/nn/hid/detail/hid_nmouse_transfer_memory_accessor.cpp,_ZNK2nn3hid6detail28NmouseTransferMemoryAccessor28GetStandardMouseNmouseHandleEPNS0_12NmouseHandleE
 6d3ec0,468,verified,src/nn/hid/detail/hid_nmouse_transfer_memory_accessor.cpp,_ZNK2nn3hid6detail28NmouseTransferMemoryAccessor15GetNmouseStatesEPiPNS0_11NmouseStateEiRKNS0_12NmouseHandleE
 6d4180,568,verified,src/nn/hid/detail/hid_nmouse_transfer_memory_accessor.cpp,_ZNK2nn3hid6detail28NmouseTransferMemoryAccessor18GetIndexFromHandleEPhRKNS0_12NmouseHandleE
-6d43c0,468,verified,src/nn/hid/detail/hid_nmouse_transfer_memory_accessor.cpp,_ZNK2nn3hid6detail28NmouseTransferMemoryAccessor24GetNmouseStatesWithDeltaEPiPNS0_6system20NmouseStateWithDeltaEiRKNS0_12NmouseHandleE
+6d43c0,636,verified,src/nn/hid/detail/hid_nmouse_transfer_memory_accessor.cpp,_ZNK2nn3hid6detail28NmouseTransferMemoryAccessor24GetNmouseStatesWithDeltaEPiPNS0_6system20NmouseStateWithDeltaEiRKNS0_12NmouseHandleE
 6d4680,120,verified,src/nn/hid/detail/hid_nmouse_transfer_memory_accessor.cpp,_ZNK2nn3hid6detail28NmouseTransferMemoryAccessor16GetNmouseTypeSetEPNS_4util10BitFlagSetILi32ENS0_10NmouseTypeEEERKNS0_12NmouseHandleE
 6d4700,124,verified,src/nn/hid/detail/hid_nmouse_transfer_memory_accessor.cpp,_ZNK2nn3hid6detail28NmouseTransferMemoryAccessor13GetNmouseInfoEPNS0_6server10NmouseInfoERKNS0_12NmouseHandleE
 6d4780,144,verified,src/nn/hid/detail/hid_nmouse_transfer_memory_accessor.cpp,_ZNK2nn3hid6detail28NmouseTransferMemoryAccessor13GetNpadIdTypeEPjRKNS0_12NmouseHandleE

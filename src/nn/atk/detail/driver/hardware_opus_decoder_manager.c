@@ -19,6 +19,7 @@ _QWORD* HardwareOpusDecoderManager_Unknown2(__int64 a1);
 _QWORD* HardwareOpusDecoderManager_2b93e0(__int64 a1);
 __int64 HardwareOpusDecoderManager_Unknown3(__int64 a1, __int64 a2);
 __int64 HardwareOpusDecoderManager_2b94e0(__int64 a1, __int64 a2);
+__int64 HardwareOpusDecoderManager_Unknown4(__int64 a1);
 
 __int64 HardwareOpusDecoderManager_Destructor(_QWORD* a1)
 {
@@ -107,6 +108,11 @@ __int64 HardwareOpusDecoderManager_2b94e0(__int64 a1, __int64 a2)
   UnitHeap_Unknown3(a1 + 48, v4);
   (**(void (***)(__int64))a2)(a2);
   return GameRoutine_2a4dc0(a1 + 24, a2);
+}
+
+__int64 HardwareOpusDecoderManager_Unknown4(__int64 a1)
+{
+  return *(_DWORD*)(a1 + 132);
 }
 
 #pragma GCC visibility pop
