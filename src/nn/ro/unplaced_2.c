@@ -11,7 +11,7 @@ __int64 nn_ro_detail_LookupGlobalManual_plt(_QWORD, _QWORD);
 __int64 nn_ro_detail_Unexpected_plt(_QWORD);
 extern void (*SdkData_e86fc0[255])();
 unsigned int* ro_api_175060(__int64, void* this_, const char*);
-void SdkRoutine_1a5380(__int64, _DWORD*);
+unsigned int SdkRoutine_1a5380(__int64, _DWORD*, unsigned __int64);
 void nn_ro_175dc0(__int64 a1, __int64 a2, const char* a3);
 
 void nn_ro_175dc0(__int64 a1, __int64 a2, const char* a3)
@@ -164,9 +164,7 @@ LABEL_5:
     v33_.v35 = 0;
     v33_.v33 = 0;
     v32 = 0;
-    SdkRoutine_1a5380((__int64)&v33_.v33, &v32),
-        v9 = COERCE_AS(__typeof__(v9),
-                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+    v9 = SdkRoutine_1a5380((__int64)&v33_, &v32, v7);
     v31 = v9;
     if ((_DWORD)v9 != 0) {
       nn_diag_detail_AbortImpl_plt_858db0(&v31),

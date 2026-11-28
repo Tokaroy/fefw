@@ -15,7 +15,8 @@ __int64 NvOsFree_plt(_QWORD);
 __int64 NvOsFwrite_plt(_QWORD, _QWORD, _QWORD);
 __int64 NvOsVsnprintf_plt(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 NvRmChipGetCapabilityU32_plt(_QWORD, _QWORD);
-__int64 NvRmMemReadStrided_plt(void);
+__int64 NvRmMemReadStrided_plt(__int64, __int64, __int64, __int64, __int64,
+                               __int64, __int64);
 __int64 NvRmMemReadStrided_plt_alt1(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                                     _QWORD,
                                     _QWORD) __asm__("NvRmMemReadStrided_plt");
@@ -681,7 +682,8 @@ __int64 nvrm_surface_query_604960(unsigned int* a1, unsigned int a2,
   v16 = a5;
   if (a1[6] != 0) {
     if (v14 != 1) {
-      return NvRmMemReadStrided_plt();
+      return NvRmMemReadStrided_plt((a1[6]), v6 + a2 + (int)(a1[5]) * a3,
+                                    (a1[5]), a6, a4, a4, a5);
     }
     if (a5 == 0) {
       return 0;

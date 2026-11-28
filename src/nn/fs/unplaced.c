@@ -16,7 +16,7 @@ __int64 SdkRoutine_f3600(__int64, int);
 __int64 SdkRoutine_f42c0();
 __int64 __cxa_guard_acquire_plt(_QWORD);
 __int64 __cxa_guard_release_plt(_QWORD);
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 memchr_plt(_QWORD, _QWORD, _QWORD);
 __int64 memcmp_plt(_QWORD, _QWORD, _QWORD);
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
@@ -228,6 +228,8 @@ __attribute__((swiftcall)) void nn_fs_dc600_alt1(PSEUDO_X8, __int64,
                                                  const char*);
 __int64 nn_fs_dcb60_alt1(__int64*, const char*, __int64, __int64, __int64);
 __int64 strnlen_plt_alt1(__int64, __int64);
+extern _UNKNOWN* SdkData_e4c300;
+__int64 SdkRoutine_f4430();
 
 __int64 nn_fs_Commit(void* this_, const char* const* a2)
 {
@@ -7534,7 +7536,9 @@ nn_fs_detail_DisableSessionForRealtimeOnlyAndChangeSessionCount(void* this_)
        1) == 0 &&
       (unsigned int)__cxa_guard_acquire_plt(&SdkData_eaf490) != 0) {
     SdkRoutine_f42c0();
-    fw_rtld_RegisterCrtDestructor();
+    fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_f4430,
+                                  (__int64)&SdkData_eaf8b0,
+                                  (__int64)&SdkData_e4c300);
     __cxa_guard_release_plt(&SdkData_eaf490);
   }
   v2 = nn_diag_detail_NotNullImpl_plt(&SdkData_eaf8b0);
@@ -7571,7 +7575,9 @@ __int64 nn_fs_detail_EnableSessionForRealtimeOnly(void* this_)
        1) == 0 &&
       (unsigned int)__cxa_guard_acquire_plt(&SdkData_eaf490) != 0) {
     SdkRoutine_f42c0();
-    fw_rtld_RegisterCrtDestructor();
+    fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_f4430,
+                                  (__int64)&SdkData_eaf8b0,
+                                  (__int64)&SdkData_e4c300);
     __cxa_guard_release_plt(&SdkData_eaf490);
   }
   v1 = nn_diag_detail_NotNullImpl_plt(&SdkData_eaf8b0);

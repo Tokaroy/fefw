@@ -1700,7 +1700,7 @@ __int64 nn_font_567fe0(__int64 a1, float* a2, unsigned __int64* a3, int a4)
   float v60;
   float v61;
   float v62;
-  __int64 (*v63)(void);
+  __int64 (*v63)(void*);
   struct {
     __int64 v64;
     __int64 v65;
@@ -2047,13 +2047,13 @@ __int64 nn_font_567fe0(__int64 a1, float* a2, unsigned __int64* a3, int a4)
       if (v13 < 0x1.fffffe0000000p+127f) {
         v23 = v20;
       }
-      v63 = (__int64 (*)(void))v82_.v83;
+      v63 = (__int64 (*)(void*))v82_.v83;
       if ((v82_.v84 & 1) != 0) {
-        v63 = *(__int64 (**)(void))(
+        v63 = *(__int64 (**)(void*))(
             (char*)v82_.v83 +
             *(unsigned __int64*)((char*)&v82_.v82 + (v82_.v84 >> 1)));
       }
-      v31 = v63();
+      v31 = v63((char*)&v82_.v82 + (v82_.v84 >> 1));
       v20 = v82_.v82;
       v29 = v31;
       if (v82_.v82 > v11) {

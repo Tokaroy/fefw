@@ -1524,7 +1524,7 @@ __int64 GameHr_10b5e70(__int64 result, int a2)
         GameData_2235720 = 0;
       }
       else {
-        v8 = 0.2;
+        v8 = 0.2f;
         if ((*(_BYTE*)(v6 + 341) & 1) == 0) {
           v8 = 0.0;
         }

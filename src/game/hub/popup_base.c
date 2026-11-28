@@ -226,6 +226,11 @@ LABEL_42:
       v21 += 2;
       if (v21 == v22) {
         v2 = &GameData_21f3cb8;
+        // The original reads the use count of the kept handle here and
+        // drops the value.
+        if (v19 != 0) {
+          (void)*(volatile __int64*)(v19 + 8);
+        }
         v45 = (__int64)v59_.v59;
         if (v59_.v59 == nullptr) {
           goto LABEL_94;

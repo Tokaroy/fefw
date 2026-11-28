@@ -7,7 +7,7 @@ _BYTE* silk_VQ_WMat_EC_c(_BYTE* result, unsigned int*, int*, _DWORD*, _DWORD*,
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 memset_plt(void* this_, void*, int, unsigned __int64);
 __int64 opus_silk_3014c0_alt1(_QWORD, _QWORD) __asm__("opus_silk_3014c0");
-__int64 silk_biquad_alt_stride1(_QWORD, _QWORD, _QWORD);
+__int64 silk_biquad_alt_stride1(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, int);
 __int64 silk_bwexpander_32(_QWORD, _QWORD, _QWORD);
 __int64 silk_lin2log(unsigned int);
 __int64 silk_log2lin(unsigned int);
@@ -23,7 +23,7 @@ extern _UNKNOWN* SdkData_e878c8;
 extern char* SdkData_e87928;
 __int64 opus_silk_2ecc40(__int64 result, __int64 a2, int a3, int a4,
                          unsigned int a5);
-__int64 opus_silk_2ed790(__int64 result, __int64 a2);
+__int64 opus_silk_2ed790(__int64 result, __int64 a2, int a3);
 void* opus_silk_2ee2e0(void* result, __int64 a2, __int64 a3,
                        unsigned __int64 a4, int a5, int a6);
 __int64 opus_silk_2ef640(__int16* a1, __int16* a2, int a3);
@@ -507,7 +507,7 @@ __int64 opus_silk_2ecc40(__int64 result, __int64 a2, int a3, int a4,
   return result;
 }
 
-__int64 opus_silk_2ed790(__int64 result, __int64 a2)
+__int64 opus_silk_2ed790(__int64 result, __int64 a2, int a3)
 {
   int v2;
   int v3;
@@ -531,21 +531,24 @@ __int64 opus_silk_2ed790(__int64 result, __int64 a2)
   int* v21;
   int v22;
   unsigned __int64 v23;
-  __int64 v24;
-  int v25;
+  // The B_Q28 taps the biquad reads as three words.
+  struct {
+    __int64 v24;
+    int v25;
+  } v24_;
 
   v2 = *(_DWORD*)(result + 12);
   if (v2 == 0) {
     return result;
   }
   v3 = *(_DWORD*)(result + 8);
-  v25 = 0;
+  v24_.v25 = 0;
   v23 = 0;
-  v24 = 0;
+  v24_.v24 = 0;
   v4 = (0x40000 - (v3 << 10)) >> 16;
   if (v4 > 3) {
-    v24 = 0xAA4FADA0552B622LL;
-    v25 = 89306658;
+    v24_.v24 = 0xAA4FADA0552B622LL;
+    v24_.v25 = 89306658;
     v14 = 0x36BDF0A021DA4EDLL;
   }
   else {
@@ -559,10 +562,10 @@ __int64 opus_silk_2ed790(__int64 result, __int64 a2)
               ((unsigned __int64)((__int16)v5 * (v6[3] - (__int64)*v6)) >> 16);
         v20 = v6[4];
         v19 = v6[5];
-        LODWORD(v24) = v18;
-        HIDWORD(v24) =
+        LODWORD(v24_.v24) = v18;
+        HIDWORD(v24_.v24) =
             v20 + ((unsigned __int64)((__int16)v5 * (v20 - v7)) >> 16);
-        v25 = v19 + ((unsigned __int64)((__int16)v5 * (v19 - v17)) >> 16);
+        v24_.v25 = v19 + ((unsigned __int64)((__int16)v5 * (v19 - v17)) >> 16);
         v21 = (int*)&SdkData_c1ef14[v4];
         v12 =
             v21[2] +
@@ -575,9 +578,9 @@ __int64 opus_silk_2ed790(__int64 result, __int64 a2)
         v8 = *v6 + ((unsigned __int64)((v6[3] - (__int64)*v6) * v5) >> 16);
         v9 = v6[4];
         v10 = v6[2] + ((unsigned __int64)((v6[5] - (__int64)v6[2]) * v5) >> 16);
-        LODWORD(v24) = v8;
-        HIDWORD(v24) = v7 + ((unsigned __int64)((v9 - v7) * v5) >> 16);
-        v25 = v10;
+        LODWORD(v24_.v24) = v8;
+        HIDWORD(v24_.v24) = v7 + ((unsigned __int64)((v9 - v7) * v5) >> 16);
+        v24_.v25 = v10;
         v11 = (int*)&SdkData_c1ef14[v4];
         v12 = *v11 + ((unsigned __int64)((v11[2] - (__int64)*v11) * v5) >> 16);
         v13 = v11[1] +
@@ -589,8 +592,8 @@ __int64 opus_silk_2ed790(__int64 result, __int64 a2)
     v15 = (char*)SdkData_e877d8 + 12 * v4;
     v16 = *(_QWORD*)v15;
     LODWORD(v15) = *((_DWORD*)v15 + 2);
-    v24 = v16;
-    v25 = (int)v15;
+    v24_.v24 = v16;
+    v24_.v25 = (int)v15;
     v14 = SdkData_c1ef14[v4];
   }
   v23 = v14;
@@ -600,7 +603,7 @@ LABEL_11:
     v22 = 256;
   }
   *(_DWORD*)(result + 8) = v22;
-  return silk_biquad_alt_stride1(a2, &v24, &v23);
+  return silk_biquad_alt_stride1(a2, &v24_.v24, &v23, result, a2, a3);
 }
 
 void* opus_silk_2ee2e0(void* result, __int64 a2, __int64 a3,

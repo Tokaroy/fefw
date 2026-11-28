@@ -70,7 +70,7 @@ __int64 SdkRoutine_f0720(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                          _QWORD, _QWORD, _QWORD, _QWORD, _DWORD);
 __int64 SdkRoutine_f30a0(_QWORD, _QWORD, _QWORD);
 __int64 SdkRoutine_f3200(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 memset_plt(void* this_, void*, int);
 __int64 memset_plt_alt1(void* this_, void*, int,
@@ -337,6 +337,8 @@ __int64 nn_sf_cmif_client_2b4120_alt1(__int64, __int64, __int64, unsigned int,
                                       unsigned int, unsigned __int64, __int64);
 __int64 nn_sf_cmif_client_2b3cc0(__int64 a1, __int64* a2, int a3, int a4,
                                  char a5, unsigned __int64 a6);
+extern _UNKNOWN* SdkData_e4c300;
+__int64 SdkRoutine_2b0720();
 
 __int64 nn_sf_cmif_client_ecb30(__int64 a1, __int64* a2, unsigned int a3)
 {
@@ -3358,7 +3360,9 @@ __int64 nn_sf_cmif_client_2b4450()
   SdkData_f285e8 = 0;
   SdkData_f284e8 = 16;
   memset_plt((void*)&SdkData_f285f8, nullptr, 1144);
-  return fw_rtld_RegisterCrtDestructor();
+  return fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_2b0720,
+                                       (__int64)&SdkData_f28490,
+                                       (__int64)&SdkData_e4c300);
 }
 
 __int64 nn_sf_cmif_client_2b4680(__int64 a1, __int64 a2, __int64 a3,

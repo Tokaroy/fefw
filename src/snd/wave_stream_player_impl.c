@@ -155,7 +155,7 @@ void WaveStreamPlayer_189fe0(__int64 a1)
       WaveStreamPlayer_18a260(a1);
       break;
     case 9:
-      if ((*(float (**)(__int64))(*(_QWORD*)a1 + 104LL))(a1) < 0.001) {
+      if ((*(float (**)(__int64))(*(_QWORD*)a1 + 104LL))(a1) < 0.001f) {
         if (*(_BYTE*)(a1 + 5610) == 1) {
           (*(void (**)(__int64))(*(_QWORD*)a1 + 1200LL))(a1);
           snd_Fade_Fade_10c830(v12);
@@ -200,7 +200,7 @@ void WaveStreamPlayer_18a260(_BYTE* a1)
     *v2 = 0;
     *((_DWORD*)a1 + 2778) = 9;
   }
-  else if (!((*(float (**)(_BYTE*))(*(_QWORD*)a1 + 104LL))(a1) >= 0.001)) {
+  else if (!((*(float (**)(_BYTE*))(*(_QWORD*)a1 + 104LL))(a1) >= 0.001f)) {
     nn_os_LockMutex(a1 + 11128);
     v3 = WavePlayer_186880((__int64)a1,
                            (int)(float)(*((float*)a1 + 2781) * 1000.0));

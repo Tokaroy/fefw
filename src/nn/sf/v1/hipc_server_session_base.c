@@ -3,8 +3,8 @@
 #pragma GCC visibility push(hidden)
 
 __int64 SdkRoutine_b8cb0(__int64, char);
-unsigned __int128 SdkRoutine_b8cb0_pair(__int64,
-                                        char) __asm__("SdkRoutine_b8cb0");
+unsigned __int128 SdkRoutine_b8cb0_pair(__int64, char,
+                                        __int64) __asm__("SdkRoutine_b8cb0");
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_detail_UnexpectedDefaultImpl_plt_857150(_QWORD);
 __int64 nn_diag_detail_AbortImpl_plt_856170(_QWORD);
@@ -231,7 +231,7 @@ __attribute__((swiftcall)) void hipc_server_session_base_17b580(PSEUDO_X8 x8_,
     }
     v6 = (_BYTE*)result;
     result = ({
-      unsigned __int128 r_ = SdkRoutine_b8cb0_pair(result, v4);
+      unsigned __int128 r_ = SdkRoutine_b8cb0_pair(result, v4, 0);
       v10 = COERCE_AS(__typeof__(v10), (unsigned long long)(r_ >> 64));
       (__int64)(unsigned long long)r_;
     });

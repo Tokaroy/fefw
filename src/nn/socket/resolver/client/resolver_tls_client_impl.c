@@ -6,7 +6,7 @@ __int64 nn_socket_detail_Alloc_plt(_QWORD);
 __int64 nn_socket_detail_Free_plt(_QWORD);
 __int64 nn_socket_resolver_tls_Client__1a28d0();
 __int64 nn_socket_resolver_tls_Client__1a2910(_QWORD*);
-__int64 nn_socket_resolver_tls_GetClientTLS_plt(void);
+__int64 nn_socket_resolver_tls_GetClientTLS_plt(__int64);
 __int64 nn_socket_resolver_tls_Initialize_plt(void* this_);
 __int64 nn_socket_resolver_tls_SetClientTLS_plt(_QWORD, _QWORD);
 __int64 resolver_tls_client_1a2500(__int64* a1);
@@ -19,7 +19,8 @@ __int64 resolver_tls_client_1a2500(__int64* a1)
   __int64 v5;
 
   *a1 = 0;
-  v2 = (void*)nn_socket_resolver_tls_GetClientTLS_plt();
+  v2 = (void*)nn_socket_resolver_tls_GetClientTLS_plt(
+      (__int64)((__int64**)(a1)));
   if ((_DWORD)v2 == 0 && *a1 != 0) {
     return 0;
   }

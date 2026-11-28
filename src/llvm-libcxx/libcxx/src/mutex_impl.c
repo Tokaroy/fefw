@@ -5,7 +5,7 @@
 __int64 SdkRoutine_7e7180(__int64 result);
 __int64 _Unwind_Resume_plt(_QWORD);
 __int64 pthread_mutex_lock_plt(_QWORD);
-__int64 pthread_mutex_trylock_plt(void);
+__int64 pthread_mutex_trylock_plt(__int64);
 __int64
     pthread_mutex_trylock_plt_alt1(_QWORD) __asm__("pthread_mutex_trylock_plt");
 __int64 pthread_mutex_unlock_plt(_QWORD);
@@ -84,7 +84,7 @@ __int64 std___1_timed_mutex_try_lock(void* this_)
 {
   int v3;
 
-  if ((unsigned int)pthread_mutex_trylock_plt() != 0) {
+  if ((unsigned int)pthread_mutex_trylock_plt((__int64)this_) != 0) {
     return 0;
   }
   v3 = *((unsigned __int8*)this_ + 16);

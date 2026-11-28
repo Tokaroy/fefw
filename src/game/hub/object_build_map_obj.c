@@ -61,7 +61,7 @@ _QWORD* ObjectBuildMapObj_Destructor(_QWORD* result)
       v4 |= v7 & v6 & v8;
     } while (v2 != v3);
     if ((v4 & 1) != 0) {
-      result = (_QWORD*)GameRoutine_dfa7a0(result[7], 0.3);
+      result = (_QWORD*)GameRoutine_dfa7a0(result[7], 0.3f);
     }
   }
   v9 = v1[1];

@@ -10,11 +10,11 @@ __int64 opus_silk_590a0_alt1(_QWORD, _QWORD) __asm__("opus_silk_590a0");
 __int64 silk_CNG_Reset(_QWORD);
 __int64 silk_LPC_analysis_filter(__int64, __int64, __int16*, int, int);
 __int64 silk_PLC_Reset(_QWORD);
-__int64 silk_biquad_alt_stride1(_QWORD, _QWORD, _QWORD);
+__int64 silk_biquad_alt_stride1(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, int);
 __int64 silk_decode_signs(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 silk_resampler(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 silk_resampler_init(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 silk_shell_decoder(_QWORD, _QWORD);
+__int64 silk_shell_decoder(_QWORD, _QWORD, int);
 __int64 silk_sum_sqr_shift(_QWORD, _QWORD, _QWORD, _QWORD);
 extern _DWORD MovieData_a61e0[6];
 extern _DWORD MovieData_a6210[6];
@@ -46,7 +46,7 @@ extern __int16 MovieData_a61f8[12];
 int* silk_resampler_private_up2_HQ(int* result, __int64, __int16*, int);
 __int64 opus_silk_445e0(__int64 result, __int64 a2, int a3, int a4,
                         unsigned int a5);
-__int64 opus_silk_45170(__int64 result, __int64 a2);
+__int64 opus_silk_45170(__int64 result, __int64 a2, int a3);
 __int64 opus_silk_45cc0(__int64 result, __int64 a2, __int64 a3, __int64 a4,
                         int a5, int a6);
 __int64 opus_silk_47020(__int16* a1, __int16* a2, int a3);
@@ -542,7 +542,7 @@ __int64 opus_silk_445e0(__int64 result, __int64 a2, int a3, int a4,
   return result;
 }
 
-__int64 opus_silk_45170(__int64 result, __int64 a2)
+__int64 opus_silk_45170(__int64 result, __int64 a2, int a3)
 {
   int v2;
   int v3;
@@ -566,21 +566,24 @@ __int64 opus_silk_45170(__int64 result, __int64 a2)
   int* v21;
   int v22;
   unsigned __int64 v23;
-  __int64 v24;
-  int v25;
+  // The B_Q28 taps the biquad reads as three words.
+  struct {
+    __int64 v24;
+    int v25;
+  } v24_;
 
   v2 = *(_DWORD*)(result + 12);
   if (v2 == 0) {
     return result;
   }
   v3 = *(_DWORD*)(result + 8);
-  v25 = 0;
+  v24_.v25 = 0;
   v23 = 0;
-  v24 = 0;
+  v24_.v24 = 0;
   v4 = (0x40000 - (v3 << 10)) >> 16;
   if (v4 > 3) {
-    v24 = 0xAA4FADA0552B622LL;
-    v25 = 89306658;
+    v24_.v24 = 0xAA4FADA0552B622LL;
+    v24_.v25 = 89306658;
     v14 = 0x36BDF0A021DA4EDLL;
   }
   else {
@@ -594,10 +597,10 @@ __int64 opus_silk_45170(__int64 result, __int64 a2)
               ((unsigned __int64)((__int16)v5 * (v6[3] - (__int64)*v6)) >> 16);
         v20 = v6[4];
         v19 = v6[5];
-        LODWORD(v24) = v18;
-        HIDWORD(v24) =
+        LODWORD(v24_.v24) = v18;
+        HIDWORD(v24_.v24) =
             v20 + ((unsigned __int64)((__int16)v5 * (v20 - v7)) >> 16);
-        v25 = v19 + ((unsigned __int64)((__int16)v5 * (v19 - v17)) >> 16);
+        v24_.v25 = v19 + ((unsigned __int64)((__int16)v5 * (v19 - v17)) >> 16);
         v21 = (int*)&MovieData_a735c[v4];
         v12 =
             v21[2] +
@@ -610,9 +613,9 @@ __int64 opus_silk_45170(__int64 result, __int64 a2)
         v8 = *v6 + ((unsigned __int64)((v6[3] - (__int64)*v6) * v5) >> 16);
         v9 = v6[4];
         v10 = v6[2] + ((unsigned __int64)((v6[5] - (__int64)v6[2]) * v5) >> 16);
-        LODWORD(v24) = v8;
-        HIDWORD(v24) = v7 + ((unsigned __int64)((v9 - v7) * v5) >> 16);
-        v25 = v10;
+        LODWORD(v24_.v24) = v8;
+        HIDWORD(v24_.v24) = v7 + ((unsigned __int64)((v9 - v7) * v5) >> 16);
+        v24_.v25 = v10;
         v11 = (int*)&MovieData_a735c[v4];
         v12 = *v11 + ((unsigned __int64)((v11[2] - (__int64)*v11) * v5) >> 16);
         v13 = v11[1] +
@@ -624,8 +627,8 @@ __int64 opus_silk_45170(__int64 result, __int64 a2)
     v15 = (char*)MovieData_c09e0 + 12 * v4;
     v16 = *(_QWORD*)v15;
     LODWORD(v15) = *((_DWORD*)v15 + 2);
-    v24 = v16;
-    v25 = (int)v15;
+    v24_.v24 = v16;
+    v24_.v25 = (int)v15;
     v14 = MovieData_a735c[v4];
   }
   v23 = v14;
@@ -635,7 +638,7 @@ LABEL_11:
     v22 = 256;
   }
   *(_DWORD*)(result + 8) = v22;
-  return silk_biquad_alt_stride1(a2, &v24, &v23);
+  return silk_biquad_alt_stride1(a2, &v24_.v24, &v23, result, a2, a3);
 }
 
 __int64 opus_silk_45cc0(__int64 result, __int64 a2, __int64 a3, __int64 a4,
@@ -1854,7 +1857,7 @@ __int64 opus_silk_4f690(unsigned int* a1, int a2)
     v9 = (274877907LL * (int)a1[1139]) >> 38;
     v10 = (v9 + ((unsigned int)v9 >> 31)) * v6;
     v11 = 2LL * (int)v10;
-    v12 = &v15[-((v11 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+    v12 = (char*)__builtin_alloca((v11 + 15) & 0xFFFFFFFFFFFFFFF0LL);
     memset_plt(v12, 0, v11);
     v13 = silk_resampler(v15, v12, a1 + 1802, v7);
     v14 =
@@ -2105,16 +2108,16 @@ opus_silk_50640(__int64 a1, __int64 a2, __int64 a3, __int64 a4, int a5)
   v215_.v218 = 0;
   v215_.v215 = 0;
   v215_.v216 = 0;
-  v8 = (char*)&v194_.v194 - ((2 * v5 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+  v8 = (char*)__builtin_alloca((2 * v5 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt(v8, 0, 2 * v5);
   v9 = *(_DWORD*)(a1 + 2328);
   v10 = 4LL * (v9 + (int)v5);
-  v11 = (char*)&v194_.v194 - ((v10 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+  v11 = (char*)__builtin_alloca((v10 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt(v11, 0, v10);
   v12 = 4LL * *(int*)(a1 + 2332);
-  v13 = (char*)&v194_.v194 - ((v12 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+  v13 = (char*)__builtin_alloca((v12 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt(v13, 0, v12);
-  v14 = (int*)((char*)&v194_.v194 - ((v12 + 79) & 0xFFFFFFFFFFFFFFF0LL));
+  v14 = (int*)__builtin_alloca((v12 + 79) & 0xFFFFFFFFFFFFFFF0LL);
   v194_.v202 = *(char*)(a1 + 2791);
   if (v9 >= 1) {
     v15 = *(char*)(a1 + 2794);
@@ -2144,8 +2147,7 @@ opus_silk_50640(__int64 a1, __int64 a2, __int64 a3, __int64 a4, int a5)
       v15 = v19 + *(__int16*)(a4 + v18);
     } while (v16 < *(int*)(a1 + 2328));
   }
-  result = memset_plt((char*)&v194_.v194 - ((v12 + 79) & 0xFFFFFFFFFFFFFFF0LL),
-                      0, v12 + 64);
+  result = memset_plt((char*)v14, 0, v12 + 64);
   v26 = *(_QWORD*)(a1 + 1316);
   v27 = *(_QWORD*)(a1 + 1324);
   v194_.v194 = (_QWORD*)(a1 + 1284);
@@ -2167,13 +2169,13 @@ opus_silk_50640(__int64 a1, __int64 a2, __int64 a3, __int64 a4, int a5)
     v34 = 0;
     v194_.v205 = v8;
     v194_.v195 = v11 + 8;
-    v194_.v208 = (char*)&v194_.v194 - ((v12 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+    v194_.v208 = v13;
     v194_.v209 = v194_.v206 + 16;
     v194_.v210 = v194_.v206 + 96;
     v194_.v211 = v194_.v206 + 32;
     v194_.v201 = a1 + 1348;
     v194_.v203 = v14 + 8;
-    v194_.v204 = (char*)&v194_.v194 - ((v12 + 79) & 0xFFFFFFFFFFFFFFF0LL);
+    v194_.v204 = (char*)v14;
     while (1) {
       v194_.v214 = v33;
       v45 = *(int*)(a1 + 2340);
@@ -3239,7 +3241,7 @@ __int64 opus_silk_52100(__int64 a1, __int64 a2, __int64 a3, unsigned int a4,
         if (v21 < 1) {
           break;
         }
-        silk_shell_decoder(v22, a1);
+        silk_shell_decoder(v22, a1, v21);
         v19 += 0x10000;
         if (--i == 0) {
           goto LABEL_18;
@@ -3886,7 +3888,7 @@ int* opus_silk_575a0(__int64 a1, _WORD* a2, __int16* a3, int a4)
 
   v4 = *(_DWORD*)(a1 + 268);
   v9 = 4LL * v4;
-  v10 = (_QWORD**)((char*)&v34_.v34 - ((v9 + 31) & 0xFFFFFFFFFFFFFFF0LL));
+  v10 = (_QWORD**)((char*)__builtin_alloca((v9 + 31) & 0xFFFFFFFFFFFFFFF0LL));
   if (v9 < 0xFFFFFFFFFFFFFFF0LL) {
     v11 = 4LL * v4;
   }

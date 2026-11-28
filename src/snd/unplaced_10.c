@@ -5,7 +5,7 @@
 __attribute__((swiftcall)) void snd_11d8c0(PSEUDO_X8, __int64 result, __int64,
                                            __int64, _DWORD*, __int64, __int64,
                                            __int64, __int64);
-__int64 GameRoutine_10d050(__int64);
+__int64 GameRoutine_10d050(__int64, __int64);
 __int64 GameRoutine_112180(__int64, __int64);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
 __int64 snd_fnd_WeakHandle_get(__int64);
@@ -88,9 +88,11 @@ __int64 snd_dfd00(__int64 a1, char* a2)
   unsigned int v19;
   __int64 v20;
   __int64 v21;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     _QWORD v23[2];
     char* v24;
+    char gap24_[176];
   } v23_;
 
   nn_os_LockMutex_alt1(a1 + 416);
@@ -101,7 +103,8 @@ __int64 snd_dfd00(__int64 a1, char* a2)
   v5 = (__int64)(v4 + 1);
   v6 = snd_g_memory_ptr[0];
   while (1) {
-    (*(void (**)(__int64))(*(_QWORD*)*v4 + 32LL))(*v4);
+    (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+        *(_QWORD*)*v4 + 32LL))((void*)v23_.v23, *v4);
     v7 = GameRoutine_1a09c70_alt1(a2);
     v8 = LOBYTE(v23_.v23[0]) >> 1;
     if ((v23_.v23[0] & 1) != 0) {
@@ -408,8 +411,8 @@ LABEL_19:
               *(_QWORD*)(v20 + 64) = v25;
               *(_QWORD*)(v20 + 72) = v48 + 8 * v47;
               if (v50 != nullptr) {
-                (*(void (**)(__int64))(*(_QWORD*)snd_g_memory + 24LL))(
-                    snd_g_memory);
+                (*(void (**)(__int64, char*))(*(_QWORD*)snd_g_memory + 24LL))(
+                    snd_g_memory, v50);
               }
             }
             *(_QWORD*)(v20 + 64) = v25;
@@ -505,9 +508,11 @@ __attribute__((swiftcall)) void snd_130790(PSEUDO_X8 x8_, __int64 a1, int a2,
   __int64 v19;
   unsigned int v20;
   int v21;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v25;
     int v26;
+    char gap12_[188];
   } v25_;
   struct {
     _QWORD v27[25];
@@ -543,7 +548,7 @@ __attribute__((swiftcall)) void snd_130790(PSEUDO_X8 x8_, __int64 a1, int a2,
   v27_.v28 = 0x3F80000000000000LL;
   v27_.v29 = 0x1000100000000LL;
   *(_DWORD*)((char*)v27_.v30 + 7) = 0;
-  GameRoutine_10d050((__int64)v27_.v27),
+  GameRoutine_10d050((__int64)v27_.v27, (__int64)&v25_.v25),
       v21 = COERCE_AS(__typeof__(v21), PSEUDO_REGISTER(float, "s0", "=w"));
   v27_.v28 = 0x3F80000000000000LL;
   BYTE4(v27_.v30[0]) = v13;
@@ -678,8 +683,8 @@ _QWORD* snd_130d20(_QWORD* result, unsigned __int64 a2, char a3)
     v14[2] = v26_.v28;
     v26_.v28 = v20;
     if (v15 != 0) {
-      result = (_QWORD*)(*(__int64 (**)(__int64))(*(_QWORD*)snd_g_memory +
-                                                  24LL))(snd_g_memory);
+      result = (_QWORD*)(*(__int64 (**)(__int64, __int64))(
+          *(_QWORD*)snd_g_memory + 24LL))(snd_g_memory, v15);
     }
     if ((a3 & 1) != 0) {
     LABEL_27:

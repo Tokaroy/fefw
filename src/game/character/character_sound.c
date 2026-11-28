@@ -804,7 +804,7 @@ __attribute__((swiftcall)) void CharacterSound_1096110(PSEUDO_X8 x8_,
   } v25_;
 
   v7 = a6 * *(float*)(a1 + 60);
-  if (v7 > 0x0.0p+0f) {
+  if (!(v7 <= 0x0.0p+0f)) {
     v8 = 0x1.0000000000000p+0f;
     if (*GameData_212d168 == 6 || *GameData_212d168 == 1) {
       v10 = *(_DWORD*)(a1 + 128);

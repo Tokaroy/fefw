@@ -6,27 +6,37 @@ __int64 SdkRoutine_87a350();
 __int64 SdkRoutine_87a360();
 __int64 SdkRoutine_87a370(__int64, __int64);
 __int64 SdkRoutine_87a380();
+extern __int64 SdkData_e89100;
 __int64 memcpy_plt(__int64, __int64, unsigned __int64);
 __int64 memset_plt(__int64, int, unsigned __int64);
-__int64 nerd_VibrationDecoder_DoGenerateChunk_plt();
+unsigned __int64 nerd_VibrationDecoder_DoGenerateChunk_plt(void*, int, int, int,
+                                                           int, __int16*);
 float math_732b60(_QWORD*, _DWORD**);
 float math_733a20(_QWORD*, float);
 float math_733f80(_QWORD*, float);
-__int64 nerd_gyro_pointing_6d1310();
+__int64 nerd_gyro_pointing_6d1310(void* this_, float* a2, __int16* a3);
 __int64 nerd_gyro_pointing_6d14c0(void* this_, unsigned int a2, unsigned int a3,
                                   unsigned int a4, unsigned int a5,
                                   __int16* a6);
 void nerd_gyro_pointing_72a940(__int64 a1, __int64 a2, float* a3, __int64 a4);
 
-__int64 nerd_gyro_pointing_6d1310()
+// Takes the four floats of a vibration value, low amplitude, low frequency,
+// high amplitude and high frequency. Frequencies go out as 12.20 fixed point,
+// amplitudes as bytes.
+__int64 nerd_gyro_pointing_6d1310(void* this_, float* a2, __int16* a3)
 {
-  return nerd_VibrationDecoder_DoGenerateChunk_plt();
+  return nerd_VibrationDecoder_DoGenerateChunk_plt(
+      this_, (int)(a2[1] * 0x1.0p+20f), (unsigned int)(a2[0] * 255.0f),
+      (int)(a2[3] * 0x1.0p+20f), (unsigned int)(a2[2] * 255.0f), a3);
 }
 
 __int64 nerd_gyro_pointing_6d14c0(void* this_, unsigned int a2, unsigned int a3,
                                   unsigned int a4, unsigned int a5, __int16* a6)
 {
-  return nerd_VibrationDecoder_DoGenerateChunk_plt();
+  // The frequencies are indices into the table SdkData_e89100 points to.
+  return nerd_VibrationDecoder_DoGenerateChunk_plt(
+      this_, (int)(*(float*)(SdkData_e89100 + 4LL * a2) * 0x1.0p+20f), a3,
+      (int)(*(float*)(SdkData_e89100 + 4LL * a4) * 0x1.0p+20f), a5, a6);
 }
 
 void nerd_gyro_pointing_72a940(__int64 a1, __int64 a2, float* a3, __int64 a4)

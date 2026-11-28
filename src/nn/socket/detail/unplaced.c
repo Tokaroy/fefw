@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 memchr_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_lmem_CreateExpHeap_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_lmem_FreeToExpHeap_plt(_QWORD, _QWORD);
@@ -34,6 +34,8 @@ __int64 nn_socket_detail_194eb0(__int64 a1);
 __int64 nn_socket_detail_19de60();
 __int64 nn_socket_detail_socketPton_19e640(char a1, unsigned __int8* a2,
                                            _DWORD* a3);
+extern _UNKNOWN* SdkData_e4c300;
+__int64 SdkRoutine_f39c0();
 
 __int64 nn_socket_detail_193a10()
 {
@@ -169,7 +171,9 @@ __int64 nn_socket_detail_194eb0(__int64 a1)
 __int64 nn_socket_detail_19de60()
 {
   nn_socket_detail_194c90((__int64)&SdkData_eb8cb8, (__int64)&SdkData_eb8cb8);
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_f39c0,
+                                (__int64)&SdkData_eb8cb8,
+                                (__int64)&SdkData_e4c300);
   SdkData_eb8ec0 = nn_lmem_CreateExpHeap_plt(&SdkData_eb8ef0, 4096, 0);
   return nn_os_InitializeMutex_plt(&SdkData_eb8ec8, 0, 0);
 }

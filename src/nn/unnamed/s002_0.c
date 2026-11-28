@@ -162,7 +162,7 @@ void __attribute__((noreturn)) SdkRoutine_10de70(_QWORD);
 
 __int64 SdkRoutine_1d7a70(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 
-__int64 SdkRoutine_2d0();
+__int64 SdkRoutine_2d0(__int64, __int64, __int64);
 
 __int64 SdkRoutine_49e050(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                           _QWORD, _QWORD, _QWORD, _QWORD);
@@ -173,7 +173,7 @@ __int64 SdkRoutine_4a35a0(_QWORD, _QWORD, _QWORD, _QWORD);
 
 __int64 SdkRoutine_4a3f30(_QWORD, _QWORD, _QWORD, _QWORD);
 
-__int64 SdkRoutine_4c19c0(_QWORD);
+__int64 SdkRoutine_4c19c0(_QWORD, __int64);
 
 __int64 SdkRoutine_4c1bd0(_QWORD, _QWORD);
 
@@ -263,6 +263,11 @@ __int64 SdkRoutine_e3830(__int64 result);
 __int64 SdkRoutine_e3b70(_QWORD, _QWORD, _QWORD, _QWORD);
 
 __int64 SdkRoutine_f3b00(__int64, int);
+extern _UNKNOWN* SdkData_e4c300;
+extern __int64 SdkData_f53d80;
+extern __int64 SdkData_f5c090;
+__int64 SdkRoutine_e03d0();
+__int64 SdkRoutine_f39c0();
 
 _QWORD* SdkHr_491b80(_QWORD* result)
 {
@@ -1209,7 +1214,7 @@ char* SdkHr_4d3740(__int64* a1, char* a2, char* a3, char* a4, __int64 a5)
   if (v13 != 0) {
     v14 = a3;
     v15 = a5;
-    v16 = SdkRoutine_4c19c0(v13);
+    v16 = SdkRoutine_4c19c0(v13, a1[3]);
     a5 = v15;
     a3 = v14;
     v12 += v16;
@@ -1316,7 +1321,7 @@ __int64 SdkHr_4d3f20(__int64* a1, __int64 a2)
     v2 = v4;
   }
   v7 = 3 * v2;
-  v8 = SdkRoutine_4c19c0(24 * v2);
+  v8 = SdkRoutine_4c19c0(24 * v2, a1[3]);
   v9 = v8 + v3;
   v10 = v8 + 8 * v7;
   SdkRoutine_86dba0(v8 + v3, a2);
@@ -1423,7 +1428,7 @@ __int64* SdkHr_55e160(__int64** a1, unsigned int* a2)
     v7 = (__int64*)(a1 + 1);
   LABEL_9:
     v9 = v7;
-    v10 = SdkRoutine_4c19c0(112);
+    v10 = SdkRoutine_4c19c0(112, (__int64)a1[2]);
     v11 = *a2;
     *(_QWORD*)(v10 + 96) = 0;
     *(_QWORD*)(v10 + 104) = 0;
@@ -1597,10 +1602,12 @@ __int64 SdkHr_57f3b0()
   SdkData_f53eb0 = 0;
   SdkData_f53ec0 = 0;
   SdkData_f53dc0 = 16;
-  SdkRoutine_2d0();
+  SdkRoutine_2d0((__int64)SdkRoutine_f39c0, (__int64)&SdkData_f53d88,
+                 (__int64)&SdkData_e4c300);
   SdkData_f4fd50 = SdkRoutine_859a50(&SdkData_f4fd80, 0x4000, 0);
   SdkRoutine_858d00(&SdkData_f4fd58, 0, 0);
-  return SdkRoutine_2d0();
+  return SdkRoutine_2d0((__int64)SdkRoutine_e03d0, (__int64)&SdkData_f53d80,
+                        (__int64)&SdkData_e4c300);
 }
 
 _QWORD* SdkHr_57f8e0(_QWORD* result)
@@ -1710,10 +1717,12 @@ __int64 SdkHr_584bc0()
   SdkData_f5c1c0 = 0;
   SdkData_f5c1d0 = 0;
   SdkData_f5c0d0 = 16;
-  SdkRoutine_2d0();
+  SdkRoutine_2d0((__int64)SdkRoutine_f39c0, (__int64)&SdkData_f5c098,
+                 (__int64)&SdkData_e4c300);
   SdkData_f58060 = SdkRoutine_859a50(&SdkData_f58090, 0x4000, 0);
   SdkRoutine_858d00(&SdkData_f58068, 0, 0);
-  return SdkRoutine_2d0();
+  return SdkRoutine_2d0((__int64)SdkRoutine_e03d0, (__int64)&SdkData_f5c090,
+                        (__int64)&SdkData_e4c300);
 }
 
 #pragma GCC visibility pop

@@ -4,7 +4,7 @@
 
 __int64 __cxa_guard_acquire_plt(_QWORD);
 __int64 __cxa_guard_release_plt(_QWORD);
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 nn_lmem_CreateUnitHeap_plt(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                                    _QWORD);
 __int64 nn_os_SdkMutexType_Lock_plt(_QWORD);
@@ -55,6 +55,8 @@ extern int SdkData_10481ec;
 __int64 nn_hid_server_CreateHidServerProxy(__int64* a1);
 __int64 nn_hid_server_CreateHidDebugServerProxy(__int64* a1);
 __int64 nn_hid_server_CreateHidSystemServerProxy(__int64* a1);
+extern _UNKNOWN* SdkData_e4c300;
+__int64 SdkRoutine_e03d0();
 
 __int64 nn_hid_server_CreateHidServerProxy(__int64* a1)
 {
@@ -99,7 +101,9 @@ __int64 nn_hid_server_CreateHidServerProxy(__int64* a1)
                             memory_order_acquire) &
        1) == 0 &&
       (unsigned int)__cxa_guard_acquire_plt(&SdkData_1047038) != 0) {
-    fw_rtld_RegisterCrtDestructor();
+    fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_e03d0,
+                                  (__int64)&SdkData_1047030,
+                                  (__int64)&SdkData_e4c300);
     __cxa_guard_release_plt(&SdkData_1047038);
   }
   if ((atomic_load_explicit((atomic_uchar* volatile)&SdkData_1047024,
@@ -195,7 +199,9 @@ __int64 nn_hid_server_CreateHidDebugServerProxy(__int64* a1)
                             memory_order_acquire) &
        1) == 0 &&
       (unsigned int)__cxa_guard_acquire_plt(&SdkData_1047908) != 0) {
-    fw_rtld_RegisterCrtDestructor();
+    fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_e03d0,
+                                  (__int64)&SdkData_1047900,
+                                  (__int64)&SdkData_e4c300);
     __cxa_guard_release_plt(&SdkData_1047908);
   }
   if ((atomic_load_explicit((atomic_uchar* volatile)&SdkData_10478f4,
@@ -291,7 +297,9 @@ __int64 nn_hid_server_CreateHidSystemServerProxy(__int64* a1)
                             memory_order_acquire) &
        1) == 0 &&
       (unsigned int)__cxa_guard_acquire_plt(&SdkData_10481d8) != 0) {
-    fw_rtld_RegisterCrtDestructor();
+    fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_e03d0,
+                                  (__int64)&SdkData_10481d0,
+                                  (__int64)&SdkData_e4c300);
     __cxa_guard_release_plt(&SdkData_10481d8);
   }
   if ((atomic_load_explicit((atomic_uchar* volatile)&SdkData_10481c4,

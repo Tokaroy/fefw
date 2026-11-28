@@ -68,7 +68,6 @@ __int64 CudaDriverRoutine_222b80(_QWORD, _QWORD, _QWORD);
 __int64 CudaDriverRoutine_3540(__int64);
 __int64 CudaDriverRoutine_35f0(_DWORD**, __int64, unsigned int);
 __int64 CudaDriverRoutine_36e0(__int64, unsigned int*);
-__int64 CudaDriverRoutine_40();
 __int64 CudaDriverRoutine_5bba0(_QWORD, _QWORD);
 __int64 CudaDriverRoutine_633b0(_DWORD*, double*);
 __int64 CudaDriverRoutine_6bce0(_QWORD);
@@ -4243,27 +4242,30 @@ __int64 cuda_driver_misc_helpers_61480(__int64* a1, __int64* a2)
   __int64 v6;
   __int64 v7;
   __int64 v8;
-  __int64 (*v10)(void);
+  __int64 (*v10)(__int64, __int64*, __int64*);
   unsigned int v11;
   unsigned int v12;
   __int64 v13;
+  __int64 v14;
+  __int64 v15;
 
   v13 = 0;
+  v14 = 0;
+  v15 = 0;
   result = CudaDriverRoutine_df060(&v13);
   if ((_DWORD)result == 0) {
-    v5 = *(unsigned int*)(*(_QWORD*)((char*)CudaDriverRoutine_40 + v13) +
-                          3724LL);
+    v5 = *(unsigned int*)(*(_QWORD*)(v13 + 64) + 3724LL);
     v6 = CudaDriverStub_12e330(v5);
     v7 = CudaDriverStub_12e330(v5);
     v8 = v7;
     if (v6 != 0 && v7 != 0) {
-      v10 = *(__int64 (**)(void))(
-          *(_QWORD*)((char*)CudaDriverRoutine_40 + v13) + 18472LL);
+      v10 = *(__int64 (**)(__int64, __int64*, __int64*))(*(_QWORD*)(v13 + 64) +
+                                                         18472LL);
       if (v10 != nullptr) {
-        LODWORD(result) = v10();
+        LODWORD(result) = v10(v13, &v15, &v14);
         if ((_DWORD)result == 0) {
-          memcpy_plt(v6, 0, v5);
-          memcpy_plt(v8, 0, v5);
+          memcpy_plt(v6, v15, v5);
+          memcpy_plt(v8, v14, v5);
           *a1 = v6;
           *a2 = v8;
           return 0;

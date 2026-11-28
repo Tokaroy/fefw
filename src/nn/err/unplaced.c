@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 SdkRoutine_40ec40(_QWORD);
-__int64 SdkRoutine_868c50(_QWORD);
+__int64 SdkRoutine_868c50_alt1(__int64, __int64) __asm__("SdkRoutine_868c50");
 __int64 SdkRoutine_868e50(_QWORD, _QWORD);
 __int64 SdkRoutine_869080(_QWORD, _QWORD);
 __int64 nn_err_detail_ContextRegistrarClient_AddContext_plt(_QWORD, _QWORD,
@@ -42,24 +42,27 @@ _BYTE* nn_err_408050(_BYTE* result, __int64 a2)
   __int64 v4;
   __int64 v5;
   __int64 v6;
-  __int64 v7;
-  __int64 v8;
-  _QWORD v9[4];
+  // The swap temporary is one series object.
+  struct {
+    __int64 v7;
+    __int64 v8;
+    _QWORD v9[4];
+  } v7_;
 
   v3 = result;
   if (*result == 1) {
     if (*(_BYTE*)a2 != 0) {
-      memset(v9, 0, sizeof(v9));
-      v7 = 0;
-      v8 = 0;
+      memset(v7_.v9, 0, sizeof(v7_.v9));
+      v7_.v7 = 0;
+      v7_.v8 = 0;
       nn_err_detail_SerializedContextSeries_SerializedContextSeries_plt(
-          &v7, result + 8);
+          &v7_.v7, result + 8);
       SdkRoutine_868e50(v3 + 8, a2 + 8);
-      result = (_BYTE*)SdkRoutine_868e50(a2 + 8, &v7);
-      v4 = v8;
-      v8 = 0;
+      result = (_BYTE*)SdkRoutine_868e50(a2 + 8, &v7_.v7);
+      v4 = v7_.v8;
+      v7_.v8 = 0;
       if (v4 != 0) {
-        return (_BYTE*)SdkRoutine_868c50(v9);
+        return (_BYTE*)SdkRoutine_868c50_alt1((__int64)v7_.v9, v4);
       }
     }
     else {
@@ -71,7 +74,7 @@ _BYTE* nn_err_408050(_BYTE* result, __int64 a2)
         v6 = *((_QWORD*)v3 + 2);
         *((_QWORD*)v3 + 2) = 0;
         if (v6 != 0) {
-          result = (_BYTE*)SdkRoutine_868c50(v3 + 24);
+          result = (_BYTE*)SdkRoutine_868c50_alt1(v3 + 24, v6);
         }
       }
       *v3 = 0;
@@ -86,7 +89,7 @@ _BYTE* nn_err_408050(_BYTE* result, __int64 a2)
       v5 = *(_QWORD*)(a2 + 16);
       *(_QWORD*)(a2 + 16) = 0;
       if (v5 != 0) {
-        result = (_BYTE*)SdkRoutine_868c50(a2 + 24);
+        result = (_BYTE*)SdkRoutine_868c50_alt1(a2 + 24, v5);
       }
     }
     *(_BYTE*)a2 = 0;
@@ -105,14 +108,18 @@ __int64 nn_err_40a180(__int64* a1, __int64* a2, _BYTE* a3, __int64 a4)
   __int64 v14;
   _BOOL4 v15;
   __int64 v16;
-  __int64 v18;
   unsigned int v19;
-  _QWORD v20[4];
-  __int64 v21;
-  _QWORD v22[3];
-  _QWORD v23[4];
-  __int64 v24;
-  _QWORD v25[3];
+  // Each registrar client is one object, its pointer sits at +0x20.
+  struct {
+    _QWORD v20[4];
+    __int64 v21;
+    _QWORD v22[3];
+  } v20_;
+  struct {
+    _QWORD v23[4];
+    __int64 v24;
+    _QWORD v25[3];
+  } v23_;
   _QWORD v26[3];
 
   if (*a3 != 1) {
@@ -123,52 +130,54 @@ __int64 nn_err_40a180(__int64* a1, __int64* a2, _BYTE* a3, __int64 a4)
   v19 = 0;
   nn_os_SdkMutexType_Lock_plt(&SdkData_f2e1c4);
   v10 = *a1;
-  v21 = 0;
-  memset(v22, 0, sizeof(v22));
+  v20_.v21 = 0;
+  memset(v20_.v22, 0, sizeof(v20_.v22));
   v11 = *a2;
   v12 = a2[2];
-  memset(v20, 0, sizeof(v20));
+  memset(v20_.v20, 0, sizeof(v20_.v20));
   v26[0] = 0;
-  v23[0] = v26;
-  v13 = (*(__int64 (**)(__int64*, _QWORD*))(v10 + 32))(a1, v23);
+  v23_.v23[0] = v26;
+  v13 = (*(__int64 (**)(__int64*, _QWORD*))(v10 + 32))(a1, v23_.v23);
   if (v13 == 0) {
-    v24 = 0;
-    memset(v25, 0, sizeof(v25));
-    memset(v23, 0, sizeof(v23));
-    nn_err_detail_ContextRegistrarClient_Initialize_plt(v23, v26, v11, v12);
-    SdkRoutine_869080(v20, v23);
-    v14 = v24;
-    v24 = 0;
+    v23_.v24 = 0;
+    memset(v23_.v25, 0, sizeof(v23_.v25));
+    memset(v23_.v23, 0, sizeof(v23_.v23));
+    nn_err_detail_ContextRegistrarClient_Initialize_plt(v23_.v23, v26, v11,
+                                                        v12);
+    SdkRoutine_869080(v20_.v20, v23_.v23);
+    v14 = v23_.v24;
+    v23_.v24 = 0;
     if (v14 != 0) {
-      SdkRoutine_868c50(v25);
+      SdkRoutine_868c50_alt1((__int64)v23_.v25, v14);
     }
-    if (v23[0] != 0) {
-      (*(void (**)(_QWORD))(*(_QWORD*)v23[0] + 8LL))(v23[0]);
+    if (v23_.v23[0] != 0) {
+      (*(void (**)(_QWORD))(*(_QWORD*)v23_.v23[0] + 8LL))(v23_.v23[0]);
     }
   }
   if (v26[0] != 0) {
     (*(void (**)(_QWORD))(*(_QWORD*)v26[0] + 8LL))(v26[0]);
   }
   if (v13 == 0) {
-    nn_err_detail_ContextRegistrarClient_AddContext_plt(v20, a3 + 8, a4);
-    v15 = nn_err_detail_ContextRegistrarClient_Complete_plt(v20, &v19) == 0;
-    v18 = v21;
-    v21 = 0;
-    if (v18 == 0) {
+    nn_err_detail_ContextRegistrarClient_AddContext_plt(v20_.v20, a3 + 8, a4);
+    v15 =
+        nn_err_detail_ContextRegistrarClient_Complete_plt(v20_.v20, &v19) == 0;
+    v16 = v20_.v21;
+    v20_.v21 = 0;
+    if (v16 == 0) {
       goto LABEL_12;
     }
     goto LABEL_11;
   }
   v15 = false;
-  v16 = v21;
-  v21 = 0;
+  v16 = v20_.v21;
+  v20_.v21 = 0;
   if (v16 != 0) {
   LABEL_11:
-    SdkRoutine_868c50(v22);
+    SdkRoutine_868c50_alt1((__int64)v20_.v22, v16);
   }
 LABEL_12:
-  if (v20[0] != 0) {
-    (*(void (**)(_QWORD))(*(_QWORD*)v20[0] + 8LL))(v20[0]);
+  if (v20_.v20[0] != 0) {
+    (*(void (**)(_QWORD))(*(_QWORD*)v20_.v20[0] + 8LL))(v20_.v20[0]);
   }
   nn_os_SdkMutexType_Unlock_plt(&SdkData_f2e1c4);
   if (v15) {
@@ -220,7 +229,7 @@ __int64 nn_err_40c120(__int64 a1)
     v4 = *(_QWORD*)(v3 - 8);
     *(_QWORD*)(v3 - 8) = 0;
     if (v4 != 0) {
-      SdkRoutine_868c50(v3);
+      SdkRoutine_868c50_alt1(v3, v4);
     }
     v3 -= 56;
     v2 += 56;

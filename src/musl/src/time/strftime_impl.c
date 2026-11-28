@@ -8,7 +8,7 @@ __int64 __nl_langinfo_l_plt(_QWORD, _QWORD);
 __int64 __tm_to_tzname_plt(_QWORD);
 __int64 abs_plt(_QWORD);
 __int64 snprintf_plt(_QWORD, _QWORD, const char*, ...);
-__int64 strftime_l(_QWORD, _QWORD, _QWORD);
+__int64 strftime_l(_QWORD, _QWORD, _QWORD, __int64, __int64);
 __int64 strlen_plt(_QWORD);
 extern char SdkData_bbbd5c;
 char* __strftime_fmt_1(const char* a1, __int64* a2, int a3, int* a4, __int64 a5,
@@ -293,7 +293,7 @@ char* __strftime_fmt_1(const char* a1, __int64* a2, int a3, int* a4, __int64 a5,
   LABEL_73:
     v9 = (const char*)__nl_langinfo_l_plt(v11, a5);
   LABEL_74:
-    v45 = strftime_l(a1, 100, v9);
+    v45 = strftime_l(a1, 100, v9, (__int64)a4, a5);
     *a2 = v45;
     if (v45 != 0) {
       return (char*)a1;

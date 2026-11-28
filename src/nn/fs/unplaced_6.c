@@ -4,7 +4,7 @@
 
 __attribute__((swiftcall)) void
     nn_fs_detail_GetFileSystemProxyServiceObject_plt(PSEUDO_X8);
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 nn_fs_detail_Allocate_plt(unsigned __int64);
 __int64 nn_fs_detail_Deallocate_plt(__int64, unsigned __int64);
 __int64 nn_fs_e04f0();
@@ -27,6 +27,8 @@ __attribute__((swiftcall)) void nn_fs_e0af0(PSEUDO_X8 x8_);
 __attribute__((swiftcall)) void nn_fs_f72d0(PSEUDO_X8 x8_, __int64 a1);
 __attribute__((swiftcall)) void nn_fs_f72f0(PSEUDO_X8 x8_, __int64 a1);
 __int64 nn_fs_1184c0(__int64 this_, ...);
+extern _UNKNOWN* SdkData_e4c300;
+__int64 SdkRoutine_e03d0();
 
 __attribute__((swiftcall)) void nn_fs_e0450(PSEUDO_X8 x8_)
 {
@@ -43,7 +45,9 @@ __attribute__((swiftcall)) void nn_fs_e0450(PSEUDO_X8 x8_)
     a1 = v3;
     if (v4 != 0) {
       nn_fs_e04f0();
-      fw_rtld_RegisterCrtDestructor();
+      fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_e03d0,
+                                    (__int64)&SdkData_eaf450,
+                                    (__int64)&SdkData_e4c300);
       __cxa_guard_release_plt((__int64)&SdkData_eaf458);
       a1 = v3;
     }
@@ -75,7 +79,9 @@ __attribute__((swiftcall)) void nn_fs_e07e0(PSEUDO_X8 x8_)
     a1 = v3;
     if (v4 != 0) {
       nn_fs_e0880();
-      fw_rtld_RegisterCrtDestructor();
+      fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_e03d0,
+                                    (__int64)&SdkData_eaf460,
+                                    (__int64)&SdkData_e4c300);
       __cxa_guard_release_plt((__int64)&SdkData_eaf468);
       a1 = v3;
     }
@@ -107,7 +113,9 @@ __attribute__((swiftcall)) void nn_fs_e0af0(PSEUDO_X8 x8_)
     a1 = v3;
     if (v4 != 0) {
       nn_fs_e0b90();
-      fw_rtld_RegisterCrtDestructor();
+      fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_e03d0,
+                                    (__int64)&SdkData_eaf470,
+                                    (__int64)&SdkData_e4c300);
       __cxa_guard_release_plt((__int64)&SdkData_eaf478);
       a1 = v3;
     }

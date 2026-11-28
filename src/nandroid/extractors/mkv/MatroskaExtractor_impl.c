@@ -48,7 +48,7 @@ __int64 mkvparser_Segment_GetCues_plt(_QWORD);
 __int64 mkvparser_Segment_GetDuration_plt(_QWORD);
 __int64 mkvparser_Segment_GetSeekHead_plt(_QWORD);
 __int64 mkvparser_Segment_GetTracks_plt(_QWORD);
-__int64 mkvparser_Segment_IsInClusterTable_plt(_QWORD);
+__int64 mkvparser_Segment_IsInClusterTable_plt(_QWORD, __int64);
 __int64 mkvparser_Segment_LoadCluster_plt(_QWORD, _QWORD, _QWORD);
 __int64 mkvparser_Segment_Load_plt(_QWORD);
 __int64 mkvparser_Segment_ParseCues_plt(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -176,7 +176,8 @@ MatroskaExtractor_4e1940(PSEUDO_X8 x8_, __int64 unused_int0, __int64* a1);
 __int64 MatroskaExtractor_4e1f50();
 _QWORD* MatroskaExtractor_4e1fd0(_QWORD* result, _DWORD* a2);
 __int64 nandroid_MatroskaSource_readBlock(void* this_);
-__int64 MatroskaExtractor_4e2540(__int64* a1, __int64** a2);
+__int64 MatroskaExtractor_4e2540(__int64* a1, __int64** a2, bool a3,
+                                 unsigned __int64 a4);
 __int64 nandroid_MatroskaSource_mp3FrameRead(_QWORD* a1, _QWORD* a2, _BYTE* a3,
                                              __int64 a4);
 __int64 nandroid_MatroskaSource_read(__int64 a1, __int64** a2, __int64 a3);
@@ -451,7 +452,8 @@ __int64 nandroid_MatroskaSource_readBlock(void* this_)
     v7 = -1;
     if (*((_QWORD*)this_ + 8) != 0 && *((_QWORD*)this_ + 9) != 0) {
       if ((mkvparser_Segment_IsInClusterTable_plt(
-               *(_QWORD*)(*((_QWORD*)this_ + 5) + 96LL)) &
+               *(_QWORD*)(*((_QWORD*)this_ + 5) + 96LL),
+               (*((_QWORD*)this_ + 8))) &
            1) == 0) {
         return 4294957289LL;
       }
@@ -478,7 +480,7 @@ __int64 nandroid_MatroskaSource_readBlock(void* this_)
         v16 = v13;
         v17 = *((__int64**)this_ + 1);
         v40 = nullptr;
-        MatroskaExtractor_4e2540(v17, &v40);
+        MatroskaExtractor_4e2540(v17, &v40, false, v15 + v14);
         (*(void (**)(__int64*, _QWORD, __int64))(*v40 + 56))(v40, 0, v15 + v14);
         v18 = (*(__int64 (**)(__int64*))(*v40 + 24))(v40);
         v19 = *(_QWORD*)(v12 + 72);
@@ -584,7 +586,8 @@ __int64 nandroid_MatroskaSource_readBlock(void* this_)
   }
 }
 
-__int64 MatroskaExtractor_4e2540(__int64* a1, __int64** a2)
+__int64 MatroskaExtractor_4e2540(__int64* a1, __int64** a2, bool a3,
+                                 unsigned __int64 a4)
 {
   __int64 v2;
   __int64 result;
@@ -612,8 +615,8 @@ __int64 MatroskaExtractor_4e2540(__int64* a1, __int64** a2)
 
   v2 = *a1;
   v27 = 0;
-  result =
-      (*(__int64 (**)(_QWORD, unsigned __int64*))(v2 + 24))(*(_QWORD*)v2, &v27);
+  result = (*(__int64 (**)(_QWORD, unsigned __int64*, bool, unsigned __int64))(
+      v2 + 24))(*(_QWORD*)v2, &v27, a3, a4);
   v6 = nullptr;
   if ((_DWORD)result == 0 && v27 != 0) {
     v9 = a1 + 2;
@@ -905,7 +908,7 @@ __int64 nandroid_MatroskaSource_mp3FrameRead(_QWORD* a1, _QWORD* a2, _BYTE* a3,
   }
   v37 = (__int64*)a1[1];
   v90 = nullptr;
-  MatroskaExtractor_4e2540(v37, &v90);
+  MatroskaExtractor_4e2540(v37, &v90, false, v93);
   (*(void (**)(__int64*, _QWORD, unsigned __int64))(*v90 + 56))(v90, 0, v93);
   v38 = (*(__int64 (**)(__int64*))(*v90 + 24))(v90);
   v39 = v93;
@@ -1346,7 +1349,7 @@ __int64 nandroid_MatroskaSource_read(__int64 a1, __int64** a2, __int64 a3)
         v72 = v23;
       }
       else {
-        MatroskaExtractor_4e2540(*(__int64**)(a1 + 8), &v72);
+        MatroskaExtractor_4e2540(*(__int64**)(a1 + 8), &v72, false, v33);
         (*(void (**)(__int64*, _QWORD, __int64))(*v72 + 56))(v72, 0, v33);
       }
       v55 = (*(__int64 (**)(__int64*))(*v23 + 64))(v23);

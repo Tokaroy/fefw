@@ -237,15 +237,15 @@ __int64 LegionStackApproach_Unknown5(__int64 a1)
               v27 = *(__int64**)(v25 + 64);
               if (v26 == v27) {
                 v32 = a1;
-                v28 = 0.6;
+                v28 = 0.6f;
               }
               else {
-                v28 = 0.6;
+                v28 = 0.6f;
                 do {
                   v30 = *v26;
                   v26 += 2;
                   v29 = v30;
-                  v31 = fmaxf(GameRoutine_e9f200(v30), 0.6);
+                  v31 = fmaxf(GameRoutine_e9f200(v30), 0.6f);
                   if ((*(_BYTE*)(v30 + 92) & (*(float*)(v30 + 88) < v31)) !=
                       0) {
                     v31 = *(float*)(v29 + 88);
@@ -267,7 +267,7 @@ __int64 LegionStackApproach_Unknown5(__int64 a1)
                   (float)(v35 * v35);
               v36 = GameRoutine_e9f200(v11);
               v14 = 0;
-              v15 = fmaxf(v36, 0.6);
+              v15 = fmaxf(v36, 0.6f);
               goto LABEL_5;
             }
           }
@@ -284,7 +284,7 @@ __int64 LegionStackApproach_Unknown5(__int64 a1)
   v6 = *(_QWORD*)(v2 + 136);
   v7 = *(float*)(v4 + 16);
   v8 = *(float*)(v4 + 20);
-  v9 = fmaxf(GameRoutine_e9f200(v6), 0.6);
+  v9 = fmaxf(GameRoutine_e9f200(v6), 0.6f);
   if ((*(_BYTE*)(v6 + 92) & (*(float*)(v6 + 88) < v9)) != 0) {
     v9 = *(float*)(v6 + 88);
   }
@@ -296,7 +296,7 @@ __int64 LegionStackApproach_Unknown5(__int64 a1)
                 (float)(*(float*)(v3 + 16) - v7));
   v13 = GameRoutine_e9f200(v11);
   v14 = 0;
-  v15 = fmaxf(v13, 0.6);
+  v15 = fmaxf(v13, 0.6f);
 
 LABEL_5:
   if ((*(_BYTE*)(v11 + 92) & (*(float*)(v11 + 88) < v15)) != 0) {

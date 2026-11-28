@@ -12,7 +12,7 @@ __int64 SdkRoutine_85dee0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 SdkRoutine_85def0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 __cxa_guard_acquire_plt(_QWORD);
 __int64 __cxa_guard_release_plt(_QWORD);
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 multi_wait_168280(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                           _QWORD, _QWORD, _DWORD);
 __int64 nn_diag_detail_AbortImpl_plt_856170(_QWORD);
@@ -30,7 +30,8 @@ extern __int64 SdkData_e86f70;
 extern int SdkData_eb51c0;
 extern int SdkData_eb7660;
 extern void (*SdkData_e86ef0[281])();
-void SdkRoutine_1a5380(__int64, _DWORD*);
+// The svc leaves the page info in x1 after the result in x0.
+unsigned __int128 SdkRoutine_1a5380(__int64, _DWORD*, unsigned __int64);
 __int64 nn_os_166450(_QWORD* a1, unsigned int a2, __int64 a3);
 __int64 nn_os_RegisterSystemWorkerHandler(__int64 a1, __int64 a2);
 _DWORD* nn_os_16cb60(_DWORD* result);
@@ -41,8 +42,11 @@ __int64 nn_os_16db80(__int64* a1, unsigned int a2, unsigned __int64 a3,
 __int64 nn_os_16dd70(unsigned int a1);
 __int64 nn_os_16de50(__int64 a1, _DWORD* a2, __int64 a3, __int64 a4, __int64 a5,
                      __int64 a6, unsigned int a7);
-unsigned __int64 nn_os_170d3c(__int64 a1, unsigned __int64 a2, __int64 a3,
-                              unsigned __int64 a4);
+unsigned __int128 nn_os_170d3c(__int64 a1, unsigned __int64 a2,
+                               unsigned __int64 a3, unsigned __int64 a4);
+extern _UNKNOWN* SdkData_e4c300;
+extern _UNKNOWN SdkData_eb5000;
+__int64 SdkRoutine_169820();
 
 __int64 nn_os_166450(_QWORD* a1, unsigned int a2, __int64 a3)
 {
@@ -68,7 +72,9 @@ __int64 nn_os_RegisterSystemWorkerHandler(__int64 a1, __int64 a2)
       (unsigned int)__cxa_guard_acquire_plt(
           &nn_os_detail_g_ThreadLocalAllocator) != 0) {
     SdkRoutine_169700();
-    fw_rtld_RegisterCrtDestructor();
+    fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_169820,
+                                  (__int64)&SdkData_eb5000,
+                                  (__int64)&SdkData_e4c300);
     __cxa_guard_release_plt(&nn_os_detail_g_ThreadLocalAllocator);
   }
   nn_os_SdkMutexType_Lock_plt(&SdkData_eb51c0);
@@ -401,48 +407,44 @@ __int64 nn_os_16de50(__int64 a1, _DWORD* a2, __int64 a3, __int64 a4, __int64 a5,
   }
 }
 
-unsigned __int64 nn_os_170d3c(__int64 a1, unsigned __int64 a2, __int64 a3,
-                              unsigned __int64 a4)
+// Hand written in the SDK. It returns both ends of a range in x0 and x1, each
+// end must be mapped read and write. A failure returns 0 in x0 and leaves x1
+// as it was.
+unsigned __int128 nn_os_170d3c(__int64 a1, unsigned __int64 a2,
+                               unsigned __int64 a3, unsigned __int64 a4)
 {
-  __int64 v5;
-  __int64 v6;
+  unsigned __int64 v5;
+  unsigned __int64 v6;
   unsigned __int64 v7;
-  unsigned __int64 v8;
-  int v9;
-  int v10;
+  unsigned __int128 v8;
   _DWORD v12[4];
 
   v5 = a3;
   v6 = *(_QWORD*)(a1 + 80);
   v7 = v6 - 832;
   if (a2 == 1) {
-    v6 -= 832;
+    v6 = v7;
     a2 = v7;
   }
   if (a3 == 0) {
     v5 = v6;
   }
   if (a2 == 0) {
-    v8 = v5 - 832;
-    a2 = v8;
-    if (a3 != 0 && v8 <= a4) {
-      return 0;
+    v5 -= 832;
+    a2 = v5;
+    if (a3 != 0 && v5 <= a4) {
+      return (unsigned __int128)v7 << 64;
     }
   }
-  SdkRoutine_1a5380((__int64)&SdkData_eb7648, v12);
-  if (v9 != 0) {
-    return 0;
+  v8 = SdkRoutine_1a5380((__int64)&SdkData_eb7648, v12, a2);
+  if ((unsigned int)v8 != 0 || SdkData_eb7660 != 3) {
+    return v8 >> 64 << 64;
   }
-  if (SdkData_eb7660 != 3) {
-    return 0;
+  v8 = SdkRoutine_1a5380((__int64)&SdkData_eb7648, v12, v5 - 8);
+  if ((unsigned int)v8 != 0 || SdkData_eb7660 != 3) {
+    return v8 >> 64 << 64;
   }
-  SdkRoutine_1a5380((__int64)&SdkData_eb7648, v12);
-  if (v10 != 0 || SdkData_eb7660 != 3) {
-    return 0;
-  }
-  else {
-    return a2;
-  }
+  return a2 | (unsigned __int128)v5 << 64;
 }
 
 #pragma GCC visibility pop

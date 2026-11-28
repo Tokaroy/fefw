@@ -10,7 +10,7 @@ __int64 __errno_location_plt(_QWORD);
 
 __int64 at_quick_exit_plt(_QWORD);
 
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 
@@ -90,6 +90,8 @@ void __attribute__((noreturn)) nn_nlibsdk_173980();
 void __attribute__((noreturn)) nn_nlibsdk_173a00();
 
 __int64 nn_nlibsdk_173a20();
+extern _UNKNOWN* SdkData_e4c300;
+__int64 SdkRoutine_173710();
 
 __int64 nnmem_nlib_double_from_chars(double* a1, unsigned __int8** a2,
                                      unsigned __int8* a3, unsigned __int8* a4)
@@ -1560,6 +1562,11 @@ void __attribute__((noreturn)) nn_nlibsdk_173a00()
   __udf(0);
 }
 
-__int64 nn_nlibsdk_173a20() { return fw_rtld_RegisterCrtDestructor(); }
+__int64 nn_nlibsdk_173a20()
+{
+  return fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_173710,
+                                       (__int64)&SdkData_eb7ea8,
+                                       (__int64)&SdkData_e4c300);
+}
 
 #pragma GCC visibility pop

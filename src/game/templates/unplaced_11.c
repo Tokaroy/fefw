@@ -13,7 +13,7 @@ __int64 GameRoutine_c55ca0(_QWORD*);
 __int64 ObjectBuildCreate_c1b700(__int64, __int64, __int64, __int64, __int64,
                                  __int64, __int64, __int64, __int64);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
-__int64 nn_mem_StandardAllocator_Free(_QWORD);
+__int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 __int64 std___1___shared_weak_count_lock(_QWORD);
 __int64 wld_c37860(__int64, __int64, unsigned __int64, __int64,
@@ -363,7 +363,7 @@ __int64 game_templates_c1a9e0(__int64* a1, __int64 a2, __int64 a3, __int64 a4,
     if (*(_QWORD*)(*v38 + 200) == 0) {
       v47 = 56;
     }
-    nn_mem_StandardAllocator_Free(*v38 + v47),
+    nn_mem_StandardAllocator_Free(*v38 + v47, (_QWORD)(v79_.v81)),
         v40 = COERCE_AS(__typeof__(v40),
                         PSEUDO_REGISTER(unsigned long long, "x7", "=r")),
         v50 = COERCE_AS(__typeof__(v50),
@@ -374,7 +374,7 @@ __int64 game_templates_c1a9e0(__int64* a1, __int64 a2, __int64 a3, __int64 a4,
     if (*(_QWORD*)(*v38 + 200) == 0) {
       v48 = 56;
     }
-    nn_mem_StandardAllocator_Free(*v38 + v48),
+    nn_mem_StandardAllocator_Free(*v38 + v48, (_QWORD)(v79_.v80)),
         v40 = COERCE_AS(__typeof__(v40),
                         PSEUDO_REGISTER(unsigned long long, "x7", "=r")),
         v50 = COERCE_AS(__typeof__(v50),
@@ -471,7 +471,7 @@ __int64 game_templates_c1a9e0(__int64* a1, __int64 a2, __int64 a3, __int64 a4,
     if (*(_QWORD*)(*v38 + 200) == 0) {
       v72 = 56;
     }
-    result = nn_mem_StandardAllocator_Free(*v38 + v72),
+    result = nn_mem_StandardAllocator_Free(*v38 + v72, (_QWORD)(v70)),
     v40 = COERCE_AS(__typeof__(v40),
                     PSEUDO_REGISTER(unsigned long long, "x7", "=r")),
     v50 = COERCE_AS(__typeof__(v50),

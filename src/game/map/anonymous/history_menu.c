@@ -17,7 +17,7 @@ __int64 game_IsVibrationEnabled(_QWORD);
 __int64 game_menu_BasicMenu_Destroy_BasicMenu(_QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
-__int64 std___1___shared_weak_count_lock(void);
+__int64 std___1___shared_weak_count_lock(__int64);
 extern __int64 (*game_map_anonymous_HistoryMenuItem_vtable[])();
 extern __int64 GameData_22400f8;
 extern __int64 fw_memory_g_heap_manager_ptr;
@@ -358,7 +358,7 @@ __int64 HistoryMenu_Unknown2(__int64 a1)
     }
     v27 = *(_QWORD*)(*(_QWORD*)(a1 + 232) + 8LL * v26);
     if (*(_QWORD*)(v27 + 56) != 0) {
-      v28 = std___1___shared_weak_count_lock();
+      v28 = std___1___shared_weak_count_lock(*(_QWORD*)(v27 + 56));
       if (v28 != 0) {
         v29 = v28;
         v30 = (atomic_ullong*)(v28 + 8);
@@ -397,7 +397,7 @@ LABEL_41:
     if (*(_QWORD*)(v32 + 56) == 0) {
       goto LABEL_49;
     }
-    v34 = std___1___shared_weak_count_lock();
+    v34 = std___1___shared_weak_count_lock(*(_QWORD*)(v32 + 56));
     if (v34 == 0) {
       goto LABEL_49;
     }
@@ -421,7 +421,7 @@ LABEL_41:
       if (v39 == 0) {
         goto LABEL_56;
       }
-      v40 = std___1___shared_weak_count_lock();
+      v40 = std___1___shared_weak_count_lock(v39);
       if (v40 == 0) {
         goto LABEL_56;
       }

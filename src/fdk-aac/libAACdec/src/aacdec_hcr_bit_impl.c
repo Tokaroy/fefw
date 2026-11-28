@@ -6,7 +6,7 @@ __int64 nn_codec_FDK_getBitCnt_plt(_QWORD);
 __int64 nn_codec_FDK_getValidBits_plt(_QWORD);
 __int64 nn_codec_FDK_get_plt(_QWORD, _QWORD);
 __int64 nn_codec_FDK_pushBack_plt(_QWORD, _QWORD, _QWORD);
-__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD);
+__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD, _QWORD);
 extern void (*SdkData_e87a50[778])();
 unsigned int* nn_codec_FDKpushBiDirectional(unsigned int* result, unsigned int);
 __int64 nn_codec_HcrGetABitFromBitstream(unsigned int* a1, unsigned __int16* a2,
@@ -55,7 +55,7 @@ __int64 nn_codec_HcrGetABitFromBitstream(unsigned int* a1, unsigned __int16* a2,
   if (a4 != 0) {
     v6 = *a3;
     if (v4 != 0) {
-      nn_codec_FDK_put_plt(a1 + 2, *a1);
+      nn_codec_FDK_put_plt(a1 + 2, *a1, a1[1]);
       *(_QWORD*)a1 = 0;
       v8 = nn_codec_FDK_getBitCnt_plt(a1 + 2);
       v9 = v6 - v8;
@@ -128,7 +128,7 @@ __int64 nn_codec_HcrGetABitFromBitstream(unsigned int* a1, unsigned __int16* a2,
           goto LABEL_37;
         }
       LABEL_33:
-        nn_codec_FDK_put_plt(a1 + 2, v12);
+        nn_codec_FDK_put_plt(a1 + 2, v12, 0);
         goto LABEL_34;
       }
     }
@@ -138,7 +138,7 @@ __int64 nn_codec_HcrGetABitFromBitstream(unsigned int* a1, unsigned __int16* a2,
   v13 = *a2;
   v14 = a2;
   if (v4 != 0) {
-    nn_codec_FDK_put_plt(a1 + 2, *a1);
+    nn_codec_FDK_put_plt(a1 + 2, *a1, a1[1]);
     *(_QWORD*)a1 = 0;
     v15 = nn_codec_FDK_getBitCnt_plt(a1 + 2);
     v16 = v13 - v15;

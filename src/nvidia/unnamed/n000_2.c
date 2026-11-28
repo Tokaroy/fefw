@@ -125,7 +125,7 @@ __int64 NgxRoutine_e3190(_QWORD);
 
 __int64 NgxRoutine_e36b0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 
-__int64 NgxRoutine_e36e0(void);
+__int64 NgxRoutine_e36e0(__int64);
 
 __int64 NgxRoutine_e36f0(_QWORD);
 
@@ -1107,11 +1107,11 @@ __int64 NgxHr_baf10(__int64 result)
   return result;
 }
 
-void __attribute__((noreturn)) NgxHr_baf40()
+void __attribute__((noreturn)) NgxHr_baf40(__int64 a1)
 {
   __int64 v0;
 
-  v0 = NgxRoutine_e36e0();
+  v0 = NgxRoutine_e36e0(a1);
   NgxRoutine_e36f0(v0);
   __udf(0);
 }

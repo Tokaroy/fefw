@@ -5,7 +5,7 @@
 __int64 nn_codec_FDK_toolsGetLibInfo_plt(_QWORD);
 __int64 nn_codec_FDKsprintf_plt(_QWORD, const char*, ...);
 __int64 nn_codec_pcmDmx_GetLibInfo_plt(_QWORD);
-__int64 nn_codec_sbrDecoder_GetLibInfo_plt(void);
+__int64 nn_codec_sbrDecoder_GetLibInfo_plt(__int64);
 __int64 nn_codec_transportDec_GetLibInfo_plt(_QWORD);
 extern char SdkData_bbbd5c;
 __int64 nn_codec_aacDecoder_GetLibInfo(_DWORD* a1);
@@ -18,7 +18,7 @@ __int64 nn_codec_aacDecoder_GetLibInfo(_DWORD* a1)
   if (a1 == nullptr) {
     return 0xFFFFFFFFLL;
   }
-  nn_codec_sbrDecoder_GetLibInfo_plt();
+  nn_codec_sbrDecoder_GetLibInfo_plt((__int64)a1);
   nn_codec_transportDec_GetLibInfo_plt(a1);
   nn_codec_FDK_toolsGetLibInfo_plt(a1);
   nn_codec_pcmDmx_GetLibInfo_plt(a1);

@@ -8,7 +8,7 @@ __int64 BaseNx_283ca0(__int64, int);
 __int64 BaseNx_2a0820(__int64, __int64, __int64);
 __int64 BaseNx_2a0e80(__int64, _QWORD*);
 __int64 GameRoutine_1a0b950(__int64, __int64, unsigned __int64);
-__int64 GameRoutine_27c570(__int64 result, int);
+float GameRoutine_27c570(__int64, int);
 __int64 GameRoutine_283930(__int64);
 __int64 GameRoutine_283ac0(__int64);
 __int64 GameRoutine_283c20(_QWORD);
@@ -358,9 +358,7 @@ __int64 nn_atk_detail_281160(__int64 a1)
         do {
           v51 = v46 + 4;
           if (v45 != 0) {
-            GameRoutine_27c570(v45, v51),
-                v47 = COERCE_AS(__typeof__(v47),
-                                PSEUDO_REGISTER(float, "s0", "=w"));
+            v47 = GameRoutine_27c570(v45, v51);
             v48 = v47;
           }
           else {

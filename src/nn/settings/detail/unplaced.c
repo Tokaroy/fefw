@@ -4,7 +4,7 @@
 
 __int64 __cxa_guard_acquire_plt(_QWORD);
 __int64 __cxa_guard_release_plt(_QWORD);
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 nn_diag_detail_AbortImpl_plt_856170(_QWORD);
 __int64 nn_lmem_CreateUnitHeap_plt(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                                    _QWORD);
@@ -77,6 +77,8 @@ __int64
 nn_settings_detail_CreateFirmwareDebugSettingsServerProxyForIpc(__int64 a1);
 __int64 nn_settings_detail_CreateSettingsServerProxyForIpc(__int64 a1);
 __int64 nn_settings_detail_CreateSystemSettingsServerProxyForIpc(__int64* a1);
+extern _UNKNOWN* SdkData_e4c300;
+__int64 SdkRoutine_e03d0();
 
 __int64 nn_settings_detail_GetDefaultAccountUserSettings(__int64* a1)
 {
@@ -377,7 +379,9 @@ __int64 nn_settings_detail_CreateSystemSettingsServerProxyForIpc(__int64* a1)
                             memory_order_acquire) &
        1) == 0 &&
       (unsigned int)__cxa_guard_acquire_plt(&SdkData_f6b868) != 0) {
-    fw_rtld_RegisterCrtDestructor();
+    fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_e03d0,
+                                  (__int64)&SdkData_f6b860,
+                                  (__int64)&SdkData_e4c300);
     __cxa_guard_release_plt(&SdkData_f6b868);
   }
   if ((atomic_load_explicit((atomic_uchar* volatile)&SdkData_f6b850,

@@ -7,6 +7,8 @@ __int64 SdkRoutine_85e050(unsigned __int64);
 __int64 __cxa_guard_acquire_plt(_QWORD);
 __int64 __cxa_guard_release_plt(_QWORD);
 __int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor_alt1(__int64, __int64, __int64) __asm__(
+    "fw_rtld_RegisterCrtDestructor");
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 memmove_plt(_QWORD, _QWORD, _QWORD);
 __int64 memset_plt(void* this_, void*, int, unsigned __int64);
@@ -45,7 +47,7 @@ __int64 nn_ec_EndProvidableRightDataInquiryWithKeepingUnconsumedRightData_plt(
     _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 nn_ec_ShopServiceAccessor_AsyncResponse_GetSize_plt(_QWORD, _QWORD);
 __int64 nn_ec_ShopServiceAccessor_AsyncResponse_Get_plt(_QWORD, _QWORD, _QWORD);
-__int64 nn_ec_ShopServiceAccessor_Finalize_plt(void);
+__int64 nn_ec_ShopServiceAccessor_Finalize_plt(__int64);
 __int64 nn_ec_ShopServiceAccessor_Request_plt(_QWORD, _QWORD, _QWORD, _QWORD,
                                               _QWORD, _QWORD, _QWORD, _QWORD,
                                               _QWORD, _QWORD);
@@ -222,6 +224,14 @@ bool nn_ec_detail_VerifySignature(void* this_, const char* a2, const char* a3);
 __int64 nn_ec_400f80(__int64 a1, __int64 a2, _QWORD* a3);
 unsigned __int64 nn_ec_401fe0(__int64 a1, __int64 a2, unsigned __int8* a3,
                               unsigned __int64 a4);
+extern _UNKNOWN* SdkData_e4c300;
+extern __int64 SdkData_e88040;
+extern __int64 SdkData_e88068;
+extern __int64 SdkData_f2a778;
+extern char SdkData_f2a780;
+__int64 SdkRoutine_1e1060();
+__int64 SdkRoutine_3fbe40();
+__int64 SdkRoutine_e03d0();
 
 __int64 nn_ec_BeginGetConsumableRightData_3f37d0(__int64 a1, __int64 a2, int a3,
                                                  int a4, __int64 a5, __int64 a6)
@@ -5368,7 +5378,9 @@ __int64 nn_ec_3f8d30(_QWORD* a1)
                             memory_order_acquire) &
        1) == 0 &&
       (unsigned int)__cxa_guard_acquire_plt(&SdkData_f2a770) != 0) {
-    fw_rtld_RegisterCrtDestructor();
+    fw_rtld_RegisterCrtDestructor_alt1((__int64)SdkRoutine_e03d0,
+                                       (__int64)&SdkData_f2a768,
+                                       (__int64)&SdkData_e4c300);
     __cxa_guard_release_plt(&SdkData_f2a770);
   }
   nn_os_SdkMutexType_Lock_plt(&SdkData_f2a760);
@@ -5476,8 +5488,12 @@ __int64 nn_ec_RequestContentsAuthorizationToken_3f8e20(__int64 a1, __int64 a2,
 
 __int64 nn_ec_3f97c0()
 {
-  fw_rtld_RegisterCrtDestructor();
-  return fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor_alt1((__int64)SdkRoutine_e03d0,
+                                     (__int64)&SdkData_f2a778,
+                                     (__int64)&SdkData_e4c300);
+  return fw_rtld_RegisterCrtDestructor_alt1((__int64)SdkRoutine_1e1060,
+                                            (__int64)&SdkData_f2a780,
+                                            (__int64)&SdkData_e4c300);
 }
 
 __int64
@@ -5511,7 +5527,8 @@ nn_ec_InitializeShopServiceAccessorForMicroApplication(void* this_,
       nn_ec_detail_ShopServiceAccessServer_Proxy_Proxy_plt(&SdkData_f2a7d0),
           v13 = COERCE_AS(__typeof__(v13),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      fw_rtld_RegisterCrtDestructor(),
+      fw_rtld_RegisterCrtDestructor_alt1(
+          SdkData_e88040, (__int64)&SdkData_f2a7d0, (__int64)&SdkData_e4c300),
           v13 = COERCE_AS(__typeof__(v13),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
       __cxa_guard_release_plt(&SdkData_f2a7c0),
@@ -5535,7 +5552,9 @@ nn_ec_InitializeShopServiceAccessorForMicroApplication(void* this_,
       nn_ec_3fbd90(v12, v13, v11, v10),
           v13 = COERCE_AS(__typeof__(v13),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      fw_rtld_RegisterCrtDestructor(),
+      fw_rtld_RegisterCrtDestructor_alt1((__int64)SdkRoutine_3fbe40,
+                                         (__int64)&SdkData_f2a850,
+                                         (__int64)&SdkData_e4c300),
           v13 = COERCE_AS(__typeof__(v13),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
       __cxa_guard_release_plt(&SdkData_f2a7c8),
@@ -5818,7 +5837,8 @@ __int64 nn_ec_FinalizeForShopServiceAccessors(void* this_)
        1) == 0 &&
       (unsigned int)__cxa_guard_acquire_plt(&SdkData_f2e1a8) != 0) {
     SdkData_f2e1a0 = 0;
-    fw_rtld_RegisterCrtDestructor();
+    fw_rtld_RegisterCrtDestructor_alt1(SdkData_e88068, (__int64)&SdkData_f2e1a0,
+                                       (__int64)&SdkData_e4c300);
     __cxa_guard_release_plt(&SdkData_f2e1a8);
   }
   v1 = SdkData_f2e1a0;
@@ -5836,7 +5856,7 @@ __int64 nn_ec_FinalizeForShopServiceAccessors(void* this_)
           *(_BYTE*)(v1 + 120) = 0;
           goto LABEL_11;
         }
-        v2 = nn_ec_ShopServiceAccessor_Finalize_plt();
+        v2 = nn_ec_ShopServiceAccessor_Finalize_plt((*(_QWORD*)(v1 + 112)));
       } while (v2 == 0);
       v3 = v2;
       nn_os_UnlockMutex_plt(v1);

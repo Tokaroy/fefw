@@ -4,7 +4,7 @@
 
 __int64 __cxa_guard_acquire_plt(_QWORD);
 __int64 __cxa_guard_release_plt(_QWORD);
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 nn_diag_detail_AbortImpl_plt_858db0(_QWORD);
 __int64 nn_lmem_CreateUnitHeap_plt(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                                    _QWORD);
@@ -23,7 +23,7 @@ __int64 nn_mii_detail_CoreDataRaw_GetHairColor_plt(void* this_);
 __int64 nn_mii_detail_CoreDataRaw_SetBeardColor_plt(void* this_, int);
 __int64 nn_mii_detail_CoreDataRaw_SetBeardType_plt(void* this_, int);
 __int64 nn_mii_detail_CoreDataRaw_SetBuild_plt(void* this_, int);
-__int64 nn_mii_detail_CoreDataRaw_SetDefault_plt(void);
+__int64 nn_mii_detail_CoreDataRaw_SetDefault_plt(__int64);
 __int64 nn_mii_detail_CoreDataRaw_SetEyeAspect_plt(void* this_, int);
 __int64 nn_mii_detail_CoreDataRaw_SetEyeColor_plt(void* this_, int);
 __int64 nn_mii_detail_CoreDataRaw_SetEyeRotate_plt(void* this_, int);
@@ -144,6 +144,8 @@ __int64 nn_mii_ConvertCoreDataToCharInfo(__int64 a1, __int64 a2);
 __int64 nn_mii_4bd1e0(_QWORD* a1);
 __int64 nn_mii_ConvertCharInfoToCoreData(__int64 a1, __int64 a2);
 __int64 nn_mii_4bf4e0(__int64* a1, __int64* a2);
+extern _UNKNOWN* SdkData_e4c300;
+__int64 SdkRoutine_e03d0();
 
 __int64 nn_mii_CompareCharInfo(_DWORD* a1, unsigned int a2, __int64 a3,
                                __int64 a4)
@@ -399,7 +401,7 @@ __int64 nn_mii_detail_CreateRandomMii(void* a1, __int64 a2, __int64* a3)
   int v69;
   _QWORD v71[3];
 
-  nn_mii_detail_CoreDataRaw_SetDefault_plt();
+  nn_mii_detail_CoreDataRaw_SetDefault_plt((__int64)a1);
   v6 = *a3;
   v7 = *((_DWORD*)a3 + 2);
   v8 = HIDWORD(*a3);
@@ -677,7 +679,9 @@ __int64 nn_mii_4bd1e0(_QWORD* a1)
                             memory_order_acquire) &
        1) == 0 &&
       (unsigned int)__cxa_guard_acquire_plt(&SdkData_f44110) != 0) {
-    fw_rtld_RegisterCrtDestructor();
+    fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_e03d0,
+                                  (__int64)&SdkData_f44108,
+                                  (__int64)&SdkData_e4c300);
     __cxa_guard_release_plt(&SdkData_f44110);
   }
   nn_os_SdkMutexType_Lock_plt(&SdkData_f44100);

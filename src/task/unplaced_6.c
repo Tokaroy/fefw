@@ -3,7 +3,6 @@
 #pragma GCC visibility push(hidden)
 
 __int64 BasicMenuCursor_16de1f0(_QWORD, _QWORD, _QWORD, long double);
-__int64 GameRoutine_20();
 __int64 GameRoutine_6e5a40(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_720280(_QWORD);
 __int64 ProcInst_657850(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
@@ -102,13 +101,13 @@ __int64 task_199a900(__int64 a1)
   v15 = *(_QWORD*)(game_GameModeData_instance_ + 176);
   v16 = (_QWORD*)GameData_212cf80[0];
   v17 = *(_QWORD*)GameData_212cf80[0];
-  v18 = *(_QWORD*)((char*)GameRoutine_20 + v11 + 8) +
-        *(_QWORD*)((char*)GameRoutine_20 + v11);
+  v18 = *(_QWORD*)((char*)((_UNKNOWN*)0x20LL) + v11 + 8) +
+        *(_QWORD*)((char*)((_UNKNOWN*)0x20LL) + v11);
   if (v14 == v18) {
     GameRoutine_720280(v11);
     v12 = *(__int64*)((char*)((_UNKNOWN**)0x8LL) + v11);
-    v18 = *(_QWORD*)((char*)GameRoutine_20 + v11 + 8) +
-          *(_QWORD*)((char*)GameRoutine_20 + v11);
+    v18 = *(_QWORD*)((char*)((_UNKNOWN*)0x20LL) + v11 + 8) +
+          *(_QWORD*)((char*)((_UNKNOWN*)0x20LL) + v11);
   }
   *(_QWORD*)(*(_QWORD*)(v12 + 8 * (v18 >> 9)) + 8 * (v18 & 0x1FF)) = v17;
   *v16 = v15 + 2496;

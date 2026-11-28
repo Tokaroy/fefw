@@ -30,7 +30,7 @@ extern const char CudaDriverData_111c957[];
 __int64 CudaDriverRoutine_12e340(__int64 result);
 __int64 CudaDriverRoutine_12e510(__int64, __int64);
 __int64 CudaDriverRoutine_12eb10(__int64, ...);
-__int64 CudaDriverRoutine_1309c0(__int64);
+unsigned int CudaDriverRoutine_1309c0(__int64);
 __int64 CudaDriverRoutine_131340(__int64);
 __int64 CudaDriverRoutine_131400(__int64);
 __int64 CudaDriverRoutine_15f20(__int64, unsigned int*);
@@ -1693,8 +1693,8 @@ __int64 nvidia_98650(__int64 a1, char a2)
       __builtin_arm_dmb(0xFu);
       *(_DWORD*)(a1 + 15952) = v11;
       __builtin_arm_dmb(0xFu);
-      if (*((_BYTE*)&CudaDriverRoutine_7488 + (_QWORD)CudaDriverData_1422118) !=
-          0) {
+      if (*((_BYTE*)&CudaDriverRoutine_7488 + (_QWORD)CudaDriverData_1422118 +
+            1) != 0) {
         CudaDriverRoutine_98d00((_QWORD*)a1, v11);
       }
       if ((unsigned int)cuda_driver_misc_helpers_de3a0() == 0) {
@@ -3253,8 +3253,8 @@ __int64 nvidia_1236a0(_QWORD* a1)
   }
   v2 = (char*)a1 + 15907;
   if (CudaDriverRoutine_99700((_BOOL8)a1) && v2[256] == 0 || v2[466] != 0) {
-    if (*((_BYTE*)&CudaDriverRoutine_743c + (_QWORD)CudaDriverData_1422118) !=
-        0) {
+    if (*((_BYTE*)&CudaDriverRoutine_743c + (_QWORD)CudaDriverData_1422118 +
+          1) != 0) {
       v3 = CudaDriverRoutine_12e510(1, 48);
       if (v3 == 0) {
         return 2;

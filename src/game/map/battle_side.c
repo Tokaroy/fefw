@@ -20,14 +20,14 @@ __int64 GameRoutine_6c6da0(_QWORD);
 __int64 GameRoutine_6c6ec0(_QWORD);
 __int64 GameRoutine_6e3d00(_QWORD, _QWORD);
 __int64 GameRoutine_6fcf60(unsigned __int8*, __int64);
-__int64 GameRoutine_7410c0(_QWORD);
+__int64 GameRoutine_7410c0(_QWORD, __int64, __int64);
 __int64 GameRoutine_756f00(__int64 result, unsigned int, unsigned int, __int64);
 __int64 GameRoutine_799290(_QWORD*);
 __int64 GameRoutine_799290_alt1(_QWORD) __asm__("GameRoutine_799290");
 __int64 GameRoutine_79d190(__int64);
 __int64 GameRoutine_7a69c0(float*, int*, __int64, _DWORD**);
 __int64 GameRoutine_84edc0(_QWORD, _QWORD);
-__int64 GameRoutine_8517e0(void);
+__int64 GameRoutine_8517e0(int*, int*, __int64, char);
 __int64 GameRoutine_8ca0c0(_QWORD, _QWORD);
 __int64 UnitSkillList_84cc00(_QWORD, _QWORD, _QWORD);
 __int64 UnitSkillList_84cf20(_QWORD, _QWORD, _QWORD);
@@ -90,7 +90,7 @@ __int64 BattleSide_7a0540(_QWORD* a1, __int64 a2);
 __int64 game_map_BattleSide_CalculateTerrain(__int64 result);
 __int64 BattleSide_7a0e10(__int64 result, __int64 a2, __int64 a3);
 bool BattleSide_7a11b0(__int64 a1);
-unsigned __int64 BattleSide_7a1270(_QWORD* a1);
+unsigned __int128 BattleSide_7a1270(_QWORD* a1);
 __int64 BattleSide_7a13b0(__int64 a1, int a2);
 __int64 BattleSide_7a1610(__int64 a1);
 __int64 BattleSide_7a16a0(__int64 a1, unsigned int* a2);
@@ -588,8 +588,10 @@ unsigned __int8 game_map_BattleSide_GetHealPower(unsigned __int64 result)
   int v174;
   __int16 v175;
   int v176;
-  _QWORD v177[4];
-  _QWORD* v178;
+  struct {
+    _QWORD v177[4];
+    _QWORD* v178;
+  } v177_;
   int v179;
   unsigned __int64 v180;
 
@@ -805,13 +807,13 @@ unsigned __int8 game_map_BattleSide_GetHealPower(unsigned __int64 result)
                       (*(_BYTE*)(*(_QWORD*)(v3 + 8) + 11276LL) & 4) == 0) {
                     goto LABEL_212;
                   }
-                  LODWORD(v177[0]) =
+                  LODWORD(v177_.v177[0]) =
                       *(_DWORD*)((_BYTE*)((_UNKNOWN*)0x50LL) + v9) & 0xFFF;
-                  result = BattleInfo_79c940(v3, v177);
+                  result = BattleInfo_79c940(v3, v177_.v177);
                   if ((result & 1) == 0) {
-                    LODWORD(v177[0]) =
+                    LODWORD(v177_.v177[0]) =
                         *(_DWORD*)((_BYTE*)((_UNKNOWN*)0x5CLL) + v9) & 0xFFF;
-                    result = BattleInfo_79c940(v3, v177);
+                    result = BattleInfo_79c940(v3, v177_.v177);
                     if ((result & 1) != 0) {
                       v140 = 2;
                     }
@@ -915,7 +917,7 @@ unsigned __int8 game_map_BattleSide_GetHealPower(unsigned __int64 result)
                     v145[24] = v140;
                     v146 = *(_DWORD*)((char*)((_UNKNOWN*)0x4CLL) + v9);
                     v147 = v146 & 0xFFF;
-                    LODWORD(v177[0]) = v146 & 0xFFF;
+                    LODWORD(v177_.v177[0]) = v146 & 0xFFF;
                     if ((v146 & 0xFFF) == 0) {
                       goto LABEL_234;
                     }
@@ -959,7 +961,7 @@ unsigned __int8 game_map_BattleSide_GetHealPower(unsigned __int64 result)
                     }
                     if ((v153 & ~*(unsigned __int16*)(v152 + 248)) == 0 &&
                         ((result = game_HasActiveSkill_843580(
-                              v177, v3 + 520,
+                              v177_.v177, v3 + 520,
                               v148 + 760LL * *(unsigned __int8*)(v3 + 17) +
                                   536)) &
                          1) != 0) {
@@ -1036,16 +1038,16 @@ unsigned __int8 game_map_BattleSide_GetHealPower(unsigned __int64 result)
         if (v22 == 0) {
         LABEL_25:
           v179 = v22;
-          v177[0] = GameData_1f988f8;
-          v177[1] = v3;
-          v178 = v177;
+          v177_.v177[0] = GameData_1f988f8;
+          v177_.v177[1] = v3;
+          v177_.v178 = v177_.v177;
           v23 = game_map_BattleUtil_GetHealPower(v1, v21, v20, &v179, v3 + 520,
-                                                 v177);
-          if (v178 == v177) {
+                                                 v177_.v177);
+          if (v177_.v178 == v177_.v177) {
             v24 = 32;
           }
           else {
-            if (v178 == nullptr) {
+            if (v177_.v178 == nullptr) {
             LABEL_42:
               if ((atomic_load_explicit(
                        (atomic_uchar* volatile)&GameData_21d41b0,
@@ -1080,7 +1082,7 @@ unsigned __int8 game_map_BattleSide_GetHealPower(unsigned __int64 result)
             }
             v24 = 40;
           }
-          (*(void (**)(__int64))(*v178 + v24))((__int64)v178);
+          (*(void (**)(__int64))(*v177_.v178 + v24))((__int64)v177_.v178);
           goto LABEL_42;
         }
       }
@@ -1311,7 +1313,7 @@ unsigned __int8 game_map_BattleSide_GetHealPower(unsigned __int64 result)
     v94[8] = v92;
     v95 = *(_DWORD*)((char*)((_UNKNOWN**)0x38LL) + v9 + 4);
     v96 = v95 & 0xFFF;
-    LODWORD(v177[0]) = v95 & 0xFFF;
+    LODWORD(v177_.v177[0]) = v95 & 0xFFF;
     if ((v95 & 0xFFF) != 0 && *(_QWORD*)(v3 + 24) != 0) {
       v97 = *(_QWORD*)(v3 + 8);
       v98 = *(_DWORD*)(v97 + 11276);
@@ -1343,7 +1345,7 @@ unsigned __int8 game_map_BattleSide_GetHealPower(unsigned __int64 result)
           }
           if ((v102 & ~*(unsigned __int16*)(v101 + 248)) == 0 &&
               (game_HasActiveSkill_843580(
-                   v177, v3 + 520,
+                   v177_.v177, v3 + 520,
                    v97 + 760LL * *(unsigned __int8*)(v3 + 17) + 536) &
                1) != 0) {
             v90 = 0;
@@ -2917,8 +2919,10 @@ __int64 game_map_BattleSide_CalculateTerrain(__int64 result)
   __int16 v13;
   __int16 v14;
   unsigned __int16 v15;
-  _QWORD v16[4];
-  _QWORD* v17;
+  struct {
+    _QWORD v16[4];
+    _QWORD* v17;
+  } v16_;
   __int64 v18;
   __int64 v19;
   unsigned __int16 v20;
@@ -2934,20 +2938,20 @@ __int64 game_map_BattleSide_CalculateTerrain(__int64 result)
   if (GameRoutine_79d430(result)) {
     v3 = *(_DWORD*)(v2 + 80);
     v4 = *(_DWORD*)(v2 + 84);
-    v16[0] = GameData_1f989f8;
-    v16[1] = &v18;
-    v17 = v16;
-    GameRoutine_756f00(v1, v3, v4, (__int64)v16);
-    if (v17 == v16) {
+    v16_.v16[0] = GameData_1f989f8;
+    v16_.v16[1] = &v18;
+    v16_.v17 = v16_.v16;
+    GameRoutine_756f00(v1, v3, v4, (__int64)v16_.v16);
+    if (v16_.v17 == v16_.v16) {
       v5 = 32;
     }
     else {
-      if (v17 == nullptr) {
+      if (v16_.v17 == nullptr) {
         goto LABEL_8;
       }
       v5 = 40;
     }
-    (*(void (**)(__int64))(*v17 + v5))((__int64)v17);
+    (*(void (**)(__int64))(*v16_.v17 + v5))((__int64)v16_.v17);
   }
 LABEL_8:
   if ((atomic_load_explicit((atomic_uchar* volatile)&GameData_21d41b0,
@@ -3330,7 +3334,7 @@ bool BattleSide_7a11b0(__int64 a1)
   }
 }
 
-unsigned __int64 BattleSide_7a1270(_QWORD* a1)
+unsigned __int128 BattleSide_7a1270(_QWORD* a1)
 {
   char v2;
   unsigned __int8 explicit;
@@ -3341,6 +3345,7 @@ unsigned __int64 BattleSide_7a1270(_QWORD* a1)
   unsigned __int64 v8;
   int v9;
   int v10;
+  unsigned __int64 v11;
 
   v2 = BattleSide_79ff80((__int64)a1);
   explicit = atomic_load_explicit((atomic_uchar* volatile)&GameData_21d40b0,
@@ -3362,6 +3367,7 @@ unsigned __int64 BattleSide_7a1270(_QWORD* a1)
       v5 = &GameData_21d3fb8;
     }
     v8 = v5[10];
+    v11 = v5[11];
     v9 = *((unsigned __int16*)v5 + 114);
     v10 = *((unsigned __int16*)v5 + 105);
   }
@@ -3382,11 +3388,13 @@ unsigned __int64 BattleSide_7a1270(_QWORD* a1)
       v7 = &GameData_21d3fb8;
     }
     v8 = v7[10];
+    v11 = v7[11];
     v9 = *((unsigned __int16*)v7 + 113);
     v10 = *((unsigned __int16*)v7 + 104);
   }
-  return ((v9 + v10 + (unsigned int)(v8 >> 16)) << 16) |
-         v8 & 0xFFFFFFFF0000FFFFLL;
+  // Both words at +0x50 come back in x0 and x1.
+  return __PAIR128__(v11, ((v9 + v10 + (unsigned int)(v8 >> 16)) << 16) |
+                              v8 & 0xFFFFFFFF0000FFFFLL);
 }
 
 __int64 BattleSide_7a13b0(__int64 a1, int a2)
@@ -4006,7 +4014,8 @@ __int64 BattleSide_7a1a00(__int64 a1, __int64 a2)
     }
   }
   if (result != v46) {
-    return GameRoutine_8517e0();
+    return GameRoutine_8517e0((int*)result, (int*)v46,
+                              (2 * __clz(v48 >> 2)) ^ 0x7E, 1);
   }
   return result;
 }
@@ -4266,7 +4275,8 @@ __int64 BattleSide_7a1f40(__int64 a1, __int64 a2)
     }
   }
   if (result != v46) {
-    return GameRoutine_8517e0();
+    return GameRoutine_8517e0((int*)result, (int*)v46,
+                              (2 * __clz(v48 >> 2)) ^ 0x7E, 1);
   }
   return result;
 }
@@ -4652,7 +4662,8 @@ LABEL_29:
   if (v19 != nullptr) {
     if (v19 == f_.v59) {
       v21[10] = v21 + 6;
-      (*(void (**)(_BYTE*))(*(_QWORD*)v19 + 24LL))(v19);
+      (*(void (**)(_BYTE*, _QWORD))(*(_QWORD*)v19 + 24LL))(v19,
+                                                           (_QWORD)(v21 + 6));
     }
     else {
       v21[10] = (*(__int64 (**)(_BYTE*))(*(_QWORD*)v19 + 16LL))(v19);
@@ -6969,7 +6980,7 @@ __int64 BattleSide_7a5860(__int64 result, __int64* a2, __int64* a3, __int64* a4,
   LABEL_118:
     a5 -= v58;
     v10 = v148 - v34;
-    v81 = GameRoutine_7410c0(v36);
+    v81 = GameRoutine_7410c0(v36, (__int64)a2, (__int64)v35);
     v82 = (__int64*)v81;
     if (v58 + v34 >= a5 + v148 - v34) {
       result = BattleSide_7a5860(v81, v35, v149, v12, a5, v10, v150, a8);

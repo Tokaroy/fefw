@@ -7,8 +7,8 @@ __int64 nn_detail_UnexpectedDefaultImpl_plt_857150(_QWORD);
 __int64 nn_image_GetBitDepth_plt(_QWORD);
 __int64 nn_image_detail_PngMemoryAllocator_PngMemoryAllocator_plt(_QWORD);
 __int64 nn_image_detail_PngStreamAccessor_PngStreamAccessor_plt(_QWORD);
-__int64 nndetailImageJpeg_jpeg_destroy_plt(void);
-__int64 nndetailImagePng_png_get_bit_depth_plt(void);
+__int64 nndetailImageJpeg_jpeg_destroy_plt(__int64);
+__int64 nndetailImagePng_png_get_bit_depth_plt(__int64, __int64);
 __int64 nndetailImagePng_png_get_color_type_plt(_QWORD, _QWORD);
 __int64 nndetailImagePng_png_get_valid_plt(_QWORD, _QWORD, _QWORD);
 __int64 nndetailImagePng_png_set_add_alpha_plt(_QWORD, _QWORD, _QWORD);
@@ -56,7 +56,7 @@ void __attribute__((noreturn)) nn_image_detail_HandleLibjpegError(__int64 a1)
   while (1) {
     v6 = *(_QWORD*)(v4 + 24);
     **(_DWORD**)(v6 + 320) = v3;
-    nndetailImageJpeg_jpeg_destroy_plt();
+    nndetailImageJpeg_jpeg_destroy_plt(v4);
     v4 = longjmp_plt(v6 + 8, 1);
   LABEL_7:
     if (v5 == 32) {
@@ -76,7 +76,7 @@ void __attribute__((noreturn)) nn_image_detail_HandleError(__int64 a1, int a2)
 
   v2 = *(_QWORD*)(a1 + 24);
   **(_DWORD**)(v2 + 320) = a2;
-  nndetailImageJpeg_jpeg_destroy_plt();
+  nndetailImageJpeg_jpeg_destroy_plt(a1);
   longjmp_plt(v2 + 8, 1);
   __udf(0);
 }
@@ -94,7 +94,7 @@ __int64 nn_image_detail_Transform(__int64 a1, __int64 a2, unsigned int a3)
   __int64 v14;
   __int64 v15;
 
-  v6 = nndetailImagePng_png_get_bit_depth_plt();
+  v6 = nndetailImagePng_png_get_bit_depth_plt(a1, a2);
   v7 = nndetailImagePng_png_get_color_type_plt(a1, a2);
   v8 = a3 - 1;
   if (a3 - 1 >= 0xF) {

@@ -7,7 +7,7 @@ __int64 _Unwind_Resume_plt_alt1(_QWORD) __asm__("_Unwind_Resume_plt");
 __int64 __cxa_guard_abort_plt(_QWORD);
 __int64 __cxa_guard_acquire_plt(_QWORD);
 __int64 __cxa_guard_release_plt(_QWORD);
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 locale_7f6d40();
 __int64 std___1_locale_Destroy_locale_plt(_QWORD);
 __int64 std___1_locale_locale_plt_86ee50(_QWORD);
@@ -38,6 +38,9 @@ __int64 std___1___stdoutbuf_Destroy___stdoutbuf_7f8040(_QWORD* a1);
 __int64 SdkRoutine_7f75a0(__int64, char);
 __int64 iostream_7f7440(__int64 a1);
 __int64 iostream_7f7450(__int64 a1);
+extern _UNKNOWN SdkData_1060828;
+extern _UNKNOWN* SdkData_e4c300;
+__int64 SdkRoutine_7f7290();
 
 void std___1_ios_base_Init_Init(void* this_)
 {
@@ -46,7 +49,9 @@ void std___1_ios_base_Init_Init(void* this_)
        1) == 0 &&
       (unsigned int)__cxa_guard_acquire_plt(&SdkData_1060830) != 0) {
     locale_7f6d40();
-    fw_rtld_RegisterCrtDestructor();
+    fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_7f7290,
+                                  (__int64)&SdkData_1060828,
+                                  (__int64)&SdkData_e4c300);
     __cxa_guard_release_plt(&SdkData_1060830);
   }
 }

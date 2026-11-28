@@ -40,7 +40,7 @@ __int64 SdkRoutine_48bc40(__int64 result, __int64, __int64, __int64);
 __int64 SdkRoutine_48c000(__int64 result, __int64, __int64, __int64);
 __int64 SdkRoutine_48c3c0(__int64 result, __int64, unsigned __int64, __int64);
 __int64 SdkRoutine_48c760(__int64 result, __int64, __int64, __int64);
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 nn_detail_UnexpectedDefaultImpl_plt_857150(_QWORD);
 __int64 nn_diag_detail_AbortImpl_plt_856170(_QWORD);
 __int64 nn_gpu_sdk_BootWithRemoteMemory_plt(_QWORD);
@@ -63,7 +63,7 @@ __int64 nn_gs_48d560_alt1(_QWORD, _QWORD, _QWORD) __asm__("nn_gs_48d560");
 __int64 nn_gs_48d7f0_alt1(_QWORD, _QWORD, _QWORD) __asm__("nn_gs_48d7f0");
 __int64 nn_gs_48fae0(_QWORD, _QWORD);
 __int64 nn_gs__476d90();
-__int64 nn_gs_impl_EnsureGraphicsAllocatorThreadLocalData_plt(void);
+__int64 nn_gs_impl_EnsureGraphicsAllocatorThreadLocalData_plt(__int64);
 __int64 nn_gs_impl_EnsureGraphicsAllocatorThreadLocalData_plt_alt1(
     _QWORD) __asm__("nn_gs_impl_EnsureGraphicsAllocatorThreadLocalData_plt");
 __int64 nn_gs_sdk_BootGraphicsFrameManagement_plt(_QWORD);
@@ -202,6 +202,9 @@ __int64 nn_gs_48b4e0(__int64 result, __int64 a2, unsigned __int64 a3,
                      __int64 a4);
 __int64 nn_gs_48b880(__int64 result, __int64 a2, __int64 a3, __int64 a4);
 __int64 nn_gs_48c000(__int64 result, __int64 a2, __int64 a3, __int64 a4);
+extern _UNKNOWN* SdkData_e4c300;
+extern _UNKNOWN SdkData_f3f028;
+__int64 SdkRoutine_48f4a0();
 
 __int64 nn_gs_sdk_BootGraphicsSystem(__int64 this_, __int64 a2)
 {
@@ -9615,7 +9618,7 @@ __int64 nn_gs_489e80(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4,
 
   v5 = a5 - 1;
   v11 = (a5 - 1 + a4) & -a5;
-  v12 = nn_gs_impl_EnsureGraphicsAllocatorThreadLocalData_plt();
+  v12 = nn_gs_impl_EnsureGraphicsAllocatorThreadLocalData_plt(a1);
   v13 = v12;
   if (v11 <= 0x100) {
     if (v12 != 0) {
@@ -12265,6 +12268,11 @@ __int64 nn_gs_48fa30(__int64 a1)
   return v4;
 }
 
-__int64 nn_gs_48fbe0() { return fw_rtld_RegisterCrtDestructor(); }
+__int64 nn_gs_48fbe0()
+{
+  return fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_48f4a0,
+                                       (__int64)&SdkData_f3f028,
+                                       (__int64)&SdkData_e4c300);
+}
 
 #pragma GCC visibility pop

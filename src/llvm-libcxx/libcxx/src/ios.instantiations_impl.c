@@ -26,6 +26,9 @@ __int64 __cxa_throw_plt(_QWORD, _QWORD, _QWORD);
 __int64 memmove_plt(_QWORD, _QWORD, _QWORD);
 __int64 std___1_ios_base_Destroy_ios_base_plt_87cda0(_QWORD);
 __int64 std___1_ios_base_clear_plt(void);
+__int64
+std___1_ios_base_clear_plt_alt2(__int64,
+                                __int64) __asm__("std___1_ios_base_clear_plt");
 __int64 std___1_ios_base_clear_plt_alt1(_QWORD, _QWORD) __asm__(
     "std___1_ios_base_clear_plt");
 __int64 std___1_ios_base_init_plt(_QWORD);
@@ -264,7 +267,12 @@ __int64 std___1_basic_ostream_sentry_Destroy_sentry_7ec6d0(__int64 result)
                       *(_QWORD*)(**(_QWORD**)(v2 + 8) - 24LL) + 40LL);
       result = (*(__int64 (**)(__int64))(*(_QWORD*)v3 + 48LL))(v3);
       if ((_DWORD)result == -1) {
-        return std___1_ios_base_clear_plt();
+        return std___1_ios_base_clear_plt_alt2(
+            (*(_QWORD*)(v2 + 8) + *(_QWORD*)(**(_QWORD**)(v2 + 8) - 24LL)),
+            *(_DWORD*)((*(_QWORD*)(v2 + 8) +
+                        *(_QWORD*)(**(_QWORD**)(v2 + 8) - 24LL)) +
+                       32) |
+                1u);
       }
     }
   }
@@ -579,7 +587,12 @@ __int64 std___1_basic_ostream_sentry_Destroy_sentry_7f1d50(__int64 result)
                       *(_QWORD*)(**(_QWORD**)(v2 + 8) - 24LL) + 40LL);
       result = (*(__int64 (**)(__int64))(*(_QWORD*)v3 + 48LL))(v3);
       if ((_DWORD)result == -1) {
-        return std___1_ios_base_clear_plt();
+        return std___1_ios_base_clear_plt_alt2(
+            (*(_QWORD*)(v2 + 8) + *(_QWORD*)(**(_QWORD**)(v2 + 8) - 24LL)),
+            *(_DWORD*)((*(_QWORD*)(v2 + 8) +
+                        *(_QWORD*)(**(_QWORD**)(v2 + 8) - 24LL)) +
+                       32) |
+                1u);
       }
     }
   }

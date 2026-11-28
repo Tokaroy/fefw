@@ -269,6 +269,9 @@ void game_combat_e3f8b0(_QWORD* a1, double a2, double a3, double a4, double a5)
   } v36_;
   float32x4_t v39;
   float32x4_t v40;
+  // Ordered and not equal, a NaN distance skips the update.
+  float v41;
+  float v42;
 
   v5 = a1[6];
   if (v5 != 0 && *(_QWORD*)(v5 + 8) != -1 && a1[7] != 0) {
@@ -313,10 +316,11 @@ void game_combat_e3f8b0(_QWORD* a1, double a2, double a3, double a4, double a5)
                             LANES128_OF(vextq_s8(v16, v16, 8u)).n128_u64[0]),
                   COERCE_AS(float32x2_t, LANES128(v16).n128_u64[0])))
               .n64_u64[0];
-      if (LANES64_OF(
-              vpadd_f32(COERCE_AS(float32x2_t, LANES128(v16).n128_u64[0]),
-                        COERCE_AS(float32x2_t, LANES128(v16).n128_u64[0])))
-              .n64_f32[0] != 0x0.0p+0f) {
+      v41 = LANES64_OF(
+                vpadd_f32(COERCE_AS(float32x2_t, LANES128(v16).n128_u64[0]),
+                          COERCE_AS(float32x2_t, LANES128(v16).n128_u64[0])))
+                .n64_f32[0];
+      if (v41 < 0x0.0p+0f || v41 > 0x0.0p+0f) {
         LANES128(v7[19]).n128_u64[0] = LANES128(v14).n128_u64[0];
         v17 = v7[19];
         LANES128(v7[18]).n128_u32[2] |= 1u;
@@ -341,10 +345,11 @@ void game_combat_e3f8b0(_QWORD* a1, double a2, double a3, double a4, double a5)
                             LANES128_OF(vextq_s8(v22, v22, 8u)).n128_u64[0]),
                   COERCE_AS(float32x2_t, LANES128(v22).n128_u64[0])))
               .n64_u64[0];
-      if (LANES64_OF(
-              vpadd_f32(COERCE_AS(float32x2_t, LANES128(v22).n128_u64[0]),
-                        COERCE_AS(float32x2_t, LANES128(v22).n128_u64[0])))
-              .n64_f32[0] != 0x0.0p+0f) {
+      v42 = LANES64_OF(
+                vpadd_f32(COERCE_AS(float32x2_t, LANES128(v22).n128_u64[0]),
+                          COERCE_AS(float32x2_t, LANES128(v22).n128_u64[0])))
+                .n64_f32[0];
+      if (v42 < 0x0.0p+0f || v42 > 0x0.0p+0f) {
         LANES128(v7[20]).n128_u32[0] = 0;
         LANES128(v7[20]).n128_f32[1] = v19;
         v7[20] = COERCE_AS(float32x4_t, LANES128(v7[20]).n128_u64[0]);

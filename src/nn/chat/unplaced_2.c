@@ -6,7 +6,7 @@ __attribute__((swiftcall)) void
     nn_chat_gsv_MakeImagePreference_plt(PSEUDO_X8, _QWORD, _QWORD, _QWORD);
 __int64 SdkRoutine_6b7560(unsigned __int64*, __int64, __int64, __int64,
                           unsigned __int64*);
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 memset_plt(void* this_, void*, int, unsigned __int64);
 __int64 nn_chat_detail_ShowAppletForCameraConfiguration_plt(_QWORD);
 __int64 nn_chat_gsv_CreateImagePool_plt(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
@@ -120,6 +120,9 @@ __int64 nn_chat_6b43c0(_QWORD* a1, unsigned int a2, unsigned int a3,
 __int64 nn_chat_6b4550(unsigned __int64 a1);
 __int64 nn_chat_6b73c0(__int64 a1, unsigned int a2);
 __int64 nn_chat_6b7850(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4);
+extern _UNKNOWN SdkData_10465e0;
+extern _UNKNOWN* SdkData_e4c300;
+__int64 SdkRoutine_6b5990();
 
 __int64 nn_chat_6b3bf0(unsigned int a1, int a2)
 {
@@ -460,7 +463,9 @@ __int64 nn_chat_6b7850(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
   SdkData_1046700 = (__int64)&SdkData_1046700;
   SdkData_1046708 = (__int64)&SdkData_1046700;
   SdkData_1046710 = 0;
-  return fw_rtld_RegisterCrtDestructor();
+  return fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_6b5990,
+                                       (__int64)&SdkData_10465e0,
+                                       (__int64)&SdkData_e4c300);
 }
 
 #pragma GCC visibility pop

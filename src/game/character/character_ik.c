@@ -2,10 +2,10 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_108cdc0(int);
+bool GameRoutine_108cdc0(int);
 extern int GameData_21d87e8;
 __int64 game_character_CharacterIK_Startup_lambda0_Invoke(__int64 result);
-bool game_character_CharacterIK_Startup_lambda1_Invoke(__int64 a1, int* a2);
+void game_character_CharacterIK_Startup_lambda1_Invoke(__int64 a1, int* a2);
 __n128 GameRoutine_109d900(unsigned int*);
 __n128 GameRoutine_109ded0(__int128*, int8x16_t*, __int64);
 __n128 nn_mem_StandardAllocator_Free(_QWORD);
@@ -467,22 +467,20 @@ __int64 game_character_CharacterIK_Startup_lambda0_Invoke(__int64 result)
   return result;
 }
 
-bool game_character_CharacterIK_Startup_lambda1_Invoke(__int64 a1, int* a2)
+// Returns void, the original leaves the callee's x0 in place.
+void game_character_CharacterIK_Startup_lambda1_Invoke(__int64 a1, int* a2)
 {
   __int64 v2;
-  _BOOL8 result;
   int v4;
 
   v2 = *(_QWORD*)(a1 + 8);
-  result = GameRoutine_108cdc0(*a2);
-  if (result) {
+  if (GameRoutine_108cdc0(*a2)) {
     v4 = 0;
   }
   else {
     v4 = 256;
   }
   *(_DWORD*)(v2 + 56) = *(_DWORD*)(v2 + 56) & 0xFFFFFEDF | v4;
-  return result;
 }
 
 #pragma GCC visibility pop

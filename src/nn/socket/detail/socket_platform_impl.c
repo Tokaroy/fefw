@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 nn_socket_detail_Calloc_plt(_QWORD, _QWORD);
-__int64 nn_socket_detail_CopyFromPlatform_plt(_QWORD);
+__int64 nn_socket_detail_CopyFromPlatform_plt(_QWORD, __int64);
 __int64 nn_socket_detail_Free_plt(_QWORD);
 __int64 nn_socket_detail_SetLastError_plt(_QWORD);
 __int64 strlen_plt(_QWORD);
@@ -55,7 +55,8 @@ __int64 nn_socket_detail_CopyFromPlatform(__int64* a1, __int64 a2)
       strncpy_plt(v10, *(_QWORD*)(a2 + 24), v9);
     }
     if (*(_QWORD*)(a2 + 40) == 0 ||
-        (nn_socket_detail_CopyFromPlatform_plt(v5 + 40) & 1) != 0) {
+        (nn_socket_detail_CopyFromPlatform_plt(v5 + 40, (*(_QWORD*)(a2 + 40))) &
+         1) != 0) {
       *a1 = v5;
       return 1;
     }

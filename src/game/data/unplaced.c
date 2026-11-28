@@ -4,7 +4,6 @@
 
 __int64 BasicMenuCursor_16de1f0(_QWORD, _QWORD, _QWORD);
 __int64 BasicMenu_16dd8b0(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_20();
 __int64 GameRoutine_717660(_QWORD);
 __int64 GameRoutine_7209e0(_QWORD);
 __int64 Impl_717b40(_QWORD);
@@ -93,13 +92,13 @@ __int64 game_data_9cf4a0(__int64 a1)
   v11 = *(_QWORD*)(game_GameModeData_instance_ + 176);
   v12 = (_QWORD*)GameData_212cf88[0];
   v13 = *(_QWORD*)GameData_212cf88[0];
-  v14 = *(_QWORD*)((char*)GameRoutine_20 + GameData_212cfa0 + 8) +
-        *(_QWORD*)((char*)GameRoutine_20 + GameData_212cfa0);
+  v14 = *(_QWORD*)((char*)((_UNKNOWN*)0x20LL) + GameData_212cfa0 + 8) +
+        *(_QWORD*)((char*)((_UNKNOWN*)0x20LL) + GameData_212cfa0);
   if (v10 == v14) {
     GameRoutine_7209e0(GameData_212cfa0);
     v8 = *(__int64*)((char*)((_UNKNOWN**)0x8LL) + v7);
-    v14 = *(_QWORD*)((char*)GameRoutine_20 + v7 + 8) +
-          *(_QWORD*)((char*)GameRoutine_20 + v7);
+    v14 = *(_QWORD*)((char*)((_UNKNOWN*)0x20LL) + v7 + 8) +
+          *(_QWORD*)((char*)((_UNKNOWN*)0x20LL) + v7);
   }
   *(_QWORD*)(*(_QWORD*)(v8 + 8 * (v14 >> 9)) + 8 * (v14 & 0x1FF)) = v13;
   *v12 = v11 + 2480;
@@ -149,8 +148,8 @@ __int64 game_data_9cf710(_QWORD* a1)
   v2 = GameData_212cfa0;
   a1[22] = game_menu_MenuInput_InputUnknown00_ptr_1fb7600;
   a1[132] = game_menu_GameMenuImpl_ImplUnknown00_ptr_1fb76d0;
-  v4 = *(_QWORD*)((char*)GameRoutine_20 + v2);
-  v3 = *(_QWORD*)((char*)GameRoutine_20 + v2 + 8);
+  v4 = *(_QWORD*)((char*)((_UNKNOWN*)0x20LL) + v2);
+  v3 = *(_QWORD*)((char*)((_UNKNOWN*)0x20LL) + v2 + 8);
   v6 = *(__int64*)((char*)((_UNKNOWN**)0x8LL) + v2);
   v5 = *(__int64*)((char*)((_UNKNOWN**)0x8LL) + v2 + 8);
   v7 = v3 - 1;
@@ -206,8 +205,8 @@ __int64 game_data_9cf800(_QWORD* a1)
   v2 = GameData_212cfa0;
   a1[22] = game_menu_MenuInput_InputUnknown00_ptr_1fb7600;
   a1[132] = game_menu_GameMenuImpl_ImplUnknown00_ptr_1fb76d0;
-  v4 = *(_QWORD*)((char*)GameRoutine_20 + v2);
-  v3 = *(_QWORD*)((char*)GameRoutine_20 + v2 + 8);
+  v4 = *(_QWORD*)((char*)((_UNKNOWN*)0x20LL) + v2);
+  v3 = *(_QWORD*)((char*)((_UNKNOWN*)0x20LL) + v2 + 8);
   v6 = *(__int64*)((char*)((_UNKNOWN**)0x8LL) + v2);
   v5 = *(__int64*)((char*)((_UNKNOWN**)0x8LL) + v2 + 8);
   v7 = v3 - 1;

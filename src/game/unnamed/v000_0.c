@@ -16,21 +16,23 @@ extern _UNKNOWN* GameData_219d0a0;
 extern _UNKNOWN GameData_21a3768;
 extern _UNKNOWN GameData_21a3788;
 __int64 GameRoutine_1050();
-__int64 GameRoutine_11c560(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, float, float,
-                           float);
+__attribute__((swiftcall)) void GameRoutine_11c560(PSEUDO_X8, _QWORD, _QWORD,
+                                                   _QWORD, _QWORD, _QWORD,
+                                                   float, float, float);
 __int64 GameRoutine_1a09b90(_QWORD);
+__int64 GameRoutine_1a09b70(__int64);
+__int64 GameRoutine_1a09b80(__int64);
 __int64 GameRoutine_1a09bd0(_QWORD);
+__int64 GameRoutine_1a09f60(__int64);
 __int64 GameRoutine_1a0a170(_QWORD);
 __int64 GameRoutine_1a0b9a0(_QWORD);
-__int64 GameRoutine_283b60(void);
-__int64 GameRoutine_2a8b00(void);
-__int64 GameRoutine_2aaa90(void);
-__int64 GameRoutine_2aae00(void);
+__int64 GameRoutine_283b60(__int64, __int64);
+__int64 GameRoutine_2a8b00(__int64, __int64, __int64);
+__int64 GameRoutine_2aaa90(__int64 a1, int a2);
+__int64 GameRoutine_2aae00(__int64, __int64, int);
 __int64 GameRoutine_2b51f0(_QWORD, _QWORD);
-__int64 GameRoutine_4c20(_QWORD);
+void __attribute__((noreturn)) GameRoutine_4c20(__int64);
 __int64 GameRoutine_d5b0(int, int, int, unsigned __int64);
-__int64 GameRoutine_d680(_QWORD);
-__int64 GameRoutine_db10(_QWORD);
 __int64 GameRoutine_f30();
 void __attribute__((noreturn)) GameHr_4c20();
 void __attribute__((noreturn)) GameHr_d5ac();
@@ -40,21 +42,10 @@ __int64 GameHr_10c0() { return GameRoutine_1a0b9a0(GameRoutine_1050); }
 
 void __attribute__((noreturn)) GameHr_d5ac() { GameHr_4c20(); }
 
-__int64 GameHr_d67c(__int64 a1)
-{
-  __int64 v1;
+// Landing pads that only terminate, the next function is not a call.
+void __attribute__((noreturn)) GameHr_d67c(__int64 a1) { GameRoutine_4c20(a1); }
 
-  v1 = GameRoutine_4c20(a1);
-  return GameRoutine_d680(v1);
-}
-
-__int64 GameHr_db0c(__int64 a1)
-{
-  __int64 v1;
-
-  v1 = GameRoutine_4c20(a1);
-  return GameRoutine_db10(v1);
-}
+void __attribute__((noreturn)) GameHr_db0c(__int64 a1) { GameRoutine_4c20(a1); }
 
 void __attribute__((noreturn)) GameHr_18160() { __udf(0x8002u); }
 
@@ -88,10 +79,12 @@ __int64 GameHr_1130d0(__int64 result)
   return result;
 }
 
-__int64 GameHr_11d8b0(__int64 a1, __int64 a2, __int64 a3, __int64 a4, float* a5,
-                      __int64 a6)
+__attribute__((swiftcall)) void GameHr_11d8b0(PSEUDO_X8 x8_, __int64 a1,
+                                              __int64 a2, __int64 a3,
+                                              __int64 a4, float* a5, __int64 a6)
 {
-  return GameRoutine_11c560(a1, a2, a3, a4, a6, a5[2], a5[3], a5[4]);
+  GameRoutine_11c560((void*)PSEUDO_X8_VALUE(x8_), a1, a2, a3, a4, a6, a5[2],
+                     a5[3], a5[4]);
 }
 
 __int64 GameHr_190240(__int64 a1)
@@ -455,13 +448,13 @@ __int64 GameHr_2a6920(__int64 result, int a2)
   return result;
 }
 
-__int64 GameHr_2a6930(__int64 a1)
+__int64 GameHr_2a6930(__int64 a1, __int64 a2, __int64 a3)
 {
   __int64 result;
 
   result = *(_QWORD*)(a1 + 400);
   if (result != 0) {
-    return GameRoutine_2a8b00();
+    return GameRoutine_2a8b00(result, a2, a3);
   }
   return result;
 }
@@ -473,13 +466,13 @@ __int64 GameHr_2a6940(__int64 result, char a2, float a3)
   return result;
 }
 
-__int64 GameHr_2a69b0(__int64 a1)
+__int64 GameHr_2a69b0(__int64 a1, __int64 a2)
 {
   __int64 result;
 
   result = *(_QWORD*)(a1 + 304);
   if (result != 0) {
-    return GameRoutine_283b60();
+    return GameRoutine_283b60(result, a2);
   }
   return result;
 }
@@ -516,7 +509,7 @@ __int64 GameHr_2abef0(__int64 a1, int a2)
   *(_DWORD*)a1 = a2;
   result = *(_QWORD*)(a1 + 88);
   if (result != 0) {
-    return GameRoutine_2aaa90();
+    return GameRoutine_2aaa90(result, a2);
   }
   return result;
 }
@@ -530,13 +523,13 @@ __int64 GameHr_2ac000(__int64 result, char a2, __int16 a3)
   return result;
 }
 
-__int64 GameHr_2ac030(__int64 a1)
+__int64 GameHr_2ac030(__int64 a1, __int64 a2, int a3)
 {
   __int64 result;
 
   result = *(_QWORD*)(a1 + 88);
   if (result != 0) {
-    return GameRoutine_2aae00();
+    return GameRoutine_2aae00(result, a2, a3);
   }
   return result;
 }
@@ -637,11 +630,46 @@ __int64 GameHr_55b710(atomic_uint* a1, unsigned int a2)
   return atomic_fetch_and(a1, a2) & a2;
 }
 
+// The destructor, lock and unlock of physx::PxMutexImpl, each a branch to
+// its nn::os import.
+__int64 GameHr_55b730(__int64 a1) { return GameRoutine_1a09f60(a1); }
+
+__int64 GameHr_55b740(__int64 a1) { return GameRoutine_1a09b70(a1); }
+
+__int64 GameHr_55b750(__int64 a1) { return GameRoutine_1a09b80(a1); }
+
+// physx::PxReadWriteLock::lockReader of FdSwitchMutex.cpp. IDA keeps no
+// function here, the lock holds its mutex first and the count of readers
+// at 8.
+void GameHr_55b890(_QWORD** a1, bool a2)
+{
+  if (!a2) {
+    atomic_fetch_add((atomic_uint*)(*a1 + 1), 1u);
+    return;
+  }
+  GameRoutine_1a09b70(**a1);
+  atomic_fetch_add((atomic_uint*)(*a1 + 1), 1u);
+  GameRoutine_1a09b80(**a1);
+}
+
+// physx::PxReadWriteLock::unlockReader, with no function in IDA either.
+void GameHr_55b970(_QWORD** a1)
+{
+  atomic_fetch_add((atomic_uint*)(*a1 + 1), 0xFFFFFFFF);
+}
+
+// physx::PxThreadImpl::getSize, the size of the impl on Switch.
+__int64 GameHr_55bbe0() { return 0x1E8; }
+
 __int64 GameHr_55be40(__int64 result)
 {
   atomic_fetch_add((atomic_uint* volatile)(result + 460), 1u);
   return result;
 }
+
+// physx::PxThreadImpl::yieldProcessor, a single yield hint IDA keeps no
+// function for.
+void GameHr_55bed0() { __builtin_arm_yield(); }
 
 __int64 GameHr_55bfa0(unsigned int a1) { return GameRoutine_1a09b90(a1); }
 
@@ -653,6 +681,9 @@ __int64 GameHr_55bfe0(__int64 result)
   *(_DWORD*)(result + 8) = 0;
   return result;
 }
+
+// physx::PxSListImpl::getSize.
+__int64 GameHr_55c0e0() { return 0x10; }
 
 __int64 GameHr_55c5e0(__int64 result)
 {

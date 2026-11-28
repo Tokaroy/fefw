@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__attribute__((swiftcall)) void nandroid_ABuffer_meta_plt(PSEUDO_X8);
+__attribute__((swiftcall)) void nandroid_ABuffer_meta_plt(PSEUDO_X8, _QWORD);
 __attribute__((swiftcall)) void nandroid_AMessage_dup_plt(PSEUDO_X8, _QWORD);
 __int64 SdkRoutine_4c3860(__int64, __int64, _QWORD**);
 __int64 SdkRoutine_4d4780(__int64);
@@ -12,7 +12,7 @@ __int64 SdkRoutine_86dd50(_QWORD, _QWORD);
 __int64 __cxa_guard_acquire_plt(_QWORD);
 __int64 __cxa_guard_release_plt(_QWORD);
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
-__int64 nandroid_ALooper_ALooper_plt(void);
+__int64 nandroid_ALooper_ALooper_plt(__int64);
 __int64 nandroid_ALooper_registerHandler_plt(_QWORD, _QWORD);
 __int64 nandroid_ALooper_setName_plt(_QWORD, _QWORD);
 __int64 nandroid_ALooper_start_plt(_QWORD, _QWORD, _QWORD);
@@ -73,9 +73,10 @@ __int64 nn_movie_detail_HlsMediaExtractorHandler_HlsMediaExtractorHandler_plt(
 __int64 nn_movie_detail_HlsMediaExtractor_AdvanceTrack_plt(_QWORD, _QWORD);
 __int64 nn_movie_detail_HlsMediaExtractor_ConvertMessageToMediaProperty_plt(
     _QWORD, _QWORD, _QWORD);
-__int64 nn_movie_detail_HlsMediaExtractor_Destroy_HlsMediaExtractor_plt(void);
+__int64
+nn_movie_detail_HlsMediaExtractor_Destroy_HlsMediaExtractor_plt(__int64);
 __int64 nn_movie_detail_HlsMediaExtractor_DoSetMedia_plt(_QWORD);
-__int64 nn_movie_detail_HlsMediaExtractor_Finalize_plt(void);
+__int64 nn_movie_detail_HlsMediaExtractor_Finalize_plt(__int64);
 __int64 nn_movie_detail_HlsMediaExtractor_HlsSample_HlsSample_plt(_QWORD);
 __int64 nn_movie_detail_HlsMediaExtractor_SignalAllTracks_plt(_QWORD);
 __int64
@@ -332,7 +333,7 @@ void nn_movie_detail_HlsMediaExtractor_Destroy_HlsMediaExtractor_4d4230(
   int v9;
 
   *(_QWORD*)this_ = SdkData_e88518 + 16;
-  v9 = nn_movie_detail_HlsMediaExtractor_Finalize_plt();
+  v9 = nn_movie_detail_HlsMediaExtractor_Finalize_plt((__int64)this_);
   if (v9 != 0) {
     nn_diag_detail_AbortImpl_plt_858db0(&v9);
   }
@@ -385,7 +386,7 @@ nn_movie_detail_HlsMediaExtractor_Destroy_HlsMediaExtractor_4d4360(__int64 a1)
   _QWORD* v4;
   int v6;
 
-  nn_movie_detail_HlsMediaExtractor_Destroy_HlsMediaExtractor_plt();
+  nn_movie_detail_HlsMediaExtractor_Destroy_HlsMediaExtractor_plt(a1);
   explicit = atomic_load_explicit((atomic_uchar* volatile)SdkData_e88330,
                                   memory_order_acquire);
   v3 = SdkData_e88338[0];
@@ -522,7 +523,7 @@ __int64 nn_movie_detail_HlsMediaExtractor_Initialize_4d44a0(void* this_,
     }
     v18 = (_QWORD**)nn_os_GetTlsValue_plt(*(unsigned int*)v17);
     v19 = SdkRoutine_4c3860(16, 216, v18);
-    nandroid_ALooper_ALooper_plt();
+    nandroid_ALooper_ALooper_plt(v19);
     v20 = *((_QWORD*)this_ + 177);
     v21 = (__int64*)((char*)this_ + 1416);
     v22 = nandroid_RefBase_incStrong_plt(v19, (char*)this_ + 1416);
@@ -2958,7 +2959,7 @@ __int64 nn_movie_detail_HlsMediaExtractor_GetSampleProperties(void* this_,
           return v7;
         }
         v24 = 0;
-        nandroid_ABuffer_meta_plt((void*)(&v24));
+        nandroid_ABuffer_meta_plt((void*)(&v24), *(_QWORD*)(v14 + 16));
         v22 = 0;
         v23 = 0;
         if ((nandroid_AMessage_findObject_plt(v24, "format", &v22) & 1) == 0) {

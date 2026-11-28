@@ -2,239 +2,97 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 __netf2();
-__int64 __unordtf2(long double);
-extern _UNKNOWN SdkData_bb0210;
-extern __int128 SdkData_bb1400;
-extern __int128 SdkData_bb4110;
+int __netf2(long double, long double);
 long double SdkRoutine_854fd0(long double, long double);
 long double __addtf3(long double, long double);
-long double __subtf3(long double);
-void compilerrt1818_lib_builtins_8549e0(long double a1, long double a2,
-                                        long double a3, long double a4);
+long double __subtf3(long double, long double);
+_Complex long double compilerrt1818_lib_builtins_8549e0(long double a,
+                                                        long double b,
+                                                        long double c,
+                                                        long double d);
 
-void compilerrt1818_lib_builtins_8549e0(long double a1, long double a2,
-                                        long double a3, long double a4)
+// __multc3 from compiler-rt multc3.c. The soft float calls are spelled out
+// so they keep the order and operand order of the original, our clang swaps
+// the addends otherwise.
+_Complex long double compilerrt1818_lib_builtins_8549e0(long double a,
+                                                        long double b,
+                                                        long double c,
+                                                        long double d)
 {
+  long double ac;
+  long double bd;
+  long double ad;
+  long double bc;
+  _Complex long double z;
+  int recalc;
+  bool inf_ac;
+  bool inf_bd;
+  bool inf_ad;
+  bool inf_bc;
 
-#pragma clang fp contract(off)
-  long double v4;
-  long double v5;
-  bool v6;
-  char v7;
-  __int64 v8;
-  __int64 v9;
-  __int64 v10;
-  __int64 v11;
-  uint32x4_t v12;
-  __int64 v13;
-  __int64 v14;
-  long double v15;
-  long double v16;
-  long double v17;
-  long double v18;
-  long double v19;
-  long double v20;
-  unsigned __int64 v21;
-  long double v22;
-  long double v23;
-  long double v24;
-  long double v25;
-  long double v27;
-  long double v30;
-  long double v31;
-  long double v32;
-  __int128 v33;
-  __int128 v34;
-  long double v35;
-  long double v36;
-  long double v37;
-  __int128 v38;
-  __int128 v39;
-  __int128 v40;
-  long double v41;
-  __int128 v42;
-  long double v43;
-  long double v44;
-
-  v25 = a3;
-  v22 = SdkRoutine_854fd0(a1, a3);
-  SdkRoutine_854fd0(a2, a4);
-  v20 = SdkRoutine_854fd0(a1, a4);
-  v19 = SdkRoutine_854fd0(a2, v25);
-  v24 = __subtf3(v22);
-  v23 = __addtf3(v19, v20);
-  if ((unsigned int)__unordtf2(v24) != 0 &&
-      (unsigned int)__unordtf2(v23) != 0) {
-    v4 = a1;
-    v5 = a2;
-    v6 = (*(_QWORD*)&a1 | *((_QWORD*)&a1 + 1) & 0x7FFFFFFFFFFFFFFFLL ^
-                              0x7FFF000000000000LL) == 0 ||
-         (*(_QWORD*)&a2 | *((_QWORD*)&a2 + 1) & 0x7FFFFFFFFFFFFFFFLL ^
-                              0x7FFF000000000000LL) == 0;
-    v7 = v6;
-    if (!v6) {
-    LABEL_20:
-      v27 = v4;
-      if ((*(_QWORD*)&a4 | *((_QWORD*)&a4 + 1) & 0x7FFFFFFFFFFFFFFFLL ^
-                               0x7FFF000000000000LL) == 0 ||
-          (*(_QWORD*)&v25 | *((_QWORD*)&v25 + 1) & 0x7FFFFFFFFFFFFFFFLL ^
-                                0x7FFF000000000000LL) == 0) {
-        v30 = v5;
-        if ((*(_QWORD*)&v25 | *((_QWORD*)&v25 + 1) & 0x7FFFFFFFFFFFFFFFLL ^
-                                  0x7FFF000000000000LL) != 0) {
-          v13 = 0;
-        }
-        else {
-          v13 = 16;
-        }
-        if ((*(_QWORD*)&a4 | *((_QWORD*)&a4 + 1) & 0x7FFFFFFFFFFFFFFFLL ^
-                                 0x7FFF000000000000LL) != 0) {
-          v14 = 0;
-        }
-        else {
-          v14 = 16;
-        }
-        v36 = *(long double*)((char*)&SdkData_bb0210 + v13);
-        HIBYTE(v36) = HIBYTE(v25) & 0x80 | HIBYTE(v36) & 0x7F;
-        v25 = v36;
-        v35 = *(long double*)((char*)&SdkData_bb0210 + v14);
-        HIBYTE(v35) = HIBYTE(a4) & 0x80 | HIBYTE(v35) & 0x7F;
-        a4 = v35;
-        if ((unsigned int)__unordtf2(v4) != 0) {
-          v34 = SdkData_bb4110;
-          HIBYTE(v34) = HIBYTE(v27) & 0x80;
-          v27 = *(long double*)&v34;
-          if ((unsigned int)__unordtf2(v30) == 0) {
-            goto LABEL_38;
-          }
-        }
-        else if ((unsigned int)__unordtf2(v30) == 0) {
-          goto LABEL_38;
-        }
-        v33 = SdkData_bb4110;
-        HIBYTE(v33) = HIBYTE(v30) & 0x80;
-        v30 = *(long double*)&v33;
-        goto LABEL_38;
+  ac = SdkRoutine_854fd0(a, c);
+  bd = SdkRoutine_854fd0(b, d);
+  ad = SdkRoutine_854fd0(a, d);
+  bc = SdkRoutine_854fd0(b, c);
+  __real__ z = __subtf3(ac, bd);
+  __imag__ z = __addtf3(bc, ad);
+  if (__builtin_isnan(__real__ z) && __builtin_isnan(__imag__ z)) {
+    recalc = 0;
+    if (__builtin_isinf(a) || __builtin_isinf(b)) {
+      a = __builtin_copysignl(__builtin_isinf(a) ? 1 : 0, a);
+      b = __builtin_copysignl(__builtin_isinf(b) ? 1 : 0, b);
+      if (__builtin_isnan(c)) {
+        c = __builtin_copysignl(0, c);
       }
-      if ((v7 & 1) != 0) {
-      LABEL_39:
-        v31 = v5;
-        SdkRoutine_854fd0(v5, a4);
-        v15 = SdkRoutine_854fd0(v27, v25);
-        v16 = __subtf3(v15);
-        SdkRoutine_854fd0(v16, *(long double*)&SdkData_bb1400);
-        v32 = SdkRoutine_854fd0(v25, v31);
-        v17 = SdkRoutine_854fd0(v27, a4);
-        v18 = __addtf3(v17, v32);
-        SdkRoutine_854fd0(v18, *(long double*)&SdkData_bb1400);
-        return;
+      if (__builtin_isnan(d)) {
+        d = __builtin_copysignl(0, d);
       }
-      v30 = v5;
-      v10 = (__int64)((unsigned __int64)((unsigned int)__netf2() == 0) << 63) >>
-            63;
-      v21 = LANES64_OF(
-                vzip1_s32(
-                    COERCE_AS(int32x2_t,
-                              ((__int64)((unsigned __int64)((unsigned int)
-                                                                __netf2() == 0)
-                                         << 63) >>
-                               63)),
-                    COERCE_AS(int32x2_t, v10)))
-                .n64_u64[0];
-      v11 = (__int64)((unsigned __int64)((unsigned int)__netf2() == 0) << 63) >>
-            63;
-      LANES128(v12).n128_u64[0] =
-          LANES64_OF(
-              vzip1_s32(
-                  COERCE_AS(int32x2_t,
-                            ((__int64)((unsigned __int64)((unsigned int)
-                                                              __netf2() == 0)
-                                       << 63) >>
-                             63)),
-                  COERCE_AS(int32x2_t, v11)))
-              .n64_u64[0];
-      LANES128(v12).n128_u64[1] = v21;
-      if ((vmaxvq_u32(v12) & 1) == 0) {
-        return;
-      }
-      if ((unsigned int)__unordtf2(v27) != 0) {
-        v40 = SdkData_bb4110;
-        HIBYTE(v40) = HIBYTE(v27) & 0x80;
-        v27 = *(long double*)&v40;
-        if ((unsigned int)__unordtf2(v30) == 0) {
-        LABEL_26:
-          if ((unsigned int)__unordtf2(v25) == 0) {
-            goto LABEL_27;
-          }
-          goto LABEL_47;
-        }
-      }
-      else if ((unsigned int)__unordtf2(v30) == 0) {
-        goto LABEL_26;
-      }
-      v39 = SdkData_bb4110;
-      HIBYTE(v39) = HIBYTE(v30) & 0x80;
-      v30 = *(long double*)&v39;
-      if ((unsigned int)__unordtf2(v25) == 0) {
-      LABEL_27:
-        if ((unsigned int)__unordtf2(a4) == 0) {
-        LABEL_38:
-          v5 = v30;
-          goto LABEL_39;
-        }
-      LABEL_28:
-        v37 = *(long double*)&SdkData_bb4110;
-        HIBYTE(v37) = HIBYTE(a4) & 0x80;
-        a4 = v37;
-        goto LABEL_38;
-      }
-    LABEL_47:
-      v38 = SdkData_bb4110;
-      HIBYTE(v38) = HIBYTE(v25) & 0x80;
-      v25 = *(long double*)&v38;
-      if ((unsigned int)__unordtf2(a4) == 0) {
-        goto LABEL_38;
-      }
-      goto LABEL_28;
+      recalc = 1;
     }
-    if ((*(_QWORD*)&a1 | *((_QWORD*)&a1 + 1) & 0x7FFFFFFFFFFFFFFFLL ^
-                             0x7FFF000000000000LL) != 0) {
-      v8 = 0;
+    if (__builtin_isinf(c) || __builtin_isinf(d)) {
+      c = __builtin_copysignl(__builtin_isinf(c) ? 1 : 0, c);
+      d = __builtin_copysignl(__builtin_isinf(d) ? 1 : 0, d);
+      if (__builtin_isnan(a)) {
+        a = __builtin_copysignl(0, a);
+      }
+      if (__builtin_isnan(b)) {
+        b = __builtin_copysignl(0, b);
+      }
+      recalc = 1;
     }
-    else {
-      v8 = 16;
-    }
-    if ((*(_QWORD*)&a2 | *((_QWORD*)&a2 + 1) & 0x7FFFFFFFFFFFFFFFLL ^
-                             0x7FFF000000000000LL) != 0) {
-      v9 = 0;
-    }
-    else {
-      v9 = 16;
-    }
-    v44 = *(long double*)((char*)&SdkData_bb0210 + v8);
-    HIBYTE(v44) = HIBYTE(a1) & 0x80 | HIBYTE(v44) & 0x7F;
-    v43 = *(long double*)((char*)&SdkData_bb0210 + v9);
-    HIBYTE(v43) = HIBYTE(a2) & 0x80 | HIBYTE(v43) & 0x7F;
-    if ((unsigned int)__unordtf2(v25) != 0) {
-      v42 = SdkData_bb4110;
-      HIBYTE(v42) = HIBYTE(v25) & 0x80;
-      v25 = *(long double*)&v42;
-      if ((unsigned int)__unordtf2(a4) == 0) {
-        goto LABEL_19;
+    if (!recalc) {
+      // The original tests the four products against infinity with __netf2,
+      // all of them and in this order.
+      inf_bc = __netf2(__builtin_fabsl(bc), __builtin_huge_vall()) == 0;
+      inf_ad = __netf2(__builtin_fabsl(ad), __builtin_huge_vall()) == 0;
+      inf_bd = __netf2(__builtin_fabsl(bd), __builtin_huge_vall()) == 0;
+      inf_ac = __netf2(__builtin_fabsl(ac), __builtin_huge_vall()) == 0;
+      if (inf_ac || inf_bd || inf_ad || inf_bc) {
+        if (__builtin_isnan(a)) {
+          a = __builtin_copysignl(0, a);
+        }
+        if (__builtin_isnan(b)) {
+          b = __builtin_copysignl(0, b);
+        }
+        if (__builtin_isnan(c)) {
+          c = __builtin_copysignl(0, c);
+        }
+        if (__builtin_isnan(d)) {
+          d = __builtin_copysignl(0, d);
+        }
+        recalc = 1;
       }
     }
-    else if ((unsigned int)__unordtf2(a4) == 0) {
-    LABEL_19:
-      v4 = v44;
-      v5 = v43;
-      goto LABEL_20;
+    if (recalc) {
+      bd = SdkRoutine_854fd0(b, d);
+      ac = SdkRoutine_854fd0(a, c);
+      __real__ z = SdkRoutine_854fd0(__subtf3(ac, bd), __builtin_huge_vall());
+      bc = SdkRoutine_854fd0(c, b);
+      ad = SdkRoutine_854fd0(a, d);
+      __imag__ z = SdkRoutine_854fd0(__addtf3(ad, bc), __builtin_huge_vall());
     }
-    v41 = *(long double*)&SdkData_bb4110;
-    HIBYTE(v41) = HIBYTE(a4) & 0x80;
-    a4 = v41;
-    goto LABEL_19;
   }
+  return z;
 }
 
 #pragma GCC visibility pop

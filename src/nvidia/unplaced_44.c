@@ -6,7 +6,7 @@ __int64 NgxRoutine_29120(__int64*, unsigned __int64);
 __int64 NgxRoutine_29320(__int64*, __int64, unsigned __int64);
 __int64 NgxRoutine_420(_QWORD);
 __int64 NgxRoutine_baf70(__int64, __int64);
-__int64 free_plt(void);
+__int64 free_plt(_QWORD);
 __int64 malloc_plt(_QWORD);
 __int64 memcmp_plt(_QWORD, _QWORD);
 unsigned __int64 NgxRoutine_e2400(unsigned __int64);
@@ -1529,7 +1529,7 @@ LABEL_84:
     }
   }
   if (v53 != 0) {
-    free_plt();
+    free_plt(v53);
   }
   return v10;
 }

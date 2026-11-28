@@ -2193,7 +2193,7 @@ __int64 CudaDriverHr_fa60(__int64 a1, __int64 a2)
   __int64 v2;
   __int64* v3;
   __int64 v4;
-  unsigned __int8 (*v5)(void);
+  unsigned __int8 (*v5)(__int64, __int64);
   __int64 v8;
   __int64 result;
   __int64 v10;
@@ -2216,8 +2216,8 @@ __int64 CudaDriverHr_fa60(__int64 a1, __int64 a2)
   if (v4 == 0) {
     return 0;
   }
-  v5 = *(unsigned __int8 (**)(void))(v4 + 24);
-  if (v5 == nullptr || v5() == 0) {
+  v5 = *(unsigned __int8 (**)(__int64, __int64))(v4 + 24);
+  if (v5 == nullptr || v5(a1, a2) == 0) {
     return 0;
   }
   v8 = *(_QWORD*)(a2 + 224);
@@ -2266,7 +2266,7 @@ __int64 CudaDriverHr_fba0(__int64 a1, __int64 a2)
   __int64 v2;
   __int64* v3;
   __int64 v4;
-  unsigned __int8 (*v5)(void);
+  unsigned __int8 (*v5)(__int64, __int64);
   __int64 v8;
   unsigned __int8 (*v9)(__int64, __int64);
   __int64 result;
@@ -2289,11 +2289,11 @@ __int64 CudaDriverHr_fba0(__int64 a1, __int64 a2)
   if (v4 == 0) {
     return 0;
   }
-  v5 = *(unsigned __int8 (**)(void))(v4 + 24);
+  v5 = *(unsigned __int8 (**)(__int64, __int64))(v4 + 24);
   if (v5 == nullptr) {
     return 0;
   }
-  if (v5() == 0) {
+  if (v5(a1, *(_QWORD*)(a2 + 32)) == 0) {
     return 0;
   }
   v8 = **(_QWORD**)(*(_QWORD*)(a1 + 16104) + 3104LL);
@@ -5668,7 +5668,7 @@ __int64 CudaDriverHr_1e500(__int64 a1, __int64 a2)
   __int64 v2;
   __int64* v3;
   __int64 v4;
-  unsigned __int8 (*v5)(void);
+  unsigned __int8 (*v5)(__int64, __int64);
   __int64 v8;
   __int64 result;
   __int64 v10;
@@ -5691,8 +5691,8 @@ __int64 CudaDriverHr_1e500(__int64 a1, __int64 a2)
   if (v4 == 0) {
     return 0;
   }
-  v5 = *(unsigned __int8 (**)(void))(v4 + 24);
-  if (v5 == nullptr || v5() == 0) {
+  v5 = *(unsigned __int8 (**)(__int64, __int64))(v4 + 24);
+  if (v5 == nullptr || v5(a1, a2) == 0) {
     return 0;
   }
   v8 = *(_QWORD*)(a2 + 224);
@@ -5741,7 +5741,7 @@ __int64 CudaDriverHr_1e640(__int64 a1, __int64 a2)
   __int64 v2;
   __int64* v3;
   __int64 v4;
-  unsigned __int8 (*v5)(void);
+  unsigned __int8 (*v5)(__int64, __int64);
   __int64 v8;
   unsigned __int8 (*v9)(__int64, __int64);
   __int64 result;
@@ -5764,11 +5764,11 @@ __int64 CudaDriverHr_1e640(__int64 a1, __int64 a2)
   if (v4 == 0) {
     return 0;
   }
-  v5 = *(unsigned __int8 (**)(void))(v4 + 24);
+  v5 = *(unsigned __int8 (**)(__int64, __int64))(v4 + 24);
   if (v5 == nullptr) {
     return 0;
   }
-  if (v5() == 0) {
+  if (v5(a1, *(_QWORD*)(a2 + 32)) == 0) {
     return 0;
   }
   v8 = **(_QWORD**)(*(_QWORD*)(a1 + 16104) + 3104LL);

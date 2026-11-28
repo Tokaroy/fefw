@@ -4485,13 +4485,13 @@ float nerd_linear_algebra_sinc(float* a1)
                                    (float)((float)((float)(v1 * v1) *
                                                    (float)((float)((float)(v1 *
                                                                            v1) *
-                                                                   (float)(0.0000027557f -
+                                                                   (float)(2.7557319e-6f -
                                                                            (float)((float)(v1 *
                                                                                            v1) *
-                                                                                   0.000000025052f))) +
-                                                           -0.00019841f)) +
+                                                                                   2.5052108e-8f))) +
+                                                           -0.0001984127f)) +
                                            0x1.111112p-7f)) +
-                           -0.16667f)) +
+                           -0.16666667f)) +
            1.0f;
   }
   v3 = sinf_plt(v1);

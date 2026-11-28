@@ -56,13 +56,13 @@ __int64 SdkRoutine_8768c0(void);
 __int64 SdkRoutine_8768d0(void);
 __int64 SdkRoutine_8768e0(void);
 __int64 SdkRoutine_876900(void);
-__int64 SdkRoutine_876910(void);
+__int64 SdkRoutine_876910(__int64, __int64);
 __int64 SdkRoutine_876930(_QWORD, _QWORD);
 __int64 SdkRoutine_8769c0(_QWORD, _QWORD, _QWORD);
 __int64 SdkRoutine_8769d0(_QWORD);
 __int64 SdkRoutine_8769e0(_QWORD, _QWORD);
-__int64 SdkRoutine_8769f0(void);
-__int64 SdkRoutine_876a00(void);
+__int64 SdkRoutine_8769f0(__int64, __int64, __int64);
+__int64 SdkRoutine_876a00(__int64);
 __int64 SdkRoutine_876a10(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 SdkRoutine_876a20(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                           _QWORD, _QWORD);
@@ -1845,7 +1845,7 @@ __int64 SdkHr_6ab4a0(__int64 a1)
   if (v4 == 0 || *(_QWORD*)(v4 + 40) == 0) {
     return 5;
   }
-  result = SdkRoutine_8769f0();
+  result = SdkRoutine_8769f0((*(_QWORD*)(v4 + 40)), 1, *(_DWORD*)(a1 + 4) != 0);
   if ((_DWORD)result != 0) {
     if ((_DWORD)result == 196623) {
       return 9;
@@ -1892,7 +1892,7 @@ __int64 SdkHr_6ab5a0(__int64 a1)
   if (v4 == 0 || *(_QWORD*)(v4 + 40) == 0) {
     return 5;
   }
-  result = SdkRoutine_8769f0();
+  result = SdkRoutine_8769f0((*(_QWORD*)(v4 + 40)), 2, *(_DWORD*)(a1 + 4) != 0);
   if ((_DWORD)result != 0) {
     if ((_DWORD)result == 196623) {
       return 9;
@@ -2167,7 +2167,7 @@ __int64 SdkHr_6abac0(__int64 a1)
   if (v4 == 0 || *(_QWORD*)(v4 + 40) == 0) {
     return 5;
   }
-  result = SdkRoutine_876a00();
+  result = SdkRoutine_876a00((*(_QWORD*)(v4 + 40)));
   if ((_DWORD)result != 0) {
     if ((_DWORD)result == 196623) {
       return 9;
@@ -3130,7 +3130,8 @@ __int64 SdkHr_6ad900(__int64 a1)
   if (v4 == 0 || *(_QWORD*)(v4 + 24) == 0) {
     return 5;
   }
-  if ((unsigned int)SdkRoutine_876910() != 0) {
+  if ((unsigned int)SdkRoutine_876910((*(_QWORD*)(v4 + 24)),
+                                      *(_DWORD*)(a1 + 24) != 0) != 0) {
     return 7;
   }
   return 0;

@@ -11,7 +11,7 @@ __int64 NvRmMemHandleAllocAttr_plt(_QWORD, _QWORD, _QWORD);
 __int64 NvRmMemQueryHeaps_plt(_QWORD, _QWORD);
 __int64 SdkRoutine_628dc0(_QWORD, _QWORD);
 __int64 SdkRoutine_629310(void);
-__int64 SdkRoutine_629ca0(void);
+__int64 SdkRoutine_629ca0(__int64);
 __int64 SdkRoutine_629ca0_alt1(_QWORD) __asm__("SdkRoutine_629ca0");
 __int64 abort_plt(_QWORD);
 __int64 bsearch_plt(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
@@ -26,7 +26,7 @@ __int64 nvidia_626a60(__int64, unsigned int, unsigned __int16*, __int64, int,
                       __int64, _QWORD*, _QWORD*);
 __int64 nvidia_627be0_alt1(_QWORD, _QWORD) __asm__("nvidia_627be0");
 __int64 nvidia_6280e0(__int64*, unsigned __int64);
-__int64 nvidia_628f50(_QWORD*);
+__int64 nvidia_628f50(_QWORD*, __int64);
 __int64 nvidia_629980_alt1(_QWORD, _QWORD) __asm__("nvidia_629980");
 __int64 nvidia_629c70_alt1(_QWORD, _QWORD) __asm__("nvidia_629c70");
 __int64 nvidia_629e00_alt1(_QWORD) __asm__("nvidia_629e00");
@@ -1487,7 +1487,7 @@ __int64 nvidia_628ea0(__int64* a1, unsigned __int64 a2)
 __int64 nvidia_629010(_QWORD* a1)
 {
   *a1 = &SdkData_e72d18;
-  return SdkRoutine_629ca0();
+  return SdkRoutine_629ca0((__int64)a1);
 }
 
 __int64 nvidia_6290b0(__int64 a1, int a2, __int64 a3, int a4, unsigned int* a5,
@@ -2374,7 +2374,7 @@ __int64 nvidia_62aad0(__int64 a1, int* a2, _QWORD* a3)
   v8 = (_QWORD*)NvOsAlloc_plt(104);
   v9 = v8;
   if (v8 != nullptr) {
-    nvidia_628f50(v8);
+    nvidia_628f50(v8, a1);
     v9[5] = 0;
     v9[6] = 0;
     v9[7] = 0;

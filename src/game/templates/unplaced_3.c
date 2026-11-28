@@ -80,7 +80,7 @@ float game_templates_a5eaa0(float a1, float a2, float a3);
 __int64 game_templates_b36de0(__int64 a1, unsigned int* a2, _DWORD** a3);
 _QWORD* game_templates_be2ec0(__int64 a1, unsigned __int8* a2, __int64** a3);
 void game_templates_be34a0(__int64 a1, unsigned __int8* a2, char* a3);
-__int64* game_templates_14a51c0(__int64 a1, __int64* a2, __int64* a3);
+unsigned __int128 game_templates_14a51c0(__int64 a1, __int64* a2, __int64* a3);
 __attribute__((swiftcall)) void
 game_templates_14a52c0(PSEUDO_X8 x8_, __int64 a1, __int64* a2, __int64* a3);
 void game_templates_156e100(__int64* a1);
@@ -2436,7 +2436,8 @@ LABEL_41:
   ++*(_QWORD*)(a1 + 24);
 }
 
-__int64* game_templates_14a51c0(__int64 a1, __int64* a2, __int64* a3)
+// x1 is the inserted flag of 14a5400, kept across the frees.
+unsigned __int128 game_templates_14a51c0(__int64 a1, __int64* a2, __int64* a3)
 {
   __int64* result;
   char v5;
@@ -2455,8 +2456,7 @@ __int64* game_templates_14a51c0(__int64 a1, __int64* a2, __int64* a3)
     char v16;
   } v15_;
 
-  v5 = COERCE_AS(__typeof__(v5),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v5 = COERCE_AS(__typeof__(v5), (unsigned long long)(a2));
   game_templates_14a52c0((void*)(&v15_.v15), a1, a2, a3),
       v5 = COERCE_AS(__typeof__(v5),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -2480,9 +2480,7 @@ __int64* game_templates_14a51c0(__int64 a1, __int64* a2, __int64* a3)
           if (*(_QWORD*)(v10 + 200) == 0) {
             v11 = 56;
           }
-          nn_mem_StandardAllocator_Free(v10 + v11, v9),
-              v5 = COERCE_AS(__typeof__(v5),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+          nn_mem_StandardAllocator_Free(v10 + v11, v9);
         }
         if ((*(_BYTE*)(v6 + 16) & 1) != 0) {
           v12 = *(_QWORD*)(v6 + 32);
@@ -2491,9 +2489,7 @@ __int64* game_templates_14a51c0(__int64 a1, __int64* a2, __int64* a3)
             if (*(_QWORD*)(*(_QWORD*)v8 + 200LL) == 0) {
               v13 = 56;
             }
-            nn_mem_StandardAllocator_Free(*(_QWORD*)v8 + v13, v12),
-                v5 = COERCE_AS(__typeof__(v5),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+            nn_mem_StandardAllocator_Free(*(_QWORD*)v8 + v13, v12);
           }
         }
       }
@@ -2501,13 +2497,11 @@ __int64* game_templates_14a51c0(__int64 a1, __int64* a2, __int64* a3)
       if (*(_QWORD*)(*(_QWORD*)v8 + 200LL) == 0) {
         v14 = 56;
       }
-      nn_mem_StandardAllocator_Free(*(_QWORD*)v8 + v14, v6),
-          v5 = COERCE_AS(__typeof__(v5),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      return v7;
+      nn_mem_StandardAllocator_Free(*(_QWORD*)v8 + v14, v6);
+      return __PAIR128__((unsigned __int8)v5, v7);
     }
   }
-  return result;
+  return __PAIR128__((unsigned __int8)v5, result);
 }
 
 __attribute__((swiftcall)) void
@@ -3529,7 +3523,8 @@ __int64* game_templates_17d57c0(__int64* a1, __int64** a2)
         if (v15 != nullptr) {
           if (v12 + 2 == v15) {
             v2[6] = v2 + 2;
-            (*(void (**)(__int64))(*(_QWORD*)v12[6] + 24LL))(v12[6]);
+            (*(void (**)(__int64, void*))(*(_QWORD*)v12[6] + 24LL))(
+                v12[6], (void*)(v2 + 2));
           }
           else {
             v2[6] = v15;

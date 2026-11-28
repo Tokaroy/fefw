@@ -288,45 +288,48 @@ __int64 nandroid_ALooper_registerHandler(__int64 a1, __int64* a2)
   unsigned int v12;
   __int64 v14;
   __int64 v15;
-  __int64 v16;
-  __int64 v17;
-  __int64 v18;
+  // The handler table entry, the id then the wp of the handler.
+  struct {
+    __int64 v16;
+    __int64 v17;
+    __int64 v18;
+  } v16_;
 
   nn_os_LockMutex_plt(a1 + 16);
   v4 = *(_QWORD*)(a1 + 136);
   v5 = *a2;
-  v16 = a1;
+  v16_.v16 = a1;
   *(_QWORD*)(a1 + 136) = v4 + 1;
-  v6 = nandroid_RefBase_createWeak_plt(a1, &v16);
+  v6 = nandroid_RefBase_createWeak_plt(a1, &v16_.v16);
   *(_DWORD*)(v5 + 16) = v4;
-  v7 = v16;
+  v7 = v16_.v16;
   v8 = v6;
-  v17 = v6;
-  if (v16 != 0) {
+  v16_.v17 = v6;
+  if (v16_.v16 != 0) {
     nandroid_RefBase_weakref_type_incWeak_plt(v6, v5 + 24);
   }
   if (*(_QWORD*)(v5 + 24) != 0) {
     nandroid_RefBase_weakref_type_decWeak_plt(*(_QWORD*)(v5 + 32), v5 + 24);
   }
-  v9 = v16;
+  v9 = v16_.v16;
   *(_QWORD*)(v5 + 24) = v7;
   *(_QWORD*)(v5 + 32) = v8;
   if (v9 != 0) {
-    nandroid_RefBase_weakref_type_decWeak_plt(v17, &v16);
+    nandroid_RefBase_weakref_type_decWeak_plt(v16_.v17, &v16_.v16);
   }
   v10 = *(_DWORD*)(*a2 + 16);
   v14 = *a2;
   v11 = nandroid_RefBase_createWeak_plt(v14, &v14);
-  LODWORD(v16) = v10;
+  LODWORD(v16_.v16) = v10;
   v15 = v11;
-  v17 = v14;
-  v18 = v11;
+  v16_.v17 = v14;
+  v16_.v18 = v11;
   if (v14 != 0) {
-    nandroid_RefBase_weakref_type_incWeak_plt(v11, &v17);
+    nandroid_RefBase_weakref_type_incWeak_plt(v11, &v16_.v17);
   }
-  nandroid_SortedVectorImpl_add_plt(a1 + 144, &v16);
-  if (v17 != 0) {
-    nandroid_RefBase_weakref_type_decWeak_plt(v18, &v17);
+  nandroid_SortedVectorImpl_add_plt(a1 + 144, &v16_.v16);
+  if (v16_.v17 != 0) {
+    nandroid_RefBase_weakref_type_decWeak_plt(v16_.v18, &v16_.v17);
   }
   if (v14 != 0) {
     nandroid_RefBase_weakref_type_decWeak_plt(v15, &v14);

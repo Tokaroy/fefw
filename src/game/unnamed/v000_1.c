@@ -37,7 +37,7 @@ extern __int64 GameData_21cd158;
 extern __int64 game_ProcGameSkipView_instance_;
 extern __int64 game_g_empty_item;
 float Height_7c4d10(__int64, float, float);
-__int64 GameHr_6068b0(__int64 a1);
+__int64 GameHr_6068b0(__int64 a1, unsigned int a2);
 void GameHr_7afdf0(__int64 a1, __n128 a2);
 
 __int64 GameHr_576bf0(__int64 result)
@@ -416,12 +416,13 @@ __int64 GameHr_606870(__int64 result)
   return result;
 }
 
-__int64 GameHr_6068b0(__int64 a1)
+__int64 GameHr_6068b0(__int64 a1, unsigned int a2)
 {
 
 #pragma clang fp contract(on)
 
-  return ((__int64 (*)(__int64))GameData_21a4418)(a1);
+  // SetFormat forwarder, the format in w1 passes through.
+  return ((__int64 (*)(__int64, unsigned int))GameData_21a4418)(a1, a2);
 }
 
 __int64 GameHr_606990() { return GameData_2137ba8; }

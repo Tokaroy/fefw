@@ -5,7 +5,7 @@
 __int64* game_8224a0(unsigned __int8);
 __int64 PrimitiveDrawStack_f525a0(__int64*, __int64);
 __int64 game_GameVariableTable_Find(_QWORD*, unsigned __int64*);
-__n128 nn_mem_StandardAllocator_Free(_QWORD);
+__n128 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 extern _UNKNOWN* GameData_212c958;
 extern __int64* GameData_212f878;
 extern __int64 GameData_212d018[6];
@@ -150,8 +150,8 @@ void game_map_f596e0(__int64 a1)
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
         v24 = 56;
       }
-      nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr +
-                                    v24);
+      nn_mem_StandardAllocator_Free(
+          *(_QWORD*)fw_memory_g_heap_manager_ptr + v24, (_QWORD)(v28[2]));
     }
   }
 }

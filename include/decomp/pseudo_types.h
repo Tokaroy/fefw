@@ -34,6 +34,18 @@ typedef __int128 __attribute__((aligned(1))) _UNALIGNED_INT128;
 typedef short __attribute__((aligned(1))) _UNALIGNED_INT16;
 typedef unsigned long long __attribute__((aligned(1))) _UNALIGNED_QWORD;
 
+// A function that returns two to four floats gives them in s0 to s3, which
+// a struct of floats does in C. A float32x4_t return is all in v0 instead.
+typedef struct {
+  float f[2];
+} _FLOAT2;
+typedef struct {
+  float f[3];
+} _FLOAT3;
+typedef struct {
+  float f[4];
+} _FLOAT4;
+
 #ifndef nullptr
 #define nullptr ((void*)0)
 #endif
@@ -115,6 +127,14 @@ typedef unsigned long long __attribute__((aligned(1))) _UNALIGNED_QWORD;
   (((uint32_t)(high) << 16) | (uint16_t)(low))
 #define __PAIR64__(high, low) \
   (((uint64_t)(high) << 32) | (uint32_t)(low))
+// Hex-Rays packs two float lanes with __PAIR64__, which means their bits, so
+// a float half is bit cast instead of converted.
+#define __PAIR_F32__(x) \
+  _Generic((x), float: __builtin_bit_cast(uint32_t, (float)(x)), \
+    double: __builtin_bit_cast(uint32_t, (float)(x)), \
+    default: (uint32_t)(x))
+#define __PAIR64F__(high, low) \
+  (((uint64_t)__PAIR_F32__(high) << 32) | __PAIR_F32__(low))
 #define __PAIR128__(high, low) \
   (((unsigned __int128)(uint64_t)(high) << 64) | (uint64_t)(low))
 

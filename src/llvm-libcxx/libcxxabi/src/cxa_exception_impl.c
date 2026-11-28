@@ -114,15 +114,15 @@ unsigned __int64 __cxa_end_catch()
 
 __int64 __cxa_decrement_exception_refcount(__int64 result)
 {
-  void (*v1)(void);
+  void (*v1)(__int64);
   __int64 v2;
 
   if (result != 0 && atomic_fetch_add((atomic_ullong* volatile)(result - 120),
                                       0xFFFFFFFFFFFFFFFFLL) == 1) {
-    v1 = *(void (**)(void))(result - 104);
+    v1 = *(void (**)(__int64))(result - 104);
     if (v1 != nullptr) {
       v2 = result;
-      v1();
+      v1(result);
       result = v2;
     }
     return __cxxabiv1___aligned_free_with_fallback(result - 128);

@@ -2,10 +2,14 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 unsigned int* nn_sm_detail_CloseSession(unsigned int* result);
 unsigned int* nn_codec_video_336a90(unsigned __int8* a1);
 __int64 nn_codec_video_3376e0();
+extern _UNKNOWN* SdkData_e4c300;
+extern char SdkData_f2a720;
+extern char SdkData_f2a72c;
+__int64 SdkRoutine_336a90();
 
 unsigned int* nn_codec_video_336a90(unsigned __int8* a1)
 {
@@ -22,8 +26,12 @@ unsigned int* nn_codec_video_336a90(unsigned __int8* a1)
 
 __int64 nn_codec_video_3376e0()
 {
-  fw_rtld_RegisterCrtDestructor();
-  return fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_336a90,
+                                (__int64)&SdkData_f2a720,
+                                (__int64)&SdkData_e4c300);
+  return fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_336a90,
+                                       (__int64)&SdkData_f2a72c,
+                                       (__int64)&SdkData_e4c300);
 }
 
 #pragma GCC visibility pop

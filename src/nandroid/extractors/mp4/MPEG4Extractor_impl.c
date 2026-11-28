@@ -10,7 +10,7 @@ __int64 AMediaFormat_setBuffer_plt(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 AMediaFormat_setInt32_plt(_QWORD, _QWORD, _QWORD);
 __int64 AMediaFormat_setInt64_plt(_QWORD, _QWORD, _QWORD);
 __int64 AMediaFormat_setString_plt(_QWORD, _QWORD, _QWORD);
-__int64 MatroskaExtractor_4e2540(__int64*, __int64**);
+__int64 MatroskaExtractor_4e2540(__int64*, __int64**, bool, unsigned __int64);
 __int64 SdkRoutine_4c3860(__int64, __int64, _QWORD**);
 __int64 SdkRoutine_8546b0();
 __int64 SdkRoutine_857220(_QWORD, _QWORD);
@@ -1206,7 +1206,8 @@ LABEL_17:
   v10 = *(_QWORD*)(v39 + 8);
   v40 = *(_DWORD*)(v39 + 20);
   *(_DWORD*)(a1 + 128) = *(_DWORD*)(v39 + 16) + v9;
-  if ((unsigned int)MatroskaExtractor_4e2540(v37, (__int64**)(a1 + 240)) != 0) {
+  if ((unsigned int)MatroskaExtractor_4e2540(v37, (__int64**)(a1 + 240), false,
+                                             0) != 0) {
     return 4294957296LL;
   }
   if (v10 > (*(__int64 (**)(_QWORD))(*(_QWORD*)*v7 + 32LL))(*v7)) {

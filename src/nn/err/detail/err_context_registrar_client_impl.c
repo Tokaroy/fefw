@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 SdkRoutine_868c50(_QWORD);
+__int64 SdkRoutine_868c50_alt1(__int64, __int64) __asm__("SdkRoutine_868c50");
 __int64 nn_err_detail_ContextSeriesArray_CreateContextSeries_plt(_QWORD, _QWORD,
                                                                  _QWORD);
 __int64 nn_err_detail_RawContext_GetSerializationSize_plt(_QWORD);
@@ -48,7 +48,7 @@ __int64 nn_err_detail_ContextRegistrarClient_Complete(__int64* a1,
       *a2 = v15;
     }
     v13 = 0;
-    SdkRoutine_868c50(v14);
+    SdkRoutine_868c50_alt1((__int64)v14, v7);
   }
   else {
     return 6382;

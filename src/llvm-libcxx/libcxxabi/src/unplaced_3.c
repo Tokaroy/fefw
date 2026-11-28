@@ -100,9 +100,6 @@ unsigned __int128 popTrailingNodeArray_pair(_QWORD*, unsigned __int64) __asm__(
     "anonymous_itanium_demangle_"
     "AbstractManglingParser_popTrailingNodeArray");
 
-__int64 llvm_libcxx_libcxxabi_src_835780_alt1(
-    unsigned __int8**, __int64) __asm__("llvm_libcxx_libcxxabi_src_835780");
-
 __int64 llvm_libcxx_libcxxabi_src_838aa0_alt1(
     unsigned __int8**, _BYTE*, __int64,
     __int64) __asm__("llvm_libcxx_libcxxabi_src_838aa0");
@@ -2881,9 +2878,13 @@ __int64 llvm_libcxx_libcxxabi_src_838aa0(unsigned __int8** a1, _BYTE* a2,
   __int64 v58;
   __int16 v59;
   char* v60;
+  char* v61;
 
   v40 = COERCE_AS(__typeof__(v40),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  // The original never sets x2 for the 835780 call below, so x2 still holds
+  // a3 from entry.
+  v61 = a3;
   v60 = a4;
   if ((SdkRoutine_837160((__int64)a1, &v60) & 1) != 0) {
     return 0;
@@ -3093,7 +3094,8 @@ LABEL_11:
           *a2 = 1;
         }
         if (v16 != 0) {
-          result = llvm_libcxx_libcxxabi_src_835780_alt1(a1, (__int64)a2),
+          result = llvm_libcxx_libcxxabi_src_835780(a1, (__int64)a2,
+                                                    (__int64)v61),
           v40 = COERCE_AS(__typeof__(v40),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
           if (result == 0) {

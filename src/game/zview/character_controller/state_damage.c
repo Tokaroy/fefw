@@ -40,7 +40,7 @@ __int64 StateDamage_Unknown5(__int64 a1, long double a2)
     std___1___shared_weak_count___release_weak(v6);
     v4 = v7;
   }
-  return StateActionBase_d48970(v4, 0.4);
+  return StateActionBase_d48970(v4, 0.4f);
 }
 
 void StateDamage_Unknown4(__int64 a1, long double a2)

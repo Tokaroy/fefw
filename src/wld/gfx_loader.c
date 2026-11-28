@@ -90,6 +90,9 @@ extern __int64 fw_memory_g_heap_manager;
 extern char GameData_1a9f09e;
 unsigned int* game_6b7f00(unsigned int*, unsigned __int64, unsigned int*,
                           __int64, _QWORD*);
+unsigned __int128 game_6b7f00_pair(unsigned int*, unsigned __int64,
+                                   unsigned int*, __int64,
+                                   _QWORD*) __asm__("game_6b7f00");
 void GameRoutine_c47a00(_QWORD*, __int64*);
 void __attribute__((noreturn)) GameRoutine_8123d0();
 void __attribute__((noreturn)) String_60a1d0();
@@ -212,7 +215,7 @@ void GfxLoader_c45700(__int64* a1, __int64 a2, unsigned __int64 a3, __int64 a4,
                       __int64 a8, __int64 a9, unsigned __int64 a10, __int64 a11,
                       unsigned __int64 a12, __int64 a13, unsigned __int64 a14);
 __int64 GameRoutine_1a09c70(_QWORD);
-__int64 nn_mem_StandardAllocator_Free_alt3(_QWORD);
+__int64 nn_mem_StandardAllocator_Free_alt3(_QWORD, _QWORD);
 
 void GfxLoader_c3f420(__int64** a1, __int64 a2)
 {
@@ -3926,7 +3929,7 @@ __int64 GfxLoader_c48320(__int64 result, __int64* a2)
         v8 = 56;
       }
       result = nn_mem_StandardAllocator_Free_alt3(
-          *(_QWORD*)fw_memory_g_heap_manager_ptr + v8),
+          *(_QWORD*)fw_memory_g_heap_manager_ptr + v8, (_QWORD)(v22_.v24)),
       v15 = COERCE_AS(__typeof__(v15),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     }
@@ -3956,7 +3959,11 @@ __int64 GfxLoader_c48320(__int64 result, __int64* a2)
         ((v22_.v22 & 1) == 0 ? (v12 = (char*)&v22_.v22 + 1) : (v12 = v22_.v24),
          v13 = GameRoutine_1a09c70(v12), v14 = *(unsigned int**)(v10 + 1),
          v25[0] = v12, v25[1] = v13,
-         result = (__int64)game_6b7f00(v14, 0, v14, v14[1], v25),
+         result = ({
+           unsigned __int128 r_ = game_6b7f00_pair(v14, 0, v14, v14[1], v25);
+           v15 = COERCE_AS(__typeof__(v15), (unsigned long long)(r_ >> 64));
+           (__typeof__(result))(unsigned long long)r_;
+         }),
          v15 != v14[1])) {
       v16 = *(unsigned int*)result;
       if (v15 >= v16) {
@@ -3986,7 +3993,7 @@ __int64 GfxLoader_c48320(__int64 result, __int64* a2)
         v20 = 56;
       }
       result = nn_mem_StandardAllocator_Free_alt3(
-          *(_QWORD*)fw_memory_g_heap_manager_ptr + v20),
+          *(_QWORD*)fw_memory_g_heap_manager_ptr + v20, (_QWORD)(v22_.v24)),
       v15 = COERCE_AS(__typeof__(v15),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     }
@@ -4107,11 +4114,10 @@ float GfxLoader_c48550(_QWORD* a1, __int64* a2)
     v15 = *(unsigned int**)(v11 + 1);
     v24_.v24 = (__int64)v13;
     v24_.v25 = v14;
-    game_6b7f00_alt1(v15, 0, v15, v15[1], &v24_.v24),
-        result =
-            COERCE_AS(__typeof__(result), PSEUDO_REGISTER(float, "s0", "=w")),
-        v16 = COERCE_AS(__typeof__(v16),
-                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v16 = COERCE_AS(__typeof__(v16),
+                    (unsigned long long)(game_6b7f00_pair(v15, 0, v15, v15[1],
+                                                          (_QWORD*)&v24_.v24) >>
+                                         64));
     v17 = v16 == v15[1];
     if ((v27_.v27 & 1) != 0) {
     LABEL_22:
@@ -4543,6 +4549,7 @@ __int64 wld_GfxLoader_loadDomeLightTexture_lambda0_Invoke(__int64 a1,
   struct {
     __int64 v15;
     int v16;
+    char gap12_[12];
   } v15_;
 
   v2 = *(_QWORD*)(a1 + 8);
@@ -5425,6 +5432,7 @@ _QWORD* GfxLoader_c4a6e0(__int64 a1, _QWORD* a2, _QWORD* a3)
   struct {
     __int64 v12;
     int v13;
+    char gap12_[12];
   } v12_;
 
   *(_QWORD*)a1 = *a2;

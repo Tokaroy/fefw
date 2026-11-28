@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 nn_am_GetAppletCommonFunctions_plt(_QWORD);
 __int64 nn_am_GetApplicationFunctions_plt(_QWORD);
 __int64 nn_am_GetCommonStateGetter_plt(_QWORD);
@@ -92,6 +92,13 @@ __int64 nn_applet_1e29f0(__int64 result);
 bool nn_applet_WaitPopFromInteractiveOutChannelEvent(__int64 a1);
 __int64* nn_applet_1e4100();
 __int64 nn_applet_1e4460();
+extern _UNKNOWN* SdkData_e4c300;
+extern char SdkData_f01038;
+__int64 SdkRoutine_1e1060();
+__int64 SdkRoutine_1e1160();
+__int64 SdkRoutine_1e2110();
+__int64 SdkRoutine_1e26b0();
+__int64 SdkRoutine_1e29f0();
 
 __int64 nn_applet_RestartProgram(_QWORD* a1)
 {
@@ -295,7 +302,12 @@ LABEL_14:
   return nn_applet_ReleaseStorage_plt(v15);
 }
 
-__int64 nn_applet_1e1140() { return fw_rtld_RegisterCrtDestructor(); }
+__int64 nn_applet_1e1140()
+{
+  return fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_1e1060,
+                                       (__int64)&SdkData_f01038,
+                                       (__int64)&SdkData_e4c300);
+}
 
 __int64 nn_applet_1e1160(__int64 result)
 {
@@ -468,7 +480,9 @@ __int64 nn_applet_1e1680()
   SdkData_f010e8 = 0;
   SdkData_f01128 = 0;
   SdkData_f01168 = 0;
-  return fw_rtld_RegisterCrtDestructor();
+  return fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_1e1160,
+                                       (__int64)&SdkData_f01070,
+                                       (__int64)&SdkData_e4c300);
 }
 
 __int64 nn_applet_1e22f0()
@@ -482,7 +496,9 @@ __int64 nn_applet_1e22f0()
       &SdkData_f01218);
   nn_applet_NotificationReceiver_NotificationReceiver_plt_860bb0(
       &SdkData_f01260);
-  return fw_rtld_RegisterCrtDestructor();
+  return fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_1e2110,
+                                       (__int64)&SdkData_f01180,
+                                       (__int64)&SdkData_e4c300);
 }
 
 __int64 nn_applet_1e26b0(__int64 a1)
@@ -500,7 +516,9 @@ __int64 nn_applet_1e2990()
   nn_applet_NotificationSender_NotificationSender_plt_860c40(&SdkData_f012d0);
   nn_applet_NotificationSender_NotificationSender_plt_860c40(&SdkData_f012e8);
   nn_applet_NotificationSender_NotificationSender_plt_860c40(&SdkData_f01300);
-  return fw_rtld_RegisterCrtDestructor();
+  return fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_1e26b0,
+                                       (__int64)&SdkData_f012b0,
+                                       (__int64)&SdkData_e4c300);
 }
 
 __int64 nn_applet_1e29f0(__int64 result)
@@ -689,6 +707,11 @@ __int64* nn_applet_1e4100()
   return result;
 }
 
-__int64 nn_applet_1e4460() { return fw_rtld_RegisterCrtDestructor(); }
+__int64 nn_applet_1e4460()
+{
+  return fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_1e29f0,
+                                       (__int64)&SdkData_f01338,
+                                       (__int64)&SdkData_e4c300);
+}
 
 #pragma GCC visibility pop

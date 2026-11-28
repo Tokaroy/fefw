@@ -5,7 +5,7 @@
 __int64 __cxa_guard_acquire_plt(_QWORD);
 __int64 __cxa_guard_release_plt(_QWORD);
 __int64 nn_movie_detail_FreeMemory(__int64 result, _QWORD*);
-__int64 nn_movie_detail_MediaState_Destroy_MediaState_plt_86d340(void);
+__int64 nn_movie_detail_MediaState_Destroy_MediaState_plt_86d340(__int64);
 __int64 nn_os_GetTlsValue_plt(_QWORD);
 extern __int64 SdkData_e88330;
 extern void (*SdkData_e88338[493])();
@@ -18,7 +18,7 @@ __int64 nn_movie_detail_4c3f00(__int64 a1)
   _QWORD* v4;
   int v6;
 
-  nn_movie_detail_MediaState_Destroy_MediaState_plt_86d340();
+  nn_movie_detail_MediaState_Destroy_MediaState_plt_86d340(a1);
   explicit = atomic_load_explicit((atomic_uchar* volatile)SdkData_e88330,
                                   memory_order_acquire);
   v3 = SdkData_e88338[0];

@@ -116,8 +116,8 @@ void nn_mem_StandardAllocator_Free_alt1(__int64, __int64);
 void wld_a5f660(__int64, char);
 __int64 game_137b40(__int64 a1, __int64 a2);
 __int64 game_2ae7a0(__int64* a1);
-float game_5bd9a0(_OWORD* a1, _OWORD* a2, __int64 a3, float a4, __int64 a5,
-                  __int64 a6, float* a7);
+bool game_5bd9a0(_OWORD* a1, _OWORD* a2, __int64 a3, float a4, __int64 a5,
+                 __int64 a6, float* a7);
 __int64 game_7810b0(__int64 a1, int* a2, int* a3);
 __int64 game_7815e0(__int64 a1, int* a2, int* a3);
 __int64* game_82eee0(__int64 a1);

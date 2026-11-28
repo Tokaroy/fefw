@@ -5,13 +5,13 @@
 __int64 NvOsAlloc_plt(_QWORD);
 __int64 NvOsDrvClose_plt(_QWORD);
 __int64 NvOsDrvOpen_plt(_QWORD);
-__int64 NvOsEventDestroy_plt(void);
+__int64 NvOsEventDestroy_plt(__int64);
 __int64 NvOsFree_plt(_QWORD);
 __int64 NvRmMemHandleFree_plt(_QWORD);
 __int64 NvRmMemLoadMapBufferSgl_plt(_QWORD);
 __int64 NvRmMemMap_plt(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 NvRmMemUnmap_plt(_QWORD, _QWORD, _QWORD);
-__int64 SdkRoutine_629ca0(void);
+__int64 SdkRoutine_629ca0(__int64);
 __int64 SdkRoutine_629ca0_alt1(_QWORD) __asm__("SdkRoutine_629ca0");
 __int64 SdkRoutine_62aaa0(_QWORD);
 __int64 SdkRoutine_62d0e0(_QWORD);
@@ -843,7 +843,7 @@ __int64 nvidia_639710(__int64 a1)
 __int64 nvidia_639730(_QWORD* a1)
 {
   *a1 = SdkData_e748a0;
-  return SdkRoutine_629ca0();
+  return SdkRoutine_629ca0((__int64)a1);
 }
 
 __int64 nvidia_639830(__int64 a1, _QWORD* a2)
@@ -2841,28 +2841,28 @@ __int64 nvidia_63d4a0(__int64 a1)
     *(_QWORD*)(a1 + 160) = 0;
   }
   if (*(_QWORD*)(a1 + 72) != 0) {
-    NvOsEventDestroy_plt();
+    NvOsEventDestroy_plt(*(_QWORD*)(a1 + 72));
   }
   if (*(_QWORD*)(a1 + 80) != 0) {
-    NvOsEventDestroy_plt();
+    NvOsEventDestroy_plt(*(_QWORD*)(a1 + 80));
   }
   if (*(_QWORD*)(a1 + 88) != 0) {
-    NvOsEventDestroy_plt();
+    NvOsEventDestroy_plt(*(_QWORD*)(a1 + 88));
   }
   if (*(_QWORD*)(a1 + 96) != 0) {
-    NvOsEventDestroy_plt();
+    NvOsEventDestroy_plt(*(_QWORD*)(a1 + 96));
   }
   if (*(_QWORD*)(a1 + 104) != 0) {
-    NvOsEventDestroy_plt();
+    NvOsEventDestroy_plt(*(_QWORD*)(a1 + 104));
   }
   if (*(_QWORD*)(a1 + 112) != 0) {
-    NvOsEventDestroy_plt();
+    NvOsEventDestroy_plt(*(_QWORD*)(a1 + 112));
   }
   if (*(_QWORD*)(a1 + 120) != 0) {
-    NvOsEventDestroy_plt();
+    NvOsEventDestroy_plt(*(_QWORD*)(a1 + 120));
   }
   if (*(_QWORD*)(a1 + 128) != 0) {
-    NvOsEventDestroy_plt();
+    NvOsEventDestroy_plt(*(_QWORD*)(a1 + 128));
   }
   if ((nvidia_624100((atomic_ullong* volatile*)(a1 + 136)) & 1) == 0) {
     goto LABEL_22;
@@ -3081,7 +3081,7 @@ LABEL_19:
     if ((a2 | v17) == 0) {
       result = *(_QWORD*)(a1 + 72 + 8LL * a3);
       if (result != 0) {
-        NvOsEventDestroy_plt();
+        NvOsEventDestroy_plt(result);
         result = v17;
         *(_QWORD*)(a1 + 72 + 8LL * a3) = 0;
       }

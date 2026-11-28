@@ -61,6 +61,8 @@ ALookup<CU::ColorStandard, std::pair<CA::Primaries, CA::MatrixCoeffs>> sStandard
         { CU::kColorStandardBT470M,         { CA::PrimariesBT470_6M, CA::MatrixBT470_6M } },
         // NOTE: there is no close match to the matrix used by standard film, chose closest
         { CU::kColorStandardFilm,           { CA::PrimariesGenericFilm, CA::MatrixBT2020 } },
+        // The original table has this 11th entry.
+        { CU::kColorStandardBT601_525,      { CA::PrimariesUnspecified, CA::MatrixBT601_6 } },
     }
 };
 

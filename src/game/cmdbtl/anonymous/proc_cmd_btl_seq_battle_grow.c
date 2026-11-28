@@ -9,7 +9,7 @@ __int64 Unit_6cc9e0(_QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_ProcInst_Unregister(_QWORD);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
-__int64 nn_mem_StandardAllocator_Free(_QWORD);
+__int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 __n128 std___1___shared_weak_count___release_weak(_QWORD);
 extern __int64 (*game_ProcInst_vtable[])();
 extern __int64 (*game_cmdbtl_anonymous_ProcCmdBtlSeqBattleGrow_vtable[])();
@@ -349,7 +349,7 @@ __int64 game_cmdbtl_anonymous_ProcCmdBtlSeqBattleGrow_UpdateLearn(__int64* a1)
     if (*(_QWORD*)(v46 + 200) == 0) {
       v47 = 56;
     }
-    result = nn_mem_StandardAllocator_Free(v46 + v47);
+    result = nn_mem_StandardAllocator_Free(v46 + v47, (_QWORD)(v54_.v61));
   }
   if (v54_.v58 != 0) {
     v48 = *v7;
@@ -358,7 +358,7 @@ __int64 game_cmdbtl_anonymous_ProcCmdBtlSeqBattleGrow_UpdateLearn(__int64* a1)
     if (*(_QWORD*)(v48 + 200) == 0) {
       v49 = 56;
     }
-    result = nn_mem_StandardAllocator_Free(v48 + v49);
+    result = nn_mem_StandardAllocator_Free(v48 + v49, (_QWORD)(v54_.v58));
   }
   if (v54_.v54 != nullptr) {
     v50 = *v7;
@@ -367,7 +367,7 @@ __int64 game_cmdbtl_anonymous_ProcCmdBtlSeqBattleGrow_UpdateLearn(__int64* a1)
     if (*(_QWORD*)(v50 + 200) == 0) {
       v51 = 56;
     }
-    return nn_mem_StandardAllocator_Free(v50 + v51);
+    return nn_mem_StandardAllocator_Free(v50 + v51, (_QWORD)(v54_.v54));
   }
   return result;
 }

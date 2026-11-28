@@ -190,11 +190,25 @@ DEFINE_POSITIVE(6, 32)
 #undef DEFINE_POSITIVE
 
 }
+
+#define ASM_NAME(prefix, name) ASM_NAME2(prefix, name)
+#define ASM_NAME2(prefix, name) #prefix #name
+
+#if defined(__APPLE__)
+// Mach-O has no relocation for a conditional branch to another symbol, so the
+// port takes the long way through b.
+#define POSITIVE_BRANCH(name) \
+  "cbz w3, 1f\n" \
+  "b " ASM_NAME(__USER_LABEL_PREFIX__, name) "\n" \
+  "1:\n"
+#else
+#define POSITIVE_BRANCH(name) "cbnz w3, " #name "\n"
+#endif
 // Zero-count entries retain their incoming register dependence.
 extern "C" __attribute__((naked)) uint32_t interpolating1Ch16TapFilter(
   PolyphaseResamplerState*, const int16_t*, int16_t*, uint32_t) {
   asm volatile(
-    "cbnz w3, Interpolate1Ch16Positive\n"
+    POSITIVE_BRANCH(Interpolate1Ch16Positive)
     "prfm pldl1strm, [x1]\n"
     "ldr x10, [x0, #0x18]\n"
     "ldrb w4, [x0]\n"
@@ -236,7 +250,7 @@ extern "C" __attribute__((naked)) uint32_t interpolating1Ch16TapFilter(
 extern "C" __attribute__((naked)) uint32_t interpolating1Ch32TapFilter(
   PolyphaseResamplerState*, const int16_t*, int16_t*, uint32_t) {
   asm volatile(
-    "cbnz w3, Interpolate1Ch32Positive\n"
+    POSITIVE_BRANCH(Interpolate1Ch32Positive)
     "prfm pldl1strm, [x1]\n"
     "ldr x10, [x0, #0x18]\n"
     "ldrb w4, [x0]\n"
@@ -281,7 +295,7 @@ extern "C" __attribute__((naked)) uint32_t interpolating1Ch32TapFilter(
 extern "C" __attribute__((naked)) uint32_t interpolating2Ch32TapFilter(
   PolyphaseResamplerState*, const int16_t*, int16_t*, uint32_t) {
   asm volatile(
-    "cbnz w3, Interpolate2Ch32Positive\n"
+    POSITIVE_BRANCH(Interpolate2Ch32Positive)
     "ldr x10, [x0, #0x18]\n"
     "ldrb w4, [x0]\n"
     "ldrb w5, [x0, #0x2]\n"
@@ -337,7 +351,7 @@ extern "C" __attribute__((naked)) uint32_t interpolating2Ch32TapFilter(
 extern "C" __attribute__((naked)) uint32_t interpolating6Ch16TapFilter(
   PolyphaseResamplerState*, const int16_t*, int16_t*, uint32_t) {
   asm volatile(
-    "cbnz w3, Interpolate6Ch16Positive\n"
+    POSITIVE_BRANCH(Interpolate6Ch16Positive)
     "sub x13, sp, #0x80\n"
     "sub sp, sp, #0x80\n"
     "ldr x10, [x0, #0x18]\n"
@@ -438,7 +452,7 @@ extern "C" __attribute__((naked)) uint32_t interpolating6Ch16TapFilter(
 extern "C" __attribute__((naked)) uint32_t interpolating6Ch32TapFilter(
   PolyphaseResamplerState*, const int16_t*, int16_t*, uint32_t) {
   asm volatile(
-    "cbnz w3, Interpolate6Ch32Positive\n"
+    POSITIVE_BRANCH(Interpolate6Ch32Positive)
     "sub x13, sp, #0x100\n"
     "sub sp, sp, #0x100\n"
     "ldr x10, [x0, #0x18]\n"
@@ -555,3 +569,6 @@ extern "C" __attribute__((naked)) uint32_t interpolating6Ch32TapFilter(
     "ret\n");
 }
 
+#undef POSITIVE_BRANCH
+#undef ASM_NAME2
+#undef ASM_NAME

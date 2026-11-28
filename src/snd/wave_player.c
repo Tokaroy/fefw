@@ -421,7 +421,7 @@ void WavePlayer_184480(__int64 a1)
   int v3;
 
   v2 = (_BYTE*)(a1 + 11117);
-  if ((*(float (**)(__int64))(*(_QWORD*)a1 + 80LL))(a1) < 0.001) {
+  if ((*(float (**)(__int64))(*(_QWORD*)a1 + 80LL))(a1) < 0.001f) {
     *(_BYTE*)(a1 + 5608) = 1;
   }
   if (*v2 == 1) {

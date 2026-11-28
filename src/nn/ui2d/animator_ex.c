@@ -12,7 +12,7 @@ __int64 GameRoutine_578d60(__int64, __int64);
 __int64 GameRoutine_5825a0(__int64 result, float);
 __int64 GameRoutine_5825c0(__int64);
 float GameRoutine_582600(__int64);
-__int64 AnimatorEx_Unknown4(__int64 a1, char a2);
+__int64 AnimatorEx_Unknown4(__int64 a1, __int64 a2);
 __int64 AnimatorEx_584880(_QWORD* a1, __int64 a2, __int64 a3, __int64 a4,
                           char a5);
 __int64 AnimatorEx_Unknown23(__int64* a1, int a2, float a3);
@@ -30,14 +30,15 @@ __int64 AnimatorEx_Unknown34(__int64 a1, unsigned int a2, float a3);
 __int64 AnimatorEx_Unknown35(__int64 a1);
 __int64 nn_ui2d_584ba0(float* a1, float a2, float a3);
 
-__int64 AnimatorEx_Unknown4(__int64 a1, char a2)
+__int64 AnimatorEx_Unknown4(__int64 a1, __int64 a2)
 {
   __int64 result;
   __int64 v5;
   __int64 v6;
   __int64 v7;
 
-  result = GameRoutine_56e690(a1, ((__int64)(a2)));
+  // The flag byte arrives in x1 and goes on to the base call unchanged.
+  result = GameRoutine_56e690(a1, a2);
   if ((a2 & 1) != 0) {
     if (*(_QWORD*)(a1 + 80) == a1 + 72) {
       v5 = *(_QWORD*)(*(_QWORD*)(a1 + 88) + 96LL);
@@ -291,7 +292,7 @@ __int64 AnimatorEx_Unknown3(__int64 result, float a2)
   *(_DWORD*)(result + 68) = v3;
   if (v2 != 0.0) {
     v4 = *(float*)(result + 32) + (float)(v2 * a2);
-    if (v2 <= 0.0) {
+    if (!(v2 > 0.0)) {
       if (!(v4 <= 0.0)) {
       LABEL_20:
         *(float*)(result + 32) = v4;

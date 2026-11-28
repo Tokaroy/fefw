@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 nn_os_InitializeMutex_plt(__int64, bool, int);
 __int64 nn_os_InitializeReaderWriterLock_plt(__int64);
 extern _UNKNOWN SdkData_eb86a8;
@@ -79,6 +79,10 @@ extern SdkAlign_eb8774 SdkData_eb8774;
 typedef __int64 SdkAlign_eb8794 __attribute__((aligned(4)));
 extern SdkAlign_eb8794 SdkData_eb8794;
 __int64 nn_socket_detail_1941e0();
+extern _UNKNOWN* SdkData_e4c300;
+__int64 SdkRoutine_186ad0();
+__int64 SdkRoutine_186b30();
+__int64 SdkRoutine_186ce0(__int64);
 
 __int64 nn_socket_detail_1941e0()
 {
@@ -120,7 +124,9 @@ __int64 nn_socket_detail_1941e0()
   SdkData_eb87e8 = 0;
   SdkData_eb87c8 = SdkData_e87070 + 16;
   SdkData_eb87d0 = 0;
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_186ad0,
+                                (__int64)&SdkData_eb86d8,
+                                (__int64)&SdkData_e4c300);
   nn_os_InitializeReaderWriterLock_plt((__int64)&SdkData_eb89b0);
   SdkData_eb8a40 = 0;
   SdkData_eb8a44 = 0;
@@ -153,9 +159,13 @@ __int64 nn_socket_detail_1941e0()
   SdkData_eb8ca4 = 0;
   SdkData_eb8ca8 = -1;
   SdkData_eb8cb0 = 0;
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_186b30,
+                                (__int64)&SdkData_eb89b0,
+                                (__int64)&SdkData_e4c300);
   nn_os_InitializeReaderWriterLock_plt((__int64)&SdkData_eb86a8);
-  return fw_rtld_RegisterCrtDestructor();
+  return fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_186ce0,
+                                       (__int64)&SdkData_eb86a8,
+                                       (__int64)&SdkData_e4c300);
 }
 
 #pragma GCC visibility pop

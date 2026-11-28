@@ -1383,7 +1383,8 @@ __int64 CudaDriverHr_6cd90(unsigned int a1, unsigned int a2, unsigned int a3,
   __int128 v6;
   char* v7;
   __int64 result;
-  char v9;
+  // The fallback buffer takes the 24 byte reply.
+  _QWORD v9[3];
   _QWORD v10[6];
   char v11;
 
@@ -1404,7 +1405,7 @@ __int64 CudaDriverHr_6cd90(unsigned int a1, unsigned int a2, unsigned int a3,
     v7 = a6;
   }
   else {
-    v7 = &v9;
+    v7 = (char*)v9;
   }
   result = CudaDriverRoutine_82e60(CudaDriverData_1423028, v10, 48);
   if ((_DWORD)result == 0) {

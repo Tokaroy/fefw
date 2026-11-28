@@ -1252,14 +1252,14 @@ __attribute__((swiftcall)) void GameHr_632da0(PSEUDO_X8 x8_, __int64 a1,
   __int64 v94;
   int8x16_t** v95;
   __int64 v96;
+  // One vector record with the fields after it, CreateBuffer reads its
+  // capacity at +0x10.
   struct {
     int8x16_t** v97;
     int8x16_t** v98;
-  } v97_;
-  struct {
     _QWORD v99[2];
     __int64 v100;
-  } v99_;
+  } v97_;
   struct {
     __int64 v101;
     char gap56_[24];
@@ -1317,8 +1317,8 @@ __attribute__((swiftcall)) void GameHr_632da0(PSEUDO_X8 x8_, __int64 a1,
   }
   v97_.v97 = nullptr;
   v97_.v98 = nullptr;
-  v99_.v99[0] = 0;
-  v99_.v100 = 0;
+  v97_.v99[0] = 0;
+  v97_.v100 = 0;
   v101_.v102 = nullptr;
   nn_os_AcquireReadLock(a1 + 696);
   v8 = *(_DWORD*)(a1 + 656);
@@ -1590,9 +1590,9 @@ __attribute__((swiftcall)) void GameHr_632da0(PSEUDO_X8 x8_, __int64 a1,
         }
       }
     }
-    if (0xCCCCCCCCCCCCCCCDLL * ((__int64)(v99_.v99[0] - (_QWORD)v14) >> 4) <
+    if (0xCCCCCCCCCCCCCCCDLL * ((__int64)(v97_.v99[0] - (_QWORD)v14) >> 4) <
         1 - v16) {
-      v103_.v107 = v99_.v99;
+      v103_.v107 = v97_.v99;
       v55 = fw_memory_g_heap_manager_ptr;
       v56 = (_QWORD*)fw_memory_HeapManager_Allocate(
           *(_QWORD*)fw_memory_g_heap_manager_ptr, 80, 16, 0);
@@ -1652,11 +1652,11 @@ __attribute__((swiftcall)) void GameHr_632da0(PSEUDO_X8 x8_, __int64 a1,
     v97_.v98 = v15;
   LABEL_78:
     v64 = (char*)v15 - (char*)v97_.v97;
-    if (v99_.v99[0] - (_QWORD)v97_.v97 <=
+    if (v97_.v99[0] - (_QWORD)v97_.v97 <=
         (unsigned __int64)((char*)v15 - (char*)v97_.v97)) {
       goto LABEL_97;
     }
-    v103_.v107 = v99_.v99;
+    v103_.v107 = v97_.v99;
     v65 = fw_memory_g_heap_manager_ptr;
     if (v15 == v97_.v97) {
       v66 = 0;
@@ -1790,8 +1790,8 @@ __attribute__((swiftcall)) void GameHr_632da0(PSEUDO_X8 x8_, __int64 a1,
     }
     v97_.v98 = (int8x16_t**)v74;
   }
-  v86 = v99_.v100;
-  v99_.v100 = 0;
+  v86 = v97_.v100;
+  v97_.v100 = 0;
   if (v86 != 0) {
     v103_.v103 = (_QWORD*)v86;
     if (v101_.v102 == nullptr) {

@@ -6,6 +6,9 @@ __int64 nn_codec_FDKmemcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_FDKsbrEnc_AddLeft_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_FDKsbrEnc_AddRight_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_FDKsbrEnc_AddVecLeft_plt(_QWORD, _QWORD);
+__int64 nn_codec_FDKsbrEnc_AddVecLeft_plt_alt1(
+    __int64, __int64, __int64,
+    __int64) __asm__("nn_codec_FDKsbrEnc_AddVecLeft_plt");
 __int64 nn_codec_calcCtrlSignal(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 nn_codec_specialCase(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                              _QWORD);
@@ -1257,17 +1260,20 @@ LABEL_91:
           v264 = a1 + 15;
         LABEL_349:
           nn_codec_FDKsbrEnc_AddVecLeft_plt(v264, v263);
-          nn_codec_FDKsbrEnc_AddVecLeft_plt(v257, a1 + 38);
+          nn_codec_FDKsbrEnc_AddVecLeft_plt_alt1(
+              v257, a1 + 38, (__int64)(a1 + 47), (unsigned int)a1[52]);
           v268 = v257;
           v13 = v312;
           v12 = v314;
           goto LABEL_363;
         }
       LABEL_352:
-        nn_codec_FDKsbrEnc_AddVecLeft_plt(a1 + 15, a1 + 26);
+        nn_codec_FDKsbrEnc_AddVecLeft_plt_alt1(a1 + 15, a1 + 26, (__int64)v69,
+                                               (unsigned int)v177);
         v268 = v321;
       LABEL_362:
-        nn_codec_FDKsbrEnc_AddVecLeft_plt(v268, a1 + 38);
+        nn_codec_FDKsbrEnc_AddVecLeft_plt_alt1(
+            v268, a1 + 38, (__int64)(a1 + 47), ((__int64)(v71)));
       LABEL_363:
         v284 = v12 - v53 + 2 * v13;
         v285 = 1;
@@ -1406,9 +1412,11 @@ LABEL_91:
       LABEL_351:
         v278 = v265 - 1;
         a1[26] = v265 - 1;
-        nn_codec_FDKsbrEnc_AddVecLeft_plt(a1 + 15, a1 + 26);
+        nn_codec_FDKsbrEnc_AddVecLeft_plt_alt1(a1 + 15, a1 + 26, (__int64)v69,
+                                               (unsigned int)v177);
         a1[38] = v278;
-        nn_codec_FDKsbrEnc_AddVecLeft_plt(a1 + 28, a1 + 38);
+        nn_codec_FDKsbrEnc_AddVecLeft_plt_alt1(
+            a1 + 28, a1 + 38, (__int64)(a1 + 47), ((__int64)(v71)));
         v268 = v321;
         goto LABEL_363;
       }
@@ -1416,7 +1424,8 @@ LABEL_91:
       LABEL_354:
         nn_codec_FDKsbrEnc_AddVecLeft_plt(a1 + 15, a1 + 26);
         v268 = v321;
-        nn_codec_FDKsbrEnc_AddVecLeft_plt(v321, a1 + 38);
+        nn_codec_FDKsbrEnc_AddVecLeft_plt_alt1(
+            v321, a1 + 38, (__int64)(a1 + 47), (unsigned int)(a1[44] - 1));
         goto LABEL_363;
       }
       if (v265 >= 2) {
@@ -1530,7 +1539,8 @@ LABEL_91:
     v283 = v265 - 1;
     a1[26] = v283;
     a1[38] = v283;
-    nn_codec_FDKsbrEnc_AddVecLeft_plt(a1 + 15, a1 + 26);
+    nn_codec_FDKsbrEnc_AddVecLeft_plt_alt1(a1 + 15, a1 + 26, (__int64)v69,
+                                           ((unsigned int)a1[44]));
     goto LABEL_362;
   }
   switch (v13) {

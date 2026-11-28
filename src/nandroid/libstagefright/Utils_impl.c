@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__attribute__((swiftcall)) void nandroid_ABuffer_meta_plt(PSEUDO_X8);
+__attribute__((swiftcall)) void nandroid_ABuffer_meta_plt(PSEUDO_X8, _QWORD);
 __int64 SdkRoutine_4c3860(__int64, __int64, _QWORD**);
 __int64 SdkRoutine_4d4780(__int64);
 __int64 SdkRoutine_86d370(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
@@ -21,12 +21,12 @@ __int64 SdkRoutine_86ff30(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 SdkRoutine_86ff40(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 __cxa_guard_acquire_plt(_QWORD);
 __int64 __cxa_guard_release_plt(_QWORD);
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 memmem_plt(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 nandroid_ABuffer_ABuffer_plt_86e010(_QWORD, _QWORD);
 __int64 nandroid_ABuffer_setRange_plt(_QWORD, _QWORD, _QWORD);
-__int64 nandroid_AMessage_AMessage_plt_86da50(void);
+__int64 nandroid_AMessage_AMessage_plt_86da50(__int64);
 __int64 nandroid_AMessage_contains_plt(_QWORD, _QWORD);
 __int64 nandroid_AMessage_findInt32_plt(_QWORD, _QWORD, _QWORD);
 __int64 nandroid_AMessage_setBuffer_plt(_QWORD, _QWORD, _QWORD);
@@ -142,6 +142,8 @@ __int64 Utils_51a600(__int64 a1, __int64 a2, _QWORD* a3);
 _QWORD* Utils_51a980(_QWORD* result, _QWORD* a2);
 _QWORD* Utils_51ab40(_QWORD* result, _QWORD* a2);
 _QWORD* nandroid_sp_clear(_QWORD* result);
+extern _UNKNOWN* SdkData_e4c300;
+__int64 SdkRoutine_4c4270();
 
 __int64 nandroid_convertMetaDataToMessage_518130(__int64 a1, __int64* a2)
 {
@@ -246,7 +248,7 @@ __int64 nandroid_convertMetaDataToMessage_518130(__int64 a1, __int64* a2)
   }
   v9 = (_QWORD**)nn_os_GetTlsValue_plt(*(unsigned int*)v8);
   v10 = SdkRoutine_4c3860(16, 1344, v9);
-  nandroid_AMessage_AMessage_plt_86da50();
+  nandroid_AMessage_AMessage_plt_86da50(v10);
   v74 = v10;
   nandroid_RefBase_incStrong_plt(v10, &v74);
   nandroid_AMessage_setString_plt_86de10(v74, "mime", v75, -1);
@@ -569,12 +571,12 @@ LABEL_24:
       v41 = *(_QWORD*)(v52[0] + 24);
       if (v41 != 0) {
         memcpy_plt(v41 + *(_QWORD*)(v52[0] + 40), v71, v70);
-        nandroid_ABuffer_meta_plt((void*)(&v54));
+        nandroid_ABuffer_meta_plt((void*)(&v54), v52[0]);
         nandroid_AMessage_setInt32_plt(v54, "csd", 1);
         if (v54 != 0) {
           nandroid_RefBase_decStrong_plt(v54, &v54);
         }
-        nandroid_ABuffer_meta_plt((void*)(&v54));
+        nandroid_ABuffer_meta_plt((void*)(&v54), v52[0]);
         nandroid_AMessage_setInt64_plt(v54, "timeUs", 0);
         if (v54 != 0) {
           nandroid_RefBase_decStrong_plt(v54, &v54);
@@ -610,12 +612,12 @@ LABEL_24:
           v47 = v51[3];
           if (v47 != 0) {
             memcpy_plt(v47 + v51[5], v54, v53);
-            nandroid_ABuffer_meta_plt((void*)(&v50));
+            nandroid_ABuffer_meta_plt((void*)(&v50), (_QWORD)v51);
             nandroid_AMessage_setInt32_plt(v50, "csd", 1);
             if (v50 != 0) {
               nandroid_RefBase_decStrong_plt(v50, &v50);
             }
-            nandroid_ABuffer_meta_plt((void*)(&v50));
+            nandroid_ABuffer_meta_plt((void*)(&v50), (_QWORD)v51);
             nandroid_AMessage_setInt64_plt(v50, "timeUs", 0);
             if (v50 != 0) {
               nandroid_RefBase_decStrong_plt(v50, &v50);
@@ -692,12 +694,12 @@ LABEL_24:
       v43 = *(_QWORD*)(v52[0] + 24);
       if (v43 != 0) {
         memcpy_plt(v43 + *(_QWORD*)(v52[0] + 40), v71, v70);
-        nandroid_ABuffer_meta_plt((void*)(&v54));
+        nandroid_ABuffer_meta_plt((void*)(&v54), v52[0]);
         nandroid_AMessage_setInt32_plt(v54, "csd", 1);
         if (v54 != 0) {
           nandroid_RefBase_decStrong_plt(v54, &v54);
         }
-        nandroid_ABuffer_meta_plt((void*)(&v54));
+        nandroid_ABuffer_meta_plt((void*)(&v54), v52[0]);
         nandroid_AMessage_setInt64_plt(v54, "timeUs", 0);
         if (v54 != 0) {
           nandroid_RefBase_decStrong_plt(v54, &v54);
@@ -761,12 +763,12 @@ LABEL_24:
     goto LABEL_189;
   }
 LABEL_131:
-  nandroid_ABuffer_meta_plt((void*)(&v54));
+  nandroid_ABuffer_meta_plt((void*)(&v54), v52[0]);
   nandroid_AMessage_setInt32_plt(v54, "csd", 1);
   if (v54 != 0) {
     nandroid_RefBase_decStrong_plt(v54, &v54);
   }
-  nandroid_ABuffer_meta_plt((void*)(&v54));
+  nandroid_ABuffer_meta_plt((void*)(&v54), v52[0]);
   nandroid_AMessage_setInt64_plt(v54, "timeUs", 0);
   if (v54 != 0) {
     nandroid_RefBase_decStrong_plt(v54, &v54);
@@ -820,12 +822,12 @@ LABEL_131:
     goto LABEL_189;
   }
 LABEL_143:
-  nandroid_ABuffer_meta_plt((void*)(&v54));
+  nandroid_ABuffer_meta_plt((void*)(&v54), v52[0]);
   nandroid_AMessage_setInt32_plt(v54, "csd", 1);
   if (v54 != 0) {
     nandroid_RefBase_decStrong_plt(v54, &v54);
   }
-  nandroid_ABuffer_meta_plt((void*)(&v54));
+  nandroid_ABuffer_meta_plt((void*)(&v54), v52[0]);
   nandroid_AMessage_setInt64_plt(v54, "timeUs", 0);
   if (v54 != 0) {
     nandroid_RefBase_decStrong_plt(v54, &v54);
@@ -1021,7 +1023,9 @@ _BYTE* Utils_5196c0(_BYTE* result, _QWORD* a2)
         v17_.v57 = 62;
         v17_.v58 = 0x80000;
         SdkRoutine_86fe90(&SdkData_f4cdf8, v17_.v17, 21, &SdkData_f4d478, 384);
-        fw_rtld_RegisterCrtDestructor();
+        fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                      (__int64)&SdkData_f4cdf8,
+                                      (__int64)&SdkData_e4c300);
         result = (_BYTE*)__cxa_guard_release_plt(&SdkData_f4cd90);
         v4 = v14;
         a2 = v13;
@@ -1055,7 +1059,9 @@ _BYTE* Utils_5196c0(_BYTE* result, _QWORD* a2)
       v17_.v29 = -12;
       v17_.v30 = 64;
       SdkRoutine_86fea0(&SdkData_f4ce78, v17_.v17, 7, &SdkData_f4d5f8, 384);
-      fw_rtld_RegisterCrtDestructor();
+      fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                    (__int64)&SdkData_f4ce78,
+                                    (__int64)&SdkData_e4c300);
       result = (_BYTE*)__cxa_guard_release_plt(&SdkData_f4cd98);
       v4 = v16;
       a2 = v15;
@@ -1301,7 +1307,9 @@ _QWORD* Utils_519c80(_QWORD* result, _QWORD* a2)
           v18_.v20 = 1;
           v18_.v21 = 1;
           SdkRoutine_86feb0(&SdkData_f4cef8, v18_.v18, 2, &SdkData_f4d778, 384);
-          fw_rtld_RegisterCrtDestructor();
+          fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                        (__int64)&SdkData_f4cef8,
+                                        (__int64)&SdkData_e4c300);
           result = (_QWORD*)__cxa_guard_release_plt(&SdkData_f4cda0);
           a2 = v16;
         }
@@ -1390,7 +1398,9 @@ _QWORD* Utils_519c80(_QWORD* result, _QWORD* a2)
           v18_.v65 = 0x800000;
           SdkRoutine_86fec0(&SdkData_f4cf78, v18_.v18, 24, &SdkData_f4d8f8,
                             384);
-          fw_rtld_RegisterCrtDestructor();
+          fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                        (__int64)&SdkData_f4cf78,
+                                        (__int64)&SdkData_e4c300);
           result = (_QWORD*)__cxa_guard_release_plt(&SdkData_f4cda8);
           a2 = v17;
         }
@@ -1629,7 +1639,9 @@ __int64 Utils_51a000(__int64 a1, _QWORD* a2)
       v104 = -9;
       v105 = 0x1800008000LL;
       SdkRoutine_86fee0(&SdkData_f4cff8, v10, 48, &SdkData_f4e4f8, 768);
-      fw_rtld_RegisterCrtDestructor();
+      fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                    (__int64)&SdkData_f4cff8,
+                                    (__int64)&SdkData_e4c300);
       result = __cxa_guard_release_plt(&SdkData_f4cdb0);
       v7 = (unsigned __int8*)SdkData_f4d058;
       v8 = SdkData_f4d060;
@@ -1697,7 +1709,9 @@ __int64 Utils_51a4a0(__int64 a1, _QWORD* a2)
         v5_.v15 = 101;
         v5_.v16 = 2;
         SdkRoutine_86fef0(&SdkData_f4d078, v5_.v5, 6, &SdkData_f4da78, 384);
-        fw_rtld_RegisterCrtDestructor();
+        fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                      (__int64)&SdkData_f4d078,
+                                      (__int64)&SdkData_e4c300);
         result = __cxa_guard_release_plt(&SdkData_f4cdb8);
       }
     }
@@ -1763,7 +1777,9 @@ __int64 Utils_51a600(__int64 a1, __int64 a2, _QWORD* a3)
           v25 = 16;
           v26 = 5;
           SdkRoutine_86fef0(&SdkData_f4d0f8, v19, 5, &SdkData_f4da78, 384);
-          fw_rtld_RegisterCrtDestructor();
+          fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                        (__int64)&SdkData_f4d0f8,
+                                        (__int64)&SdkData_e4c300);
           result = __cxa_guard_release_plt(&SdkData_f4cdc0);
           v10 = v17;
         }
@@ -1786,7 +1802,9 @@ __int64 Utils_51a600(__int64 a1, __int64 a2, _QWORD* a3)
           HIDWORD(v22) = 2;
           v25 = 2;
           SdkRoutine_86ff00(&SdkData_f4d178, v19, 5, &SdkData_f4dbf8, 384);
-          fw_rtld_RegisterCrtDestructor();
+          fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                        (__int64)&SdkData_f4d178,
+                                        (__int64)&SdkData_e4c300);
           result = __cxa_guard_release_plt(&SdkData_f4cdc8);
           v10 = v18;
         }
@@ -1802,7 +1820,9 @@ __int64 Utils_51a600(__int64 a1, __int64 a2, _QWORD* a3)
           LOBYTE(v21) = -126;
           v22 = 0x300000002LL;
           SdkRoutine_86ff10(&SdkData_f4d1f8, v19, 2, &SdkData_f4dd78, 384);
-          fw_rtld_RegisterCrtDestructor();
+          fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                        (__int64)&SdkData_f4d1f8,
+                                        (__int64)&SdkData_e4c300);
           result = __cxa_guard_release_plt(&SdkData_f4cdd0);
         }
       }
@@ -1930,7 +1950,9 @@ _QWORD* Utils_51a980(_QWORD* result, _QWORD* a2)
       v9_.v29 = 42;
       v9_.v30 = 42;
       SdkRoutine_86d370(&SdkData_f4d278, v9_.v9, 11, &SdkData_f4def8, 384);
-      fw_rtld_RegisterCrtDestructor();
+      fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                    (__int64)&SdkData_f4d278,
+                                    (__int64)&SdkData_e4c300);
       result = (_QWORD*)__cxa_guard_release_plt(&SdkData_f4cdd8);
       v5 = v8;
       v6 = (unsigned __int16*)SdkData_f4d2d8;
@@ -2046,7 +2068,9 @@ _QWORD* Utils_51ab40(_QWORD* result, _QWORD* a2)
             v43 = 62;
             v44 = 0x2000;
             SdkRoutine_86ff40(&SdkData_f4d3f8, &v19, 14, &SdkData_f4e378, 384);
-            fw_rtld_RegisterCrtDestructor();
+            fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                          (__int64)&SdkData_f4d3f8,
+                                          (__int64)&SdkData_e4c300);
             result = (_QWORD*)__cxa_guard_release_plt(&SdkData_f4cdf0);
           }
         }
@@ -2082,7 +2106,9 @@ _QWORD* Utils_51ab40(_QWORD* result, _QWORD* a2)
           v23 = 3;
           v24 = 8;
           SdkRoutine_86ff20(&SdkData_f4d2f8, &v19, 4, &SdkData_f4e078, 384);
-          fw_rtld_RegisterCrtDestructor();
+          fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                        (__int64)&SdkData_f4d2f8,
+                                        (__int64)&SdkData_e4c300);
           result = (_QWORD*)__cxa_guard_release_plt(&SdkData_f4cde0);
         }
       }
@@ -2094,7 +2120,9 @@ _QWORD* Utils_51ab40(_QWORD* result, _QWORD* a2)
           v19 = 0x100000000004LL;
           v20 = 0x200000000008LL;
           SdkRoutine_86ff30(&SdkData_f4d378, &v19, 2, &SdkData_f4e1f8, 384);
-          fw_rtld_RegisterCrtDestructor();
+          fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                        (__int64)&SdkData_f4d378,
+                                        (__int64)&SdkData_e4c300);
           result = (_QWORD*)__cxa_guard_release_plt(&SdkData_f4cde8);
         }
       }

@@ -9,7 +9,7 @@ __int64 SdkRoutine_593ae0_alt1(_WORD*, __int64,
                                __int64) __asm__("SdkRoutine_593ae0");
 __int64 __cxa_guard_acquire_plt(_QWORD);
 __int64 __cxa_guard_release_plt(_QWORD);
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 nn_am_GetApplicationFunctions_plt(_QWORD);
 __int64 nn_applet_GetStorageSize_plt(_QWORD);
 __int64 nn_applet_ReadFromStorage_plt(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -52,6 +52,8 @@ extern __int64 SdkData_f65588;
 extern int SdkData_f6557c;
 __int64 unplaced_592cb0(__int64 a1, __int64 a2, __int64 a3,
                         unsigned __int64 a4);
+extern _UNKNOWN* SdkData_e4c300;
+__int64 SdkRoutine_4573b0();
 __attribute__((swiftcall)) void
 
 nn_notification_GetNotificationServicesCommon(PSEUDO_X8 x8_)
@@ -135,7 +137,9 @@ void* nn_notification_GetNotificationSystemEvent()
   v1 = __cxa_guard_acquire_plt(&SdkData_f652f8);
   if ((_DWORD)v1 != 0) {
     SdkRoutine_592e50(v1);
-    fw_rtld_RegisterCrtDestructor();
+    fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4573b0,
+                                  (__int64)&SdkData_f65300,
+                                  (__int64)&SdkData_e4c300);
     __cxa_guard_release_plt(&SdkData_f652f8);
   }
   return &SdkData_f65300;

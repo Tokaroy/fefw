@@ -13,9 +13,7 @@ extern _UNKNOWN* SdkData_e89bd8;
 void __attribute__((noreturn)) SdkRoutine_0(_QWORD, _QWORD, _QWORD);
 __int64 SdkRoutine_5e6a80(_QWORD, _QWORD, _QWORD);
 __int64 SdkRoutine_5e8340(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 SdkRoutine_64b750(_QWORD);
-__int64 SdkRoutine_64b750_alt1(__int64, __int64,
-                               __int64) __asm__("SdkRoutine_64b750");
+__int64 SdkRoutine_64b750(__int64, __int64, __int64);
 __int64 SdkRoutine_650060(_QWORD);
 __int64 SdkRoutine_650080(_QWORD, _QWORD);
 __int64 SdkRoutine_650a10(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -1249,7 +1247,8 @@ __int64 SdkHr_6a4c90(_QWORD* a1)
   v1 = a1[1405];
   if ((unsigned __int64)(v1 + 40) > a1[1406]) {
     v2 = a1;
-    SdkRoutine_64b750(a1 + 1405);
+    SdkRoutine_64b750((__int64)(a1 + 1405), v1,
+                      4LL * (unsigned int)(*((int*)a1 + 2836) + 10));
     v1 = v2[1405];
     a1 = v2;
   }
@@ -1307,7 +1306,7 @@ __int64 SdkHr_6a5380(__int64 result, _DWORD* a2)
   v3 = *(_DWORD**)result;
   v4 = (_DWORD**)result;
   if ((unsigned __int64)(*(_QWORD*)result + 88LL) > *(_QWORD*)(result + 8)) {
-    result = SdkRoutine_64b750_alt1(
+    result = SdkRoutine_64b750(
         result, (__int64)v3, 4LL * (unsigned int)(*(int*)(result + 104) + 22));
     v3 = *v4;
   }
@@ -2720,7 +2719,8 @@ __int64* SdkHr_6a7cb0(__int64 a1, __int64 a2, unsigned int a3)
       v8 = result;
       if (*result != 0) {
         if (v7 + 4 * (unsigned __int64)a3 > result[1]) {
-          SdkRoutine_64b750(result);
+          SdkRoutine_64b750((__int64)result, v7,
+                            4LL * (unsigned int)(*((int*)result + 26) + a3));
           v7 = *v8;
         }
         if (a3 != 0) {
@@ -2751,7 +2751,8 @@ __int64* SdkHr_6a7d70(__int64 a1, __int64 a2, unsigned int a3)
       v8 = result;
       if (*result != 0) {
         if (v7 + 4 * (unsigned __int64)a3 > result[1]) {
-          SdkRoutine_64b750(result);
+          SdkRoutine_64b750((__int64)result, v7,
+                            4LL * (unsigned int)(*((int*)result + 26) + a3));
           v7 = *v8;
         }
         if (a3 != 0) {
@@ -2787,8 +2788,8 @@ __int64 SdkHr_6a7e30(_QWORD* a1, __int64 a2, unsigned int a3)
         v6 = a1;
         v7 = a2;
         v8 = a3;
-        SdkRoutine_64b750_alt1(a1, *(_QWORD*)((__int64)(a1)),
-                               4LL * (*(int*)(((__int64)(a1)) + 104) + a3));
+        SdkRoutine_64b750(a1, *(_QWORD*)((__int64)(a1)),
+                          4LL * (*(int*)(((__int64)(a1)) + 104) + a3));
         a3 = v8;
         v4 = *v6;
         a2 = v7;

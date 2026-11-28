@@ -112,6 +112,10 @@ class Block {
   Frame* m_frames;
   int m_frame_count;
 
+  // The SDK keeps the only frame of a block without lacing here instead of
+  // allocating it, so ~Block frees m_frames only for two frames or more.
+  Frame m_frame;
+
  protected:
   const long long m_discard_padding;
 };
@@ -1042,6 +1046,18 @@ class Cluster {
   mutable long m_entries_size;
   mutable long m_entries_count;
 
+  // The SDK cluster is 0x80 bytes. Its constructors set _48 to 128 and clear
+  // _50 to _68.
+  long _48;
+  long _50;
+  long _58;
+  long _60;
+  long _68;
+  // The movie heap of the thread that created the cluster.
+  void* m_pHeap;
+  // AddRef and DecRef count here, ResetClusterTable clears it.
+  mutable long m_refCount;
+
   long ParseSimpleBlock(long long, long long&, long&);
   long ParseBlockGroup(long long, long long&, long&);
 
@@ -1126,6 +1142,12 @@ class Segment {
   Chapters* m_pChapters;
   Tags* m_pTags;
   Cluster** m_clusters;
+  // The SDK segment is 0x110 bytes. GetFirst returns this cluster when set,
+  // and IsInClusterTable checks it before the table.
+  Cluster* m_pFirstCluster;
+  // The entries of m_clusters IsInClusterTable and ResetClusterTable walk,
+  // the constructor sets 8.
+  int m_clusterTableCount;
   long m_clusterCount;  // number of entries for which m_index >= 0
   long m_clusterPreloadCount;  // number of entries for which m_index < 0
   long m_clusterSize;  // array size

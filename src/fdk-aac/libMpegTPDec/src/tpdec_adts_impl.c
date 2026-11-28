@@ -9,7 +9,7 @@ __int64 nn_codec_FDK_getValidBits_plt(_QWORD);
 __int64 nn_codec_FDK_get_plt(_QWORD, _QWORD);
 __int64 nn_codec_FDK_pushBack_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_FDK_pushForward_plt(_QWORD, _QWORD, _QWORD);
-__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD);
+__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_FDKcrcEndReg_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_FDKcrcGetCRC_plt(_QWORD);
 __int64 nn_codec_FDKcrcReset_plt(_QWORD);
@@ -233,7 +233,7 @@ __int64 nn_codec_adtsRead_DecodeHeader(unsigned __int8* a1, __int64 a2,
   memset_plt((void*)v201, nullptr, 465, a4);
   nn_codec_FDKmemcpy_plt(v201, a2 + 32, 465);
   if (a3[12] != 0) {
-    nn_codec_FDK_put_plt(a3 + 2, *a3);
+    nn_codec_FDK_put_plt(a3 + 2, *a3, a3[1]);
     *(_QWORD*)a3 = 0;
     v8 = nn_codec_FDK_getValidBits_plt(a3 + 2);
     if (v8 < 56) {
@@ -687,7 +687,7 @@ LABEL_98:
     *(_QWORD*)a3 = 0;
     goto LABEL_126;
   }
-  nn_codec_FDK_put_plt(a3 + 2, *a3);
+  nn_codec_FDK_put_plt(a3 + 2, *a3, (a3[1]));
 LABEL_125:
   v124 = a3[12];
   *(_QWORD*)a3 = 0;
@@ -888,7 +888,7 @@ LABEL_126:
         }
         v176 = v118;
         if (a3[12] != 0) {
-          nn_codec_FDK_put_plt(a3 + 2, *a3);
+          nn_codec_FDK_put_plt(a3 + 2, *a3, a3[1]);
         }
         else {
           nn_codec_FDK_pushBack_plt(a3 + 2, a3[1], 0);
@@ -938,7 +938,7 @@ LABEL_126:
             nn_codec_FDKcrcEndReg_plt(a1 + 24, a3, v188);
           }
           if (a3[12] != 0) {
-            nn_codec_FDK_put_plt(a3 + 2, *a3);
+            nn_codec_FDK_put_plt(a3 + 2, *a3, a3[1]);
           }
           else {
             nn_codec_FDK_pushBack_plt(a3 + 2, a3[1], 0);
@@ -961,7 +961,7 @@ LABEL_126:
           *(_QWORD*)a3 = 0;
           goto LABEL_193;
         }
-        nn_codec_FDK_put_plt(a3 + 2, v180);
+        nn_codec_FDK_put_plt(a3 + 2, v180, a3[1]);
       LABEL_192:
         v191 = a3[12];
         *(_QWORD*)a3 = 0;
@@ -991,7 +991,7 @@ LABEL_126:
         a3[1] = v120 - v122;
         return 1026;
       }
-      nn_codec_FDK_put_plt(a3 + 2, *a3);
+      nn_codec_FDK_put_plt(a3 + 2, *a3, (a3[1]));
     LABEL_122:
       v123 = a3[12];
       *(_QWORD*)a3 = 0;
@@ -1004,7 +1004,7 @@ LABEL_126:
     }
     return 1027;
   }
-  nn_codec_FDK_put_plt(a3 + 2, *a3);
+  nn_codec_FDK_put_plt(a3 + 2, *a3, (a3[1]));
   goto LABEL_133;
 }
 

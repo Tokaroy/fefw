@@ -721,9 +721,9 @@ __int64 game_gmap_13412c0(float32x4_t* a1, __int64 a2, float a3)
   result = UnitActor_81cda0((__int64)&a1[7], (__int128*)a2, 0x0.0p+0f);
   v20 = *(_OWORD*)a2;
   v21 = vsubq_f32(*(float32x4_t*)a2, a1[3]);
-  if ((float)(vmuls_lane_f32(LANES128(v21).n128_f32[2], v21, 2) +
-              (float)(LANES128(v21).n128_f32[0] * LANES128(v21).n128_f32[0])) >=
-      0x1.0000000000000p-4f) {
+  if (!((float)(vmuls_lane_f32(LANES128(v21).n128_f32[2], v21, 2) +
+                (float)(LANES128(v21).n128_f32[0] *
+                        LANES128(v21).n128_f32[0])) < 0x1.0000000000000p-4f)) {
     if (LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, 1065353216LL),
                              COERCE_AS(float32x2_t, 1065353216LL)))
             .n64_f32[0] > 0x0.0p+0f) {

@@ -455,8 +455,8 @@ bool cuda_driver_predicates_10e3d0(__int64 a1, __int64 a2)
   __int64* v4;
   __int64* v5;
   __int64 v7;
-  _DWORD v9[4];
-  char v10;
+  // The callee fills a 592 byte record, the flag byte sits at +0x13.
+  _DWORD v9[148];
 
   v4 = (__int64*)CudaDriverRoutine_1dc000(a1);
   if (a2 == 0) {
@@ -478,7 +478,7 @@ bool cuda_driver_predicates_10e3d0(__int64 a1, __int64 a2)
       v9[1] == 0) {
     return false;
   }
-  return v10 != 0 || (v7 & 0x18000) != 0x8000;
+  return *((_BYTE*)v9 + 19) != 0 || (v7 & 0x18000) != 0x8000;
 }
 
 __int64 cuda_driver_predicates_10e4b0(__int64* a1, __int64* a2)

@@ -358,7 +358,7 @@ __int64 cuda_driver_112680(__int64 a1, __int64* a2, int a3, __int64* a4,
                            __int64* a5, __int64 a6, __int64 a7);
 __int64 cuda_driver_1128f0(__int64 a1, __int64 a2, __int64* a3, __int64 a4,
                            __int64* a5);
-void cuda_driver_112c00(__int64 a1, _DWORD* a2, __int64 a3);
+__int64 cuda_driver_112c00(__int64 a1, _DWORD* a2, __int64 a3);
 __attribute__((swiftcall)) void cuda_driver_112e10(PSEUDO_X8 x8_, __int64 a1,
                                                    unsigned int a2);
 void cuda_driver_1142a0(unsigned int* result, unsigned __int8 a2, char a3);
@@ -774,7 +774,7 @@ void cuda_driver_fbd40(__int64 a1, char a2)
     v5 = CudaDriverData_1422118;
     if (*(_DWORD*)a1 == 3 && (*(unsigned __int8*)(a1 + 88) |
                               *((unsigned __int8*)&CudaDriverRoutine_7418 +
-                                (_QWORD)CudaDriverData_1422118)) == 0) {
+                                (_QWORD)CudaDriverData_1422118 + 1)) == 0) {
       CudaDriverRoutine_12e270(v16);
       if (*(_QWORD*)(a1 + 72) != 0) {
         atomic_fetch_or(
@@ -816,7 +816,7 @@ void cuda_driver_fbd40(__int64 a1, char a2)
     }
     if (*(_DWORD*)(a1 + 200) == 3 &&
         (*(unsigned __int8*)(a1 + 288) |
-         *((unsigned __int8*)&CudaDriverRoutine_7418 + (_QWORD)v5)) == 0) {
+         *((unsigned __int8*)&CudaDriverRoutine_7418 + (_QWORD)v5 + 1)) == 0) {
       CudaDriverRoutine_12e270(v16);
       if (*(_QWORD*)(a1 + 272) != 0) {
         atomic_fetch_or(
@@ -1326,8 +1326,7 @@ __int64 cuda_driver_fdd40(__int64 a1, unsigned int a2, __int64 a3)
   unsigned int v131;
   __int64 v132[26];
 
-  v77 = COERCE_AS(__typeof__(v77),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v77 = COERCE_AS(__typeof__(v77), (unsigned long long)(a2));
   v118 = a3;
   v131 = 2;
   if (a2 != 0) {
@@ -4856,7 +4855,7 @@ LABEL_26:
   goto LABEL_27;
 }
 
-void cuda_driver_112c00(__int64 a1, _DWORD* a2, __int64 a3)
+__int64 cuda_driver_112c00(__int64 a1, _DWORD* a2, __int64 a3)
 {
   unsigned int v5;
   __int64 v6;
@@ -4868,6 +4867,7 @@ void cuda_driver_112c00(__int64 a1, _DWORD* a2, __int64 a3)
                           0, 0, &v6);
   CudaDriverRoutine_5c060(*(_QWORD*)(a3 + 328));
   *(_BYTE*)(a3 + 336) = 0;
+  return v6;
 }
 
 __attribute__((swiftcall)) void cuda_driver_112e10(PSEUDO_X8 x8_, __int64 a1,
@@ -8209,10 +8209,10 @@ float cuda_driver_11f820(_BYTE* a1, float* a2, double a3, double a4, double a5)
   float result;
 
   v5 = *a2;
-  if (*a2 <= 0x1.0000000000000p+0f) {
+  if (!(*a2 > 0x1.0000000000000p+0f)) {
     a5 = 0x0.0p+0;
     if (v5 > 0x0.0p+0f) {
-      if (v5 >= 0x1.9a5c380000000p-9f) {
+      if (!(v5 < 0x1.9a5c380000000p-9f)) {
         v8 = a2;
         v9 = pow_plt(v5, 0x1.aaa8ec0000000p-2, 0x0.0p+0);
         a2 = v8;
@@ -8234,10 +8234,10 @@ float cuda_driver_11f820(_BYTE* a1, float* a2, double a3, double a4, double a5)
   *a1 = COERCE_UNSIGNED_INT((float)(v12 * 0x1.fe00000000000p+7f) +
                             0x1.8000000000000p+23f);
   v13 = a2[1];
-  if (v13 <= 0x1.0000000000000p+0f) {
+  if (!(v13 > 0x1.0000000000000p+0f)) {
     v11 = 0x0.0p+0f;
     if (v13 > 0x0.0p+0f) {
-      if (v13 >= 0x1.9a5c380000000p-9f) {
+      if (!(v13 < 0x1.9a5c380000000p-9f)) {
         v15 = a2;
         v16 = pow_plt(v13, 0x1.aaa8ec0000000p-2, a5);
         a2 = v15;
@@ -8256,10 +8256,10 @@ float cuda_driver_11f820(_BYTE* a1, float* a2, double a3, double a4, double a5)
       (float)((float)(v11 / 0x1.fe00000000000p+7f) * 0x1.fe00000000000p+7f) +
       0x1.8000000000000p+23f);
   v19 = a2[2];
-  if (v19 <= 0x1.0000000000000p+0f) {
+  if (!(v19 > 0x1.0000000000000p+0f)) {
     v18 = 0x0.0p+0f;
     if (v19 > 0x0.0p+0f) {
-      if (v19 >= 0x1.9a5c380000000p-9f) {
+      if (!(v19 < 0x1.9a5c380000000p-9f)) {
         v21 = pow_plt(v19, 0x1.aaa8ec0000000p-2, a5);
         v20 = (float)(v21 * 0x1.0e147a0000000p+0f) + -0x1.c28f5c0000000p-5f;
       }

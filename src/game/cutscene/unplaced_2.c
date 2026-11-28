@@ -6,7 +6,7 @@
 
 __attribute__((swiftcall)) void game_cutscene_17ffa60(PSEUDO_X8, __int64,
                                                       unsigned __int64);
-__int64 GameRoutine_17fd3a0(__int64 result, __int64, const char*);
+__int64 GameRoutine_17fd3a0(__int64 result, __int64, const char*, __int64);
 __int64 GameRoutine_634d80(__int64, __int64);
 __int64 GameRoutine_ce5d20(__int64, __int64, __int64, __int64, unsigned __int64,
                            char);
@@ -55,8 +55,10 @@ void __cxa_guard_release(__int64);
 void game_cutscene_ActorList_SetupSorted(__int64, __int64, __int64);
 void nn_mem_StandardAllocator_Free(__int64, __int64);
 float game_cutscene_17fb4a0(__int64* a1, float a2, float a3);
-__int64 game_cutscene_17ffec0(__int64 result, const char* a2);
-__int64 game_cutscene_1800020(__int64 result, const char* a2);
+unsigned __int128 game_cutscene_17ffec0(__int64 result, const char* a2,
+                                        __int64 a3);
+unsigned __int128 game_cutscene_1800020(__int64 result, const char* a2,
+                                        __int64 a3);
 __int64 game_cutscene_1811840(__int64 result);
 __int64 game_cutscene_1811fa0(__int64 a1, float a2, float a3);
 void game_cutscene_181a480(__int64 a1, char a2);
@@ -239,7 +241,8 @@ float game_cutscene_17fb4a0(__int64* a1, float a2, float a3)
   return result;
 }
 
-__int64 game_cutscene_17ffec0(__int64 result, const char* a2)
+unsigned __int128 game_cutscene_17ffec0(__int64 result, const char* a2,
+                                        __int64 a3)
 {
   __int64 v2;
   int* v4;
@@ -264,13 +267,14 @@ __int64 game_cutscene_17ffec0(__int64 result, const char* a2)
     v10 = -1;
   LABEL_24:
     LODWORD(v13_.v14) = v10;
-    return result;
+    return (unsigned __int64)result | (unsigned __int128)(unsigned int)v10
+                                          << 64;
   }
   v2 = result;
-  GameRoutine_17fd3a0((__int64)&v13_.v13, result, a2);
+  GameRoutine_17fd3a0((__int64)&v13_.v13, result, a2, a3);
   result = v13_.v13;
   if (v13_.v13 == 0 || (_DWORD)v13_.v14 == -1) {
-    GameRoutine_17fd3a0((__int64)&v15_.v15, v2, "Loc_C_Trans");
+    GameRoutine_17fd3a0((__int64)&v15_.v15, v2, "Loc_C_Trans", 11);
     result = v15_.v15;
     if (v15_.v15 == 0 || (_DWORD)v15_.v16 == -1) {
       v15_.v15 = 0;
@@ -320,10 +324,13 @@ __int64 game_cutscene_17ffec0(__int64 result, const char* a2)
     v10 = v15_.v16;
     goto LABEL_24;
   }
-  return result;
+  return (unsigned __int64)result | (unsigned __int128)(unsigned int)v13_.v14
+                                        << 64;
 }
 
-__int64 game_cutscene_1800020(__int64 result, const char* a2)
+// Returns the record of 17fd3a0 in x0 and x1, with its id word replaced.
+unsigned __int128 game_cutscene_1800020(__int64 result, const char* a2,
+                                        __int64 a3)
 {
   __int64 v2;
   __int64 v4;
@@ -346,13 +353,13 @@ __int64 game_cutscene_1800020(__int64 result, const char* a2)
     v9 = -1;
   LABEL_24:
     LODWORD(v11_.v12) = v9;
-    return result;
+    return __PAIR128__(v11_.v12, result);
   }
   v2 = result;
-  GameRoutine_17fd3a0((__int64)&v11_.v11, result, a2);
+  GameRoutine_17fd3a0((__int64)&v11_.v11, result, a2, a3);
   result = v11_.v11;
   if (v11_.v11 == 0 || (_DWORD)v11_.v12 == -1) {
-    GameRoutine_17fd3a0((__int64)&v13_.v13, v2, "Anime");
+    GameRoutine_17fd3a0((__int64)&v13_.v13, v2, "Anime", 5);
     result = v13_.v13;
     if (v13_.v13 == 0 || (_DWORD)v13_.v14 == -1) {
       v13_.v13 = 0;
@@ -397,7 +404,7 @@ __int64 game_cutscene_1800020(__int64 result, const char* a2)
     v9 = v13_.v14;
     goto LABEL_24;
   }
-  return result;
+  return __PAIR128__(v11_.v12, result);
 }
 
 __int64 game_cutscene_1811840(__int64 result)
@@ -1218,7 +1225,8 @@ LABEL_26:
   if (f.v27 != nullptr) {
     if (f.v27 == f.v26) {
       f.v32 = (__int64 (***)(void))f.v30;
-      (*(void (**)(__int64))(*f.v27 + 24LL))((__int64)f.v27);
+      (*(void (**)(__int64, __int64))(*f.v27 + 24LL))((__int64)f.v27,
+                                                      (__int64)f.v30);
     }
     else {
       f.v32 = (__int64 (***)(void))(*(__int64 (**)(__int64))(*f.v27 + 16LL))(

@@ -67,7 +67,7 @@ extern _UNKNOWN GameData_21a6130;
 extern __int128 GameData_21a6120;
 extern __int64 (*GameData_20015c8[])();
 extern __int64 (*GameData_2001618[])();
-extern __int64 (*decltype_c81af0_ptr[6])();
+extern __int64 (*GameData_2012a50[6])();
 extern __int64 (*game_map_MapAccessDestroyEventBase_vtable[])();
 extern __int64 (*game_map_MapAccessNotTrickEventBase_vtable[])();
 extern __int64 (*game_map_MapAccessTrickEventBase_vtable[])();
@@ -178,7 +178,7 @@ extern __int64 (*decltype_c81af0_ptr_2012a50[6])();
 void nn_mem_StandardAllocator_Free_alt3(__int64, __int64);
 void game_map_1141b20(_QWORD* a1, __int64* a2);
 __int64* game_map_1141200_alt2(_QWORD*, int, __int64*);
-__int64 nn_mem_StandardAllocator_Free_alt4(_QWORD);
+__int64 nn_mem_StandardAllocator_Free_alt4(_QWORD, _QWORD);
 
 __n128 game_map_1142240(__int64 (***a1)(), __int64* a2)
 {
@@ -238,7 +238,7 @@ __n128 game_map_1142240(__int64 (***a1)(), __int64* a2)
       v8 = *(unsigned int*)(v7 - 8);
       v9 = v7 - 32;
       if ((_DWORD)v8 != -1) {
-        ((void (*)(char*, __int64, long double))decltype_c81af0_ptr[v8])(
+        ((void (*)(char*, __int64, long double))GameData_2012a50[v8])(
             &v24, v7 - 32, *(long double*)&v4),
             result = COERCE_AS(__typeof__(result),
                                PSEUDO_REGISTER(__n128, "v0", "=w"));
@@ -356,7 +356,7 @@ __n128 game_map_1142440(__int64 (***a1)(), __int64* a2)
       v8 = *(unsigned int*)(v7 - 8);
       v9 = v7 - 32;
       if ((_DWORD)v8 != -1) {
-        ((void (*)(char*, __int64, long double))decltype_c81af0_ptr[v8])(
+        ((void (*)(char*, __int64, long double))GameData_2012a50[v8])(
             &v24, v7 - 32, *(long double*)&v4),
             result = COERCE_AS(__typeof__(result),
                                PSEUDO_REGISTER(__n128, "v0", "=w"));
@@ -3106,7 +3106,7 @@ void game_map_1141d00(_QWORD* a1, __int64* a2)
       v4 = 56;
     }
     result = (__int64*)nn_mem_StandardAllocator_Free_alt4(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v4);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v4, (_QWORD)(v11_.v15));
   }
   v5 = v11_.v12;
   if (v11_.v12 != 0) {
@@ -3132,7 +3132,7 @@ void game_map_1141d00(_QWORD* a1, __int64* a2)
         v9 = 56;
       }
       result = (__int64*)nn_mem_StandardAllocator_Free_alt4(
-          *(_QWORD*)fw_memory_g_heap_manager_ptr + v9);
+          *(_QWORD*)fw_memory_g_heap_manager_ptr + v9, (_QWORD)(v11_.v12));
     }
   }
   if ((v11_.v11[0] & 1) != 0 && v11_.v11[2] != 0) {
@@ -3141,7 +3141,7 @@ void game_map_1141d00(_QWORD* a1, __int64* a2)
       v10 = 56;
     }
     result = (__int64*)nn_mem_StandardAllocator_Free_alt4(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v10);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v10, (_QWORD)(v11_.v11[2]));
   }
   *a1 = game_map_MapGimmickEvent_vtable;
   return;
@@ -3250,7 +3250,11 @@ __int64 game_map_15c0290(__int64 a1, int a2)
 {
   __int64 v2;
   const char* v4;
-  __int64 v5;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    __int64 v5;
+    char gap8_[8];
+  } v5_;
   _BYTE v6[200];
 
   if (a2 == 13) {
@@ -3265,7 +3269,7 @@ __int64 game_map_15c0290(__int64 a1, int a2)
     snd_Fade_Fade_10c830(v6, 0.0f);
     v4 = "SE_SYS_NG";
   }
-  snd_play_ff2d0((void*)(&v5), v4, v4, v6, 0, 65537, 0, 0.0f, 1.0f);
+  snd_play_ff2d0((void*)(&v5_.v5), v4, v4, v6, 0, 65537, 0, 0.0f, 1.0f);
   return snd_Fade_Destroy_Fade(v6);
 }
 

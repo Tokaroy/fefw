@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__attribute__((swiftcall)) void nandroid_ABuffer_meta_plt(PSEUDO_X8);
+__attribute__((swiftcall)) void nandroid_ABuffer_meta_plt(PSEUDO_X8, _QWORD);
 
 __int64 SdkRoutine_4c3860(__int64, __int64, _QWORD**);
 
@@ -176,7 +176,7 @@ __int64 nn_movie_detail_4d9ae0(_QWORD* a1, __int64* a2, int a3, char a4,
   }
   result = *a2;
   if (*a2 != 0) {
-    nandroid_ABuffer_meta_plt((void*)(&v22));
+    nandroid_ABuffer_meta_plt((void*)(&v22), *a2);
     nandroid_AMessage_findInt64_plt(v22, "timeUs", v13 + 40);
     result = v22;
     if (v22 != 0) {

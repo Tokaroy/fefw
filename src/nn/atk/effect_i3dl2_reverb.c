@@ -428,9 +428,9 @@ __int64 EffectI3dl2Reverb_2b1100(__int64 result, float a2)
   __int64 v7;
   __int64 v8;
 
-  v2 = 0.1;
+  v2 = 0.1f;
   v3 = *(unsigned __int8*)(result + 24);
-  if (!(a2 < 0.1)) {
+  if (!(a2 < 0.1f)) {
     v2 = a2;
   }
   if (!(a2 > 2.0)) {

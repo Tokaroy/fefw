@@ -4,6 +4,10 @@
 
 #pragma GCC visibility push(hidden)
 
+struct PseudoSret {
+  _QWORD words[3];
+};
+
 _QWORD* fw_world_SwapCallables(_QWORD* result, _QWORD*);
 __attribute__((swiftcall)) void game_edf510(PSEUDO_X8, __int64);
 __int64 DungeonRouteReport_f608a0(__int64);
@@ -21,10 +25,10 @@ __int64 game_HashString(__int64 result);
 __int64 game_VariableManager_SetFlag(__int64 result, int);
 __int64 nn_os_ClearLightEvent(_QWORD);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-__int64 snd_play_ff2d0(__int64, __int64, __int64, unsigned int, unsigned int,
-                       int, float, float);
+struct PseudoSret snd_play_ff2d0(__int64, __int64, __int64, unsigned int,
+                                 unsigned int, int, float, float);
 __int64 std___1___shared_weak_count_lock(_QWORD);
-__n128 nn_mem_StandardAllocator_Free(_QWORD);
+__n128 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 __n128 std___1___shared_weak_count___release_weak(_QWORD);
 bool GameRoutine_d8d3a0(__int64, int);
 extern _UNKNOWN* GameData_212c188;
@@ -153,6 +157,7 @@ void game_hub_f60f80(__int64 a1)
   __int64 v100;
   __int128 v101;
   __int128 v102;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 (**v103)();
     void* v104;
@@ -160,6 +165,7 @@ void game_hub_f60f80(__int64 a1)
     bool v106;
     char gap57_[7];
     unsigned __int64* v107;
+    char gap40_[160];
   } v103_;
 
   v3 = COERCE_AS(__typeof__(v3), PSEUDO_REGISTER(__n128, "v0", "=w"));
@@ -387,7 +393,7 @@ LABEL_28:
     if (*(_QWORD*)(*v38 + 200) == 0) {
       v45 = 56;
     }
-    nn_mem_StandardAllocator_Free(*v38 + v45),
+    nn_mem_StandardAllocator_Free(*v38 + v45, v40),
         v3 = COERCE_AS(__typeof__(v3), PSEUDO_REGISTER(__n128, "v0", "=w"));
   }
   v47 = *(void**)(a1 + 8);
@@ -619,7 +625,7 @@ LABEL_28:
   if (*(_QWORD*)(*v38 + 200) == 0) {
     v99 = 56;
   }
-  nn_mem_StandardAllocator_Free(*v38 + v99),
+  nn_mem_StandardAllocator_Free(*v38 + v99, v66),
       v3 = COERCE_AS(__typeof__(v3), PSEUDO_REGISTER(__n128, "v0", "=w"));
 }
 

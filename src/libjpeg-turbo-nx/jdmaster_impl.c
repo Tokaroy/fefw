@@ -15,7 +15,7 @@ __int64 nndetailImageJpeg_jinit_inverse_dct_plt(_QWORD);
 __int64 nndetailImageJpeg_jinit_merged_upsampler_plt(_QWORD);
 __int64 nndetailImageJpeg_jinit_phuff_decoder_plt(_QWORD);
 __int64 nndetailImageJpeg_jinit_upsampler_plt(_QWORD);
-__int64 nndetailImageJpeg_jpeg_calc_output_dimensions_plt(void);
+__int64 nndetailImageJpeg_jpeg_calc_output_dimensions_plt(__int64);
 __int64 prepare_for_output_pass();
 __int64 use_merged_upsample(__int64);
 __int64 nndetailImageJpeg_jinit_master_decompress(__int64 a1);
@@ -56,7 +56,7 @@ __int64 nndetailImageJpeg_jinit_master_decompress(__int64 a1)
   *(_DWORD*)(v1 + 16) = 0;
   *(_DWORD*)(v1 + 108) = 0;
   v3 = *(_QWORD*)(a1 + 576);
-  nndetailImageJpeg_jpeg_calc_output_dimensions_plt();
+  nndetailImageJpeg_jpeg_calc_output_dimensions_plt(a1);
   v4 = (_QWORD*)(**(__int64 (***)(__int64, __int64, __int64))(a1 + 8))(a1, 1,
                                                                        1408);
   v6 = v4;

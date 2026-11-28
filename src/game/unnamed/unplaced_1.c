@@ -238,7 +238,7 @@ float32x4_t llvm_libcxx_21_libcxx_include___vector_a6c440(float32x4_t*,
                                                           float32x4_t*);
 int __cxa_guard_acquire(__int64);
 unsigned __int64 GameRoutine_1a09c70(const char*);
-unsigned __int64 Registration_18d7920(__int64);
+unsigned __int64 Registration_18d7920(__int64, __int64, unsigned __int64);
 unsigned int* game_6b7f00(unsigned int*, unsigned __int64, unsigned int*,
                           __int64, __int64*);
 void* BaseNx_2a18e0();
@@ -4014,6 +4014,8 @@ unsigned __int64 game_unnamed_18d7a10(__int64 a1, __int64 a2, int a3)
     char* v36;
   } v32_;
   _QWORD v37[2];
+  __int64 v38;
+  unsigned __int64 v39;
 
   v3 = a2 + 256;
   v6 = GameRoutine_1a09c70((const char*)(a2 + 256));
@@ -4032,8 +4034,10 @@ unsigned __int64 game_unnamed_18d7a10(__int64 a1, __int64 a2, int a3)
   v11 = v6 - v9;
   if (a3 == 2) {
     v12 = a1;
+    v38 = v10;
+    v39 = v11;
   LABEL_12:
-    v13 = Registration_18d7920(v12);
+    v13 = Registration_18d7920(v12, v38, v39);
     v14 = v13 & 0xFFFFFFFF00000000LL;
     v15 = v13;
     return (unsigned __int8)v13 | v14 | v15 & 0xFFFFFF00;
@@ -4054,7 +4058,7 @@ unsigned __int64 game_unnamed_18d7a10(__int64 a1, __int64 a2, int a3)
     v37[0] = 767;
     v37[1] = 0;
     v28_.v28[0] = "{}.zst";
-    v28_.v28[1] = "";
+    v28_.v28[1] = v28_.v28[0] + 6;
     v28_.v30 = 0;
     v28_.v31 = 1;
     v23_.v24 = v21_.v21;
@@ -4066,7 +4070,8 @@ unsigned __int64 game_unnamed_18d7a10(__int64 a1, __int64 a2, int a3)
       std___1_locale_Destroy_locale((__int64)v26_.v26);
     }
     v32_.v36[v32_.v33] = 0;
-    GameRoutine_1a09c70(v20);
+    v39 = GameRoutine_1a09c70(v20);
+    v38 = (__int64)v20;
     v12 = a1;
     goto LABEL_12;
   }
@@ -4085,7 +4090,7 @@ unsigned __int64 game_unnamed_18d7a10(__int64 a1, __int64 a2, int a3)
   v37[0] = 767;
   v37[1] = 0;
   v28_.v28[0] = "{}.zst";
-  v28_.v28[1] = "";
+  v28_.v28[1] = v28_.v28[0] + 6;
   v28_.v30 = 0;
   v28_.v31 = 1;
   v23_.v24 = v21_.v21;
@@ -4097,11 +4102,11 @@ unsigned __int64 game_unnamed_18d7a10(__int64 a1, __int64 a2, int a3)
     std___1_locale_Destroy_locale((__int64)v26_.v26);
   }
   v32_.v36[v32_.v33] = 0;
-  GameRoutine_1a09c70(v20);
-  v16 = Registration_18d7920(a1);
+  v39 = GameRoutine_1a09c70(v20);
+  v16 = Registration_18d7920(a1, (__int64)v20, v39);
   v17 = v16;
   v18 = v16 & 0xFFFFFFFF00000000LL;
-  v13 = Registration_18d7920(a1);
+  v13 = Registration_18d7920(a1, v10, v11);
   v14 = v13 & 0xFFFFFFFF00000000LL;
   v15 = 0;
   if ((v13 & 1) == 0) {

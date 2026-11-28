@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 SdkRoutine_e3b70(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 nn_lmem_CreateExpHeap_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_lmem_FreeToExpHeap_plt(_QWORD, _QWORD);
 __int64 nn_nfc_57f8e0(_QWORD);
@@ -45,6 +45,10 @@ extern int SdkData_f58040;
 __int64 nn_nfc_57f7e0(__int64 a1);
 __int64 nn_nfc_57f850(__int64 a1, __int64* a2);
 __int64 nn_nfc_57f990();
+extern _UNKNOWN* SdkData_e4c300;
+extern __int64 SdkData_f57f00;
+__int64 SdkRoutine_e03d0();
+__int64 SdkRoutine_f39c0();
 
 __int64 nn_nfc_57f7e0(__int64 a1)
 {
@@ -133,10 +137,14 @@ __int64 nn_nfc_57f990()
   SdkData_f58030 = 0;
   SdkData_f58040 = 0;
   SdkData_f57f40 = 16;
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_f39c0,
+                                (__int64)&SdkData_f57f08,
+                                (__int64)&SdkData_e4c300);
   SdkData_f53ed0 = nn_lmem_CreateExpHeap_plt(&SdkData_f53f00, 0x4000, 0);
   nn_os_InitializeMutex_plt(&SdkData_f53ed8, 0, 0);
-  return fw_rtld_RegisterCrtDestructor();
+  return fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_e03d0,
+                                       (__int64)&SdkData_f57f00,
+                                       (__int64)&SdkData_e4c300);
 }
 
 #pragma GCC visibility pop

@@ -259,37 +259,40 @@ __int64 SdkHr_65ebb0(__int64 a1, int** a2)
   int** v7;
   __int128 v8;
   __int64 result;
-  __int64 v10;
-  int* v11;
-  int v12;
-  int* v13;
-  _DWORD v14[6];
+  struct {
+    __int64 v10;
+    int* v11;
+    char gap10_[4];
+    int v12;
+    int* v13;
+    _DWORD v14[6];
+  } f_;
 
   if (*((_BYTE*)a2 + 64) == 0) {
     v3 = a1;
-    v13 = a2[1];
-    SdkRoutine_66c890(a2, v14);
+    f_.v13 = a2[1];
+    SdkRoutine_66c890(a2, f_.v14);
     v4 = *((_DWORD*)a2 + 10);
     v5 = **a2;
-    v12 = 0;
-    v10 = 0;
-    v11 = nullptr;
-    v14[4] = v5;
-    v14[5] = v4;
-    SdkRoutine_875990(&v13, &v10, &v12);
-    v6 = v12;
+    f_.v12 = 0;
+    f_.v10 = 0;
+    f_.v11 = nullptr;
+    f_.v14[4] = v5;
+    f_.v14[5] = v4;
+    SdkRoutine_875990(&f_.v13, &f_.v10, &f_.v12);
+    v6 = f_.v12;
     a1 = v3;
-    *((_DWORD*)a2 + 14) = v12;
+    *((_DWORD*)a2 + 14) = f_.v12;
     v7 = &a2[4 * v6];
     v8 = *(_OWORD*)(v7 + 21);
     *(_OWORD*)(v7 + 35) = *(_OWORD*)(v7 + 19);
     *(_OWORD*)(v7 + 37) = v8;
-    v7[21] = v11;
+    v7[21] = f_.v11;
     v7[20] = (int*)0x100000005LL;
   }
   result = (*(__int64 (**)(__int64, int**))(*(_QWORD*)a1 + 24LL))(a1, a2);
   if ((unsigned int)result <= 1) {
-    return SdkRoutine_66cad0(a2, &a2[4 * *((int*)a2 + 14) + 52]);
+    return SdkRoutine_66cad0(a2, &a2[4 * (__int64)*((int*)a2 + 14) + 52]);
   }
   return result;
 }

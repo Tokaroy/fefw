@@ -21,7 +21,7 @@ __int64 SdkRoutine_b8c00(__int64, unsigned int*);
 __int64 __cxa_guard_acquire_plt(_QWORD);
 __int64 __cxa_guard_release_plt(_QWORD);
 __int64 cos_plt(void* this_, double);
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(void (*)(void*), void*, void*);
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 memset_plt(void* this_, void*, int);
 __int64 nn_applet_GetAppletResourceUserId_plt(void* this_);
@@ -29,12 +29,13 @@ __int64 nn_audio_1f36e0_alt1(_QWORD, _QWORD, _QWORD, _QWORD,
                              _QWORD) __asm__("nn_audio_1f36e0");
 __int64 nn_audio_234e50(_QWORD);
 __int64 nn_audio_234f00(_QWORD);
-__int64 nn_audio_CreateAudioRendererManager_plt(_QWORD);
+__attribute__((swiftcall)) void
+nn_audio_CreateAudioRendererManager_plt(PSEUDO_X8, bool);
 __int64 nn_audio_OpenAudioRenderer_plt(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 nn_audio_capture_StartSystemAudioCaptureServer_plt(_QWORD);
 __int64 nn_audio_detail_AcquireResourceExclusionChecker_plt(void);
 __int64 nn_audio_detail_FftInPlaceProcessComplexDoubleCommon_plt(_QWORD, _QWORD,
-                                                                 _QWORD,
+                                                                 _QWORD, _QWORD,
                                                                  long double,
                                                                  long double);
 __int64 nn_audio_dpm_detail_CreateProcess_plt(_QWORD, _QWORD, _QWORD, _QWORD,
@@ -55,7 +56,7 @@ __int64
     nn_audio_server_AudioRendererManagerImpl_OpenAudioRendererForManualExecution_plt(
         _QWORD, _QWORD);
 __int64 nn_audio_server_AudioRendererManagerImpl_OpenAudioRenderer_plt(
-    _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
+    _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 nn_detail_UnexpectedDefaultImpl_plt_857150(_QWORD);
 __int64 nn_diag_detail_AbortImpl_plt_856170(_QWORD);
 __int64 nn_diag_detail_AbortImpl_plt_858db0(_QWORD);
@@ -105,6 +106,12 @@ extern _UNKNOWN SdkData_f26f38;
 extern _UNKNOWN SdkData_f28470;
 extern _UNKNOWN SdkData_f2847c;
 extern __int64 (*SdkData_e5f940[])();
+extern _UNKNOWN SdkData_f16388;
+extern char __dso_handle;
+__int64 nn_fs_e03d0(__int64*);
+void SdkRoutine_1f1120(void*);
+void SdkRoutine_22f670(void*);
+void SdkRoutine_2346b0(void*);
 extern __int64 SdkData_e873c0;
 extern __int64 SdkData_e873c8;
 extern __int64 SdkData_e873d8;
@@ -157,7 +164,7 @@ __int64 nn_audio_OpenAudioRenderer_22fbf0(__int64* a1, __int64 a2, __int64 a3,
 __int64 nn_audio_2302f0();
 __int64 nn_audio_2313c0(__int64 result);
 __int64 nn_audio_2346d0(__int64 a1, __int64* a2, __int64 a3, unsigned int* a4,
-                        unsigned int* a5);
+                        unsigned int* a5, __int64 a6, __int64 a7);
 __int64 nn_audio_2347a0(__int64 a1, __int64* a2, __int64 a3);
 __int64 nn_audio_2347e0(__int64 a1, __int64* a2);
 __int64 nn_audio_234810(__int64 a1, __int64* a2, __int64 a3);
@@ -188,6 +195,7 @@ __int64 nn_audio_dpm_CreateProcess_2ae2b0(__int64 a1, __int64 a2,
                                           unsigned __int64 a5);
 __int64 nn_audio_dpm_WaitProcess(__int64 a1);
 __int64 nn_audio_dpm_TerminateProcess(__int64 a1);
+void nn_audio_2ae3e0(__int64* a1);
 __int64 nn_audio_dpm_detail_Initialize(void* this_);
 __int64 nn_audio_dpm_detail_Finalize(void* this_);
 __int64 nn_audio_dpm_detail_CreateProcess(__int64 a1, void* this_, void* a3,
@@ -245,7 +253,8 @@ __int64 (***unplaced_1e6c20(_QWORD* a1))(_QWORD)
                             memory_order_acquire) &
        1) == 0 &&
       (unsigned int)__cxa_guard_acquire_plt(&SdkData_f05de0) != 0) {
-    fw_rtld_RegisterCrtDestructor();
+    fw_rtld_RegisterCrtDestructor((void (*)(void*))nn_fs_e03d0, &SdkData_f05dd8,
+                                  &__dso_handle);
     __cxa_guard_release_plt(&SdkData_f05de0);
   }
   result = (__int64 (***)(_QWORD))SdkData_f05dd8;
@@ -480,7 +489,8 @@ __int64 nn_audio_GetDspStatistics(__int64 a1)
        1) == 0 &&
       (unsigned int)__cxa_guard_acquire_plt(&SdkData_f09e78) != 0) {
     nn_audio_CreateAudioSnoopManagerByHipc_plt((void*)(&SdkData_f09e70));
-    fw_rtld_RegisterCrtDestructor();
+    fw_rtld_RegisterCrtDestructor((void (*)(void*))nn_fs_e03d0, &SdkData_f09e70,
+                                  &__dso_handle);
     __cxa_guard_release_plt(&SdkData_f09e78);
   }
   v2 = SdkData_f09e70;
@@ -505,7 +515,8 @@ __int64 nn_audio_SetDspStatisticsParameter(__int64 a1)
        1) == 0 &&
       (unsigned int)__cxa_guard_acquire_plt(&SdkData_f09e78) != 0) {
     nn_audio_CreateAudioSnoopManagerByHipc_plt((void*)(&SdkData_f09e70));
-    fw_rtld_RegisterCrtDestructor();
+    fw_rtld_RegisterCrtDestructor((void (*)(void*))nn_fs_e03d0, &SdkData_f09e70,
+                                  &__dso_handle);
     __cxa_guard_release_plt(&SdkData_f09e78);
   }
   v2 = SdkData_f09e70;
@@ -530,7 +541,8 @@ __int64 nn_audio_GetDspStatisticsParameter(__int64 a1)
        1) == 0 &&
       (unsigned int)__cxa_guard_acquire_plt(&SdkData_f09e78) != 0) {
     nn_audio_CreateAudioSnoopManagerByHipc_plt((void*)(&SdkData_f09e70));
-    fw_rtld_RegisterCrtDestructor();
+    fw_rtld_RegisterCrtDestructor((void (*)(void*))nn_fs_e03d0, &SdkData_f09e70,
+                                  &__dso_handle);
     __cxa_guard_release_plt(&SdkData_f09e78);
   }
   v2 = SdkData_f09e70;
@@ -560,7 +572,8 @@ __int64 nn_audio_GetAppletStateSummaries(__int64 a1, int a2)
        1) == 0 &&
       (unsigned int)__cxa_guard_acquire_plt(&SdkData_f09e78) != 0) {
     nn_audio_CreateAudioSnoopManagerByHipc_plt((void*)(&SdkData_f09e70));
-    fw_rtld_RegisterCrtDestructor();
+    fw_rtld_RegisterCrtDestructor((void (*)(void*))nn_fs_e03d0, &SdkData_f09e70,
+                                  &__dso_handle);
     __cxa_guard_release_plt(&SdkData_f09e78);
   }
   v2 = SdkData_f09e70;
@@ -680,7 +693,11 @@ __int64 nn_audio_1ee2e0(_DWORD* a1)
   return nn_os_SdkMutexType_Unlock_plt(a1 + 2);
 }
 
-__int64 nn_audio_1f12e0() { return fw_rtld_RegisterCrtDestructor(); }
+__int64 nn_audio_1f12e0()
+{
+  return fw_rtld_RegisterCrtDestructor(SdkRoutine_1f1120, &SdkData_f16388,
+                                       &__dso_handle);
+}
 
 __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
 {
@@ -5854,7 +5871,7 @@ __int64 nn_audio_detail_FftInPlaceProcessRealDoubleCommon(
     v13 = *(_QWORD*)a3 + v9;
     a3[8] = v10 / 2;
     result = nn_audio_detail_FftInPlaceProcessComplexDoubleCommon_plt(
-        v13, a2, a3, a5, a6);
+        v13, a2, a3, a4, a5, a6);
     a3[8] *= 2;
     v15 = a1 + 8LL * (int)v7;
     *(double*)a1 = *v11 + v11[1];
@@ -5936,7 +5953,7 @@ __int64 nn_audio_detail_FftInPlaceProcessRealDoubleCommon(
     }
     a3[8] = (int)a3[8] / 2;
     result = nn_audio_detail_FftInPlaceProcessComplexDoubleCommon_plt(
-        a1, v11, a3, a5, a6);
+        a1, v11, a3, a4, a5, a6);
     a3[8] *= 2;
   }
   return result;
@@ -5944,6 +5961,16 @@ __int64 nn_audio_detail_FftInPlaceProcessRealDoubleCommon(
 
 __int64 nn_audio_GetAudioRendererWorkBufferSize(unsigned int* a1)
 {
+  // The parameters the manager takes, one 52-byte object.
+  struct __attribute__((packed, aligned(8))) {
+    _QWORD v10[2];
+    unsigned int v11;
+    __int64 v12;
+    unsigned int v13;
+    __int64 v14;
+    __int64 v15;
+    unsigned int v16;
+  } v10_;
   unsigned int v1;
   unsigned int v3;
   unsigned int v4;
@@ -5951,41 +5978,34 @@ __int64 nn_audio_GetAudioRendererWorkBufferSize(unsigned int* a1)
   unsigned int v6;
   unsigned int v7;
   __int64 v8;
-  _QWORD v10[2];
-  unsigned int v11;
-  __int64 v12;
-  unsigned int v13;
-  __int64 v14;
-  __int64 v15;
-  unsigned int v16;
   int v17;
   __int64 v18;
   __int64 v19;
 
   v1 = a1[11];
   v19 = 0;
-  nn_audio_CreateAudioRendererManager_plt(v1 == 1);
+  nn_audio_CreateAudioRendererManager_plt(&v19, v1 == 1);
   v3 = *a1;
   v4 = a1[1];
-  v14 = 0;
-  v15 = 0;
+  v10_.v14 = 0;
+  v10_.v15 = 0;
   v18 = 0;
-  v10[0] = __PAIR64__(v4, v3);
-  v10[1] = *((_QWORD*)a1 + 1);
-  v11 = a1[4];
-  v12 = *(_QWORD*)(a1 + 5);
-  v13 = a1[7];
-  LOBYTE(v14) = *((_BYTE*)a1 + 32);
+  v10_.v10[0] = __PAIR64__(v4, v3);
+  v10_.v10[1] = *((_QWORD*)a1 + 1);
+  v10_.v11 = a1[4];
+  v10_.v12 = *(_QWORD*)(a1 + 5);
+  v10_.v13 = a1[7];
+  LOBYTE(v10_.v14) = *((_BYTE*)a1 + 32);
   v5 = a1[10];
-  HIDWORD(v14) = a1[9];
-  LODWORD(v15) = v5;
+  HIDWORD(v10_.v14) = a1[9];
+  LODWORD(v10_.v15) = v5;
   v6 = a1[12];
-  BYTE2(v14) = a1[11];
+  BYTE2(v10_.v14) = a1[11];
   v7 = a1[13];
-  BYTE3(v14) = v6;
-  v16 = v7;
+  BYTE3(v10_.v14) = v6;
+  v10_.v16 = v7;
   v17 = (*(__int64 (**)(__int64, __int64*, _QWORD*))(*(_QWORD*)v19 + 40LL))(
-      v19, &v18, v10);
+      v19, &v18, v10_.v10);
   if (v17 != 0) {
     nn_diag_detail_AbortImpl_plt_858db0(&v17);
     __udf(0);
@@ -6000,10 +6020,23 @@ __int64 nn_audio_GetAudioRendererWorkBufferSize(unsigned int* a1)
 __int64 nn_audio_OpenAudioRenderer_22f880(__int64* a1, int* a2, __int64 a3,
                                           __int64 a4)
 {
+  // The transfer memory object, then the parameters the manager takes, at
+  // one 64-byte place.
+  struct __attribute__((packed, aligned(8))) {
+    unsigned int v46;
+    int v47;
+    __int64 v48;
+    int v49;
+    __int64 v50;
+    int v51;
+    __int64 v52;
+    __int64 v53;
+    int v54;
+    char tail_[12];
+  } v46_;
   int v8;
   int v9;
   __int64 v10;
-  __int64 v11;
   __int64 v13;
   unsigned int v14;
   int v15;
@@ -6038,15 +6071,6 @@ __int64 nn_audio_OpenAudioRenderer_22f880(__int64* a1, int* a2, __int64 a3,
     unsigned int v44;
     char v45;
   } v44_;
-  unsigned int v46;
-  int v47;
-  __int64 v48;
-  int v49;
-  __int64 v50;
-  int v51;
-  __int64 v52;
-  __int64 v53;
-  int v54;
   struct {
     __int64 v55;
     __int64 v56;
@@ -6061,33 +6085,33 @@ __int64 nn_audio_OpenAudioRenderer_22f880(__int64* a1, int* a2, __int64 a3,
   v43 = 0;
   v10 = a4 - 4096;
   v55_.v56 = 0;
-  v11 = nn_audio_CreateAudioRendererManager_plt(v9 == 1);
+  nn_audio_CreateAudioRendererManager_plt(&v55_.v56, v9 == 1);
   if (v8 == 1 && v9 == 1) {
     v34 = *a2;
     v35 = a2[1];
-    v52 = 0;
-    v53 = 0;
+    v46_.v52 = 0;
+    v46_.v53 = 0;
     v36 = *((_QWORD*)a2 + 1);
-    v46 = v34;
-    v47 = v35;
+    v46_.v46 = v34;
+    v46_.v47 = v35;
     v37 = a2[4];
     v38 = *(_QWORD*)(a2 + 5);
-    v48 = v36;
-    v49 = v37;
+    v46_.v48 = v36;
+    v46_.v49 = v37;
     v39 = a2[7];
-    v50 = v38;
+    v46_.v50 = v38;
     LOBYTE(v38) = *((_BYTE*)a2 + 32);
-    v51 = v39;
-    LOBYTE(v52) = v38;
+    v46_.v51 = v39;
+    LOBYTE(v46_.v52) = v38;
     LODWORD(v38) = a2[10];
-    HIDWORD(v52) = a2[9];
-    LODWORD(v53) = v38;
+    HIDWORD(v46_.v52) = a2[9];
+    LODWORD(v46_.v53) = v38;
     LODWORD(v38) = a2[12];
-    BYTE2(v52) = a2[11];
+    BYTE2(v46_.v52) = a2[11];
     v40 = a2[13];
-    BYTE3(v52) = v38;
-    v54 = v40;
-    v41 = (void*)nn_os_GetCurrentProcessHandle_plt(v11);
+    BYTE3(v46_.v52) = v38;
+    v46_.v54 = v40;
+    v41 = (void*)nn_os_GetCurrentProcessHandle_plt(0);
     if ((_DWORD)v41 == 0) {
       nn_diag_detail_AbortImpl_plt_856170(v41);
     }
@@ -6100,7 +6124,7 @@ __int64 nn_audio_OpenAudioRenderer_22f880(__int64* a1, int* a2, __int64 a3,
     v57 = &v43;
     v24 = (*(__int64 (**)(__int64, __int64**, unsigned int*, __int64, __int64*,
                           __int64, __int64))(*(_QWORD*)v55_.v56 + 56LL))(
-        v55_.v56, &v57, &v46, a3, &v55_.v55, v10, v42);
+        v55_.v56, &v57, &v46_.v46, a3, &v55_.v55, v10, v42);
     if (BYTE4(v55_.v55) == 1) {
       goto LABEL_28;
     }
@@ -6112,40 +6136,40 @@ __int64 nn_audio_OpenAudioRenderer_22f880(__int64* a1, int* a2, __int64 a3,
     goto LABEL_14;
   }
   v55_.v55 = 0x100000000LL;
-  LODWORD(v57) = nn_os_CreateTransferMemory_plt(&v46, a3, v10, 0);
+  LODWORD(v57) = nn_os_CreateTransferMemory_plt(&v46_.v46, a3, v10, 0);
   if ((_DWORD)v57 != 0) {
     nn_diag_detail_AbortImpl_plt_858db0(&v57);
   }
-  v13 = nn_os_DetachTransferMemory_plt(&v46);
+  v13 = nn_os_DetachTransferMemory_plt(&v46_.v46);
   LODWORD(v55_.v55) = v13;
-  if ((_BYTE)v46 != 0) {
-    v13 = nn_os_DestroyTransferMemory_plt(&v46);
+  if ((_BYTE)v46_.v46 != 0) {
+    v13 = nn_os_DestroyTransferMemory_plt(&v46_.v46);
   }
   v14 = *a2;
   v15 = a2[1];
-  v52 = 0;
-  v53 = 0;
+  v46_.v52 = 0;
+  v46_.v53 = 0;
   v16 = *((_QWORD*)a2 + 1);
   v17 = v55_.v56;
-  v46 = v14;
-  v47 = v15;
+  v46_.v46 = v14;
+  v46_.v47 = v15;
   v18 = a2[4];
   v19 = *(_QWORD*)(a2 + 5);
-  v48 = v16;
-  v49 = v18;
+  v46_.v48 = v16;
+  v46_.v49 = v18;
   v20 = a2[7];
-  v50 = v19;
+  v46_.v50 = v19;
   LOBYTE(v19) = *((_BYTE*)a2 + 32);
-  v51 = v20;
-  LOBYTE(v52) = v19;
+  v46_.v51 = v20;
+  LOBYTE(v46_.v52) = v19;
   LODWORD(v19) = a2[10];
-  HIDWORD(v52) = a2[9];
-  LODWORD(v53) = v19;
+  HIDWORD(v46_.v52) = a2[9];
+  LODWORD(v46_.v53) = v19;
   LODWORD(v19) = a2[12];
-  BYTE2(v52) = a2[11];
+  BYTE2(v46_.v52) = a2[11];
   v21 = a2[13];
-  BYTE3(v52) = v19;
-  v54 = v21;
+  BYTE3(v46_.v52) = v19;
+  v46_.v54 = v21;
   v22 = (void*)nn_os_GetCurrentProcessHandle_plt(v13);
   if ((_DWORD)v22 == 0) {
     nn_diag_detail_AbortImpl_plt_856170(v22);
@@ -6157,9 +6181,10 @@ __int64 nn_audio_OpenAudioRenderer_22f880(__int64* a1, int* a2, __int64 a3,
     nn_diag_detail_AbortImpl_plt_856170(0);
   }
   v57 = &v43;
-  v24 = (*(__int64 (**)(__int64, __int64**, unsigned int*, __int64*,
-                        unsigned int*, __int64, __int64))(
-      *(_QWORD*)v17 + 32LL))(v17, &v57, &v46, &v55_.v55, &v44_.v44, v10, v23);
+  v24 =
+      (*(__int64 (**)(__int64, __int64**, unsigned int*, __int64*,
+                      unsigned int*, __int64, __int64))(*(_QWORD*)v17 + 32LL))(
+          v17, &v57, &v46_.v46, &v55_.v55, &v44_.v44, v10, v23);
   if (v44_.v45 == 1) {
     nn_os_CloseNativeHandle_plt(v44_.v44);
     if (BYTE4(v55_.v55) == 1) {
@@ -6180,8 +6205,8 @@ LABEL_28:
 LABEL_15:
   if (v24 != 0) {
     if ((v24 & 0x3FFFFFLL) != 0x40099 && (v24 & 0x3FFDFF) != 0x899) {
-      v46 = v24;
-      nn_diag_detail_AbortImpl_plt_858db0(&v46);
+      v46_.v46 = v24;
+      nn_diag_detail_AbortImpl_plt_858db0(&v46_.v46);
     }
     nn_os_ReleaseSemaphore_plt_85ca90(SdkData_e873c0);
     v32 = v43;
@@ -6275,7 +6300,8 @@ __int64 nn_audio_OpenAudioRenderer_22fbf0(__int64* a1, __int64 a2, __int64 a3,
 __int64 nn_audio_2302f0()
 {
   nn_os_InitializeSemaphore_plt(SdkData_e873c0, 2, 2);
-  return fw_rtld_RegisterCrtDestructor();
+  return fw_rtld_RegisterCrtDestructor(SdkRoutine_22f670, (void*)SdkData_e873c0,
+                                       &__dso_handle);
 }
 
 __int64 nn_audio_2313c0(__int64 result)
@@ -6290,7 +6316,7 @@ __int64 nn_audio_2313c0(__int64 result)
 }
 
 __int64 nn_audio_2346d0(__int64 a1, __int64* a2, __int64 a3, unsigned int* a4,
-                        unsigned int* a5)
+                        unsigned int* a5, __int64 a6, __int64 a7)
 {
   unsigned int v5;
   unsigned int v6;
@@ -6315,7 +6341,7 @@ __int64 nn_audio_2346d0(__int64 a1, __int64* a2, __int64 a3, unsigned int* a4,
   *((_BYTE*)a5 + 4) = 0;
   v10 = v6;
   v7 = nn_audio_server_AudioRendererManagerImpl_OpenAudioRenderer_plt(
-      a1 + 16, &v13, a3, &v11, &v9);
+      a1 + 16, &v13, a3, &v11, &v9, a6, a7);
   if (v10 == 1) {
     nn_os_CloseNativeHandle_plt(v9);
     if (v12 != 1) {
@@ -6394,7 +6420,8 @@ __int64 nn_audio_2348d0()
   v2 = SdkData_e873e0 + 120;
   *(_QWORD*)v0 = SdkData_e873e0 + 16;
   *(__int64*)((char*)((__int64*)0xCLL) + (_QWORD)v0 + 4) = v2;
-  return fw_rtld_RegisterCrtDestructor();
+  return fw_rtld_RegisterCrtDestructor(SdkRoutine_2346b0, (void*)v0,
+                                       &__dso_handle);
 }
 
 __int64 nn_audio_234ad0(__int64 a1)
@@ -6529,7 +6556,8 @@ __int64 nn_audio_SetSpatialDownmixOutputMode(void* a1)
     a1 = (void*)__cxa_guard_acquire_plt(&SdkData_f26ee0);
     if ((_DWORD)a1 != 0) {
       nn_audio_27aef0();
-      fw_rtld_RegisterCrtDestructor();
+      fw_rtld_RegisterCrtDestructor((void (*)(void*))nn_fs_e03d0,
+                                    &SdkData_f26ed8, &__dso_handle);
       a1 = (void*)__cxa_guard_release_plt(&SdkData_f26ee0);
     }
   }
@@ -7705,6 +7733,33 @@ __int64 nn_audio_dpm_TerminateProcess(__int64 a1)
   return nn_audio_dpm_detail_TerminateProcess_plt(a1);
 }
 
+// Destroys the dpm state at 0xf28460, two owned objects, the lock and the
+// user count at +0x14.
+void nn_audio_2ae3e0(__int64* a1)
+{
+  __int64 v1;
+  __int64 v2;
+
+  if (*((int*)a1 + 5) >= 1) {
+    v1 = a1[1];
+    a1[1] = 0;
+    if (v1 != 0) {
+      (*(void (**)(__int64))(*(_QWORD*)v1 + 8LL))(v1);
+    }
+    v2 = a1[0];
+    a1[0] = 0;
+    if (v2 != 0) {
+      (*(void (**)(__int64))(*(_QWORD*)v2 + 8LL))(v2);
+    }
+  }
+  if (a1[1] != 0) {
+    (*(void (**)(__int64))(*(_QWORD*)a1[1] + 8LL))(a1[1]);
+  }
+  if (a1[0] != 0) {
+    (*(void (**)(__int64))(*(_QWORD*)a1[0] + 8LL))(a1[0]);
+  }
+}
+
 __int64 nn_audio_dpm_detail_Initialize(void* this_)
 {
   int v1;
@@ -7839,7 +7894,8 @@ __int64 nn_audio_2ae800()
   SdkData_f28468 = 0;
   SdkData_f28470_alt1 = 0;
   SdkData_f28460 = 0;
-  return fw_rtld_RegisterCrtDestructor();
+  return fw_rtld_RegisterCrtDestructor((void (*)(void*))nn_audio_2ae3e0,
+                                       &SdkData_f28460, &__dso_handle);
 }
 
 __int64 nn_audio_karaoke_InitializeKaraokeInputDevicesImpl(void* this_)

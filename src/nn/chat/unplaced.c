@@ -48,9 +48,14 @@ __int64 nn_chat_detail_ShowAppletForCameraSharingGuide(void* this_);
 __int64 nn_chat_detail_ShowAppletForCameraConfiguration(__int64 a1);
 __int64 nn_chat_detail_ShowAppletForFullScreen(void* this_);
 unsigned int* nn_chat_6b5990(unsigned int* result);
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 extern void (*SdkData_e88ff0[86])();
 __int64 unplaced_6b11f0();
+extern _UNKNOWN* SdkData_e4c300;
+extern void (*SdkData_e88ff8[85])();
+extern void (*SdkData_e89020[80])();
+__int64 SdkRoutine_4573b0();
+__int64 SdkRoutine_e03d0();
 __int64
 
 nn_chat_detail_InitializeUserLayoutCustomizationShimScopedObject(void* this_)
@@ -101,14 +106,26 @@ nn_chat_detail_InitializeUserLayoutCustomizationShimScopedObject(void* this_)
 
 __int64 unplaced_6b11f0()
 {
-  fw_rtld_RegisterCrtDestructor();
-  fw_rtld_RegisterCrtDestructor();
-  fw_rtld_RegisterCrtDestructor();
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_e03d0,
+                                (__int64)SdkData_e88fe0[0],
+                                (__int64)&SdkData_e4c300);
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_e03d0,
+                                (__int64)SdkData_e88ff8[0],
+                                (__int64)&SdkData_e4c300);
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_e03d0,
+                                (__int64)SdkData_e89028[0],
+                                (__int64)&SdkData_e4c300);
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_e03d0,
+                                (__int64)SdkData_e89020[0],
+                                (__int64)&SdkData_e4c300);
   *((_BYTE*)SdkData_e88ff0[0] + (unsigned __int64)((__int64*)0x28LL)) = 0;
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4573b0,
+                                (__int64)(SdkData_e88ff0[0]),
+                                (__int64)&SdkData_e4c300);
   *((_BYTE*)SdkData_e89030[0] + (unsigned __int64)((__int64*)0x28LL)) = 0;
-  return fw_rtld_RegisterCrtDestructor();
+  return fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4573b0,
+                                       (__int64)(SdkData_e89030[0]),
+                                       (__int64)&SdkData_e4c300);
 }
 
 __int64 nn_chat_detail_DestroyUserServiceByHipc(void* this_)

@@ -6,7 +6,7 @@ _QWORD* nvidia_632590(_QWORD* result, __int64, __int64);
 __int64 NvOsAlloc_plt(_QWORD);
 __int64 NvOsDrvClose_plt(_QWORD);
 __int64 NvOsDrvOpen_plt(_QWORD);
-__int64 NvOsEventDestroy_plt(void);
+__int64 NvOsEventDestroy_plt(__int64);
 __int64 NvOsEventPoolWait_plt(_QWORD, _QWORD, _QWORD);
 __int64 NvOsEventWait_plt(_QWORD, _QWORD);
 __int64 NvOsFree_plt(_QWORD);
@@ -1902,7 +1902,7 @@ __int64 nvidia_635b00(__int64 a1)
   __int64 v8;
 
   if (*(_QWORD*)(a1 + 1912) != 0) {
-    NvOsEventDestroy_plt();
+    NvOsEventDestroy_plt((*(_QWORD*)(a1 + 1912)));
   }
   if (*(_DWORD*)(a1 + 1936) == 0 || *(_DWORD*)(a1 + 920) == -1) {
     v3 = 0;

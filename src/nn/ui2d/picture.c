@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 DrawInfo_576a40(_QWORD, _QWORD, _QWORD);
-__int64 DynamicRenderingTexture_575e40(void);
+__int64 DynamicRenderingTexture_575e40(__int64);
 __int64 DynamicRenderingTexture_576440(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_5764b0(_QWORD, _QWORD);
 __int64 GameRoutine_577d40(_QWORD, _QWORD);
@@ -63,8 +63,7 @@ long double cosf(float);
 void GameRoutine_576270();
 void GameRoutine_596660(__int64, __int64, char, char, int, float*, int, char,
                         long double, float, float, float);
-__attribute__((swiftcall)) void Picture_Unknown8(PSEUDO_X8 x8_, __int64 a1,
-                                                 int a2);
+unsigned __int8 Picture_Unknown8(__int64 a1, int a2);
 __int64 Picture_595fe0(__int64 a1, __int64 a2);
 float Picture_5962f0(__int64 a1, float* a2, __int64 a3);
 __int64 Picture_596820(__int64 result, __int64 a2, __int64 a3);
@@ -123,7 +122,7 @@ __int64 Picture_Unknown3(__int64 a1, __int64 a2)
   v7 = *(unsigned __int8*)(a1 + 240);
   *(_QWORD*)(a1 + 216) = 0;
   if (v7 <= 3) {
-    return DynamicRenderingTexture_575e40();
+    return DynamicRenderingTexture_575e40(result);
   }
   v8 = *(_QWORD*)(a1 + 248);
   if (v8 != 0) {
@@ -231,15 +230,10 @@ __int64 Picture_Unknown5(__int64 result, int a2, _DWORD* a3)
   return result;
 }
 
-__attribute__((swiftcall)) void Picture_Unknown8(PSEUDO_X8 x8_, __int64 a1,
-                                                 int a2)
+// The byte a2 of the four byte rows at +0xe0.
+unsigned __int8 Picture_Unknown8(__int64 a1, int a2)
 {
-  int a3 = (int)PSEUDO_X8_VALUE(x8_);
-  {
-    *(unsigned __int8*)(a1 + 4LL * (a2 / 4) + (int)(a2 - (a3 & 0xFFFFFFFC)) +
-                        224);
-    return;
-  }
+  return *(unsigned __int8*)(a1 + 4LL * (a2 / 4) + a2 % 4 + 224);
 }
 
 __int64 Picture_595d60(__int64 a1, __int64 a2)
@@ -985,8 +979,11 @@ __int64 Picture_Unknown28(__int64 result, __int64 a2, __int64 a3)
   __int64 v24;
   unsigned int v25;
   unsigned int v26;
-  __int64 v27;
-  __int64 v28;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v27;
+    __int64 v28;
+  } v27_;
 
   v4 = *(_QWORD*)(result + 216);
   if (v4 == 0 || (**(_BYTE**)(a2 + 200) & 2) != 0) {
@@ -1003,13 +1000,13 @@ __int64 Picture_Unknown28(__int64 result, __int64 a2, __int64 a3)
     v14 = (__int64*)(*(_QWORD*)(*(_QWORD*)(a2 + 200) + 16LL) +
                      16LL * *(int*)(*(_QWORD*)(a2 + 200) + 48LL));
     v15 = *v14;
-    v28 = v14[1];
+    v27_.v28 = v14[1];
     v16 = *(_QWORD*)(v6 + 248);
     v17 = *(_QWORD*)(v16 + 24);
-    v27 = v15 + *(_QWORD*)(v16 + 8);
+    v27_.v27 = v15 + *(_QWORD*)(v16 + 8);
     v18 = GameRoutine_5b2440(v17);
     v19 = GameRoutine_5b2470(*(_QWORD*)(*(_QWORD*)(v6 + 248) + 24LL));
-    GameRoutine_5fd5f0(a3, 0, &v27, v18, v19);
+    GameRoutine_5fd5f0(a3, 0, &v27_.v27, v18, v19);
     *(_BYTE*)(a2 + 404) |= 0x40u;
     GameRoutine_58c1e0(*(_QWORD*)(v6 + 216), a3, a2);
     if ((*(_BYTE*)(v6 + 98) & 2) != 0) {
@@ -1021,11 +1018,11 @@ __int64 Picture_Unknown28(__int64 result, __int64 a2, __int64 a3)
                      16LL * *(int*)(*(_QWORD*)(a2 + 200) + 48LL));
     v24 = *v22;
     v23 = v22[1];
-    v27 = v24 + *(_QWORD*)(v20 + 16);
-    v28 = v23;
+    v27_.v27 = v24 + *(_QWORD*)(v20 + 16);
+    v27_.v28 = v23;
     v25 = GameRoutine_5b24a0(v21);
     v26 = GameRoutine_5b24c0(*(_QWORD*)(*(_QWORD*)(v6 + 248) + 24LL));
-    return GameRoutine_5fcd30(a3, 3, v25, &v27, v26, 0);
+    return GameRoutine_5fcd30(a3, 3, v25, &v27_.v27, v26, 0);
   }
   else {
     if ((*(_BYTE*)(result + 98) & 4) != 0) {
@@ -1047,12 +1044,12 @@ __int64 Picture_Unknown28(__int64 result, __int64 a2, __int64 a3)
                            16LL * *(int*)(*(_QWORD*)(a2 + 200) + 48LL));
           v12 = *v10;
           v11 = v10[1];
-          v27 = v12;
-          v28 = v11;
-          v27 = v12 + *(unsigned int*)(v8 + 8);
+          v27_.v27 = v12;
+          v27_.v28 = v11;
+          v27_.v27 = v12 + *(unsigned int*)(v8 + 8);
           v13 = *(unsigned int*)(v8 + 4);
           if ((v13 & 0x80000000) == 0) {
-            GameRoutine_5fe120(a3, v13, 4, &v27, 288);
+            GameRoutine_5fe120(a3, v13, 4, &v27_.v27, 288);
           }
           if ((*(_BYTE*)(v6 + 98) & 2) != 0) {
             Pane_590280(v6, a3, a2);

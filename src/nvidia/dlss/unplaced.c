@@ -2903,7 +2903,7 @@ __int64 nvidia_dlss_ad920(__int64* a1, __int64 a2, _DWORD* a3)
   _QWORD* v19;
   __int64 v20;
   _QWORD* v21;
-  __int64 (*v22)(void);
+  __int64 (*v22)(__int64);
   unsigned int v23;
   unsigned __int64 v24;
   __int64 (*v25)(__int64);
@@ -3079,9 +3079,9 @@ __int64 nvidia_dlss_ad920(__int64* a1, __int64 a2, _DWORD* a3)
     return v9;
   }
   v21 = (_QWORD*)*a1;
-  v22 = *(__int64 (**)(void))(*a1 + 32856);
+  v22 = *(__int64 (**)(__int64))(*a1 + 32856);
   if (v22 != nullptr) {
-    v23 = v22();
+    v23 = v22(v73);
     v21 = (_QWORD*)*a1;
     v24 = 1;
     v9 = v23;

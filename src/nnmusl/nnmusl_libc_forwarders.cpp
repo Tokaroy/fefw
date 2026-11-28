@@ -17,7 +17,7 @@ uint64_t ntohll(uint64_t value);
 int clock_setclockbase_np(int base);
 int __aio_close(int fd);
 off_t __lseek(int fd, off_t offset, int whence);
-int __nnmusl_get_number_uncalled_tls_dtors();
+int __nnmusl_get_number_uncalled_tls_dtors(void* dso);
 
 [[gnu::visibility("hidden")]] int __nnmusl_accept(int fd,
   struct sockaddr* address, socklen_t* length);
@@ -390,8 +390,9 @@ void _nnmusl_socket_poll_TranslateFileDescriptorFromNativeToNnmusl(
   struct pollfd*, nfds_t) {
 }
 
-int __nnmusl_get_tls_dtors_status() {
-  return __nnmusl_get_number_uncalled_tls_dtors();
+int __nnmusl_get_tls_dtors_status(void* dso)
+{
+  return __nnmusl_get_number_uncalled_tls_dtors(dso);
 }
 
 // The thread pointer of musl lives in the thread local region of the os.

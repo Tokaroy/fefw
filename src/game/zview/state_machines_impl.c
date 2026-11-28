@@ -582,7 +582,7 @@ __int64 StateMachines_e32f40(__int64 a1, float* a2, __int64 a3)
       v9 = *(_QWORD*)(v3 + 136);
       atomic_fetch_add_explicit((atomic_ullong* volatile)(v7 + 8), 1u,
                                 memory_order_relaxed);
-      *(float*)&v10 = fmaxf(GameRoutine_e9f200(v9), 0.6);
+      *(float*)&v10 = fmaxf(GameRoutine_e9f200(v9), 0.6f);
       v11 = *(float*)(v8 + 88);
       v12 = (*(_BYTE*)(v8 + 92) & (v11 < *(float*)&v10)) == 0;
       add = atomic_fetch_add((atomic_ullong* volatile)(v7 + 8),
@@ -598,7 +598,7 @@ __int64 StateMachines_e32f40(__int64 a1, float* a2, __int64 a3)
       }
     }
     else {
-      *(float*)&v10 = fmaxf(GameRoutine_e9f200(*(_QWORD*)(v3 + 136)), 0.6);
+      *(float*)&v10 = fmaxf(GameRoutine_e9f200(*(_QWORD*)(v3 + 136)), 0.6f);
       if ((*(_BYTE*)(v8 + 92) & (*(float*)(v8 + 88) < *(float*)&v10)) != 0) {
         LODWORD(v10) = *(_DWORD*)(v8 + 88);
       }

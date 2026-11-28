@@ -17,7 +17,7 @@ __int64 nn_os_GetCurrentFiber_plt(_QWORD);
 __int64 nn_os_GetCurrentStackInfo_plt(_QWORD, _QWORD);
 __int64 nn_os_GetCurrentThread_plt(_QWORD);
 __int64 nn_os_GetThreadStackInfo_plt(_QWORD, _QWORD, _QWORD);
-void SdkRoutine_1a5380(__int64, _DWORD*);
+unsigned int SdkRoutine_1a5380(__int64, _DWORD*, unsigned __int64);
 __int64* diag_log_misc_b94a0(__int64* result, __int64 a2, int a3);
 __int64 diag_log_misc_b9550(__int64* a1, char a2);
 __int64 diag_log_misc_bbb00(__int64 a1);
@@ -236,14 +236,14 @@ bool diag_log_misc_bd660(unsigned __int64 a1, unsigned __int64* a2)
 {
   int v2;
   int v4;
-  int v5;
+  _DWORD v5;
   unsigned __int64* v6;
   unsigned __int64 v7;
 
   v7 = a1;
   v6 = a2;
   if ((*a2 > a1 || v7 >= *v6 + v6[1]) &&
-      (v5 = 0, SdkRoutine_1a5380((__int64)v6, &v5), v4 = v2,
+      (v5 = 0, v2 = SdkRoutine_1a5380((__int64)v6, &v5, v7), v4 = v2,
        (SdkRoutine_bd990(&v4) & 1) != 0)) {
     return false;
   }

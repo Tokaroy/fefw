@@ -5,7 +5,7 @@
 _QWORD* MPEG4Writer_50dda0(_QWORD*, __int64);
 __attribute__((swiftcall)) void
     nandroid_ABuffer_CreateAsCopy_plt(PSEUDO_X8, _QWORD, _QWORD);
-__attribute__((swiftcall)) void nandroid_ABuffer_meta_plt(PSEUDO_X8);
+__attribute__((swiftcall)) void nandroid_ABuffer_meta_plt(PSEUDO_X8, _QWORD);
 __int64 AMediaFormat_setBuffer_plt(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 AMediaFormat_setInt32_plt(_QWORD, _QWORD, _QWORD);
 __int64 AMediaFormat_setString_plt(_QWORD, _QWORD, _QWORD);
@@ -917,12 +917,12 @@ __int64 nandroid_convertMetaDataToMessageFromMappings(__int64 a1, _QWORD* a2)
        1) != 0) {
     v18 = 0;
     nandroid_ABuffer_CreateAsCopy_plt((void*)(&v18), v20, v19);
-    nandroid_ABuffer_meta_plt((void*)(&v16));
+    nandroid_ABuffer_meta_plt((void*)(&v16), v18);
     nandroid_AMessage_setInt32_plt(v16, "csd", 1);
     if (v16 != 0) {
       nandroid_RefBase_decStrong_plt(v16, &v16);
     }
-    nandroid_ABuffer_meta_plt((void*)(&v16));
+    nandroid_ABuffer_meta_plt((void*)(&v16), v18);
     nandroid_AMessage_setInt64_plt(v16, "timeUs", 0);
     if (v16 != 0) {
       nandroid_RefBase_decStrong_plt(v16, &v16);
@@ -939,12 +939,12 @@ __int64 nandroid_convertMetaDataToMessageFromMappings(__int64 a1, _QWORD* a2)
        1) != 0) {
     v18 = 0;
     nandroid_ABuffer_CreateAsCopy_plt((void*)(&v18), v20, v19);
-    nandroid_ABuffer_meta_plt((void*)(&v16));
+    nandroid_ABuffer_meta_plt((void*)(&v16), v18);
     nandroid_AMessage_setInt32_plt(v16, "csd", 1);
     if (v16 != 0) {
       nandroid_RefBase_decStrong_plt(v16, &v16);
     }
-    nandroid_ABuffer_meta_plt((void*)(&v16));
+    nandroid_ABuffer_meta_plt((void*)(&v16), v18);
     nandroid_AMessage_setInt64_plt(v16, "timeUs", 0);
     if (v16 != 0) {
       nandroid_RefBase_decStrong_plt(v16, &v16);
@@ -961,12 +961,12 @@ __int64 nandroid_convertMetaDataToMessageFromMappings(__int64 a1, _QWORD* a2)
   if ((result & 1) != 0) {
     v18 = 0;
     nandroid_ABuffer_CreateAsCopy_plt((void*)(&v18), v20, v19);
-    nandroid_ABuffer_meta_plt((void*)(&v16));
+    nandroid_ABuffer_meta_plt((void*)(&v16), v18);
     nandroid_AMessage_setInt32_plt(v16, "csd", 1);
     if (v16 != 0) {
       nandroid_RefBase_decStrong_plt(v16, &v16);
     }
-    nandroid_ABuffer_meta_plt((void*)(&v16));
+    nandroid_ABuffer_meta_plt((void*)(&v16), v18);
     nandroid_AMessage_setInt64_plt(v16, "timeUs", 0);
     if (v16 != 0) {
       nandroid_RefBase_decStrong_plt(v16, &v16);

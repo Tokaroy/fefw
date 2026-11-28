@@ -1505,12 +1505,12 @@ __int64 CudaDriverHr_1c4500(__int64 a1, char a2)
 
 __int64 CudaDriverHr_1c46f0(__int64 a1)
 {
-  __int64 (*v1)(void);
+  __int64 (*v1)(__int64);
   __int64 v2;
   int v3;
   int v4;
 
-  v1 = *(__int64 (**)(void))(a1 + 23375336);
+  v1 = *(__int64 (**)(__int64))(a1 + 23375336);
   v2 = *((_QWORD*)CudaDriverData_1422118 + *(int*)(a1 + 1088) + 35);
   *(_BYTE*)(a1 + 23372872) = *(_BYTE*)(v2 + 3744) != 0;
   v3 = *(_DWORD*)(v2 + 3736);
@@ -1519,7 +1519,7 @@ __int64 CudaDriverHr_1c46f0(__int64 a1)
   *(_DWORD*)(a1 + 23372884) = v4;
   *(_DWORD*)(a1 + 23372888) = v4 * v3;
   *(_DWORD*)(a1 + 23372892) = *(_DWORD*)(v2 + 3924);
-  return v1();
+  return v1(a1);
 }
 
 __int64 CudaDriverHr_1c4750(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
@@ -8404,11 +8404,11 @@ LABEL_15:
   return result;
 }
 
-__int64 CudaDriverHr_1d2d50(__int64 a1, __int64 a2)
+__int64 CudaDriverHr_1d2d50(__int64 a1, __int64 a2, __int64 a3)
 {
   __int64 v2;
   _QWORD* v3;
-  __int64 (*v4)(void);
+  __int64 (*v4)(__int64, __int64, __int64);
   __int64 v5;
   __int64 v6;
   char v7;
@@ -8416,10 +8416,11 @@ __int64 CudaDriverHr_1d2d50(__int64 a1, __int64 a2)
   bool v9;
   int v10;
   __int64 v11;
-  __int64 (*v12)(void);
+  __int64 (*v12)(__int64, __int64, __int64);
   __int64 v13;
   __int64 v14;
   char v15;
+  __int64 v16;
 
   v2 = *(_QWORD*)(a1 + 16104);
   if (v2 == 0) {
@@ -8429,10 +8430,12 @@ __int64 CudaDriverHr_1d2d50(__int64 a1, __int64 a2)
   if (v3 == nullptr) {
     return 0;
   }
-  if (*v3 != 0 && (v4 = *(__int64 (**)(void))(*v3 + 24LL)) != nullptr) {
+  v16 = *(_QWORD*)(a2 + 32);
+  if (*v3 != 0 && (v4 = *(__int64 (**)(__int64, __int64, __int64))(
+                       *v3 + 24LL)) != nullptr) {
     v5 = a1;
     v6 = a2;
-    v7 = v4();
+    v7 = v4(a1, v16, a3);
     a2 = v6;
     v8 = v7;
     v9 = v7 == 0;
@@ -8451,11 +8454,11 @@ __int64 CudaDriverHr_1d2d50(__int64 a1, __int64 a2)
       goto LABEL_16;
     }
   }
-  v12 = *(__int64 (**)(void))(v11 + 24);
+  v12 = *(__int64 (**)(__int64, __int64, __int64))(v11 + 24);
   if (v12 != nullptr) {
     v13 = a1;
     v14 = a2;
-    v15 = v12();
+    v15 = v12(a1, v16, a3);
     a2 = v14;
     a1 = v13;
     if (v15 != 0) {

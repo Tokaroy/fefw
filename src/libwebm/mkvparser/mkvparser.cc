@@ -21,6 +21,8 @@
 #include <new>
 
 #include "common/webmids.h"
+// The SDK allocates the parser objects from the movie heap.
+#include "nandroid/MovieHeap.h"
 
 namespace mkvparser {
 const long long kStringElementSizeLimit = 20 * 1000 * 1000;
@@ -673,6 +675,8 @@ Segment::Segment(IMkvReader* pReader, long long elem_start,
       m_pChapters(NULL),
       m_pTags(NULL),
       m_clusters(NULL),
+      m_pFirstCluster(NULL),
+      m_clusterTableCount(8),
       m_clusterCount(0),
       m_clusterPreloadCount(0),
       m_clusterSize(0) {}
@@ -1344,24 +1348,66 @@ bool Segment::AppendCluster(Cluster* pCluster) {
   if (size < count || idx != m_clusterCount)
     return false;
 
-  if (count >= size) {
-    const long n = (size <= 0) ? 2048 : 2 * size;
+  // The SDK table starts with m_clusterTableCount entries. When it is full,
+  // it grows by one entry while the first cluster is referenced, and
+  // otherwise drops the first cluster and slides the others down.
+  if (size == 0 && m_clusters == NULL) {
+    const long n = m_clusterTableCount;
 
     Cluster** const qq = new (std::nothrow) Cluster*[n];
     if (qq == NULL)
       return false;
 
-    Cluster** q = qq;
-    Cluster** p = m_clusters;
-    Cluster** const pp = p + count;
-
-    while (p != pp)
-      *q++ = *p++;
-
-    delete[] m_clusters;
+    memset(qq, 0, n * sizeof(Cluster*));
 
     m_clusters = qq;
     size = n;
+  } else if (idx == m_clusterTableCount) {
+    Cluster** const ii = m_clusters;
+    Cluster* const pFirst = ii[0];
+
+    if (pFirst->m_refCount > 0) {
+      const int n = m_clusterTableCount + 1;
+
+      Cluster** const qq = new (std::nothrow) Cluster*[n];
+      if (qq == NULL)
+        return false;
+
+      memset(qq, 0, n * sizeof(Cluster*));
+
+      Cluster** q = qq;
+      Cluster** p = m_clusters;
+      Cluster** const pp = p + count;
+
+      while (p != pp)
+        *q++ = *p++;
+
+      delete[] m_clusters;
+
+      m_clusters = qq;
+      m_clusters[m_clusterCount] = pCluster;
+      m_clusters[m_clusterCount]->m_index = m_clusterCount;
+      m_clusterTableCount = n;
+      size = n;
+      ++m_clusterCount;
+      return true;
+    }
+
+    if (pFirst != m_pFirstCluster) {
+      delete pFirst;
+      m_clusters[0] = NULL;
+    }
+
+    m_clusters[0] = NULL;
+
+    for (long i = 1; i != idx; ++i) {
+      ii[i]->m_index = i - 1;
+      ii[i - 1] = ii[i];
+    }
+
+    m_clusters[m_clusterCount - 1] = pCluster;
+    m_clusters[m_clusterCount - 1]->m_index = m_clusterCount - 1;
+    return true;
   }
 
   if (m_clusterPreloadCount > 0) {
@@ -1386,6 +1432,11 @@ bool Segment::AppendCluster(Cluster* pCluster) {
     }
   }
 
+  if (m_clusters[idx] != NULL && m_clusters[idx]->m_refCount <= 0) {
+    delete m_clusters[idx];
+    m_clusters[idx] = NULL;
+  }
+
   m_clusters[idx] = pCluster;
   ++m_clusterCount;
   return true;
@@ -1401,24 +1452,51 @@ bool Segment::PreloadCluster(Cluster* pCluster, ptrdiff_t idx) {
   if (size < count)
     return false;
 
-  if (count >= size) {
-    const long n = (size <= 0) ? 2048 : 2 * size;
+  if (count >= m_clusterTableCount) {
+    Cluster* const pFirst = m_clusters[0];
 
-    Cluster** const qq = new (std::nothrow) Cluster*[n];
-    if (qq == NULL)
+    if (pFirst->m_refCount > 0) {
+      const long n = m_clusterTableCount + 1;
+
+      // The SDK clears the new table before it checks it.
+      Cluster** const qq = new (std::nothrow) Cluster*[n];
+      memset(qq, 0, n * sizeof(Cluster*));
+      if (qq == NULL)
+        return false;
+
+      Cluster** q = qq;
+      Cluster** p = m_clusters;
+      Cluster** const pp = p + count;
+
+      while (p != pp)
+        *q++ = *p++;
+
+      delete[] m_clusters;
+
+      m_clusters = qq;
+      m_clusterTableCount = n;
+      m_clusters[idx] = pCluster;
+      ++m_clusterPreloadCount;
+      size = m_clusterTableCount;
+      return true;
+    }
+
+    if (pFirst != m_pFirstCluster) {
+      delete pFirst;
+      m_clusters[0] = NULL;
+    }
+
+    Cluster** q = m_clusters;
+    Cluster** const qq = q + count;
+
+    while (++q != qq)
+      q[-1] = *q;
+
+    if (m_clusters == NULL)
       return false;
-    Cluster** q = qq;
 
-    Cluster** p = m_clusters;
-    Cluster** const pp = p + count;
-
-    while (p != pp)
-      *q++ = *p++;
-
-    delete[] m_clusters;
-
-    m_clusters = qq;
-    size = n;
+    m_clusters[idx] = pCluster;
+    return true;
   }
 
   if (m_clusters == NULL)
@@ -3041,7 +3119,16 @@ long Segment::DoParseNext(const Cluster*& pResult, long long& pos, long& len) {
     if (pNext == NULL)
       return -1;
 
-    const ptrdiff_t idx_next = i - m_clusters;  // insertion position
+    ptrdiff_t idx_next = i - m_clusters;  // insertion position
+
+    // The SDK clamps the position to the last table entry. It goes one past it
+    // when that entry is taken and the first cluster is still referenced.
+    if (idx_next >= m_clusterTableCount - 1) {
+      idx_next = m_clusterTableCount - 1;
+
+      if (m_clusters[idx_next] != NULL && m_clusters[0]->m_refCount > 0)
+        ++idx_next;
+    }
 
     if (!PreloadCluster(pNext, idx_next)) {
       delete pNext;
@@ -6818,6 +6905,12 @@ Cluster* Cluster::Create(Segment* pSegment, long idx, long long off) {
   return pCluster;
 }
 
+// The SDK cluster keeps the movie heap of the thread that created it.
+static void* CurrentHeap() {
+  using nn::movie::detail::HeapMemoryManager;
+  return HeapMemoryManager::GetInstance().GetCurrentHeap();
+}
+
 Cluster::Cluster()
     : m_pSegment(NULL),
       m_element_start(0),
@@ -6827,8 +6920,14 @@ Cluster::Cluster()
       m_timecode(0),
       m_entries(NULL),
       m_entries_size(0),
-      m_entries_count(0)  // means "no entries"
-{}
+      m_entries_count(0),  // means "no entries"
+      _48(128),
+      _50(0),
+      _58(0),
+      _60(0),
+      _68(0),
+      m_pHeap(CurrentHeap()),
+      m_refCount(0) {}
 
 Cluster::Cluster(Segment* pSegment, long idx, long long element_start
                  /* long long element_size */)
@@ -6840,8 +6939,14 @@ Cluster::Cluster(Segment* pSegment, long idx, long long element_start
       m_timecode(-1),
       m_entries(NULL),
       m_entries_size(0),
-      m_entries_count(-1)  // means "has not been parsed yet"
-{}
+      m_entries_count(-1),  // means "has not been parsed yet"
+      _48(128),
+      _50(0),
+      _58(0),
+      _60(0),
+      _68(0),
+      m_pHeap(CurrentHeap()),
+      m_refCount(0) {}
 
 Cluster::~Cluster() {
   if (m_entries_count <= 0) {
@@ -7642,9 +7747,16 @@ Block::Block(long long start, long long size_, long long discard_padding)
       m_flags(0),
       m_frames(NULL),
       m_frame_count(-1),
+      m_frame(),
       m_discard_padding(discard_padding) {}
 
-Block::~Block() { delete[] m_frames; }
+Block::~Block() {
+  // A single frame is m_frame, see Parse.
+  if (m_frame_count >= 2)
+    delete[] m_frames;
+
+  m_frames = NULL;
+}
 
 long Block::Parse(const Cluster* pCluster) {
   if (pCluster == NULL)
@@ -7714,9 +7826,7 @@ long Block::Parse(const Cluster* pCluster) {
       return E_FILE_FORMAT_INVALID;
 
     m_frame_count = 1;
-    m_frames = new (std::nothrow) Frame[m_frame_count];
-    if (m_frames == NULL)
-      return -1;
+    m_frames = &m_frame;
 
     Frame& f = m_frames[0];
     f.pos = pos;

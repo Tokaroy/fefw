@@ -28,12 +28,12 @@ __int64 SdkRoutine_86f350(_QWORD, _QWORD);
 __int64 SdkRoutine_86ff90(_QWORD, _QWORD);
 __int64 __cxa_guard_acquire_plt(_QWORD);
 __int64 __cxa_guard_release_plt(_QWORD);
-__int64 nandroid_ALooper_ALooper_plt(void);
+__int64 nandroid_ALooper_ALooper_plt(__int64);
 __int64 nandroid_ALooper_GetNowUs_plt(_QWORD);
 __int64 nandroid_ALooper_setName_plt(_QWORD, _QWORD);
 __int64 nandroid_ALooper_start_plt(_QWORD, _QWORD, _QWORD);
 __int64 nandroid_ALooper_unregisterHandler_plt(_QWORD, _QWORD);
-__int64 nandroid_AMessage_AMessage_plt_86da50(void);
+__int64 nandroid_AMessage_AMessage_plt_86da50(__int64);
 __int64 nandroid_AMessage_findInt32_plt(_QWORD, _QWORD, _QWORD);
 __int64 nandroid_AMessage_findInt64_plt(_QWORD, _QWORD, _QWORD);
 __int64 nandroid_AMessage_findObject_plt(_QWORD, _QWORD, _QWORD);
@@ -206,7 +206,7 @@ __int64 nandroid_LiveSession_onConnect(__int64 a1, _QWORD* a2)
     }
     v11 = (_QWORD**)nn_os_GetTlsValue_plt(*(unsigned int*)v10);
     v12 = SdkRoutine_4c3860(16, 216, v11);
-    nandroid_ALooper_ALooper_plt();
+    nandroid_ALooper_ALooper_plt(v12);
     v13 = *v8;
     v14 = nandroid_RefBase_incStrong_plt(v12, a1 + 584);
     if (v13 != 0) {
@@ -303,7 +303,7 @@ __int64 nandroid_LiveSession_finishDisconnect(void* this_)
   }
   v9 = (_QWORD**)nn_os_GetTlsValue_plt(*(unsigned int*)v8);
   v10 = SdkRoutine_4c3860(16, 1344, v9);
-  nandroid_AMessage_AMessage_plt_86da50();
+  nandroid_AMessage_AMessage_plt_86da50(v10);
   v15 = v10;
   nandroid_RefBase_incStrong_plt(v10, &v15);
   nandroid_AMessage_setInt32_plt(v15, "err", 0);

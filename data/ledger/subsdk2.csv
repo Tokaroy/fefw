@@ -328,7 +328,7 @@ e740,40,verified,src/movie/detail/movie_utils.cpp,_ZN5movie6detail30ConvertHttpS
 e770,264,verified,src/movie/detail/movie_utils.cpp,_ZN5movie6detail27GetVideoMinCompressionRatioEN2nn5movie13MediaMimeTypeEi
 e880,40,verified,src/movie/detail/movie_utils.cpp,_ZN5movie6detail22GetAudioSampleByteSizeENS_24AudioDecoderOutputFormatE
 eeb0,328,verified,src/movie/detail/movie_utils_impl.c,movie_utils_eeb0
-f040,340,disputed,src/movie/detail/movie_utils.cpp,_ZN5movie6detail34GetH264NalUnitStartPositionAndSizeEPPKhPmS3_S4_S4_
+f040,352,disputed,src/movie/detail/movie_utils.cpp,_ZN5movie6detail34GetH264NalUnitStartPositionAndSizeEPPKhPmS3_S4_S4_
 f1c0,152,verified,src/movie/detail/movie_utils.cpp,_ZN5movie6detail40GetH264NalUnitStartPositionAndSizeOfTypeEPPKhPmS3_S4_S4_h
 f270,80,verified,src/movie/detail/movie_utils.cpp,_ZN5movie6detail38ConvertAvcCodecProfileToNnMovieProfileEj
 f2c0,164,verified,src/movie/detail/movie_utils.cpp,_ZN5movie6detail34ConvertAvcCodecLevelToNnMovieLevelEj
@@ -792,13 +792,13 @@ fff0,88,verified,src/movie/detail/movie_video_decoder_event_manager.cpp,_ZN5movi
 4e7c0,680,verified,src/opus/silk/code_signs.c,silk_encode_signs
 4ea80,936,verified,src/opus/silk/code_signs.c,silk_decode_signs
 4ee30,168,verified,src/opus/silk/unplaced_2.c,opus_silk_4ee30
-4eef0,400,verified,src/opus/silk/unplaced_2.c,opus_silk_4eef0
+4eef0,400,disputed,src/opus/silk/unplaced_2.c,opus_silk_4eef0
 4f080,1540,verified,src/movie/unnamed/p000_0.c,MovieHr_4f080
-4f690,380,verified,src/opus/silk/unplaced_2.c,opus_silk_4f690
+4f690,380,disputed,src/opus/silk/unplaced_2.c,opus_silk_4f690
 4f810,16,verified,src/opus/silk/dec_API.c,silk_Get_Decoder_Size
 4f820,60,verified,src/opus/silk/dec_API_impl.c,silk_InitDecoder
 4f860,628,verified,src/opus/silk/dec_API_impl.c,silk_Decode
-50640,2540,disputed,src/opus/silk/unplaced_2.c,opus_silk_50640
+50640,2952,disputed,src/opus/silk/unplaced_2.c,opus_silk_50640
 51580,500,verified,src/opus/silk/unplaced_7.c,opus_silk_51580
 51780,672,verified,src/opus/silk/decode_indices.c,silk_decode_indices
 51b60,768,verified,src/opus/silk/unplaced_3.c,opus_silk_51b60
@@ -824,7 +824,7 @@ fff0,88,verified,src/movie/detail/movie_video_decoder_event_manager.cpp,_ZN5movi
 570e0,424,verified,src/opus/silk/unplaced_2.c,opus_silk_570e0
 572a0,460,verified,src/opus/silk/unplaced_2.c,opus_silk_572a0
 574a0,240,verified,src/opus/silk/unplaced_2.c,opus_silk_574a0
-575a0,468,verified,src/opus/silk/unplaced_2.c,opus_silk_575a0
+575a0,436,disputed,src/opus/silk/unplaced_2.c,opus_silk_575a0
 57e00,304,verified,src/opus/silk/resampler_private_up2_HQ.c,silk_resampler_private_up2_HQ
 57f40,4,verified,src/opus/silk/resampler_private_up2_HQ.c,silk_resampler_private_up2_HQ_wrapper
 57f50,764,verified,src/opus/silk/shell_coder.c,silk_shell_encoder

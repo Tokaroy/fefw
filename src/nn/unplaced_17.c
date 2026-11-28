@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 NvRmGpuAddressSpaceAllocationClose_plt(void);
+__int64 NvRmGpuAddressSpaceAllocationClose_plt(__int64);
 __int64 __errno_location_plt();
 __int64 nn_65e040(__int64, __int64);
 __int64 nn_os_FinalizeMutex_plt(__int64);
@@ -63,7 +63,7 @@ __int64 nn_65d680(__int64 a1)
     } while (v9 != v6);
   }
   if (*(_QWORD*)(a1 + 16) != 0) {
-    NvRmGpuAddressSpaceAllocationClose_plt();
+    NvRmGpuAddressSpaceAllocationClose_plt((*(_QWORD*)(a1 + 16)));
   }
   nn_os_FinalizeMutex_plt(a1 + 128);
   result = *(_QWORD*)(a1 + 64);

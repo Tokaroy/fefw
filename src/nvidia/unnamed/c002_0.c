@@ -4208,7 +4208,7 @@ __int64 CudaDriverHr_f19e0(__int64 a1, unsigned int a2)
   if (CudaDriverData_1434ac0 != 0) {
     v7 = 0;
     {
-      v8 = (char*)&CudaDriverData_14347a8 + 8 * **(unsigned int**)(a1 + 176);
+      v8 = (char*)&CudaDriverData_14347a8 + 8LL * **(unsigned int**)(a1 + 176);
       __asm__ volatile("" ::"r"(v8));
     }
     do {

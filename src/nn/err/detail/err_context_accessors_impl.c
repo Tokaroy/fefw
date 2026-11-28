@@ -4,7 +4,7 @@
 
 __attribute__((swiftcall)) void
     nn_err_detail_RawContext_Deserialize_plt(PSEUDO_X8, _QWORD, _QWORD);
-__int64 SdkRoutine_868c50(_QWORD);
+__int64 SdkRoutine_868c50_alt1(__int64, __int64) __asm__("SdkRoutine_868c50");
 __int64 nn_err_detail_ContextSeriesEntry_GetRawContext_plt(_QWORD);
 __int64 nn_err_detail_ContextSeriesEntry_Next_plt(_QWORD);
 __int64 nn_err_detail_ContextSeries_CBegin_plt(_QWORD);
@@ -37,9 +37,7 @@ __int64 nn_err_detail_SerializedContextSeries_Initialize_407060(__int64 a1,
   __int64 v16;
   __int64 v17;
   __int64 v18;
-  __int64 v19;
   __int64 v20;
-  __int64 v21;
 
   if ((nn_err_detail_ContextSeries_IsEmpty_plt(a2) & 1) != 0) {
     *(_BYTE*)a1 = 1;
@@ -83,10 +81,10 @@ __int64 nn_err_detail_SerializedContextSeries_Initialize_407060(__int64 a1,
         v17 += nn_err_detail_RawContext_Serialize_plt(v18, v10 + v17, v7 - v17);
         v14 = nn_err_detail_ContextSeriesEntry_Next_plt(v14);
       } while (v14 != nn_err_detail_ContextSeries_CEnd_plt(a2));
-      v19 = *(_QWORD*)(a1 + 8);
+      v16 = *(_QWORD*)(a1 + 8);
       *(_QWORD*)(a1 + 8) = v10;
       *(_BYTE*)a1 = 1;
-      if (v19 == 0) {
+      if (v16 == 0) {
         goto LABEL_16;
       }
     }
@@ -94,14 +92,15 @@ __int64 nn_err_detail_SerializedContextSeries_Initialize_407060(__int64 a1,
       v20 = nn_err_detail_ContextSeriesEntry_GetRawContext_plt(v14);
       nn_err_detail_RawContext_Serialize_plt(v20, v10, v7);
       v15 = 1;
-      v21 = *(_QWORD*)(a1 + 8);
+      v16 = *(_QWORD*)(a1 + 8);
       *(_QWORD*)(a1 + 8) = v10;
       *(_BYTE*)a1 = 1;
-      if (v21 == 0) {
+      if (v16 == 0) {
         goto LABEL_16;
       }
     }
-    SdkRoutine_868c50(a1 + 16);
+    // Every path leaves the old buffer for the deleter.
+    SdkRoutine_868c50_alt1(a1 + 16, v16);
   LABEL_16:
     *(_QWORD*)(a1 + 16) = a3;
     *(_QWORD*)(a1 + 24) = v7;
@@ -113,7 +112,6 @@ __int64 nn_err_detail_SerializedContextSeries_Initialize_407060(__int64 a1,
 }
 
 __int64
-
 nn_err_detail_SerializedContextSeries_Initialize_407240(__int64 a1, __int64* a2,
                                                         unsigned __int64 a3)
 {
@@ -131,8 +129,8 @@ nn_err_detail_SerializedContextSeries_Initialize_407240(__int64 a1, __int64* a2,
   struct {
     __int64 v17;
     __int64 v18;
+    _QWORD v19[2];
   } v17_;
-  _QWORD v19[2];
 
   if (a3 != 0) {
     v6 = *a2;
@@ -140,8 +138,8 @@ nn_err_detail_SerializedContextSeries_Initialize_407240(__int64 a1, __int64* a2,
     v8 = 0;
     while ((nn_err_detail_RawContext_IsDeserializable_plt(v6 + v7, a3 - v7) &
             1) != 0) {
-      v19[0] = 0;
-      v19[1] = 0;
+      v17_.v19[0] = 0;
+      v17_.v19[1] = 0;
       v17_.v17 = 0;
       v17_.v18 = 0;
       nn_err_detail_RawContext_Deserialize_plt((void*)(&v17_.v17), v6 + v7,
@@ -151,7 +149,7 @@ nn_err_detail_SerializedContextSeries_Initialize_407240(__int64 a1, __int64* a2,
       v11 = v9;
       v17_.v18 = 0;
       if (v10 != 0) {
-        SdkRoutine_868c50(v19);
+        SdkRoutine_868c50_alt1((__int64)v17_.v19, v10);
       }
       v7 += v11;
       ++v8;
@@ -170,7 +168,7 @@ nn_err_detail_SerializedContextSeries_Initialize_407240(__int64 a1, __int64* a2,
     v13 = *(_QWORD*)(a1 + 8);
     *(_QWORD*)(a1 + 8) = v12;
     if (v13 != 0) {
-      SdkRoutine_868c50(a1 + 16);
+      SdkRoutine_868c50_alt1(a1 + 16, v13);
     }
     v14 = a2[1];
     v15 = a2[2];

@@ -57,7 +57,7 @@ __int64 game_ProcInst_Register(__int64);
 __int64 game_e9f200(__int64 result);
 __int64 game_gameui_15d2c40(__int64, _WORD*, unsigned int, __int64, int, char);
 __int64 nn_audio_RemoveCircularBufferSink(_QWORD, _QWORD, _QWORD);
-__int64 nn_mem_StandardAllocator_Free(_QWORD);
+__int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 __int64 nn_os_LockMutex(__int64);
 __int64 nn_os_UnlockMutex(__int64);
 __int64 physx_Dy_PxcFsFlushVelocity(__int64 result, __int64);
@@ -1876,7 +1876,8 @@ __int64 game_unnamed_bcb9e0(_QWORD* a1)
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v11 = 56;
     }
-    nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr + v11);
+    nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr + v11,
+                                  (_QWORD)(v10));
   }
   result = a1[2];
   if (result != 0) {

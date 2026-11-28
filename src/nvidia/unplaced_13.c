@@ -2213,7 +2213,7 @@ __int64 nvidia_1c0c40(__int64 a1, __int64 a2, __int64 a3, char a4)
   unsigned int v24;
   __int64 v25;
   _QWORD* v26;
-  __int64 (*v27)(void);
+  __int64 (*v27)(unsigned __int64, unsigned __int64*, _QWORD);
   unsigned __int64 v28;
   __int64 v29;
   _DWORD* v30;
@@ -2362,9 +2362,10 @@ __int64 nvidia_1c0c40(__int64 a1, __int64 a2, __int64 a3, char a4)
                   v33 = v26[5];
                   v34 = v26[8];
                   v32 = v26[6];
-                  v27 = *(__int64 (**)(void))(v38 + 616);
+                  v27 = *(__int64 (**)(unsigned __int64, unsigned __int64*,
+                                       _QWORD))(v38 + 616);
                   v42 = v33;
-                  result = v27();
+                  result = v27(v33, &v42, 1);
                   if ((_DWORD)result != 0) {
                     return result;
                   }

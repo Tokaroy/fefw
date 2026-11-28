@@ -5,7 +5,7 @@
 __int64 nn_codec_FDK_getValidBits_plt(_QWORD);
 __int64 nn_codec_FDK_get_plt(_QWORD, _QWORD);
 __int64 nn_codec_FDK_pushBack_plt(_QWORD, _QWORD, _QWORD);
-__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD);
+__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD, _QWORD);
 extern void (*SdkData_e87a50[778])();
 bool nn_codec_SbrCrcCheck(unsigned int* a1, signed int a2);
 
@@ -165,7 +165,7 @@ bool nn_codec_SbrCrcCheck(unsigned int* a1, signed int a2)
     goto LABEL_8;
   }
 LABEL_11:
-  nn_codec_FDK_put_plt(a1 + 2, v5);
+  nn_codec_FDK_put_plt(a1 + 2, v5, a1[1]);
   *(_QWORD*)a1 = 0;
   v13 = nn_codec_FDK_getValidBits_plt(a1 + 2);
   if (v13 < 1) {
@@ -422,7 +422,7 @@ LABEL_17:
   v106 = *(_DWORD*)((char*)((__int64*)0x28LL) + (_QWORD)v19);
   if (a1[12] != 0) {
   LABEL_96:
-    nn_codec_FDK_put_plt(a1 + 2, v22);
+    nn_codec_FDK_put_plt(a1 + 2, v22, a1[1]);
     goto LABEL_99;
   }
 LABEL_98:
@@ -441,7 +441,7 @@ LABEL_99:
       goto LABEL_105;
     }
   LABEL_103:
-    nn_codec_FDK_put_plt(a1 + 2, *a1);
+    nn_codec_FDK_put_plt(a1 + 2, *a1, (a1[1]));
   LABEL_105:
     v113 = a1[12];
     *(_QWORD*)a1 = 0;

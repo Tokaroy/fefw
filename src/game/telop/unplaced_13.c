@@ -16,7 +16,7 @@ __int64 game_ProcInst_Register(__int64);
 __int64 game_VariableManager_SetFlag(__int64 result, int);
 __n128 GameRoutine_1378190(__int64, __int64);
 __n128 GameRoutine_1a0ba50(_QWORD, _QWORD, _QWORD);
-__n128 nn_mem_StandardAllocator_Free(_QWORD);
+__n128 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 extern _UNKNOWN GameData_1a86f9b;
 extern _UNKNOWN GameData_1aa9d31;
 extern _UNKNOWN GameData_1ab7dd7;
@@ -322,7 +322,8 @@ __int64 game_telop_1377920(__int64 a1, __int64 a2)
           if (*(_QWORD*)(*v5 + 200) == 0) {
             v32 = 56;
           }
-          nn_mem_StandardAllocator_Free(*v5 + v32);
+          nn_mem_StandardAllocator_Free(*v5 + v32,
+                                        (_QWORD)(*(_QWORD*)(v22 - 8)));
           v22 = v19[24];
         }
         v19[24] = v22 - 8;
@@ -435,7 +436,7 @@ __int64 game_telop_1377920(__int64 a1, __int64 a2)
     if (*(_QWORD*)(*v5 + 200) == 0) {
       v53 = 56;
     }
-    nn_mem_StandardAllocator_Free(*v5 + v53);
+    nn_mem_StandardAllocator_Free(*v5 + v53, (_QWORD)(v67_.v69));
   }
 LABEL_72:
   v54 = (__int64*)(v6 + 824);
@@ -534,7 +535,7 @@ LABEL_85:
     if (*(_QWORD*)(*v5 + 200) == 0) {
       v66 = 56;
     }
-    nn_mem_StandardAllocator_Free(*v5 + v66);
+    nn_mem_StandardAllocator_Free(*v5 + v66, (_QWORD)(v67_.v69));
   }
   return v6;
 }

@@ -322,8 +322,8 @@ LABEL_41:
             v31[8] = v34;
             v31[9] = v57 + 8 * v56;
             if (v59 != nullptr) {
-              (*(void (**)(__int64))(*(_QWORD*)snd_g_memory + 24LL))(
-                  snd_g_memory);
+              (*(void (**)(__int64, char*))(*(_QWORD*)snd_g_memory + 24LL))(
+                  snd_g_memory, v59);
             }
           }
           v31[8] = v34;

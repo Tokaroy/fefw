@@ -7,7 +7,7 @@ __int64 FSS_free_plt(_QWORD, _QWORD);
 __int64 FSS_free_table_plt(_QWORD, _QWORD);
 __int64 FSS_get_table_plt(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 FSS_malloc_plt(_QWORD, _QWORD);
-__int64 FSS_realloc_plt(_QWORD);
+__int64 FSS_realloc_plt(_QWORD, __int64, __int64);
 __int64 FSS_set_cmap_plt(_QWORD, _QWORD, _QWORD);
 __int64 FS_close_plt(_QWORD, _QWORD);
 __int64 FS_open_plt(_QWORD, _QWORD);
@@ -34,7 +34,7 @@ __int64 get_os2_plt(_QWORD, _QWORD);
 __int64 load_fnt_plt(_QWORD, _QWORD);
 __int64 make_outline_ttf_plt(_QWORD);
 __int64 malloc_plt(_QWORD);
-__int64 map_char_plt(void);
+__int64 map_char_plt(__int64, __int64, __int64);
 __int64 map_font_plt(_QWORD, _QWORD, _QWORD);
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 save_advance_to_cache_plt(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -2000,7 +2000,7 @@ __int64 FSS_get_advance(__int64 a1, __int64 a2, unsigned int a3, __int16* a4,
   *a6 = 0;
   *a5 = 0;
   *a4 = 0;
-  v13 = map_char_plt();
+  v13 = map_char_plt(a1, a2, 0);
   result = *(unsigned int*)(a1 + 72);
   if ((_DWORD)result != 0) {
     return result;
@@ -2447,7 +2447,8 @@ __int64 FSS_get_available_fonts(__int64* a1, int a2, int a3, __int64* a4,
         v18 = strlen_plt(*v11);
         v19 = &v10[-*a4];
         if ((__int64)&v19[v18 + 2] > (unsigned int)*a5) {
-          v20 = FSS_realloc_plt(v5);
+          v20 = FSS_realloc_plt(v5, *a4,
+                                (unsigned int)(((unsigned int)*a5) + 256));
           if (v20 == 0) {
             return 201;
           }

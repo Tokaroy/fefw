@@ -197,7 +197,7 @@ __int64 ControlCreator_1362940(__int64 a1)
   LABEL_14:
     GameRoutine_190a0c0(v19, v18, v17, a1, " ");
     v10 = v18[1];
-    v11 = v18[0] * 0.6;
+    v11 = v18[0] * 0.6f;
     v12 = *(float*)GameData_2132268[0];
     v13 = Pane_58fac0(a1, "AutoFitLower");
     if (v13 != 0) {
@@ -206,7 +206,7 @@ __int64 ControlCreator_1362940(__int64 a1)
         v12 = *(float*)(v13 + *(unsigned int*)(v13 + 4));
       }
       else if (v14 == 1) {
-        v12 = (float)*(int*)(v13 + *(unsigned int*)(v13 + 4)) * 0.01;
+        v12 = (float)*(int*)(v13 + *(unsigned int*)(v13 + 4)) * 0.01f;
       }
     }
     LODWORD(v15) = (int)(float)(*(float*)(a1 + 84) / v10);

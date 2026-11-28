@@ -5,9 +5,9 @@
 __int64 NvOsAlloc_plt(_QWORD);
 __int64 NvOsDrvClose_plt(_QWORD);
 __int64 NvOsDrvOpen_plt(_QWORD);
-__int64 NvOsEventDestroy_plt(void);
+__int64 NvOsEventDestroy_plt(__int64);
 __int64 NvOsEventPoolCreate_plt(_QWORD, _QWORD);
-__int64 NvOsEventPoolDestroy_plt(void);
+__int64 NvOsEventPoolDestroy_plt(__int64);
 __int64 NvOsEventPoolLink_plt(_QWORD, _QWORD);
 __int64 NvOsFree_plt(_QWORD);
 __int64 NvOsSystemEventCreate_plt(_QWORD, _QWORD, _QWORD);
@@ -5419,11 +5419,11 @@ __int64 nvidia_632420(__int64 a1)
   }
   if (*(_QWORD*)(a1 + 136) != 0) {
   LABEL_12:
-    NvOsEventPoolDestroy_plt();
+    NvOsEventPoolDestroy_plt(*(_QWORD*)(a1 + 136));
   }
 LABEL_13:
   if (*(_QWORD*)(a1 + 144) != 0) {
-    NvOsEventDestroy_plt();
+    NvOsEventDestroy_plt(*(_QWORD*)(a1 + 144));
   }
   v6 = *(_QWORD*)(a1 + 176);
   if (v6 == 0) {

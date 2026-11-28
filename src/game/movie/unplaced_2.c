@@ -7,8 +7,11 @@ __int64 Manager_18cfa40(__int64, __int64);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 __int64 fw_text_String_CopyTerminated(__int64*, __int64, unsigned __int64);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-__int64 snd_playDirect_ff6f0(__int64, __int64, __int64, unsigned int,
-                             unsigned int, int, float, float);
+struct PseudoSret {
+  _QWORD words[3];
+};
+struct PseudoSret snd_playDirect_ff6f0(__int64, __int64, __int64, unsigned int,
+                                       unsigned int, int, float, float);
 bool GameManager_a35ca0(__int64, unsigned __int8*);
 extern __int64* GameData_212c598[2];
 extern __int64* game_sound_g_game_sound_ptr[5];

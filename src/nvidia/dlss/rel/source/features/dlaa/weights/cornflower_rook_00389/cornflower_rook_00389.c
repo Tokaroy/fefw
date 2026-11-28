@@ -228,14 +228,15 @@ unsigned __int64
 NgxRoutine_2ca80_alt1(unsigned __int8*, const char*,
                       unsigned __int64) __asm__("NgxRoutine_2ca80");
 unsigned __int64 strlen_plt_alt1(const char*) __asm__("strlen_plt");
-__int64 cornflower_rook_00389_29ee0(__int64 a1);
+void cornflower_rook_00389_29ee0(__int64 a1);
 _QWORD* cornflower_rook_00389_2b4a0(__int64 a1);
 __int64 cornflower_rook_00389_2e600(__int64 a1);
 _QWORD* nvidia_28900(_QWORD*, __int64, __int64);
 __attribute__((swiftcall)) void nvidia_be650(PSEUDO_X8, __int64);
 unsigned __int64 strlen_plt_alt2(const char*);
 
-__int64 cornflower_rook_00389_29ee0(__int64 a1)
+// Returns void, the original leaves the last callee x0 in place.
+void cornflower_rook_00389_29ee0(__int64 a1)
 {
 
 #pragma clang fp contract(on)
@@ -422,7 +423,7 @@ __int64 cornflower_rook_00389_29ee0(__int64 a1)
       NgxRoutine_bd1d0(v36, v38);
       result = (__int64)NgxRoutine_bcd70(v36);
       *(_DWORD*)(a1 + 84) = 2;
-      return result;
+      return;
     }
   }
   else {
@@ -508,9 +509,10 @@ LABEL_29:
       result = (__int64)NgxRoutine_bcd70(v31);
       *(_DWORD*)(a1 + 84) = 2;
       if ((v125_.v125 & 1) == 0) {
-        return result;
+        return;
       }
-      return NgxRoutine_430(v125_.v127, v125_.v125 & 0xFFFFFFFFFFFFFFFELL);
+      NgxRoutine_430(v125_.v127, v125_.v125 & 0xFFFFFFFFFFFFFFFELL);
+      return;
     }
     v28 = v26;
     if (v26 == -1) {
@@ -936,15 +938,16 @@ LABEL_29:
 LABEL_108:
   if ((v122 & 1) == 0) {
     if ((v125_.v125 & 1) == 0) {
-      return result;
+      return;
     }
-    return NgxRoutine_430(v125_.v127, v125_.v125 & 0xFFFFFFFFFFFFFFFELL);
+    NgxRoutine_430(v125_.v127, v125_.v125 & 0xFFFFFFFFFFFFFFFELL);
+    return;
   }
   result = NgxRoutine_430(v123_.v124, v122 & 0xFFFFFFFFFFFFFFFELL);
   if ((v125_.v125 & 1) != 0) {
-    return NgxRoutine_430(v125_.v127, v125_.v125 & 0xFFFFFFFFFFFFFFFELL);
+    NgxRoutine_430(v125_.v127, v125_.v125 & 0xFFFFFFFFFFFFFFFELL);
+    return;
   }
-  return result;
 }
 
 __int64 cornflower_rook_00389_2a920(__int64 a1)

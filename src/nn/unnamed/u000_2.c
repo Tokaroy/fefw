@@ -30,7 +30,7 @@ __int64 SdkRoutine_86ee50(_QWORD);
 
 __int64 SdkRoutine_87c790(_QWORD);
 
-__int64 SdkRoutine_87c7a0(void);
+__int64 SdkRoutine_87c7a0(__int64);
 
 __int64 SdkRoutine_87c800(_QWORD);
 
@@ -633,9 +633,9 @@ __int64 SdkHr_7e896c(__int64 a1)
   return SdkRoutine_86ee50(v3 + 48);
 }
 
-void __attribute__((noreturn)) SdkHr_84b34c()
+void __attribute__((noreturn)) SdkHr_84b34c(__int64 a1)
 {
-  SdkRoutine_87c7a0();
+  SdkRoutine_87c7a0(a1);
   SdkRoutine_84c1f0(
       "libc++abi: terminate_handler unexpectedly threw an exception");
 }

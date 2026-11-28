@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
-__int64 nndetailImagePng_png_free_data_plt(void);
+__int64 nndetailImagePng_png_free_data_plt(__int64, __int64, __int64, __int64);
 __int64 nndetailImagePng_png_free_plt(_QWORD, _QWORD);
 __int64 nndetailImagePng_png_malloc_warn_plt(_QWORD, _QWORD);
 __int64 nndetailImagePng_png_warning_plt(_QWORD, _QWORD);
@@ -50,7 +50,7 @@ __int64 nndetailImagePng_png_set_hIST(__int64 result, __int64 a2, __int64 a3)
   if (result != 0 && a2 != 0) {
     if ((unsigned int)*(unsigned __int16*)(a2 + 32) - 257 > 0xFFFFFEFF) {
       v4 = result;
-      nndetailImagePng_png_free_data_plt();
+      nndetailImagePng_png_free_data_plt(result, a2, 8, 0);
       result = nndetailImagePng_png_malloc_warn_plt(v4, 512);
       *(_QWORD*)(a2 + 256) = result;
       if (result != 0) {

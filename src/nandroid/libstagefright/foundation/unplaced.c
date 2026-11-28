@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 nn_lmem_CreateExpHeap_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_movie_detail_AllocateMemory(__int64, _QWORD**);
 extern _UNKNOWN SdkData_f4ee08;
@@ -209,6 +209,8 @@ extern int SdkData_f4ec98;
 extern int SdkData_f4ed18;
 extern int SdkData_f4ed98;
 __int64 nandroid_libstagefright_foundation_573aa0();
+extern _UNKNOWN* SdkData_e4c300;
+__int64 SdkRoutine_4c4270();
 
 __int64 nandroid_libstagefright_foundation_573aa0()
 {
@@ -251,7 +253,9 @@ __int64 nandroid_libstagefright_foundation_573aa0()
   v0[1] = 0x100000001LL;
   v0[2] = 0;
   SdkData_f4e870 = (__int64)(v0 + 3);
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                (__int64)&SdkData_f4e808,
+                                (__int64)&SdkData_e4c300);
   SdkData_f4e890 = 0;
   *(_OWORD*)&SdkData_f4e8a0 = (__typeof__(*(_OWORD*)&SdkData_f4e8a0)){0};
   SdkData_f4e8b0 = 0;
@@ -296,7 +300,9 @@ __int64 nandroid_libstagefright_foundation_573aa0()
   *(_QWORD*)(v1 + 112) = 0x500000005LL;
   *(_QWORD*)(v1 + 124) = 0x300000000LL;
   SdkData_f4e8f0 = v1 + 132;
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                (__int64)&SdkData_f4e888,
+                                (__int64)&SdkData_e4c300);
   SdkData_f4e920 = 0;
   SdkData_f4e928 = 0;
   SdkData_f4e930 = 0;
@@ -328,7 +334,9 @@ __int64 nandroid_libstagefright_foundation_573aa0()
   v2[6] = 0x600000006LL;
   v2[7] = 0x700000007LL;
   SdkData_f4e970 = (__int64)(v2 + 8);
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                (__int64)&SdkData_f4e908,
+                                (__int64)&SdkData_e4c300);
   SdkData_f4e9a0 = 0;
   SdkData_f4e9a8 = 0;
   SdkData_f4e9b0 = 0;
@@ -361,7 +369,9 @@ __int64 nandroid_libstagefright_foundation_573aa0()
   v3[6] = 0x500000008LL;
   v3[7] = 0x600000009LL;
   SdkData_f4e9f0 = (__int64)(v3 + 9);
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                (__int64)&SdkData_f4e988,
+                                (__int64)&SdkData_e4c300);
   SdkData_f4ea20 = 0;
   SdkData_f4ea28 = 0;
   SdkData_f4ea30 = 0;
@@ -402,7 +412,9 @@ __int64 nandroid_libstagefright_foundation_573aa0()
   v4[15] = 0x4300000011LL;
   v4[16] = 0x700000012LL;
   SdkData_f4ea70 = (__int64)(v4 + 17);
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                (__int64)&SdkData_f4ea08,
+                                (__int64)&SdkData_e4c300);
   SdkData_f4eaa0 = 0;
   SdkData_f4eaa8 = 0;
   SdkData_f4eab0 = 0;
@@ -436,7 +448,9 @@ __int64 nandroid_libstagefright_foundation_573aa0()
   v5[8] = 0x500000009LL;
   v5[9] = 0x60000000ALL;
   SdkData_f4eaf0 = (__int64)(v5 + 10);
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                (__int64)&SdkData_f4ea88,
+                                (__int64)&SdkData_e4c300);
   SdkData_f4eb20 = 0;
   SdkData_f4eb28 = 0;
   SdkData_f4eb30 = 0;
@@ -482,7 +496,9 @@ __int64 nandroid_libstagefright_foundation_573aa0()
   *(_DWORD*)(v6 + 108) = 4;
   *(_QWORD*)(v6 + 124) = 0x600000005LL;
   SdkData_f4eb70 = v6 + 132;
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                (__int64)&SdkData_f4eb08,
+                                (__int64)&SdkData_e4c300);
   SdkData_f4eba0 = 0;
   SdkData_f4eba8 = 0;
   SdkData_f4ebb0 = 0;
@@ -511,7 +527,9 @@ __int64 nandroid_libstagefright_foundation_573aa0()
   v7[3] = 0x400000005LL;
   v7[4] = 0x300000003LL;
   SdkData_f4ebf0 = (__int64)(v7 + 5);
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                (__int64)&SdkData_f4eb88,
+                                (__int64)&SdkData_e4c300);
   SdkData_f4ec20 = 0;
   SdkData_f4ec28 = 0;
   SdkData_f4ec30 = 0;
@@ -541,7 +559,9 @@ __int64 nandroid_libstagefright_foundation_573aa0()
   v8[4] = 0x10C2000000000102LL;
   v8[5] = 0x8C2000000000101LL;
   SdkData_f4ec70 = (__int64)(v8 + 6);
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                (__int64)&SdkData_f4ec08,
+                                (__int64)&SdkData_e4c300);
   SdkData_f4eca0 = 0;
   SdkData_f4eca8 = 0;
   SdkData_f4ecb0 = 0;
@@ -586,7 +606,9 @@ __int64 nandroid_libstagefright_foundation_573aa0()
   *(_DWORD*)(v9 + 80) = 10;
   *(_DWORD*)(v9 + 84) = 10;
   SdkData_f4ecf0 = v9 + 88;
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                (__int64)&SdkData_f4ec88,
+                                (__int64)&SdkData_e4c300);
   SdkData_f4ed20 = 0;
   SdkData_f4ed28 = 0;
   SdkData_f4ed30 = 0;
@@ -625,7 +647,9 @@ __int64 nandroid_libstagefright_foundation_573aa0()
   *(_DWORD*)(v10 + 56) = 7;
   *(_DWORD*)(v10 + 60) = 8;
   SdkData_f4ed70 = v10 + 64;
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                (__int64)&SdkData_f4ed08,
+                                (__int64)&SdkData_e4c300);
   SdkData_f4eda0 = 0;
   SdkData_f4eda8 = 0;
   SdkData_f4edb0 = 0;
@@ -654,7 +678,9 @@ __int64 nandroid_libstagefright_foundation_573aa0()
   *(_DWORD*)(v11 + 16) = 2;
   *(_DWORD*)(v11 + 20) = 2;
   SdkData_f4edf0 = v11 + 24;
-  return fw_rtld_RegisterCrtDestructor();
+  return fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4c4270,
+                                       (__int64)&SdkData_f4ed88,
+                                       (__int64)&SdkData_e4c300);
 }
 
 #pragma GCC visibility pop

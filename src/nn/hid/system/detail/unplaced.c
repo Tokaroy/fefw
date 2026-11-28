@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64
     nn_hid_detail_NmouseTransferMemoryAccessor_NmouseTransferMemoryAccessor_plt(
         _QWORD);
@@ -51,6 +51,8 @@ __int64 nn_hid_system_detail_6ebf20(__int64 a1, __int64 a2);
 __int64 nn_hid_system_detail_6ebfb0(__int64 a1);
 __int64 nn_hid_system_detail_6ed360(__int64 a1, __int64 a2);
 __int64 nn_hid_system_detail_6ed3f0(__int64 a1);
+extern _UNKNOWN* SdkData_e4c300;
+extern __int64 SdkData_e89120;
 
 __int64 nn_hid_system_detail_6d9530(__int64 a1, __int64 a2)
 {
@@ -438,7 +440,8 @@ __int64 nn_hid_system_detail_6eb930()
 {
   nn_hid_detail_NmouseTransferMemoryAccessor_NmouseTransferMemoryAccessor_plt(
       &SdkData_1046fc0);
-  return fw_rtld_RegisterCrtDestructor();
+  return fw_rtld_RegisterCrtDestructor(
+      SdkData_e89120, (__int64)&SdkData_1046fc0, (__int64)&SdkData_e4c300);
 }
 
 __int64 nn_hid_system_detail_6ebf20(__int64 a1, __int64 a2)

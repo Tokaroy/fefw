@@ -3709,6 +3709,7 @@ void game_hub_CharacterSituation_Rebuild_lambda0_Invoke(__int64 a1, __int64* a2)
     unsigned __int64 v83;
     __int64 v84;
   } v82_;
+  __int64 v85;
 
   v12 = COERCE_AS(__typeof__(v12),
                   PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
@@ -3861,7 +3862,11 @@ void game_hub_CharacterSituation_Rebuild_lambda0_Invoke(__int64 a1, __int64* a2)
       }
       v26 = v25 + v20;
       v27 = v25 + (v24 << 6);
-      CharacterSituation_f9a100(v25 + v20, (__int64)&v70),
+      // The callee returns its first argument, the original keeps its own
+      // pointer over the call.
+      v85 = v26;
+      __asm__("" : "+r"(v85));
+      CharacterSituation_f9a100(v85, (__int64)&v70),
           v12 = COERCE_AS(__typeof__(v12),
                           PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
       v28 = *v16;

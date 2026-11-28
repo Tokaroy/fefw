@@ -174,7 +174,7 @@ void WaveMultiStreamPlayer_Unknown142(__int64 a1)
         goto LABEL_3;
       }
       if (v1 == 6) {
-        if ((*(float (**)(__int64))(*(_QWORD*)a1 + 80LL))(a1) < 0.001) {
+        if ((*(float (**)(__int64))(*(_QWORD*)a1 + 80LL))(a1) < 0.001f) {
           *(_BYTE*)(a1 + 5608) = 1;
         }
         if (*v5 != 1) {

@@ -4,7 +4,7 @@
 
 __int64 __cxa_guard_acquire_plt(_QWORD);
 __int64 __cxa_guard_release_plt(_QWORD);
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 nn_diag_detail_AbortImpl_plt_856170(_QWORD);
 __int64 nn_diag_detail_AbortImpl_plt_858db0(_QWORD);
 __int64 nn_os_AttachReadableHandleToSystemEvent_plt(_QWORD, _QWORD, _QWORD,
@@ -25,6 +25,8 @@ extern int SdkData_f65dc8;
 __int64 nn_pctl_UpdateCameraPermission(__int64 a1, unsigned int a2,
                                        unsigned int a3);
 void* nn_pctl_GetCameraPermissionChangedEvent(void* this_);
+extern _UNKNOWN* SdkData_e4c300;
+__int64 SdkRoutine_4573b0();
 
 __int64 nn_pctl_UpdateCameraPermission(__int64 a1, unsigned int a2,
                                        unsigned int a3)
@@ -80,7 +82,9 @@ void* nn_pctl_GetCameraPermissionChangedEvent(void* this_)
     SdkData_f65dc0 = 0;
     SdkData_f65dc8 = 0;
     SdkData_f65dcc = 0;
-    fw_rtld_RegisterCrtDestructor();
+    fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_4573b0,
+                                  (__int64)&SdkData_f65d98,
+                                  (__int64)&SdkData_e4c300);
     __cxa_guard_release_plt(&SdkData_f65d90);
   }
   v1 = nn_os_SdkMutexType_Lock_plt(&SdkData_f65dc8);

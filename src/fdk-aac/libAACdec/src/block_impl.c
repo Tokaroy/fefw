@@ -11,7 +11,7 @@ __int64 nn_codec_FDK_getValidBits_plt(_QWORD);
 __int64 nn_codec_FDK_get_plt(_QWORD, _QWORD);
 __int64 nn_codec_FDK_pushBack_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_FDK_pushForward_plt(_QWORD, _QWORD, _QWORD);
-__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD);
+__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD, __int64);
 __int64 nn_codec_FDKgetWindowSlope_plt(_QWORD, _QWORD);
 __int64 nn_codec_FDKmemclear_plt(_QWORD, _QWORD);
 __int64 nn_codec_HcrDecoder_plt(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -1137,7 +1137,7 @@ __int64 nn_codec_CBlock_ReadSpectralData(int* a1, __int64* a2, _QWORD* a3,
       }
       v77 = (unsigned int*)(a1 + 2);
     }
-    nn_codec_FDK_put_plt(v77, (unsigned int)*a1);
+    nn_codec_FDK_put_plt(v77, (unsigned int)*a1, ((unsigned int)a1[1]));
   LABEL_74:
     v78 = (unsigned int)a1[12];
     *(_QWORD*)a1 = 0;

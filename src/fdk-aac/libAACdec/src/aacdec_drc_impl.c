@@ -8,7 +8,7 @@ __int64 nn_codec_FDK_getValidBits_plt(_QWORD);
 __int64 nn_codec_FDK_get_plt(_QWORD, _QWORD);
 __int64 nn_codec_FDK_pushBack_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_FDK_pushForward_plt(_QWORD, _QWORD, _QWORD);
-__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD);
+__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_FDKpushBack(unsigned int*, unsigned int);
 __int64 nn_codec_aacDecoder_drcMarkPayload_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_f2Pow_plt(_QWORD, _QWORD, _QWORD);
@@ -150,7 +150,7 @@ __int64 aacdec_drc_33a720(__int64 a1, unsigned int* a2, unsigned int* a3,
     return 16386;
   }
   if (a2[12] != 0) {
-    nn_codec_FDK_put_plt(a2 + 2, *a2);
+    nn_codec_FDK_put_plt(a2 + 2, *a2, a2[1]);
     *(_QWORD*)a2 = 0;
     if ((int)nn_codec_FDK_getValidBits_plt(a2 + 2) < (int)*a3) {
       return 16388;
@@ -438,7 +438,7 @@ LABEL_22:
       *a3 = 0;
       return result;
     }
-    nn_codec_FDK_put_plt(a2 + 2, *a2);
+    nn_codec_FDK_put_plt(a2 + 2, *a2, v29);
   LABEL_85:
     v71 = a2[12];
     *(_QWORD*)a2 = 0;
@@ -644,7 +644,7 @@ __int64 nn_codec_aacDecoder_drcMarkPayload(__int64 a1, unsigned int* a2, int a3)
     return 0;
   }
   if (a2[12] != 0) {
-    nn_codec_FDK_put_plt(a2 + 2, *a2);
+    nn_codec_FDK_put_plt(a2 + 2, *a2, a2[1]);
     *(_QWORD*)a2 = 0;
     v6 = nn_codec_FDK_getValidBits_plt(a2 + 2);
     if (a3 != 2) {
@@ -878,7 +878,7 @@ __int64 nn_codec_aacDecoder_drcMarkPayload(__int64 a1, unsigned int* a2, int a3)
                       }
                       if (*(_BYTE*)(a1 + 37) == 0) {
                         if (a2[12] != 0) {
-                          nn_codec_FDK_put_plt(a2 + 2, v17);
+                          nn_codec_FDK_put_plt(a2 + 2, v17, v81);
                         }
                         else {
                           nn_codec_FDK_pushBack_plt(a2 + 2, v81, 0);
@@ -1436,7 +1436,7 @@ LABEL_215:
 LABEL_216:
   if (*(unsigned __int16*)(a1 + 26) <= 2u) {
     if (a2[12] != 0) {
-      nn_codec_FDK_put_plt(a2 + 2, v10);
+      nn_codec_FDK_put_plt(a2 + 2, v10, v161);
       *(_QWORD*)a2 = 0;
       if ((nn_codec_FDK_getValidBits_plt(a2 + 2) & 0x80000000) != 0) {
         return v11;

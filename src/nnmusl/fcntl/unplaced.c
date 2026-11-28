@@ -6,7 +6,7 @@ __int64 SdkRoutine_b4680(_QWORD);
 __int64 __errno_location_plt(_QWORD, _QWORD);
 __int64 __nnmusl_ftruncate(void);
 __int64 __nnmusl_open_file(_QWORD, _QWORD);
-__int64 __nnmusl_path_kind(void);
+__int64 __nnmusl_path_kind(__int64);
 __int64 nn_detail_UnexpectedDefaultImpl_plt_857150(_QWORD);
 __int64 nnmusl_fcntl_b5b00(__int64 a1);
 
@@ -20,7 +20,7 @@ __int64 nnmusl_fcntl_b5b00(__int64 a1)
   unsigned int v7;
   unsigned int v8;
 
-  result = __nnmusl_path_kind();
+  result = __nnmusl_path_kind(a1);
   if ((int)result <= 0) {
     if ((_DWORD)result == -1) {
       return result;

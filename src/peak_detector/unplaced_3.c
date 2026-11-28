@@ -5,7 +5,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 PulseSignal_IsPulseStable_plt(_QWORD);
-__int64 PulseSignal_UpdateProgress_plt(void);
+__int64 PulseSignal_UpdateProgress_plt(__int64, int);
 float PulseSignal_GetPulse_plt(__int64, __int64, __int64);
 float peak_detector_757e60(void* this_, float a2);
 void peak_detector_758010(void* this_, unsigned int a2);
@@ -2101,7 +2101,7 @@ __int64 peak_detector_759340(void* this_, float a2, int a3)
   _QWORD* v15;
   __int64 v16;
 
-  result = PulseSignal_UpdateProgress_plt();
+  result = PulseSignal_UpdateProgress_plt((__int64)this_, a3);
   {
     v7 = *((_QWORD*)this_ + 8);
     __asm__ volatile("" ::"r"(v7));

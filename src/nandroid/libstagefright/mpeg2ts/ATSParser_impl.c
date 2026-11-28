@@ -134,8 +134,9 @@ __int64 SdkRoutine_857220_alt1(__int64, unsigned __int64);
 __int64 SdkRoutine_86ee70(_QWORD, _QWORD);
 __int64 SdkRoutine_86ee80(__int64);
 __int64 memmove_plt_alt1(__int64, __int64, unsigned __int64);
-__int64 nandroid_ABuffer_CreateAsCopy_plt(__int64, __int64);
-__int64 nandroid_ABuffer_meta_plt(__int64);
+__attribute__((swiftcall)) void
+nandroid_ABuffer_CreateAsCopy_plt(PSEUDO_X8, __int64, __int64);
+__attribute__((swiftcall)) void nandroid_ABuffer_meta_plt(PSEUDO_X8, _QWORD);
 __int64 nandroid_AMessage_setBuffer_plt(__int64, const char*, __int64);
 __int64 nandroid_RefBase_decStrong_plt_alt1(__int64, __int64);
 __int64 nandroid_extractors_mp4_4f6440(__int64 result);
@@ -1265,7 +1266,7 @@ LABEL_34:
   else {
     v23 = (unsigned __int64)(unsigned __int8)v26_.v26 >> 1;
   }
-  nandroid_ABuffer_CreateAsCopy_plt((__int64)v17, v23);
+  nandroid_ABuffer_CreateAsCopy_plt((void*)(&v31), (__int64)v17, v23);
   if ((v26_.v26 & 1) != 0) {
     SdkRoutine_857220_alt1((__int64)v26_.v28, v26_.v26 & 0xFFFFFFFFFFFFFFFELL);
   }
@@ -1273,7 +1274,7 @@ LABEL_34:
     SdkRoutine_857220_alt1((__int64)v29_.v30,
                            v29_.v29[0] & 0xFFFFFFFFFFFFFFFELL);
   }
-  nandroid_ABuffer_meta_plt(*a2);
+  nandroid_ABuffer_meta_plt((void*)v29_.v29, *a2);
   nandroid_AMessage_setBuffer_plt(v29_.v29[0], "audio-presentation-info",
                                   (__int64)&v31);
   if (v29_.v29[0] != 0) {

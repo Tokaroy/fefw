@@ -5,7 +5,7 @@
 __int64 MatroskaExtractor_4e6640(__int64);
 __int64 SdkRoutine_4c3860(__int64, __int64, _QWORD**);
 __int64 SdkRoutine_4d4780(__int64);
-__int64 SdkRoutine_870e80(_QWORD);
+__int64 SdkRoutine_870e80(_QWORD, _QWORD);
 __int64 __cxa_guard_acquire_plt(_QWORD);
 __int64 __cxa_guard_release_plt(_QWORD);
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
@@ -17,23 +17,23 @@ __int64 mkvparser_BlockGroup_BlockGroup_plt(_QWORD, _QWORD, _QWORD, _QWORD,
 __int64 mkvparser_Block_Block_plt(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 mkvparser_Block_Destroy_Block_plt(_QWORD);
 __int64 mkvparser_Block_Parse_plt(_QWORD, _QWORD);
-__int64 mkvparser_Chapters_Atom_ExpandDisplaysArray_plt(void);
-__int64 mkvparser_Chapters_Atom_Parse_plt(void);
+__int64 mkvparser_Chapters_Atom_ExpandDisplaysArray_plt(_QWORD);
+__int64 mkvparser_Chapters_Atom_Parse_plt(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 mkvparser_Chapters_Destroy_Chapters_plt(_QWORD);
 __int64 mkvparser_Chapters_Display_Clear_plt(_QWORD);
 __int64 mkvparser_Chapters_Display_Destroy_Display_plt(_QWORD);
-__int64 mkvparser_Chapters_Display_Parse_plt(void);
+__int64 mkvparser_Chapters_Display_Parse_plt(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 mkvparser_Chapters_Edition_Clear_plt(_QWORD);
 __int64 mkvparser_Chapters_Edition_Destroy_Edition_plt(_QWORD);
 __int64 mkvparser_Chapters_Edition_Edition_plt(_QWORD);
-__int64 mkvparser_Chapters_Edition_ExpandAtomsArray_plt(void);
+__int64 mkvparser_Chapters_Edition_ExpandAtomsArray_plt(_QWORD);
 __int64 mkvparser_Cluster_Cluster_plt_870ea0(_QWORD);
 __int64 mkvparser_Cluster_Cluster_plt_871090(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 mkvparser_Cluster_CreateBlockGroup_plt(_QWORD, _QWORD, _QWORD, _QWORD,
                                                _QWORD);
 __int64 mkvparser_Cluster_Create_plt(_QWORD, _QWORD, _QWORD);
 __int64 mkvparser_Cluster_Destroy_Cluster_plt(_QWORD);
-__int64 mkvparser_Cluster_GetEntry_plt_871150(void);
+__int64 mkvparser_Cluster_GetEntry_plt_871150(_QWORD, _QWORD, _QWORD);
 __int64 mkvparser_Cluster_HasBlockEntries_plt(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 mkvparser_Cluster_Load_plt(_QWORD, _QWORD, _QWORD);
 __int64 mkvparser_Cluster_Parse_plt(_QWORD, _QWORD, _QWORD);
@@ -42,9 +42,9 @@ __int64 mkvparser_CuePoint_CuePoint_plt(_QWORD, _QWORD, _QWORD);
 __int64 mkvparser_CuePoint_Destroy_CuePoint_plt(_QWORD);
 __int64 mkvparser_Cues_Cues_plt(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 mkvparser_Cues_Destroy_Cues_plt(_QWORD);
-__int64 mkvparser_GetUIntLength_plt(_QWORD);
-__int64 mkvparser_ReadID_plt(_QWORD);
-__int64 mkvparser_ReadUInt_plt(_QWORD);
+__int64 mkvparser_GetUIntLength_plt(_QWORD, _QWORD, _QWORD);
+__int64 mkvparser_ReadID_plt(_QWORD, _QWORD, _QWORD);
+__int64 mkvparser_ReadUInt_plt(_QWORD, _QWORD, _QWORD);
 __int64 mkvparser_SeekHead_Destroy_SeekHead_plt(_QWORD);
 __int64 mkvparser_SegmentInfo_Destroy_SegmentInfo_plt(_QWORD);
 __int64 mkvparser_Segment_AppendCluster_plt(_QWORD, _QWORD);
@@ -56,25 +56,25 @@ __int64 mkvparser_Segment_PreloadCluster_plt(_QWORD, _QWORD, _QWORD);
 __int64 mkvparser_SimpleBlock_SimpleBlock_plt(_QWORD, _QWORD, _QWORD, _QWORD,
                                               _QWORD);
 __int64 mkvparser_Tags_Destroy_Tags_plt(_QWORD);
-__int64 mkvparser_Tags_ExpandTagsArray_plt(void);
+__int64 mkvparser_Tags_ExpandTagsArray_plt(_QWORD);
 __int64 mkvparser_Tags_SimpleTag_Clear_plt(_QWORD);
 __int64 mkvparser_Tags_SimpleTag_Destroy_SimpleTag_plt(_QWORD);
-__int64 mkvparser_Tags_SimpleTag_Parse_plt(void);
+__int64 mkvparser_Tags_SimpleTag_Parse_plt(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 mkvparser_Tags_SimpleTag_SimpleTag_plt(_QWORD);
 __int64 mkvparser_Tags_Tag_Clear_plt(_QWORD);
 __int64 mkvparser_Tags_Tag_Destroy_Tag_plt(_QWORD);
-__int64 mkvparser_Tags_Tag_ExpandSimpleTagsArray_plt(void);
-__int64 mkvparser_Tags_Tag_Parse_plt(void);
+__int64 mkvparser_Tags_Tag_ExpandSimpleTagsArray_plt(_QWORD);
+__int64 mkvparser_Tags_Tag_Parse_plt(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 mkvparser_Tags_Tag_Tag_plt(_QWORD);
-__int64 mkvparser_Track_Destroy_Track_plt_871390(void);
+__int64 mkvparser_Track_Destroy_Track_plt_871390(_QWORD);
 __int64 mkvparser_Track_EOSBlock_EOSBlock_plt(_QWORD);
-__int64 mkvparser_Track_Info_CopyStr_plt(_QWORD, _QWORD);
+__int64 mkvparser_Track_Info_CopyStr_plt(_QWORD, _QWORD, _QWORD);
 __int64 mkvparser_Track_Info_Copy_plt(_QWORD, _QWORD);
 __int64 mkvparser_Track_Info_Destroy_Info_plt(_QWORD);
 __int64 mkvparser_Track_Info_Info_plt(_QWORD);
 __int64 mkvparser_Track_Track_plt(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 mkvparser_Tracks_Destroy_Tracks_plt(_QWORD);
-__int64 mkvparser_VideoTrack_Destroy_VideoTrack_plt(void);
+__int64 mkvparser_VideoTrack_Destroy_VideoTrack_plt(_QWORD);
 __int64 nn_movie_detail_AllocateMemory(__int64, _QWORD**);
 __int64 nn_movie_detail_FreeMemory(__int64 result, _QWORD*);
 __int64 nn_os_GetTlsValue_plt(_QWORD);
@@ -124,16 +124,19 @@ __int64 mkvparser_Segment_GetDuration(void* this_);
 void mkvparser_Chapters_Destroy_Chapters(void* this_);
 __int64 mkvparser_Chapters_ExpandEditionsArray(__int64 a1);
 __int64 mkvparser_Chapters_Atom_Clear(void* this_);
-__int64 mkvparser_Chapters_Edition_ParseAtom(__int64* a1);
+__int64 mkvparser_Chapters_Edition_ParseAtom(__int64* a1, __int64 a2,
+                                             __int64 a3, __int64 a4);
 __int64 mkvparser_Chapters_Atom_GetStopTime(void* this_, void* a2);
 __int64 mkvparser_Chapters_Display_Clear(void* this_);
-__int64 mkvparser_Chapters_Atom_ParseDisplay(__int64 a1);
+__int64 mkvparser_Chapters_Atom_ParseDisplay(__int64 a1, __int64 a2, __int64 a3,
+                                             __int64 a4);
 void mkvparser_Tags_Destroy_Tags(void* this_);
 __int64 mkvparser_Tags_Tag_Clear(__int64 this_);
-__int64 mkvparser_Tags_ParseTag(void* this_);
+__int64 mkvparser_Tags_ParseTag(void* this_, __int64 a2, __int64 a3);
 __int64 mkvparser_Tags_ExpandTagsArray(__int64 a1);
 __int64 mkvparser_Tags_SimpleTag_Clear(void* this_);
-__int64 mkvparser_Tags_Tag_ParseSimpleTag(__int64 a1);
+__int64 mkvparser_Tags_Tag_ParseSimpleTag(__int64 a1, __int64 a2, __int64 a3,
+                                          __int64 a4);
 __int64 mkvparser_Tags_Tag_ExpandSimpleTagsArray(__int64* a1);
 void mkvparser_SegmentInfo_Destroy_SegmentInfo(void* this_);
 void mkvparser_ContentEncoding_ContentCompression_Destroy_ContentCompression(
@@ -845,7 +848,7 @@ __int64 mkvparser_Segment_DoLoadCluster(void* this_, __int64* a2, __int64* a3)
     if (v36 > v60) {
       return -3;
     }
-    result = mkvparser_ReadUInt_plt(*(_QWORD*)this_);
+    result = mkvparser_ReadUInt_plt(*(_QWORD*)this_, *a2, a3);
     if (result < 0) {
       return result;
     }
@@ -1292,7 +1295,7 @@ LABEL_31:
   if (v24 > v34) {
     return -3;
   }
-  if (mkvparser_ReadID_plt(*(_QWORD*)v22) != 475249515) {
+  if (mkvparser_ReadID_plt(*(_QWORD*)v22, *v23, a4) != 475249515) {
     return -2;
   }
   v19 = a4;
@@ -1304,7 +1307,7 @@ LABEL_31:
     *v19 = 1;
     return -3;
   }
-  result = mkvparser_GetUIntLength_plt(*(_QWORD*)this_);
+  result = mkvparser_GetUIntLength_plt(*(_QWORD*)this_, v25, a4);
   if (result < 0) {
     return result;
   }
@@ -1318,7 +1321,7 @@ LABEL_31:
   if (v27 > v34) {
     return -3;
   }
-  result = mkvparser_ReadUInt_plt(*(_QWORD*)this_);
+  result = mkvparser_ReadUInt_plt(*(_QWORD*)this_, *a3, a4);
   v28 = result;
   if (result < 0) {
     return result;
@@ -1548,7 +1551,7 @@ __int64 mkvparser_Segment_GetBlock(__int64 a1, __int64 a2, __int64 a3)
     else {
       v6 = v3 + 8 * ((((__int64)(v6 - v3) >> 3) + ((v6 - v3) >> 63)) >> 1);
       if (v8 <= v5) {
-        return mkvparser_Cluster_GetEntry_plt_871150();
+        return mkvparser_Cluster_GetEntry_plt_871150(*(_QWORD*)v7, a2, a3);
       }
     }
   }
@@ -1581,7 +1584,7 @@ __int64 mkvparser_Segment_GetBlock(__int64 a1, __int64 a2, __int64 a3)
       ++v18;
     }
     if ((mkvparser_Segment_PreloadCluster_plt(a1, v14, v18) & 1) != 0) {
-      return mkvparser_Cluster_GetEntry_plt_871150();
+      return mkvparser_Cluster_GetEntry_plt_871150(v14, a2, a3);
     }
     mkvparser_Cluster_Destroy_Cluster_plt(v14);
     if ((atomic_load_explicit(v10, memory_order_acquire) & 1) == 0 &&
@@ -2781,14 +2784,14 @@ __int64 mkvparser_Segment_ParseNext(void* this_, void* a2, void** a3,
       if (v32 > v37) {
         return -3;
       }
-      if (mkvparser_ReadUInt_plt(*(_QWORD*)this_) != 524531317) {
+      if (mkvparser_ReadUInt_plt(*(_QWORD*)this_, *a4, a5) != 524531317) {
         return -1;
       }
       v33 = *a4 + *a5;
       v34 = v37;
       *a4 = v33;
       if (v33 < v34) {
-        result = mkvparser_GetUIntLength_plt(*(_QWORD*)this_);
+        result = mkvparser_GetUIntLength_plt(*(_QWORD*)this_, v33, a5);
         if (result < 0) {
           return result;
         }
@@ -2798,7 +2801,7 @@ __int64 mkvparser_Segment_ParseNext(void* this_, void* a2, void** a3,
             return -2;
           }
           if (v35 <= v37) {
-            result = mkvparser_ReadUInt_plt(*(_QWORD*)this_);
+            result = mkvparser_ReadUInt_plt(*(_QWORD*)this_, *a4, a5);
             if (result < 0) {
               return result;
             }
@@ -3154,13 +3157,14 @@ __int64 mkvparser_Chapters_Atom_Clear(void* this_)
   return result;
 }
 
-__int64 mkvparser_Chapters_Edition_ParseAtom(__int64* a1)
+__int64 mkvparser_Chapters_Edition_ParseAtom(__int64* a1, __int64 a2,
+                                             __int64 a3, __int64 a4)
 {
   int v2;
   __int64 v3;
   _QWORD* v4;
 
-  mkvparser_Chapters_Edition_ExpandAtomsArray_plt();
+  mkvparser_Chapters_Edition_ExpandAtomsArray_plt(a1);
   v2 = *((_DWORD*)a1 + 3);
   v3 = *a1;
   *((_DWORD*)a1 + 3) = v2 + 1;
@@ -3171,7 +3175,7 @@ __int64 mkvparser_Chapters_Edition_ParseAtom(__int64* a1)
   v4[3] = -1;
   v4[4] = 0;
   v4[5] = 0;
-  return mkvparser_Chapters_Atom_Parse_plt();
+  return mkvparser_Chapters_Atom_Parse_plt(v4, a2, a3, a4);
 }
 
 __int64 mkvparser_Chapters_Atom_GetStopTime(void* this_, void* a2)
@@ -3254,13 +3258,14 @@ __int64 mkvparser_Chapters_Display_Clear(void* this_)
   return result;
 }
 
-__int64 mkvparser_Chapters_Atom_ParseDisplay(__int64 a1)
+__int64 mkvparser_Chapters_Atom_ParseDisplay(__int64 a1, __int64 a2, __int64 a3,
+                                             __int64 a4)
 {
   int v2;
   __int64 v3;
   _QWORD* v4;
 
-  mkvparser_Chapters_Atom_ExpandDisplaysArray_plt();
+  mkvparser_Chapters_Atom_ExpandDisplaysArray_plt(a1);
   v2 = *(_DWORD*)(a1 + 44);
   v3 = *(_QWORD*)(a1 + 32);
   *(_DWORD*)(a1 + 44) = v2 + 1;
@@ -3268,7 +3273,7 @@ __int64 mkvparser_Chapters_Atom_ParseDisplay(__int64 a1)
   *v4 = 0;
   v4[1] = 0;
   v4[2] = 0;
-  return mkvparser_Chapters_Display_Parse_plt();
+  return mkvparser_Chapters_Display_Parse_plt(v4, a2, a3, a4);
 }
 
 void mkvparser_Tags_Destroy_Tags(void* this_)
@@ -3378,18 +3383,18 @@ __int64 mkvparser_Tags_Tag_Clear(__int64 this_)
   return this_;
 }
 
-__int64 mkvparser_Tags_ParseTag(void* this_)
+__int64 mkvparser_Tags_ParseTag(void* this_, __int64 a2, __int64 a3)
 {
   __int64 v2;
   _QWORD* v3;
 
-  mkvparser_Tags_ExpandTagsArray_plt();
+  mkvparser_Tags_ExpandTagsArray_plt(this_);
   v2 = *((int*)this_ + 13);
   v3 = (_QWORD*)(*((_QWORD*)this_ + 5) + 16 * v2);
   *((_DWORD*)this_ + 13) = v2 + 1;
   *v3 = 0;
   v3[1] = 0;
-  return mkvparser_Tags_Tag_Parse_plt();
+  return mkvparser_Tags_Tag_Parse_plt(v3, **(_QWORD**)this_, a2, a3);
 }
 
 __int64 mkvparser_Tags_ExpandTagsArray(__int64 a1)
@@ -3533,18 +3538,19 @@ __int64 mkvparser_Tags_SimpleTag_Clear(void* this_)
   return result;
 }
 
-__int64 mkvparser_Tags_Tag_ParseSimpleTag(__int64 a1)
+__int64 mkvparser_Tags_Tag_ParseSimpleTag(__int64 a1, __int64 a2, __int64 a3,
+                                          __int64 a4)
 {
   __int64 v2;
   _QWORD* v3;
 
-  mkvparser_Tags_Tag_ExpandSimpleTagsArray_plt();
+  mkvparser_Tags_Tag_ExpandSimpleTagsArray_plt(a1);
   v2 = *(int*)(a1 + 12);
   v3 = (_QWORD*)(*(_QWORD*)a1 + 16 * v2);
   *(_DWORD*)(a1 + 12) = v2 + 1;
   *v3 = 0;
   v3[1] = 0;
-  return mkvparser_Tags_SimpleTag_Parse_plt();
+  return mkvparser_Tags_SimpleTag_Parse_plt(v3, a2, a3, a4);
 }
 
 __int64 mkvparser_Tags_Tag_ExpandSimpleTagsArray(__int64* a1)
@@ -3869,7 +3875,7 @@ void mkvparser_Track_Destroy_Track_553ed0(void* this_)
   _QWORD* v4;
   int v5;
 
-  mkvparser_Track_Destroy_Track_plt_871390();
+  mkvparser_Track_Destroy_Track_plt_871390(this_);
   explicit = atomic_load_explicit((atomic_uchar* volatile)SdkData_e88330,
                                   memory_order_acquire);
   v3 = SdkData_e88338[0];
@@ -3938,10 +3944,10 @@ __int64 mkvparser_Track_Info_Copy(__int64 a1, __int64 a2)
   v4 = *(_QWORD*)(a1 + 112);
   *(_QWORD*)(a2 + 104) = *(_QWORD*)(a1 + 104);
   *(_QWORD*)(a2 + 112) = v4;
-  if ((unsigned int)mkvparser_Track_Info_CopyStr_plt(a1, 48) != 0 ||
-      (unsigned int)mkvparser_Track_Info_CopyStr_plt(a1, 56) != 0 ||
-      (unsigned int)mkvparser_Track_Info_CopyStr_plt(a1, 64) != 0 ||
-      (unsigned int)mkvparser_Track_Info_CopyStr_plt(a1, 72) != 0) {
+  if ((unsigned int)mkvparser_Track_Info_CopyStr_plt(a1, 48, a2) != 0 ||
+      (unsigned int)mkvparser_Track_Info_CopyStr_plt(a1, 56, a2) != 0 ||
+      (unsigned int)mkvparser_Track_Info_CopyStr_plt(a1, 64, a2) != 0 ||
+      (unsigned int)mkvparser_Track_Info_CopyStr_plt(a1, 72, a2) != 0) {
     return 0xFFFFFFFFLL;
   }
   if (*(_QWORD*)(a1 + 88) == 0) {
@@ -3956,7 +3962,7 @@ __int64 mkvparser_Track_Info_Copy(__int64 a1, __int64 a2)
   if (*(_QWORD*)(a2 + 88) != 0) {
     return 0xFFFFFFFFLL;
   }
-  v6 = SdkRoutine_870e80(1);
+  v6 = SdkRoutine_870e80(1, *(_QWORD*)(a1 + 88));
   *(_QWORD*)(a2 + 80) = v6;
   if (v6 == 0) {
     return 0xFFFFFFFFLL;
@@ -4248,7 +4254,7 @@ void mkvparser_VideoTrack_Destroy_VideoTrack(void* this_)
   _QWORD* v4;
   int v5;
 
-  mkvparser_VideoTrack_Destroy_VideoTrack_plt();
+  mkvparser_VideoTrack_Destroy_VideoTrack_plt(this_);
   explicit = atomic_load_explicit((atomic_uchar* volatile)SdkData_e88330,
                                   memory_order_acquire);
   v3 = SdkData_e88338[0];

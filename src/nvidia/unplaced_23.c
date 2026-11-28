@@ -1288,7 +1288,7 @@ __int64 nvidia_64b4e0(__int64 a1)
 __int64 nvidia_64b750(__int64 result, __int64 a2, __int64 a3)
 {
   int v3;
-  __int64 (*v4)(void);
+  __int64 (*v4)(__int64, int, __int64, _QWORD);
   __int64 v5;
   char* v7;
   __int64 v8;
@@ -1305,7 +1305,7 @@ __int64 nvidia_64b750(__int64 result, __int64 a2, __int64 a3)
   unsigned int v19;
   bool v20;
   char v21;
-  void (*v23)(void);
+  void (*v23)(__int64, int, __int64, _QWORD);
   _QWORD* v24;
   unsigned __int64 v25;
 
@@ -1348,12 +1348,13 @@ __int64 nvidia_64b750(__int64 result, __int64 a2, __int64 a3)
             *(_BYTE*)(result + 21) == 0) {
           goto LABEL_21;
         }
-        v23 = *(void (**)(void))(result + 120),
+        v23 = *(void (**)(__int64, int, __int64, _QWORD))(result + 120),
         v11 = COERCE_AS(__typeof__(v11),
                         PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
         if (v23 != nullptr) {
           v24 = (_QWORD*)result;
-          v23(),
+          // The callback asks for control memory with event 1.
+          v23(result, 1, 256, *(_QWORD*)(result + 128)),
               v11 = COERCE_AS(__typeof__(v11),
                               PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
           {
@@ -1426,7 +1427,7 @@ __int64 nvidia_64b750(__int64 result, __int64 a2, __int64 a3)
   if (v3 == 0) {
     return result;
   }
-  v4 = *(__int64 (**)(void))(result + 120),
+  v4 = *(__int64 (**)(__int64, int, __int64, _QWORD))(result + 120),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
   if (v4 == nullptr) {
@@ -1435,7 +1436,7 @@ __int64 nvidia_64b750(__int64 result, __int64 a2, __int64 a3)
     goto LABEL_33;
   }
   v5 = result;
-  result = v4(),
+  result = v4(result, 0, a3 > 512 ? a3 : 512, *(_QWORD*)(result + 128)),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
   if (a3 > (signed __int64)(*(_QWORD*)(v5 + 8) +

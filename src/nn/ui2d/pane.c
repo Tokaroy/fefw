@@ -35,7 +35,7 @@ __int64 Pane_58de20(_QWORD* a1);
 __int64 Pane_58dee0(__int64 result, __int64 a2);
 __int64 Pane_58df20(__int64 result, __int64 a2);
 __int64 Pane_58df60(__int64 result, _QWORD* a2);
-float Pane_58e030(__int64 a1);
+_FLOAT2 Pane_58e030(__int64 a1);
 __int64 Pane_58e0c0(unsigned __int8* a1, int a2);
 _BYTE* Pane_58e0e0(_BYTE* result, int a2, char a3);
 __int64 Pane_58e120(__int64 a1, __int64 a2, char a3);
@@ -383,17 +383,28 @@ LABEL_5:
   }
 }
 
-float Pane_58e030(__int64 a1)
+// The base point of the pane comes back with x in s0 and y in s1. The low two
+// bits of the base byte pick the x anchor and the next two the y anchor.
+_FLOAT2 Pane_58e030(__int64 a1)
 {
-  float result;
+  _FLOAT2 result = {{0.0f, 0.0f}};
+  int x = *(_BYTE*)(a1 + 91) & 3;
+  int y = (*(_BYTE*)(a1 + 91) >> 2) & 3;
 
-  if ((*(_BYTE*)(a1 + 91) & 3) == 2) {
-    return -*(float*)(a1 + 80);
+  if (x == 2) {
+    result.f[0] = -*(float*)(a1 + 80);
   }
-  result = 0.0;
-  if ((*(_BYTE*)(a1 + 91) & 3) == 0) {
-    return *(float*)(a1 + 80) * -0.5;
+  else if (x == 0) {
+    result.f[0] = *(float*)(a1 + 80) * -0.5f;
   }
+
+  if (y == 2) {
+    result.f[1] = *(float*)(a1 + 84);
+  }
+  else if (y == 0) {
+    result.f[1] = *(float*)(a1 + 84) * 0.5f;
+  }
+
   return result;
 }
 

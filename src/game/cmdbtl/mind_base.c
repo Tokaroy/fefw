@@ -49,7 +49,7 @@ __attribute__((swiftcall)) void MindBase_ed77c0(PSEUDO_X8 x8_, _QWORD* result,
   __int64 v6;
   __int64 v7;
   __int64 v8;
-  __int64 (*v9)(void);
+  __int64 (*v9)(_QWORD*);
 
   if (a2 > 1) {
     if (a2 != 2) {
@@ -61,7 +61,7 @@ __attribute__((swiftcall)) void MindBase_ed77c0(PSEUDO_X8 x8_, _QWORD* result,
         return;
       }
     }
-    v9 = *(__int64 (**)(void))(*result + 40LL);
+    v9 = *(__int64 (**)(_QWORD*))(*result + 40LL);
     goto LABEL_15;
   }
   if (a2 == 0) {
@@ -77,9 +77,9 @@ __attribute__((swiftcall)) void MindBase_ed77c0(PSEUDO_X8 x8_, _QWORD* result,
         return;
       }
     }
-    v9 = *(__int64 (**)(void))(*result + 32LL);
+    v9 = *(__int64 (**)(_QWORD*))(*result + 32LL);
   LABEL_15:
-    result = (_QWORD*)v9();
+    result = (_QWORD*)v9(result);
     v8 = result[11];
     *a3 = result[10];
     a3[1] = v8;

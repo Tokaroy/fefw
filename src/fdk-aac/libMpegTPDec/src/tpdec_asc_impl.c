@@ -8,7 +8,7 @@ __int64 nn_codec_FDK_getValidBits_plt(_QWORD);
 __int64 nn_codec_FDK_get_plt(_QWORD, _QWORD);
 __int64 nn_codec_FDK_pushBack_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_FDK_pushForward_plt(_QWORD, _QWORD, _QWORD);
-__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD);
+__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_FDKcrcEndReg_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_FDKcrcGetCRC_plt(_QWORD);
 __int64 nn_codec_FDKcrcInit_plt(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -1360,7 +1360,7 @@ LABEL_187:
   }
 LABEL_228:
   if (a2[12] != 0) {
-    nn_codec_FDK_put_plt(a2 + 2, (unsigned int)*a2);
+    nn_codec_FDK_put_plt(a2 + 2, (unsigned int)*a2, (unsigned int)a2[1]);
   }
   else {
     nn_codec_FDK_pushBack_plt(a2 + 2, (unsigned int)a2[1], 0);
@@ -1371,7 +1371,7 @@ LABEL_228:
   *(_QWORD*)a2 = 0;
   v266 = nn_codec_FDK_getValidBits_plt(a2 + 2);
   if (v265 != 0) {
-    nn_codec_FDK_put_plt(a2 + 2, 0);
+    nn_codec_FDK_put_plt(a2 + 2, 0, (a3 - v266) & 7);
     v267 = *(_DWORD*)&(*(_BYTE(*)[4])0x20LL)[(_QWORD)v264];
     v268 = a2[1];
     if (v268 >= 9) {
@@ -1417,7 +1417,7 @@ LABEL_241:
   nn_codec_FDKcrcInit_plt(v358, 7, 255, 8);
   v278 = nn_codec_FDKcrcStartReg_plt(v358, a2, 0);
   if (a2[12] != 0) {
-    nn_codec_FDK_put_plt(a2 + 2, (unsigned int)*a2);
+    nn_codec_FDK_put_plt(a2 + 2, (unsigned int)*a2, (unsigned int)a2[1]);
   }
   else {
     nn_codec_FDK_pushBack_plt(a2 + 2, (unsigned int)a2[1], 0);
@@ -1574,14 +1574,14 @@ LABEL_241:
     }
   LABEL_299:
     if (a2[12] != 0) {
-      nn_codec_FDK_put_plt(a2 + 2, (unsigned int)*a2);
+      nn_codec_FDK_put_plt(a2 + 2, (unsigned int)*a2, (unsigned int)a2[1]);
       v279 = v355;
       v327 = a2[12];
       *(_QWORD*)a2 = 0;
       v328 = nn_codec_FDK_getValidBits_plt(a2 + 2);
       if (v327 != 0) {
       LABEL_301:
-        nn_codec_FDK_put_plt(a2 + 2, 0);
+        nn_codec_FDK_put_plt(a2 + 2, 0, (a3 - v328) & 7);
         goto LABEL_311;
       }
     }
@@ -1632,12 +1632,12 @@ LABEL_241:
       goto LABEL_320;
     }
   LABEL_308:
-    nn_codec_FDK_put_plt(a2 + 2, (unsigned int)*a2);
+    nn_codec_FDK_put_plt(a2 + 2, (unsigned int)*a2, (unsigned int)a2[1]);
     goto LABEL_321;
   }
 LABEL_253:
   if (a2[12] != 0) {
-    nn_codec_FDK_put_plt(a2 + 2, (unsigned int)*a2);
+    nn_codec_FDK_put_plt(a2 + 2, (unsigned int)*a2, (unsigned int)a2[1]);
   }
   else {
     nn_codec_FDK_pushBack_plt(a2 + 2, (unsigned int)a2[1], 0);
@@ -1722,7 +1722,7 @@ LABEL_253:
     *(_BYTE*)(a1 + 461) = v305;
     return result;
   }
-  nn_codec_FDK_put_plt(a2 + 2, (unsigned int)*a2);
+  nn_codec_FDK_put_plt(a2 + 2, (unsigned int)*a2, ((unsigned int)a2[1]));
   goto LABEL_307;
 }
 
@@ -2033,7 +2033,7 @@ __int64 nn_codec_AudioSpecificConfig_Parse(unsigned __int8* a1,
   int v309;
 
   if (a2[12] != 0) {
-    nn_codec_FDK_put_plt(a2 + 2, *a2);
+    nn_codec_FDK_put_plt(a2 + 2, *a2, a2[1]);
   }
   else {
     nn_codec_FDK_pushBack_plt(a2 + 2, a2[1], 0);
@@ -3067,7 +3067,7 @@ LABEL_13:
               return 0;
             }
             if (a2[12] != 0) {
-              nn_codec_FDK_put_plt(a2 + 2, *a2);
+              nn_codec_FDK_put_plt(a2 + 2, *a2, a2[1]);
               *(_QWORD*)a2 = 0;
               v265 = nn_codec_FDK_getValidBits_plt(a2 + 2);
               if (v265 < 11) {
@@ -3191,7 +3191,7 @@ LABEL_13:
                     a1[533] = v272 & v12;
                   LABEL_275:
                     if (a2[12] != 0) {
-                      nn_codec_FDK_put_plt(a2 + 2, *a2);
+                      nn_codec_FDK_put_plt(a2 + 2, *a2, a2[1]);
                     }
                     else {
                       nn_codec_FDK_pushBack_plt(a2 + 2, a2[1], 0);
@@ -3350,7 +3350,7 @@ __int64 nn_codec_getSampleRate(unsigned int* a1, _BYTE* a2)
   if (v14 == 15) {
   LABEL_10:
     if (a1[12] != 0) {
-      nn_codec_FDK_put_plt(a1 + 2, v7);
+      nn_codec_FDK_put_plt(a1 + 2, v7, ((__int64)(v13)));
       *(_QWORD*)a1 = 0;
       if ((unsigned int)nn_codec_FDK_getValidBits_plt(a1 + 2) < 0x18) {
         return 0;
@@ -3480,7 +3480,7 @@ __int64 nn_codec_DrmRawSdcAudioConfig_Parse(__int64 a1, unsigned int* a2)
   nn_codec_FDKmemclear_plt(a1 + 32, 465);
   *(_BYTE*)(a1 + 34) = 15;
   if (a2[12] != 0) {
-    nn_codec_FDK_put_plt(a2 + 2, *a2);
+    nn_codec_FDK_put_plt(a2 + 2, *a2, a2[1]);
     *(_QWORD*)a2 = 0;
     if ((int)nn_codec_FDK_getValidBits_plt(a2 + 2) < 20) {
       return 1025;

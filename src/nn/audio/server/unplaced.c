@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 nn_audio_common_NodeIdManager_GetBase_plt(_QWORD);
 __int64 nn_audio_common_NodeIdManager_GetType_plt(_QWORD);
 __int64 nn_audio_dsp_WaitForUnmap_plt(_QWORD);
@@ -49,7 +49,7 @@ __int64 nn_audio_server_VoiceContext_GetCount_plt(_QWORD);
 __int64 nn_audio_server_VoiceContext_GetInfo_plt(_QWORD, _QWORD);
 __int64 nn_audio_server_VoiceContext_GetState_plt(_QWORD, _QWORD);
 __int64 nn_audio_server_VoiceInfo_Initialize_plt(_QWORD);
-__int64 nn_audio_server_VoiceInfo_UpdatePlayState_plt(void);
+__int64 nn_audio_server_VoiceInfo_UpdatePlayState_plt(__int64, __int64);
 __int64 nn_audio_server_VoiceInfo_UpdateWaveBuffer_plt(_QWORD, _QWORD, _QWORD,
                                                        _QWORD, _QWORD, _QWORD,
                                                        _QWORD, _QWORD);
@@ -199,6 +199,8 @@ __int64 unplaced_23b8a0(__int64 a1);
 __int64 unplaced_23b8b0(__int64 a1);
 __int64 unplaced_23b8c0(__int64 a1);
 __int64 unplaced_23b8d0(__int64 a1);
+extern _UNKNOWN* SdkData_e4c300;
+__int64 SdkRoutine_23a7f0();
 
 __int64 nn_audio_server_238b20(_QWORD* a1)
 {
@@ -1042,7 +1044,8 @@ __int64 nn_audio_server_239620(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
       *(_WORD*)(a1 + 36) & 0xFFFE | *(unsigned __int8*)(a3 + 9);
   *(_DWORD*)(a1 + 8) = *(_DWORD*)a3;
   *(_DWORD*)(a1 + 12) = *(_DWORD*)(a3 + 4);
-  nn_audio_server_VoiceInfo_UpdatePlayState_plt();
+  nn_audio_server_VoiceInfo_UpdatePlayState_plt(a1,
+                                                *(unsigned __int8*)(a3 + 10));
   v10 = *(_WORD*)(a1 + 36);
   *(_BYTE*)(a1 + 5) = *(_BYTE*)(a3 + 374);
   *(_DWORD*)(a1 + 28) = *(_DWORD*)(a3 + 16);
@@ -1293,7 +1296,8 @@ __int64 nn_audio_server_239b20(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
       *(_WORD*)(a1 + 36) & 0xFFFE | *(unsigned __int8*)(a3 + 9);
   *(_DWORD*)(a1 + 8) = *(_DWORD*)a3;
   *(_DWORD*)(a1 + 12) = *(_DWORD*)(a3 + 4);
-  nn_audio_server_VoiceInfo_UpdatePlayState_plt();
+  nn_audio_server_VoiceInfo_UpdatePlayState_plt(a1,
+                                                *(unsigned __int8*)(a3 + 10));
   v10 = *(_WORD*)(a1 + 36);
   *(_BYTE*)(a1 + 5) = *(_BYTE*)(a3 + 350);
   *(_DWORD*)(a1 + 28) = *(_DWORD*)(a3 + 16);
@@ -2031,7 +2035,9 @@ __int64 nn_audio_server_23b8e0()
   v1[1] = &SdkData_f1f018;
   *((_QWORD*)SdkData_f1f018 + 1) = &SdkData_f1f068;
   SdkData_f1f018 = v1;
-  return fw_rtld_RegisterCrtDestructor();
+  return fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_23a7f0,
+                                       (__int64)&SdkData_f1f010,
+                                       (__int64)&SdkData_e4c300);
 }
 
 #pragma GCC visibility pop

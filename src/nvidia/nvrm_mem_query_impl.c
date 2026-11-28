@@ -9,7 +9,7 @@ __int64 nn_gpu_sdk_CreateGpuAccessibleMemory_plt(_QWORD, _QWORD, _QWORD, _QWORD,
 __int64 nn_gpu_sdk_DestroyGpuAccessibleMemory_plt(_QWORD, _QWORD, _QWORD,
                                                   _QWORD, _QWORD);
 __int64 nn_gpu_sdk_DestroyNativeMemoryForDebug_plt(_QWORD);
-__int64 nn_gs_sdk_CreateVprMemory_plt(_QWORD);
+__int64 nn_gs_sdk_CreateVprMemory_plt(_QWORD, __int64);
 __int64 nn_gs_sdk_DestroyVprMemory_plt(_QWORD);
 extern __int64 SdkData_103f220;
 __int64 nvrm_mem_query_6009f0(__int64 result);
@@ -140,7 +140,7 @@ __int64 nvrm_mem_query_600ea0(__int64 a1, __int64 a2)
   int v6;
 
   v6 = 0;
-  result = nn_gs_sdk_CreateVprMemory_plt(&v6);
+  result = nn_gs_sdk_CreateVprMemory_plt(&v6, a2);
   if ((_DWORD)result != 0) {
     return 6;
   }

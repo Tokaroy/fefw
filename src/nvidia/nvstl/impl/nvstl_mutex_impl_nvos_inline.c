@@ -5,7 +5,7 @@
 _QWORD* SdkRoutine_629ca0(_QWORD* result);
 _QWORD* nvidia_62a2a0(_QWORD* result);
 __int64 NvOsBusyWaitUS_plt(_QWORD);
-__int64 NvOsDrvClose_plt(void);
+__int64 NvOsDrvClose_plt(__int64);
 __int64 NvOsFree_plt(_QWORD);
 __int64 NvOsMutexCreate_plt(_QWORD);
 __int64 NvOsMutexDestroyEx_plt(_QWORD);
@@ -18,7 +18,7 @@ __int64 NvRmMemUnmap_plt(_QWORD, _QWORD, _QWORD);
 __int64 NvRmSyncCalculateSizeForInplaceSyncpoints_plt(_QWORD);
 __int64 SdkRoutine_62aaa0(_QWORD);
 __int64 SdkRoutine_644780();
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 memset_plt(void* this_, void*, int);
 __int64 nvidia_623fe0(__int64*, unsigned __int64);
@@ -117,6 +117,8 @@ __int64 nvstl_mutex_impl_nvos_644610(_QWORD* a1);
 __int64 nvstl_mutex_impl_nvos_644980(bool* a1);
 __int64 nvstl_mutex_impl_nvos_644af0(_BYTE* a1);
 __int64 nvstl_mutex_impl_nvos_644c70();
+extern _UNKNOWN* SdkData_e4c300;
+extern __int64 (*SdkData_e89b78)();
 
 __int64 nvstl_mutex_impl_nvos_624170(__int64 a1, int a2, int a3)
 {
@@ -781,7 +783,7 @@ _QWORD* nvstl_mutex_impl_nvos_633910(__int64 a1)
     }
   }
   if (*(_DWORD*)(a1 + 48) != -1) {
-    NvOsDrvClose_plt();
+    NvOsDrvClose_plt((*(unsigned int*)(a1 + 48)));
     *(_DWORD*)(a1 + 48) = -1;
   }
   *(_QWORD*)a1 = SdkData_e89940[0] + 2;
@@ -1653,7 +1655,7 @@ _QWORD* nvstl_mutex_impl_nvos_6382d0(__int64 a1)
   *(_QWORD*)(a1 + 1864) = 0;
   *(_QWORD*)(a1 + 1880) = 0;
   if (v2 != -1) {
-    NvOsDrvClose_plt();
+    NvOsDrvClose_plt((*(unsigned int*)(a1 + 944)));
     *(_DWORD*)(a1 + 944) = -1;
   }
   if ((unsigned int)NvOsMutexDestroyEx_plt(*(_QWORD*)(a1 + 936)) != 0) {
@@ -1670,7 +1672,7 @@ _QWORD* nvstl_mutex_impl_nvos_6382d0(__int64 a1)
                   (__int64)"NvOsMutexDestroyEx() failed");
   }
   if (*(_DWORD*)(a1 + 920) != -1) {
-    NvOsDrvClose_plt();
+    NvOsDrvClose_plt((*(unsigned int*)(a1 + 920)));
     *(_DWORD*)(a1 + 920) = -1;
   }
   nvidia_6384a0((_QWORD*)(a1 + 264));
@@ -2393,7 +2395,7 @@ _QWORD* nvstl_mutex_impl_nvos_63af60(__int64 a1)
                   (__int64)"NvOsMutexDestroyEx() failed");
   }
   if (*(_DWORD*)(a1 + 24) != -1) {
-    NvOsDrvClose_plt();
+    NvOsDrvClose_plt((*(unsigned int*)(a1 + 24)));
     *(_DWORD*)(a1 + 24) = -1;
   }
   return SdkRoutine_629ca0((_QWORD*)a1);
@@ -2416,7 +2418,7 @@ void nvstl_mutex_impl_nvos_63aff0(__int64 a1)
                   (__int64)"NvOsMutexDestroyEx() failed");
   }
   if (*(_DWORD*)(a1 + 24) != -1) {
-    NvOsDrvClose_plt();
+    NvOsDrvClose_plt((*(unsigned int*)(a1 + 24)));
     *(_DWORD*)(a1 + 24) = -1;
   }
   SdkRoutine_629ca0((_QWORD*)a1);
@@ -2784,7 +2786,7 @@ _QWORD* nvstl_mutex_impl_nvos_63df30(__int64 a1)
                   (__int64)"NvOsMutexDestroyEx() failed");
   }
   if (*(_DWORD*)(a1 + 48) != -1) {
-    NvOsDrvClose_plt();
+    NvOsDrvClose_plt((*(unsigned int*)(a1 + 48)));
     *(_DWORD*)(a1 + 48) = -1;
   }
   return nvstl_mutex_impl_nvos_62a0a0((_QWORD*)a1);
@@ -2814,7 +2816,7 @@ void nvstl_mutex_impl_nvos_63dfd0(__int64 a1)
                   (__int64)"NvOsMutexDestroyEx() failed");
   }
   if (*(_DWORD*)(a1 + 48) != -1) {
-    NvOsDrvClose_plt();
+    NvOsDrvClose_plt((*(unsigned int*)(a1 + 48)));
     *(_DWORD*)(a1 + 48) = -1;
   }
   nvstl_mutex_impl_nvos_62a0a0((_QWORD*)a1);
@@ -3002,7 +3004,9 @@ __int64 nvstl_mutex_impl_nvos_644c70()
                            "NullLockOrderToken]",
                   (__int64)"NvOsMutexCreate() failed");
   }
-  return fw_rtld_RegisterCrtDestructor();
+  return fw_rtld_RegisterCrtDestructor((__int64)SdkData_e89b78,
+                                       (__int64)&SdkData_1040728,
+                                       (__int64)&SdkData_e4c300);
 }
 
 #pragma GCC visibility pop

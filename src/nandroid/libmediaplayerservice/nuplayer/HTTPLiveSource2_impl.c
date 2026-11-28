@@ -6,7 +6,7 @@ __attribute__((swiftcall)) void nandroid_AMessage_dup_plt(PSEUDO_X8, _QWORD);
 __int64 SdkRoutine_4c3860(__int64, __int64, _QWORD**);
 __int64 __cxa_guard_acquire_plt(_QWORD);
 __int64 __cxa_guard_release_plt(_QWORD);
-__int64 nandroid_ALooper_ALooper_plt(void);
+__int64 nandroid_ALooper_ALooper_plt(__int64);
 __int64 nandroid_ALooper_registerHandler_plt(_QWORD, _QWORD);
 __int64 nandroid_ALooper_setName_plt(_QWORD, _QWORD);
 __int64 nandroid_ALooper_start_plt(_QWORD, _QWORD, _QWORD);
@@ -80,7 +80,7 @@ void* nandroid_HTTPLiveSource2_prepareAsync(void* this_)
     }
     v5 = (_QWORD**)nn_os_GetTlsValue_plt(*(unsigned int*)v4);
     v6 = SdkRoutine_4c3860(16, 216, v5);
-    nandroid_ALooper_ALooper_plt();
+    nandroid_ALooper_ALooper_plt(v6);
     v7 = *v1;
     v8 = nandroid_RefBase_incStrong_plt(v6, v1);
     if (v7 != 0) {

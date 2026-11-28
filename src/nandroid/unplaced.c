@@ -10,7 +10,7 @@ __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 nandroid_ABuffer_ABuffer_plt_86e010(_QWORD, _QWORD);
 __int64 nandroid_ABuffer_setRange_plt(_QWORD, _QWORD, _QWORD);
 __int64 nandroid_AMediaFormat_fromMsg_plt(_QWORD);
-__int64 nandroid_AMessage_AMessage_plt_86da50(void);
+__int64 nandroid_AMessage_AMessage_plt_86da50(__int64);
 __int64 nandroid_AMessage_setBuffer_plt(_QWORD, _QWORD, _QWORD);
 __int64 nandroid_AMessage_setString_plt_86de10(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 nandroid_RefBase_decStrong_plt(_QWORD, _QWORD);
@@ -120,7 +120,7 @@ __int64 AMediaFormat_new()
   }
   v2 = (_QWORD**)nn_os_GetTlsValue_plt(*(unsigned int*)v1);
   v3 = SdkRoutine_4c3860(16, 1344, v2);
-  nandroid_AMessage_AMessage_plt_86da50();
+  nandroid_AMessage_AMessage_plt_86da50(v3);
   v6 = v3;
   nandroid_RefBase_incStrong_plt(v3, &v6);
   result = nandroid_AMediaFormat_fromMsg_plt(&v6);

@@ -89,7 +89,7 @@ __int64 SdkRoutine_173d10(__int64);
 
 __int64 SdkRoutine_1ad880(_QWORD, _QWORD, _QWORD, _QWORD);
 
-__int64 SdkRoutine_2d0();
+__int64 SdkRoutine_2d0(__int64, __int64, __int64);
 
 __int64 SdkRoutine_856170(_QWORD);
 
@@ -115,7 +115,7 @@ __int64 SdkRoutine_858db0(_QWORD);
 
 __int64 SdkRoutine_858df0(_QWORD);
 
-__int64 SdkRoutine_859020(void);
+__int64 SdkRoutine_859020(__int64);
 
 __int64 SdkRoutine_859060(_QWORD, _QWORD);
 
@@ -177,7 +177,7 @@ __int64 SdkRoutine_85e2e0(_QWORD, _QWORD);
 
 __int64 SdkRoutine_85e2f0(_QWORD, _QWORD);
 
-__int64 SdkRoutine_85e300(void);
+__int64 SdkRoutine_85e300(__int64);
 
 __int64 SdkRoutine_85e310(_QWORD, _QWORD);
 
@@ -218,6 +218,8 @@ __int64 SdkRoutine_f3740(_QWORD);
 __int64 SdkRoutine_f3860(__int64);
 
 __int64 SdkRoutine_f3b00(__int64, int);
+extern _UNKNOWN* SdkData_e4c300;
+__int64 SdkRoutine_f39c0();
 
 __int64 SdkHr_ed7d0(__int64 a1, __int64* a2, __int64* a3, unsigned __int8 a4,
                     __int64 a5)
@@ -800,7 +802,8 @@ __int64 SdkHr_132de0(__int64 a1)
     a1 = SdkRoutine_8584b0(&SdkData_eb0b80);
     if ((_DWORD)a1 != 0) {
       SdkRoutine_f3860((__int64)&SdkData_eb0b88);
-      SdkRoutine_2d0();
+      SdkRoutine_2d0((__int64)SdkRoutine_f39c0, (__int64)&SdkData_eb0b88,
+                     (__int64)&SdkData_e4c300);
       a1 = SdkRoutine_8584c0(&SdkData_eb0b80);
     }
   }
@@ -840,7 +843,8 @@ __int64 SdkHr_132de0(__int64 a1)
        1) == 0 &&
       (unsigned int)SdkRoutine_8584b0(&SdkData_eb0b80) != 0) {
     SdkRoutine_f3860((__int64)&SdkData_eb0b88);
-    SdkRoutine_2d0();
+    SdkRoutine_2d0((__int64)SdkRoutine_f39c0, (__int64)&SdkData_eb0b88,
+                   (__int64)&SdkData_e4c300);
     SdkRoutine_8584c0(&SdkData_eb0b80);
   }
   v9 = SdkRoutine_858b60(&SdkData_eb0bc8);
@@ -1170,7 +1174,7 @@ void __attribute__((noreturn)) SdkHr_169840(__int64 a1)
     do {
       v4 = *(void (**)(__int64))(v3 + 56);
       v5 = v3;
-      v6 = SdkRoutine_859020();
+      v6 = SdkRoutine_859020(v3);
       v4(v6);
       SdkRoutine_859060(a1 + 456, v5);
       v3 = SdkRoutine_859070(a1 + 456);
@@ -1477,7 +1481,7 @@ __int64 SdkHr_17bbe0(_QWORD* a1, unsigned int a2, __int64 a3)
   __int64 v14;
   unsigned int v15;
 
-  v6 = SdkRoutine_85e300();
+  v6 = SdkRoutine_85e300((__int64)a1);
   v7 = (void (**)(_QWORD*, __int64))*a1;
   v14 = v6;
   v8 = ((__int64 (*)(_QWORD*, __int64, __int64*))v7[1])(a1, a3, &v14);

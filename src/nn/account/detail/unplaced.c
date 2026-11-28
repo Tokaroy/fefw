@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 nn_account_detail_ClientUserHandleStore_Clear_plt(_QWORD);
 __int64 nn_account_detail_ObjectHolder_AcquireForApplication_plt(_QWORD);
 __int64 nn_account_detail_ObjectHolder_GetForApplication_plt(_QWORD);
@@ -32,6 +32,8 @@ __int64 nn_account_detail_InitializeForApplication(void* this_);
 __int64 nn_account_detail_InitializeForMicroApplication();
 __int64 nn_account_detail_1b53c0();
 __int64 nn_account_detail_1b5f30(__int64 a1);
+extern _UNKNOWN* SdkData_e4c300;
+extern __int64 SdkData_e87158;
 
 __int64 nn_account_detail_InitializeForApplication(void* this_)
 {
@@ -181,7 +183,8 @@ __int64 nn_account_detail_InitializeForMicroApplication()
 __int64 nn_account_detail_1b53c0()
 {
   nn_account_detail_ObjectHolder_ObjectHolder_plt(&SdkData_ebb738);
-  return fw_rtld_RegisterCrtDestructor();
+  return fw_rtld_RegisterCrtDestructor(SdkData_e87158, (__int64)&SdkData_ebb738,
+                                       (__int64)&SdkData_e4c300);
 }
 
 __int64 nn_account_detail_1b5f30(__int64 a1)

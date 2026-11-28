@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 nn_ec_detail_ShowShopPageArg_GetRequestRelativeUrlBuffer_plt(void);
+__int64 nn_ec_detail_ShowShopPageArg_GetRequestRelativeUrlBuffer_plt(__int64);
 unsigned __int64 nn_ec_401fe0(__int64, const char*, unsigned __int8*,
                               unsigned __int64);
 unsigned __int64 strlen_plt(const char*);
@@ -170,7 +170,7 @@ LABEL_34:
   f_.v61 = 0;
   f_.v58 = nullptr;
   f_.v59 = nullptr;
-  result = nn_ec_detail_ShowShopPageArg_GetRequestRelativeUrlBuffer_plt();
+  result = nn_ec_detail_ShowShopPageArg_GetRequestRelativeUrlBuffer_plt(a1);
   v23 = (_BYTE*)result;
   *(_BYTE*)(result + 3071) = 0;
   f_.v56 = (_BYTE*)result;

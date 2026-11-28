@@ -17,8 +17,8 @@ _QWORD* CacheBuffer_Destructor(_QWORD* result)
   *result = snd_WaveStreamReader_CacheBuffer_vtable;
   if (v1 != 0) {
     result[4] = 0;
-    return (_QWORD*)(*(__int64 (**)(__int64))(*(_QWORD*)snd_g_memory + 24LL))(
-        snd_g_memory);
+    return (_QWORD*)(*(__int64 (**)(__int64, __int64))(
+        *(_QWORD*)snd_g_memory + 24LL))(snd_g_memory, v1);
   }
   return result;
 }
@@ -33,9 +33,9 @@ void CacheBuffer_DeletingDestructor(_QWORD* a1)
   if (v1 != 0) {
     a1[4] = 0;
     v2 = a1;
-    (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, _QWORD))(
+    (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, _QWORD, __int64))(
         **(_QWORD**)snd_g_memory_ptr[0] + 24LL))(
-        (void*)*(_QWORD**)snd_g_memory_ptr[0], *snd_g_memory_ptr[0]);
+        (void*)*(_QWORD**)snd_g_memory_ptr[0], *snd_g_memory_ptr[0], v1);
     a1 = v2;
   }
   GameRoutine_651250(a1, 0x30u);

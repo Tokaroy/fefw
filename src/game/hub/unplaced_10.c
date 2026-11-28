@@ -173,9 +173,10 @@ __int64 game_hub_d6b220(__int64 a1, float32x4_t* a2, double a3, double a4,
       LODWORD(z_) = HIDWORD(LANES128(*(a2)).n128_u64[0]);
       v12 = z_;
     }
-    v13 = v11 > (float)((float)(*(float*)(a1 + 260) * 0x1.0000000000000p-1f) *
-                        (float)(*(float*)(a1 + 260) * 0x1.0000000000000p-1f)) ||
-          v12 < (float)(v8 + -0x1.0624de0000000p-10f);
+    v13 = !(v11 <=
+            (float)((float)(*(float*)(a1 + 260) * 0x1.0000000000000p-1f) *
+                    (float)(*(float*)(a1 + 260) * 0x1.0000000000000p-1f))) ||
+          !(v12 >= (float)(v8 + -0x1.0624de0000000p-10f));
     if (!v13 && v12 <= (float)((float)(v8 + *(float*)(a1 + 264)) +
                                0x1.0624de0000000p-10f)) {
       return 1;
@@ -527,9 +528,8 @@ __int64 game_hub_d6b220(__int64 a1, float32x4_t* a2, double a3, double a4,
     if (v87 < (float)-LANES128(v84).n128_f32[0]) {
       v87 = -LANES128(v84).n128_f32[0];
     }
-    if (v87 <= LANES128(v84).n128_f32[0]) {
-      LANES128(v84).n128_f32[0] = v87;
-    }
+    LANES128(v84).n128_f32[0] =
+        v87 > LANES128(v84).n128_f32[0] ? LANES128(v84).n128_f32[0] : v87;
     v88 = vmulq_f32(v103, v82);
     v89 = vmulq_f32(v82, v81);
     v90 = vaddq_f32(v105, vmulq_n_f32(v107, LANES128(v84).n128_f32[0]));
@@ -546,9 +546,7 @@ __int64 game_hub_d6b220(__int64 a1, float32x4_t* a2, double a3, double a4,
     if (v91 < (float)-v85) {
       v91 = -v85;
     }
-    if (v91 <= v85) {
-      v85 = v91;
-    }
+    v85 = v91 > v85 ? v85 : v91;
     LANES64(v92).n64_u64[0] =
         LANES64_OF(
             vadd_f32(COERCE_AS(float32x2_t,

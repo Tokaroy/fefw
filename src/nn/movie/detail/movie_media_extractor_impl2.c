@@ -81,7 +81,7 @@ __int64 nn_movie_detail_MediaExtractorImpl_ExtractorWorker(void* this_,
   int v36;
   __int64 v37;
   __int64 v38;
-  __int64 (*v39)(void);
+  __int64 (*v39)(__int64, _QWORD, _QWORD);
   __int64 v40;
   __int64 v41;
   int v42;
@@ -316,7 +316,10 @@ __int64 nn_movie_detail_MediaExtractorImpl_ExtractorWorker(void* this_,
       if (v38 == 0) {
         goto LABEL_137;
       }
-      v39 = *(__int64 (**)(void))(*(_QWORD*)v38 + 112LL);
+      v39 = *(__int64 (**)(__int64, _QWORD, _QWORD))(*(_QWORD*)v38 + 112LL);
+      // Cases 7 and 9 share one call, with the extractor and the payload.
+      v51 = v38;
+      v50 = *(_QWORD*)(v5 + 8);
       goto LABEL_115;
     case 8:
       v40 = *(_QWORD*)(v5 + 8);
@@ -363,9 +366,9 @@ __int64 nn_movie_detail_MediaExtractorImpl_ExtractorWorker(void* this_,
           }
           goto LABEL_138;
         }
-        v39 = *(__int64 (**)(void))(*(_QWORD*)v51 + 128LL);
+        v39 = *(__int64 (**)(__int64, _QWORD, _QWORD))(*(_QWORD*)v51 + 128LL);
       LABEL_115:
-        v49 = v39();
+        v49 = v39(v51, *(_QWORD*)v50, *(unsigned int*)(v50 + 8));
       LABEL_116:
         if ((v49 & 0x3FFFFF) == 0x40100) {
           v10 = 0;

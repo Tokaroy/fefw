@@ -10,7 +10,7 @@ __int64 nn_codec_FDK_get_plt_alt1(_QWORD,
                                   _QWORD) __asm__("nn_codec_FDK_get_plt");
 __int64 nn_codec_FDK_pushBack_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_FDK_pushForward_plt(_QWORD, _QWORD, _QWORD);
-__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD);
+__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_FDKcrcReset_plt(__int64);
 __int64 nn_codec_FDKcrcStartReg_plt(__int64, __int64, int);
 __int64 nn_codec_FDKmemcpy_plt(_QWORD, _QWORD, _QWORD);
@@ -113,7 +113,8 @@ __int64 fdk_aac_libMpegTPDec_src_3a3650(int* a1)
       v8 = 8 * *((unsigned __int16*)a1 + *((unsigned __int8*)a1 + 192) -
                  a1[347] + 141);
       if (a1[26] != 0) {
-        nn_codec_FDK_put_plt(a1 + 16, (unsigned int)a1[14]);
+        nn_codec_FDK_put_plt(a1 + 16, (unsigned int)a1[14],
+                             (unsigned int)a1[15]);
       }
       else {
         nn_codec_FDK_pushBack_plt(a1 + 16, (unsigned int)a1[15], 0);
@@ -152,7 +153,8 @@ __int64 fdk_aac_libMpegTPDec_src_3a3650(int* a1)
         if (a1[347] == 0 && *((_BYTE*)a1 + 178) == 0) {
           v27 = 8 * *((unsigned __int16*)a1 + 94) - 12;
           if (a1[26] != 0) {
-            nn_codec_FDK_put_plt(a1 + 16, (unsigned int)a1[14]);
+            nn_codec_FDK_put_plt(a1 + 16, (unsigned int)a1[14],
+                                 (unsigned int)a1[15]);
           }
           else {
             nn_codec_FDK_pushBack_plt(a1 + 16, (unsigned int)a1[15], 0);
@@ -184,7 +186,7 @@ LABEL_4:
   }
   v4 = a1[342];
   if (a1[26] != 0) {
-    nn_codec_FDK_put_plt(a1 + 16, (unsigned int)a1[14]);
+    nn_codec_FDK_put_plt(a1 + 16, (unsigned int)a1[14], (unsigned int)a1[15]);
     v5 = a1[26];
     *((_QWORD*)a1 + 7) = 0;
     v6 = nn_codec_FDK_getValidBits_plt_alt1(a1 + 16);
@@ -207,7 +209,7 @@ LABEL_4:
     goto LABEL_13;
   }
 LABEL_7:
-  nn_codec_FDK_put_plt(a1 + 16, 0);
+  nn_codec_FDK_put_plt(a1 + 16, 0, (v4 - v6) & 7);
   if (*a1 != 10) {
     return 0;
   }
@@ -216,7 +218,7 @@ LABEL_14:
   if (v10 != 0) {
     v11 = 8 * v10;
     if (a1[26] != 0) {
-      nn_codec_FDK_put_plt(a1 + 16, (unsigned int)a1[14]);
+      nn_codec_FDK_put_plt(a1 + 16, (unsigned int)a1[14], (unsigned int)a1[15]);
     }
     else {
       nn_codec_FDK_pushBack_plt(a1 + 16, (unsigned int)a1[15], 0);
@@ -320,7 +322,8 @@ __int64 fdk_aac_libMpegTPDec_src_3a3e60(__int64 a1, unsigned int* a2)
   v82 = 0;
   v80 = v2 & 0x20;
   if (*(_DWORD*)(a1 + 104) != 0) {
-    nn_codec_FDK_put_plt(a1 + 64, *(unsigned int*)(a1 + 56));
+    nn_codec_FDK_put_plt(a1 + 64, *(unsigned int*)(a1 + 56),
+                         *(unsigned int*)(a1 + 60));
   }
   else {
     nn_codec_FDK_pushBack_plt(a1 + 64, *(unsigned int*)(a1 + 60), 0);
@@ -364,7 +367,8 @@ __int64 fdk_aac_libMpegTPDec_src_3a3e60(__int64 a1, unsigned int* a2)
     if (*(_DWORD*)(a1 + 104) == 0) {
       break;
     }
-    nn_codec_FDK_put_plt(a1 + 64, *(unsigned int*)(a1 + 56));
+    nn_codec_FDK_put_plt(a1 + 64, *(unsigned int*)(a1 + 56),
+                         *(unsigned int*)(a1 + 60));
     *(_QWORD*)(a1 + 56) = 0;
     v13 = nn_codec_FDK_getValidBits_plt_alt1(a1 + 64);
     v14 = *(_DWORD*)(a1 + 1388);
@@ -444,7 +448,8 @@ __int64 fdk_aac_libMpegTPDec_src_3a3e60(__int64 a1, unsigned int* a2)
           v34 = v73;
           if (v73 == -1) {
             if (*(_DWORD*)(a1 + 104) != 0) {
-              nn_codec_FDK_put_plt(a1 + 64, *(unsigned int*)(a1 + 56));
+              nn_codec_FDK_put_plt(a1 + 64, *(unsigned int*)(a1 + 56),
+                                   *(unsigned int*)(a1 + 60));
             }
             else {
               nn_codec_FDK_pushBack_plt(a1 + 64, *(unsigned int*)(a1 + 60), 0);
@@ -475,7 +480,8 @@ __int64 fdk_aac_libMpegTPDec_src_3a3e60(__int64 a1, unsigned int* a2)
               goto LABEL_105;
             }
           LABEL_95:
-            nn_codec_FDK_put_plt(a1 + 64, *(unsigned int*)(a1 + 56));
+            nn_codec_FDK_put_plt(a1 + 64, *(unsigned int*)(a1 + 56),
+                                 *(unsigned int*)(a1 + 60));
             goto LABEL_106;
           }
           v75 = 1;
@@ -498,7 +504,8 @@ __int64 fdk_aac_libMpegTPDec_src_3a3e60(__int64 a1, unsigned int* a2)
             *(_DWORD*)(a1 + 60) = v37 - v83[0];
             goto LABEL_80;
           }
-          nn_codec_FDK_put_plt(a1 + 64, *(unsigned int*)(a1 + 56));
+          nn_codec_FDK_put_plt(a1 + 64, *(unsigned int*)(a1 + 56),
+                               (*(unsigned int*)(a1 + 60)));
         LABEL_79:
           v39 = *(unsigned int*)(a1 + 104);
           *(_QWORD*)(a1 + 56) = 0;
@@ -705,7 +712,8 @@ LABEL_107:
           goto LABEL_155;
         }
       LABEL_153:
-        nn_codec_FDK_put_plt(a1 + 64, *(unsigned int*)(a1 + 56));
+        nn_codec_FDK_put_plt(a1 + 64, *(unsigned int*)(a1 + 56),
+                             *(unsigned int*)(a1 + 60));
         v66 = *(unsigned int*)(a1 + 104);
         *(_QWORD*)(a1 + 56) = 0;
         nn_codec_FDK_pushBack_plt(a1 + 64, v78, v66);
@@ -779,7 +787,8 @@ LABEL_107:
     goto LABEL_118;
   }
 LABEL_124:
-  nn_codec_FDK_put_plt(a1 + 64, *(unsigned int*)(a1 + 56));
+  nn_codec_FDK_put_plt(a1 + 64, *(unsigned int*)(a1 + 56),
+                       *(unsigned int*)(a1 + 60));
   *(_QWORD*)(a1 + 56) = 0;
   v53 = nn_codec_FDK_getValidBits_plt_alt1(a1 + 64);
   v54 = *(_DWORD*)(a1 + 1392);
@@ -825,7 +834,8 @@ LABEL_125:
 LABEL_110:
   if (v47 != 0) {
   LABEL_137:
-    nn_codec_FDK_put_plt(a1 + 64, *(unsigned int*)(a1 + 56));
+    nn_codec_FDK_put_plt(a1 + 64, *(unsigned int*)(a1 + 56),
+                         *(unsigned int*)(a1 + 60));
     goto LABEL_139;
   }
   *(_DWORD*)(a1 + 60) = v48;
@@ -844,7 +854,8 @@ LABEL_140:
   if (v10 == 257) {
   LABEL_12:
     if (*(_DWORD*)(a1 + 104) != 0) {
-      nn_codec_FDK_put_plt(a1 + 64, *(unsigned int*)(a1 + 56));
+      nn_codec_FDK_put_plt(a1 + 64, *(unsigned int*)(a1 + 56),
+                           *(unsigned int*)(a1 + 60));
     }
     else {
       nn_codec_FDK_pushBack_plt(a1 + 64, *(unsigned int*)(a1 + 60), 0);
@@ -869,7 +880,8 @@ LABEL_140:
       v10 = 258;
       goto LABEL_157;
     }
-    nn_codec_FDK_put_plt(a1 + 64, *(unsigned int*)(a1 + 56));
+    nn_codec_FDK_put_plt(a1 + 64, *(unsigned int*)(a1 + 56),
+                         (*(unsigned int*)(a1 + 60)));
   LABEL_98:
     v44 = *(unsigned int*)(a1 + 104);
     *(_QWORD*)(a1 + 56) = 0;

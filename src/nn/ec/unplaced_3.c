@@ -4,7 +4,7 @@
 
 __int64 __cxa_guard_acquire_plt(_QWORD);
 __int64 __cxa_guard_release_plt(_QWORD);
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 memset_plt(void* this_, void*, int, unsigned __int64);
 __int64 nn_ec_3fbd90(__int64);
 __int64 nn_ec_detail_ShopServiceAccessServer_ProxyStore_GetInstance_plt(void);
@@ -29,6 +29,9 @@ extern __int64 SdkData_f2a850;
 __int64 nn_ec_InitializeShopServiceAccessorForApplet(__int64 a1, __int64 a2,
                                                      __int64 a3,
                                                      unsigned __int64 a4);
+extern _UNKNOWN* SdkData_e4c300;
+extern __int64 SdkData_e88040;
+__int64 SdkRoutine_3fbe40();
 
 __int64 nn_ec_InitializeShopServiceAccessorForApplet(__int64 a1, __int64 a2,
                                                      __int64 a3,
@@ -55,7 +58,8 @@ __int64 nn_ec_InitializeShopServiceAccessorForApplet(__int64 a1, __int64 a2,
          1) == 0 &&
         (unsigned int)__cxa_guard_acquire_plt(&SdkData_f2a7c0) != 0) {
       nn_ec_detail_ShopServiceAccessServer_Proxy_Proxy_plt(&SdkData_f2a7d0);
-      fw_rtld_RegisterCrtDestructor();
+      fw_rtld_RegisterCrtDestructor(SdkData_e88040, (__int64)&SdkData_f2a7d0,
+                                    (__int64)&SdkData_e4c300);
       __cxa_guard_release_plt(&SdkData_f2a7c0);
     }
     if ((atomic_load_explicit((atomic_uchar* volatile)&SdkData_f2a7c8,
@@ -64,7 +68,9 @@ __int64 nn_ec_InitializeShopServiceAccessorForApplet(__int64 a1, __int64 a2,
       v12 = __cxa_guard_acquire_plt(&SdkData_f2a7c8);
       if ((_DWORD)v12 != 0) {
         nn_ec_3fbd90(v12);
-        fw_rtld_RegisterCrtDestructor();
+        fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_3fbe40,
+                                      (__int64)&SdkData_f2a850,
+                                      (__int64)&SdkData_e4c300);
         __cxa_guard_release_plt(&SdkData_f2a7c8);
       }
     }

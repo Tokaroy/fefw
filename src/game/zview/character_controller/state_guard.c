@@ -95,11 +95,11 @@ __int64 StateGuard_Unknown5(_QWORD* a1)
     (*(void (**)(__int64))(*(_QWORD*)v6 + 16LL))(v6);
     std___1___shared_weak_count___release_weak(v6);
   }
-  StateActionBase_d48970(a1, 0.4);
+  StateActionBase_d48970(a1, 0.4f);
   if (v3 != 0) {
     v7 = *(float*)(v3 + 384);
-    if (v7 < 0.3) {
-      v7 = 0.3;
+    if (v7 < 0.3f) {
+      v7 = 0.3f;
     }
     *(float*)(v3 + 384) = v7;
   }

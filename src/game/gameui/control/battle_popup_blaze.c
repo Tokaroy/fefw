@@ -1,6 +1,11 @@
 #include "decomp/pseudo_helpers.h"
+#include "decomp/pseudo_float.h"
 
 #pragma GCC visibility push(hidden)
+
+struct PseudoSret {
+  _QWORD words[3];
+};
 
 __int64 GameRoutine_1563f90(_QWORD, _QWORD);
 __int64 GameRoutine_1564060(_QWORD);
@@ -12,7 +17,7 @@ extern __int64 (*game_gameui_control_BattlePopupBlaze_vtable[])();
 extern __int64 (*game_gameui_control_BattlePopup_vtable)();
 extern __int64 (*ui_ILayoutControl_vtable)();
 extern __int64 fw_memory_g_heap_manager_ptr;
-float BattlePopupBlaze_18c1590(__int64 a1);
+_FLOAT2 BattlePopupBlaze_18c1590(__int64 a1);
 __int64 BattlePopupBlaze_18c1610(__int64* a1);
 __int64
 BattlePopupBlaze_18c2b80_alt1(__int64 a1) __asm__("BattlePopupBlaze_18c2b80");
@@ -102,9 +107,9 @@ __int64 game_18ca1f0(__int64 result, float);
 __int64 game_18ca380(__int64, float);
 __int64 game_18ca430(__int64);
 __int64 game_map_18c5300(__int64, __int64, char);
-__int64 snd_playAt_ff5f0_alt1(__int64, __int64, __int64, __int64, unsigned int,
-                              unsigned int, int, float,
-                              float) __asm__("snd_playAt_ff5f0");
+struct PseudoSret snd_playAt_ff5f0_alt1(__int64, __int64, __int64, __int64,
+                                        unsigned int, unsigned int, int, float,
+                                        float) __asm__("snd_playAt_ff5f0");
 bool LayoutAccessor_1563380(__int64*, __int64, char);
 extern _UNKNOWN* GameData_212c540;
 extern _UNKNOWN* GameData_212c548;
@@ -421,18 +426,22 @@ __attribute__((swiftcall)) void BattlePopupBlaze_18c12f0(PSEUDO_X8 x8_,
   }
 }
 
-float BattlePopupBlaze_18c1590(__int64 a1)
+_FLOAT2 BattlePopupBlaze_18c1590(__int64 a1)
 {
   __int64 v2;
-  float v3;
+  __int64 v3;
+  _FLOAT2 result;
 
   v2 = ui_LayoutAccessor_GetPane(a1 + 80, "T_Txt");
   if (v2 == 0) {
-    return *(float*)(*(_QWORD*)(*(_QWORD*)(a1 + 8) + 24LL) + 80LL);
+    return *(_FLOAT2*)(*(_QWORD*)(*(_QWORD*)(a1 + 8) + 24LL) + 80LL);
   }
-  v3 = *(float*)(v2 + 80);
-  ui_LayoutAccessor_GetPane(a1 + 80, "T_Num");
-  return v3;
+  result = *(_FLOAT2*)(v2 + 80);
+  v3 = ui_LayoutAccessor_GetPane(a1 + 80, "T_Num");
+  if (v3 != 0) {
+    result.f[1] = PSEUDO_ROUNDED(result.f[1] * 0.5f) + *(float*)(v3 + 84);
+  }
+  return result;
 }
 
 __int64 BattlePopupBlaze_18c1610(__int64* a1)
@@ -556,6 +565,7 @@ void BattlePopupBlaze_18c1660(__int64 a1, long double a2, long double a3)
     int v105;
   } v103_;
   const char* v106[2];
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64* v107;
     __int64 v108;
@@ -568,6 +578,7 @@ void BattlePopupBlaze_18c1660(__int64 a1, long double a2, long double a3)
     __int64 v114;
     __int64 v115;
     __int64 v116;
+    char gap80_[120];
   } v107_;
 
   v57 = COERCE_AS(__typeof__(v57),
@@ -1659,17 +1670,22 @@ __int64 BattlePopupBlaze_18c2620(__int64 a1, long double a2)
   __int64 v8;
   __int128 v9;
   __int64 v11;
-  __int64* v12;
-  __int64 v13;
-  int v14;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64* v12;
+    __int64 v13;
+    int v14;
+  } v12_;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v15;
     __int64 v16;
+    char gap16_[184];
   } v15_;
 
-  v12 = (__int64*)"L_Gauge";
-  v13 = 7;
-  GameRoutine_1573280((void*)(&v15_.v15), a1 + 80, &v12, a2);
+  v12_.v12 = (__int64*)"L_Gauge";
+  v12_.v13 = 7;
+  GameRoutine_1573280((void*)(&v15_.v15), a1 + 80, &v12_.v12, a2);
   if (v15_.v16 != 0) {
     v3 = std___1___shared_weak_count_lock(v15_.v16);
     v4 = v15_.v15;
@@ -1718,13 +1734,13 @@ LABEL_21:
   LayoutAccessor_1562680(a1 + 80, "In", v6);
   if (*(_BYTE*)(a1 + 344) == 1) {
     v9 = *(_OWORD*)(a1 + 192);
-    v13 = *(_QWORD*)(a1 + 192);
-    v14 = DWORD2(v9);
-    v12 = GameData_212d1e0[0] + 2;
+    v12_.v13 = *(_QWORD*)(a1 + 192);
+    v12_.v14 = DWORD2(v9);
+    v12_.v12 = GameData_212d1e0[0] + 2;
     snd_Fade_Fade_10c830(&v15_.v15, 0.0);
     snd_playAt_ff5f0((void*)(&v11), "SE_SYS_BrazeGauge_Resist",
-                     "SE_SYS_BrazeGauge_Resist", &v12, &v15_.v15, 0, 65537, 0,
-                     0.0, 1.0);
+                     "SE_SYS_BrazeGauge_Resist", &v12_.v12, &v15_.v15, 0, 65537,
+                     0, 0.0, 1.0);
     snd_Fade_Destroy_Fade(&v15_.v15);
   }
   return (*(__int64 (**)(__int64, __int64))(*(_QWORD*)a1 + 40LL))(a1, 1);
@@ -1736,9 +1752,11 @@ __int64 BattlePopupBlaze_18c2800(__int64 result)
   __int64 v4;
   __int64 v5;
   _QWORD v6[2];
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v7;
     __int64 v8;
+    char gap16_[184];
   } v7_;
 
   if (*(_DWORD*)(result + 276) != 7) {

@@ -18,9 +18,9 @@ __int64 GameRoutine_10bc1a0(__int64, long double, long double, long double,
 __int64 GameRoutine_14a5020(_QWORD, _QWORD);
 __int64 GameRoutine_156ddc0(unsigned int, __int64);
 __int64 GameRoutine_1a09c70(_QWORD);
-__int64 GameRoutine_1a0a550();
+float GameRoutine_1a0a550(float, float);
 __int64 GameRoutine_1a0b950(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 __cxa_guard_acquire(_QWORD, long double, long double, long double,
                             long double);
 __int64 __cxa_guard_acquire_alt1(_QWORD);
@@ -28,14 +28,14 @@ __int64 __cxa_guard_release(_QWORD);
 __int64 eft_EmitterSetHandle_Get_5b6700(_QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_templates_14a51c0(_QWORD, _QWORD, _QWORD);
-__int64 nn_mem_StandardAllocator_Free(_QWORD);
+__int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 __int64 std___1___hash_memory(_QWORD, _QWORD);
 __int64 std___1___shared_weak_count_lock(_QWORD);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
 __int64 wld_a78840(__int64 result, __int64, __int64, int);
 __n128 KeyIcon_17aa380(__int64, __int64, unsigned int);
-__n128 nn_mem_StandardAllocator_Free_alt1(_QWORD);
-__n128 std___1___shared_weak_count___release_weak();
+__n128 nn_mem_StandardAllocator_Free_alt1(_QWORD, _QWORD);
+__n128 std___1___shared_weak_count___release_weak(_QWORD);
 extern _UNKNOWN* GameData_212c188;
 extern _UNKNOWN* GameData_212c190;
 extern _UNKNOWN* GameData_212c2f0;
@@ -50,14 +50,17 @@ void Registration_a5aca0(__int64);
 void __attribute__((noreturn)) GameRoutine_14a3c30(_QWORD);
 void __attribute__((noreturn)) GameRoutine_60a210(_QWORD);
 void game_156c5d0(__int64, __int64, char, __n128);
-int8x8_t* game_d39b90(int8x8_t* result, _QWORD* a2, float a3);
+void game_d39b90(int8x8_t* result, _QWORD* a2, float a3);
 _QWORD* game_10bce10(__int64 a1, long double a2, long double a3, long double a4,
                      long double a5, double a6);
 __int64 game_14a3260(__int64 result, char a2);
 __n128 game_159da00(__int64** a1, unsigned int a2, unsigned int a3,
                     long double a4);
+extern _UNKNOWN* GameData_1f50948;
+extern __int64 (*GameData_212e358[2])();
 
-int8x8_t* game_d39b90(int8x8_t* result, _QWORD* a2, float a3)
+// Returns nothing, x0 is whatever the powf call left.
+void game_d39b90(int8x8_t* result, _QWORD* a2, float a3)
 {
   int8x8_t* v4;
   float v5;
@@ -109,21 +112,22 @@ int8x8_t* game_d39b90(int8x8_t* result, _QWORD* a2, float a3)
   int8x8_t v51;
   float v52;
   int8x8_t v53;
+  float v54;
 
-  v8 = COERCE_AS(__typeof__(v8), PSEUDO_REGISTER(float, "s0", "=w"));
+  v8 = COERCE_AS(__typeof__(v8), COERCE_AS(float, a3));
   v4 = result;
   v5 = (float)((float)(-0x1.d6e1480000000p+4f * COERCE_FLOAT(*a2)) *
                COERCE_FLOAT(*a2)) /
        (float)(a3 * (float)(a3 + a3));
   v6 = COERCE_FLOAT(*a2) / v5;
-  if ((float)((float)((float)-(float)(v5 - COERCE_FLOAT(HIDWORD(*a2))) / v5) +
-              (float)((float)(v6 * v6) * 0x1.0000000000000p-2f)) < 0x0.0p+0f) {
+  v54 = (float)((float)-(float)(v5 - COERCE_FLOAT(HIDWORD(*a2))) / v5) +
+        (float)((float)(v6 * v6) * 0x1.0000000000000p-2f);
+  if (v54 < 0x0.0p+0f) {
     v7 = 0;
     LANES64(*(result)).n64_u8[0] = 0;
     goto LABEL_34;
   }
-  result = (int8x8_t*)GameRoutine_1a0a550(),
-  v8 = COERCE_AS(__typeof__(v8), PSEUDO_REGISTER(float, "s0", "=w"));
+  v8 = GameRoutine_1a0a550(v54, 0x1.0000000000000p-1f);
   v11 = v8 - (float)(v6 * 0x1.0000000000000p-1f);
   if (v11 >= 0x0.0p+0f) {
     if (v11 > 0x1.0000000000000p+0f) {
@@ -500,7 +504,6 @@ LABEL_17:
           .n64_u64[0];
 LABEL_34:
   LANES64(v4[1]).n64_u8[0] = v7;
-  return result;
 }
 
 _QWORD* game_10bce10(__int64 a1, long double a2, long double a3, long double a4,
@@ -644,7 +647,8 @@ _QWORD* game_10bce10(__int64 a1, long double a2, long double a3, long double a4,
                                           *(long double*)&v33) != 0) {
       Registration_a5aca0((__int64)&GameData_21fdd90);
       v26 = v24 + 19;
-      GameRoutine_2b0();
+      GameRoutine_2b0((__int64)GameData_212e358[0], (__int64)&GameData_21fdd90,
+                      (__int64)&GameData_1f50948);
       __cxa_guard_release(&GameData_21fde98);
     }
     result =
@@ -798,7 +802,7 @@ __int64 game_14a3260(__int64 result, char a2)
           if (*(_QWORD*)(v51 + 200) == 0) {
             v52 = 56;
           }
-          return nn_mem_StandardAllocator_Free(v51 + v52);
+          return nn_mem_StandardAllocator_Free(v51 + v52, v26);
         }
         return result;
       }
@@ -841,7 +845,7 @@ __int64 game_14a3260(__int64 result, char a2)
           else {
             v39 = 56;
           }
-          nn_mem_StandardAllocator_Free(*v27 + v39);
+          nn_mem_StandardAllocator_Free(*v27 + v39, v26);
         }
         v29 = v38;
       }
@@ -888,7 +892,7 @@ __int64 game_14a3260(__int64 result, char a2)
           else {
             v48 = 56;
           }
-          nn_mem_StandardAllocator_Free(*v27 + v48);
+          nn_mem_StandardAllocator_Free(*v27 + v48, v26);
         }
       LABEL_38:
         v54 = v28;
@@ -1034,7 +1038,7 @@ __n128 game_159da00(__int64** a1, unsigned int a2, unsigned int a3,
     (*(void (**)(__int64))(*(_QWORD*)v9 + 16LL))(v9),
         result =
             COERCE_AS(__typeof__(result), PSEUDO_REGISTER(__n128, "v0", "=w"));
-    std___1___shared_weak_count___release_weak(),
+    std___1___shared_weak_count___release_weak(v9),
         result =
             COERCE_AS(__typeof__(result), PSEUDO_REGISTER(__n128, "v0", "=w"));
     if (v12) {
@@ -1103,7 +1107,7 @@ LABEL_19:
     (*(void (**)(__int64))(*(_QWORD*)v21 + 16LL))(v21),
         result =
             COERCE_AS(__typeof__(result), PSEUDO_REGISTER(__n128, "v0", "=w"));
-    std___1___shared_weak_count___release_weak(),
+    std___1___shared_weak_count___release_weak(v21),
         result =
             COERCE_AS(__typeof__(result), PSEUDO_REGISTER(__n128, "v0", "=w"));
     if (v20 == nullptr) {
@@ -1119,7 +1123,7 @@ LABEL_19:
   result = COERCE_AS(__typeof__(result), PSEUDO_REGISTER(__n128, "v0", "=w"));
   v23 = v30_.v30;
   if (v30_.v31 != 0) {
-    std___1___shared_weak_count___release_weak(),
+    std___1___shared_weak_count___release_weak(v30_.v31),
         result =
             COERCE_AS(__typeof__(result), PSEUDO_REGISTER(__n128, "v0", "=w"));
   }
@@ -1134,7 +1138,7 @@ LABEL_19:
           v22, *(long double*)&result),
           result = COERCE_AS(__typeof__(result),
                              PSEUDO_REGISTER(__n128, "v0", "=w"));
-      return std___1___shared_weak_count___release_weak();
+      return std___1___shared_weak_count___release_weak(v22);
     }
     return result;
   }
@@ -1167,7 +1171,7 @@ LABEL_44:
       v29 = 56;
     }
     result = nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v29);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v29, (__int64)v30_.v32);
   }
   if (v22 != 0) {
     goto LABEL_56;

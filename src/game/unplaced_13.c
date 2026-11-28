@@ -5,7 +5,8 @@
 #pragma GCC visibility push(hidden)
 
 _QWORD* GameRoutine_64df20(_QWORD*, __int64, unsigned __int64);
-_QWORD* GameRoutine_6bfb40(float*, unsigned __int64*, __int64*, __int64*);
+unsigned __int128 GameRoutine_6bfb40(float*, unsigned __int64*, __int64*,
+                                     __int64*);
 _QWORD* GameRoutine_6c0100(__int64, unsigned __int64, __int64*);
 _QWORD* VariableAssign_62dbb0(_QWORD*, __int64, unsigned __int64);
 _QWORD* game_map_Mind_SetTargetList(__int64, _QWORD*);
@@ -142,7 +143,7 @@ __int64 game_HasSkill(_QWORD*, unsigned int*);
 __int64 game_HashString(__int64 result);
 __int64 game_ProcInst_Register(__int64);
 __int64 game_Unit_Destroy_Unit(__int64);
-__int64 game_Unit_GetParam(__int64);
+__int64 game_Unit_GetParam(_QWORD, _QWORD, _QWORD);
 __int64 game_VariableManager_SetFlag(__int64 result, int);
 __int64 game_character_CharacterAnimatorSound_CharacterAnimatorSound(_QWORD*,
                                                                      _QWORD*,
@@ -2568,6 +2569,7 @@ void game_6b98c0(const char* a1, char a2)
   struct {
     __int64 v304;
     __int64 v305;
+    char gap10_[8];
   } v304_;
   __int64 v306;
   struct {
@@ -2587,15 +2589,8 @@ void game_6b98c0(const char* a1, char a2)
     __int64* v316;
   } v314_;
   int v317[4];
-
-  v124 = COERCE_AS(__typeof__(v124),
-                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v128 = COERCE_AS(__typeof__(v128),
-                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v131 = COERCE_AS(__typeof__(v131),
-                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v134 = COERCE_AS(__typeof__(v134),
-                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  // The emplace returns its node in x0 and the inserted flag in x1.
+  unsigned __int128 v318;
   GameData_21ca258 = a2;
   if (*GameData_212c770[0] == 0 || game_GameModeData_instance_ == 0 ||
       (*(_BYTE*)(game_GameModeData_instance_ + 92) & 2) == 0) {
@@ -2614,15 +2609,7 @@ void game_6b98c0(const char* a1, char a2)
       }
     }
   LABEL_10:
-    v9 = game_gmap_SpotMgr_GetCurrentSpot(),
-    v124 = COERCE_AS(__typeof__(v124),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-    v128 = COERCE_AS(__typeof__(v128),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-    v131 = COERCE_AS(__typeof__(v131),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-    v134 = COERCE_AS(__typeof__(v134),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v9 = game_gmap_SpotMgr_GetCurrentSpot();
     if (v9 != nullptr) {
       goto LABEL_16;
     }
@@ -2653,24 +2640,8 @@ LABEL_16:
     LODWORD(v13) = 2;
   }
   else {
-    TroopMgr_134b820((void*)(&v312_.v312), (__int64)v9),
-        v124 = COERCE_AS(__typeof__(v124),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v128 = COERCE_AS(__typeof__(v128),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v131 = COERCE_AS(__typeof__(v131),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v134 = COERCE_AS(__typeof__(v134),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v11 = (__int64 (**)(void))v312_.v312,
-    v124 = COERCE_AS(__typeof__(v124),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-    v128 = COERCE_AS(__typeof__(v128),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-    v131 = COERCE_AS(__typeof__(v131),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-    v134 = COERCE_AS(__typeof__(v134),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    TroopMgr_134b820((void*)(&v312_.v312), (__int64)v9);
+    v11 = (__int64 (**)(void))v312_.v312;
     v12 = v312_.v313;
     v13 = (v312_.v313 - v312_.v312) >> 3;
     if (v312_.v312 != 0) {
@@ -2680,15 +2651,7 @@ LABEL_16:
         v14 = 56;
       }
       nn_mem_StandardAllocator_Free(
-          *(_QWORD*)fw_memory_g_heap_manager_ptr + v14, v312_.v312),
-          v124 = COERCE_AS(__typeof__(v124),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v128 = COERCE_AS(__typeof__(v128),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v131 = COERCE_AS(__typeof__(v131),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v134 = COERCE_AS(__typeof__(v134),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+          *(_QWORD*)fw_memory_g_heap_manager_ptr + v14, v312_.v312);
     }
     if ((__int64 (**)(void))v12 == v11) {
       goto LABEL_22;
@@ -2697,48 +2660,16 @@ LABEL_16:
 LABEL_23:
   GameData_21ca25c = v13;
   if (a1 == nullptr) {
-    GameRoutine_6bebe0((_QWORD*)(*GameData_212ce58 + 8)),
-        v124 = COERCE_AS(__typeof__(v124),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v128 = COERCE_AS(__typeof__(v128),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v131 = COERCE_AS(__typeof__(v131),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v134 = COERCE_AS(__typeof__(v134),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    GameRoutine_6bebe0((_QWORD*)(*GameData_212ce58 + 8));
     return;
   }
   BYTE1(v301[2]) = 0;
   WORD1(v301[2]) = 0;
   HIDWORD(v301[2]) = 0;
   strcpy((char*)v301, " GameData/Dispos/");
-  v15 = strlen(a1),
-  v124 = COERCE_AS(__typeof__(v124),
-                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v128 = COERCE_AS(__typeof__(v128),
-                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v131 = COERCE_AS(__typeof__(v131),
-                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v134 = COERCE_AS(__typeof__(v134),
-                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  GameRoutine_1a09ce0((__int64)v301, a1, v15),
-      v124 = COERCE_AS(__typeof__(v124),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v128 = COERCE_AS(__typeof__(v128),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v131 = COERCE_AS(__typeof__(v131),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v134 = COERCE_AS(__typeof__(v134),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  GameRoutine_1a09ce0((__int64)v301, ".bin", 4u),
-      v124 = COERCE_AS(__typeof__(v124),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v128 = COERCE_AS(__typeof__(v128),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v131 = COERCE_AS(__typeof__(v131),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v134 = COERCE_AS(__typeof__(v134),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v15 = strlen(a1);
+  GameRoutine_1a09ce0((__int64)v301, a1, v15);
+  GameRoutine_1a09ce0((__int64)v301, ".bin", 4u);
   if ((v301[0] & 1) != 0) {
     v16 = (const char*)v301[2];
   }
@@ -2746,25 +2677,9 @@ LABEL_23:
     v16 = (char*)v301 + 1;
   }
   v17 = *GameData_212ce58;
-  v18 = strlen(v16),
-  v124 = COERCE_AS(__typeof__(v124),
-                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v128 = COERCE_AS(__typeof__(v128),
-                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v131 = COERCE_AS(__typeof__(v131),
-                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v134 = COERCE_AS(__typeof__(v134),
-                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v18 = strlen(v16);
   if (v18 >= 0xFFFFFFFFFFFFFFF7LL) {
-    String_60a1d0(),
-        v124 = COERCE_AS(__typeof__(v124),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v128 = COERCE_AS(__typeof__(v128),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v131 = COERCE_AS(__typeof__(v131),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v134 = COERCE_AS(__typeof__(v134),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    String_60a1d0();
   }
   v19 = v18;
   if (v18 >= 0x17) {
@@ -2775,15 +2690,7 @@ LABEL_23:
       v21 = (v18 | 7) + 1;
     }
     v20 = (char*)fw_memory_HeapManager_Allocate(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr, v21, 16, 0),
-    v124 = COERCE_AS(__typeof__(v124),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-    v128 = COERCE_AS(__typeof__(v128),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-    v131 = COERCE_AS(__typeof__(v131),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-    v134 = COERCE_AS(__typeof__(v134),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+        *(_QWORD*)fw_memory_g_heap_manager_ptr, v21, 16, 0);
     v302_.v302[1] = v19;
     v302_.v303 = v20;
     v302_.v302[0] = v21 | 1;
@@ -2795,35 +2702,11 @@ LABEL_23:
       goto LABEL_37;
     }
   }
-  memcpy((__int64)v20, (__int64)v16, v19),
-      v124 = COERCE_AS(__typeof__(v124),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v128 = COERCE_AS(__typeof__(v128),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v131 = COERCE_AS(__typeof__(v131),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v134 = COERCE_AS(__typeof__(v134),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  memcpy((__int64)v20, (__int64)v16, v19);
 LABEL_37:
   v20[v19] = 0;
-  Manager_66c4e0((void*)((__int64)&v304_.v304), (unsigned __int8*)v302_.v302),
-      v124 = COERCE_AS(__typeof__(v124),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v128 = COERCE_AS(__typeof__(v128),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v131 = COERCE_AS(__typeof__(v131),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v134 = COERCE_AS(__typeof__(v134),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  GameRoutine_6bebe0((_QWORD*)(v17 + 8)),
-      v124 = COERCE_AS(__typeof__(v124),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v128 = COERCE_AS(__typeof__(v128),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v131 = COERCE_AS(__typeof__(v131),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v134 = COERCE_AS(__typeof__(v134),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  Manager_66c4e0((void*)((__int64)&v304_.v304), (unsigned __int8*)v302_.v302);
+  GameRoutine_6bebe0((_QWORD*)(v17 + 8));
   v22 = v304_.v304;
   v23 = v304_.v305;
   v307_.v309 = nullptr;
@@ -2848,26 +2731,10 @@ LABEL_37:
       else {
         v28 = (const char*)(v22 + 1);
       }
-      v29 = hub_AcquireTableResource((_QWORD*)(v17 + 8), v28),
-      v124 = COERCE_AS(__typeof__(v124),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v128 = COERCE_AS(__typeof__(v128),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v131 = COERCE_AS(__typeof__(v131),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v134 = COERCE_AS(__typeof__(v134),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+      v29 = hub_AcquireTableResource((_QWORD*)(v17 + 8), v28);
       if (v29 != 0) {
         v30 = v29;
-        v31 = game_HashString((__int64)&GameData_1a85358),
-        v124 = COERCE_AS(__typeof__(v124),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v128 = COERCE_AS(__typeof__(v128),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v131 = COERCE_AS(__typeof__(v131),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v134 = COERCE_AS(__typeof__(v134),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+        v31 = game_HashString((__int64)&GameData_1a85358);
         if (v31 != 0) {
           v32 = *(_QWORD**)(v30 + 808);
           v33 = v32[2];
@@ -2938,19 +2805,7 @@ LABEL_37:
                       v48 = ((__int64)v44 - v46) >> 3;
                       v49 = v48 + 1;
                       if ((unsigned __int64)(v48 + 1) >> 61 != 0) {
-                        GameRoutine_60e910(),
-                            v124 = COERCE_AS(__typeof__(v124),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v128 = COERCE_AS(__typeof__(v128),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v131 = COERCE_AS(__typeof__(v131),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v134 = COERCE_AS(__typeof__(v134),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r"));
+                        GameRoutine_60e910();
                       }
                       v50 = v43 - v46;
                       if (v50 >> 2 > v49) {
@@ -2967,19 +2822,7 @@ LABEL_37:
                           goto LABEL_485;
                         }
                         v52 = fw_memory_HeapManager_Allocate(*v26, 8 * v51, 16,
-                                                             0),
-                        v124 = COERCE_AS(
-                            __typeof__(v124),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                        v128 = COERCE_AS(
-                            __typeof__(v128),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                        v131 = COERCE_AS(
-                            __typeof__(v131),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                        v134 = COERCE_AS(
-                            __typeof__(v134),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                                                             0);
                         v41 = v293;
                       }
                       else {
@@ -2990,19 +2833,7 @@ LABEL_37:
                       v55 = (__int64)&v47[v52 + -8 * v48];
                       *(_QWORD*)&v47[v52] = v41;
                       v45 = (__int64)&v47[v52 + 8];
-                      memcpy(v55, v46, v54),
-                          v124 = COERCE_AS(
-                              __typeof__(v124),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                          v128 = COERCE_AS(
-                              __typeof__(v128),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                          v131 = COERCE_AS(
-                              __typeof__(v131),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                          v134 = COERCE_AS(
-                              __typeof__(v134),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                      memcpy(v55, v46, v54);
                       *(_QWORD*)(v296 + 40) = v55;
                       *(_QWORD*)(v296 + 48) = v45;
                       *(_QWORD*)(v296 + 56) = v53;
@@ -3015,19 +2846,7 @@ LABEL_37:
                           v56 = 56;
                         }
                         nn_mem_StandardAllocator_Free(
-                            *(_QWORD*)fw_memory_g_heap_manager_ptr + v56, v46),
-                            v124 = COERCE_AS(__typeof__(v124),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v128 = COERCE_AS(__typeof__(v128),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v131 = COERCE_AS(__typeof__(v131),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v134 = COERCE_AS(__typeof__(v134),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r"));
+                            *(_QWORD*)fw_memory_g_heap_manager_ptr + v56, v46);
                       }
                       v41 = v293;
                     }
@@ -3048,19 +2867,7 @@ LABEL_37:
                             goto LABEL_191;
                           }
                           v61 = *(unsigned __int16*)(v60 + 22) + 1LL;
-                          v62 = fw_memory_HeapManager_Allocate(*v26, 24, 16, 0),
-                          v124 = COERCE_AS(
-                              __typeof__(v124),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                          v128 = COERCE_AS(
-                              __typeof__(v128),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                          v131 = COERCE_AS(
-                              __typeof__(v131),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                          v134 = COERCE_AS(
-                              __typeof__(v134),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                          v62 = fw_memory_HeapManager_Allocate(*v26, 24, 16, 0);
                           *(_DWORD*)(v62 + 16) = v61;
                           v63 = (_QWORD*)v62;
                           *(_DWORD*)(v62 + 20) = v57;
@@ -3073,23 +2880,7 @@ LABEL_37:
                               v64 = 56;
                             }
                             nn_mem_StandardAllocator_Free(*v26 + v64,
-                                                          (__int64)v63),
-                                v124 = COERCE_AS(
-                                    __typeof__(v124),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v128 = COERCE_AS(
-                                    __typeof__(v128),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v131 = COERCE_AS(
-                                    __typeof__(v131),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v134 = COERCE_AS(
-                                    __typeof__(v134),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r"));
+                                                          (__int64)v63);
                             v17 = v296;
                           }
                           else {
@@ -3130,19 +2921,7 @@ LABEL_37:
                             }
                             ++*(_QWORD*)(v296 + 192);
                           }
-                          v71 = (__int64 (***)(void))&v312_.v312,
-                          v124 = COERCE_AS(
-                              __typeof__(v124),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                          v128 = COERCE_AS(
-                              __typeof__(v128),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                          v131 = COERCE_AS(
-                              __typeof__(v131),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                          v134 = COERCE_AS(
-                              __typeof__(v134),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                          v71 = (__int64 (***)(void))&v312_.v312;
                           v312_.v312 = (signed __int64)GameData_1f91370;
                           v312_.v313 = (unsigned __int64)v24;
                           v314_.v316 = &v312_.v312;
@@ -3156,58 +2935,14 @@ LABEL_37:
                             *(_QWORD*)v317 = v73;
                             if (v314_.v316 == nullptr) {
                             LABEL_483:
-                              GameRoutine_60a310(),
-                                  v124 = COERCE_AS(
-                                      __typeof__(v124),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v128 = COERCE_AS(
-                                      __typeof__(v128),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v131 = COERCE_AS(
-                                      __typeof__(v131),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v134 = COERCE_AS(
-                                      __typeof__(v134),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r"));
+                              GameRoutine_60a310();
                             }
                             (*(void (**)(__int64*, int*))(*v314_.v316 + 48))(
-                                v314_.v316, v317),
-                                v124 = COERCE_AS(
-                                    __typeof__(v124),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v128 = COERCE_AS(
-                                    __typeof__(v128),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v131 = COERCE_AS(
-                                    __typeof__(v131),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v134 = COERCE_AS(
-                                    __typeof__(v134),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r"));
+                                v314_.v316, v317);
                             v73 += 328;
                             --v72;
                           } while (v72 != 0);
-                          v71 = (__int64 (***)(void))v314_.v316,
-                          v124 = COERCE_AS(
-                              __typeof__(v124),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                          v128 = COERCE_AS(
-                              __typeof__(v128),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                          v131 = COERCE_AS(
-                              __typeof__(v131),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                          v134 = COERCE_AS(
-                              __typeof__(v134),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                          v71 = (__int64 (***)(void))v314_.v316;
                           if (v314_.v316 == &v312_.v312) {
                             v74 = 4;
                             v26 = (__int64*)fw_memory_g_heap_manager_ptr;
@@ -3217,23 +2952,7 @@ LABEL_37:
                           if (v314_.v316 != nullptr) {
                             v74 = 5;
                           LABEL_124:
-                            ((__int64 (*)(__int64))(*v71)[v74])((__int64)v71),
-                                v124 = COERCE_AS(
-                                    __typeof__(v124),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v128 = COERCE_AS(
-                                    __typeof__(v128),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v131 = COERCE_AS(
-                                    __typeof__(v131),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v134 = COERCE_AS(
-                                    __typeof__(v134),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r"));
+                            ((__int64 (*)(__int64))(*v71)[v74])((__int64)v71);
                           }
                           if (v57 < 1) {
                             goto LABEL_150;
@@ -3265,23 +2984,7 @@ LABEL_37:
                                                    *(_QWORD*)(v17 + 64)) >>
                                          3;
                             GameRoutine_60f380((__int64)&v307_.v307, v317, v317,
-                                               &v312_.v312),
-                                v124 = COERCE_AS(
-                                    __typeof__(v124),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v128 = COERCE_AS(
-                                    __typeof__(v128),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v131 = COERCE_AS(
-                                    __typeof__(v131),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v134 = COERCE_AS(
-                                    __typeof__(v134),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r"));
+                                               &v312_.v312);
                             v84 = *(__int64**)(v17 + 72);
                             v83 = *(_QWORD*)(v17 + 80);
                             if ((unsigned __int64)v84 < v83) {
@@ -3308,43 +3011,11 @@ LABEL_37:
                               if (v91 != 0) {
                                 if (v91 >> 61 == 0) {
                                   v92 = fw_memory_HeapManager_Allocate(
-                                      *v26, 8 * v91, 16, 0),
-                                  v124 = COERCE_AS(
-                                      __typeof__(v124),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v128 = COERCE_AS(
-                                      __typeof__(v128),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v131 = COERCE_AS(
-                                      __typeof__(v131),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v134 = COERCE_AS(
-                                      __typeof__(v134),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r"));
+                                      *v26, 8 * v91, 16, 0);
                                   goto LABEL_162;
                                 }
                               LABEL_485:
-                                GameRoutine_60a210(),
-                                    v124 = COERCE_AS(
-                                        __typeof__(v124),
-                                        PSEUDO_REGISTER(unsigned long long,
-                                                        "x1", "=r")),
-                                    v128 = COERCE_AS(
-                                        __typeof__(v128),
-                                        PSEUDO_REGISTER(unsigned long long,
-                                                        "x1", "=r")),
-                                    v131 = COERCE_AS(
-                                        __typeof__(v131),
-                                        PSEUDO_REGISTER(unsigned long long,
-                                                        "x1", "=r")),
-                                    v134 = COERCE_AS(
-                                        __typeof__(v134),
-                                        PSEUDO_REGISTER(unsigned long long,
-                                                        "x1", "=r"));
+                                GameRoutine_60a210();
                               }
                               v92 = 0;
                             LABEL_162:
@@ -3353,23 +3024,7 @@ LABEL_37:
                               v95 = (__int64)&v87[v92 + -8 * v88];
                               *(_QWORD*)&v87[v92] = v60;
                               v85 = (__int64)&v87[v92 + 8];
-                              memcpy(v95, v86, v94),
-                                  v124 = COERCE_AS(
-                                      __typeof__(v124),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v128 = COERCE_AS(
-                                      __typeof__(v128),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v131 = COERCE_AS(
-                                      __typeof__(v131),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v134 = COERCE_AS(
-                                      __typeof__(v134),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r"));
+                              memcpy(v95, v86, v94);
                               v17 = v296;
                               *(_QWORD*)(v296 + 64) = v95;
                               *(_QWORD*)(v296 + 72) = v85;
@@ -3385,23 +3040,7 @@ LABEL_37:
                                 nn_mem_StandardAllocator_Free(
                                     *(_QWORD*)fw_memory_g_heap_manager_ptr +
                                         v96,
-                                    v86),
-                                    v124 = COERCE_AS(
-                                        __typeof__(v124),
-                                        PSEUDO_REGISTER(unsigned long long,
-                                                        "x1", "=r")),
-                                    v128 = COERCE_AS(
-                                        __typeof__(v128),
-                                        PSEUDO_REGISTER(unsigned long long,
-                                                        "x1", "=r")),
-                                    v131 = COERCE_AS(
-                                        __typeof__(v131),
-                                        PSEUDO_REGISTER(unsigned long long,
-                                                        "x1", "=r")),
-                                    v134 = COERCE_AS(
-                                        __typeof__(v134),
-                                        PSEUDO_REGISTER(unsigned long long,
-                                                        "x1", "=r"));
+                                    v86);
                                 v57 = v287;
                               }
                               else {
@@ -3444,23 +3083,7 @@ LABEL_37:
                                   }
                                   v107 = fw_memory_HeapManager_Allocate(
                                       *(_QWORD*)fw_memory_g_heap_manager_ptr,
-                                      8 * v106, 16, 0),
-                                  v124 = COERCE_AS(
-                                      __typeof__(v124),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v128 = COERCE_AS(
-                                      __typeof__(v128),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v131 = COERCE_AS(
-                                      __typeof__(v131),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v134 = COERCE_AS(
-                                      __typeof__(v134),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r"));
+                                      8 * v106, 16, 0);
                                 }
                                 else {
                                   v107 = 0;
@@ -3470,23 +3093,7 @@ LABEL_37:
                                 v110 = (__int64)&v102[v107 + -8 * v103];
                                 *(_QWORD*)&v102[v107] = v97;
                                 v100 = (__int64)&v102[v107 + 8];
-                                memcpy(v110, v101, v109),
-                                    v124 = COERCE_AS(
-                                        __typeof__(v124),
-                                        PSEUDO_REGISTER(unsigned long long,
-                                                        "x1", "=r")),
-                                    v128 = COERCE_AS(
-                                        __typeof__(v128),
-                                        PSEUDO_REGISTER(unsigned long long,
-                                                        "x1", "=r")),
-                                    v131 = COERCE_AS(
-                                        __typeof__(v131),
-                                        PSEUDO_REGISTER(unsigned long long,
-                                                        "x1", "=r")),
-                                    v134 = COERCE_AS(
-                                        __typeof__(v134),
-                                        PSEUDO_REGISTER(unsigned long long,
-                                                        "x1", "=r"));
+                                memcpy(v110, v101, v109);
                                 *(_QWORD*)(v296 + 232) = v110;
                                 *(_QWORD*)(v296 + 240) = v100;
                                 *(_QWORD*)(v296 + 248) = v108;
@@ -3501,23 +3108,7 @@ LABEL_37:
                                   nn_mem_StandardAllocator_Free(
                                       *(_QWORD*)fw_memory_g_heap_manager_ptr +
                                           v111,
-                                      v101),
-                                      v124 = COERCE_AS(
-                                          __typeof__(v124),
-                                          PSEUDO_REGISTER(unsigned long long,
-                                                          "x1", "=r")),
-                                      v128 = COERCE_AS(
-                                          __typeof__(v128),
-                                          PSEUDO_REGISTER(unsigned long long,
-                                                          "x1", "=r")),
-                                      v131 = COERCE_AS(
-                                          __typeof__(v131),
-                                          PSEUDO_REGISTER(unsigned long long,
-                                                          "x1", "=r")),
-                                      v134 = COERCE_AS(
-                                          __typeof__(v134),
-                                          PSEUDO_REGISTER(unsigned long long,
-                                                          "x1", "=r"));
+                                      v101);
                                   v17 = v296;
                                   v24 = v297;
                                   v57 = v287;
@@ -3531,253 +3122,45 @@ LABEL_37:
                               LABEL_185:
                                 *(_QWORD*)(v17 + 240) = v100;
                                 v312_.v313 = v97;
-                                v312_.v312 = game_HashString(v97),
-                                v124 = COERCE_AS(
-                                    __typeof__(v124),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v128 = COERCE_AS(
-                                    __typeof__(v128),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v131 = COERCE_AS(
-                                    __typeof__(v131),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v134 = COERCE_AS(
-                                    __typeof__(v134),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r"));
+                                v312_.v312 = game_HashString(v97);
                                 GameRoutine_6bf680(
                                     (_QWORD*)(v17 + 8),
-                                    (unsigned __int64*)&v312_.v312, v60),
-                                    v124 = COERCE_AS(
-                                        __typeof__(v124),
-                                        PSEUDO_REGISTER(unsigned long long,
-                                                        "x1", "=r")),
-                                    v128 = COERCE_AS(
-                                        __typeof__(v128),
-                                        PSEUDO_REGISTER(unsigned long long,
-                                                        "x1", "=r")),
-                                    v131 = COERCE_AS(
-                                        __typeof__(v131),
-                                        PSEUDO_REGISTER(unsigned long long,
-                                                        "x1", "=r")),
-                                    v134 = COERCE_AS(
-                                        __typeof__(v134),
-                                        PSEUDO_REGISTER(unsigned long long,
-                                                        "x1", "=r"));
+                                    (unsigned __int64*)&v312_.v312, v60);
                                 v112 = *(_QWORD*)(v60 + 8);
                                 if (v112 != 0) {
-                                  v113 = strchr(*(const char**)(v60 + 8), 95),
-                                  v124 = COERCE_AS(
-                                      __typeof__(v124),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v128 = COERCE_AS(
-                                      __typeof__(v128),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v131 = COERCE_AS(
-                                      __typeof__(v131),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v134 = COERCE_AS(
-                                      __typeof__(v134),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r"));
+                                  v113 = strchr(*(const char**)(v60 + 8), 95);
                                   if (v113 != 0) {
                                     v112 = v113 + 1;
                                   }
                                 }
                                 v312_.v313 = v112;
-                                v312_.v312 = game_HashString(v112),
-                                v124 = COERCE_AS(
-                                    __typeof__(v124),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v128 = COERCE_AS(
-                                    __typeof__(v128),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v131 = COERCE_AS(
-                                    __typeof__(v131),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v134 = COERCE_AS(
-                                    __typeof__(v134),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r"));
+                                v312_.v312 = game_HashString(v112);
                                 GameRoutine_6bf680(
                                     (_QWORD*)(v17 + 8),
-                                    (unsigned __int64*)&v312_.v312, v60),
-                                    v124 = COERCE_AS(
-                                        __typeof__(v124),
-                                        PSEUDO_REGISTER(unsigned long long,
-                                                        "x1", "=r")),
-                                    v128 = COERCE_AS(
-                                        __typeof__(v128),
-                                        PSEUDO_REGISTER(unsigned long long,
-                                                        "x1", "=r")),
-                                    v131 = COERCE_AS(
-                                        __typeof__(v131),
-                                        PSEUDO_REGISTER(unsigned long long,
-                                                        "x1", "=r")),
-                                    v134 = COERCE_AS(
-                                        __typeof__(v134),
-                                        PSEUDO_REGISTER(unsigned long long,
-                                                        "x1", "=r"));
+                                    (unsigned __int64*)&v312_.v312, v60);
                               LABEL_189:
-                                v114 = hub_ColumnAlias((unsigned __int64*)v60),
-                                v124 = COERCE_AS(
-                                    __typeof__(v124),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v128 = COERCE_AS(
-                                    __typeof__(v128),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v131 = COERCE_AS(
-                                    __typeof__(v131),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v134 = COERCE_AS(
-                                    __typeof__(v134),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r"));
+                                v114 = hub_ColumnAlias((unsigned __int64*)v60);
                                 if (v114 != 0) {
                                   v312_.v313 = v114;
-                                  v312_.v312 = game_HashString(v114),
-                                  v124 = COERCE_AS(
-                                      __typeof__(v124),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v128 = COERCE_AS(
-                                      __typeof__(v128),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v131 = COERCE_AS(
-                                      __typeof__(v131),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v134 = COERCE_AS(
-                                      __typeof__(v134),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r"));
+                                  v312_.v312 = game_HashString(v114);
                                   GameRoutine_6bf680(
                                       (_QWORD*)(v17 + 8),
-                                      (unsigned __int64*)&v312_.v312, v60),
-                                      v124 = COERCE_AS(
-                                          __typeof__(v124),
-                                          PSEUDO_REGISTER(unsigned long long,
-                                                          "x1", "=r")),
-                                      v128 = COERCE_AS(
-                                          __typeof__(v128),
-                                          PSEUDO_REGISTER(unsigned long long,
-                                                          "x1", "=r")),
-                                      v131 = COERCE_AS(
-                                          __typeof__(v131),
-                                          PSEUDO_REGISTER(unsigned long long,
-                                                          "x1", "=r")),
-                                      v134 = COERCE_AS(
-                                          __typeof__(v134),
-                                          PSEUDO_REGISTER(unsigned long long,
-                                                          "x1", "=r"));
+                                      (unsigned __int64*)&v312_.v312, v60);
                                   v312_.v313 =
                                       (unsigned __int64)hub_ColumnAliasSuffix(
-                                          (unsigned __int64*)v60),
-                                  v124 = COERCE_AS(
-                                      __typeof__(v124),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v128 = COERCE_AS(
-                                      __typeof__(v128),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v131 = COERCE_AS(
-                                      __typeof__(v131),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v134 = COERCE_AS(
-                                      __typeof__(v134),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r"));
-                                  v312_.v312 = game_HashString(v312_.v313),
-                                  v124 = COERCE_AS(
-                                      __typeof__(v124),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v128 = COERCE_AS(
-                                      __typeof__(v128),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v131 = COERCE_AS(
-                                      __typeof__(v131),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v134 = COERCE_AS(
-                                      __typeof__(v134),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r"));
+                                          (unsigned __int64*)v60);
+                                  v312_.v312 = game_HashString(v312_.v313);
                                   GameRoutine_6bf680(
                                       (_QWORD*)(v17 + 8),
-                                      (unsigned __int64*)&v312_.v312, v60),
-                                      v124 = COERCE_AS(
-                                          __typeof__(v124),
-                                          PSEUDO_REGISTER(unsigned long long,
-                                                          "x1", "=r")),
-                                      v128 = COERCE_AS(
-                                          __typeof__(v128),
-                                          PSEUDO_REGISTER(unsigned long long,
-                                                          "x1", "=r")),
-                                      v131 = COERCE_AS(
-                                          __typeof__(v131),
-                                          PSEUDO_REGISTER(unsigned long long,
-                                                          "x1", "=r")),
-                                      v134 = COERCE_AS(
-                                          __typeof__(v134),
-                                          PSEUDO_REGISTER(unsigned long long,
-                                                          "x1", "=r"));
+                                      (unsigned __int64*)&v312_.v312, v60);
                                 }
                                 goto LABEL_191;
                               }
                             LABEL_488:
-                              GameRoutine_60f930(),
-                                  v124 = COERCE_AS(
-                                      __typeof__(v124),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v128 = COERCE_AS(
-                                      __typeof__(v128),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v131 = COERCE_AS(
-                                      __typeof__(v131),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r")),
-                                  v134 = COERCE_AS(
-                                      __typeof__(v134),
-                                      PSEUDO_REGISTER(unsigned long long, "x1",
-                                                      "=r"));
+                              GameRoutine_60f930();
                             }
                           LABEL_486:
-                            GameRoutine_6c00d0(),
-                                v124 = COERCE_AS(
-                                    __typeof__(v124),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v128 = COERCE_AS(
-                                    __typeof__(v128),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v131 = COERCE_AS(
-                                    __typeof__(v131),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r")),
-                                v134 = COERCE_AS(
-                                    __typeof__(v134),
-                                    PSEUDO_REGISTER(unsigned long long, "x1",
-                                                    "=r"));
+                            GameRoutine_6c00d0();
                           }
                           if ((v76 & v77) == 0) {
                             while (1) {
@@ -3882,91 +3265,31 @@ LABEL_37:
                           *(_QWORD*)(*(_QWORD*)(v17 + 64) + 8 * v119[3]) = v60;
                           v122 = *(_QWORD*)(v60 + 8);
                           if (v122 != 0) {
-                            v312_.v312 = game_HashString(v122),
-                            v124 = COERCE_AS(__typeof__(v124),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v128 = COERCE_AS(__typeof__(v128),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v131 = COERCE_AS(__typeof__(v131),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v134 = COERCE_AS(__typeof__(v134),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r"));
-                            v123 = GameRoutine_6bfb40(
+                            v312_.v312 = game_HashString(v122);
+                            v318 = GameRoutine_6bfb40(
                                 (float*)(v17 + 88),
                                 (unsigned __int64*)&v312_.v312, &v312_.v312,
-                                &v306),
-                            v124 = COERCE_AS(__typeof__(v124),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v128 = COERCE_AS(__typeof__(v128),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v131 = COERCE_AS(__typeof__(v131),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v134 = COERCE_AS(__typeof__(v134),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r"));
+                                &v306);
+                            v123 = (_QWORD*)v318;
+                            v124 = (char)(v318 >> 64);
                             if ((v124 & 1) == 0) {
                               v123[3] = v60;
                             }
                             v125 = *(_QWORD*)(v60 + 8);
                             if (v125 != 0) {
-                              v126 = strchr(*(const char**)(v60 + 8), 95),
-                              v124 =
-                                  COERCE_AS(__typeof__(v124),
-                                            PSEUDO_REGISTER(unsigned long long,
-                                                            "x1", "=r")),
-                              v128 =
-                                  COERCE_AS(__typeof__(v128),
-                                            PSEUDO_REGISTER(unsigned long long,
-                                                            "x1", "=r")),
-                              v131 =
-                                  COERCE_AS(__typeof__(v131),
-                                            PSEUDO_REGISTER(unsigned long long,
-                                                            "x1", "=r")),
-                              v134 =
-                                  COERCE_AS(__typeof__(v134),
-                                            PSEUDO_REGISTER(unsigned long long,
-                                                            "x1", "=r"));
+                              v126 = strchr(*(const char**)(v60 + 8), 95);
                               if (v126 != 0) {
                                 v125 = v126 + 1;
                               }
                             }
                             v17 = v296;
-                            v312_.v312 = game_HashString(v125),
-                            v124 = COERCE_AS(__typeof__(v124),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v128 = COERCE_AS(__typeof__(v128),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v131 = COERCE_AS(__typeof__(v131),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v134 = COERCE_AS(__typeof__(v134),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r"));
-                            v127 = GameRoutine_6bfb40(
+                            v312_.v312 = game_HashString(v125);
+                            v318 = GameRoutine_6bfb40(
                                 (float*)(v296 + 88),
                                 (unsigned __int64*)&v312_.v312, &v312_.v312,
-                                &v306),
-                            v124 = COERCE_AS(__typeof__(v124),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v128 = COERCE_AS(__typeof__(v128),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v131 = COERCE_AS(__typeof__(v131),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v134 = COERCE_AS(__typeof__(v134),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r"));
+                                &v306);
+                            v127 = (_QWORD*)v318;
+                            v128 = (char)(v318 >> 64);
                             if ((v128 & 1) == 0) {
                               v127[3] = v60;
                             }
@@ -3975,94 +3298,26 @@ LABEL_37:
                             v26 = (__int64*)fw_memory_g_heap_manager_ptr;
                           }
                           if (hub_ColumnAlias((unsigned __int64*)v60) != 0) {
-                            v129 = hub_ColumnAlias((unsigned __int64*)v60),
-                            v124 = COERCE_AS(__typeof__(v124),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v128 = COERCE_AS(__typeof__(v128),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v131 = COERCE_AS(__typeof__(v131),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v134 = COERCE_AS(__typeof__(v134),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r"));
-                            v312_.v312 = game_HashString(v129),
-                            v124 = COERCE_AS(__typeof__(v124),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v128 = COERCE_AS(__typeof__(v128),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v131 = COERCE_AS(__typeof__(v131),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v134 = COERCE_AS(__typeof__(v134),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r"));
-                            v130 = GameRoutine_6bfb40(
+                            v129 = hub_ColumnAlias((unsigned __int64*)v60);
+                            v312_.v312 = game_HashString(v129);
+                            v318 = GameRoutine_6bfb40(
                                 (float*)(v17 + 88),
                                 (unsigned __int64*)&v312_.v312, &v312_.v312,
-                                &v306),
-                            v124 = COERCE_AS(__typeof__(v124),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v128 = COERCE_AS(__typeof__(v128),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v131 = COERCE_AS(__typeof__(v131),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v134 = COERCE_AS(__typeof__(v134),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r"));
+                                &v306);
+                            v130 = (_QWORD*)v318;
+                            v131 = (char)(v318 >> 64);
                             if ((v131 & 1) == 0) {
                               v130[3] = v60;
                             }
                             v132 =
-                                hub_ColumnAliasSuffix((unsigned __int64*)v60),
-                            v124 = COERCE_AS(__typeof__(v124),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v128 = COERCE_AS(__typeof__(v128),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v131 = COERCE_AS(__typeof__(v131),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v134 = COERCE_AS(__typeof__(v134),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r"));
-                            v312_.v312 = game_HashString((__int64)v132),
-                            v124 = COERCE_AS(__typeof__(v124),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v128 = COERCE_AS(__typeof__(v128),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v131 = COERCE_AS(__typeof__(v131),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v134 = COERCE_AS(__typeof__(v134),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r"));
-                            v133 = GameRoutine_6bfb40(
+                                hub_ColumnAliasSuffix((unsigned __int64*)v60);
+                            v312_.v312 = game_HashString((__int64)v132);
+                            v318 = GameRoutine_6bfb40(
                                 (float*)(v17 + 88),
                                 (unsigned __int64*)&v312_.v312, &v312_.v312,
-                                &v306),
-                            v124 = COERCE_AS(__typeof__(v124),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v128 = COERCE_AS(__typeof__(v128),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v131 = COERCE_AS(__typeof__(v131),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v134 = COERCE_AS(__typeof__(v134),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r"));
+                                &v306);
+                            v133 = (_QWORD*)v318;
+                            v134 = (char)(v318 >> 64);
                             if ((v134 & 1) == 0) {
                               v133[3] = v60;
                             }
@@ -4082,19 +3337,7 @@ LABEL_37:
                       }
                     }
                   LABEL_230:
-                    v135 = hub_ResourceVariant((unsigned __int8*)v22),
-                    v124 = COERCE_AS(
-                        __typeof__(v124),
-                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                    v128 = COERCE_AS(
-                        __typeof__(v128),
-                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                    v131 = COERCE_AS(
-                        __typeof__(v131),
-                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                    v134 = COERCE_AS(
-                        __typeof__(v134),
-                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                    v135 = hub_ResourceVariant((unsigned __int8*)v22);
                     v137 = *(const char***)(v17 + 216);
                     v136 = *(_QWORD*)(v17 + 224);
                     if ((unsigned __int64)v137 < v136) {
@@ -4126,19 +3369,7 @@ LABEL_37:
                         v144 = v135;
                         v145 = fw_memory_HeapManager_Allocate(
                             *(_QWORD*)fw_memory_g_heap_manager_ptr, 8 * v143,
-                            16, 0),
-                        v124 = COERCE_AS(
-                            __typeof__(v124),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                        v128 = COERCE_AS(
-                            __typeof__(v128),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                        v131 = COERCE_AS(
-                            __typeof__(v131),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                        v134 = COERCE_AS(
-                            __typeof__(v134),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                            16, 0);
                         v135 = v144;
                       }
                       else {
@@ -4148,19 +3379,7 @@ LABEL_37:
                       v147 = v145 + v139 - 8 * v140;
                       *(_QWORD*)(v145 + v139) = v135;
                       v27 = v145 + v139 + 8;
-                      memcpy(v147, v138, v139),
-                          v124 = COERCE_AS(
-                              __typeof__(v124),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                          v128 = COERCE_AS(
-                              __typeof__(v128),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                          v131 = COERCE_AS(
-                              __typeof__(v131),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                          v134 = COERCE_AS(
-                              __typeof__(v134),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                      memcpy(v147, v138, v139);
                       *(_QWORD*)(v296 + 208) = v147;
                       *(_QWORD*)(v296 + 216) = v27;
                       *(_QWORD*)(v296 + 224) = v146;
@@ -4174,19 +3393,7 @@ LABEL_37:
                         }
                         nn_mem_StandardAllocator_Free(
                             *(_QWORD*)fw_memory_g_heap_manager_ptr + v148,
-                            v138),
-                            v124 = COERCE_AS(__typeof__(v124),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v128 = COERCE_AS(__typeof__(v128),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v131 = COERCE_AS(__typeof__(v131),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r")),
-                            v134 = COERCE_AS(__typeof__(v134),
-                                             PSEUDO_REGISTER(unsigned long long,
-                                                             "x1", "=r"));
+                            v138);
                       }
                     }
                     v25 = v57 + 1;
@@ -4226,29 +3433,13 @@ LABEL_37:
       if (*(_QWORD*)(v155 + 40) != 0) {
         goto LABEL_255;
       }
-      v156 = (_QWORD*)fw_memory_HeapManager_Allocate(*v150, 24, 16, 0),
-      v124 = COERCE_AS(__typeof__(v124),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v128 = COERCE_AS(__typeof__(v128),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v131 = COERCE_AS(__typeof__(v131),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v134 = COERCE_AS(__typeof__(v134),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+      v156 = (_QWORD*)fw_memory_HeapManager_Allocate(*v150, 24, 16, 0);
       *v156 = 0;
       v156[1] = 0;
       v156[2] = 0;
       v312_.v312 = (signed __int64)GameData_1f91400;
       v312_.v313 = (unsigned __int64)v156;
-      v157 = (__int64 (***)(void))&v312_.v312,
-      v124 = COERCE_AS(__typeof__(v124),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v128 = COERCE_AS(__typeof__(v128),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v131 = COERCE_AS(__typeof__(v131),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v134 = COERCE_AS(__typeof__(v134),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+      v157 = (__int64 (***)(void))&v312_.v312;
       v314_.v316 = &v312_.v312;
       v158 = *(unsigned __int16*)(v155 + 18);
       if (*(_WORD*)(v155 + 18) == 0) {
@@ -4260,27 +3451,11 @@ LABEL_37:
         if (v314_.v316 == nullptr) {
           goto LABEL_483;
         }
-        (*(void (**)(__int64*, int*))(*v314_.v316 + 48))(v314_.v316, v317),
-            v124 = COERCE_AS(__typeof__(v124),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v128 = COERCE_AS(__typeof__(v128),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v131 = COERCE_AS(__typeof__(v131),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v134 = COERCE_AS(__typeof__(v134),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+        (*(void (**)(__int64*, int*))(*v314_.v316 + 48))(v314_.v316, v317);
         v159 += 328;
         --v158;
       } while (v158 != 0);
-      v157 = (__int64 (***)(void))v314_.v316,
-      v124 = COERCE_AS(__typeof__(v124),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v128 = COERCE_AS(__typeof__(v128),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v131 = COERCE_AS(__typeof__(v131),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v134 = COERCE_AS(__typeof__(v134),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+      v157 = (__int64 (***)(void))v314_.v316;
       if (v314_.v316 == &v312_.v312) {
       LABEL_252:
         v154 = 4;
@@ -4291,15 +3466,7 @@ LABEL_37:
         }
         v154 = 5;
       }
-      ((__int64 (*)(__int64))(*v157)[v154])((__int64)v157),
-          v124 = COERCE_AS(__typeof__(v124),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v128 = COERCE_AS(__typeof__(v128),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v131 = COERCE_AS(__typeof__(v131),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v134 = COERCE_AS(__typeof__(v134),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+      ((__int64 (*)(__int64))(*v157)[v154])((__int64)v157);
     LABEL_254:
       *(_QWORD*)(v155 + 40) = v156;
       v152 = *(_WORD*)(v151 + 18);
@@ -4322,29 +3489,13 @@ LABEL_264:
         v169 = 0;
       LABEL_274:
         GameRoutine_6c0d40(v164, v165, ((__int64)v165 - v164) >> 3, nullptr,
-                           v169),
-            v124 = COERCE_AS(__typeof__(v124),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v128 = COERCE_AS(__typeof__(v128),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v131 = COERCE_AS(__typeof__(v131),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v134 = COERCE_AS(__typeof__(v134),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                           v169);
       }
       else {
         v166 = ((__int64)v165 - v164) >> 3;
         v167 = GameData_212c060;
         while (1) {
-          v168 = (__int64*)GameRoutine_1a09d20(8 * v166, v167),
-          v124 = COERCE_AS(__typeof__(v124),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v128 = COERCE_AS(__typeof__(v128),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v131 = COERCE_AS(__typeof__(v131),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v134 = COERCE_AS(__typeof__(v134),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+          v168 = (__int64*)GameRoutine_1a09d20(8 * v166, v167);
           if (v168 != nullptr) {
             break;
           }
@@ -4356,29 +3507,13 @@ LABEL_264:
           }
         }
         v226 = (__int64)v168;
-        GameRoutine_6c0d40(v164, v165, ((__int64)v165 - v164) >> 3, v168, v166),
-            v124 = COERCE_AS(__typeof__(v124),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v128 = COERCE_AS(__typeof__(v128),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v131 = COERCE_AS(__typeof__(v131),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v134 = COERCE_AS(__typeof__(v134),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+        GameRoutine_6c0d40(v164, v165, ((__int64)v165 - v164) >> 3, v168, v166);
         v227 = 128;
         if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
           v227 = 56;
         }
         nn_mem_StandardAllocator_Free(
-            *(_QWORD*)fw_memory_g_heap_manager_ptr + v227, v226),
-            v124 = COERCE_AS(__typeof__(v124),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v128 = COERCE_AS(__typeof__(v128),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v131 = COERCE_AS(__typeof__(v131),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v134 = COERCE_AS(__typeof__(v134),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+            *(_QWORD*)fw_memory_g_heap_manager_ptr + v227, v226);
       }
       v228 = *(_QWORD*)(v296 + 64);
       if (*(_QWORD*)(v296 + 72) != v228) {
@@ -4424,15 +3559,7 @@ LABEL_264:
             else {
               v183 = v182 & v181;
             }
-            v186 = *(__int64 (**)(void))(v312_.v312 + 8 * v183),
-            v124 = COERCE_AS(__typeof__(v124),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v128 = COERCE_AS(__typeof__(v128),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v131 = COERCE_AS(__typeof__(v131),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v134 = COERCE_AS(__typeof__(v134),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+            v186 = *(__int64 (**)(void))(v312_.v312 + 8 * v183);
             if (v186 != nullptr) {
               v187 = *(_QWORD**)v186;
               if (v187 != nullptr) {
@@ -4474,15 +3601,7 @@ LABEL_264:
             }
           }
         LABEL_277:
-          v174 = (_QWORD*)fw_memory_HeapManager_Allocate(*v173, 32, 16, 0),
-          v124 = COERCE_AS(__typeof__(v124),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v128 = COERCE_AS(__typeof__(v128),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v131 = COERCE_AS(__typeof__(v131),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v134 = COERCE_AS(__typeof__(v134),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+          v174 = (_QWORD*)fw_memory_HeapManager_Allocate(*v173, 32, 16, 0);
           *v174 = 0;
           v175 = (__int64)v174;
           v176 = *v179;
@@ -4497,19 +3616,7 @@ LABEL_264:
             else {
               v177 = 56;
             }
-            nn_mem_StandardAllocator_Free(*v173 + v177, v175),
-                v124 =
-                    COERCE_AS(__typeof__(v124),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v128 =
-                    COERCE_AS(__typeof__(v128),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v131 =
-                    COERCE_AS(__typeof__(v131),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v134 =
-                    COERCE_AS(__typeof__(v134),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+            nn_mem_StandardAllocator_Free(*v173 + v177, v175);
           }
           else {
             v184 = v312_.v313;
@@ -4522,15 +3629,7 @@ LABEL_264:
             else {
               v176 &= v185;
             }
-            v190 = (__int64 (**)(void))v312_.v312,
-            v124 = COERCE_AS(__typeof__(v124),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v128 = COERCE_AS(__typeof__(v128),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v131 = COERCE_AS(__typeof__(v131),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v134 = COERCE_AS(__typeof__(v134),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+            v190 = (__int64 (**)(void))v312_.v312;
             v191 = *(__int64**)(v312_.v312 + 8 * v176);
             if (v191 != nullptr) {
               *(_QWORD*)v175 = *v191;
@@ -4540,15 +3639,7 @@ LABEL_264:
               v192 = v314_.v314;
               v314_.v314 = v175;
               *(_QWORD*)v175 = v192;
-              v190[v176] = (__int64 (*)())&v314_.v314,
-              v124 = COERCE_AS(__typeof__(v124),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-              v128 = COERCE_AS(__typeof__(v128),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-              v131 = COERCE_AS(__typeof__(v131),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-              v134 = COERCE_AS(__typeof__(v134),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+              v190[v176] = (__int64 (*)())&v314_.v314;
               if (*(_QWORD*)v175 != 0) {
                 v193 = *(_QWORD*)(*(_QWORD*)v175 + 8LL);
                 if ((v184 & v185) != 0) {
@@ -4584,59 +3675,19 @@ LABEL_264:
             if (v197 >= v312_.v313) {
               v198 = v197 % v312_.v313;
             }
-            v199 = *(__int64 (**)(void))(v312_.v312 + 8 * v198),
-            v124 = COERCE_AS(__typeof__(v124),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v128 = COERCE_AS(__typeof__(v128),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v131 = COERCE_AS(__typeof__(v131),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v134 = COERCE_AS(__typeof__(v134),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+            v199 = *(__int64 (**)(void))(v312_.v312 + 8 * v198);
             do {
               do {
-                v199 = *(__int64 (**)(void))v199,
-                v124 =
-                    COERCE_AS(__typeof__(v124),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v128 =
-                    COERCE_AS(__typeof__(v128),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v131 =
-                    COERCE_AS(__typeof__(v131),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v134 =
-                    COERCE_AS(__typeof__(v134),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                v199 = *(__int64 (**)(void))v199;
               } while (*((_QWORD*)v199 + 1) != v197);
             } while (*((_QWORD*)v199 + 2) != v197);
           }
           else {
             v199 = *(__int64 (**)(void))(v312_.v312 +
-                                         8 * ((v312_.v313 - 1) & v197)),
-            v124 = COERCE_AS(__typeof__(v124),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v128 = COERCE_AS(__typeof__(v128),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v131 = COERCE_AS(__typeof__(v131),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v134 = COERCE_AS(__typeof__(v134),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                                         8 * ((v312_.v313 - 1) & v197));
             do {
               do {
-                v199 = *(__int64 (**)(void))v199,
-                v124 =
-                    COERCE_AS(__typeof__(v124),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v128 =
-                    COERCE_AS(__typeof__(v128),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v131 =
-                    COERCE_AS(__typeof__(v131),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v134 =
-                    COERCE_AS(__typeof__(v134),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                v199 = *(__int64 (**)(void))v199;
               } while (*((_QWORD*)v199 + 1) != v197);
             } while (*((_QWORD*)v199 + 2) != v197);
           }
@@ -4664,19 +3715,7 @@ LABEL_264:
                   goto LABEL_485;
                 }
                 v222 = fw_memory_HeapManager_Allocate(
-                    *(_QWORD*)fw_memory_g_heap_manager_ptr, 8 * v221, 16, 0),
-                v124 =
-                    COERCE_AS(__typeof__(v124),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v128 =
-                    COERCE_AS(__typeof__(v128),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v131 =
-                    COERCE_AS(__typeof__(v131),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v134 =
-                    COERCE_AS(__typeof__(v134),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                    *(_QWORD*)fw_memory_g_heap_manager_ptr, 8 * v221, 16, 0);
               }
               else {
                 v222 = 0;
@@ -4686,19 +3725,7 @@ LABEL_264:
               *(_QWORD*)(v222 + v217) = v196;
               v294 = v222 + 8 * v221;
               v224 = v222 + v217 + 8;
-              memcpy(v195, v223, v217),
-                  v124 = COERCE_AS(
-                      __typeof__(v124),
-                      PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                  v128 = COERCE_AS(
-                      __typeof__(v128),
-                      PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                  v131 = COERCE_AS(
-                      __typeof__(v131),
-                      PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                  v134 = COERCE_AS(
-                      __typeof__(v134),
-                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+              memcpy(v195, v223, v217);
               if (v220 != 0) {
                 v225 = 128;
                 if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr +
@@ -4706,19 +3733,7 @@ LABEL_264:
                   v225 = 56;
                 }
                 nn_mem_StandardAllocator_Free(
-                    *(_QWORD*)fw_memory_g_heap_manager_ptr + v225, v220),
-                    v124 = COERCE_AS(
-                        __typeof__(v124),
-                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                    v128 = COERCE_AS(
-                        __typeof__(v128),
-                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                    v131 = COERCE_AS(
-                        __typeof__(v131),
-                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                    v134 = COERCE_AS(
-                        __typeof__(v134),
-                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                    *(_QWORD*)fw_memory_g_heap_manager_ptr + v225, v220);
               }
               v194 = (__int64*)v224;
             }
@@ -4746,19 +3761,7 @@ LABEL_264:
                   v209 = (signed __int64)v205 - *v204;
                   v210 = (v209 >> 3) + 1;
                   if (v210 >> 61 != 0) {
-                    GameRoutine_6bddd0(),
-                        v124 = COERCE_AS(
-                            __typeof__(v124),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                        v128 = COERCE_AS(
-                            __typeof__(v128),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                        v131 = COERCE_AS(
-                            __typeof__(v131),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                        v134 = COERCE_AS(
-                            __typeof__(v134),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                    GameRoutine_6bddd0();
                   }
                   v211 = v207 - v208;
                   if (v211 >> 2 > v210) {
@@ -4776,19 +3779,7 @@ LABEL_264:
                     }
                     v213 = fw_memory_HeapManager_Allocate(
                         *(_QWORD*)fw_memory_g_heap_manager_ptr, 8 * v212, 16,
-                        0),
-                    v124 = COERCE_AS(
-                        __typeof__(v124),
-                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                    v128 = COERCE_AS(
-                        __typeof__(v128),
-                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                    v131 = COERCE_AS(
-                        __typeof__(v131),
-                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                    v134 = COERCE_AS(
-                        __typeof__(v134),
-                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                        0);
                   }
                   else {
                     v213 = 0;
@@ -4797,19 +3788,7 @@ LABEL_264:
                   v215 = v213 + v209 - 8 * (v209 >> 3);
                   *(_QWORD*)(v213 + v209) = v206;
                   v205 = (_QWORD*)(v213 + v209 + 8);
-                  memcpy(v215, v208, v209),
-                      v124 = COERCE_AS(
-                          __typeof__(v124),
-                          PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                      v128 = COERCE_AS(
-                          __typeof__(v128),
-                          PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                      v131 = COERCE_AS(
-                          __typeof__(v131),
-                          PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                      v134 = COERCE_AS(
-                          __typeof__(v134),
-                          PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                  memcpy(v215, v208, v209);
                   *v204 = v215;
                   v204[1] = (__int64)v205;
                   v204[2] = v214;
@@ -4820,19 +3799,7 @@ LABEL_264:
                       v216 = 56;
                     }
                     nn_mem_StandardAllocator_Free(
-                        *(_QWORD*)fw_memory_g_heap_manager_ptr + v216, v208),
-                        v124 = COERCE_AS(
-                            __typeof__(v124),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                        v128 = COERCE_AS(
-                            __typeof__(v128),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                        v131 = COERCE_AS(
-                            __typeof__(v131),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                        v134 = COERCE_AS(
-                            __typeof__(v134),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                        *(_QWORD*)fw_memory_g_heap_manager_ptr + v216, v208);
                   }
                 }
                 ++v203;
@@ -4857,29 +3824,13 @@ LABEL_264:
         v233 = 0;
       LABEL_387:
         GameRoutine_6c0d40(v195, v194, ((__int64)v194 - v195) >> 3, nullptr,
-                           v233),
-            v124 = COERCE_AS(__typeof__(v124),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v128 = COERCE_AS(__typeof__(v128),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v131 = COERCE_AS(__typeof__(v131),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v134 = COERCE_AS(__typeof__(v134),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                           v233);
       }
       else {
         v230 = ((__int64)v194 - v195) >> 3;
         v231 = GameData_212c060;
         while (1) {
-          v232 = (__int64*)GameRoutine_1a09d20(8 * v230, v231),
-          v124 = COERCE_AS(__typeof__(v124),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v128 = COERCE_AS(__typeof__(v128),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v131 = COERCE_AS(__typeof__(v131),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v134 = COERCE_AS(__typeof__(v134),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+          v232 = (__int64*)GameRoutine_1a09d20(8 * v230, v231);
           if (v232 != nullptr) {
             break;
           }
@@ -4891,29 +3842,13 @@ LABEL_264:
           }
         }
         v234 = (__int64)v232;
-        GameRoutine_6c0d40(v195, v194, ((__int64)v194 - v195) >> 3, v232, v230),
-            v124 = COERCE_AS(__typeof__(v124),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v128 = COERCE_AS(__typeof__(v128),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v131 = COERCE_AS(__typeof__(v131),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v134 = COERCE_AS(__typeof__(v134),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+        GameRoutine_6c0d40(v195, v194, ((__int64)v194 - v195) >> 3, v232, v230);
         v235 = 128;
         if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
           v235 = 56;
         }
         nn_mem_StandardAllocator_Free(
-            *(_QWORD*)fw_memory_g_heap_manager_ptr + v235, v234),
-            v124 = COERCE_AS(__typeof__(v124),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v128 = COERCE_AS(__typeof__(v128),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v131 = COERCE_AS(__typeof__(v131),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v134 = COERCE_AS(__typeof__(v134),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+            *(_QWORD*)fw_memory_g_heap_manager_ptr + v235, v234);
       }
       v160 = (_QWORD*)v296;
       v300 = v195;
@@ -4929,32 +3864,12 @@ LABEL_264:
           if (v241 >> 3 < 129) {
             v245 = 0;
           LABEL_400:
-            GameRoutine_6c0520(v239, v240, v242, nullptr, v245),
-                v124 =
-                    COERCE_AS(__typeof__(v124),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v128 =
-                    COERCE_AS(__typeof__(v128),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v131 =
-                    COERCE_AS(__typeof__(v131),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v134 =
-                    COERCE_AS(__typeof__(v134),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+            GameRoutine_6c0520(v239, v240, v242, nullptr, v245);
           }
           else {
             v243 = v241 >> 3;
             while (1) {
-              v244 = (__int64*)GameRoutine_1a09d20(8 * v243, v236),
-              v124 = COERCE_AS(__typeof__(v124),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-              v128 = COERCE_AS(__typeof__(v128),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-              v131 = COERCE_AS(__typeof__(v131),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-              v134 = COERCE_AS(__typeof__(v134),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+              v244 = (__int64*)GameRoutine_1a09d20(8 * v243, v236);
               if (v244 != nullptr) {
                 break;
               }
@@ -4966,38 +3881,14 @@ LABEL_264:
               }
             }
             v246 = (__int64)v244;
-            GameRoutine_6c0520(v239, v240, v242, v244, v243),
-                v124 =
-                    COERCE_AS(__typeof__(v124),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v128 =
-                    COERCE_AS(__typeof__(v128),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v131 =
-                    COERCE_AS(__typeof__(v131),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v134 =
-                    COERCE_AS(__typeof__(v134),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+            GameRoutine_6c0520(v239, v240, v242, v244, v243);
             v247 = 128;
             if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) ==
                 0) {
               v247 = 56;
             }
             nn_mem_StandardAllocator_Free(
-                *(_QWORD*)fw_memory_g_heap_manager_ptr + v247, v246),
-                v124 =
-                    COERCE_AS(__typeof__(v124),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v128 =
-                    COERCE_AS(__typeof__(v128),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v131 =
-                    COERCE_AS(__typeof__(v131),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v134 =
-                    COERCE_AS(__typeof__(v134),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                *(_QWORD*)fw_memory_g_heap_manager_ptr + v247, v246);
           }
           v248 = *v238;
           v160 = (_QWORD*)v296;
@@ -5021,54 +3912,18 @@ LABEL_264:
         v260 = v259 - v251;
         if (v295 <= v259 - v251) {
           if ((__int64*)v300 != v194) {
-            memmove(v160[8], v300, v295),
-                v124 =
-                    COERCE_AS(__typeof__(v124),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v128 =
-                    COERCE_AS(__typeof__(v128),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v131 =
-                    COERCE_AS(__typeof__(v131),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v134 =
-                    COERCE_AS(__typeof__(v134),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+            memmove(v160[8], v300, v295);
           }
           v258 = (char*)(v251 + v295);
         }
         else {
           v261 = v300 + v260;
           if (v259 != v251) {
-            memmove(v160[8], v300, v260),
-                v124 =
-                    COERCE_AS(__typeof__(v124),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v128 =
-                    COERCE_AS(__typeof__(v128),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v131 =
-                    COERCE_AS(__typeof__(v131),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v134 =
-                    COERCE_AS(__typeof__(v134),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+            memmove(v160[8], v300, v260);
             v259 = v160[9];
           }
           if (v194 != (__int64*)v261) {
-            memmove(v259, v261, (unsigned __int64)v194 - v261),
-                v124 =
-                    COERCE_AS(__typeof__(v124),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v128 =
-                    COERCE_AS(__typeof__(v128),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v131 =
-                    COERCE_AS(__typeof__(v131),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-                v134 =
-                    COERCE_AS(__typeof__(v134),
-                              PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+            memmove(v259, v261, (unsigned __int64)v194 - v261);
           }
           v258 = (char*)v194 + v259 - v261;
           v252 = v300;
@@ -5083,15 +3938,7 @@ LABEL_264:
             v253 = 56;
           }
           nn_mem_StandardAllocator_Free(
-              *(_QWORD*)fw_memory_g_heap_manager_ptr + v253, v251),
-              v124 = COERCE_AS(__typeof__(v124),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-              v128 = COERCE_AS(__typeof__(v128),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-              v131 = COERCE_AS(__typeof__(v131),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-              v134 = COERCE_AS(__typeof__(v134),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+              *(_QWORD*)fw_memory_g_heap_manager_ptr + v253, v251);
           v250 = 0;
           *(_QWORD*)(v296 + 72) = 0;
           *(_QWORD*)(v296 + 80) = 0;
@@ -5111,29 +3958,13 @@ LABEL_264:
           goto LABEL_486;
         }
         v256 = fw_memory_HeapManager_Allocate(
-            *(_QWORD*)fw_memory_g_heap_manager_ptr, 8 * v255, 16, 0),
-        v124 = COERCE_AS(__typeof__(v124),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v128 = COERCE_AS(__typeof__(v128),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v131 = COERCE_AS(__typeof__(v131),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v134 = COERCE_AS(__typeof__(v134),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+            *(_QWORD*)fw_memory_g_heap_manager_ptr, 8 * v255, 16, 0);
         v257 = v256;
         v160[8] = v256;
         v160[9] = v256;
         v160[10] = v256 + 8 * v255;
         if ((__int64*)v300 != v194) {
-          memcpy(v256, v300, v295),
-              v124 = COERCE_AS(__typeof__(v124),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-              v128 = COERCE_AS(__typeof__(v128),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-              v131 = COERCE_AS(__typeof__(v131),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-              v134 = COERCE_AS(__typeof__(v134),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+          memcpy(v256, v300, v295);
         }
         v258 = (char*)(v257 + v295);
       }
@@ -5144,15 +3975,7 @@ LABEL_264:
           v262 = 56;
         }
         nn_mem_StandardAllocator_Free(
-            *(_QWORD*)fw_memory_g_heap_manager_ptr + v262, v252),
-            v124 = COERCE_AS(__typeof__(v124),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v128 = COERCE_AS(__typeof__(v128),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v131 = COERCE_AS(__typeof__(v131),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v134 = COERCE_AS(__typeof__(v134),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+            *(_QWORD*)fw_memory_g_heap_manager_ptr + v262, v252);
       }
       v263 = (_QWORD*)v314_.v314;
       if (v314_.v314 != 0) {
@@ -5165,27 +3988,11 @@ LABEL_264:
           else {
             v266 = 56;
           }
-          nn_mem_StandardAllocator_Free(*(_QWORD*)v264 + v266, (__int64)v263),
-              v124 = COERCE_AS(__typeof__(v124),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-              v128 = COERCE_AS(__typeof__(v128),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-              v131 = COERCE_AS(__typeof__(v131),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-              v134 = COERCE_AS(__typeof__(v134),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+          nn_mem_StandardAllocator_Free(*(_QWORD*)v264 + v266, (__int64)v263);
           v263 = v265;
         } while (v265 != nullptr);
       }
-      v267 = (__int64 (**)(void))v312_.v312,
-      v124 = COERCE_AS(__typeof__(v124),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v128 = COERCE_AS(__typeof__(v128),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v131 = COERCE_AS(__typeof__(v131),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v134 = COERCE_AS(__typeof__(v134),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+      v267 = (__int64 (**)(void))v312_.v312;
       v312_.v312 = 0;
       if (v267 != nullptr) {
         v268 = 128;
@@ -5193,15 +4000,7 @@ LABEL_264:
           v268 = 56;
         }
         nn_mem_StandardAllocator_Free(
-            *(_QWORD*)fw_memory_g_heap_manager_ptr + v268, (__int64)v267),
-            v124 = COERCE_AS(__typeof__(v124),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v128 = COERCE_AS(__typeof__(v128),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v131 = COERCE_AS(__typeof__(v131),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v134 = COERCE_AS(__typeof__(v134),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+            *(_QWORD*)fw_memory_g_heap_manager_ptr + v268, (__int64)v267);
       }
     }
   }
@@ -5218,15 +4017,7 @@ LABEL_264:
       else {
         v274 = 56;
       }
-      nn_mem_StandardAllocator_Free(*(_QWORD*)v272 + v274, (__int64)v271),
-          v124 = COERCE_AS(__typeof__(v124),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v128 = COERCE_AS(__typeof__(v128),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v131 = COERCE_AS(__typeof__(v131),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v134 = COERCE_AS(__typeof__(v134),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+      nn_mem_StandardAllocator_Free(*(_QWORD*)v272 + v274, (__int64)v271);
       v271 = v273;
     } while (v273 != nullptr);
   }
@@ -5238,15 +4029,7 @@ LABEL_264:
       v276 = 56;
     }
     nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr + v276,
-                                  v275),
-        v124 = COERCE_AS(__typeof__(v124),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v128 = COERCE_AS(__typeof__(v128),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v131 = COERCE_AS(__typeof__(v131),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v134 = COERCE_AS(__typeof__(v134),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                                  v275);
   }
   v277 = v304_.v304;
   if (v304_.v304 != 0) {
@@ -5268,15 +4051,7 @@ LABEL_264:
           else {
             v283 = 56;
           }
-          nn_mem_StandardAllocator_Free(*(_QWORD*)v280 + v283, v282),
-              v124 = COERCE_AS(__typeof__(v124),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-              v128 = COERCE_AS(__typeof__(v128),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-              v131 = COERCE_AS(__typeof__(v131),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-              v134 = COERCE_AS(__typeof__(v134),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+          nn_mem_StandardAllocator_Free(*(_QWORD*)v280 + v283, v282);
         }
       }
       v278 = v279;
@@ -5290,15 +4065,7 @@ LABEL_264:
         v284 = 56;
       }
       nn_mem_StandardAllocator_Free(
-          *(_QWORD*)fw_memory_g_heap_manager_ptr + v284, v277),
-          v124 = COERCE_AS(__typeof__(v124),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v128 = COERCE_AS(__typeof__(v128),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v131 = COERCE_AS(__typeof__(v131),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v134 = COERCE_AS(__typeof__(v134),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+          *(_QWORD*)fw_memory_g_heap_manager_ptr + v284, v277);
     }
   }
   if ((v302_.v302[0] & 1) != 0 && v302_.v303 != nullptr) {
@@ -5307,27 +4074,11 @@ LABEL_264:
       v285 = 56;
     }
     nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr + v285,
-                                  (__int64)v302_.v303),
-        v124 = COERCE_AS(__typeof__(v124),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v128 = COERCE_AS(__typeof__(v128),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v131 = COERCE_AS(__typeof__(v131),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v134 = COERCE_AS(__typeof__(v134),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                                  (__int64)v302_.v303);
   }
   if (v269 != v270) {
     (*(void (**)(__int64))(*(_QWORD*)(*GameData_212ce58 + 8) + 16LL))(
-        *GameData_212ce58 + 8),
-        v124 = COERCE_AS(__typeof__(v124),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v128 = COERCE_AS(__typeof__(v128),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v131 = COERCE_AS(__typeof__(v131),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v134 = COERCE_AS(__typeof__(v134),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+        *GameData_212ce58 + 8);
   }
   if ((v301[0] & 1) != 0 && v301[2] != 0) {
     v286 = 128;
@@ -5335,15 +4086,7 @@ LABEL_264:
       v286 = 56;
     }
     nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr + v286,
-                                  v301[2]),
-        v124 = COERCE_AS(__typeof__(v124),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v128 = COERCE_AS(__typeof__(v128),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v131 = COERCE_AS(__typeof__(v131),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v134 = COERCE_AS(__typeof__(v134),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                                  v301[2]);
   }
 }
 
@@ -8879,10 +7622,8 @@ __int64 game_989ea0(__int64 result, int a2, __int64 a3)
     __int64 v77;
   } v70_;
 
-  v22 = COERCE_AS(__typeof__(v22),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v50 = COERCE_AS(__typeof__(v50),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v22 = COERCE_AS(__typeof__(v22), (unsigned long long)(result)),
+  v50 = COERCE_AS(__typeof__(v50), (unsigned long long)(a2));
   if (result == 0) {
     return result;
   }
@@ -12235,9 +10976,11 @@ void game_1017cc0(__int64 a1)
     _QWORD v51[2];
     unsigned __int32 v52;
   } v51_;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     _QWORD v53[2];
     unsigned __int32 v54;
+    char gap20_[180];
   } v53_;
 
   v1 = *(float*)(a1 + 112) +
@@ -14283,9 +13026,12 @@ bool game_11fdbc0(__int64 a1, __int64 a2)
     __int64 v50;
     int v51;
   } v41_;
-  _QWORD v52[2];
-  _BYTE v53[2224];
-  _QWORD v54[279];
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    _QWORD v52[2];
+    _BYTE v53[2224];
+    _QWORD v54[279];
+  } v52_;
   _QWORD v55[2];
   _QWORD v56[95];
   _QWORD v57[95];
@@ -14339,10 +13085,10 @@ bool game_11fdbc0(__int64 a1, __int64 a2)
   v68_.v72 = 0;
   v68_.v73 = -1;
   v68_.v74 = -1;
-  v52[0] = GameData_21306b8[0] + 16;
-  GameRoutine_6c2b50((__int64)v53),
+  v52_.v52[0] = GameData_21306b8[0] + 16;
+  GameRoutine_6c2b50((__int64)v52_.v53),
       v5 = COERCE_AS(__typeof__(v5), PSEUDO_REGISTER(__n128, "v1", "=w"));
-  GameRoutine_6c2b50((__int64)v54),
+  GameRoutine_6c2b50((__int64)v52_.v54),
       v5 = COERCE_AS(__typeof__(v5), PSEUDO_REGISTER(__n128, "v1", "=w"));
   *(__n128*)&v4 = GameRoutine_790080((__int64)v55),
   v5 = COERCE_AS(__typeof__(v5), PSEUDO_REGISTER(__n128, "v1", "=w"));
@@ -14359,7 +13105,7 @@ bool game_11fdbc0(__int64 a1, __int64 a2)
   v41_.v49 = -1;
   v41_.v50 = 0;
   v41_.v51 = -1;
-  v52[0] = GameData_21308b8 + 16;
+  v52_.v52[0] = GameData_21308b8 + 16;
   v7 = (*(_BYTE*)(*(_QWORD*)(v6 + 440) + 16LL) == 3 ||
         *(_BYTE*)(*(_QWORD*)(v6 + 440) + 16LL) == 0) &&
            (v76[0] = *(_DWORD*)((_BYTE*)((_UNKNOWN*)0x11CLL) +
@@ -14426,21 +13172,21 @@ bool game_11fdbc0(__int64 a1, __int64 a2)
       v41_.v49 = __PAIR64__(v28, v27);
       v41_.v46 = v29;
       v41_.v47 = v26;
-      GameRoutine_128df90((__int64)v52, &v41_.v41),
+      GameRoutine_128df90((__int64)v52_.v52, &v41_.v41),
           v5 = COERCE_AS(__typeof__(v5), PSEUDO_REGISTER(__n128, "v1", "=w"));
-      AiInterferenceSimulator_128e230((__int64)v52, (__int64)&v41_.v41),
+      AiInterferenceSimulator_128e230((__int64)v52_.v52, (__int64)&v41_.v41),
           v5 = COERCE_AS(__typeof__(v5), PSEUDO_REGISTER(__n128, "v1", "=w"));
-      GameRoutine_11fbb20((__int64)v52),
+      GameRoutine_11fbb20((__int64)v52_.v52),
           v5 = COERCE_AS(__typeof__(v5), PSEUDO_REGISTER(__n128, "v1", "=w"));
-      AIBattleSimulator_11fbe50((__int64)v52, 0),
+      AIBattleSimulator_11fbe50((__int64)v52_.v52, 0),
           v5 = COERCE_AS(__typeof__(v5), PSEUDO_REGISTER(__n128, "v1", "=w"));
-      AIBattleSimulator_11fbe50((__int64)v52, 1),
+      AIBattleSimulator_11fbe50((__int64)v52_.v52, 1),
           v5 = COERCE_AS(__typeof__(v5), PSEUDO_REGISTER(__n128, "v1", "=w"));
-      AiBattleSimulator_11fc090((__int64)v52, 0),
+      AiBattleSimulator_11fc090((__int64)v52_.v52, 0),
           v5 = COERCE_AS(__typeof__(v5), PSEUDO_REGISTER(__n128, "v1", "=w"));
-      *(float*)&v30 = AiBattleSimulator_11fc090((__int64)v52, 1u),
+      *(float*)&v30 = AiBattleSimulator_11fc090((__int64)v52_.v52, 1u),
       v5 = COERCE_AS(__typeof__(v5), PSEUDO_REGISTER(__n128, "v1", "=w"));
-      AIBattleSimulator_11fc220((__int64)v52, v30),
+      AIBattleSimulator_11fc220((__int64)v52_.v52, v30),
           v5 = COERCE_AS(__typeof__(v5), PSEUDO_REGISTER(__n128, "v1", "=w"));
       if (!v40 ||
           v59_.v62 >= 1 && (*(float*)& v4 = v59_.v63, v59_.v63 > 0x0.0p+0f)) {
@@ -14474,7 +13220,7 @@ bool game_11fdbc0(__int64 a1, __int64 a2)
           if (*(_DWORD*)a2 < v31 ||
               *(_DWORD*)a2 <= v31 && v12 < *(int*)(a2 + 4)) {
           LABEL_40:
-            v35 = v54[278];
+            v35 = v52_.v54[278];
             *(_DWORD*)a2 = v31;
             *(_DWORD*)(a2 + 4) = v12;
             *(_DWORD*)(a2 + 8) = LODWORD(v4);
@@ -14495,7 +13241,8 @@ bool game_11fdbc0(__int64 a1, __int64 a2)
             }
             else {
               LOBYTE(v76[0]) = 0;
-              v36 = game_Unit_GetParam((__int64)v54),
+              v36 = game_Unit_GetParam((__int64)v52_.v54,
+                                       (_QWORD) & (unsigned char){0}, 1),
               v5 = COERCE_AS(__typeof__(v5),
                              PSEUDO_REGISTER(__n128, "v1", "=w"));
               if (v36 < 1) {
@@ -14525,7 +13272,7 @@ bool game_11fdbc0(__int64 a1, __int64 a2)
     v9 += 8;
   } while (v9 != 1068);
   v37 = *(_DWORD*)(a2 + 20);
-  v52[0] = GameData_21306b8[0] + 16;
+  v52_.v52[0] = GameData_21306b8[0] + 16;
   v55[0] = GameData_212d238[0] + 16;
   v59_.v59[1125] = GameData_212da50[0] + 2;
   if (v59_.v60 != 0) {
@@ -14543,9 +13290,9 @@ bool game_11fdbc0(__int64 a1, __int64 a2)
       v5 = COERCE_AS(__typeof__(v5), PSEUDO_REGISTER(__n128, "v1", "=w"));
   BattleSide_Destructor(v56),
       v5 = COERCE_AS(__typeof__(v5), PSEUDO_REGISTER(__n128, "v1", "=w"));
-  game_Unit_Destroy_Unit((__int64)v54),
+  game_Unit_Destroy_Unit((__int64)v52_.v54),
       v5 = COERCE_AS(__typeof__(v5), PSEUDO_REGISTER(__n128, "v1", "=w"));
-  game_Unit_Destroy_Unit((__int64)v53),
+  game_Unit_Destroy_Unit((__int64)v52_.v53),
       v5 = COERCE_AS(__typeof__(v5), PSEUDO_REGISTER(__n128, "v1", "=w"));
   AISupportSkillScope_11fef70(v75),
       v5 = COERCE_AS(__typeof__(v5), PSEUDO_REGISTER(__n128, "v1", "=w"));
@@ -14834,8 +13581,11 @@ __int64 game_1282980(__int64 a1)
     _QWORD v73[4];
     _QWORD* v74;
   } v73_;
-  __int64 v75;
-  int v76;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v75;
+    int v76;
+  } v75_;
   unsigned __int64 v77;
   __int64 v78;
   struct {
@@ -14907,18 +13657,18 @@ __int64 game_1282980(__int64 a1)
       v11 = -1;
       v12 = -1;
     }
-    v75 = *(_QWORD*)(a1 + 8);
+    v75_.v75 = *(_QWORD*)(a1 + 8);
     BYTE5(v78) = 0;
-    v76 = 2;
+    v75_.v76 = 2;
     v13 = *(_DWORD*)(a1 + 2248);
     v77 = __PAIR64__(v11, v10);
     LODWORD(v78) = v12;
     BYTE4(v78) = (v13 & 0x20000) != 0;
-    AIThink_1223580(&v75);
+    AIThink_1223580(&v75_.v75);
   }
-  v75 = 0;
+  v75_.v75 = 0;
   GameRoutine_844ee0((__int64)v79_.v79);
-  v76 = 0;
+  v75_.v76 = 0;
   v79_.v79[3073] = 0;
   v77 = -1;
   v78 = -1;
@@ -15044,7 +13794,7 @@ __int64 game_1282980(__int64 a1)
   v88 = v31;
   *v33 = GameData_201fed8;
   v33[1] = v69_.v69;
-  v33[4] = &v75;
+  v33[4] = &v75_.v75;
   v34 = v86_.v86;
   v86_.v87 = v86_.v86;
   v86_.v86[0] = GameData_21308f8[0] + 16;
@@ -15101,7 +13851,7 @@ LABEL_63:
   }
   (*(void (**)(__int64))(*(_QWORD*)v58_.v59 + v42))((__int64)v58_.v59);
 LABEL_68:
-  if (v75 != 0) {
+  if (v75_.v75 != 0) {
     v43 = *GameData_212cfd0[0];
     *(_QWORD*)(v43 + 12) = v78;
     *(_BYTE*)(v43 + 20) = 8;
@@ -15109,15 +13859,15 @@ LABEL_68:
     *(_BYTE*)(v43 + 313) = v77;
     *(_BYTE*)(v43 + 314) = v44;
     game_map_Mind_SetTargetList(v43, v79_.v79);
-    if (v75 != 0) {
+    if (v75_.v75 != 0) {
       v45 = *(_DWORD*)(v43 + 56) & 0xFFFFF000 |
-            *(_WORD*)((_BYTE*)((__int128*)0x10LL) + v75) & 0xFFF;
+            *(_WORD*)((_BYTE*)((__int128*)0x10LL) + v75_.v75) & 0xFFF;
     }
     else {
       v45 = *(_DWORD*)(v43 + 56) & 0xFFFFF000;
     }
     *(_DWORD*)(v43 + 56) = v45;
-    GameRoutine_11f29e0((__int64*)a1, *(_QWORD*)(a1 + 8), &v75);
+    GameRoutine_11f29e0((__int64*)a1, *(_QWORD*)(a1 + 8), &v75_.v75);
     v2 = 1;
     v46 = v63_.v66;
     if (v63_.v66 == nullptr) {
@@ -15234,7 +13984,7 @@ __int64 game_12a2520(__int64 a1, __int64 a2, _DWORD* a3)
       }
       else {
         v15 = v6;
-        v16 = game_Unit_GetParam(a2);
+        v16 = game_Unit_GetParam(a2, (_QWORD) & (unsigned char){0}, 0);
         if (v16 < 1) {
           v9 = 0;
         }
@@ -15258,7 +14008,8 @@ __int64 game_12a2520(__int64 a1, __int64 a2, _DWORD* a3)
     }
   }
   *(_DWORD*)(a1 + 8) = v9;
-  *(_DWORD*)(a1 + 12) = game_Unit_GetParam(a2);
+  *(_DWORD*)(a1 + 12) =
+      game_Unit_GetParam(a2, (_QWORD) & (unsigned char){0}, 1);
   v17 = GameData_21c99b0;
   *(_DWORD*)(a1 + 16) = *(__int16*)(a2 + 492);
   v18 = *(_QWORD*)(*(_QWORD*)(v17 + 64) + 8LL * (*a3 & 0xFFF));

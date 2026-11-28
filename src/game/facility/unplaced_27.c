@@ -14,7 +14,7 @@ __int64 GameRoutine_64df20(_QWORD, _QWORD, _QWORD);
 __int64 SceneCharacterLookAt_1416860(_QWORD, _QWORD);
 __int64 SceneCharacter_13ff750(_QWORD);
 __int64 SpineModel_64dde0(_QWORD, _QWORD, _QWORD);
-__int64 nn_mem_StandardAllocator_Free(_QWORD);
+__int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 extern __int64 fw_memory_g_heap_manager_ptr;
 extern __int64 game_script_hub_g_frame_counter;
@@ -222,7 +222,8 @@ float game_facility_1415ec0(__int64 a1)
           else {
             v29 = 56;
           }
-          nn_mem_StandardAllocator_Free(*(_QWORD*)v9 + v29);
+          nn_mem_StandardAllocator_Free(*(_QWORD*)v9 + v29,
+                                        (_QWORD)(*(_QWORD*)(v28 + 72)));
         }
         v30 = *(_QWORD**)(v28 + 32);
         if (v30 == (_QWORD*)v28) {
@@ -246,7 +247,7 @@ float game_facility_1415ec0(__int64 a1)
             else {
               v34 = 56;
             }
-            nn_mem_StandardAllocator_Free(*(_QWORD*)v9 + v34);
+            nn_mem_StandardAllocator_Free(*(_QWORD*)v9 + v34, (_QWORD)(*v33));
             v33 = *(_QWORD**)(a1 + 176);
             v7 = *(_QWORD*)(a1 + 200);
             v32 = *(_QWORD*)(a1 + 208);

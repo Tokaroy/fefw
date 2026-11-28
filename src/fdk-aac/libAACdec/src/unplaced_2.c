@@ -4,7 +4,7 @@
 
 __int64 nn_codec_FDK_getValidBits_plt(__int64);
 __int64 nn_codec_FDK_get_plt(__int64, unsigned int);
-__int64 nn_codec_IcsReadMaxSfb_plt(_QWORD, _QWORD);
+__int64 nn_codec_IcsReadMaxSfb_plt(_QWORD, _QWORD, __int64);
 extern void (*SdkData_e87a50[778])();
 __int64 fdk_aac_libAACdec_src_33ff30(__int64 result, __int64 a2);
 __int64 fdk_aac_libAACdec_src_35f650(unsigned int* a1, _BYTE* a2, __int64 a3,
@@ -407,7 +407,7 @@ LABEL_32:
     return 16386;
   }
 LABEL_34:
-  result = nn_codec_IcsReadMaxSfb_plt(a1, a2);
+  result = nn_codec_IcsReadMaxSfb_plt(a1, a2, a3);
   if ((_DWORD)result != 0) {
     return result;
   }

@@ -48,7 +48,7 @@ __int64 SdkRoutine_85d9c0(_QWORD);
 
 __int64 SdkRoutine_875c00(_QWORD, _QWORD, _QWORD);
 
-__int64 SdkRoutine_876060(void);
+__int64 SdkRoutine_876060(__int64);
 
 __int64 SdkHr_5f1580(int* a1, unsigned __int64 a2)
 {
@@ -1393,7 +1393,7 @@ __int64 SdkHr_5feb50()
 
   result = SdkData_103f1d0;
   if (SdkData_103f1d0 != 0) {
-    result = SdkRoutine_876060();
+    result = SdkRoutine_876060(SdkData_103f1d0);
     SdkData_103f1d0 = 0;
   }
   return result;

@@ -7,7 +7,7 @@ __int64 nn_codec_FDKmemcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_FDKmemmove_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_FDKsprintf_plt(_QWORD, const char*, ...);
 __int64 nn_codec_decodeSbrData_plt(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 nn_codec_initHeaderData_plt(_QWORD, _QWORD, _QWORD);
+__int64 nn_codec_initHeaderData_plt(_QWORD, _QWORD, _QWORD, __int64, __int64);
 __int64 nn_codec_resetFreqBandTables_plt(_QWORD, _QWORD);
 __int64 nn_codec_resetSbrDec_plt(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 nn_codec_sbr_dec_plt(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
@@ -223,7 +223,8 @@ __int64 nn_codec_sbrDecoder_Apply(unsigned int* a1, _WORD* a2, _DWORD* a3,
         }
       }
       else {
-        v43 = nn_codec_initHeaderData_plt(&v39[52 * v33], a1[857], a1[858]);
+        v43 = nn_codec_initHeaderData_plt(&v39[52 * v33], a1[857], a1[858],
+                                          ((__int64)(v35)), a1[861]);
         if (v43 != 0) {
           return v43;
         }

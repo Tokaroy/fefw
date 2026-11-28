@@ -4,7 +4,7 @@
 
 __int64 nandroid_RefBase_decStrong_plt(__int64, __int64);
 __int64 nn_diag_detail_AbortImpl_plt_858db0(__int64);
-__int64 nn_movie_detail_BaseMediaExtractor_Finalize_plt(void);
+__int64 nn_movie_detail_BaseMediaExtractor_Finalize_plt(__int64);
 __int64 nn_movie_detail_MediaState_Destroy_MediaState_plt_86d340(__int64);
 __int64 nn_os_FinalizeMutex_plt(__int64);
 extern __int64 SdkData_e88418;
@@ -21,7 +21,7 @@ void nn_movie_detail_4cdc70(void* this_)
   v2 = SdkData_e88418 + 304;
   *(_QWORD*)this_ = SdkData_e88418 + 16;
   *((_QWORD*)this_ + 1) = v2;
-  v6 = nn_movie_detail_BaseMediaExtractor_Finalize_plt();
+  v6 = nn_movie_detail_BaseMediaExtractor_Finalize_plt((__int64)this_);
   if (v6 != 0) {
     nn_diag_detail_AbortImpl_plt_858db0((__int64)&v6);
   }

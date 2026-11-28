@@ -7,7 +7,7 @@ __int64 nn_codec_FDK_getValidBits_plt(_QWORD);
 __int64 nn_codec_FDK_get_plt(_QWORD, _QWORD);
 __int64 nn_codec_FDK_pushBack_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_FDK_pushForward_plt(_QWORD, _QWORD, _QWORD);
-__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD);
+__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_FDK_toolsGetLibInfo_plt(_QWORD);
 __int64 nn_codec_FDKreadBits(int*, unsigned int);
 __int64 nn_codec_FDKsprintf_plt(_QWORD, const char*, ...);
@@ -153,7 +153,7 @@ __int64 nn_codec_pcmDmx_Parse(int* a1, unsigned int* a2, __int64 a3, int a4)
     v8 = 24;
   }
   if (a2[12] != 0) {
-    nn_codec_FDK_put_plt(a2 + 2, *a2);
+    nn_codec_FDK_put_plt(a2 + 2, *a2, (unsigned int)a2[1]);
     *(_QWORD*)a2 = 0;
     v9 = nn_codec_FDK_getValidBits_plt(a2 + 2);
     if (v9 < v8) {
@@ -170,7 +170,7 @@ __int64 nn_codec_pcmDmx_Parse(int* a1, unsigned int* a2, __int64 a3, int a4)
   }
   v10 = v9;
   if (a2[12] != 0) {
-    nn_codec_FDK_put_plt(a2 + 2, *a2);
+    nn_codec_FDK_put_plt(a2 + 2, *a2, (unsigned int)a2[1]);
     *(_QWORD*)a2 = 0;
     if (v10 > (unsigned int)nn_codec_FDK_getValidBits_plt(a2 + 2)) {
       return 13;
@@ -199,7 +199,7 @@ __int64 nn_codec_pcmDmx_Parse(int* a1, unsigned int* a2, __int64 a3, int a4)
     a2[1] = v11 - 16;
     goto LABEL_23;
   }
-  nn_codec_FDK_put_plt(a2 + 2, *a2);
+  nn_codec_FDK_put_plt(a2 + 2, *a2, ((unsigned int)a2[1]));
 LABEL_21:
   v14 = a2[12];
   *(_QWORD*)a2 = 0;
@@ -259,7 +259,7 @@ LABEL_32:
     goto LABEL_40;
   }
 LABEL_39:
-  nn_codec_FDK_put_plt(a2 + 2, v17);
+  nn_codec_FDK_put_plt(a2 + 2, v17, (0));
 LABEL_41:
   v25 = a2[12];
   *(_QWORD*)a2 = 0;
@@ -303,7 +303,7 @@ LABEL_42:
                 goto LABEL_99;
               }
             LABEL_97:
-              nn_codec_FDK_put_plt(a2 + 2, *a2);
+              nn_codec_FDK_put_plt(a2 + 2, *a2, a2[1]);
             LABEL_99:
               v50 = a2[12];
               *(_QWORD*)a2 = 0;
@@ -335,7 +335,7 @@ LABEL_42:
       v36 = v26 - 2;
       goto LABEL_84;
     }
-    nn_codec_FDK_put_plt(a2 + 2, *a2);
+    nn_codec_FDK_put_plt(a2 + 2, *a2, a2[1]);
     goto LABEL_67;
   }
   if (v26 > 4 ||
@@ -626,7 +626,7 @@ LABEL_161:
     goto LABEL_164;
   }
 LABEL_162:
-  nn_codec_FDK_put_plt(a2 + 2, *a2);
+  nn_codec_FDK_put_plt(a2 + 2, *a2, ((unsigned int)a2[1]));
 LABEL_164:
   v74 = a2[12];
   *(_QWORD*)a2 = 0;
@@ -753,7 +753,7 @@ LABEL_201:
     a2[1] = v102 - v60;
     goto LABEL_208;
   }
-  nn_codec_FDK_put_plt(a2 + 2, *a2);
+  nn_codec_FDK_put_plt(a2 + 2, *a2, a2[1]);
 LABEL_207:
   v104 = a2[12];
   *(_QWORD*)a2 = 0;
@@ -923,7 +923,7 @@ LABEL_249:
   }
 LABEL_251:
   if (a2[12] != 0) {
-    nn_codec_FDK_put_plt(a2 + 2, *a2);
+    nn_codec_FDK_put_plt(a2 + 2, *a2, (unsigned int)a2[1]);
   }
   else {
     nn_codec_FDK_pushBack_plt(a2 + 2, a2[1], 0);

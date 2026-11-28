@@ -201,7 +201,7 @@ __int64 Actor_101c40(__int64 result, float a2)
           v15 = *(float*)(v3 + 5676);
           v16 = *(float*)(v3 + 5680) - v9;
           v17 = snd_fnd_calcDistance_fec10(0.0, 0.0, v11 - v7, v16);
-          if (!(*(float*)&v17 < 0.1)) {
+          if (!(*(float*)&v17 < 0.1f)) {
             if (!(*(float*)&v17 > 20.0)) {
               if (!(*(float*)&v17 > 10.0)) {
                 v18 = 0.25;

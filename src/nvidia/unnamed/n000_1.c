@@ -333,8 +333,8 @@ __int64 NgxHr_6ac30(__int64 a1, unsigned int a2, __int64 a3, __int64 a4,
   v10 = false;
   v11 = (float)(int)a5[42];
   v12 = (float)*(int*)(a4 + 512);
-  if ((float)(v11 * 1.7) <= v12) {
-    v10 = (float)((float)(int)a5[43] * 1.7) <= (float)*(int*)(a4 + 516);
+  if ((float)(v11 * 1.7f) <= v12) {
+    v10 = (float)((float)(int)a5[43] * 1.7f) <= (float)*(int*)(a4 + 516);
   }
   if ((float)(v11 * 1.5) <= v12) {
     v13 = (float)((float)(int)a5[43] * 1.5) <= (float)*(int*)(a4 + 516);

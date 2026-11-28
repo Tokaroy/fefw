@@ -29,7 +29,7 @@ extern __int64 SdkData_eb8098;
 extern void (*SdkData_e86fb0[257])();
 extern void (*SdkData_e86fd8[252])();
 unsigned __int8* nn_os_16cce0(__int64);
-void SdkRoutine_1a5380(__int64, _DWORD*);
+unsigned int SdkRoutine_1a5380(__int64, _DWORD*, unsigned __int64);
 __int64 nn_ro_Finalize(void* this_);
 __int64 nn_ro_RegisterModuleInfo_174370(__int64 a1, __int64 a2);
 __int64 nn_ro_RegisterModuleInfo_174530(__int64 a1, __int64 a2, int a3);
@@ -37,7 +37,7 @@ __int64 nn_ro_detail_FindModuleHeader(_QWORD* a1, __int64 a2, int* a3);
 char* nn_ro_ProtectRelro(char* this_, char* a2, unsigned __int64 a3, _QWORD* a4,
                          const void* a5, const void* a6);
 __int64 nn_ro_detail_GetExceptionInfo(__int64* a1, unsigned __int64 a2);
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_ro_detail_SymbolTableParser_GetAddress_plt(_QWORD);
 __int64 nn_ro_detail_SymbolTableParser_GetIndex_plt(_QWORD);
@@ -52,11 +52,15 @@ __int64 unplaced_176b20(__int64 result, __int64 a2, __int64 a3, __int64* a4,
                         char a5, __int64 (*a6)(__int64, __int64));
 __int64 unplaced_177220(int* a1);
 void unplaced_177290(__int64 a1);
-void unplaced_1774c0(_QWORD* a1, __int64 a2);
+unsigned int _ZN2nn2ro6detail24GetModuleNamePointerImplEPPKcPmm(
+    const char** a1, unsigned __int64* a2, __int64 a3);
+unsigned int unplaced_1774c0(_QWORD* a1, __int64 a2);
 __int64 unplaced_177880(_QWORD* a1, __int64* a2, _BYTE* a3, __int64 a4,
                         unsigned __int64 a5, unsigned __int64 a6);
 __int64 unplaced_177a00();
 _QWORD* unplaced_176ee0(_QWORD* result, void (*a2)(const char*));
+extern _UNKNOWN* SdkData_e4c300;
+__int64 SdkRoutine_e03d0();
 
 __int64 nn_ro_Finalize(void* this_)
 {
@@ -174,40 +178,43 @@ __int64 nn_ro_detail_FindModuleHeader(_QWORD* a1, __int64 a2, int* a3)
   int* v20;
   _BOOL4 v21;
   char v22;
-  int* v23;
-  __int64 v24;
-  __int64 v25;
-  __int64 v26;
-  __int64 v27;
+  // Each segment query fills one header object.
+  struct {
+    int* v23;
+    __int64 v24;
+    __int64 v25;
+    __int64 v26;
+    __int64 v27;
+  } v23_;
   int v28;
 
   *a1 = 0;
   *(_QWORD*)a2 = 0;
   *(_QWORD*)(a2 + 8) = 0;
-  v26 = 0;
-  v27 = 0;
-  v24 = 0;
-  v25 = 0;
-  v23 = nullptr;
+  v23_.v26 = 0;
+  v23_.v27 = 0;
+  v23_.v24 = 0;
+  v23_.v25 = 0;
+  v23_.v23 = nullptr;
   v28 = 0;
-  SdkRoutine_1a5380((__int64)&v23, &v28);
+  v6 = SdkRoutine_1a5380((__int64)&v23_, &v28, (unsigned __int64)a3);
   if (v6 != 0) {
     return 0;
   }
-  v8 = (_DWORD)v25 == 8 || (_DWORD)v25 == 3;
-  if (!v8 || v23 != a3 || (_DWORD)v26 != 1 && (v26 & 4) == 0) {
+  v8 = (_DWORD)v23_.v25 == 8 || (_DWORD)v23_.v25 == 3;
+  if (!v8 || v23_.v23 != a3 || (_DWORD)v23_.v26 != 1 && (v23_.v26 & 4) == 0) {
     return 0;
   }
-  if ((v26 & 1) == 0) {
+  if ((v23_.v26 & 1) == 0) {
     while (1) {
-      a3 = (int*)((char*)v23 + v24);
-      SdkRoutine_1a5380((__int64)&v23, &v28);
+      a3 = (int*)((char*)v23_.v23 + v23_.v24);
+      v9 = SdkRoutine_1a5380((__int64)&v23_, &v28, (unsigned __int64)a3);
       if (v9 != 0) {
         return 0;
       }
-      if ((v26 & 4) == 0) {
-        v11 = (_DWORD)v25 == 3 || (_DWORD)v25 == 8;
-        if ((_DWORD)v26 == 1 && v11) {
+      if ((v23_.v26 & 4) == 0) {
+        v11 = (_DWORD)v23_.v25 == 3 || (_DWORD)v23_.v25 == 8;
+        if ((_DWORD)v23_.v26 == 1 && v11) {
           v13 = SdkRoutine_177220(a3);
           v14 = (int*)((char*)a3 + (unsigned int)a3[1]);
           goto LABEL_30;
@@ -761,168 +768,124 @@ __int64 unplaced_177220(int* a1)
   return 1;
 }
 
-void unplaced_177290(__int64 a1)
+void unplaced_177290(__int64 a1) { nn_diag_detail_AbortImpl_plt_856170(a1); }
+
+// The module name opens the read only segment after the code, a zero word,
+// the length, then the name. A name holding a NUL is rejected.
+unsigned int _ZN2nn2ro6detail24GetModuleNamePointerImplEPPKcPmm(
+    const char** a1, unsigned __int64* a2, __int64 a3)
 {
-  __int64 v1;
-  unsigned __int64* v3;
-  unsigned __int64* v4;
-  _QWORD* v5;
-  __int64 v6;
+  // The module query fills one object, its last word counts the entries.
+  struct {
+    __int64 v4;
+    unsigned int v5;
+    unsigned int v6;
+  } v4_;
   __int64 v7;
-  __int64 v8;
-  char v9;
-  _DWORD* v10;
-  __int64 v11;
-  unsigned __int64 v12;
-  unsigned __int64 v13;
-  int v14;
-  _DWORD* v16;
+  // Each memory query fills one block object.
+  struct {
+    unsigned __int64 v8;
+    unsigned __int64 v9;
+    unsigned int v10;
+    unsigned int v11;
+    unsigned int v12;
+    unsigned int v13;
+    __int64 v14;
+  } v8_;
+  int v15;
+  unsigned int* v16;
   unsigned __int64 v17;
   unsigned __int64 v18;
-  unsigned __int64 v20;
-  _DWORD* v21;
-  _BYTE* v22;
-  unsigned __int64 v23;
-  _BYTE* v24;
-  __int64 v25;
+  char v19;
+  unsigned int v20;
+  unsigned __int64 v21;
+  const char* v22;
+  const char* v23;
+  unsigned __int64 v24;
+  unsigned __int64 v25;
   __int64 v26;
   __int64 v27;
-  int v28;
-  unsigned __int64 v29;
-  __int64 v30;
-  __int64 v31;
-  __int64 v32;
-  __int64 v33;
 
-  v1 = nn_diag_detail_AbortImpl_plt_856170(a1);
-  v4 = v3;
-  v5 = (_QWORD*)v1;
-  v26 = 0;
-  v27 = 0;
-  v25 = 0;
-  if ((SdkRoutine_85e090(&v27, &v25, v6) & 1) != 0) {
-    if (HIDWORD(v26) != 0) {
-      v7 = *(int*)(v27 + 36);
-      v8 = *(int*)(v27 + 40);
-      if ((_DWORD)v8 != (_DWORD)v7) {
-        v16 = (_DWORD*)(v7 + v27);
-        v17 = v8 - v7;
-        v18 = v17 - 8;
-        if (v17 >= 8 && *v16 == 0) {
-          v20 = (unsigned int)v16[1];
-          if (v18 >= v20) {
-            v21 = v16 + 2;
-            v22 = v16 + 2;
-            if ((_DWORD)v20 != 0) {
-            LABEL_30:
-              v23 = v20 & 3;
-              v22 = v21;
-              if ((v20 & 3) != 0) {
-                while (*v22 != 0) {
-                  ++v22;
-                  if (--v23 == 0) {
-                    goto LABEL_33;
-                  }
-                }
-              }
-              else {
-              LABEL_33:
-                if (v20 - 1 >= 3) {
-                  v22 += 3;
-                  while (1) {
-                    if (*(v22 - 3) == 0) {
-                      v22 -= 3;
-                      goto LABEL_35;
-                    }
-                    if (*(v22 - 2) == 0) {
-                      v22 -= 2;
-                      goto LABEL_35;
-                    }
-                    if (*(v22 - 1) == 0) {
-                      break;
-                    }
-                    if (*v22 == 0) {
-                      goto LABEL_35;
-                    }
-                    v24 = v22 + 1;
-                    v22 += 4;
-                    if (v24 == (char*)v21 + v20) {
-                      goto LABEL_34;
-                    }
-                  }
-                  --v22;
-                }
-                else {
-                LABEL_34:
-                  v22 = (char*)v21 + v20;
-                }
-              }
-            }
-          LABEL_35:
-            if (v22 - (_BYTE*)v21 == v20) {
-              *v5 = v21;
-              *v4 = v20;
-            }
-          }
-        }
-      }
+  v4_.v5 = 0;
+  v4_.v6 = 0;
+  v7 = 0;
+  v4_.v4 = 0;
+  if ((SdkRoutine_85e090(&v7, &v4_, a3) & 1) == 0) {
+    return 6678;
+  }
+  if (v4_.v6 != 0) {
+    v26 = *(int*)(v7 + 36);
+    v27 = *(int*)(v7 + 40);
+    if ((int)v27 == (int)v26) {
+      return 7190;
     }
-    else {
-      v9 = 0;
-      v10 = nullptr;
-      v11 = 0;
-      v32 = 0;
-      v33 = 0;
-      v30 = 0;
-      v31 = 0;
-      v29 = 0;
-      v28 = 0;
-      while (1) {
-        SdkRoutine_1a5380((__int64)&v29, &v28);
-        if (v14 != 0) {
-          break;
-        }
-        if ((_DWORD)v31 == 8 || (_DWORD)v31 == 3) {
-          if ((v32 & 4) != 0) {
-            v12 = v29;
-            v11 = 0;
-            v9 = 1;
-            v13 = v30 + v29;
-            v10 = (_DWORD*)(v30 + v29);
-          }
-          else if ((_DWORD)v32 != 1 || (v9 & 1) == 0) {
-            if ((_DWORD)v32 != 1) {
-              return;
-            }
-            v12 = v29;
-            v13 = v30 + v29;
-          }
-          else {
-            v12 = v29;
-            v9 = 1;
-            v13 = v30 + v29;
-            v11 = v30 + v29;
-          }
-          if (v12 < v13) {
-            continue;
-          }
-        }
-        if (v11 == 0 || *v10 != 0) {
-          return;
-        }
-        v20 = (unsigned int)v10[1];
-        v21 = v10 + 2;
-        v22 = v10 + 2;
-        if ((_DWORD)v20 == 0) {
-          goto LABEL_35;
-        }
-        goto LABEL_30;
-      }
+    v16 = (unsigned int*)(v7 + v26);
+    v24 = v27 - v26;
+    if (v24 < 8 || *v16 != 0) {
+      return 6678;
+    }
+    v21 = v16[1];
+    if (v24 - 8 < v21) {
+      return 6678;
     }
   }
+  else {
+    v19 = 0;
+    v16 = nullptr;
+    v18 = 0;
+    v8_.v12 = 0;
+    v8_.v13 = 0;
+    v8_.v14 = 0;
+    v8_.v9 = 0;
+    v8_.v10 = 0;
+    v8_.v11 = 0;
+    v8_.v8 = 0;
+    v15 = 0;
+    v17 = a3;
+    do {
+      v20 = SdkRoutine_1a5380((__int64)&v8_, &v15, v17);
+      if (v20 != 0) {
+        return v20;
+      }
+      if (v8_.v10 != 8 && v8_.v10 != 3) {
+        break;
+      }
+      if ((v8_.v12 & 4) != 0) {
+        v18 = 0;
+        v19 = 1;
+        v17 = v8_.v9 + v8_.v8;
+        v16 = (unsigned int*)v17;
+      }
+      else if (v8_.v12 == 1 && (v19 & 1) != 0) {
+        v17 = v8_.v9 + v8_.v8;
+        v18 = v17;
+      }
+      else if (v8_.v12 == 1) {
+        v17 = v8_.v9 + v8_.v8;
+      }
+      else {
+        return 6678;
+      }
+    } while (v8_.v8 < v17);
+    if (v18 == 0 || *v16 != 0) {
+      return 6678;
+    }
+    v21 = v16[1];
+  }
+  v22 = (const char*)(v16 + 2);
+  v23 = v22;
+  for (v25 = v21; v25 != 0 && *v23 != 0; --v25) {
+    ++v23;
+  }
+  if ((unsigned __int64)(v23 - v22) != v21) {
+    return 6678;
+  }
+  *a1 = v22;
+  *a2 = v21;
+  return 0;
 }
 
-void unplaced_1774c0(_QWORD* a1, __int64 a2)
+unsigned int unplaced_1774c0(_QWORD* a1, __int64 a2)
 {
   __int64 v3;
   __int64 v4;
@@ -946,23 +909,29 @@ void unplaced_1774c0(_QWORD* a1, __int64 a2)
   char* v23;
   _BYTE* v24;
   unsigned __int64 v25;
-  __int64 v26;
-  __int64 v27;
+  // The size query fills one object, its second word holds the count.
+  struct {
+    __int64 v26;
+    __int64 v27;
+  } v26_;
   __int64 v28;
-  unsigned __int64 v29;
-  __int64 v30;
-  __int64 v31;
-  __int64 v32;
-  __int64 v33;
+  // Each segment query fills one header object.
+  struct {
+    unsigned __int64 v29;
+    __int64 v30;
+    __int64 v31;
+    __int64 v32;
+    __int64 v33;
+  } v29_;
   int v34;
 
-  v27 = 0;
+  v26_.v27 = 0;
   v28 = 0;
-  v26 = 0;
-  if ((SdkRoutine_85e090(&v28, &v26, a2) & 1) == 0) {
-    return;
+  v26_.v26 = 0;
+  if ((SdkRoutine_85e090(&v28, &v26_, a2) & 1) == 0) {
+    return 6678;
   }
-  if (HIDWORD(v27) != 0) {
+  if (HIDWORD(v26_.v27) != 0) {
     v4 = *(int*)(v28 + 44);
     v3 = *(int*)(v28 + 48);
     if ((_DWORD)v3 != (_DWORD)v4) {
@@ -973,45 +942,47 @@ void unplaced_1774c0(_QWORD* a1, __int64 a2)
           goto LABEL_21;
         }
       }
+      return 6678;
     }
-    return;
+    return 7190;
   }
   v5 = 0;
   v6 = nullptr;
   v7 = nullptr;
-  v32 = 0;
-  v33 = 0;
-  v30 = 0;
-  v31 = 0;
-  v29 = 0;
+  v29_.v32 = 0;
+  v29_.v33 = 0;
+  v29_.v30 = 0;
+  v29_.v31 = 0;
+  v29_.v29 = 0;
   v34 = 0;
+  v9 = a2;
   do {
-    SdkRoutine_1a5380((__int64)&v29, &v34);
+    v10 = SdkRoutine_1a5380((__int64)&v29_, &v34, v9);
     if (v10 != 0) {
-      return;
+      return v10;
     }
-    if ((_DWORD)v31 != 8 && (_DWORD)v31 != 3) {
+    if ((_DWORD)v29_.v31 != 8 && (_DWORD)v29_.v31 != 3) {
       break;
     }
-    if ((v32 & 4) != 0) {
-      v8 = v29;
+    if ((v29_.v32 & 4) != 0) {
+      v8 = v29_.v29;
       v7 = nullptr;
       v5 = 1;
-      v9 = v30 + v29;
-      v6 = (char*)(v30 + v29);
+      v9 = v29_.v30 + v29_.v29;
+      v6 = (char*)(v29_.v30 + v29_.v29);
     }
-    else if ((_DWORD)v32 != 1 || (v5 & 1) == 0) {
-      if ((_DWORD)v32 != 1) {
-        return;
+    else if ((_DWORD)v29_.v32 != 1 || (v5 & 1) == 0) {
+      if ((_DWORD)v29_.v32 != 1) {
+        return 6678;
       }
-      v8 = v29;
-      v9 = v30 + v29;
+      v8 = v29_.v29;
+      v9 = v29_.v30 + v29_.v29;
     }
     else {
-      v8 = v29;
+      v8 = v29_.v29;
       v5 = 1;
-      v9 = v30 + v29;
-      v7 = (char*)(v30 + v29);
+      v9 = v29_.v30 + v29_.v29;
+      v7 = (char*)(v29_.v30 + v29_.v29);
     }
   } while (v8 < v9);
   if (v7 != nullptr) {
@@ -1062,7 +1033,7 @@ void unplaced_1774c0(_QWORD* a1, __int64 a2)
                     v7 = (char*)v18;
                   LABEL_36:
                     if (v7 == (char*)v15) {
-                      return;
+                      return 6678;
                     }
                     goto LABEL_37;
                   }
@@ -1091,11 +1062,12 @@ void unplaced_1774c0(_QWORD* a1, __int64 a2)
                         a1[1] = 0;
                         memcpy_plt(a1, v7 + 16, v13);
                         a1[4] = v13;
+                        return 0;
                       }
                     }
                   }
                 }
-                return;
+                return 6678;
               }
               if (v23[3] == 0) {
                 v18 = (unsigned __int64)v23;
@@ -1161,6 +1133,7 @@ void unplaced_1774c0(_QWORD* a1, __int64 a2)
       }
     }
   }
+  return 6678;
 }
 
 __int64 unplaced_177880(_QWORD* a1, __int64* a2, _BYTE* a3, __int64 a4,
@@ -1235,7 +1208,12 @@ __int64 unplaced_177880(_QWORD* a1, __int64* a2, _BYTE* a3, __int64 a4,
   return result;
 }
 
-__int64 unplaced_177a00() { return fw_rtld_RegisterCrtDestructor(); }
+__int64 unplaced_177a00()
+{
+  return fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_e03d0,
+                                       (__int64)&SdkData_eb8098,
+                                       (__int64)&SdkData_e4c300);
+}
 
 char* nn_ro_ProtectRelro(char* this_, char* a2, unsigned __int64 a3, _QWORD* a4,
                          const void* a5, const void* a6)
@@ -1320,395 +1298,154 @@ char* nn_ro_ProtectRelro(char* this_, char* a2, unsigned __int64 a3, _QWORD* a4,
 
 __int64 nn_ro_detail_GetExceptionInfo(__int64* a1, unsigned __int64 a2)
 {
-  int v4;
-  int v6;
-  __int64 v8;
-  __int64 v9;
-  int v10;
+  int v5;
+  unsigned __int64 v7;
+  unsigned __int64 v9;
+  __int64 v10;
+  int v11;
   __int64 v12;
   unsigned __int64 v13;
   __int64 v14;
-  int v15;
+  __int64 v15;
   int v16;
-  __int64 v17;
-  __int64 v18;
-  int v19;
-  __int64 v20;
-  __int64 v21;
-  __int64 v22;
-  int v24;
   struct {
-    _QWORD v25[2];
+    _QWORD v17[2];
+    __int64 v18;
+    __int64 v19;
+    __int64 v20;
+  } v17_;
+  struct {
+    int v21;
+    int v22;
+  } v21_;
+  struct {
+    unsigned __int64 v23;
+    __int64 v24;
+    __int64 v25;
     __int64 v26;
     __int64 v27;
-    __int64 v28;
-  } v25_;
-  int v29;
-  int v30;
-  struct {
-    __int64 v31;
-    __int64 v32;
-    __int64 v33;
-    __int64 v34;
-    __int64 v35;
-  } v31_;
+  } v23_;
 
-  v10 = COERCE_AS(__typeof__(v10), (unsigned long long)(a1)),
-  v12 = COERCE_AS(__typeof__(v12), (unsigned long long)(a1)),
-  v15 = COERCE_AS(__typeof__(v15), (unsigned long long)(a1)),
-  v17 = COERCE_AS(__typeof__(v17), (unsigned long long)(a1)),
-  v19 = COERCE_AS(__typeof__(v19), (unsigned long long)(a1)),
-  v4 = COERCE_AS(__typeof__(v4), (unsigned long long)(a1)),
-  v8 = COERCE_AS(__typeof__(v8), (unsigned long long)(a1));
-  v25_.v27 = 0;
-  v25_.v28 = 0;
-  v25_.v25[1] = 0;
-  v25_.v26 = 0;
-  v25_.v25[0] = 0;
-  v24 = 0;
-  SdkRoutine_1a5380((__int64)v25_.v25, &v24),
-      v10 = COERCE_AS(__typeof__(v10),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v12 = COERCE_AS(__typeof__(v12),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v15 = COERCE_AS(__typeof__(v15),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v17 = COERCE_AS(__typeof__(v17),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v19 = COERCE_AS(__typeof__(v19),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v4 = COERCE_AS(__typeof__(v4),
-                     PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v8 = COERCE_AS(__typeof__(v8),
-                     PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
-  LODWORD(v31_.v31) = v4;
-  if (v4 != 0) {
-    nn_diag_detail_AbortImpl_plt_858db0(&v31_.v31),
-        v10 = COERCE_AS(__typeof__(v10),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v12 = COERCE_AS(__typeof__(v12),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v15 = COERCE_AS(__typeof__(v15),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v17 = COERCE_AS(__typeof__(v17),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v19 = COERCE_AS(__typeof__(v19),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v4 = COERCE_AS(__typeof__(v4),
-                       PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v8 = COERCE_AS(__typeof__(v8),
-                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v17_.v19 = 0;
+  v17_.v20 = 0;
+  v17_.v17[1] = 0;
+  v17_.v18 = 0;
+  v17_.v17[0] = 0;
+  v16 = 0;
+  LODWORD(v23_.v23) = SdkRoutine_1a5380((__int64)v17_.v17, &v16, a2);
+  if ((_DWORD)v23_.v23 != 0) {
+    nn_diag_detail_AbortImpl_plt_858db0((__int64)&v23_.v23);
   }
-  if ((_DWORD)v25_.v27 != 1 && (v25_.v27 & 4) == 0) {
+  if ((_DWORD)v17_.v19 != 1 && (v17_.v19 & 4) == 0) {
     return 0;
   }
-  v6 = v25_.v26;
-  if ((_DWORD)v25_.v26 != 8 && (_DWORD)v25_.v26 != 3) {
+  v5 = v17_.v18;
+  if ((_DWORD)v17_.v18 != 8 && (_DWORD)v17_.v18 != 3) {
     return 0;
   }
-  v31_.v34 = 0;
-  v31_.v35 = 0;
-  v31_.v32 = 0;
-  v31_.v33 = 0;
-  v31_.v31 = 0;
-  v30 = 0;
-  SdkRoutine_1a5380((__int64)&v31_.v31, &v30),
-      v10 = COERCE_AS(__typeof__(v10),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v12 = COERCE_AS(__typeof__(v12),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v15 = COERCE_AS(__typeof__(v15),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v17 = COERCE_AS(__typeof__(v17),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v19 = COERCE_AS(__typeof__(v19),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v4 = COERCE_AS(__typeof__(v4),
-                     PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v8 = COERCE_AS(__typeof__(v8),
-                     PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
-  v29 = v8;
-  if ((_DWORD)v8 != 0) {
+  v23_.v26 = 0;
+  v23_.v27 = 0;
+  v23_.v24 = 0;
+  v23_.v25 = 0;
+  v23_.v23 = 0;
+  v21_.v22 = 0;
+  v21_.v21 = SdkRoutine_1a5380((__int64)&v23_.v23, &v21_.v22, a2);
+  if (v21_.v21 != 0) {
   LABEL_45:
-    nn_diag_detail_AbortImpl_plt_858db0(&v29),
-        v10 = COERCE_AS(__typeof__(v10),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v12 = COERCE_AS(__typeof__(v12),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v15 = COERCE_AS(__typeof__(v15),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v17 = COERCE_AS(__typeof__(v17),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v19 = COERCE_AS(__typeof__(v19),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v4 = COERCE_AS(__typeof__(v4),
-                       PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v8 = COERCE_AS(__typeof__(v8),
-                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+    nn_diag_detail_AbortImpl_plt_858db0((__int64)&v21_.v21);
   }
-  if ((_DWORD)v31_.v33 != v6 || (_DWORD)v31_.v34 != 1 && (v31_.v34 & 4) == 0) {
-    nn_diag_detail_AbortImpl_plt_856170(v8),
-        v10 = COERCE_AS(__typeof__(v10),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v12 = COERCE_AS(__typeof__(v12),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v15 = COERCE_AS(__typeof__(v15),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v17 = COERCE_AS(__typeof__(v17),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v19 = COERCE_AS(__typeof__(v19),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v4 = COERCE_AS(__typeof__(v4),
-                       PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v8 = COERCE_AS(__typeof__(v8),
-                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  if ((_DWORD)v23_.v25 != v5 || (_DWORD)v23_.v26 != 1 && (v23_.v26 & 4) == 0) {
+    nn_diag_detail_AbortImpl_plt_856170(v21_.v21);
   }
   do {
-    v9 = v31_.v31;
-    if (v31_.v31 - 1 > a2) {
+    v7 = v23_.v23;
+    if (v23_.v23 - 1 > a2) {
       break;
     }
-    SdkRoutine_1a5380((__int64)&v31_.v31, &v30),
-        v10 = COERCE_AS(__typeof__(v10),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v12 = COERCE_AS(__typeof__(v12),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v15 = COERCE_AS(__typeof__(v15),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v17 = COERCE_AS(__typeof__(v17),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v19 = COERCE_AS(__typeof__(v19),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v4 = COERCE_AS(__typeof__(v4),
-                       PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v8 = COERCE_AS(__typeof__(v8),
-                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
-    v29 = v10;
-    if (v10 != 0) {
+    v21_.v21 = SdkRoutine_1a5380((__int64)&v23_.v23, &v21_.v22, v23_.v23 - 1);
+    if (v21_.v21 != 0) {
       goto LABEL_45;
     }
-    if ((_DWORD)v31_.v33 != v6) {
+    if ((_DWORD)v23_.v25 != v5) {
       break;
     }
-  } while ((_DWORD)v31_.v34 == 1 || (v31_.v34 & 4) != 0);
-  *a1 = v9;
-  v31_.v34 = 0;
-  v31_.v35 = 0;
-  v31_.v32 = 0;
-  v31_.v33 = 0;
-  v31_.v31 = 0;
-  v30 = 0;
-  SdkRoutine_1a5380((__int64)&v31_.v31, &v30),
-      v10 = COERCE_AS(__typeof__(v10),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v12 = COERCE_AS(__typeof__(v12),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v15 = COERCE_AS(__typeof__(v15),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v17 = COERCE_AS(__typeof__(v17),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v19 = COERCE_AS(__typeof__(v19),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v4 = COERCE_AS(__typeof__(v4),
-                     PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v8 = COERCE_AS(__typeof__(v8),
-                     PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
-  v29 = v12;
-  if ((_DWORD)v12 != 0) {
+  } while ((_DWORD)v23_.v26 == 1 || (v23_.v26 & 4) != 0);
+  *a1 = v7;
+  v23_.v26 = 0;
+  v23_.v27 = 0;
+  v23_.v24 = 0;
+  v23_.v25 = 0;
+  v23_.v23 = 0;
+  v21_.v22 = 0;
+  v21_.v21 = SdkRoutine_1a5380((__int64)&v23_.v23, &v21_.v22, a2);
+  if (v21_.v21 != 0) {
   LABEL_43:
-    nn_diag_detail_AbortImpl_plt_858db0(&v29),
-        v10 = COERCE_AS(__typeof__(v10),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v12 = COERCE_AS(__typeof__(v12),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v15 = COERCE_AS(__typeof__(v15),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v17 = COERCE_AS(__typeof__(v17),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v19 = COERCE_AS(__typeof__(v19),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v4 = COERCE_AS(__typeof__(v4),
-                       PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v8 = COERCE_AS(__typeof__(v8),
-                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+    nn_diag_detail_AbortImpl_plt_858db0((__int64)&v21_.v21);
   }
-  if ((_DWORD)v31_.v33 != v6) {
-    nn_diag_detail_AbortImpl_plt_856170(v12),
-        v10 = COERCE_AS(__typeof__(v10),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v12 = COERCE_AS(__typeof__(v12),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v15 = COERCE_AS(__typeof__(v15),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v17 = COERCE_AS(__typeof__(v17),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v19 = COERCE_AS(__typeof__(v19),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v4 = COERCE_AS(__typeof__(v4),
-                       PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v8 = COERCE_AS(__typeof__(v8),
-                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  if ((_DWORD)v23_.v25 != v5) {
+    nn_diag_detail_AbortImpl_plt_856170(v21_.v21);
   }
-  v13 = v31_.v32 + v31_.v31;
-  if (v31_.v32 + v31_.v31 >= a2) {
-    v14 = v13 - 1;
+  v9 = v23_.v24 + v23_.v23;
+  if (v23_.v24 + v23_.v23 >= a2) {
+    v10 = v9 - 1;
     do {
-      SdkRoutine_1a5380((__int64)&v31_.v31, &v30),
-          v10 = COERCE_AS(__typeof__(v10),
-                          PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-          v12 = COERCE_AS(__typeof__(v12),
-                          PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-          v15 = COERCE_AS(__typeof__(v15),
-                          PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-          v17 = COERCE_AS(__typeof__(v17),
-                          PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-          v19 = COERCE_AS(__typeof__(v19),
-                          PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-          v4 = COERCE_AS(__typeof__(v4),
-                         PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-          v8 = COERCE_AS(__typeof__(v8),
-                         PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
-      v29 = v15;
-      if (v15 != 0) {
+      v21_.v21 = SdkRoutine_1a5380((__int64)&v23_.v23, &v21_.v22, v9);
+      if (v21_.v21 != 0) {
         goto LABEL_43;
       }
-      if ((_DWORD)v31_.v33 != v6) {
+      if ((_DWORD)v23_.v25 != v5) {
         break;
       }
-      v14 = v31_.v32 + v31_.v31 - 1;
-    } while (v31_.v32 + v31_.v31 >= a2);
-    v13 = v14 + 1;
+      v9 = v23_.v24 + v23_.v23;
+      v10 = v23_.v24 + v23_.v23 - 1;
+    } while (v23_.v24 + v23_.v23 >= a2);
+    v9 = v10 + 1;
   }
-  v31_.v34 = 0;
-  v31_.v35 = 0;
-  v31_.v32 = 0;
-  v31_.v33 = 0;
-  v31_.v31 = 0;
-  if (v6 == 3) {
-    v16 = 4;
+  v23_.v26 = 0;
+  v23_.v27 = 0;
+  v23_.v24 = 0;
+  v23_.v25 = 0;
+  v23_.v23 = 0;
+  if (v5 == 3) {
+    v11 = 4;
   }
   else {
-    v16 = 9;
+    v11 = 9;
   }
-  v30 = 0;
-  SdkRoutine_1a5380((__int64)&v31_.v31, &v30),
-      v10 = COERCE_AS(__typeof__(v10),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v12 = COERCE_AS(__typeof__(v12),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v15 = COERCE_AS(__typeof__(v15),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v17 = COERCE_AS(__typeof__(v17),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v19 = COERCE_AS(__typeof__(v19),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v4 = COERCE_AS(__typeof__(v4),
-                     PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v8 = COERCE_AS(__typeof__(v8),
-                     PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
-  v29 = v17;
-  if ((_DWORD)v17 != 0) {
+  v21_.v22 = 0;
+  v21_.v21 = SdkRoutine_1a5380((__int64)&v23_.v23, &v21_.v22, v9);
+  if (v21_.v21 != 0) {
   LABEL_44:
-    nn_diag_detail_AbortImpl_plt_858db0(&v29),
-        v10 = COERCE_AS(__typeof__(v10),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v12 = COERCE_AS(__typeof__(v12),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v15 = COERCE_AS(__typeof__(v15),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v17 = COERCE_AS(__typeof__(v17),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v19 = COERCE_AS(__typeof__(v19),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v4 = COERCE_AS(__typeof__(v4),
-                       PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v8 = COERCE_AS(__typeof__(v8),
-                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+    nn_diag_detail_AbortImpl_plt_858db0((__int64)&v21_.v21);
   }
-  if ((_DWORD)v31_.v33 != v16) {
-    nn_diag_detail_AbortImpl_plt_856170(v17),
-        v10 = COERCE_AS(__typeof__(v10),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v12 = COERCE_AS(__typeof__(v12),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v15 = COERCE_AS(__typeof__(v15),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v17 = COERCE_AS(__typeof__(v17),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v19 = COERCE_AS(__typeof__(v19),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v4 = COERCE_AS(__typeof__(v4),
-                       PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v8 = COERCE_AS(__typeof__(v8),
-                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  if ((_DWORD)v23_.v25 != v11) {
+    nn_diag_detail_AbortImpl_plt_856170(v21_.v21);
   }
   do {
-    v18 = v31_.v32 + v31_.v31 - 1;
-    if (v31_.v32 + v31_.v31 < v13) {
+    v12 = v23_.v24 + v23_.v23 - 1;
+    if (v23_.v24 + v23_.v23 < v9) {
       break;
     }
-    SdkRoutine_1a5380((__int64)&v31_.v31, &v30),
-        v10 = COERCE_AS(__typeof__(v10),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v12 = COERCE_AS(__typeof__(v12),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v15 = COERCE_AS(__typeof__(v15),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v17 = COERCE_AS(__typeof__(v17),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v19 = COERCE_AS(__typeof__(v19),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v4 = COERCE_AS(__typeof__(v4),
-                       PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v8 = COERCE_AS(__typeof__(v8),
-                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
-    v29 = v19;
-    if (v19 != 0) {
+    v21_.v21 =
+        SdkRoutine_1a5380((__int64)&v23_.v23, &v21_.v22, v23_.v24 + v23_.v23);
+    if (v21_.v21 != 0) {
       goto LABEL_44;
     }
-  } while ((_DWORD)v31_.v33 == v16);
-  v20 = *a1;
-  v25_.v25[0] = 0;
-  v31_.v31 = 0;
-  v31_.v32 = 0;
-  a1[1] = v18 - v9 + 1;
-  v21 = SdkRoutine_85e090(v25_.v25, &v31_.v31, v20),
-  v10 = COERCE_AS(__typeof__(v10),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v12 = COERCE_AS(__typeof__(v12),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v15 = COERCE_AS(__typeof__(v15),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v17 = COERCE_AS(__typeof__(v17),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v19 = COERCE_AS(__typeof__(v19),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v4 = COERCE_AS(__typeof__(v4),
-                 PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v8 = COERCE_AS(__typeof__(v8),
-                 PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
-  if ((v21 & 1) == 0) {
-    nn_diag_detail_AbortImpl_plt_856170(v21),
-        v10 = COERCE_AS(__typeof__(v10),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v12 = COERCE_AS(__typeof__(v12),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v15 = COERCE_AS(__typeof__(v15),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v17 = COERCE_AS(__typeof__(v17),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v19 = COERCE_AS(__typeof__(v19),
-                        PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v4 = COERCE_AS(__typeof__(v4),
-                       PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-        v8 = COERCE_AS(__typeof__(v8),
-                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  } while ((_DWORD)v23_.v25 == v11);
+  v13 = *a1;
+  v17_.v17[0] = 0;
+  v23_.v23 = 0;
+  v23_.v24 = 0;
+  a1[1] = v12 - v7 + 1;
+  v15 = SdkRoutine_85e090(v17_.v17, &v23_.v23, v13);
+  if ((v15 & 1) == 0) {
+    nn_diag_detail_AbortImpl_plt_856170(v15);
   }
-  v22 = v25_.v25[0];
-  a1[2] = *(unsigned int*)((char*)((__int64*)0xCLL) + v25_.v25[0] + 4) +
-          v25_.v25[0] - *a1;
-  a1[3] = (unsigned int)(*(_DWORD*)((char*)((__int64*)0xCLL) + v22 + 8) -
-                         *(_DWORD*)((char*)((__int64*)0xCLL) + v22 + 4));
+  v14 = v17_.v17[0];
+  a1[2] = *(unsigned int*)((char*)((__int64*)0xCLL) + v17_.v17[0] + 4) +
+          v17_.v17[0] - *a1;
+  a1[3] = (unsigned int)(*(_DWORD*)((char*)((__int64*)0xCLL) + v14 + 8) -
+                         *(_DWORD*)((char*)((__int64*)0xCLL) + v14 + 4));
   return 1;
 }
 

@@ -694,8 +694,9 @@ __int64 CudaDriverHr_1c86f0(__int64 a1, __int64 a2, unsigned int a3,
         if ((_DWORD)result == 0) {
           v18 += v16;
           if (v19 == 4) {
-            result = (*(__int64 (**)(__int64, _QWORD, _QWORD, _QWORD))v12)(
-                a2, 0, 0, 0);
+            result = (*(__int64 (**)(__int64, _QWORD, _QWORD, _QWORD, __int64,
+                                     unsigned int*, __int64))v12)(
+                a2, 0, 0, 0, v18, &v15, 4);
             if ((_DWORD)result != 0) {
               return result;
             }
@@ -703,8 +704,9 @@ __int64 CudaDriverHr_1c86f0(__int64 a1, __int64 a2, unsigned int a3,
             v20 = v15;
           }
           else {
-            result = (*(__int64 (**)(__int64, _QWORD, _QWORD, _QWORD))v12)(
-                a2, 0, 0, 0);
+            result = (*(__int64 (**)(__int64, _QWORD, _QWORD, _QWORD, __int64,
+                                     __int64*, __int64))v12)(
+                a2, 0, 0, 0, v18, &v20, 8);
             if ((_DWORD)result != 0) {
               return result;
             }

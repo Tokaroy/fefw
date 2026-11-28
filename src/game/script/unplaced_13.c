@@ -59,11 +59,11 @@ _QWORD* game_script_eafec0(int a1)
                                *(_QWORD*)as_g_thread_info + 72LL))(
                                as_g_thread_info) +
                      4384);
-    v13 = *(__int64 (**)(void))(
-        **(_QWORD**)((*(__int64 (**)(__int64))(*(_QWORD*)v12 + 472LL))(v12) +
-                     24) +
-        448LL);
-    return (_QWORD*)v13();
+    v17 =
+        *(_QWORD*)((*(__int64 (**)(__int64))(*(_QWORD*)v12 + 472LL))(v12) + 24);
+    v13 = *(__int64 (**)(void))(*(_QWORD*)v17 + 448LL);
+    // Both early exits tail call the slot with the object and 0.
+    return (_QWORD*)((__int64 (*)(__int64, __int64))v13)(v17, 0);
   }
   if (game_cmdbtl_ProcCmdBtlSeqView_instance_ != 0) {
     v10 = game_cmdbtl_Manager_IsAnyLoading();
@@ -86,7 +86,7 @@ _QWORD* game_script_eafec0(int a1)
   v17 = *(_QWORD*)(v16 + 24);
   v13 = *(__int64 (**)(void))(*(_QWORD*)v17 + 448LL);
   if ((v10 & 1) != 0) {
-    return (_QWORD*)v13();
+    return (_QWORD*)((__int64 (*)(__int64, __int64))v13)(v17, 0);
   }
   ((void (*)(__int64, __int64))v13)(v17, 1);
   result = *(_QWORD**)(v16 + 2240);

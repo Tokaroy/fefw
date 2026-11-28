@@ -7,7 +7,7 @@ __attribute__((swiftcall)) void
     nvidia_6176c0_alt1(PSEUDO_X8, _QWORD, _QWORD) __asm__("nvidia_6176c0");
 __int64 NvOsAlloc_plt(_QWORD);
 __int64 NvOsAtomicCompareExchange32_plt(_QWORD, _QWORD, _QWORD);
-__int64 NvOsFree_plt(void);
+__int64 NvOsFree_plt(__int64);
 __int64 NvOsGetConfigString_plt(_QWORD, _QWORD, _QWORD);
 __int64 NvOsGetCurrentAllocator_plt(void);
 __int64 NvOsGetTimeNS_plt(void);
@@ -15,7 +15,7 @@ __int64 NvOsGetTimeUS_plt(void);
 __int64 NvRmChannelMapRelocs_plt(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 NvRmFenceWait_plt(_QWORD, _QWORD, _QWORD);
 __int64 NvRmHost1xChannelCheckIsDeterministicPRIVATE_plt(_QWORD, _QWORD);
-__int64 NvRmHost1xChannelClose_plt(void);
+__int64 NvRmHost1xChannelClose_plt(__int64);
 __int64 NvRmHost1xChannelIsValidSyncptPRIVATE_plt(_QWORD, _QWORD, _QWORD);
 __int64 NvRmHost1xChannelPinCommandBufferPRIVATE_plt(_QWORD, _QWORD, _QWORD,
                                                      _QWORD, _QWORD);
@@ -34,13 +34,13 @@ __int64 NvRmHost1xStreamAddWaits_plt(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 NvRmHost1xStreamBegin_plt(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 NvRmHost1xStreamEnd_plt(_QWORD);
 __int64 NvRmHost1xStreamFlush_plt(_QWORD, _QWORD, _QWORD);
-__int64 NvRmHost1xStreamFree_plt(void);
+__int64 NvRmHost1xStreamFree_plt(__int64);
 __int64 NvRmHost1xStreamPushBufferAddress_plt(_QWORD, _QWORD, _QWORD, _QWORD,
                                               _QWORD);
 __int64 NvRmHost1xStreamPushIncr_plt(_QWORD, _QWORD, _QWORD);
 __int64 NvRmHost1xStreamPushSyncpointIncrement_plt(_QWORD, _QWORD, _QWORD);
 __int64 NvRmHost1xStreamPushWords_plt(_QWORD, _QWORD, _QWORD);
-__int64 NvRmHost1xSyncpointDetachChannel_plt(void);
+__int64 NvRmHost1xSyncpointDetachChannel_plt(__int64);
 __int64 NvRmHost1xSyncpointFree_plt(_QWORD);
 __int64 NvRmHost1xSyncpointWait_plt(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 NvRmHost1xWaiterAllocate_plt(_QWORD, _QWORD);
@@ -3000,7 +3000,7 @@ __int64 nvidia_6177f0(__int64 a1, __int64* a2, __int64 a3)
 __int64 nvidia_617a50(__int64 result)
 {
   if (result != 0) {
-    return NvOsFree_plt();
+    return NvOsFree_plt(result);
   }
   return result;
 }
@@ -3196,7 +3196,7 @@ __int64 nvidia_617fc0(_QWORD* a1)
   __int64 v3;
 
   if (a1[6] != 0) {
-    result = NvRmHost1xStreamFree_plt();
+    result = NvRmHost1xStreamFree_plt((a1[6]));
     if ((_DWORD)result != 0) {
       return result;
     }
@@ -3208,12 +3208,12 @@ __int64 nvidia_617fc0(_QWORD* a1)
     a1[5] = 0;
   }
   if (a1[4] != 0) {
-    NvRmHost1xSyncpointDetachChannel_plt();
+    NvRmHost1xSyncpointDetachChannel_plt((a1[4]));
     NvRmHost1xSyncpointFree_plt(a1[4]);
     a1[4] = 0;
   }
   if (a1[3] != 0) {
-    NvRmHost1xChannelClose_plt();
+    NvRmHost1xChannelClose_plt((a1[3]));
     a1[3] = 0;
   }
   result = a1[2];

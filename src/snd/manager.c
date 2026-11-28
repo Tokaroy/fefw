@@ -134,7 +134,7 @@ __int64 GameRoutine_17ba40(__int64 result);
 __int64 GameRoutine_17bcd0(__int64, __int64);
 __int64 GameRoutine_190240(__int64);
 __int64 GameRoutine_1909b0(__int64);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 GameRoutine_651190(__int64);
 __int64 GameRoutine_a392e0(__int64, __int64, ...);
 __int64 GameRoutine_f47f0();
@@ -343,6 +343,9 @@ __int64 Obj_101910_alt1(__int64, __int64, __int64,
                         unsigned int) __asm__("Obj_101910");
 void nn_diag_detail_AbortImpl_1a0a590_alt1() __asm__(
     "nn_diag_detail_AbortImpl_1a0a590");
+extern _UNKNOWN* GameData_1f50948;
+extern __int64 (*GameData_2134100)(__int64);
+extern __int64 (*GameData_2134568)();
 
 __int64 Manager_113100(__int64 a1)
 {
@@ -1502,7 +1505,8 @@ __int64 Manager_113100(__int64 a1)
   v125 = GameData_2134208[0];
   if (*(__int64*)((char*)GameData_2134208[0] +
                   (unsigned __int64)((__int128*)0x10LL)) != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)snd_g_memory + 24LL))(snd_g_memory);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)snd_g_memory + 24LL))(
+        snd_g_memory, *(__int64*)((char*)v125 + 0x10));
     *(_QWORD*)((char*)((__int128*)0x10LL) + (_QWORD)v125) = 0;
   }
   *(_QWORD*)((char*)((__int128*)0x10LL) + (_QWORD)v125) =
@@ -1873,7 +1877,8 @@ __int64 Manager_Destructor(__int64 a1)
   v63 = GameData_2134638[0];
   if (*(__int64*)((char*)GameData_2134208[0] +
                   (unsigned __int64)((__int128*)0x10LL)) != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)*v2 + 24LL))(*v2);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)*v2 + 24LL))(
+        *v2, *(__int64*)((char*)v62 + 0x10));
     v64 = *(unsigned __int8*)(a1 + 3312);
     *(_QWORD*)((char*)((__int128*)0x10LL) + (_QWORD)v62) = 0;
     *((_BYTE*)((char*)0x40LL) + (_QWORD)v62) = 0;
@@ -3520,8 +3525,7 @@ __int64 Manager_1187c0(__int64 a1, __int64 a2, char a3)
   } v21_;
   __int64 v23;
 
-  v6 = COERCE_AS(__typeof__(v6),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v6 = COERCE_AS(__typeof__(v6), (unsigned long long)(a2));
   if ((a3 & 1) == 0) {
     return Crc32List_1207f0_alt1(*(_QWORD*)(a2 + 32), a2);
   }
@@ -3652,10 +3656,8 @@ __int64 snd_Manager_stopImpl(__int64 a1, __int64 a2, __int64 a3)
   } v14_;
   __int64 v16;
 
-  v6 = COERCE_AS(__typeof__(v6),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v7 = COERCE_AS(__typeof__(v7),
-                 PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+  v6 = COERCE_AS(__typeof__(v6), (unsigned long long)(a2)),
+  v7 = COERCE_AS(__typeof__(v7), (unsigned long long)(a3));
   nn_os_LockMutex_alt1((__int64)GameData_2134648[0]),
       v6 = COERCE_AS(__typeof__(v6),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -3723,8 +3725,7 @@ __int64 snd_Manager_stopAllImpl(__int64 a1, __int64 a2)
   } v11_;
   __int64 v13;
 
-  v4 = COERCE_AS(__typeof__(v4),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v4 = COERCE_AS(__typeof__(v4), (unsigned long long)(a2));
   nn_os_LockMutex_alt1((__int64)GameData_2134648[0]),
       v4 = COERCE_AS(__typeof__(v4),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -3785,10 +3786,8 @@ __int64 snd_Manager_stopSoundKindImpl(__int64 a1, int a2, __int64 a3)
   int v15;
   __int64 v16;
 
-  v5 = COERCE_AS(__typeof__(v5),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v6 = COERCE_AS(__typeof__(v6),
-                 PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+  v5 = COERCE_AS(__typeof__(v5), (unsigned long long)(a2)),
+  v6 = COERCE_AS(__typeof__(v6), (unsigned long long)(a3));
   v15 = a2;
   nn_os_LockMutex_alt1((__int64)GameData_2134648[0]),
       v5 = COERCE_AS(__typeof__(v5),
@@ -3859,8 +3858,7 @@ __int64 snd_Manager_countActiveVoice(__int64 a1, __int64 a2)
   unsigned int v14;
   __int64 v15;
 
-  v4 = COERCE_AS(__typeof__(v4),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+  v4 = COERCE_AS(__typeof__(v4), (unsigned long long)(a2)),
   v5 = COERCE_AS(__typeof__(v5),
                  PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
   nn_os_LockMutex_alt1((__int64)GameData_2134648[0]),
@@ -4532,8 +4530,7 @@ __int64 snd_Manager_resetVolumeSlot(__int64 a1, __int64 a2)
   } v11_;
   __int64 v13;
 
-  v4 = COERCE_AS(__typeof__(v4),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+  v4 = COERCE_AS(__typeof__(v4), (unsigned long long)(a2)),
   v5 = COERCE_AS(__typeof__(v5),
                  PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
   nn_os_LockMutex_alt1((__int64)GameData_2134648[0]),
@@ -5025,14 +5022,20 @@ void snd_Manager__destroyFx(__int64 a1, __int64 a2)
   __int64 v25;
   __int64 v26;
   __int64 v27;
-  _QWORD v28[4];
-  _QWORD* v29;
-  _QWORD v30[4];
-  _QWORD* v31;
+  struct {
+    _QWORD v28[4];
+    _QWORD* v29;
+  } v28_;
+  struct {
+    _QWORD v30[4];
+    _QWORD* v31;
+  } v30_;
   __int64 v32;
   char v33;
-  _QWORD v34[4];
-  _QWORD* v35;
+  struct {
+    _QWORD v34[4];
+    _QWORD* v35;
+  } v34_;
   _QWORD v36[2];
 
   v2 = **(_QWORD**)(a2 + 24);
@@ -5040,42 +5043,42 @@ void snd_Manager__destroyFx(__int64 a1, __int64 a2)
     return;
   }
   v3 = *(_QWORD*)(v2 + 5616);
-  v4 = v34;
+  v4 = v34_.v34;
   v36[0] = **(_QWORD**)(a2 + 24);
-  v34[0] = GameData_1f56fd0;
-  v35 = v34;
+  v34_.v34[0] = GameData_1f56fd0;
+  v34_.v35 = v34_.v34;
   while (1) {
     (*(void (**)(_QWORD*, _QWORD*))(*v4 + 48LL))(v4, v36);
-    v4 = v35;
+    v4 = v34_.v35;
     if (v3 == 0) {
       break;
     }
     v36[0] = v3;
     v3 = *(_QWORD*)(v3 + 5616);
-    if (v35 == nullptr) {
+    if (v34_.v35 == nullptr) {
     LABEL_36:
       GameRoutine_60a310_alt1(v4, v6, v7);
     }
   }
-  if (v35 == v34) {
+  if (v34_.v35 == v34_.v34) {
     v8 = 32;
     goto LABEL_10;
   }
-  if (v35 != nullptr) {
+  if (v34_.v35 != nullptr) {
     v8 = 40;
   LABEL_10:
-    (*(void (**)(__int64))(*v35 + v8))((__int64)v35);
+    (*(void (**)(__int64))(*v34_.v35 + v8))((__int64)v34_.v35);
   }
   v9 = 200;
   v10 = snd_s_target_ptr;
   while (1) {
     v11 = *(__int64**)(a2 + 24);
     v32 = 0;
-    v30[0] = GameData_1f57050;
-    v30[1] = &v33;
-    v4 = v30;
-    v30[2] = &v32;
-    v31 = v30;
+    v30_.v30[0] = GameData_1f57050;
+    v30_.v30[1] = &v33;
+    v4 = v30_.v30;
+    v30_.v30[2] = &v32;
+    v30_.v31 = v30_.v30;
     v12 = *v11;
     v33 = 0;
     do {
@@ -5088,10 +5091,10 @@ void snd_Manager__destroyFx(__int64 a1, __int64 a2)
         goto LABEL_36;
       }
       v14 = (*(__int64 (**)(_QWORD*, _QWORD*))(*v4 + 48LL))(v4, v36);
-      v4 = v31;
+      v4 = v30_.v31;
       v12 = v13;
     } while ((v14 & 1) == 0);
-    if (v4 == v30) {
+    if (v4 == v30_.v30) {
       v15 = 32;
       goto LABEL_20;
     }
@@ -5131,37 +5134,37 @@ void snd_Manager__destroyFx(__int64 a1, __int64 a2)
                                                                  v22);
   }
   *(__n128*)&v23 = nn_os_UnlockMutex_alt1(&GameData_2198f28);
-  v4 = v28;
-  v28[0] = GameData_1f570e0;
-  v28[1] = a2;
+  v4 = v28_.v28;
+  v28_.v28[0] = GameData_1f570e0;
+  v28_.v28[1] = a2;
   v24 = *(__int64**)(a2 + 24);
-  v29 = v28;
+  v28_.v29 = v28_.v28;
   v25 = *v24;
   if (v25 == 0) {
     goto LABEL_40;
   }
   v26 = *(_QWORD*)(v25 + 5616);
-  v4 = v28;
+  v4 = v28_.v28;
   v36[0] = v25;
   while (1) {
     (*(void (**)(_QWORD*, _QWORD*, long double))(*v4 + 48LL))(v4, v36, v23);
-    v4 = v29;
+    v4 = v28_.v29;
     if (v26 == 0) {
       break;
     }
     v36[0] = v26;
     v26 = *(_QWORD*)(v26 + 5616);
-    if (v29 == nullptr) {
+    if (v28_.v29 == nullptr) {
       goto LABEL_36;
     }
   }
-  if (v29 == v28) {
+  if (v28_.v29 == v28_.v28) {
   LABEL_40:
     v27 = 32;
   LABEL_41:
     (*(void (**)(_QWORD*, __int64))(*v4 + v27))(v4, v6);
   }
-  else if (v29 != nullptr) {
+  else if (v28_.v29 != nullptr) {
     v27 = 40;
     goto LABEL_41;
   }
@@ -5277,8 +5280,7 @@ __int64 snd_Manager__isActive(__int64 a1, __int64* a2)
   char v16;
   __int64 v17;
 
-  v4 = COERCE_AS(__typeof__(v4),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+  v4 = COERCE_AS(__typeof__(v4), (unsigned long long)(a2)),
   v5 = COERCE_AS(__typeof__(v5),
                  PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
   v2 = *(_QWORD*)(a1 + 8);
@@ -5477,9 +5479,11 @@ __int64 snd_Manager_resetVolumeSlot_lambda0_Invoke(__int64 a1, __int64* a2)
   __int64 v8;
   double v9;
   double v10;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v11;
     int v12;
+    char gap12_[188];
   } v11_;
 
   v2 = *(_QWORD*)(a1 + 8);
@@ -5662,28 +5666,32 @@ __int64 Manager_125eb0()
   v0[1] = (__int64)v2;
   nn_os_InitializeMutex((char*)((char*)0x20LL) + (_QWORD)v3, 1, 0);
   *((_BYTE*)((char*)0x40LL) + (_QWORD)v0) = 0;
-  GameRoutine_2b0();
+  GameRoutine_2b0((__int64)GameData_2134568, (__int64)v0,
+                  (__int64)&GameData_1f50948);
   v4 = GameData_2134648[0];
   *GameData_2134648[0] = 0;
   *(_QWORD*)((char*)((_UNKNOWN*)0x4LL) + (_QWORD)v4) = 0;
   *(_QWORD*)((char*)((__int128*)0x10LL) + (_QWORD)v4) = 0;
   *(_DWORD*)((char*)((__int128*)0x10LL) + (_QWORD)v4 + 8) = 0;
   nn_os_InitializeMutex(v4, 1, 0);
-  GameRoutine_2b0();
+  GameRoutine_2b0((__int64)GameData_2134100, (__int64)v4,
+                  (__int64)&GameData_1f50948);
   v5 = GameData_2134650[0];
   *GameData_2134650[0] = 0;
   *(_QWORD*)((char*)((_UNKNOWN*)0x4LL) + (_QWORD)v5) = 0;
   *(_QWORD*)((char*)((__int128*)0x10LL) + (_QWORD)v5) = 0;
   *(_DWORD*)((char*)((__int128*)0x10LL) + (_QWORD)v5 + 8) = 0;
   nn_os_InitializeMutex(v5, 1, 0);
-  GameRoutine_2b0();
+  GameRoutine_2b0((__int64)(GameData_2134100), (__int64)v5,
+                  (__int64)&GameData_1f50948);
   v6 = GameData_2134658[0];
   *GameData_2134658[0] = 0;
   *(_QWORD*)((char*)((_UNKNOWN*)0x4LL) + (_QWORD)v6) = 0;
   *(_QWORD*)((char*)((__int128*)0x10LL) + (_QWORD)v6) = 0;
   *(_DWORD*)((char*)((__int128*)0x10LL) + (_QWORD)v6 + 8) = 0;
   nn_os_InitializeMutex(v6, 1, 0);
-  return GameRoutine_2b0();
+  return GameRoutine_2b0((__int64)(GameData_2134100), (__int64)v6,
+                         (__int64)&GameData_1f50948);
 }
 
 #pragma GCC visibility pop

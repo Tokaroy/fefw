@@ -7,7 +7,7 @@ struct PseudoSret {
 };
 __attribute__((swiftcall)) void
     nandroid_ABuffer_CreateAsCopy_plt(PSEUDO_X8, _QWORD, _QWORD);
-__attribute__((swiftcall)) void nandroid_ABuffer_meta_plt(PSEUDO_X8);
+__attribute__((swiftcall)) void nandroid_ABuffer_meta_plt(PSEUDO_X8, _QWORD);
 __attribute__((swiftcall)) void
     nandroid_AMessage_dup_plt_alt1(PSEUDO_X8,
                                    _QWORD) __asm__("nandroid_AMessage_dup_plt");
@@ -29,7 +29,7 @@ __int64 nandroid_ABuffer_ABuffer_plt_86dfe0(_QWORD, _QWORD, _QWORD);
 __int64 nandroid_ABuffer_ABuffer_plt_86e010(_QWORD, _QWORD);
 __int64 nandroid_ABuffer_setRange_plt(_QWORD, _QWORD, _QWORD);
 __int64 nandroid_ALooper_GetNowUs_plt(void);
-__int64 nandroid_AMessage_AMessage_plt_86da50(void);
+__int64 nandroid_AMessage_AMessage_plt_86da50(__int64);
 __int64 nandroid_AMessage_AMessage_plt_86ddc0(_QWORD, _QWORD, _QWORD);
 __int64 nandroid_AMessage_findInt32_plt(_QWORD, _QWORD, _QWORD);
 __int64 nandroid_AMessage_findInt64_plt(_QWORD, _QWORD, _QWORD);
@@ -264,7 +264,7 @@ __int64 nandroid_PlaylistFetcher_decryptBuffer(__int64 a1, __int64 a2,
       }
     }
   }
-  nandroid_ABuffer_meta_plt((void*)(&v60_.v60));
+  nandroid_ABuffer_meta_plt((void*)(&v60_.v60), *(_QWORD*)a3);
   v10 = v60_.v60;
   v11 = nandroid_AString_c_str_plt(v58);
   nandroid_AMessage_setString_plt_86de10(v10, "cipher-method", v11, -1);
@@ -461,7 +461,7 @@ __int64 nandroid_PlaylistFetcher_decryptBuffer(__int64 a1, __int64 a2,
           v52 = 0;
           nandroid_ABuffer_CreateAsCopy_plt((void*)(&v52), a1 + 416, 16);
           v37 = SdkRoutine_4d4780(1344);
-          nandroid_AMessage_AMessage_plt_86da50();
+          nandroid_AMessage_AMessage_plt_86da50(v37);
           SdkRoutine_870550(v9, v37);
           nandroid_AMessage_setBuffer_plt(*(_QWORD*)(a1 + 456), "keyData", v53);
           nandroid_AMessage_setBuffer_plt(*(_QWORD*)(a1 + 456), "initVec",
@@ -1490,7 +1490,7 @@ __int64 nandroid_PlaylistFetcher_onDownloadNext(void* this_)
         v69[1] = 0;
         v68 = nullptr;
         nandroid_AString_AString_plt_86d9f0(&v68);
-        nandroid_ABuffer_meta_plt((void*)(v67));
+        nandroid_ABuffer_meta_plt((void*)(v67), (_QWORD)v74);
         nandroid_AMessage_findString_plt(v67[0], "cipher-method", &v68);
         if (v67[0] != 0) {
           nandroid_RefBase_decStrong_plt(v67[0], v67);
@@ -1662,7 +1662,7 @@ __int64 nandroid_PlaylistFetcher_setAccessUnitProperties(__int64 a1, __int64 a2,
   (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
       *(_QWORD*)v5 + 16LL))((void*)(&v22), (__int64)v5);
   if (v22 != 0) {
-    nandroid_ABuffer_meta_plt((void*)(&v24));
+    nandroid_ABuffer_meta_plt((void*)(&v24), *(_QWORD*)a2);
     v8 = v24;
     if (v22 != 0) {
       v9 = v22 + 16;
@@ -1683,7 +1683,7 @@ __int64 nandroid_PlaylistFetcher_setAccessUnitProperties(__int64 a1, __int64 a2,
     }
   }
   if ((a4 & 1) != 0) {
-    nandroid_ABuffer_meta_plt((void*)(&v24));
+    nandroid_ABuffer_meta_plt((void*)(&v24), *(_QWORD*)a2);
     nandroid_AMessage_setInt32_plt(v24, "discard", 1);
     if (v24 != 0) {
       nandroid_RefBase_decStrong_plt(v24, &v24);
@@ -1697,19 +1697,19 @@ __int64 nandroid_PlaylistFetcher_setAccessUnitProperties(__int64 a1, __int64 a2,
     nandroid_RefBase_decStrong_plt(v24, &v24);
   }
   if ((v11 & 1) != 0) {
-    nandroid_ABuffer_meta_plt((void*)(&v24));
+    nandroid_ABuffer_meta_plt((void*)(&v24), *(_QWORD*)a2);
     nandroid_AMessage_setInt32_plt(v24, "targetDuration", v21);
     if (v24 != 0) {
       nandroid_RefBase_decStrong_plt(v24, &v24);
     }
   }
-  nandroid_ABuffer_meta_plt((void*)(&v24));
+  nandroid_ABuffer_meta_plt((void*)(&v24), *(_QWORD*)a2);
   nandroid_AMessage_setInt32_plt(v24, "discontinuitySeq",
                                  *(unsigned int*)(a1 + 172));
   if (v24 != 0) {
     nandroid_RefBase_decStrong_plt(v24, &v24);
   }
-  nandroid_ABuffer_meta_plt((void*)(&v24));
+  nandroid_ABuffer_meta_plt((void*)(&v24), *(_QWORD*)a2);
   v12 = v24;
   v13 = nandroid_PlaylistFetcher_getSegmentStartTimeUs_plt(
       a1, *(unsigned int*)(a1 + 304));
@@ -1717,13 +1717,13 @@ __int64 nandroid_PlaylistFetcher_setAccessUnitProperties(__int64 a1, __int64 a2,
   if (v24 != 0) {
     nandroid_RefBase_decStrong_plt(v24, &v24);
   }
-  nandroid_ABuffer_meta_plt((void*)(&v24));
+  nandroid_ABuffer_meta_plt((void*)(&v24), *(_QWORD*)a2);
   nandroid_AMessage_setInt64_plt(v24, "segmentFirstTimeUs",
                                  *(_QWORD*)(a1 + 400));
   if (v24 != 0) {
     nandroid_RefBase_decStrong_plt(v24, &v24);
   }
-  nandroid_ABuffer_meta_plt((void*)(&v20));
+  nandroid_ABuffer_meta_plt((void*)(&v20), *(_QWORD*)a2);
   v14 = *(_QWORD*)(a1 + 296);
   v15 = v20;
   v16 = *(int*)(a1 + 304);
@@ -1744,7 +1744,7 @@ __int64 nandroid_PlaylistFetcher_setAccessUnitProperties(__int64 a1, __int64 a2,
   }
   if ((nandroid_M3UParser_isComplete_plt(*(_QWORD*)(a1 + 296)) & 1) == 0 &&
       (nandroid_M3UParser_isEvent_plt(*(_QWORD*)(a1 + 296)) & 1) == 0) {
-    nandroid_ABuffer_meta_plt((void*)(&v24));
+    nandroid_ABuffer_meta_plt((void*)(&v24), *(_QWORD*)a2);
     nandroid_AMessage_setInt64_plt(v24, "playlistTimeUs", *(_QWORD*)(a1 + 288));
     if (v24 != 0) {
       nandroid_RefBase_decStrong_plt(v24, &v24);

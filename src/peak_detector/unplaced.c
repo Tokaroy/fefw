@@ -142,7 +142,7 @@ __int64* peak_detector_FindPeaks(__int64* result, __int64* a2, unsigned int a3,
     v7 = a3 + 1;
     v8 = 0;
     v9 = a3;
-    v10 = (float)a3 * 0.001;
+    v10 = (float)a3 * 0.001f;
     v11 = (unsigned __int64)(float)(60000000.0 / (float)((float)a4 * 220.0));
     do {
       v12 = *a2;

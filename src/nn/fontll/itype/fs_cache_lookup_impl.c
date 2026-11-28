@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 CACHE_ENTRY_calloc_plt(void);
+__int64 CACHE_ENTRY_calloc_plt(__int64);
 __int64 CACHE_ENTRY_free_plt(_QWORD, _QWORD);
 __int64 FSS_free_plt(_QWORD, _QWORD);
 __int64 find_in_cache(__int64 a1, unsigned __int16 a2, int a3);
@@ -186,7 +186,7 @@ __int64 save_to_cache(__int64 a1, unsigned __int16 a2, int a3, __int64 a4)
     v9 = *(_QWORD*)(a1 + 128);
     v12 = a3;
     v14 = a3 * a2 * (unsigned int)v8 % 0x3FD;
-    v15 = CACHE_ENTRY_calloc_plt();
+    v15 = CACHE_ENTRY_calloc_plt(a1);
     if (v15 == 0) {
       return *(unsigned int*)(a1 + 72);
     }

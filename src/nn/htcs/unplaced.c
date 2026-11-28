@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 nn_diag_detail_AbortImpl_plt_858db0(_QWORD);
 __int64 nn_lmem_AllocateFromExpHeap_plt_859a90(_QWORD, _QWORD);
 __int64 nn_os_LockMutex_plt(_QWORD);
@@ -53,6 +53,8 @@ nn_htcs_CreateHtcsManagerByHipc_490bd0(PSEUDO_X8 x8_, __int64 a1);
 __attribute__((swiftcall)) void
 nn_htcs_CreateHtcsManagerByHipc_490cb0(PSEUDO_X8 x8_, __int64 a1, __int64 a2);
 __int64 nn_htcs_49aca0();
+extern _UNKNOWN* SdkData_e4c300;
+__int64 SdkRoutine_f39c0();
 __attribute__((swiftcall)) void
 
 nn_htcs_CreateHtcsManagerByHipc_490bd0(PSEUDO_X8 x8_, __int64 a1)
@@ -224,7 +226,9 @@ __int64 nn_htcs_49aca0()
   SdkData_f431f8 = 0;
   SdkData_f43208 = 0;
   SdkData_f43108 = 16;
-  return fw_rtld_RegisterCrtDestructor();
+  return fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_f39c0,
+                                       (__int64)&SdkData_f430d0,
+                                       (__int64)&SdkData_e4c300);
 }
 
 #pragma GCC visibility pop

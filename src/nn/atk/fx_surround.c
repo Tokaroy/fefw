@@ -531,8 +531,8 @@ __int64 FxSurround_175660(__int64 a1, int a2, float a3)
   if (a3 <= 100.0) {
     v7 = a3;
   }
-  if (v7 < 0.1) {
-    v7 = 0.1;
+  if (v7 < 0.1f) {
+    v7 = 0.1f;
   }
   *(float*)(v6 + 24804) = v7;
   v8 = *(_QWORD*)(*(_QWORD*)(a1 + 24760) + 8LL * a2 + 8);

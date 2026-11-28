@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__attribute__((swiftcall)) void nandroid_ABuffer_meta_plt(PSEUDO_X8);
+__attribute__((swiftcall)) void nandroid_ABuffer_meta_plt(PSEUDO_X8, _QWORD);
 __int64 SdkRoutine_4c3860(__int64, __int64, _QWORD**);
 __int64 __cxa_guard_acquire_plt(_QWORD);
 __int64 __cxa_guard_release_plt(_QWORD);
@@ -142,7 +142,7 @@ __int64 nandroid_AnotherPacketSource_getEstimatedDurationUs(void* this_)
   v15 = *v3;
   nandroid_RefBase_incStrong_plt(v15, &v15);
   v14 = 0;
-  nandroid_ABuffer_meta_plt((void*)(&v13));
+  nandroid_ABuffer_meta_plt((void*)(&v13), v15);
   nandroid_AMessage_findInt64_plt(v13, "timeUs", &v14);
   v5 = v13;
   if (v13 != 0) {
@@ -170,7 +170,7 @@ __int64 nandroid_AnotherPacketSource_getEstimatedDurationUs(void* this_)
   }
   v15 = v8;
   v13 = 0;
-  nandroid_ABuffer_meta_plt((void*)(&v12));
+  nandroid_ABuffer_meta_plt((void*)(&v12), v15);
   nandroid_AMessage_findInt64_plt(v12, "timeUs", &v13);
   if (v12 != 0) {
     nandroid_RefBase_decStrong_plt(v12, &v12);
@@ -227,10 +227,10 @@ __int64 nandroid_AnotherPacketSource_getBufferedDurationUs_l(void* this_,
       while (1) {
         v17 = 0;
         v16 = 0;
-        nandroid_ABuffer_meta_plt((void*)(&v15));
+        nandroid_ABuffer_meta_plt((void*)(&v15), *(_QWORD*)v4);
         v10 = 0;
         if ((nandroid_AMessage_findInt64_plt(v15, "timeUs", &v17) & 1) != 0) {
-          nandroid_ABuffer_meta_plt((void*)(&v14));
+          nandroid_ABuffer_meta_plt((void*)(&v14), *(_QWORD*)v4);
           v11 = nandroid_AMessage_findInt32_plt(v14, "discontinuity", &v16);
           if (v14 != 0) {
             nandroid_RefBase_decStrong_plt(v14, &v14);

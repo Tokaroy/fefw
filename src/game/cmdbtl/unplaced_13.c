@@ -18,7 +18,7 @@ __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 __int64 game_GameVariableTable_Find(_QWORD*, unsigned __int64*);
 __int64 game_HashString(__int64 result);
 __int64 std___1___shared_weak_count_lock(_QWORD);
-__n128 nn_mem_StandardAllocator_Free(_QWORD);
+__n128 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 __n128 std___1___shared_weak_count___release_weak(_QWORD);
 extern _UNKNOWN* GameData_212c540;
 extern _UNKNOWN GameData_1ad709d;
@@ -766,7 +766,8 @@ void game_cmdbtl_e74b60(__int64 a1, __int64 a2)
                     v252 = 56;
                   }
                   nn_mem_StandardAllocator_Free(
-                      *(_QWORD*)fw_memory_g_heap_manager_ptr + v252),
+                      *(_QWORD*)fw_memory_g_heap_manager_ptr + v252,
+                      (_QWORD)(v243)),
                       v114 = COERCE_AS(__typeof__(v114),
                                        PSEUDO_REGISTER(float, "s0", "=w")),
                       v129 = COERCE_AS(__typeof__(v129),
@@ -856,7 +857,7 @@ void game_cmdbtl_e74b60(__int64 a1, __int64 a2)
         if (*(_QWORD*)(*v10 + 200) == 0) {
           v254 = 56;
         }
-        nn_mem_StandardAllocator_Free(*v10 + v254),
+        nn_mem_StandardAllocator_Free(*v10 + v254, (_QWORD)(f_.v282)),
             v114 =
                 COERCE_AS(__typeof__(v114), PSEUDO_REGISTER(float, "s0", "=w")),
             v129 =
@@ -1198,8 +1199,8 @@ LABEL_76:
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v78 = 56;
     }
-    v29 = nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr +
-                                        v78),
+    v29 = nn_mem_StandardAllocator_Free(
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v78, (_QWORD)(f_.v282)),
     v114 = COERCE_AS(__typeof__(v114), PSEUDO_REGISTER(float, "s0", "=w")),
     v129 = COERCE_AS(__typeof__(v129), PSEUDO_REGISTER(float, "s0", "=w")),
     v133 = COERCE_AS(__typeof__(v133), PSEUDO_REGISTER(float, "s0", "=w")),
@@ -1354,7 +1355,8 @@ LABEL_76:
                   v76 = 56;
                 }
                 v29 = nn_mem_StandardAllocator_Free(
-                    *(_QWORD*)fw_memory_g_heap_manager_ptr + v76),
+                    *(_QWORD*)fw_memory_g_heap_manager_ptr + v76,
+                    (_QWORD)(v56)),
                 v114 = COERCE_AS(__typeof__(v114),
                                  PSEUDO_REGISTER(float, "s0", "=w")),
                 v129 = COERCE_AS(__typeof__(v129),
@@ -1586,7 +1588,7 @@ LABEL_145:
     if (*(_QWORD*)(*v94 + 200) == 0) {
       v96 = 56;
     }
-    v29 = nn_mem_StandardAllocator_Free(*v94 + v96),
+    v29 = nn_mem_StandardAllocator_Free(*v94 + v96, (_QWORD)(v56)),
     v114 = COERCE_AS(__typeof__(v114), PSEUDO_REGISTER(float, "s0", "=w")),
     v129 = COERCE_AS(__typeof__(v129), PSEUDO_REGISTER(float, "s0", "=w")),
     v133 = COERCE_AS(__typeof__(v133), PSEUDO_REGISTER(float, "s0", "=w")),
@@ -2613,7 +2615,7 @@ LABEL_174:
   if (*(_QWORD*)(*v94 + 200) == 0) {
     v226 = 56;
   }
-  v227 = nn_mem_StandardAllocator_Free(*v94 + v226),
+  v227 = nn_mem_StandardAllocator_Free(*v94 + v226, (_QWORD)(v263)),
   v114 = COERCE_AS(__typeof__(v114), PSEUDO_REGISTER(float, "s0", "=w")),
   v129 = COERCE_AS(__typeof__(v129), PSEUDO_REGISTER(float, "s0", "=w")),
   v133 = COERCE_AS(__typeof__(v133), PSEUDO_REGISTER(float, "s0", "=w")),
@@ -2653,7 +2655,7 @@ LABEL_185:
   if (*(_QWORD*)(*v94 + 200) == 0) {
     v116 = 56;
   }
-  v29 = nn_mem_StandardAllocator_Free(*v94 + v116),
+  v29 = nn_mem_StandardAllocator_Free(*v94 + v116, (_QWORD)(v266)),
   v114 = COERCE_AS(__typeof__(v114), PSEUDO_REGISTER(float, "s0", "=w")),
   v129 = COERCE_AS(__typeof__(v129), PSEUDO_REGISTER(float, "s0", "=w")),
   v133 = COERCE_AS(__typeof__(v133), PSEUDO_REGISTER(float, "s0", "=w")),
@@ -2701,7 +2703,7 @@ LABEL_188:
       if (*(_QWORD*)(*v94 + 200) == 0) {
         v120 = 56;
       }
-      nn_mem_StandardAllocator_Free(*v94 + v120),
+      nn_mem_StandardAllocator_Free(*v94 + v120, (_QWORD)(f_.v279)),
           v114 =
               COERCE_AS(__typeof__(v114), PSEUDO_REGISTER(float, "s0", "=w")),
           v129 =

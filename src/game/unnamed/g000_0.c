@@ -116,9 +116,7 @@ __int64 GameRoutine_1a0c1a0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1a0cc20(_QWORD, _QWORD);
 __int64 GameRoutine_1a0cc50(_QWORD, _QWORD);
 __int64 GameRoutine_283ea0(void);
-__int64 GameRoutine_2845c0(_QWORD);
-__int64 GameRoutine_2845c0_alt1(__int64,
-                                unsigned int) __asm__("GameRoutine_2845c0");
+__int64 GameRoutine_2845c0(__int64, unsigned int);
 __int64 GameRoutine_284990(_QWORD, unsigned int);
 __int64 GameRoutine_28b300(_QWORD, _QWORD);
 __int64 GameRoutine_2a4b00(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -542,14 +540,14 @@ __int64 GameHr_285330(__int64 a1, unsigned int a2)
   return game_2848f0(*(_QWORD*)(a1 + 64), a2);
 }
 
-__int64 GameHr_285e70(__int64 a1)
+__int64 GameHr_285e70(__int64 a1, unsigned int a2)
 {
   __int64 v1;
   int v2;
   int v3;
   __int64 result;
 
-  result = GameRoutine_2845c0(*(_QWORD*)(a1 + 64));
+  result = GameRoutine_2845c0(*(_QWORD*)(a1 + 64), a2);
   if (result != 0) {
     v3 = *(_DWORD*)(result + 20);
     v1 = result + 20;
@@ -584,7 +582,7 @@ __int64 GameHr_285e70(__int64 a1)
   return result;
 }
 
-__int64 GameHr_285ea0(__int64 a1, _DWORD* a2, __int64 a3, int a4)
+__int64 GameHr_285ea0(__int64 a1, _DWORD* a2, unsigned int a3, int a4)
 {
   __int64 v4;
   unsigned int v5;
@@ -608,7 +606,7 @@ __int64 GameHr_285ea0(__int64 a1, _DWORD* a2, __int64 a3, int a4)
   unsigned int v23;
   __int64 result;
 
-  result = GameRoutine_2845c0_alt1(*(_QWORD*)(a1 + 64), ((unsigned int)(a3)));
+  result = GameRoutine_2845c0(*(_QWORD*)(a1 + 64), a3);
   if (result != 0) {
     v6 = *(_DWORD*)(result + 20);
     v4 = result + 20;

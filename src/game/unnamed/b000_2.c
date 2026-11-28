@@ -1035,7 +1035,7 @@ __int64 GameHr_1700c0(__int64 a1)
                                         124LL) +
                  128);
   GameRoutine_16bdb0(v6, 60);
-  GameRoutine_16be10(v6, 0.1);
+  GameRoutine_16be10(v6, 0.1f);
   v7 = *v6;
   *((_BYTE*)v6 + 68) = 1;
   (*(void (**)(__int64*))(v7 + 16))(v6);
@@ -1047,7 +1047,7 @@ __int64 GameHr_1700c0(__int64 a1)
                                            124LL) +
                     128);
   GameRoutine_16bdb0(v8, 3000);
-  GameRoutine_16be10(v8, 0.1);
+  GameRoutine_16be10(v8, 0.1f);
   v9 = *v8;
   *((_BYTE*)v8 + 68) = 1;
   (*(void (**)(__int64*))(v9 + 16))(v8);
@@ -1059,7 +1059,7 @@ __int64 GameHr_1700c0(__int64 a1)
                                             124LL) +
                      128);
   GameRoutine_16bdb0(v10, 6000);
-  GameRoutine_16be10(v10, 0.1);
+  GameRoutine_16be10(v10, 0.1f);
   v11 = *v10;
   *((_BYTE*)v10 + 68) = 1;
   return (*(__int64 (**)(__int64*))(v11 + 16))(v10);

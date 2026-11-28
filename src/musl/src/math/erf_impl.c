@@ -4,13 +4,13 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 exp_plt(void* this_, double);
+double exp_plt(void* this_, double);
 double fabs_plt(double);
 double scalbn_plt(_QWORD, double, long double, long double);
 extern double SdkData_bb1ab0[2];
-void erfc2_7aa560(unsigned int a1, double a2);
+double erfc2_7aa560(unsigned int a1, double a2);
 
-void erfc2_7aa560(unsigned int a1, double a2)
+double erfc2_7aa560(unsigned int a1, double a2)
 {
   unsigned __int64 v3;
   double v4;
@@ -29,6 +29,8 @@ void erfc2_7aa560(unsigned int a1, double a2)
   double v17;
   double v18;
   double v19;
+  double v20;
+  double v21;
 
   v3 = COERCE_AS(__typeof__(v3), (unsigned long long)(a1));
   v4 = fabs_plt(a2),
@@ -78,11 +80,12 @@ void erfc2_7aa560(unsigned int a1, double a2)
     if ((unsigned int)v15 < 0x4086232B) {
       if ((unsigned int)v15 < 0x3FD62E43) {
         if ((unsigned int)v15 <= 0x3E300000) {
+          v20 = v14 + 0x1.0000000000000p+0;
         LABEL_20:
-          exp_plt((void*)v3, v9 / v13 + (v12 - v7) * (v7 + v12)),
-              v3 = COERCE_AS(__typeof__(v3),
-                             PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
-          return;
+          v21 = exp_plt((void*)v3, v9 / v13 + (v12 - v7) * (v7 + v12));
+          v3 = COERCE_AS(__typeof__(v3),
+                         PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+          return v20 * v21 / v7;
         }
         v16 = 0x0.0p+0;
         v17 = -0x1.2000000000000p-1 - v12 * v12;
@@ -98,12 +101,13 @@ void erfc2_7aa560(unsigned int a1, double a2)
                               -0x1.6c16c16bebd93p-9) +
                          0x1.555555555553ep-3);
         *(double*)&v6 = v17 * v18 / (0x1.0000000000000p+1 - v18);
-        v19 = v14 + *(double*)&v6 - v16;
+        v19 = v14 + (*(double*)&v6 - v16);
         *(_QWORD*)&v5 = 0x1.0000000000000p+0;
+        v20 = v19 + 0x1.0000000000000p+0;
         if ((_DWORD)v3 != 0) {
-          scalbn_plt(v3, v19 + 0x1.0000000000000p+0, v5, v6),
-              v3 = COERCE_AS(__typeof__(v3),
-                             PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+          v20 = scalbn_plt(v3, v20, v5, v6);
+          v3 = COERCE_AS(__typeof__(v3),
+                         PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
         }
         goto LABEL_20;
       }
@@ -117,15 +121,38 @@ void erfc2_7aa560(unsigned int a1, double a2)
       }
     }
     else if (COERCE_UNSIGNED_INT64(fabs(-0x1.2000000000000p-1 - v12 * v12)) >
-                 0x7FF0000000000000LL ||
-             v14 > 0x1.62e42fefa39efp+9 ||
-             v14 < -0x1.6232bdd7abcd2p+9 && v14 < -0x1.74910d52d3051p+9) {
+             0x7FF0000000000000LL) {
+      v20 = v14;
+      goto LABEL_20;
+    }
+    else if (v14 > 0x1.62e42fefa39efp+9) {
+      v20 = v14 * 0x1.0000000000000p+1023;
+      goto LABEL_20;
+    }
+    else if (v14 < -0x1.6232bdd7abcd2p+9 && v14 < -0x1.74910d52d3051p+9) {
+      v20 = 0x0.0p+0;
       goto LABEL_20;
     }
     v3 = (unsigned int)(int)(SdkData_bb1ab0[*(_QWORD*)&v14 >> 63] +
                              v14 * 0x1.71547652b82fep+0);
     goto LABEL_17;
   }
+  v8 = v4 - 0x1.0000000000000p+0;
+  return 0x1.3d4fa80000000p-3 -
+         (v8 * (v8 * (v8 * (v8 * (v8 * (v8 * -0x1.1bf380a96073fp-9 +
+                                        0x1.22a36599795ebp-5) +
+                                  -0x1.c63983d3e28ecp-4) +
+                            0x1.45fca805120e4p-2) +
+                      -0x1.7d240fbb8c3f1p-2) +
+                0x1.a8d00ad92b34dp-2) +
+          -0x1.359b8bef77538p-9) /
+             (v8 * (v8 * (v8 * (v8 * (v8 * (v8 * 0x1.88b545735151dp-7 +
+                                            0x1.bedc26b51dd1cp-7) +
+                                      0x1.02660e763351fp-3) +
+                                0x1.2635cd99fe9a7p-4) +
+                          0x1.14af092eb6f33p-1) +
+                    0x1.b3e6618eee323p-4) +
+              0x1.0000000000000p+0);
 }
 
 #pragma GCC visibility pop

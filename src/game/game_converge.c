@@ -5286,6 +5286,7 @@ _QWORD* game_GameConverge_Impl_CommitEndBind_closure_Clone(__int64 a1)
   _QWORD* v6;
   __int64 v7;
   _QWORD* v8;
+  _QWORD* v9;
 
   v2 = (_QWORD*)fw_memory_g_heap_manager_ptr;
   v3 = (_QWORD*)fw_memory_HeapManager_Allocate(
@@ -5307,10 +5308,11 @@ _QWORD* game_GameConverge_Impl_CommitEndBind_closure_Clone(__int64 a1)
     v6[1] = v8;
     v6[3] = (char*)v8 + v7;
     do {
-      GameConverge_8f24c0(v8, v4);
+      v9 = v8;
       // The callee returns its first argument, the original keeps its own
-      // pointer.
-      __asm__("" : "+r"(v8));
+      // pointer over the call.
+      __asm__("" : "+r"(v9));
+      GameConverge_8f24c0(v9, v4);
       v4 += 6;
       v8 += 6;
     } while (v4 != v5);

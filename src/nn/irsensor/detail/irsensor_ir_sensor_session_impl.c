@@ -9,7 +9,7 @@ __int64
 __int64
     nn_irsensor_detail_InternalErrorHandler_InternalErrorHandler_plt(_QWORD);
 __int64 nn_irsensor_detail_Session_Destroy_Session_plt(_QWORD);
-__int64 nn_irsensor_detail_Session_Session_plt(void);
+__int64 nn_irsensor_detail_Session_Session_plt(__int64);
 __int64 nn_irsensor_detail_StatusManagerHolder_Destroy_StatusManagerHolder_plt(
     _QWORD);
 __int64 nn_irsensor_detail_StatusManagerHolder_StatusManagerHolder_plt(_QWORD);
@@ -26,7 +26,7 @@ __int64 nn_irsensor_detail_IrSensorSession_IrSensorSession(__int64 a1,
   __int64 v4;
   __int64 result;
 
-  nn_irsensor_detail_Session_Session_plt();
+  nn_irsensor_detail_Session_Session_plt(a1);
   v4 = SdkData_e891e8;
   *(_QWORD*)(a1 + 48) = 0;
   *(_QWORD*)a1 = v4 + 16;

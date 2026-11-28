@@ -8,7 +8,7 @@ __int64 nn_codec_CLatmDemux_ReadStreamMuxConfig_plt(_QWORD, _QWORD, _QWORD,
 __int64 nn_codec_FDK_getValidBits_plt(_QWORD);
 __int64 nn_codec_FDK_get_plt(_QWORD, _QWORD);
 __int64 nn_codec_FDK_pushBack_plt(_QWORD, _QWORD, _QWORD);
-__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD);
+__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD, __int64);
 extern void (*SdkData_e87a50[778])();
 __int64 nn_codec_CLatmDemux_Read(unsigned int* a1, __int64 a2, int a3,
                                  __int64 a4, __int64 a5, _DWORD* a6, int a7);
@@ -37,7 +37,7 @@ __int64 nn_codec_CLatmDemux_Read(unsigned int* a1, __int64 a2, int a3,
   int v31;
 
   if (a1[12] != 0) {
-    nn_codec_FDK_put_plt(a1 + 2, *a1);
+    nn_codec_FDK_put_plt(a1 + 2, *a1, a1[1]);
     *(_QWORD*)a1 = 0;
     v14 = nn_codec_FDK_getValidBits_plt(a1 + 2);
     if (v14 < 9) {

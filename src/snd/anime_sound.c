@@ -21,8 +21,8 @@ _QWORD* AnimeSound_Destructor(_QWORD* result)
   *result = snd_AnimeSound_vtable;
   if (v1 != 0) {
     result[3] = v1;
-    return (_QWORD*)(*(__int64 (**)(__int64))(*(_QWORD*)snd_g_memory + 24LL))(
-        snd_g_memory);
+    return (_QWORD*)(*(__int64 (**)(__int64, __int64))(*(_QWORD*)snd_g_memory +
+                                                       24LL))(snd_g_memory, v1);
   }
   return result;
 }

@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 SdkRoutine_857220(_QWORD, _QWORD);
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 memset_plt(void* this_, void*, int);
 __int64 nn_diag_detail_AbortImpl_plt_856170(_QWORD);
 __int64 nn_gs_TryWaitNativeSync_plt(_QWORD);
@@ -76,6 +76,13 @@ __int64 nn_vi_5df6c0(_QWORD* a1);
 __int64 nn_vi_5e0440(_QWORD* a1);
 __int64 nn_vi_5e0460(_QWORD* a1);
 __int64 nn_vi_5e04b0();
+extern _UNKNOWN* SdkData_e4c300;
+extern _UNKNOWN SdkData_ea3970;
+extern __int64 SdkData_f6ef40;
+extern __int64 SdkData_f6f920;
+__int64 SdkRoutine_361a40(__int64);
+__int64 SdkRoutine_5df670();
+__int64 SdkRoutine_5df6c0();
 
 __int64 nn_vi_5de6e0(__int64 result)
 {
@@ -189,7 +196,9 @@ __int64 nn_vi_5e04b0()
 {
   __int64 result;
 
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_361a40,
+                                (__int64)&SdkData_ea3970,
+                                (__int64)&SdkData_e4c300);
   SdkData_f6f928 = 0;
   SdkData_f6f92c = 0;
   SdkData_f6f938 = 0;
@@ -234,7 +243,9 @@ __int64 nn_vi_5e04b0()
   SdkData_f6fd08 = 0;
   SdkData_f6fd00 = 0;
   SdkData_f6fcf8 = 0;
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_5df670,
+                                (__int64)&SdkData_f6f920,
+                                (__int64)&SdkData_e4c300);
   nn_vi_Layer_Layer_plt_8755f0(&nn_vi_detail_g_Layer);
   SdkData_f6f418 = 0;
   nn_vi_detail_g_Layer = SdkData_e88fa0 + 16;
@@ -244,7 +255,9 @@ __int64 nn_vi_5e04b0()
   SdkData_f6f8fc = 0;
   memset_plt((void*)&SdkData_f6f428, nullptr, 1234);
   nn_os_InitializeMutex_plt(&SdkData_f6f8f8, 0, 0);
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_5df6c0,
+                                (__int64)&SdkData_f6ef40,
+                                (__int64)&SdkData_e4c300);
   nn_vi_Layer_Layer_plt_875850(&nn_vi_detail_g_RecordingLayer);
   nn_vi_Layer_Layer_plt_875850(&nn_vi_detail_g_MovieMakerLayer);
   result = nn_vi_Layer_Layer_plt_875850(&nn_vi_detail_g_SharingLayer);

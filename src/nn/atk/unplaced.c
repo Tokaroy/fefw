@@ -64,11 +64,14 @@ float32x4_t nn_atk_277c50(float32x4_t* a1, float32x4_t* a2)
                        (float)(COERCE_FLOAT(*(_OWORD*)&a2[1]) *
                                LANES128(v2).n128_f32[0])) +
                (float)(COERCE_FLOAT(LANES128(a2[1]).n128_u64[1]) * v3));
-  LANES128(v5).n128_u64[1] = COERCE_UNSIGNED_INT(
+  // Float lanes keep the negation a float one, fnmadd, so an exact zero
+  // comes out as +0.
+  LANES128(v5).n128_f32[2] =
       -(float)((float)(LANES128_OF(vmulq_f32(a2[2], v2)).n128_f32[1] +
                        (float)(COERCE_FLOAT(*(_OWORD*)&a2[2]) *
                                LANES128(v2).n128_f32[0])) +
-               (float)(COERCE_FLOAT(LANES128(a2[2]).n128_u64[1]) * v3)));
+               (float)(COERCE_FLOAT(LANES128(a2[2]).n128_u64[1]) * v3));
+  LANES128(v5).n128_f32[3] = 0.0f;
   a1[4] = v5;
   v6 = LANES128(a2[1]).n128_u64[1];
   v8 = LANES128(*(a2)).n128_u64[0];
@@ -118,7 +121,7 @@ __int64 nn_atk_278700(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   unsigned int v11;
   unsigned int v12;
   int* v14;
-  int v15;
+  unsigned int v15;
   _DWORD* v16;
   __int64 v17;
   __int64 v18;
@@ -155,7 +158,7 @@ __int64 nn_atk_278700(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
     return 0xFFFFFFFFLL;
   }
   v16 = v14 + 2;
-  v17 = (__int64)&v14[5 * v15 + 2];
+  v17 = (__int64)&v14[5 * (unsigned __int64)v15 + 2];
   if ((*(_WORD*)v17 & 1) == 0) {
     v18 = v23;
     v19 = a2;
@@ -172,17 +175,17 @@ __int64 nn_atk_278700(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
           break;
         }
         v15 = *(_DWORD*)(v17 + 4);
-        v17 = (__int64)&v16[5 * v15];
+        v17 = (__int64)&v16[5 * (unsigned __int64)v15];
         if ((*(_WORD*)v17 & 1) != 0) {
           goto LABEL_13;
         }
       }
       v15 = *(_DWORD*)(v17 + 8);
-      v17 = (__int64)&v16[5 * v15];
+      v17 = (__int64)&v16[5 * (unsigned __int64)v15];
     } while ((*(_WORD*)v17 & 1) == 0);
   }
 LABEL_13:
-  v25 = &v16[5 * v15];
+  v25 = &v16[5 * (unsigned __int64)v15];
   if ((unsigned int)GameRoutine_1a09d30(
           v21,
           v23 + *(int*)(v23 + 4) +

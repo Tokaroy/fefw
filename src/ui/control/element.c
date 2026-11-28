@@ -202,19 +202,19 @@ __attribute__((swiftcall)) void Element_1886020(PSEUDO_X8 x8_, _QWORD* result,
   _DWORD* a3 = (_DWORD*)PSEUDO_X8_VALUE(x8_);
   int v4;
   __int64 v5;
-  __int64 (*v6)(void);
+  __int64 (*v6)(_QWORD*, _QWORD);
   int v7;
-  __int64 (*v8)(void);
+  __int64 (*v8)(_QWORD*, _QWORD, _QWORD);
   __int64 v9;
 
   v4 = *(_DWORD*)(a2 + 8);
   if (v4 > 6) {
     if (v4 <= 8) {
       if (v4 == 7) {
-        v6 = *(__int64 (**)(void))(*result + 320LL);
+        v6 = *(__int64 (**)(_QWORD*, _QWORD))(*result + 320LL);
       }
       else {
-        v6 = *(__int64 (**)(void))(*result + 328LL);
+        v6 = *(__int64 (**)(_QWORD*, _QWORD))(*result + 328LL);
       }
     }
     else {
@@ -227,10 +227,10 @@ __attribute__((swiftcall)) void Element_1886020(PSEUDO_X8 x8_, _QWORD* result,
         }
         goto LABEL_51;
       }
-      v6 = *(__int64 (**)(void))(*result + 336LL);
+      v6 = *(__int64 (**)(_QWORD*, _QWORD))(*result + 336LL);
     }
   LABEL_35:
-    result = (_QWORD*)v6();
+    result = (_QWORD*)v6(result, *(_QWORD*)(a2 + 16));
     goto LABEL_51;
   }
   if (v4 > 4) {
@@ -240,10 +240,10 @@ __attribute__((swiftcall)) void Element_1886020(PSEUDO_X8 x8_, _QWORD* result,
         goto LABEL_51;
       }
       result[36] = v9 & 0xFFFFFFFFFFFFFFFDLL;
-      v6 = *(__int64 (**)(void))(*result + 304LL);
+      v6 = *(__int64 (**)(_QWORD*, _QWORD))(*result + 304LL);
     }
     else {
-      v6 = *(__int64 (**)(void))(*result + 312LL);
+      v6 = *(__int64 (**)(_QWORD*, _QWORD))(*result + 312LL);
     }
     goto LABEL_35;
   }
@@ -290,28 +290,29 @@ __attribute__((swiftcall)) void Element_1886020(PSEUDO_X8 x8_, _QWORD* result,
       goto LABEL_51;
     }
     if ((v7 & 0x20000) != 0) {
-      v8 = *(__int64 (**)(void))(*result + 264LL);
+      v8 = *(__int64 (**)(_QWORD*, _QWORD, _QWORD))(*result + 264LL);
     }
     else if ((v7 & 0x40000) != 0) {
-      v8 = *(__int64 (**)(void))(*result + 272LL);
+      v8 = *(__int64 (**)(_QWORD*, _QWORD, _QWORD))(*result + 272LL);
     }
     else if ((v7 & 0x8000) != 0) {
-      v8 = *(__int64 (**)(void))(*result + 280LL);
+      v8 = *(__int64 (**)(_QWORD*, _QWORD, _QWORD))(*result + 280LL);
     }
     else {
       if ((v7 & 0x10000) == 0) {
         goto LABEL_51;
       }
-      v8 = *(__int64 (**)(void))(*result + 288LL);
+      v8 = *(__int64 (**)(_QWORD*, _QWORD, _QWORD))(*result + 288LL);
     }
-    result = (_QWORD*)v8();
+    result = (_QWORD*)v8(result, *(unsigned __int8*)(*(_QWORD*)(a2 + 16) + 4),
+                         *(unsigned int*)(*(_QWORD*)(a2 + 16) + 8));
     goto LABEL_51;
   }
   if (v4 == 4) {
     v5 = result[36];
     if ((v5 & 2) == 0) {
       result[36] = v5 | 2;
-      v6 = *(__int64 (**)(void))(*result + 296LL);
+      v6 = *(__int64 (**)(_QWORD*, _QWORD))(*result + 296LL);
       goto LABEL_35;
     }
   }

@@ -1002,9 +1002,9 @@ LABEL_46:
   }
   v36 = *(_QWORD*)(a3 + 8);
   v37 = ~(unsigned int)game_UnitItemList_Find_70f780(*a2 + 828, v27);
-  v38 = *((float*)a2 + 7) < 0.7 ? (unsigned int)v37 >> 31 : (v37 < 0) | 0x10;
+  v38 = *((float*)a2 + 7) < 0.7f ? (unsigned int)v37 >> 31 : (v37 < 0) | 0x10;
   v39 = game_UnitItemList_Find_70f780(v36 + 828, v27);
-  v40 = *(float*)(a4 + 8) < 0.7 ? v39 >= 0 : (~v39 < 0) | 0x10;
+  v40 = *(float*)(a4 + 8) < 0.7f ? v39 >= 0 : (~v39 < 0) | 0x10;
   if (v38 == v40) {
     goto LABEL_54;
   }

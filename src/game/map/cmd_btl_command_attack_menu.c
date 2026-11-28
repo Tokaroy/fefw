@@ -9,7 +9,7 @@ __int64 CmdBtlCommandAttackMenu_Unknown146(__int64 a1, __int64 a2,
                                            unsigned int a3, unsigned int a4);
 __int64 UnitItem_6e8bc0(_QWORD, _QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
-__int64 wmemchr(void);
+__int64 wmemchr(__int64, unsigned int, unsigned __int64);
 extern __int64 (*game_map_anonymous_CmdBtlTargetMenuItem_vtable[])();
 extern __int64 (*game_map_anonymous_TargetMenuItem_vtable[])();
 extern __int64* GameData_212c878[6];
@@ -108,7 +108,8 @@ __int64 CmdBtlCommandAttackMenu_1620370(__int64 a1, __int64 a2, int a3, char a4)
       }
     }
     v16 = *(_QWORD*)(v15 + 24);
-    result = wmemchr();
+    result = wmemchr(*(_QWORD*)(v15 + 16), *(_DWORD*)(a1 + 40),
+                     (v16 - *(__int64*)(v15 + 16)) >> 2);
     if (result != 0) {
       v17 = result;
     }

@@ -46,7 +46,7 @@ void __attribute__((noreturn)) std___1___throw_system_error(unsigned int a1,
 void __attribute__((noreturn)) system_error_7e5110(__int64 a1, __int64 a2,
                                                    __int64 a3);
 __int64 SdkRoutine_85e050(unsigned __int64);
-__int64 std___1___do_message_message(void);
+__int64 std___1___do_message_message(__int64, int);
 extern _UNKNOWN* SdkData_ea9420;
 __attribute__((swiftcall)) void
 system_error_7e46c0(PSEUDO_X8 x8_, __int64 unused_int0, int a1);
@@ -61,7 +61,7 @@ __attribute__((swiftcall)) void system_error_7e46c0(PSEUDO_X8 x8_,
   char* result;
 
   if (a1 < 4096) {
-    (char*)std___1___do_message_message();
+    std___1___do_message_message(unused_int0, a1);
     return;
   }
   result = (char*)SdkRoutine_85e050(0x28u);
@@ -82,7 +82,7 @@ __attribute__((swiftcall)) void system_error_7e47a0(PSEUDO_X8 x8_,
   char* result;
 
   if (a1 < 4096) {
-    (char*)std___1___do_message_message();
+    std___1___do_message_message(unused_int0, a1);
     return;
   }
   result = (char*)SdkRoutine_85e050(0x28u);

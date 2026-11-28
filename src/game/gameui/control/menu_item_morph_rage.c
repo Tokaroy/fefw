@@ -79,9 +79,9 @@ MenuItemMorphRage_Unknown2(PSEUDO_X8 x8_, __int64 result, __int64 a2)
         if (v4 != 0 && *(_QWORD*)(v5 + 24) != 0) {
           v9 = v5 + 40;
           if ((*(_WORD*)(v5 + 40) & 0xFFF) != 0) {
-            result = GameRoutine_18ab7b0(v4, ((unsigned int*)(result + 40)),
-                                         (*(_QWORD*)(result + 24)),
-                                         *(_QWORD*)(result + 32), 0);
+            result = GameRoutine_18ab7b0(v4, (unsigned int*)v9,
+                                         *(_QWORD*)(v5 + 24),
+                                         *(_QWORD*)(v5 + 32), 0);
             a3 = v7;
           }
         }

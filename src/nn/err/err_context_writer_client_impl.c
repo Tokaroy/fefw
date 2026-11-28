@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 SdkRoutine_868c50(_QWORD);
+__int64 SdkRoutine_868c50_alt1(__int64, __int64) __asm__("SdkRoutine_868c50");
 __int64 nn_err_detail_ContextSeriesArray_FindSeriesHolder_plt(_QWORD, _QWORD,
                                                               _QWORD);
 __int64 nn_err_detail_ContextSeriesArray_ReleaseSeries_plt(_QWORD, _QWORD,
@@ -42,9 +42,12 @@ nn_err_detail_ContextWriterClientImpl_CommitContext_nn_err_context_IWriterForSys
   __int64 v17;
   __int64 v18;
   _QWORD v20[2];
-  __int64 v21;
-  __int64 v22;
-  _QWORD v23[4];
+  // The series is one object, Initialize fills its pointer.
+  struct {
+    __int64 v21;
+    __int64 v22;
+    _QWORD v23[4];
+  } v21_;
 
   v8 = a3;
   v9 = a4;
@@ -52,28 +55,28 @@ nn_err_detail_ContextWriterClientImpl_CommitContext_nn_err_context_IWriterForSys
   v10 = nn_err_detail_ContextSeriesArray_FindSeriesHolder_plt(a2, v8, v9);
   if (v10 != 0) {
     v11 = v10;
-    memset(v23, 0, sizeof(v23));
-    v21 = 0;
-    v22 = 0;
+    memset(v21_.v23, 0, sizeof(v21_.v23));
+    v21_.v21 = 0;
+    v21_.v22 = 0;
     v12 = nn_err_detail_ContextSeriesArray_SeriesHolder_GetContextSeries_plt();
-    v13 = nn_err_detail_SerializedContextSeries_Initialize_plt_868e30(&v21, v12,
-                                                                      a5);
+    v13 = nn_err_detail_SerializedContextSeries_Initialize_plt_868e30(&v21_.v21,
+                                                                      v12, a5);
     if (v13 == 0) {
       v14 =
           nn_err_detail_ContextSeriesArray_SeriesHolder_GetInitialOriginalResult_plt(
               v11);
-      v15 = nn_err_detail_SerializedContextSeries_GetData_plt(&v21);
-      v16 = nn_err_detail_SerializedContextSeries_GetSize_plt(&v21);
+      v15 = nn_err_detail_SerializedContextSeries_GetData_plt(&v21_.v21);
+      v16 = nn_err_detail_SerializedContextSeries_GetSize_plt(&v21_.v21);
       v17 = *a1;
       v20[0] = v15;
       v20[1] = v16;
       v13 = (*(__int64 (**)(__int64*, __int64, _QWORD, _QWORD*, __int64))(
           v17 + 40))(a1, v8, v14, v20, v9);
     }
-    v18 = v22;
-    v22 = 0;
+    v18 = v21_.v22;
+    v21_.v22 = 0;
     if (v18 != 0) {
-      SdkRoutine_868c50(v23);
+      SdkRoutine_868c50_alt1((__int64)v21_.v23, v18);
     }
     nn_err_detail_ContextSeriesArray_ReleaseSeries_plt(a2, v8, v9);
   }
@@ -101,9 +104,12 @@ nn_err_detail_ContextWriterClientImpl_CommitContext_nn_err_context_IWriterForApp
   __int64 v17;
   __int64 v18;
   _QWORD v20[2];
-  __int64 v21;
-  __int64 v22;
-  _QWORD v23[4];
+  // The series is one object, Initialize fills its pointer.
+  struct {
+    __int64 v21;
+    __int64 v22;
+    _QWORD v23[4];
+  } v21_;
 
   v8 = a3;
   v9 = a4;
@@ -111,28 +117,28 @@ nn_err_detail_ContextWriterClientImpl_CommitContext_nn_err_context_IWriterForApp
   v10 = nn_err_detail_ContextSeriesArray_FindSeriesHolder_plt(a2, v8, v9);
   if (v10 != 0) {
     v11 = v10;
-    memset(v23, 0, sizeof(v23));
-    v21 = 0;
-    v22 = 0;
+    memset(v21_.v23, 0, sizeof(v21_.v23));
+    v21_.v21 = 0;
+    v21_.v22 = 0;
     v12 = nn_err_detail_ContextSeriesArray_SeriesHolder_GetContextSeries_plt();
-    v13 = nn_err_detail_SerializedContextSeries_Initialize_plt_868e30(&v21, v12,
-                                                                      a5);
+    v13 = nn_err_detail_SerializedContextSeries_Initialize_plt_868e30(&v21_.v21,
+                                                                      v12, a5);
     if (v13 == 0) {
       v14 =
           nn_err_detail_ContextSeriesArray_SeriesHolder_GetInitialOriginalResult_plt(
               v11);
-      v15 = nn_err_detail_SerializedContextSeries_GetData_plt(&v21);
-      v16 = nn_err_detail_SerializedContextSeries_GetSize_plt(&v21);
+      v15 = nn_err_detail_SerializedContextSeries_GetData_plt(&v21_.v21);
+      v16 = nn_err_detail_SerializedContextSeries_GetSize_plt(&v21_.v21);
       v17 = *a1;
       v20[0] = v15;
       v20[1] = v16;
       v13 = (*(__int64 (**)(__int64*, __int64, _QWORD, _QWORD*, __int64))(
           v17 + 40))(a1, v8, v14, v20, v9);
     }
-    v18 = v22;
-    v22 = 0;
+    v18 = v21_.v22;
+    v21_.v22 = 0;
     if (v18 != 0) {
-      SdkRoutine_868c50(v23);
+      SdkRoutine_868c50_alt1((__int64)v21_.v23, v18);
     }
     nn_err_detail_ContextSeriesArray_ReleaseSeries_plt(a2, v8, v9);
   }

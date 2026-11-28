@@ -13,7 +13,7 @@ __int64 nn_codec_FDK_getValidBits_plt(_QWORD);
 __int64 nn_codec_FDK_get_plt(_QWORD, _QWORD);
 __int64 nn_codec_FDK_pushBack_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_FDK_pushForward_plt(_QWORD, _QWORD, _QWORD);
-__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD);
+__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD, __int64);
 __int64 nn_codec_FDKmemcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_GetAacDecoderChannelInfo_plt(_QWORD);
 __int64 nn_codec_GetAacDecoderStaticChannelInfo_plt(_QWORD);
@@ -21,7 +21,7 @@ __int64 nn_codec_GetOverlapBuffer_plt(_QWORD);
 __int64 nn_codec_HcrInitRom_plt(_QWORD);
 __int64 nn_codec_aacDecoder_Close_plt(_QWORD);
 __int64 nn_codec_aacDecoder_drcInitChannelData_plt(_QWORD);
-__int64 nn_codec_getSamplingRateInfo_plt(_QWORD, _QWORD, _QWORD);
+__int64 nn_codec_getSamplingRateInfo_plt(_QWORD, _QWORD, _QWORD, __int64);
 __int64 nn_codec_mdct_init_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_pcmDmx_SetMatrixMixdownFromPce_plt(_QWORD, _QWORD, _QWORD,
                                                     _QWORD);
@@ -323,7 +323,8 @@ LABEL_33:
   }
   if (a1[168] != *(_DWORD*)(a2 + 504)) {
     result = nn_codec_getSamplingRateInfo_plt(
-        a1 + 8, *(unsigned int*)(a2 + 508), *(unsigned __int8*)(a2 + 531));
+        a1 + 8, *(unsigned int*)(a2 + 508), *(unsigned __int8*)(a2 + 531),
+        (*(unsigned int*)(a2 + 504)));
     if ((_DWORD)result != 0) {
       return result;
     }
@@ -496,7 +497,7 @@ __int64 nn_codec_CAacDecoder_AncDataParse(__int64 result, unsigned int* a2,
         goto LABEL_26;
       }
     LABEL_12:
-      nn_codec_FDK_put_plt(v13, *a2);
+      nn_codec_FDK_put_plt(v13, *a2, (a2[1]));
     LABEL_26:
       *(_QWORD*)a2 = 0;
       return nn_codec_FDK_pushForward_plt(v13, v12, a2[12]);

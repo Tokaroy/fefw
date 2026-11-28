@@ -27,7 +27,7 @@ void __attribute__((noreturn)) GameRoutine_18d2c80(_QWORD);
 __attribute__((swiftcall)) void GameRoutine_18d7c60(PSEUDO_X8, _QWORD, _QWORD,
                                                     _QWORD);
 __int64 GameRoutine_19551d0(_QWORD, _QWORD);
-__int64 GameRoutine_1965ec0(void);
+__int64 GameRoutine_1965ec0(__int64);
 __int64 GameRoutine_196ee00(_QWORD, _QWORD);
 void __attribute__((noreturn)) GameRoutine_197feb0(_QWORD);
 __int64 GameRoutine_1997280(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
@@ -124,7 +124,7 @@ __int64* SpineModel_64dde0(__int64*, __int64, unsigned __int64);
 __int64 GameRoutine_1a0b950_alt1(__int64, __int64, unsigned __int64);
 __int64 fw_text_String_CopyTerminated(__int64*, __int64, unsigned __int64);
 __int64 nn_movie_MediaExtractor_GetTrackCount(_QWORD, _QWORD);
-__int64 nn_movie_MediaExtractor_GetTrackMimeType(_QWORD, _QWORD);
+__int64 nn_movie_MediaExtractor_GetTrackMimeType(_QWORD, _QWORD, int);
 __int64 nn_movie_MediaExtractor_GetTrackProperties(_QWORD, _QWORD, _QWORD);
 __int64 nn_movie_MediaExtractor_Initialize(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 nn_movie_MediaExtractor_SetUriMedia(_QWORD, _QWORD, _QWORD);
@@ -391,8 +391,11 @@ __int64 GameHr_18d25a0(__int64 a1)
   __int64 v54[3];
   int v55;
   __int64 v56;
-  int v57;
-  __int16 v58;
+  struct {
+    int v57;
+    __int16 v58;
+    char gap6_[2];
+  } v57_;
   struct {
     __int64 v59;
     unsigned __int64 v60;
@@ -547,7 +550,7 @@ __int64 GameHr_18d25a0(__int64 a1)
         *(_QWORD*)(v1 + 4880) = *(_QWORD*)(v1 + 4872);
         if (v49 < 0 ||
             (unsigned int)nn_movie_MediaExtractor_GetTrackMimeType(
-                v1 + 3968, v1 + 824) == 0 &&
+                v1 + 3968, v1 + 824, v49) == 0 &&
                 (v50 = *(unsigned int*)(v1 + 3928), *(_DWORD*)(v1 + 4848) = v50,
                  (unsigned int)nn_movie_MediaExtractor_GetTrackProperties(
                      v1 + 3968, v1 + 832, v50) == 0)) {
@@ -613,10 +616,10 @@ __int64 GameHr_18d25a0(__int64 a1)
       if (v40 != 0) {
         v41 = v40 >= 6 ? 6LL : v40;
         v42 = v39 != 0 ? v59_.v61 : (char*)&v59_.v59 + 1;
-        GameRoutine_1a0b950_alt1((__int64)&v57, (__int64)v42, v41);
-        *((_BYTE*)&v57 + v41) = 0;
+        GameRoutine_1a0b950_alt1((__int64)&v57_.v57, (__int64)v42, v41);
+        *((_BYTE*)&v57_.v57 + v41) = 0;
         if (v40 >= 6) {
-          v43 = v57 == 1701079414 && v58 == 12143;
+          v43 = v57_.v57 == 1701079414 && v57_.v58 == 12143;
           if (v43 && *(_DWORD*)(v1 + 3928) == -1) {
             *(_DWORD*)(v1 + 3928) = v34;
             nn_movie_MediaProperty_GetInt32((__int64)v63, v1 + 3920, "width");
@@ -875,36 +878,39 @@ void GameHr_1954e30()
   }
 }
 
-__int64 GameHr_1964440()
+__int64 GameHr_1964440(__int64 a1)
 {
   if (GameData_21f3d10 != 0) {
     *(_DWORD*)(GameData_21f3d10 + 232) &= ~0x20u;
   }
-  return GameRoutine_1965ec0();
+  return GameRoutine_1965ec0(a1);
 }
 
 void GameHr_196b6c0()
 {
   __int64 v0;
   __int64 v1;
-  unsigned __int8 v2;
-  unsigned __int64 v3;
-  _BYTE v4[15];
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    unsigned __int8 v2;
+    unsigned __int64 v3;
+    _BYTE v4[15];
+  } v2_;
 
-  v2 = 36;
-  v4[10] = 0;
-  *(_WORD*)&v4[8] = -32103;
+  v2_.v2 = 36;
+  v2_.v4[10] = 0;
+  *(_WORD*)&v2_.v4[8] = -32103;
   v0 = *(_QWORD*)GameData_212dd20[0];
-  v3 = 0x82E3AE92E6A989E7LL;
-  *(_QWORD*)v4 = 0xE68BA7E58B96E98ALL;
-  game_92aca0(v0, &v2);
-  if ((v2 & 1) != 0 && *(_QWORD*)&v4[7] != 0) {
+  v2_.v3 = 0x82E3AE92E6A989E7LL;
+  *(_QWORD*)v2_.v4 = 0xE68BA7E58B96E98ALL;
+  game_92aca0(v0, &v2_.v2);
+  if ((v2_.v2 & 1) != 0 && *(_QWORD*)&v2_.v4[7] != 0) {
     v1 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v1 = 56;
     }
     nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr + v1,
-                                  *(__int64*)&v4[7]);
+                                  *(__int64*)&v2_.v4[7]);
   }
 }
 

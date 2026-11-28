@@ -21,7 +21,7 @@ __int64 delete_key_plt(_QWORD, _QWORD);
 __int64 fix_fnt_plt(_QWORD, _QWORD);
 __int64 free_plt(_QWORD);
 __int64 fs__free_plt(_QWORD, _QWORD);
-__int64 fs__malloc_plt(void);
+__int64 fs__malloc_plt(__int64, __int64);
 __int64 fs_cff_args_41e2c0(__int64 result, int, unsigned __int8*, __int64);
 __int64 fs_cff_args_41e840(__int64 result, int, __int64);
 __int64 fsg_SetUpElement_plt(_QWORD, _QWORD, _QWORD);
@@ -1371,7 +1371,7 @@ __int64 fs__realloc(__int64 a1, __int64 a2, int a3)
 
   *(_DWORD*)(a1 + 72) = 0;
   if (a2 == 0) {
-    return fs__malloc_plt();
+    return fs__malloc_plt(a1, a3);
   }
   if (a3 == 0) {
     ((void (*)(void))fs__free_plt)();
@@ -1457,7 +1457,7 @@ __int64 fs__realloc(__int64 a1, __int64 a2, int a3)
       }
       v17 = a2;
       if (v16 + v15 < v9) {
-        v19 = fs__malloc_plt();
+        v19 = fs__malloc_plt(a1, (v8 & 0xFFFFFFF8));
         if (v19 != 0) {
           v20 = v19;
           memcpy_plt(v19, v17, v7);

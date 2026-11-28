@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 SdkRoutine_e3b70(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 nn_lmem_CreateExpHeap_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_lmem_FreeToExpHeap_plt(_QWORD, _QWORD);
 __int64 nn_nfp_583cd0(_QWORD);
@@ -82,6 +82,11 @@ __int64 nn_nfp_585180();
 __int64 nn_nfp_5855b0(__int64 a1);
 __int64 nn_nfp_585620(__int64 a1, __int64* a2);
 __int64 nn_nfp_585760();
+extern _UNKNOWN* SdkData_e4c300;
+extern __int64 SdkData_f60210;
+extern __int64 SdkData_f64390;
+__int64 SdkRoutine_e03d0();
+__int64 SdkRoutine_f39c0();
 
 __int64 nn_nfp_583bd0(__int64 a1)
 {
@@ -214,10 +219,14 @@ __int64 nn_nfp_585180()
   SdkData_f60340 = 0;
   SdkData_f60350 = 0;
   SdkData_f60250 = 16;
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_f39c0,
+                                (__int64)&SdkData_f60218,
+                                (__int64)&SdkData_e4c300);
   SdkData_f5c1e0 = nn_lmem_CreateExpHeap_plt(&SdkData_f5c210, 0x4000, 0);
   nn_os_InitializeMutex_plt(&SdkData_f5c1e8, 0, 0);
-  return fw_rtld_RegisterCrtDestructor();
+  return fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_e03d0,
+                                       (__int64)&SdkData_f60210,
+                                       (__int64)&SdkData_e4c300);
 }
 
 __int64 nn_nfp_5855b0(__int64 a1)
@@ -307,10 +316,14 @@ __int64 nn_nfp_585760()
   SdkData_f644c0 = 0;
   SdkData_f644d0 = 0;
   SdkData_f643d0 = 16;
-  fw_rtld_RegisterCrtDestructor();
+  fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_f39c0,
+                                (__int64)&SdkData_f64398,
+                                (__int64)&SdkData_e4c300);
   SdkData_f60360 = nn_lmem_CreateExpHeap_plt(&SdkData_f60390, 0x4000, 0);
   nn_os_InitializeMutex_plt(&SdkData_f60368, 0, 0);
-  return fw_rtld_RegisterCrtDestructor();
+  return fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_e03d0,
+                                       (__int64)&SdkData_f64390,
+                                       (__int64)&SdkData_e4c300);
 }
 
 #pragma GCC visibility pop

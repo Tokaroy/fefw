@@ -9,7 +9,7 @@ __int64 SdkRoutine_856490(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                           _QWORD);
 __int64 __cxa_guard_acquire_plt(_QWORD);
 __int64 __cxa_guard_release_plt(_QWORD);
-__int64 fw_rtld_RegisterCrtDestructor();
+__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 nn_crypto_detail_ClearMemoryImpl_plt(_QWORD, _QWORD);
 __int64 nn_crypto_detail_DigitsFromOctetString_plt(_QWORD, _QWORD, _QWORD,
                                                    _QWORD);
@@ -61,14 +61,15 @@ __int64 nn_fs_detail_FileAccessor_Destroy_FileAccessor_plt(_QWORD);
 __int64 nn_fs_detail_FileAccessor_GetSize_plt(_QWORD, _QWORD);
 __int64 nn_fs_detail_FileAccessor_ReadWithoutCacheAccessLog_plt(_QWORD, _QWORD,
                                                                 _QWORD, _QWORD);
-__int64 nn_fs_detail_FileDataCacheSystem_ReplacementList_Finalize(void);
+__int64 nn_fs_detail_FileDataCacheSystem_ReplacementList_Finalize(__int64);
 __int64 nn_fs_detail_FileSystemAccessor_OpenFile_plt(_QWORD, _QWORD, _QWORD,
                                                      _QWORD);
 __int64 nn_fs_detail_FindFileSystem_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_fs_detail_FindSaveDataWithFilter_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_fs_detail_FixSaveDataCertificate_plt(_QWORD, _QWORD, _QWORD, _QWORD,
                                                 _QWORD, _QWORD);
-__int64 nn_fs_detail_GetSaveDataAvailableSize_plt_85b330(_QWORD);
+__int64 nn_fs_detail_GetSaveDataAvailableSize_plt_85b330(_QWORD, unsigned int,
+                                                         __int64);
 __int64 nn_fs_detail_GetSaveDataAvailableSize_plt_85b5a0(_QWORD, _QWORD);
 __int64 nn_fs_detail_GetSaveDataJournalSize_plt_85b340(_QWORD, _QWORD, _QWORD);
 __int64 nn_fs_detail_GetSaveDataJournalSize_plt_85b5b0(_QWORD, _QWORD);
@@ -78,7 +79,8 @@ __int64 nn_fs_detail_IsEnabledAccessLog_plt_85a3e0_alt1(_QWORD, _QWORD) __asm__(
     "nn_fs_detail_IsEnabledAccessLog_plt_85a3e0");
 __int64 nn_fs_detail_IsEnabledHandleAccessLog_plt_85a9a0(_QWORD);
 __int64 nn_fs_detail_LogResultErrorMessage_plt(_QWORD, _QWORD);
-__int64 nn_fs_detail_OpenSaveDataTransferProhibiterForCloudBackUp_plt(_QWORD);
+__int64 nn_fs_detail_OpenSaveDataTransferProhibiterForCloudBackUp_plt(_QWORD,
+                                                                      __int64);
 __int64 nn_fs_detail_OutputAccessLogUnlessResultSuccess_plt(_QWORD, _QWORD,
                                                             _QWORD, _QWORD,
                                                             _QWORD, const char*,
@@ -183,6 +185,9 @@ __int64 nn_fs_463fc0(_QWORD* a1, __int64 a2, __int64 a3, __int64 a4,
                      __int64 a5);
 __int64 nn_fs_4640c0(_QWORD* a1, __int64 a2, __int64 a3, __int64 a4,
                      __int64 a5);
+extern _UNKNOWN* SdkData_e4c300;
+extern __int64 SdkData_e86e20;
+__int64 SdkRoutine_acfa0(unsigned int*);
 
 __int64 nn_fs_1021a0(_QWORD* a1)
 {
@@ -687,7 +692,9 @@ __int64 nn_fs_1190f0()
     nn_diag_detail_AbortImpl_plt_858db0(&v1);
     __udf(0);
   }
-  result = fw_rtld_RegisterCrtDestructor();
+  result = fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_acfa0,
+                                         (__int64)&SdkData_eafa58,
+                                         (__int64)&SdkData_e4c300);
   SdkData_eafa60 = (__int64)nn_fs__119020;
   SdkData_eafa68 = (__int64)nn_fs__119040;
   return result;
@@ -1782,7 +1789,7 @@ __int64 nn_fs_12f390() { return 0; }
 __int64 nn_fs_12f3a0(_QWORD* a1)
 {
   *a1 = SdkData_e86e10 + 16;
-  return nn_fs_detail_FileDataCacheSystem_ReplacementList_Finalize();
+  return nn_fs_detail_FileDataCacheSystem_ReplacementList_Finalize((__int64)a1);
 }
 
 __int64 nn_fs_12f400(__int64 result, __int64 a2, unsigned __int64 a3,
@@ -1896,7 +1903,7 @@ __int64 nn_fs_12f4f0(__int64 a1)
 __int64 nn_fs_12f5a0(_QWORD* a1)
 {
   *a1 = SdkData_e86e18 + 16;
-  return nn_fs_detail_FileDataCacheSystem_ReplacementList_Finalize();
+  return nn_fs_detail_FileDataCacheSystem_ReplacementList_Finalize((__int64)a1);
 }
 
 _QWORD* nn_fs_12f600(__int64 a1, __int64 a2, unsigned __int64 a3, __int64 a4)
@@ -2365,7 +2372,8 @@ LABEL_13:
       (unsigned int)__cxa_guard_acquire_plt(&SdkData_eafad8) != 0) {
     nn_fs_detail_PathBasedFileDataCache_PathBasedFileDataCache_plt(
         &SdkData_eafae0);
-    fw_rtld_RegisterCrtDestructor();
+    fw_rtld_RegisterCrtDestructor(SdkData_e86e20, (__int64)&SdkData_eafae0,
+                                  (__int64)&SdkData_e4c300);
     __cxa_guard_release_plt(&SdkData_eafad8);
   }
   v15 = nn_fs_Path_GetString_plt(v3);
@@ -2385,7 +2393,8 @@ LABEL_13:
       (unsigned int)__cxa_guard_acquire_plt(&SdkData_eafad8) != 0) {
     nn_fs_detail_PathBasedFileDataCache_PathBasedFileDataCache_plt(
         &SdkData_eafae0);
-    fw_rtld_RegisterCrtDestructor();
+    fw_rtld_RegisterCrtDestructor(SdkData_e86e20, (__int64)&SdkData_eafae0,
+                                  (__int64)&SdkData_e4c300);
     __cxa_guard_release_plt(&SdkData_eafad8);
   }
   if ((nn_fs_detail_PathBasedFileDataCache_FindHashIndexOrNext_plt(
@@ -2476,7 +2485,8 @@ __int64 nn_fs_131410(_QWORD** a1)
           (unsigned int)__cxa_guard_acquire_plt(&SdkData_eafad8) != 0) {
         nn_fs_detail_PathBasedFileDataCache_PathBasedFileDataCache_plt(
             &SdkData_eafae0);
-        fw_rtld_RegisterCrtDestructor();
+        fw_rtld_RegisterCrtDestructor(SdkData_e86e20, (__int64)&SdkData_eafae0,
+                                      (__int64)&SdkData_e4c300);
         __cxa_guard_release_plt(&SdkData_eafad8);
       }
       v5 = nn_fs_Path_GetString_plt(&v10);
@@ -2488,7 +2498,9 @@ __int64 nn_fs_131410(_QWORD** a1)
             (unsigned int)__cxa_guard_acquire_plt(&SdkData_eafad8) != 0) {
           nn_fs_detail_PathBasedFileDataCache_PathBasedFileDataCache_plt(
               &SdkData_eafae0);
-          fw_rtld_RegisterCrtDestructor();
+          fw_rtld_RegisterCrtDestructor(SdkData_e86e20,
+                                        (__int64)&SdkData_eafae0,
+                                        (__int64)&SdkData_e4c300);
           __cxa_guard_release_plt(&SdkData_eafad8);
         }
         nn_os_AcquireWriteLock_plt(&SdkData_eafaf0);
@@ -2498,7 +2510,9 @@ __int64 nn_fs_131410(_QWORD** a1)
             (unsigned int)__cxa_guard_acquire_plt(&SdkData_eafad8) != 0) {
           nn_fs_detail_PathBasedFileDataCache_PathBasedFileDataCache_plt(
               &SdkData_eafae0);
-          fw_rtld_RegisterCrtDestructor();
+          fw_rtld_RegisterCrtDestructor(SdkData_e86e20,
+                                        (__int64)&SdkData_eafae0,
+                                        (__int64)&SdkData_e4c300);
           __cxa_guard_release_plt(&SdkData_eafad8);
         }
         nn_fs_detail_PathBasedFileDataCache_Remove_plt_85bc80(&SdkData_eafae0,
@@ -2727,7 +2741,8 @@ __int64 nn_fs_EnsureApplicationSaveData(__int64* a1, __int64 a2, __int64* a3,
   v51 = a2;
   if (a1 != nullptr) {
     v50 = nullptr;
-    v7 = nn_fs_detail_OpenSaveDataTransferProhibiterForCloudBackUp_plt(&v50),
+    v7 =
+        nn_fs_detail_OpenSaveDataTransferProhibiterForCloudBackUp_plt(&v50, a2),
     v10 = COERCE_AS(__typeof__(v10),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     if ((nn_fs_detail_IsAbortNeeded_plt(v7) & 1) != 0) {
@@ -3370,7 +3385,7 @@ __int64 nn_fs_4635e0(_QWORD* a1, unsigned int a2, __int64 a3, __int64 a4,
   __int64 v16;
 
   v16 = 0;
-  result = nn_fs_detail_GetSaveDataAvailableSize_plt_85b330(&v16);
+  result = nn_fs_detail_GetSaveDataAvailableSize_plt_85b330(&v16, a2, a3);
   if ((_DWORD)result == 0) {
     v15 = 0;
     result = nn_fs_detail_GetSaveDataJournalSize_plt_85b340(&v15, a2, a3);

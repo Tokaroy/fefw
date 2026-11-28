@@ -154,8 +154,8 @@ __int64 snd_target_15b660(__int64 result, char* a2, __int64 a3,
             *(_QWORD*)(v9 + 4056) = v21;
             *(_QWORD*)(v9 + 4064) = v28 + 8 * v27;
             if (v31 != nullptr) {
-              (*(void (**)(__int64))(*(_QWORD*)snd_g_memory + 24LL))(
-                  snd_g_memory);
+              (*(void (**)(__int64, char*))(*(_QWORD*)snd_g_memory + 24LL))(
+                  snd_g_memory, v31);
             }
           }
           else {

@@ -94,7 +94,7 @@ __int64 nn_movie_MediaExtractor_GetTrackConfiguration(__int64, __int64,
                                                       unsigned __int64, int);
 __int64 nn_movie_MediaExtractor_GetTrackConfigurationSize(__int64, __int64,
                                                           int);
-__int64 nn_movie_MediaExtractor_SelectTrack(_QWORD);
+__int64 nn_movie_MediaExtractor_SelectTrack(__int64, int);
 __int64 nn_movie_MediaExtractor_Start(__int64);
 __int64 nn_movie_MediaProperty_GetInt32(__int64, __int64, const char*);
 __int64 nn_movie_MediaProperty_GetSize(__int64, __int64, const char*);
@@ -372,7 +372,8 @@ __int64 MoviePlayer_18d1c50(__int64 a1)
     goto LABEL_55;
   }
   v2 = *(_BYTE*)(a1 + 4888);
-  if ((unsigned int)nn_movie_MediaExtractor_SelectTrack(a1 + 3968) != 0 ||
+  if ((unsigned int)nn_movie_MediaExtractor_SelectTrack(
+          a1 + 3968, *(_DWORD*)(a1 + 3928)) != 0 ||
       (unsigned int)nn_movie_MediaExtractor_GetTrackConfigurationSize(
           a1 + 3968, a1 + 3912, *(_DWORD*)(a1 + 3928)) != 0) {
     return 15;
@@ -890,14 +891,17 @@ __int64 MoviePlayer_18d2e60(__int64 a1)
   __int64 v2;
   unsigned int v3;
   _BYTE v5[8];
-  __int64 v6;
-  char v7;
+  // The unique_lock, its mutex then whether it owns it.
+  struct {
+    __int64 v6;
+    char v7;
+  } v6_;
   __int64 v8;
 
-  v6 = a1 + 24;
-  v7 = 1;
+  v6_.v6 = a1 + 24;
+  v6_.v7 = 1;
   std___1_mutex_lock(a1 + 24);
-  std___1___assoc_sub_state___sub_wait(a1, &v6);
+  std___1___assoc_sub_state___sub_wait(a1, &v6_.v6);
   v2 = *(_QWORD*)(a1 + 16);
   v8 = 0;
   std_exception_ptr_Destroy_exception_ptr(&v8);
@@ -907,8 +911,8 @@ __int64 MoviePlayer_18d2e60(__int64 a1)
     __udf(0);
   }
   v3 = *(_DWORD*)(a1 + 44);
-  if (v7 == 1) {
-    std___1_mutex_unlock(v6);
+  if (v6_.v7 == 1) {
+    std___1_mutex_unlock(v6_.v6);
   }
   return v3;
 }

@@ -30,8 +30,7 @@ extern __int64 game_ProcFadeView_instance_;
 extern __int64 game_UnitListSet_instance_;
 void __attribute__((noreturn)) GameRoutine_1953ad0(long double);
 void __attribute__((noreturn)) GameRoutine_60a210(_QWORD);
-__attribute__((swiftcall)) void game_facility_18754f0(PSEUDO_X8 x8_,
-                                                      __int64 a1);
+bool game_facility_18754f0(__int64 a1);
 __attribute__((swiftcall)) void game_facility_1953090(PSEUDO_X8 x8_, _QWORD* a1,
                                                       _QWORD* a2, __int64 a3,
                                                       float a5);
@@ -55,9 +54,11 @@ GameRoutine_60a210_alt1() __asm__("GameRoutine_60a210");
 void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
 
-__attribute__((swiftcall)) void game_facility_18754f0(PSEUDO_X8 x8_, __int64 a1)
+// The original leaves the flag unset without a unit, since the result is true
+// then.
+bool game_facility_18754f0(__int64 a1)
 {
-  bool a2 = (bool)PSEUDO_X8_VALUE(x8_);
+  bool a2 = false;
   __int64 v2;
   __int64 v3;
   bool v4;
@@ -79,10 +80,7 @@ __attribute__((swiftcall)) void game_facility_18754f0(PSEUDO_X8 x8_, __int64 a1)
       }
     }
   }
-  {
-    (v2 == 0) | (unsigned int)a2;
-    return;
-  }
+  return (v2 == 0) | (unsigned int)a2;
 }
 
 __attribute__((swiftcall)) void game_facility_1953090(PSEUDO_X8 x8_, _QWORD* a1,
@@ -146,7 +144,8 @@ __attribute__((swiftcall)) void game_facility_1953090(PSEUDO_X8 x8_, _QWORD* a1,
   if (v16 != 0) {
     if (v16 == a3) {
       *(_QWORD*)(v13 + 128) = v13 + 96;
-      (*(void (**)(__int64))(*(_QWORD*)v16 + 24LL))(v16);
+      (*(void (**)(_QWORD*, __int64))(*(_QWORD*)v16 + 24LL))(
+          v16, (__int64)(v13 + 96));
     }
     else {
       *(_QWORD*)(v13 + 128) =
