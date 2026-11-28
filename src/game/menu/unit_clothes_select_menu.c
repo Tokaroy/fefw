@@ -10,7 +10,7 @@ __int64 UnitClothesSelectMenu_Unknown102(long double a1);
 __attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, _QWORD, _QWORD,
                                                _QWORD, _QWORD, _QWORD, _QWORD,
                                                double, float);
-__int64 GameRoutine_1631660(_QWORD);
+__int64 GameRoutine_1631660(_QWORD, char, char);
 __int64 snd_Fade_Destroy_Fade(_QWORD);
 __n128 snd_Fade_Fade_10c830(_QWORD, double);
 extern __int64 GameData_225d4e8;
@@ -69,7 +69,7 @@ __int64 UnitClothesSelectMenu_Unknown112()
         v6 = 1;
       }
       *(_DWORD*)&v0[v4] = v6;
-      GameRoutine_1631660(v0);
+      GameRoutine_1631660(v0, v1, 0);
     }
   }
   else if (v0[896] != v3) {

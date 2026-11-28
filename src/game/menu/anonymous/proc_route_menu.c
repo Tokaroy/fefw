@@ -5,7 +5,7 @@
 __attribute__((swiftcall)) void GameRoutine_1572980(PSEUDO_X8, _QWORD, _QWORD);
 __int64 AsyncLoadThumbImage_18ba690(_QWORD, _QWORD);
 __int64 GameRoutine_136a920(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_136afb0(_QWORD, _QWORD);
+__int64 GameRoutine_136afb0(_QWORD, _QWORD, const char*);
 __int64 GameRoutine_158a7c0(_QWORD);
 __int64 GameRoutine_16cd870(void);
 __int64 GameRoutine_16cdee0(_QWORD);
@@ -179,7 +179,7 @@ __int64 ProcRouteMenu_Unknown88(_QWORD* a1)
       v8 = *(_BYTE**)(v3 + 48);
       if (v8 != nullptr && *v8 != 0) {
         v9 = result;
-        result = GameRoutine_136afb0(ui_Manager_instance_ + 1264, 5);
+        result = GameRoutine_136afb0(ui_Manager_instance_ + 1264, 5, (char*)v8);
         if ((result & 1) != 0) {
           return GameRoutine_136a920(ui_Manager_instance_ + 1264, v9, 0, 5,
                                      *(_QWORD*)(v3 + 48));

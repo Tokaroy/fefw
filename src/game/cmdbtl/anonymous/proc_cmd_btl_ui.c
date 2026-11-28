@@ -2,8 +2,8 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 Alignment_56b600(void);
-__int64 ControlCreator_13633c0(void);
+__int64 Alignment_56b600(__int64);
+__int64 ControlCreator_13633c0(__int64);
 __int64 GameRoutine_155ca60(_QWORD);
 __int64 GameRoutine_155e140(_QWORD);
 __int64 GameRoutine_1563f90(_QWORD, _QWORD);
@@ -153,6 +153,7 @@ __int64 ProcCmdBtlUI_Unknown2(__int64 result)
   __int64 v9;
   __int64 v10;
   __int64 v11;
+  __int64 v12;
 
   if (*(_BYTE*)(result + 1976) == 1) {
     v1 = result;
@@ -188,15 +189,16 @@ __int64 ProcCmdBtlUI_Unknown2(__int64 result)
           ui_LayoutAccessor_SetPaneVisible(v1 + 176, "L_Open", v7);
         }
       }
-      if (ui_LayoutAccessor_FindAlignment(v1 + 176, "A_Info") != 0) {
-        Alignment_56b600();
+      v12 = ui_LayoutAccessor_FindAlignment(v1 + 176, "A_Info");
+      if (v12 != 0) {
+        Alignment_56b600(v12);
         v8 = *(_QWORD*)(v1 + 184);
         if (v8 != 0) {
           v9 = std___1___shared_weak_count_lock(v8);
           if (v9 != 0) {
             v10 = v9;
             if (*(_QWORD*)(v1 + 176) != 0) {
-              ControlCreator_13633c0();
+              ControlCreator_13633c0(*(_QWORD*)(v1 + 176));
             }
             if (atomic_fetch_add((atomic_ullong* volatile)(v10 + 8),
                                  0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -208,7 +210,7 @@ __int64 ProcCmdBtlUI_Unknown2(__int64 result)
       }
       result = ui_LayoutAccessor_FindAlignment(v1 + 176, "A_Help");
       if (result != 0) {
-        Alignment_56b600();
+        Alignment_56b600(result);
         result = *(_QWORD*)(v1 + 184);
         if (result != 0) {
           result = std___1___shared_weak_count_lock(result);
@@ -216,7 +218,7 @@ __int64 ProcCmdBtlUI_Unknown2(__int64 result)
             v11 = result;
             result = *(_QWORD*)(v1 + 176);
             if (result != 0) {
-              result = ControlCreator_13633c0();
+              result = ControlCreator_13633c0(result);
             }
             if (atomic_fetch_add((atomic_ullong* volatile)(v11 + 8),
                                  0xFFFFFFFFFFFFFFFFLL) == 0) {

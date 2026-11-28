@@ -67,7 +67,6 @@ GameRoutine_1a09ce0_alt1(__int64, const char*,
 __int64
 GameRoutine_1a0a680_alt1(__int64, unsigned __int64, const char*,
                          unsigned __int64) __asm__("GameRoutine_1a0a680");
-__int64 GameRoutine_2b0_alt1() __asm__("GameRoutine_2b0");
 __int64 GameRoutine_c20db0_alt1(__int64, __int64) __asm__("GameRoutine_c20db0");
 __int64 ObjectBuildCreate_c20ea0(__int64, __int64);
 __int64 fw_memory_HeapManager_Allocate_alt1(
@@ -123,7 +122,8 @@ void ObjectBuildCreate_Destructor(__int64 a1)
        1) == 0 &&
       __cxa_guard_acquire_alt1((__int64)&GameData_21fde98) != 0) {
     GameHr_a5aca0((__int64)&GameData_21fdd90);
-    GameRoutine_2b0_alt1();
+    GameRoutine_2b0((__int64)GameData_212e358[0], (__int64)GameData_21fdd90,
+                    (__int64)&GameData_1f50948);
     __cxa_guard_release_alt1((__int64)&GameData_21fde98);
   }
   v2 = *(unsigned __int8*)(a1 + 72);

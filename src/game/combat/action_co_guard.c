@@ -81,6 +81,7 @@ float ActionCoGuard_Unknown5(__int64 a1)
         (v27 = *(_QWORD*)(*GameData_212d448[0] + 8)) == 0 ||
         (~*(_DWORD*)(v27 + 112) & 0x28000) != 0) {
       v28 = *(_QWORD*)(v24 + 88);
+      (void)*(volatile __int64*)(*(_QWORD*)(v24 + 80) + 8);
       v29 = *(_QWORD*)(v28 + 392);
       v30 = *(_QWORD*)(v28 + 400);
       if (v30 != 0) {
@@ -116,6 +117,7 @@ float ActionCoGuard_Unknown5(__int64 a1)
         (v12 = *(_QWORD*)(GameData_21ec7b0 + 8)) == 0 ||
         (~*(_DWORD*)(v12 + 112) & 0x28000) != 0) {
       v13 = *(_QWORD*)(*(_QWORD*)(v2 + 808) + 88LL);
+      (void)*(volatile __int64*)(*(_QWORD*)(*(_QWORD*)(v2 + 808) + 80) + 8);
       v14 = *(_QWORD*)(v13 + 392);
       v15 = *(_QWORD*)(v13 + 400);
       if (v15 != 0) {

@@ -3,8 +3,9 @@
 #pragma GCC visibility push(hidden)
 
 __int64 std___1___shared_weak_count___release_weak(__int64);
-__n64 llvm_libcxx_21_libcxx_include___vector_a6c440(float32x4_t*, __int128*,
-                                                    float32x4_t*);
+float32x4_t llvm_libcxx_21_libcxx_include___vector_a6c440(float32x4_t*,
+                                                          __int128*,
+                                                          float32x4_t*);
 extern __int64* GameData_212c790;
 extern __int64* GameData_212d728[2];
 extern __int64 GameData_212c638;
@@ -148,8 +149,8 @@ LABEL_22:
   v34[1] = v20;
   v34[2] = v21;
   v34[3] = v22;
-  *(__n64*)&v23 = llvm_libcxx_21_libcxx_include___vector_a6c440(
-      (float32x4_t*)&v33, v35, v34),
+  v23 = COERCE_AS(__n128, llvm_libcxx_21_libcxx_include___vector_a6c440(
+                              (float32x4_t*)&v33, v35, v34)),
   v17 = COERCE_AS(__typeof__(v17), PSEUDO_REGISTER(__n128, "v1", "=w")),
   v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
   v19 = COERCE_AS(__typeof__(v19), PSEUDO_REGISTER(__n128, "v3", "=w")),

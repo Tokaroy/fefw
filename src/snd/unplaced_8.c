@@ -518,7 +518,7 @@ __int64 snd_10fba0(__int64 result, __int64* a2, __int64* a3,
       v9 = snd_g_memory;
       v8[1] = v6;
       v10 = a4;
-      (*(void (**)(__int64))(*(_QWORD*)v9 + 24LL))(v9);
+      (*(void (**)(__int64, __int64))(*(_QWORD*)v9 + 24LL))(v9, (__int64)v6);
       a4 = v10;
       v5 = 0;
       v8[1] = 0;

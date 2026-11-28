@@ -22,13 +22,14 @@ __int64 memcpy(_QWORD, _QWORD, _QWORD);
 __int64 nn_ui2d_Pane_GetRuntimeTypeInfoStatic(_QWORD, _QWORD);
 __int64 strcmp(_QWORD, _QWORD);
 extern _UNKNOWN* GameData_212dfd0;
+extern _UNKNOWN* GameData_2135448;
 extern _UNKNOWN* GameData_212dfe0;
 extern __int128 GameData_1a82dc0;
 extern __int128 GameData_1a833d0;
 extern __int64 (*nn_ui2d_Picture_vtable[])();
 extern __int64* GameData_212dfc8;
 extern __int64* GameData_212dfd8;
-float GameRoutine_58e9d0(__int64, __int64);
+void GameRoutine_58e9d0(__int64, __int64);
 __int64 Pane_58dc00(__int64 result, __int64 a2);
 __int64 Pane_58de20(_QWORD* a1);
 __int64 Pane_58dee0(__int64 result, __int64 a2);
@@ -82,7 +83,7 @@ __int64* Pane_591760(__int64*, __int64);
 __int64* nn_ui2d_detail_DynamicRenderingTexture_GetRuntimeTypeInfoStatic();
 __int64 DynamicRenderingTexture_576260(char*, __int64, _DWORD*, _DWORD*, int,
                                        __int64);
-__int64 GameRoutine_57d040(__int64);
+__int64 GameRoutine_57d040(__int64, __int64, int, int, __int64);
 __int64 GameRoutine_599ef0(__int64 result, __int64);
 __int64 GameRoutine_59ed60(int*, int, __int64, __int64);
 __int64 LayoutEx_57ac40(__int64);
@@ -841,7 +842,7 @@ void Pane_58e740(__int64 a1, __int64 a2, __int64 a3, char a4, long double a5)
   }
   if ((a4 & 1 | ((v5 & 0x10) != 0)) != 0) {
     *(_BYTE*)(a1 + 88) = v5 & 0x8F;
-    *(float*)&a5 = GameRoutine_58e9d0(a1, a3);
+    GameRoutine_58e9d0(a1, a3);
     v11 = 1;
     if ((*(_BYTE*)(a1 + 88) & 2) == 0) {
       goto LABEL_33;
@@ -874,8 +875,8 @@ LABEL_33:
   for (j = *(_QWORD*)(a1 + 40); j != a1 + 32; j = *(_QWORD*)(v29 + 16)) {
     v30 = *(_QWORD*)(j - 8);
     v29 = j - 8;
-    (*(void (**)(__int64, __int64, __int64, _QWORD, long double))(v30 + 208))(
-        v29, a2, a3, v11, a5);
+    (*(void (**)(__int64, __int64, __int64, _QWORD))(v30 + 208))(v29, a2, a3,
+                                                                 v11);
   }
 LABEL_29:
   if ((*(_BYTE*)(a1 + 98) & 2) != 0) {
@@ -901,6 +902,142 @@ LABEL_29:
   }
   *(_BYTE*)(a1 + 88) |= 0x80u;
   *(_BYTE*)(a1 + 92) |= 0x10u;
+}
+
+// Reads the nn::util sine table at an angle in degrees.
+static inline __attribute__((always_inline)) void
+Pane_SinCos(float degrees, float* sine, float* cosine)
+{
+  __int64 index = (__int64)(degrees * 0x1.6c16c2p+23f);
+  float rest = vcvts_n_f32_u32(index & 0xFFFFFF, 24);
+  const float* entry =
+      (const float*)((char*)GameData_2135448 + 16 * ((index >> 24) & 0xFF));
+
+  *sine = __builtin_fmaf(entry[2], rest, entry[0]);
+  *cosine = __builtin_fmaf(entry[3], rest, entry[1]);
+}
+
+static inline __attribute__((always_inline)) float32x4_t
+Pane_MultiplyRow(float32x4_t row, float32x4_t x, float32x4_t y, float32x4_t z)
+{
+  float32x4_t sum = vmulq_laneq_f32(x, row, 0);
+
+  sum = vfmaq_laneq_f32(sum, y, row, 1);
+  sum = vfmaq_laneq_f32(sum, z, row, 2);
+  return vaddq_f32((float32x4_t){0, 0, 0, vgetq_lane_f32(row, 3)}, sum);
+}
+
+void Pane_58e9d0(__int64 a1, __int64 a2)
+{
+#pragma clang fp contract(off)
+  __int64 parent = *(__int64*)(a1 + 24);
+  const float32x4_t* view = *(const float32x4_t* volatile*)(a2 + 8);
+  const float32x4_t* m =
+      parent != 0 ? (const float32x4_t*)(parent + 112) : view;
+  float sx = *(float*)(a1 + 72);
+  float sy = *(float*)(a1 + 76);
+  float tx;
+  float ty;
+  float tz;
+  float rx;
+  float ry;
+  float rz;
+  unsigned char origin;
+  float32x4_t m0;
+  float32x4_t m1;
+  float32x4_t m2;
+  float32x4_t x;
+  float32x4_t y;
+  float32x4_t z;
+
+  if (*(unsigned char*)(a2 + 28) == 1 && (*(unsigned char*)(a1 + 88) & 4)) {
+    sx = sx * *(float*)(a2 + 16);
+    sy = sy * *(float*)(a2 + 20);
+  }
+
+  tx = *(float*)(a1 + 48);
+  origin = *(unsigned char*)(a1 + 91);
+  switch ((origin >> 4) & 3) {
+  case 1:
+    tx = tx + *(float*)(parent + 80) * -0.5f;
+    break;
+  case 2:
+    tx = tx + *(float*)(parent + 80) * 0.5f;
+    break;
+  }
+
+  ty = *(float*)(a1 + 52);
+  switch (origin >> 6) {
+  case 1:
+    ty = ty + *(float*)(parent + 84) * 0.5f;
+    break;
+  case 2:
+    ty = ty + *(float*)(parent + 84) * -0.5f;
+    break;
+  }
+
+  tz = *(float*)(a1 + 56);
+  rx = *(float*)(a1 + 60);
+  ry = *(float*)(a1 + 64);
+  if (rx == 0 && ry == 0) {
+    rz = *(float*)(a1 + 68);
+    if (rz == 0) {
+      m0 = m[0];
+      m1 = m[1];
+      m2 = m[2];
+      *(float32x4_t*)(a1 + 112) = (float32x4_t){
+          sx * m0[0], sy * m0[1], m0[2],
+          m0[3] +
+              __builtin_fmaf(m0[0], tx, __builtin_fmaf(tz, m0[2], ty * m0[1]))};
+      *(float32x4_t*)(a1 + 128) = (float32x4_t){
+          sx * m1[0], sy * m1[1], m1[2],
+          m1[3] +
+              __builtin_fmaf(m1[0], tx, __builtin_fmaf(tz, m1[2], ty * m1[1]))};
+      *(float32x4_t*)(a1 + 144) = (float32x4_t){
+          sx * m2[0], sy * m2[1], m2[2],
+          m2[3] +
+              __builtin_fmaf(m2[0], tx, __builtin_fmaf(tz, m2[2], ty * m2[1]))};
+      return;
+    }
+
+    float sine;
+    float cosine;
+
+    Pane_SinCos(rz, &sine, &cosine);
+    x = (float32x4_t){sx * sine, -(sy * cosine), 0, tx};
+    y = (float32x4_t){sx * cosine, sy * sine, 0, ty};
+    z = (float32x4_t){0, 0, 1.0f, tz};
+  }
+  else {
+    float sinx;
+    float cosx;
+    float siny;
+    float cosy;
+    float sinz;
+    float cosz;
+
+    Pane_SinCos(rx, &sinx, &cosx);
+    Pane_SinCos(ry, &siny, &cosy);
+    Pane_SinCos(*(float*)(a1 + 68), &sinz, &cosz);
+
+    float cxcy = cosx * cosy;
+    float sxcz = sinx * cosz;
+    float sxsz = sinx * sinz;
+
+    x = (float32x4_t){sx * (siny * sinz),
+                      sy * __builtin_fmaf(cxcy, sinz, -sxcz),
+                      __builtin_fmaf(sxsz, cosy, cosx * cosz), tx};
+    y = (float32x4_t){sx * (siny * cosz), sy * __builtin_fmaf(cxcy, cosz, sxsz),
+                      __builtin_fmaf(sxcz, cosy, -(sinz * cosx)), ty};
+    z = (float32x4_t){-(cosy * sx), sy * (cosx * siny), sinx * siny, tz};
+  }
+
+  m0 = m[0];
+  m1 = m[1];
+  m2 = m[2];
+  *(float32x4_t*)(a1 + 112) = Pane_MultiplyRow(m0, x, y, z);
+  *(float32x4_t*)(a1 + 128) = Pane_MultiplyRow(m1, x, y, z);
+  *(float32x4_t*)(a1 + 144) = Pane_MultiplyRow(m2, x, y, z);
 }
 
 __int64 Pane_58ed60(__int64 result, int a2, __int64 a3, unsigned int a4,
@@ -2216,7 +2353,7 @@ __int64 Pane_590f00(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
 
   if (a4 != 0) {
     v16 = 1;
-    v6 = GameRoutine_57d040(a3);
+    v6 = GameRoutine_57d040(a3, a2, 1263747405, 1, (__int64)&v16);
     *(_QWORD*)(a1 + 536) = v6;
     v7 = &v16;
     v8 = *(int**)(v6 + 56);
@@ -2228,7 +2365,7 @@ __int64 Pane_590f00(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
       goto LABEL_6;
     }
     v15 = 8;
-    v10 = GameRoutine_57d040(a3);
+    v10 = GameRoutine_57d040(a3, a2, 1213420100, 1, (__int64)&v15);
     *(_QWORD*)(a1 + 536) = v10;
     v7 = &v15;
     v8 = *(int**)(v10 + 56);
@@ -2240,7 +2377,7 @@ LABEL_6:
   v12 = *(_QWORD*)(a1 + 536);
   v13 = *(_QWORD*)(v12 + 48);
   result = VectorGraphicsTexture_5987a0(v12);
-  *(_DWORD*)(a1 + 548) = *(_DWORD*)(v13 + 4LL * (int)result * v11);
+  *(_DWORD*)(a1 + 548) = *(_DWORD*)(v13 + 4LL * ((int)result * v11));
   return result;
 }
 
@@ -2411,7 +2548,7 @@ __int64 Pane_590fe0(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
       if (v17 == 0) {
       LABEL_53:
         v67 = 1;
-        v63 = GameRoutine_57d040(a5);
+        v63 = GameRoutine_57d040(a5, a4, 1263747405, 1, (__int64)&v67);
         *(_QWORD*)(a1 + 536) = v63;
         v41 = GameRoutine_59ed60(*(int**)(v63 + 56), 1263747405, 1,
                                  (__int64)&v67);

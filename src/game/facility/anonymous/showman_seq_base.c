@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 extern int GameData_222e468;
-__int64 GameRoutine_1479fc0(void);
+__int64 GameRoutine_1479fc0(__int64);
 __int64 GameRoutine_187d290(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_187d880(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_efb6f0(_QWORD, _QWORD, _QWORD);
@@ -22,7 +22,7 @@ __int64 game_facility_anonymous_ShowmanSeqBase_TryReportBarQuestPre_alt1(
                         "TryReportBarQuestPre");
 __int64 ShowmanSeqBase_fc95e0(__int64 result);
 __int64 ShowmanSeqBase_fc9640_alt1(__int64 a1) __asm__("ShowmanSeqBase_fc9640");
-__int64 ShowmanSeqBase_fc9720();
+__int64 ShowmanSeqBase_fc9720(__int64);
 __int64 ShowmanSeqBase_fc97d0(__int64 result);
 __int64 ShowmanSeqBase_fc9810_alt1(__int64 a1) __asm__("ShowmanSeqBase_fc9810");
 __int64 ShowmanSeqBase_fc98e0_alt1(__int64 a1) __asm__("ShowmanSeqBase_fc98e0");
@@ -172,7 +172,7 @@ void ShowmanSeqBase_fc9640(__int64 a1)
   nn_mem_StandardAllocator_Free_alt1(*(_QWORD*)v3 + v5, (__int64)v4);
 }
 
-__int64 ShowmanSeqBase_fc9720()
+__int64 ShowmanSeqBase_fc9720(__int64 a1)
 {
   unsigned int v0;
   __int64 v1;
@@ -222,7 +222,7 @@ __int64 ShowmanSeqBase_fc9720()
     }
     *(_DWORD*)(GameData_21f3ff8 + 12) = v9;
   }
-  return GameRoutine_1479fc0();
+  return GameRoutine_1479fc0(a1);
 }
 
 __int64 ShowmanSeqBase_fc97d0(__int64 result)

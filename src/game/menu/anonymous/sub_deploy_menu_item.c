@@ -2,9 +2,9 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_159ede0(void);
-__int64 GameRoutine_185d480(_QWORD);
-__int64 GameRoutine_1860cc0(_QWORD);
+__int64 GameRoutine_159ede0(_BOOL8);
+__int64 GameRoutine_185d480(_QWORD, __int64);
+__int64 GameRoutine_1860cc0(_QWORD, __int64);
 __int64 SubDeployMenuItem_Unknown25(_QWORD* a1);
 __int64 SubDeployMenuItem_Unknown58(__int64 a1);
 __int64 SubDeployMenuItem_Unknown71(__int64 a1);
@@ -28,6 +28,7 @@ extern __int64 GameData_212dbb8[9];
 extern __int64 GameData_2131910[19];
 extern char game_facility_g_unknown_2259368;
 __int64 SubDeployMenuItem_Unknown6(__int64 a1);
+void __attribute__((noreturn)) SubDeployMenuItem_185ce80();
 
 bool SubDeployMenuItem_159ede0(_BOOL8 result)
 {
@@ -194,7 +195,7 @@ __int64 SubDeployMenuItem_Unknown25(_QWORD* a1)
       else {
         v7 = a1[1];
       }
-      GameRoutine_1860cc0(v7);
+      GameRoutine_1860cc0(v7, (a1[18]));
       return 9;
     }
     if (v2 == 1) {
@@ -205,7 +206,7 @@ __int64 SubDeployMenuItem_Unknown25(_QWORD* a1)
       else {
         v4 = a1[1];
       }
-      GameRoutine_185d480(v4);
+      GameRoutine_185d480(v4, a1[18]);
       return 9;
     }
   }
@@ -216,7 +217,8 @@ __int64 SubDeployMenuItem_Unknown58(__int64 a1)
 {
   char v2;
 
-  if (*(_QWORD*)(a1 + 144) != 0 && (GameRoutine_159ede0() & 1) != 0) {
+  if (*(_QWORD*)(a1 + 144) != 0 &&
+      (GameRoutine_159ede0((*(_QWORD*)(a1 + 144))) & 1) != 0) {
     v2 = *(_BYTE*)(a1 + 82);
   }
   else {
@@ -312,6 +314,14 @@ LABEL_14:
   v11 = 32;
   return (*(__int64 (**)(__int64, __int64))(*(_QWORD*)result + v11))(result,
                                                                      v3);
+}
+
+void __attribute__((noreturn)) SubDeployMenuItem_185ce80()
+{
+
+#pragma clang fp contract(on)
+
+  __udf(0x8002u);
 }
 
 #pragma GCC visibility pop

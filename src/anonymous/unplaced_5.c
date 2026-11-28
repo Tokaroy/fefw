@@ -55,6 +55,7 @@ __int64 anonymous_185c1a0(__int64 result)
   __int64* v37;
   __int64 v38;
   __int64 v39;
+  bool v42;
   struct {
     __int64 v40;
     __int64 v41;
@@ -196,11 +197,20 @@ __int64 anonymous_185c1a0(__int64 result)
       }
       v37 = LayoutAccessor_155fbe0(v35, "L_MiracleLV");
       v38 = std___1___shared_weak_count_lock(v37[1]);
-      if (v38 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v38 + 8),
-                                       0xFFFFFFFFFFFFFFFFLL) == 0) {
-        v39 = v38;
-        (*(void (**)(__int64))(*(_QWORD*)v38 + 16LL))(v38);
-        std___1___shared_weak_count___release_weak(v39);
+      v42 = 1;
+      if (v38 != 0) {
+        if (*v37 != 0) {
+          v42 = (*(_BYTE*)(*v37 + 24) != 0 ? *v37 + 152 : 0) != v37[2];
+        }
+        if (atomic_fetch_add((atomic_ullong* volatile)(v38 + 8),
+                             0xFFFFFFFFFFFFFFFFLL) == 0) {
+          v39 = v38;
+          (*(void (**)(__int64))(*(_QWORD*)v38 + 16LL))(v38);
+          std___1___shared_weak_count___release_weak(v39);
+        }
+      }
+      if (v42) {
+        (void)*(volatile __int64*)(v37[1] + 8);
       }
       return GameRoutine_159d0c0(*(_QWORD*)(v37[2] + 24) + 32LL, 0, 1);
     }

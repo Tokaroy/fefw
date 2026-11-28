@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_658c00(_QWORD);
-__int64 GameRoutine_80a410(float);
+__int64 GameRoutine_80a410(__int64, float);
 __int64 game_ProcInst_Unregister(_QWORD);
 extern __int64 (*game_ProcInst_vtable[])();
 extern __int64 (*game_gameui_ProcScheduleElapsesUI_vtable[])();
@@ -20,11 +20,11 @@ __int64 ProcScheduleElapsesUI_Destructor(__int64 a1)
     v2 = *(_BYTE*)(game_ProcFadeView_instance_ + 480);
     *(_BYTE*)(game_ProcFadeView_instance_ + 480) = 0;
     if (game_ProcFadeView_instance_ != 0) {
-      GameRoutine_80a410(0.25);
+      GameRoutine_80a410(game_ProcFadeView_instance_, 0.25);
       if (game_ProcFadeView_instance_ != 0) {
         *(_BYTE*)(game_ProcFadeView_instance_ + 480) = 1;
         if (game_ProcFadeView_instance_ != 0) {
-          GameRoutine_80a410(0.25);
+          GameRoutine_80a410(game_ProcFadeView_instance_, 0.25);
           if (game_ProcFadeView_instance_ != 0) {
             *(_BYTE*)(game_ProcFadeView_instance_ + 480) = v2;
           }

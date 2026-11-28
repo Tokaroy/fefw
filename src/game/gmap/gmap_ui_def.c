@@ -109,8 +109,8 @@ void game_gameui_1596b00(__int64);
 void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
 __int64 GameHr_1562680(__int64 result, const char*, float);
-__int64 GameRoutine_174d580_alt1(__int64*, const char*,
-                                 __int64) __asm__("GameRoutine_174d580");
+__int64 GameRoutine_174d580_alt1(__int64*, const char*, __int64,
+                                 float) __asm__("GameRoutine_174d580");
 __int64
 LayoutAccessor_1562cf0_alt1(__int64 result,
                             const char*) __asm__("LayoutAccessor_1562cf0");
@@ -1769,7 +1769,7 @@ bool GmapUIDef_1653b80(__int64 a1, int a2, float a3)
         v15[1] = v12;
         atomic_fetch_add_explicit((atomic_ullong* volatile)(v12 + 16), 1u,
                                   memory_order_relaxed);
-        GameRoutine_174d580_alt1(v15, "GaugeUp", 7);
+        GameRoutine_174d580_alt1(v15, "GaugeUp", 7, a3);
         std___1___shared_weak_count___release_weak_alt1(v12);
       }
     }

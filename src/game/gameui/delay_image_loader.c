@@ -14,7 +14,7 @@ __int64 DelayImageLoader_DeletingDestructor_alt1(_QWORD* a1) __asm__(
 __int64 GameRoutine_19a35b0(__int64, __int64);
 __int64 GameRoutine_19a3910(_QWORD, _QWORD);
 __int64 GameRoutine_5fc1f0(_QWORD);
-__int64 GameRoutine_636000(_QWORD);
+__int64 GameRoutine_636000(_QWORD, unsigned __int64);
 __int64 Pane_58f8a0(_QWORD);
 __int64 ProcInst_657a50(_QWORD, _QWORD);
 __int64 memcmp(_QWORD, _QWORD, _QWORD);
@@ -359,7 +359,7 @@ __int64 DelayImageLoader_19a3bf0(__int64 result)
     v2 = *(_QWORD*)(v1 + 16);
     if (v2 != 0) {
       v3 = result;
-      result = GameRoutine_636000(*(_QWORD*)(v2 + 8));
+      result = GameRoutine_636000(*(_QWORD*)(v2 + 8), v2);
       v4 = *(_QWORD*)(v3 + 152);
       v5 = *(_QWORD*)(v4 + 16);
       v6 = *(_QWORD*)(v4 + 48);

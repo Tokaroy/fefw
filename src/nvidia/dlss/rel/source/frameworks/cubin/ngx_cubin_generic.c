@@ -662,8 +662,7 @@ __int64 ngx_cubin_generic_a4c60(__int64* a1, __int64 a2, __int64 a3, __int64 a4)
   int v22;
   char v23;
   int v24;
-  _QWORD v25[2];
-  char* v26;
+  _QWORD v25[3];
   __int64 v27;
 
   v4 = *(_QWORD*)(a2 + 16);
@@ -694,7 +693,7 @@ __int64 ngx_cubin_generic_a4c60(__int64* a1, __int64 a2, __int64 a3, __int64 a4)
     }
     v12 = (char*)NgxRoutine_420(v13);
     v25[1] = v11;
-    v26 = v12;
+    v25[2] = (_QWORD)(v12);
     v25[0] = v13 | 1;
     goto LABEL_9;
   }
@@ -711,7 +710,7 @@ __int64 ngx_cubin_generic_a4c60(__int64* a1, __int64 a2, __int64 a3, __int64 a4)
       v14 + 648))(a1, v17, a3, a4, 1);
   if ((v25[0] & 1) != 0) {
     v16 = result;
-    NgxRoutine_430(v26, v25[0] & 0xFFFFFFFFFFFFFFFELL);
+    NgxRoutine_430(((char*)v25[2]), v25[0] & 0xFFFFFFFFFFFFFFFELL);
     return v16;
   }
   return result;

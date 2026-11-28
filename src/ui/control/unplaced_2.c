@@ -10,7 +10,7 @@ __int64 std___1___hash_memory(_QWORD, _QWORD);
 __int64 std___1___next_prime(_QWORD);
 extern __int64 fw_memory_g_heap_manager_ptr;
 _QWORD* ui_control_18883e0(float* a1, unsigned __int8* a2, char* a3);
-__int64* ui_control_1888dc0(__int64 a1, __int64 a2);
+unsigned __int128 ui_control_1888dc0(__int64 a1, __int64 a2);
 
 _QWORD* ui_control_18883e0(float* a1, unsigned __int8* a2, char* a3)
 {
@@ -256,7 +256,8 @@ LABEL_41:
   return v16;
 }
 
-__int64* ui_control_1888dc0(__int64 a1, __int64 a2)
+// The inserted flag comes back in x1.
+unsigned __int128 ui_control_1888dc0(__int64 a1, __int64 a2)
 {
   unsigned __int64 v2;
   _QWORD* v3;
@@ -343,7 +344,7 @@ __int64* ui_control_1888dc0(__int64 a1, __int64 a2)
                 v23 = (v21 & 1) != 0 ? (__int64*)v15[4]
                                      : (__int64*)((char*)v15 + 17);
                 if ((unsigned int)memcmp(v23, v7, v8) == 0) {
-                  return v15;
+                  return (unsigned __int64)v15;
                 }
               }
             }
@@ -368,7 +369,7 @@ __int64* ui_control_1888dc0(__int64 a1, __int64 a2)
               v19 = (v17 & 1) != 0 ? (__int64*)v15[4]
                                    : (__int64*)((char*)v15 + 17);
               if ((unsigned int)memcmp(v19, v7, v8) == 0) {
-                return v15;
+                return (unsigned __int64)v15;
               }
             }
           }
@@ -468,7 +469,7 @@ LABEL_40:
     }
   }
   ++*(_QWORD*)(a1 + 24);
-  return v3;
+  return (unsigned __int64)v3 | (unsigned __int128)1 << 64;
 }
 
 #pragma GCC visibility pop

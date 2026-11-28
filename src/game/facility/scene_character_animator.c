@@ -804,6 +804,7 @@ __int64 SceneCharacterAnimator_Unknown2(__int64 a1)
   v3 = v11;
   *(_QWORD*)(a1 + 80) = v11;
   v4 = *(_QWORD*)((char*)((char*)0x20LL) + v3 + 8);
+  (void)*(volatile __int64*)(*(_QWORD*)(v3 + 32) + 8);
   v5 = *(_QWORD*)((char*)((_UNKNOWN*)0x188LL) + v4);
   v6 = *(_QWORD*)((char*)((_UNKNOWN*)0x188LL) + v4 + 8);
   if (v6 != 0) {

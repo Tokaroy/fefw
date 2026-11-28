@@ -4,8 +4,8 @@
 
 __attribute__((swiftcall)) void GameRoutine_1560070(PSEUDO_X8, _QWORD, _QWORD);
 __attribute__((swiftcall)) void GameRoutine_159e180(PSEUDO_X8, _QWORD, _QWORD);
-__int64 Alignment_56b600(void);
-__int64 ControlCreator_13633c0(void);
+__int64 Alignment_56b600(__int64);
+__int64 ControlCreator_13633c0(__int64);
 __int64 GameRoutine_156d490(_QWORD);
 __int64 GameRoutine_17aa380(_QWORD, _QWORD, _QWORD);
 __int64 LayoutAccessor_155e830(_QWORD, _QWORD);
@@ -42,6 +42,7 @@ __int64 PageTab_16e6880(__int64 a1, int a2, unsigned int a3, unsigned int a4)
   __int64 v25;
   unsigned int v26;
   _QWORD v27[2];
+  __int64 v11;
   struct {
     __int64 v28;
     __int64 v29;
@@ -158,15 +159,16 @@ __int64 PageTab_16e6880(__int64 a1, int a2, unsigned int a3, unsigned int a4)
       goto LABEL_36;
     }
   }
-  if (ui_LayoutAccessor_FindAlignment(v9, "A_Tab") != 0) {
-    Alignment_56b600();
+  v11 = ui_LayoutAccessor_FindAlignment(v9, "A_Tab");
+  if (v11 != 0) {
+    Alignment_56b600(v11);
     v23 = v9[1];
     if (v23 != 0) {
       v24 = std___1___shared_weak_count_lock(v23);
       if (v24 != 0) {
         v25 = v24;
         if (*v9 != 0) {
-          ControlCreator_13633c0();
+          ControlCreator_13633c0(*v9);
         }
         if (atomic_fetch_add((atomic_ullong* volatile)(v25 + 8),
                              0xFFFFFFFFFFFFFFFFLL) == 0) {

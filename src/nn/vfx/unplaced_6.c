@@ -21,7 +21,7 @@ void game_5c3e70(float, __int64, __int128*, __int64, _DWORD*, float32x2_t*);
 float nn_vfx_5ce320(__int64 a1, __int64 a2, __int64 a3, float* a4, char a5);
 __int64 nn_vfx_5d6960(__int64 result, __int64 a2, __int64 a3, __int64 a4);
 __int64 nn_vfx_5d80a0(__int64 result, __int64 a2, __int64 a3, __int64 a4);
-unsigned __int64 nn_vfx_5dac20(float* a1, float* a2);
+unsigned __int128 nn_vfx_5dac20(float* a1, float* a2);
 
 float nn_vfx_5ce320(__int64 a1, __int64 a2, __int64 a3, float* a4, char a5)
 {
@@ -2708,7 +2708,8 @@ LABEL_26:
   return result;
 }
 
-unsigned __int64 nn_vfx_5dac20(float* a1, float* a2)
+// The second word says the range was already partitioned.
+unsigned __int128 nn_vfx_5dac20(float* a1, float* a2)
 {
 
 #pragma clang fp contract(off)
@@ -2738,6 +2739,7 @@ unsigned __int64 nn_vfx_5dac20(float* a1, float* a2)
   float v27;
   float v28;
   float v29;
+  bool v30;
 
   {
     v2 = *a1;
@@ -2845,6 +2847,7 @@ LABEL_7:
     } while (v12 >= v4 && v7 < (unsigned __int64)a2);
   }
 LABEL_38:
+  v30 = v7 >= (unsigned __int64)a2;
   v21 = v7;
   if (v7 < (unsigned __int64)a2) {
     v21 = v7;
@@ -2915,7 +2918,7 @@ LABEL_38:
   }
   *(float*)(v21 - 8) = v2;
   *(_DWORD*)(v21 - 4) = v3;
-  return v21 - 8;
+  return (v21 - 8) | (unsigned __int128)v30 << 64;
 }
 
 #pragma GCC visibility pop

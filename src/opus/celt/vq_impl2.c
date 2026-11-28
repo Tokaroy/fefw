@@ -1500,7 +1500,6 @@ __int64 alg_quant(__int16* a1, int a2, int a3, int a4, int a5, __int64* a6,
   int v52;
   __int64 i;
   int v54;
-  __int64 vars0;
 
   v9 = 4LL * a2;
   v17 = (int*)__builtin_alloca((v9 + 27) & 0xFFFFFFFFFFFFFFF0LL);
@@ -1655,7 +1654,6 @@ __int64 alg_unquant(__int64 a1, int a2, int a3, int a4, int a5, __int64* a6,
   int v49;
   __int64 i;
   int v51;
-  __int64 vars0;
 
   v9 = 4LL * a2;
   v15 = (_DWORD*)__builtin_alloca((v9 + 15) & 0xFFFFFFFFFFFFFFF0LL);

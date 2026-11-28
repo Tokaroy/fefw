@@ -18,7 +18,7 @@ __int64 SdkRoutine_64ac60(_QWORD, _QWORD, _QWORD);
 __int64 SdkRoutine_64b750(_QWORD, _QWORD, _QWORD);
 __int64 SdkRoutine_65ce80(_QWORD);
 __int64 SdkRoutine_669460(void);
-__int64 SdkRoutine_669550(void);
+__int64 SdkRoutine_669550(__int64, int, __int64);
 __int64 SdkRoutine_669c40(_QWORD, _QWORD);
 __int64 SdkRoutine_669f00(_QWORD);
 __int64 SdkRoutine_669f10(_QWORD, _QWORD, _QWORD);
@@ -786,7 +786,7 @@ __int64 SdkHr_6a1420(__int64 result, __int64 a2, int a3)
         v7 = 0;
         return SdkRoutine_696a70(result + 11240, v7, a2);
       }
-      return SdkRoutine_669550();
+      return SdkRoutine_669550(result, 0, a2);
     }
     return SdkRoutine_669460();
   }

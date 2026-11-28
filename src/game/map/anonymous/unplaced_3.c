@@ -6,7 +6,7 @@ __int64* game_8224a0(unsigned __int8);
 __int64 MapDrawer_808650(__int64, __int64, int);
 __int64 Unit_6dcf40(__int64, int, char);
 __int64 game_GameVariableTable_Find(_QWORD*, unsigned __int64*);
-__int64 game_Unit_GetParam(__int64);
+__int64 game_Unit_GetParam(__int64, __int64, __int64);
 __int64 game_Unit_OnHpChanged(__int64);
 __int64 memmove(__int64, __int64, unsigned __int64);
 __int64 std___1___shared_weak_count___release_weak(__int64);
@@ -121,7 +121,7 @@ __int64 game_map_anonymous_76f770(__int64 result)
     LOBYTE(v34) = 0;
     v13 = result;
     v14 = v11 - v1;
-    v15 = game_Unit_GetParam(result);
+    v15 = game_Unit_GetParam(result, (_QWORD) & (unsigned char){0}, 1);
     v16 = v15;
     v17 = *(_WORD*)(v13 + 494) == 0 || v14 == *(__int16*)(v13 + 494);
     if (!v17) {

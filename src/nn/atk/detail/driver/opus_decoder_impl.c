@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_2ba4a0(void);
+__int64 GameRoutine_2ba4a0(__int64, __int64, __int64*, int);
 extern __int64* GameData_2135570;
 __int64 OpusDecoderImpl_Destructor(__int64 a1);
 __int64 OpusDecoderImpl_2b9fa0(__int64 a1);
@@ -210,7 +210,7 @@ bool OpusDecoderImpl_Unknown4(__int64 a1, __int64 a2, __int64 a3, int a4,
   __int64 v24;
   _QWORD* v25;
 
-  v9 = GameRoutine_2ba4a0();
+  v9 = GameRoutine_2ba4a0(a1, a2, ((__int64*)(a3)), a4);
   result = a5 == 2;
   if (a5 != 2 && (v9 & 1) != 0) {
     if (a4 >= 1) {

@@ -10,7 +10,7 @@ extern _UNKNOWN* nn_g3d_5f9420_ptr_ptr;
 extern __int64 (**nn_g3d_5f8720_ptr_ptr)();
 float nn_g3d_5e3dc0(__int64* a1, __int64 a2, float a3);
 __int64 nn_g3d_5f8490(_OWORD* a1, float* a2);
-__int64 nn_g3d_5faea0(__int64 a1);
+__int64 nn_g3d_5faea0(__int64 a1, __int64 a2);
 
 float nn_g3d_5e3dc0(__int64* a1, __int64 a2, float a3)
 {
@@ -321,7 +321,7 @@ __int64 nn_g3d_5f8490(_OWORD* a1, float* a2)
   return 1;
 }
 
-__int64 nn_g3d_5faea0(__int64 a1)
+__int64 nn_g3d_5faea0(__int64 a1, __int64 a2)
 {
   bool v1;
   __int64 (**v2)();
@@ -331,8 +331,8 @@ __int64 nn_g3d_5faea0(__int64 a1)
   if (v1) {
     v2 = nn_g3d_5f8720_ptr_ptr;
   }
-  return ((__typeof__(v2[2 * (*(_BYTE*)(a1 + 9) & 3)]()) (*)())
-              v2[2 * (*(_BYTE*)(a1 + 9) & 3)])(a1);
+  return ((__int64 (*)(__int64, __int64))v2[2 * (*(_BYTE*)(a1 + 9) & 3)])(a1,
+                                                                          a2);
 }
 
 #pragma GCC visibility pop

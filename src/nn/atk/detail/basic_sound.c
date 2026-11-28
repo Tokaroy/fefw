@@ -53,7 +53,7 @@ __int64 BasicSound_Unknown3_alt1(__int64 a1, unsigned __int64 a2, __int64 a3,
                                  __int64 a4, __int64 a5,
                                  __int64 a6) __asm__("BasicSound_Unknown3");
 __int64 GameRoutine_281160(__int64);
-__int64 GameRoutine_283aa0(void);
+__int64 GameRoutine_283aa0(__int64);
 __int64 BasicSound_280a00(__int64 a1);
 __int64* SoundArchivePlayer_27bd30(__int64* result);
 __int64 BaseNx_2837a0_alt1(__int64*) __asm__("BaseNx_2837a0");
@@ -748,7 +748,7 @@ __int64 BasicSound_280a00(__int64 a1)
           v67_.v70 = -1;
           *(_DWORD*)v71_.v71 = 1065353216;
           if (v19 != 0) {
-            v19 = GameRoutine_283aa0();
+            v19 = GameRoutine_283aa0(v19);
             v71_.v72 = v19;
             if (v19 != 0 && *(int*)(v19 + 8) >= 1) {
               v20 = 0;

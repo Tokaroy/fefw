@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_a85600(_QWORD);
-__int64 GameRoutine_fe6920(void);
+__int64 GameRoutine_fe6920(_QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 extern __int64 GameData_21c6978;
 extern __int64 GameData_220f8b0;
@@ -103,7 +103,7 @@ __int64 MapManager_d6e320(__int64 result)
       v2[9] = v6;
     }
     if (*(_QWORD*)(GameData_220f8b0 + 8) != 0) {
-      GameRoutine_fe6920();
+      GameRoutine_fe6920(*(_QWORD*)(GameData_220f8b0 + 8));
     }
     if ((*(_BYTE*)(v1 + 112) & 1) != 0) {
       **(_BYTE**)(v1 + 128) = 0;

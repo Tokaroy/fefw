@@ -4,7 +4,7 @@
 
 __int64 Character_cea860(__int64);
 __int64 GameRoutine_10c0240(__int64 result);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 GameRoutine_ceb940(__int64 result);
 __int64 GameRoutine_cf7590(__int64, float32x4_t*, float32x4_t*);
 __int64 GameRoutine_d0eb60(__int64);
@@ -57,6 +57,8 @@ void __attribute__((noreturn))
 String_60a250_alt1(const char*) __asm__("String_60a250");
 void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
+extern _UNKNOWN* GameData_1f50948;
+__int64 GameRoutine_dacdc0();
 
 float game_zview_ceb570(__int64 a1, float result)
 {
@@ -1238,7 +1240,9 @@ __int64 game_zview_dad0a0()
   *(_QWORD*)(v0 + 480) = 0x5F6D756964654D12LL;
   *(_QWORD*)(v0 + 488) = 13132;
   *(_QWORD*)(v0 + 576) = 0x61727541676E440ELL;
-  return GameRoutine_2b0();
+  return GameRoutine_2b0((__int64)GameRoutine_dacdc0,
+                         (__int64)&GameData_22137b8,
+                         (__int64)&GameData_1f50948);
 }
 
 #pragma GCC visibility pop

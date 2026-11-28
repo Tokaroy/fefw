@@ -23,7 +23,7 @@ __int64 Material_588320(__int64 result, char a2, char a3, char a4, int a5,
 __int64 Material_Unknown2(__int64 a1, __int64 a2);
 __int64 Material_Unknown3(__int64 a1, __int64 a2);
 __int64 Material_588cc0(__int64 a1, __int64 a2, _BYTE* a3);
-__int64 GameRoutine_57d040(__int64);
+__int64 GameRoutine_57d040(__int64, __int64, int, int, __int64);
 __int64 GameRoutine_58a150(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_59ed60(int*, int, __int64, __int64);
 __int64 Material_58a8a0_alt1(_QWORD, _QWORD, _QWORD,
@@ -188,7 +188,8 @@ bool Material_586ee0(__int64 a1, __int64 a2, __int64 a3)
       v35_.v42 = v25;
       v35_.v43 = v26;
     }
-    v31 = GameRoutine_57d040(*(_QWORD*)(a3 + 56));
+    v31 = GameRoutine_57d040(*(_QWORD*)(a3 + 56), a2, v17, 24,
+                             (__int64)&v35_.v35);
     *(_QWORD*)(a1 + 32) = v31;
     v32 = GameRoutine_59ed60(*(int**)(v31 + 56), v17, 24, (__int64)&v35_.v35);
     v33 = *(_BYTE*)(a1 + 72);

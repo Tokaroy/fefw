@@ -205,8 +205,8 @@ __int64 JostleManager_ea0220(__int64** a1, __int64 a2, float* a3, _BYTE* a4,
   float32x2x2_t v107;
   float32x2x2_t v108;
 
-  v46 = COERCE_AS(__typeof__(v46), PSEUDO_REGISTER(float, "s0", "=w")),
-  v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w"));
+  v46 = COERCE_AS(__typeof__(v46), COERCE_AS(float, a5)),
+  v53 = COERCE_AS(__typeof__(v53), COERCE_AS(float, a5));
   v5 = *(_DWORD*)(a2 + 56);
   if (v5 == 0) {
     return v5 & 1;

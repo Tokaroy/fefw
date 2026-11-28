@@ -59,7 +59,7 @@ float32x4_t ActionWaitCoGuard_Unknown7(__int64 a1)
                                 memory_order_relaxed);
       v6 = *(_QWORD**)(v4 + 40);
       v7 = *(_QWORD*)(v5 + 8) == -1 || v6 == nullptr;
-      if (v7 || (v8 = v6[10]) == 0 ||
+      if (v7 || ((void)*(volatile __int64*)(v5 + 8), (v8 = v6[10]) == 0) ||
           (*(_QWORD*)(v8 + 8) != -1 ? (v9 = v6[11] == 0) : (v9 = true),
            v9 || *(_QWORD*)(v5 + 8) == -1)) {
         std___1___shared_weak_count___release_weak_alt1(v5),
@@ -98,12 +98,17 @@ float32x4_t ActionWaitCoGuard_Unknown7(__int64 a1)
                                   memory_order_relaxed);
         v20 = *(float32x4_t**)(v18 + 40);
         v21 = *(_QWORD*)(v19 + 8) == -1 || v20 == nullptr;
-        if (v21 || (v22 = LANES128(v20[5]).n128_u64[0]) == 0 ||
+        if (v21 ||
+            ((void)*(volatile __int64*)(v19 + 8),
+             (v22 = LANES128(v20[5]).n128_u64[0]) == 0) ||
             (*(_QWORD*)(v22 + 8) != -1
                  ? (v23 = LANES128(v20[5]).n128_u64[1] == 0)
                  : (v23 = true),
              v23)) {
           v20 = nullptr;
+        }
+        else {
+          (void)*(volatile __int64*)(v19 + 8);
         }
         std___1___shared_weak_count___release_weak_alt1(v19),
             result = COERCE_AS(__typeof__(result),

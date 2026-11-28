@@ -3,9 +3,11 @@
 #pragma GCC visibility push(hidden)
 
 float dtDistancePtSegSqr2D(float*, float*, float*, float*);
-float recastnavigation_Detour_Source_2663e0();
+float recastnavigation_Detour_Source_2663e0(__int64, __int64, __int64, __int64,
+                                            __int64);
 
-float recastnavigation_Detour_Source_2663e0()
+float recastnavigation_Detour_Source_2663e0(__int64 a1, __int64 a2, __int64 a3,
+                                            __int64 a4, __int64 a5)
 {
   _QWORD* v0;
   __int64 v1;
@@ -58,16 +60,11 @@ float recastnavigation_Detour_Source_2663e0()
   float* v48;
   float v49;
 
-  v0 = COERCE_AS(__typeof__(v0),
-                 PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v1 = COERCE_AS(__typeof__(v1),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v2 = COERCE_AS(__typeof__(v2),
-                 PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v3 = COERCE_AS(__typeof__(v3),
-                 PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
-  v4 = COERCE_AS(__typeof__(v4),
-                 PSEUDO_REGISTER(unsigned long long, "x4", "=r"));
+  v0 = COERCE_AS(__typeof__(v0), (unsigned long long)(a1)),
+  v1 = COERCE_AS(__typeof__(v1), (unsigned long long)(a2)),
+  v2 = COERCE_AS(__typeof__(v2), (unsigned long long)(a3)),
+  v3 = COERCE_AS(__typeof__(v3), (unsigned long long)(a4)),
+  v4 = COERCE_AS(__typeof__(v4), (unsigned long long)(a5));
   v5 = v1 + 4;
   v46 = v3;
   v6 = v2;

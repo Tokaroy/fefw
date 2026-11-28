@@ -79,6 +79,7 @@ __int64 WaveStreamReader_Destructor(_QWORD* a1)
   void (***v7)(_QWORD);
   __int64 v8;
   __int64 v9;
+  __int64 v10;
 
   v2 = GameData_2134c80[0];
   v3 = a1[21];
@@ -99,15 +100,17 @@ __int64 WaveStreamReader_Destructor(_QWORD* a1)
   a1[55] = 0;
   (**v7)(v7);
   (*(void (**)(__int64, void (***)(_QWORD)))(*(_QWORD*)*v4 + 24LL))(*v4, v7);
-  if (a1[57] != 0) {
+  v10 = a1[57];
+  if (v10 != 0) {
     v8 = *v4;
     a1[57] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v8 + 24LL))(v8);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v8 + 24LL))(v8, (__int64)v10);
   }
-  if (a1[58] != 0) {
+  v10 = a1[58];
+  if (v10 != 0) {
     v9 = *v4;
     a1[58] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v9 + 24LL))(v9);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v9 + 24LL))(v9, (__int64)v10);
   }
   return WaveReader_Destructor((__int64)a1);
 }
@@ -1002,10 +1005,10 @@ __int64 WaveStreamReader_GetInterfaceCount(__int64 a1)
     if (v7 <= v8 && *(_DWORD*)(v5 + 24) >= v8) {
       v18 = v6 + 3;
       v19 = (int)v6[1];
-      v20 = *(_QWORD*)(v5 + 32) + *v6 -
-            (*(_DWORD*)(*(_QWORD*)(a1 + 160) + 64LL) +
-             v7 * *(_DWORD*)(*(_QWORD*)(a1 + 160) + 48LL) *
-                 *(_DWORD*)(*(_QWORD*)(a1 + 160) + 32LL));
+      v20 = *(_QWORD*)(v5 + 32) +
+            (int)(*v6 - (*(_DWORD*)(*(_QWORD*)(a1 + 160) + 64LL) +
+                         v7 * *(_DWORD*)(*(_QWORD*)(a1 + 160) + 48LL) *
+                             *(_DWORD*)(*(_QWORD*)(a1 + 160) + 32LL)));
     }
     else {
       v9 = *(_QWORD*)(v5 + 32);
@@ -1028,10 +1031,10 @@ __int64 WaveStreamReader_GetInterfaceCount(__int64 a1)
       }
       v18 = v12 + 3;
       v19 = (int)v12[1];
-      v20 = *(_QWORD*)(v11 + 32) + *v12 -
-            (*(_DWORD*)(*(_QWORD*)(a1 + 160) + 64LL) +
-             v13 * *(_DWORD*)(*(_QWORD*)(a1 + 160) + 48LL) *
-                 *(_DWORD*)(*(_QWORD*)(a1 + 160) + 32LL));
+      v20 = *(_QWORD*)(v11 + 32) +
+            (int)(*v12 - (*(_DWORD*)(*(_QWORD*)(a1 + 160) + 64LL) +
+                          v13 * *(_DWORD*)(*(_QWORD*)(a1 + 160) + 48LL) *
+                              *(_DWORD*)(*(_QWORD*)(a1 + 160) + 32LL)));
     }
     memcpy(v18, v20, v19);
     v16 = 1;

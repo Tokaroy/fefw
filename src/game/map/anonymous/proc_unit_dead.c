@@ -7,7 +7,7 @@ __int64 GameRoutine_6c51e0(_QWORD);
 __int64 GameRoutine_6c6da0(_QWORD);
 __int64 GameRoutine_6c6ec0(_QWORD);
 __int64 GameRoutine_757430(__int64 result);
-__int64 GameRoutine_7c9660(_QWORD, _QWORD, _QWORD);
+__int64 GameRoutine_7c9660(_QWORD, _QWORD, _QWORD, __int64);
 __int64 GameRoutine_81a990(_QWORD);
 __int64 GameRoutine_97ec90(_QWORD, _QWORD);
 __int64 GameRoutine_c8b5a0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
@@ -48,7 +48,7 @@ __int64 game_15ff1c0(__int64, __int64, int);
 __int64 game_6c51e0(__int64 result);
 __int64 game_6c6ec0(__int64);
 __int64 game_HasSkill(_QWORD*, unsigned int*);
-__int64 game_Unit_GetParam(__int64);
+__int64 game_Unit_GetParam(__int64, __int64, __int64);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
 __attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, __int64, __int64,
                                                __int64, unsigned int,
@@ -213,11 +213,11 @@ void ProcUnitDead_76ef60(__int64 a1, __int64 a2)
     if (*(_BYTE*)(v4 + 496) == 0) {
     LABEL_50:
       LOBYTE(v36[0]) = 0;
-      v26 = game_Unit_GetParam(v4),
+      v26 = game_Unit_GetParam(v4, (_QWORD) & (unsigned char){0}, 1),
       v13 = COERCE_AS(__typeof__(v13), PSEUDO_REGISTER(__n128, "v1", "=w")),
       v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(__n128, "v0", "=w"));
       LOBYTE(v36[0]) = 0;
-      v27 = game_Unit_GetParam(v4),
+      v27 = game_Unit_GetParam(v4, (_QWORD) & (unsigned char){0}, 1),
       v13 = COERCE_AS(__typeof__(v13), PSEUDO_REGISTER(__n128, "v1", "=w")),
       v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(__n128, "v0", "=w"));
       if (*(_WORD*)(v4 + 494) != 0 && v26 != *(__int16*)(v4 + 494)) {
@@ -595,7 +595,8 @@ game_map_anonymous_ProcUnitDead_DeadDrop_closure_Invoke(__int64 result,
         (unsigned int)*(char*)(*(_QWORD*)(*(_QWORD*)(result + 8) + 152LL) +
                                584LL),
         (unsigned int)*(char*)(*(_QWORD*)(*(_QWORD*)(result + 8) + 152LL) +
-                               585LL));
+                               585LL),
+        (*(_QWORD*)(*(_QWORD*)(*GameData_212c878[0] + 64) + 8LL * *a2)));
   }
   return result;
 }

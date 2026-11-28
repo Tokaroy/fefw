@@ -4,7 +4,7 @@
 
 __int64 GameRoutine_5e9020(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_5e90c0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_5fcbc0(_QWORD);
+__int64 GameRoutine_5fcbc0(__int64, __int64);
 __int64 G3dPrimitive_Unknown2(__int64 a1, int a2);
 __int64 G3dPrimitive_Unknown3(__int64 a1, int a2);
 __int64 G3dPrimitive_Unknown4(__int64 a1, __int64 a2, int a3);
@@ -37,7 +37,7 @@ __int64 G3dPrimitive_Unknown3(__int64 a1, int a2)
 __int64 G3dPrimitive_Unknown4(__int64 a1, __int64 a2, int a3)
 {
   return GameRoutine_5fcbc0(
-      *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 24) + 40LL) + 8LL * a3));
+      *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 24) + 40LL) + 8LL * a3), a2);
 }
 
 __int64 G3dPrimitive_Unknown6(__int64 a1)

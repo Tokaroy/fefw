@@ -680,8 +680,7 @@ unsigned __int64 opus_celt_2e2a60(__int64 a1, __int64 a2, _DWORD* a3,
     __int64 v157;
   } v151_;
 
-  v25 = COERCE_AS(__typeof__(v25),
-                  PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
+  v25 = COERCE_AS(__typeof__(v25), (unsigned long long)(a4));
   v7 = *(_QWORD*)(a1 + 40);
   v151_.v157 = a5;
   v8 = (__int16*)a4;

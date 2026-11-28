@@ -30,6 +30,112 @@ __int64 physx_source_simulationcontroller_src_388740(__int64 result,
 float physx_source_simulationcontroller_src_389390(__int64 a1);
 __int64 physx_source_simulationcontroller_src_389eb0(__int64 result, __int64 a2,
                                                      unsigned int a3);
+float* physx_source_simulationcontroller_src_3101f0(float* result, float a2);
+__int64* physx_source_simulationcontroller_src_310210(__int64* result);
+__int64 GameRoutine_312cf0(_QWORD*, __int64, unsigned int);
+__int64 GameRoutine_312d30(_QWORD*, __int64);
+void __attribute__((noreturn)) physx_source_simulationcontroller_src_30fdb0();
+__int64 physx_source_simulationcontroller_src_3102c0(__int64* a1);
+__int64 physx_source_simulationcontroller_src_3102e0(__int64* a1, __int64* a2);
+_QWORD* physx_source_simulationcontroller_src_3103a0(_QWORD** a1, __int64 a2,
+                                                     char a3);
+_QWORD* physx_source_simulationcontroller_src_3103f0(_QWORD** a1, __int64 a2);
+__int64 physx_source_simulationcontroller_src_3104d0(__int64* a1);
+__int64 physx_source_simulationcontroller_src_3d7b70(__int64 a1);
+__int64 physx_source_simulationcontroller_src_3d7b90(__int64 a1);
+__int64 physx_source_simulationcontroller_src_3d7ba0(__int64 result, float a2);
+float physx_source_simulationcontroller_src_3d7bb0(__int64 a1);
+
+void __attribute__((noreturn)) physx_source_simulationcontroller_src_30fdb0()
+{
+  __udf(0x8002u);
+}
+
+float* physx_source_simulationcontroller_src_3101f0(float* result, float a2)
+{
+
+#pragma clang fp contract(off)
+  __int64 v2;
+
+  v2 = *(_QWORD*)result;
+  result[5] = a2;
+  if (v2 != 0) {
+    *(_DWORD*)(*(_QWORD*)v2 + 1264LL) |= 0x100u;
+  }
+  return result;
+}
+
+__int64* physx_source_simulationcontroller_src_310210(__int64* result)
+{
+  __int64 v1;
+
+  v1 = *result;
+  *((_DWORD*)result + 5) = 0;
+  if (v1 != 0) {
+    *(_DWORD*)(*(_QWORD*)v1 + 1264LL) |= 0x100u;
+  }
+  return result;
+}
+
+__int64 physx_source_simulationcontroller_src_3102c0(__int64* a1)
+{
+  __int64 v1;
+
+  v1 = *a1;
+  if (v1 != 0) {
+    return physx_source_simulationcontroller_src_312ba0(v1);
+  }
+  else {
+    return 0xFFFFFFFFLL;
+  }
+}
+
+__int64 physx_source_simulationcontroller_src_3102e0(__int64* a1, __int64* a2)
+{
+  __int64 result;
+
+  result = *a1;
+  if (result != 0) {
+    return physx_source_simulationcontroller_src_312bd0(result, a2);
+  }
+  return result;
+}
+
+_QWORD* physx_source_simulationcontroller_src_3103a0(_QWORD** a1, __int64 a2,
+                                                     char a3)
+{
+  _QWORD* result;
+
+  result = *a1;
+  if (result != nullptr) {
+    return (_QWORD*)GameRoutine_312cf0(result, a2, a3 & 1);
+  }
+  return result;
+}
+
+_QWORD* physx_source_simulationcontroller_src_3103f0(_QWORD** a1, __int64 a2)
+{
+  _QWORD* result;
+
+  result = *a1;
+  if (result != nullptr) {
+    return (_QWORD*)GameRoutine_312d30(result, a2);
+  }
+  return result;
+}
+
+__int64 physx_source_simulationcontroller_src_3104d0(__int64* a1)
+{
+  __int64 v1;
+
+  v1 = *a1;
+  if (v1 != 0) {
+    return physx_source_simulationcontroller_src_312e00(v1);
+  }
+  else {
+    return 0xFFFFFFFFLL;
+  }
+}
 
 __int64 physx_source_simulationcontroller_src_310510(__int64 a1)
 {
@@ -117,10 +223,6 @@ __int64 physx_source_simulationcontroller_src_389eb0(__int64 result, __int64 a2,
   __int64 v12;
   __int64 v13;
   __int64 v14;
-  __int64 vars0;
-  __int64 _8;
-  __int64 vars30;
-  __int64 _38;
 
   v3 = result;
   if (a2 != 0) {
@@ -157,8 +259,6 @@ __int64 physx_source_simulationcontroller_src_389eb0(__int64 result, __int64 a2,
       a2 = v5;
       goto LABEL_12;
     }
-    vars30 = vars0;
-    _38 = _8;
     v14 = PxGetFoundation();
     return (*(__int64 (**)(__int64, __int64, const char*, __int64,
                            const char*))(*(_QWORD*)v14 + 88LL))(
@@ -412,8 +512,9 @@ void physx_source_simulationcontroller_src_3d72e0(__int64 a1, _QWORD* a2)
                   v34 = *(_DWORD*)(v14 + 96);
                 }
                 if ((v34 & 0x80000000) == 0 && *(_QWORD*)(v14 + 88) != 0) {
-                  (*(void (**)(_QWORD))(**(_QWORD**)(v14 + 104) + 24LL))(
-                      *(_QWORD*)(v14 + 104));
+                  (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(v14 + 104) +
+                                                24LL))(*(_QWORD*)(v14 + 104),
+                                                       *(_QWORD*)(v14 + 88));
                   v34 = *(_DWORD*)(v14 + 96);
                 }
               }
@@ -706,6 +807,31 @@ void physx_source_simulationcontroller_src_3d72e0(__int64 a1, _QWORD* a2)
   }
 LABEL_55:
   *(_BYTE*)(v43 + 536) = v2 & 1;
+}
+
+__int64 physx_source_simulationcontroller_src_3d7b70(__int64 a1)
+{
+  return *(_QWORD*)(*(_QWORD*)(a1 + 328) + 176LL);
+}
+
+__int64 physx_source_simulationcontroller_src_3d7b90(__int64 a1)
+{
+  return *(unsigned int*)(*(_QWORD*)(a1 + 328) + 444LL);
+}
+
+__int64 physx_source_simulationcontroller_src_3d7ba0(__int64 result, float a2)
+{
+
+#pragma clang fp contract(off)
+  *(float*)(*(_QWORD*)(result + 328) + 480LL) = a2;
+  return result;
+}
+
+float physx_source_simulationcontroller_src_3d7bb0(__int64 a1)
+{
+
+#pragma clang fp contract(off)
+  return *(float*)(*(_QWORD*)(a1 + 328) + 480LL);
 }
 
 #pragma GCC visibility pop

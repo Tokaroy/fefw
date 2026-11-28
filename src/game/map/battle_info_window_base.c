@@ -53,6 +53,7 @@ void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
 void game_map_BattleInfoWindowBase_SetSkillIcons(__int64* a1,
                                                  unsigned __int8 a2);
+void __attribute__((noreturn)) game_map_1832880();
 
 __int64 BattleInfoWindowBase_DeletingDestructor(_QWORD* a1)
 {
@@ -131,6 +132,14 @@ __int64 BattleInfoWindowBase_DeletingDestructor(_QWORD* a1)
     return std___1___shared_weak_count___release_weak(v13);
   }
   return result;
+}
+
+void __attribute__((noreturn)) game_map_1832880()
+{
+
+#pragma clang fp contract(on)
+
+  __udf(0x8002u);
 }
 
 void game_map_BattleInfoWindowBase_SetSkillIcons(__int64* a1,

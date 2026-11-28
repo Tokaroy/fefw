@@ -11,10 +11,24 @@ __int64 physx_Gu_EdgeList_init(_QWORD*, unsigned int*);
 extern char GameData_1a9f09e;
 __int64 physx_TriangleMeshBuilder_createSharedEdgeData(__int64 result, char a2,
                                                        char a3);
+__int64 physx_source_geomutils_src_cooking_549420(unsigned int a1, __int64 a2);
+__int64 GameRoutine_1a0ba50(__int64, int, unsigned __int64);
+void __attribute__((noreturn)) physx_source_geomutils_src_cooking_548780();
+
+void __attribute__((noreturn)) physx_source_geomutils_src_cooking_548780()
+{
+
+#pragma clang fp contract(on)
+
+  __udf(0x8002u);
+}
 
 __int64 physx_TriangleMeshBuilder_createSharedEdgeData(__int64 result, char a2,
                                                        char a3)
 {
+
+#pragma clang fp contract(on)
+
   __int64 v4;
   __int64 v5;
   unsigned __int64 v6;
@@ -24,7 +38,7 @@ __int64 physx_TriangleMeshBuilder_createSharedEdgeData(__int64 result, char a2,
   __int64 v11;
   __int64 v12;
   __int64 v13;
-  const char* v14;
+  char* v14;
   __int64 v15;
   __int64 v16;
   int v17;
@@ -67,26 +81,18 @@ __int64 physx_TriangleMeshBuilder_createSharedEdgeData(__int64 result, char a2,
   bool v59;
   __int64 v62;
   __int64 v63;
-  __int64 v64;
   struct {
-    unsigned int v65;
+    unsigned int v64;
     char gap12_[4];
+    __int64 v65;
     __int64 v66;
-    __int64 v67;
-    __int16 v68;
+    __int16 v67;
     char gap34_[6];
-    __int64 v69;
-    int v70;
-  } v65_;
-  struct {
-    char gap56_[4];
-    _BYTE v71[4];
-    __int64 vars0;
-    __int64 vars8;
-    char gap80_[16];
-    __int64 vars20;
-    __int64 vars28;
-  } v71_;
+    __int64 v68;
+    int v69;
+    char gap52_[8];
+    _BYTE v70[4];
+  } v64_;
 
   v4 = result;
   if ((a2 & 1) == 0 && (a3 & 1) == 0) {
@@ -95,15 +101,8 @@ __int64 physx_TriangleMeshBuilder_createSharedEdgeData(__int64 result, char a2,
   v5 = *(_QWORD*)(result + 24);
   v6 = *(unsigned int*)(v5 + 268);
   if ((unsigned int)v6 >> 30 != 0) {
-    v71_.vars20 = v71_.vars0;
-    v71_.vars28 = v71_.vars8;
-    v64 = PxGetFoundation();
-    return (*(__int64 (**)(__int64, __int64, const char*, __int64,
-                           const char*))(*(_QWORD*)v64 + 88LL))(
-        v64, 4,
-        "/Inside/Lib/PhysX/O/physx/source/geomutils/src/cooking/"
-        "GuCookingTriangleMesh.cpp",
-        270, "TriangleMesh: mesh is too big for this algo!");
+    return physx_source_geomutils_src_cooking_549420(
+        0x10Eu, (__int64)"TriangleMesh: mesh is too big for this algo!");
   }
   if ((_DWORD)v6 != 0) {
     v8 = PxGetBroadcastAllocator(nullptr);
@@ -114,15 +113,15 @@ __int64 physx_TriangleMeshBuilder_createSharedEdgeData(__int64 result, char a2,
         "GuCookingTriangleMesh.cpp",
         274);
     *(_QWORD*)(*(_QWORD*)(v4 + 24) + 288LL) = v9;
-    memset(v9, 0, v6);
+    GameRoutine_1a0ba50(v9, 0, v6);
     v5 = *(_QWORD*)(v4 + 24);
   }
   else {
     *(_QWORD*)(v5 + 288) = 0;
   }
   v10 = *(_QWORD*)(v5 + 272);
-  v65_.v70 = 1036831949;
-  v65_.v65 = *(_DWORD*)(v5 + 268);
+  v64_.v69 = 1036831949;
+  v64_.v64 = *(_DWORD*)(v5 + 268);
   if ((*(_BYTE*)(v5 + 12) & 2) != 0) {
     v11 = 0;
   }
@@ -135,12 +134,12 @@ __int64 physx_TriangleMeshBuilder_createSharedEdgeData(__int64 result, char a2,
   else {
     v12 = 0;
   }
-  v65_.v66 = v11;
-  v65_.v67 = v12;
-  v65_.v68 = 257;
-  v65_.v69 = *(_QWORD*)(v5 + 24);
-  v13 = PxGetBroadcastAllocator(v71_.v71);
-  if (v71_.v71[0] != 0) {
+  v64_.v65 = v11;
+  v64_.v66 = v12;
+  v64_.v67 = 257;
+  v64_.v68 = *(_QWORD*)(v5 + 24);
+  v13 = PxGetBroadcastAllocator(v64_.v70);
+  if (v64_.v70[0] != 0) {
     v14 = "static const char "
           "*physx::PxReflectionAllocator<physx::Gu::EdgeList>::getName(bool) "
           "[T = physx::Gu::EdgeList]";
@@ -154,12 +153,12 @@ __int64 physx_TriangleMeshBuilder_createSharedEdgeData(__int64 result, char a2,
                              "cooking/GuCookingTriangleMesh.cpp",
                              243);
   physx_Gu_EdgeList_EdgeList(v15);
-  result = physx_Gu_EdgeList_init((_QWORD*)v15, &v65_.v65);
+  result = physx_Gu_EdgeList_init((_QWORD*)v15, &v64_.v64);
   if ((result & 1) != 0) {
     v16 = *(_QWORD*)(v4 + 24);
     v17 = *(_DWORD*)(v15 + 16);
     *(_QWORD*)(v4 + 8) = v15;
-    if (v17 == *(_DWORD*)(v16 + 268) && v17 != 0) {
+    if (v17 == *(_DWORD*)(v16 + 268) & v17 != 0) {
       v19 = 0;
       for (i = 0; i < *(unsigned int*)(v15 + 16); ++i) {
         while (1) {
@@ -222,7 +221,7 @@ LABEL_34:
       v25 = 0;
     }
     *(_QWORD*)(*(_QWORD*)(v4 + 24) + 280LL) = v25;
-    result = memset(v25, -1, 12 * v6);
+    result = GameRoutine_1a0ba50(v25, -1, 12 * v6);
     v26 = *(int**)(v4 + 8);
     v27 = *v26;
     if (*v26 != 0) {
@@ -240,28 +239,28 @@ LABEL_34:
           v38 = (int*)(v10 + 12LL * v37);
           v40 = *v38;
           v39 = v38[1];
-          v41 = *v38 == v35 && v39 == v36;
+          v41 = *v38 == v35 & v39 == v36;
           if (v41 || (v40 == v36 ? (v42 = v39 == v35) : (v42 = false), v42)) {
             v50 = 0;
           }
           else {
             v43 = v38[2];
-            if (v43 == v35 && v39 == v36) {
+            if (v43 == v35 & v39 == v36) {
               v45 = 1;
             }
             else {
               v45 = 255;
             }
-            if (v39 == v35 && v43 == v36) {
+            if (v39 == v35 & v43 == v36) {
               v47 = 1;
             }
             else {
               v47 = v45;
             }
-            if (v40 == v36 && v43 == v35) {
+            if (v40 == v36 & v43 == v35) {
               v47 = 2;
             }
-            if (v40 == v35 && v43 == v36) {
+            if (v40 == v35 & v43 == v36) {
               v50 = 2;
             }
             else {
@@ -272,20 +271,20 @@ LABEL_34:
           v52 = (int*)(v10 + 12LL * v51);
           v54 = *v52;
           v53 = v52[1];
-          v55 = *v52 == v35 && v53 == v36;
+          v55 = *v52 == v35 & v53 == v36;
           if (v55 || (v54 == v36 ? (v56 = v53 == v35) : (v56 = false), v56)) {
             result = 0;
           }
           else {
             v57 = v52[2];
-            v58 = v54 == v35 && v57 == v36;
+            v58 = v54 == v35 & v57 == v36;
             if (v58 || (v54 == v36 ? (v59 = v57 == v35) : (v59 = false), v59)) {
               result = 2;
             }
-            else if (v53 == v35 && v57 == v36) {
+            else if (v53 == v35 & v57 == v36) {
               result = 1;
             }
-            else if (v57 == v35 && v53 == v36) {
+            else if (v57 == v35 & v53 == v36) {
               result = 1;
             }
             else {
@@ -312,6 +311,21 @@ LABEL_34:
     }
   }
   return result;
+}
+
+__int64 physx_source_geomutils_src_cooking_549420(unsigned int a1, __int64 a2)
+{
+
+#pragma clang fp contract(on)
+
+  __int64 v4;
+
+  v4 = PxGetFoundation();
+  return (*(__int64 (**)(__int64, __int64, const char*, _QWORD, __int64))(
+      *(_QWORD*)v4 + 88LL))(v4, 4,
+                            "/Inside/Lib/PhysX/O/physx/source/geomutils/src/"
+                            "cooking/GuCookingTriangleMesh.cpp",
+                            a1, a2);
 }
 
 #pragma GCC visibility pop

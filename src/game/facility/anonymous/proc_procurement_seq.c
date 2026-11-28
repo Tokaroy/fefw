@@ -27,6 +27,16 @@ void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
 void ProcProcurementSeq_Unknown2(__int64 a1);
 void ProcProcurementSeq_DeletingDestructor_1021a00(__int64 a1);
+__int64 game_1844220(__int64);
+__int64 ProcProcurementSeq_DeletingDestructor_10214e0(__int64 a1);
+
+__int64 ProcProcurementSeq_DeletingDestructor_10214e0(__int64 a1)
+{
+
+#pragma clang fp contract(on)
+
+  return game_1844220(a1 + 16);
+}
 
 __int64 ProcProcurementSeq_DeletingDestructor_10217e0(__int64 a1)
 {

@@ -3,12 +3,12 @@
 #pragma GCC visibility push(hidden)
 
 __int64 BaseNx_2a7880(_QWORD, _QWORD);
-__int64 GameRoutine_29bce0(void);
+__int64 GameRoutine_29bce0(__int64);
 __int64 StreamSoundPlayer_2985e0(_QWORD, _QWORD);
 __int64 StreamSoundPlayer_2987b0(_QWORD, _QWORD, long double);
 __int64 StreamSoundPlayer_29a0e0(_QWORD);
 __int64 StreamSoundPlayer_29a8e0(_QWORD, _QWORD);
-__int64 StreamSoundPlayer_29b9e0(void);
+__int64 StreamSoundPlayer_29b9e0(__int64);
 __int64 StreamSoundPlayer_29bd80(_QWORD);
 __int64 nn_os_LockMutex(_QWORD);
 __n128 StreamSoundPlayer_298260(__int64, __int64);
@@ -68,7 +68,7 @@ __n128 nn_atk_detail_driver_299e80(__int64 a1)
       goto LABEL_10;
     }
   }
-  StreamSoundPlayer_29b9e0();
+  StreamSoundPlayer_29b9e0(*(_QWORD*)(a1 + 256));
   *(__n128*)&v3 = StreamSoundPlayer_298260(a1, a1 + 72032);
   if (*(_BYTE*)(v2 + 2392) == 1) {
     StreamSoundPlayer_2987b0(a1, a1 + 71288, v3);
@@ -79,7 +79,7 @@ __n128 nn_atk_detail_driver_299e80(__int64 a1)
     return nn_os_UnlockMutex(a1 + 72216);
   }
 LABEL_10:
-  GameRoutine_29bce0();
+  GameRoutine_29bce0(*(_QWORD*)(a1 + 256));
   v9 = *(_DWORD*)(a1 + 304);
   v10 = __OFSUB__(v9, 1);
   v11 = v9 - 1;

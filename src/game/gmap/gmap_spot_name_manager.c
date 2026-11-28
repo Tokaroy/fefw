@@ -108,8 +108,7 @@ void game_gmap_GmapSpotNameManager_ShowOnlyDagsionHp(__int64 a1, char a2)
   } v13_;
   char v15;
 
-  v7 = COERCE_AS(__typeof__(v7),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v7 = COERCE_AS(__typeof__(v7), (unsigned long long)(a2));
   v15 = a2;
   *(_BYTE*)(a1 + 5833) = a2;
   v4 = v13_.v13;

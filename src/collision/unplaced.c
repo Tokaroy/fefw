@@ -38,7 +38,6 @@ __attribute__((swiftcall)) void collision_672120(PSEUDO_X8 x8_, __int128* a1,
 __attribute__((swiftcall)) void collision_672fa0(PSEUDO_X8 x8_, _OWORD* a1,
                                                  __int64 a2, float a4);
 __int64 GameRoutine_14a0820_alt1(_QWORD*) __asm__("GameRoutine_14a0820");
-__int64 GameRoutine_2b0_alt1() __asm__("GameRoutine_2b0");
 __int64 GameRoutine_675260_alt1(__int64*,
                                 __int64) __asm__("GameRoutine_675260");
 __int64 memmove_alt1(__int64, __int64, unsigned __int64) __asm__("memmove");
@@ -1282,7 +1281,8 @@ __attribute__((swiftcall)) void collision_670c60(PSEUDO_X8 x8_,
       *(_UNKNOWN**)((char*)((_UNKNOWN**)0x38LL) + (_QWORD)v13) =
           (_UNKNOWN*)1065353216;
       GameRoutine_14a0820_alt1(GameData_212c838);
-      GameRoutine_2b0_alt1();
+      GameRoutine_2b0((__int64)GameData_212c848[0], (__int64)GameData_212c838,
+                      (__int64)&GameData_1f50948);
       __cxa_guard_release_alt1((__int64)GameData_212c840);
       v13 = GameData_212c838;
     }
@@ -1685,7 +1685,8 @@ __attribute__((swiftcall)) void collision_672120(PSEUDO_X8 x8_, __int128* a1,
     *(_UNKNOWN**)((char*)((_UNKNOWN**)0x38LL) + (_QWORD)v8) =
         (_UNKNOWN*)1065353216;
     GameRoutine_14a0820_alt1(v8);
-    GameRoutine_2b0_alt1();
+    GameRoutine_2b0((__int64)GameData_212c848[0], (__int64)v8,
+                    (__int64)&GameData_1f50948);
     __cxa_guard_release_alt1((__int64)GameData_212c840);
   }
   v9 = *(_QWORD**)(*v8 + 32);
@@ -2141,7 +2142,8 @@ __attribute__((swiftcall)) void collision_672fa0(PSEUDO_X8 x8_, _OWORD* a1,
       *(_UNKNOWN**)((char*)((_UNKNOWN**)0x38LL) + (_QWORD)v6) =
           (_UNKNOWN*)1065353216;
       GameRoutine_14a0820_alt1(v6);
-      GameRoutine_2b0_alt1();
+      GameRoutine_2b0((__int64)GameData_212c848[0], (__int64)v6,
+                      (__int64)&GameData_1f50948);
       __cxa_guard_release_alt1((__int64)GameData_212c840);
       a4 = v146_.v147;
       a1 = v27;

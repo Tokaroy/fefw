@@ -118,7 +118,7 @@ float snd_target_153540(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   v11 = *(_QWORD*)(a1 + 6680);
   *(_QWORD*)(a1 + 6680) = v10;
   if (v11 != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)*v9 + 24LL))(*v9);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)*v9 + 24LL))(*v9, v11);
     v12 = *(_QWORD*)(a1 + 6680);
   }
   else {
@@ -136,14 +136,14 @@ float snd_target_153540(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   v16 = *(_QWORD*)(a1 + 6696);
   *(_QWORD*)(a1 + 6696) = v15;
   if (v16 != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)*v9 + 24LL))(*v9);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)*v9 + 24LL))(*v9, v16);
   }
   v17 = (*(__int64 (**)(__int64, __int64, __int64))(*(_QWORD*)*v9 + 16LL))(
       *v9, 4LL * *(unsigned int*)(a1 + 6604), 32);
   v18 = *(_QWORD*)(a1 + 6704);
   *(_QWORD*)(a1 + 6704) = v17;
   if (v18 != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)*v9 + 24LL))(*v9);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)*v9 + 24LL))(*v9, v18);
     v17 = *(_QWORD*)(a1 + 6704);
   }
   v19 = *(_DWORD*)(a1 + 6604);

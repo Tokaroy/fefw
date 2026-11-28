@@ -858,10 +858,8 @@ __int64 nnmusl_b1220(unsigned __int64* a1, _BYTE* a2, unsigned __int64 a3,
     __int64 v60;
   } v59_;
 
-  v11 = COERCE_AS(__typeof__(v11),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v25 = COERCE_AS(__typeof__(v25),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v11 = COERCE_AS(__typeof__(v11), (unsigned long long)(a2)),
+  v25 = COERCE_AS(__typeof__(v25), (unsigned long long)(a2));
   v10 = nnmusl_b02a0(a4),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),

@@ -126,6 +126,8 @@ void* BaseNx_2a6df0();
 void* BaseNx_2aa100();
 __int64 SoundThread_2a1e60(__int64 a1);
 __int64 SoundThread_2a2020(__int64 a1, int a2);
+__int64 nn_os_TrySendMessageQueue(_QWORD, _QWORD);
+__int64 SoundThread_2a1ed0(__int64 a1);
 
 __int64 SoundThread_289fa0(__int64 a1)
 {
@@ -261,6 +263,14 @@ __int64 SoundThread_2a1e60(__int64 a1)
   *(_QWORD*)(a1 + 1096) = 0;
   *(_DWORD*)(a1 + 1104) = 0;
   return result;
+}
+
+__int64 SoundThread_2a1ed0(__int64 a1)
+{
+
+#pragma clang fp contract(on)
+
+  return nn_os_TrySendMessageQueue(a1 + 504, 805306368);
 }
 
 __int64 SoundThread_2a1ee0(__int64 a1, _QWORD* a2)
@@ -428,14 +438,16 @@ __int64 SoundThread_2a2020(__int64 a1, int a2)
     if (a2 != 0) {
       do {
         v21 = *(_QWORD*)(v19 + 8);
-        (*(void (**)(void*))(*(_QWORD*)(v19 - 8) + 16LL))((void*)(v19 - 8));
+        (*(void (**)(void*, _QWORD))(*(_QWORD*)(v19 - 8) + 16LL))(
+            (void*)(v19 - 8), (unsigned int)v20);
         v19 = v21;
       } while (v21 != v18);
       goto LABEL_24;
     }
     do {
       v22 = *(_QWORD*)(v19 + 8);
-      (*(void (**)(void*))(*(_QWORD*)(v19 - 8) + 24LL))((void*)(v19 - 8));
+      (*(void (**)(void*, _QWORD))(*(_QWORD*)(v19 - 8) + 24LL))(
+          (void*)(v19 - 8), (unsigned int)v20);
       v19 = v22;
     } while (v22 != v18);
   }

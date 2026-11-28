@@ -16,7 +16,7 @@ __int64 nn_prepo_PlayReport_Add_1a0ae20(__int64, const char*, __int64);
 __int64 nn_prepo_PlayReport_GetCount(__int64);
 __int64 nn_prepo_PlayReport_Save(__int64, __int64);
 __int64 nn_prepo_PlayReport_SetEventId(__int64, const char*);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 extern _UNKNOWN GameData_1abf7e9;
 extern _UNKNOWN GameData_2240f68;
 extern __int64 (*GameData_2025b08[])();
@@ -97,8 +97,7 @@ void game_playreport_13108c0(__int64 a1, unsigned __int64** a2)
   __int64 v62;
   __int64 v63;
 
-  v36 = COERCE_AS(__typeof__(v36),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+  v36 = COERCE_AS(__typeof__(v36), (unsigned long long)(a2)),
   v37 = COERCE_AS(__typeof__(v37),
                   PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
   v6 = COERCE_AS(__typeof__(v6),
@@ -159,10 +158,10 @@ void game_playreport_13108c0(__int64 a1, unsigned __int64** a2)
     }
     else {
     LABEL_13:
-    }
-    {
-      v10 = GameData_212cf70[0];
-      __asm__ volatile("" ::"r"(v10));
+      {
+        v10 = GameData_212cf70[0];
+        __asm__ volatile("" ::"r"(v10));
+      }
     }
   LABEL_14:
     if (*(_BYTE*)(v10 + 32) == 0) {
@@ -202,7 +201,7 @@ void game_playreport_13108c0(__int64 a1, unsigned __int64** a2)
     v45_.v47 = 0xFFFF0006FFFF0005LL;
     v45_.v61 = 8;
     v45_.v48 = (__int64*)0xFFFF0008FFFF0007LL;
-    v15 = GameRoutine_a4dbe0(v14, v12, 0),
+    v15 = GameRoutine_a4dbe0(v14, v12, 0, v45_.v45),
     v36 = COERCE_AS(__typeof__(v36),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v37 = COERCE_AS(__typeof__(v37),

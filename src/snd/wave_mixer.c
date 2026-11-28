@@ -38,6 +38,7 @@ __int64 WaveMixer_Destructor(_QWORD* a1)
   __int64 v26;
   __int64 v27;
   __int64 v28;
+  __int64 v29;
 
   v2 = a1[717];
   *a1 = GameData_2134c00[0] + 2;
@@ -45,47 +46,55 @@ __int64 WaveMixer_Destructor(_QWORD* a1)
   if (v2 != 0) {
     v4 = *snd_g_memory_ptr[0];
     a1[717] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v4 + 24LL))(v4);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v4 + 24LL))(v4, (__int64)v2);
   }
-  if (a1[718] != 0) {
+  v29 = a1[718];
+  if (v29 != 0) {
     v5 = *v3;
     a1[718] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v5 + 24LL))(v5);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v5 + 24LL))(v5, (__int64)v29);
   }
-  if (a1[719] != 0) {
+  v29 = a1[719];
+  if (v29 != 0) {
     v6 = *v3;
     a1[719] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v6 + 24LL))(v6);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v6 + 24LL))(v6, (__int64)v29);
   }
-  if (a1[720] != 0) {
+  v29 = a1[720];
+  if (v29 != 0) {
     v7 = *v3;
     a1[720] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v7 + 24LL))(v7);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v7 + 24LL))(v7, (__int64)v29);
   }
-  if (a1[721] != 0) {
+  v29 = a1[721];
+  if (v29 != 0) {
     v8 = *v3;
     a1[721] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v8 + 24LL))(v8);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v8 + 24LL))(v8, (__int64)v29);
   }
-  if (a1[722] != 0) {
+  v29 = a1[722];
+  if (v29 != 0) {
     v9 = *v3;
     a1[722] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v9 + 24LL))(v9);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v9 + 24LL))(v9, (__int64)v29);
   }
-  if (a1[723] != 0) {
+  v29 = a1[723];
+  if (v29 != 0) {
     v10 = *v3;
     a1[723] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v10 + 24LL))(v10);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v10 + 24LL))(v10, (__int64)v29);
   }
-  if (a1[724] != 0) {
+  v29 = a1[724];
+  if (v29 != 0) {
     v11 = *v3;
     a1[724] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v11 + 24LL))(v11);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v11 + 24LL))(v11, (__int64)v29);
   }
-  if (a1[725] != 0) {
+  v29 = a1[725];
+  if (v29 != 0) {
     v12 = *v3;
     a1[725] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v12 + 24LL))(v12);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v12 + 24LL))(v12, (__int64)v29);
   }
   v13 = GameData_2134c08[0];
   v14 = a1[710];
@@ -93,66 +102,75 @@ __int64 WaveMixer_Destructor(_QWORD* a1)
   if (v14 != 0) {
     v15 = *v3;
     a1[710] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v15 + 24LL))(v15);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v15 + 24LL))(v15, (__int64)v14);
   }
-  if (a1[711] != 0) {
+  v29 = a1[711];
+  if (v29 != 0) {
     v16 = *v3;
     a1[711] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v16 + 24LL))(v16);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v16 + 24LL))(v16, (__int64)v29);
   }
-  if (a1[712] != 0) {
+  v29 = a1[712];
+  if (v29 != 0) {
     v17 = *v3;
     a1[712] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v17 + 24LL))(v17);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v17 + 24LL))(v17, (__int64)v29);
   }
-  if (a1[713] != 0) {
+  v29 = a1[713];
+  if (v29 != 0) {
     v18 = *v3;
     a1[713] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v18 + 24LL))(v18);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v18 + 24LL))(v18, (__int64)v29);
   }
   v19 = a1[703];
   a1[702] = v13 + 2;
   if (v19 != 0) {
     v20 = *v3;
     a1[703] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v20 + 24LL))(v20);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v20 + 24LL))(v20, (__int64)v19);
   }
-  if (a1[704] != 0) {
+  v29 = a1[704];
+  if (v29 != 0) {
     v21 = *v3;
     a1[704] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v21 + 24LL))(v21);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v21 + 24LL))(v21, (__int64)v29);
   }
-  if (a1[705] != 0) {
+  v29 = a1[705];
+  if (v29 != 0) {
     v22 = *v3;
     a1[705] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v22 + 24LL))(v22);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v22 + 24LL))(v22, (__int64)v29);
   }
-  if (a1[706] != 0) {
+  v29 = a1[706];
+  if (v29 != 0) {
     v23 = *v3;
     a1[706] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v23 + 24LL))(v23);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v23 + 24LL))(v23, (__int64)v29);
   }
   v24 = a1[696];
   a1[695] = v13 + 2;
   if (v24 != 0) {
     v25 = *v3;
     a1[696] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v25 + 24LL))(v25);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v25 + 24LL))(v25, (__int64)v24);
   }
-  if (a1[697] != 0) {
+  v29 = a1[697];
+  if (v29 != 0) {
     v26 = *v3;
     a1[697] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v26 + 24LL))(v26);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v26 + 24LL))(v26, (__int64)v29);
   }
-  if (a1[698] != 0) {
+  v29 = a1[698];
+  if (v29 != 0) {
     v27 = *v3;
     a1[698] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v27 + 24LL))(v27);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v27 + 24LL))(v27, (__int64)v29);
   }
-  if (a1[699] != 0) {
+  v29 = a1[699];
+  if (v29 != 0) {
     v28 = *v3;
     a1[699] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v28 + 24LL))(v28);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v28 + 24LL))(v28, (__int64)v29);
   }
   return Param_Destructor(a1);
 }

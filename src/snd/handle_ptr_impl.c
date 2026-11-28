@@ -181,7 +181,8 @@ LABEL_12:
     } while (v19 != v21);
   }
   if (v22_.v22 != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)*v8 + 24LL))(*v8);
+    (*(void (**)(__int64, _QWORD))(*(_QWORD*)*v8 + 24LL))(*v8,
+                                                          (_QWORD)v22_.v22);
   }
   return v17;
 }

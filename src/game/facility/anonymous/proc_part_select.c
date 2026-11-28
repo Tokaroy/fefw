@@ -36,7 +36,7 @@ __int64 ProcPartSelect_Unknown143(__int64 a1);
 __int64 LayoutAccessor_1562680(_QWORD, _QWORD, long double);
 __int64 LayoutAccessor_1562f00(_QWORD, _QWORD, long double);
 __int64 LayoutAccessor_1563030(_QWORD, _QWORD, _QWORD);
-__int64 game_menu_BasicMenu_Unknown96(void);
+__int64 game_menu_BasicMenu_Unknown96(__int64);
 long double LayoutAccessor_15638b0(_QWORD, _QWORD, _QWORD);
 __int64 ProcPartSelect_Unknown96(_QWORD* a1);
 __int64 GameHr_1840a20(__int64, unsigned int, __int64, unsigned __int8, char);
@@ -76,7 +76,7 @@ __int64 ProcPartSelect_Unknown96(_QWORD* a1)
   long double v2;
   long double v3;
 
-  game_menu_BasicMenu_Unknown96();
+  game_menu_BasicMenu_Unknown96((__int64)a1);
   if ((*(unsigned int (**)(_QWORD*))(*a1 + 168LL))(a1)-8 <= 0xFFFFFFF9) {
     *(__n128*)&v2 =
         ((__n128 (*)(_QWORD*)) * (_QWORD*)(a1[132] + 96LL))(a1 + 132);

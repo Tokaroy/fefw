@@ -10,6 +10,17 @@ __int64 physx_ConvexMeshBuilder_checkExtentRadiusRatio(_QWORD);
 __int64 physx_PxSDFDesc_isValid(_QWORD);
 __int64 cookConvexMeshInternal(__int64 a1, __int64* a2, __int64 a3, __int64 a4,
                                _DWORD* a5);
+__int64 GameRoutine_55c0f0();
+__int64 GameRoutine_55c120(_BYTE*);
+__int64 PxGetBroadcastAllocator(_BYTE*);
+__int64 physx_ConvexMeshBuilder_ConvexMeshBuilder(__int64);
+__int64 physx_ConvexMeshBuilder_Destroy_ConvexMeshBuilder(__int64);
+__int64 physx_QuickHullConvexHullLib_QuickHullConvexHullLib(_QWORD*, __int64,
+                                                            __int64);
+float physx_ConvexMeshBuilder_copy(__int64, __int64);
+__int64 physx_source_geomutils_src_cooking_533ef0(
+    __int64 a1, __int64 a2, __int64 (***a3)(_QWORD, __int64, _BYTE*, float),
+    _DWORD* a4);
 
 __int64 cookConvexMeshInternal(__int64 a1, __int64* a2, __int64 a3, __int64 a4,
                                _DWORD* a5)
@@ -57,10 +68,6 @@ __int64 cookConvexMeshInternal(__int64 a1, __int64* a2, __int64 a3, __int64 a4,
   __int64 v46;
   __int16 v47;
   _BYTE v48[14];
-  __int64 vars0;
-  __int64 vars8;
-  __int64 vars20;
-  __int64 vars28;
 
   if (a5 != nullptr) {
     *a5 = 3;
@@ -133,8 +140,6 @@ LABEL_23:
           "is invalid!";
     v18 = 59;
   LABEL_30:
-    vars20 = vars0;
-    vars28 = vars8;
     v37 = v17;
     v38 = v18;
     v39 = PxGetFoundation(v18);
@@ -263,6 +268,112 @@ LABEL_23:
                            "have less than 256 vertices!",
                            a3, a4, a5);
   return v30 & 1;
+}
+
+__int64 physx_source_geomutils_src_cooking_533ef0(
+    __int64 a1, __int64 a2, __int64 (***a3)(_QWORD, __int64, _BYTE*, float),
+    _DWORD* a4)
+{
+
+#pragma clang fp contract(on)
+
+#pragma clang fp contract(off)
+  __int64 v8;
+  __int64 v9;
+  __int64 v10;
+  __int16 v11;
+  __int64 v12;
+  _QWORD* v13;
+  __int16 v14;
+  __int16 v15;
+  __int64 v16;
+  char* v17;
+  float v18;
+  __int64 v19;
+  struct {
+    _BYTE v21[36];
+    __int16 v22;
+  } v21_;
+  _BYTE v23[216];
+  struct {
+    __int64 v24[6];
+    __int16 v25;
+    _WORD v26[7];
+  } v24_;
+  _BYTE v27[32];
+
+  GameRoutine_55c0f0();
+  v8 = *(_QWORD*)(a2 + 24);
+  v24_.v24[2] = *(_QWORD*)(a2 + 16);
+  v24_.v24[3] = v8;
+  v9 = *(_QWORD*)(a2 + 40);
+  v24_.v24[4] = *(_QWORD*)(a2 + 32);
+  v24_.v24[5] = v9;
+  v10 = *(_QWORD*)(a2 + 8);
+  v24_.v24[0] = *(_QWORD*)a2;
+  v24_.v24[1] = v10;
+  v11 = *(_WORD*)(a2 + 48);
+  *(_QWORD*)v24_.v26 = *(_QWORD*)(a2 + 50);
+  v12 = *(_QWORD*)(a2 + 56);
+  v24_.v25 = v11;
+  *(_QWORD*)&v24_.v26[3] = v12;
+  if ((v11 & 2) != 0) {
+    if (*(_BYTE*)(a1 + 14) == 1) {
+      v14 = v24_.v26[0];
+      if (v24_.v26[0] >= 0x40u) {
+        v14 = 64;
+      }
+      v24_.v26[0] = v14;
+      v15 = v24_.v26[1];
+      if (v24_.v26[1] >= 0x40u) {
+        v15 = 64;
+      }
+      v24_.v26[1] = v15;
+    }
+    v16 = PxGetBroadcastAllocator(v23);
+    if (v23[0] != 0) {
+      v17 = "static const char "
+            "*physx::PxReflectionAllocator<physx::QuickHullConvexHullLib>::"
+            "getName(bool) [T = physx::Qu"
+            "ickHullConvexHullLib]";
+    }
+    else {
+      v17 = "<allocation names disabled>";
+    }
+    v13 = (_QWORD*)(*(__int64 (**)(__int64, __int64, const char*, const char*,
+                                   __int64))(*(_QWORD*)v16 + 16LL))(
+        v16, 88, v17,
+        "/Inside/Lib/PhysX/O/physx/source/geomutils/src/cooking/"
+        "GuCookingConvexMesh.cpp",
+        147);
+    physx_QuickHullConvexHullLib_QuickHullConvexHullLib(v13, (__int64)v24_.v24,
+                                                        a1);
+  }
+  else {
+    v13 = nullptr;
+  }
+  physx_ConvexMeshBuilder_ConvexMeshBuilder((__int64)v23);
+  if ((cookConvexMeshInternal(a1, v24_.v24, (__int64)v23, (__int64)v13, a4) &
+       1) != 0) {
+    v21_.v22 = 0;
+    v18 = physx_ConvexMeshBuilder_copy((__int64)v23, (__int64)v21_.v21);
+    v19 = (**a3)(a3, 2, v21_.v21, v18);
+    if (v19 == 0 && a4 != nullptr) {
+      *(_DWORD*)a4 = 3;
+    }
+    if (v13 != nullptr) {
+      (*(void (**)(_QWORD*))(*v13 + 8LL))(v13);
+    }
+  }
+  else {
+    if (v13 != nullptr) {
+      (*(void (**)(_QWORD*))(*v13 + 8LL))(v13);
+    }
+    v19 = 0;
+  }
+  physx_ConvexMeshBuilder_Destroy_ConvexMeshBuilder((__int64)v23);
+  GameRoutine_55c120(v27);
+  return v19;
 }
 
 #pragma GCC visibility pop

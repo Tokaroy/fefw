@@ -13,7 +13,7 @@ __int64 GameRoutine_d47980(_QWORD, _QWORD);
 __int64 GameRoutine_d4eca0(_QWORD, _QWORD);
 __int64 GameRoutine_edea70(__int64, float, float);
 __int64 GameRoutine_edede0(__int64, float, float, float);
-__int64 StateActionBase_Unknown5(void);
+__int64 StateActionBase_Unknown5(__int64);
 __int64 StateActionBase_d48970(_QWORD, float);
 __int64 __cxa_guard_acquire(_QWORD);
 __int64 __cxa_guard_release(_QWORD);
@@ -71,7 +71,7 @@ __int64 StateGuard_Unknown5(_QWORD* a1)
   float v7;
   __int64 result;
 
-  StateActionBase_Unknown5();
+  StateActionBase_Unknown5((__int64)a1);
   v2 = a1[1];
   v3 = *(_QWORD*)(*(_QWORD*)(v2 + 8) + 32LL);
   if (v3 != 0 && *(_BYTE*)(v3 + 392) != 0) {

@@ -30,6 +30,15 @@ void __attribute__((noreturn))
 GameRoutine_e66f60_alt1() __asm__("GameRoutine_e66f60");
 void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
+void __attribute__((noreturn)) game_cmdbtl_ed77b0();
+
+void __attribute__((noreturn)) game_cmdbtl_ed77b0()
+{
+
+#pragma clang fp contract(on)
+
+  __udf(0x8002u);
+}
 
 __attribute__((swiftcall)) void MindBase_ed77c0(PSEUDO_X8 x8_, _QWORD* result,
                                                 int a2)

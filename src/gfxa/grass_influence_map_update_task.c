@@ -736,12 +736,9 @@ __int64 GrassInfluenceMapUpdateTask_Unknown3(__int64 result, __int64* a2)
   float32x4_t v79;
   _QWORD v80[2];
 
-  v28 = COERCE_AS(__typeof__(v28),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v37 = COERCE_AS(__typeof__(v37),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v41 = COERCE_AS(__typeof__(v41),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v28 = COERCE_AS(__typeof__(v28), (unsigned long long)(a2)),
+  v37 = COERCE_AS(__typeof__(v37), (unsigned long long)(a2)),
+  v41 = COERCE_AS(__typeof__(v41), (unsigned long long)(a2));
   **(_BYTE**)(result + 64) = 0;
   if (*(_BYTE*)(*(_QWORD*)(result + 16) + 48LL) == 1) {
     v2 = result;

@@ -75,7 +75,7 @@ game_facility_VolunteerSceneDiff_OnReadyResult_lambda0_Invoke(PSEUDO_X8 x8_);
 _QWORD* SceneCharacter_14020c0_alt1(__int64) __asm__("SceneCharacter_14020c0");
 __attribute__((swiftcall)) void SceneCharacterAppearance_140f320_alt1(
     PSEUDO_X8, __int64*, __int64) __asm__("SceneCharacterAppearance_140f320");
-__int64 SceneManager_138e5e0_alt1(__int64) __asm__("SceneManager_138e5e0");
+__int64 SceneManager_138e5e0_alt1(__int64, int) __asm__("SceneManager_138e5e0");
 __int64 std___1___shared_weak_count___release_weak_alt1(__int64) __asm__(
     "std___1___shared_weak_count___release_weak");
 void SceneManager_138d3a0_alt1(_QWORD*,
@@ -911,7 +911,7 @@ void game_facility_VolunteerSceneDiff_Initialize_lambda2_Invoke(__int64 a1)
 
   v1 = *(_QWORD*)(a1 + 8);
   v2 = (__int64*)GameData_212dce8;
-  v3 = SceneManager_138e5e0_alt1(*(_QWORD*)GameData_212dce8);
+  v3 = SceneManager_138e5e0_alt1(*(_QWORD*)GameData_212dce8, 0);
   if (v3 == 0) {
     goto LABEL_10;
   }
@@ -938,7 +938,7 @@ void game_facility_VolunteerSceneDiff_Initialize_lambda2_Invoke(__int64 a1)
     std___1___shared_weak_count___release_weak_alt1(v7);
   }
 LABEL_10:
-  v8 = SceneManager_138e5e0_alt1(*v2);
+  v8 = SceneManager_138e5e0_alt1(*v2, 1);
   if (v8 == 0) {
     goto LABEL_19;
   }
@@ -1024,7 +1024,7 @@ __int64 game_facility_VolunteerSceneDiff_OnReadyResult()
 
   v0 = (__int64*)GameData_212dce8;
   v1 = (char*)&v25_.v25 + 1;
-  v2 = SceneManager_138e5e0_alt1(*(_QWORD*)GameData_212dce8);
+  v2 = SceneManager_138e5e0_alt1(*(_QWORD*)GameData_212dce8, 0);
   if (v2 == 0) {
     goto LABEL_22;
   }
@@ -1079,7 +1079,7 @@ __int64 game_facility_VolunteerSceneDiff_OnReadyResult()
   LOWORD(v29_.v29) = 257;
   SceneCharacter_1400a90(v3, (__int64)&v29_.v29);
 LABEL_22:
-  result = SceneManager_138e5e0_alt1(*v0);
+  result = SceneManager_138e5e0_alt1(*v0, 1);
   if (result == 0) {
     goto LABEL_43;
   }

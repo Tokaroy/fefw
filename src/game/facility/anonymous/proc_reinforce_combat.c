@@ -27,7 +27,7 @@ _QWORD* GameHr_1090da0(__int64);
 __attribute__((swiftcall)) void
 game_facility_140d000_alt1(PSEUDO_X8,
                            float* result) __asm__("game_facility_140d000");
-__int64 SceneManager_138e5e0_alt1(__int64) __asm__("SceneManager_138e5e0");
+__int64 SceneManager_138e5e0_alt1(__int64, int) __asm__("SceneManager_138e5e0");
 __int64 game_combat_CombatSequenceImpl_CombatSequenceImpl(__int64, __int64,
                                                           __int64);
 __int64 memset_alt1(__int64, int, unsigned __int64) __asm__("memset");
@@ -171,7 +171,7 @@ void ProcReinforceCombat_Unknown23(__int64 a1)
   v3 = *(_QWORD*)GameData_212dce8;
   v52_.v67 = 0;
   v52_.v68 = 0;
-  v30_.v30[1] = *(_QWORD*)(SceneManager_138e5e0_alt1(v3) + 8);
+  v30_.v30[1] = *(_QWORD*)(SceneManager_138e5e0_alt1(v3, 0) + 8);
   v4 = fw_memory_g_heap_manager_ptr;
   v5 = fw_memory_HeapManager_Allocate(*(_QWORD*)fw_memory_g_heap_manager_ptr,
                                       32, 16, 0);
@@ -220,7 +220,7 @@ void ProcReinforceCombat_Unknown23(__int64 a1)
     }
     nn_mem_StandardAllocator_Free_alt1(*(_QWORD*)v4 + v9, v27_.v29);
   }
-  v10 = *(_QWORD*)(SceneManager_138e5e0_alt1(*v2) + 8);
+  v10 = *(_QWORD*)(SceneManager_138e5e0_alt1(*v2, 1) + 8);
   v11 = *(_QWORD*)v4;
   v30_.v35 = v10;
   v12 = fw_memory_HeapManager_Allocate(v11, 32, 16, 0);

@@ -518,7 +518,8 @@ __int64 CharacterSelfie_10a6b90()
                               memory_order_relaxed);
     v2 = v0[5];
     v3 = *(_QWORD*)(v1 + 8) == -1 || v2 == 0;
-    if (v3 || (v4 = *(_QWORD*)(v2 + 80)) == 0 ||
+    if (v3 ||
+        ((void)*(volatile __int64*)(v1 + 8), (v4 = *(_QWORD*)(v2 + 80)) == 0) ||
         (*(_QWORD*)(v4 + 8) != -1 ? (v5 = *(_QWORD*)(v2 + 88) == 0)
                                   : (v5 = true),
          v5 || *(_QWORD*)(v1 + 8) == -1)) {
@@ -526,6 +527,7 @@ __int64 CharacterSelfie_10a6b90()
     }
     else {
       *(__n128*)&v6 = std___1___shared_weak_count___release_weak(v1);
+      (void)*(volatile __int64*)(*(_QWORD*)(v2 + 80) + 8);
       v7 = *(_QWORD*)(*(_QWORD*)(v2 + 88) + 128LL);
       v8 = *(float*)(v7 + 144);
       if (v8 > 0x0.0p+0f) {
@@ -608,7 +610,9 @@ __int64 CharacterSelfie_10a6b90()
                             memory_order_relaxed);
   v13 = v0[8];
   v14 = *(_QWORD*)(v12 + 8) == -1 || v13 == 0;
-  if (v14 || (v15 = *(_QWORD*)(v13 + 80)) == 0 ||
+  if (v14 ||
+      ((void)*(volatile __int64*)(v12 + 8),
+       (v15 = *(_QWORD*)(v13 + 80)) == 0) ||
       (*(_QWORD*)(v15 + 8) != -1 ? (v16 = *(_QWORD*)(v13 + 88) == 0)
                                  : (v16 = true),
        v16 || *(_QWORD*)(v12 + 8) == -1)) {
@@ -616,6 +620,7 @@ __int64 CharacterSelfie_10a6b90()
     return 0;
   }
   *(__n128*)&v17 = std___1___shared_weak_count___release_weak(v12);
+  (void)*(volatile __int64*)(*(_QWORD*)(v13 + 80) + 8);
   v18 = *(_QWORD*)(*(_QWORD*)(v13 + 88) + 128LL);
   v19 = *(float*)(v18 + 144);
   if (v19 <= 0x0.0p+0f ||

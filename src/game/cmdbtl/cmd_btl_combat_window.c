@@ -10,8 +10,8 @@ __int64 GameRoutine_155e140(_QWORD);
 __int64 GameRoutine_155fbe0(_QWORD, _QWORD);
 __int64 GameRoutine_1562680(_QWORD, _QWORD, float);
 __int64 GameRoutine_1562cf0(_QWORD, _QWORD);
-__int64 GameRoutine_15636c0(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_15638b0(_QWORD, _QWORD, _QWORD);
+__int64 GameRoutine_15636c0(_QWORD, _QWORD, _QWORD, float);
+float GameRoutine_15638b0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_156c910(_QWORD, const char*, ...);
 __int64 GameRoutine_17c34b0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_18334c0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
@@ -91,7 +91,7 @@ __int64 LayoutAccessor_1562f00(_QWORD, _QWORD, long double);
 __int64 LayoutAccessor_1563030(_QWORD, _QWORD, _QWORD);
 __int64 LayoutAccessor_1563280(_QWORD, _QWORD, _QWORD);
 __int64 LayoutAccessor_1563380(_QWORD, _QWORD, _QWORD);
-__int64 LayoutAccessor_15636c0(_QWORD, _QWORD, _QWORD);
+__int64 LayoutAccessor_15636c0(_QWORD, _QWORD, _QWORD, float);
 __int64 game_sound_Stop(_QWORD, long double);
 __int64 snd_Fade_Destroy_Fade(_QWORD);
 __int64 snd_stop_ffc40(_QWORD, _QWORD);
@@ -660,6 +660,9 @@ __int64 CmdBtlCombatWindow_17c2410(__int64 result, unsigned __int64 a2,
   __int64 v13;
   long double v14;
   __int64 v15;
+  float v16;
+  int v17;
+  int v18;
 
   v4 = a2;
   v5 = result;
@@ -707,15 +710,26 @@ __int64 CmdBtlCombatWindow_17c2410(__int64 result, unsigned __int64 a2,
   if (v11 != 0) {
     v12 = __dynamic_cast(v11, GameData_212d670[0], GameData_212d690, 0);
     if (v12 != 0) {
-      GameRoutine_156c910(v12, "%d", 1);
+      GameRoutine_156c910(v12, "%d", 1, v4);
     }
   }
   v13 = LayoutAccessor_155fbe0(v5 + 24, "L_PlayerHP_Gauge");
   *(_QWORD*)&v14 = 0;
   v15 = v13;
   LayoutAccessor_1562680(v13, "GaugeSize", v14);
-  LayoutAccessor_15638b0(v15, "GaugeSize", 0);
-  LayoutAccessor_15636c0(v15, "GaugeSize", 0);
+  v16 = LayoutAccessor_15638b0_alt2((__int64*)v15, "GaugeSize", 0);
+  if ((int)a3 >= 320) {
+    v17 = 320;
+  }
+  else {
+    v17 = a3;
+  }
+  v18 = v17 - 40;
+  if ((int)a3 < 40) {
+    v18 = 0;
+  }
+  LayoutAccessor_15636c0(v15, "GaugeSize", 0,
+                         v16 * (float)((float)v18 / 0x1.1800000000000p+8f));
   GameRoutine_17c34b0(v5, 1, v4, (unsigned int)v6, a3);
   return GameRoutine_18337f0(v5, 1, (unsigned int)v6, a3, 1);
 }
@@ -1486,12 +1500,13 @@ __int64 CmdBtlCombatWindow_17c3300(__int64 result, char a2)
       }
       *(_DWORD*)(result + 328) = *v6;
     }
+    v3 = *(_DWORD*)(result + 328);
     v8 = result;
     v9 = ui_LayoutAccessor_FindPane(result + 24, "T_Link_NumAfter");
     if (v9 != 0) {
       v10 = __dynamic_cast(v9, GameData_212d670[0], GameData_212d690, 0);
       if (v10 != 0) {
-        GameRoutine_156c910(v10, "%d", 1);
+        GameRoutine_156c910(v10, "%d", 1, v3);
       }
     }
     return CmdBtlCombatWindow_17c3890_alt1(v8);
@@ -1874,6 +1889,9 @@ __int64 CmdBtlCombatWindow_17c3aa0(__int64 result, unsigned int a2)
   __int64 v16;
   __int64 v17;
   _BYTE v18[4];
+  float v19;
+  unsigned int v20;
+  unsigned int v21;
 
   v3 = result;
   v4 = *(_QWORD*)(result + 152) + 760LL * (unsigned __int8)a2;
@@ -1912,13 +1930,25 @@ __int64 CmdBtlCombatWindow_17c3aa0(__int64 result, unsigned int a2)
       }
       v15 = GameRoutine_155fbe0(v3 + 24, v13);
       GameRoutine_1562680(v15, "GaugeSize", 0.0);
-      GameRoutine_15638b0(v15, "GaugeSize", 0);
-      GameRoutine_15636c0(v15, "GaugeSize", 0);
+      v19 = GameRoutine_15638b0(v15, "GaugeSize", 0);
+      if (v6 >= 320) {
+        v20 = 320;
+      }
+      else {
+        v20 = v6;
+      }
+      v21 = v20 - 40;
+      if (v6 < 40) {
+        v21 = 0;
+      }
+      GameRoutine_15636c0(v15, "GaugeSize", 0,
+                          v19 *
+                              (float)((float)(int)v21 / 0x1.1800000000000p+8f));
       v16 = ui_LayoutAccessor_FindPane(v3 + 24, v14);
       if (v16 != 0) {
         v17 = __dynamic_cast(v16, GameData_212d670[0], GameData_212d690, 0);
         if (v17 != 0) {
-          GameRoutine_156c910(v17, "%d", 1);
+          GameRoutine_156c910(v17, "%d", 1, v10);
         }
       }
       GameRoutine_18334c0(v3, v12 & 1, a2, v10, v10, v6);

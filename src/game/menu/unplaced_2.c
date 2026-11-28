@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 extern __int64 GameData_2259380;
 extern __int64 GameData_2259388;
@@ -14,6 +14,8 @@ extern __int64 fw_memory_g_heap_manager_ptr;
 __int64 game_menu_15bcf10();
 __attribute__((swiftcall)) void game_menu_16d1ac0(PSEUDO_X8 x8_);
 __attribute__((swiftcall)) void game_menu_16d1ad0(PSEUDO_X8 x8_);
+extern _UNKNOWN* GameData_1f50948;
+__int64 GameRoutine_15b8870();
 
 __int64 game_menu_15bcf10()
 {
@@ -43,7 +45,8 @@ __int64 game_menu_15bcf10()
   *(_BYTE*)(v1 + 96) = 12;
   *(_QWORD*)(v1 + 104) = "Info03";
   *(_QWORD*)(v1 + 112) = "MID_Sys_Ride";
-  GameRoutine_2b0();
+  GameRoutine_2b0((__int64)GameRoutine_15b8870, (__int64)&GameData_2259380,
+                  (__int64)&GameData_1f50948);
   v2 = fw_memory_HeapManager_Allocate(*v0, 64, 16, 0);
   *(_BYTE*)v2 = 1;
   *(_QWORD*)(v2 + 8) = "Info00";
@@ -56,7 +59,9 @@ __int64 game_menu_15bcf10()
   GameData_2259398 = v2;
   GameData_22593a0 = v2 + 64;
   GameData_22593a8 = v2 + 64;
-  return GameRoutine_2b0();
+  return GameRoutine_2b0((__int64)GameRoutine_15b8870,
+                         (__int64)&GameData_2259398,
+                         (__int64)&GameData_1f50948);
 }
 
 __attribute__((swiftcall)) void game_menu_16d1ac0(PSEUDO_X8 x8_)

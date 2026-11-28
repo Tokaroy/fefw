@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_16eba80(void);
+__int64 GameRoutine_16eba80(__int64);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 __int64 std___1___shared_weak_count_lock(_QWORD);
@@ -33,7 +33,7 @@ __int64 AllAutoMenu_Unknown85(__int64 a1)
   float v19;
   char v20;
 
-  result = GameRoutine_16eba80();
+  result = GameRoutine_16eba80(a1);
   if (*(_QWORD*)(a1 + 968) == 0) {
     return result;
   }

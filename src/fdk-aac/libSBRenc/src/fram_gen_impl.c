@@ -905,7 +905,7 @@ int* nn_codec_FDKsbrEnc_frameInfoGenerator(int* a1, unsigned __int8* a2,
     LABEL_124:
       v98 = a1[68];
       v99 = a1 + 68;
-      v40[v42] = v98;
+      v40[(int)v42] = v98;
       if (a1[70] >= 1) {
         v100 = v41;
         v101 = 0;

@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_a7ad80(void);
+__int64 GameRoutine_a7ad80(__int64, __int64, __int64);
 __int64 CursorLocatorModule_Unknown6(_QWORD* a1);
 __int64 LocatorModule_Destructor(_QWORD);
 __n128 nn_mem_StandardAllocator_Free(_QWORD);
@@ -72,12 +72,22 @@ __int64 CursorLocatorModule_Unknown6(_QWORD* a1)
   __int64 v1;
   __int64 v2;
   __int64 result;
+  __int64 v4;
+  __int64 v5;
+  __int64 v6;
+  __int64 v7;
 
   v1 = a1[5];
   v2 = a1[6];
-  while (v1 != v2) {
-    v1 += 8;
-    GameRoutine_a7ad80();
+  if (v1 != v2) {
+    v4 = *(_QWORD*)(a1[4] + 24LL);
+    v5 = *(_QWORD*)(a1[4] + 32LL);
+    do {
+      v6 = *(_QWORD*)v1;
+      v1 += 8;
+      v7 = *(int*)(v6 + 16);
+      GameRoutine_a7ad80(v6, v5 + (v7 << 6), v4 + 96 * v7);
+    } while (v1 != v2);
   }
   result = a1[12];
   if (result != 0) {

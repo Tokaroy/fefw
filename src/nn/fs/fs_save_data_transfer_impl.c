@@ -541,16 +541,10 @@ __int64 GetId(__int64 a1)
   __int64 v2;
   __int64 result;
   __int64 v4;
-  __int64 v5;
   unsigned int v6;
   unsigned int v7;
-  __int64* v8;
-  __int64 v9;
-  __int64 v10;
-  __int64 v11;
   int v12;
   unsigned int v13;
-  __int64 vars0;
 
   v1 = *(_QWORD*)(a1 + 8);
   v13 = 0;
@@ -563,10 +557,6 @@ __int64 GetId(__int64 a1)
     return v13;
   }
   v4 = nn_diag_detail_AbortImpl_plt_858db0(&v12);
-  v8 = &vars0;
-  v9 = v5;
-  v10 = v2;
-  v11 = v2;
   v6 = (*(__int64 (**)(_QWORD))(**(_QWORD**)(v4 + 8) + 32LL))(
       *(_QWORD*)(v4 + 8));
   nn_fs_detail_IsAbortNeeded_plt(v6);
@@ -1029,7 +1019,6 @@ __int64 fs_save_data_transfer_128c50(__int64 a1, __int64 a2, __int64 a3)
   __int64 v4;
   __int64 result;
   _QWORD* v6;
-  __int64 v7;
   unsigned int v8;
   unsigned int v9;
   _QWORD* v10;
@@ -1037,7 +1026,6 @@ __int64 fs_save_data_transfer_128c50(__int64 a1, __int64 a2, __int64 a3)
   __int64 v12;
   _QWORD v13[5];
   _QWORD v14[2];
-  __int64 vars0;
 
   v3 = *(_QWORD*)(a1 + 8);
   v14[0] = a2;
@@ -1055,10 +1043,6 @@ __int64 fs_save_data_transfer_128c50(__int64 a1, __int64 a2, __int64 a3)
     return 0;
   }
   v6 = (_QWORD*)nn_diag_detail_AbortImpl_plt_858db0(v14);
-  v13[1] = &vars0;
-  v13[2] = v7;
-  v13[3] = v4;
-  v13[4] = v4;
   v9 = v8;
   v10 = v6;
   *v6 = 0;

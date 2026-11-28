@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 CharacterBuilder_1084780(void);
+__int64 CharacterBuilder_1084780(_QWORD);
 __int64 Cursor_734a80(__int64, __int64*);
 __int64 GameRoutine_658c00(_QWORD);
 __int64 GameRoutine_7435e0();
@@ -88,7 +88,7 @@ __int64 ProcUnitTranslate_Destructor(__int64 a1)
         }
       }
       if (*(_QWORD*)(v1 + 264) != 0) {
-        CharacterBuilder_1084780();
+        CharacterBuilder_1084780(*(_QWORD*)(v1 + 264));
       }
     }
     v14 = GameData_21ca300;

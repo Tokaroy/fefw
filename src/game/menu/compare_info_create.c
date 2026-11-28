@@ -2,8 +2,8 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_158c260(_QWORD);
-__int64 GameRoutine_158ca00(_QWORD);
+__int64 GameRoutine_158c260(__int64*, __int64, __int64, unsigned int, char);
+__int64 GameRoutine_158ca00(__int64*, __int64, unsigned int);
 __int64 GameRoutine_15e5e00(__int64);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
@@ -26,18 +26,22 @@ __int64 CompareInfoCreate_Unknown28(_QWORD* a1)
   __int64* v5;
   __int64 v7;
   __int64 v8;
+  __int64 v9;
+  __int64 v10;
 
-  if (a1[28] == a1[29]) {
+  v9 = a1[28];
+  v10 = a1[29];
+  if (v9 == v10) {
     v3 = a1[22];
     v7 = a1[21];
     v8 = v3;
     if (v3 == 0) {
-      GameRoutine_158ca00(&v7);
+      GameRoutine_158ca00(&v7, v9, 0);
       goto LABEL_9;
     }
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v3 + 16), 1u,
                               memory_order_relaxed);
-    GameRoutine_158ca00(&v7);
+    GameRoutine_158ca00(&v7, v9, 0);
   LABEL_8:
     std___1___shared_weak_count___release_weak(v3);
     goto LABEL_9;
@@ -49,7 +53,7 @@ __int64 CompareInfoCreate_Unknown28(_QWORD* a1)
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v2 + 16), 1u,
                               memory_order_relaxed);
   }
-  GameRoutine_158c260(&v7);
+  GameRoutine_158c260(&v7, v9, v10, 0, 0);
   v3 = v8;
   if (v8 != 0) {
     goto LABEL_8;

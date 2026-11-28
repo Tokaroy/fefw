@@ -8,7 +8,7 @@ __int64 GameRoutine_280260(__int64, unsigned __int64, __int64, __int64, __int64,
 __int64 GameRoutine_2a0820(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_2a0e80(_QWORD, _QWORD);
 __int64 GameRoutine_2a1860(_QWORD, _QWORD);
-__int64 StreamSoundPlayer_299550(_QWORD);
+__int64 StreamSoundPlayer_299550(_QWORD, _QWORD);
 __int64 StreamSoundPlayer_Destructor(_QWORD);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
 extern __int64 (*nn_atk_detail_BasicSound_vtable[])(void);
@@ -22,7 +22,7 @@ __int64 StreamSound_295a80(__int64 a1, __int64 a2, __int64 a3);
 __int64 StreamSound_Unknown11(__int64 a1, __int64 a2);
 __int64 StreamSound_2960a0(__int64 result, int a2, int a3, float a4);
 __int64 StreamSound_Unknown9(__int64 result);
-__int64 StreamSound_2964c0(__int64 a1);
+__int64 StreamSound_2964c0(__int64 a1, __int64 a2);
 __int64 StreamSound_2964e0(__int64 a1, char a2);
 __int64 StreamSound_Unknown5(_BYTE* a1);
 __int64 StreamSound_DeletingDestructor(__int64 a1);
@@ -1208,10 +1208,10 @@ __int64 StreamSound_Unknown9(__int64 result)
   return result;
 }
 
-__int64 StreamSound_2964c0(__int64 a1)
+__int64 StreamSound_2964c0(__int64 a1, __int64 a2)
 {
   if (*(_BYTE*)(a1 + 248) == 1) {
-    return StreamSoundPlayer_299550(a1 + 768);
+    return StreamSoundPlayer_299550(a1 + 768, a2);
   }
   else {
     return 0;

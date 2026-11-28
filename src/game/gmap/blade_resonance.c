@@ -6,7 +6,7 @@ __int64 GameRoutine_132a900(_QWORD, _QWORD);
 __int64 GameRoutine_134efc0(_QWORD, _QWORD);
 __int64 GameRoutine_14a1390(__int64*, char);
 __int64 GameRoutine_14b7a80(_QWORD);
-__int64 GameRoutine_14b8500(void);
+__int64 GameRoutine_14b8500(__int64);
 __int64 GameRoutine_14b8ca0(_QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_GameVariableTable_Find(_QWORD, _QWORD);
@@ -599,7 +599,7 @@ LABEL_28:
       }
     }
     *(_QWORD*)(v24 + 8) = v29;
-    return GameRoutine_14b8500();
+    return GameRoutine_14b8500(v24);
   }
   return result;
 }

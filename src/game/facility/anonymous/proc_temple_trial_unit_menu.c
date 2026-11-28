@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_178a2c0(void);
+__int64 GameRoutine_178a2c0(__int64, __int64*);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
@@ -32,7 +32,7 @@ __int64 ProcTempleTrialUnitMenu_Unknown139(__int64 a1, __int64* a2)
   unsigned __int64 v17;
   __int64 v18;
 
-  GameRoutine_178a2c0();
+  GameRoutine_178a2c0(a1, a2);
   result = (*(__int64 (**)(__int64))(*(_QWORD*)a1 + 192LL))(a1);
   v5 = a2[1];
   v6 = a2[2];

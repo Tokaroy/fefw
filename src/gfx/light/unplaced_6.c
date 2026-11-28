@@ -4,9 +4,9 @@
 
 __int64 std___1___shared_weak_count___release_weak(__int64);
 __int64 std___1___shared_weak_count_lock(__int64);
-float gfx_light_c547f0();
+float gfx_light_c547f0(__int64, __int64);
 
-float gfx_light_c547f0()
+float gfx_light_c547f0(__int64 a1, __int64 a2)
 {
   __int64 v0;
   __int64 v1;
@@ -22,10 +22,8 @@ float gfx_light_c547f0()
   float v11;
   float32x4_t* v12;
 
-  v0 = COERCE_AS(__typeof__(v0),
-                 PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v1 = COERCE_AS(__typeof__(v1),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v0 = COERCE_AS(__typeof__(v0), (unsigned long long)(a1)),
+  v1 = COERCE_AS(__typeof__(v1), (unsigned long long)(a2));
   v3 = v0;
   v4 = *(_QWORD*)(v0 + 16);
   if (v4 != 0) {

@@ -18,7 +18,7 @@ __int64 GameRoutine_ffe140(_QWORD, _QWORD);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 fw_text_String_CopyTerminated(_QWORD, _QWORD, _QWORD);
-__int64 game_menu_GameMenuItem_DrawText(void);
+__int64 game_menu_GameMenuItem_DrawText(__int64);
 __int64 game_util_Format(const char*, ...);
 __int64 memmove(_QWORD, _QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
@@ -316,8 +316,7 @@ __int64 FacilityMenuItem_DrawText(_QWORD* a1)
   __int64* v149;
   __int64* v150;
   __int64* v151;
-  _QWORD v152[2];
-  char* v153;
+  _QWORD v152[3];
   __int64 v154;
   _QWORD v155[2];
   unsigned __int64 v156;
@@ -347,7 +346,7 @@ __int64 FacilityMenuItem_DrawText(_QWORD* a1)
   __int64 v178;
   __int64 v179;
 
-  game_menu_GameMenuItem_DrawText();
+  game_menu_GameMenuItem_DrawText((__int64)a1);
   v2 = a1[7];
   if (v2 == 0) {
     goto LABEL_5;
@@ -480,7 +479,7 @@ LABEL_13:
       v34 = (char*)fw_memory_HeapManager_Allocate(
           *(_QWORD*)fw_memory_g_heap_manager_ptr, v35, 16, 0);
       v152[1] = v33;
-      v153 = v34;
+      v152[2] = (_QWORD)(v34);
       v152[0] = v35 | 1;
     }
     else {
@@ -541,7 +540,7 @@ LABEL_13:
           if (v150 != nullptr) {
           LABEL_45:
             if ((v152[0] & 1) != 0) {
-              v45 = v153;
+              v45 = ((char*)v152[2]);
             }
             else {
               v45 = (char*)v152 + 1;
@@ -583,14 +582,15 @@ LABEL_13:
                       v53 = (unsigned __int64)&v154 | 9;
                     }
                     GameRoutine_1842580(v52, (unsigned int)v154, v53);
-                    if ((v152[0] & 1) != 0 && v153 != nullptr) {
+                    if ((v152[0] & 1) != 0 && ((char*)v152[2]) != nullptr) {
                       v54 = 128;
                       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr +
                                      200LL) == 0) {
                         v54 = 56;
                       }
                       nn_mem_StandardAllocator_Free(
-                          *(_QWORD*)fw_memory_g_heap_manager_ptr + v54, v153);
+                          *(_QWORD*)fw_memory_g_heap_manager_ptr + v54,
+                          ((char*)v152[2]));
                     }
                     if ((v157[0] & 1) != 0 && v158 != 0) {
                       v55 = 128;

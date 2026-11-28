@@ -813,6 +813,7 @@ game_evt_demo_CharacterWork_CharacterWork_lambda0_Invoke_11c6440(
         GameRoutine_11c46e0_alt1(v2);
         v9 = v3[9];
         v10 = *(_QWORD*)(v9 + 40);
+        (void)*(volatile __int64*)(*(_QWORD*)(v9 + 32) + 8);
         v11 = *(_QWORD*)(v10 + 392);
         v12 = *(_QWORD*)(v10 + 400);
         if (v12 != 0) {

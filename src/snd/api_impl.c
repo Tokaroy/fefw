@@ -25,6 +25,7 @@ __int64 Api_1115e0(__int64 a1)
   __int64 v7;
   _QWORD* v8;
   __int64 v9;
+  __int64 v10;
 
   nn_os_LockMutex_alt1(a1 + 96);
   v3 = *(_QWORD*)(a1 + 32);
@@ -38,8 +39,9 @@ __int64 Api_1115e0(__int64 a1)
       v8 = (_QWORD*)(v3 + v4 + 48);
       if (*v8 != 0) {
         v9 = *v6;
+        v10 = *v8;
         *(_QWORD*)(v7 + 48) = 0;
-        (*(void (**)(__int64))(*(_QWORD*)v9 + 400LL))(v9);
+        (*(void (**)(__int64, __int64))(*(_QWORD*)v9 + 400LL))(v9, v10);
         GameRoutine_190200_alt1(v7, &GameData_1a9f09e);
         *(_DWORD*)(v7 + 24) = 0;
         snd_fnd_WeakHandle_reset_alt1(v7 + 32);

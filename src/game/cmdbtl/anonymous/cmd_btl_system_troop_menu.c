@@ -5,7 +5,7 @@
 __int64 GameRoutine_16e0c00(_QWORD, _QWORD);
 __int64 GameRoutine_17859d0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_18fdde0(__int64, int*, char, __int64);
-__int64 GameRoutine_1900180(void);
+__int64 GameRoutine_1900180(__int64);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_UnitPool_Find_6ead60(_QWORD, _QWORD);
@@ -21,7 +21,7 @@ extern __int64 GameData_21ca310;
 extern __int64 fw_memory_g_heap_manager_ptr;
 extern __int64* GameData_212e008[9];
 void __attribute__((noreturn)) GameRoutine_60a310(_QWORD);
-__int64 CmdBtlSystemTroopMenu_Unknown101();
+__int64 CmdBtlSystemTroopMenu_Unknown101(__int64 a1);
 __int64 CmdBtlSystemTroopMenu_Unknown109(__int64 a1);
 __int64 CmdBtlSystemTroopMenu_Unknown112(__int64 a1, __int64 a2);
 __int64 CmdBtlSystemTroopMenu_Unknown128(__int64 result);
@@ -58,7 +58,6 @@ bool game_cmdbtl_anonymous_CmdBtlSystemTroopMenu_SetupCmdBtlForce_closure1_Invok
     __int64 a1, __int64 a2);
 __int64
 game_cmdbtl_anonymous_CmdBtlSystemTroopMenu_PlusCall_closure_Invoke(__int64 a1);
-__int64 GameRoutine_1900180_alt1(__int64) __asm__("GameRoutine_1900180");
 __attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, _QWORD, _QWORD,
                                                _QWORD, _QWORD, _QWORD, _QWORD,
                                                double, float);
@@ -324,9 +323,9 @@ LABEL_35:
   nn_mem_StandardAllocator_Free_alt1(*(_QWORD*)v3 + v17, (__int64)a1);
 }
 
-__int64 CmdBtlSystemTroopMenu_Unknown101()
+__int64 CmdBtlSystemTroopMenu_Unknown101(__int64 a1)
 {
-  GameRoutine_1900180();
+  GameRoutine_1900180(a1);
   if (*(int*)(GameData_21c9608 + 308) < 1 &&
       (*(_BYTE*)(GameData_21c9608 + 328) & 4) == 0) {
     return 1;
@@ -342,7 +341,7 @@ __int64 CmdBtlSystemTroopMenu_Unknown109(__int64 a1)
   __int64 result;
   __int64 v4;
 
-  GameRoutine_1900180();
+  GameRoutine_1900180(a1);
   v2 = *(_QWORD*)(a1 + 336);
   if (v2 != 0 && (result = __dynamic_cast(v2, GameData_212e008[0],
                                           GameData_2131d58[0], 0)) != 0 ||
@@ -1081,7 +1080,7 @@ __int64
 
 game_cmdbtl_anonymous_CmdBtlSystemTroopMenu_PlusCall_closure_Invoke(__int64 a1)
 {
-  GameRoutine_1900180_alt1(*(_QWORD*)(a1 + 8));
+  GameRoutine_1900180(*(_QWORD*)(a1 + 8));
   if (GameData_225ca88 != 0) {
     GameRoutine_1625030();
   }

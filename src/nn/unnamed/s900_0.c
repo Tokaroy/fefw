@@ -76,13 +76,13 @@ __int64 SdkRoutine_628fd0(_QWORD, _QWORD);
 
 __int64 SdkRoutine_64ac60(_QWORD, _QWORD, _QWORD);
 
-__int64 SdkRoutine_64b750(_QWORD);
+__int64 SdkRoutine_64b750(_QWORD, __int64, __int64);
 
 __int64 SdkRoutine_64b9e0(_QWORD, _QWORD, _QWORD, _QWORD);
 
 __int64 SdkRoutine_660f20(void);
 
-__int64 SdkRoutine_6638a0(void);
+__int64 SdkRoutine_6638a0(__int64, __int64, __int64, __int64, __int64);
 
 __int64 SdkRoutine_6a0860(_QWORD);
 
@@ -148,7 +148,7 @@ __int64 SdkRoutine_81a6c0(_QWORD, _QWORD);
 
 __int64 SdkRoutine_81a800(_QWORD, _QWORD);
 
-__int64 SdkRoutine_82da50(_QWORD);
+__int64 SdkRoutine_82da50(_QWORD, __int64, __int64, __int64);
 
 void __attribute__((noreturn)) SdkRoutine_84c1f0(_QWORD);
 
@@ -247,7 +247,8 @@ __int64 SdkHr_682200(__int64 result, int a2)
   v3 = *(unsigned int**)result;
   v4 = (unsigned int**)result;
   if ((unsigned __int64)(*(_QWORD*)result + 4LL) > *(_QWORD*)(result + 8)) {
-    result = SdkRoutine_64b750(result);
+    result = SdkRoutine_64b750(result, (__int64)v3,
+                               4LL * (unsigned int)(*(int*)(result + 104) + 1));
     v3 = *v4;
   }
   *v3 = (a2 << 16) | 0x80000373;
@@ -426,7 +427,8 @@ __int64 SdkHr_6808d0(__int64 result, int a2, int a3, int a4)
   v5 = *(_DWORD**)result;
   v8 = (_DWORD**)result;
   if ((unsigned __int64)(*(_QWORD*)result + 16LL) > *(_QWORD*)(result + 8)) {
-    result = SdkRoutine_64b750(result);
+    result = SdkRoutine_64b750(result, (__int64)v5,
+                               4LL * (unsigned int)(*(int*)(result + 104) + 4));
     v5 = *v8;
   }
   v5[2] = a3;
@@ -556,7 +558,11 @@ __int64 SdkHr_818060(_QWORD* a1, _QWORD* a2, __int64 a3, char a4)
   a1[4] = a1 + 35;
   result = SdkRoutine_817f20(a1 + 36, a2 + 36, a3 + 288);
   if (a1 != a2) {
-    result = SdkRoutine_82da50(v8);
+    result = SdkRoutine_82da50(v8, *(_QWORD*)(((__int64)(a2)) + 16),
+                               *(_QWORD*)(((__int64)(a2)) + 24),
+                               (__int64)(*(_QWORD*)(((__int64)(a2)) + 24) -
+                                         *(_QWORD*)(((__int64)(a2)) + 16)) >>
+                                   3);
   }
   v11 = a1[2];
   v10 = a1[3];
@@ -1136,7 +1142,7 @@ bool SdkHr_6a4c30(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
 {
   char v8;
 
-  v8 = SdkRoutine_6638a0();
+  v8 = SdkRoutine_6638a0(a1, a2, a3, a4, a5);
   if (v8 != 0) {
     *(_BYTE*)(a1 + 7994) = a6 & 1;
   }

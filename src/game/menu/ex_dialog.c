@@ -45,8 +45,7 @@ __int64 ExDialog_1669470(__int64 result, int a2, char a3)
   __int64 v25;
   _QWORD v26[2];
   char* v27;
-  _QWORD v28[2];
-  char* v29;
+  _QWORD v28[3];
   _BYTE v30[32];
 
   v3 = *(unsigned __int8*)(result + 1184);
@@ -79,7 +78,7 @@ __int64 ExDialog_1669470(__int64 result, int a2, char a3)
       v13 = (char*)fw_memory_HeapManager_Allocate(fw_memory_g_heap_manager, v14,
                                                   16, 0);
       v28[1] = v12;
-      v29 = v13;
+      v28[2] = (_QWORD)(v13);
       v28[0] = v14 | 1;
     }
     else {
@@ -89,7 +88,7 @@ __int64 ExDialog_1669470(__int64 result, int a2, char a3)
       LABEL_16:
         v13[v12] = 0;
         if ((v28[0] & 1) != 0) {
-          v15 = v29;
+          v15 = ((char*)v28[2]);
         }
         else {
           v15 = (char*)v28 + 1;
@@ -155,14 +154,14 @@ __int64 ExDialog_1669470(__int64 result, int a2, char a3)
             result = nn_mem_StandardAllocator_Free(
                 *(_QWORD*)fw_memory_g_heap_manager_ptr + v24, v27);
           }
-          if ((v28[0] & 1) != 0 && v29 != nullptr) {
+          if ((v28[0] & 1) != 0 && ((char*)v28[2]) != nullptr) {
             v25 = 128;
             if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) ==
                 0) {
               v25 = 56;
             }
             return nn_mem_StandardAllocator_Free(
-                *(_QWORD*)fw_memory_g_heap_manager_ptr + v25, v29);
+                *(_QWORD*)fw_memory_g_heap_manager_ptr + v25, ((char*)v28[2]));
           }
           return result;
         }

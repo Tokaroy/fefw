@@ -18,7 +18,7 @@ extern char GameData_22469e0;
 void GameRoutine_143a390();
 _QWORD* CameraStateArm_Unknown5();
 __int64 CameraStateArm_Unknown8_alt1() __asm__("CameraStateArm_Unknown8");
-__int64 SceneManager_138e5e0(__int64);
+__int64 SceneManager_138e5e0(__int64, int);
 __int64 fw_memory_HeapManager_Allocate_alt1(
     __int64, __int64, __int64,
     unsigned int) __asm__("fw_memory_HeapManager_Allocate");
@@ -43,7 +43,7 @@ _QWORD* CameraStateArm_Unknown5()
   _QWORD* result;
 
   v0 = (__int64*)GameData_212dce8;
-  v1 = SceneManager_138e5e0(*(_QWORD*)GameData_212dce8);
+  v1 = SceneManager_138e5e0(*(_QWORD*)GameData_212dce8, 0);
   if (v1 != 0) {
     v2 = v1;
     v3 = *(_QWORD*)(v1 + 128);
@@ -65,7 +65,7 @@ _QWORD* CameraStateArm_Unknown5()
   ProcPerchSceneGaze_143a390();
   v5 = *v0;
   GameData_22469e0 = 1;
-  v6 = SceneManager_138e5e0(v5);
+  v6 = SceneManager_138e5e0(v5, 0);
   if (v6 != 0) {
     SceneCharacter_1401ce0_alt1(v6, &GameData_2242748);
   }
@@ -83,7 +83,7 @@ void CameraStateArm_Unknown8()
   __int64 v2;
   __int64 v3;
 
-  v0 = SceneManager_138e5e0(*(_QWORD*)GameData_212dce8);
+  v0 = SceneManager_138e5e0(*(_QWORD*)GameData_212dce8, 0);
   if (v0 != 0) {
     v1 = v0;
     v2 = *(_QWORD*)(v0 + 128);

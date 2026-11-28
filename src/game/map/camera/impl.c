@@ -16,6 +16,152 @@ extern __int64 GameData_21c9648;
 extern __int64 fw_memory_g_heap_manager_ptr;
 __int64 Impl_Destructor_7c2110(__int64 a1);
 __int64 Impl_DeletingDestructor_7c21c0(__int64 a1);
+__int64 Camera_7c0d80(__int64);
+__int64 game_map_camera_7c1bb0(__int64 a1, __int64 a2, long double a3,
+                               long double a4);
+
+__int64 game_map_camera_7c1bb0(__int64 a1, __int64 a2, long double a3,
+                               long double a4)
+{
+
+#pragma clang fp contract(on)
+
+#pragma clang fp contract(off)
+  __int64 v4;
+  __int64 v5;
+  int v8;
+  int v9;
+  int v10;
+  __int64 v11;
+  __int64 v12;
+  long double v13;
+  long double v14;
+  __int64 v15;
+  __int64 v16;
+  int v17;
+  int v18;
+  int v19;
+  __int64 v20;
+  __int64 v21;
+  int v22;
+  struct {
+    int v24;
+    int v25;
+  } v24_;
+
+  v4 = *(int*)(a2 + 20);
+  v5 = *(_QWORD*)(a2 + 8);
+  *(_DWORD*)(a2 + 20) = v4 + 2;
+  v8 = *(unsigned __int8*)(v5 + v4 + 1);
+  *(_DWORD*)(a2 + 20) = v4 + 3;
+  v9 = v8 | (*(unsigned __int8*)(v5 + v4 + 2) << 8);
+  *(_DWORD*)(a2 + 20) = v4 + 4;
+  v10 = *(unsigned __int8*)(v5 + v4 + 3);
+  *(_DWORD*)(a2 + 20) = v4 + 5;
+  v24_.v24 = v9 | (v10 << 16) | (*(unsigned __int8*)(v5 + v4 + 4) << 24);
+  {
+    __typeof__(a3) z_ = (__typeof__(a3)){0};
+    LODWORD(z_) = v24_.v24;
+    a3 = z_;
+  }
+  if (*(_BYTE*)(a1 + 40) == 1) {
+    v11 = *(_QWORD*)(a1 + 16);
+    v12 = a1 + 16;
+    {
+      __typeof__(a4) z_ = (__typeof__(a4)){0};
+      LODWORD(z_) = v24_.v24;
+      a4 = z_;
+    }
+  }
+  else if (*(float*)(a1 + 24) <= 0x0.0p+0f) {
+    if (((*(__int64 (**)(__int64, int*, __int64, float))(
+             *(_QWORD*)(a1 + 16) + 8LL))(a1 + 16, &v24_.v24, a1 + 48,
+                                         *(float*)&v24_.v24) &
+         1) == 0) {
+      goto LABEL_8;
+    }
+    (*(void (**)(__int64))(*(_QWORD*)(a1 + 16) + 16LL))(a1 + 16);
+    v11 = *(_QWORD*)(a1 + 16);
+    {
+      __typeof__(a4) z_ = (__typeof__(a4)){0};
+      LODWORD(z_) = v24_.v24;
+      a4 = z_;
+    }
+    v12 = a1 + 16;
+  }
+  else {
+    (*(void (**)(__int64))(*(_QWORD*)(a1 + 16) + 16LL))(a1 + 16);
+    v11 = *(_QWORD*)(a1 + 16);
+    v12 = a1 + 16;
+    {
+      __typeof__(a4) z_ = (__typeof__(a4)){0};
+      LODWORD(z_) = v24_.v24;
+      a4 = z_;
+    }
+  }
+  (*(void (**)(__int64, long double, long double))(v11 + 24))(v12, a3, a4);
+  *(_QWORD*)(a1 + 24) = 0;
+  *(_WORD*)(a1 + 40) = 256;
+LABEL_8:
+  v15 = *(int*)(a2 + 20);
+  v16 = *(_QWORD*)(a2 + 8);
+  *(_DWORD*)(a2 + 20) = v15 + 1;
+  v17 = *(unsigned __int8*)(v16 + v15);
+  *(_DWORD*)(a2 + 20) = v15 + 2;
+  v18 = v17 | (*(unsigned __int8*)(v16 + v15 + 1) << 8);
+  *(_DWORD*)(a2 + 20) = v15 + 3;
+  v19 = *(unsigned __int8*)(v16 + v15 + 2);
+  *(_DWORD*)(a2 + 20) = v15 + 4;
+  v24_.v25 = v18 | (v19 << 16) | (*(unsigned __int8*)(v16 + v15 + 3) << 24);
+  {
+    __typeof__(v13) z_ = (__typeof__(v13)){0};
+    LODWORD(z_) = v24_.v25;
+    v13 = z_;
+  }
+  if (*(_BYTE*)(a1 + 80) == 1) {
+    v20 = *(_QWORD*)(a1 + 56);
+    v21 = a1 + 56;
+    {
+      __typeof__(v14) z_ = (__typeof__(v14)){0};
+      LODWORD(z_) = v24_.v25;
+      v14 = z_;
+    }
+  LABEL_14:
+    (*(void (**)(__int64, long double, long double))(v20 + 24))(v21, v13, v14);
+    *(_QWORD*)(a1 + 64) = 0;
+    *(_WORD*)(a1 + 80) = 256;
+    goto LABEL_15;
+  }
+  if (*(float*)(a1 + 64) > 0x0.0p+0f) {
+    v22 = v24_.v25;
+    (*(void (**)(__int64))(*(_QWORD*)(a1 + 56) + 16LL))(a1 + 56);
+    v20 = *(_QWORD*)(a1 + 56);
+    v21 = a1 + 56;
+    {
+      __typeof__(v14) z_ = (__typeof__(v14)){0};
+      LODWORD(z_) = v22;
+      v14 = z_;
+    }
+    goto LABEL_14;
+  }
+  if (((*(__int64 (**)(__int64, int*, __int64, float))(
+           *(_QWORD*)(a1 + 56) + 8LL))(a1 + 56, &v24_.v25, a1 + 88,
+                                       *(float*)&v24_.v25) &
+       1) != 0) {
+    (*(void (**)(__int64))(*(_QWORD*)(a1 + 56) + 16LL))(a1 + 56);
+    v20 = *(_QWORD*)(a1 + 56);
+    {
+      __typeof__(v14) z_ = (__typeof__(v14)){0};
+      LODWORD(z_) = v24_.v25;
+      v14 = z_;
+    }
+    v21 = a1 + 56;
+    goto LABEL_14;
+  }
+LABEL_15:
+  *(_DWORD*)(a2 + 20) += 4;
+  return Camera_7c0d80(a1);
+}
 
 __int64 Impl_Destructor_7c2110(__int64 a1)
 {

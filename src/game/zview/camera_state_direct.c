@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_a7fda0(_QWORD, _QWORD);
-__int64 GameRoutine_d21160(void);
+__int64 GameRoutine_d21160(__int64);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 extern __int64 GameData_212dc38[7];
 extern __int64 GameData_21f3cb0;
@@ -79,7 +79,7 @@ __int64 CameraStateDirect_Unknown3(__int64 result)
         *(_QWORD*)(result + 500) = 0;
         *(_QWORD*)(result + 508) = 0;
         *(_DWORD*)(result + 544) = v8;
-        return GameRoutine_d21160();
+        return GameRoutine_d21160(result);
       }
     }
     if (atomic_fetch_add((atomic_ullong* volatile)(v3 + 8),

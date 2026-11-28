@@ -20,17 +20,29 @@ __int64 ProcInOut_Unknown2(__int64 a1)
   unsigned int v8;
   bool v9;
   int v10;
+  bool v11;
+  __int64 v12;
 
   result = ((__int64 (*)(__int64*, __int64, char))LayoutAccessor_1563380)(
       *(__int64**)(a1 + 152), (__int64)"IO", 0);
   if ((result & 1) != 0) {
     v3 = *(_QWORD*)(a1 + 152);
     v4 = std___1___shared_weak_count_lock(*(_QWORD*)(v3 + 8));
-    if (v4 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v4 + 8),
-                                    0xFFFFFFFFFFFFFFFFLL) == 0) {
-      v5 = v4;
-      (*(void (**)(__int64))(*(_QWORD*)v4 + 16LL))(v4);
-      std___1___shared_weak_count___release_weak(v5);
+    v11 = 1;
+    if (v4 != 0) {
+      v12 = *(_QWORD*)v3;
+      if (v12 != 0) {
+        v11 = (*(_BYTE*)(v12 + 24) != 0 ? v12 + 152 : 0) != *(_QWORD*)(v3 + 16);
+      }
+      if (atomic_fetch_add((atomic_ullong* volatile)(v4 + 8),
+                           0xFFFFFFFFFFFFFFFFLL) == 0) {
+        v5 = v4;
+        (*(void (**)(__int64))(*(_QWORD*)v4 + 16LL))(v4);
+        std___1___shared_weak_count___release_weak(v5);
+      }
+    }
+    if (v11) {
+      (void)*(volatile __int64*)(*(_QWORD*)(v3 + 8) + 8);
     }
     v6 = *(_QWORD**)(*(_QWORD*)(v3 + 16) + 24LL);
     Pane_58df60(v6[3], v6);

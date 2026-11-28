@@ -420,8 +420,7 @@ unsigned __int64 GameHr_d9d380(__int64 a1, unsigned int a2, __int64 a3)
   __int64 v31;
   __int64 v32;
   __int64 v33;
-  _QWORD v34[2];
-  __int64 v35;
+  _QWORD v34[3];
   char v36;
   _QWORD* v37;
 
@@ -533,13 +532,13 @@ unsigned __int64 GameHr_d9d380(__int64 a1, unsigned int a2, __int64 a3)
                 v37 = v34;
                 v32 = GameRoutine_d9e140(v21 + 160, v34, v20, &v37, &v36);
                 result = GameRoutine_60a020(v32 + 40, v24);
-                if ((v34[0] & 1) != 0 && v35 != 0) {
+                if ((v34[0] & 1) != 0 && ((__int64)v34[2]) != 0) {
                   v33 = 128;
                   if (*(_QWORD*)(*(_QWORD*)GameData_212bf68 + 200LL) == 0) {
                     v33 = 56;
                   }
                   result = GameRoutine_1a0a4e0(*(_QWORD*)GameData_212bf68 + v33,
-                                               v35);
+                                               ((__int64)v34[2]));
                 }
                 v16 = *(__int64**)(v15 + 40);
                 v17 = *v16;
@@ -561,7 +560,7 @@ unsigned __int64 GameHr_d9d380(__int64 a1, unsigned int a2, __int64 a3)
               v31 = v29 | 1;
               v27 = (char*)v30;
               v34[1] = v26;
-              v35 = v30;
+              v34[2] = (_QWORD)(v30);
               v20 = v28;
               v34[0] = v31;
             LABEL_48:

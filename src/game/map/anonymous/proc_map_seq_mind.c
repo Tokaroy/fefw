@@ -6,7 +6,7 @@ __int64 BattleSide_Destructor(_QWORD);
 __int64 GameRoutine_658c00(_QWORD);
 __int64 GameRoutine_80e6f0(_QWORD, _QWORD);
 __int64 GameRoutine_80e800(_QWORD);
-__int64 MapInfo_825790(void);
+__int64 MapInfo_825790(_QWORD*);
 __int64 game_ProcInst_Unregister(_QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 extern __int64 (*GameData_1f95ba8[])();
@@ -660,7 +660,7 @@ __int64 ProcMapSeqMind_Destructor(__int64 a1)
     (*(void (**)(__int64))(*(_QWORD*)(v2 + 32) + 8LL))(v2 + 32);
   }
   if (*(_BYTE*)(a1 + 23881) == 1 && GameData_21cd128 != 0) {
-    MapInfo_825790();
+    MapInfo_825790((_QWORD*)GameData_21cd128);
   }
   *(_QWORD*)(a1 + 12568) = game_map_BattleInfo_vtable;
   v4 = *(_QWORD*)(a1 + 23872);

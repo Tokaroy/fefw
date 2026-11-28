@@ -5,7 +5,7 @@
 __int64 GameRoutine_11945e0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_658c00(_QWORD);
 __int64 MapInfo_825040(_QWORD, _QWORD);
-__int64 MapInfo_825790(void);
+__int64 MapInfo_825790(_QWORD*);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_ProcInst_Unregister(_QWORD);
@@ -155,7 +155,7 @@ __int64 ProcRunEvent_Unknown5(__int64 result)
   if (((*(_DWORD*)(result + 200) - 20) & 0xFFFFFFF7) != 0) {
     result = GameData_21cd128;
     if (GameData_21cd128 != 0) {
-      return MapInfo_825790();
+      return MapInfo_825790((_QWORD*)GameData_21cd128);
     }
   }
   return result;

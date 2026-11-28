@@ -18,7 +18,7 @@ __int64 nn_mem_StandardAllocator_Free(_QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 extern __int64 fw_memory_g_heap_manager_ptr;
 extern __int64 game_script_hub_g_frame_counter;
-float Cursor_734120(_QWORD, _QWORD, float, float, long double);
+float Cursor_734120(_QWORD, _QWORD, float, float, float, float);
 void __attribute__((noreturn)) GameRoutine_60a310(_QWORD, _QWORD);
 float game_facility_1415ec0(__int64 a1);
 
@@ -387,7 +387,7 @@ float game_facility_1415ec0(__int64 a1)
       v65 = *(float*)(a1 + 112);
       v66 = *(float*)(a1 + 116);
       *(_DWORD*)(a1 + 108) = LODWORD(v36);
-      v67 = Cursor_734120(v62, v63, v65, v66, v36);
+      v67 = Cursor_734120(v62, v63, v65, v66, *(float*)&v36, v61);
     }
     v68 = *(_QWORD*)(a1 + 8);
     *(float*)(a1 + 120) = v67;

@@ -11,7 +11,7 @@ __int64 GameRoutine_175b880(_QWORD);
 __int64 GameRoutine_18659c0(_QWORD, _QWORD);
 __int64 GameRoutine_828dc0(_QWORD, _QWORD, _QWORD);
 __int64 SpotMgr_1333f20(_QWORD);
-__int64 game_HashString(void);
+__int64 game_HashString(__int64);
 extern _UNKNOWN GameData_1ae3518;
 extern __int64 GameData_21c96e8;
 extern __int64 game_GameModeData_instance_;
@@ -179,7 +179,7 @@ __int64 TraderMenuItem_Unknown24(_QWORD* a1)
   LABEL_29:
     GameRoutine_175b880(*(_QWORD*)(*GameData_212d728[0] + 8) + 5800LL);
     v29[1] = &GameData_1ae3518;
-    result = game_HashString();
+    result = game_HashString((__int64)&GameData_1ae3518);
     v29[0] = result;
     if (game_GameModeData_instance_ != 0) {
       result = GameRoutine_828dc0(*(_QWORD*)(game_GameModeData_instance_ + 48),

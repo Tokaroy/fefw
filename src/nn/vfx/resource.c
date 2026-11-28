@@ -95,7 +95,8 @@ __int64 Resource_5c6100(__int64 a1, __int64 a2)
   LABEL_3:
     v3 = *(_QWORD*)(a1 + 1112);
     --*(_DWORD*)(a1 + 1128);
-    (*(void (**)(__int64))(*(_QWORD*)v3 + 24LL))(v3);
+    (*(void (**)(__int64, _QWORD))(*(_QWORD*)v3 + 24LL))(v3,
+                                                         *(_QWORD*)(a1 + 1336));
   }
 
 LABEL_4:
@@ -118,13 +119,15 @@ LABEL_4:
   if (v8 != 0) {
     v9 = *(_QWORD*)(a1 + 1112);
     --*(_DWORD*)(a1 + 1128);
-    (*(void (**)(__int64))(*(_QWORD*)v9 + 24LL))(v9);
+    (*(void (**)(__int64, _QWORD))(*(_QWORD*)v9 + 24LL))(v9,
+                                                         *(_QWORD*)(a1 + 112));
     *(_QWORD*)(a1 + 112) = 0;
   }
   if (*(_QWORD*)(a1 + 136) != 0) {
     v10 = *(_QWORD*)(a1 + 1112);
     --*(_DWORD*)(a1 + 1128);
-    (*(void (**)(__int64))(*(_QWORD*)v10 + 24LL))(v10);
+    (*(void (**)(__int64, _QWORD))(*(_QWORD*)v10 + 24LL))(v10,
+                                                          *(_QWORD*)(a1 + 136));
     *(_QWORD*)(a1 + 136) = 0;
   }
   result = *(_QWORD*)(a1 + 152);
@@ -179,13 +182,15 @@ LABEL_4:
   if (*(_QWORD*)(a1 + 88) != 0) {
     v24 = *(_QWORD*)(a1 + 1112);
     --*(_DWORD*)(a1 + 1128);
-    result = (*(__int64 (**)(__int64))(*(_QWORD*)v24 + 24LL))(v24);
+    result = (*(__int64 (**)(__int64, _QWORD))(*(_QWORD*)v24 + 24LL))(
+        v24, *(_QWORD*)(a1 + 88));
     *(_QWORD*)(a1 + 88) = 0;
   }
   if (*(_QWORD*)(a1 + 96) != 0) {
     v25 = *(_QWORD*)(a1 + 1112);
     --*(_DWORD*)(a1 + 1128);
-    result = (*(__int64 (**)(__int64))(*(_QWORD*)v25 + 24LL))(v25);
+    result = (*(__int64 (**)(__int64, _QWORD))(*(_QWORD*)v25 + 24LL))(
+        v25, *(_QWORD*)(a1 + 96));
     *(_QWORD*)(a1 + 96) = 0;
   }
   if (*(_BYTE*)(a1 + 320) == 1) {

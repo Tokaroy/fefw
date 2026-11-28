@@ -366,7 +366,7 @@ __int64 game_gameui_18afc00(__int64 (****a1)(__int64))
   __int64 v3;
   __int64 (***v4)(__int64);
   __int64 (***v5)(__int64);
-  void (*v6)(__int64, __int64);
+  __attribute__((swiftcall)) void (*v6)(PSEUDO_X8, __int64, __int64);
   __int64 v7;
   __int64 v8;
   __int64 v9;
@@ -377,7 +377,7 @@ __int64 game_gameui_18afc00(__int64 (****a1)(__int64))
   __int64 v14;
   __int64 v15;
   __int64 v16;
-  void (*v17)(__int64, __int64);
+  __attribute__((swiftcall)) void (*v17)(PSEUDO_X8, __int64, __int64);
   __int64 v18;
   struct {
     __int64 v19;
@@ -392,6 +392,7 @@ __int64 game_gameui_18afc00(__int64 (****a1)(__int64))
     __int64 (***v24)(__int64);
     __int64 v25;
   } v24_;
+  int v26;
 
   v1 = *(_QWORD*)GameData_212d8b0[0];
   if (*(_QWORD*)GameData_212d8b0[0] == 0 || *(_QWORD*)(v1 + 152) != 0 ||
@@ -503,11 +504,12 @@ __int64 game_gameui_18afc00(__int64 (****a1)(__int64))
     }
     v19_.v19 = v16;
     v19_.v20 = v15;
-    v17 = *(void (**)(__int64, __int64))(*(_QWORD*)(v1 + 8) + 16LL);
+    v17 = *(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64, __int64))(
+        *(_QWORD*)(v1 + 8) + 16LL);
     v21_.v21 = GameData_212d890[0] + 2;
     LODWORD(v21_.v22) = 43;
     v21_.v23 = (__int64 (****)(__int64))&v19_.v19;
-    v17(v1 + 8, (__int64)&v21_.v21);
+    v17((void*)(&v26), v1 + 8, (__int64)&v21_.v21);
     if (v19_.v20 != 0) {
       std___1___shared_weak_count___release_weak(v19_.v20);
     }
@@ -520,11 +522,12 @@ __int64 game_gameui_18afc00(__int64 (****a1)(__int64))
 LABEL_22:
   v24_.v24 = v4;
   v24_.v25 = v3;
-  v6 = *(void (**)(__int64, __int64))(*(_QWORD*)(v1 + 8) + 16LL);
+  v6 = *(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64, __int64))(
+      *(_QWORD*)(v1 + 8) + 16LL);
   v21_.v21 = GameData_212d890[0] + 2;
   LODWORD(v21_.v22) = 43;
   v21_.v23 = &v24_.v24;
-  v6(v1 + 8, (__int64)&v21_.v21);
+  v6((void*)(&v19_.v19), v1 + 8, (__int64)&v21_.v21);
   if (v24_.v25 != 0) {
     std___1___shared_weak_count___release_weak(v24_.v25);
   }

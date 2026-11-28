@@ -955,7 +955,6 @@ __int64 nn_wsi_ounce_native_NativeWindow_InitializeImpl(__int64* a1,
   __int64 v28;
   __int64 v29;
   unsigned int v30;
-  __int64 v31;
   __int64 v32;
   __int64 v33;
   unsigned int v34;
@@ -976,16 +975,7 @@ __int64 nn_wsi_ounce_native_NativeWindow_InitializeImpl(__int64* a1,
   int v49;
   __int64 v50;
   __int64 v51;
-  __int64* v52;
-  __int64 v53;
-  __int64 v54;
-  __int64 v55;
-  __int64 v56;
-  __int64 v57;
-  __int64* v58;
-  __int64* v59;
   _QWORD v60[8];
-  __int64 vars0;
 
   v5 = *a2;
   v7 = a4;
@@ -1070,14 +1060,6 @@ __int64 nn_wsi_ounce_native_NativeWindow_InitializeImpl(__int64* a1,
     }
   }
   v28 = nn_diag_detail_AbortImpl_plt_858db0(v60);
-  v52 = &vars0;
-  v53 = v31;
-  v54 = v5;
-  v55 = a5;
-  v56 = v7;
-  v57 = a3;
-  v58 = a2;
-  v59 = a1;
   v33 = v32;
   v34 = v30;
   v35 = v29;

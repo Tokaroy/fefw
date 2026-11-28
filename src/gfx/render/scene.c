@@ -78,7 +78,6 @@ GameRoutine_60a210_alt1() __asm__("GameRoutine_60a210");
 void __attribute__((noreturn)) GameRoutine_a71b60();
 __int64 gfx_render_Scene_Update(__int64 result);
 _QWORD* GameHr_a73480(_QWORD* result);
-__int64 GameRoutine_2b0_alt1() __asm__("GameRoutine_2b0");
 __int64 GameRoutine_a73160_alt1(__int64 result) __asm__("GameRoutine_a73160");
 __int64 GameRoutine_a733a0_alt1(_QWORD*, int,
                                 unsigned __int64) __asm__("GameRoutine_a733a0");
@@ -1774,7 +1773,9 @@ _QWORD* gfx_render_Scene_BuildRenderer(__int64 a1, __int64 (**a2)(), int* a3)
             GameData_226b910 = 0;
             GameData_226b8f8 = (__int64)&GameData_1c20018;
             GameData_226b900 = 0;
-            GameRoutine_2b0_alt1();
+            GameRoutine_2b0((__int64)(GameData_21323b0),
+                            (__int64)&GameData_226b8f8,
+                            (__int64)&GameData_1f50948);
             __cxa_guard_release_alt1((__int64)&GameData_226b918);
           }
           v37 = *(_QWORD*)(v38 + v36);

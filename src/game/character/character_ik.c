@@ -434,6 +434,7 @@ __int64 game_character_CharacterIK_Startup_lambda0_Invoke(__int64 result)
 
   v1 = *(_QWORD*)(result + 8);
   if (!(*(float*)(v1 + 64) <= 0x0.0p+0f) && (*(_BYTE*)(v1 + 16) & 1) != 0) {
+    (void)*(volatile __int64*)(*(_QWORD*)(v1 + 32) + 8);
     v2 = *(__int64**)(v1 + 80);
     v3 = *(__int64**)(v1 + 88);
     if (v2 != v3) {

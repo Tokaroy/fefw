@@ -10004,7 +10004,6 @@ bool SdkHr_6a2720(__int64 a1, unsigned int a2, __int64 a3)
   __int128 v24;
   int v25;
   unsigned int v26;
-  __int64 vars0;
 
   result = false;
   if (a1 != 0 && a2 != 0) {

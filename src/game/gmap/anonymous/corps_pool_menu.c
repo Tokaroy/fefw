@@ -4,9 +4,9 @@
 
 __int64 GameRoutine_133ed80(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_16e0c00(_QWORD, _QWORD);
-__int64 GameRoutine_1730dc0(void);
+__int64 GameRoutine_1730dc0(__int64, int, char);
 __int64 GameRoutine_17871c0(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_1788420(void);
+__int64 GameRoutine_1788420(__int64, char);
 __int64 GameRoutine_9726e0(_QWORD);
 __int64 GmapCorpsMenu_172a860(__int64, unsigned int);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -32,7 +32,7 @@ __int64 CorpsPoolMenu_DeletingDestructor(__int64 a1);
 __int64 CorpsPoolMenu_Unknown107(__int64* a1);
 __int64 CorpsPoolMenu_Unknown128(_QWORD* a1);
 __int64 CorpsPoolMenu_Unknown143(_QWORD* a1);
-__int64 CorpsPoolMenu_Unknown144(__int64 a1);
+__int64 CorpsPoolMenu_Unknown144(__int64 a1, char a2);
 __int64 CorpsPoolMenu_Unknown146(__int64 a1);
 bool CorpsPoolMenu_Unknown147(__int64 a1);
 __int64 CorpsPoolMenu_Unknown161(__int64 a1);
@@ -104,7 +104,7 @@ GameRoutine_60a310_alt1() __asm__("GameRoutine_60a310");
 __int64 game_gmap_anonymous_CorpsPoolMenu_MoveTab(__int64 a1, int a2, char a3);
 __int64 CorpsPoolMenu_Unknown148(__int64 a1, unsigned __int8 a2);
 __int64 MultiMenu_1788690(_QWORD*, char);
-__int64 game_gmap_anonymous_CorpsPoolMenu_MoveTab_alt3(__int64);
+__int64 game_gmap_anonymous_CorpsPoolMenu_MoveTab_alt3(__int64, int, char);
 
 __int64 CorpsPoolMenu_Destructor(__int64 a1)
 {
@@ -590,14 +590,14 @@ __int64 CorpsPoolMenu_Unknown143(_QWORD* a1)
   return 0;
 }
 
-__int64 CorpsPoolMenu_Unknown144(__int64 a1)
+__int64 CorpsPoolMenu_Unknown144(__int64 a1, char a2)
 {
   if ((*(_DWORD*)(*(_QWORD*)(a1 + 1056) + 356LL) & 1 | *(_DWORD*)(a1 + 660)) !=
       0) {
-    return GameRoutine_1730dc0();
+    return GameRoutine_1730dc0(a1, -1, a2 & 1);
   }
   else {
-    return GameRoutine_1788420();
+    return GameRoutine_1788420(a1, a2 & 1);
   }
 }
 
@@ -695,7 +695,8 @@ __int64 CorpsPoolMenu_Unknown8(__int64 a1, char a2)
     return MultiMenu_1788690(v2, 1);
   }
   else {
-    return game_gmap_anonymous_CorpsPoolMenu_MoveTab_alt3((__int64)v2);
+    return game_gmap_anonymous_CorpsPoolMenu_MoveTab_alt3((__int64)v2, 1,
+                                                          a2 & 1);
   }
 }
 

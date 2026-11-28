@@ -2,10 +2,6 @@
 
 #pragma GCC visibility push(hidden)
 
-void __attribute__((noreturn)) IProcFacilitySceneCombat_DeletingDestructor()
-{
-  __udf(0x8002u);
-};
 __int64 ActionWaitAttack_10d49d0(_QWORD);
 __int64 GameRoutine_1495240(void);
 extern __int64 GameData_21ec7b0;
@@ -13,11 +9,25 @@ extern __int64 game_ProcGameSkipView_instance_;
 __int64 IProcFacilitySceneCombat_14951c0();
 _QWORD* GameRoutine_14514d0(_QWORD* result, _QWORD*);
 __int64 std___1___shared_weak_count_lock(_QWORD);
-__n128 std___1___shared_weak_count___release_weak();
+__n128 std___1___shared_weak_count___release_weak(_QWORD);
 extern __int64 (*GameData_2043b48[])();
 extern __int64 GameData_21f4000;
 __n128
 game_facility_IProcFacilitySceneCombat_CopyCombatCameraProperty(__n128 result);
+void __attribute__((noreturn)) game_facility_14951b0();
+
+void __attribute__((noreturn)) IProcFacilitySceneCombat_DeletingDestructor()
+{
+  __udf(0x8002u);
+}
+
+void __attribute__((noreturn)) game_facility_14951b0()
+{
+
+#pragma clang fp contract(on)
+
+  __udf(0x8002u);
+}
 
 __int64 IProcFacilitySceneCombat_14951c0()
 {
@@ -74,7 +84,7 @@ game_facility_IProcFacilitySceneCombat_CopyCombatCameraProperty(__n128 result)
       atomic_fetch_add_explicit((atomic_ullong* volatile)(v1 + 16), 1u,
                                 memory_order_relaxed);
       v4 = std___1___shared_weak_count_lock(v3);
-      result = std___1___shared_weak_count___release_weak();
+      result = std___1___shared_weak_count___release_weak(v3);
       if (v4 != 0) {
         if (v2 == 0) {
           goto LABEL_15;
@@ -114,7 +124,7 @@ game_facility_IProcFacilitySceneCombat_CopyCombatCameraProperty(__n128 result)
                              0xFFFFFFFFFFFFFFFFLL) == 0) {
           (*(void (**)(__int64, long double))(*(_QWORD*)v4 + 16LL))(
               v4, *(long double*)&result);
-          return std___1___shared_weak_count___release_weak();
+          return std___1___shared_weak_count___release_weak(v4);
         }
       }
     }

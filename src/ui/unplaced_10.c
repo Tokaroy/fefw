@@ -6,15 +6,16 @@ _QWORD* AnimTransformBasic_570de0(_QWORD* result, __int64);
 _QWORD* GameRoutine_9bea80(_QWORD*, __int64*);
 __int64 AnimTransformBasic_570f40(__int64);
 __int64 AnimTransformBasic_570f60(__int64);
-__int64 Layout_57b830(__int64);
+__int64 Layout_57b830(__int64, const char*);
 __int64 std___1___shared_weak_count___release_weak(__int64);
 __int64 std___1___shared_weak_count_lock(__int64);
 unsigned __int64 GameRoutine_1a09c70(const char*);
-char* ui_15623e0(__int64* a1, char* a2);
+unsigned __int128 ui_15623e0(__int64* a1, char* a2);
 
-char* ui_15623e0(__int64* a1, char* a2)
+unsigned __int128 ui_15623e0(__int64* a1, char* a2)
 {
   char* v3;
+  unsigned __int64 v14;
   _QWORD* v4;
   __int64* v5;
   __int64 v6;
@@ -30,6 +31,7 @@ char* ui_15623e0(__int64* a1, char* a2)
     unsigned __int64 v16;
   } v15_;
 
+  v14 = 0;
   if (a2 != nullptr) {
     v3 = (char*)a1[11];
     if (v3 != nullptr) {
@@ -38,8 +40,9 @@ char* ui_15623e0(__int64* a1, char* a2)
       if (v15_.v16 != 0 &&
           (v4 = GameRoutine_9bea80(v3, (__int64*)&v15_.v15)) != nullptr) {
         v3 = (char*)v4[5];
-        if (v4[6] != 0) {
-          return v3;
+        v14 = v4[6];
+        if (v14 != 0) {
+          return (unsigned __int64)v3 | (unsigned __int128)v14 << 64;
         }
       }
       else {
@@ -53,7 +56,7 @@ char* ui_15623e0(__int64* a1, char* a2)
       (*(void (**)(__int64))(*(_QWORD*)v10 + 16LL))(v10);
       std___1___shared_weak_count___release_weak(v13);
     }
-    v11 = Layout_57b830(a1[2]);
+    v11 = Layout_57b830(a1[2], a2);
     if (v11 != 0) {
       AnimTransformBasic_570de0(&v15_.v15, v11);
       if ((unsigned __int16)AnimTransformBasic_570f40((__int64)&v15_.v15) !=
@@ -61,7 +64,7 @@ char* ui_15623e0(__int64* a1, char* a2)
         v12 = (const char*)AnimTransformBasic_570f60((__int64)&v15_.v15);
         v3 = (char*)v12;
       LABEL_26:
-        GameRoutine_1a09c70(v12);
+        v14 = GameRoutine_1a09c70(v12);
       }
     }
   }
@@ -89,16 +92,16 @@ char* ui_15623e0(__int64* a1, char* a2)
         }
         v5 = v8;
         if (v8 == a1 + 4) {
-          return nullptr;
+          return 0;
         }
       }
       v3 = *(char**)(*(_QWORD*)(v6 + 72) + 40LL);
       v12 = v3;
       goto LABEL_26;
     }
-    return nullptr;
+    return 0;
   }
-  return v3;
+  return (unsigned __int64)v3 | (unsigned __int128)v14 << 64;
 }
 
 #pragma GCC visibility pop

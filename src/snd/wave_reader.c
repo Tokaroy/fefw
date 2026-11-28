@@ -21,7 +21,7 @@ __int64 WaveReader_Unknown3(__int64 result);
 __int64 WaveReader_Unknown4(__int64 result);
 __int64 WaveReader_Unknown6(__int64 a1, __int64 a2, char a3, char a4, char a5);
 __int64 WaveReader_Unknown8(__int64 a1, int a2, int a3);
-__int64 WaveReader_Unknown9();
+__int64 WaveReader_Unknown9(__int64, __int64, __int64);
 __int64 WaveReader_Unknown10(__int64 a1, __int64 a2, int a3);
 __int64 WaveReader_Unknown13(__int64 result);
 __int64 WaveReader_188ee0(__int64 a1);
@@ -67,6 +67,7 @@ __int64 WaveReader_Unknown3(__int64 result)
   __int64 v15;
   __int64 v16;
   __int64 v17;
+  __int64 v18;
 
   v1 = *(_QWORD**)(result + 160);
   v2 = result;
@@ -119,8 +120,10 @@ __int64 WaveReader_Unknown3(__int64 result)
                          *(_QWORD*)v14 + 24LL))(v14, v13),
                      *(_QWORD*)(v2 + 160) != 0)) {
       v15 = *v3;
+      v18 = *(_QWORD*)(v2 + 160);
       *(_QWORD*)(v2 + 160) = 0;
-      result = (*(__int64 (**)(__int64))(*(_QWORD*)v15 + 24LL))(v15);
+      result =
+          (*(__int64 (**)(__int64, __int64))(*(_QWORD*)v15 + 24LL))(v15, v18);
     }
   }
   if (*(_QWORD*)(v2 + 48) != 0) {
@@ -232,9 +235,9 @@ LABEL_9:
   return result;
 }
 
-__int64 WaveReader_Unknown9()
+__int64 WaveReader_Unknown9(__int64 a1, __int64 a2, __int64 a3)
 {
-  WaveReader_188d70();
+  WaveReader_188d70(a1, a2, a3);
   return 1;
 }
 

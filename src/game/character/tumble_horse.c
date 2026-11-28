@@ -19,7 +19,7 @@ __attribute__((swiftcall)) void collision_670c60(PSEUDO_X8, float32x4_t* result,
                                                  float32x4_t*, __int64);
 __int64 AnimLayerCtrlModule_ce3880(__int64, __int64, int, double);
 __int64 CharacterAnimator_1079e10(__int64);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 WallCollisionModule_1106720(float*, float*, float*, double, double,
                                     float);
 __int64 __cxa_guard_acquire(_QWORD);
@@ -59,6 +59,8 @@ float powf(float, float);
 int __cxa_guard_acquire_alt1(__int64) __asm__("__cxa_guard_acquire");
 void __cxa_guard_release_alt1(__int64) __asm__("__cxa_guard_release");
 int8x16_t TumbleHorse_Unknown4(__int64 a1);
+extern _UNKNOWN* GameData_1f50948;
+extern __int64 (*GameData_212e358[2])();
 
 __int64 TumbleHorse_Unknown5(__int64 a1)
 {
@@ -350,7 +352,8 @@ LABEL_48:
        1) == 0 &&
       (unsigned int)__cxa_guard_acquire(&GameData_21fde98) != 0) {
     Registration_a5aca0((__int64)&GameData_21fdd90);
-    GameRoutine_2b0();
+    GameRoutine_2b0((__int64)GameData_212e358[0], (__int64)GameData_21fdd90,
+                    (__int64)&GameData_1f50948);
     __cxa_guard_release(&GameData_21fde98);
   }
   result = (__int64)X8CALL_X0(

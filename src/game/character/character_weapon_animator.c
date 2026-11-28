@@ -10,7 +10,7 @@ extern __int64 (*game_character_CharacterWeaponAnimator_vtable[])();
 extern __int64 fw_memory_g_heap_manager_ptr;
 __n128 CharacterWeaponAnimator_Destructor_alt1(__int64 a1) __asm__(
     "CharacterWeaponAnimator_Destructor");
-__int64 AnimLayerCtrlModule_ce3880(__int64, __int64, int);
+__int64 AnimLayerCtrlModule_ce3880(__int64, __int64, int, float);
 __int64 game_109f1e0(__int64, _BYTE*, long double, long double, long double,
                      long double, double);
 extern int GameData_21d87e8;
@@ -108,7 +108,8 @@ void CharacterWeaponAnimator_Unknown7(_QWORD* a1, double a2, double a3,
               }
               if (v10[11] != 0 || v10[12] != 0 || v10[13] != 0 ||
                   v10[14] != 0 || v10[15] != 0) {
-                AnimLayerCtrlModule_ce3880(v23, (__int64)(v10 + 8), 0);
+                AnimLayerCtrlModule_ce3880(v23, (__int64)(v10 + 8), 0,
+                                           (0x1.99999a0000000p-3f));
                 v24 = v10;
               }
               *((_DWORD*)v24 + 88) = 0;

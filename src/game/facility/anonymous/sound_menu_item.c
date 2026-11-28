@@ -4,8 +4,8 @@
 
 __int64 GameRoutine_1562680(_QWORD, _QWORD, float);
 __int64 GameRoutine_16eacc0(_QWORD);
-__int64 game_menu_GameMenuItem_PlayCursorAnimation(void);
-__int64 game_menu_GameMenuItem_PlayIdleAnimation(void);
+__int64 game_menu_GameMenuItem_PlayCursorAnimation(__int64);
+__int64 game_menu_GameMenuItem_PlayIdleAnimation(__int64);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 __int64 std___1___shared_weak_count_lock(_QWORD);
 extern __int64 ui_LayoutAccessor_empty_;
@@ -50,7 +50,7 @@ __int64 SoundMenuItem_PlayIdleAnimation(__int64 a1)
     v6 = &ui_LayoutAccessor_empty_;
     goto LABEL_7;
   }
-  return game_menu_GameMenuItem_PlayIdleAnimation();
+  return game_menu_GameMenuItem_PlayIdleAnimation(a1);
 }
 
 __int64 SoundMenuItem_PlayCursorAnimation(__int64 a1)
@@ -91,7 +91,7 @@ __int64 SoundMenuItem_PlayCursorAnimation(__int64 a1)
     v6 = &ui_LayoutAccessor_empty_;
     goto LABEL_7;
   }
-  return game_menu_GameMenuItem_PlayCursorAnimation();
+  return game_menu_GameMenuItem_PlayCursorAnimation(a1);
 }
 
 #pragma GCC visibility pop

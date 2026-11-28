@@ -30,7 +30,7 @@ __int64 FxMultiBridge_Destructor_179330(_QWORD* a1)
     a1[15] = 0;
     a1[13] = 0;
     if (v3 != 0) {
-      (*(void (**)(__int64))(*(_QWORD*)*v4 + 24LL))(*v4);
+      (*(void (**)(__int64, _QWORD))(*(_QWORD*)*v4 + 24LL))(*v4, (_QWORD)v3);
     }
   }
   nn_os_FinalizeMutex(a1 + 16);
@@ -38,7 +38,7 @@ __int64 FxMultiBridge_Destructor_179330(_QWORD* a1)
   if (v5 != 0) {
     v6 = *v4;
     a1[14] = v5;
-    (*(void (**)(__int64))(*(_QWORD*)v6 + 24LL))(v6);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v6 + 24LL))(v6, (__int64)v5);
   }
   return GameRoutine_2af380(a1);
 }

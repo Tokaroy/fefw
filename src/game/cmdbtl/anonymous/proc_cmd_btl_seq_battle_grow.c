@@ -79,6 +79,43 @@ __int64 GameRoutine_1a0b950(_QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate_alt2(__int64, __int64, __int64,
                                             unsigned int);
 __int64 game_cmdbtl_anonymous_ProcCmdBtlSeqBattleGrow_UpdateLearn(__int64* a1);
+__int64 game_cmdbtl_anonymous_fa5440(__int64 result);
+
+__int64 game_cmdbtl_anonymous_fa5440(__int64 result)
+{
+
+#pragma clang fp contract(on)
+
+  int v1;
+  __int64 v2;
+
+  if (*(int*)(result + 176) <
+      (unsigned __int64)((__int64)(*(_QWORD*)(result + 160) -
+                                   *(_QWORD*)(result + 152)) >>
+                         4)) {
+    v1 = 2;
+  }
+  else {
+    v1 = 3;
+  }
+  v2 = *(_QWORD*)(result + 8);
+  if (v2 != 0) {
+    while (1) {
+      if (*(_BYTE*)v2 == 2) {
+        if (*(_DWORD*)(v2 + 32) == v1) {
+          *(_QWORD*)(result + 16) = v2;
+          *(_WORD*)(result + 136) &= ~0x80u;
+          return result;
+        }
+      }
+      else if (*(_BYTE*)v2 == 0) {
+        return result;
+      }
+      v2 += 64;
+    }
+  }
+  return result;
+}
 
 __int64 game_cmdbtl_anonymous_ProcCmdBtlSeqBattleGrow_UpdateLearn(__int64* a1)
 {

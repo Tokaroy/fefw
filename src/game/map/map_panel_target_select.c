@@ -47,8 +47,8 @@ extern _UNKNOWN* GameData_212c958;
 extern __int64 GameData_221fdd8;
 void GameRoutine_f172c0(float, __int64, _QWORD*, __int64);
 void MapPanelTargetSelect_Unknown4(__int64 a1);
-__int64 GameRoutine_fcacb0(__int64, __int64, __int64, __int64, __int64,
-                           __int16);
+__int64 GameRoutine_fcacb0(__int64, __int64, __int64, __int64, __int64, __int16,
+                           __int64);
 void nn_mem_StandardAllocator_Free_alt2(__int64, __int64);
 double GameRoutine_f54fe0_alt1(float32x4_t* result);
 
@@ -266,7 +266,8 @@ LABEL_32:
     }
     (*(void (**)(__int64))(*f_.v60 + v28))((__int64)f_.v60);
   LABEL_49:
-    GameRoutine_fcacb0(a1, (__int64)f_.v61, 1, v24, v25, v27);
+    GameRoutine_fcacb0(a1, (__int64)f_.v61, 1, v24, v25, v27,
+                       (__int64)GameData_212c958);
     if ((atomic_load_explicit((atomic_uchar* volatile)&GameData_21a6130,
                               memory_order_acquire) &
          1) == 0 &&

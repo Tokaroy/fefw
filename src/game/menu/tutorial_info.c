@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_16e0e00(void);
+__int64 GameRoutine_16e0e00(_QWORD*);
 __int64 GameRoutine_17e5830(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_17e6660(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_17e67b0(_QWORD);
@@ -300,7 +300,7 @@ __int64 TutorialInfo_Unknown114(__int64 a1)
     return 3;
   }
   else {
-    return GameRoutine_16e0e00();
+    return GameRoutine_16e0e00((_QWORD*)a1);
   }
 }
 

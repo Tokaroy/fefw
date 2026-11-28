@@ -11,11 +11,11 @@ __int64 GameRoutine_574580(_QWORD, _QWORD);
 __int64 GameRoutine_575670(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_5756e0(_QWORD, _QWORD);
 __int64 GameRoutine_576c10(_QWORD);
-__int64 GameRoutine_576c20(_QWORD);
+__int64 GameRoutine_576c20(_QWORD, __int64);
 __int64 GameRoutine_576ce0(_QWORD, _QWORD);
 __int64 GameRoutine_576d40(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_576ec0(_QWORD);
-__int64 GameRoutine_576f40(_QWORD);
+__int64 GameRoutine_576ec0(_QWORD, __int64, __int64);
+__int64 GameRoutine_576f40(_QWORD, __int64, __int64);
 __int64 GameRoutine_579180(_QWORD);
 __int64 GameRoutine_5791a0(_QWORD);
 __int64 GameRoutine_597120(_QWORD);
@@ -30,11 +30,11 @@ __int64 GameRoutine_59e5a0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_59e640(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_59e700(_QWORD, _QWORD);
 __int64 GameRoutine_59ed60(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_5fe3b0(void);
+__int64 GameRoutine_5fe3b0(__int64);
 __int64 nn_util_SNPrintf(_QWORD, _QWORD, const char*, ...);
 extern __int64* GameData_2136148;
 __int64 MultiArcResourceAccessor_DeletingDestructor(_QWORD* a1);
-__int64 MultiArcResourceAccessor_Unknown7(__int64 a1, __int64 a2);
+void MultiArcResourceAccessor_Unknown7(__int64 a1, __int64 a2);
 _QWORD* MultiArcResourceAccessor_574050(__int64 a1, __int64 a2);
 __int64* MultiArcResourceAccessor_5740a0(__int64 a1, __int64 a2);
 __int64 MultiArcResourceAccessor_Unknown8(__int64 a1, _QWORD* a2, int a3,
@@ -76,6 +76,7 @@ __int64 nn_ui2d_5756e0(__int64, const char*);
 int memcmp(__int64, __int64, unsigned __int64);
 unsigned __int64 strlen(const char*);
 __int64 MultiArcResourceAccessor_574580(__int64 a1, const char* a2);
+__attribute__((noinline)) void MultiArcResourceAccessor_597230(__int64 a1);
 
 __int64 MultiArcResourceAccessor_DeletingDestructor(_QWORD* a1)
 {
@@ -86,7 +87,7 @@ __int64 MultiArcResourceAccessor_DeletingDestructor(_QWORD* a1)
   return GameRoutine_597120(a1);
 }
 
-__int64 MultiArcResourceAccessor_Unknown7(__int64 a1, __int64 a2)
+void MultiArcResourceAccessor_Unknown7(__int64 a1, __int64 a2)
 {
   __int64* v2;
   __int64* v3;
@@ -104,13 +105,13 @@ __int64 MultiArcResourceAccessor_Unknown7(__int64 a1, __int64 a2)
       v10 = (_QWORD*)v2[2];
       v10[23] = 0;
       v10[24] = 0;
-      GameRoutine_576c20(v10 + 16);
+      GameRoutine_576c20(v10 + 16, a2);
       GameRoutine_59e100(v10 + 18, a2);
       GameRoutine_597ae0(v10 + 20, a2);
       v11 = v10[22];
       if (v11 != 0) {
         if (*(_QWORD*)(v11 + 72) == *(_QWORD*)(v11 + 64)) {
-          GameRoutine_5fe3b0();
+          GameRoutine_5fe3b0((*(_QWORD*)(v11 + 64)));
         }
         *(_QWORD*)(v11 + 72) = 0;
         v10[22] = 0;
@@ -125,10 +126,10 @@ __int64 MultiArcResourceAccessor_Unknown7(__int64 a1, __int64 a2)
       v2 = v9;
     } while (v9 != v3);
   }
-  GameRoutine_576c20(a1 + 24);
+  GameRoutine_576c20(a1 + 24, a2);
   GameRoutine_59e100(a1 + 40, a2);
   GameRoutine_597ae0(a1 + 56, a2);
-  return a1;
+  MultiArcResourceAccessor_597230(a1);
 }
 
 _QWORD* MultiArcResourceAccessor_574050(__int64 a1, __int64 a2)
@@ -750,42 +751,10 @@ __int64 MultiArcResourceAccessor_574e40(__int64 a1, unsigned int a2, __int64 a3,
   __int64 v4;
   __int64 v5;
   __int64 v9;
-  int v10;
   unsigned int v11;
-  int v12;
   unsigned int v13;
   __int64 v14;
-  _QWORD v16[2];
-  __int64 v17;
-  __int64 v18;
-  __int64 v19;
-  __int64 v20;
-  __int64 v21;
-  __int64 v22;
-  __int64 v23;
-  __int64 v24;
-  __int64 v25;
-  __int64 v26;
-  __int64 v27;
-  __int64 v28;
-  __int64 v29;
-  __int64 v30;
-  __int64 v31;
-  __int64 v32;
-  __int64 v33;
-  __int64 v34;
-  __int64 v35;
-  __int64 v36;
-  __int64 v37;
-  __int64 v38;
-  __int64 v39;
-  __int64 v40;
-  __int64 v41;
-  __int64 v42;
-  __int64 v43;
-  __int64 v44;
-  __int64 v45;
-  __int64 v46;
+  _QWORD v16[32];
   char v47[16];
 
   v4 = *(_QWORD*)(a1 + 16);
@@ -793,119 +762,55 @@ __int64 MultiArcResourceAccessor_574e40(__int64 a1, unsigned int a2, __int64 a3,
   if (v4 == a1 + 8) {
     return 0;
   }
+
   while (1) {
     v9 = *(_QWORD*)(v4 + 16);
-    v45 = 0;
-    v46 = 0;
-    v43 = 0;
-    v44 = 0;
-    v41 = 0;
-    v42 = 0;
-    v39 = 0;
-    v40 = 0;
-    v37 = 0;
-    v38 = 0;
-    v35 = 0;
-    v36 = 0;
-    v33 = 0;
-    v34 = 0;
-    v31 = 0;
-    v32 = 0;
-    v29 = 0;
-    v30 = 0;
-    v27 = 0;
-    v28 = 0;
-    v25 = 0;
-    v26 = 0;
-    v23 = 0;
-    v24 = 0;
-    v10 = *(unsigned __int8*)(v9 + 64);
+    memset(v16, 0, sizeof(v16));
     strcpy(v47, "bgsh");
-    v21 = 0;
-    v22 = 0;
-    v19 = 0;
-    v20 = 0;
-    v17 = 0;
-    v18 = 0;
-    v16[0] = 0;
-    v16[1] = 0;
-    if (v10 == 46 && *(_BYTE*)(v9 + 65) == 0) {
+    if (*(_BYTE*)(v9 + 64) == 46 && *(_BYTE*)(v9 + 65) == 0) {
       nn_util_SNPrintf(v16, 255, "%s/%s", v47, "__ArchiveShader.bnsh");
-      v11 = GameRoutine_5756e0(v9 + 8, v16);
-      if (v11 == -1) {
-        goto LABEL_15;
-      }
     }
     else {
       nn_util_SNPrintf(v16, 255, "%s/%s/%s", (const char*)(v9 + 64), v47,
                        "__ArchiveShader.bnsh");
-      v11 = GameRoutine_5756e0(v9 + 8, v16);
-      if (v11 == -1) {
-        goto LABEL_15;
-      }
     }
+
+    v11 = GameRoutine_5756e0(v9 + 8, v16);
+    if (v11 == -1) {
+      goto LABEL_15;
+    }
+
     v16[0] = 0;
     if (GameRoutine_575670(v9 + 8, v16, v11) == 0) {
       goto LABEL_15;
     }
-    v45 = 0;
-    v46 = 0;
-    v43 = 0;
-    v44 = 0;
-    v41 = 0;
-    v42 = 0;
-    v39 = 0;
-    v40 = 0;
-    v37 = 0;
-    v38 = 0;
-    v35 = 0;
-    v36 = 0;
-    v33 = 0;
-    v34 = 0;
-    v31 = 0;
-    v32 = 0;
-    v29 = 0;
-    v30 = 0;
-    v27 = 0;
-    v28 = 0;
-    v25 = 0;
-    v26 = 0;
-    v23 = 0;
-    v24 = 0;
-    v12 = *(unsigned __int8*)(v9 + 64);
+
+    memset(v16, 0, sizeof(v16));
     strcpy(v47, "bgsh");
-    v21 = 0;
-    v22 = 0;
-    v19 = 0;
-    v20 = 0;
-    v17 = 0;
-    v18 = 0;
-    v16[0] = 0;
-    v16[1] = 0;
-    if (v12 != 46 || *(_BYTE*)(v9 + 65) != 0) {
+    if (*(_BYTE*)(v9 + 64) == 46 && *(_BYTE*)(v9 + 65) == 0) {
+      nn_util_SNPrintf(v16, 255, "%s/%s", v47, "__ArchiveShader.bushvt");
+    }
+    else {
       nn_util_SNPrintf(v16, 255, "%s/%s/%s", (const char*)(v9 + 64), v47,
                        "__ArchiveShader.bushvt");
-      v13 = GameRoutine_5756e0(v9 + 8, v16);
-      if (v13 != -1) {
-        break;
-      }
-      goto LABEL_3;
     }
-    nn_util_SNPrintf(v16, 255, "%s/%s", v47, "__ArchiveShader.bushvt");
+
     v13 = GameRoutine_5756e0(v9 + 8, v16);
     if (v13 != -1) {
       break;
     }
-  LABEL_3:
+
     if ((unsigned int)GameRoutine_59ed60(0, a2, a3, a4) != -1) {
       return *(_QWORD*)(v4 + 16);
     }
+
   LABEL_15:
     v4 = *(_QWORD*)(v4 + 8);
     if (v4 == v5) {
       return 0;
     }
   }
+
   v16[0] = 0;
   v14 = GameRoutine_575670(v9 + 8, v16, v13);
   if ((unsigned int)GameRoutine_59ed60(v14, a2, a3, a4) == -1) {
@@ -921,12 +826,12 @@ __int64 MultiArcResourceAccessor_Unknown3(__int64 a1, __int64 a2, __int64 a3)
   __int64 i;
   __int64 v9;
 
-  GameRoutine_576ec0(a1 + 24);
+  GameRoutine_576ec0(a1 + 24, (__int64)a2, a3);
   result = GameRoutine_59e5a0(a1 + 40, a2, a3);
   v7 = a1 + 8;
   for (i = *(_QWORD*)(a1 + 16); i != v7; i = *(_QWORD*)(i + 8)) {
     v9 = *(_QWORD*)(i + 16);
-    GameRoutine_576ec0(v9 + 128);
+    GameRoutine_576ec0(v9 + 128, (__int64)a2, a3);
     result = GameRoutine_59e5a0(v9 + 144, a2, a3);
   }
   return result;
@@ -939,12 +844,12 @@ __int64 MultiArcResourceAccessor_Unknown4(__int64 a1, __int64 a2, __int64 a3)
   __int64 i;
   __int64 v9;
 
-  GameRoutine_576f40(a1 + 24);
+  GameRoutine_576f40(a1 + 24, (__int64)a2, a3);
   result = GameRoutine_59e640(a1 + 40, a2, a3);
   v7 = a1 + 8;
   for (i = *(_QWORD*)(a1 + 16); i != v7; i = *(_QWORD*)(i + 8)) {
     v9 = *(_QWORD*)(i + 16);
-    GameRoutine_576f40(v9 + 128);
+    GameRoutine_576f40(v9 + 128, (__int64)a2, a3);
     result = GameRoutine_59e640(v9 + 144, a2, a3);
   }
   return result;
@@ -993,6 +898,15 @@ __int64 MultiArcResourceAccessor_Unknown20(__int64* a1, __int64 a2, __int64 a3)
     return 0;
   }
   return v9;
+}
+
+// The original calls this empty function out of line.
+__attribute__((noinline)) void MultiArcResourceAccessor_597230(__int64 a1)
+{
+
+#pragma clang fp contract(on)
+
+  ;
 }
 
 #pragma GCC visibility pop

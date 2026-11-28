@@ -274,7 +274,7 @@ __int64 GameRoutine_6e5a40(_QWORD, _QWORD, _QWORD);
 
 __int64 GameRoutine_7a8520(_QWORD, _QWORD);
 
-__int64 GameRoutine_8a2b00(void);
+__int64 GameRoutine_8a2b00(__int64);
 
 void __attribute__((noreturn)) GameRoutine_8a5530(_QWORD, _QWORD);
 
@@ -614,7 +614,7 @@ __int64 GameHr_170acf0(_QWORD* a1)
 
   result = a1[11];
   if (result != 0) {
-    v3 = GameRoutine_8a2b00();
+    v3 = GameRoutine_8a2b00(result);
     v4 = a1[7];
     if (v4 != 0) {
       v5 = GameRoutine_1a0a0c0(v4);

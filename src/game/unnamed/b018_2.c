@@ -92,7 +92,7 @@ extern __int64 GameData_2244608;
 extern __int64 GameData_224ae20;
 extern __int64 GameData_2265ee0;
 __attribute__((swiftcall)) void GameRoutine_103a420(PSEUDO_X8, _QWORD);
-__int64 GameRoutine_108c760(void);
+__int64 GameRoutine_108c760(int);
 __int64 GameRoutine_108c8a0(_QWORD);
 __attribute__((swiftcall)) void GameRoutine_112d860(PSEUDO_X8, _QWORD);
 __int64 GameRoutine_112daa0(_QWORD);
@@ -102,7 +102,7 @@ __int64 GameRoutine_138ea40(_QWORD, _QWORD);
 __attribute__((swiftcall)) void GameRoutine_13910f0(PSEUDO_X8, _QWORD);
 __int64 GameRoutine_13923a0(void);
 __int64 GameRoutine_13e0e80(__int64, __int64, int);
-__int64 GameRoutine_13e36c0(_QWORD);
+__int64 GameRoutine_13e36c0(_QWORD, __int64);
 void __attribute__((noreturn)) GameRoutine_13eb280(_QWORD, _QWORD);
 __int64 GameRoutine_140c760(_QWORD, _QWORD);
 __attribute__((swiftcall)) void GameRoutine_140d860(PSEUDO_X8, _QWORD);
@@ -2847,7 +2847,7 @@ __int64 GameHr_13dcfa0(__int64 a1, __int64 a2)
     v5 = *(_QWORD*)(v3 + 8 * v2);
   }
   *(_QWORD*)(a1 + 272) = v5;
-  return GameRoutine_13e36c0(a1 + 312);
+  return GameRoutine_13e36c0(a1 + 312, v5);
 }
 
 __int64 GameHr_13e11c0(__int64 a1)
@@ -4630,6 +4630,7 @@ __int64 GameHr_1413100(__int64 a1)
   __int64 result;
 
   v2 = *(_QWORD*)(*(_QWORD*)(a1 + 80) + 40LL);
+  (void)*(volatile __int64*)(*(_QWORD*)(*(_QWORD*)(a1 + 80) + 32LL) + 8);
   v3 = *(_QWORD*)(v2 + 392);
   v4 = *(_QWORD*)(v2 + 400);
   if (v4 != 0) {
@@ -5914,7 +5915,7 @@ __int64 GameHr_142af20(int a1)
   int v13;
   int v14;
 
-  if ((GameRoutine_108c760() & 1) == 0) {
+  if ((GameRoutine_108c760(a1) & 1) == 0) {
     v3 = 0;
   LABEL_8:
     LODWORD(v2) = 0;

@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_658c00(_QWORD);
-__int64 MapInfo_825790(void);
+__int64 MapInfo_825790(_QWORD*);
 __int64 game_ProcInst_Unregister(_QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 extern __int64 (*game_ProcInst_vtable[])();
@@ -26,7 +26,7 @@ __int64 ProcMapSeqHistory_Destructor(__int64 a1)
 
   *(_QWORD*)a1 = game_map_anonymous_ProcMapSeqHistory_vtable;
   if (GameData_21cd128 != 0) {
-    MapInfo_825790();
+    MapInfo_825790((_QWORD*)GameData_21cd128);
   }
   v2 = GameData_21cd138;
   v3 = *(_DWORD*)(GameData_21cd138 + 16) - 1;

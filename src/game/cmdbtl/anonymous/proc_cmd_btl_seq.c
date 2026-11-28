@@ -1,5 +1,7 @@
 #include "decomp/pseudo_helpers.h"
 
+#include "decomp/pseudo_float.h"
+
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_667c80(_QWORD);
@@ -237,6 +239,10 @@ void __attribute__((noreturn)) GameRoutine_60a210();
 void __attribute__((noreturn)) GameRoutine_688200();
 void __attribute__((noreturn)) GameRoutine_e66f80();
 void ProcCmdBtlSeq_e65480(__int64 a1);
+__int64 game_809dc0(__int64, _QWORD*, float);
+extern _UNKNOWN* GameData_212c960;
+extern __int64 game_ProcFadeView_instance_;
+__int64 ProcCmdBtlSeq_e66220(__n128 a1);
 
 const char* ProcCmdBtlSeq_e64090(__int64 a1)
 {
@@ -2238,6 +2244,56 @@ void ProcCmdBtlSeq_e661c0()
     GameRoutine_80f640((GameData_2216820 & 0x20) == 0);
     *(_BYTE*)(v0 + 9) = 0;
   }
+}
+
+__int64 ProcCmdBtlSeq_e66220(__n128 a1)
+{
+
+#pragma clang fp contract(on)
+
+#pragma clang fp contract(off)
+  __int64 v1;
+  unsigned __int64 v2;
+  __n128* v3;
+  __n128 v4;
+  __int64 result;
+  __n128 v6;
+
+  result = COERCE_AS(__typeof__(result),
+                     PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
+  v4 = COERCE_AS(__typeof__(v4), PSEUDO_REGISTER(__n128, "v0", "=w"));
+  v1 = game_ProcFadeView_instance_;
+  if (game_ProcFadeView_instance_ != 0) {
+    v2 = game_ProcFadeView_instance_ +
+         ((unsigned __int64)*(unsigned __int8*)(game_ProcFadeView_instance_ +
+                                                480)
+          << 6);
+    if (*(float*)(v2 + 172) == *(float*)(v2 + 168) &&
+        (v3 = (__n128*)(v2 + 160),
+         a1 = ((__n128 (*)(unsigned __int64)) *
+               (_QWORD*)(*(_QWORD*)(v2 + 160) + 16LL))(v2 + 160),
+         LANES128(a1).n128_f32[3] == 0x1.0000000000000p+0f)) {
+      if (LANES128(*(v3)).n128_f32[3] == LANES128(*(v3)).n128_f32[2]) {
+        (*(void (**)(__n128*))(LANES128(*(v3)).n128_u64[0] + 16))(v3),
+            result = COERCE_AS(__typeof__(result),
+                               PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
+            v4 = COERCE_AS(__typeof__(v4), PSEUDO_REGISTER(__n128, "v0", "=w"));
+      }
+      else {
+        v4 = v3[3];
+      }
+      v6 = v4;
+      PSEUDO_LOW_LANE128(v4, n128_u32,
+                         COERCE_UNSIGNED_INT((float)(0x1.0000000000000p-2f)));
+      return game_809dc0(v1, &v6, LANES128(v4).n128_f32[0]);
+    }
+    else {
+      LANES128(a1).n128_u32[0] =
+          COERCE_UNSIGNED_INT((float)(0x1.0000000000000p-2f));
+      return game_809dc0(v1, GameData_212c960, LANES128(a1).n128_f32[0]);
+    }
+  }
+  return result;
 }
 
 __int64 ProcCmdBtlSeq_e662f0()

@@ -77,7 +77,7 @@ __attribute__((swiftcall)) void collision_670c60(PSEUDO_X8, float32x4_t* result,
                                                  float32x4_t*, __int64);
 __int64 BattleInfo_79c940(__int64, unsigned int*);
 __int64 GameRoutine_1a09d20(_QWORD, _QWORD);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 GameRoutine_747df0(__int64, int, int, unsigned __int8);
 __int64 GameRoutine_74cd60(__int64*);
 __int64 GameRoutine_9ba840_alt1(__int64*) __asm__("GameRoutine_9ba840");
@@ -187,6 +187,8 @@ void nn_mem_StandardAllocator_Free_alt3(__int64, __int64);
 void __attribute__((noreturn)) GameRoutine_60a310_alt1();
 float BattleArea_8bce30_alt1(float32x2_t*, double, double, long double, double,
                              long double, long double);
+extern _UNKNOWN* GameData_1f50948;
+extern __int64 (*GameData_212e358[2])();
 
 __n128 BattleArea_8b9d00(__int64 a1)
 {
@@ -1068,7 +1070,8 @@ LABEL_102:
        1) == 0 &&
       __cxa_guard_acquire_alt1((__int64)&GameData_21fde98) != 0) {
     Registration_a5aca0_alt1((__int64)&GameData_21fdd90);
-    GameRoutine_2b0();
+    GameRoutine_2b0((__int64)GameData_212e358[0], (__int64)&GameData_21fdd90,
+                    (__int64)&GameData_1f50948);
     __cxa_guard_release_alt1((__int64)&GameData_21fde98);
   }
   v69 = *(unsigned __int8*)(*GameData_212ce98[0] + 29);
@@ -2020,7 +2023,8 @@ LABEL_406:
          1) == 0 &&
         __cxa_guard_acquire_alt1((__int64)&GameData_21fde98) != 0) {
       Registration_a5aca0_alt1((__int64)&GameData_21fdd90);
-      GameRoutine_2b0();
+      GameRoutine_2b0((__int64)GameData_212e358[0], (__int64)&GameData_21fdd90,
+                      (__int64)&GameData_1f50948);
       __cxa_guard_release_alt1((__int64)&GameData_21fde98);
     }
     v273 = *(_DWORD*)(v9 + 36);

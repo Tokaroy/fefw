@@ -66,7 +66,7 @@ __int64 CharacterActor_17fe9d0(__int64, __int64*, unsigned __int8*, char);
 __int64 GameRoutine_1075a00(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_10761d0(_QWORD);
 __int64 GameRoutine_1a09ce0(_QWORD, _QWORD, _QWORD);
-__int64 MapAnimModule_c0a840(void);
+__int64 MapAnimModule_c0a840(__int64);
 __int64 fw_text_String_CopyTerminated(_QWORD, _QWORD, _QWORD);
 extern __int64 fw_memory_g_heap_manager;
 void __attribute__((noreturn)) String_60a1d0(_QWORD);
@@ -1398,7 +1398,7 @@ __int64 CharacterActor_17ff8a0(__int64 result)
               break;
             }
           }
-          result = MapAnimModule_c0a840();
+          result = MapAnimModule_c0a840(result);
           v13 = result;
           if (result == 0) {
             return result;

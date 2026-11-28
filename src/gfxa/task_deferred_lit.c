@@ -1094,8 +1094,7 @@ __int64 TaskDeferredLit_b58ad0(__int64 a1, _QWORD** a2, _QWORD* a3, __int64* a4,
   __int64 v35;
   __int64 v36;
 
-  v12 = COERCE_AS(__typeof__(v12),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v12 = COERCE_AS(__typeof__(v12), (unsigned long long)(a2));
   ((void (*)(__int64, __int64))*GameData_212e738)(*a4 + 8, 49),
       v12 = COERCE_AS(__typeof__(v12),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -1273,8 +1272,7 @@ __int64 TaskDeferredLit_b58e40(__int64 a1, _QWORD** a2, _QWORD* a3, __int64* a4,
   __int64 v40;
   __int64 v41;
 
-  v12 = COERCE_AS(__typeof__(v12),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v12 = COERCE_AS(__typeof__(v12), (unsigned long long)(a2));
   ((void (*)(__int64, __int64))*GameData_212e738)(*a4 + 8, 49),
       v12 = COERCE_AS(__typeof__(v12),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));

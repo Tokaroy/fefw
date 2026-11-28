@@ -13,7 +13,7 @@ __int64 ControlCreator_13633c0(__int64 result);
 __int64 GameRoutine_143d720(unsigned int*, __int16*);
 __int64 GameRoutine_143e1c0(unsigned int*);
 __int64 GameRoutine_1586d80(__int64, _DWORD*, _DWORD*, __int64, char, char,
-                            char, __int64);
+                            char, __int64, char, char, char);
 __int64 GameRoutine_1840a20(__int64, unsigned int, __int64, unsigned __int8,
                             char);
 __int64 GameRoutine_1a0b940(__int64, __int64, unsigned __int64);
@@ -42,7 +42,7 @@ __int64 ui_LayoutAccessor_FindPane(__int64*, __int64);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
 __int64 ui_LayoutAccessor_SetPaneVisible(__int64 result, __int64, char);
 bool GameRoutine_143dac0(unsigned int*);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* game_ffe140(unsigned int, const char*);
 char* game_ffe4c0(unsigned int, const char*);
 char* game_util_Format(const char*, ...);
@@ -407,7 +407,7 @@ void game_hub_anonymous_169b9e0(__int64 a1, __int64* a2)
   f_.v135 = 0xFFFF0006FFFF0005LL;
   f_.v149 = 8;
   f_.v136 = 0xFFFF0008FFFF0007LL;
-  v7 = GameRoutine_a4dbe0(v5, "MID_FastTravelMenu_Action", 0);
+  v7 = GameRoutine_a4dbe0(v5, "MID_FastTravelMenu_Action", 0, &f_.v132);
   if (v7 != nullptr) {
     v8 = (__int64)v7;
     v9 = ui_LayoutAccessor_FindTextBox(a2, (__int64)"L_Info/T_Title");
@@ -536,7 +536,7 @@ void game_hub_anonymous_169b9e0(__int64 a1, __int64* a2)
     f_.v135 = 0xFFFF0006FFFF0005LL;
     f_.v149 = 8;
     f_.v136 = 0xFFFF0008FFFF0007LL;
-    v95 = GameRoutine_a4dbe0(v94, "MID_Sys_Empty", 0);
+    v95 = GameRoutine_a4dbe0(v94, "MID_Sys_Empty", 0, &f_.v132);
     if (v95 != nullptr) {
       v96 = (__int64)v95;
       v97 = ui_LayoutAccessor_FindTextBox(v93, (__int64)"T_Txt");
@@ -1047,7 +1047,7 @@ void game_hub_anonymous_169d700(_QWORD* a1, __int64* a2)
     f_.v76 = GameData_204e798;
     f_.v77 = (char*)&f_.v75;
     GameRoutine_1586d80((__int64)a2, (_DWORD*)v10, (_DWORD*)(v10 + 16),
-                        (__int64)&f_.v76, 1, 0, 0, v9);
+                        (__int64)&f_.v76, 1, 0, 0, v9, 0, 0, 0);
     if (f_.v80 == (__int64*)&f_.v76) {
       v11 = 32;
     }
@@ -1097,7 +1097,8 @@ void game_hub_anonymous_169d700(_QWORD* a1, __int64* a2)
         f_.v79 = 0xFFFF0006FFFF0005LL;
         f_.v93 = 8;
         f_.v80 = (__int64*)0xFFFF0008FFFF0007LL;
-        v48 = GameRoutine_a4dbe0(v47, "MID_FastTravelMenu_ScoutCondition", 0);
+        v48 = GameRoutine_a4dbe0(v47, "MID_FastTravelMenu_ScoutCondition", 0,
+                                 &f_.v76);
         if (v48 != nullptr) {
           v49 = (__int64)v48;
           v50 = ui_LayoutAccessor_FindTextBox(a2, (__int64)"L_Info/T_Title");
@@ -1126,7 +1127,7 @@ void game_hub_anonymous_169d700(_QWORD* a1, __int64* a2)
         f_.v79 = 0xFFFF0006FFFF0005LL;
         f_.v93 = 8;
         f_.v80 = (__int64*)0xFFFF0008FFFF0007LL;
-        v51 = GameRoutine_a4dbe0(v47, "MID_ScoutInfo_Profile", 0);
+        v51 = GameRoutine_a4dbe0(v47, "MID_ScoutInfo_Profile", 0, &f_.v76);
         if (v51 != nullptr) {
           v52 = (__int64)v51;
           v53 = ui_LayoutAccessor_FindTextBox(a2, (__int64)"L_Info/T_Title");
@@ -1158,7 +1159,7 @@ void game_hub_anonymous_169d700(_QWORD* a1, __int64* a2)
             f_.v79 = 0xFFFF0006FFFF0005LL;
             f_.v93 = 8;
             f_.v80 = (__int64*)0xFFFF0008FFFF0007LL;
-            v59 = GameRoutine_a4dbe0(v58, v57, 0);
+            v59 = GameRoutine_a4dbe0(v58, v57, 0, &f_.v76);
             if (v59 == nullptr) {
               goto LABEL_90;
             }
@@ -1316,7 +1317,7 @@ LABEL_52:
   f_.v77 = (char*)0xFFFF0001FFFF0000LL;
   f_.v78 = 0xFFFF0004FFFF0002LL;
   f_.v79 = 0xFFFF0006FFFF0005LL;
-  v33 = GameRoutine_a4dbe0(v32, v29, 0);
+  v33 = GameRoutine_a4dbe0(v32, v29, 0, &f_.v76);
   if (v33 != nullptr) {
     v34 = (__int64)v33;
     v35 = ui_LayoutAccessor_FindTextBox(a2, (__int64)"T_Scout");
@@ -1343,7 +1344,7 @@ LABEL_52:
   f_.v79 = 0xFFFF0006FFFF0005LL;
   f_.v80 = (__int64*)0xFFFF0008FFFF0007LL;
   f_.v93 = 8;
-  v37 = GameRoutine_a4dbe0(v36, "MID_ScoutInfo_Profile", 0);
+  v37 = GameRoutine_a4dbe0(v36, "MID_ScoutInfo_Profile", 0, &f_.v76);
   if (v37 != nullptr) {
     v38 = (__int64)v37;
     v39 = ui_LayoutAccessor_FindTextBox(a2, (__int64)"L_Info/T_Title");
@@ -1375,7 +1376,7 @@ LABEL_52:
     f_.v79 = 0xFFFF0006FFFF0005LL;
     f_.v93 = 8;
     f_.v80 = (__int64*)0xFFFF0008FFFF0007LL;
-    v45 = GameRoutine_a4dbe0(v44, v43, 0);
+    v45 = GameRoutine_a4dbe0(v44, v43, 0, &f_.v76);
     if (v45 == nullptr) {
       goto LABEL_99;
     }

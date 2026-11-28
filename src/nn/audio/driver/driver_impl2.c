@@ -23,8 +23,7 @@ __int64 nn_audio_driver_detail_GetPhysicalMemoryRegionGroupNameImpl(__int64 a1,
   __int64 v12;
   _BYTE v13[80];
 
-  v5 = COERCE_AS(__typeof__(v5),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v5 = COERCE_AS(__typeof__(v5), (unsigned long long)(a2));
   v4 = ({
     unsigned __int128 r_ =
         nn_audio_driver_detail_GetPhysicalMemoryGroupDescriptor_plt_pair();

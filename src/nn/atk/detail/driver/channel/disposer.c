@@ -5,7 +5,7 @@
 __int64 GameRoutine_2a6df0(_QWORD);
 __int64 GameRoutine_2a70d0(_QWORD, _QWORD);
 __int64 GameRoutine_2a7620(_QWORD);
-__int64 GameRoutine_2a76e0(void);
+__int64 GameRoutine_2a76e0(__int64);
 __int64 GameRoutine_2a9e00(_QWORD);
 unsigned __int64 GameRoutine_2a5720(unsigned __int64 result, int);
 unsigned __int64 Disposer_Unknown2(unsigned __int64 result, unsigned __int64 a2,
@@ -78,7 +78,7 @@ unsigned __int64 Disposer_Unknown2(unsigned __int64 result, unsigned __int64 a2,
         }
         v22 = *(_QWORD*)(v20 + 400);
         if (v22 != 0) {
-          GameRoutine_2a76e0();
+          GameRoutine_2a76e0(v22);
           v22 = GameRoutine_2a7620(*(_QWORD*)(v20 + 400));
           *(_QWORD*)(v20 + 400) = 0;
           *(_WORD*)(v20 + 192) = 0;

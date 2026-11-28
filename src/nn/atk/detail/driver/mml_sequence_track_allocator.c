@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_293b30(void);
+__int64 GameRoutine_293b30(_QWORD*);
 __int64 GameRoutine_2a4da0(_QWORD);
 __int64 GameRoutine_2a4dc0(_QWORD, _QWORD);
 __int64 MmlSequenceTrackAllocator_Unknown2(__int64 a1, __int64 a2);
@@ -17,7 +17,7 @@ __int64 MmlSequenceTrackAllocator_Unknown2(__int64 a1, __int64 a2)
   result = GameRoutine_2a4da0(a1 + 16);
   if (result != 0) {
     v5 = result;
-    GameRoutine_293b30();
+    GameRoutine_293b30((_QWORD*)v5);
     *(_QWORD*)(v5 + 600) = a2;
     *(_QWORD*)(v5 + 616) = *(_QWORD*)(a1 + 8);
     return v5;

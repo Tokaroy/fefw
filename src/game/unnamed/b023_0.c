@@ -240,7 +240,7 @@ __int64 GameRoutine_1a0b940(_QWORD, _QWORD, _QWORD);
 
 __int64 GameRoutine_1a0b950(_QWORD, _QWORD, _QWORD);
 
-__int64 GameRoutine_58f8a0(void);
+__int64 GameRoutine_58f8a0(__int64);
 
 __int64 GameRoutine_58fac0(_QWORD, _QWORD);
 
@@ -484,6 +484,7 @@ _QWORD* GameHr_171ad80(_QWORD* result, __int16* a2, __int64 a3)
 __int64* GameHr_171afa0(__int64* result, __int64 a2, unsigned int a3)
 {
   __int64 v3;
+  __int64 v4;
   __int64* v5;
   int v6;
   int v7;
@@ -513,9 +514,9 @@ __int64* GameHr_171afa0(__int64* result, __int64 a2, unsigned int a3)
     }
     v9 = (int)(float)(v8 * 30.0) % 30;
     v10 = GameRoutine_155f480(v3, &GameData_1ac6c8b);
-    if (v10 != 0 && GameRoutine_1a0a6c0(v10, GameData_212d670[0],
-                                        GameData_212d678[0], 0) != 0) {
-      v11 = GameRoutine_58f8a0();
+    if (v10 != 0 && (v4 = GameRoutine_1a0a6c0(v10, GameData_212d670[0],
+                                              GameData_212d678[0], 0)) != 0) {
+      v11 = GameRoutine_58f8a0(v4);
       if (v11 != 0 && a3 < ((*(_DWORD*)(v11 + 20) >> 2) & 3u)) {
         v12 = -1.0;
         if (v9 > 15) {
@@ -2850,6 +2851,7 @@ __int64 GameHr_17372e0(_QWORD* a1, __int64 a2, int a3, __int64* a4, __int64 a5)
   __int64 v41;
   __int64 v42;
   __int64 v43;
+  bool v50;
   _QWORD v44[2];
   struct {
     __int64 v45;
@@ -2904,11 +2906,21 @@ __int64 GameHr_17372e0(_QWORD* a1, __int64 a2, int a3, __int64* a4, __int64 a5)
     }
     if (v16 != 0 && v17 != 0) {
       v18 = GameRoutine_1a0a0c0(*(_QWORD*)(v17 + 8));
-      if (v18 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v18 + 8),
-                                       0xFFFFFFFFFFFFFFFFLL) == 0) {
-        v19 = v18;
-        (*(void (**)(__int64))(*(_QWORD*)v18 + 16LL))(v18);
-        GameRoutine_1a09c50(v19);
+      v50 = 1;
+      if (v18 != 0) {
+        v19 = *(_QWORD*)v17;
+        if (v19 != 0) {
+          v50 = (*(_BYTE*)(v19 + 24) != 0 ? v19 + 152 : 0) !=
+                *(_QWORD*)(v17 + 16);
+        }
+        if (atomic_fetch_add((atomic_ullong* volatile)(v18 + 8),
+                             0xFFFFFFFFFFFFFFFFLL) == 0) {
+          (*(void (**)(__int64))(*(_QWORD*)v18 + 16LL))(v18);
+          GameRoutine_1a09c50(v18);
+        }
+      }
+      if (v50) {
+        (void)*(volatile __int64*)(*(_QWORD*)(v17 + 8) + 8);
       }
       if (*(_QWORD*)(*(_QWORD*)(*(_QWORD*)(v17 + 16) + 24LL) + 24LL) ==
           *(_QWORD*)(a2 + 272)) {
@@ -2981,11 +2993,21 @@ LABEL_32:
     }
     if (v16 != 0 && v27 != 0) {
       v28 = GameRoutine_1a0a0c0(*(_QWORD*)(v27 + 8));
-      if (v28 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v28 + 8),
-                                       0xFFFFFFFFFFFFFFFFLL) == 0) {
-        v29 = v28;
-        (*(void (**)(__int64))(*(_QWORD*)v28 + 16LL))(v28);
-        GameRoutine_1a09c50(v29);
+      v50 = 1;
+      if (v28 != 0) {
+        v29 = *(_QWORD*)v27;
+        if (v29 != 0) {
+          v50 = (*(_BYTE*)(v29 + 24) != 0 ? v29 + 152 : 0) !=
+                *(_QWORD*)(v27 + 16);
+        }
+        if (atomic_fetch_add((atomic_ullong* volatile)(v28 + 8),
+                             0xFFFFFFFFFFFFFFFFLL) == 0) {
+          (*(void (**)(__int64))(*(_QWORD*)v28 + 16LL))(v28);
+          GameRoutine_1a09c50(v28);
+        }
+      }
+      if (v50) {
+        (void)*(volatile __int64*)(*(_QWORD*)(v27 + 8) + 8);
       }
       if (*(_QWORD*)(*(_QWORD*)(*(_QWORD*)(v27 + 16) + 24LL) + 24LL) ==
           *(_QWORD*)(a2 + 272)) {
@@ -3082,11 +3104,20 @@ LABEL_63:
     return result;
   }
   result = GameRoutine_1a0a0c0(*(_QWORD*)(v38 + 8));
-  if (result != 0 && atomic_fetch_add((atomic_ullong* volatile)(result + 8),
-                                      0xFFFFFFFFFFFFFFFFLL) == 0) {
-    v39 = result;
-    (*(void (**)(__int64))(*(_QWORD*)result + 16LL))(result);
-    result = GameRoutine_1a09c50(v39);
+  v50 = 1;
+  if (result != 0) {
+    v39 = *(_QWORD*)v38;
+    if (v39 != 0) {
+      v50 = (*(_BYTE*)(v39 + 24) != 0 ? v39 + 152 : 0) != *(_QWORD*)(v38 + 16);
+    }
+    if (atomic_fetch_add((atomic_ullong* volatile)(result + 8),
+                         0xFFFFFFFFFFFFFFFFLL) == 0) {
+      (*(void (**)(__int64))(*(_QWORD*)result + 16LL))(result);
+      GameRoutine_1a09c50(result);
+    }
+  }
+  if (v50) {
+    (void)*(volatile __int64*)(*(_QWORD*)(v38 + 8) + 8);
   }
   if (*(_QWORD*)(*(_QWORD*)(*(_QWORD*)(v38 + 16) + 24LL) + 24LL) !=
       *(_QWORD*)(a2 + 272)) {

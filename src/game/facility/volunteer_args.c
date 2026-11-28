@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_12b3d60(_QWORD, _QWORD);
-__int64 GameRoutine_1464bd0(_QWORD, _QWORD);
+__int64 GameRoutine_1464bd0(_QWORD, _QWORD, int, int);
 __int64 GameRoutine_196e860(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_19a7f00(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_8e17a0(_QWORD, _QWORD, _QWORD);
@@ -1394,6 +1394,7 @@ __int64 VolunteerArgs_Unknown4(__int64 a1)
   __int64 v17;
   __int64 v18;
   int v19;
+  int v20;
 
   (*(void (**)(__int64))(*(_QWORD*)a1 + 88LL))(a1);
   if (GameData_2246cb0 != 0) {
@@ -1432,12 +1433,13 @@ __int64 VolunteerArgs_Unknown4(__int64 a1)
       v12 = *v10;
       if (*v10 != 0) {
         v13 = GameData_2246cb0;
-        v14 = *(char*)(v12 + 2090) <= 1 ? 1 : *(char*)(v12 + 2090);
+        v20 = *(char*)(v12 + 2090);
+        v14 = v20 <= 1 ? 1 : v20;
         v15 = v14 - 1;
         v16 = v15 >= 3 ? 3 : v15;
         *(_BYTE*)(v12 + 2090) = v16;
         if (v13 != 0) {
-          GameRoutine_1464bd0(v13, v12);
+          GameRoutine_1464bd0(v13, v12, v20, v16);
         }
       }
     }

@@ -273,6 +273,7 @@ __int64 game_map_history_122b460(__int64 result);
 void game_map_history_122b760(__int64 a1);
 __int64 game_map_history_122d3c0(_QWORD* a1, __int64 a2);
 void game_map_history_122dd20(__int64 a1, __int64 a2);
+void __attribute__((noreturn)) game_map_history_1232260();
 
 void game_map_history_1227820(__int64 a1)
 {
@@ -4479,6 +4480,14 @@ __int64 game_map_history_122f3c0(__int64 result)
     return GameRoutine_1226ec0(v1, v2, v7, v11 & 1);
   }
   return result;
+}
+
+void __attribute__((noreturn)) game_map_history_1232260()
+{
+
+#pragma clang fp contract(on)
+
+  __udf(0x8002u);
 }
 
 bool game_map_history_1234fe0(unsigned int** a1, unsigned int** a2)

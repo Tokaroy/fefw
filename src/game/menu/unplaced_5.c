@@ -32,7 +32,7 @@ __int64 ui_LayoutAccessor_FindAlignment(__int64*, const char*);
 __int64 ui_LayoutAccessor_FindPane(__int64*, __int64);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
 __int64 ui_LayoutAccessor_SetPaneVisible(__int64 result, __int64, char);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* LayoutAccessor_1562060(char* result, __int64, const char*);
 char* game_util_Format(const char*, ...);
 const char* Pane_58fac0(__int64, const char*);
@@ -494,7 +494,8 @@ LABEL_40:
     v99_.v117 = 8;
     v99_.v103 = -65529;
     v99_.v104 = -65528;
-    v48 = GameRoutine_a4dbe0(v47, "MID_Menu_Cause_ShortagePersonArg", 0);
+    v48 = GameRoutine_a4dbe0(v47, "MID_Menu_Cause_ShortagePersonArg", 0,
+                             &v99_.v99);
     if (v48 != nullptr) {
       v49 = (__int64)v48;
       v50 = ui_LayoutAccessor_FindTextBox(v42, v45);
@@ -953,7 +954,7 @@ LABEL_19:
     v65_.v83 = 8;
     v65_.v69 = -65529;
     v65_.v70 = -65528;
-    v26 = GameRoutine_a4dbe0(v25, "MID_Sys_Unknown", 0),
+    v26 = GameRoutine_a4dbe0(v25, "MID_Sys_Unknown", 0, &v65_.v65),
     v17 = COERCE_AS(__typeof__(v17),
                     PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
     if (v26 != nullptr) {

@@ -51,7 +51,7 @@ __int64 SdkRoutine_66c890(_QWORD, _QWORD);
 
 __int64 SdkRoutine_66cad0(_QWORD, _QWORD);
 
-__int64 SdkRoutine_66f5e0(_QWORD);
+__int64 SdkRoutine_66f5e0(_QWORD, __int64);
 
 __int64 SdkRoutine_6a0870(_QWORD);
 
@@ -506,9 +506,9 @@ LABEL_4:
   return v2 + v1 + v3;
 }
 
-__int64 SdkHr_663850(__int64 a1)
+__int64 SdkHr_663850(__int64 a1, __int64 a2)
 {
-  SdkRoutine_66f5e0(a1 + 40);
+  SdkRoutine_66f5e0(a1 + 40, a2);
   return 1;
 }
 

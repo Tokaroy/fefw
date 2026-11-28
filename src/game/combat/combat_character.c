@@ -107,6 +107,7 @@ LABEL_15:
   LABEL_19:
     ((__int64 (*)(__int64))(*v33_.v35)[v8])((__int64)v33_.v35);
   }
+  (void)*(volatile __int64*)(a1[10] + 8);
   CharacterIllusion_11036e0(a1[11]);
   v9 = GameRoutine_112ad00_alt1(v4);
   if (v9 != 0 && *(_BYTE*)(v9 + 16) != 0) {
@@ -320,7 +321,9 @@ void game_combat_CombatCharacter_CombatCharacter_lambda1_Invoke(__int64 a1,
                                   memory_order_relaxed);
         v9 = *(_QWORD*)(v7 + 40);
         v10 = *(_QWORD*)(v8 + 8) == -1 || v9 == 0;
-        if (v10 || (v11 = *(_QWORD*)(v9 + 80)) == 0 ||
+        if (v10 ||
+            ((void)*(volatile __int64*)(v8 + 8),
+             (v11 = *(_QWORD*)(v9 + 80)) == 0) ||
             (*(_QWORD*)(v11 + 8) != -1 ? (v12 = *(_QWORD*)(v9 + 88) == 0)
                                        : (v12 = true),
              v12 || *(_QWORD*)(v8 + 8) == -1)) {

@@ -11,6 +11,8 @@ __int64 std___1___shared_weak_count_lock(__int64);
 extern __int64 ui_LayoutAccessor_empty_;
 void GameHr_157e0f0(__int64*, const char*, const char*);
 void EquipInfoItem_Info_Unknown16(__int64 a1);
+void __attribute__((noreturn)) game_menu_16d2a00();
+void __attribute__((noreturn)) game_menu_16d2a20();
 
 void EquipInfoItem_Info_Unknown16(__int64 a1)
 {
@@ -182,5 +184,9 @@ LABEL_26:
   }
   GameHr_157e0f0(v20, v22, v27);
 }
+
+void __attribute__((noreturn)) game_menu_16d2a00() { __udf(0x8002u); }
+
+void __attribute__((noreturn)) game_menu_16d2a20() { __udf(0x8002u); }
 
 #pragma GCC visibility pop

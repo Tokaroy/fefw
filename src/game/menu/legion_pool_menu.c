@@ -77,7 +77,7 @@ __int64 GameRoutine_1595570(__int64*);
 __int64 game_menu_LegionPoolMenu_UpdateEquipList_alt1(
     __int64, __int64 (*)()) __asm__("game_menu_LegionPoolMenu_UpdateEquipList");
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* game_util_Format(const char*, ...);
 extern __int64 (*GameData_20ef3c0[])();
 extern __int64 (*GameData_20ef440[])();
@@ -571,7 +571,7 @@ __int64 LegionPoolMenu_Unknown85(__int64 a1)
   v14_.v32 = 8;
   v14_.v18 = -65529;
   v14_.v19 = -65528;
-  v7 = GameRoutine_a4dbe0(v6, v5, 0);
+  v7 = GameRoutine_a4dbe0(v6, v5, 0, &v14_.v14);
   if (v7 != nullptr) {
     v8 = (__int64)v7;
     v9 = ui_LayoutAccessor_FindTextBox((__int64*)(a1 + 952), (__int64)"T_Type");

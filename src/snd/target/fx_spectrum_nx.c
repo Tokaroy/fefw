@@ -42,6 +42,8 @@ __int64 FxSpectrumNX_Destructor(_QWORD* a1)
   __int64 v9;
   __int64 v10;
   __int64 v11;
+  __int64 v12;
+  __int64 v13;
 
   v2 = GameData_21348c0[0];
   v3 = a1[703];
@@ -54,45 +56,47 @@ __int64 FxSpectrumNX_Destructor(_QWORD* a1)
     (*(void (**)(__int64))(*(_QWORD*)v3 + 8LL))(v3);
     (*(void (**)(__int64, __int64))(*(_QWORD*)*v4 + 24LL))(*v4, v3);
   }
-  if (a1[708] != 0) {
+  v13 = a1[708];
+  if (v13 != 0) {
     a1[708] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)snd_target_s_platform + 360LL))(
-        snd_target_s_platform);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)snd_target_s_platform + 360LL))(
+        snd_target_s_platform, v13);
   }
   v5 = a1[835];
   a1[835] = 0;
   if (v5 != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)*v4 + 24LL))(*v4);
+    (*(void (**)(__int64, _QWORD))(*(_QWORD*)*v4 + 24LL))(*v4, (_QWORD)v5);
   }
   v6 = a1[838];
   a1[838] = 0;
   if (v6 != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)*v4 + 24LL))(*v4);
+    (*(void (**)(__int64, _QWORD))(*(_QWORD*)*v4 + 24LL))(*v4, (_QWORD)v6);
   }
   v7 = a1[837];
   a1[837] = 0;
   if (v7 != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)*v4 + 24LL))(*v4);
+    (*(void (**)(__int64, _QWORD))(*(_QWORD*)*v4 + 24LL))(*v4, (_QWORD)v7);
   }
-  if (a1[836] != 0) {
+  v12 = a1[836];
+  if (v12 != 0) {
     v8 = *v4;
     a1[836] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v8 + 24LL))(v8);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v8 + 24LL))(v8, (__int64)v12);
   }
   v9 = a1[838];
   a1[838] = 0;
   if (v9 != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)*v4 + 24LL))(*v4);
+    (*(void (**)(__int64, _QWORD))(*(_QWORD*)*v4 + 24LL))(*v4, (_QWORD)v9);
   }
   v10 = a1[837];
   a1[837] = 0;
   if (v10 != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)*v4 + 24LL))(*v4);
+    (*(void (**)(__int64, _QWORD))(*(_QWORD*)*v4 + 24LL))(*v4, (_QWORD)v10);
   }
   v11 = a1[835];
   a1[835] = 0;
   if (v11 != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)*v4 + 24LL))(*v4);
+    (*(void (**)(__int64, _QWORD))(*(_QWORD*)*v4 + 24LL))(*v4, (_QWORD)v11);
   }
   return FxSpectrum_Destructor_16f0e0(a1);
 }

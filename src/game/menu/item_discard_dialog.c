@@ -7,7 +7,7 @@ __int64 game_menu_Dialog_Destroy_Dialog(_QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 extern __int64 fw_memory_g_heap_manager_ptr;
 __int64 ItemDiscardDialog_DeletingDestructor(__int64 a1);
-__int64 GameRoutine_89b900(void);
+__int64 GameRoutine_89b900(__int64);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_Unit_RemoveItem(_QWORD, _QWORD);
 __int64 game_Unit_Unknown6c4610(_QWORD);
@@ -242,7 +242,7 @@ __int64 game_menu_ItemDiscardDialog_CreateBind_lambda0_Invoke(__int64 a1)
           *(_QWORD*)(v15 + 4) = 0;
         }
         *(_WORD*)(v15 + 2) = 0;
-        GameRoutine_89b900();
+        GameRoutine_89b900(v7);
         v6 = *(_QWORD*)(a1 + 64);
         if (v6 == 0) {
           return 5;

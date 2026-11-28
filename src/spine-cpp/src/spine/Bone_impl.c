@@ -9,7 +9,7 @@ __int64 spine_MathUtil_cos(float);
 __int64 spine_MathUtil_cosDeg(float);
 __int64 spine_MathUtil_sin(float);
 __int64 spine_MathUtil_sinDeg(float);
-__int64 spine_Skeleton_getScaleY();
+__int64 spine_Skeleton_getScaleY(__int64);
 extern int* GameData_21327b0[2];
 extern int* GameData_21327b8;
 float GameRoutine_19f40(float);
@@ -18,34 +18,36 @@ float spine_MathUtil_atan2(_QWORD, float, float);
 float spine_Skeleton_getScaleX(_QWORD);
 float spine_Skeleton_getX(_QWORD);
 float spine_Skeleton_getY(_QWORD);
-void spine_Bone_updateWorldTransform(__int64 a1);
+void spine_Bone_updateWorldTransform_alt1(__int64 a1);
+float spine_MathUtil_atan2_alt1(float, float);
+float spine_MathUtil_cosDeg_alt1(float);
+float spine_MathUtil_cos_alt1(float);
+float spine_MathUtil_sinDeg_alt1(float);
+float spine_MathUtil_sin_alt1(float);
+float spine_cpp_src_spine_19f40(float);
+void spine_16c30(__int64 a1, float a2, float a3, float a4, float a5, float a6,
+                 float a7, float a8);
+void spine_Bone_updateWorldTransform(float* a1);
 
-void spine_Bone_updateWorldTransform(__int64 a1)
+void spine_Bone_updateWorldTransform(float* a1)
 {
-  float v1;
-  float v2;
-  float v3;
-  float v4;
-  float v5;
-  float v6;
-  float* v7;
-  float v8;
-  float v9;
-  float v11;
-  float v12;
-  float v13;
-  float v14;
-  float v15;
-  float v16;
+  spine_16c30((__int64)a1, a1[23], a1[24], a1[25], a1[26], a1[27], a1[28],
+              a1[29]);
+}
+
+void spine_16c30(__int64 a1, float a2, float a3, float a4, float a5, float a6,
+                 float a7, float a8)
+{
+  float* v8;
   float v17;
   float v18;
-  __int64 v19;
-  float v20;
-  __int64 v21;
-  float v22;
+  float v19;
+  __int64 v20;
+  float v21;
+  int v22;
   float v23;
   float v24;
-  __int64 v25;
+  float v25;
   float v26;
   float v27;
   float v28;
@@ -54,25 +56,25 @@ void spine_Bone_updateWorldTransform(__int64 a1)
   float v31;
   float v32;
   float v33;
-  float v34;
+  __int64 v34;
   float v35;
-  float v36;
-  __int64 v37;
+  __int64 v36;
+  float v37;
   float v38;
-  __int64 v39;
+  float v39;
   float v40;
   float v41;
   float v42;
   float v43;
   float v44;
   float v45;
-  float v46;
+  _BOOL4 v46;
   float v47;
   float v48;
   float v49;
   float v50;
-  __int64 v51;
-  _BOOL4 v52;
+  float v51;
+  float v52;
   float v53;
   float v54;
   float v55;
@@ -93,7 +95,7 @@ void spine_Bone_updateWorldTransform(__int64 a1)
   float v70;
   float v71;
   float v72;
-  float v73;
+  __int64 v73;
   float v74;
   float v75;
   float v76;
@@ -102,1707 +104,510 @@ void spine_Bone_updateWorldTransform(__int64 a1)
   float v79;
   float v80;
   float v81;
-  float v82;
   float v83;
   float v84;
   float v85;
-  float v86;
-  float v87;
-  float v88;
-  float v89;
-  float v90;
-  float v91;
-  float v92;
-  float v93;
-  float v94;
-  float v95;
-  float v96;
-  __int64 v97;
-  float v98;
-  float v99;
-  float v100;
-  float v101;
-  float v102;
-  float v103;
-  float v104;
-  float v105;
-  float v106;
-  float v107;
-  float v108;
-  float v109;
 
   v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
   v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-  v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-  v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-  v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-  v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
   v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-  v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-  v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-  v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-  v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-  v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-  v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-  v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-  v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-  v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-  v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
+  v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
   v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-  v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-  v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-  v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-  v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-  v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-  v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-  v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-  v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-  v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-  v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-  v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-  v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-  v1 = *(float*)(a1 + 92);
-  v2 = *(float*)(a1 + 96);
-  v3 = *(float*)(a1 + 100);
-  v4 = *(float*)(a1 + 104);
-  v5 = *(float*)(a1 + 108);
-  v6 = *(float*)(a1 + 116);
-  v7 = *(float**)(a1 + 24);
-  v8 = v6;
-  v9 = *(float*)(a1 + 112);
-  *(float*)(a1 + 92) = v1;
-  *(float*)(a1 + 96) = v2;
-  *(float*)(a1 + 100) = v3;
-  *(float*)(a1 + 104) = v4;
-  *(float*)(a1 + 108) = v5;
-  *(float*)(a1 + 112) = v9;
-  v11 = v5;
-  v12 = v4;
-  *(float*)(a1 + 116) = v6;
-  v13 = v3;
-  v14 = v2;
-  v15 = v1;
-  if (v7 == nullptr) {
-    v108 = (float)(v3 + 0x1.6800000000000p+6f) + v6;
+  v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+  v8 = *(float**)(a1 + 24);
+  *(float*)(a1 + 92) = a2;
+  *(float*)(a1 + 96) = a3;
+  *(float*)(a1 + 100) = a4;
+  *(float*)(a1 + 104) = a5;
+  *(float*)(a1 + 108) = a6;
+  *(float*)(a1 + 112) = a7;
+  *(float*)(a1 + 116) = a8;
+  if (v8 == nullptr) {
+    v84 = (float)(a4 + 0x1.6800000000000p+6f) + a8;
     v29 = spine_Skeleton_getScaleX(*(_QWORD*)(a1 + 16)),
     v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
     v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-    v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-    v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-    v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-    v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
     v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-    v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-    v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-    v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-    v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-    v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-    v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-    v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-    v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-    v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-    v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
+    v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
     v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-    v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-    v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-    v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-    v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-    v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-    v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-    v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-    v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-    v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-    v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-    v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-    v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-    spine_Skeleton_getScaleY(),
+    v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+    spine_Skeleton_getScaleY(*(_QWORD*)(a1 + 16)),
         v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
         v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-        v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-        v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-        v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-        v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
         v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-        v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-        v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-        v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-        v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-        v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-        v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-        v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-        v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-        v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-        v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
+        v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
         v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-        v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-        v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-        v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-        v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-        v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-        v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-        v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-        v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-        v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-        v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-        v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-        v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-    v30 = v13 + v9;
+        v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+    v30 = a4 + a7;
     v32 = v31;
-    spine_MathUtil_cosDeg(v30),
-        v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-        v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-        v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-        v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-        v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-        v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-        v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-        v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-        v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-        v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-        v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-        v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-        v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-        v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-        v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-        v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-        v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-        v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-        v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-        v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-        v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-        v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-        v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-        v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-        v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-        v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-        v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-        v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-        v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-        v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-    *(float*)(a1 + 120) = v29 * (float)(v12 * v33);
-    spine_MathUtil_cosDeg(v108),
-        v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-        v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-        v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-        v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-        v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-        v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-        v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-        v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-        v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-        v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-        v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-        v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-        v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-        v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-        v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-        v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-        v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-        v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-        v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-        v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-        v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-        v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-        v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-        v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-        v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-        v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-        v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-        v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-        v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-        v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-    *(float*)(a1 + 124) = v29 * (float)(v11 * v34);
-    spine_MathUtil_sinDeg(v30),
-        v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-        v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-        v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-        v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-        v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-        v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-        v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-        v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-        v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-        v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-        v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-        v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-        v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-        v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-        v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-        v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-        v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-        v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-        v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-        v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-        v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-        v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-        v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-        v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-        v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-        v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-        v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-        v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-        v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-        v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-    *(float*)(a1 + 132) = v32 * (float)(v12 * v35);
-    spine_MathUtil_sinDeg(v108),
-        v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-        v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-        v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-        v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-        v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-        v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-        v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-        v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-        v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-        v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-        v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-        v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-        v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-        v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-        v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-        v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-        v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-        v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-        v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-        v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-        v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-        v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-        v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-        v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-        v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-        v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-        v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-        v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-        v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-        v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-    v37 = *(_QWORD*)(a1 + 16);
-    *(float*)(a1 + 136) = v32 * (float)(v11 * v36);
-    v38 = spine_Skeleton_getX(v37),
-    v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-    v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-    v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-    v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-    v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-    v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-    v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-    v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-    v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-    v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-    v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-    v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-    v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-    v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-    v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-    v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-    v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-    v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-    v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-    v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-    v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-    v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-    v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-    v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-    v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-    v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-    v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-    v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-    v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-    v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-    v39 = *(_QWORD*)(a1 + 16);
-    *(float*)(a1 + 128) = v38 + (float)(v15 * v29);
-    *(float*)(a1 + 140) = spine_Skeleton_getY(v39) + (float)(v14 * v32),
+    *(float*)(a1 + 120) = v29 * (float)(a5 * spine_MathUtil_cosDeg_alt1(v30)),
                    v26 = COERCE_AS(__typeof__(v26),
                                    PSEUDO_REGISTER(float, "s0", "=w")),
                    v31 = COERCE_AS(__typeof__(v31),
                                    PSEUDO_REGISTER(float, "s0", "=w")),
-                   v33 = COERCE_AS(__typeof__(v33),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v34 = COERCE_AS(__typeof__(v34),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v35 = COERCE_AS(__typeof__(v35),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v36 = COERCE_AS(__typeof__(v36),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
                    v40 = COERCE_AS(__typeof__(v40),
                                    PSEUDO_REGISTER(float, "s0", "=w")),
-                   v42 = COERCE_AS(__typeof__(v42),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v45 = COERCE_AS(__typeof__(v45),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v53 = COERCE_AS(__typeof__(v53),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v56 = COERCE_AS(__typeof__(v56),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v57 = COERCE_AS(__typeof__(v57),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v58 = COERCE_AS(__typeof__(v58),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v61 = COERCE_AS(__typeof__(v61),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v63 = COERCE_AS(__typeof__(v63),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v65 = COERCE_AS(__typeof__(v65),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v72 = COERCE_AS(__typeof__(v72),
+                   v47 = COERCE_AS(__typeof__(v47),
                                    PSEUDO_REGISTER(float, "s0", "=w")),
                    v74 = COERCE_AS(__typeof__(v74),
                                    PSEUDO_REGISTER(float, "s0", "=w")),
-                   v76 = COERCE_AS(__typeof__(v76),
+                   v75 = COERCE_AS(__typeof__(v75),
+                                   PSEUDO_REGISTER(float, "s0", "=w"));
+    *(float*)(a1 + 124) = v29 * (float)(a6 * spine_MathUtil_cosDeg_alt1(v84)),
+                   v26 = COERCE_AS(__typeof__(v26),
                                    PSEUDO_REGISTER(float, "s0", "=w")),
-                   v78 = COERCE_AS(__typeof__(v78),
+                   v31 = COERCE_AS(__typeof__(v31),
                                    PSEUDO_REGISTER(float, "s0", "=w")),
-                   v82 = COERCE_AS(__typeof__(v82),
+                   v40 = COERCE_AS(__typeof__(v40),
                                    PSEUDO_REGISTER(float, "s0", "=w")),
-                   v83 = COERCE_AS(__typeof__(v83),
+                   v47 = COERCE_AS(__typeof__(v47),
                                    PSEUDO_REGISTER(float, "s0", "=w")),
-                   v84 = COERCE_AS(__typeof__(v84),
+                   v74 = COERCE_AS(__typeof__(v74),
                                    PSEUDO_REGISTER(float, "s0", "=w")),
-                   v85 = COERCE_AS(__typeof__(v85),
+                   v75 = COERCE_AS(__typeof__(v75),
+                                   PSEUDO_REGISTER(float, "s0", "=w"));
+    *(float*)(a1 + 132) = v32 * (float)(a5 * spine_MathUtil_sinDeg_alt1(v30)),
+                   v26 = COERCE_AS(__typeof__(v26),
                                    PSEUDO_REGISTER(float, "s0", "=w")),
-                   v90 = COERCE_AS(__typeof__(v90),
+                   v31 = COERCE_AS(__typeof__(v31),
                                    PSEUDO_REGISTER(float, "s0", "=w")),
-                   v92 = COERCE_AS(__typeof__(v92),
+                   v40 = COERCE_AS(__typeof__(v40),
                                    PSEUDO_REGISTER(float, "s0", "=w")),
-                   v93 = COERCE_AS(__typeof__(v93),
+                   v47 = COERCE_AS(__typeof__(v47),
                                    PSEUDO_REGISTER(float, "s0", "=w")),
-                   v95 = COERCE_AS(__typeof__(v95),
+                   v74 = COERCE_AS(__typeof__(v74),
                                    PSEUDO_REGISTER(float, "s0", "=w")),
-                   v98 = COERCE_AS(__typeof__(v98),
+                   v75 = COERCE_AS(__typeof__(v75),
+                                   PSEUDO_REGISTER(float, "s0", "=w"));
+    v33 = spine_MathUtil_sinDeg_alt1(v84),
+    v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
+    v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
+    v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
+    v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
+    v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
+    v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+    v34 = *(_QWORD*)(a1 + 16);
+    *(float*)(a1 + 136) = v32 * (float)(a6 * v33);
+    v35 = spine_Skeleton_getX(v34),
+    v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
+    v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
+    v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
+    v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
+    v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
+    v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+    v36 = *(_QWORD*)(a1 + 16);
+    *(float*)(a1 + 128) = v35 + (float)(a2 * v29);
+    *(float*)(a1 + 140) = spine_Skeleton_getY(v36) + (float)(a3 * v32),
+                   v26 = COERCE_AS(__typeof__(v26),
                                    PSEUDO_REGISTER(float, "s0", "=w")),
-                   v99 = COERCE_AS(__typeof__(v99),
+                   v31 = COERCE_AS(__typeof__(v31),
+                                   PSEUDO_REGISTER(float, "s0", "=w")),
+                   v40 = COERCE_AS(__typeof__(v40),
+                                   PSEUDO_REGISTER(float, "s0", "=w")),
+                   v47 = COERCE_AS(__typeof__(v47),
+                                   PSEUDO_REGISTER(float, "s0", "=w")),
+                   v74 = COERCE_AS(__typeof__(v74),
+                                   PSEUDO_REGISTER(float, "s0", "=w")),
+                   v75 = COERCE_AS(__typeof__(v75),
                                    PSEUDO_REGISTER(float, "s0", "=w"));
     return;
   }
-  v106 = v5;
-  v16 = v7[30];
-  v18 = v7[33];
-  v17 = v7[34];
-  v19 = *(_QWORD*)(a1 + 8);
-  v107 = v7[31];
+  v17 = v8[30];
+  v19 = v8[33];
+  v18 = v8[34];
+  v20 = *(_QWORD*)(a1 + 8);
+  v83 = v8[31];
   *(float*)(a1 + 128) =
-      (float)((float)(PSEUDO_UNFUSED(v2 * v107)) + (float)(v16 * v1)) + v7[32];
-  v20 = v17;
+      (float)((float)(PSEUDO_UNFUSED(a3 * v83)) + (float)(v17 * a2)) + v8[32];
+  v21 = v18;
   *(float*)(a1 + 140) =
-      (float)((float)(PSEUDO_UNFUSED(v2 * v17)) + (float)(v18 * v1)) + v7[35];
-  v21 = spine_BoneData_getTransformMode(v19),
+      (float)((float)(PSEUDO_UNFUSED(a3 * v18)) + (float)(v19 * a2)) + v8[35];
+  v22 = spine_BoneData_getTransformMode(v20),
   v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
   v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-  v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-  v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-  v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-  v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
   v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-  v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-  v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-  v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-  v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-  v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-  v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-  v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-  v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-  v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-  v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
+  v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
   v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-  v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-  v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-  v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-  v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-  v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-  v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-  v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-  v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-  v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-  v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-  v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-  v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-  if ((int)v21 > 2) {
-    if ((unsigned int)(v21 - 3) < 2) {
-      v105 = v12;
-      spine_MathUtil_cosDeg(v13),
-          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-          v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-          v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-          v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-          v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-          v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-          v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-          v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-          v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-          v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-          v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-          v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-          v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-          v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-          v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-          v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-          v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-          v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-          v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-          v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-          v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-          v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-          v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-          v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-          v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-          v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-          v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-          v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-          v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      v41 = v40;
-      spine_MathUtil_sinDeg(v13),
-          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-          v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-          v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-          v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-          v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-          v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-          v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-          v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-          v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-          v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-          v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-          v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-          v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-          v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-          v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-          v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-          v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-          v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-          v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-          v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-          v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-          v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-          v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-          v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-          v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-          v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-          v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-          v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-          v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      v43 = v42;
-      v44 = (float)((float)(PSEUDO_UNFUSED(v107 * v42)) + (float)(v16 * v41)) /
+  v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+  if (v22 > 2) {
+    if ((unsigned int)(v22 - 3) < 2) {
+      v81 = a5;
+      v37 = spine_MathUtil_cosDeg_alt1(a4),
+      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
+      v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
+      v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
+      v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
+      v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
+      v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+      v38 = spine_MathUtil_sinDeg_alt1(a4),
+      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
+      v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
+      v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
+      v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
+      v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
+      v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+      v39 = (float)((float)(PSEUDO_UNFUSED(v83 * v38)) + (float)(v17 * v37)) /
             spine_Skeleton_getScaleX(*(_QWORD*)(a1 + 16)),
       v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
       v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-      v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-      v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-      v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-      v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
       v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-      v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-      v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-      v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-      v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-      v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-      v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-      v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-      v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-      v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-      v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
+      v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
       v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-      v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-      v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-      v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-      v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-      v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-      v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-      v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-      v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-      v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-      v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-      v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-      v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      spine_Skeleton_getScaleY(),
+      v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+      spine_Skeleton_getScaleY(*(_QWORD*)(a1 + 16)),
           v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
           v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-          v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-          v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-          v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-          v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
           v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-          v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-          v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-          v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-          v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-          v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-          v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-          v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-          v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-          v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-          v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
+          v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
           v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-          v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-          v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-          v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-          v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-          v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-          v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-          v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-          v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-          v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-          v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-          v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      v46 = (float)((float)(PSEUDO_UNFUSED(v20 * v43)) + (float)(v18 * v41)) /
-            v45;
-      v47 = GameRoutine_19f40((float)(PSEUDO_UNFUSED(v46 * v46)) +
-                              (float)(v44 * v44)),
+          v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+      v41 = (float)((float)(PSEUDO_UNFUSED(v21 * v38)) + (float)(v19 * v37)) /
+            v40;
+      v42 = spine_cpp_src_spine_19f40((float)(PSEUDO_UNFUSED(v41 * v41)) +
+                                      (float)(v39 * v39)),
       v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
       v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-      v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-      v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-      v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-      v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
       v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-      v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-      v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-      v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-      v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-      v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-      v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-      v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-      v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-      v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-      v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
+      v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
       v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-      v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-      v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-      v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-      v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-      v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-      v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-      v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-      v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-      v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-      v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-      v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-      v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      if (v47 > 0x1.4f8b580000000p-17f) {
-        v47 = 0x1.0000000000000p+0f / v47;
+      v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+      if (v42 > 0x1.4f8b580000000p-17f) {
+        v42 = 0x1.0000000000000p+0f / v42;
       }
-      v48 = v44 * v47;
-      v49 = v46 * v47;
-      v102 = v48;
-      v50 = GameRoutine_19f40((float)(PSEUDO_UNFUSED(v49 * v49)) +
-                              (float)(v48 * v48)),
+      v43 = v39 * v42;
+      v44 = v41 * v42;
+      v78 = v43;
+      v45 = spine_cpp_src_spine_19f40((float)(PSEUDO_UNFUSED(v44 * v44)) +
+                                      (float)(v43 * v43)),
       v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
       v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-      v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-      v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-      v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-      v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
       v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-      v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-      v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-      v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-      v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-      v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-      v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-      v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-      v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-      v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-      v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
+      v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
       v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-      v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-      v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-      v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-      v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-      v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-      v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-      v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-      v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-      v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-      v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-      v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-      v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      v51 = spine_BoneData_getTransformMode(*(_QWORD*)(a1 + 8)),
-      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-      v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-      v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-      v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-      v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-      v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-      v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-      v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-      v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-      v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-      v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-      v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-      v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-      v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-      v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-      v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-      v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-      v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-      v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-      v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-      v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-      v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-      v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-      v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-      v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-      v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-      v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-      v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-      v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-      v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      if ((_DWORD)v51 == 3) {
-        v52 = spine_Skeleton_getScaleX(*(_QWORD*)(a1 + 16)) < 0x0.0p+0f,
+      v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+      if ((unsigned int)spine_BoneData_getTransformMode(*(_QWORD*)(a1 + 8)) ==
+          3) {
+        v46 = spine_Skeleton_getScaleX(*(_QWORD*)(a1 + 16)) < 0x0.0p+0f,
         v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
         v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-        v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-        v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-        v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-        v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
         v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-        v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-        v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-        v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-        v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-        v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-        v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-        v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-        v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-        v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-        v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
+        v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
         v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-        v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-        v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-        v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-        v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-        v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-        v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-        v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-        v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-        v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-        v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-        v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-        v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-        v51 = spine_Skeleton_getScaleY(),
-        v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-        v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-        v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-        v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-        v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-        v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-        v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-        v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-        v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-        v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-        v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-        v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-        v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-        v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-        v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-        v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-        v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-        v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-        v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-        v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-        v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-        v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-        v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-        v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-        v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-        v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-        v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-        v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-        v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-        v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-        if ((((float)((float)(v16 * v20) -
-                      (float)(PSEUDO_UNFUSED(v18 * v107))) < 0x0.0p+0f) ^
-             v52 ^ (v53 >= 0x0.0p+0f)) == 0) {
-          v50 = -v50;
+        v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+        spine_Skeleton_getScaleY(*(_QWORD*)(a1 + 16)),
+            v26 =
+                COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
+            v31 =
+                COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
+            v40 =
+                COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
+            v47 =
+                COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
+            v74 =
+                COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
+            v75 =
+                COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+        if ((((float)((float)(v17 * v21) - (float)(PSEUDO_UNFUSED(v19 * v83))) <
+              0x0.0p+0f) ^
+             v46 ^ (v47 >= 0x0.0p+0f)) == 0) {
+          v45 = -v45;
         }
       }
-      v54 = *(float*)GameData_21327b8 * 0x1.0000000000000p-1f;
-      v55 = v54 + spine_MathUtil_atan2(v51, v49, v102),
+      v48 = *(float*)GameData_21327b8 * 0x1.0000000000000p-1f;
+      v49 = v48 + spine_MathUtil_atan2_alt1(v44, v78),
       v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
       v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-      v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-      v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-      v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-      v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
       v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-      v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-      v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-      v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-      v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-      v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-      v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-      v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-      v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-      v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-      v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
+      v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
       v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-      v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-      v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-      v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-      v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-      v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-      v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-      v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-      v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-      v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-      v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-      v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-      v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      spine_MathUtil_cos(v55),
-          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-          v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-          v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-          v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-          v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-          v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-          v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-          v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-          v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-          v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-          v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-          v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-          v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-          v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-          v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-          v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-          v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-          v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-          v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-          v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-          v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-          v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-          v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-          v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-          v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-          v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-          v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-          v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-          v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      v100 = v50 * v56;
-      spine_MathUtil_sin(v55),
-          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-          v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-          v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-          v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-          v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-          v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-          v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-          v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-          v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-          v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-          v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-          v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-          v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-          v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-          v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-          v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-          v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-          v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-          v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-          v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-          v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-          v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-          v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-          v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-          v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-          v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-          v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-          v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-          v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      v109 = v50 * v57;
-      spine_MathUtil_cosDeg(v9),
-          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-          v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-          v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-          v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-          v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-          v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-          v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-          v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-          v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-          v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-          v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-          v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-          v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-          v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-          v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-          v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-          v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-          v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-          v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-          v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-          v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-          v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-          v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-          v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-          v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-          v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-          v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-          v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-          v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      v59 = v105 * v58;
-      v60 = v8 + 0x1.6800000000000p+6f;
-      spine_MathUtil_cosDeg(v8 + 0x1.6800000000000p+6f),
-          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-          v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-          v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-          v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-          v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-          v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-          v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-          v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-          v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-          v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-          v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-          v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-          v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-          v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-          v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-          v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-          v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-          v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-          v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-          v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-          v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-          v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-          v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-          v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-          v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-          v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-          v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-          v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-          v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      v27 = v49;
-      v62 = v106 * v61;
-      spine_MathUtil_sinDeg(v9),
-          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-          v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-          v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-          v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-          v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-          v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-          v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-          v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-          v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-          v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-          v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-          v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-          v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-          v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-          v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-          v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-          v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-          v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-          v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-          v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-          v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-          v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-          v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-          v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-          v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-          v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-          v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-          v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-          v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      v64 = v105 * v63;
-      spine_MathUtil_sinDeg(v60),
-          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-          v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-          v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-          v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-          v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-          v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-          v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-          v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-          v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-          v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-          v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-          v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-          v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-          v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-          v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-          v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-          v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-          v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-          v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-          v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-          v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-          v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-          v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-          v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-          v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-          v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-          v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-          v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-          v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      v66 = v106 * v65;
+      v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+      v76 = v45 * spine_MathUtil_cos_alt1(v49),
+      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
+      v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
+      v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
+      v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
+      v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
+      v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+      v85 = v45 * spine_MathUtil_sin_alt1(v49),
+      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
+      v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
+      v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
+      v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
+      v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
+      v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+      v50 = v81 * spine_MathUtil_cosDeg_alt1(a7),
+      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
+      v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
+      v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
+      v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
+      v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
+      v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+      v51 = a8 + 0x1.6800000000000p+6f;
+      v27 = v44;
+      v52 = a6 * spine_MathUtil_cosDeg_alt1(a8 + 0x1.6800000000000p+6f),
+      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
+      v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
+      v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
+      v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
+      v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
+      v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+      v53 = v81 * spine_MathUtil_sinDeg_alt1(a7),
+      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
+      v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
+      v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
+      v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
+      v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
+      v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+      v54 = a6 * spine_MathUtil_sinDeg_alt1(v51),
+      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
+      v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
+      v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
+      v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
+      v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
+      v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
       *(float*)(a1 + 120) =
-          (float)(PSEUDO_UNFUSED(v100 * v64)) + (float)(v102 * v59);
+          (float)(PSEUDO_UNFUSED(v76 * v53)) + (float)(v78 * v50);
       *(float*)(a1 + 124) =
-          (float)(PSEUDO_UNFUSED(v100 * v66)) + (float)(v102 * v62);
-      v67 = v109;
-      v68 = (float)(PSEUDO_UNFUSED(v109 * v64)) + (float)(v49 * v59);
+          (float)(PSEUDO_UNFUSED(v76 * v54)) + (float)(v78 * v52);
+      v55 = v85;
+      v56 = (float)(PSEUDO_UNFUSED(v85 * v53)) + (float)(v44 * v50);
       goto LABEL_20;
     }
   LABEL_22:
-    v96 = spine_Skeleton_getScaleX(*(_QWORD*)(a1 + 16)),
+    v72 = spine_Skeleton_getScaleX(*(_QWORD*)(a1 + 16)),
     v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
     v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-    v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-    v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-    v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-    v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
     v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-    v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-    v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-    v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-    v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-    v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-    v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-    v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-    v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-    v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-    v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
+    v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
     v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-    v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-    v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-    v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-    v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-    v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-    v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-    v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-    v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-    v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-    v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-    v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-    v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-    v97 = *(_QWORD*)(a1 + 16);
-    *(float*)(a1 + 120) = v96 * *(float*)(a1 + 120);
-    *(float*)(a1 + 124) = spine_Skeleton_getScaleX(v97) * *(float*)(a1 + 124),
+    v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+    v73 = *(_QWORD*)(a1 + 16);
+    *(float*)(a1 + 120) = v72 * *(float*)(a1 + 120);
+    *(float*)(a1 + 124) = spine_Skeleton_getScaleX(v73) * *(float*)(a1 + 124),
                    v26 = COERCE_AS(__typeof__(v26),
                                    PSEUDO_REGISTER(float, "s0", "=w")),
                    v31 = COERCE_AS(__typeof__(v31),
                                    PSEUDO_REGISTER(float, "s0", "=w")),
-                   v33 = COERCE_AS(__typeof__(v33),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v34 = COERCE_AS(__typeof__(v34),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v35 = COERCE_AS(__typeof__(v35),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v36 = COERCE_AS(__typeof__(v36),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
                    v40 = COERCE_AS(__typeof__(v40),
                                    PSEUDO_REGISTER(float, "s0", "=w")),
-                   v42 = COERCE_AS(__typeof__(v42),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v45 = COERCE_AS(__typeof__(v45),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v53 = COERCE_AS(__typeof__(v53),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v56 = COERCE_AS(__typeof__(v56),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v57 = COERCE_AS(__typeof__(v57),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v58 = COERCE_AS(__typeof__(v58),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v61 = COERCE_AS(__typeof__(v61),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v63 = COERCE_AS(__typeof__(v63),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v65 = COERCE_AS(__typeof__(v65),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v72 = COERCE_AS(__typeof__(v72),
+                   v47 = COERCE_AS(__typeof__(v47),
                                    PSEUDO_REGISTER(float, "s0", "=w")),
                    v74 = COERCE_AS(__typeof__(v74),
                                    PSEUDO_REGISTER(float, "s0", "=w")),
-                   v76 = COERCE_AS(__typeof__(v76),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v78 = COERCE_AS(__typeof__(v78),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v82 = COERCE_AS(__typeof__(v82),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v83 = COERCE_AS(__typeof__(v83),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v84 = COERCE_AS(__typeof__(v84),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v85 = COERCE_AS(__typeof__(v85),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v90 = COERCE_AS(__typeof__(v90),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v92 = COERCE_AS(__typeof__(v92),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v93 = COERCE_AS(__typeof__(v93),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v95 = COERCE_AS(__typeof__(v95),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v98 = COERCE_AS(__typeof__(v98),
-                                   PSEUDO_REGISTER(float, "s0", "=w")),
-                   v99 = COERCE_AS(__typeof__(v99),
+                   v75 = COERCE_AS(__typeof__(v75),
                                    PSEUDO_REGISTER(float, "s0", "=w"));
-    spine_Skeleton_getScaleY(),
+    spine_Skeleton_getScaleY((*(_QWORD*)(a1 + 16))),
         v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
         v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-        v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-        v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-        v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-        v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
         v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-        v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-        v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-        v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-        v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-        v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-        v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-        v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-        v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-        v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-        v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
+        v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
         v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-        v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-        v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-        v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-        v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-        v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-        v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-        v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-        v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-        v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-        v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-        v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-        v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-    *(float*)(a1 + 132) = v98 * *(float*)(a1 + 132);
-    spine_Skeleton_getScaleY(),
+        v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+    *(float*)(a1 + 132) = v74 * *(float*)(a1 + 132);
+    spine_Skeleton_getScaleY((*(_QWORD*)(a1 + 16))),
         v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
         v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-        v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-        v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-        v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-        v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
         v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-        v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-        v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-        v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-        v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-        v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-        v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-        v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-        v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-        v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-        v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
+        v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
         v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-        v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-        v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-        v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-        v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-        v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-        v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-        v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-        v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-        v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-        v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-        v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-        v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-    v80 = v99 * *(float*)(a1 + 136);
+        v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+    v64 = v75 * *(float*)(a1 + 136);
     goto LABEL_23;
   }
-  if ((_DWORD)v21 != 0) {
-    if ((_DWORD)v21 == 1) {
-      v81 = v13 + v9;
-      spine_MathUtil_cosDeg(v81),
-          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-          v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-          v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-          v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-          v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-          v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-          v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-          v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-          v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-          v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-          v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-          v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-          v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-          v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-          v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-          v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-          v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-          v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-          v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-          v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-          v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-          v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-          v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-          v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-          v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-          v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-          v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-          v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-          v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      *(float*)(a1 + 120) = v12 * v82;
-      spine_MathUtil_cosDeg((float)(v13 + 0x1.6800000000000p+6f) + v8),
-          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-          v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-          v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-          v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-          v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-          v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-          v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-          v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-          v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-          v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-          v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-          v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-          v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-          v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-          v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-          v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-          v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-          v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-          v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-          v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-          v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-          v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-          v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-          v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-          v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-          v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-          v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-          v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-          v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      *(float*)(a1 + 124) = v106 * v83;
-      spine_MathUtil_sinDeg(v81),
-          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-          v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-          v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-          v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-          v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-          v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-          v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-          v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-          v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-          v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-          v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-          v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-          v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-          v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-          v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-          v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-          v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-          v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-          v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-          v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-          v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-          v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-          v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-          v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-          v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-          v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-          v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-          v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-          v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      *(float*)(a1 + 132) = v12 * v84;
-      spine_MathUtil_sinDeg((float)(v13 + 0x1.6800000000000p+6f) + v8),
-          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-          v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-          v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-          v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-          v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-          v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-          v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-          v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-          v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-          v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-          v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-          v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-          v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-          v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-          v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-          v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-          v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-          v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-          v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-          v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-          v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-          v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-          v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-          v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-          v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-          v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-          v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-          v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-          v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      v86 = v106 * v85;
+  if (v22 != 0) {
+    if (v22 == 1) {
+      v65 = a4 + a7;
+      *(float*)(a1 + 120) = a5 * spine_MathUtil_cosDeg_alt1(v65),
+                     v26 = COERCE_AS(__typeof__(v26),
+                                     PSEUDO_REGISTER(float, "s0", "=w")),
+                     v31 = COERCE_AS(__typeof__(v31),
+                                     PSEUDO_REGISTER(float, "s0", "=w")),
+                     v40 = COERCE_AS(__typeof__(v40),
+                                     PSEUDO_REGISTER(float, "s0", "=w")),
+                     v47 = COERCE_AS(__typeof__(v47),
+                                     PSEUDO_REGISTER(float, "s0", "=w")),
+                     v74 = COERCE_AS(__typeof__(v74),
+                                     PSEUDO_REGISTER(float, "s0", "=w")),
+                     v75 = COERCE_AS(__typeof__(v75),
+                                     PSEUDO_REGISTER(float, "s0", "=w"));
+      *(float*)(a1 + 124) = a6 * spine_MathUtil_cosDeg_alt1(
+                                     (float)(a4 + 0x1.6800000000000p+6f) + a8),
+                     v26 = COERCE_AS(__typeof__(v26),
+                                     PSEUDO_REGISTER(float, "s0", "=w")),
+                     v31 = COERCE_AS(__typeof__(v31),
+                                     PSEUDO_REGISTER(float, "s0", "=w")),
+                     v40 = COERCE_AS(__typeof__(v40),
+                                     PSEUDO_REGISTER(float, "s0", "=w")),
+                     v47 = COERCE_AS(__typeof__(v47),
+                                     PSEUDO_REGISTER(float, "s0", "=w")),
+                     v74 = COERCE_AS(__typeof__(v74),
+                                     PSEUDO_REGISTER(float, "s0", "=w")),
+                     v75 = COERCE_AS(__typeof__(v75),
+                                     PSEUDO_REGISTER(float, "s0", "=w"));
+      *(float*)(a1 + 132) = a5 * spine_MathUtil_sinDeg_alt1(v65),
+                     v26 = COERCE_AS(__typeof__(v26),
+                                     PSEUDO_REGISTER(float, "s0", "=w")),
+                     v31 = COERCE_AS(__typeof__(v31),
+                                     PSEUDO_REGISTER(float, "s0", "=w")),
+                     v40 = COERCE_AS(__typeof__(v40),
+                                     PSEUDO_REGISTER(float, "s0", "=w")),
+                     v47 = COERCE_AS(__typeof__(v47),
+                                     PSEUDO_REGISTER(float, "s0", "=w")),
+                     v74 = COERCE_AS(__typeof__(v74),
+                                     PSEUDO_REGISTER(float, "s0", "=w")),
+                     v75 = COERCE_AS(__typeof__(v75),
+                                     PSEUDO_REGISTER(float, "s0", "=w"));
+      v66 = a6 * spine_MathUtil_sinDeg_alt1(
+                     (float)(a4 + 0x1.6800000000000p+6f) + a8),
+      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
+      v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
+      v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
+      v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
+      v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
+      v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
     LABEL_21:
-      *(float*)(a1 + 136) = v86;
+      *(float*)(a1 + 136) = v66;
       goto LABEL_22;
     }
-    if ((_DWORD)v21 == 2) {
-      v104 = v12;
-      v22 = (float)(PSEUDO_UNFUSED(v18 * v18)) + (float)(v16 * v16);
-      if (v22 <= 0x1.a36e2e0000000p-14f) {
-        v87 = spine_MathUtil_atan2(v21, v20, v107),
+    if (v22 == 2) {
+      v80 = a5;
+      v23 = (float)(PSEUDO_UNFUSED(v19 * v19)) + (float)(v17 * v17);
+      if (v23 <= 0x1.a36e2e0000000p-14f) {
+        v67 = spine_MathUtil_atan2_alt1(v21, v83),
         v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
         v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-        v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-        v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-        v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-        v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
         v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-        v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-        v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-        v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-        v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-        v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-        v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-        v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-        v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-        v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-        v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
+        v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
         v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-        v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-        v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-        v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-        v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-        v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-        v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-        v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-        v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-        v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-        v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-        v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-        v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
+        v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
         v27 = 0x0.0p+0f;
-        v101 = v20;
-        v24 = 0x0.0p+0f;
+        v77 = v21;
+        v25 = 0x0.0p+0f;
         v28 =
-            0x1.6800000000000p+6f - (float)(v87 * *(float*)GameData_21327b0[0]);
+            0x1.6800000000000p+6f - (float)(v67 * *(float*)GameData_21327b0[0]);
       }
       else {
-        v23 = spine_MathUtil_abs((float)(v16 * v20) -
-                                 (float)(PSEUDO_UNFUSED(v18 * v107))) /
-              v22,
+        v24 = spine_MathUtil_abs((float)(v17 * v21) -
+                                 (float)(PSEUDO_UNFUSED(v19 * v83))) /
+              v23,
         v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
         v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-        v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-        v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-        v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-        v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
         v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-        v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-        v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-        v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-        v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-        v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-        v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-        v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-        v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-        v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-        v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
+        v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
         v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-        v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-        v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-        v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-        v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-        v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-        v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-        v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-        v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-        v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-        v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-        v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-        v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-        v24 = v16 / spine_Skeleton_getScaleX(*(_QWORD*)(a1 + 16)),
+        v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+        v25 = v17 / spine_Skeleton_getScaleX(*(_QWORD*)(a1 + 16)),
         v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
         v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-        v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-        v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-        v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-        v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
         v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-        v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-        v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-        v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-        v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-        v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-        v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-        v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-        v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-        v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-        v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
+        v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
         v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-        v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-        v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-        v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-        v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-        v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-        v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-        v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-        v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-        v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-        v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-        v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-        v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-        v25 = spine_Skeleton_getScaleY(),
+        v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+        spine_Skeleton_getScaleY(*(_QWORD*)(a1 + 16)),
+            v26 =
+                COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
+            v31 =
+                COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
+            v40 =
+                COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
+            v47 =
+                COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
+            v74 =
+                COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
+            v75 =
+                COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+        v27 = v19 / v26;
+        v83 = v24 * (float)(v19 / v26);
+        v77 = v24 * v25;
+        v28 = spine_MathUtil_atan2_alt1(v19 / v26, v25) * 0x1.ca5dc00000000p+5f,
         v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
         v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-        v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-        v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-        v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-        v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
         v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-        v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-        v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-        v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-        v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-        v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-        v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-        v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-        v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-        v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-        v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
+        v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
         v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-        v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-        v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-        v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-        v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-        v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-        v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-        v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-        v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-        v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-        v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-        v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-        v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-        v27 = v18 / v26;
-        v107 = v23 * (float)(v18 / v26);
-        v101 = v23 * v24;
-        v28 = spine_MathUtil_atan2(v25, v18 / v26, v24) * 0x1.ca5dc00000000p+5f,
-        v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-        v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-        v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-        v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-        v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-        v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-        v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-        v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-        v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-        v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-        v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-        v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-        v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-        v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-        v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-        v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-        v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-        v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-        v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-        v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-        v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-        v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-        v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-        v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-        v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-        v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-        v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-        v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-        v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-        v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
+        v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
       }
-      v88 = (float)(v13 + v9) - v28;
-      v89 = (float)((float)(v13 + v8) - v28) + 0x1.6800000000000p+6f;
-      spine_MathUtil_cosDeg(v88),
-          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-          v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-          v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-          v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-          v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-          v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-          v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-          v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-          v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-          v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-          v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-          v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-          v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-          v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-          v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-          v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-          v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-          v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-          v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-          v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-          v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-          v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-          v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-          v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-          v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-          v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-          v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-          v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-          v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      v91 = v104 * v90;
-      spine_MathUtil_cosDeg(v89),
-          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-          v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-          v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-          v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-          v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-          v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-          v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-          v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-          v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-          v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-          v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-          v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-          v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-          v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-          v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-          v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-          v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-          v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-          v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-          v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-          v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-          v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-          v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-          v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-          v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-          v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-          v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-          v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-          v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      v62 = v106 * v92;
-      spine_MathUtil_sinDeg(v88),
-          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-          v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-          v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-          v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-          v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-          v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-          v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-          v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-          v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-          v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-          v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-          v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-          v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-          v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-          v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-          v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-          v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-          v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-          v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-          v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-          v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-          v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-          v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-          v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-          v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-          v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-          v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-          v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-          v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      v94 = v104 * v93;
-      spine_MathUtil_sinDeg(v89),
-          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-          v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-          v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-          v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-          v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-          v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-          v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-          v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-          v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-          v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-          v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-          v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-          v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-          v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-          v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-          v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-          v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-          v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-          v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-          v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-          v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-          v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-          v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-          v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-          v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-          v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-          v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-          v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-          v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-      v66 = v106 * v95;
+      v68 = (float)(a4 + a7) - v28;
+      v69 = (float)((float)(a4 + a8) - v28) + 0x1.6800000000000p+6f;
+      v70 = v80 * spine_MathUtil_cosDeg_alt1(v68),
+      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
+      v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
+      v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
+      v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
+      v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
+      v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+      v52 = a6 * spine_MathUtil_cosDeg_alt1(v69),
+      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
+      v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
+      v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
+      v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
+      v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
+      v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+      v71 = v80 * spine_MathUtil_sinDeg_alt1(v68),
+      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
+      v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
+      v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
+      v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
+      v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
+      v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+      v54 = a6 * spine_MathUtil_sinDeg_alt1(v69),
+      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
+      v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
+      v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
+      v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
+      v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
+      v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
       *(float*)(a1 + 120) =
-          (float)(v24 * v91) - (float)(PSEUDO_UNFUSED(v94 * v107));
+          (float)(v25 * v70) - (float)(PSEUDO_UNFUSED(v71 * v83));
       *(float*)(a1 + 124) =
-          (float)(v24 * v62) - (float)(PSEUDO_UNFUSED(v66 * v107));
-      v67 = v101;
-      v68 = (float)(PSEUDO_UNFUSED(v101 * v94)) + (float)(v27 * v91);
+          (float)(v25 * v52) - (float)(PSEUDO_UNFUSED(v54 * v83));
+      v55 = v77;
+      v56 = (float)(PSEUDO_UNFUSED(v77 * v71)) + (float)(v27 * v70);
     LABEL_20:
-      *(float*)(a1 + 132) = v68;
-      v86 = (float)(PSEUDO_UNFUSED(v67 * v66)) + (float)(v27 * v62);
+      *(float*)(a1 + 132) = v56;
+      v66 = (float)(PSEUDO_UNFUSED(v55 * v54)) + (float)(v27 * v52);
       goto LABEL_21;
     }
     goto LABEL_22;
   }
-  v69 = v13 + v9;
-  v103 = v20;
-  v70 = v12;
-  v71 = (float)(v13 + 0x1.6800000000000p+6f) + v8;
-  spine_MathUtil_cosDeg(v69),
-      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-      v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-      v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-      v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-      v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-      v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-      v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-      v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-      v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-      v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-      v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-      v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-      v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-      v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-      v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-      v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-      v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-      v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-      v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-      v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-      v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-      v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-      v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-      v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-      v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-      v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-      v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-      v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-      v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-      v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-  v73 = v70 * v72;
-  spine_MathUtil_cosDeg(v71),
-      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-      v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-      v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-      v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-      v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-      v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-      v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-      v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-      v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-      v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-      v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-      v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-      v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-      v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-      v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-      v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-      v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-      v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-      v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-      v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-      v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-      v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-      v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-      v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-      v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-      v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-      v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-      v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-      v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-      v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-  v75 = v106 * v74;
-  spine_MathUtil_sinDeg(v69),
-      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-      v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-      v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-      v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-      v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-      v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-      v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-      v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-      v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-      v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-      v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-      v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-      v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-      v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-      v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-      v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-      v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-      v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-      v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-      v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-      v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-      v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-      v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-      v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-      v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-      v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-      v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-      v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-      v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-      v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-  v77 = v70 * v76;
-  spine_MathUtil_sinDeg(v71),
-      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
-      v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
-      v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s0", "=w")),
-      v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(float, "s0", "=w")),
-      v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(float, "s0", "=w")),
-      v36 = COERCE_AS(__typeof__(v36), PSEUDO_REGISTER(float, "s0", "=w")),
-      v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
-      v42 = COERCE_AS(__typeof__(v42), PSEUDO_REGISTER(float, "s0", "=w")),
-      v45 = COERCE_AS(__typeof__(v45), PSEUDO_REGISTER(float, "s0", "=w")),
-      v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w")),
-      v56 = COERCE_AS(__typeof__(v56), PSEUDO_REGISTER(float, "s0", "=w")),
-      v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w")),
-      v58 = COERCE_AS(__typeof__(v58), PSEUDO_REGISTER(float, "s0", "=w")),
-      v61 = COERCE_AS(__typeof__(v61), PSEUDO_REGISTER(float, "s0", "=w")),
-      v63 = COERCE_AS(__typeof__(v63), PSEUDO_REGISTER(float, "s0", "=w")),
-      v65 = COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(float, "s0", "=w")),
-      v72 = COERCE_AS(__typeof__(v72), PSEUDO_REGISTER(float, "s0", "=w")),
-      v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-      v76 = COERCE_AS(__typeof__(v76), PSEUDO_REGISTER(float, "s0", "=w")),
-      v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(float, "s0", "=w")),
-      v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w")),
-      v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(float, "s0", "=w")),
-      v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
-      v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(float, "s0", "=w")),
-      v90 = COERCE_AS(__typeof__(v90), PSEUDO_REGISTER(float, "s0", "=w")),
-      v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(float, "s0", "=w")),
-      v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(float, "s0", "=w")),
-      v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w")),
-      v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(float, "s0", "=w")),
-      v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(float, "s0", "=w"));
-  v79 = v106 * v78;
-  *(float*)(a1 + 120) =
-      (float)(PSEUDO_UNFUSED(v107 * v77)) + (float)(v16 * v73);
-  *(float*)(a1 + 124) =
-      (float)(PSEUDO_UNFUSED(v107 * v79)) + (float)(v16 * v75);
-  v80 = (float)(PSEUDO_UNFUSED(v103 * v79)) + (float)(v18 * v75);
-  *(float*)(a1 + 132) =
-      (float)(PSEUDO_UNFUSED(v103 * v77)) + (float)(v18 * v73);
+  v57 = a4 + a7;
+  v79 = v21;
+  v58 = a5;
+  v59 = (float)(a4 + 0x1.6800000000000p+6f) + a8;
+  v60 = v58 * spine_MathUtil_cosDeg_alt1(v57),
+  v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
+  v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
+  v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
+  v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
+  v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
+  v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+  v61 = a6 * spine_MathUtil_cosDeg_alt1(v59),
+  v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
+  v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
+  v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
+  v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
+  v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
+  v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+  v62 = v58 * spine_MathUtil_sinDeg_alt1(v57),
+  v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
+  v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
+  v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
+  v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
+  v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
+  v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+  v63 = a6 * spine_MathUtil_sinDeg_alt1(v59),
+  v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(float, "s0", "=w")),
+  v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s0", "=w")),
+  v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(float, "s0", "=w")),
+  v47 = COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(float, "s0", "=w")),
+  v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
+  v75 = COERCE_AS(__typeof__(v75), PSEUDO_REGISTER(float, "s0", "=w"));
+  *(float*)(a1 + 120) = (float)(PSEUDO_UNFUSED(v83 * v62)) + (float)(v17 * v60);
+  *(float*)(a1 + 124) = (float)(PSEUDO_UNFUSED(v83 * v63)) + (float)(v17 * v61);
+  v64 = (float)(PSEUDO_UNFUSED(v79 * v63)) + (float)(v19 * v61);
+  *(float*)(a1 + 132) = (float)(PSEUDO_UNFUSED(v79 * v62)) + (float)(v19 * v60);
 LABEL_23:
-  *(float*)(a1 + 136) = v80;
+  *(float*)(a1 + 136) = v64;
 }
 
 #pragma GCC visibility pop

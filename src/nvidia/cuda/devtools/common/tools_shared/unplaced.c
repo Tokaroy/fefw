@@ -178,9 +178,10 @@ LABEL_7:
   if (v18 == 0) {
     return 5;
   }
-  v19 = a1 + *(unsigned int*)(v74 + v76 +
-                              *(unsigned __int16*)(a1 + 46) *
-                                  (unsigned int)*(unsigned __int16*)(a1 + 50));
+  // The original rereads both sizes and wraps this offset to 32 bits.
+  v9 = *(unsigned __int16*)(a1 + 50);
+  v10 = *(unsigned __int16*)(a1 + 46);
+  v19 = a1 + *(unsigned int*)(v74 + (v76 + (unsigned int)v10 * v9));
   while (strcmp_plt((const char*)(v19 + *v3), ".strtab") != 0) {
     v3 += 10;
     if (--v18 == 0) {
@@ -266,9 +267,10 @@ LABEL_33:
               }
               goto LABEL_71;
             }
-            v40 = (unsigned int*)(a1 + *(_DWORD*)(a1 + 32) +
-                                  *(unsigned __int16*)(a1 + 46) *
-                                      (unsigned int)v75);
+            v40 = (unsigned int*)(a1 +
+                                  (unsigned int)(*(_DWORD*)(a1 + 32) +
+                                                 *(unsigned __int16*)(a1 + 46) *
+                                                     (unsigned int)v75));
             v41 = *v40;
             if ((_DWORD)v41 != 0) {
               v42 = strlen_plt((const char*)(v33 + v41));

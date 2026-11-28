@@ -23,6 +23,10 @@ extern __int64 GameData_21ca2f8;
 float sinf(float);
 void AIBattleSimulator_11fbe50(__int64 a1, int a2);
 __int64 AIBattleSimulator_11fc220(__int64 a1, long double a2);
+__int64 AIThink_11fc900(__int64, int, __int64, __int64);
+__int64 AIBattleSimulator_11fc8f0(__int64 a1, int a2, __int64 a3, __int64 a4);
+__int64 AIBattleSimulator_11fd3c0(__int64 a1, int a2, __int64 a3, __int64 a4);
+__int64 AIBattleSimulator_11fd3e0(__int64 a1, int a2, __int64 a3, __int64 a4);
 
 __int64 AIBattleSimulator_Destructor(__int64 a1, __int64 a2)
 {
@@ -574,6 +578,40 @@ LABEL_7:
 LABEL_117:
   *(_DWORD*)(a1 + 15784) = v48;
   return result;
+}
+
+__int64 AIBattleSimulator_11fc8f0(__int64 a1, int a2, __int64 a3, __int64 a4)
+{
+
+#pragma clang fp contract(on)
+
+  return AIThink_11fc900(a1, a2, a3, a4);
+}
+
+__int64 AIBattleSimulator_11fd3c0(__int64 a1, int a2, __int64 a3, __int64 a4)
+{
+
+#pragma clang fp contract(on)
+
+  if (*(_BYTE*)(a1 + 2240) == 5) {
+    return 0;
+  }
+  else {
+    return AIThink_11fc900(a1, a2, a3, a4);
+  }
+}
+
+__int64 AIBattleSimulator_11fd3e0(__int64 a1, int a2, __int64 a3, __int64 a4)
+{
+
+#pragma clang fp contract(on)
+
+  if ((unsigned int)*(unsigned __int8*)(a1 + 2240) - 5 >= 2) {
+    return AIThink_11fc900(a1, a2, a3, a4);
+  }
+  else {
+    return 0;
+  }
 }
 
 #pragma GCC visibility pop

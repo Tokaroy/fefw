@@ -48,6 +48,15 @@ __int64 physx_NpRigidDynamic_wakeUpInternalNoKinematicTest(__int64, int, int);
 void GameRoutine_386740();
 void physx_PxTempAllocator_deallocate(__int64, __int64);
 __int64 physx_NpScene_resetFiltering_2dd1c0(__int64 a1, __int64 a2);
+__int64 physx_source_physx_src_2d8df0(unsigned int a1, __int64 a2);
+void __attribute__((noreturn)) physx_source_physx_src_2d61a0();
+__int64 physx_source_physx_src_2dd300(__int64 a1, __int64 a2, __int64 a3,
+                                      __int64 a4, unsigned int a5);
+
+void __attribute__((noreturn)) physx_source_physx_src_2d61a0()
+{
+  __udf(0x8002u);
+}
 
 __int64 physx_NpScene_NpScene(__int64 a1, __int64 a2, __int64 a3)
 {
@@ -354,75 +363,52 @@ __int64 physx_NpScene_NpScene(__int64 a1, __int64 a2, __int64 a3)
 
 __int64 physx_NpScene_addActorInternal(__int64 a1, __int64 a2, __int64 a3)
 {
-  int v6;
-  const char* v7;
-  int v8;
-  __int64 v9;
-  __int64 v10;
-  __int64 v11;
-  __int64 v12;
-  int v13;
-  const char* v15;
-  unsigned int v16;
-  __int64 v17;
-  __int64 vars0;
-  __int64 _8;
-  __int64 vars10;
-  __int64 _18;
-  __int64 vars20;
-  __int64 vars20a;
-  __int64 _28;
-  __int64 _28a;
+  unsigned int v6;
+  int v7;
 
-  if (a3 == 0 ||
-      (*(unsigned int (**)(__int64))(*(_QWORD*)a3 + 80LL))(a3) != 0 &&
-          (v6 = (*(__int64 (**)(__int64))(*(_QWORD*)a3 + 80LL))(a3)) <=
-              (*(unsigned int (**)(__int64))(*(_QWORD*)a2 + 208LL))(a2)) {
-    v13 = *(unsigned __int16*)(a2 + 8);
-    if (v13 == 7) {
-      if ((GameRoutine_2d91a0(*(_QWORD*)(a2 + 24), *(_QWORD*)(a2 + 72), 0) &
-           1) != 0) {
-        return physx_NpScene_addRigidDynamic(a1, a2, a3, 0);
-      }
+  if (a3 != 0) {
+    if ((*(unsigned int (**)(__int64))(*(_QWORD*)a3 + 80LL))(a3) == 0) {
+      return physx_source_physx_src_2d8df0(
+          0x205u, (__int64)"PxRigidActor::setBVH: BVH is empty or does not "
+                           "match shapes in the actor.");
     }
-    else {
-      if (v13 == 17) {
-        v7 = "PxScene::addActor(): Individual articulation links can not be "
-             "added to the scene";
-        v8 = 541;
-        v10 = vars20;
-        v9 = _28;
-        v11 = vars0;
-        v12 = _8;
-        goto LABEL_14;
-      }
-      if (v13 == 8 &&
-          (GameRoutine_2d8e40(*(_QWORD*)(a2 + 24), *(_QWORD*)(a2 + 72), 0) &
-           1) != 0) {
-        return physx_NpScene_addRigidStatic(a1, a2, a3, 0);
-      }
+    v6 = (*(__int64 (**)(__int64))(*(_QWORD*)a3 + 80LL))(a3);
+    if (v6 > (*(unsigned int (**)(__int64))(*(_QWORD*)a2 + 208LL))(a2)) {
+      return physx_source_physx_src_2d8df0(
+          0x205u, (__int64)"PxRigidActor::setBVH: BVH is empty or does not "
+                           "match shapes in the actor.");
     }
-    return 0;
   }
-  v7 = "PxRigidActor::setBVH: BVH is empty or does not match shapes in the "
-       "actor.";
-  v8 = 517;
-  v10 = vars20;
-  v9 = _28;
-  v11 = vars0;
-  v12 = _8;
-LABEL_14:
-  vars10 = v11;
-  _18 = v12;
-  vars20a = v10;
-  _28a = v9;
-  v15 = v7;
-  v16 = v8;
-  v17 = PxGetFoundation();
-  return (*(__int64 (**)(__int64, __int64, const char*, _QWORD, const char*))(
-      *(_QWORD*)v17 + 88LL))(
-      v17, 4, "/Inside/Lib/PhysX/O/physx/source/physx/src/NpScene.cpp", v16,
-      v15);
+  v7 = *(unsigned __int16*)(a2 + 8);
+  if (v7 == 7) {
+    if ((GameRoutine_2d91a0(*(_QWORD*)(a2 + 24), *(_QWORD*)(a2 + 72), 0) & 1) !=
+        0) {
+      return physx_NpScene_addRigidDynamic(a1, a2, a3, 0);
+    }
+  }
+  else {
+    if (v7 == 17) {
+      return physx_source_physx_src_2d8df0(
+          0x21Du, (__int64)"PxScene::addActor(): Individual articulation links "
+                           "can not be added to the scene");
+    }
+    if (v7 == 8 &&
+        (GameRoutine_2d8e40(*(_QWORD*)(a2 + 24), *(_QWORD*)(a2 + 72), 0) & 1) !=
+            0) {
+      return physx_NpScene_addRigidStatic(a1, a2, a3, 0);
+    }
+  }
+  return 0;
+}
+
+__int64 physx_source_physx_src_2d8df0(unsigned int a1, __int64 a2)
+{
+  __int64 v4;
+
+  v4 = PxGetFoundation();
+  return (*(__int64 (**)(__int64, __int64, const char*, _QWORD, __int64))(
+      *(_QWORD*)v4 + 88LL))(
+      v4, 4, "/Inside/Lib/PhysX/O/physx/source/physx/src/NpScene.cpp", a1, a2);
 }
 
 __int64 physx_NpScene_resetFiltering_2dd1c0(__int64 a1, __int64 a2)
@@ -596,6 +582,193 @@ __int64 physx_NpScene_resetFiltering_2dd1c0(__int64 a1, __int64 a2)
                               (__int64)"PxScene::resetFiltering(): only "
                                        "PxRigidActor supports this operation!");
   }
+}
+
+__int64 physx_source_physx_src_2dd300(__int64 a1, __int64 a2, __int64 a3,
+                                      __int64 a4, unsigned int a5)
+{
+  unsigned int v5;
+  unsigned int v10;
+  __int64 v11;
+  _DWORD* v12;
+  __int64 v13;
+  __int64 v14;
+  __int64 v15;
+  __int64 v16;
+  __int64 v17;
+  __int64 v18;
+  __int64 v19;
+  __int64 v20;
+  _QWORD* v21;
+  _QWORD* v22;
+  __int64 v23;
+  __int64 v24;
+  _QWORD* v25;
+  __int64* v26;
+  __int64 v27;
+  __int64 v28;
+  __int64* v29;
+  __int64 v30;
+  _QWORD* v32;
+  __int64 v33;
+  __int64 v34;
+  __int64 v35;
+  __int64 v36;
+  __int64 v37;
+  struct {
+    int v39;
+    char gap12_[3];
+    char v40;
+  } v39_;
+  struct {
+    _DWORD* v41;
+    bool v42;
+  } v41_;
+
+  v5 = *(unsigned __int16*)(a1 + 64);
+  if (a4 != 0) {
+    v10 = a5;
+  }
+  else {
+    v10 = *(unsigned __int16*)(a1 + 64);
+  }
+  v11 = 8 * v10;
+  v41_.v42 = (unsigned int)v11 > 0x1000;
+  if ((unsigned int)v11 > 0x1000) {
+    v12 = physx_PxTempAllocator_allocate(
+        (__int64)&v39_.v40, 8 * v10,
+        (__int64)"/Inside/Lib/PhysX/O/physx/source/physx/"
+                 "src\\NpRigidActorTemplate.h",
+        0x19Eu);
+    v41_.v41 = v12;
+    if (v12 == nullptr) {
+    LABEL_28:
+      physx_PxTempAllocator_deallocate((__int64)&v41_.v41, (__int64)v12);
+      return 1;
+    }
+    if (a4 != 0) {
+      goto LABEL_7;
+    }
+  LABEL_12:
+    v17 = *(_QWORD*)(a1 + 56);
+    v16 = a1 + 56;
+    v15 = v17;
+    if (*(_WORD*)(v16 + 8) == 1) {
+      v18 = v16;
+    }
+    else {
+      v18 = v15;
+    }
+    if (v5 == 0) {
+      return 1;
+    }
+    v19 = v5 & 3;
+    if (v5 >= 4) {
+      v32 = (_QWORD*)(v18 + 16);
+      v33 = 0;
+      v10 = 0;
+      do {
+        v34 = *(v32 - 2);
+        if ((*(_BYTE*)(v34 + 96) & 5) != 0) {
+          *(_QWORD*)&v12[2 * v10++] = v34;
+        }
+        v35 = *(v32 - 1);
+        if ((*(_BYTE*)(v35 + 96) & 5) != 0) {
+          *(_QWORD*)&v12[2 * v10++] = v35;
+        }
+        if ((*(_BYTE*)(*v32 + 96LL) & 5) != 0) {
+          *(_QWORD*)&v12[2 * v10++] = *v32;
+        }
+        v36 = v32[1];
+        if ((*(_BYTE*)(v36 + 96) & 5) != 0) {
+          *(_QWORD*)&v12[2 * v10++] = v36;
+        }
+        v33 -= 4;
+        v32 += 4;
+      } while (-(__int64)((unsigned __int16)v5 & 0xFFFC) != v33);
+      v20 = -v33;
+      if ((v5 & 3) == 0) {
+        goto LABEL_24;
+      }
+    }
+    else {
+      v20 = 0;
+      v10 = 0;
+      if ((v5 & 3) == 0) {
+        goto LABEL_24;
+      }
+    }
+    v37 = v18 + 8 * v20;
+    do {
+      if ((*(_BYTE*)(*(_QWORD*)v37 + 96LL) & 5) != 0) {
+        *(_QWORD*)&v12[2 * v10++] = *(_QWORD*)v37;
+      }
+      v37 += 8;
+      --v19;
+    } while (v19 != 0);
+    goto LABEL_24;
+  }
+  v12 = (_DWORD*)__builtin_alloca((v11 + 15) & 0x1FFFFFFF0LL);
+  v41_.v41 = v12;
+  if (a4 == 0) {
+    goto LABEL_12;
+  }
+LABEL_7:
+  if (a5 == 0) {
+    return 1;
+  }
+  v13 = a5 & 7;
+  if (a5 < 8) {
+    v14 = 0;
+    if ((a5 & 7) == 0) {
+      goto LABEL_24;
+    }
+    goto LABEL_22;
+  }
+  v21 = v12 + 8;
+  v22 = (_QWORD*)(a4 + 32);
+  v23 = 0;
+  do {
+    v23 -= 8;
+    *(v21 - 4) = *(v22 - 4);
+    *(v21 - 3) = *(v22 - 3);
+    *(v21 - 2) = *(v22 - 2);
+    *(v21 - 1) = *(v22 - 1);
+    *v21 = *v22;
+    v21[1] = v22[1];
+    v21[2] = v22[2];
+    v24 = v22[3];
+    v22 += 8;
+    v21[3] = v24;
+    v21 += 8;
+  } while (-(__int64)(a5 & 0xFFFFFFF8) != v23);
+  v14 = -v23;
+  if ((a5 & 7) != 0) {
+  LABEL_22:
+    v25 = &v12[2 * v14];
+    v26 = (__int64*)(a4 + 8 * v14);
+    do {
+      v27 = *v26++;
+      --v13;
+      *v25++ = v27;
+    } while (v13 != 0);
+  }
+LABEL_24:
+  if (v10 != 0) {
+    v28 = v10;
+    v29 = (__int64*)v12;
+    do {
+      v30 = *v29++;
+      v39_.v39 = 32;
+      ((void (*)(__int64, __int64, int*))GameRoutine_386740)(a3, v30 + 48,
+                                                             &v39_.v39);
+      --v28;
+    } while (v28 != 0);
+  }
+  if ((unsigned int)v11 > 0x1000) {
+    goto LABEL_28;
+  }
+  return 1;
 }
 
 __int64 physx_NpScene_unlockRead(__int64 a1)

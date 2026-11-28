@@ -260,10 +260,8 @@ __int64 TaskGradationFilter_b68fc0(__int64 a1, _QWORD* a2, _QWORD* a3,
   __int64 v20;
   _QWORD v22[2];
 
-  v11 = COERCE_AS(__typeof__(v11),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v17 = COERCE_AS(__typeof__(v17),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v11 = COERCE_AS(__typeof__(v11), (unsigned long long)(a2)),
+  v17 = COERCE_AS(__typeof__(v17), (unsigned long long)(a2));
   v9 = (*(__int64 (**)(_QWORD))(*(_QWORD*)*a3 + 16LL))(*a3),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),

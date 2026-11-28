@@ -6,7 +6,7 @@ __int64 memset_plt(void* this_, void*, int);
 __int64 nn_codec_DecodeNonPCWs_plt(_QWORD, _QWORD);
 __int64 nn_codec_FDK_getBitCnt_plt(_QWORD);
 __int64 nn_codec_FDK_pushBack_plt(_QWORD, _QWORD, _QWORD);
-__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD);
+__int64 nn_codec_FDK_put_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_codec_FDKabs_plt(_QWORD);
 __int64 nn_codec_FDKmemclear_plt(_QWORD, _QWORD);
 __int64 nn_codec_HcrGetABitFromBitstream_plt(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -399,7 +399,7 @@ __int64 nn_codec_HcrDecoder(unsigned int* a1, __int64 a2, __int64 a3,
   __int64 v384;
 
   if (a4[12] != 0) {
-    nn_codec_FDK_put_plt(a4 + 2, *a4);
+    nn_codec_FDK_put_plt(a4 + 2, *a4, a4[1]);
   }
   else {
     nn_codec_FDK_pushBack_plt(a4 + 2, a4[1], 0);
@@ -1677,7 +1677,7 @@ LABEL_314:
     v265[15] = v266;
   } while (v262 != 128);
   v267 = 0;
-  v268 = &v242[2 * *(int*)(a2 + 40)];
+  v268 = &v242[2 * (__int64)*(int*)(a2 + 40)];
   v269 = v373 + 104;
   do {
     v270 = &v268[v267];
@@ -1702,7 +1702,7 @@ LABEL_314:
     v270[15] = v271;
   } while (v267 != 128);
   v272 = 0;
-  v273 = &v242[3 * *(int*)(a2 + 40)];
+  v273 = &v242[3 * (__int64)*(int*)(a2 + 40)];
   v274 = v373 + 108;
   do {
     v275 = &v273[v272];
@@ -1727,7 +1727,7 @@ LABEL_314:
     v275[15] = v276;
   } while (v272 != 128);
   v277 = 0;
-  v278 = &v242[4 * *(int*)(a2 + 40)];
+  v278 = &v242[4 * (__int64)*(int*)(a2 + 40)];
   v279 = v373 + 112;
   do {
     v280 = &v278[v277];
@@ -1752,7 +1752,7 @@ LABEL_314:
     v280[15] = v281;
   } while (v277 != 128);
   v282 = 0;
-  v283 = &v242[5 * *(int*)(a2 + 40)];
+  v283 = &v242[5 * (__int64)*(int*)(a2 + 40)];
   v284 = v373 + 116;
   do {
     v285 = &v283[v282];
@@ -1777,7 +1777,7 @@ LABEL_314:
     v285[15] = v286;
   } while (v282 != 128);
   v287 = 0;
-  v288 = &v242[6 * *(int*)(a2 + 40)];
+  v288 = &v242[6 * (__int64)*(int*)(a2 + 40)];
   v289 = v373 + 120;
   do {
     v290 = &v288[v287];
@@ -1802,7 +1802,7 @@ LABEL_314:
     v290[15] = v291;
   } while (v287 != 128);
   v292 = 0;
-  v293 = &v242[7 * *(int*)(a2 + 40)];
+  v293 = &v242[7 * (__int64)*(int*)(a2 + 40)];
   v294 = v373 + 124;
   do {
     v295 = &v293[v292];
@@ -1855,8 +1855,8 @@ LABEL_314:
               if (v313 < v314) {
                 v316 = 0;
                 do {
-                  v317 =
-                      (int*)&v242[*(_DWORD*)(a2 + 40) * v315 + (__int16)v313];
+                  v317 = (int*)&v242[(int)(*(_DWORD*)(a2 + 40) * v315) +
+                                     (__int64)(__int16)v313];
                   v318 = *v317;
                   v319 = v317[1];
                   if (*v317 < 0) {
@@ -1912,23 +1912,19 @@ LABEL_314:
             v325 = __clz(v324);
             v326 = (int)(v324 << v325) >> 19;
             ++v306;
-            *(_WORD*)(v303 + 2LL * ((int)v305 + 16 * v315)) =
-                v309 -
-                (__clz(
-                     (unsigned __int64)(*(int*)(v311 + 4LL * (32 - v325)) *
-                                        (__int64)(int)((v326 & 0xF) *
-                                                           *(_DWORD*)(v300 +
-                                                                      4LL *
-                                                                          ((unsigned int)(unsigned __int8)(v326 >>
-                                                                                                           4) +
-                                                                           1)) +
-                                                       (16 - (v326 & 0xF)) *
-                                                           *(_DWORD*)(v300 +
-                                                                      4LL *
-                                                                          (unsigned __int8)(v326 >>
-                                                                                            4)))) >>
-                     32) +
-                 (char)~*(_BYTE*)(v312 + 32 - v325) - 2);
+            {
+              unsigned int idx = (unsigned __int8)(v326 >> 4);
+              unsigned int frac = v326 & 0xF;
+              int mant = frac * *(_DWORD*)(v300 + 4LL * (idx + 1)) +
+                         (16 - frac) * *(_DWORD*)(v300 + 4LL * idx);
+              __int64 prod = *(int*)(v311 + 4LL * (32 - v325)) * (__int64)mant;
+
+              // The original counts the zeros of the high word alone.
+              unsigned int high = (unsigned __int64)prod >> 32;
+
+              *(_WORD*)(v303 + 2LL * ((int)v305 + 16 * v315)) =
+                  v309 - (__clz(high) + (char)~*(_BYTE*)(v312 + 32 - v325) - 2);
+            }
           } while (v306 != v304);
         LABEL_337:
           ++v305;
@@ -1946,7 +1942,7 @@ LABEL_370:
     *v373 |= 2u;
   }
   if (v256[12] != 0) {
-    nn_codec_FDK_put_plt(v256 + 2, *v256);
+    nn_codec_FDK_put_plt(v256 + 2, *v256, v256[1]);
     *(_QWORD*)v256 = 0;
     v330 = nn_codec_FDK_getBitCnt_plt(v256 + 2);
     v331 = v372 - v330;

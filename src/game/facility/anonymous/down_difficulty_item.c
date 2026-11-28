@@ -12,8 +12,8 @@ extern char** msg_MessageManager_empty_text__ptr;
 __int64
 game_facility_anonymous_DownDifficultyItem_ACall_closure_Invoke(__int64 a1);
 __int64 game_11912b0(__int64, _BYTE**, const char*, __int64);
-char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 __int64
 
 game_facility_anonymous_DownDifficultyItem_ACall_closure_Invoke(__int64 a1)
@@ -89,7 +89,7 @@ game_facility_anonymous_DownDifficultyItem_ACall_closure_Invoke(__int64 a1)
     v14_.v14[3] = 0xFFFF0006FFFF0005LL;
     v14_.v28 = 8;
     v14_.v15 = (_QWORD*)0xFFFF0008FFFF0007LL;
-    v8 = GameRoutine_a4dbe0_alt1(v7, v5, 0),
+    v8 = GameRoutine_a4dbe0_alt1(v7, v5, 0, &v14_.v14[0]),
     v10 = COERCE_AS(__typeof__(v10),
                     PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
     v11 = COERCE_AS(__typeof__(v11),

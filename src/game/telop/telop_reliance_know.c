@@ -5,8 +5,8 @@
 __attribute__((swiftcall)) void GameSituation_906320(PSEUDO_X8, _QWORD, _QWORD);
 __attribute__((swiftcall)) void game_telop_1376180(PSEUDO_X8, const char***,
                                                    __int64);
-__int64 Alignment_56b600(void);
-__int64 ControlCreator_13633c0(void);
+__int64 Alignment_56b600(__int64);
+__int64 ControlCreator_13633c0(__int64);
 __int64 GameRoutine_156c5d0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_a4dbe0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 TextBoxEx_188ab20(_QWORD, _QWORD);
@@ -46,6 +46,7 @@ __int64 TelopRelianceKnow_Unknown33(__int64 a1)
   __int64* v18;
   __int64 v19;
   __int64 v20;
+  __int64 v21;
   _QWORD v22[2];
   __int64* v23;
   unsigned __int64 v24;
@@ -95,15 +96,16 @@ __int64 TelopRelianceKnow_Unknown33(__int64 a1)
       GameRoutine_156c5d0(v5, v4, 0);
     }
   }
-  if (ui_LayoutAccessor_FindAlignment(a1 + 168, "A_Title") != 0) {
-    Alignment_56b600();
+  v21 = ui_LayoutAccessor_FindAlignment(a1 + 168, "A_Title");
+  if (v21 != 0) {
+    Alignment_56b600(v21);
     v6 = *(_QWORD*)(a1 + 176);
     if (v6 != 0) {
       v7 = std___1___shared_weak_count_lock(v6);
       if (v7 != 0) {
         v8 = v7;
         if (*(_QWORD*)(a1 + 168) != 0) {
-          ControlCreator_13633c0();
+          ControlCreator_13633c0(*(_QWORD*)(a1 + 168));
         }
         if (atomic_fetch_add((atomic_ullong* volatile)(v8 + 8),
                              0xFFFFFFFFFFFFFFFFLL) == 0) {

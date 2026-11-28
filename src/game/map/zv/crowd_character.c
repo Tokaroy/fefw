@@ -180,8 +180,6 @@ LABEL_16:
 
 void CrowdCharacter_10317a0(__int64 a1)
 {
-  __int64 v1;
-  __int64 v2;
   __int128 v5;
   int32x2_t v6;
   __int64 v7;
@@ -230,7 +228,6 @@ void CrowdCharacter_10317a0(__int64 a1)
     __int64 v49;
   } v48_;
   __int128 v51;
-  __int128 vars0;
 
   v40 = COERCE_AS(__typeof__(v40), PSEUDO_REGISTER(__n128, "v0", "=w"));
   CrowdCharacter_10315c0_alt2(a1),
@@ -301,9 +298,6 @@ void CrowdCharacter_10317a0(__int64 a1)
     }
     v21 = *(_DWORD*)(a1 + 40);
     if (v21 != 0) {
-      v51 = vars0;
-      *(_QWORD*)&vars0 = v2;
-      *((_QWORD*)&vars0 + 1) = v1;
       v22 = *(_QWORD*)(*(_QWORD*)(a1 + 32) + 8LL);
       v23 = *(float*)(v22 + 228);
       if (v23 > 0x0.0p+0f && *(_BYTE*)(v22 + 145) == 1) {

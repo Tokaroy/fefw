@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 MultiMenu_1788690(_QWORD*, char);
-__int64 game_gmap_anonymous_CorpsPoolMenu_MoveTab(__int64);
+__int64 game_gmap_anonymous_CorpsPoolMenu_MoveTab(__int64, int, char);
 __int64 game_gmap_anonymous_172ff80(_DWORD* a1, char a2);
 
 __int64 game_gmap_anonymous_172ff80(_DWORD* a1, char a2)
@@ -18,7 +18,7 @@ __int64 game_gmap_anonymous_172ff80(_DWORD* a1, char a2)
     return MultiMenu_1788690(v3, 1);
   }
   else {
-    return game_gmap_anonymous_CorpsPoolMenu_MoveTab((__int64)a1);
+    return game_gmap_anonymous_CorpsPoolMenu_MoveTab((__int64)a1, 1, a2 & 1);
   }
 }
 

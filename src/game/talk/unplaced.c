@@ -14,6 +14,21 @@ extern __int64 GameData_212c608[2];
 extern __int64 fw_memory_g_heap_manager_ptr;
 __int64 game_talk_1136ea0(__int64 a1);
 __int64 game_talk_1138170(__int64 a1, __int64 a2);
+void game_talk_1135ee0(__int64);
+void game_talk_1136e90(__int64 a1);
+bool Hub_119a3a0(__int64, __int64, __int64*);
+extern __int64 GameData_21f3d10;
+extern __int64 game_ProcGameSkipView_instance_;
+extern __int64 game_hub_ProcHubSeqView_instance_;
+void game_talk_1137140(_BOOL8 result);
+
+void game_talk_1136e90(__int64 a1)
+{
+
+#pragma clang fp contract(on)
+
+  game_talk_1135ee0(a1);
+}
 
 __int64 game_talk_1136ea0(__int64 a1)
 {
@@ -79,6 +94,61 @@ __int64 game_talk_1136ea0(__int64 a1)
   v7[138] = v8 + 1;
   *(_WORD*)(v2 + 136) |= 2u;
   return result;
+}
+
+void game_talk_1137140(_BOOL8 result)
+{
+
+#pragma clang fp contract(on)
+
+  __int64 v1;
+  bool v2;
+  bool v3;
+  int v4;
+  int v5;
+  int v6;
+  bool v7;
+  unsigned __int8* v8;
+  unsigned int v9;
+  int v10;
+
+  v1 = result;
+  if (game_hub_ProcHubSeqView_instance_ == 0 ||
+      (GameData_21f3d10 != 0
+           ? (v2 = *(_BYTE*)(game_hub_ProcHubSeqView_instance_ + 218) == 0)
+           : (v2 = true),
+       !v2 ? (v3 = (signed __int32)*(
+                       _DWORD*)(game_hub_ProcHubSeqView_instance_ + 232) <= 0)
+           : (v3 = false),
+       !v3 || (*(_BYTE*)(game_hub_ProcHubSeqView_instance_ + 240) & 1) != 0) ||
+      (game_ProcGameSkipView_instance_ == 0 ||
+       (unsigned int)*(unsigned __int8*)(game_ProcGameSkipView_instance_ +
+                                         152) -
+               1 >
+           2 ||
+       (((v4 = *(_DWORD*)(game_ProcGameSkipView_instance_ + 156)) & 8) != 0
+            ? (v5 = 2)
+            : (v5 = 3),
+        (v6 = v5 & v4,
+         (unsigned __int8)(*(_BYTE*)(game_ProcGameSkipView_instance_ + 152) -
+                           1) != 2)
+            ? (v7 = v6 == 0)
+            : (v7 = false),
+        !v7)) &&
+          (result =
+               Hub_119a3a0(result + 536, result, (__int64*)(result + 584)))) {
+    v8 = *(unsigned __int8**)(v1 + 16);
+    if (v8 != nullptr) {
+      v9 = *v8;
+      v3 = v9 > 0x10;
+      v10 = (1 << v9) & 0x1CE00;
+      if (!v3 & v10 != 0) {
+        *(_WORD*)(v1 + 136) |= 0x80u;
+      }
+    }
+    *(_WORD*)(v1 + 136) |= 8u;
+  }
+  return;
 }
 
 __int64 game_talk_1138170(__int64 a1, __int64 a2)

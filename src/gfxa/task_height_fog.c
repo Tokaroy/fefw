@@ -500,14 +500,10 @@ __int64 TaskHeightFog_b69dc0(__int64 a1, _QWORD* a2, _QWORD* a3, _QWORD* a4,
   __int64 v36;
   _QWORD v38[2];
 
-  v13 = COERCE_AS(__typeof__(v13),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v18 = COERCE_AS(__typeof__(v18),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v22 = COERCE_AS(__typeof__(v22),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v26 = COERCE_AS(__typeof__(v26),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v13 = COERCE_AS(__typeof__(v13), (unsigned long long)(a2)),
+  v18 = COERCE_AS(__typeof__(v18), (unsigned long long)(a2)),
+  v22 = COERCE_AS(__typeof__(v22), (unsigned long long)(a2)),
+  v26 = COERCE_AS(__typeof__(v26), (unsigned long long)(a2));
   gxc_NvnStateCache_Reset(a4[1]),
       v13 = COERCE_AS(__typeof__(v13),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),

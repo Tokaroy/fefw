@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __attribute__((swiftcall)) void GameRoutine_13fa520(PSEUDO_X8, _QWORD, _QWORD);
-__int64 Alignment_56b600(void);
+__int64 Alignment_56b600(__int64);
 __int64 GameRoutine_1562060(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_15760a0(_QWORD, _QWORD);
 __int64 GameRoutine_18b7c20(_QWORD);
@@ -349,7 +349,7 @@ __int64 ClassJobRecycleMenu_Unknown88(__int64 a1)
         GameRoutine_1562060(v3, "T_Job", v16);
         result = ui_LayoutAccessor_FindAlignment(v3, "A_JobIcon");
         if (result != 0) {
-          result = Alignment_56b600();
+          result = Alignment_56b600(result);
         }
       LABEL_24:
         if (atomic_fetch_add((atomic_ullong* volatile)(v5 + 8),

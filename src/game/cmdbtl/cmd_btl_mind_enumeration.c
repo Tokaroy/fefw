@@ -54,7 +54,7 @@ __int64 Unit_6cbdc0(__int64, _DWORD*, unsigned __int16*, int);
 __int64 fw_memory_HeapManager_Allocate_alt1(
     __int64, __int64, __int64,
     unsigned int) __asm__("fw_memory_HeapManager_Allocate");
-__int64 game_Unit_GetParam(__int64);
+__int64 game_Unit_GetParam(__int64, __int64, __int64);
 __int64 game_cmdbtl_e76460(__int64, __int64*, __int64, __int16);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
 __int64 std___1___shared_weak_count_lock(_QWORD);
@@ -2607,7 +2607,9 @@ game_cmdbtl_CmdBtlMindEnumeration_CalcWholeMind_SkillMind_lambda0_Invoke(
                 ((*(_DWORD*)(v38 + 4 * ((v39 >> 5) & 0x7F)) >> v39) & 1) != 0 ||
             ((v40 = v37[55]) == 0 ? (v41 = 9) : (v41 = *(_BYTE*)(v40 + 16)),
              ((1 << v41) & 6) != 0 ||
-                 (f_.v127 = 0, (v63 = game_Unit_GetParam((__int64)v37)) < 1))) {
+                 (f_.v127 = 0,
+                  (v63 = game_Unit_GetParam(
+                       (__int64)v37, (_QWORD) & (unsigned char){0}, 0)) < 1))) {
           v34 = 0;
         }
         else {
@@ -2848,7 +2850,8 @@ game_cmdbtl_CmdBtlMindEnumeration_CalcWholeMind_SkillMind_lambda0_Invoke(
         ((v77 = v74[55]) == 0 ? (v78 = 9) : (v78 = *(_BYTE*)(v77 + 16)),
          ((1 << v78) & 6) != 0 ||
              (LOBYTE(v124[0]) = 0,
-              (v102 = game_Unit_GetParam((__int64)v74)) < 1))) {
+              (v102 = game_Unit_GetParam(
+                   (__int64)v74, (_QWORD) & (unsigned char){0}, 0)) < 1))) {
       v71 = 0;
     }
     else {

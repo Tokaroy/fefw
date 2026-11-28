@@ -30,11 +30,11 @@ void snd_133ba0(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
   float v23;
   __int64 v24;
   __int64 v25;
-  void (*v26)(__int64, float);
-  void (*v27)(__int64, float);
+  __attribute__((swiftcall)) void (*v26)(PSEUDO_X8, __int64);
+  __attribute__((swiftcall)) void (*v27)(PSEUDO_X8, __int64);
   __int64** v28;
   float v29;
-  void (*v31)(__int64, float);
+  __attribute__((swiftcall)) void (*v31)(PSEUDO_X8, __int64);
   __int64* v32;
   __int64 v33;
   float v34;
@@ -69,13 +69,16 @@ void snd_133ba0(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
       v25 = *(_QWORD*)(a2 + 40);
       v14 = a2 + 40;
       v10 = v24;
-      (*(void (**)(__int64))(v25 + 1048))(v14);
-      v26 = *(void (**)(__int64, float))(*(_QWORD*)v14 + 1048LL);
+      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(v25 + 1048))(
+          (void*)(&f_.v51), v14);
+      v26 = *(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+          *(_QWORD*)v14 + 1048LL);
       LODWORD(f_.v50[0]) = f_.v52;
-      v26(v14, *(float*)&f_.v52);
-      v27 = *(void (**)(__int64, float))(*(_QWORD*)v14 + 1048LL);
+      v26((void*)(&f_.v51), v14);
+      v27 = *(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+          *(_QWORD*)v14 + 1048LL);
       f_.v49 = *((float*)&f_.v52 + 1);
-      v27(v14, *((float*)&f_.v52 + 1));
+      v27((void*)(&f_.v51), v14);
       f_.v48 = f_.v53;
       v28 = (__int64**)snd_g_proxy_ptr[0];
       if (((*(__int64 (**)(__int64, __int64, __int64, __int64, float))(
@@ -88,13 +91,15 @@ void snd_133ba0(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
             v29 <= 0x1.0000000000000p+0f) {
           if ((*(_BYTE*)(a3 + 48) & 1) == 0) {
             *(_BYTE*)(a3 + 48) = 1;
-            (*(void (**)(__int64))(*(_QWORD*)(v10 - 5592) + 96LL))(v10 - 5592);
+            (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+                *(_QWORD*)(v10 - 5592) + 96LL))((void*)(&f_.v51), v10 - 5592);
             LODWORD(f_.v50[0]) = f_.v52;
-            (*(void (**)(__int64, float))(*(_QWORD*)(v10 - 5592) + 96LL))(
-                v10 - 5592, *(float*)&f_.v52);
-            v31 = *(void (**)(__int64, float))(*(_QWORD*)(v10 - 5592) + 96LL);
+            (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+                *(_QWORD*)(v10 - 5592) + 96LL))((void*)(&f_.v51), v10 - 5592);
+            v31 = *(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+                *(_QWORD*)(v10 - 5592) + 96LL);
             f_.v49 = *((float*)&f_.v52 + 1);
-            v31(v10 - 5592, *((float*)&f_.v52 + 1));
+            v31((void*)(&f_.v51), v10 - 5592);
             v32 = *v28;
             v33 = **v28;
             f_.v48 = f_.v53;
@@ -104,20 +109,22 @@ void snd_133ba0(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
                  1) != 0 &&
                 fabsf(f_.v50[0]) <= 0x1.0000000000000p+0f &&
                 fabsf(f_.v49) <= 0x1.0000000000000p+0f) {
-              (*(void (**)(__int64))(*(_QWORD*)(v10 - 5592) + 96LL))(v10 -
-                                                                     5592);
+              (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+                  *(_QWORD*)(v10 - 5592) + 96LL))((void*)(&f_.v51), v10 - 5592);
               v34 = f_.v53;
               *(_QWORD*)(a3 + 8) = f_.v52;
               *(float*)(a3 + 16) = v34;
-              (*(void (**)(__int64))(*(_QWORD*)(v10 - 5592) + 96LL))(v10 -
-                                                                     5592);
+              (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+                  *(_QWORD*)(v10 - 5592) + 96LL))((void*)(&f_.v51), v10 - 5592);
             }
             else {
-              (*(void (**)(__int64))(*(_QWORD*)v14 + 1048LL))(v14);
+              (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+                  *(_QWORD*)v14 + 1048LL))((void*)(&f_.v51), v14);
               v35 = f_.v53;
               *(_QWORD*)(a3 + 8) = f_.v52;
               *(float*)(a3 + 16) = v35;
-              (*(void (**)(__int64))(*(_QWORD*)v14 + 1048LL))(v14);
+              (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+                  *(_QWORD*)v14 + 1048LL))((void*)(&f_.v51), v14);
             }
             v36 = f_.v53;
             *(_QWORD*)(a3 + 32) = f_.v52;
@@ -125,7 +132,8 @@ void snd_133ba0(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
           }
           v13 = *(_QWORD*)v14;
         LABEL_28:
-          (*(void (**)(__int64))(v13 + 1048))(v14);
+          (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+              v13 + 1048))((void*)(&f_.v51), v14);
           v37 = *(float*)&f_.v52;
           v38 = *(float*)(a3 + 8);
           if (*(float*)&f_.v52 >= v38) {
@@ -217,23 +225,29 @@ void snd_133ba0(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
       if ((*(_BYTE*)(a3 + 56) & 1) == 0) {
         v19 = v18;
         *(_BYTE*)(a3 + 56) = 1;
-        (*(void (**)(__int64))(*(_QWORD*)(v18 + 40) + 1048LL))(v18 + 40);
-        (*(void (**)(__int64))(*(_QWORD*)(v17 - 5592) + 96LL))(v17 - 5592);
+        (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+            *(_QWORD*)(v18 + 40) + 1048LL))((void*)(&f_.v51), v18 + 40);
+        (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+            *(_QWORD*)(v17 - 5592) + 96LL))((void*)f_.v50, v17 - 5592);
         v20 = snd_fnd_calcDistanceTo((float*)&f_.v51, f_.v50);
         v18 = v19;
         *(float*)(a3 + 52) = v20;
       }
-      (*(void (**)(__int64))(*(_QWORD*)(v18 + 40) + 1048LL))(v18 + 40);
+      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+          *(_QWORD*)(v18 + 40) + 1048LL))((void*)(&f_.v51), v18 + 40);
       v22 = *(_QWORD*)(a2 + 40);
       v21 = a2 + 40;
-      (*(void (**)(__int64))(v22 + 1048))(v21);
+      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(v22 + 1048))(
+          (void*)f_.v50, v21);
       v23 = snd_fnd_calcDistanceTo((float*)&f_.v51, f_.v50);
       if (v23 < *(float*)(a3 + 52)) {
         *(float*)(a3 + 52) = v23;
-        (*(void (**)(__int64))(*(_QWORD*)v21 + 1048LL))(v21);
+        (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+            *(_QWORD*)v21 + 1048LL))((void*)(&f_.v51), v21);
         (*(void (**)(__int64, __int64))(*(_QWORD*)(v17 - 5592) + 80LL))(
             v17 - 5592, (__int64)&f_.v51);
-        (*(void (**)(__int64))(*(_QWORD*)v21 + 1048LL))(v21);
+        (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+            *(_QWORD*)v21 + 1048LL))((void*)(&f_.v51), v21);
       LABEL_42:
         v47 = *(_QWORD*)(a5 + 40);
         v46 = a5 + 40;
@@ -248,12 +262,13 @@ void snd_133ba0(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
       v10 = v9;
       if ((*(_BYTE*)(a3 + 48) & 1) == 0) {
         *(_BYTE*)(a3 + 48) = 1;
-        (*(void (**)(__int64))(*(_QWORD*)(v9 - 5592) + 96LL))(v9 - 5592);
+        (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+            *(_QWORD*)(v9 - 5592) + 96LL))((void*)(&f_.v51), v9 - 5592);
         v11 = f_.v53;
         *(_QWORD*)(a3 + 8) = f_.v52;
         *(float*)(a3 + 16) = v11;
-        (*(void (**)(__int64, float))(*(_QWORD*)(v10 - 5592) + 96LL))(
-            v10 - 5592, v11);
+        (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+            *(_QWORD*)(v10 - 5592) + 96LL))((void*)(&f_.v51), v10 - 5592);
         v12 = f_.v53;
         *(_QWORD*)(a3 + 32) = f_.v52;
         *(float*)(a3 + 40) = v12;

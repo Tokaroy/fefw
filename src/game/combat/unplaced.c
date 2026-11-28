@@ -4,6 +4,8 @@
 
 #pragma GCC visibility push(hidden)
 
+extern __int64 (*GameData_212e358[2])();
+extern _UNKNOWN* GameData_1f50948;
 _QWORD* GameRoutine_10ba960(_QWORD* result);
 _QWORD* Graph_d29060(_QWORD* result, long double, double);
 _QWORD* game_combat_e3f310_alt1(_QWORD*) __asm__("game_combat_e3f310");
@@ -35,7 +37,7 @@ __int64 GameRoutine_10990a0(__int64, int*, __n128);
 __int64 GameRoutine_111f130(__int64, __int64, int*, unsigned int);
 __int64 GameRoutine_111fb80(_QWORD, _QWORD, _QWORD, long double);
 __int64 GameRoutine_17ce980(__int64 result, __int64, char, __int64);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 GameRoutine_65f7a0(_QWORD*, unsigned int*, unsigned int);
 __int64 GameRoutine_6616e0(float*, unsigned int*);
 __int64 GameRoutine_d35e40(__int64, unsigned int, unsigned __int8*,
@@ -590,8 +592,7 @@ __int64 game_combat_e326e0(__int64 a1, __int64* a2)
   float v90[2];
   __int64 v91;
 
-  v24 = COERCE_AS(__typeof__(v24),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v24 = COERCE_AS(__typeof__(v24), (unsigned long long)(a1));
   v3 = *a2;
   v2 = a2[1];
   v4 = a2;
@@ -4290,7 +4291,8 @@ float32x4_t* game_combat_106f5a0(__int64 a1, __int64* a2)
            1) == 0 &&
           __cxa_guard_acquire_alt1((__int64)&GameData_21fde98) != 0) {
         GameHr_a5aca0((__int64)GameData_21fdd90_alt1);
-        GameRoutine_2b0();
+        GameRoutine_2b0((__int64)GameData_212e358[0],
+                        (__int64)&GameData_21fdd90, (__int64)&GameData_1f50948);
         __cxa_guard_release_alt1((__int64)&GameData_21fde98);
       }
       result = X8CALL_X0(

@@ -157,10 +157,8 @@ __int64 DecalObject_a91100(__int64* a1, __int64 a2, __int64 a3, __int64 a4)
   } v17_;
   __int64 v20;
 
-  v13 = COERCE_AS(__typeof__(v13),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v15 = COERCE_AS(__typeof__(v15),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v13 = COERCE_AS(__typeof__(v13), (unsigned long long)(a2)),
+  v15 = COERCE_AS(__typeof__(v15), (unsigned long long)(a2));
   v17_.v18 = a4;
   v17_.v19 = a2;
   v17_.v17 = 3;

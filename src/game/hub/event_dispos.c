@@ -1052,8 +1052,7 @@ __int64 EventDispos_d838e0(__int64 result, unsigned __int8* a2, __int64 a3,
   } v86_;
   _QWORD v89[2];
 
-  v56 = COERCE_AS(__typeof__(v56),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v56 = COERCE_AS(__typeof__(v56), (unsigned long long)(a2));
   v5 = *(__int64***)result;
   v6 = *(__int64***)(result + 8);
   if (*(__int64***)result != v6) {

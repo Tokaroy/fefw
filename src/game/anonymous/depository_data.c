@@ -77,7 +77,8 @@ __int64 game_anonymous_DepositoryData_Commit(_BYTE* a1, _QWORD* a2)
       if (v19_.v21 == nullptr) {
         GameRoutine_60a310_alt1();
       }
-      (*(void (**)(_QWORD*))(*v19_.v21 + 48LL))(v19_.v21);
+      (*(void (**)(_QWORD*, __int64))(*v19_.v21 + 48LL))(
+          v19_.v21, *(_QWORD*)(v2 + 8) + v7);
     }
     v7 += 12;
   } while (v8 != v7);

@@ -39,9 +39,6 @@ extern __int64 GameData_212e9c8[5];
 extern __int64 GameData_212e9d0[4];
 float cosf(float);
 float sinf(float);
-unsigned __int64 GameRoutine_c4c260(_DWORD*, float**);
-unsigned __int128
-GameRoutine_c4c260_pair(_DWORD*, float**) __asm__("GameRoutine_c4c260");
 void GameRoutine_c4c550(float*, float*, _QWORD*, char);
 void wld_c4a9a0(__int64* a1, _DWORD* a2);
 __attribute__((swiftcall)) void wld_c52150(PSEUDO_X8 x8_, __int64 a1);
@@ -49,9 +46,12 @@ __attribute__((swiftcall)) void wld_c525f0(PSEUDO_X8 x8_, __int64 a1);
 __int64 GameRoutine_1a0b950(__int64, __int64, unsigned __int64);
 float GameRoutine_1a09fb0(float);
 float GameRoutine_1a09fc0(float);
+float GameRoutine_1a0a550(float, float);
+unsigned __int128 wld_c4c260(_DWORD* a1, float** a2);
 
 void wld_c4a9a0(__int64* a1, _DWORD* a2)
 {
+  unsigned __int128 key_;
   float32x4_t v2;
   __int64 v4;
   __int64 v6;
@@ -290,7 +290,6 @@ void wld_c4a9a0(__int64* a1, _DWORD* a2)
   __int64* v239;
   __int64* v240;
   __int64 v241;
-  __int64 v242;
   float32x4_t v243;
   float32x4_t v244;
   char v245;
@@ -433,6 +432,9 @@ void wld_c4a9a0(__int64* a1, _DWORD* a2)
     unsigned __int64 v346;
     int v347;
   } f_;
+  // The early exit compares with q27 as the caller left it, nothing on
+  // that path writes it in the original.
+  float32x4_t entry_q27 = PSEUDO_REGISTER(float32x4_t, "v27", "=w");
 
   v262 = COERCE_AS(__typeof__(v262),
                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -476,6 +478,7 @@ void wld_c4a9a0(__int64* a1, _DWORD* a2)
     f_.v296 = 1065353216;
     f_.v301 = 0x3F8000003F800000LL;
     f_.v299 = 1065353216;
+    v2 = entry_q27;
     goto LABEL_181;
   }
   v15 = *(v14 - 1);
@@ -1507,7 +1510,8 @@ LABEL_181:
   if ((v241 & 1) == 0) {
     *((_BYTE*)v240 + 112) = 1;
   }
-  v242 = f_.v317;
+  // Both halves come from the frame, the low one is the slot at 0x80.
+  LANES128(v244).n128_u64[0] = f_.v317;
   LANES128(v244).n128_u64[1] = f_.v296;
   LANES128(v243).n128_u64[0] = f_.v301;
   LANES128(v243).n128_u64[1] = f_.v299;
@@ -1625,11 +1629,10 @@ LABEL_199:
   }
 LABEL_208:
   if (a1[16] != a1[15]) {
-    v260 = GameRoutine_c4c260(a2, (float**)a1 + 15),
-    v262 = COERCE_AS(__typeof__(v262),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-    v270 = COERCE_AS(__typeof__(v270),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    key_ = wld_c4c260(a2, (float**)a1 + 15);
+    v260 = (unsigned __int64)key_;
+    v262 = (int)(key_ >> 64);
+    v270 = v262;
     v261 = *((_DWORD*)a1 + 20);
     f_.v346 = v260;
     f_.v347 = v262;
@@ -1666,11 +1669,10 @@ LABEL_208:
         goto LABEL_253;
       }
     }
-    v268 = GameRoutine_c4c260(a2, (float**)a1 + 18),
-    v262 = COERCE_AS(__typeof__(v262),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-    v270 = COERCE_AS(__typeof__(v270),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    key_ = wld_c4c260(a2, (float**)a1 + 18);
+    v268 = (unsigned __int64)key_;
+    v262 = (int)(key_ >> 64);
+    v270 = v262;
     v269 = *((_DWORD*)a1 + 23);
     f_.v344 = v268;
     f_.v345 = v270;
@@ -1858,6 +1860,174 @@ LABEL_254:
         v270 = COERCE_AS(__typeof__(v270),
                          PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   }
+}
+
+// The result is a 12 byte record, the ratio goes back in x1.
+unsigned __int128 wld_c4c260(_DWORD* a1, float** a2)
+{
+  int v2;
+  float* v3;
+  float* v4;
+  int v5;
+  unsigned int v6;
+  int v7;
+  int v8;
+  unsigned int v9;
+  float* v10;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
+  float* v15;
+  float* v16;
+  float* v17;
+  float v18;
+  __int64 v19;
+  int v20;
+  float v21;
+  __int64 v22;
+  int v23;
+  float* v24;
+  float v25;
+  unsigned __int64 v26;
+  float* v28;
+  float v29;
+  float* v30;
+  float v31;
+  float v32;
+  float v33;
+  float v34;
+
+  v2 = 3600 * a1[9] + 60 * a1[10] + a1[11];
+  v3 = *a2;
+  v4 = a2[1];
+  v5 = 1332920885 * ((unsigned __int64)((char*)v4 - (char*)*a2) >> 3);
+  v6 = v5 - 1;
+  // The original reads the last key before it tests for an empty list, at
+  // a 32 bit index.
+  v7 =
+      (int)(float)(*(volatile float*)((char*)*a2 + 232 * (__int64)(int)v6 + 4) *
+                   0x1.c200000000000p+11f);
+  if (v2 < v7 || v3 == v4) {
+    goto LABEL_16;
+  }
+  v8 = (int)(float)(*v3 * 0x1.c200000000000p+11f);
+  if (v2 < v8) {
+    v9 = 0;
+  LABEL_9:
+    v12 = (float)(v2 - v7);
+    v13 = v12 / (float)(v8 - v7);
+    v6 = (int)(v9 + v6) % v5;
+    if (v13 > 0x0.0p+0f) {
+      v14 = v12 / (float)(v8 - v7);
+      v15 = (float*)((char*)v3 + 232 * (__int64)(int)v6);
+      v16 = *((float**)v15 + 4);
+      v17 = *((float**)v15 + 5);
+      if (v16 != v17) {
+        v18 = *v16;
+        if (*v16 > v13) {
+          v14 = (float)(v13 / v18) * v16[1];
+        }
+        else {
+          v19 = 0;
+          v20 = ((unsigned __int64)((char*)v17 - (char*)v16) >> 4) - 1;
+          while (1) {
+            v21 = v18;
+            v22 = v19;
+            v23 = v20;
+            v24 = (float*)((char*)v16 + v19 + 16);
+            if (v24 == v17) {
+              break;
+            }
+            v18 = *v24;
+            v19 = v22 + 16;
+            --v20;
+            if (v18 > v13) {
+              v25 = (float)(v13 - v21) / (float)(v18 - v21);
+              goto LABEL_21;
+            }
+          }
+          v25 = 0x0.0p+0f;
+        LABEL_21:
+          if (v23 != 0) {
+            v28 = (float*)((char*)v16 + v22);
+            if (*((_BYTE*)v28 + 12) == 1) {
+              v29 = v28[2];
+              if (v29 <= 0x0.0p+0f) {
+                if (v29 < 0x0.0p+0f) {
+                  v25 = 0x1.0000000000000p+0f -
+                        GameRoutine_1a0a550(0x1.0000000000000p+0f - v25, -v29);
+                }
+              }
+              else {
+                v25 = GameRoutine_1a0a550(v25, v29);
+              }
+            }
+            v14 = *(float*)(*((_QWORD*)v15 + 4) + v22 + 4) +
+                  (float)((float)(*(float*)(*((_QWORD*)v15 + 4) + v22 + 20) -
+                                  *(float*)(*((_QWORD*)v15 + 4) + v22 + 4)) *
+                          v25);
+          }
+          else {
+            v30 = (float*)((char*)v16 + v22);
+            v31 = (float)(v13 - v21) / (float)(0x1.0000000000000p+0f - v21);
+            if (*((_BYTE*)v30 + 12) == 1) {
+              v32 = v30[2];
+              if (v32 <= 0x0.0p+0f) {
+                if (v32 < 0x0.0p+0f) {
+                  v31 = 0x1.0000000000000p+0f -
+                        GameRoutine_1a0a550(0x1.0000000000000p+0f - v31, -v32);
+                }
+              }
+              else {
+                v31 = GameRoutine_1a0a550(v31, v32);
+              }
+            }
+            v33 = *(float*)(*((_QWORD*)v15 + 4) + v22 + 4);
+            v14 = v33 + (float)((float)(0x1.0000000000000p+0f - v33) * v31);
+          }
+        }
+      }
+      if (*((_BYTE*)v15 + 28) == 1) {
+        v34 = v15[6];
+        if (v34 <= 0x0.0p+0f) {
+          if (v34 < 0x0.0p+0f) {
+            v14 = 0x1.0000000000000p+0f -
+                  GameRoutine_1a0a550(0x1.0000000000000p+0f - v14, -v34);
+          }
+        }
+        else {
+          v14 = GameRoutine_1a0a550(v14, v34);
+        }
+      }
+      v26 = (unsigned __int64)LODWORD(v14) << 32;
+      return (unsigned __int128)LODWORD(v13) << 64 | (v26 | v6);
+    }
+  LABEL_16:
+    v26 = 0;
+    return v26 | v6;
+  }
+  v10 = v3 + 58;
+  v9 = 0;
+  while (1) {
+    v7 = (int)(float)(*(v10 - 57) * 0x1.c200000000000p+11f);
+    if (v2 <= v7) {
+      break;
+    }
+    if (v10 == v4) {
+      goto LABEL_16;
+    }
+    v11 = *v10;
+    v10 += 58;
+    ++v9;
+    v8 = (int)(float)(v11 * 0x1.c200000000000p+11f);
+    if (v2 < v8) {
+      goto LABEL_9;
+    }
+  }
+  v26 = 0;
+  v6 = v9;
+  return v26 | v6;
 }
 
 __attribute__((swiftcall)) void wld_c52150(PSEUDO_X8 x8_, __int64 a1)

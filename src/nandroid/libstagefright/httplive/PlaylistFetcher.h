@@ -137,8 +137,9 @@ private:
     // adapting or switching tracks.
     int64_t mSegmentStartTimeUs;
 
-    int32_t mDiscontinuitySeq;
+    // The original keeps the start sequence first.
     int32_t mStartDiscontinuitySeq;
+    int32_t mDiscontinuitySeq;
     bool mStartTimeUsRelative;
     sp<AMessage> mStopParams; // message containing the latest timestamps we should fetch.
 

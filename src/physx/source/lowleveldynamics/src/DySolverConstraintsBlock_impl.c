@@ -4,6 +4,23 @@
 
 int32x4_t physx_Dy_solve1D4_Block(int32x4_t**, __int64);
 __int64 physx_Dy_writeBack1D4_36b8d0(__int64 a1, __int64 a2, __int64 a3);
+__int64 physx_Dy_solveContact4_StaticBlock(__int64 result, __int64);
+__int64 physx_source_lowleveldynamics_src_36a140(__int64 a1, __int64 a2,
+                                                 __int64 a3);
+int32x4_t physx_source_lowleveldynamics_src_36b460(int32x4_t** a1, __int64 a2,
+                                                   __int64 a3);
+
+__int64 physx_source_lowleveldynamics_src_36a140(__int64 a1, __int64 a2,
+                                                 __int64 a3)
+{
+  return physx_Dy_solveContact4_StaticBlock(a1, a3);
+}
+
+int32x4_t physx_source_lowleveldynamics_src_36b460(int32x4_t** a1, __int64 a2,
+                                                   __int64 a3)
+{
+  return physx_Dy_solve1D4_Block(a1, a3);
+}
 
 __int64 physx_Dy_writeBack1D4_36b8d0(__int64 a1, __int64 a2, __int64 a3)
 {

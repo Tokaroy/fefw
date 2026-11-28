@@ -32,8 +32,8 @@ __int64 game_AISupportSkillScope_Update_closure_Invoke(__int64 a1, __int64 a2);
 _QWORD* Image_72c060(__int64, __int64, unsigned int, unsigned int, __int64);
 __int64 GameRoutine_6c6da0_alt1(__int64) __asm__("GameRoutine_6c6da0");
 __int64 UnitItem_6e8bc0(_QWORD, _QWORD);
-__int64 UnitSkillList_84cf20_alt1(__int64,
-                                  __int64) __asm__("UnitSkillList_84cf20");
+__int64 UnitSkillList_84cf20_alt1(__int64, __int64,
+                                  char) __asm__("UnitSkillList_84cf20");
 __int64 game_6c51e0(__int64 result);
 __int64 game_6c6ec0(__int64);
 __int64 game_HasSkill(_QWORD, _QWORD);
@@ -159,7 +159,7 @@ __n128 game_AISupportSkillScope_Update(_BYTE* a1, unsigned int a2,
       *(_DWORD*)(v11 + 416) &= ~0x10000000u;
     }
   }
-  UnitSkillList_84cf20_alt1(*(_QWORD*)a1 + 1648LL, (__int64)&v29_.v29),
+  UnitSkillList_84cf20_alt1(*(_QWORD*)a1 + 1648LL, (__int64)&v29_.v29, 1),
       result =
           COERCE_AS(__typeof__(result), PSEUDO_REGISTER(__n128, "v0", "=w"));
   v16 = *(_QWORD*)a1;

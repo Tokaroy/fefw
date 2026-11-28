@@ -1064,10 +1064,8 @@ __int64 llvmlibcxx_libcxx_7d0680(__int64 a1, unsigned __int64 a2, int a3)
     _BYTE v140[796];
   } v136_;
 
-  v38 = COERCE_AS(__typeof__(v38),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v39 = COERCE_AS(__typeof__(v39),
-                  PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+  v38 = COERCE_AS(__typeof__(v38), (unsigned long long)(a1)),
+  v39 = COERCE_AS(__typeof__(v39), (unsigned long long)(a3));
   llvmlibcxx_libcxx_7d1080((__int64)&v136_.v136, a1, a2),
       v38 = COERCE_AS(__typeof__(v38),
                       PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
@@ -4401,8 +4399,7 @@ void* llvmlibcxx_libcxx_7d6030(void* this_, unsigned __int64* a2)
   char* v13;
   __int64 v14;
 
-  v4 = COERCE_AS(__typeof__(v4),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v4 = COERCE_AS(__typeof__(v4), (unsigned long long)(a2));
   if (a2[1] == 0 || *(_BYTE*)*a2 != 47) {
     ({
       unsigned __int128 r_ =
@@ -4503,8 +4500,7 @@ void* llvmlibcxx_libcxx_7d61a0(void* this_, _BYTE* a2)
   __int64 v14;
   __int64 v15;
 
-  v4 = COERCE_AS(__typeof__(v4),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v4 = COERCE_AS(__typeof__(v4), (unsigned long long)(a2));
   if (*a2 != 47) {
     ({
       unsigned __int128 r_ =

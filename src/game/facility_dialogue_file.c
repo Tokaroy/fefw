@@ -4,7 +4,7 @@
 
 __int64 GameReliance_8e17a0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_196e540(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_975940(void);
+__int64 GameRoutine_975940(__int64);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_GameVariableTable_Find(_QWORD, _QWORD);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
@@ -263,7 +263,7 @@ __int64 FacilityDialogueFile_196e860(unsigned int a1, __int64 a2, __int64 a3)
     v10 = &game_vstring_kEmpty;
     goto LABEL_11;
   }
-  v6 = GameRoutine_975940();
+  v6 = GameRoutine_975940(*(_QWORD*)(a2 + 288));
   if (v6 == 0) {
     v10 = &game_vstring_kEmpty;
     if (*(_QWORD*)(a3 + 288) == 0) {
@@ -287,7 +287,7 @@ __int64 FacilityDialogueFile_196e860(unsigned int a1, __int64 a2, __int64 a3)
   }
   if (*(_QWORD*)(a3 + 288) != 0) {
   LABEL_12:
-    v11 = GameRoutine_975940();
+    v11 = GameRoutine_975940(*(_QWORD*)(a3 + 288));
     if (v11 != 0) {
       v14 = *(_BYTE**)(v11 + 160);
       v12 = (__int64*)(v11 + 160);

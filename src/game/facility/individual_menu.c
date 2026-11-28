@@ -106,7 +106,7 @@ __attribute__((swiftcall)) void task_17d8c30(PSEUDO_X8, int, __int64);
 __int64 GameRoutine_16477d0(__int64, const char*, __int64, __int64);
 __int64 GameRoutine_60a020(__int64, const char*);
 __int64 HubTalkNatives_e14270(__int64, const char**);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 extern __int64 (*GameData_2118128[])();
 extern __int64 (*GameData_21181a8[])();
 extern __int64* GameData_212e008[9];
@@ -285,7 +285,8 @@ __int64 (***game_facility_IndividualMenu_CreateFirstReminderDialog(
   v58_.v61 = 0xFFFF0006FFFF0005LL;
   v58_.v75 = 8;
   v58_.v62 = (__int64 (***)(void))0xFFFF0008FFFF0007LL;
-  v23 = GameRoutine_a4dbe0(v21, "MID_IndividualMenu_Reminder_Confirm", 0);
+  v23 = GameRoutine_a4dbe0(v21, "MID_IndividualMenu_Reminder_Confirm", 0,
+                           &v58_.v58);
   if (((__int64)v54_.v54[0] & 1) != 0 && v54_.v55 != nullptr) {
     v24 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
@@ -323,7 +324,8 @@ __int64 (***game_facility_IndividualMenu_CreateFirstReminderDialog(
     v58_.v61 = 0xFFFF0006FFFF0005LL;
     v58_.v75 = 8;
     v58_.v62 = (__int64 (***)(void))0xFFFF0008FFFF0007LL;
-    v27 = GameRoutine_a4dbe0(v26, "MID_IndividualMenu_Reminder_Yes", 0);
+    v27 = GameRoutine_a4dbe0(v26, "MID_IndividualMenu_Reminder_Yes", 0,
+                             &v58_.v58);
     v28 = *v16;
     v50 = v27;
     GameHr_a51e10(v28 + 14704, 0, a2, 0);
@@ -346,7 +348,8 @@ __int64 (***game_facility_IndividualMenu_CreateFirstReminderDialog(
     v58_.v61 = 0xFFFF0006FFFF0005LL;
     v58_.v75 = 8;
     v58_.v62 = (__int64 (***)(void))0xFFFF0008FFFF0007LL;
-    v49 = GameRoutine_a4dbe0(v29, "MID_IndividualMenu_Reminder_Yes_Fixed", 0);
+    v49 = GameRoutine_a4dbe0(v29, "MID_IndividualMenu_Reminder_Yes_Fixed", 0,
+                             &v58_.v58);
     v30 = *v16;
     v58_.v63 = -1;
     v58_.v64 = -1;
@@ -366,7 +369,8 @@ __int64 (***game_facility_IndividualMenu_CreateFirstReminderDialog(
     v58_.v61 = 0xFFFF0006FFFF0005LL;
     v58_.v75 = 8;
     v58_.v62 = (__int64 (***)(void))0xFFFF0008FFFF0007LL;
-    v48 = GameRoutine_a4dbe0(v30, "MID_IndividualMenu_Reminder_No", 0);
+    v48 =
+        GameRoutine_a4dbe0(v30, "MID_IndividualMenu_Reminder_No", 0, &v58_.v58);
     v58_.v62 = &v58_.v58;
     v58_.v58 = GameData_2118128;
     v51_.v53 = nullptr;

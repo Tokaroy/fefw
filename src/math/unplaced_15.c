@@ -2,9 +2,9 @@
 
 #pragma GCC visibility push(hidden)
 
-float math_622450();
+float math_622450(__int64, __int64, __int64);
 
-float math_622450()
+float math_622450(__int64 a1, __int64 a2, __int64 a3)
 {
   float32x4_t* v0;
   float32x4_t* v1;
@@ -36,12 +36,9 @@ float math_622450()
   int32x4_t v27;
   int32x4_t v28;
 
-  v0 = COERCE_AS(__typeof__(v0),
-                 PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v1 = COERCE_AS(__typeof__(v1),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v2 = COERCE_AS(__typeof__(v2),
-                 PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
+  v0 = COERCE_AS(__typeof__(v0), (unsigned long long)(a1)),
+  v1 = COERCE_AS(__typeof__(v1), (unsigned long long)(a2)),
+  v2 = COERCE_AS(__typeof__(v2), (unsigned long long)(a3)),
   v3 = COERCE_AS(__typeof__(v3),
                  PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
   v4 =

@@ -400,8 +400,7 @@ __int64 game_10be5c0(__int64 result)
   } f_;
   float32x4_t v336;
 
-  v260 = COERCE_AS(__typeof__(v260),
-                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v260 = COERCE_AS(__typeof__(v260), (unsigned long long)(result));
   if (*(_BYTE*)(result + 113) == 0) {
     return result;
   }

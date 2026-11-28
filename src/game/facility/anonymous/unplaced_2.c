@@ -6,6 +6,8 @@ __int64 Message_16f9b50(__int64, __int64*, __int64*);
 __int64 strlen(_QWORD);
 extern char* GameData_2036780[4];
 __int64 game_facility_anonymous_13e2b70(__int64 result);
+__int64 game_telop_1777bf0(__int64, __int64);
+__int64 game_facility_anonymous_13e2c60(__int64 a1);
 
 __int64 game_facility_anonymous_13e2b70(__int64 result)
 {
@@ -54,6 +56,11 @@ __int64 game_facility_anonymous_13e2b70(__int64 result)
     return Message_16f9b50(v7, v9, v10);
   }
   return result;
+}
+
+__int64 game_facility_anonymous_13e2c60(__int64 a1)
+{
+  return game_telop_1777bf0(a1, a1 + 184);
 }
 
 #pragma GCC visibility pop

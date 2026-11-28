@@ -17,7 +17,7 @@ __int64 game_17356e0(__int64*, const char*);
 __int64 std___1___shared_weak_count___release_weak(__int64);
 __int64 std___1___shared_weak_count_lock(__int64);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, const char*);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 extern __int64* GameData_212e348;
 extern __int64* msg_MessageManager_instance__ptr[2];
 extern char** msg_MessageManager_empty_text__ptr;
@@ -173,7 +173,7 @@ __int64 TelopNoticeNewAction_Unknown57(__int64 a1)
           v38_.v57 = 0;
           v38_.v42 = -65529;
           v38_.v43 = -65528;
-          v21 = GameRoutine_a4dbe0(v25, v26, 0);
+          v21 = GameRoutine_a4dbe0(v25, v26, 0, &v38_.v38);
         }
         else {
           v21 = *v19;

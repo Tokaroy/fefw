@@ -29,10 +29,12 @@ __int64 AttackWatcher_Destructor(_QWORD* a1)
     if (*(_QWORD*)(result + 8) == -1 || v3 == 0) {
       return std___1___shared_weak_count___release_weak(result);
     }
+    (void)*(volatile __int64*)(result + 8);
     if ((*(_WORD*)(v3 + 136) & 1) != 0) {
       return std___1___shared_weak_count___release_weak(result);
     }
-    GameRoutine_657a50(a1[4], 1);
+    (void)*(volatile __int64*)(result + 8);
+    GameRoutine_657a50(v3, 1);
     result = a1[3];
     if (result != 0) {
       return std___1___shared_weak_count___release_weak(result);
@@ -53,8 +55,10 @@ void AttackWatcher_DeletingDestructor(_QWORD* a1)
   if (v2 != 0) {
     v3 = a1[4];
     v4 = *(_QWORD*)(v2 + 8) == -1 || v3 == 0;
-    if (v4 || (*(_WORD*)(v3 + 136) & 1) != 0 ||
-        (ProcInst_657a50(a1[4], 1), (v2 = a1[3]) != 0)) {
+    if (v4 ||
+        ((void)*(volatile __int64*)(v2 + 8), (*(_WORD*)(v3 + 136) & 1) != 0) ||
+        ((void)*(volatile __int64*)(v2 + 8), ProcInst_657a50(v3, 1),
+         (v2 = a1[3]) != 0)) {
       std___1___shared_weak_count___release_weak_alt1(v2);
     }
   }

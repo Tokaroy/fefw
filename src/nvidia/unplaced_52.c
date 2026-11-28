@@ -43,10 +43,8 @@ nvidia_620ae0(__int64 a1, unsigned int a2, __int64 a3)
   __int64 v27;
   __int64 v28;
 
-  v10 = COERCE_AS(__typeof__(v10),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v20 = COERCE_AS(__typeof__(v20),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v10 = COERCE_AS(__typeof__(v10), (unsigned long long)(a2)),
+  v20 = COERCE_AS(__typeof__(v20), (unsigned long long)(a2));
   if (a2 == 0) {
     goto LABEL_18;
   }

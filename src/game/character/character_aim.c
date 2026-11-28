@@ -166,6 +166,7 @@ float game_character_CharacterAim_Start(__int64 a1, _DWORD* a2, float a3)
   }
   v6 = *(_QWORD**)(a1 + 40);
 LABEL_15:
+  (void)*(volatile __int64*)(v3 + 8);
   v14 = v6[49];
   v13 = v6[50];
   if (v13 != 0) {
@@ -383,6 +384,7 @@ game_character_CharacterAim_Start_lambda0_Invoke(float32x4_t* result,
     v11 = -0x1.0000000000000p+0f;
   }
   LANES128(v3[10]).n128_f32[0] = v11;
+  (void)*(volatile __int64*)(LANES128(v3[2]).n128_u64[0] + 8);
   v13 = *(_QWORD*)(v12 + 128);
   v14 = *(float*)(v13 + 144);
   if (v14 <= 0x0.0p+0f) {
@@ -860,6 +862,7 @@ game_character_CharacterAim_Start_lambda1_Invoke(float32x4_t* result,
     v11 = -0x1.0000000000000p+0f;
   }
   LANES128(v3[10]).n128_f32[0] = v11;
+  (void)*(volatile __int64*)(LANES128(v3[2]).n128_u64[0] + 8);
   v13 = *(_QWORD*)(v12 + 128);
   v14 = *(float*)(v13 + 144);
   if (v14 <= 0x0.0p+0f) {
@@ -1246,6 +1249,7 @@ game_character_CharacterAim_Start_lambda2_Invoke(float32x4_t* result,
     v11 = -0x1.0000000000000p+0f;
   }
   *(float*)(v3 + 160) = v11;
+  (void)*(volatile __int64*)(*(_QWORD*)(v3 + 32) + 8);
   v13 = *(_QWORD*)(v12 + 128);
   v14 = *(float*)(v13 + 144);
   if (v14 <= 0x0.0p+0f) {

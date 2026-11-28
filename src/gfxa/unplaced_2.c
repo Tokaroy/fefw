@@ -3128,8 +3128,7 @@ __int64 gfxa_b711f0(__int64 a1, __int64 a2)
   float32x4x4_t v88;
   float32x4x4_t v89;
 
-  v9 = COERCE_AS(__typeof__(v9),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v9 = COERCE_AS(__typeof__(v9), (unsigned long long)(a2));
   *(_QWORD*)a1 = a2;
   *(_QWORD*)(a1 + 8) = 0;
   *(_DWORD*)(a1 + 16) = 0;

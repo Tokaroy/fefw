@@ -47,7 +47,8 @@ __int64 game_proc_16afc20(__int64 a1)
   v12_.v13 = v12_.v12;
   v17_.v18 = v17_.v17;
   v12_.v12[0] = (__int64 (*)())GameData_208a9a0;
-  (*(void (**)(__int64))(*(_QWORD*)a1 + 152LL))(a1);
+  (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+      *(_QWORD*)a1 + 152LL))((void*)(&v12_.v14), a1);
   v2 = *(_QWORD*)&v12_.v15[7];
   if ((v12_.v14 & 1) != 0) {
     v3 = v12_.v16;
@@ -157,7 +158,8 @@ __int64 game_proc_16afdf0(__int64 a1)
   v12_.v13 = v12_.v12;
   v17_.v18 = v17_.v17;
   v12_.v12[0] = (__int64 (*)())GameData_208aaa0;
-  (*(void (**)(__int64))(*(_QWORD*)a1 + 152LL))(a1);
+  (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+      *(_QWORD*)a1 + 152LL))((void*)(&v12_.v14), a1);
   v2 = *(_QWORD*)&v12_.v15[7];
   if ((v12_.v14 & 1) != 0) {
     v3 = v12_.v16;

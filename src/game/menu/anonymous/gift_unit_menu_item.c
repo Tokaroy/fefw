@@ -4,6 +4,8 @@
 
 __int64 GameRoutine_60a020(_QWORD, _QWORD);
 __int64 GameRoutine_89cc80(_QWORD);
+__int64 GameRoutine_89cc80_alt1(unsigned __int8,
+                                __int64) __asm__("GameRoutine_89cc80");
 __int64 game_GameVariableTable_Find(_QWORD, _QWORD);
 extern __int16 GameData_221b408;
 extern __int64 game_GameModeData_instance_;
@@ -113,7 +115,7 @@ __int64 GiftUnitMenuItem_Unknown70(__int64 a1, __int64 a2)
   }
   strcpy(v3, "MID_HubMenu_Gift_Help");
   v4 = *(_QWORD*)(a1 + 88);
-  result = GameRoutine_89cc80(19);
+  result = GameRoutine_89cc80_alt1(19, a2);
   if (v4 == 0 || *(_QWORD*)(v4 + 272) == 0 ||
       (*(_QWORD*)((v6 = *(_QWORD*)(v4 + 24)) + 1472) != 0
            ? (v7 = game_GameModeData_instance_ == 0)

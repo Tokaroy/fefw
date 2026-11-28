@@ -55,7 +55,8 @@ __int64 GambitEffectMainChara_Dispatch(__int64 a1)
                             memory_order_relaxed);
   v4 = *(_QWORD*)(v2 + 40);
   v5 = *(_QWORD*)(v3 + 8) == -1 || v4 == 0;
-  if (v5 || (v6 = *(_QWORD*)(v4 + 80)) == 0 ||
+  if (v5 ||
+      ((void)*(volatile __int64*)(v3 + 8), (v6 = *(_QWORD*)(v4 + 80)) == 0) ||
       (*(_QWORD*)(v6 + 8) != -1 ? (v7 = *(_QWORD*)(v4 + 88) == 0) : (v7 = true),
        v7)) {
     v8 = 0;
@@ -67,6 +68,7 @@ __int64 GambitEffectMainChara_Dispatch(__int64 a1)
     v8 = v4;
   }
   std___1___shared_weak_count___release_weak_alt1(v3);
+  (void)*(volatile __int64*)(*(_QWORD*)(v8 + 80) + 8);
   if ((*(_BYTE*)(a1 + 56) & 1) != 0) {
     v9 = *(_QWORD*)(a1 + 72);
   }

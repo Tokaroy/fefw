@@ -12,7 +12,8 @@ __int64 PlayerHeapDataManager_Unknown3(__int64 a1, int a2, __int64 a3);
 __int64 PlayerHeapDataManager_2918b0(__int64 a1, int a2, __int64 a3);
 __int64 PlayerHeapDataManager_Unknown4(__int64 a1, int a2);
 __int64 PlayerHeapDataManager_291c30(__int64 a1, int a2);
-__int64 PlayerHeapDataManager_Unknown4_291d70(__int64 a1);
+__int64 PlayerHeapDataManager_Unknown4_291d70(__int64 a1, __int64 a2);
+__int64 PlayerHeapDataManager_291500(__int64 result);
 
 __int64 PlayerHeapDataManager_Destructor(__int64 a1)
 {
@@ -30,6 +31,18 @@ __int64 PlayerHeapDataManager_Destructor(__int64 a1)
     GameRoutine_286260(a1 + 24, 0);
   }
   return SoundArchiveLoader_Destructor(v2);
+}
+
+__int64 PlayerHeapDataManager_291500(__int64 result)
+{
+
+#pragma clang fp contract(on)
+
+  if ((*(_BYTE*)(result + 705) & 1) == 0) {
+    *(_WORD*)(result + 704) = 256;
+    return GameRoutine_286260(result + 24, 0);
+  }
+  return result;
 }
 
 __int64 PlayerHeapDataManager_2915a0(__int64 result, __int64 a2)
@@ -430,9 +443,10 @@ __int64 PlayerHeapDataManager_291c30(__int64 a1, int a2)
   return 0;
 }
 
-__int64 PlayerHeapDataManager_Unknown4_291d70(__int64 a1)
+__int64 PlayerHeapDataManager_Unknown4_291d70(__int64 a1, __int64 a2)
 {
-  return (*(__int64 (**)(__int64))(*(_QWORD*)(a1 - 24) + 32LL))(a1 - 24);
+  return (*(__int64 (**)(__int64, __int64))(*(_QWORD*)(a1 - 24) + 32LL))(
+      a1 - 24, a2);
 }
 
 #pragma GCC visibility pop

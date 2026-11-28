@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_d2f6f0(void);
+__int64 GameRoutine_d2f6f0(__int64);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 extern __int64 (*GameData_1fdb518[])();
 extern __int64 (*GameData_1fdb598[])();
@@ -46,7 +46,7 @@ __int64 Zoom_Destructor(_QWORD* a1)
 
   *a1 = game_map_Zoom_vtable;
   a1[1] = GameData_1fdb518;
-  GameRoutine_d2f6f0();
+  GameRoutine_d2f6f0((__int64)a1);
   v2 = a1[11];
   a1[11] = 0;
   if (v2 != 0) {

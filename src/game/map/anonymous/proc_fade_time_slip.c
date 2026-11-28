@@ -8,6 +8,16 @@ extern __int64* game_g_frame_clock_ptr[3];
 float ProcFadeTimeSlip_Unknown2(__int64 a1, float result);
 __int64 std___1___shared_weak_count___release_weak_alt1(__int64) __asm__(
     "std___1___shared_weak_count___release_weak");
+__int64 game_map_anonymous_126e520(__int64 result, char);
+__int64 game_map_anonymous_126d3b0(__int64 a1);
+
+__int64 game_map_anonymous_126d3b0(__int64 a1)
+{
+
+#pragma clang fp contract(on)
+
+  return game_map_anonymous_126e520(a1, *(_BYTE*)(a1 + 166));
+}
 
 float ProcFadeTimeSlip_Unknown2(__int64 a1, float result)
 {

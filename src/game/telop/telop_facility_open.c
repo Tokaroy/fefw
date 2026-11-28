@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_1563280(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_173fe30(void);
+__int64 GameRoutine_173fe30(__int64);
 __int64 GameRoutine_18eeb40(_QWORD);
 __int64 snd_fnd_WeakHandle_isValid(_QWORD);
 extern __int64 game_g_game_setting;
@@ -592,7 +592,7 @@ __int64 TelopFacilityOpen_Unknown37(_QWORD* a1)
 
   GameRoutine_18eeb40(a1[103]);
   v2 = (*(__int64 (**)(_QWORD*))(*a1 + 208LL))(a1);
-  if (a1[99] != 0 && (GameRoutine_173fe30() & 1) != 0 ||
+  if (a1[99] != 0 && (GameRoutine_173fe30(a1[99]) & 1) != 0 ||
       (GameRoutine_1563280(a1 + 21, v2, 0) & 1) != 0) {
     v3 = 0;
   }

@@ -66,8 +66,6 @@ __n128 GameRoutine_145f010(__int64**, __int64);
 __n128 GameRoutine_145f4b0(_QWORD*, _QWORD*);
 __n128 nn_mem_StandardAllocator_Free_alt1(_QWORD) __asm__(
     "nn_mem_StandardAllocator_Free");
-__n128 std___1___shared_weak_count___release_weak_alt2() __asm__(
-    "std___1___shared_weak_count___release_weak");
 extern _QWORD game_g_shared_system_skills_ptr;
 extern _UNKNOWN GameData_1a90b0d;
 extern __int64 (*GameData_1f91668[])();
@@ -2213,7 +2211,7 @@ void FacilityUnitList_1461340(__int64* a1, __int64* a2, __int64* a3, __int64 a4,
             if (v74 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v74 + 8),
                                              0xFFFFFFFFFFFFFFFFLL) == 0) {
               (*(void (**)(__int64))(*(_QWORD*)v74 + 16LL))(v74);
-              std___1___shared_weak_count___release_weak_alt2();
+              std___1___shared_weak_count___release_weak(v74);
             }
           }
           goto LABEL_92;
@@ -2235,7 +2233,7 @@ void FacilityUnitList_1461340(__int64* a1, __int64* a2, __int64* a3, __int64 a4,
           v54 = v52;
         LABEL_64:
           (*(void (**)(__int64))(*(_QWORD*)v57 + 16LL))(v57);
-          std___1___shared_weak_count___release_weak_alt2();
+          std___1___shared_weak_count___release_weak(v57);
           goto LABEL_56;
         }
         a2 -= 2;
@@ -2287,7 +2285,7 @@ void FacilityUnitList_1461340(__int64* a1, __int64* a2, __int64* a3, __int64 a4,
           if (v65 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v65 + 8),
                                            0xFFFFFFFFFFFFFFFFLL) == 0) {
             (*(void (**)(__int64))(*(_QWORD*)v65 + 16LL))(v65);
-            std___1___shared_weak_count___release_weak_alt2();
+            std___1___shared_weak_count___release_weak(v65);
           }
           a2 += 2;
         }
@@ -2302,7 +2300,7 @@ void FacilityUnitList_1461340(__int64* a1, __int64* a2, __int64* a3, __int64 a4,
           if (v68 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v68 + 8),
                                            0xFFFFFFFFFFFFFFFFLL) == 0) {
             (*(void (**)(__int64))(*(_QWORD*)v68 + 16LL))(v68);
-            std___1___shared_weak_count___release_weak_alt2();
+            std___1___shared_weak_count___release_weak(v68);
           }
           v62 += 2;
         }
@@ -2325,7 +2323,7 @@ void FacilityUnitList_1461340(__int64* a1, __int64* a2, __int64* a3, __int64 a4,
         if (v80 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v80 + 8),
                                          0xFFFFFFFFFFFFFFFFLL) == 0) {
           (*(void (**)(__int64))(*(_QWORD*)v80 + 16LL))(v80);
-          std___1___shared_weak_count___release_weak_alt2();
+          std___1___shared_weak_count___release_weak(v80);
         }
         v75 += 2;
       } while (v60 - 2 != v76);
@@ -2339,7 +2337,7 @@ void FacilityUnitList_1461340(__int64* a1, __int64* a2, __int64* a3, __int64 a4,
           if (v83 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v82 + 8),
                                            0xFFFFFFFFFFFFFFFFLL) == 0) {
             (*(void (**)(__int64))(*(_QWORD*)v82 + 16LL))(v82);
-            std___1___shared_weak_count___release_weak_alt2();
+            std___1___shared_weak_count___release_weak(v82);
           }
           --v47;
         } while (v47 != 0);

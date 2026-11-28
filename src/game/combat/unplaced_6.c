@@ -332,6 +332,7 @@ LABEL_61:
             LANES128(v53).n128_u64[1] = LANES128(v42).n128_u32[0];
             a1[12] = v53;
           LABEL_93:
+            (void)*(volatile __int64*)(LANES128(a1[3]).n128_u64[0] + 8);
             v54 = *(_DWORD**)(LANES128(a1[3]).n128_u64[1] + 112);
             if (v54 != nullptr) {
               v55 = 0x0.0p+0f;
@@ -498,6 +499,7 @@ void game_combat_10dee40(unsigned int** a1)
                                 memory_order_relaxed);
       v6 = *(_QWORD**)(v4 + 40);
       if (*(_QWORD*)(v5 + 8) != -1 && v6 != nullptr) {
+        (void)*(volatile __int64*)(v5 + 8);
         v8 = v6[10];
         if (v8 != 0) {
           v9 = *(_QWORD*)(v8 + 8) == -1 || v6[11] == 0;

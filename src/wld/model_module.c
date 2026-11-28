@@ -49,6 +49,9 @@ void ModelModule_a7f2a0(__int64 a1, __int64* a2, int a3, float32x4_t* a4,
                         char a5);
 void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
+int GameRoutine_1a09cf0(__int64, __int64, unsigned __int64);
+unsigned __int64 GameRoutine_1a09c70(const char*);
+bool wld_a7f140(__int64 a1, __int64 a2, char* a3);
 
 __int64 ModelModule_Destructor(__int64 a1)
 {
@@ -560,8 +563,8 @@ __int64 ModelModule_Unknown7(__int64 result, long double a2)
     if (*((unsigned __int8*)v26 + 140) != v29) {
       v30 = *v26;
       *((_BYTE*)v26 + 140) = v29;
-      result = (*(__int64 (**)(__int64*, const char*, long double))(v30 + 40))(
-          v26, "co_instance", a2);
+      result = (*(__int64 (**)(__int64*, const char*, _QWORD))(v30 + 40))(
+          v26, "co_instance", (unsigned __int8)v29);
       *((_BYTE*)v26 + 417) = 1;
     }
   }
@@ -575,12 +578,77 @@ LABEL_39:
     if (*((unsigned __int8*)v31 + 140) != v33) {
       v34 = *v31;
       *((_BYTE*)v31 + 140) = v33;
-      result = (*(__int64 (**)(__int64*, const char*))(v34 + 40))(
-          v31, "co_instance");
+      result = (*(__int64 (**)(__int64*, const char*, _QWORD))(v34 + 40))(
+          v31, "co_instance", (unsigned __int8)v33);
       *((_BYTE*)v31 + 417) = 1;
     }
   }
   return result;
+}
+
+bool wld_a7f140(__int64 a1, __int64 a2, char* a3)
+{
+
+#pragma clang fp contract(on)
+
+#pragma clang fp contract(off)
+  _QWORD* v3;
+  __int64 v4;
+  unsigned __int64 v7;
+  __int64 v9;
+  __int64 v10;
+  __int64 v11;
+  int v12;
+  __int64 v13;
+  bool v14;
+  unsigned __int64 v15;
+  unsigned __int16* v16;
+  __int64 v17;
+  __int64 v18;
+
+  if (a3 != nullptr) {
+    v3 = *(_QWORD**)(*(_QWORD*)(a1 + 24) + 168LL);
+    if (v3 != nullptr) {
+      v4 = *(_QWORD*)(*v3 + 8LL);
+      if (v4 != 0) {
+        v7 = GameRoutine_1a09c70(a3);
+        v9 = v4 + 8;
+        v10 = *(unsigned __int16*)(v4 + 12);
+        v11 = v4 + 8 + 16 * v10;
+        v12 = *(_DWORD*)v11;
+        if ((signed __int32)*(_DWORD*)(v4 + 8) <
+            (signed __int32)*(_DWORD*)v11) {
+          do {
+            v15 = (__int64)v12 >> 3;
+            if (v7 > v15) {
+              v13 = ((unsigned __int8)a3[v7 + ~v15] >> (v12 & 7)) & 1;
+            }
+            else {
+              v13 = 0;
+            }
+            v10 = *(unsigned __int16*)(v4 + 12 + 16 * v10 + 2 * v13);
+            v14 = v12 < (signed __int32)*(_DWORD*)(v9 + 16 * v10);
+            v12 = *(_DWORD*)(v9 + 16 * v10);
+          } while (v14);
+          v11 = v9 + 16 * v10;
+        }
+        v16 = *(unsigned __int16**)(v11 + 8);
+        if (v7 == *v16 &&
+            GameRoutine_1a09cf0((__int64)(v16 + 1), (__int64)a3, v7) == 0) {
+          v17 = v11 - v4 - 24;
+          if ((~v17 & 0xFFFFFFFF0LL) != 0) {
+            v18 = v3[4] + ((__int64)(int)(v17 >> 4) << 6);
+            *(_OWORD*)a2 = *(_OWORD*)v18;
+            *(_OWORD*)(a2 + 16) = *(_OWORD*)(v18 + 16);
+            *(_OWORD*)(a2 + 32) = *(_OWORD*)(v18 + 32);
+            *(_OWORD*)(a2 + 48) = *(_OWORD*)(v18 + 48);
+            return true;
+          }
+        }
+      }
+    }
+  }
+  return false;
 }
 
 void ModelModule_a7f2a0(__int64 a1, __int64* a2, int a3, float32x4_t* a4,

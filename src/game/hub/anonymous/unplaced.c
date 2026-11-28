@@ -102,6 +102,8 @@ int __cxa_guard_acquire_alt1(__int64) __asm__("__cxa_guard_acquire");
 void __cxa_guard_release_alt1(__int64) __asm__("__cxa_guard_release");
 void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
+__int64 GameRoutine_1661960(__int64, unsigned int);
+__int64 game_hub_anonymous_f8c610(__int64 a1);
 
 void game_hub_anonymous_d8b720()
 {
@@ -459,6 +461,11 @@ __int64 game_hub_anonymous_efd680(__int64 result)
     *(_WORD*)(v4 + 136) |= 2u;
   }
   return result;
+}
+
+__int64 game_hub_anonymous_f8c610(__int64 a1)
+{
+  return GameRoutine_1661960(a1, *(unsigned __int8*)(a1 + 152));
 }
 
 void game_hub_anonymous_f8c620(__n128 a1)

@@ -26,6 +26,8 @@ extern __int64* GameData_2131a40[2];
 void* game_97b2f0(__int64);
 __int64
 game_facility_anonymous_ProcPerchOnlyGazeUnitMenu_OnUnitDecide(__int64 a1);
+__int64 game_170c850(__int64 result);
+__int64 game_facility_anonymous_15efd30(__int64 result);
 __int64
 
 game_facility_anonymous_ProcPerchOnlyGazeUnitMenu_OnUnitDecide(__int64 a1)
@@ -154,6 +156,14 @@ game_facility_anonymous_ProcPerchOnlyGazeUnitMenu_CreateBind_closure_Invoke(
   *(_QWORD*)(v4 + 8) = 0;
   *(_WORD*)(v4 + 96) = 3;
   return BasicMenuCursor_16e0c00(v2, v4);
+}
+
+__int64 game_facility_anonymous_15efd30(__int64 result)
+{
+
+#pragma clang fp contract(on)
+
+  return game_170c850(result);
 }
 
 #pragma GCC visibility pop

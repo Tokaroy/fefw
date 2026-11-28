@@ -207,7 +207,8 @@ __int64* ObjectGroup_c25a40(__int64* result, _QWORD* a2)
       if (v11 != nullptr) {
         if (v8 + 2 == v11) {
           *v9 = v9 - 4;
-          (*(void (**)(_QWORD))(*(_QWORD*)v8[6] + 24LL))(v8[6]);
+          (*(void (**)(_QWORD, _QWORD*))(*(_QWORD*)v8[6] + 24LL))(v8[6],
+                                                                  v9 - 4);
         }
         else {
           *v9 = v11;

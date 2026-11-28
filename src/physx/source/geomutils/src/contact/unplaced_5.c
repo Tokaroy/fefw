@@ -6,6 +6,12 @@
 
 __int64 physx_source_geomutils_src_contact_471fa0(__int64 result, float a2,
                                                   float a3, float a4);
+__int64 GameRoutine_475a80(__int64 result, int, float*, float*, float*,
+                           __int64*);
+__int64 physx_source_geomutils_src_contact_475a10(__int64 a1, int* a2,
+                                                  float* a3, float* a4,
+                                                  float* a5, __int64 a6,
+                                                  __int64* a7);
 
 __int64 physx_source_geomutils_src_contact_471fa0(__int64 result, float a2,
                                                   float a3, float a4)
@@ -658,6 +664,17 @@ LABEL_43:
 LABEL_109:
   *(_DWORD*)(result + 912) = v64;
   return result;
+}
+
+__int64 physx_source_geomutils_src_contact_475a10(__int64 a1, int* a2,
+                                                  float* a3, float* a4,
+                                                  float* a5, __int64 a6,
+                                                  __int64* a7)
+{
+
+#pragma clang fp contract(off)
+  GameRoutine_475a80(a1 + 16, *a2, a3, a4, a5, a7);
+  return 1;
 }
 
 #pragma GCC visibility pop

@@ -19,8 +19,9 @@ __int64 game_map_BattleScenes_GetReverseCount_lambda0_Invoke(__int64 result,
 void __attribute__((noreturn))
 GameRoutine_60a310_alt1() __asm__("GameRoutine_60a310");
 __int64 BattleScenes_7a7a20(__int64 a1, unsigned __int8* a2, __int64 a3);
-__int64 BattleInfo_7a3000_alt1() __asm__("BattleInfo_7a3000");
+__int64 BattleInfo_7a3000_alt1(__int64) __asm__("BattleInfo_7a3000");
 __int64 BattleInfo_7a3110_alt1() __asm__("BattleInfo_7a3110");
+__int64 BattleInfo_7a3110_alt2(__int64) __asm__("BattleInfo_7a3110");
 void* BattleScenes_7a7840(__int64 a1, char a2, _BYTE* a3, _BYTE* a4);
 
 void* BattleScenes_7a7840(__int64 a1, char a2, _BYTE* a3, _BYTE* a4)
@@ -80,7 +81,7 @@ void* BattleScenes_7a7840(__int64 a1, char a2, _BYTE* a3, _BYTE* a4)
   v12[2] = v13 & (v13 >> 31);
   *v12 = *(_DWORD*)(v10 + 112);
   v12[3] = *(_DWORD*)(v10 + 120);
-  v12[4] = BattleInfo_7a3000_alt1();
+  v12[4] = BattleInfo_7a3000_alt1((*(_QWORD*)(a1 + 8208)) + 16);
   v12[5] = BattleInfo_7a3110_alt1();
   v14 = *(_QWORD*)(a1 + 8208);
   v15 = (__int16*)(v9 + 12LL * *(unsigned __int8*)(v14 + 792));
@@ -89,8 +90,8 @@ void* BattleScenes_7a7840(__int64 a1, char a2, _BYTE* a3, _BYTE* a4)
   v15[2] = v16 & (v16 >> 31);
   *v15 = *(_DWORD*)(v14 + 872);
   v15[3] = *(_DWORD*)(v14 + 880);
-  v15[4] = BattleInfo_7a3000_alt1();
-  v15[5] = BattleInfo_7a3110_alt1();
+  v15[4] = BattleInfo_7a3000_alt1((*(_QWORD*)(a1 + 8208)) + 776);
+  v15[5] = BattleInfo_7a3110_alt2((*(_QWORD*)(a1 + 8208)) + 776);
   v17 = *(_QWORD*)(a1 + 8208);
   v18 = (__int16*)(v9 + 12LL * *(unsigned __int8*)(v17 + 1552));
   v19 = *v18;
@@ -98,8 +99,8 @@ void* BattleScenes_7a7840(__int64 a1, char a2, _BYTE* a3, _BYTE* a4)
   v18[2] = v19 & (v19 >> 31);
   *v18 = *(_DWORD*)(v17 + 1632);
   v18[3] = *(_DWORD*)(v17 + 1640);
-  v18[4] = BattleInfo_7a3000_alt1();
-  v18[5] = BattleInfo_7a3110_alt1();
+  v18[4] = BattleInfo_7a3000_alt1((*(_QWORD*)(a1 + 8208)) + 1536);
+  v18[5] = BattleInfo_7a3110_alt2((*(_QWORD*)(a1 + 8208)) + 1536);
   v20 = *(_QWORD*)(a1 + 8208);
   v21 = (__int16*)(v9 + 12LL * *(unsigned __int8*)(v20 + 2312));
   v22 = *v21;
@@ -107,8 +108,8 @@ void* BattleScenes_7a7840(__int64 a1, char a2, _BYTE* a3, _BYTE* a4)
   v21[2] = v22 & (v22 >> 31);
   *v21 = *(_DWORD*)(v20 + 2392);
   v21[3] = *(_DWORD*)(v20 + 2400);
-  v21[4] = BattleInfo_7a3000_alt1();
-  v21[5] = BattleInfo_7a3110_alt1();
+  v21[4] = BattleInfo_7a3000_alt1((*(_QWORD*)(a1 + 8208)) + 2296);
+  v21[5] = BattleInfo_7a3110_alt2((*(_QWORD*)(a1 + 8208)) + 2296);
   return (void*)v7;
 }
 

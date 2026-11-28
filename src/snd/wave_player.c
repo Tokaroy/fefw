@@ -91,6 +91,11 @@ bool StreamHeaderLoadTask_296720(__int64);
 char* StreamHeaderLoadTask_2969a0(unsigned int*, unsigned int);
 extern __int64 snd_g_proxy_ptr[2];
 __int64 WavePlayer_187a80(__int64 a1);
+__int64 StartInfoNX_14ba80(__int64, int, const char*);
+__int64 snd_188f70(__int64, __int64);
+__int64 WavePlayer_187ae0(__int64 a1);
+__int64 WavePlayer_187d20(__int64 a1);
+__int64 WaveReader_188ee0_alt2(__int64);
 
 __int64 WavePlayer_17bc10(__int64 a1)
 {
@@ -312,6 +317,7 @@ __int64 WavePlayer_Destructor(_QWORD* a1)
   unsigned __int64 v12;
   unsigned __int16 v13;
   void (***v14)(_QWORD);
+  __int64 v15;
 
   v1 = a1;
   v2 = a1[711];
@@ -322,12 +328,15 @@ __int64 WavePlayer_Destructor(_QWORD* a1)
   if (v2 != 0) {
     v5 = *snd_g_memory_ptr[0];
     v1[711] = 0;
-    a1 = (_QWORD*)(*(__int64 (**)(__int64))(*(_QWORD*)v5 + 24LL))(v5);
+    a1 = (_QWORD*)(*(__int64 (**)(__int64, __int64))(*(_QWORD*)v5 + 24LL))(
+        v5, (__int64)v2);
   }
-  if (v1[712] != 0) {
+  v15 = v1[712];
+  if (v15 != 0) {
     v6 = *v4;
     v1[712] = 0;
-    a1 = (_QWORD*)(*(__int64 (**)(__int64))(*(_QWORD*)v6 + 24LL))(v6);
+    a1 = (_QWORD*)(*(__int64 (**)(__int64, __int64))(*(_QWORD*)v6 + 24LL))(
+        v6, (__int64)v15);
   }
   v7 = (void (***)(_QWORD))v1[1385];
   v1[1385] = 0;
@@ -959,11 +968,27 @@ __int64 WavePlayer_187420(__int64 result, int a2, int a3)
 
 __int64 WavePlayer_187a80(__int64 a1)
 {
+
+#pragma clang fp contract(on)
+
+  if ((WaveReader_188ee0_alt2(*(_QWORD*)(a1 + 5664)) & 1) != 0) {
+    return WavePlayer_187ae0(a1);
+  }
+  else {
+    return WavePlayer_187d20(a1);
+  }
+}
+
+__int64 WavePlayer_187ae0(__int64 a1)
+{
+
+#pragma clang fp contract(on)
+
   __int64 v2;
   __int64 v3;
   __int64 v4;
   int v5;
-  const char* v6;
+  char* v6;
   __int64 v7;
   __int64 result;
   int v9;
@@ -981,13 +1006,136 @@ __int64 WavePlayer_187a80(__int64 a1)
   int v21;
   int v22;
   int v23;
+  struct {
+    char gap0_[4];
+    _BYTE v24[4];
+    __int64 v25;
+  } v24_;
+
+  (*(void (**)(_QWORD, _QWORD, __int64))(**(_QWORD**)(a1 + 5664) + 80LL))(
+      *(_QWORD*)(a1 + 5664), *(_QWORD*)(a1 + 5688), 0x8000);
+  v2 = *(_QWORD*)(a1 + 5688);
+  snd_188f70(*(_QWORD*)(a1 + 5664), v2);
+  if (*(_DWORD*)(*(_QWORD*)(a1 + 5688) + *(int*)(v2 + 16)) != -2147483644) {
+    return (*(__int64 (**)(_QWORD, const char*))(
+        **(_QWORD**)snd_g_proxy_ptr[0] + 392LL))(
+        *(_QWORD*)snd_g_proxy_ptr[0],
+        "#SoundLibrary : invalid OpusInfoHeader type.");
+  }
+  v3 = *(_QWORD*)(*(_QWORD*)(a1 + 5664) + 160LL);
+  v4 = StartInfoNX_14b920();
+  v5 = *(_DWORD*)(a1 + 5676);
+  v6 = *(const char**)(a1 + 5680);
+  v24_.v24[0] = 0;
+  v24_.v25 = 0;
+  v7 = StartInfoNX_14ba80(v4, v5, v6);
+  result = BaseNx_278ad0(v7, *(_DWORD*)(a1 + 5672), (__int64)v24_.v24);
+  v9 = v24_.v24[0];
+  v10 = v24_.v25;
+  v11 = DWORDn(v24_.v25, sizeof(v24_.v25) / 4 - 1);
+  *(_DWORD*)(a1 + 10708) = *(int*)(v2 + 16) + 8;
+  *(_DWORD*)(a1 + 10696) = *(_DWORD*)(v3 + 32);
+  *(_DWORD*)(a1 + 10700) = 1;
+  v12 = *(_DWORD*)(v3 + 36);
+  *(_BYTE*)(a1 + 10728) = v9;
+  *(_DWORD*)(a1 + 10732) = v10;
+  *(_DWORD*)(a1 + 10712) = v11;
+  *(_DWORD*)(a1 + 10684) = v10;
+  *(_DWORD*)(a1 + 10688) = v11;
+  *(_DWORD*)(a1 + 10724) = v12;
+  v13 = *(_DWORD*)(v3 + 40);
+  *(_DWORD*)(a1 + 10716) = v13;
+  *(_DWORD*)(a1 + 10720) = *(_QWORD*)(v3 + 48);
+  *(_DWORD*)(a1 + 10740) = *(_QWORD*)(v3 + 48);
+  v14 = *(_DWORD*)(v3 + 56);
+  *(_DWORD*)(a1 + 10760) = v14;
+  if (v9 == 1) {
+    v15 = (v11 - 1) % v13 - (v11 - 1) + v14;
+    v16 = v10 % v13;
+    v17 = v10 + v14;
+    if (v16 <= 0) {
+      v18 = 0;
+    }
+    else {
+      v18 = v13 - v16;
+    }
+    v19 = v11 + v18;
+    v10 = v17 + v18;
+    v20 = v19 + v15;
+    *(_DWORD*)(a1 + 10732) = v10;
+    *(_DWORD*)(a1 + 10744) = v20;
+    if (v20 > v13) {
+      do {
+        v20 -= v13;
+      } while (v20 > v13);
+      *(_DWORD*)(a1 + 10744) = v20;
+    }
+    *(_DWORD*)(a1 + 10736) = (v14 + v19 - 1) / v13;
+    v21 = v10 / v13;
+  }
+  else {
+    v21 = v10 / v13;
+    *(_DWORD*)(a1 + 10744) = v13;
+    *(_DWORD*)(a1 + 10736) = 99999;
+  }
+  v22 = v21 * v13;
+  *(_DWORD*)(a1 + 10748) = v21;
+  *(_DWORD*)(a1 + 10752) = v22;
+  *(_DWORD*)(a1 + 10756) = v10 - v22;
+  *(_BYTE*)(a1 + 10764) = 0;
+  *(_DWORD*)(v3 + 92) = v21;
+  LOBYTE(v22) = *(_BYTE*)(a1 + 10728);
+  *(_DWORD*)(v3 + 96) = 0;
+  *(_BYTE*)(v3 + 100) = v22;
+  v23 = *(_DWORD*)(a1 + 10736);
+  *(_DWORD*)(v3 + 88) = v23;
+  if (*(int*)(a1 + 10696) >= 3) {
+    *(_DWORD*)(a1 + 5620) = 0;
+  }
+  if (v23 == 99999) {
+    result = (*(__int64 (**)(_QWORD))(**(_QWORD**)(a1 + 5664) + 152LL))(
+        *(_QWORD*)(a1 + 5664));
+    if ((result & 1) != 0) {
+      return snd_1898a0(*(_QWORD*)(a1 + 5664));
+    }
+  }
+  return result;
+}
+
+__int64 WavePlayer_187d20(__int64 a1)
+{
+
+#pragma clang fp contract(on)
+
+  __int64 v2;
+  __int64 v3;
+  __int64 v4;
+  int v5;
+  __int64 v6;
+  unsigned int v7;
+  unsigned int v8;
+  unsigned int v9;
+  __int64 v10;
+  __int64 v11;
+  __int64 v12;
+  __int64 v13;
+  __int64 v14;
+  __int64 v15;
+  __int64 v16;
+  __int64 v17;
+  __int64 v18;
+  __int64 v19;
+  __int64 v20;
+  __int64 v21;
+  __int64 v22;
+  __int64 v23;
   __int64 v24;
   __int64 v25;
-  int v26;
+  __int64 v26;
   __int64 v27;
-  unsigned int v28;
-  unsigned int v29;
-  unsigned int v30;
+  __int64 v28;
+  __int64 v29;
+  __int64 v30;
   __int64 v31;
   __int64 v32;
   __int64 v33;
@@ -1000,330 +1148,200 @@ __int64 WavePlayer_187a80(__int64 a1)
   __int64 v40;
   __int64 v41;
   __int64 v42;
-  __int64 v43;
-  __int64 v44;
-  __int64 v45;
-  __int64 v46;
+  int v43;
+  char v44;
+  int v45;
+  int v46;
   __int64 v47;
-  __int64 v48;
-  __int64 v49;
-  __int64 v50;
-  __int64 v51;
-  __int64 v52;
-  __int64 v53;
+  int v48;
+  int v49;
+  int v50;
+  int v51;
+  int v52;
+  int v53;
   __int64 v54;
-  __int64 v55;
+  int v55;
   __int64 v56;
   __int64 v57;
-  __int64 v58;
-  __int64 v59;
+  unsigned int* v58;
+  char* v59;
   __int64 v60;
   __int64 v61;
   __int64 v62;
   __int64 v63;
-  int v64;
-  char v65;
-  int v66;
-  int v67;
+  __int64 result;
+  unsigned int v65;
+  unsigned __int64 v66;
+  unsigned int v67;
   __int64 v68;
-  int v69;
-  int v70;
-  int v71;
-  int v72;
-  int v73;
-  int v74;
-  __int64 v75;
-  int v76;
-  __int64 v77;
-  __int64 v78;
-  unsigned int* v79;
-  char* v80;
-  __int64 v81;
-  __int64 v82;
-  __int64 v83;
-  __int64 v84;
-  unsigned int v85;
-  unsigned __int64 v86;
-  unsigned int v87;
-  __int64 v88;
   struct {
-    int v89;
+    int v69;
     char gap12_[4];
-    __int64 v90;
-    __int64 v91;
-    __int64 v92;
-    __int64 v93;
-    __int64 v94;
-    __int64 v95;
-    __int64 v96;
-    __int64 v97;
-  } v89_;
-  struct {
-    __int64 v98;
-    __int64 v99;
-    __int64 v100;
-  } v98_;
-  struct {
-    __int64 v101;
-    char gap112_[16];
-    __int64 v102;
-    __int64 v103;
-    __int64 v104;
-    __int64 v105;
-  } v101_;
+    __int64 v70;
+    __int64 v71;
+    __int64 v72;
+    __int64 v73;
+    __int64 v74;
+    __int64 v75;
+    __int64 v76;
+    __int64 v77;
+    char gap80_[28];
+    int v78;
+  } v69_;
 
-  if ((WaveReader_188ee0_alt1(*(_QWORD*)(a1 + 5664)) & 1) != 0) {
-    v98_.v100 = v101_.v102;
-    v101_.v101 = v101_.v103;
-    v101_.v105 = v101_.v104;
-    (*(void (**)(_QWORD, _QWORD, __int64))(**(_QWORD**)(a1 + 5664) + 80LL))(
-        *(_QWORD*)(a1 + 5664), *(_QWORD*)(a1 + 5688), 0x8000);
-    v2 = *(_QWORD*)(a1 + 5688);
-    GameRoutine_188f70(*(_QWORD*)(a1 + 5664), v2);
-    if (*(_DWORD*)(*(_QWORD*)(a1 + 5688) + *(int*)(v2 + 16)) == -2147483644) {
-      v3 = *(_QWORD*)(*(_QWORD*)(a1 + 5664) + 160LL);
-      v4 = StartInfoNX_14b920();
-      v5 = *(_DWORD*)(a1 + 5676);
-      v6 = *(const char**)(a1 + 5680);
-      BYTE4(v98_.v98) = 0;
-      v98_.v99 = 0;
-      v7 = GameRoutine_14ba80(v4, v5, v6);
-      result = BaseNx_278ad0(v7, *(_DWORD*)(a1 + 5672), (__int64)&v98_.v98 + 4);
-      v9 = BYTE4(v98_.v98);
-      v10 = v98_.v99;
-      v11 = HIDWORD(v98_.v99);
-      *(_DWORD*)(a1 + 10708) = *(_DWORD*)(v2 + 16) + 8;
-      *(_DWORD*)(a1 + 10696) = *(_DWORD*)(v3 + 32);
-      *(_DWORD*)(a1 + 10700) = 1;
-      v12 = *(_DWORD*)(v3 + 36);
-      *(_BYTE*)(a1 + 10728) = v9;
-      *(_DWORD*)(a1 + 10732) = v10;
-      *(_DWORD*)(a1 + 10712) = v11;
-      *(_DWORD*)(a1 + 10684) = v10;
-      *(_DWORD*)(a1 + 10688) = v11;
-      *(_DWORD*)(a1 + 10724) = v12;
-      v13 = *(_DWORD*)(v3 + 40);
-      *(_DWORD*)(a1 + 10716) = v13;
-      *(_DWORD*)(a1 + 10720) = *(_QWORD*)(v3 + 48);
-      *(_DWORD*)(a1 + 10740) = *(_QWORD*)(v3 + 48);
-      v14 = *(_DWORD*)(v3 + 56);
-      *(_DWORD*)(a1 + 10760) = v14;
-      if (v9 == 1) {
-        v15 = (v11 - 1) % v13 - (v11 - 1) + v14;
-        v16 = v10 % v13;
-        v17 = v10 + v14;
-        if (v16 <= 0) {
-          v18 = 0;
-        }
-        else {
-          v18 = v13 - v16;
-        }
-        v19 = v11 + v18;
-        v10 = v17 + v18;
-        v20 = v19 + v15;
-        *(_DWORD*)(a1 + 10732) = v10;
-        *(_DWORD*)(a1 + 10744) = v20;
-        if (v20 > v13) {
-          do {
-            v20 -= v13;
-          } while (v20 > v13);
-          *(_DWORD*)(a1 + 10744) = v20;
-        }
-        *(_DWORD*)(a1 + 10736) = (v14 + v19 - 1) / v13;
-        v21 = v10 / v13;
-      }
-      else {
-        v21 = v10 / v13;
-        *(_DWORD*)(a1 + 10744) = v13;
-        *(_DWORD*)(a1 + 10736) = 99999;
-      }
-      v22 = v21 * v13;
-      *(_DWORD*)(a1 + 10748) = v21;
-      *(_DWORD*)(a1 + 10752) = v22;
-      *(_DWORD*)(a1 + 10756) = v10 - v22;
-      *(_BYTE*)(a1 + 10764) = 0;
-      *(_DWORD*)(v3 + 92) = v21;
-      LOBYTE(v22) = *(_BYTE*)(a1 + 10728);
-      *(_DWORD*)(v3 + 96) = 0;
-      *(_BYTE*)(v3 + 100) = v22;
-      v23 = *(_DWORD*)(a1 + 10736);
-      *(_DWORD*)(v3 + 88) = v23;
-      if (*(int*)(a1 + 10696) >= 3) {
-        *(_DWORD*)(a1 + 5620) = 0;
-      }
-      if (v23 == 99999) {
-        result = (*(__int64 (**)(_QWORD))(**(_QWORD**)(a1 + 5664) + 152LL))(
-            *(_QWORD*)(a1 + 5664));
-        if ((result & 1) != 0) {
-          return snd_1898a0(*(_QWORD*)(a1 + 5664));
-        }
-      }
-    }
-    else {
-      return (*(__int64 (**)(_QWORD, const char*))(
-          **(_QWORD**)snd_g_proxy_ptr[0] + 392LL))(
-          *(_QWORD*)snd_g_proxy_ptr[0],
-          "#SoundLibrary : invalid OpusInfoHeader type.");
-    }
-  }
-  else {
-    v98_.v98 = v101_.v102;
-    v98_.v99 = v101_.v103;
-    v101_.v105 = v101_.v104;
-    (*(void (**)(_QWORD, _QWORD, __int64))(**(_QWORD**)(a1 + 5664) + 80LL))(
-        *(_QWORD*)(a1 + 5664), *(_QWORD*)(a1 + 5688), 0x8000);
-    v24 = *(_QWORD*)(a1 + 5688);
-    v25 = v24 + (unsigned int)StreamHeaderLoadTask_2967e0(v24);
-    *(_DWORD*)(a1 + 5704) = 0;
-    if (StreamHeaderLoadTask_296720(v24)) {
-      v26 = StreamHeaderLoadTask_2968c0(v24);
-      (*(__attribute__((swiftcall)) void (**)(
-          PSEUDO_X8, _QWORD, _QWORD, _QWORD))(**(_QWORD**)(a1 + 5664) + 64LL))(
-          (void*)(*(_QWORD**)(a1 + 5664)), *(_QWORD*)(a1 + 5664),
-          (unsigned int)(v26 + 8), 0);
-      v27 = *(_QWORD*)(a1 + 5664);
-      HIDWORD(v101_.v101) = 0;
-      (*(void (**)(__int64, char*, __int64))(*(_QWORD*)v27 + 72LL))(
-          v27, (char*)&v101_.v101 + 4, 4);
-      v28 = StreamHeaderLoadTask_2967a0(v24);
-      v29 = v28 - 72;
-      *(_DWORD*)(a1 + 5704) = v28 / 0x48;
-      if (v28 >= 0x48) {
-        v30 = v28;
+  v2 = a1 + 0x2000;
+  (*(void (**)(_QWORD, _QWORD, __int64))(**(_QWORD**)(a1 + 5664) + 80LL))(
+      *(_QWORD*)(a1 + 5664), *(_QWORD*)(a1 + 5688), 0x8000);
+  v3 = *(_QWORD*)(a1 + 5688);
+  v4 = v3 + (unsigned int)StreamHeaderLoadTask_2967e0(v3);
+  *(_DWORD*)(a1 + 5704) = 0;
+  if (StreamHeaderLoadTask_296720(v3)) {
+    v5 = StreamHeaderLoadTask_2968c0(v3);
+    (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, _QWORD, _QWORD, _QWORD))(
+        **(_QWORD**)(a1 + 5664) + 64LL))((void*)(*(_QWORD**)(a1 + 5664)),
+                                         *(_QWORD*)(a1 + 5664),
+                                         (unsigned int)(v5 + 8), 0);
+    v6 = *(_QWORD*)(a1 + 5664);
+    v69_.v78 = 0;
+    (*(void (**)(__int64, int*, __int64))(*(_QWORD*)v6 + 72LL))(v6, &v69_.v78,
+                                                                4);
+    v7 = StreamHeaderLoadTask_2967a0(v3);
+    v8 = v7 - 72;
+    *(_DWORD*)(a1 + 5704) = v7 / 0x48;
+    if (v7 >= 0x48) {
+      v9 = v7;
+      (*(void (**)(_QWORD, int*, __int64))(**(_QWORD**)(a1 + 5664) + 72LL))(
+          *(_QWORD*)(a1 + 5664), &v69_.v69, 72);
+      *(_DWORD*)(a1 + 5708) = v69_.v69;
+      v10 = v69_.v75;
+      *(_QWORD*)(a1 + 5744) = v69_.v74;
+      *(_QWORD*)(a1 + 5752) = v10;
+      v11 = v69_.v77;
+      *(_QWORD*)(a1 + 5760) = v69_.v76;
+      *(_QWORD*)(a1 + 5768) = v11;
+      v12 = v69_.v71;
+      *(_QWORD*)(a1 + 5712) = v69_.v70;
+      *(_QWORD*)(a1 + 5720) = v12;
+      v13 = v69_.v73;
+      *(_QWORD*)(a1 + 5728) = v69_.v72;
+      *(_QWORD*)(a1 + 5736) = v13;
+      if (v8 > 0x47) {
         (*(void (**)(_QWORD, int*, __int64))(**(_QWORD**)(a1 + 5664) + 72LL))(
-            *(_QWORD*)(a1 + 5664), &v89_.v89, 72);
-        *(_DWORD*)(a1 + 5708) = v89_.v89;
-        v31 = v89_.v95;
-        *(_QWORD*)(a1 + 5744) = v89_.v94;
-        *(_QWORD*)(a1 + 5752) = v31;
-        v32 = v89_.v97;
-        *(_QWORD*)(a1 + 5760) = v89_.v96;
-        *(_QWORD*)(a1 + 5768) = v32;
-        v33 = v89_.v91;
-        *(_QWORD*)(a1 + 5712) = v89_.v90;
-        *(_QWORD*)(a1 + 5720) = v33;
-        v34 = v89_.v93;
-        *(_QWORD*)(a1 + 5728) = v89_.v92;
-        *(_QWORD*)(a1 + 5736) = v34;
-        if (v29 > 0x47) {
+            *(_QWORD*)(a1 + 5664), &v69_.v69, 72);
+        v14 = v69_.v75;
+        *(_QWORD*)(a1 + 5812) = v69_.v74;
+        *(_QWORD*)(a1 + 5820) = v14;
+        v15 = v69_.v77;
+        *(_QWORD*)(a1 + 5828) = v69_.v76;
+        *(_QWORD*)(a1 + 5836) = v15;
+        v16 = v69_.v71;
+        *(_QWORD*)(a1 + 5780) = v69_.v70;
+        *(_QWORD*)(a1 + 5788) = v16;
+        v17 = v69_.v73;
+        *(_QWORD*)(a1 + 5796) = v69_.v72;
+        *(_QWORD*)(a1 + 5804) = v17;
+        *(_DWORD*)(a1 + 5776) = v69_.v69;
+        if (v9 - 144 >= 0x48) {
           (*(void (**)(_QWORD, int*, __int64))(**(_QWORD**)(a1 + 5664) + 72LL))(
-              *(_QWORD*)(a1 + 5664), &v89_.v89, 72);
-          v35 = v89_.v95;
-          *(_QWORD*)(a1 + 5812) = v89_.v94;
-          *(_QWORD*)(a1 + 5820) = v35;
-          v36 = v89_.v97;
-          *(_QWORD*)(a1 + 5828) = v89_.v96;
-          *(_QWORD*)(a1 + 5836) = v36;
-          v37 = v89_.v91;
-          *(_QWORD*)(a1 + 5780) = v89_.v90;
-          *(_QWORD*)(a1 + 5788) = v37;
-          v38 = v89_.v93;
-          *(_QWORD*)(a1 + 5796) = v89_.v92;
-          *(_QWORD*)(a1 + 5804) = v38;
-          *(_DWORD*)(a1 + 5776) = v89_.v89;
-          if (v30 - 144 >= 0x48) {
+              *(_QWORD*)(a1 + 5664), &v69_.v69, 72);
+          *(_DWORD*)(a1 + 5844) = v69_.v69;
+          v18 = v69_.v75;
+          *(_QWORD*)(a1 + 5880) = v69_.v74;
+          *(_QWORD*)(a1 + 5888) = v18;
+          v19 = v69_.v77;
+          *(_QWORD*)(a1 + 5896) = v69_.v76;
+          *(_QWORD*)(a1 + 5904) = v19;
+          v20 = v69_.v71;
+          *(_QWORD*)(a1 + 5848) = v69_.v70;
+          *(_QWORD*)(a1 + 5856) = v20;
+          v21 = v69_.v73;
+          *(_QWORD*)(a1 + 5864) = v69_.v72;
+          *(_QWORD*)(a1 + 5872) = v21;
+          if (v9 - 216 >= 0x48) {
             (*(void (**)(_QWORD, int*, __int64))(**(_QWORD**)(a1 + 5664) +
                                                  72LL))(*(_QWORD*)(a1 + 5664),
-                                                        &v89_.v89, 72);
-            *(_DWORD*)(a1 + 5844) = v89_.v89;
-            v39 = v89_.v95;
-            *(_QWORD*)(a1 + 5880) = v89_.v94;
-            *(_QWORD*)(a1 + 5888) = v39;
-            v40 = v89_.v97;
-            *(_QWORD*)(a1 + 5896) = v89_.v96;
-            *(_QWORD*)(a1 + 5904) = v40;
-            v41 = v89_.v91;
-            *(_QWORD*)(a1 + 5848) = v89_.v90;
-            *(_QWORD*)(a1 + 5856) = v41;
-            v42 = v89_.v93;
-            *(_QWORD*)(a1 + 5864) = v89_.v92;
-            *(_QWORD*)(a1 + 5872) = v42;
-            if (v30 - 216 >= 0x48) {
+                                                        &v69_.v69, 72);
+            v22 = v69_.v75;
+            *(_QWORD*)(a1 + 5948) = v69_.v74;
+            *(_QWORD*)(a1 + 5956) = v22;
+            v23 = v69_.v77;
+            *(_QWORD*)(a1 + 5964) = v69_.v76;
+            *(_QWORD*)(a1 + 5972) = v23;
+            v24 = v69_.v71;
+            *(_QWORD*)(a1 + 5916) = v69_.v70;
+            *(_QWORD*)(a1 + 5924) = v24;
+            v25 = v69_.v73;
+            *(_QWORD*)(a1 + 5932) = v69_.v72;
+            *(_QWORD*)(a1 + 5940) = v25;
+            *(_DWORD*)(a1 + 5912) = v69_.v69;
+            if (v9 - 288 >= 0x48) {
               (*(void (**)(_QWORD, int*, __int64))(**(_QWORD**)(a1 + 5664) +
                                                    72LL))(*(_QWORD*)(a1 + 5664),
-                                                          &v89_.v89, 72);
-              v43 = v89_.v95;
-              *(_QWORD*)(a1 + 5948) = v89_.v94;
-              *(_QWORD*)(a1 + 5956) = v43;
-              v44 = v89_.v97;
-              *(_QWORD*)(a1 + 5964) = v89_.v96;
-              *(_QWORD*)(a1 + 5972) = v44;
-              v45 = v89_.v91;
-              *(_QWORD*)(a1 + 5916) = v89_.v90;
-              *(_QWORD*)(a1 + 5924) = v45;
-              v46 = v89_.v93;
-              *(_QWORD*)(a1 + 5932) = v89_.v92;
-              *(_QWORD*)(a1 + 5940) = v46;
-              *(_DWORD*)(a1 + 5912) = v89_.v89;
-              if (v30 - 288 >= 0x48) {
+                                                          &v69_.v69, 72);
+              *(_DWORD*)(a1 + 5980) = v69_.v69;
+              v26 = v69_.v75;
+              *(_QWORD*)(a1 + 6016) = v69_.v74;
+              *(_QWORD*)(a1 + 6024) = v26;
+              v27 = v69_.v77;
+              *(_QWORD*)(a1 + 6032) = v69_.v76;
+              *(_QWORD*)(a1 + 6040) = v27;
+              v28 = v69_.v71;
+              *(_QWORD*)(a1 + 5984) = v69_.v70;
+              *(_QWORD*)(a1 + 5992) = v28;
+              v29 = v69_.v73;
+              *(_QWORD*)(a1 + 6000) = v69_.v72;
+              *(_QWORD*)(a1 + 6008) = v29;
+              if (v9 - 360 >= 0x48) {
                 (*(void (**)(_QWORD, int*, __int64))(
                     **(_QWORD**)(a1 + 5664) + 72LL))(*(_QWORD*)(a1 + 5664),
-                                                     &v89_.v89, 72);
-                *(_DWORD*)(a1 + 5980) = v89_.v89;
-                v47 = v89_.v95;
-                *(_QWORD*)(a1 + 6016) = v89_.v94;
-                *(_QWORD*)(a1 + 6024) = v47;
-                v48 = v89_.v97;
-                *(_QWORD*)(a1 + 6032) = v89_.v96;
-                *(_QWORD*)(a1 + 6040) = v48;
-                v49 = v89_.v91;
-                *(_QWORD*)(a1 + 5984) = v89_.v90;
-                *(_QWORD*)(a1 + 5992) = v49;
-                v50 = v89_.v93;
-                *(_QWORD*)(a1 + 6000) = v89_.v92;
-                *(_QWORD*)(a1 + 6008) = v50;
-                if (v30 - 360 >= 0x48) {
+                                                     &v69_.v69, 72);
+                v30 = v69_.v75;
+                *(_QWORD*)(a1 + 6084) = v69_.v74;
+                *(_QWORD*)(a1 + 6092) = v30;
+                v31 = v69_.v77;
+                *(_QWORD*)(a1 + 6100) = v69_.v76;
+                *(_QWORD*)(a1 + 6108) = v31;
+                v32 = v69_.v71;
+                *(_QWORD*)(a1 + 6052) = v69_.v70;
+                *(_QWORD*)(a1 + 6060) = v32;
+                v33 = v69_.v73;
+                *(_QWORD*)(a1 + 6068) = v69_.v72;
+                *(_QWORD*)(a1 + 6076) = v33;
+                *(_DWORD*)(a1 + 6048) = v69_.v69;
+                if (v9 - 432 >= 0x48) {
                   (*(void (**)(_QWORD, int*, __int64))(
                       **(_QWORD**)(a1 + 5664) + 72LL))(*(_QWORD*)(a1 + 5664),
-                                                       &v89_.v89, 72);
-                  v51 = v89_.v95;
-                  *(_QWORD*)(a1 + 6084) = v89_.v94;
-                  *(_QWORD*)(a1 + 6092) = v51;
-                  v52 = v89_.v97;
-                  *(_QWORD*)(a1 + 6100) = v89_.v96;
-                  *(_QWORD*)(a1 + 6108) = v52;
-                  v53 = v89_.v91;
-                  *(_QWORD*)(a1 + 6052) = v89_.v90;
-                  *(_QWORD*)(a1 + 6060) = v53;
-                  v54 = v89_.v93;
-                  *(_QWORD*)(a1 + 6068) = v89_.v92;
-                  *(_QWORD*)(a1 + 6076) = v54;
-                  *(_DWORD*)(a1 + 6048) = v89_.v89;
-                  if (v30 - 432 >= 0x48) {
+                                                       &v69_.v69, 72);
+                  *(_DWORD*)(a1 + 6116) = v69_.v69;
+                  v34 = v69_.v75;
+                  *(_QWORD*)(a1 + 6152) = v69_.v74;
+                  *(_QWORD*)(a1 + 6160) = v34;
+                  v35 = v69_.v77;
+                  *(_QWORD*)(a1 + 6168) = v69_.v76;
+                  *(_QWORD*)(a1 + 6176) = v35;
+                  v36 = v69_.v71;
+                  *(_QWORD*)(a1 + 6120) = v69_.v70;
+                  *(_QWORD*)(a1 + 6128) = v36;
+                  v37 = v69_.v73;
+                  *(_QWORD*)(a1 + 6136) = v69_.v72;
+                  *(_QWORD*)(a1 + 6144) = v37;
+                  if (v9 - 504 >= 0x48) {
                     (*(void (**)(_QWORD, int*, __int64))(
                         **(_QWORD**)(a1 + 5664) + 72LL))(*(_QWORD*)(a1 + 5664),
-                                                         &v89_.v89, 72);
-                    *(_DWORD*)(a1 + 6116) = v89_.v89;
-                    v55 = v89_.v95;
-                    *(_QWORD*)(a1 + 6152) = v89_.v94;
-                    *(_QWORD*)(a1 + 6160) = v55;
-                    v56 = v89_.v97;
-                    *(_QWORD*)(a1 + 6168) = v89_.v96;
-                    *(_QWORD*)(a1 + 6176) = v56;
-                    v57 = v89_.v91;
-                    *(_QWORD*)(a1 + 6120) = v89_.v90;
-                    *(_QWORD*)(a1 + 6128) = v57;
-                    v58 = v89_.v93;
-                    *(_QWORD*)(a1 + 6136) = v89_.v92;
-                    *(_QWORD*)(a1 + 6144) = v58;
-                    if (v30 - 504 >= 0x48) {
-                      (*(void (**)(_QWORD, int*, __int64))(
-                          **(_QWORD**)(a1 + 5664) + 72LL))(
-                          *(_QWORD*)(a1 + 5664), &v89_.v89, 72);
-                      *(_DWORD*)(a1 + 6184) = v89_.v89;
-                      v59 = v89_.v95;
-                      *(_QWORD*)(a1 + 6220) = v89_.v94;
-                      *(_QWORD*)(a1 + 6228) = v59;
-                      v60 = v89_.v97;
-                      *(_QWORD*)(a1 + 6236) = v89_.v96;
-                      *(_QWORD*)(a1 + 6244) = v60;
-                      v61 = v89_.v91;
-                      *(_QWORD*)(a1 + 6188) = v89_.v90;
-                      *(_QWORD*)(a1 + 6196) = v61;
-                      v62 = v89_.v93;
-                      *(_QWORD*)(a1 + 6204) = v89_.v92;
-                      *(_QWORD*)(a1 + 6212) = v62;
-                    }
+                                                         &v69_.v69, 72);
+                    *(_DWORD*)(a1 + 6184) = v69_.v69;
+                    v38 = v69_.v75;
+                    *(_QWORD*)(a1 + 6220) = v69_.v74;
+                    *(_QWORD*)(a1 + 6228) = v38;
+                    v39 = v69_.v77;
+                    *(_QWORD*)(a1 + 6236) = v69_.v76;
+                    *(_QWORD*)(a1 + 6244) = v39;
+                    v40 = v69_.v71;
+                    *(_QWORD*)(a1 + 6188) = v69_.v70;
+                    *(_QWORD*)(a1 + 6196) = v40;
+                    v41 = v69_.v73;
+                    *(_QWORD*)(a1 + 6204) = v69_.v72;
+                    *(_QWORD*)(a1 + 6212) = v41;
                   }
                 }
               }
@@ -1332,103 +1350,103 @@ __int64 WavePlayer_187a80(__int64 a1)
         }
       }
     }
-    v63 = StreamHeaderLoadTask_296900(v25 + 8);
-    *(_BYTE*)(a1 + 10616) = *(_BYTE*)v63;
-    *(_BYTE*)(a1 + 10617) = *(_BYTE*)(v63 + 1);
-    *(_BYTE*)(a1 + 10618) = *(_BYTE*)(v63 + 2);
-    *(_BYTE*)(a1 + 10619) = *(_BYTE*)(v63 + 3);
-    *(_DWORD*)(a1 + 10620) = *(_DWORD*)(v63 + 4);
-    *(_DWORD*)(a1 + 10624) = *(_DWORD*)(v63 + 8);
-    *(_DWORD*)(a1 + 10628) = *(_DWORD*)(v63 + 12);
-    *(_DWORD*)(a1 + 10632) = *(_DWORD*)(v63 + 16);
-    *(_DWORD*)(a1 + 10636) = *(_DWORD*)(v63 + 20);
-    *(_DWORD*)(a1 + 10640) = *(_DWORD*)(v63 + 24);
-    *(_DWORD*)(a1 + 10644) = *(_DWORD*)(v63 + 28);
-    *(_DWORD*)(a1 + 10648) = *(_DWORD*)(v63 + 32);
-    *(_DWORD*)(a1 + 10652) = *(_DWORD*)(v63 + 36);
-    *(_DWORD*)(a1 + 10656) = *(_DWORD*)(v63 + 40);
-    *(_DWORD*)(a1 + 10660) = *(_DWORD*)(v63 + 44);
-    *(_QWORD*)(a1 + 10664) = *(_QWORD*)(v63 + 48);
-    *(_WORD*)(a1 + 10672) = *(_WORD*)(v63 + 56);
-    *(_QWORD*)(a1 + 10676) = *(_QWORD*)(v63 + 60);
-    *(_DWORD*)(a1 + 10684) = *(_DWORD*)(v63 + 68);
-    *(_DWORD*)(a1 + 10688) = *(_DWORD*)(v63 + 72);
-    *(_DWORD*)(a1 + 10692) = *(_DWORD*)(v63 + 76);
-    v64 = *(_DWORD*)StreamHeaderLoadTask_296940(v25 + 8);
-    v65 = *(_BYTE*)(a1 + 10616);
-    *(_DWORD*)(a1 + 10696) = v64;
-    v66 = BaseNx_288c90(v65);
-    *(_DWORD*)(a1 + 10700) = v66;
-    if ((unsigned int)(v66 - 1) <= 1) {
-      *(_DWORD*)(a1 + 10704) = 2;
-    }
-    v67 = StreamHeaderLoadTask_296840(v24);
-    v68 = StreamHeaderLoadTask_296900(v25 + 8);
-    v69 = *(_DWORD*)(a1 + 10640);
-    v70 = v67 + *(_DWORD*)(v68 + 52);
-    *(_DWORD*)(a1 + 10724) = *(_DWORD*)(a1 + 10620);
-    v71 = *(_DWORD*)(a1 + 10628);
-    *(_BYTE*)(a1 + 10728) = *(_BYTE*)(a1 + 10617);
-    v72 = *(_DWORD*)(a1 + 10624);
-    v73 = *(_DWORD*)(a1 + 10636);
-    *(_DWORD*)(a1 + 10720) = v73;
-    v74 = *(_DWORD*)(a1 + 10696);
-    *(_DWORD*)(a1 + 10716) = v69;
-    v70 += 8;
-    *(_DWORD*)(a1 + 10708) = v70;
-    *(_DWORD*)(a1 + 10712) = v71;
-    *(_DWORD*)(a1 + 10732) = v72;
-    *(_DWORD*)(a1 + 10736) = (v71 - 1) / v69;
-    *(_DWORD*)(a1 + 10740) = *(_DWORD*)(a1 + 10644);
-    *(_DWORD*)(a1 + 10744) = *(_DWORD*)(a1 + 10648);
-    *(_DWORD*)(a1 + 10748) = v72 / v69;
-    *(_DWORD*)(a1 + 10756) = v72 % v69;
-    v75 = *(_QWORD*)(a1 + 5664);
-    v76 = v70 + v72 / v69 * v73 * v74;
-    *(_DWORD*)(a1 + 10752) = v76;
-    *(_DWORD*)(v75 + 80) = v76;
-    if (*(_DWORD*)(a1 + 10700) == 2 && *(int*)(a1 + 10696) >= 1) {
-      v77 = 0;
-      v78 = a1 + 10390;
+  }
+  v42 = StreamHeaderLoadTask_296900(v4 + 8);
+  *(_BYTE*)(v2 + 2424) = *(_BYTE*)v42;
+  *(_BYTE*)(v2 + 2425) = *(_BYTE*)(v42 + 1);
+  *(_BYTE*)(v2 + 2426) = *(_BYTE*)(v42 + 2);
+  *(_BYTE*)(v2 + 2427) = *(_BYTE*)(v42 + 3);
+  *(_DWORD*)(a1 + 10620) = *(_DWORD*)(v42 + 4);
+  *(_DWORD*)(a1 + 10624) = *(_DWORD*)(v42 + 8);
+  *(_DWORD*)(a1 + 10628) = *(_DWORD*)(v42 + 12);
+  *(_DWORD*)(a1 + 10632) = *(_DWORD*)(v42 + 16);
+  *(_DWORD*)(a1 + 10636) = *(_DWORD*)(v42 + 20);
+  *(_DWORD*)(a1 + 10640) = *(_DWORD*)(v42 + 24);
+  *(_DWORD*)(a1 + 10644) = *(_DWORD*)(v42 + 28);
+  *(_DWORD*)(a1 + 10648) = *(_DWORD*)(v42 + 32);
+  *(_DWORD*)(a1 + 10652) = *(_DWORD*)(v42 + 36);
+  *(_DWORD*)(a1 + 10656) = *(_DWORD*)(v42 + 40);
+  *(_DWORD*)(a1 + 10660) = *(_DWORD*)(v42 + 44);
+  *(_QWORD*)(a1 + 10664) = *(_QWORD*)(v42 + 48);
+  *(_WORD*)(v2 + 2480) = *(_WORD*)(v42 + 56);
+  *(_QWORD*)(v2 + 2484) = *(_QWORD*)(v42 + 60);
+  *(_DWORD*)(a1 + 10684) = *(_DWORD*)(v42 + 68);
+  *(_DWORD*)(a1 + 10688) = *(_DWORD*)(v42 + 72);
+  *(_DWORD*)(a1 + 10692) = *(_DWORD*)(v42 + 76);
+  v43 = *(_DWORD*)StreamHeaderLoadTask_296940(v4 + 8);
+  v44 = *(_BYTE*)(v2 + 2424);
+  *(_DWORD*)(a1 + 10696) = v43;
+  v45 = BaseNx_288c90(v44);
+  *(_DWORD*)(a1 + 10700) = v45;
+  if ((unsigned int)(v45 - 1) <= 1) {
+    *(_DWORD*)(a1 + 10704) = 2;
+  }
+  v46 = StreamHeaderLoadTask_296840(v3);
+  v47 = StreamHeaderLoadTask_296900(v4 + 8);
+  v48 = *(_DWORD*)(a1 + 10640);
+  v49 = v46 + *(int*)(v47 + 52);
+  *(_DWORD*)(a1 + 10724) = *(_DWORD*)(a1 + 10620);
+  v50 = *(_DWORD*)(a1 + 10628);
+  *(_BYTE*)(v2 + 2536) = *(_BYTE*)(v2 + 2425);
+  v51 = *(_DWORD*)(a1 + 10624);
+  v52 = *(_DWORD*)(a1 + 10636);
+  *(_DWORD*)(a1 + 10720) = v52;
+  v53 = *(_DWORD*)(a1 + 10696);
+  *(_DWORD*)(a1 + 10716) = v48;
+  v49 += 8;
+  *(_DWORD*)(a1 + 10708) = v49;
+  *(_DWORD*)(a1 + 10712) = v50;
+  *(_DWORD*)(a1 + 10732) = v51;
+  *(_DWORD*)(a1 + 10736) = (v50 - 1) / v48;
+  *(_DWORD*)(a1 + 10740) = *(_DWORD*)(a1 + 10644);
+  *(_DWORD*)(a1 + 10744) = *(_DWORD*)(a1 + 10648);
+  *(_DWORD*)(a1 + 10748) = v51 / v48;
+  *(_DWORD*)(a1 + 10756) = v51 % v48;
+  v54 = *(_QWORD*)(a1 + 5664);
+  v55 = v49 + v51 / v48 * v52 * v53;
+  *(_DWORD*)(a1 + 10752) = v55;
+  *(_DWORD*)(v54 + 80) = v55;
+  if (*(_DWORD*)(a1 + 10700) == 2 && *(int*)(a1 + 10696) >= 1) {
+    v56 = 0;
+    v57 = a1 + 10390;
+    do {
+      v58 = (unsigned int*)StreamHeaderLoadTask_296940(v4 + 8);
+      v59 = StreamHeaderLoadTask_2969a0(v58, v56);
+      v60 = StreamHeaderLoadTask_2969e0((__int64)v59);
+      ++v56;
+      *(_QWORD*)(v57 - 38) = *(_QWORD*)v60;
+      v61 = *(_QWORD*)(v60 + 8);
+      v62 = *(_QWORD*)(v60 + 16);
+      v63 = *(_QWORD*)(v60 + 24);
+      *(_QWORD*)(v57 - 8) = *(_QWORD*)(v60 + 30);
+      *(_QWORD*)(v57 - 14) = v63;
+      *(_QWORD*)(v57 - 22) = v62;
+      *(_QWORD*)(v57 - 30) = v61;
+      LODWORD(v61) = *(_DWORD*)(v60 + 38);
+      *(_WORD*)(v57 + 4) = *(_WORD*)(v60 + 42);
+      *(_DWORD*)v57 = v61;
+      v57 += 44;
+    } while (v56 < *(int*)(a1 + 10696));
+  }
+  *(_DWORD*)(a1 + 6252) = 0;
+  result = ((__int64 (*)(__int64))StreamHeaderLoadTask_2966c0)(v3);
+  if ((result & 1) != 0) {
+    result = StreamHeaderLoadTask_296880(v3);
+    v65 = *(unsigned __int16*)(v2 + 2480);
+    if (*(_WORD*)(v2 + 2480) != 0 && *(_BYTE*)(v2 + 2427) != 0) {
+      v66 = 0;
+      v67 = result + *(int*)(a1 + 10680) + 8;
+      v68 = a1 + 6256;
       do {
-        v79 = (unsigned int*)StreamHeaderLoadTask_296940(v25 + 8);
-        v80 = StreamHeaderLoadTask_2969a0(v79, v77);
-        v81 = StreamHeaderLoadTask_2969e0((__int64)v80);
-        ++v77;
-        *(_QWORD*)(v78 - 38) = *(_QWORD*)v81;
-        v82 = *(_QWORD*)(v81 + 8);
-        v83 = *(_QWORD*)(v81 + 16);
-        v84 = *(_QWORD*)(v81 + 24);
-        *(_QWORD*)(v78 - 8) = *(_QWORD*)(v81 + 30);
-        *(_QWORD*)(v78 - 14) = v84;
-        *(_QWORD*)(v78 - 22) = v83;
-        *(_QWORD*)(v78 - 30) = v82;
-        LODWORD(v82) = *(_DWORD*)(v81 + 38);
-        *(_WORD*)(v78 + 4) = *(_WORD*)(v81 + 42);
-        *(_DWORD*)v78 = v82;
-        v78 += 44;
-      } while (v77 < *(int*)(a1 + 10696));
-    }
-    *(_DWORD*)(a1 + 6252) = 0;
-    result = ((__int64 (*)(__int64))StreamHeaderLoadTask_2966c0)(v24);
-    if ((result & 1) != 0) {
-      result = StreamHeaderLoadTask_296880(v24);
-      v85 = *(unsigned __int16*)(a1 + 10672);
-      if (*(_WORD*)(a1 + 10672) != 0 && *(_BYTE*)(a1 + 10619) != 0) {
-        v86 = 0;
-        v87 = result + *(_DWORD*)(a1 + 10680) + 8;
-        v88 = a1 + 6256;
-        do {
-          (*(void (**)(_QWORD, _QWORD, _QWORD))(
-              **(_QWORD**)(a1 + 5664) + 64LL))(*(_QWORD*)(a1 + 5664), v87, 0);
-          result = (*(__int64 (**)(_QWORD, __int64, _QWORD))(
-              **(_QWORD**)(a1 + 5664) + 72LL))(*(_QWORD*)(a1 + 5664), v88, v85);
-          ++v86;
-          v87 += v85;
-          v88 += 256;
-          ++*(_DWORD*)(a1 + 6252);
-        } while (v86 < *(unsigned __int8*)(a1 + 10619));
-      }
+        (*(void (**)(_QWORD, _QWORD, _QWORD))(**(_QWORD**)(a1 + 5664) + 64LL))(
+            *(_QWORD*)(a1 + 5664), v67, 0);
+        result = (*(__int64 (**)(_QWORD, __int64, _QWORD))(
+            **(_QWORD**)(a1 + 5664) + 72LL))(*(_QWORD*)(a1 + 5664), v68, v65);
+        ++v66;
+        v67 += v65;
+        v68 += 256;
+        ++*(_DWORD*)(a1 + 6252);
+      } while (v66 < *(unsigned __int8*)(v2 + 2427));
     }
   }
   return result;

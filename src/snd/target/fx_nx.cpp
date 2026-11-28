@@ -1389,6 +1389,20 @@ FxFFTNX::FxFFTNX(Manager* manager, void* bus, fnd::WeakHandle target,
   NN_ABORT_UNLESS_NOT_NULL(buffer_);
 }
 
+FxFFTNX::FxFFTNX(Manager* manager, void* bus, fnd::WeakHandle target,
+  fnd::WeakHandle source, uint32_t index, uint32_t channels)
+  : fx::FxFFT(manager, static_cast<const char*>(bus), target, source, index,
+    channels) {
+  impl_ = snd::create<target::FxBase>();
+  impl_->setAux(snd::create<FFTEffect>());
+  impl_->aux->SetChannelCount(count_);
+  impl_->aux->SetBus(channel_);
+  impl_->aux->SetEnabled(true);
+  bufferSize_ = impl_->aux->GetRequiredMemSize();
+  buffer_ = s_platform->allocPoolMemory(bufferSize_, 0);
+  NN_ABORT_UNLESS_NOT_NULL(buffer_);
+}
+
 // The final mix and limiter switches only apply to an enabled effect.
 void FxFinalMixNX::unknown25() {
   if (impl_->aux->IsEnabled()) {

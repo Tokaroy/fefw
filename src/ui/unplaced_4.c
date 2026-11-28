@@ -40,7 +40,7 @@ __int64 game_GameVariableTable_Find(_QWORD*, unsigned __int64*);
 __int64 ui_LayoutAccessor_FindAlignment_alt1(__int64*, __int64) __asm__(
     "ui_LayoutAccessor_FindAlignment");
 __int64 ui_LayoutAccessor_SetPriority(__int64 result, int);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 extern __int64 (*msg_TagSelector_vtable[])();
 extern __int64* msg_MessageManager_instance__ptr[2];
 extern __int64 GameData_21ca000;
@@ -582,7 +582,7 @@ LABEL_126:
       v109_.v112 = 0xFFFF0006FFFF0005LL;
       v109_.v126 = 8;
       v109_.v113 = (__int64 (***)(void))0xFFFF0008FFFF0007LL;
-      v63 = GameRoutine_a4dbe0(v62, v61, 0);
+      v63 = GameRoutine_a4dbe0(v62, v61, 0, &v109_.v109);
       if (v63 != nullptr) {
         v64 = (__int64)v63;
         v65 = ui_LayoutAccessor_FindTextBox((__int64*)v40, (__int64)"T_Title");

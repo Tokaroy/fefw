@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_89b900(void);
+__int64 GameRoutine_89b900(__int64);
 __int64 Impl_13261c0(_QWORD);
 extern __int64* GameData_212c790;
 extern __int64 GameData_212d750;
@@ -140,7 +140,7 @@ LABEL_8:
           *(_QWORD*)(v25 + 4) = 0;
         }
         *(_WORD*)(v25 + 2) = 0;
-        GameRoutine_89b900();
+        GameRoutine_89b900(v20);
       }
     }
   }

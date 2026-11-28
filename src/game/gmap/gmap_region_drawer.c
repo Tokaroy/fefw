@@ -32,6 +32,13 @@ unsigned __int64 strlen(const char*);
 void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
 void GmapRegionDrawer_Unknown4(__int64 a1);
+__int16* Dir_70dd80(__int16* result, __int16*);
+extern _DWORD game_script_hub_schedule_kHourCycles[24];
+extern __int16 GameData_21caa02;
+extern __int64 game_gmap_GmapClock_instance_;
+extern __int64 game_script_hub_g_frame_counter_ptr[3];
+float GameRoutine_1a0a550(float, float);
+void game_gmap_1543010(__int64 a1);
 
 _QWORD* GmapRegionDrawer_Destructor(_QWORD* result)
 {
@@ -84,6 +91,167 @@ bool GmapRegionDrawer_Unknown2(__int64 a1)
 {
   return (*(float (**)(__int64))(*(_QWORD*)(*(_QWORD*)(a1 + 8) + 8LL) + 16LL))(
              *(_QWORD*)(a1 + 8) + 8LL) > 0.0;
+}
+
+void game_gmap_1543010(__int64 a1)
+{
+
+#pragma clang fp contract(on)
+
+#pragma clang fp contract(off)
+  __int64 v1;
+  float v2;
+  float v3;
+  float v4;
+  float v5;
+  float v6;
+  __int64 v7;
+  float v8;
+  float v9;
+  char v10;
+  __int16* v11;
+  int v12;
+  int v13;
+  int v14;
+  __int16 v15;
+  __int16 v16;
+  __int64 v17;
+  __int64 v18;
+  int v19;
+  unsigned __int64 v20;
+  __int64 v21;
+  float v22;
+  int v23;
+  int v24;
+  int v25;
+  __int16 v26;
+  __int16 v27;
+  __int64 v28;
+  int v29;
+  unsigned __int64 v30;
+  __int64 v31;
+  float v32;
+  struct {
+    __int16 v33;
+    __int16 v34;
+    __int16 v35;
+    _BYTE v36[6];
+  } v33_;
+
+  v1 = *(_QWORD*)(a1 + 8);
+  v2 = *(float*)(v1 + 16);
+  v3 = *(float*)(v1 + 20);
+  *(_BYTE*)(v1 + 33) = 0;
+  if (v3 < v2) {
+    v4 = v3 + (**(float (***)(__int64))(v1 + 8))(v1 + 8);
+    if (*(float*)(v1 + 16) < v4) {
+      v4 = *(float*)(v1 + 16);
+    }
+    *(float*)(v1 + 20) = v4;
+  }
+  if ((*(float (**)(__int64))(*(_QWORD*)(v1 + 8) + 16LL))(v1 + 8) > 0x0.0p+0f) {
+    v5 = *(float*)(*(_QWORD*)game_script_hub_g_frame_counter_ptr[0] + 160LL);
+    if (*(_BYTE*)(v1 + 52) == 0) {
+      v5 = -v5;
+    }
+    v6 = *(float*)(v1 + 48) + v5;
+    *(float*)(v1 + 48) = v6;
+    v7 = *GameData_2130e00;
+    v8 = *(float*)(*GameData_2130e00 + 304);
+    if (v8 >= v6) {
+      v8 = v6;
+    }
+    if (v6 >= 0x0.0p+0f) {
+      v9 = v8;
+    }
+    else {
+      v9 = 0x0.0p+0f;
+    }
+    *(float*)(v1 + 48) = v9;
+    if (v9 == 0x0.0p+0f) {
+      v10 = 1;
+    }
+    else {
+      if (v9 != *(float*)(v7 + 304)) {
+        goto LABEL_18;
+      }
+      v10 = 0;
+    }
+    *(_BYTE*)(v1 + 52) = v10;
+  LABEL_18:
+    v11 = (__int16*)game_gmap_GmapClock_instance_;
+    if (game_gmap_GmapClock_instance_ != 0 &&
+        (v12 = *(__int16*)(game_gmap_GmapClock_instance_ + 8),
+         v13 = *(__int16*)(game_gmap_GmapClock_instance_ + 10),
+         v14 = *(__int16*)(game_gmap_GmapClock_instance_ + 12),
+         v13 * v12 * v14 != 0)) {
+      v15 = *(_WORD*)(game_gmap_GmapClock_instance_ + 14);
+      *(_DWORD*)&v33_.v36[2] = 0;
+      v33_.v34 = v13;
+      v33_.v35 = v14;
+      v33_.v33 = v12;
+      *(_DWORD*)v33_.v36 =
+          6 * game_script_hub_schedule_kHourCycles[v15 % 24] % 0x18u;
+      Dir_70dd80(&v33_.v33, (__int16*)(game_gmap_GmapClock_instance_ + 20));
+      v16 = *(_WORD*)v33_.v36;
+    }
+    else {
+      v16 = GameData_21caa02;
+    }
+    v17 = 2;
+    v18 = v7 + 272;
+    DWORDn(v20, sizeof(v20) / 4 - 1) = v16;
+    LODWORD(v20) = v16;
+    v19 = v20 >> 1;
+    if (v19 == 0) {
+      v17 = 0;
+    }
+    if (v19 == 6) {
+      v17 = 4;
+    }
+    if (v19 == 9) {
+      v21 = 6;
+    }
+    else {
+      v21 = v17;
+    }
+    v22 = *(float*)(v18 + 4 * v21);
+    if (v11 != nullptr &&
+        (v23 = v11[4], v24 = v11[5], v25 = v11[6], v24 * v23 * v25 != 0)) {
+      v26 = v11[7];
+      *(_DWORD*)&v33_.v36[2] = 0;
+      v33_.v34 = v24;
+      v33_.v35 = v25;
+      v33_.v33 = v23;
+      *(_DWORD*)v33_.v36 =
+          6 * game_script_hub_schedule_kHourCycles[v26 % 24] % 0x18u;
+      Dir_70dd80(&v33_.v33, v11 + 10);
+      v27 = *(_WORD*)v33_.v36;
+    }
+    else {
+      v27 = GameData_21caa02;
+    }
+    v28 = 3;
+    DWORDn(v30, sizeof(v30) / 4 - 1) = v27;
+    LODWORD(v30) = v27;
+    v29 = v30 >> 1;
+    if (v29 == 0) {
+      v28 = 1;
+    }
+    if (v29 == 6) {
+      v28 = 5;
+    }
+    if (v29 == 9) {
+      v31 = 7;
+    }
+    else {
+      v31 = v28;
+    }
+    v32 = v22 + (float)((float)(*(float*)(v18 + 4 * v31) - v22) *
+                        (float)(v9 / *(float*)(v7 + 304)));
+    *(float*)v1 = v32;
+    *(float*)v1 = GameRoutine_1a0a550(v32, *(float*)(v7 + 308));
+  }
 }
 
 void GmapRegionDrawer_Unknown4(__int64 a1)

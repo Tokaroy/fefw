@@ -19,9 +19,9 @@ int32x4_t GameRoutine_5bbed0(float, float, __int64, float32x4_t*);
 void GameRoutine_5b9c80(__int64, __int64);
 __int64 EmitterSet_5b5c70(__int64 a1, float32x4_t* a2, __int64 a3, char a4,
                           __int64 (*a5)(__int64*), long double a6);
-__int64 EmitterSet_5b6250(__int64 result, __int64 a2, int a3, int a4, char a5,
-                          __int64 a6, __int64 (*a7)(_QWORD*),
-                          __int64 (*a8)(_QWORD*));
+__int64 EmitterSet_5b6250_alt1(__int64 result, __int64 a2, int a3, int a4,
+                               char a5, __int64 a6, __int64 (*a7)(_QWORD*),
+                               __int64 (*a8)(_QWORD*));
 float32x4_t EmitterSet_5b6560(__int64 a1, float32x4_t* a2);
 __int64 BufferAllocator_5b4450(__int64, __int64, char);
 __int64 BufferAllocator_5b56a0(__int64, __int64);
@@ -36,6 +36,13 @@ __int64 GameRoutine_5c02c0(_QWORD);
 __int64 nn_os_LockMutex(__int64);
 __int64 nn_os_UnlockMutex(__int64);
 __int64 EmitterSet_5d27c0(__int64 a1, __int64 a2);
+__int64 EmitterSet_5b6320(__int64 result, __int64 a2, int a3, char a4,
+                          __int64 a5, __int64 a6, __int64 (*a7)(_QWORD*),
+                          __int64 (*a8)(_QWORD*));
+__int64 EmitterSet_5b6320_alt1(__int64 result, __int64, unsigned int, char,
+                               __int64, __int64, __int64, __int64);
+__int64 EmitterSet_5b6250(__int64 a1, __int64 a2, int a3, unsigned int a4,
+                          char a5, __int64 a6, __int64 a7, __int64 a8);
 
 __int64 EmitterSet_5b58c0(__int64 result, unsigned int a2, char a3,
                           __int64 (*a4)(__int64*), long double a5)
@@ -350,9 +357,8 @@ __int64 EmitterSet_5b5c70(__int64 a1, float32x4_t* a2, __int64 a3, char a4,
   return v12;
 }
 
-__int64 EmitterSet_5b6250(__int64 result, __int64 a2, int a3, int a4, char a5,
-                          __int64 a6, __int64 (*a7)(_QWORD*),
-                          __int64 (*a8)(_QWORD*))
+__int64 EmitterSet_5b6250(__int64 a1, __int64 a2, int a3, unsigned int a4,
+                          char a5, __int64 a6, __int64 a7, __int64 a8)
 {
   __int64 v8;
   __int64 v11;
@@ -361,17 +367,11 @@ __int64 EmitterSet_5b6250(__int64 result, __int64 a2, int a3, int a4, char a5,
   __int64 v14;
   __int64 v15;
   char v16;
-  int v17;
+  unsigned int v17;
   __int64 v18;
-  __int64 v19;
-  __int64 v20;
-  __int64 v23;
-  __int64 v24;
-  char v25;
-  int v26;
 
-  v8 = *(_QWORD*)(result + 32);
-  if (a3 >= *(_DWORD*)(v8 + 8)) {
+  v8 = *(_QWORD*)(a1 + 32);
+  if (a3 >= (signed __int32)*(_DWORD*)(v8 + 8)) {
     v15 = 0;
     v16 = a5 & 1;
     v17 = a4;
@@ -399,27 +399,27 @@ __int64 EmitterSet_5b6250(__int64 result, __int64 a2, int a3, int a4, char a5,
     v17 = a4;
     v18 = a6;
   }
+  return EmitterSet_5b6320_alt1(a1, a2, v17, v16, v18, v15, a7, a8);
+}
+
+__int64 EmitterSet_5b6320(__int64 result, __int64 a2, int a3, char a4,
+                          __int64 a5, __int64 a6, __int64 (*a7)(_QWORD*),
+                          __int64 (*a8)(_QWORD*))
+{
+  __int64 v8;
+  __int64 i;
+
   if (((*(_DWORD*)(result + 20) == 63) &
        ~*(unsigned __int8*)(*(_QWORD*)(result + 568) + 40LL)) == 0) {
-    v19 = *(_QWORD*)(result + 336);
-    v20 = result;
-    if (v19 != 0) {
-      v23 = v15;
-      v24 = v18;
-      v25 = v16;
-      v26 = v17;
-      do {
-        if (*(_BYTE*)(v19 + 4) != 0) {
-          EmitterSet_5b5ec0(v20, a2, 1, v19, v26, v25 & 1, v24, v23, a7, a8);
-        }
-        result =
-            EmitterSet_5b60e0(v20, a2, v19, v26, v25 & 1, v24, v23, a7, a8);
-        if (*(_BYTE*)(v19 + 4) != 0) {
-          result = EmitterSet_5b5ec0(v20, a2, 0, v19, v26, v25 & 1, v24, v23,
-                                     a7, a8);
-        }
-        v19 = *(_QWORD*)(v19 + 128);
-      } while (v19 != 0);
+    v8 = *(_QWORD*)(result + 336);
+    for (i = result; v8 != 0; v8 = *(_QWORD*)(v8 + 128)) {
+      if (*(_BYTE*)(v8 + 4) != 0) {
+        EmitterSet_5b5ec0(i, a2, 1, v8, a3, a4 & 1, a5, a6, a7, a8);
+      }
+      result = EmitterSet_5b60e0(i, a2, v8, a3, a4 & 1, a5, a6, a7, a8);
+      if (*(_BYTE*)(v8 + 4) != 0) {
+        result = EmitterSet_5b5ec0(i, a2, 0, v8, a3, a4 & 1, a5, a6, a7, a8);
+      }
     }
   }
   return result;

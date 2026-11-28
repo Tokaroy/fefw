@@ -11,7 +11,7 @@ __int64 GameRoutine_190a0c0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_55db20(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_579280(_QWORD, _QWORD);
 __int64 GameRoutine_5d570(_QWORD);
-__int64 GameRoutine_615f60(_QWORD);
+__int64 GameRoutine_615f60(__int64, __int64);
 __int64 LayoutEx_Unknown11(_QWORD, float);
 __int64 LayoutEx_Unknown9(_QWORD);
 __int64 MultiArcResourceAccessor_5740a0(_QWORD, _QWORD);
@@ -36,7 +36,7 @@ extern int GameData_22416f8;
 extern int* GameData_2132268[2];
 void __attribute__((noreturn)) GameRoutine_60a310(_QWORD, _QWORD);
 __int64 ControlCreator_1362940(__int64 a1);
-__int64 ControlCreator_1362b00(_QWORD* a1);
+__int64 ControlCreator_1362b00(_QWORD* a1, __int64 a2);
 __int64 ControlCreator_1362b40(__int64 result);
 _BYTE* ControlCreator_1363080(_BYTE* result, unsigned int a2);
 __int64 ControlCreator_13633c0(__int64 result);
@@ -221,9 +221,9 @@ __int64 ControlCreator_1362940(__int64 a1)
   return v4;
 }
 
-__int64 ControlCreator_1362b00(_QWORD* a1)
+__int64 ControlCreator_1362b00(_QWORD* a1, __int64 a2)
 {
-  *a1 = GameRoutine_615f60(*(_QWORD*)(*game_g_frame_clock_ptr[0] + 552));
+  *a1 = GameRoutine_615f60(*(_QWORD*)(*game_g_frame_clock_ptr[0] + 552), a2);
   return 1;
 }
 

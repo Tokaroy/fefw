@@ -21,7 +21,7 @@ __int64 SuperStripeSystem_5cd920(__int64 a1, double a2, long double a3);
 void SuperStripeSystem_5d0320(float a1, __int64 a2, __int64 a3, __int64 a4,
                               __int64 a5, __int64 a6);
 void SuperStripeSystem_5d0a40(__int64 a1, __int64 a2);
-__int64 GameRoutine_5ce320(void);
+__int64 GameRoutine_5ce320(__int64, __int64, __int64, float*, char);
 __int64 GameRoutine_5df100_alt1(_QWORD, _QWORD) __asm__("GameRoutine_5df100");
 __int64
 SuperStripeSystem_5d0320_alt1(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
@@ -161,6 +161,9 @@ __int64 SuperStripeSystem_5ce190(__int64 a1, __int64 a2, float32x4_t* a3)
   __int64 v25;
   long double v26;
   long double v29;
+  float v30;
+  float v31;
+  __int64 v32;
 
   v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v0", "=w"));
   v3 = *(_QWORD*)(a2 + 16);
@@ -185,7 +188,9 @@ __int64 SuperStripeSystem_5ce190(__int64 a1, __int64 a2, float32x4_t* a3)
   LODWORD(v15) = *(_DWORD*)(a2 + 28);
   game_5c38e0(v15, v16, *(_QWORD*)(*(_QWORD*)(a2 + 16) + 152LL), a3 + 1,
               *(_QWORD*)(*(_QWORD*)(a2 + 16) + 568LL), (float*)&v29),
-      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v0", "=w"));
+      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v0", "=w")),
+      v32 = COERCE_AS(__typeof__(v32),
+                      PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   v17 = *a3;
   v18 = a3[1];
   v19 = *(float*)(*(_QWORD*)(*(_QWORD*)(*(_QWORD*)(a2 + 16) + 568LL) + 24LL) +
@@ -203,8 +208,11 @@ __int64 SuperStripeSystem_5ce190(__int64 a1, __int64 a2, float32x4_t* a3)
   LANES128(v18).n128_f32[2] = v23;
   *a3 = v17;
   a3[1] = v18;
+  v30 = LANES128(a3[8]).n128_f32[0];
+  v31 = LANES128(a3[8]).n128_f32[2];
   LANES128(a3[8]).n128_u32[2] = *(_DWORD*)(a2 + 24);
-  v24 = GameRoutine_5ce320(),
+  v24 = GameRoutine_5ce320(v32, a2, (__int64)a3, (float*)v7,
+                           v30 == 0.0f || floorf(v30) > floorf(v31)),
   v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v0", "=w"));
   v25 = v8 + 80LL * *(_DWORD*)(v6 + 32) * LANES128(a3[7]).n128_u32[3];
   if (*(_DWORD*)(v7 + 40) != 0) {

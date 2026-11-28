@@ -94,7 +94,9 @@ LABEL_11:
                                   memory_order_relaxed);
         v12 = *(_QWORD*)(v10 + 40);
         v13 = *(_QWORD*)(v11 + 8) == -1 || v12 == 0;
-        if (v13 || (v14 = *(_QWORD*)(v12 + 80)) == 0 ||
+        if (v13 ||
+            ((void)*(volatile __int64*)(v11 + 8),
+             (v14 = *(_QWORD*)(v12 + 80)) == 0) ||
             (*(_QWORD*)(v14 + 8) != -1 ? (v15 = *(_QWORD*)(v12 + 88) == 0)
                                        : (v15 = true),
              v15 || *(_QWORD*)(v11 + 8) == -1)) {
@@ -184,7 +186,8 @@ __int64 game_combat_ActionDamageCore_DoDie_lambda0_Invoke(__int64 a1, float* a2)
                             memory_order_relaxed);
   v9 = *(_QWORD*)(v7 + 40);
   v10 = *(_QWORD*)(v8 + 8) == -1 || v9 == 0;
-  if (v10 || (v11 = *(_QWORD*)(v9 + 80)) == 0 ||
+  if (v10 ||
+      ((void)*(volatile __int64*)(v8 + 8), (v11 = *(_QWORD*)(v9 + 80)) == 0) ||
       (*(_QWORD*)(v11 + 8) != -1 ? (v12 = *(_QWORD*)(v9 + 88) == 0)
                                  : (v12 = true),
        v12 || *(_QWORD*)(v8 + 8) == -1)) {

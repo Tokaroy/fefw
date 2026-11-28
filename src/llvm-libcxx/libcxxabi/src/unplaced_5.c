@@ -86,8 +86,7 @@ __int64 llvm_libcxx_libcxxabi_src_840a60(__int64 a1, __int64* a2, __int64 a3)
 
   v28 = COERCE_AS(__typeof__(v28),
                   PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v35 = COERCE_AS(__typeof__(v35),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v35 = COERCE_AS(__typeof__(v35), (unsigned long long)(a1));
   {
     v3 = *(unsigned __int8**)a1;
     __asm__ volatile("" ::"r"(v3));

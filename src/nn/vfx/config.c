@@ -11,7 +11,7 @@ __int64 GameRoutine_bcc1a0(_QWORD, _QWORD);
 __int64 GameRoutine_bcd5c0(_QWORD);
 __int64 eft_EmitterSetHandle_Get_5b6700(_QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 fw_world_JobContext_Wait(_QWORD);
+__int64 fw_world_JobContext_Wait(_QWORD, __int64);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD);
 __int64 nn_os_LockMutex(_QWORD);
@@ -285,7 +285,8 @@ __int64 Config_bc5290(__int64 result)
 
   v1 = result;
   if (*(_DWORD*)(result + 424) != 0) {
-    result = fw_world_JobContext_Wait(GameData_226b928);
+    result = fw_world_JobContext_Wait(GameData_226b928,
+                                      (*(unsigned int*)(result + 424)));
     *(_DWORD*)(v1 + 424) = 0;
   }
   *(_QWORD*)(v1 + 384) = *(_QWORD*)(v1 + 376);

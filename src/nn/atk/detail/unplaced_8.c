@@ -11,7 +11,7 @@ __int64 GameRoutine_2a3470(__int64 result, int);
 __int64 GameRoutine_2a3510(_QWORD, _QWORD);
 __int64 GameRoutine_2a6520(__int64, unsigned int*, int, __int64, unsigned int);
 __int64 GameRoutine_2a6920(__int64 result, int);
-__int64 GameRoutine_2a6930(__int64);
+__int64 GameRoutine_2a6930(__int64, __int64, __int64);
 __int64 GameRoutine_2a6b30(unsigned int, unsigned int, __int64, __int64);
 __int64 SequenceNoteOnCallback_28bc80(__int64, __int64, unsigned int,
                                       unsigned int, unsigned int);
@@ -151,7 +151,7 @@ __int64 nn_atk_detail_293bd0(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
         *(_BYTE*)(v16 + 197) = BYTE4(v41_.v43);
         *(float*)(v16 + 328) = v19;
         GameRoutine_2a6920(v16, *(_DWORD*)(a4 + 56));
-        GameRoutine_2a6930(v16);
+        GameRoutine_2a6930(v16, *(_QWORD*)(a4 + 40), *(_QWORD*)(a4 + 48));
         GameRoutine_2a6520(v16, (unsigned int*)&v21_.v21, *(_DWORD*)(a4 + 12),
                            0, 0);
         return v16;

@@ -114,6 +114,7 @@ __int64 LegionStackApproach_Unknown2(__int64 result)
       if (*(_QWORD*)(result + 8) == -1 || v16 == 0) {
         return std___1___shared_weak_count___release_weak_alt1(result);
       }
+      (void)*(volatile __int64*)(result + 8);
       v18 = *(_QWORD*)(v16 + 80);
       if (v18 == 0) {
         return std___1___shared_weak_count___release_weak_alt1(result);
@@ -224,6 +225,7 @@ __int64 LegionStackApproach_Unknown5(__int64 a1)
                                   memory_order_relaxed);
         v19 = v1[5];
         if (*(_QWORD*)(v18 + 8) != -1 && v19 != 0) {
+          (void)*(volatile __int64*)(v18 + 8);
           v21 = *(_QWORD*)(v19 + 80);
           if (v21 != 0) {
             v22 = *(_QWORD*)(v21 + 8) == -1 || *(_QWORD*)(v19 + 88) == 0;

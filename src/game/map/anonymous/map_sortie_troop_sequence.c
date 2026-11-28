@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_178b670(void);
+__int64 GameRoutine_178b670(__int64, __int64*);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
@@ -97,7 +97,7 @@ __int64 MapSortieTroopSequence_Unknown50(__int64 a1, __int64* a2)
   unsigned __int64 v26;
   __int64 v27;
 
-  result = GameRoutine_178b670();
+  result = GameRoutine_178b670(a1, a2);
   v4 = a2[1];
   v5 = a2[2];
   if (v4 >= v5) {

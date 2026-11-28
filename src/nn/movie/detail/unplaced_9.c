@@ -2,16 +2,6 @@
 
 #pragma GCC visibility push(hidden)
 
-struct PseudoThunk SdkRoutine_4c3390(long long a1, long long a2, long long a3,
-                                     long long a4, long long a5, long long a6,
-                                     long long a7, long long a8, double f1,
-                                     double f2, double f3, double f4, double f5,
-                                     double f6, double f7, double f8);
-struct PseudoThunk
-nn_movie_detail_4c3380(long long a1, long long a2, long long a3, long long a4,
-                       long long a5, long long a6, long long a7, long long a8,
-                       double f1, double f2, double f3, double f4, double f5,
-                       double f6, double f7, double f8);
 __int64 SdkRoutine_86d6a0(__int64, __int64);
 __int64 nn_movie_detail_MediaExtractorImpl_DoSelectTrack_plt(__int64, __int64);
 __int64 nn_movie_detail_MediaExtractorImpl_DoSetMediaBuffer_plt(__int64,
@@ -27,17 +17,6 @@ __int64 nn_os_SignalLightEvent_plt(void);
 __int64 std___1___shared_weak_count___release_weak_plt(__int64);
 void nn_movie_detail_FreeMemory(__int64, _DWORD*);
 __int64 nn_movie_detail_4c8320(void* this_, void* a2);
-struct PseudoThunk
-
-nn_movie_detail_4c3380(long long a1, long long a2, long long a3, long long a4,
-                       long long a5, long long a6, long long a7, long long a8,
-                       double f1, double f2, double f3, double f4, double f5,
-                       double f6, double f7, double f8)
-{
-  return SdkRoutine_4c3390(a1, a2, a3, a4, a5, a6, a7, a8, f1, f2, f3, f4, f5,
-                           f6, f7, f8);
-}
-
 __int64 nn_movie_detail_4c8320(void* this_, void* a2)
 {
   _QWORD* v3;

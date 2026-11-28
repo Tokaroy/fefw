@@ -112,14 +112,14 @@ void ui_text_190a0c0(float* a1, __int64 a2, float* a3, _QWORD* a4, __int64 a5)
     __int64 v48;
     __int64 v49;
     __int64 v50;
-  } v39_;
-  struct {
     __int64 v51;
     __int64 v52;
     __int64 v53;
     __int64 v54;
     __int64 v55;
-  } v51_;
+    // The memset clears 0x114 bytes from v51, one object of 0x17c bytes.
+    char gap90_[236];
+  } v39_;
   struct {
     __int128 v56;
     __int64 v57;
@@ -196,17 +196,17 @@ void ui_text_190a0c0(float* a1, __int64 a2, float* a3, _QWORD* a4, __int64 a5)
   }
   v26 = v12 * v25;
   v39_.v50 = -1;
-  v51_.v51 = -1;
+  v39_.v51 = -1;
   if (SHIDWORD(v18) >= 1) {
     v25 = (float)HIDWORD(v18);
   }
   *(_QWORD*)&v39_.v39 = ui_text_TextSelector_vtable;
   *((_QWORD*)&v39_.v39 + 1) = -256;
-  v51_.v52 = -1;
-  v51_.v53 = -1;
+  v39_.v52 = -1;
+  v39_.v53 = -1;
   v27 = v24 / v23;
-  v51_.v54 = -1;
-  v51_.v55 = 1;
+  v39_.v54 = -1;
+  v39_.v55 = 1;
   v28 = v26 / v25;
   v71[0] = v24 / v23;
   v71[1] = v26 / v25;
@@ -227,13 +227,13 @@ void ui_text_190a0c0(float* a1, __int64 a2, float* a3, _QWORD* a4, __int64 a5)
     v39_.v42 = v56_.v59;
     v39_.v43 = v56_.v60;
     v39_.v39 = v56_.v56;
-    memset((__int64)&v51_.v51, 0, 0x114u);
+    memset((__int64)&v39_.v51, 0, 0x114u);
     GameRoutine_55c190((__int64)&v39_.v39, v27, v28);
     *(float*)&v39_.v46 = v13;
     GameRoutine_19083e0((__int64)&v39_.v39, v68_.v68, v29, (__int64)&v39_.v39);
-    v30 = *((float*)&v51_.v52 + 1) - *((float*)&v51_.v51 + 1);
+    v30 = *((float*)&v39_.v52 + 1) - *((float*)&v39_.v51 + 1);
     v74 = *(_QWORD*)v71;
-    *a1 = *(float*)&v51_.v52 - *(float*)&v51_.v51;
+    *a1 = *(float*)&v39_.v52 - *(float*)&v39_.v51;
     a1[1] = v30;
     GameRoutine_5662e0(&v39_.v39);
     GameRoutine_5662e0(&v56_.v56);

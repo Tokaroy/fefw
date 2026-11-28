@@ -430,7 +430,7 @@ float nn_ui2d_59f2e0(_WORD* a1, float a2, float a3)
   float v55;
   float v56;
 
-  result = COERCE_AS(__typeof__(result), PSEUDO_REGISTER(float, "s0", "=w"));
+  result = COERCE_AS(__typeof__(result), COERCE_AS(float, a2));
   v3 = (unsigned int*)(a1 + 2);
   v4 = (unsigned __int16)*a1;
   if (*a1 == 0) {

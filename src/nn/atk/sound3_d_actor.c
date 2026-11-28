@@ -7,7 +7,7 @@ __int64 GameRoutine_276ce0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_277230(_QWORD, _QWORD);
 __int64 GameRoutine_278790(_QWORD, _QWORD);
 __int64 GameRoutine_278ce0(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_27a290(void);
+__int64 GameRoutine_27a290(__int64);
 __int64 Sound3DManager_278080(_QWORD);
 __int64 SoundActor_278380(_QWORD);
 __int64 SoundActor_Destructor(_QWORD);
@@ -249,7 +249,7 @@ __int64 Sound3DActor_Unknown5(__int64 a1, __int64* a2, unsigned int a3,
   v25_.v27 = v12;
   HIDWORD(v25_.v28) = *(_DWORD*)(a1 + 232);
   if (v11 != 0) {
-    v14 = GameRoutine_27a290();
+    v14 = GameRoutine_27a290(v11);
     v15 = v14;
     LODWORD(v20_.v21) = 0;
     v20_.v20 = 0;

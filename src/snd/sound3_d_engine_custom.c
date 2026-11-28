@@ -4,11 +4,11 @@
 
 __int64 GameRoutine_14b730(_QWORD, _QWORD);
 __int64 GameRoutine_14b740(_QWORD, _QWORD);
-__int64 GameRoutine_277280(_QWORD, _QWORD, _QWORD, _QWORD);
+__int64 GameRoutine_277280(__int64, __int64, __int64, __int64, int, char);
 __int64 Sound3DActorNX_14dc10(_QWORD, _QWORD);
 __int64 StartInfoNX_14b920(void);
 __int64 Sound3DEngineCustom_Unknown4(__int64 a1, __int64 a2, __int64 a3,
-                                     __int64 a4);
+                                     __int64 a4, int a5, char a6);
 __int64 Sound3DEngineCustom_14b730(__int64 a1, int a2);
 __int64 Sound3DEngineCustom_14b740(__int64 result, int a2);
 
@@ -28,7 +28,7 @@ __int64 Sound3DEngineCustom_14b740(__int64 result, int a2)
 }
 
 __int64 Sound3DEngineCustom_Unknown4(__int64 a1, __int64 a2, __int64 a3,
-                                     __int64 a4)
+                                     __int64 a4, int a5, char a6)
 {
   __int64 v6;
   __int64 v7;
@@ -52,7 +52,7 @@ __int64 Sound3DEngineCustom_Unknown4(__int64 a1, __int64 a2, __int64 a3,
     a3 = v6;
     *(_DWORD*)(a2 + 24) = 0;
   }
-  return GameRoutine_277280(a1, a2, a3, a4);
+  return GameRoutine_277280(a1, a2, a3, a4, a5, a6);
 }
 
 #pragma GCC visibility pop

@@ -52,10 +52,8 @@ __int64 cuda_driver_multicast_45f00(__int64 a1, __int64 a2, unsigned __int64 a3,
   __int64 v37;
   __int64 v38;
 
-  v16 = COERCE_AS(__typeof__(v16),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v17 = COERCE_AS(__typeof__(v17),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v16 = COERCE_AS(__typeof__(v16), (unsigned long long)(a2)),
+  v17 = COERCE_AS(__typeof__(v17), (unsigned long long)(a2));
   v35 = 0;
   v36 = 0;
   result = CudaDriverRoutine_df060(nullptr),

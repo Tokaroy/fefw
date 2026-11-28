@@ -133,7 +133,6 @@ LegionStateBattleSupporter_Unknown6(PSEUDO_X8 x8_)
 {
   _QWORD* a1 = (_QWORD*)PSEUDO_X8_VALUE(x8_);
   _QWORD v2[4];
-  __int64 vars0;
 
   a1[1] = 0;
   a1[2] = 0;
@@ -143,7 +142,7 @@ LegionStateBattleSupporter_Unknown6(PSEUDO_X8 x8_)
   v2[2] = 0x300000009LL;
   v2[3] = 0x30000000ALL;
   {
-    GameRoutine_e3b8e0(a1, v2, &vars0, 4);
+    GameRoutine_e3b8e0(a1, v2, v2 + 4, 4);
     return;
   }
 }

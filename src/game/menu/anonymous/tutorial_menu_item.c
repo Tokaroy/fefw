@@ -5,7 +5,7 @@
 __int64 GameRoutine_828800(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_887920(_QWORD, _QWORD);
 __int64 game_GameVariableTable_Find(_QWORD, _QWORD);
-__int64 game_menu_GameMenuItem_DrawText(void);
+__int64 game_menu_GameMenuItem_DrawText(__int64);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 __int64 std___1___shared_weak_count_lock(_QWORD);
 __int64 ui_LayoutAccessor_SetPaneVisible(_QWORD, _QWORD, _QWORD);
@@ -137,7 +137,7 @@ __int64 TutorialMenuItem_DrawText(_QWORD* a1)
   __int64* v11;
   __int64 v12;
 
-  game_menu_GameMenuItem_DrawText();
+  game_menu_GameMenuItem_DrawText((__int64)a1);
   GameRoutine_887920(&v12, *(_QWORD*)(a1[11] + 8LL));
   v3 = v12;
   if (v12 != 0) {

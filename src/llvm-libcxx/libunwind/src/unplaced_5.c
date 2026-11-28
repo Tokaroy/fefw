@@ -140,10 +140,12 @@ __int64 llvm_libcxx_libunwind_src_850e80(__int64 a1, _QWORD* a2, __int64 a3,
   unsigned int v127;
   _QWORD* v128;
   __int64* v130;
+  // The initial state holds all 96 registers the 0x60 checks allow.
   struct {
     _QWORD v134[68];
     __int64 v135;
     __int64 v136;
+    _QWORD gap230_[122];
   } v134_;
   unsigned __int8* v137;
   _QWORD v138[7];

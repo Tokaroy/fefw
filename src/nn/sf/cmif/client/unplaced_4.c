@@ -69,8 +69,7 @@ __int64 nn_sf_cmif_client_6b2ba0(_DWORD* a1, int a2, __int64* a3, int a4)
 
   v10 = COERCE_AS(__typeof__(v10),
                   PSEUDO_REGISTER(unsigned long long, "x4", "=r")),
-  v9 = COERCE_AS(__typeof__(v9),
-                 PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
+  v9 = COERCE_AS(__typeof__(v9), (unsigned long long)(a4));
   nn_os_SdkRecursiveMutexType_Lock_plt(SdkData_e88fe8),
       v10 = COERCE_AS(__typeof__(v10),
                       PSEUDO_REGISTER(unsigned long long, "x4", "=r")),

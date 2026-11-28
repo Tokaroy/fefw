@@ -1035,6 +1035,9 @@ LABEL_24:
   if (v18 != 0 && v83[0] != 0) {
     CudaDriverStub_108070(a2 + 24);
     CudaDriverRoutine_108e40(v8, *(_QWORD*)(a1 + 296));
+    if (*(_BYTE*)(a1 + 408) != 0) {
+      (void)*(volatile int*)&CudaDriverData_144d328;
+    }
     cuda_driver_108740(v8, *(unsigned __int64**)(a1 + 296));
     v19 = 0;
   }

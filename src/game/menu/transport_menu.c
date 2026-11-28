@@ -1,7 +1,9 @@
 #include "decomp/pseudo_helpers.h"
+#include "msg/tag_selector.h"
 
 #pragma GCC visibility push(hidden)
 
+extern __int64 (*GameData_210fe18[])();
 __attribute__((swiftcall)) void GameRoutine_1560070(PSEUDO_X8, _QWORD, _QWORD);
 __int64 GameRoutine_15d2540(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_19ef8e0(_QWORD, _QWORD);
@@ -21,7 +23,7 @@ __int64 game_menu_TransportMenu_SortAndFilter_lambda1_Invoke_alt1(
 __int64* LayoutAccessor_155fbe0(__int64*, __int64);
 __int64 GameRoutine_15724c0(__int64*);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
-char* GameRoutine_a4dbe0(__int64, _BYTE*, char);
+char* GameRoutine_a4dbe0(__int64, _BYTE*, char, void*);
 extern __int64* msg_MessageManager_instance__ptr[2];
 extern char* GameData_20aa298[7];
 void GameRoutine_156c5d0(__int64, __int64, char);
@@ -113,10 +115,12 @@ __int64 TransportMenu_170b4c0(__int64 a1)
   __int64 v7;
   __int64 v8;
   __int64* v9;
+  msg_TagSelector tag_;
 
+  msg_TagSelector_Construct(&tag_, GameData_210fe18);
   v1 = *(_DWORD*)(a1 + 660);
   v2 = *(_QWORD*)(a1 + 672);
-  if (v1 < (unsigned __int64)((*(_QWORD*)(a1 + 680) - v2) >> 2)) {
+  if (v1 < (unsigned __int64)((__int64)(*(_QWORD*)(a1 + 680) - v2) >> 2)) {
     v1 = *(_DWORD*)(v2 + 4LL * v1);
   }
   v4 = v1 - 1;
@@ -126,7 +130,7 @@ __int64 TransportMenu_170b4c0(__int64 a1)
   else {
     v5 = GameData_20aa298[v4];
   }
-  v6 = GameRoutine_a4dbe0(*msg_MessageManager_instance__ptr[0], v5, 0);
+  v6 = GameRoutine_a4dbe0(*msg_MessageManager_instance__ptr[0], v5, 0, &tag_);
   if (v6 != nullptr) {
     v7 = (__int64)v6;
     v8 = ui_LayoutAccessor_FindTextBox((__int64*)(a1 + 952),

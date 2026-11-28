@@ -141,8 +141,10 @@ game_cutscene_17fd670(PSEUDO_X8 x8_, __int64* a1, unsigned int a2,
   LANES128(a7[6]).n128_u8[0] = 0;
   v13 = a1[1];
   if (v13 == 0 | v8 == -1) {
-    (*(void (**)(__int64))(*(_QWORD*)*a1 + 8LL))(*a1);
-    (**(void (***)(__int64))*a1)(*a1);
+    (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+        *(_QWORD*)*a1 + 8LL))((void*)(&f_.v102), *a1);
+    (**(__attribute__((swiftcall)) void (***)(PSEUDO_X8, __int64))*a1)(
+        (void*)(&f_.v98), *a1);
     LANES128(v16).n128_u64[0] =
         LANES64_OF(vqtbl1_s8(f_.v99, COERCE_AS(int8x8_t, 0xB0A090807060504LL)))
             .n64_u64[0];

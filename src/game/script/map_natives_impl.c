@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_6b94d0(void);
+__int64 GameRoutine_6b94d0(__int64, char);
 __int64 GameRoutine_73b790(_QWORD, _QWORD);
 __int64 Situation_7651e0(_QWORD, _QWORD);
 __int64 as_string_c_str(_QWORD);
@@ -10,6 +10,7 @@ __int64 game_HashString(_QWORD);
 __int64 game_script_StartWaitProc(_QWORD);
 __int64 game_script_WaitProc(void);
 extern __int64 GameData_212eb20[2];
+extern __int64 game_GameModeData_instance_;
 extern __int64 GameData_212eb28;
 extern __int64 GameData_21ca260;
 extern __int64 as_g_thread_info;
@@ -367,6 +368,7 @@ __int64 map_DisposIsEnable(__int64 a1, int a2)
   __int64 v12;
   __int64 v13;
   __int64 v14;
+  __int64 v15;
 
   v3 = as_string_c_str(a1);
   v4 = game_HashString(v3);
@@ -441,8 +443,12 @@ LABEL_26:
                            3)) {
       GameRoutine_1174210();
     }
-    if (*(_QWORD*)(v14 + 8LL * a2) != 0) {
-      return GameRoutine_6b94d0();
+    v15 = *(_QWORD*)(v14 + 8LL * a2);
+    if (v15 != 0) {
+      return GameRoutine_6b94d0(
+          v15, game_GameModeData_instance_ != 0
+                   ? *(_BYTE*)(game_GameModeData_instance_ + 13)
+                   : 0);
     }
   }
   return 0;

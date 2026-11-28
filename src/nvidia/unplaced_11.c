@@ -11,9 +11,9 @@ __int64 nvidia_5f10c0(_QWORD, _QWORD, _QWORD);
 __int64 nvidia_5f1150(_QWORD, _QWORD, _QWORD);
 __int64 nvidia_5f11c0();
 __int64 nvidia_625d50(char*, _DWORD*);
-__int64 nvidia_628ea0(void);
-__int64 nvidia_632420(void);
-__int64 nvidia_63fa00(void);
+__int64 nvidia_628ea0(__int64*, unsigned __int64);
+__int64 nvidia_632420(__int64);
+__int64 nvidia_63fa00(__int64*, unsigned __int64);
 __int64 nvrm_sync_60b500(void);
 extern __int64 (*nvidia_5f0d40_ptr[3])();
 extern int SdkData_10406a8;
@@ -222,7 +222,7 @@ __int64 nvidia_6280e0(__int64* a1, unsigned __int64 a2)
   unsigned __int64 v5;
   __int64 v6;
 
-  result = nvidia_628ea0();
+  result = nvidia_628ea0(a1, a2);
   if ((_DWORD)result == 0) {
     v5 = a1[1];
     if (v5 <= a2) {
@@ -250,7 +250,7 @@ __int64 nvidia_632390(__int64 a1)
   unsigned int v5;
   __int64 v6;
 
-  result = nvidia_632420();
+  result = nvidia_632420(a1);
   v3 = *(_QWORD*)(a1 + 64);
   if (v3 != 0) {
     v4 = result;
@@ -281,7 +281,7 @@ __int64 nvidia_63f980(_QWORD* a1, unsigned __int64 a2)
   __int64 result;
   unsigned __int64 v5;
 
-  result = nvidia_63fa00();
+  result = nvidia_63fa00(a1, a2);
   if ((_DWORD)result == 0) {
     v5 = a1[1];
     if (v5 <= a2) {

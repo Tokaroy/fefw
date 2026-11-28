@@ -1,4 +1,5 @@
 #include "decomp/pseudo_helpers.h"
+#include "msg/tag_selector.h"
 
 #pragma GCC visibility push(hidden)
 
@@ -16,7 +17,7 @@ __int64 GameRoutine_1873720(void);
 __int64 GameRoutine_18738e0(void);
 __int64 GameRoutine_1873a40(void);
 __int64 GameRoutine_1873c90(void);
-__int64 GameRoutine_1873eb0(void);
+__int64 GameRoutine_1873eb0(__int64);
 __int64 GameRoutine_1874560(_QWORD);
 __int64 GameRoutine_19ef8e0(_QWORD, _QWORD);
 __int64 GameRoutine_667ea0(_QWORD, _QWORD);
@@ -134,8 +135,8 @@ __int64 memcpy_alt1(__int64, __int64, unsigned __int64) __asm__("memcpy");
 __int64 ui_LayoutAccessor_FindTextBox_alt1(__int64*, __int64) __asm__(
     "ui_LayoutAccessor_FindTextBox");
 bool GameRoutine_19ef8e0_alt1(_QWORD*, _QWORD*) __asm__("GameRoutine_19ef8e0");
-char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 void GameRoutine_156c5d0_alt1(__int64, __int64,
                               char) __asm__("GameRoutine_156c5d0");
 void ItemShopSelectMenu_1874560(_BYTE*, __int64*, char);
@@ -389,10 +390,12 @@ __int64 ProcItemShopMenu_Unknown84(__int64 a1)
   __int64 v8;
   __int64* v9;
   const char* v11;
+  msg_TagSelector tag_;
 
+  msg_TagSelector_Construct(&tag_, GameData_212e348 + 2);
   ItemShopSelectMenu_1873c90((__int64*)a1);
   v2 = GameRoutine_a4dbe0_alt1(*msg_MessageManager_instance__ptr[0],
-                               "MID_Shop_Price", 0);
+                               "MID_Shop_Price", 0, &tag_);
   if (v2 != nullptr) {
     v3 = (__int64)v2;
     v4 = ui_LayoutAccessor_FindTextBox_alt1((__int64*)(a1 + 952),
@@ -423,7 +426,7 @@ __int64 ProcItemShopMenu_Unknown84(__int64 a1)
 
 __int64 ProcItemShopMenu_Unknown85(__int64 a1)
 {
-  GameRoutine_1873eb0();
+  GameRoutine_1873eb0(a1);
   GameRoutine_186e140(a1);
   return GameRoutine_186d3c0(a1);
 }
@@ -952,7 +955,11 @@ __int64 ProcItemShopMenu_Unknown143(_QWORD* a1, unsigned int a2, char a3)
           }
         }
         else {
-          v20 = (__int64*)(*(_QWORD*)(*(_QWORD*)v19 + 24LL) + 32LL);
+          // The original reads the name before it tests the mode data.
+          {
+            v20 = (__int64*)(*(_QWORD*)(*(_QWORD*)v19 + 24LL) + 32LL);
+            __asm__ volatile("" ::"r"(v20));
+          }
           v21 = game_GameModeData_instance_;
           if (game_GameModeData_instance_ == 0) {
             goto LABEL_28;
@@ -978,7 +985,10 @@ __int64 ProcItemShopMenu_Unknown143(_QWORD* a1, unsigned int a2, char a3)
         }
       }
       else {
-        v10 = (__int64*)(*(_QWORD*)(*(_QWORD*)*v9 + 24LL) + 32LL);
+        {
+          v10 = (__int64*)(*(_QWORD*)(*(_QWORD*)*v9 + 24LL) + 32LL);
+          __asm__ volatile("" ::"r"(v10));
+        }
         v11 = game_GameModeData_instance_;
         if (game_GameModeData_instance_ == 0) {
           goto LABEL_11;
@@ -1270,7 +1280,10 @@ void ProcItemShopMenu_Unknown154(__int64 a1, __int64 a2, char a3)
       }
     }
     else {
-      v8 = (unsigned __int64*)(*(_QWORD*)(*(_QWORD*)*v7 + 24LL) + 32LL);
+      {
+        v8 = (unsigned __int64*)(*(_QWORD*)(*(_QWORD*)*v7 + 24LL) + 32LL);
+        __asm__ volatile("" ::"r"(v8));
+      }
       v9 = game_GameModeData_instance_;
       if (game_GameModeData_instance_ == 0) {
         goto LABEL_11;
@@ -1324,7 +1337,10 @@ LABEL_16:
     }
   }
   else {
-    v18 = (unsigned __int64*)(*(_QWORD*)(*(_QWORD*)v17 + 24LL) + 32LL);
+    {
+      v18 = (unsigned __int64*)(*(_QWORD*)(*(_QWORD*)v17 + 24LL) + 32LL);
+      __asm__ volatile("" ::"r"(v18));
+    }
     v19 = game_GameModeData_instance_;
     if (game_GameModeData_instance_ == 0) {
       goto LABEL_28;

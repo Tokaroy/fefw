@@ -602,8 +602,7 @@ __int64 NgxHr_b0d00(__int64 a1, __int64 a2)
   char* v12;
   __int64 v13;
   __int64 v14;
-  _QWORD v15[2];
-  char* v16;
+  _QWORD v15[3];
   char v17;
   _QWORD* v18;
 
@@ -635,7 +634,7 @@ __int64 NgxHr_b0d00(__int64 a1, __int64 a2)
     }
     v12 = (char*)NgxRoutine_420(v13);
     v15[1] = v10;
-    v16 = v12;
+    v15[2] = (_QWORD)(v12);
     v11 = a2;
     v15[0] = v13 | 1;
     goto LABEL_15;
@@ -653,7 +652,7 @@ __int64 NgxHr_b0d00(__int64 a1, __int64 a2)
       _QWORD*)(NgxRoutine_b10c0(a1 + 32, v15, NgxData_952228, &v18, &v17) + 40);
   if ((v15[0] & 1) != 0) {
     v14 = result;
-    NgxRoutine_430(v16, v15[0] & 0xFFFFFFFFFFFFFFFELL);
+    NgxRoutine_430(((char*)v15[2]), v15[0] & 0xFFFFFFFFFFFFFFFELL);
     return v14;
   }
   return result;
@@ -1331,9 +1330,7 @@ __int64 NgxHr_bc120(__int64 a1, unsigned int a2)
   char* v11;
   _BYTE* v12;
   char v13;
-  _BYTE v14[3];
   _BYTE v15[8];
-  __int64 vars0;
 
   if (a2 == -1) {
     return 0;
@@ -1355,8 +1352,8 @@ __int64 NgxHr_bc120(__int64 a1, unsigned int a2)
       while (1) {
         v7 = (*(__int64 (**)(_QWORD, _QWORD, char*, _BYTE*, char**, _BYTE*,
                              __int64*, _BYTE**))(**(_QWORD**)(a1 + 72) + 24LL))(
-            *(_QWORD*)(a1 + 72), *(_QWORD*)(a1 + 80), v6, v14, &v11, v15,
-            &vars0, &v12);
+            *(_QWORD*)(a1 + 72), *(_QWORD*)(a1 + 80), v6, &v13 + 1, &v11, v15,
+            (__int64*)(v15 + 8), &v12);
         if (v11 == v6) {
           break;
         }
@@ -1476,7 +1473,8 @@ __int64 NgxHr_bc480(__int64 a1, char a2)
           v10 = (*(__int64 (**)(_QWORD, __int64*, _BYTE*, _BYTE*, _BYTE*,
                                 unsigned int*, _BYTE*, __int64*))(
               **(_QWORD**)(a1 + 72) + 32LL))(*(_QWORD*)(a1 + 72), v8, v18,
-                                             &v18[v7], v16, &v17, v18, &v15);
+                                             &v18[v7], v16, &v17,
+                                             (_BYTE*)(&v17 + 1), &v15);
           if (v10 != 1) {
             break;
           }
@@ -1605,7 +1603,6 @@ __int64 NgxHr_bc860(__int64 a1, unsigned int a2)
   _BYTE* v11;
   unsigned int v12;
   _BYTE v13[8];
-  __int64 vars0;
 
   if (a2 == -1) {
     return 0;
@@ -1625,8 +1622,8 @@ __int64 NgxHr_bc860(__int64 a1, unsigned int a2)
       while (1) {
         v6 = (*(__int64 (**)(_QWORD, _QWORD, int*, _BYTE*, int**, _BYTE*,
                              __int64*, _BYTE**))(**(_QWORD**)(a1 + 72) + 24LL))(
-            *(_QWORD*)(a1 + 72), *(_QWORD*)(a1 + 80), v5, v13, &v10, v13,
-            &vars0, &v11);
+            *(_QWORD*)(a1 + 72), *(_QWORD*)(a1 + 80), v5, (_BYTE*)(&v12 + 1),
+            &v10, v13, (__int64*)(v13 + 8), &v11);
         if (v10 == v5) {
           break;
         }

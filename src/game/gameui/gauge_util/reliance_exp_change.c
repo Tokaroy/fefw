@@ -29,6 +29,7 @@ void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
 void RelianceExpChange_Unknown3(__int64 a1);
 void RelianceExpChange_Unknown4(__int64 a1);
+void __attribute__((noreturn)) RelianceExpChange_1752a90();
 
 __int64 RelianceExpChange_Destructor(float* a1)
 {
@@ -249,6 +250,14 @@ __int64 RelianceExpChange_174ea70(__int64 a1, __int64* a2, __int64* a3,
                             memory_order_relaxed);
   GameRoutine_174e040(a1, v22, a4, a5, a6);
   return std___1___shared_weak_count___release_weak_alt1(v20);
+}
+
+void __attribute__((noreturn)) RelianceExpChange_1752a90()
+{
+
+#pragma clang fp contract(on)
+
+  __udf(0x8002u);
 }
 
 void RelianceExpChange_Unknown3(__int64 a1)

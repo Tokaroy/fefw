@@ -219,8 +219,8 @@ __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
 
 __int64 ui_LayoutAccessor_SetPaneVisible(__int64 result, __int64, char);
 
-char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 
 const char* Pane_58fac0(__int64, const char*);
 
@@ -646,7 +646,7 @@ void GameHr_1650630(__int64 a1, int a2)
           v36_.v53 = 8;
           v36_.v40 = 0xFFFF0008FFFF0007LL;
           v20 = GameRoutine_a4dbe0_alt1(
-              v19, "MID_Gmap_SpotInfo_Dungeon_Enemy_Destroy", 0);
+              v19, "MID_Gmap_SpotInfo_Dungeon_Enemy_Destroy", 0, &v36_.v36);
           if (v20 != nullptr) {
             v21 = (__int64)v20;
             v22 = ui_LayoutAccessor_FindTextBox(v6, (__int64)"T_TitleLv");
@@ -676,7 +676,8 @@ void GameHr_1650630(__int64 a1, int a2)
           v36_.v39 = 0xFFFF0006FFFF0005LL;
           v36_.v53 = 8;
           v36_.v40 = 0xFFFF0008FFFF0007LL;
-          v9 = GameRoutine_a4dbe0_alt1(v8, "MID_Gmap_SpotInfo_Dungeon", 0);
+          v9 = GameRoutine_a4dbe0_alt1(v8, "MID_Gmap_SpotInfo_Dungeon", 0,
+                                       &v36_.v36);
           if (v9 != nullptr) {
             v10 = (__int64)v9;
             v11 = ui_LayoutAccessor_FindTextBox(v6, (__int64)"T_TitleLv");

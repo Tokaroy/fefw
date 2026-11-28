@@ -41,6 +41,7 @@ __int64 BasicMenuItem_16e5110(__int64 a1, __int64* a2)
   __int64 v22;
   __int64 v23;
   __int64 v24;
+  bool v25;
 
   *(_BYTE*)(a1 + 78) = 1;
   v5 = *a2;
@@ -150,11 +151,20 @@ LABEL_27:
     v19 = &ui_LayoutAccessor_empty_;
   }
   v21 = std___1___shared_weak_count_lock(v19[1]);
-  if (v21 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v21 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) == 0) {
-    v22 = v21;
-    (*(void (**)(__int64))(*(_QWORD*)v21 + 16LL))(v21);
-    std___1___shared_weak_count___release_weak(v22);
+  v25 = 1;
+  if (v21 != 0) {
+    if (*v19 != 0) {
+      v25 = (*(_BYTE*)(*v19 + 24) != 0 ? *v19 + 152 : 0) != v19[2];
+    }
+    if (atomic_fetch_add((atomic_ullong* volatile)(v21 + 8),
+                         0xFFFFFFFFFFFFFFFFLL) == 0) {
+      v22 = v21;
+      (*(void (**)(__int64))(*(_QWORD*)v21 + 16LL))(v21);
+      std___1___shared_weak_count___release_weak(v22);
+    }
+  }
+  if (v25) {
+    (void)*(volatile __int64*)(v19[1] + 8);
   }
   v23 = *(_QWORD*)(v19[2] + 24);
   v24 = *(_QWORD*)(v23 + 48);

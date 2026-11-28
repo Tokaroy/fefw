@@ -99,6 +99,7 @@ __int64 game_character_CharacterLookAt_Startup(__int64 result)
   else if ((*(_BYTE*)(v2 + 340) & 0x40) != 0) {
     return result;
   }
+  (void)*(volatile __int64*)(*(_QWORD*)(v1 + 32) + 8);
   v4 = *(_QWORD*)(v2 + 392);
   v5 = *(_QWORD*)(v2 + 400);
   if (v5 != 0) {
@@ -268,6 +269,7 @@ void CharacterLookAt_10b7fc0(__int64 a1)
   GameRoutine_109d5e0((unsigned int*)(a1 + 200));
   *(__n128*)&v2 = GameRoutine_109d5e0((unsigned int*)(a1 + 232));
   *(_QWORD*)(a1 + 264) = 0;
+  (void)*(volatile __int64*)(*(_QWORD*)(a1 + 32) + 8);
   v3 = *(_DWORD*)(a1 + 440);
   if (v3 != 0) {
     v4 = *(_QWORD*)(*(_QWORD*)(a1 + 40) + 72LL);

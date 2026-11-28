@@ -133,6 +133,9 @@ __int64 memset_plt_alt1(__int64, int, unsigned __int64);
 __int64 cuda_driver_predicates_10fe40(__int64 a1, int a2, unsigned int a3,
                                       __int64 a4, __int64 a5, __int64 a6,
                                       __int64 a7, int a8, __int64 a9);
+__int64 CudaDriverRoutine_1db1b0_alt2(__int64);
+void CudaDriverRoutine_4710();
+bool cuda_driver_predicates_10d8a0(__int64 a1, __int64 a2);
 
 __int64 cuda_driver_predicates_921f0(__int64 a1)
 {
@@ -411,6 +414,40 @@ bool cuda_driver_predicates_f7af0(__int64 a1)
   return (*((_BYTE*)&CudaDriverRoutine_7418 + (_QWORD)CudaDriverData_1422118) &
           2) != 0 &&
          *(_BYTE*)(*(_QWORD*)(a1 + 64) + 17096LL) != 0;
+}
+
+bool cuda_driver_predicates_10d8a0(__int64 a1, __int64 a2)
+{
+
+#pragma clang fp contract(on)
+
+  bool v4;
+  _BOOL8 result;
+  int v6;
+
+  v6 = COERCE_AS(__typeof__(v6),
+                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v4 = cuda_driver_predicates_9ac80(a1),
+  v6 = COERCE_AS(__typeof__(v6),
+                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  result = true;
+  if (v4 && *((_BYTE*)&CudaDriverRoutine_4710 +
+              (_QWORD)CudaDriverData_1422118) == 0) {
+    if (a2 != 0 &&
+        (({
+           __auto_type t_ = CudaDriverRoutine_1db1b0_alt2(a2);
+           v6 = COERCE_AS(__typeof__(v6),
+                          PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+           t_;
+         }),
+         (v6 & 0x40000) != 0)) {
+      return true;
+    }
+    else {
+      return *(_DWORD*)(a1 + 21864) != 0;
+    }
+  }
+  return result;
 }
 
 bool cuda_driver_predicates_10e3d0(__int64 a1, __int64 a2)
@@ -1938,8 +1975,7 @@ __int64 cuda_driver_predicates_235f50(__int64 a1, unsigned __int64 a2, int* a3)
   __int64 v7;
   unsigned int v8;
 
-  v8 = COERCE_AS(__typeof__(v8),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v8 = COERCE_AS(__typeof__(v8), (unsigned long long)(a2));
   result = 1;
   if (a2 != 0 && a1 != 0 && a3 != nullptr) {
     v5 = *(_QWORD*)(a1 + 80);

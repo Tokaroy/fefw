@@ -61,7 +61,7 @@ __int64 GameRoutine_c0ade0(_QWORD, _QWORD);
 bool GameRoutine_c13be0(__int64, __int64, __int64, __int64, char);
 __int64 GameRoutine_c69950(_QWORD);
 __int64 GameRoutine_c69ba0(_QWORD);
-__int64 GameRoutine_d6f600(void);
+__int64 GameRoutine_d6f600(__int64, int);
 __int64 GameRoutine_d6f8d0(_QWORD);
 __int64 GameRoutine_d85af0(_QWORD);
 __int64 GameRoutine_e1c860(_QWORD, _QWORD);
@@ -2311,7 +2311,7 @@ _QWORD* GameHr_cbf650(__int64 a1)
     v10 = *(_QWORD*)v7;
     *(_DWORD*)(v10 + 100) = v9;
     *(_BYTE*)(v10 + 104) = 1;
-    v6 = GameRoutine_d6f600();
+    v6 = GameRoutine_d6f600(v10, v9);
   }
   if ((GameRoutine_d85af0(v6) & 1) != 0) {
     goto LABEL_16;

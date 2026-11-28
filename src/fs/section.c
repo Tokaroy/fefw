@@ -927,12 +927,7 @@ __int64 Section_18db840(__int64 a1, __int64* a2, __int64 a3)
     __int64 v88;
     unsigned __int8* v89;
   } v83_;
-  int8x16_t v90;
-  __int64 v91;
-  __int64 v92;
-  __int64 v93;
-  __int64 v94;
-  __int64 v95;
+  _QWORD v90[7];
   struct {
     __int64* v96;
     __int64 v97;
@@ -1039,31 +1034,31 @@ __int64 Section_18db840(__int64 a1, __int64* a2, __int64 a3)
   v14 = result;
   v15 = *(_QWORD*)(result + 576);
   v96_.v103 = 257;
-  v94 = 0;
+  v90[5] = 0;
   v96_.v98 = nullptr;
   v96_.v99 = 0;
   v96_.v101 = 0;
   v96_.v102 = 0;
   v96_.v104 = 0;
   v96_.v100 = -1;
-  v95 = 0;
+  v90[6] = 0;
   v108_.v108 = nullptr;
   LODWORD(v108_.v109) = 0;
   v108_.v110 = 0xFFFFFFFFLL;
   v108_.v111 = 0;
   v108_.v112 = 0;
   v108_.v113 = 0;
-  v91 = 2048;
-  v92 = 16;
+  v90[2] = 2048;
+  v90[3] = 16;
   v96_.v105 = v13;
   v96_.v106 = v15;
   v96_.v96 = GameData_212ce30 + 2;
   v96_.v97 = 0;
-  LANES128(v90).n128_u64[0] = 0x2000;
-  LANES128(v90).n128_u64[1] = 0x8000;
-  v93 = 2;
+  v90[0] = 0x2000;
+  v90[1] = 0x8000;
+  v90[4] = 2;
   v82 = v7;
-  if ((unsigned int)timeline_7910((__int64)&v108_.v108, &v90) != 0) {
+  if ((unsigned int)timeline_7910((__int64)&v108_.v108, (int8x16_t*)v90) != 0) {
     v16 = nullptr;
     LODWORD(v108_.v109) = 14;
     v83_.v84 = 14;

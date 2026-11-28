@@ -188,6 +188,7 @@ void llvm_libcxx_21_libcxx_include___functional_10cea20(__int64 a1, _QWORD* a2)
   if (v7 == 0) {
     return;
   }
+  (void)*(volatile __int64*)(v4 + 8);
   v9 = *(_QWORD*)(v5 + 392);
   v8 = *(_QWORD*)(v5 + 400);
   if (v8 != 0) {

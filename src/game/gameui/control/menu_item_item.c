@@ -75,7 +75,8 @@ extern char* GameData_2103140;
 extern char* GameData_2103150;
 extern char* GameData_2103160;
 extern char* GameData_2103170;
-__attribute__((swiftcall)) void MenuItemItem_189eef0(PSEUDO_X8 x8_, __int64 a1);
+__attribute__((swiftcall)) void MenuItemItem_189eef0(PSEUDO_X8 x8_, __int64 a1,
+                                                     __int64 a3, __int64 a4);
 __attribute__((swiftcall)) void MenuItemItem_189f1d0(PSEUDO_X8 x8_, __int64 a1,
                                                      __int64 a2);
 __attribute__((swiftcall)) void MenuItemItem_189fa60(PSEUDO_X8 x8_, __int64 a1,
@@ -129,7 +130,7 @@ void Element_1888840_alt1(__int64) __asm__("Element_1888840");
 void GameHr_189e9c0(__int64);
 void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
-void ui_control_188ca50(_QWORD*, __int64);
+void ui_control_188ca50(_QWORD*, __int64, __int64, __int64);
 void MenuItemItem_18a0260(__int64* a1);
 __int64 FloatingHelp_18ae4d0(__int64, _QWORD*, unsigned int);
 __int64 std___1___shared_weak_count___release_weak_alt2(__int64);
@@ -140,7 +141,8 @@ void MenuItemItem_189fe70(_QWORD* a1, char a2);
 void MenuItemItem_189ff90(_QWORD* a1, char a2, int a3);
 void MenuItemItem_18a00b0(_QWORD* a1, char a2, int a3);
 
-__attribute__((swiftcall)) void MenuItemItem_189eef0(PSEUDO_X8 x8_, __int64 a1)
+__attribute__((swiftcall)) void MenuItemItem_189eef0(PSEUDO_X8 x8_, __int64 a1,
+                                                     __int64 a3, __int64 a4)
 {
   __int64* a2 = (__int64*)PSEUDO_X8_VALUE(x8_);
   _QWORD* v4;
@@ -173,7 +175,7 @@ __attribute__((swiftcall)) void MenuItemItem_189eef0(PSEUDO_X8 x8_, __int64 a1)
   v4[1] = 0;
   v4[2] = 0;
   *v4 = GameData_2103190;
-  ui_control_188ca50(v4 + 3, a1);
+  ui_control_188ca50(v4 + 3, a1, a3, a4);
   v6[137] = 0;
   v6[3] = game_gameui_control_MenuItemItem_vtable;
   v6[12] = GameData_21030e0;

@@ -63,7 +63,6 @@ __int64 GameRoutine_eb5e20(__int64 result, __int64**);
 __int64 fw_memory_HeapManager_Allocate_alt1(
     __int64, __int64, __int64,
     unsigned int) __asm__("fw_memory_HeapManager_Allocate");
-__int64 game_Unit_GetParam_alt1(__int64) __asm__("game_Unit_GetParam");
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
 __n128 nn_mem_StandardAllocator_Free_alt1(_QWORD, _QWORD) __asm__(
     "nn_mem_StandardAllocator_Free");
@@ -256,7 +255,8 @@ void CmdBtlParty_e73380(__int64 a1)
           }
         }
       }
-      v5 = game_Unit_GetParam_alt1(*(_QWORD*)(v6 + 16));
+      v5 = game_Unit_GetParam(*(_QWORD*)(v6 + 16),
+                              (_QWORD) & (unsigned char){0}, 1);
     LABEL_4:
       v4 += v5;
       v1 += 2;
@@ -401,7 +401,7 @@ __n128 CmdBtlParty_e734e0(__int64 a1)
       v14 = *(_DWORD*)(v6 + 196);
       if (v14 != *(__int16*)(v13 + 492)) {
         v46_.v49 = 0;
-        v15 = game_Unit_GetParam_alt1(v13),
+        v15 = game_Unit_GetParam(v13, (_QWORD)&v46_.v49, 1),
         result =
             COERCE_AS(__typeof__(result), PSEUDO_REGISTER(__n128, "v0", "=w"));
         if (*(_WORD*)(v13 + 494) != 0 && v14 != *(__int16*)(v13 + 494)) {

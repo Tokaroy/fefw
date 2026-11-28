@@ -25,7 +25,7 @@ __int64 GameRoutine_9609c0(_QWORD);
 __int64 GameRoutine_960b80(_QWORD);
 __int64 GameRoutine_9a4300(_QWORD);
 __int64 GameRoutine_a85600(_QWORD);
-__int64 GameRoutine_d2f6f0(void);
+__int64 GameRoutine_d2f6f0(__int64);
 __int64 game_HashString32(_QWORD);
 __int64 game_ProcInst_Unregister(_QWORD);
 __int64 game_UnitPool_GetFirst(_QWORD);
@@ -161,7 +161,7 @@ __int64 ProcMapSeq_Destructor(__int64 a1)
   }
   GameRoutine_80f430();
   if (*(_QWORD*)GameData_212d028[0] != 0) {
-    GameRoutine_d2f6f0();
+    GameRoutine_d2f6f0(*(_QWORD*)GameData_212d028[0]);
   }
   GameRoutine_9a4300(1);
   LODWORD(v29[0]) = 15;

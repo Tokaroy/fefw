@@ -70,7 +70,8 @@ __int64 gxc_NvnStateCache_ClearCommandList(_QWORD);
 __int64 gxc_NvnStateCache_SetCommandList(_QWORD, _QWORD);
 extern int GameData_21fdee0;
 extern int GameData_21fdf10;
-__int64 BillboardModel_Unknown10(__int64 a1, _QWORD* a2);
+__int64 BillboardModel_Unknown10(__int64 a1, _QWORD* a2, __int64 a3, __int64 a4,
+                                 int a5);
 
 __int64 gfx_render_BillboardModel_BillboardModel(__int64 a1, __int64 a2,
                                                  unsigned __int64 a3,
@@ -514,11 +515,25 @@ __int64 BillboardModel_Unknown2(__int64 a1)
   return Material_add560(*(_QWORD*)(a1 + 184));
 }
 
-__int64 BillboardModel_Unknown10(__int64 a1, _QWORD* a2)
+__int64 BillboardModel_Unknown10(__int64 a1, _QWORD* a2, __int64 a3, __int64 a4,
+                                 int a5)
 {
   __int64 v3;
+  __int64 v4;
+  __int64 v5;
+  unsigned __int64 v6;
 
-  (*(void (**)(void*))(*(_QWORD*)*a2 + 200LL))((void*)*a2);
+  v4 = 0;
+  if (a5 >= 0) {
+    v5 = *(_QWORD*)(*(_QWORD*)(a1 + 184) + 264);
+    v6 = (unsigned int)(a5 & 0x7FFFFFFF);
+    if ((__int64)(((__int64)(*(_QWORD*)(*(_QWORD*)(a1 + 184) + 272) - v5) >>
+                   3) *
+                  0xAAAAAAAAAAAAAAABLL) > (__int64)v6) {
+      v4 = *(_QWORD*)(*(_QWORD*)(v5 + 24 * v6) + 144);
+    }
+  }
+  (*(void (**)(void*, int, __int64))(*(_QWORD*)*a2 + 200LL))((void*)*a2, 7, v4);
   gxc_NvnStateCache_SetCommandList(a2[1], *a2);
   {
     v3 = a2[1];

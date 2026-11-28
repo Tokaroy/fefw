@@ -11,7 +11,7 @@ __int64 GameRoutine_1847710(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_a4dbe0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameSideStoryData_12b51c0(_QWORD, _QWORD);
 __int64 GameSubquestData_125a300(_QWORD, _QWORD, _QWORD);
-__int64 GuideBaseMenu_Unknown139(void);
+__int64 GuideBaseMenu_Unknown139(__int64, __int64*);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_gameui_Help_SideStoryInfo_SideStoryInfo(_QWORD, _QWORD);
@@ -1112,7 +1112,7 @@ __int64 ProcQuestMenu_Unknown139(__int64 a1, __int64* a2)
   unsigned __int64 v16;
   __int64 v17;
 
-  result = GuideBaseMenu_Unknown139();
+  result = GuideBaseMenu_Unknown139(a1, a2);
   if (*(_BYTE*)(a1 + 1068) == 1) {
     v5 = a2[1];
     v6 = a2[2];

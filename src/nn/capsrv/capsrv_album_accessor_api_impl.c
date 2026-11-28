@@ -51,8 +51,7 @@ __int64 nn_capsrv_LoadAlbumContentsFileScreenShotImageForApplication(
   __int64 v36;
   __int64 v37;
 
-  v24 = COERCE_AS(__typeof__(v24),
-                  PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
+  v24 = COERCE_AS(__typeof__(v24), (unsigned long long)(a4));
   memset(v26, 0, sizeof(v26));
   if (a1 != nullptr) {
     *a1 = 0;
@@ -192,8 +191,7 @@ __int64 nn_capsrv_LoadAlbumContentsFileThumbnailImageForApplication(
   __int64 v36;
   __int64 v37;
 
-  v24 = COERCE_AS(__typeof__(v24),
-                  PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
+  v24 = COERCE_AS(__typeof__(v24), (unsigned long long)(this_));
   memset(v26, 0, sizeof(v26));
   if (a1 != nullptr) {
     *a1 = 0;

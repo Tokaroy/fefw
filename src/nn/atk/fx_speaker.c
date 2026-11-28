@@ -51,10 +51,6 @@ __int64 FxSpeaker_178240(_QWORD* a1)
   __int64 v11;
   __int64 v12;
   __int64 result;
-  __int64 vars0;
-  __int64 _8;
-  __int64 vars10;
-  __int64 _18;
 
   v2 = GameData_2134790[0];
   a1[2] = 0;
@@ -89,8 +85,6 @@ __int64 FxSpeaker_178240(_QWORD* a1)
     (**v9)(v9);
     (*(void (**)(__int64, void (***)(_QWORD)))(*(_QWORD*)*v3 + 24LL))(*v3, v9);
   }
-  vars10 = vars0;
-  _18 = _8;
   *(_WORD*)(*(_QWORD*)(a1[1] + 128LL) + 8LL) = -17536;
   *(_WORD*)(*(_QWORD*)(a1[1] + 136LL) + 8LL) = -17536;
   *(_WORD*)(*(_QWORD*)(a1[1] + 144LL) + 8LL) = -17536;

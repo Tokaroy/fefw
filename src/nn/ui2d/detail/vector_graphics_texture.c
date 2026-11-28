@@ -33,7 +33,7 @@ __int64 VectorGraphicsTexture_5ada40(__int64 a1, _QWORD* a2, __int64 a3,
                                      const char* a7, __int64 a8);
 __int64 VectorGraphicsTexture_5adbb0(_QWORD* a1, __int64 a2);
 __int64 VectorGraphicsTexture_Unknown4(__int64 a1, __int64 a2, __int64* a3);
-__int64 VectorGraphicsTexture_Unknown5(__int64 a1);
+__int64 VectorGraphicsTexture_Unknown5(__int64 a1, __int64 a2);
 __int64 VectorGraphicsTexture_Unknown6(__int64 result, __int64 a2);
 __int64 VectorGraphicsTexture_Unknown7(__int64 result, __int64 a2, __int64* a3,
                                        __int64 a4);
@@ -174,13 +174,14 @@ __int64 VectorGraphicsTexture_Unknown4(__int64 a1, __int64 a2, __int64* a3)
   return result;
 }
 
-__int64 VectorGraphicsTexture_Unknown5(__int64 a1)
+__int64 VectorGraphicsTexture_Unknown5(__int64 a1, __int64 a2)
 {
   __int64 result;
 
   result = *(_QWORD*)(a1 + 40);
   if (result != 0) {
-    return (*(__int64 (**)(__int64))(*(_QWORD*)result + 40LL))(result);
+    return (*(__int64 (**)(__int64, __int64))(*(_QWORD*)result + 40LL))(result,
+                                                                        a2);
   }
   return result;
 }

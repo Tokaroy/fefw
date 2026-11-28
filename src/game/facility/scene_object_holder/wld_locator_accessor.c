@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_a7c2c0(_QWORD);
+__int64 GameRoutine_a7c2c0(_QWORD, _QWORD*);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 extern __int64 (*game_facility_SceneObjectHolder_WldLocatorAccessor_vtable[])();
 extern __int64 fw_memory_g_heap_manager;
@@ -26,7 +26,7 @@ _QWORD* WldLocatorAccessor_Destructor(_QWORD* result)
   if (v1 != v2) {
     do {
       v4 = (_QWORD*)*v1++;
-      result = (_QWORD*)GameRoutine_a7c2c0(*v4);
+      result = (_QWORD*)GameRoutine_a7c2c0(*v4, v4);
     } while (v1 != v2);
     v1 = (_QWORD*)v3[3];
   }
@@ -57,7 +57,7 @@ __int64 WldLocatorAccessor_DeletingDestructor(_QWORD* a1)
   if (v1 != v2) {
     do {
       v4 = (_QWORD*)*v1++;
-      GameRoutine_a7c2c0(*v4);
+      GameRoutine_a7c2c0(*v4, v4);
     } while (v1 != v2);
     v1 = (_QWORD*)a1[3];
   }

@@ -179,12 +179,9 @@ __int64 TaskTimeSlip_b7e1f0(_DWORD* a1, _QWORD* a2, _QWORD* a3, __int64* a4,
   bool v72;
   _QWORD v73[2];
 
-  v39 = COERCE_AS(__typeof__(v39),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v45 = COERCE_AS(__typeof__(v45),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v49 = COERCE_AS(__typeof__(v49),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v39 = COERCE_AS(__typeof__(v39), (unsigned long long)(a2)),
+  v45 = COERCE_AS(__typeof__(v45), (unsigned long long)(a2)),
+  v49 = COERCE_AS(__typeof__(v49), (unsigned long long)(a2));
   v10 = *(int**)(*(_QWORD*)a1 + 16632LL);
   if (*(_QWORD*)(*(_QWORD*)a1 + 16616LL) != 0) {
     v10 = *(int**)(*(_QWORD*)a1 + 16616LL);

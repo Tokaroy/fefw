@@ -789,8 +789,7 @@ void game_character_CharacterAura_ChangeViewMode_lambda0_Invoke(__int64 a1,
     __int64 v72;
   } v64_;
 
-  v33 = COERCE_AS(__typeof__(v33),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v33 = COERCE_AS(__typeof__(v33), (unsigned long long)(a2));
   if ((atomic_load_explicit((atomic_uchar* volatile)&GameData_22365f0,
                             memory_order_acquire) &
        1) == 0) {

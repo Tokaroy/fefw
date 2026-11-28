@@ -23,7 +23,8 @@ __int64 NvRmSyncCalculateSizeForInplaceSyncpoints_plt(_QWORD);
 __int64 SdkRoutine_629ca0(_QWORD);
 __int64 SdkRoutine_6318c0(unsigned int*, __int64, _QWORD*, unsigned __int64,
                           __int64);
-__int64 SdkRoutine_634120(void);
+__int64 SdkRoutine_634120(__int64*, unsigned int, __int64, unsigned __int64,
+                          __int64, __int64, __int64);
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 memset_plt(void* this_, void*, int, unsigned __int64);
 __int64 nvidia_623fe0(__int64*, unsigned __int64);
@@ -51,7 +52,7 @@ __int64 nvidia_635560_alt1(_QWORD, _QWORD) __asm__("nvidia_635560");
 __int64 nvidia_637730(_QWORD, _QWORD);
 __int64 nvidia_637780(_QWORD, _QWORD);
 __int64 nvidia_638760_alt1(_QWORD, _QWORD) __asm__("nvidia_638760");
-__int64 nvidia_638c20(_QWORD);
+__int64 nvidia_638c20(_QWORD, __int64*);
 __int64 nvidia_6391b0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 nvidia_639270(_QWORD);
 __int64 nvidia_639330(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -77,7 +78,9 @@ __int64 nvidia_644da0_alt1(__int64, __int64, __int64,
                            __int64) __asm__("nvidia_644da0");
 __int64 nvstl_mutex_impl_nvos_6321d0(__int64, _DWORD*, __int64);
 __int64 nvstl_mutex_impl_nvos_633a70(__int64, _DWORD*, __int64);
-__int64 nvstl_mutex_impl_nvos_634620(void);
+__int64 nvstl_mutex_impl_nvos_634620(__int64*, unsigned int, __int64,
+                                     unsigned __int64, __int64, __int64,
+                                     __int64);
 __int64 nvstl_mutex_impl_nvos_639790(_QWORD, _QWORD);
 __int64 nvstl_mutex_impl_nvos_63ce10(_QWORD, _QWORD);
 __int64 strcmp_plt(void* this_, const char*);
@@ -1421,7 +1424,8 @@ __int64 nvidia_633e50(__int64 a1, __int64 a2, __int64 a3, __int64 a4, int* a5,
   LABEL_17:
     v9 = *(_DWORD*)(a1 + 104);
     if (v9 == 2) {
-      return nvstl_mutex_impl_nvos_634620();
+      return nvstl_mutex_impl_nvos_634620((__int64*)a1, ((unsigned int)(a2)),
+                                          a3, a4, (__int64)a5, a6, a7);
     }
     goto LABEL_18;
   }
@@ -1447,11 +1451,13 @@ LABEL_6:
   if (v7 == 0 || v8 == 0) {
   LABEL_13:
     if (v9 == 2) {
-      return nvstl_mutex_impl_nvos_634620();
+      return nvstl_mutex_impl_nvos_634620((__int64*)a1, ((unsigned int)(a2)),
+                                          a3, a4, (__int64)a5, a6, a7);
     }
   LABEL_18:
     if (v9 == 1) {
-      return SdkRoutine_634120();
+      return SdkRoutine_634120((__int64*)a1, ((unsigned int)(a2)), a3, a4,
+                               (__int64)a5, a6, a7);
     }
     return 2;
   }
@@ -1463,20 +1469,24 @@ LABEL_6:
     if (v7 != 1) {
       return 2;
     }
-    result = SdkRoutine_634120();
+    result = SdkRoutine_634120((__int64*)a1, ((unsigned int)(a2)), a3, a4,
+                               (__int64)a5, 0, a7);
     if ((_DWORD)result != 0) {
       return result;
     }
   LABEL_25:
     if (v8 == 2) {
-      return nvstl_mutex_impl_nvos_634620();
+      return nvstl_mutex_impl_nvos_634620((__int64*)a1, ((unsigned int)(a2)), 0,
+                                          0, 0, a6, a7);
     }
     if (v8 == 1) {
-      return SdkRoutine_634120();
+      return SdkRoutine_634120((__int64*)a1, ((unsigned int)(a2)), 0, 0, 0, a6,
+                               a7);
     }
     return 2;
   }
-  result = nvstl_mutex_impl_nvos_634620();
+  result = nvstl_mutex_impl_nvos_634620((__int64*)a1, ((unsigned int)(a2)), a3,
+                                        a4, (__int64)a5, 0, a7);
   if ((_DWORD)result == 0) {
     goto LABEL_25;
   }
@@ -2470,7 +2480,7 @@ __int64 nvidia_6364e0(__int64 a1, __int64 a2, int* a3)
   _QWORD v20[3];
 
   v18 = 0;
-  v5 = nvidia_638c20(a1 + 24);
+  v5 = nvidia_638c20(a1 + 24, ((__int64*)(a2)));
   v19 = 1;
   if (v5 != 0) {
     v18 = v5;

@@ -9,7 +9,7 @@ __int64 GameRoutine_5c02b0(_QWORD, _QWORD);
 __int64 GameRoutine_5c02c0(const char*, ...);
 __int64 GameRoutine_5df100(__int64, unsigned int);
 __int64 GameRoutine_5df110(_QWORD, long double, long double);
-__int64 GameRoutine_5fcc40(__int64);
+__int64 GameRoutine_5fcc40(__int64, int, int, int);
 __int64 GameRoutine_5fdcb0(__int64 result, int);
 __int64 GameRoutine_5fdce0(__int64 result, unsigned int);
 __int64 GameRoutine_5fe0a0(__int64, unsigned int, unsigned int, unsigned int*,
@@ -31,7 +31,7 @@ void GameRoutine_5c38e0(long double, long double, __int64, int8x16_t*, __int64,
                         float*);
 __int64 StripeSystem_5c9d00(__int64* a1);
 bool StripeSystem_5ca220(__int64 a1, double a2, long double a3);
-void StripeSystem_5caa80(float a1, float a2, __int64 a3, __int64 a4, __int64 a5,
+void StripeSystem_5caa80(float a1, float a2, __int64 a4, __int64 a5,
                          __int64 a6);
 void StripeSystem_5cb940(__int64 a1, __int64 a2);
 __int64 StripeSystem_5cc140(__int64 a1, int a2);
@@ -501,8 +501,7 @@ __int64 StripeSystem_Destructor(__int64 a1)
   return result;
 }
 
-void StripeSystem_5caa80(float a1, float a2, __int64 a3, __int64 a4, __int64 a5,
-                         __int64 a6)
+void StripeSystem_5caa80(float a1, float a2, __int64 a4, __int64 a5, __int64 a6)
 {
   int v6;
   int v10;
@@ -1019,7 +1018,7 @@ void StripeSystem_5cb940(__int64 a1, __int64 a2)
           }
         }
         else {
-          StripeSystem_5caa80(*(float*)&v7, *(float*)&v8, v6, v15, v5,
+          StripeSystem_5caa80(*(float*)&v7, *(float*)&v8, v15, v5,
                               v9 + 80LL * v21),
               v8 = COERCE_AS(__typeof__(v8),
                              PSEUDO_REGISTER(__n128, "v1", "=w"));
@@ -1394,7 +1393,8 @@ __int64 StripeSystem_5cc7c0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
     GameRoutine_5fe1a0(a2, v52, 5u, v57, v28);
   }
   GameRoutine_5fdce0(a2, 0x40u);
-  GameRoutine_5fcc40(a2);
+  GameRoutine_5fcc40(
+      a2, (int)ceilf((float)*(int*)(a3 + 40) * 0x1.0000000000000p-5f), 1, 1);
   if ((a8 & 1) != 0) {
     GameRoutine_5fdcb0(a2, 64);
   }

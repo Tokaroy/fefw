@@ -9,8 +9,9 @@ _DWORD* nvidia_5380(__int64 a1);
 _DWORD* nvidia_62e0(__int64 a1);
 __int64 nvidia_28a20(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
                      char a6);
-__int64 nvidia_28a20(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
-                     char a6)
+__attribute__((no_builtin("memset", "memcpy", "memmove"))) __int64
+nvidia_28a20(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
+             char a6)
 {
   __int64 v6;
   __int64 v7;

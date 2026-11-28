@@ -62,7 +62,6 @@ __int64 IDeploy_748f80_alt1(__int64, __int64, unsigned int, unsigned int, int,
 __int64 IRoute_750a00_alt1(__int64, int, int) __asm__("IRoute_750a00");
 __int64 Mind_743fc0_alt1(__int64, char*) __asm__("Mind_743fc0");
 __int64 game_HasSkill_alt1(_QWORD*, unsigned int*) __asm__("game_HasSkill");
-__int64 game_Unit_GetParam_alt1(__int64) __asm__("game_Unit_GetParam");
 void __attribute__((noreturn))
 GameRoutine_60a310_alt1() __asm__("GameRoutine_60a310");
 
@@ -805,7 +804,7 @@ LABEL_131:
   }
   LODWORD(v117_.v117[0]) = 2;
   LOBYTE(v121) = 10;
-  v97 = game_Unit_GetParam_alt1(v13 - 2224);
+  v97 = game_Unit_GetParam(v13 - 2224, (_QWORD) & (unsigned char){10}, 1);
   IDeploy_748f80_alt1(*GameData_212ce88[0], v13 - 2224, *v116, *v115, v97,
                       (unsigned int*)v117_.v117);
   v98 = *v116;

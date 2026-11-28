@@ -22,7 +22,7 @@ __int64 GameRoutine_58c480(__int64 result, __int64, __int64);
 __int64 GameRoutine_58c720(__int64, __int64, __int64);
 __int64 GameRoutine_58c810(_QWORD, _QWORD);
 __int64 GameRoutine_58c820(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_58e740(void);
+__int64 GameRoutine_58e740(__int64, __int64, __int64, char);
 __int64 GameRoutine_58fe20(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_58ffc0(_QWORD, _QWORD);
 __int64 GameRoutine_5ae2f0(__int64 result);
@@ -43,7 +43,7 @@ __int64 Window_Unknown5(__int64 result, int a2, _DWORD* a3);
 __int64 Window_Unknown10(__int64 a1);
 __int64 Window_Unknown11(__int64 a1, int a2);
 __int64 Window_Unknown17(__int64 a1, __int64 a2, char a3);
-__int64 Window_Unknown26(__int64 a1, _QWORD* a2);
+__int64 Window_Unknown26(__int64 a1, _QWORD* a2, __int64 a3, char a4);
 __int64 Window_5afc20(__int64 result, __int64 a2, __int64 a3);
 __int64 Window_5afee0(__int64 result, __int64 a2, __int64 a3);
 __int64 Window_Unknown28(__int64 result, __int64 a2, __int64 a3);
@@ -256,7 +256,7 @@ __int64 Window_Unknown17(__int64 a1, __int64 a2, char a3)
   return result;
 }
 
-__int64 Window_Unknown26(__int64 a1, _QWORD* a2)
+__int64 Window_Unknown26(__int64 a1, _QWORD* a2, __int64 a3, char a4)
 {
   __int64 result;
   __int64 v5;
@@ -297,7 +297,7 @@ __int64 Window_Unknown26(__int64 a1, _QWORD* a2)
   __int128 v40;
   __int128 v41;
 
-  GameRoutine_58e740();
+  GameRoutine_58e740(a1, (__int64)a2, a3, a4);
   (*(void (**)(__int64, _QWORD*))(*(_QWORD*)a1 + 248LL))(a1, a2);
   result = Pane_58fd20(a1);
   if ((result & 1) != 0) {

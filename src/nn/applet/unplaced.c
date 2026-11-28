@@ -226,7 +226,6 @@ __int64 nn_applet_RequestExitApplicationAndTryPopMessage(unsigned int a1,
   __int64 v11;
   __int64 result;
   __int64 v13;
-  __int64 v14;
   void (***v15)(_QWORD);
   __int64 v16;
   __int64 v17;
@@ -235,7 +234,6 @@ __int64 nn_applet_RequestExitApplicationAndTryPopMessage(unsigned int a1,
   _QWORD v20[5];
   __int64 v21;
   __int64 v22;
-  __int64 vars0;
 
   v4 = a1;
   v21 = 0;
@@ -277,10 +275,6 @@ __int64 nn_applet_RequestExitApplicationAndTryPopMessage(unsigned int a1,
   nn_diag_detail_AbortImpl_plt_858db0(&v22);
 LABEL_14:
   v13 = nn_diag_detail_AbortImpl_plt_858db0(&v22);
-  v20[1] = &vars0;
-  v20[2] = v14;
-  v20[3] = v4;
-  v20[4] = a2;
   v15 = (void (***)(_QWORD))v13;
   v16 = nn_am_GetCommonStateGetter_plt(v13);
   if (v15 != nullptr) {

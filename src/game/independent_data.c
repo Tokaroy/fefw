@@ -25,7 +25,7 @@ __int64 BonusExpList_7ffb30(__int64);
 __int64 GameRoutine_70ccb0(__int64);
 __int64 GameRoutine_7dbc20(unsigned __int64, int);
 __int64 game_996d60(__int64, int, int);
-__int64 game_Unit_GetParam(__int64);
+__int64 game_Unit_GetParam(__int64, __int64, __int64);
 __int64 nn_os_LockMutex(__int64);
 __int64 nn_os_UnlockMutex(__int64);
 extern _UNKNOWN game_g_random_mutex;
@@ -154,7 +154,7 @@ game_IndependentData_Calculate(PSEUDO_X8 x8_, __int64 a1, __int64 a2, int a3,
   if (a2 != 0) {
     v10 = 1;
     LOBYTE(v87_.v87[0]) = 5;
-    v11 = game_Unit_GetParam(a2);
+    v11 = game_Unit_GetParam(a2, (_QWORD) & (unsigned char){5}, 1);
     if (v11 > 1) {
       v12 = (float)((unsigned int)v11 >> 1);
       nn_os_LockMutex((__int64)&game_g_random_mutex);

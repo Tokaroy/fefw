@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_1847120(void);
+__int64 GameRoutine_1847120(__int64);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 extern __int64 (*game_menu_anonymous_BaseQuestMenuItem_vtable)();
@@ -145,7 +145,7 @@ __int64 SideStoryMenuItem_ACall(__int64 a1)
     return 0;
   }
   else {
-    return GameRoutine_1847120();
+    return GameRoutine_1847120(a1);
   }
 }
 

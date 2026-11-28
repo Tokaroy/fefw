@@ -12,7 +12,7 @@ __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 __int64 game_GameVariableTable_Find(_QWORD*, unsigned __int64*);
 __int64 game_HashString(__int64 result);
 __int64 game_Unit_GetJobUnknown30(__int64);
-__int64 game_Unit_GetParam(__int64);
+__int64 game_Unit_GetParam(__int64, __int64, __int64);
 bool game_HasActiveSkill_843420(_DWORD*, __int64);
 bool game_Unit_IsImmobile(__int64);
 bool game_Unit_IsLocked(__int64);
@@ -118,7 +118,7 @@ __int64 game_map_748f80(__int64 a1, __int64 a2, int a3, int a4, int a5,
   v7 = a5;
   if (a5 < 0) {
     LOBYTE(f_.v58) = 10;
-    v7 = game_Unit_GetParam(a2);
+    v7 = game_Unit_GetParam(a2, (_QWORD) & (unsigned char){10}, 1);
   }
   v12 = game_g_shared_system_skills_ptr;
   v13 = *(_QWORD*)(a2 + 1744);

@@ -3,10 +3,10 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_15748c0(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_16d2250(void);
-__int64 GameRoutine_18a73c0(void);
-__int64 GameRoutine_18a7690(void);
-__int64 GameRoutine_6e8bc0(_QWORD);
+__int64 GameRoutine_16d2250(__int64);
+__int64 GameRoutine_18a73c0(__int64, unsigned __int16*);
+__int64 GameRoutine_18a7690(__int64, _WORD*, __int64, char);
+__int64 GameRoutine_6e8bc0(_QWORD, __int64);
 __int64 GameRoutine_996d60(_QWORD, _QWORD, _QWORD);
 __int64 Pane_58f8a0(_QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
@@ -148,7 +148,7 @@ __int64 EquipInfoItem_Item_DrawText(__int64 a1)
   __int64 result;
   __int64 v17;
 
-  GameRoutine_16d2250();
+  GameRoutine_16d2250(a1);
   v2 = *(_QWORD*)(a1 + 56);
   if (v2 == 0) {
     goto LABEL_5;
@@ -241,7 +241,7 @@ unsigned __int64 EquipInfoItem_Item_IsActive(__int64 a1)
   }
   v20 = *v3;
   v4 = v20;
-  v5 = GameRoutine_6e8bc0(&v20);
+  v5 = GameRoutine_6e8bc0(&v20, *(_QWORD*)(a1 + 96));
   v6 = (unsigned __int16)v4;
   v7 = GameData_212c878[0];
   v8 = *(_QWORD*)(*(_QWORD*)(*GameData_212c878[0] + 64) +
@@ -334,13 +334,13 @@ __int64 EquipInfoItem_Item_Unknown70(__int64 a1, __int64* a2)
       }
       v6 = *(_QWORD*)(a1 + 96);
       v7 = *(unsigned int*)(a1 + 40);
+      if ((int)v7 >= 0) {
+        v8 = (__int64*)(v6 + 8 * v7 + 828);
+      }
+      else {
+        v8 = game_g_empty_item_ptr;
+      }
       if (v6 != 0) {
-        if ((int)v7 >= 0) {
-          v8 = (__int64*)(v6 + 8 * v7 + 828);
-        }
-        else {
-          v8 = game_g_empty_item_ptr;
-        }
         v9 = *(unsigned __int8**)(*(_QWORD*)(*GameData_212c878[0] + 64) +
                                   8LL * *(unsigned __int16*)v8);
         v10 = v9[72];
@@ -355,7 +355,7 @@ __int64 EquipInfoItem_Item_Unknown70(__int64 a1, __int64* a2)
         }
         if (v10 <= 7 && v11 != 0) {
         LABEL_24:
-          result = GameRoutine_18a7690();
+          result = GameRoutine_18a7690(result, (_WORD*)v8, v6, 0);
         LABEL_25:
           if (atomic_fetch_add((atomic_ullong* volatile)(v5 + 8),
                                0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -365,7 +365,7 @@ __int64 EquipInfoItem_Item_Unknown70(__int64 a1, __int64* a2)
           return result;
         }
       }
-      result = GameRoutine_18a73c0();
+      result = GameRoutine_18a73c0(result, (unsigned __int16*)v8);
       goto LABEL_25;
     }
   }

@@ -263,7 +263,8 @@ _QWORD* ProcObeliskDepositoryTransporterMenu_Unknown128(__int64 a1)
       if (v11_.v12 == nullptr) {
         GameRoutine_60a310_alt1();
       }
-      (*(void (**)(__int64))(*v11_.v12 + 48LL))((__int64)v11_.v12);
+      (*(void (**)(__int64, __int64))(*v11_.v12 + 48LL))(
+          (__int64)v11_.v12, *(_QWORD*)(v6 + 8) + v8);
     }
     v8 += 12;
   } while (v9 != v8);

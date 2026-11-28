@@ -235,8 +235,7 @@ __int64 SdkHr_8332c0(unsigned __int8** a1)
   } v124_;
   __int64 v127[20];
 
-  v110 = COERCE_AS(__typeof__(v110),
-                   PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
+  v110 = COERCE_AS(__typeof__(v110), (unsigned long long)(a1)),
   v40 = COERCE_AS(__typeof__(v40),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v93 = COERCE_AS(__typeof__(v93),

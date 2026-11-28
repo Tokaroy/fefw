@@ -18,6 +18,7 @@ bool physx_QuickHullConvexHullLib_cleanupForSimplex(__int64, float*,
 extern char GameData_1a9f09e;
 extern int GameData_21a3670;
 __int64 physx_source_geomutils_src_cooking_538140(_QWORD* a1);
+void __attribute__((noreturn)) physx_source_geomutils_src_cooking_53c4d0();
 
 __int64 physx_source_geomutils_src_cooking_538140(_QWORD* a1)
 {
@@ -471,6 +472,11 @@ LABEL_80:
     return v84;
   }
   return result;
+}
+
+void __attribute__((noreturn)) physx_source_geomutils_src_cooking_53c4d0()
+{
+  __udf(0x8002u);
 }
 
 #pragma GCC visibility pop

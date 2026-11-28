@@ -17,6 +17,17 @@ void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
 void PostGrowArgs_Destructor(_QWORD* a1);
 void PostGrowArgs_DeletingDestructor(_QWORD* a1);
+void __attribute__((noreturn))
+game_cmdbtl_anonymous_proc_cmd_btl_seq_post_grow_9405b0();
+void __attribute__((noreturn))
+
+game_cmdbtl_anonymous_proc_cmd_btl_seq_post_grow_9405b0()
+{
+
+#pragma clang fp contract(on)
+
+  __udf(0x8002u);
+}
 
 _QWORD* PostGrowArgs_Unknown2(_QWORD* result)
 {

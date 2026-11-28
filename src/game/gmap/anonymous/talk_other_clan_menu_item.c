@@ -5,7 +5,7 @@
 __int64 GameRoutine_14d0010(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_155e830(_QWORD, _QWORD);
 __int64 GameRoutine_1840a20(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 TalkEventMenuItem_Unknown55(void);
+__int64 TalkEventMenuItem_Unknown55(_QWORD*);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 __int64 std___1___shared_weak_count_lock(_QWORD);
@@ -68,7 +68,7 @@ __int64 TalkOtherClanMenuItem_Unknown55(_QWORD* a1)
   __int64* v14;
   __int64* v15;
 
-  result = TalkEventMenuItem_Unknown55();
+  result = TalkEventMenuItem_Unknown55(a1);
   if (a1[11] == 0) {
     return result;
   }

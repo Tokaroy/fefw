@@ -902,7 +902,6 @@ __int64 llvm_libcxx_libcxx_src_7f6130(__int64 a1, unsigned int a2)
   __int64 v19;
   __int64 v20;
   char v21;
-  __int64 vars0;
 
   if (*(_QWORD*)(a1 + 120) == 0) {
     return 0xFFFFFFFFLL;
@@ -936,7 +935,7 @@ __int64 llvm_libcxx_libcxx_src_7f6130(__int64 a1, unsigned int a2)
       v5 = &v21;
       *(_QWORD*)(a1 + 40) = &v21;
       *(_QWORD*)(a1 + 48) = &v21;
-      *(_QWORD*)(a1 + 56) = &vars0;
+      *(_QWORD*)(a1 + 56) = &v21 + 1;
     }
     *v5 = a2;
     v7 = *(_QWORD*)(a1 + 40);

@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_cb22c0(_QWORD, _QWORD);
-__int64 GameRoutine_d0e440(_QWORD);
+__int64 GameRoutine_d0e440(_QWORD, char);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 __int64 std___1___shared_weak_count_lock(_QWORD);
 extern __int64 GameData_21ec7c0;
@@ -270,7 +270,7 @@ LABEL_20:
   result = *(_QWORD*)(v13 + 16);
   if (*(float*)(result + 544) != 1.0) {
     *(_DWORD*)(result + 544) = 1065353216;
-    result = GameRoutine_d0e440(result);
+    result = GameRoutine_d0e440(result, 1);
     v13 = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 8) + 8LL) + 24LL);
   }
   *(_BYTE*)(*(_QWORD*)(v13 + 24) + 24LL) = 0;

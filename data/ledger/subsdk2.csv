@@ -677,7 +677,7 @@ fff0,88,verified,src/movie/detail/movie_video_decoder_event_manager.cpp,_ZN5movi
 20480,1936,disputed,src/opus/celt/bands_impl2.c,quant_all_bands
 21840,4264,verified,src/opus/celt/bands_impl2.c,bands_21840
 22960,1616,verified,src/opus/celt/bands.c,quant_band_stereo
-23220,156,verified,src/opus/celt/unplaced_9.c,opus_celt_23220
+23220,156,disputed,src/opus/celt/unplaced_9.c,opus_celt_23220
 23500,1732,verified,src/opus/celt/bands.c,quant_partition
 23ce0,564,disputed,src/movie/unnamed/p000_0.c,MovieHr_23ce0
 23fc0,2388,verified,src/opus/celt/bands.c,compute_theta
@@ -690,7 +690,7 @@ fff0,88,verified,src/movie/detail/movie_video_decoder_event_manager.cpp,_ZN5movi
 253a0,236,verified,src/opus/celt/celt_decoder.c,celt_decoder_init
 254a0,3088,disputed,src/opus/celt/unplaced_3.c,opus_celt_254a0
 270a0,1760,disputed,src/opus/celt/celt_decoder_impl2.c,celt_decode_lost
-29540,2752,disputed,src/opus/celt/unplaced_2.c,opus_celt_29540
+29540,3632,verified,src/opus/celt/unplaced_2.c,opus_celt_29540
 2a420,1380,disputed,src/opus/celt/celt_decoder_impl2.c,celt_synthesis
 2aba0,580,verified,src/opus/celt/celt_decoder.c,opus_custom_decoder_ctl
 2b090,72,verified,src/opus/celt/celt_encoder.c,celt_encoder_get_size
@@ -700,7 +700,7 @@ fff0,88,verified,src/movie/detail/movie_video_decoder_event_manager.cpp,_ZN5movi
 2f940,1092,disputed,src/opus/celt/celt_encoder_impl2.c,run_prefilter
 2ffe0,2440,disputed,src/opus/celt/unplaced_4.c,opus_celt_2ffe0
 30a20,944,verified,src/opus/celt/celt_encoder.c,compute_mdcts
-30f00,1448,verified,src/opus/celt/unplaced_9.c,opus_celt_30f00
+30f00,1448,disputed,src/opus/celt/unplaced_9.c,opus_celt_30f00
 333a0,2752,disputed,src/opus/celt/celt_encoder_impl2.c,tf_analysis
 34060,1376,verified,src/opus/celt/celt_encoder.c,alloc_trim_analysis
 34f60,144,verified,src/opus/celt/celt_encoder.c,opus_custom_encoder_ctl
@@ -753,7 +753,7 @@ fff0,88,verified,src/movie/detail/movie_video_decoder_event_manager.cpp,_ZN5movi
 3dee0,212,verified,src/opus/celt/quant_bands.c,unquant_fine_energy
 3dfe0,416,verified,src/opus/celt/quant_bands.c,unquant_energy_finalise
 3e1a0,1212,verified,src/opus/celt/vq_impl2.c,op_pvq_search_c
-3e6a0,2944,verified,src/opus/celt/vq_impl2.c,vq_3e6a0
+3e6a0,2844,verified,src/opus/celt/vq_impl2.c,vq_3e6a0
 40420,756,verified,src/opus/celt/vq_impl2.c,alg_quant
 40740,680,verified,src/opus/celt/vq_impl2.c,alg_unquant
 40a00,504,verified,src/opus/celt/vq.c,renormalise_vector

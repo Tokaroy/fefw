@@ -29,6 +29,13 @@ __int64 movie_detail_122d0(_QWORD* a1);
 __int64 movie_detail_1ad50(_QWORD* a1);
 __int64 movie_detail_1b850(_QWORD* a1);
 __int64 movie_detail_1b8b0(_QWORD* a1);
+void nn_detail_UnexpectedDefaultImpl_plt();
+void nn_diag_detail_AbortImpl_plt_82f30();
+void __attribute__((noreturn)) movie_detail_fad8();
+void __attribute__((noreturn)) movie_detail_fb28();
+void __attribute__((noreturn)) movie_detail_fd08();
+void __attribute__((noreturn)) movie_detail_fef8();
+void __attribute__((noreturn)) movie_detail_ff48();
 
 void __attribute__((noreturn)) movie_detail_9f60(const char* a1)
 {
@@ -143,6 +150,30 @@ __int64* movie_detail_f540(__int64* a1, __int64 a2, unsigned __int64 a3)
   return a1;
 }
 
+void __attribute__((noreturn)) movie_detail_fad8()
+{
+
+#pragma clang fp contract(on)
+
+  nn_diag_detail_AbortImpl_plt_82f30();
+}
+
+void __attribute__((noreturn)) movie_detail_fb28()
+{
+
+#pragma clang fp contract(on)
+
+  nn_detail_UnexpectedDefaultImpl_plt();
+}
+
+void __attribute__((noreturn)) movie_detail_fd08()
+{
+
+#pragma clang fp contract(on)
+
+  nn_detail_UnexpectedDefaultImpl_plt();
+}
+
 __int64 movie_detail_fef0()
 {
 
@@ -159,6 +190,14 @@ __int64 movie_detail_fef4()
   return nn_codec_ReleaseVp8DecoderOutputBuffer_plt();
 }
 
+void __attribute__((noreturn)) movie_detail_fef8()
+{
+
+#pragma clang fp contract(on)
+
+  nn_detail_UnexpectedDefaultImpl_plt();
+}
+
 __int64 movie_detail_ff40()
 {
 
@@ -173,6 +212,14 @@ __int64 movie_detail_ff44()
 #pragma clang fp contract(on)
 
   return nn_codec_GetVp8DecoderOutputBufferProperties_plt();
+}
+
+void __attribute__((noreturn)) movie_detail_ff48()
+{
+
+#pragma clang fp contract(on)
+
+  nn_detail_UnexpectedDefaultImpl_plt();
 }
 
 __int64 movie_detail_12280(_QWORD* a1)

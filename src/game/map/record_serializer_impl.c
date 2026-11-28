@@ -3,10 +3,10 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_12439e0(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_12adb70(_QWORD);
+__int64 GameRoutine_12adb70(_QWORD, unsigned int);
 __int64 GameRoutine_60a020(_QWORD, _QWORD);
 __int64 GameRoutine_660f80(_QWORD);
-__int64 GameRoutine_6e0f00(_QWORD, _QWORD);
+__int64 GameRoutine_6e0f00(_QWORD, _QWORD, char);
 __int64 GameRoutine_762f30(_QWORD, _QWORD);
 __int64 Stream_Destructor(_QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -21,7 +21,7 @@ extern char GameData_1a9f09e;
 void __attribute__((noreturn)) GameRoutine_12352b0(void);
 void __attribute__((noreturn)) GameRoutine_60a210(_QWORD);
 __int64 RecordSerializer_123cfa0(__int64 a1, __int64 a2);
-__int64 RecordSerializer_123d0b0(__int64 result);
+__int64 RecordSerializer_123d0b0(__int64 result, unsigned int a2);
 __int64 RecordSerializer_123d170(__int64 a1);
 __int64 RecordSerializer_123d420(__int64 a1);
 __int64
@@ -93,11 +93,11 @@ __int64 RecordSerializer_123cfa0(__int64 a1, __int64 a2)
   v13 = *(int*)(a1 + 20);
   *(_DWORD*)(a1 + 20) = v13 + 1;
   *(_BYTE*)(*(_QWORD*)(a1 + 8) + v13) = v11;
-  GameRoutine_6e0f00(a2, a1);
+  GameRoutine_6e0f00(a2, a1, 0);
   return (*(__int64 (**)(__int64, _QWORD))(*(_QWORD*)a1 + 8LL))(a1, 0);
 }
 
-__int64 RecordSerializer_123d0b0(__int64 result)
+__int64 RecordSerializer_123d0b0(__int64 result, unsigned int a2)
 {
   __int64 v1;
   __int64 v2;
@@ -127,7 +127,7 @@ __int64 RecordSerializer_123d0b0(__int64 result)
     }
     *(_DWORD*)(result + 20) = v1 + 2;
     v6 = *(unsigned __int8*)(v2 + v5);
-    v7 = GameRoutine_12adb70(*(unsigned __int8*)(v2 + v5));
+    v7 = GameRoutine_12adb70(*(unsigned __int8*)(v2 + v5), a2);
     v8 = v7;
     v9 = v7;
     v10 = v4 + 416;
@@ -138,7 +138,7 @@ __int64 RecordSerializer_123d0b0(__int64 result)
     if (v4 == 0) {
       return result;
     }
-    v13 = GameRoutine_12adb70(0);
+    v13 = GameRoutine_12adb70(0, a2);
     v8 = v13;
     v9 = v13;
     v10 = v4 + 416;
@@ -383,8 +383,7 @@ void RecordSerializer_123d650(__int64 a1, __int64 a2)
     __int16 v27;
   } v26_;
 
-  v11 = COERCE_AS(__typeof__(v11),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v11 = COERCE_AS(__typeof__(v11), (unsigned long long)(a2));
   v2 = *(_QWORD*)(a1 + 32);
   v3 = *(_QWORD*)(a1 + 40);
   v4 = *(_DWORD*)(a1 + 128);

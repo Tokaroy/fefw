@@ -16,6 +16,105 @@ __int64 std___1___shared_weak_count___release_weak_alt1(__int64) __asm__(
 void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
 void GmapSpotMenuItem_DeletingDestructor(__int64 a1);
+__int64 Manager_136a920(__int64, __int64, int, unsigned int, _BYTE*);
+__int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
+__int64 std___1___shared_weak_count___release_weak_alt2(__int64);
+__int64 std___1___shared_weak_count_lock(__int64);
+__int64 ui_LayoutAccessor_FindPane(__int64*, __int64);
+__int64 ui_LayoutAccessor_SetPaneVisible(__int64 result, __int64, char);
+extern __int64* GameData_212d670[3];
+extern __int64* GameData_212d678[2];
+extern __int64* ui_LayoutAccessor_empty__ptr[3];
+extern __int64 ui_Manager_instance_;
+__int64 game_gmap_167ad50(__int64 a1, _BYTE* a2);
+
+__int64 game_gmap_167ad50(__int64 a1, _BYTE* a2)
+{
+
+#pragma clang fp contract(on)
+
+  __int64 v3;
+  __int64 v5;
+  __int64 v6;
+  atomic_ullong* v7;
+  __int64* v8;
+  __int64 result;
+  __int64 v10;
+  __int64 v11;
+  __int64 v12;
+  atomic_ullong* v13;
+  __int64* v14;
+  __int64 v15;
+  __int64 v16;
+  __int64* v17;
+  __int64* v18;
+
+  v3 = *(_QWORD*)(a1 + 56);
+  if (v3 == 0) {
+    goto LABEL_5;
+  }
+  v5 = std___1___shared_weak_count_lock(v3);
+  if (v5 == 0) {
+    goto LABEL_5;
+  }
+  v6 = v5;
+  v7 = (atomic_ullong*)(v5 + 8);
+  v8 = *(__int64**)(a1 + 48);
+  if (atomic_fetch_add(v7, 0xFFFFFFFFFFFFFFFFLL) == 0) {
+    v17 = v8;
+    (*(void (**)(__int64))(*(_QWORD*)v6 + 16LL))(v6);
+    std___1___shared_weak_count___release_weak_alt2(v6);
+    v8 = v17;
+    if (v17 != nullptr) {
+      goto LABEL_6;
+    }
+    goto LABEL_5;
+  }
+  if (v8 == nullptr) {
+  LABEL_5:
+    v8 = ui_LayoutAccessor_empty__ptr[0];
+  }
+LABEL_6:
+  result = ui_LayoutAccessor_SetPaneVisible((__int64)v8, (__int64)"IconState",
+                                            a2 != nullptr);
+  if (a2 == nullptr) {
+    return result;
+  }
+  v10 = *(_QWORD*)(a1 + 56);
+  if (v10 == 0) {
+    goto LABEL_11;
+  }
+  v11 = std___1___shared_weak_count_lock(v10);
+  if (v11 == 0) {
+    goto LABEL_11;
+  }
+  v12 = v11;
+  v13 = (atomic_ullong*)(v11 + 8);
+  v14 = *(__int64**)(a1 + 48);
+  if (atomic_fetch_add(v13, 0xFFFFFFFFFFFFFFFFLL) == 0) {
+    v18 = v14;
+    (*(void (**)(__int64))(*(_QWORD*)v12 + 16LL))(v12);
+    std___1___shared_weak_count___release_weak_alt2(v12);
+    v14 = v18;
+    if (v18 != nullptr) {
+      goto LABEL_12;
+    }
+    goto LABEL_11;
+  }
+  if (v14 == nullptr) {
+  LABEL_11:
+    v14 = ui_LayoutAccessor_empty__ptr[0];
+  }
+LABEL_12:
+  v15 = ui_LayoutAccessor_FindPane(v14, (__int64)"IconState");
+  if (v15 != 0) {
+    v16 = __dynamic_cast(v15, GameData_212d670[0], GameData_212d678[0], 0);
+  }
+  else {
+    v16 = 0;
+  }
+  return Manager_136a920(ui_Manager_instance_ + 1264, v16, 0, 7u, a2);
+}
 
 bool GmapSpotMenuItem_IsActive(__int64 a1)
 {

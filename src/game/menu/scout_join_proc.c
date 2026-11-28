@@ -11,7 +11,7 @@ extern __int64 fw_memory_g_heap_manager_ptr;
 __n128 ScoutJoinProc_f6ca00_alt1(__int64 a1) __asm__("ScoutJoinProc_f6ca00");
 _QWORD* HubTalkNatives_e13380(__int64, unsigned __int8**, _QWORD*, _QWORD*,
                               __int64, __int64, __int64, __int64);
-__int64 BasicInfo_15e5fa0(void);
+__int64 BasicInfo_15e5fa0(_QWORD*);
 __int64 GameRoutine_120f3d0(__int64 result);
 __int64 GameRoutine_120f3d0_alt1(_QWORD) __asm__("GameRoutine_120f3d0");
 __int64 GameRoutine_166c870(__int64);
@@ -272,7 +272,7 @@ __int64 game_menu_ScoutJoinProc_RunAutoGrowthDialog_closure_Invoke(__int64 a1,
 
   v2 = *a2;
   if (*GameData_2131b20[0] != 0) {
-    BasicInfo_15e5fa0();
+    BasicInfo_15e5fa0(*(_QWORD**)GameData_2131b20[0]);
   }
   v4 = *(_QWORD*)(v2 + 8);
   if (*(_QWORD*)(v4 + 152) != 0) {
@@ -333,7 +333,7 @@ __int64 game_menu_ScoutJoinProc_RunAutoGrowthDialog_closure0_Invoke(__int64 a1)
   int v13;
 
   if (*GameData_2131b20[0] != 0) {
-    BasicInfo_15e5fa0();
+    BasicInfo_15e5fa0(*(_QWORD**)GameData_2131b20[0]);
   }
   v2 = *(_QWORD*)(a1 + 8);
   v11[0] = 9;

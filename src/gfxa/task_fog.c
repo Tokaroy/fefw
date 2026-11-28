@@ -698,14 +698,10 @@ __int64 TaskFog_b65db0(__int64 a1, _QWORD* a2, _QWORD* a3, _QWORD* a4,
   bool v41;
   _BOOL8 v42;
 
-  v18 = COERCE_AS(__typeof__(v18),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v22 = COERCE_AS(__typeof__(v22),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v26 = COERCE_AS(__typeof__(v26),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v37 = COERCE_AS(__typeof__(v37),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v18 = COERCE_AS(__typeof__(v18), (unsigned long long)(a2)),
+  v22 = COERCE_AS(__typeof__(v22), (unsigned long long)(a2)),
+  v26 = COERCE_AS(__typeof__(v26), (unsigned long long)(a2)),
+  v37 = COERCE_AS(__typeof__(v37), (unsigned long long)(a2));
   v10 = *(unsigned __int8*)(*(_QWORD*)a5 + 768LL);
   v11 = *(_DWORD*)(*(_QWORD*)a5 + 764LL);
   v12 = *(_DWORD*)(*(_QWORD*)a5 + 800LL);

@@ -53,8 +53,7 @@ __int64 VATModelEmitter_Unknown3(__int64 a1)
   _QWORD* v29;
   __int64 v30;
 
-  v6 = COERCE_AS(__typeof__(v6),
-                 PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v6 = COERCE_AS(__typeof__(v6), (unsigned long long)(a1));
   if ((*(_BYTE*)(a1 + 467) & 1) != 0) {
     return 0;
   }

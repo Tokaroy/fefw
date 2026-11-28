@@ -8,7 +8,7 @@ struct PseudoSret {
 __int64 GameRoutine_193ab40(_QWORD);
 __int64 GameRoutine_193b240(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_193b3e0(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_a9a7e0(void);
+__int64 GameRoutine_a9a7e0(__int64, __int64**, unsigned int**);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 __int64 nn_os_ConvertToTimeSpan(_QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
@@ -94,7 +94,8 @@ __int64 LODModule_Destructor(__int64 a1)
   v3 = a1 + 40;
   v4 = a1 + 48;
   if (*(_QWORD*)(a1 + 40) != 0 && *(_QWORD*)(a1 + 48) != v2) {
-    GameRoutine_a9a7e0();
+    GameRoutine_a9a7e0(*(_QWORD*)(a1 + 40), (__int64**)v4,
+                       (unsigned int**)(a1 + 72));
     *(_QWORD*)(a1 + 40) = 0;
     GameRoutine_193b240(v4, 0, 0, 0);
     GameRoutine_193b3e0(a1 + 72, 0, 0, 0);

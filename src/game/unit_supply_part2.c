@@ -635,7 +635,8 @@ LABEL_95:
           if (v78_.v79 == nullptr) {
             GameRoutine_60a310();
           }
-          (*(void (**)(int*))(*(_QWORD*)v78_.v79 + 48LL))(v78_.v79);
+          (*(void (**)(int*, __int64*))(*(_QWORD*)v78_.v79 + 48LL))(v78_.v79,
+                                                                    &v80);
           if (v72 == v73) {
             v70 = v78_.v79;
             break;

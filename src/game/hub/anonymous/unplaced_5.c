@@ -87,6 +87,8 @@ __int64 game_hub_anonymous_ce2bc0(__int64* a1, __int64 a2)
     char gap1274_[62];
     __int64 v57;
     __int64 v58;
+    // The memset clears 0x548 bytes, the whole keyboard config.
+    char gap1352_[32];
   } v49_;
   __int64 v59;
   _QWORD v60[2];

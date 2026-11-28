@@ -32,7 +32,6 @@ __int64 nn_pdm_QueryApplicationPlayStatistics_5a1920(__int64 a1, __int64 a2,
   int v11;
   __int64 v12;
   __int64 v14;
-  __int64 v15;
   int v16;
   int v17;
   __int64 v18;
@@ -51,14 +50,9 @@ __int64 nn_pdm_QueryApplicationPlayStatistics_5a1920(__int64 a1, __int64 a2,
   _QWORD v31[2];
   _QWORD v32[4];
   unsigned int v33;
-  __int64 v34;
-  __int64 v35;
-  __int64 v36;
-  __int64 v37;
   unsigned int v38;
   _QWORD v39[2];
   _QWORD v40[2];
-  __int64 vars0;
 
   v4 = a3;
   v38 = 0;
@@ -94,12 +88,6 @@ __int64 nn_pdm_QueryApplicationPlayStatistics_5a1920(__int64 a1, __int64 a2,
     return v38;
   }
   v14 = nn_diag_detail_AbortImpl_plt_858db0(v40);
-  v32[2] = &vars0;
-  v32[3] = v15;
-  v34 = v3;
-  v35 = v4;
-  v36 = a1;
-  v37 = a2;
   v17 = v16;
   v19 = v18;
   v21 = v20;

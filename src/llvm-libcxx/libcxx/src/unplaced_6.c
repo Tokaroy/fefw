@@ -102,7 +102,6 @@ __int64 llvm_libcxx_libcxx_src_7f7c80(__int64 a1, unsigned int a2)
     char v17;
     _BYTE v18[7];
   } v17_;
-  __int64 vars0;
 
   if (a2 != -1) {
     v3 = a2;
@@ -119,7 +118,8 @@ __int64 llvm_libcxx_libcxx_src_7f7c80(__int64 a1, unsigned int a2)
       v14_.v15 = *(_DWORD*)(a1 + 92);
       v8 = (*(__int64 (**)(__int64*, __int64, int*, char**, _BYTE*, char*,
                            __int64*, char**))(v7 + 24))(
-          v5, v6, &v14_.v15, &v16, v14_.v14, &v17_.v17, &vars0, &v16);
+          v5, v6, &v14_.v15, (char**)(&v14_.v15 + 1), v14_.v14, &v17_.v17,
+          (__int64*)(&v17_ + 1), &v16);
       if ((unsigned int)(v8 - 1) >= 2) {
         if (v8 == 3) {
           v17_.v17 = *(_DWORD*)(a1 + 92);

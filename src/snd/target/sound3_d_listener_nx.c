@@ -39,7 +39,6 @@ void Sound3DListenerNX_Destructor(__int64 a1)
   __int64 v8;
   __int64 v9;
   __int64 v10;
-  long double v11;
   __int64 v12;
 
   v3 = *(_DWORD*)(a1 + 8);
@@ -59,16 +58,16 @@ void Sound3DListenerNX_Destructor(__int64 a1)
   v9 = *(_QWORD*)(a1 + 16);
   *(_QWORD*)(a1 + 16) = 0;
   if (v9 != 0) {
-    v8 =
-        (*(__int64 (**)(__int64))(*(_QWORD*)snd_g_memory + 24LL))(snd_g_memory);
+    v8 = (*(__int64 (**)(__int64, __int64))(*(_QWORD*)snd_g_memory + 24LL))(
+        snd_g_memory, v9);
   }
   v10 = GameRoutine_2a1b90(v8);
-  *(__n128*)&v11 = nn_os_UnlockMutex(v10 + 840);
+  nn_os_UnlockMutex(v10 + 840);
   v12 = *(_QWORD*)(a1 + 16);
   *(_QWORD*)(a1 + 16) = 0;
   if (v12 != 0) {
-    (*(void (**)(__int64, long double))(*(_QWORD*)snd_g_memory + 24LL))(
-        snd_g_memory, v11);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)snd_g_memory + 24LL))(
+        snd_g_memory, v12);
   }
 }
 

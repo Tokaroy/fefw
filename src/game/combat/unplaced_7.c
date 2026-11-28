@@ -18,10 +18,10 @@ extern __int64 GameData_2235738;
 float GameRoutine_10a00a0(float, long double, float);
 float game_combat_106aaf0(__int64);
 float game_combat_106aff0(__int64);
-float32x4_t GameRoutine_11029a0(float32x4_t*, float32x4_t result);
+void CombatCharacterLookAt_11029a0(float32x4_t*);
 void GameRoutine_1066e60(_QWORD*);
 void game_combat_1065370(int** a1, double a2, long double a3);
-float32x4_t game_combat_1068090(float32x4_t* a1);
+void game_combat_1068090(float32x4_t* a1);
 
 void game_combat_1065370(int** a1, double a2, long double a3)
 {
@@ -186,7 +186,9 @@ void game_combat_1065370(int** a1, double a2, long double a3)
                                 memory_order_relaxed);
       v10 = *(_QWORD*)(v7 + 40);
       v11 = *(_QWORD*)(v8 + 8) == -1 | v10 == 0;
-      if (v11 || (v12 = *(_QWORD*)(v10 + 80)) == 0 ||
+      if (v11 ||
+          ((void)*(volatile __int64*)(v8 + 8),
+           (v12 = *(_QWORD*)(v10 + 80)) == 0) ||
           (*(_QWORD*)(v12 + 8) != -1 ? (v13 = *(_QWORD*)(v10 + 88) == 0)
                                      : (v13 = true),
            v13 || *(_QWORD*)(v8 + 8) == -1)) {
@@ -268,12 +270,11 @@ void game_combat_1065370(int** a1, double a2, long double a3)
   }
 }
 
-float32x4_t game_combat_1068090(float32x4_t* a1)
+void game_combat_1068090(float32x4_t* a1)
 {
 
 #pragma clang fp contract(off)
   __int64 v3;
-  float32x4_t v4;
   __int64 v6;
   __int64 v7;
 
@@ -281,17 +282,16 @@ float32x4_t game_combat_1068090(float32x4_t* a1)
   GameRoutine_1066e60((float32x4_t*)LANES128(a1[12]).n128_u64);
   game_combat_106aaf0((__int64)&a1[38]);
   if (LANES128(a1[52]).n128_i32[2] < 1) {
-    LANES128(v4).n128_f32[0] = game_combat_106aff0((__int64)&a1[50]);
+    game_combat_106aff0((__int64)&a1[50]);
   }
   else {
     v3 = LANES128(a1[50]).n128_i64[1];
     game_combat_1068f80((void*)((float*)&v6), v3);
     game_combat_106b310((void*)((float*)&v7), (float*)(v3 + 48), (float*)&v6,
                         0x1.99999a0000000p-3f);
-    PSEUDO_LOW_LANE128(v4, n128_u32, v7);
     *(_QWORD*)(LANES128(a1[50]).n128_u64[1] + 48) = v7;
   }
-  return GameRoutine_11029a0(a1 + 31, v4);
+  CombatCharacterLookAt_11029a0(a1 + 31);
 }
 
 #pragma GCC visibility pop

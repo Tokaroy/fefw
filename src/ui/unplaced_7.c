@@ -132,6 +132,8 @@ void ui_1566440(__int64 a1, char a2)
     unsigned __int64 v87;
   } f_;
   __int64* v88;
+  bool v89;
+  __int64 v90;
 
   v2 = game_gameui_Footer_instance_;
   if (game_gameui_Footer_instance_ == 0) {
@@ -237,7 +239,12 @@ void ui_1566440(__int64 a1, char a2)
   ui_1567d70(v78, 1);
   v24 = std___1___shared_weak_count_lock(*(_QWORD*)(v78 + 176));
   v25 = v78;
+  v89 = 1;
   if (v24 != 0) {
+    v90 = *(_QWORD*)(v78 + 168);
+    if (v90 != 0) {
+      v89 = (*(_BYTE*)(v90 + 24) != 0 ? v90 + 152 : 0) != *(_QWORD*)(v78 + 184);
+    }
     if (atomic_fetch_add((atomic_ullong* volatile)(v24 + 8),
                          0xFFFFFFFFFFFFFFFFLL) == 0) {
       v27 = v24;
@@ -245,6 +252,9 @@ void ui_1566440(__int64 a1, char a2)
       std___1___shared_weak_count___release_weak(v27);
     }
     v25 = v78;
+  }
+  if (v89) {
+    (void)*(volatile __int64*)(*(_QWORD*)(v25 + 176) + 8);
   }
   (*(void (**)(_QWORD))(**(_QWORD**)(v25 + 184) + 72LL))(*(_QWORD*)(v25 + 184));
   v28 = game_util_Format("L_KeyHelp%02d", 0);

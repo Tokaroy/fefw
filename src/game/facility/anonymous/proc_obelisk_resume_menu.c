@@ -1752,7 +1752,6 @@ __int64 ProcObeliskResumeMenu_1727400(__int64* a1)
     __int64 v30;
     char* v31;
   } v29_;
-  __int64 vars0;
 
   v1 = *(unsigned __int8*)a1;
   v3 = a1[1];
@@ -1809,7 +1808,7 @@ __int64 ProcObeliskResumeMenu_1727400(__int64* a1)
       v15 = (char*)(result + 24);
     }
     else {
-      v15 = (char*)&vars0 + 1;
+      v15 = (char*)&v29_ + 25;
     }
     if (v7 != 0) {
       result = memmove(v15, v8, v7);

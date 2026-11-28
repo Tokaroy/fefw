@@ -5,7 +5,8 @@
 _QWORD* GameRoutine_654050(_QWORD* result, _QWORD*);
 _QWORD* GameRoutine_6680e0(_QWORD* result, _QWORD*);
 _QWORD* ProcGmapPhaseSeq_14cb560(__int64, __int64, const char**, const char**,
-                                 const char**, __int64, __int64, __int64);
+                                 const char**, __int64, __int64, __int64,
+                                 __int64);
 __int64 BasicMenu_16dea40(__int64 result, char, unsigned __int8,
                           unsigned __int8);
 __int64 BasicMenu_16e2460(_QWORD*, char, char);
@@ -565,9 +566,9 @@ __int64 game_menu_anonymous_173b260(__int64 (*a1)())
   f_.v30 = f_.v29;
   f_.v27[0] = GameData_20b7a28;
   f_.v25[0] = GameData_20b7a28;
-  v4 = (__int64)ProcGmapPhaseSeq_14cb560(v16, (__int64)&f_.v34, &f_.v33,
-                                         &f_.v32, &f_.v31, (__int64)f_.v35,
-                                         (__int64)f_.v29, (__int64)f_.v27);
+  v4 = (__int64)ProcGmapPhaseSeq_14cb560(
+      v16, (__int64)&f_.v34, &f_.v33, &f_.v32, &f_.v31, (__int64)f_.v35,
+      (__int64)f_.v29, (__int64)f_.v27, (__int64)f_.v25);
   if (f_.v26 == f_.v25) {
     v18 = 32;
   }

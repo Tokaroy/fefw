@@ -4,13 +4,13 @@
 
 #pragma GCC visibility push(hidden)
 
-__n64 llvm_libcxx_21_libcxx_include___vector_a6c440(float32x4_t* a1,
-                                                    __int128* a2,
-                                                    float32x4_t* a3);
+float32x4_t llvm_libcxx_21_libcxx_include___vector_a6c440(float32x4_t* a1,
+                                                          __int128* a2,
+                                                          float32x4_t* a3);
 
-__n64 llvm_libcxx_21_libcxx_include___vector_a6c440(float32x4_t* a1,
-                                                    __int128* a2,
-                                                    float32x4_t* a3)
+float32x4_t llvm_libcxx_21_libcxx_include___vector_a6c440(float32x4_t* a1,
+                                                          __int128* a2,
+                                                          float32x4_t* a3)
 {
   float32x4_t v3;
   __int128 v4;
@@ -19,7 +19,7 @@ __n64 llvm_libcxx_21_libcxx_include___vector_a6c440(float32x4_t* a1,
   __int128 v7;
   float v8;
   float v9;
-  __n64 result;
+  float32x4_t result;
   float32x4_t v11;
   float32x4_t v12;
   float32x4_t v13;
@@ -46,8 +46,9 @@ __n64 llvm_libcxx_21_libcxx_include___vector_a6c440(float32x4_t* a1,
                        (float)(COERCE_FLOAT(*a1) *
                                COERCE_FLOAT(*((_QWORD*)a2 + 1)))) +
                (float)(v8 * *((float*)&v6 + 2)));
-  LANES64(result).n64_u64[0] = 0;
-  if (v9 < 0x0.0p+0f) {
+  // Lane 2 says the point is behind the camera.
+  result = (float32x4_t){0, 0, 0x1.0p+0f, 0};
+  if (!(v9 >= 0x0.0p+0f)) {
     v11 = *a3;
     v12 = a3[1];
     v13 = a3[2];
@@ -96,11 +97,12 @@ __n64 llvm_libcxx_21_libcxx_include___vector_a6c440(float32x4_t* a1,
                                                               .n128_f32[1])))) *
                   0x1.0e00000000000p+9f) +
           0x1.0e00000000000p+9f;
-      LANES64(result).n64_f32[0] =
+      result = (float32x4_t){0};
+      LANES128(result).n128_f32[0] =
           (float)((float)((float)(LANES128(v14).n128_f32[0] + v19) * v18) *
                   0x1.e000000000000p+9f) +
           0x1.e000000000000p+9f;
-      LANES64(result).n64_f32[1] = v20;
+      LANES128(result).n128_f32[1] = v20;
     }
   }
   return result;

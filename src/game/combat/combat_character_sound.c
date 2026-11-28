@@ -118,6 +118,7 @@ __int64 game_combat_CombatCharacterSound_CombatCharacterSound(_QWORD* a1,
   *a1 = game_combat_CombatCharacterSound_vtable;
   a1[4] = v4;
   a1[5] = 0;
+  (void)*(volatile __int64*)(v2[10] + 8);
   {
     v5 = *(_QWORD*)(v2[11] + 120LL);
     __asm__ volatile("" ::"r"(v5));
@@ -371,6 +372,7 @@ __int64 CombatCharacterSound_1091c00(__int64 result, int* a2)
         if (*(_QWORD*)(v4 + 8) == -1 || v5 == 0) {
           return std___1___shared_weak_count___release_weak_alt1(v4);
         }
+        (void)*(volatile __int64*)(v4 + 8);
         v7 = *(_QWORD*)(v5 + 80);
         if (v7 == 0) {
           return std___1___shared_weak_count___release_weak_alt1(v4);

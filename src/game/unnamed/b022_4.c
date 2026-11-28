@@ -169,8 +169,7 @@ __int64 GameHr_170c1a0(__int64 result, __int64* a2)
     __int64 v78;
   } v69_;
 
-  v54 = COERCE_AS(__typeof__(v54),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v54 = COERCE_AS(__typeof__(v54), (unsigned long long)(a2));
   v3 = GameData_2262ae0;
   if (GameData_2262ae0 == 0) {
     return result;

@@ -7,7 +7,7 @@ __int64 GameRoutine_155fbe0(_QWORD, _QWORD);
 __int64 GameRoutine_1562cf0(_QWORD, _QWORD);
 __int64 GameRoutine_157e0f0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_15d2910(_QWORD, _QWORD);
-__int64 GameRoutine_16ca2e0(void);
+__int64 GameRoutine_16ca2e0(__int64);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
 extern __int64 GameData_2093420;
 extern __int64 game_TransporterConst_List_instance__ptr[6];
@@ -49,7 +49,7 @@ __int64 EmptyMaterialMenuItem_16c3d30(__int64 a1)
 {
   __int64 v2;
 
-  GameRoutine_16ca2e0();
+  GameRoutine_16ca2e0(a1);
   GameRoutine_1562cf0(a1 + 952, "Menu_09_Header");
   v2 = GameRoutine_155fbe0(a1 + 952, "L_MenuItem_InfoHeader");
   GameRoutine_157e0f0(v2, "MID_Menu_Detail", 0);

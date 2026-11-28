@@ -221,102 +221,102 @@ template <typename T>
   At<U8>(object, 0x41) = 1;
 }
 
-[[gnu::visibility("hidden")]] void GameStub_2b3d70(U64 object, U64 a1, U64 a2) {
-  using Method = void (*)(U64, U64, U64);
+[[gnu::visibility("hidden")]] U64 GameStub_2b3d70(U64 object, U64 a1, U64 a2) {
+  using Method = U64 (*)(U64, U64, U64);
   const U64 target = At<U64>(object, 0x8);
-  At<Method>(At<U64>(target, 0), 0x60)(target, a1, a2);
+  return At<Method>(At<U64>(target, 0), 0x60)(target, a1, a2);
 }
 
-[[gnu::visibility("hidden")]] void GameStub_2b3df0(U64 object, U64 a1, U64 a2,
+[[gnu::visibility("hidden")]] U64 GameStub_2b3df0(U64 object, U64 a1, U64 a2,
     U64 a3) {
-  using Method = void (*)(U64, U64, U64, U64);
+  using Method = U64 (*)(U64, U64, U64, U64);
   const U64 target = At<U64>(object, 0x8);
-  At<Method>(At<U64>(target, 0), 0x20)(target, a1, a2, a3);
+  return At<Method>(At<U64>(target, 0), 0x20)(target, a1, a2, a3);
 }
 
-[[gnu::visibility("hidden")]] void GameStub_2b3e00(U64 object, U64 a1, U64 a2,
+[[gnu::visibility("hidden")]] U64 GameStub_2b3e00(U64 object, U64 a1, U64 a2,
     U64 a3) {
-  using Method = void (*)(U64, U64, U64, U64);
+  using Method = U64 (*)(U64, U64, U64, U64);
   const U64 target = At<U64>(object, 0x8);
-  At<Method>(At<U64>(target, 0), 0x28)(target, a1, a2, a3);
+  return At<Method>(At<U64>(target, 0), 0x28)(target, a1, a2, a3);
 }
 
-[[gnu::visibility("hidden")]] void GameStub_2b3ee0(U64 object, U64 a1, U64 a2) {
-  using Method = void (*)(U64, U64, U64);
+[[gnu::visibility("hidden")]] U64 GameStub_2b3ee0(U64 object, U64 a1, U64 a2) {
+  using Method = U64 (*)(U64, U64, U64);
   const U64 target = At<U64>(object, 0x8);
-  At<Method>(At<U64>(target, 0), 0x70)(target, a1, a2);
+  return At<Method>(At<U64>(target, 0), 0x70)(target, a1, a2);
 }
 
-[[gnu::visibility("hidden")]] void GameStub_2b3f00(U64, U64 other) {
-  using Method = void (*)(U64);
+[[gnu::visibility("hidden")]] U64 GameStub_2b3f00(U64, U64 other) {
+  using Method = U64 (*)(U64);
   const U64 target = At<U64>(other, 0x8);
-  At<Method>(At<U64>(target, 0), 0x80)(target);
+  return At<Method>(At<U64>(target, 0), 0x80)(target);
 }
 
-[[gnu::visibility("hidden")]] void GameStub_2b3f30(U64 object, U64 a1) {
-  using Method = void (*)(U64, U64);
+[[gnu::visibility("hidden")]] U64 GameStub_2b3f30(U64 object, U64 a1) {
+  using Method = U64 (*)(U64, U64);
   const U64 target = At<U64>(object, 0x8);
-  At<Method>(At<U64>(target, 0), 0x98)(target, a1);
+  return At<Method>(At<U64>(target, 0), 0x98)(target, a1);
 }
 
-[[gnu::visibility("hidden")]] void GameStub_5752a0(U64 object, U64 a1, U64 a2,
+[[gnu::visibility("hidden")]] U64 GameStub_5752a0(U64 object, U64 a1, U64 a2,
     U64 a3) {
-  using Method = void (*)(U64, U64, U64, U64);
-  At<Method>(At<U64>(object, 0), 0x40)(object, a1, a2, a3);
+  using Method = U64 (*)(U64, U64, U64, U64);
+  return At<Method>(At<U64>(object, 0), 0x40)(object, a1, a2, a3);
 }
 
-[[gnu::visibility("hidden")]] void GameStub_575370(U64 object, U64 a1, U64 a2,
+[[gnu::visibility("hidden")]] U64 GameStub_575370(U64 object, U64 a1, U64 a2,
     U64 a3) {
-  using Method = void (*)(U64, U64, U64, U64);
-  At<Method>(At<U64>(object, 0), 0x40)(object, a1, a2, a3);
+  using Method = U64 (*)(U64, U64, U64, U64);
+  return At<Method>(At<U64>(object, 0), 0x40)(object, a1, a2, a3);
 }
 
 [[gnu::visibility("hidden")]] void GameStub_5768e0(U64 object) {
   At<U64>(object, 0xc0) = 0;
 }
 
-[[gnu::visibility("hidden")]] void GameStub_57d030(U64 object, U64 a1, U64 a2) {
-  using Method = void (*)(U64, U64, U64);
+[[gnu::visibility("hidden")]] U64 GameStub_57d030(U64 object, U64 a1, U64 a2) {
+  using Method = U64 (*)(U64, U64, U64);
   const U64 target = At<U64>(object, 0x40);
-  At<Method>(At<U64>(target, 0), 0x88)(target, a1, a2);
+  return At<Method>(At<U64>(target, 0), 0x88)(target, a1, a2);
 }
 
-[[gnu::visibility("hidden")]] void GameStub_57d040(U64 object, U64 a1, U64 a2,
+[[gnu::visibility("hidden")]] U64 GameStub_57d040(U64 object, U64 a1, U64 a2,
     U64 a3, U64 a4) {
-  using Method = void (*)(U64, U64, U64, U64, U64);
+  using Method = U64 (*)(U64, U64, U64, U64, U64);
   const U64 target = At<U64>(object, 0x40);
-  At<Method>(At<U64>(target, 0), 0x90)(target, a1, a2, a3, a4);
+  return At<Method>(At<U64>(target, 0), 0x90)(target, a1, a2, a3, a4);
 }
 
-[[gnu::visibility("hidden")]] void GameStub_58e1c0(U64 object, U64 a1, U64 a2) {
-  using Method = void (*)(U64, U64, U64);
-  At<Method>(At<U64>(object, 0), 0x78)(object, a1, a2);
+[[gnu::visibility("hidden")]] U64 GameStub_58e1c0(U64 object, U64 a1, U64 a2) {
+  using Method = U64 (*)(U64, U64, U64);
+  return At<Method>(At<U64>(object, 0), 0x78)(object, a1, a2);
 }
 
-[[gnu::visibility("hidden")]] void GameStub_58e2d0(U64 object, U64 a1, U64 a2) {
-  using Method = void (*)(U64, U64, U64);
-  At<Method>(At<U64>(object, 0), 0x88)(object, a1, a2);
+[[gnu::visibility("hidden")]] U64 GameStub_58e2d0(U64 object, U64 a1, U64 a2) {
+  using Method = U64 (*)(U64, U64, U64);
+  return At<Method>(At<U64>(object, 0), 0x88)(object, a1, a2);
 }
 
-[[gnu::visibility("hidden")]] void GameStub_5974d0(U64 object, U64 a1, U64 a2,
+[[gnu::visibility("hidden")]] U64 GameStub_5974d0(U64 object, U64 a1, U64 a2,
     U64 a3) {
-  using Method = void (*)(U64, U64, U64, U64);
-  At<Method>(At<U64>(object, 0), 0x40)(object, a1, a2, a3);
+  using Method = U64 (*)(U64, U64, U64, U64);
+  return At<Method>(At<U64>(object, 0), 0x40)(object, a1, a2, a3);
 }
 
 [[gnu::visibility("hidden")]] void GameStub_5a5fa0(U64 object) {
   At<U64>(object, 0x38) = 0;
 }
 
-[[gnu::visibility("hidden")]] void GameStub_5af070(U64 object, U64 a1, U64 a2) {
-  using Method = void (*)(U64, U64, U64);
-  At<Method>(At<U64>(object, 0), 0x88)(object, a1, a2);
+[[gnu::visibility("hidden")]] U64 GameStub_5af070(U64 object, U64 a1, U64 a2) {
+  using Method = U64 (*)(U64, U64, U64);
+  return At<Method>(At<U64>(object, 0), 0x88)(object, a1, a2);
 }
 
-[[gnu::visibility("hidden")]] void GameStub_5b24d0(U64 object, U64 a1, U64 a2,
+[[gnu::visibility("hidden")]] U64 GameStub_5b24d0(U64 object, U64 a1, U64 a2,
     U64 a3, U64 a4) {
-  using Method = void (*)(U64, U64, U64, U64, U64);
-  At<Method>(At<U64>(object, 0), 0x10)(object, a1, a2, a3, a4);
+  using Method = U64 (*)(U64, U64, U64, U64, U64);
+  return At<Method>(At<U64>(object, 0), 0x10)(object, a1, a2, a3, a4);
 }
 
 [[gnu::visibility("hidden")]] void GameStub_5fc180(U64 object) {

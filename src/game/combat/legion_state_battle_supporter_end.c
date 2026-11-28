@@ -154,7 +154,6 @@ LegionStateBattleSupporterEnd_Unknown6(PSEUDO_X8 x8_)
 {
   _QWORD* a1 = (_QWORD*)PSEUDO_X8_VALUE(x8_);
   _QWORD v2[2];
-  __int64 vars0;
 
   a1[1] = 0;
   a1[2] = 0;
@@ -162,7 +161,7 @@ LegionStateBattleSupporterEnd_Unknown6(PSEUDO_X8 x8_)
   v2[0] = 0xA00000003LL;
   v2[1] = 0x3200000000LL;
   {
-    GameRoutine_e3b8e0(a1, v2, &vars0, 2);
+    GameRoutine_e3b8e0(a1, v2, v2 + 2, 2);
     return;
   }
 }

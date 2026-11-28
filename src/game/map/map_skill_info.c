@@ -33,7 +33,7 @@ __int64* MapSkillInfo_17ceb30(__int64* result, _QWORD* a2);
 __int64 MapSkillInfo_Unknown5(__int64 result);
 __int64 LayoutAccessor_155e830(_QWORD, _QWORD);
 __int64 LayoutAccessor_1562cf0(_QWORD, _QWORD);
-__int64 LayoutAccessor_15636c0(_QWORD, _QWORD, _QWORD);
+__int64 LayoutAccessor_15636c0(_QWORD, _QWORD, _QWORD, float);
 __int64 ui_LayoutAccessor_Setup_155dea0(_QWORD, _QWORD);
 extern __int64 (*game_map_MapSkillInfo_SkillParts_vtable[])();
 __int64 MapSkillInfo_17cecb0(__int64 result);
@@ -45,7 +45,7 @@ __attribute__((swiftcall)) void snd_playAt_ff5f0(PSEUDO_X8, _QWORD, _QWORD,
 __attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, _QWORD, _QWORD,
                                                _QWORD, _QWORD, _QWORD, _QWORD,
                                                double, float);
-__int64 GameRoutine_17cece0(void);
+__int64 GameRoutine_17cece0(__int64, __int64, char, char, __int64);
 __int64 GameRoutine_18c63a0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_6fb960(_QWORD, _QWORD);
 __int64 snd_Fade_Destroy_Fade(_QWORD);
@@ -575,7 +575,7 @@ __int64 MapSkillInfo_17ce980(__int64 result, __int64 a2, char a3, __int64 a4)
     else {
       v14 = "SE_SYS_Telop_SkillActive_Player";
     }
-    GameRoutine_17cece0();
+    GameRoutine_17cece0(result, a2, (a3 & 1), 0, a4);
     snd_Fade_Fade_10c830(v19, 0.0f);
     snd_play_ff2d0((void*)(v17), v14, v14, v19, 0, 65537, 0, 0.0f, 1.0f);
   }
@@ -727,7 +727,7 @@ __int64 MapSkillInfo_17cf0c0(__int64 a1, _QWORD* a2)
     ui_LayoutAccessor_Setup_155dea0(a1 + 8, v5);
   }
   LayoutAccessor_1562cf0(v2, "Out");
-  LayoutAccessor_15636c0(v2, "Out", 0);
+  LayoutAccessor_15636c0(v2, "Out", 0, 0x1.4000000000000p+4f);
   return LayoutAccessor_155e830(v2, 0);
 }
 

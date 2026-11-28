@@ -5,7 +5,7 @@ extern __int64 (*SdkData_e846c0[])();
 __int64 SdkRoutine_64b750(__int64 result, __int64, __int64);
 __int64 SdkRoutine_6a0ba0(_QWORD);
 __int64 SdkRoutine_838aa0(_QWORD);
-__int64 SdkRoutine_845240(void);
+__int64 SdkRoutine_845240(__int64, char*);
 __int64 SdkRoutine_857810(_QWORD);
 __int64 SdkRoutine_8578d0(_QWORD);
 __int64 SdkRoutine_857e60(_QWORD);
@@ -344,7 +344,7 @@ __int64 SdkHr_8387c0(_QWORD* a1)
   *((_DWORD*)v20 + 3) = v6;
   *(_WORD*)(v20 + 9) = v21 & 0xF000 | 0x540;
   *(_QWORD*)v20 = SdkData_e846c0;
-  v22 = SdkRoutine_845240();
+  v22 = SdkRoutine_845240((__int64)a1, v20);
   if ((char*)v22 == v20) {
     return (__int64)v20;
   }

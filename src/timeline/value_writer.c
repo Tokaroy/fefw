@@ -5,7 +5,7 @@
 __int64 Value_2ad0(_QWORD);
 __int64 Value_33e0(_QWORD, _QWORD);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
-__int64 timeline_OutputStream_Write(_QWORD);
+__int64 timeline_OutputStream_Write(_QWORD, __int64, __int64);
 extern unsigned int GameData_1b37d88[29];
 int** ValueWriter_4ff0(int** result);
 int** ValueWriter_5280(int** result);
@@ -91,7 +91,8 @@ int** ValueWriter_4ff0(int** result)
         v20 = result;
         v21 = *((_QWORD*)v1 + 1);
         *((_QWORD*)v1 + 10) = v1 + 22;
-        v22 = timeline_OutputStream_Write(v21);
+        v22 = timeline_OutputStream_Write(v21, ((__int64)(v1)) + 88,
+                                          (__int64)&v19[-((__int64)(v1)) - 88]);
         result = v20;
         if ((v22 & 1) == 0) {
           goto LABEL_25;
@@ -246,7 +247,8 @@ int** ValueWriter_5280(int** result)
         v20 = result;
         v21 = *((_QWORD*)v1 + 1);
         *((_QWORD*)v1 + 10) = v1 + 22;
-        v22 = timeline_OutputStream_Write(v21);
+        v22 = timeline_OutputStream_Write(v21, ((__int64)(v1)) + 88,
+                                          (__int64)&v19[-((__int64)(v1)) - 88]);
         result = v20;
         if ((v22 & 1) == 0) {
           goto LABEL_24;

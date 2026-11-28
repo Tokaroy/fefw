@@ -7,7 +7,7 @@ _QWORD* GameRoutine_1890220(__int64, int, int, int, char, char, int);
 _QWORD* GameRoutine_1890420(__int64, int, int, int, char);
 _QWORD* StatusNum_1890080(__int64);
 __int64 GameRoutine_174d670(_QWORD);
-__int64 GameRoutine_174d800(float, float);
+__int64 GameRoutine_174d800(__int64, float, float);
 __int64 GameRoutine_18aba70(_QWORD, _QWORD);
 __int64 LayoutAccessor_15730d0(_QWORD, _QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
@@ -425,7 +425,7 @@ __int64 StatusLV_18a30a0(__int64 result, __int64 a2)
         if (v20 != 0) {
           v21 = v20;
           if (v22 != 0) {
-            GameRoutine_174d800(v16, v16);
+            GameRoutine_174d800(v22, v16, v16);
           }
           if (atomic_fetch_add((atomic_ullong* volatile)(v21 + 8),
                                0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -603,7 +603,7 @@ LABEL_58:
     if (v33 != 0) {
       v34 = v33;
       if (v35 != 0) {
-        GameRoutine_174d800(v29, v29);
+        GameRoutine_174d800(v35, v29, v29);
       }
       if (atomic_fetch_add((atomic_ullong* volatile)(v34 + 8),
                            0xFFFFFFFFFFFFFFFFLL) == 0) {

@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_7c9580(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_7c9660(_QWORD, _QWORD, _QWORD);
+__int64 GameRoutine_7c9660(_QWORD, _QWORD, _QWORD, __int64);
 __int64 GameRoutine_7c9850(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_7ca100(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_7ca1f0(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -681,7 +681,7 @@ unsigned __int64 map_terrain_SetTrickItem(unsigned int a1, unsigned int a2,
                 if (v12[3] != 0) {
                   v15 = GameData_212cfb8[0];
                   result = GameRoutine_7c9660(
-                      *(_QWORD*)(*GameData_212cfb8[0] + 16), a1, a2);
+                      *(_QWORD*)(*GameData_212cfb8[0] + 16), a1, a2, v12[3]);
                   if ((result & 1) != 0) {
                     result = GameRoutine_7d5160(*(_QWORD*)(*v15 + 16), 1);
                     if (GameData_22400f8 != 0 &&
@@ -1074,9 +1074,9 @@ unsigned __int64 map_terrain_SetTargetByPid(int a1, int a2, __int64 a3)
                   if (v20[2] == result) {
                   LABEL_32:
                     if (v20[3] != 0) {
-                      result = (*(__int64 (**)(__int64))(
+                      result = (*(__int64 (**)(__int64, __int64))(
                           *(_QWORD*)(v13 + 144LL * (unsigned int)v12) + 632LL))(
-                          v13 + 144LL * (unsigned int)v12);
+                          v13 + 144LL * (unsigned int)v12, v20[3]);
                       v23 = *GameData_21309c8[0];
                       if (*GameData_21309c8[0] != 0 &&
                           *(_BYTE*)(v23 + 8) == 1 &&
@@ -1185,9 +1185,9 @@ unsigned __int64 map_terrain_SetTargetBySid(int a1, int a2, __int64 a3)
                   if (v20[2] == result) {
                   LABEL_32:
                     if (v20[3] != 0) {
-                      result = (*(__int64 (**)(__int64))(
+                      result = (*(__int64 (**)(__int64, __int64))(
                           *(_QWORD*)(v13 + 144LL * (unsigned int)v12) + 640LL))(
-                          v13 + 144LL * (unsigned int)v12);
+                          v13 + 144LL * (unsigned int)v12, v20[3]);
                       v23 = *GameData_21309c8[0];
                       if (*GameData_21309c8[0] != 0 &&
                           *(_BYTE*)(v23 + 8) == 1 &&

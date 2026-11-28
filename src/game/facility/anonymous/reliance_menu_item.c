@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_16ed000(void);
+__int64 GameRoutine_16ed000(__int64);
 __int64 GameRoutine_16ee370(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_16ee520(_QWORD);
 __int64 GameRoutine_ffc660(_QWORD, _QWORD);
@@ -30,7 +30,7 @@ __int64 RelianceMenuItem_Unknown55_15f4e70(__int64 a1)
   __int64 v4;
   char v5;
 
-  GameRoutine_16ed000();
+  GameRoutine_16ed000(a1);
   result = *(_QWORD*)(a1 + 56);
   if (result != 0) {
     result = std___1___shared_weak_count_lock(result);

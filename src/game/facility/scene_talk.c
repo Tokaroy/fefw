@@ -201,8 +201,7 @@ void game_facility_SceneTalk_Args_Args(unsigned __int8* a1, __int64 a2,
   } v80_;
   __int64 v83;
 
-  v55 = COERCE_AS(__typeof__(v55),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v55 = COERCE_AS(__typeof__(v55), (unsigned long long)(a2));
   if (a3 >= 0xFFFFFFFFFFFFFFF7LL) {
     String_60a1d0_alt1(),
         v55 = COERCE_AS(__typeof__(v55),

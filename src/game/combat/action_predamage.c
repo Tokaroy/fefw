@@ -82,7 +82,8 @@ void ActionPredamage_Unknown6(__int64 a1)
                               memory_order_relaxed);
     v7 = *(_QWORD*)(v5 + 40);
     v8 = *(_QWORD*)(v6 + 8) == -1 || v7 == 0;
-    if (v8 || (v9 = *(_QWORD*)(v7 + 80)) == 0 ||
+    if (v8 ||
+        ((void)*(volatile __int64*)(v6 + 8), (v9 = *(_QWORD*)(v7 + 80)) == 0) ||
         (*(_QWORD*)(v9 + 8) != -1 ? (v10 = *(_QWORD*)(v7 + 88) == 0)
                                   : (v10 = true),
          v10)) {

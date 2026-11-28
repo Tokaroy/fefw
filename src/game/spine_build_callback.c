@@ -15,7 +15,7 @@ __int64 game_191ce20();
 __int64 nn_mem_StandardAllocator_Free(_QWORD);
 __int64 spine_Skeleton_getSlots(_QWORD);
 __int64 spine_Skeleton_setPosition(double, float);
-__int64 spine_Skeleton_setScaleX(void);
+__int64 spine_Skeleton_setScaleX(__int64);
 __int64 spine_Skeleton_setScaleY(_QWORD, float);
 extern __int64 (*GameData_21107b0[])();
 extern __int64 fw_memory_g_heap_manager_ptr;
@@ -168,7 +168,7 @@ void SpineBuildCallback_Unknown2(__int64 a1, int a2, __int64 a3, char a4)
                     *(_BYTE*)(a3 + 1041) == 1)) {
       if (*(_QWORD*)(a3 + 96) != 0) {
         LODWORD(v72) = HIDWORD(*(_QWORD*)(a1 + 40));
-        spine_Skeleton_setScaleX();
+        spine_Skeleton_setScaleX(v9);
         spine_Skeleton_setScaleY(*(_QWORD*)(a3 + 96), v72);
       }
     }

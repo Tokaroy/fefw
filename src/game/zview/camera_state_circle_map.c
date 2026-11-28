@@ -4,7 +4,7 @@
 
 __int64 GameRoutine_a7fda0(_QWORD, _QWORD);
 __int64 GameRoutine_d21160(_QWORD);
-__int64 GameRoutine_d470a0(void);
+__int64 GameRoutine_d470a0(__int64);
 extern __int64 GameData_212dc38[7];
 extern __int64 GameData_220b6f0;
 float CameraStateCircleMap_Unknown2(__int64 a1);
@@ -46,7 +46,7 @@ __int64 CameraStateCircleMap_Unknown3(__int64 a1)
   float v5;
   float v6;
 
-  GameRoutine_d470a0();
+  GameRoutine_d470a0(a1);
   v2 = *(_QWORD*)(GameData_220b6f0 + 56);
   if (v2 == 0 || (*(_BYTE*)(v2 + 387) & 0x80) != 0) {
     *(_DWORD*)(a1 + 588) = 1056964608;

@@ -5,7 +5,7 @@
 __int64 GameRoutine_65f240(_QWORD, _QWORD);
 __int64 GameRoutine_65f570(_QWORD, _QWORD);
 __int64 GameRoutine_713120(_WORD*, __int64, __int64, char);
-__int64 game_HasActiveSkill_843420(_QWORD);
+__int64 game_HasActiveSkill_843420(_QWORD, __int64);
 __int64 game_UnitItem_Deserialize(_QWORD, _QWORD);
 extern _UNKNOWN GameData_1b47d74;
 extern _UNKNOWN* GameData_212c8a8;
@@ -735,7 +735,8 @@ __int64 game_UnitItemList_EachItem_lambda0_Invoke_713e30(__int64 result,
     if (v4 == 0) {
       GameRoutine_60a310((unsigned __int8)v4, a2, a3, a4);
     }
-    return (*(__int64 (**)(__int64))(*(_QWORD*)v4 + 48LL))(v4);
+    return (*(__int64 (**)(__int64, __int64))(*(_QWORD*)v4 + 48LL))(
+        v4, (__int64)a2);
   }
   return result;
 }
@@ -752,7 +753,8 @@ __int64 game_UnitItemList_EachItem_lambda0_Invoke_713f80(__int64 result,
     if (v4 == 0) {
       GameRoutine_60a310((unsigned __int8)v4, a2, a3, a4);
     }
-    return (*(__int64 (**)(__int64))(*(_QWORD*)v4 + 48LL))(v4);
+    return (*(__int64 (**)(__int64, __int64))(*(_QWORD*)v4 + 48LL))(
+        v4, (__int64)a2);
   }
   return result;
 }
@@ -768,7 +770,7 @@ __int64 game_UnitItemList_EachAccouted_lambda0_Invoke(__int64 result,
     if (v4 == 0) {
       GameRoutine_60a310((unsigned __int8)v4, a2, a3, a4);
     }
-    return (*(__int64 (**)(__int64))(*(_QWORD*)v4 + 48LL))(v4);
+    return (*(__int64 (**)(__int64, __int64))(*(_QWORD*)v4 + 48LL))(v4, a2);
   }
   return result;
 }
@@ -779,7 +781,7 @@ __int64 game_UnitItemList_UpdateMagic_lambda0_Invoke(__int64 a1, _DWORD* a2)
   __int64 result;
 
   v3 = *(_WORD**)(a1 + 8);
-  result = game_HasActiveSkill_843420(a2);
+  result = game_HasActiveSkill_843420(a2, *(_QWORD*)(a1 + 16));
   if ((result & 1) != 0) {
     result = GameRoutine_713120(
         v3,

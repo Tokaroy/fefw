@@ -2,8 +2,8 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_16d650(void);
-__int64 GameRoutine_2af320(void);
+__int64 GameRoutine_16d650(_QWORD*);
+__int64 GameRoutine_2af320(__int64);
 __int64 nn_os_InitializeMutex(_QWORD, _QWORD, _QWORD);
 __int64 snd_coef_BiQuadCoef_setType(_QWORD, _QWORD);
 extern __int64 GameData_2134740[19];
@@ -55,7 +55,7 @@ __int64 Biquad_16cf50(__int64 a1)
   __int64 v5;
   void (***v6)(_QWORD);
 
-  GameRoutine_2af320();
+  GameRoutine_2af320(a1);
   v2 = GameData_2134740[0];
   *(_WORD*)(a1 + 128) = 0;
   *(_QWORD*)(a1 + 104) = 0;
@@ -70,7 +70,7 @@ __int64 Biquad_16cf50(__int64 a1)
   v4 = snd_g_memory_ptr[0];
   v5 = (*(__int64 (**)(_QWORD, __int64, __int64))(
       **(_QWORD**)snd_g_memory_ptr[0] + 16LL))(*snd_g_memory_ptr[0], 24, 32);
-  GameRoutine_16d650();
+  GameRoutine_16d650((_QWORD*)v5);
   v6 = (void (***)(_QWORD))*v3;
   *v3 = v5;
   if (v6 != nullptr) {

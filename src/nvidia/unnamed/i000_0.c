@@ -356,8 +356,6 @@ __int64 CudaDriverHr_76be0(__int64 result)
   __int64 v6;
   _QWORD* v7;
   __int64 v8;
-  __int64 vars0;
-  __int64 _28;
 
   if (result != 0) {
     v1 = (_QWORD*)result;
@@ -392,7 +390,6 @@ __int64 CudaDriverHr_76be0(__int64 result)
     v7 = v1;
     v8 = v1[18];
     if (v8 != 0) {
-      vars0 = _28;
       CudaDriverRoutine_222a80(v8, CudaDriverRoutine_1a1060, 0);
       v7 = v1;
       v1[18] = 0;

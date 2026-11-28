@@ -323,10 +323,8 @@ __int64 timeline_c1a0(__int64 a1, unsigned int* a2, unsigned __int64 a3,
   } v24_;
   unsigned int* v26[2];
 
-  v17 = COERCE_AS(__typeof__(v17),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v23 = COERCE_AS(__typeof__(v23),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v17 = COERCE_AS(__typeof__(v17), (unsigned long long)(a2)),
+  v23 = COERCE_AS(__typeof__(v23), (unsigned long long)(a2));
   v24_.v24 = a2;
   v24_.v25 = a3;
   v6 = *a2;

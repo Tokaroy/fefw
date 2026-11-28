@@ -1469,6 +1469,7 @@ __int64 llvm_libcxx_21_libcxx_include___functional_10d1c30(__int64 a1,
   v10 = *a2;
   v4 = *(_QWORD**)(v2 + 40);
   f_.v7 = (float)v3 / 0x1.e000000000000p+5f;
+  (void)*(volatile __int64*)(*(_QWORD*)(v2 + 32) + 8);
   f_.v9 = f_.v8;
   f_.v8[0] = GameData_200aff0;
   f_.v8[1] = &v10;

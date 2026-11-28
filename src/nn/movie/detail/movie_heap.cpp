@@ -149,6 +149,50 @@ inline AllocatorInfo* GetCurrentAllocatorInfo() {
     HeapMemoryManager::GetInstance().GetCurrentHeap());
 }
 
+inline void* ReallocateMemory(void* address, size_t size,
+  AllocatorInfo* allocatorInfo) {
+  void* result = nullptr;
+  switch (allocatorInfo->type) {
+    case AllocatorType_StandardAllocator:
+      result = allocatorInfo->allocator->Reallocate(address, size);
+      break;
+    case AllocatorType_ExpHeap:
+      // A block that cannot be resized in place is freed before the new one
+      // is allocated, so its contents are not copied.
+      if (lmem::ResizeExpHeapBlock(*allocatorInfo->pExpHeap, address,
+        size) == size) {
+        result = address;
+      }
+      else {
+        lmem::FreeToExpHeap(*allocatorInfo->pExpHeap, address);
+        result = lmem::AllocateFromExpHeap(*allocatorInfo->pExpHeap, size);
+      }
+      break;
+    case AllocatorType_StandardLibrary:
+      result = realloc(address, size);
+      break;
+    case AllocatorType_Callback: {
+      AllocatorCallbacks* callbacks = allocatorInfo->pCallbacks;
+      if (callbacks->reallocate != nullptr) {
+        result = callbacks->reallocate(address, size, callbacks->userData);
+      }
+      break;
+    }
+    default:
+      break;
+  }
+
+  if (HeapMemoryManager::GetInstance().IsStatisticsEnabled()) {
+    const uintptr_t value = reinterpret_cast<uintptr_t>(result);
+    if (allocatorInfo->blockSize != 0 &&
+      allocatorInfo->blockSize == value - allocatorInfo->firstAddress) {
+      ++allocatorInfo->blockCount;
+    }
+    UpdateUsage(allocatorInfo);
+  }
+  return result;
+}
+
 }
 
 }
@@ -171,6 +215,19 @@ void* MovieCalloc(size_t count, size_t size) {
     memset(address, 0, total);
   }
   return address;
+}
+
+void* nn_movie_detail_4c3390(void* address, size_t size);
+
+// MergeFunctions left MovieRealloc as a branch to the identical function
+// after it.
+void* MovieRealloc(void* address, size_t size) {
+  return nn_movie_detail_4c3390(address, size);
+}
+
+void* nn_movie_detail_4c3390(void* address, size_t size) {
+  return nn::movie::detail::ReallocateMemory(address, size,
+    GetCurrentAllocatorInfo());
 }
 
 void* MovieAlignedAlloc(size_t alignment, size_t size) {

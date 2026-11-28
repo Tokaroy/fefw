@@ -26,6 +26,40 @@ game_ProcList_Tick_9bd2e0_alt1(__int64,
                                __int64) __asm__("game_ProcList_Tick_9bd2e0");
 int __cxa_guard_acquire_alt1(__int64) __asm__("__cxa_guard_acquire");
 void __cxa_guard_release_alt1(__int64) __asm__("__cxa_guard_release");
+__int64 ProcInst_657850(__int64, __int64, __int64, char, __int64);
+__int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
+__int64 game_ProcInst_Register(__int64);
+extern _UNKNOWN GameData_21c6868;
+extern __int64 (*game_anonymous_ProcSkipWait_vtable[])();
+extern __int64 GameData_212c608[2];
+extern __int64 GameData_21c67b0;
+extern __int64 GameData_21c67b8;
+extern __int64 GameData_21c67c0;
+extern __int64 GameData_21c67d0;
+extern __int64 GameData_21c67e0;
+extern __int64 GameData_21c67f0;
+extern __int64 GameData_21c67f8;
+extern __int64 GameData_21c6800;
+extern __int64 GameData_21c6810;
+extern __int64 GameData_21c6820;
+extern __int64 GameData_21c6830;
+extern __int64 GameData_21c6838;
+extern __int64 GameData_21c6840;
+extern __int64 GameData_21c6850;
+extern __int64 GameData_21c6860;
+extern __int64 fw_memory_g_heap_manager_ptr;
+extern char GameData_21c67a8;
+extern char GameData_21c67e8;
+extern char GameData_21c6828;
+extern int GameData_21c67c8;
+extern int GameData_21c67d8;
+extern int GameData_21c6808;
+extern int GameData_21c6818;
+extern int GameData_21c6848;
+extern int GameData_21c6858;
+int __cxa_guard_acquire_alt2(__int64);
+void __cxa_guard_release_alt2(__int64);
+__int64 game_868450(__int64 a1);
 
 __int64 game_GameSkip_TryWaitBind(__int64 a1)
 {
@@ -123,6 +157,100 @@ __int64 game_GameSkip_TryWaitBind(__int64 a1)
     }
   }
   return v4;
+}
+
+__int64 game_868450(__int64 a1)
+{
+
+#pragma clang fp contract(on)
+
+  __int64 v1;
+  int v2;
+  __int64 v5;
+  __int64 v6;
+  __int64 v7;
+  int v8;
+
+  v1 = game_ProcGameSkipView_instance_;
+  if (game_ProcGameSkipView_instance_ == 0) {
+    return 0;
+  }
+  v2 = *(_DWORD*)(game_ProcGameSkipView_instance_ + 156);
+  if ((v2 & 1) != 0) {
+    return 0;
+  }
+  if (*(_BYTE*)(game_ProcGameSkipView_instance_ + 152) != 0) {
+    if (*(unsigned __int8*)(game_ProcGameSkipView_instance_ + 152) > 2u) {
+      return 0;
+    }
+  }
+  else {
+    *(_BYTE*)(game_ProcGameSkipView_instance_ + 152) = 1;
+    *(_DWORD*)(v1 + 156) = v2 & 0xFFFFFFFC;
+  }
+  v5 = fw_memory_HeapManager_Allocate(*(_QWORD*)fw_memory_g_heap_manager_ptr,
+                                      152, 16, 0);
+  v6 = GameData_212c608[0];
+  *(_QWORD*)(v5 + 96) = 0;
+  *(_QWORD*)(v5 + 104) = 0;
+  *(_QWORD*)(v5 + 112) = 0;
+  *(_QWORD*)(v5 + 120) = 0;
+  *(_QWORD*)(v5 + 128) = 0;
+  *(_WORD*)(v5 + 136) = 0;
+  *(_QWORD*)(v5 + 16) = 0;
+  *(_QWORD*)(v5 + 24) = "NULL";
+  *(_QWORD*)(v5 + 138) = 0;
+  *(_QWORD*)(v5 + 144) = 0;
+  *(_QWORD*)(v5 + 32) = 0;
+  *(_QWORD*)(v5 + 40) = 0;
+  *(_QWORD*)(v5 + 48) = 0;
+  *(_QWORD*)(v5 + 56) = 0;
+  *(_QWORD*)(v5 + 64) = 0;
+  *(_QWORD*)(v5 + 72) = 0;
+  *(_QWORD*)(v5 + 80) = 0;
+  *(_QWORD*)(v5 + 88) = 0;
+  *(_QWORD*)v5 = v6 + 16;
+  *(_QWORD*)(v5 + 8) = 0;
+  game_ProcInst_Register(v5);
+  v7 = v5;
+  *(_QWORD*)v5 = game_anonymous_ProcSkipWait_vtable;
+  if ((atomic_load_explicit((atomic_uchar* volatile)&GameData_21c6868,
+                            memory_order_acquire) &
+       1) == 0) {
+    v8 = __cxa_guard_acquire_alt2((__int64)&GameData_21c6868);
+    v7 = v5;
+    if (v8 != 0) {
+      GameData_21c67a8 = 3;
+      GameData_21c67d0 = 0;
+      GameData_21c67d8 = 0;
+      GameData_21c67e0 = 0;
+      GameData_21c67b0 = 0;
+      GameData_21c67b8 = 0;
+      GameData_21c67c0 = 0;
+      GameData_21c67c8 = 0;
+      GameData_21c6808 = 0;
+      GameData_21c6810 = 0;
+      GameData_21c6818 = 0;
+      GameData_21c6820 = 0;
+      GameData_21c6828 = 0;
+      GameData_21c6850 = 0;
+      GameData_21c6858 = 0;
+      GameData_21c6860 = 0;
+      GameData_21c6848 = 0;
+      GameData_21c6838 = 0;
+      GameData_21c6840 = 0;
+      GameData_21c6830 = 0;
+      GameData_21c67e8 = 14;
+      GameData_21c67f0 = 0;
+      GameData_21c67f8 = 16;
+      GameData_21c6800 = 1;
+      __cxa_guard_release_alt2((__int64)&GameData_21c6868);
+      v7 = v5;
+    }
+  }
+  ProcInst_657850(v7, (__int64)&GameData_21c67a8, (__int64)"ProcSkipWait", 1,
+                  a1);
+  return 0;
 }
 
 __int64 game_GameSkip_TryWaitBind_lambda0_Invoke()

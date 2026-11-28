@@ -4,7 +4,7 @@
 
 __int64 GameRoutine_10c5990(__int64, char);
 __int64 GameRoutine_d60750(_QWORD);
-__int64 GameRoutine_df4e10(void);
+__int64 GameRoutine_df4e10(__int64);
 __int64 GameRoutine_e18130(_QWORD);
 extern __int64 GameData_212dbb8[9];
 __int64 StatePatrol_Unknown3(__int64 a1);
@@ -12,8 +12,11 @@ __int64 StatePatrol_Unknown4(__int64 result);
 
 __int64 StatePatrol_Unknown3(__int64 a1)
 {
-  *(_BYTE*)(*(_QWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 8) + 8LL) + 88LL) + 9LL) = 1;
-  return GameRoutine_df4e10();
+  __int64 v1;
+
+  v1 = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 8) + 8LL) + 88LL);
+  *(_BYTE*)(v1 + 9) = 1;
+  return GameRoutine_df4e10(v1);
 }
 
 __int64 StatePatrol_Unknown4(__int64 result)

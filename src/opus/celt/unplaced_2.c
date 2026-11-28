@@ -6,16 +6,16 @@ __int64 ec_dec_uint(_QWORD, _QWORD);
 __int64 ec_enc_uint(_QWORD, _QWORD, _QWORD);
 __int64 memset_plt(_QWORD, _QWORD, _QWORD);
 extern _UNKNOWN* MovieData_c0358;
-unsigned __int8 opus_celt_29540(__int64 result, __int16* a2, unsigned int a3,
-                                unsigned int a4, int a5, __int16* a6,
-                                _DWORD* a7, int a8);
+void opus_celt_29540(__int64 result, __int16* a2, unsigned int a3,
+                     unsigned int a4, int a5, __int16* a6,
+                     _DWORD* a7, int a8);
 __int64 opus_celt_37120(__int64 a1, int a2, int a3, __int64 a4);
 __int64 opus_celt_372e0(_DWORD* a1, int a2, int a3, __int64 a4);
 __int64* opus_celt_39680(__int64* result, int* a2, int a3, int a4);
 
-unsigned __int8 opus_celt_29540(__int64 result, __int16* a2, unsigned int a3,
-                                unsigned int a4, int a5, __int16* a6,
-                                _DWORD* a7, int a8)
+void opus_celt_29540(__int64 result, __int16* a2, unsigned int a3,
+                     unsigned int a4, int a5, __int16* a6,
+                     _DWORD* a7, int a8)
 {
   unsigned __int64 v11;
   __int16* v14;
@@ -225,7 +225,7 @@ unsigned __int8 opus_celt_29540(__int64 result, __int16* a2, unsigned int a3,
   __int64 v218;
   __int64 v219;
   __int64 v220;
-  _DWORD* v221;
+  int* v221;
   __int16* v222;
   __int16* v223;
   int v224;
@@ -390,7 +390,7 @@ unsigned __int8 opus_celt_29540(__int64 result, __int16* a2, unsigned int a3,
   LABEL_203:
     *a7 = v17;
     a7[1] = v16;
-    return result;
+    return;
   }
   v22 = 4LL * (int)a3;
   v279_.v280 = (char*)__builtin_alloca((v22 + 15) & 0xFFFFFFFFFFFFFFF0LL);
@@ -686,7 +686,7 @@ unsigned __int8 opus_celt_29540(__int64 result, __int16* a2, unsigned int a3,
       a7[v80++] = v11;
       ++v14;
       if (v80 == v81) {
-        return result;
+        return;
       }
     }
   }
@@ -784,7 +784,7 @@ unsigned __int8 opus_celt_29540(__int64 result, __int16* a2, unsigned int a3,
           v61 = v14;
           do {
             v59 += 4;
-            v62 = (*v60 + 2048) >> 12;
+            v62 = (int)(*v60 + 2048) >> 12;
             if (v62 <= -32768) {
               v62 = -32768;
             }
@@ -885,7 +885,7 @@ unsigned __int8 opus_celt_29540(__int64 result, __int16* a2, unsigned int a3,
       ++v14;
       v15 = v28;
       if (v27 == v29) {
-        return result;
+        return;
       }
     }
   }
@@ -973,7 +973,7 @@ unsigned __int8 opus_celt_29540(__int64 result, __int16* a2, unsigned int a3,
     LABEL_221:
       a7[v192] = v201;
       if ((unsigned int)v24 >= 8) {
-        v221 = v279_.v280;
+        v221 = (int*)v279_.v280;
         v220 = 0;
         v222 = v14;
         do {
@@ -989,7 +989,7 @@ unsigned __int8 opus_celt_29540(__int64 result, __int16* a2, unsigned int a3,
           *v222 = v224;
           v225 = &v221[v190];
           v222 = (__int16*)((char*)v222 + result);
-          v221 = (_DWORD*)((char*)v221 + v194);
+          v221 = (int*)((char*)v221 + v194);
           v226 = *v225;
           v227 = &v225[(unsigned __int64)v195 / 4];
           v228 = *v227;
@@ -1092,7 +1092,7 @@ unsigned __int8 opus_celt_29540(__int64 result, __int16* a2, unsigned int a3,
       ++v192;
       ++v14;
       if (v192 == v193) {
-        return result;
+        return;
       }
     }
   }
@@ -1119,7 +1119,7 @@ unsigned __int8 opus_celt_29540(__int64 result, __int16* a2, unsigned int a3,
     LABEL_271:
       a7[v255++] = v261;
       if (v255 == v256) {
-        return result;
+        return;
       }
     }
     v262 = (int*)(v259 + 16);
@@ -1169,7 +1169,7 @@ unsigned __int8 opus_celt_29540(__int64 result, __int16* a2, unsigned int a3,
     } while (v276 != 0);
     goto LABEL_271;
   }
-  return result;
+  return;
 }
 
 __int64 opus_celt_37120(__int64 a1, int a2, int a3, __int64 a4)

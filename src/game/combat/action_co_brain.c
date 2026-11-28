@@ -92,11 +92,16 @@ void ActionCoBrain_Unknown6(__int64 a1)
                               memory_order_relaxed);
     v10 = *(_QWORD*)(v8 + 40);
     v11 = *(_QWORD*)(v9 + 8) == -1 || v10 == 0;
-    if (v11 || (v12 = *(_QWORD*)(v10 + 80)) == 0 ||
+    if (v11 ||
+        ((void)*(volatile __int64*)(v9 + 8),
+         (v12 = *(_QWORD*)(v10 + 80)) == 0) ||
         (*(_QWORD*)(v12 + 8) != -1 ? (v13 = *(_QWORD*)(v10 + 88) == 0)
                                    : (v13 = true),
          v13)) {
       v10 = 0;
+    }
+    else {
+      (void)*(volatile __int64*)(v9 + 8);
     }
     std___1___shared_weak_count___release_weak_alt1(v9);
     game_combat_10692c0((void*)(&v17), v10);

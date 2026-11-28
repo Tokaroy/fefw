@@ -14,7 +14,8 @@ __int64 StreamCloseTask_Unknown2(__int64 a1)
   v2 = *(_QWORD*)(v1 + 13896);
   if (v2 != 0) {
     if (*(_QWORD*)(v1 + 13888) != 0) {
-      (*(void (**)(__int64))(*(_QWORD*)v2 + 24LL))(v2);
+      (*(void (**)(__int64, _QWORD))(*(_QWORD*)v2 + 24LL))(
+          v2, *(_QWORD*)(v1 + 13888));
       *(_QWORD*)(v1 + 13888) = 0;
     }
     *(_QWORD*)(v1 + 13896) = 0;

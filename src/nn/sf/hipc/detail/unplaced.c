@@ -3,8 +3,8 @@
 #pragma GCC visibility push(hidden)
 
 __int64 SdkRoutine_b8cb0(__int64, char);
-unsigned __int128 SdkRoutine_b8cb0_pair(__int64,
-                                        char) __asm__("SdkRoutine_b8cb0");
+unsigned __int128 SdkRoutine_b8cb0_pair(__int64, char,
+                                        __int64) __asm__("SdkRoutine_b8cb0");
 __int64 nn_sf_hipc_detail_b8c00(__int64 a1, unsigned int* a2);
 
 __int64 nn_sf_hipc_detail_b8c00(__int64 a1, unsigned int* a2)
@@ -19,8 +19,7 @@ __int64 nn_sf_hipc_detail_b8c00(__int64 a1, unsigned int* a2)
   __int64 result;
   int v10;
 
-  v10 = COERCE_AS(__typeof__(v10),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v10 = COERCE_AS(__typeof__(v10), (unsigned long long)(a2));
   *(_QWORD*)a1 = a2;
   v2 = *a2;
   v3 = a2[1];
@@ -48,7 +47,7 @@ __int64 nn_sf_hipc_detail_b8c00(__int64 a1, unsigned int* a2)
   *(_WORD*)(a1 + 24) = 0;
   *(_BYTE*)(a1 + 12) = (v2 >> 20) & 0xF;
   result = ({
-    unsigned __int128 r_ = SdkRoutine_b8cb0_pair(a1 + 8, v3 < 0);
+    unsigned __int128 r_ = SdkRoutine_b8cb0_pair(a1 + 8, v3 < 0, 0);
     v10 = COERCE_AS(__typeof__(v10), (unsigned long long)(r_ >> 64));
     (__int64)(unsigned long long)r_;
   });

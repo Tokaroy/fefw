@@ -33,6 +33,1129 @@ __int64 physx_Gu_makeConvexShape(__int64, __int64, __int64);
 bool physx_source_geomutils_src_4685c0(__int64 a1, __int64 a2, float* a3,
                                        __int64 a4, float* a5, __int64 a6,
                                        __int64 a7);
+__int64 GameRoutine_1a0b950(__int64, __int64, unsigned __int64);
+float GameRoutine_1a0a010(float);
+float GameRoutine_1a0ccb0(float);
+__attribute__((swiftcall)) void
+physx_source_geomutils_src_406f70(PSEUDO_X8 x8_);
+__attribute__((swiftcall)) void
+physx_source_geomutils_src_406f80(PSEUDO_X8 x8_, float* a1, float* a2);
+__attribute__((swiftcall)) void
+physx_source_geomutils_src_406fb0(PSEUDO_X8 x8_, float* result, float* a2);
+__attribute__((swiftcall)) void
+physx_source_geomutils_src_407000(PSEUDO_X8 x8_, float* a1, float* a2);
+__attribute__((swiftcall)) void
+physx_source_geomutils_src_4070f0(PSEUDO_X8 x8_, float* a1, float* a2);
+__attribute__((swiftcall)) void
+physx_source_geomutils_src_407240(PSEUDO_X8 x8_, float* a1, float* a2);
+__attribute__((swiftcall)) void
+physx_source_geomutils_src_4073a0(PSEUDO_X8 x8_, float* a1, __int64 a2);
+__attribute__((swiftcall)) void
+physx_source_geomutils_src_409e40(PSEUDO_X8 x8_);
+__attribute__((swiftcall)) void
+physx_source_geomutils_src_409e50(PSEUDO_X8 x8_, float* a1, float* a2);
+__attribute__((swiftcall)) void
+physx_source_geomutils_src_409e80(PSEUDO_X8 x8_, float* result, float* a2);
+__attribute__((swiftcall)) void
+physx_source_geomutils_src_409ed0(PSEUDO_X8 x8_, float* a1, float* a2);
+__attribute__((swiftcall)) void
+physx_source_geomutils_src_409fc0(PSEUDO_X8 x8_, float* a1, float* a2);
+__attribute__((swiftcall)) void
+physx_source_geomutils_src_40a110(PSEUDO_X8 x8_, float* a1, float* a2);
+__attribute__((swiftcall)) void
+physx_source_geomutils_src_40a280(PSEUDO_X8 x8_, float* a1, __int64 a2);
+
+__attribute__((swiftcall)) void physx_source_geomutils_src_406f70(PSEUDO_X8 x8_)
+{
+  __int64 a1 = (__int64)PSEUDO_X8_VALUE(x8_);
+  *(_QWORD*)a1 = 0;
+  *(_DWORD*)(a1 + 8) = 0;
+}
+
+__attribute__((swiftcall)) void
+
+physx_source_geomutils_src_406f80(PSEUDO_X8 x8_, float* a1, float* a2)
+{
+
+#pragma clang fp contract(off)
+  __int64 a3 = (__int64)PSEUDO_X8_VALUE(x8_);
+  float v3;
+  float v4;
+  float v5;
+  float result;
+
+  v3 = *a1;
+  v4 = *a2;
+  *(_QWORD*)(a3 + 4) = 0;
+  if (v3 < 0x0.0p+0f) {
+    v5 = -v4;
+  }
+  else {
+    v5 = v4;
+  }
+  result = v5 * 0x1.0000000000000p-1f;
+  *(float*)a3 = result;
+  {
+    result;
+    return;
+  }
+}
+
+__attribute__((swiftcall)) void
+
+physx_source_geomutils_src_406fb0(PSEUDO_X8 x8_, float* result, float* a2)
+{
+
+#pragma clang fp contract(off)
+  float* a3 = (float*)PSEUDO_X8_VALUE(x8_);
+  float v3;
+  float v4;
+  float v5;
+  float v6;
+  float v7;
+
+  v3 = *a2;
+  v4 = a2[1];
+  if (*result < 0x0.0p+0f) {
+    v3 = -*a2;
+  }
+  v5 = a2[2];
+  if (result[1] < 0x0.0p+0f) {
+    v4 = -v4;
+  }
+  v6 = result[2];
+  *a3 = v3 * 0x1.0000000000000p-1f;
+  a3[1] = v4 * 0x1.0000000000000p-1f;
+  if (v6 < 0x0.0p+0f) {
+    v7 = -v5;
+  }
+  else {
+    v7 = v5;
+  }
+  a3[2] = v7 * 0x1.0000000000000p-1f;
+  {
+    result;
+    return;
+  }
+}
+
+__attribute__((swiftcall)) void
+
+physx_source_geomutils_src_407000(PSEUDO_X8 x8_, float* a1, float* a2)
+{
+  float* a3 = (float*)PSEUDO_X8_VALUE(x8_);
+  float v3;
+  float v4;
+  float v5;
+  float v6;
+  float v8;
+  float v9;
+  float v10;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
+  float v15;
+  float v16;
+  float v17;
+  float v18;
+  float result;
+
+  v4 = *a2;
+  v3 = a2[1];
+  v5 = a1[1];
+  v6 = a1[2];
+  v8 = a2[2];
+  v9 = 0x0.0p+0f;
+  v10 = (float)((float)(PSEUDO_UNFUSED(v3 * v5)) + (float)(*a1 * 0x0.0p+0f)) +
+        (float)(v6 * 0x0.0p+0f);
+  v11 = (float)((float)(PSEUDO_UNFUSED(v5 * 0x0.0p+0f)) + (float)(*a2 * *a1)) +
+        (float)(v6 * 0x0.0p+0f);
+  v12 = (float)((float)(PSEUDO_UNFUSED(v5 * 0x0.0p+0f)) +
+                (float)(*a1 * 0x0.0p+0f)) +
+        (float)(v8 * v6);
+  v13 = 0x0.0p+0f;
+  v14 = 0x0.0p+0f;
+  v15 = (float)((float)(PSEUDO_UNFUSED(v10 * v10)) + (float)(v11 * v11)) +
+        (float)(v12 * v12);
+  if (v15 > 0x0.0p+0f) {
+    v16 = 0x1.0000000000000p+0f / GameRoutine_1a0a010(v15);
+    v9 = v11 * v16;
+    v13 = v10 * v16;
+    v14 = v12 * v16;
+  }
+  v17 = v4 * v9;
+  v18 = v9 * 0x0.0p+0f;
+  result = (float)(v17 + (float)(PSEUDO_UNFUSED(v13 * 0x0.0p+0f))) +
+           (float)(PSEUDO_UNFUSED(v14 * 0x0.0p+0f));
+  *a3 = result;
+  a3[1] = (float)(v18 + (float)(PSEUDO_UNFUSED(v3 * v13))) +
+          (float)(PSEUDO_UNFUSED(v14 * 0x0.0p+0f));
+  a3[2] = (float)(v18 + (float)(PSEUDO_UNFUSED(v13 * 0x0.0p+0f))) +
+          (float)(PSEUDO_UNFUSED(v8 * v14));
+  {
+    result;
+    return;
+  }
+}
+
+__attribute__((swiftcall)) void
+
+physx_source_geomutils_src_4070f0(PSEUDO_X8 x8_, float* a1, float* a2)
+{
+  float* a3 = (float*)PSEUDO_X8_VALUE(x8_);
+  float v3;
+  float v4;
+  float v6;
+  float v8;
+  float v9;
+  float v10;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
+  float v15;
+  float v16;
+  float v17;
+  float v18;
+  float v19;
+  float v20;
+  float v21;
+
+  v4 = *a2;
+  v3 = a2[1];
+  v6 = (float)((float)(PSEUDO_UNFUSED(a1[1] * a1[1])) + (float)(*a1 * *a1)) +
+       (float)(a1[2] * a1[2]);
+  if (v6 <= 0x0.0p+0f) {
+    v9 = 0x0.0p+0f;
+    v11 = 0x1.0000000000000p+0f;
+    v10 = 0x0.0p+0f;
+  }
+  else {
+    v8 = 0x1.0000000000000p+0f / GameRoutine_1a0a010(v6);
+    v9 = v8 * a1[1];
+    v10 = v8 * a1[2];
+    if ((float)(*a1 * v8) < 0x0.0p+0f) {
+      v11 = -0x1.0000000000000p+0f;
+    }
+    else {
+      v11 = 0x1.0000000000000p+0f;
+    }
+  }
+  v12 = v4 * 0x1.0000000000000p-1f;
+  if (GameRoutine_1a0ccb0(v9) >= 0x1.4f8b580000000p-17f ||
+      GameRoutine_1a0ccb0(v10) >= 0x1.4f8b580000000p-17f) {
+    v15 = v12 * v11;
+    v16 = 0x0.0p+0f;
+    v17 = 0x0.0p+0f;
+    v18 = 0x0.0p+0f;
+    v19 = (float)(PSEUDO_UNFUSED(v9 * v9)) + (float)(v10 * v10);
+    if (v19 > 0x0.0p+0f) {
+      v20 = 0x1.0000000000000p+0f / GameRoutine_1a0a010(v19);
+      v18 = v20 * 0x0.0p+0f;
+      v17 = v9 * v20;
+      v16 = v10 * v20;
+    }
+    v21 = v3 * v16;
+    v13 = v15 + (float)(PSEUDO_UNFUSED(v3 * v18));
+    v3 = (float)(PSEUDO_UNFUSED(v3 * v17)) + 0x0.0p+0f;
+    v14 = v21 + 0x0.0p+0f;
+  }
+  else {
+    v13 = v12 * v11;
+    v14 = 0x0.0p+0f;
+  }
+  *a3 = v13;
+  a3[1] = v3;
+  a3[2] = v14;
+}
+
+__attribute__((swiftcall)) void
+
+physx_source_geomutils_src_407240(PSEUDO_X8 x8_, float* a1, float* a2)
+{
+  float* a3 = (float*)PSEUDO_X8_VALUE(x8_);
+  float v3;
+  float v4;
+  float v7;
+  float v8;
+  float v9;
+  float v10;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
+  float v15;
+  float v16;
+  float v17;
+  float v18;
+  float v19;
+  float v20;
+
+  v4 = *a2;
+  v3 = a2[1];
+  v7 = v3 /
+       GameRoutine_1a0a010((float)(PSEUDO_UNFUSED(v3 * v3)) + (float)(v4 * v4));
+  v8 = 0x0.0p+0f;
+  v9 = 0x0.0p+0f;
+  v10 = 0x0.0p+0f;
+  v11 = (float)((float)(PSEUDO_UNFUSED(a1[1] * a1[1])) + (float)(*a1 * *a1)) +
+        (float)(a1[2] * a1[2]);
+  v12 = 0x0.0p+0f;
+  if (v11 > 0x0.0p+0f) {
+    v13 = 0x1.0000000000000p+0f / GameRoutine_1a0a010(v11);
+    v9 = v13 * a1[1];
+    v12 = *a1 * v13;
+    v10 = v13 * a1[2];
+  }
+  v14 = v4 * 0x1.0000000000000p-1f;
+  if (v12 <= v7) {
+    if (GameRoutine_1a0ccb0(v9) >= 0x1.4f8b580000000p-17f ||
+        GameRoutine_1a0ccb0(v10) >= 0x1.4f8b580000000p-17f) {
+      v15 = 0x0.0p+0f;
+      v16 = 0x0.0p+0f;
+      v17 = 0x0.0p+0f;
+      v18 = (float)(PSEUDO_UNFUSED(v9 * v9)) + (float)(v10 * v10);
+      if (v18 > 0x0.0p+0f) {
+        v19 = 0x1.0000000000000p+0f / GameRoutine_1a0a010(v18);
+        v17 = v19 * 0x0.0p+0f;
+        v16 = v9 * v19;
+        v15 = v10 * v19;
+      }
+      v20 = v3 * v15;
+      v14 = (float)(PSEUDO_UNFUSED(v3 * v17)) - v14;
+      v3 = (float)(PSEUDO_UNFUSED(v3 * v16)) + 0x0.0p+0f;
+      v8 = v20 + 0x0.0p+0f;
+    }
+    else {
+      v14 = -v14;
+    }
+  }
+  else {
+    v3 = 0x0.0p+0f;
+  }
+  *a3 = v14;
+  a3[1] = v3;
+  a3[2] = v8;
+}
+
+__attribute__((swiftcall)) void
+
+physx_source_geomutils_src_4073a0(PSEUDO_X8 x8_, float* a1, __int64 a2)
+{
+  float* a3 = (float*)PSEUDO_X8_VALUE(x8_);
+  float* v5;
+  float v6;
+  float v8;
+  float v9;
+  float v10;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
+  float v15;
+  float v16;
+  float v17;
+  float v18;
+  float v19;
+  float v20;
+  float v21;
+  float v22;
+  float v23;
+  float v24;
+  float v25;
+  float v26;
+  float v27;
+  bool v28;
+  __int64 v29;
+  __int64 v30;
+  int v31;
+  float v32;
+  float* v33;
+  float* v34;
+  float v35;
+  float v36;
+  float v37;
+  float v38;
+  float v39;
+  float* v40;
+  float v41;
+  float v42;
+  float v43;
+  float* v44;
+  float v45;
+  float v46;
+  float v47;
+  int v48;
+  float v49;
+  float* v50;
+  float v51;
+  float v52;
+  float v53;
+  float* v54;
+  float v55;
+  float v56;
+  float v57;
+  float v58;
+  float v59;
+  float v60;
+  float v61;
+  float v62;
+  float v63;
+  float v64;
+  float v65;
+  float v66;
+  float v67;
+  float v68;
+  float v69;
+  float v70;
+  float v71;
+  struct {
+    float* v72;
+    float v73;
+    float v74;
+    float v75;
+    float v76;
+    float v77;
+    float v78;
+    float v79;
+    unsigned __int8 v80;
+    unsigned __int8 v81;
+  } v72_;
+
+  GameRoutine_1a0b950((__int64)&v72_.v72, a2, 0x28u);
+  v5 = v72_.v72;
+  v6 = 0x0.0p+0f;
+  if (v72_.v72 == nullptr | v72_.v80 == 0) {
+    v8 = 0x0.0p+0f;
+    v9 = 0x0.0p+0f;
+  }
+  else {
+    v10 = *a1 + *a1;
+    v11 = a1[1] + a1[1];
+    v12 = a1[2] + a1[2];
+    v13 = (float)(PSEUDO_UNFUSED(v11 * v72_.v77)) + (float)(v72_.v76 * v10);
+    v14 = (float)(v72_.v79 * v72_.v79) + -0x1.0000000000000p-1f;
+    v15 = (float)(PSEUDO_UNFUSED(
+              v72_.v79 * (float)((float)(v72_.v78 * v10) -
+                                 (float)(PSEUDO_UNFUSED(v72_.v76 * v12))))) +
+          (float)(v11 * v14);
+    v16 = (float)(PSEUDO_UNFUSED(
+              v72_.v79 * (float)((float)(v72_.v77 * v12) -
+                                 (float)(PSEUDO_UNFUSED(v72_.v78 * v11))))) +
+          (float)(v10 * v14);
+    v17 = (float)(v72_.v76 * v11) - (float)(PSEUDO_UNFUSED(v72_.v77 * v10));
+    v18 = v13 + (float)(v72_.v78 * v12);
+    v19 =
+        (float)((float)(PSEUDO_UNFUSED(v72_.v79 * v17)) + (float)(v12 * v14)) +
+        (float)(v72_.v78 * v18);
+    v20 = (float)(PSEUDO_UNFUSED(v72_.v74 *
+                                 (float)(v15 + (float)(v72_.v77 * v18)))) +
+          (float)(PSEUDO_UNFUSED(v72_.v74 *
+                                 (float)(v15 + (float)(v72_.v77 * v18))));
+    v21 = (float)(PSEUDO_UNFUSED(v72_.v75 * v19)) +
+          (float)(PSEUDO_UNFUSED(v72_.v75 * v19));
+    v22 = (float)(PSEUDO_UNFUSED(v72_.v73 *
+                                 (float)(v16 + (float)(v72_.v76 * v18)))) +
+          (float)(PSEUDO_UNFUSED(v72_.v73 *
+                                 (float)(v16 + (float)(v72_.v76 * v18))));
+    v23 = (float)((float)(PSEUDO_UNFUSED(v72_.v77 * v20)) +
+                  (float)(v72_.v76 * v22)) +
+          (float)(v72_.v78 * v21);
+    v24 = (float)((float)(v22 * v14) -
+                  (float)(PSEUDO_UNFUSED(
+                      (float)((float)(v72_.v77 * v21) -
+                              (float)(PSEUDO_UNFUSED(v72_.v78 * v20))) *
+                      v72_.v79))) +
+          (float)(v72_.v76 * v23);
+    v25 = (float)((float)(v20 * v14) -
+                  (float)(PSEUDO_UNFUSED(
+                      (float)((float)(v72_.v78 * v22) -
+                              (float)(PSEUDO_UNFUSED(v72_.v76 * v21))) *
+                      v72_.v79))) +
+          (float)(v72_.v77 * v23);
+    v26 = (float)((float)(v21 * v14) -
+                  (float)(PSEUDO_UNFUSED(
+                      (float)((float)(v72_.v76 * v20) -
+                              (float)(PSEUDO_UNFUSED(v72_.v77 * v22))) *
+                      v72_.v79))) +
+          (float)(v72_.v78 * v23);
+    v27 = GameRoutine_1a0a010(
+        (float)((float)(PSEUDO_UNFUSED(v25 * v25)) + (float)(v24 * v24)) +
+        (float)(v26 * v26));
+    v8 = 0x0.0p+0f;
+    v28 = v27 < 0x1.0000000000000p-23f;
+    v9 = 0x0.0p+0f;
+    if (!v28) {
+      if (v72_.v80 != 0) {
+        v29 = v72_.v80 & 3;
+        if (v72_.v80 >= 4u) {
+          v30 = 0;
+          v31 = 0;
+          v32 = -0x1.fffffe0000000p+127f;
+          v33 = v5;
+          do {
+            v34 = (float*)((char*)v33 + v72_.v81);
+            v35 = (float)(PSEUDO_UNFUSED(v25 * v33[1])) + (float)(v24 * *v33);
+            v36 = v33[2];
+            v33 += v72_.v81;
+            v37 = v35 + (float)(v26 * v36);
+            if (v37 > v32) {
+              v32 = v37;
+              v31 = v30;
+            }
+            v38 = (float)(PSEUDO_UNFUSED(v25 * v34[1])) + (float)(v24 * *v34);
+            v39 = v34[2];
+            v40 = (float*)((char*)v34 + v72_.v81);
+            v41 = v38 + (float)(v26 * v39);
+            if (v41 > v32) {
+              v32 = v41;
+              v31 = v30 + 1;
+            }
+            v42 = (float)(PSEUDO_UNFUSED(v25 * v40[1])) + (float)(v24 * *v40);
+            v43 = v40[2];
+            v44 = (float*)((char*)v40 + v72_.v81);
+            v45 = v42 + (float)(v26 * v43);
+            if (v45 > v32) {
+              v32 = v45;
+              v31 = v30 + 2;
+            }
+            v46 = (float)(PSEUDO_UNFUSED(v25 * v44[1])) + (float)(v24 * *v44);
+            v47 = v44[2];
+            v48 = v30 + 3;
+            v30 += 4;
+            v49 = v46 + (float)(v26 * v47);
+            if (v49 > v32) {
+              v32 = v49;
+              v31 = v48;
+            }
+          } while (v30 != (v72_.v80 & 0xFC));
+        }
+        else {
+          v30 = 0;
+          v31 = 0;
+          v32 = -0x1.fffffe0000000p+127f;
+        }
+        if ((v72_.v80 & 3) != 0) {
+          v50 = (float*)((char*)v5 + v30 * v72_.v81 + 8);
+          do {
+            v51 = (float)(PSEUDO_UNFUSED(v25 * *(v50 - 1))) +
+                  (float)(v24 * *(v50 - 2));
+            v52 = *v50;
+            v50 = (float*)((char*)v50 + v72_.v81);
+            v53 = v51 + (float)(v26 * v52);
+            if (v53 > v32) {
+              v32 = v53;
+              v31 = v30;
+            }
+            LODWORD(v30) = v30 + 1;
+            --v29;
+          } while (v29 != 0);
+        }
+      }
+      else {
+        v31 = 0;
+      }
+      v54 = (float*)((char*)v5 + v31 * (unsigned int)v72_.v81);
+      v55 = *v54 + *v54;
+      v56 = v54[1] + v54[1];
+      v57 = v54[2] + v54[2];
+      v58 = (float)(PSEUDO_UNFUSED(v56 * v72_.v77)) + (float)(v72_.v76 * v55);
+      v59 = (float)(v72_.v79 * v72_.v79) + -0x1.0000000000000p-1f;
+      v60 = (float)(PSEUDO_UNFUSED(
+                v72_.v79 * (float)((float)(v72_.v78 * v55) -
+                                   (float)(PSEUDO_UNFUSED(v72_.v76 * v57))))) +
+            (float)(v56 * v59);
+      v61 = (float)(PSEUDO_UNFUSED(
+                v72_.v79 * (float)((float)(v72_.v77 * v57) -
+                                   (float)(PSEUDO_UNFUSED(v72_.v78 * v56))))) +
+            (float)(v55 * v59);
+      v62 = (float)(v72_.v76 * v56) - (float)(PSEUDO_UNFUSED(v72_.v77 * v55));
+      v63 = v58 + (float)(v72_.v78 * v57);
+      v64 = v61 + (float)(v72_.v76 * v63);
+      v65 = v60 + (float)(v72_.v77 * v63);
+      v66 = (float)((float)(PSEUDO_UNFUSED(v72_.v79 * v62)) +
+                    (float)(v57 * v59)) +
+            (float)(v72_.v78 * v63);
+      v67 = v72_.v73 * v64;
+      v68 = (float)(PSEUDO_UNFUSED(v72_.v74 * v65)) +
+            (float)(PSEUDO_UNFUSED(v72_.v74 * v65));
+      v69 = (float)(PSEUDO_UNFUSED(v72_.v75 * v66)) +
+            (float)(PSEUDO_UNFUSED(v72_.v75 * v66));
+      v70 = v67 + v67;
+      v71 = (float)((float)(PSEUDO_UNFUSED(v72_.v77 * v68)) +
+                    (float)(v72_.v76 * v70)) +
+            (float)(v72_.v78 * v69);
+      v6 = (float)((float)(v70 * v59) -
+                   (float)(PSEUDO_UNFUSED(
+                       (float)((float)(v72_.v77 * v69) -
+                               (float)(PSEUDO_UNFUSED(v72_.v78 * v68))) *
+                       v72_.v79))) +
+           (float)(v72_.v76 * v71);
+      v8 = (float)((float)(v68 * v59) -
+                   (float)(PSEUDO_UNFUSED(
+                       (float)((float)(v72_.v78 * v70) -
+                               (float)(PSEUDO_UNFUSED(v72_.v76 * v69))) *
+                       v72_.v79))) +
+           (float)(v72_.v77 * v71);
+      v9 = (float)((float)(v69 * v59) -
+                   (float)(PSEUDO_UNFUSED(
+                       (float)((float)(v72_.v76 * v68) -
+                               (float)(PSEUDO_UNFUSED(v72_.v77 * v70))) *
+                       v72_.v79))) +
+           (float)(v72_.v78 * v71);
+    }
+  }
+  *a3 = v6;
+  a3[1] = v8;
+  a3[2] = v9;
+}
+
+__attribute__((swiftcall)) void physx_source_geomutils_src_409e40(PSEUDO_X8 x8_)
+{
+  __int64 a1 = (__int64)PSEUDO_X8_VALUE(x8_);
+  *(_QWORD*)a1 = 0;
+  *(_DWORD*)(a1 + 8) = 0;
+}
+
+__attribute__((swiftcall)) void
+
+physx_source_geomutils_src_409e50(PSEUDO_X8 x8_, float* a1, float* a2)
+{
+
+#pragma clang fp contract(off)
+  __int64 a3 = (__int64)PSEUDO_X8_VALUE(x8_);
+  float v3;
+  float v4;
+  float v5;
+  float result;
+
+  v3 = *a1;
+  v4 = *a2;
+  *(_QWORD*)(a3 + 4) = 0;
+  if (v3 < 0x0.0p+0f) {
+    v5 = -v4;
+  }
+  else {
+    v5 = v4;
+  }
+  result = v5 * 0x1.0000000000000p-1f;
+  *(float*)a3 = result;
+  {
+    result;
+    return;
+  }
+}
+
+__attribute__((swiftcall)) void
+
+physx_source_geomutils_src_409e80(PSEUDO_X8 x8_, float* result, float* a2)
+{
+
+#pragma clang fp contract(off)
+  float* a3 = (float*)PSEUDO_X8_VALUE(x8_);
+  float v3;
+  float v4;
+  float v5;
+  float v6;
+  float v7;
+
+  v3 = *a2;
+  v4 = a2[1];
+  if (*result < 0x0.0p+0f) {
+    v3 = -*a2;
+  }
+  v5 = a2[2];
+  if (result[1] < 0x0.0p+0f) {
+    v4 = -v4;
+  }
+  v6 = result[2];
+  *a3 = v3 * 0x1.0000000000000p-1f;
+  a3[1] = v4 * 0x1.0000000000000p-1f;
+  if (v6 < 0x0.0p+0f) {
+    v7 = -v5;
+  }
+  else {
+    v7 = v5;
+  }
+  a3[2] = v7 * 0x1.0000000000000p-1f;
+  {
+    result;
+    return;
+  }
+}
+
+__attribute__((swiftcall)) void
+
+physx_source_geomutils_src_409ed0(PSEUDO_X8 x8_, float* a1, float* a2)
+{
+  float* a3 = (float*)PSEUDO_X8_VALUE(x8_);
+  float v3;
+  float v4;
+  float v5;
+  float v6;
+  float v8;
+  float v9;
+  float v10;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
+  float v15;
+  float v16;
+  float v17;
+  float v18;
+  float result;
+
+  v4 = *a2;
+  v3 = a2[1];
+  v5 = a1[1];
+  v6 = a1[2];
+  v8 = a2[2];
+  v9 = 0x0.0p+0f;
+  v10 = (float)((float)(PSEUDO_UNFUSED(v3 * v5)) + (float)(*a1 * 0x0.0p+0f)) +
+        (float)(v6 * 0x0.0p+0f);
+  v11 = (float)((float)(PSEUDO_UNFUSED(v5 * 0x0.0p+0f)) + (float)(*a2 * *a1)) +
+        (float)(v6 * 0x0.0p+0f);
+  v12 = (float)((float)(PSEUDO_UNFUSED(v5 * 0x0.0p+0f)) +
+                (float)(*a1 * 0x0.0p+0f)) +
+        (float)(v8 * v6);
+  v13 = 0x0.0p+0f;
+  v14 = 0x0.0p+0f;
+  v15 = (float)((float)(PSEUDO_UNFUSED(v10 * v10)) + (float)(v11 * v11)) +
+        (float)(v12 * v12);
+  if (v15 > 0x0.0p+0f) {
+    v16 = 0x1.0000000000000p+0f / GameRoutine_1a0a010(v15);
+    v9 = v11 * v16;
+    v13 = v10 * v16;
+    v14 = v12 * v16;
+  }
+  v17 = v4 * v9;
+  v18 = v9 * 0x0.0p+0f;
+  result = (float)(v17 + (float)(PSEUDO_UNFUSED(v13 * 0x0.0p+0f))) +
+           (float)(PSEUDO_UNFUSED(v14 * 0x0.0p+0f));
+  *a3 = result;
+  a3[1] = (float)(v18 + (float)(PSEUDO_UNFUSED(v3 * v13))) +
+          (float)(PSEUDO_UNFUSED(v14 * 0x0.0p+0f));
+  a3[2] = (float)(v18 + (float)(PSEUDO_UNFUSED(v13 * 0x0.0p+0f))) +
+          (float)(PSEUDO_UNFUSED(v8 * v14));
+  {
+    result;
+    return;
+  }
+}
+
+__attribute__((swiftcall)) void
+
+physx_source_geomutils_src_409fc0(PSEUDO_X8 x8_, float* a1, float* a2)
+{
+  float* a3 = (float*)PSEUDO_X8_VALUE(x8_);
+  float v3;
+  float v4;
+  float v6;
+  float v8;
+  float v9;
+  float v10;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
+  float v15;
+  float v16;
+  float v17;
+  float v18;
+  float v19;
+  float v20;
+  float v21;
+
+  v4 = *a2;
+  v3 = a2[1];
+  v6 = (float)((float)(PSEUDO_UNFUSED(a1[1] * a1[1])) + (float)(*a1 * *a1)) +
+       (float)(a1[2] * a1[2]);
+  if (v6 <= 0x0.0p+0f) {
+    v9 = 0x0.0p+0f;
+    v11 = 0x1.0000000000000p+0f;
+    v10 = 0x0.0p+0f;
+  }
+  else {
+    v8 = 0x1.0000000000000p+0f / GameRoutine_1a0a010(v6);
+    v9 = v8 * a1[1];
+    v10 = v8 * a1[2];
+    if ((float)(*a1 * v8) < 0x0.0p+0f) {
+      v11 = -0x1.0000000000000p+0f;
+    }
+    else {
+      v11 = 0x1.0000000000000p+0f;
+    }
+  }
+  v12 = v4 * 0x1.0000000000000p-1f;
+  if (GameRoutine_1a0ccb0(v9) >= 0x1.4f8b580000000p-17f ||
+      GameRoutine_1a0ccb0(v10) >= 0x1.4f8b580000000p-17f) {
+    v15 = v12 * v11;
+    v16 = 0x0.0p+0f;
+    v17 = 0x0.0p+0f;
+    v18 = 0x0.0p+0f;
+    v19 = (float)(PSEUDO_UNFUSED(v9 * v9)) + (float)(v10 * v10);
+    if (v19 > 0x0.0p+0f) {
+      v20 = 0x1.0000000000000p+0f / GameRoutine_1a0a010(v19);
+      v18 = v20 * 0x0.0p+0f;
+      v17 = v9 * v20;
+      v16 = v10 * v20;
+    }
+    v21 = v3 * v16;
+    v13 = v15 + (float)(PSEUDO_UNFUSED(v3 * v18));
+    v3 = (float)(PSEUDO_UNFUSED(v3 * v17)) + 0x0.0p+0f;
+    v14 = v21 + 0x0.0p+0f;
+  }
+  else {
+    v13 = v12 * v11;
+    v14 = 0x0.0p+0f;
+  }
+  *a3 = v13;
+  a3[1] = v3;
+  a3[2] = v14;
+}
+
+__attribute__((swiftcall)) void
+
+physx_source_geomutils_src_40a110(PSEUDO_X8 x8_, float* a1, float* a2)
+{
+  float* a3 = (float*)PSEUDO_X8_VALUE(x8_);
+  float v3;
+  float v4;
+  float v7;
+  float v8;
+  float v9;
+  float v10;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
+  float v15;
+  float v16;
+  float v17;
+  float v18;
+  float v19;
+  float v20;
+
+  v4 = *a2;
+  v3 = a2[1];
+  v7 = v3 /
+       GameRoutine_1a0a010((float)(PSEUDO_UNFUSED(v3 * v3)) + (float)(v4 * v4));
+  v8 = 0x0.0p+0f;
+  v9 = 0x0.0p+0f;
+  v10 = 0x0.0p+0f;
+  v11 = (float)((float)(PSEUDO_UNFUSED(a1[1] * a1[1])) + (float)(*a1 * *a1)) +
+        (float)(a1[2] * a1[2]);
+  v12 = 0x0.0p+0f;
+  if (v11 > 0x0.0p+0f) {
+    v13 = 0x1.0000000000000p+0f / GameRoutine_1a0a010(v11);
+    v9 = v13 * a1[1];
+    v12 = *a1 * v13;
+    v10 = v13 * a1[2];
+  }
+  v14 = v4 * 0x1.0000000000000p-1f;
+  if (v12 <= v7) {
+    if (GameRoutine_1a0ccb0(v9) >= 0x1.4f8b580000000p-17f ||
+        GameRoutine_1a0ccb0(v10) >= 0x1.4f8b580000000p-17f) {
+      v15 = 0x0.0p+0f;
+      v16 = 0x0.0p+0f;
+      v17 = 0x0.0p+0f;
+      v18 = (float)(PSEUDO_UNFUSED(v9 * v9)) + (float)(v10 * v10);
+      if (v18 > 0x0.0p+0f) {
+        v19 = 0x1.0000000000000p+0f / GameRoutine_1a0a010(v18);
+        v17 = v19 * 0x0.0p+0f;
+        v16 = v9 * v19;
+        v15 = v10 * v19;
+      }
+      v20 = v3 * v15;
+      v14 = (float)(PSEUDO_UNFUSED(v3 * v17)) - v14;
+      v3 = (float)(PSEUDO_UNFUSED(v3 * v16)) + 0x0.0p+0f;
+      v8 = v20 + 0x0.0p+0f;
+    }
+    else {
+      v14 = -v14;
+    }
+  }
+  else {
+    v3 = 0x0.0p+0f;
+  }
+  *a3 = v14;
+  a3[1] = v3;
+  a3[2] = v8;
+}
+
+__attribute__((swiftcall)) void
+
+physx_source_geomutils_src_40a280(PSEUDO_X8 x8_, float* a1, __int64 a2)
+{
+  float* a3 = (float*)PSEUDO_X8_VALUE(x8_);
+  float* v5;
+  float v6;
+  float v8;
+  float v9;
+  float v10;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
+  float v15;
+  float v16;
+  float v17;
+  float v18;
+  float v19;
+  float v20;
+  float v21;
+  float v22;
+  float v23;
+  float v24;
+  float v25;
+  float v26;
+  float v27;
+  bool v28;
+  __int64 v29;
+  __int64 v30;
+  int v31;
+  float v32;
+  float* v33;
+  float* v34;
+  float v35;
+  float v36;
+  float v37;
+  float v38;
+  float v39;
+  float* v40;
+  float v41;
+  float v42;
+  float v43;
+  float* v44;
+  float v45;
+  float v46;
+  float v47;
+  int v48;
+  float v49;
+  float* v50;
+  float v51;
+  float v52;
+  float v53;
+  float* v54;
+  float v55;
+  float v56;
+  float v57;
+  float v58;
+  float v59;
+  float v60;
+  float v61;
+  float v62;
+  float v63;
+  float v64;
+  float v65;
+  float v66;
+  float v67;
+  float v68;
+  float v69;
+  float v70;
+  float v71;
+  struct {
+    float* v72;
+    float v73;
+    float v74;
+    float v75;
+    float v76;
+    float v77;
+    float v78;
+    float v79;
+    unsigned __int8 v80;
+    unsigned __int8 v81;
+  } v72_;
+
+  GameRoutine_1a0b950((__int64)&v72_.v72, a2, 0x28u);
+  v5 = v72_.v72;
+  v6 = 0x0.0p+0f;
+  if (v72_.v72 == nullptr | v72_.v80 == 0) {
+    v8 = 0x0.0p+0f;
+    v9 = 0x0.0p+0f;
+  }
+  else {
+    v10 = *a1 + *a1;
+    v11 = a1[1] + a1[1];
+    v12 = a1[2] + a1[2];
+    v13 = (float)(PSEUDO_UNFUSED(v11 * v72_.v77)) + (float)(v72_.v76 * v10);
+    v14 = (float)(v72_.v79 * v72_.v79) + -0x1.0000000000000p-1f;
+    v15 = (float)(PSEUDO_UNFUSED(
+              v72_.v79 * (float)((float)(v72_.v78 * v10) -
+                                 (float)(PSEUDO_UNFUSED(v72_.v76 * v12))))) +
+          (float)(v11 * v14);
+    v16 = (float)(PSEUDO_UNFUSED(
+              v72_.v79 * (float)((float)(v72_.v77 * v12) -
+                                 (float)(PSEUDO_UNFUSED(v72_.v78 * v11))))) +
+          (float)(v10 * v14);
+    v17 = (float)(v72_.v76 * v11) - (float)(PSEUDO_UNFUSED(v72_.v77 * v10));
+    v18 = v13 + (float)(v72_.v78 * v12);
+    v19 =
+        (float)((float)(PSEUDO_UNFUSED(v72_.v79 * v17)) + (float)(v12 * v14)) +
+        (float)(v72_.v78 * v18);
+    v20 = (float)(PSEUDO_UNFUSED(v72_.v74 *
+                                 (float)(v15 + (float)(v72_.v77 * v18)))) +
+          (float)(PSEUDO_UNFUSED(v72_.v74 *
+                                 (float)(v15 + (float)(v72_.v77 * v18))));
+    v21 = (float)(PSEUDO_UNFUSED(v72_.v75 * v19)) +
+          (float)(PSEUDO_UNFUSED(v72_.v75 * v19));
+    v22 = (float)(PSEUDO_UNFUSED(v72_.v73 *
+                                 (float)(v16 + (float)(v72_.v76 * v18)))) +
+          (float)(PSEUDO_UNFUSED(v72_.v73 *
+                                 (float)(v16 + (float)(v72_.v76 * v18))));
+    v23 = (float)((float)(PSEUDO_UNFUSED(v72_.v77 * v20)) +
+                  (float)(v72_.v76 * v22)) +
+          (float)(v72_.v78 * v21);
+    v24 = (float)((float)(v22 * v14) -
+                  (float)(PSEUDO_UNFUSED(
+                      (float)((float)(v72_.v77 * v21) -
+                              (float)(PSEUDO_UNFUSED(v72_.v78 * v20))) *
+                      v72_.v79))) +
+          (float)(v72_.v76 * v23);
+    v25 = (float)((float)(v20 * v14) -
+                  (float)(PSEUDO_UNFUSED(
+                      (float)((float)(v72_.v78 * v22) -
+                              (float)(PSEUDO_UNFUSED(v72_.v76 * v21))) *
+                      v72_.v79))) +
+          (float)(v72_.v77 * v23);
+    v26 = (float)((float)(v21 * v14) -
+                  (float)(PSEUDO_UNFUSED(
+                      (float)((float)(v72_.v76 * v20) -
+                              (float)(PSEUDO_UNFUSED(v72_.v77 * v22))) *
+                      v72_.v79))) +
+          (float)(v72_.v78 * v23);
+    v27 = GameRoutine_1a0a010(
+        (float)((float)(PSEUDO_UNFUSED(v25 * v25)) + (float)(v24 * v24)) +
+        (float)(v26 * v26));
+    v8 = 0x0.0p+0f;
+    v28 = v27 < 0x1.0000000000000p-23f;
+    v9 = 0x0.0p+0f;
+    if (!v28) {
+      if (v72_.v80 != 0) {
+        v29 = v72_.v80 & 3;
+        if (v72_.v80 >= 4u) {
+          v30 = 0;
+          v31 = 0;
+          v32 = -0x1.fffffe0000000p+127f;
+          v33 = v5;
+          do {
+            v34 = (float*)((char*)v33 + v72_.v81);
+            v35 = (float)(PSEUDO_UNFUSED(v25 * v33[1])) + (float)(v24 * *v33);
+            v36 = v33[2];
+            v33 += v72_.v81;
+            v37 = v35 + (float)(v26 * v36);
+            if (v37 > v32) {
+              v32 = v37;
+              v31 = v30;
+            }
+            v38 = (float)(PSEUDO_UNFUSED(v25 * v34[1])) + (float)(v24 * *v34);
+            v39 = v34[2];
+            v40 = (float*)((char*)v34 + v72_.v81);
+            v41 = v38 + (float)(v26 * v39);
+            if (v41 > v32) {
+              v32 = v41;
+              v31 = v30 + 1;
+            }
+            v42 = (float)(PSEUDO_UNFUSED(v25 * v40[1])) + (float)(v24 * *v40);
+            v43 = v40[2];
+            v44 = (float*)((char*)v40 + v72_.v81);
+            v45 = v42 + (float)(v26 * v43);
+            if (v45 > v32) {
+              v32 = v45;
+              v31 = v30 + 2;
+            }
+            v46 = (float)(PSEUDO_UNFUSED(v25 * v44[1])) + (float)(v24 * *v44);
+            v47 = v44[2];
+            v48 = v30 + 3;
+            v30 += 4;
+            v49 = v46 + (float)(v26 * v47);
+            if (v49 > v32) {
+              v32 = v49;
+              v31 = v48;
+            }
+          } while (v30 != (v72_.v80 & 0xFC));
+        }
+        else {
+          v30 = 0;
+          v31 = 0;
+          v32 = -0x1.fffffe0000000p+127f;
+        }
+        if ((v72_.v80 & 3) != 0) {
+          v50 = (float*)((char*)v5 + v30 * v72_.v81 + 8);
+          do {
+            v51 = (float)(PSEUDO_UNFUSED(v25 * *(v50 - 1))) +
+                  (float)(v24 * *(v50 - 2));
+            v52 = *v50;
+            v50 = (float*)((char*)v50 + v72_.v81);
+            v53 = v51 + (float)(v26 * v52);
+            if (v53 > v32) {
+              v32 = v53;
+              v31 = v30;
+            }
+            LODWORD(v30) = v30 + 1;
+            --v29;
+          } while (v29 != 0);
+        }
+      }
+      else {
+        v31 = 0;
+      }
+      v54 = (float*)((char*)v5 + v31 * (unsigned int)v72_.v81);
+      v55 = *v54 + *v54;
+      v56 = v54[1] + v54[1];
+      v57 = v54[2] + v54[2];
+      v58 = (float)(PSEUDO_UNFUSED(v56 * v72_.v77)) + (float)(v72_.v76 * v55);
+      v59 = (float)(v72_.v79 * v72_.v79) + -0x1.0000000000000p-1f;
+      v60 = (float)(PSEUDO_UNFUSED(
+                v72_.v79 * (float)((float)(v72_.v78 * v55) -
+                                   (float)(PSEUDO_UNFUSED(v72_.v76 * v57))))) +
+            (float)(v56 * v59);
+      v61 = (float)(PSEUDO_UNFUSED(
+                v72_.v79 * (float)((float)(v72_.v77 * v57) -
+                                   (float)(PSEUDO_UNFUSED(v72_.v78 * v56))))) +
+            (float)(v55 * v59);
+      v62 = (float)(v72_.v76 * v56) - (float)(PSEUDO_UNFUSED(v72_.v77 * v55));
+      v63 = v58 + (float)(v72_.v78 * v57);
+      v64 = v61 + (float)(v72_.v76 * v63);
+      v65 = v60 + (float)(v72_.v77 * v63);
+      v66 = (float)((float)(PSEUDO_UNFUSED(v72_.v79 * v62)) +
+                    (float)(v57 * v59)) +
+            (float)(v72_.v78 * v63);
+      v67 = v72_.v73 * v64;
+      v68 = (float)(PSEUDO_UNFUSED(v72_.v74 * v65)) +
+            (float)(PSEUDO_UNFUSED(v72_.v74 * v65));
+      v69 = (float)(PSEUDO_UNFUSED(v72_.v75 * v66)) +
+            (float)(PSEUDO_UNFUSED(v72_.v75 * v66));
+      v70 = v67 + v67;
+      v71 = (float)((float)(PSEUDO_UNFUSED(v72_.v77 * v68)) +
+                    (float)(v72_.v76 * v70)) +
+            (float)(v72_.v78 * v69);
+      v6 = (float)((float)(v70 * v59) -
+                   (float)(PSEUDO_UNFUSED(
+                       (float)((float)(v72_.v77 * v69) -
+                               (float)(PSEUDO_UNFUSED(v72_.v78 * v68))) *
+                       v72_.v79))) +
+           (float)(v72_.v76 * v71);
+      v8 = (float)((float)(v68 * v59) -
+                   (float)(PSEUDO_UNFUSED(
+                       (float)((float)(v72_.v78 * v70) -
+                               (float)(PSEUDO_UNFUSED(v72_.v76 * v69))) *
+                       v72_.v79))) +
+           (float)(v72_.v77 * v71);
+      v9 = (float)((float)(v69 * v59) -
+                   (float)(PSEUDO_UNFUSED(
+                       (float)((float)(v72_.v76 * v68) -
+                               (float)(PSEUDO_UNFUSED(v72_.v77 * v70))) *
+                       v72_.v79))) +
+           (float)(v72_.v78 * v71);
+    }
+  }
+  *a3 = v6;
+  a3[1] = v8;
+  a3[2] = v9;
+}
 
 __int64 physx_source_geomutils_src_40a710(__int64 a1, __int64 a2)
 {

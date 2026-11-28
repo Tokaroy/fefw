@@ -204,7 +204,9 @@ CombatLegionGroup_e57320(PSEUDO_X8 x8_, __int64 a1, unsigned __int8* a2,
                             memory_order_relaxed);
   v16 = *(_QWORD*)(v12 + 40);
   v17 = *(_QWORD*)(v13 + 8) == -1 || v16 == 0;
-  if (v17 || (v18 = *(_QWORD*)(v16 + 80)) == 0 ||
+  if (v17 ||
+      ((void)*(volatile __int64*)(v13 + 8),
+       (v18 = *(_QWORD*)(v16 + 80)) == 0) ||
       (*(_QWORD*)(v18 + 8) != -1 ? (v19 = *(_QWORD*)(v16 + 88) == 0)
                                  : (v19 = true),
        v19 || *(_QWORD*)(v13 + 8) == -1)) {
@@ -496,6 +498,7 @@ void CombatLegionGroup_e57880(_QWORD* a1)
   __int64 v56;
   __int64 v57;
   unsigned __int64 v58;
+  __int64 v209;
   __int64 v59;
   char v60;
   __int64 v61;
@@ -864,9 +867,9 @@ void CombatLegionGroup_e57880(_QWORD* a1)
                 if (v57 != 0) {
                   v58 = *(int*)(v19 + 124);
                   *(_DWORD*)(v19 + 124) = v58 + 1;
-                  v59 = *(
-                      _QWORD*)(*(_QWORD*)(v56 + 8LL * (int)(v58 % (v57 >> 3))) +
-                               56LL);
+                  v209 = *(_QWORD*)(v56 + 8LL * (int)(v58 % (v57 >> 3)));
+                  v59 = *(_QWORD*)(v209 + 56);
+                  (void)*(volatile __int64*)(*(_QWORD*)(v209 + 48) + 8);
                   v54 = *(_QWORD*)(v59 + 392);
                   v55 = *(_QWORD*)(v59 + 400);
                   if (v55 != 0) {
@@ -1490,6 +1493,7 @@ void CombatLegionGroup_e58720(__int64 a1)
                               memory_order_relaxed);
     v5 = *(_QWORD*)(v3 + 40);
     if (*(_QWORD*)(v4 + 8) != -1 && v5 != 0) {
+      (void)*(volatile __int64*)(v4 + 8);
       v7 = *(_QWORD*)(v5 + 80);
       if (v7 != 0) {
         v8 = *(_QWORD*)(v7 + 8) == -1 || *(_QWORD*)(v5 + 88) == 0;

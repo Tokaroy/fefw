@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 BasicInfo_15e5fa0(void);
+__int64 BasicInfo_15e5fa0(_QWORD*);
 extern __int64 GameData_2260e80;
 __int64 game_menu_ReportDialog_CreateBindSave_lambda1_Invoke();
 __int64 game_menu_ReportDialog_CreateBindSuspend_lambda1_Invoke();
@@ -375,7 +375,7 @@ __int64 game_menu_ReportDialog_CreateBindSave_lambda0_Invoke(__int64 a1)
 __int64 game_menu_ReportDialog_CreateBindSave_lambda1_Invoke()
 {
   if (GameData_2260e80 != 0) {
-    BasicInfo_15e5fa0();
+    BasicInfo_15e5fa0((_QWORD*)GameData_2260e80);
   }
   return 3;
 }
@@ -454,7 +454,7 @@ __int64 ReportDialog_16a9540(__int64 a1)
 __int64 game_menu_ReportDialog_CreateBindSuspend_lambda1_Invoke()
 {
   if (GameData_2260e80 != 0) {
-    BasicInfo_15e5fa0();
+    BasicInfo_15e5fa0((_QWORD*)GameData_2260e80);
   }
   return 3;
 }
@@ -469,7 +469,7 @@ __int64 game_menu_ReportDialog_CreateBindContinue_lambda0_Invoke(__int64 a1)
                  v4, 0, 65537, 0, 0.0f, 1.0f);
   snd_Fade_Destroy_Fade(v4);
   if (GameData_2260e80 != 0) {
-    BasicInfo_15e5fa0();
+    BasicInfo_15e5fa0((_QWORD*)GameData_2260e80);
   }
   GameRoutine_877220_alt1(2, 0xFFFFFFFFLL, 0);
   GameRoutine_65a020(*(_QWORD*)(a1 + 8));
@@ -482,7 +482,7 @@ __int64 game_menu_ReportDialog_CreateBindContinue_lambda0_Invoke(__int64 a1)
 __int64 game_menu_ReportDialog_CreateBindContinue_lambda1_Invoke()
 {
   if (GameData_2260e80 != 0) {
-    BasicInfo_15e5fa0();
+    BasicInfo_15e5fa0((_QWORD*)GameData_2260e80);
   }
   return 3;
 }

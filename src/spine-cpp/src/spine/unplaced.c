@@ -43,6 +43,7 @@ __attribute__((swiftcall)) void spine_cpp_src_spine_53c20(PSEUDO_X8 x8_,
                                                           unsigned int* a1);
 __attribute__((swiftcall)) void spine_cpp_src_spine_53c70(PSEUDO_X8 x8_,
                                                           unsigned int* a1);
+void __attribute__((noreturn)) spine_cpp_src_spine_531b0();
 
 __int64 spine_cpp_src_spine_e1c0(__int64 a1)
 {
@@ -134,6 +135,14 @@ LABEL_14:
   }
   spine_SpineObject_Destroy_SpineObject_4e8a0((_QWORD*)(a1 + 8));
   return spine_SpineObject_Destroy_SpineObject_4e8a0((_QWORD*)a1);
+}
+
+void __attribute__((noreturn)) spine_cpp_src_spine_531b0()
+{
+
+#pragma clang fp contract(on)
+
+  __udf(0x8002u);
 }
 
 __attribute__((swiftcall)) void spine_cpp_src_spine_53930(PSEUDO_X8 x8_,

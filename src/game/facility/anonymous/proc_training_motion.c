@@ -40,7 +40,7 @@ __attribute__((swiftcall)) void game_facility_140d000(PSEUDO_X8, __int64);
 __attribute__((swiftcall)) void game_facility_140d160(PSEUDO_X8, __int64);
 __int64 GameHr_10d6d40(__int64*, int*, int*);
 __int64 ProcInst_657850(__int64, __int64, __int64, char, __int64);
-__int64 SceneManager_138e5e0(__int64);
+__int64 SceneManager_138e5e0(__int64, int);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 __int64 fw_text_String_CopyTerminated(__int64*, __int64, unsigned __int64);
 __int64 game_809ba0(__int64, float);
@@ -645,7 +645,7 @@ void ProcTrainingMotion_Unknown23(__int64 a1)
     }
   }
   else {
-    v6 = SceneManager_138e5e0(v4);
+    v6 = SceneManager_138e5e0(v4, 0);
   }
   v9 = *(_QWORD*)(v6 + 96);
   v10 = *(_QWORD*)(a1 + 256);
@@ -665,7 +665,7 @@ void ProcTrainingMotion_Unknown23(__int64 a1)
     }
   }
   else {
-    v12 = SceneManager_138e5e0(v11);
+    v12 = SceneManager_138e5e0(v11, 0);
   }
   v88_.v89 = *(_QWORD*)(v12 + 8);
   v15 = (__int64)*GameData_2131430[0];
@@ -761,7 +761,7 @@ LABEL_24:
     }
   }
   else {
-    v31 = SceneManager_138e5e0(*v3);
+    v31 = SceneManager_138e5e0(*v3, 1);
   }
   v34 = *v3;
   v88_.v101 = *(_QWORD*)(v31 + 96);
@@ -795,7 +795,7 @@ LABEL_24:
     }
   }
   else {
-    v41 = SceneManager_138e5e0(v34);
+    v41 = SceneManager_138e5e0(v34, 1);
   }
   v88_.v96 = *(_QWORD*)(v41 + 8);
   v44 = (__int64)*GameData_2131438;

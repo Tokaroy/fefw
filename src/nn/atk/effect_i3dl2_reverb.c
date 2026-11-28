@@ -58,6 +58,11 @@ void* SoundVoiceNX_14e360_alt1() __asm__("SoundVoiceNX_14e360");
 void nn_detail_UnexpectedDefaultImpl_alt2() __asm__(
     "nn_detail_UnexpectedDefaultImpl");
 __int64 EffectI3dl2Reverb_Unknown2(__int64 a1);
+__int64 nn_audio_SetI3dl2ReverbDryGain_alt2(__int64, float);
+__int64 nn_os_LockMutex_alt2(__int64);
+__int64 nn_os_UnlockMutex_alt3(__int64);
+void* SoundVoiceNX_14e360_alt2();
+__int64 EffectI3dl2Reverb_2b14e0(__int64 result, float a2);
 
 __int64 EffectI3dl2Reverb_Unknown2(__int64 a1)
 {
@@ -610,6 +615,40 @@ __int64 EffectI3dl2Reverb_2b1460(__int64 result, float a2)
     v7 = nn_audio_SetI3dl2ReverbHfReference(v5 + 128, *(float*)(v5 + 104));
     v8 = SoundVoiceNX_14e360(v7);
     return nn_os_UnlockMutex_alt1(v8 + 1720);
+  }
+  return result;
+}
+
+__int64 EffectI3dl2Reverb_2b14e0(__int64 result, float a2)
+{
+
+#pragma clang fp contract(off)
+  float v2;
+  int v3;
+  float v4;
+  __int64 v5;
+  void* v6;
+  void* v7;
+
+  v2 = 0x0.0p+0f;
+  v3 = *(unsigned __int8*)(result + 24);
+  if (a2 >= 0x0.0p+0f) {
+    v2 = a2;
+  }
+  if (a2 <= 0x1.0000000000000p+0f) {
+    v4 = v2;
+  }
+  else {
+    v4 = 0x1.0000000000000p+0f;
+  }
+  *(float*)(result + 108) = v4;
+  if (v3 == 1) {
+    v5 = result;
+    v6 = SoundVoiceNX_14e360_alt2();
+    nn_os_LockMutex_alt2((__int64)v6 + 1720);
+    nn_audio_SetI3dl2ReverbDryGain_alt2(v5 + 128, *(float*)(v5 + 108));
+    v7 = SoundVoiceNX_14e360_alt2();
+    return nn_os_UnlockMutex_alt3((__int64)v7 + 1720);
   }
   return result;
 }

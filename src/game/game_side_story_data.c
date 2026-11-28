@@ -188,7 +188,7 @@ __int64 GameSideStoryData_Unknown10(__int64 result, __int64 a2);
 __int64 GameSideStoryData_12b6c60(__int64 result, __int64 a2);
 __int64* GameSideStoryData_Unknown11(__int64* result, __int64 a2, int a3);
 __int64 GameRoutine_1332f00(_QWORD);
-__int64 GameRoutine_8b03f0(_QWORD);
+__int64 GameRoutine_8b03f0(_QWORD, int, char);
 __int64 GameSideStoryData_12b3d60(__int64 result);
 __int64 game_VariableManager_SetFlag(_QWORD, _QWORD);
 __int64 game_gmap_SpotMgr_FindSpot(_QWORD);
@@ -3013,7 +3013,8 @@ __int64 GameSideStoryData_12b7700(__int64 a1)
 __int64 GameSideStoryData_12b7960(__int64 result)
 {
   if (*(_BYTE*)(**(_QWORD**)(result + 152) + 338LL) != 0) {
-    return GameRoutine_8b03f0(result);
+    return GameRoutine_8b03f0(
+        result, *(unsigned __int8*)(**(_QWORD**)(result + 152) + 338LL), 1);
   }
   return result;
 }

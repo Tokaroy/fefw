@@ -9,6 +9,7 @@ extern __int64 (*game_ProcInst_vtable[])();
 extern __int64 (*game_evt_EventManagerBase_ProcRunEventBase_vtable)();
 extern __int64 fw_memory_g_heap_manager_ptr;
 __int64 ProcRunEventBase_Destructor(__int64 a1);
+void __attribute__((noreturn)) game_evt_event_manager_base_11dcd40();
 
 __int64 ProcRunEventBase_Destructor(__int64 a1)
 {
@@ -48,6 +49,14 @@ __int64 ProcRunEventBase_Destructor(__int64 a1)
   }
   game_ProcInst_Unregister(a1);
   return GameRoutine_658c00(a1 + 88);
+}
+
+void __attribute__((noreturn)) game_evt_event_manager_base_11dcd40()
+{
+
+#pragma clang fp contract(on)
+
+  __udf(0x8002u);
 }
 
 #pragma GCC visibility pop

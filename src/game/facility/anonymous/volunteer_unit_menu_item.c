@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_975940(void);
+__int64 GameRoutine_975940(__int64);
 __int64 VolunteerUnitMenuItem_Unknown80(__int64 a1);
 
 __int64 VolunteerUnitMenuItem_Unknown80(__int64 a1)
@@ -26,7 +26,7 @@ __int64 VolunteerUnitMenuItem_Unknown80(__int64 a1)
   }
   result = *(_QWORD*)(v3 + 288);
   if (result != 0) {
-    result = GameRoutine_975940();
+    result = GameRoutine_975940(result);
     if (result != 0) {
       return *(unsigned __int8*)(result + *(unsigned __int8*)(v2 + 82) + 183);
     }

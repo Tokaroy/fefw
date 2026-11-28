@@ -114,8 +114,8 @@ ui_LayoutAccessor_FindPane_alt1(__int64*,
                                 __int64) __asm__("ui_LayoutAccessor_FindPane");
 __int64 ui_LayoutAccessor_FindTextBox_alt1(__int64*, __int64) __asm__(
     "ui_LayoutAccessor_FindTextBox");
-char* GameRoutine_a4dbe0_alt1(__int64, const char*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, const char*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 char* game_util_Format_alt1(const char*, ...) __asm__("game_util_Format");
 void GameRoutine_156c5d0_alt1(__int64, __int64,
                               char) __asm__("GameRoutine_156c5d0");
@@ -316,7 +316,7 @@ void CorpsUserMenu_172bca0(__int64 a1)
       v33_.v52 = 0;
       v33_.v37 = -65529;
       v33_.v38 = -65528;
-      v21 = GameRoutine_a4dbe0_alt1(v20, v18, 0);
+      v21 = GameRoutine_a4dbe0_alt1(v20, v18, 0, &v33_.v33);
       if (v21 != nullptr) {
         v22 = (__int64)v21;
         v23 = ui_LayoutAccessor_FindTextBox_alt1(v13, (__int64)"T_Txt");
@@ -413,10 +413,6 @@ __int64 CorpsUserMenu_172c1a0(__int64 a1)
     char gap128_[16];
     __int64** v17;
     char gap152_[8];
-    __int64 v18;
-    __int64 v19;
-    __int64 vars0;
-    __int64 vars8;
   } v15_;
 
   v7 = *(_QWORD*)(a1 + 1056);
@@ -427,8 +423,6 @@ __int64 CorpsUserMenu_172c1a0(__int64 a1)
   if (*(_BYTE*)(v8 + 409) != 1) {
     return 1;
   }
-  v15_.v18 = v15_.vars0;
-  v15_.v19 = v15_.vars8;
   v15_.v16 = (__int64 (*)())v8;
   v14 = "MID_CorpsMenu_Confirm";
   v15_.v15 = (__int64*)GameData_20b6068;

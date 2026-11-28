@@ -6,7 +6,7 @@ __int64 GameRoutine_155fbe0(_QWORD, _QWORD);
 __int64 GameRoutine_1562680(_QWORD, _QWORD, float);
 __int64 GameRoutine_1563280(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_167f810(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_173fe30(void);
+__int64 GameRoutine_173fe30(__int64);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
@@ -296,7 +296,7 @@ __int64 TelopShowDestination_Unknown37(_QWORD* a1)
   char v3;
 
   v2 = (*(__int64 (**)(_QWORD*))(*a1 + 208LL))(a1);
-  if (a1[99] != 0 && (GameRoutine_173fe30() & 1) != 0 ||
+  if (a1[99] != 0 && (GameRoutine_173fe30(a1[99]) & 1) != 0 ||
       (GameRoutine_1563280(a1 + 21, v2, 0) & 1) != 0) {
     v3 = 0;
   }

@@ -5,9 +5,9 @@
 __int64 nn_g3d_5f8490(_OWORD*, float*);
 extern __int128 GameData_1a829d0;
 extern __int128 GameData_1a83800;
-double nn_g3d_5f5260();
+double nn_g3d_5f5260(__int64, __int64, __int64);
 
-double nn_g3d_5f5260()
+double nn_g3d_5f5260(__int64 a1, __int64 a2, __int64 a3)
 {
   __int64 v0;
   __int64 v1;
@@ -34,12 +34,9 @@ double nn_g3d_5f5260()
   int8x16_t v22;
   float32x4_t v23;
 
-  v0 = COERCE_AS(__typeof__(v0),
-                 PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v1 = COERCE_AS(__typeof__(v1),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v2 = COERCE_AS(__typeof__(v2),
-                 PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+  v0 = COERCE_AS(__typeof__(v0), (unsigned long long)(a1)),
+  v1 = COERCE_AS(__typeof__(v1), (unsigned long long)(a2)),
+  v2 = COERCE_AS(__typeof__(v2), (unsigned long long)(a3));
   v4 = v2[3];
   v5 = *(unsigned int*)(v1 + 12);
   v6 = (float32x4_t*)v0;

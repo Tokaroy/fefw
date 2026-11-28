@@ -17,7 +17,7 @@ __int64 BuildWorker_Unknown2_alt1(__int64 a1) __asm__("BuildWorker_Unknown2");
 __int64 BuildWorker_Unknown4(__int64 result);
 __int64 GameRoutine_193d0e0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                             _QWORD, _QWORD, _DWORD, _DWORD, _DWORD);
-__int64 GameRoutine_193e500(_QWORD, _QWORD, _QWORD);
+__int64 GameRoutine_193e500(_QWORD, _QWORD, _QWORD, __int64, __int64);
 __int64 BuildWorker_1942920(__int64 a1, int a2, char* a3);
 __int64 Executor_19449a0(_QWORD*, __int64);
 __int64 nn_os_SignalLightEvent_alt1(__int64) __asm__("nn_os_SignalLightEvent");
@@ -191,6 +191,8 @@ __int64 BuildWorker_1942920(__int64 a1, int a2, char* a3)
   __int64 v42;
   unsigned __int64 v43;
   unsigned __int8 v44;
+  __int64 v45;
+  __int64 v46;
 
   v4 = a3 + 28;
   v3 = *(_QWORD**)a3;
@@ -211,10 +213,10 @@ __int64 BuildWorker_1942920(__int64 a1, int a2, char* a3)
     if (v13 == v16) {
       v17 = v14[8];
       if (v17 != 0) {
-        if (*(_DWORD*)(v17 + 24LL * (v11 + *((_DWORD*)v14 + 2) * (_DWORD)v15) +
-                       4) != 0) {
+        v45 = v17 + 24LL * (v11 + *((_DWORD*)v14 + 2) * (_DWORD)v15);
+        if (*(_DWORD*)(v45 + 4) != 0) {
           result = GameRoutine_193e500(*((_QWORD*)a3 + 1), *((_QWORD*)a3 + 2),
-                                       *((unsigned int*)a3 + 6));
+                                       *((unsigned int*)a3 + 6), v45, v12);
         }
         v18 = (atomic_uint*)(v12 + 16);
         goto LABEL_10;
@@ -286,11 +288,10 @@ __int64 BuildWorker_1942920(__int64 a1, int a2, char* a3)
       atomic_store(0, (unsigned __int8*)(v12 + 20));
       goto LABEL_42;
     }
-    if (*(_DWORD*)(v39 +
-                   24LL * (unsigned int)(v32 + *(_DWORD*)(v36 + 8) * v37) +
-                   4) != 0) {
+    v46 = v39 + 24LL * (unsigned int)(v32 + *(_DWORD*)(v36 + 8) * v37);
+    if (*(_DWORD*)(v46 + 4) != 0) {
       result = GameRoutine_193e500(*((_QWORD*)a3 + 1), *((_QWORD*)a3 + 2),
-                                   *((unsigned int*)a3 + 6));
+                                   *((unsigned int*)a3 + 6), v46, v12);
     }
     v18 = (atomic_uint*)(v34 + 16);
   LABEL_10:

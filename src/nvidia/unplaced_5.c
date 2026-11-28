@@ -13,7 +13,7 @@ __int64 NvOsFree_plt(_QWORD);
 __int64 NvOsSystemEventCreate_plt(_QWORD, _QWORD, _QWORD);
 __int64 NvRmMemGetSize_plt(_QWORD);
 __int64 SdkRoutine_629ca0(_QWORD);
-__int64 SdkRoutine_629ca0_alt1(void) __asm__("SdkRoutine_629ca0");
+__int64 SdkRoutine_629ca0_alt1(__int64) __asm__("SdkRoutine_629ca0");
 __int64 SdkRoutine_62d0e0(_QWORD);
 __int64 SdkRoutine_62ea10(__int64, __int64, char);
 __int64 SdkRoutine_62fe00(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -28,8 +28,8 @@ __int64 nvidia_627cd0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                       _QWORD, _QWORD, _QWORD);
 __int64 nvidia_6280e0(__int64*, unsigned __int64);
 __int64 nvidia_6280e0_alt1(_QWORD, _QWORD) __asm__("nvidia_6280e0");
-__int64 nvidia_628f50(void);
-__int64 nvidia_628f90(_QWORD*);
+__int64 nvidia_628f50(_QWORD*, __int64);
+__int64 nvidia_628f90(_QWORD*, __int64);
 __int64 nvidia_62ad20(_QWORD*, unsigned __int64);
 __int64 nvidia_62ada0(__int64*, unsigned __int64);
 __int64 nvidia_62ae40(_QWORD*, unsigned __int64);
@@ -179,6 +179,16 @@ __int64 nvidia_632100(__int64 a1, int a2, __int64 a3, __int64 a4);
 __int64 nvidia_632420(__int64 a1);
 __int64 nvidia_632550(__int64 a1);
 _QWORD* nvidia_632590(_QWORD* result, __int64 a2, __int64 a3);
+__int64 NvRmMemSetVprHeapSize_plt(__int64);
+__int64 memset_plt_alt1(__int64, int, unsigned __int64);
+__int64 nvidia_626be0(int);
+__int64 nvidia_626c20(__int64 result, unsigned __int8, __int64);
+__int64 nvidia_62f780(_QWORD*, __int64, __int64, __int64);
+__int64 nvidia_644c60();
+__int64 nvidia_644cf0_alt2(__int64, __int64, __int64*, __int64, __int64*,
+                           unsigned __int64);
+__int64 nvidia_6318c0(unsigned int* a1, _DWORD* a2, __int64* a3, __int64 a4,
+                      __int64 a5);
 
 __int64 nvidia_62b900(__int64 a1)
 {
@@ -1526,7 +1536,7 @@ __int64 nvidia_62cfe0(__int64 a1, _DWORD* a2, int* a3)
   __int64 v10;
   int v12;
 
-  result = nvidia_628f50();
+  result = nvidia_628f50((_QWORD*)a1, (__int64)a2);
   v7 = SdkData_e899d8[0];
   *(_DWORD*)(a1 + 24) = 0;
   *(_BYTE*)(a1 + 28) = 0;
@@ -2692,7 +2702,7 @@ __int64 nvidia_62e9b0(__int64 a1, __int64 a2, __int64 a3, int a4, _DWORD* a5)
 {
   __int64 result;
 
-  result = nvidia_628f90((_QWORD*)a1);
+  result = nvidia_628f90((_QWORD*)a1, a2);
   *(_QWORD*)a1 = SdkData_e740d8;
   *(_DWORD*)(a1 + 20) = *a5;
   *(_DWORD*)(a1 + 24) = a4;
@@ -2825,7 +2835,7 @@ __int64 nvidia_62ed10(__int64 result, _QWORD* a2)
 __int64 nvidia_62ed30(_QWORD* a1)
 {
   *a1 = SdkData_e740d8;
-  return SdkRoutine_629ca0_alt1();
+  return SdkRoutine_629ca0_alt1((__int64)a1);
 }
 
 __int64 nvidia_62ed90(__int64 a1, __int64* a2)
@@ -4912,6 +4922,177 @@ int* nvidia_6316c0(int* result, unsigned int* a2, __int64 a3, __int64 a4)
     }
   }
   return result;
+}
+
+__int64 nvidia_6318c0(unsigned int* a1, _DWORD* a2, __int64* a3, __int64 a4,
+                      __int64 a5)
+{
+  __int64 v10;
+  unsigned int v11;
+  int v12;
+  int v13;
+  __int64 v14;
+  unsigned int v15;
+  __int64 v16;
+  __int64 (*v17)(__int64, __int64, __int64, __int64*);
+  __int64 v18;
+  __int64 v19;
+  _QWORD v21[29];
+  struct {
+    __int64 v22;
+    __int64 v23;
+    __int64 v24;
+    __int64 v25;
+    __int64 v26;
+    __int64 v27;
+    __int64 v28;
+    __int64 v29;
+    __int64 v30;
+    __int64 v31;
+    __int64 v32;
+    __int64 v33;
+    __int64 v34;
+    __int64 v35;
+    __int64 v36;
+    __int64 v37;
+    __int64 v38;
+    __int64 v39;
+    __int64 v40;
+    __int64 v41;
+    __int64 v42;
+    __int64 v43;
+    __int64 v44;
+    __int64 v45;
+    __int64 v46;
+    __int64 v47;
+    __int64 v48;
+  } v22_;
+  struct {
+    unsigned int v49;
+    char v50;
+  } v49_;
+  __int64 v51[4];
+  __int64 v52[2];
+
+  v19 = COERCE_AS(__typeof__(v19),
+                  PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+  v49_.v49 = 0;
+  memset_plt_alt1(a4 + 8, 0, 0x370u),
+      v19 = COERCE_AS(__typeof__(v19),
+                      PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+  v10 = *a1;
+  v22_.v47 = 0;
+  v22_.v48 = 0;
+  v22_.v45 = 0;
+  v22_.v46 = 0;
+  v22_.v43 = 0;
+  v22_.v44 = 0;
+  v22_.v41 = 0;
+  v22_.v42 = 0;
+  *(_QWORD*)a4 = "nvgpu";
+  v52[0] = (__int64)v21;
+  v52[1] = 232;
+  v51[0] = (__int64)v21;
+  v51[1] = 232;
+  v22_.v39 = 0;
+  v22_.v40 = 0;
+  v22_.v37 = 0;
+  v22_.v38 = 0;
+  v22_.v35 = 0;
+  v22_.v36 = 0;
+  v22_.v33 = 0;
+  v22_.v34 = 0;
+  v22_.v31 = 0;
+  v22_.v32 = 0;
+  v22_.v29 = 0;
+  v22_.v30 = 0;
+  v22_.v27 = 0;
+  v22_.v28 = 0;
+  v22_.v25 = 0;
+  v22_.v26 = 0;
+  v22_.v23 = 0;
+  v22_.v24 = 0;
+  v22_.v22 = 0;
+  v21[0] = 216;
+  memset(&v21[1], 0, 224);
+  v51[2] = (__int64)&v22_.v22;
+  v51[3] = 216;
+  v11 = nvidia_644cf0_alt2(v10, 3236448005LL, v52, 1, v51, 2u),
+  v19 = COERCE_AS(__typeof__(v19),
+                  PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+  v49_.v50 = 1;
+  if (v11 != 0) {
+    goto LABEL_8;
+  }
+  NvRmMemSetVprHeapSize_plt(v22_.v47),
+      v19 = COERCE_AS(__typeof__(v19),
+                      PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+  v12 = v22_.v23;
+  v13 = DWORDn(v22_.v22, sizeof(v22_.v22) / 4 - 1) | v22_.v22;
+  *(_QWORD*)(a4 + 208) = v22_.v22;
+  *(_DWORD*)(a4 + 216) = v12;
+  v14 = nvidia_626be0(v13),
+  v19 = COERCE_AS(__typeof__(v19),
+                  PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+  a3[1] = v14;
+  if (v14 == 0) {
+    v49_.v50 = 1;
+    v49_.v49 = 2;
+    goto LABEL_11;
+  }
+  v15 = *(_DWORD*)(a4 + 216);
+  if (v15 >= 0x100) {
+    v49_.v50 = 1;
+    v49_.v49 = 11;
+    nvidia_626c20(v14, 0, a4 + 600),
+        v19 = COERCE_AS(__typeof__(v19),
+                        PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+    goto LABEL_11;
+  }
+  nvidia_626c20(v14, v15, a4 + 600),
+      v19 = COERCE_AS(__typeof__(v19),
+                      PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+  v16 = a3[1];
+  v17 = *(__int64 (**)(__int64, __int64, __int64, __int64*))(v16 + 24),
+  v19 = COERCE_AS(__typeof__(v19),
+                  PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+  v18 = nvidia_644c60(),
+  v19 = COERCE_AS(__typeof__(v19),
+                  PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+  v11 = v17(v16, v18, a4 + 600, a3),
+  v19 = COERCE_AS(__typeof__(v19),
+                  PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+  v49_.v50 = 1;
+  if (v11 != 0 ||
+      (v11 = (*(__int64 (**)(__int64))(*(_QWORD*)*a3 + 16LL))(*a3),
+       v49_.v50 = 1, v11 != 0) ||
+      (v11 = ({
+         __auto_type t_ = nvidia_631b10((__int64)(a3 + 2), (__int64)&v22_.v22,
+                                        a3[1], *a3, a4 + 600);
+         v19 = COERCE_AS(__typeof__(v19),
+                         PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+         t_;
+       }),
+       v49_.v50 = 1, v11 != 0) ||
+      (v11 = ({
+         __auto_type t_ = nvidia_62f780(a3, a4, v19, (__int64)a2);
+         v19 = COERCE_AS(__typeof__(v19),
+                         PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+         t_;
+       }),
+       v49_.v50 = 1, v11 != 0)) {
+  LABEL_8:
+    v49_.v49 = v11;
+  }
+LABEL_11:
+  nvidia_6308c0((__int64)&v49_.v49, (__int64)a1, a3, a4, (__int64)&v22_.v22, a2,
+                a5),
+      v19 = COERCE_AS(__typeof__(v19),
+                      PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+  nvidia_6316c0((int*)&v49_.v49, a1, (__int64)a3, a4),
+      v19 = COERCE_AS(__typeof__(v19),
+                      PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+  return v49_.v49;
 }
 
 __int64 nvidia_631b10(__int64 a1, __int64 a2, __int64 a3, __int64 a4,

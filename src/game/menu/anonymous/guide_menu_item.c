@@ -14,7 +14,7 @@ __int64 ui_LayoutAccessor_FindTextBox(_QWORD, _QWORD);
 __int64 ui_LayoutAccessor_SetPaneVisible(_QWORD, _QWORD, _QWORD);
 __int64 GuideMenuItem_Unknown55(_QWORD* a1);
 __int64 GameRoutine_136a920(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_136afb0(_QWORD, _QWORD);
+__int64 GameRoutine_136afb0(_QWORD, _QWORD, const char*);
 __int64 GameRoutine_6c8300(_QWORD, _QWORD);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_GetHero(_QWORD);
@@ -134,7 +134,8 @@ __int64 GuideMenuItem_1716850(__int64 a1, __int64 a2)
           v8 = *(_BYTE**)(result + 48);
           if (v8 != nullptr && *v8 != 0) {
             v9 = result;
-            result = GameRoutine_136afb0(ui_Manager_instance_ + 1264, 5);
+            result =
+                GameRoutine_136afb0(ui_Manager_instance_ + 1264, 5, (char*)v8);
             if ((result & 1) != 0) {
               return GameRoutine_136a920(ui_Manager_instance_ + 1264, v5, 0, 5,
                                          *(_QWORD*)(v9 + 48));

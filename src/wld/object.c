@@ -1067,8 +1067,7 @@ void Object_a8bfe0(__int64 a1, char a2, char a3)
   __int64 v13;
   __int64 v14;
 
-  v8 = COERCE_AS(__typeof__(v8),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v8 = COERCE_AS(__typeof__(v8), (unsigned long long)(a2));
   if ((a2 & 1) != 0) {
     v3 = 2;
   }

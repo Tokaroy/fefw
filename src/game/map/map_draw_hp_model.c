@@ -30,7 +30,7 @@ __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 __int64 game_GameVariableTable_Find(_QWORD*, unsigned __int64*);
 __int64 game_HasSkill(_QWORD*, unsigned int*);
 __int64 game_UnitPool_GetFirst(int*);
-__int64 game_Unit_GetParam(__int64);
+__int64 game_Unit_GetParam(__int64, __int64, __int64);
 __int64 memcpy(__int64, __int64, unsigned __int64);
 bool MapUtil_7536a0(_BOOL8 result);
 extern _DWORD* GameData_212d168;
@@ -1005,7 +1005,7 @@ LABEL_133:
       v160 = *(int32x4_t*)(*GameData_212f878 + v157 + 16);
       LOBYTE(v216[0]) = 0;
       v204 = v160;
-      v199 = game_Unit_GetParam(v149),
+      v199 = game_Unit_GetParam(v149, (_QWORD) & (unsigned char){0}, 1),
       v86 = COERCE_AS(__typeof__(v86), PSEUDO_REGISTER(float, "s0", "=w"));
       v202 = GameRoutine_f0dfe0(*v159, *(_QWORD*)(v85 + 8)),
       v86 = COERCE_AS(__typeof__(v86), PSEUDO_REGISTER(float, "s0", "=w"));
@@ -1019,7 +1019,7 @@ LABEL_133:
       v163 = *(_QWORD*)(v85 + 8);
       v198 = v161;
       LOBYTE(v216[0]) = 0;
-      v164 = game_Unit_GetParam(v163),
+      v164 = game_Unit_GetParam(v163, (_QWORD) & (unsigned char){0}, 1),
       v86 = COERCE_AS(__typeof__(v86), PSEUDO_REGISTER(float, "s0", "=w"));
       v206 = powf(LANES128(v204).n128_f32[0], v83),
       v86 = COERCE_AS(__typeof__(v86), PSEUDO_REGISTER(float, "s0", "=w"));

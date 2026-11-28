@@ -307,10 +307,8 @@ __int64 TaskDoF_b5b5a0(__int64 a1, _QWORD* a2, _QWORD* a3, _QWORD* a4,
   unsigned int v22;
   _QWORD v24[2];
 
-  v17 = COERCE_AS(__typeof__(v17),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v22 = COERCE_AS(__typeof__(v22),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v17 = COERCE_AS(__typeof__(v17), (unsigned long long)(a2)),
+  v22 = COERCE_AS(__typeof__(v22), (unsigned long long)(a2));
   ((void (*)(__int64, __int64))*GameData_212e738)(*a4 + 8LL, 18),
       v17 = COERCE_AS(__typeof__(v17),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -2090,7 +2088,9 @@ __int64 TaskDoF_b5b7e0(__int64 a1, _QWORD* a2, _QWORD* a3, _QWORD* a4,
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v83 = COERCE_AS(__typeof__(v83),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  (*(void (**)(void*))(*(_QWORD*)*a4 + 200LL))((void*)*a4),
+  (*(void (**)(void*, __int64, _QWORD))(*(_QWORD*)*a4 + 200LL))(
+      (void*)*a4, 3,
+      *(_QWORD*)(*(_QWORD*)(a1 + (*(_BYTE*)a5 != 0 ? 56 : 72)) + 144LL)),
       v18 = COERCE_AS(__typeof__(v18),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v23 = COERCE_AS(__typeof__(v23),

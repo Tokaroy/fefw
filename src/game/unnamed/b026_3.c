@@ -20,7 +20,7 @@ _QWORD* GameRoutine_19bb9c0(__int64);
 
 __int64 GameRoutine_19e22c0(_QWORD, _QWORD);
 
-__int64 GameRoutine_19e2a20(void);
+__int64 GameRoutine_19e2a20(unsigned __int8);
 
 __int64 GameRoutine_1a0a4e0(_QWORD, _QWORD);
 
@@ -385,7 +385,7 @@ bool GameHr_19e22c0(__int64 a1, char a2)
   char* v32;
   __int64* v33;
 
-  v3 = GameRoutine_19e2a20();
+  v3 = GameRoutine_19e2a20(a1);
   v4 = 24;
   if ((a2 & 1) == 0) {
     v4 = 0;

@@ -993,7 +993,7 @@ __int64 game_menu_162c2a0(__int64 a1, _QWORD* a2, __int64 a3, __int64 a4,
   if (v27 != 0) {
     if (v27 == a5) {
       *(_QWORD*)(v23 + 768) = v23 + 736;
-      (*(void (**)(__int64))(*(_QWORD*)v27 + 24LL))(v27),
+      (*(void (**)(__int64, __int64))(*(_QWORD*)v27 + 24LL))(v27, v23 + 736),
           v137 = COERCE_AS(__typeof__(v137),
                            PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
     }
@@ -1012,7 +1012,7 @@ __int64 game_menu_162c2a0(__int64 a1, _QWORD* a2, __int64 a3, __int64 a4,
   if (v28 != 0) {
     if (v28 == a6) {
       *(_QWORD*)(v23 + 816) = v23 + 784;
-      (*(void (**)(__int64))(*(_QWORD*)v28 + 24LL))(v28),
+      (*(void (**)(__int64, __int64))(*(_QWORD*)v28 + 24LL))(v28, v23 + 784),
           v137 = COERCE_AS(__typeof__(v137),
                            PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
     }
@@ -1031,7 +1031,7 @@ __int64 game_menu_162c2a0(__int64 a1, _QWORD* a2, __int64 a3, __int64 a4,
   if (v29 != 0) {
     if (v29 == a7) {
       *(_QWORD*)(v23 + 864) = v23 + 832;
-      (*(void (**)(__int64))(*(_QWORD*)v29 + 24LL))(v29),
+      (*(void (**)(__int64, __int64))(*(_QWORD*)v29 + 24LL))(v29, v23 + 832),
           v137 = COERCE_AS(__typeof__(v137),
                            PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
     }
@@ -1054,7 +1054,7 @@ __int64 game_menu_162c2a0(__int64 a1, _QWORD* a2, __int64 a3, __int64 a4,
   if (v30 != 0) {
     if (v30 == a10) {
       *(_QWORD*)(v23 + 944) = v23 + 912;
-      (*(void (**)(__int64))(*(_QWORD*)v30 + 24LL))(v30),
+      (*(void (**)(__int64, __int64))(*(_QWORD*)v30 + 24LL))(v30, v23 + 912),
           v137 = COERCE_AS(__typeof__(v137),
                            PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
       v31 = *(_QWORD*)(a11 + 32);
@@ -1089,7 +1089,7 @@ __int64 game_menu_162c2a0(__int64 a1, _QWORD* a2, __int64 a3, __int64 a4,
   }
   if (v31 == a11) {
     *(_QWORD*)(v23 + 992) = v23 + 960;
-    (*(void (**)(__int64))(*(_QWORD*)v31 + 24LL))(v31),
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v31 + 24LL))(v31, v23 + 960),
         v137 = COERCE_AS(__typeof__(v137),
                          PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
     v32 = *(_QWORD*)(a12 + 32);
@@ -1097,7 +1097,7 @@ __int64 game_menu_162c2a0(__int64 a1, _QWORD* a2, __int64 a3, __int64 a4,
     LABEL_31:
       if (v32 == a12) {
         *(_QWORD*)(v23 + 1040) = v23 + 1008;
-        (*(void (**)(__int64))(*(_QWORD*)v32 + 24LL))(v32),
+        (*(void (**)(__int64, __int64))(*(_QWORD*)v32 + 24LL))(v32, v23 + 1008),
             v137 = COERCE_AS(__typeof__(v137),
                              PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
       }

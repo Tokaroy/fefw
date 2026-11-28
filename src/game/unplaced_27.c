@@ -435,8 +435,7 @@ unsigned __int64 game_a794a0(unsigned __int64 result, __int64* a2,
   float32x4_t* v152;
   float32x4_t* v153;
 
-  v145 = COERCE_AS(__typeof__(v145),
-                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v145 = COERCE_AS(__typeof__(v145), (unsigned long long)(a2));
   v8 = *a2;
   if ((atomic_load_explicit((atomic_uchar* volatile)&GameData_21a55c0,
                             memory_order_acquire) &

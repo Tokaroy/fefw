@@ -41,6 +41,14 @@ void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
 __int64* HandlePtr_cb3600(__int64* result, __int64 a2, __int64 a3,
                           unsigned __int64 a4);
 void HandlePtr_Unknown25(__int64* a1, __int64 a2, _QWORD* a3);
+_QWORD* GameRoutine_64df20(_QWORD*, __int64, unsigned __int64);
+_QWORD* VariableAssign_62dbb0(_QWORD*, __int64, unsigned __int64);
+__int64* SpineModel_64dde0(__int64*, __int64, unsigned __int64);
+__int64* VariableAssign_62da90(__int64*, __int64, unsigned __int64);
+__int64 GameRoutine_cb2f70(__int64*, __int64, unsigned __int64);
+__int64 fw_text_String_CopyTerminated_alt1(__int64*, __int64, unsigned __int64);
+__int64* HandlePtr_cb3290(__int64* result, __int64* a2, __int64* a3);
+__int64* HandlePtr_cb3390(__int64* result, __int64* a2, __int64* a3);
 
 __int64 HandlePtr_Unknown14(__int64 result, _DWORD* a2, _DWORD* a3)
 {
@@ -168,6 +176,173 @@ __int64 HandlePtr_Unknown20(__int64 result, _BYTE* a2, _BYTE* a3)
   *(_DWORD*)(v3 + 24) = -1;
   *(_BYTE*)v3 = *a3;
   *(_DWORD*)(v3 + 24) = 6;
+  return result;
+}
+
+__int64* HandlePtr_cb3290(__int64* result, __int64* a2, __int64* a3)
+{
+
+#pragma clang fp contract(on)
+
+  int v5;
+  unsigned __int64 v6;
+  __int64 v7;
+  __int64 v8;
+  __int64* v9;
+  __int64 v10;
+  __int64 v11;
+  __int64 v12;
+  bool v13;
+  unsigned __int64 v14;
+  unsigned __int64 v15;
+  struct {
+    __int64 v16;
+    __int64 v17;
+    __int64 v18;
+  } v16_;
+  char v21;
+
+  v5 = *((_DWORD*)result + 6);
+  if (v5 != 4) {
+    v9 = result;
+    if ((*(_BYTE*)a3 & 1) != 0) {
+      result =
+          (__int64*)fw_text_String_CopyTerminated_alt1(&v16_.v16, a3[2], a3[1]);
+      v5 = *((_DWORD*)v9 + 6);
+      if (v5 == -1) {
+      LABEL_11:
+        v11 = v16_.v17;
+        *v9 = v16_.v16;
+        v9[1] = v11;
+        v9[2] = v16_.v18;
+        *((_DWORD*)v9 + 6) = 4;
+        return result;
+      }
+    }
+    else {
+      v10 = a3[1];
+      v16_.v16 = *a3;
+      v16_.v17 = v10;
+      v16_.v18 = a3[2];
+      if (v5 == -1) {
+        goto LABEL_11;
+      }
+    }
+    result = (__int64*)((__int64 (*)(char*, __int64*))GameData_1fd3de0[v5])(
+        &v21, v9);
+    goto LABEL_11;
+  }
+  if (a2 != a3) {
+    v6 = *(unsigned __int8*)a3;
+    if ((*(_BYTE*)a2 & 1) != 0) {
+      v12 = a3[2];
+      v13 = (v6 & 1) == 0;
+      v14 = v6 >> 1;
+      if (v13) {
+        v12 = (__int64)a3 + 1;
+      }
+      if (v13) {
+        v15 = v14;
+      }
+      else {
+        v15 = a3[1];
+      }
+      return SpineModel_64dde0(a2, v12, v15);
+    }
+    else if ((v6 & 1) != 0) {
+      return GameRoutine_64df20(a2, a3[2], a3[1]);
+    }
+    else {
+      v7 = *a3;
+      v8 = a3[2];
+      a2[1] = a3[1];
+      a2[2] = v8;
+      *a2 = v7;
+    }
+  }
+  return result;
+}
+
+__int64* HandlePtr_cb3390(__int64* result, __int64* a2, __int64* a3)
+{
+
+#pragma clang fp contract(on)
+
+  int v5;
+  unsigned __int64 v6;
+  __int64 v7;
+  __int64 v8;
+  __int64* v9;
+  __int64 v10;
+  __int64 v11;
+  __int64 v12;
+  bool v13;
+  unsigned __int64 v14;
+  unsigned __int64 v15;
+  struct {
+    __int64 v16;
+    __int64 v17;
+    __int64 v18;
+  } v16_;
+  char v21;
+
+  v5 = *((_DWORD*)result + 6);
+  if (v5 != 5) {
+    v9 = result;
+    if ((*(_BYTE*)a3 & 1) != 0) {
+      result = (__int64*)GameRoutine_cb2f70(&v16_.v16, a3[2], a3[1]);
+      v5 = *((_DWORD*)v9 + 6);
+      if (v5 == -1) {
+      LABEL_11:
+        v11 = v16_.v17;
+        *v9 = v16_.v16;
+        v9[1] = v11;
+        v9[2] = v16_.v18;
+        *((_DWORD*)v9 + 6) = 5;
+        return result;
+      }
+    }
+    else {
+      v10 = a3[1];
+      v16_.v16 = *a3;
+      v16_.v17 = v10;
+      v16_.v18 = a3[2];
+      if (v5 == -1) {
+        goto LABEL_11;
+      }
+    }
+    result = (__int64*)((__int64 (*)(char*, __int64*))GameData_1fd3de0[v5])(
+        &v21, v9);
+    goto LABEL_11;
+  }
+  if (a2 != a3) {
+    v6 = *(unsigned __int8*)a3;
+    if ((*(_BYTE*)a2 & 1) != 0) {
+      v12 = a3[2];
+      v13 = (v6 & 1) == 0;
+      v14 = v6 >> 1;
+      if (v13) {
+        v12 = (__int64)a3 + 1;
+      }
+      if (v13) {
+        v15 = v14;
+      }
+      else {
+        v15 = a3[1];
+      }
+      return VariableAssign_62da90(a2, v12, v15);
+    }
+    else if ((v6 & 1) != 0) {
+      return VariableAssign_62dbb0(a2, a3[2], a3[1]);
+    }
+    else {
+      v7 = *a3;
+      v8 = a3[2];
+      a2[1] = a3[1];
+      a2[2] = v8;
+      *a2 = v7;
+    }
+  }
   return result;
 }
 

@@ -190,12 +190,9 @@ __int64 TaskMirage_b6dbe0(__int64 a1, _QWORD* a2, _QWORD* a3, _QWORD* a4,
   v23 = COERCE_AS(__typeof__(v23), PSEUDO_REGISTER(__n128, "v1", "=w")),
   v24 = COERCE_AS(__typeof__(v24), PSEUDO_REGISTER(__n128, "v2", "=w")),
   v25 = COERCE_AS(__typeof__(v25), PSEUDO_REGISTER(__n128, "v3", "=w")),
-  v30 = COERCE_AS(__typeof__(v30),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v39 = COERCE_AS(__typeof__(v39),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v43 = COERCE_AS(__typeof__(v43),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v30 = COERCE_AS(__typeof__(v30), (unsigned long long)(a2)),
+  v39 = COERCE_AS(__typeof__(v39), (unsigned long long)(a2)),
+  v43 = COERCE_AS(__typeof__(v43), (unsigned long long)(a2));
   v5 = *(_DWORD*)(a1 + 56);
   v11 = v5 < -1;
   v12 = ((_BYTE)v5 + 1) & 1;

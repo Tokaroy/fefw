@@ -998,8 +998,7 @@ __int64 cornflower_rook_00389_2a9e0(__int64 result, unsigned __int64 a2, int a3)
   __int64* v7;
   int v8;
 
-  v8 = COERCE_AS(__typeof__(v8),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v8 = COERCE_AS(__typeof__(v8), (unsigned long long)(a2));
   if (HIDWORD(a2) != 0 && (_DWORD)a2 != 0 && a3 != 0) {
     *(_QWORD*)(result + 20) = a2;
     *(_DWORD*)(result + 28) = a3;

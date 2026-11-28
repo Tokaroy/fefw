@@ -14,7 +14,7 @@ __int64 GameRoutine_ffa240(_QWORD);
 __int64 GmapSituation_14dc560(_QWORD, _QWORD);
 __int64 GmapSituation_14dc720(_QWORD, _QWORD);
 __int64 MiasmaManager_14aa1a0(_QWORD);
-__int64 MiasmaManager_14aa340(_QWORD);
+__int64 MiasmaManager_14aa340(_QWORD, __int64, int);
 __int64 nn_mem_StandardAllocator_Free(_QWORD);
 extern __int64 (*GameData_202edc0[])();
 extern __int64 (*GameData_202eed0[])();
@@ -659,11 +659,15 @@ __int64 GameGmapData_Unknown9(__int64 result, __int64 a2, unsigned int a3)
   int v23;
   bool v24;
   float v25;
+  __int64 v26;
 
   if ((int)a3 >= 1) {
     v4 = result;
-    ++*(_DWORD*)(a2 + 20);
-    result = MiasmaManager_14aa340(*(_QWORD*)(GameData_22416b0 + 8));
+    v26 = *(int*)(a2 + 20);
+    *(_DWORD*)(a2 + 20) = v26 + 1;
+    result =
+        MiasmaManager_14aa340(*(_QWORD*)(GameData_22416b0 + 8), a2,
+                              *(unsigned __int8*)(*(_QWORD*)(a2 + 8) + v26));
     if (a3 - 2 <= 4) {
       v6 = *(int*)(a2 + 20);
       *(_DWORD*)(a2 + 20) = v6 + 1;

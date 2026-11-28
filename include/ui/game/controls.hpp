@@ -123,7 +123,8 @@ public:
 
 protected:
   GmapTroopInfo(const nn::ui2d::ControlSrc& source, nn::ui2d::Layout* layout,
-    ui::Layout* owner);
+    ui::Layout* owner)
+    : KeyIcon(source, layout, owner) {}
   GmapTroopInfo(const GmapTroopInfo& source, nn::ui2d::Layout* layout);
 };
 
@@ -165,7 +166,8 @@ public:
 
 protected:
   InfoDetails(const nn::ui2d::ControlSrc& source, nn::ui2d::Layout* layout,
-    ui::Layout* owner);
+    ui::Layout* owner)
+    : Element(source, layout, owner) {}
   InfoDetails(const InfoDetails& source, nn::ui2d::Layout* layout);
 };
 
@@ -177,7 +179,8 @@ public:
 
 protected:
   InfoDetailsItem(const nn::ui2d::ControlSrc& source, nn::ui2d::Layout* layout,
-    ui::Layout* owner);
+    ui::Layout* owner)
+    : InfoDetails(source, layout, owner) {}
   InfoDetailsItem(const InfoDetailsItem& source, nn::ui2d::Layout* layout);
 };
 
@@ -189,7 +192,8 @@ public:
 
 protected:
   InfoDetailsText(const nn::ui2d::ControlSrc& source, nn::ui2d::Layout* layout,
-    ui::Layout* owner);
+    ui::Layout* owner)
+    : InfoDetails(source, layout, owner) {}
   InfoDetailsText(const InfoDetailsText& source, nn::ui2d::Layout* layout);
 };
 
@@ -201,7 +205,8 @@ public:
 
 protected:
   InfoDetailsAnimal(const nn::ui2d::ControlSrc& source,
-    nn::ui2d::Layout* layout, ui::Layout* owner);
+    nn::ui2d::Layout* layout, ui::Layout* owner)
+    : InfoDetails(source, layout, owner) {}
   InfoDetailsAnimal(const InfoDetailsAnimal& source, nn::ui2d::Layout* layout);
 };
 
@@ -213,7 +218,8 @@ public:
 
 protected:
   InfoDetailsLegion(const nn::ui2d::ControlSrc& source,
-    nn::ui2d::Layout* layout, ui::Layout* owner);
+    nn::ui2d::Layout* layout, ui::Layout* owner)
+    : InfoDetails(source, layout, owner) {}
   InfoDetailsLegion(const InfoDetailsLegion& source, nn::ui2d::Layout* layout);
 };
 
@@ -316,7 +322,8 @@ public:
     const nn::ui2d::ControlSrc& source, nn::ui2d::Layout* layout,
     ui::Layout* owner);
 
-  ~FloatingHelp() override;
+  // The helper destructors branch straight to the Element D2.
+  ~FloatingHelp() override = default;
 
 protected:
   FloatingHelp(const nn::ui2d::ControlSrc& source, nn::ui2d::Layout* layout,

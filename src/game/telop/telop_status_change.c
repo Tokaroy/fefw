@@ -48,7 +48,7 @@ __int64 std___1___shared_weak_count___release_weak_alt1(__int64) __asm__(
 __int64 std___1___shared_weak_count_lock_alt1(__int64) __asm__(
     "std___1___shared_weak_count_lock");
 extern __int64 (*GameData_1fa9430[])();
-void GameRoutine_97e2c0(__int64, _QWORD*);
+void GameRoutine_97e2c0(__int64, _QWORD*, unsigned int);
 void TelopStatusChange_Unknown33(_QWORD* a1);
 __int64 LayoutAccessor_1563c50(__int64 result, __int64, char, float);
 unsigned __int64 GameHr_1562680(unsigned __int64 result, char*, float);
@@ -839,7 +839,7 @@ void TelopStatusChange_Unknown33(_QWORD* a1)
   if (v16 != 0) {
     v18_.v19 = *(_QWORD*)(v16 + 392);
   }
-  GameRoutine_97e2c0((__int64)(a1 + 163), &v18_.v18);
+  GameRoutine_97e2c0((__int64)(a1 + 163), &v18_.v18, 0xFFFFFFFF);
 }
 
 __int64 TelopStatusChange_Unknown34(__int64 a1)

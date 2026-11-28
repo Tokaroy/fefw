@@ -1,4 +1,5 @@
 #include "decomp/pseudo_helpers.h"
+#include "msg/tag_selector.h"
 
 #pragma GCC visibility push(hidden)
 
@@ -44,8 +45,8 @@ __int64 std___1___shared_weak_count___release_weak_alt1(__int64) __asm__(
     "std___1___shared_weak_count___release_weak");
 __int64 std___1___shared_weak_count_lock_alt1(__int64) __asm__(
     "std___1___shared_weak_count_lock");
-char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 char* game_util_Format_alt1(const char*, ...) __asm__("game_util_Format");
 void GameHr_a51e10(__int64, unsigned int, unsigned int, int);
 char* ProcTrainingUnitMenu_Unknown160();
@@ -258,7 +259,10 @@ LABEL_46:
   game_941ce0((void*)((__int64*)&v49_.v49), v17);
   v18 = (__int64)v49_.v49;
   if ((__int64 (**)(void))v49_.v50 != v49_.v49) {
-    for (i = 0; i < (v49_.v50 - (__int64)v49_.v49) >> 3; ++i) {
+    // The original tests the count only after the first element, a
+    // non empty vector has one.
+    i = 0;
+    do {
       v20 = game_util_Format_alt2("L_HelpItem%02d", i);
       LayoutAccessor_1560070((void*)(&v51_.v51), a1 + 106, v20);
       if (v51_.v52 != nullptr) {
@@ -342,7 +346,8 @@ LABEL_46:
       }
     LABEL_51:
       v18 = (__int64)v49_.v49;
-    }
+      ++i;
+    } while (i < (v49_.v50 - (__int64)v49_.v49) >> 3);
   }
   if (v18 != 0) {
     v34 = 128;
@@ -489,21 +494,25 @@ LABEL_46:
 char* ProcTrainingUnitMenu_Unknown160()
 {
   __int64* v0;
+  msg_TagSelector tag_;
 
+  msg_TagSelector_Construct(&tag_, GameData_212e348 + 2);
   v0 = msg_MessageManager_instance__ptr[0];
   GameHr_a51e10(*msg_MessageManager_instance__ptr[0] + 14704, 0, 2u, 0);
   return GameRoutine_a4dbe0_alt1(*v0, "MID_Menu_PlayerFacility_UnitSelect_Help",
-                                 0);
+                                 0, &tag_);
 }
 
 char* ProcTrainingUnitMenu_Unknown6()
 {
   __int64* v0;
+  msg_TagSelector tag_;
 
+  msg_TagSelector_Construct(&tag_, GameData_212e348 + 2);
   v0 = msg_MessageManager_instance__ptr[0];
   GameHr_a51e10(*msg_MessageManager_instance__ptr[0] + 14704, 0, 2u, 0);
   return GameRoutine_a4dbe0_alt1(*v0, "MID_Menu_PlayerFacility_UnitSelect_Help",
-                                 0);
+                                 0, &tag_);
 }
 
 __int64* ProcTrainingUnitMenu_15f9440(__int64* result, _QWORD* a2)

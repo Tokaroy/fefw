@@ -13,6 +13,64 @@ physx_Ext_InertiaTensorComputer_InertiaTensorComputer_556f80(__int64 result,
                                                              char);
 __int64 updateMassAndInertia(__int64 a1, float* a2, unsigned int a3, int* a4,
                              char a5);
+__int64 PxGetBroadcastAllocator(_BYTE*);
+__int64 physx_NpScene_stopRead(_QWORD);
+__int64 physx_source_physxextensions_src_5561f0(_QWORD* a1);
+
+__int64 physx_source_physxextensions_src_5561f0(_QWORD* a1)
+{
+  __int64 v2;
+  __int64 v3;
+  __int64 v4;
+  __int64 v5;
+  __int64 v6;
+  __int64 v7;
+  __int64 v8;
+  __int64 v9;
+  __int64 v10;
+  __int64 v11;
+  __int64 v12;
+  __int64 result;
+  __int64 v14;
+  __int64 v15;
+
+  physx_NpScene_stopRead(a1[5]);
+  v2 = a1[5];
+  if (v2 != 0) {
+    v3 = PxGetBroadcastAllocator(nullptr);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v3 + 24LL))(v3, v2);
+  }
+  v4 = a1[3];
+  if (v4 != 0) {
+    v5 = v4 - *(_QWORD*)(v4 - 8);
+    v6 = PxGetBroadcastAllocator(nullptr);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v6 + 24LL))(v6, v5);
+  }
+  physx_NpScene_stopRead(a1[4]);
+  v7 = a1[4];
+  if (v7 != 0) {
+    v8 = PxGetBroadcastAllocator(nullptr);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v8 + 24LL))(v8, v7);
+  }
+  physx_NpScene_stopRead(a1[2]);
+  v9 = a1[2];
+  if (v9 != 0) {
+    v10 = PxGetBroadcastAllocator(nullptr);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v10 + 24LL))(v10, v9);
+  }
+  if (*a1 != 0) {
+    v11 = *a1 - *(_QWORD*)(*a1 - 8LL);
+    v12 = PxGetBroadcastAllocator(nullptr);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v12 + 24LL))(v12, v11);
+  }
+  result = physx_NpScene_stopRead(a1[1]);
+  v14 = a1[1];
+  if (v14 != 0) {
+    v15 = PxGetBroadcastAllocator(nullptr);
+    return (*(__int64 (**)(__int64, __int64))(*(_QWORD*)v15 + 24LL))(v15, v14);
+  }
+  return result;
+}
 
 __int64 updateMassAndInertia(__int64 a1, float* a2, unsigned int a3, int* a4,
                              char a5)

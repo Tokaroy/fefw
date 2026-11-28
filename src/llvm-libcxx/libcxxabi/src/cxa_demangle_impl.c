@@ -4887,8 +4887,7 @@ __int64 anonymous_itanium_demangle_ExpandedSpecialSubstitution_printLeft_845670(
   unsigned __int64 v36;
   unsigned __int64 v37;
 
-  v12 = COERCE_AS(__typeof__(v12),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v12 = COERCE_AS(__typeof__(v12), (unsigned long long)(a2));
   v2 = a2[2];
   v3 = a2[3];
   if (v2 + 5 <= v3) {

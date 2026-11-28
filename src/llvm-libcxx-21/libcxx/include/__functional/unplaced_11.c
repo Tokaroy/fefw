@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 __int64 fw_text_String_CopyTerminated(__int64*, __int64, unsigned __int64);
 extern __int64 (*GameData_1ffa520[])();
@@ -47,6 +47,8 @@ extern __int64 GameData_2229d88;
 extern __int64 fw_memory_g_heap_manager_ptr;
 void nn_mem_StandardAllocator_Free(__int64, __int64);
 __int64 llvm_libcxx_21_libcxx_include___functional_faaf00();
+extern _UNKNOWN* GameData_1f50948;
+__int64 GameRoutine_fa7fe0();
 
 __int64 llvm_libcxx_21_libcxx_include___functional_faaf00()
 {
@@ -962,7 +964,9 @@ __int64 llvm_libcxx_21_libcxx_include___functional_faaf00()
     v58 = 40;
     goto LABEL_213;
   }
-  return GameRoutine_2b0();
+  return GameRoutine_2b0((__int64)GameRoutine_fa7fe0,
+                         (__int64)&GameData_2229d78,
+                         (__int64)&GameData_1f50948);
 }
 
 #pragma GCC visibility pop

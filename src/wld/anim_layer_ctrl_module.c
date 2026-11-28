@@ -10,12 +10,13 @@ extern __int64 fw_memory_g_heap_manager_ptr;
 __int64 AnimLayerCtrlModule_Destructor(_QWORD* a1);
 __int64 AnimLayerCtrlModule_Unknown4(__int64 a1);
 __int64 AnimLayerCtrlModule_Unknown6(__int64 a1);
-__int64 GameRoutine_d2a4a0(_QWORD);
-__int64 GameRoutine_d2a940(_QWORD);
+__int64 GameRoutine_d2a4a0(__int64, __int64, float);
+__int64 GameRoutine_d2a940(__int64, __int64*, __int64*, float);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 void __attribute__((noreturn)) GameRoutine_8123d0(_QWORD);
-__int64 AnimLayerCtrlModule_ce3880(__int64 a1, __int64 a2, int a3);
-__int64 AnimLayerCtrlModule_ce3970(__int64 a1, __int64 a2, __int64 a3, int a4);
+__int64 AnimLayerCtrlModule_ce3880(__int64 a1, __int64 a2, int a3, float a4);
+__int64 AnimLayerCtrlModule_ce3970(__int64 a1, __int64 a2, __int64 a3, int a4,
+                                   float a5);
 __attribute__((swiftcall)) void BlendLayer_d2b820(PSEUDO_X8, __int64 result);
 __int64
 AnimLayerCtrlModule_ce49a0_alt1(__int64 a1,
@@ -224,7 +225,7 @@ __int64 AnimLayerCtrlModule_Unknown6(__int64 a1)
       *(_QWORD*)(a1 + 24));
 }
 
-__int64 AnimLayerCtrlModule_ce3880(__int64 a1, __int64 a2, int a3)
+__int64 AnimLayerCtrlModule_ce3880(__int64 a1, __int64 a2, int a3, float a4)
 {
   __int64 v5;
   __int64 v6;
@@ -233,7 +234,7 @@ __int64 AnimLayerCtrlModule_ce3880(__int64 a1, __int64 a2, int a3)
   __int64 v9;
   __int64 v10;
 
-  v5 = GameRoutine_d2a4a0(*(_QWORD*)(a1 + 32) + 72LL * a3);
+  v5 = GameRoutine_d2a4a0(*(_QWORD*)(a1 + 32) + 72LL * a3, a2, a4);
   v6 = *(_QWORD*)(a1 + 32) + 72LL * a3;
   if (*(_BYTE*)(v6 + 52) != 1) {
   LABEL_12:
@@ -282,7 +283,8 @@ LABEL_10:
   return (unsigned int)v10;
 }
 
-__int64 AnimLayerCtrlModule_ce3970(__int64 a1, __int64 a2, __int64 a3, int a4)
+__int64 AnimLayerCtrlModule_ce3970(__int64 a1, __int64 a2, __int64 a3, int a4,
+                                   float a5)
 {
   __int64 v6;
   __int64 v7;
@@ -291,7 +293,8 @@ __int64 AnimLayerCtrlModule_ce3970(__int64 a1, __int64 a2, __int64 a3, int a4)
   __int64 v10;
   __int64 v11;
 
-  v6 = GameRoutine_d2a940(*(_QWORD*)(a1 + 32) + 72LL * a4);
+  v6 = GameRoutine_d2a940(*(_QWORD*)(a1 + 32) + 72LL * a4, (__int64*)a2,
+                          (__int64*)a3, a5);
   v7 = *(_QWORD*)(a1 + 32) + 72LL * a4;
   if (*(_BYTE*)(v7 + 52) != 1) {
   LABEL_12:

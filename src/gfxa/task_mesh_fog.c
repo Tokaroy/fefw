@@ -124,12 +124,9 @@ __int64 gfxa_TaskMeshFog_Impl_Execute(_DWORD* a1, _QWORD* a2, _QWORD* a3,
   v11 = COERCE_AS(__typeof__(v11), PSEUDO_REGISTER(__n128, "v2", "=w")),
   v13 = COERCE_AS(__typeof__(v13), PSEUDO_REGISTER(__n128, "v1", "=w")),
   v14 = COERCE_AS(__typeof__(v14), PSEUDO_REGISTER(__n128, "v3", "=w")),
-  v80 = COERCE_AS(__typeof__(v80),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v84 = COERCE_AS(__typeof__(v84),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v96 = COERCE_AS(__typeof__(v96),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v80 = COERCE_AS(__typeof__(v80), (unsigned long long)(a2)),
+  v84 = COERCE_AS(__typeof__(v84), (unsigned long long)(a2)),
+  v96 = COERCE_AS(__typeof__(v96), (unsigned long long)(a2));
   *(long double*)&v10 = ((long double (*)(_QWORD)) *
                          (_QWORD*)(**(_QWORD**)a5 + 24LL))(*(_QWORD*)a5),
          v11 = COERCE_AS(__typeof__(v11), PSEUDO_REGISTER(__n128, "v2", "=w")),

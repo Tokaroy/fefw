@@ -26,7 +26,7 @@ __int64 game_68e4c0(__int64, _QWORD*);
 __int64 game_68e930(__int64 result, __int64);
 __int64 game_HasSkill(_QWORD*, unsigned int*);
 __int64 game_UnitPool_GetFirst_alt1(int*) __asm__("game_UnitPool_GetFirst");
-__int64 game_Unit_GetParam(__int64);
+__int64 game_Unit_GetParam(__int64, __int64, __int64);
 extern _QWORD game_g_shared_system_skills_ptr;
 extern __int64 GameData_21c9bd0;
 extern __int64 GameData_21ca2f8;
@@ -355,7 +355,7 @@ _DWORD* SightMapsImpl_Unknown4(_DWORD* result)
           v13 = *(_DWORD*)(v8 + 592);
           v14 = *(_QWORD*)(v8 + 440);
           LOBYTE(v72[1]) = 9;
-          v15 = game_Unit_GetParam(v8);
+          v15 = game_Unit_GetParam(v8, (_QWORD) & (unsigned char){9}, 1);
           v16 = *(unsigned __int8*)(v14 + 16);
           v17 = v15;
           v18 = *(_QWORD*)(v70 + 16);

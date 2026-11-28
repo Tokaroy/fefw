@@ -764,7 +764,6 @@ __int64 unplaced_177220(int* a1)
 void unplaced_177290(__int64 a1)
 {
   __int64 v1;
-  __int64 v2;
   unsigned __int64* v3;
   unsigned __int64* v4;
   _QWORD* v5;
@@ -794,13 +793,8 @@ void unplaced_177290(__int64 a1)
   __int64 v31;
   __int64 v32;
   __int64 v33;
-  __int64* v34;
-  __int64 v35;
-  __int64 vars0;
 
   v1 = nn_diag_detail_AbortImpl_plt_856170(a1);
-  v34 = &vars0;
-  v35 = v2;
   v4 = v3;
   v5 = (_QWORD*)v1;
   v26 = 0;
@@ -1359,20 +1353,13 @@ __int64 nn_ro_detail_GetExceptionInfo(__int64* a1, unsigned __int64 a2)
     __int64 v35;
   } v31_;
 
-  v10 = COERCE_AS(__typeof__(v10),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v12 = COERCE_AS(__typeof__(v12),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v15 = COERCE_AS(__typeof__(v15),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v17 = COERCE_AS(__typeof__(v17),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v19 = COERCE_AS(__typeof__(v19),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v4 = COERCE_AS(__typeof__(v4),
-                 PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v8 = COERCE_AS(__typeof__(v8),
-                 PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v10 = COERCE_AS(__typeof__(v10), (unsigned long long)(a1)),
+  v12 = COERCE_AS(__typeof__(v12), (unsigned long long)(a1)),
+  v15 = COERCE_AS(__typeof__(v15), (unsigned long long)(a1)),
+  v17 = COERCE_AS(__typeof__(v17), (unsigned long long)(a1)),
+  v19 = COERCE_AS(__typeof__(v19), (unsigned long long)(a1)),
+  v4 = COERCE_AS(__typeof__(v4), (unsigned long long)(a1)),
+  v8 = COERCE_AS(__typeof__(v8), (unsigned long long)(a1));
   v25_.v27 = 0;
   v25_.v28 = 0;
   v25_.v25[1] = 0;

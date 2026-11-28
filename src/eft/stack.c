@@ -5,7 +5,7 @@
 __int64 Config_bc7840(__int64, __int64);
 __int64 GameRoutine_18e4620(_QWORD, _QWORD);
 __int64 eft_EmitterSetHandle_Get_5b6700(_QWORD);
-__int64 eft_EmitterSet_Release(void);
+__int64 eft_EmitterSet_Release(__int64, __int64);
 extern __int64 eft_g_effectSystem;
 extern __int64* eft_g_effectSystem_ptr[3];
 _QWORD* Stack_bcc040(_QWORD* result);
@@ -413,7 +413,7 @@ __int64 Stack_bcc1a0(__int64 result, int a2)
         result = eft_EmitterSetHandle_Get_5b6700(v2 + 336);
         if (result != 0 && *(_DWORD*)(result + 48) == a2) {
           *(_QWORD*)(result + 448) = 0;
-          result = eft_EmitterSet_Release();
+          result = eft_EmitterSet_Release(result, 1);
         }
       }
       v9 = *(_QWORD*)(v2 + 16);

@@ -4,7 +4,7 @@
 
 __int64 GameMenuItem_16eacc0(_QWORD);
 __int64 LayoutAccessor_1562680(_QWORD, _QWORD, float);
-__int64 game_menu_GameMenuItem_PlayIdleAnimation(void);
+__int64 game_menu_GameMenuItem_PlayIdleAnimation(__int64);
 __int64 std___1___shared_weak_count_lock(_QWORD);
 __n128 std___1___shared_weak_count___release_weak(_QWORD);
 extern __int64 ui_LayoutAccessor_empty_;
@@ -48,7 +48,7 @@ __int64 ChoiceMenuItem_PlayIdleAnimation(__int64 a1)
     v6 = &ui_LayoutAccessor_empty_;
     goto LABEL_7;
   }
-  return game_menu_GameMenuItem_PlayIdleAnimation();
+  return game_menu_GameMenuItem_PlayIdleAnimation(a1);
 }
 
 #pragma GCC visibility pop

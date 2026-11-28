@@ -125,7 +125,7 @@ __int64 Data_f6b70()
     if (*v3 != 0) {
       v4 = *v2;
       v3[1] = *v3;
-      (*(void (**)(__int64))(*(_QWORD*)v4 + 24LL))(v4),
+      (*(void (**)(__int64, __int64))(*(_QWORD*)v4 + 24LL))(v4, (__int64)(*v3)),
           result = COERCE_AS(__typeof__(result),
                              PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
     }

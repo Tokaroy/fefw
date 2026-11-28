@@ -3,14 +3,22 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_1a0b950(__int64, __int64, unsigned __int64);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 extern __int64 (*GameData_1fe3568[])();
 extern __int64 fw_memory_g_heap_manager_ptr;
 void __attribute__((noreturn)) GameRoutine_e200b0();
 __int64 game_zview_d43b74();
 _QWORD* game_zview_e20380(__int64 a1);
-__int64 game_zview_d43b74() { return GameRoutine_2b0(); }
+extern _UNKNOWN* GameData_1f50948;
+extern _UNKNOWN GameData_220f8e0;
+__int64 GameRoutine_d43a10();
+__int64 game_zview_d43b74()
+{
+  return GameRoutine_2b0((__int64)GameRoutine_d43a10,
+                         (__int64)&GameData_220f8e0,
+                         (__int64)&GameData_1f50948);
+}
 
 _QWORD* game_zview_e20380(__int64 a1)
 {

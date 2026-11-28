@@ -306,6 +306,7 @@ __attribute__((swiftcall)) void math_719ca0(PSEUDO_X8 x8_, unsigned __int64* a1,
   int v72;
   int v73;
   _QWORD* result;
+  float v74;
   float v75;
   float v76;
   float v77;
@@ -314,33 +315,6 @@ __attribute__((swiftcall)) void math_719ca0(PSEUDO_X8 x8_, unsigned __int64* a1,
   float v80;
   float v81;
   float v82;
-  struct {
-    _BYTE v83[872];
-    _BYTE v84[2320];
-  } v83_;
-  _BYTE v85[872];
-  struct {
-    _QWORD v86[109];
-    char gap5000_[4];
-    float v87[81];
-  } v86_;
-  _QWORD v88[4];
-  struct {
-    _QWORD v89[20];
-    unsigned __int64 v90;
-  } v89_;
-  _QWORD v91[9];
-  struct {
-    __int64 v92;
-    __int64 v93;
-    __int64 v94;
-    __int64 v95;
-    __int64 v96;
-    __int64 v97;
-    __int64 v98;
-    __int64 v99;
-    __int64 v100;
-  } v92_;
   struct {
     unsigned __int64 v101;
     unsigned __int64 v102;
@@ -351,33 +325,59 @@ __attribute__((swiftcall)) void math_719ca0(PSEUDO_X8 x8_, unsigned __int64* a1,
     char gap8008_[4];
     float v107[213];
   } v101_;
+  // The original keeps these in this order and fuzzed counts overflow the
+  // index array into the fields after it.
+  struct {
+    _QWORD v88[24];
+    unsigned __int64 v90;
+    _QWORD v91[9];
+    __int64 v92;
+    __int64 v93;
+    __int64 v94;
+    __int64 v95;
+    __int64 v96;
+    __int64 v97;
+    __int64 v98;
+    __int64 v99;
+    __int64 v100;
+  } v88_;
+  struct {
+    _QWORD v86[109];
+    char gap5000_[4];
+    float v87[81];
+  } v86_;
+  _BYTE v85[872];
+  struct {
+    _BYTE v83[872];
+    _BYTE v84[2320];
+  } v83_;
 
   v4 = a2[6];
   v5 = a2[7];
   v6 = a2[8];
-  v92_.v100 = 0;
-  v92_.v99 = 0;
-  v92_.v98 = 0;
-  v92_.v97 = 0;
-  v92_.v96 = 0;
-  v92_.v95 = 0;
-  v92_.v94 = 0;
-  v92_.v93 = 0;
-  v92_.v92 = 0;
-  v91[6] = v4;
-  v91[7] = v5;
+  v88_.v100 = 0;
+  v88_.v99 = 0;
+  v88_.v98 = 0;
+  v88_.v97 = 0;
+  v88_.v96 = 0;
+  v88_.v95 = 0;
+  v88_.v94 = 0;
+  v88_.v93 = 0;
+  v88_.v92 = 0;
+  v88_.v91[6] = v4;
+  v88_.v91[7] = v5;
   v8 = a2[2];
   v9 = a2[3];
-  v91[8] = v6;
-  v91[2] = v8;
-  v91[3] = v9;
+  v88_.v91[8] = v6;
+  v88_.v91[2] = v8;
+  v88_.v91[3] = v9;
   v10 = a2[4];
-  v91[5] = a2[5];
-  v91[4] = v10;
+  v88_.v91[5] = a2[5];
+  v88_.v91[4] = v10;
   v11 = *a2;
-  v91[1] = a2[1];
-  v91[0] = v11;
-  fw_math_MapStateIndices9((void*)(&v92_.v92), (__int64)(a1 + 548), v91);
+  v88_.v91[1] = a2[1];
+  v88_.v91[0] = v11;
+  fw_math_MapStateIndices9((void*)(&v88_.v92), (__int64)(a1 + 548), v88_.v91);
   v12 = *a1;
   v101_.v104[0] = 0;
   v101_.v103 = 0;
@@ -388,28 +388,27 @@ __attribute__((swiftcall)) void math_719ca0(PSEUDO_X8 x8_, unsigned __int64* a1,
   if (v12 != 0) {
     memset_plt((__int64)&v101_.v101, 0, v12);
   }
-  v13 = v92_.v93;
-  memset(v88, 0, sizeof(v88));
-  memset(v89_.v89, 0, sizeof(v89_.v89));
-  *((_BYTE*)&v101_.v101 + v92_.v92) = 1;
-  v14 = v92_.v94;
+  v13 = v88_.v93;
+  memset(v88_.v88, 0, sizeof(v88_.v88));
+  *((_BYTE*)&v101_.v101 + v88_.v92) = 1;
+  v14 = v88_.v94;
   *((_BYTE*)&v101_.v101 + v13) = 1;
-  v15 = v92_.v95;
+  v15 = v88_.v95;
   *((_BYTE*)&v101_.v101 + v14) = 1;
-  v16 = v92_.v96;
+  v16 = v88_.v96;
   *((_BYTE*)&v101_.v101 + v15) = 1;
-  v17 = v92_.v97;
+  v17 = v88_.v97;
   *((_BYTE*)&v101_.v101 + v16) = 1;
-  v18 = v92_.v98;
+  v18 = v88_.v98;
   *((_BYTE*)&v101_.v101 + v17) = 1;
-  v19 = v92_.v99;
+  v19 = v88_.v99;
   *((_BYTE*)&v101_.v101 + v18) = 1;
-  v20 = v92_.v100;
+  v20 = v88_.v100;
   *((_BYTE*)&v101_.v101 + v19) = 1;
   *((_BYTE*)&v101_.v101 + v20) = 1;
-  v89_.v90 = v12 - 9;
+  v88_.v90 = v12 - 9;
   if (v12 != 9) {
-    memset_plt((__int64)v88, 0, 8 * (v12 - 9));
+    memset_plt((__int64)v88_.v88, 0, 8 * (v12 - 9));
     if (v12 == 0) {
       goto LABEL_32;
     }
@@ -420,13 +419,13 @@ __attribute__((swiftcall)) void math_719ca0(PSEUDO_X8 x8_, unsigned __int64* a1,
     v23 = 0;
     while (1) {
       v25 = (char*)&v101_.v101 + v24;
-      if ((*((_BYTE*)&v92_.v100 + v24 + 5) & 1) != 0) {
+      if ((*((_BYTE*)&v88_.v100 + v24 + 5) & 1) != 0) {
         if ((*(v25 - 2) & 1) != 0) {
           goto LABEL_12;
         }
       }
       else {
-        v88[v23++] = v24 - 3;
+        v88_.v88[v23++] = v24 - 3;
         if ((*(v25 - 2) & 1) != 0) {
         LABEL_12:
           if ((*((_BYTE*)&v101_.v101 + v24 - 1) & 1) != 0) {
@@ -435,7 +434,7 @@ __attribute__((swiftcall)) void math_719ca0(PSEUDO_X8 x8_, unsigned __int64* a1,
           goto LABEL_21;
         }
       }
-      v88[v23++] = v24 - 2;
+      v88_.v88[v23++] = v24 - 2;
       if ((*((_BYTE*)&v101_.v101 + v24 - 1) & 1) != 0) {
       LABEL_13:
         if ((*((_BYTE*)&v101_.v101 + v24) & 1) != 0) {
@@ -444,7 +443,7 @@ __attribute__((swiftcall)) void math_719ca0(PSEUDO_X8 x8_, unsigned __int64* a1,
         goto LABEL_22;
       }
     LABEL_21:
-      v88[v23++] = v24 - 1;
+      v88_.v88[v23++] = v24 - 1;
       if ((*((_BYTE*)&v101_.v101 + v24) & 1) != 0) {
       LABEL_14:
         v26 = (char*)&v101_.v101 + v24;
@@ -454,7 +453,7 @@ __attribute__((swiftcall)) void math_719ca0(PSEUDO_X8 x8_, unsigned __int64* a1,
         goto LABEL_23;
       }
     LABEL_22:
-      v88[v23++] = v24;
+      v88_.v88[v23++] = v24;
       v26 = (char*)&v101_.v101 + v24;
       if ((*((_BYTE*)&v101_.v101 + v24 + 1) & 1) != 0) {
       LABEL_15:
@@ -464,7 +463,7 @@ __attribute__((swiftcall)) void math_719ca0(PSEUDO_X8 x8_, unsigned __int64* a1,
         goto LABEL_24;
       }
     LABEL_23:
-      v88[v23++] = v24 + 1;
+      v88_.v88[v23++] = v24 + 1;
       if ((v26[2] & 1) != 0) {
       LABEL_16:
         v27 = (char*)&v101_.v101 + v24;
@@ -474,7 +473,7 @@ __attribute__((swiftcall)) void math_719ca0(PSEUDO_X8 x8_, unsigned __int64* a1,
         goto LABEL_25;
       }
     LABEL_24:
-      v88[v23++] = v24 + 2;
+      v88_.v88[v23++] = v24 + 2;
       v27 = (char*)&v101_.v101 + v24;
       if ((*((_BYTE*)&v101_.v101 + v24 + 3) & 1) != 0) {
       LABEL_17:
@@ -484,10 +483,10 @@ __attribute__((swiftcall)) void math_719ca0(PSEUDO_X8 x8_, unsigned __int64* a1,
         goto LABEL_9;
       }
     LABEL_25:
-      v88[v23++] = v24 + 3;
+      v88_.v88[v23++] = v24 + 3;
       if ((v27[4] & 1) == 0) {
       LABEL_26:
-        v88[v23++] = v24 + 4;
+        v88_.v88[v23++] = v24 + 4;
       }
     LABEL_9:
       v24 += 8;
@@ -506,18 +505,18 @@ __attribute__((swiftcall)) void math_719ca0(PSEUDO_X8 x8_, unsigned __int64* a1,
     do {
     LABEL_30:
       if ((*((_BYTE*)&v101_.v101 + v22) & 1) == 0) {
-        v88[v23++] = v22;
+        v88_.v88[v23++] = v22;
       }
       ++v22;
       --v21;
     } while (v21 != 0);
   }
 LABEL_32:
-  math_71a690((void*)((__int64)v86_.v87), (__int64)a1, &v92_.v92, &v92_.v92);
-  math_71be60((void*)((__int64)v85), (__int64)a1, &v92_.v92, (__int64)v88);
-  v28 = v89_.v90;
-  v101_.v101 = v89_.v90;
-  v101_.v102 = v89_.v90;
+  math_71a690((void*)((__int64)v86_.v87), (__int64)a1, &v88_.v92, &v88_.v92);
+  math_71be60((void*)((__int64)v85), (__int64)a1, &v88_.v92, (__int64)v88_.v88);
+  v28 = v88_.v90;
+  v101_.v101 = v88_.v90;
+  v101_.v102 = v88_.v90;
   memset_plt((__int64)&v101_.v103, 0, 0x900u);
   if (v28 != 0) {
     v29 = a1 + 2;
@@ -525,7 +524,7 @@ LABEL_32:
     v31 = 0;
     v32 = 0;
     while (1) {
-      v33 = 33LL * v88[v32];
+      v33 = 33LL * v88_.v88[v32];
       if (v28 >= 8) {
         break;
       }
@@ -542,7 +541,7 @@ LABEL_32:
       }
     }
     v35 = 0;
-    v36 = v89_.v89;
+    v36 = (__int64*)&v88_.v88[4];
     v37 = v30;
     do {
       v35 -= 8;
@@ -574,7 +573,7 @@ LABEL_32:
     }
   LABEL_41:
     v49 = v34 + v31;
-    v50 = &v88[v34];
+    v50 = &v88_.v88[v34];
     v51 = v28 & 7;
     v52 = (_DWORD*)&v101_.v104[-1] + v49;
     do {
@@ -589,22 +588,22 @@ LABEL_44:
   SdkRoutine_87a290((__int64)v83_.v84);
   memcpy_plt((__int64)&v101_.v101, (__int64)v83_.v84, 0x910u);
   SdkRoutine_87a2a0((void*)(v86_.v86), v85, &v101_.v101);
-  v54 = v89_.v90;
-  v101_.v105 = v89_.v90;
+  v54 = v88_.v90;
+  v101_.v105 = v88_.v90;
   memset_plt((__int64)&v101_.v106, 0, 0x360u);
   if (v54 != 0) {
-    v55 = v92_.v92;
-    v56 = v92_.v93;
-    v57 = v92_.v94;
+    v55 = v88_.v92;
+    v56 = v88_.v93;
+    v57 = v88_.v94;
     v58 = a1 + 2;
     v59 = v101_.v107;
-    v60 = v88;
-    v61 = v92_.v95;
-    v62 = v92_.v96;
-    v63 = v92_.v97;
-    v64 = v92_.v98;
-    v65 = v92_.v99;
-    v66 = v92_.v100;
+    v60 = v88_.v88;
+    v61 = v88_.v95;
+    v62 = v88_.v96;
+    v63 = v88_.v97;
+    v64 = v88_.v98;
+    v65 = v88_.v99;
+    v66 = v88_.v100;
     do {
       v67 = *v60++;
       --v54;
@@ -629,6 +628,7 @@ LABEL_44:
   memcpy_plt((__int64)v83_.v83, (__int64)&v101_.v105, 0x368u);
   result = X8CALL_X0(
       void*, SdkRoutine_87a2b0((void*)(&v101_.v105), v86_.v86, v83_.v83));
+  v74 = sqrtf(v86_.v87[0] - *(float*)&v101_.v105);
   v75 = sqrtf(v86_.v87[10] - v101_.v107[5]);
   v76 = sqrtf(v86_.v87[20] - v101_.v107[15]);
   v77 = sqrtf(v86_.v87[30] - v101_.v107[25]);
@@ -637,7 +637,7 @@ LABEL_44:
   v80 = sqrtf(v86_.v87[60] - v101_.v107[55]);
   v81 = sqrtf(v86_.v87[70] - v101_.v107[65]);
   v82 = sqrtf(v86_.v87[80] - v101_.v107[75]);
-  *a3 = sqrtf(v86_.v87[0] - *(float*)&v101_.v105);
+  *a3 = v74;
   a3[1] = v75;
   a3[2] = v76;
   a3[3] = v77;
@@ -835,19 +835,19 @@ __int64 math_735c60(__int64 this_)
     v32 = v31 * 0x1.0000000000000p-1f;
     v33 = (float)(v31 * v31) * (float)((2 * v23) | 1uLL);
     if (fabsf(v9 + v20) > v32 ||
-        (v34 = 0, *((_BYTE*)v8 + 45) == 1) && ((_BYTE)v8[11] & 1) != 0) {
+        (v34 = 0, *((_BYTE*)v8 + 45) == 1) && (*((_BYTE*)v8 + 44) & 1) != 0) {
       v30 = v30 + v33;
       v34 = 1;
     }
     v35 = v29 + v27;
     if (fabsf(v10 + v19) > v32 ||
-        *((_BYTE*)v8 + 45) == 1 && ((_BYTE)v8[11] & 1) != 0) {
+        *((_BYTE*)v8 + 45) == 1 && (*((_BYTE*)v8 + 44) & 1) != 0) {
       v35 = v35 + v33;
       v34 = 1;
     }
     v36 = (float)(v24 + v28) + (float)(v26 * v26);
     if (fabsf(v12 + v18) > v32 ||
-        *((_BYTE*)v8 + 45) == 1 && ((_BYTE)v8[11] & 1) != 0) {
+        *((_BYTE*)v8 + 45) == 1 && (*((_BYTE*)v8 + 44) & 1) != 0) {
       v36 = v36 + v33;
     }
     else if (v34 == 0) {

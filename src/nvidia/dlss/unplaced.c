@@ -1419,8 +1419,7 @@ _DWORD* nvidia_dlss_ab9e0(__int64 a1, __int64 a2, int a3)
   char* v8;
   __int64 v9;
   _DWORD* result;
-  _QWORD v11[2];
-  char* v12;
+  _QWORD v11[3];
 
   v6 = strlen_plt(a2);
   if (v6 >= 0xFFFFFFFFFFFFFFF7LL) {
@@ -1436,7 +1435,7 @@ _DWORD* nvidia_dlss_ab9e0(__int64 a1, __int64 a2, int a3)
     }
     v8 = (char*)NgxRoutine_420_alt1(v9);
     v11[1] = v7;
-    v12 = v8;
+    v11[2] = (_QWORD)(v8);
     v11[0] = v9 | 1;
     goto LABEL_9;
   }
@@ -1450,7 +1449,8 @@ _DWORD* nvidia_dlss_ab9e0(__int64 a1, __int64 a2, int a3)
   result = (_DWORD*)NgxRoutine_ac720(a1 + 8, v11);
   *result = a3;
   if ((v11[0] & 1) != 0) {
-    return (_DWORD*)NgxRoutine_430(v12, v11[0] & 0xFFFFFFFFFFFFFFFELL);
+    return (_DWORD*)NgxRoutine_430(((char*)v11[2]),
+                                   v11[0] & 0xFFFFFFFFFFFFFFFELL);
   }
   return result;
 }
@@ -1462,8 +1462,7 @@ __int64 nvidia_dlss_abac0(__int64 a1, __int64 a2, _DWORD* a3)
   char* v8;
   __int64 v9;
   __int64* v10;
-  _QWORD v12[2];
-  char* v13;
+  _QWORD v12[3];
 
   v6 = strlen_plt(a2);
   if (v6 >= 0xFFFFFFFFFFFFFFF7LL) {
@@ -1479,7 +1478,7 @@ __int64 nvidia_dlss_abac0(__int64 a1, __int64 a2, _DWORD* a3)
     }
     v8 = (char*)NgxRoutine_420_alt1(v9);
     v12[1] = v7;
-    v13 = v8;
+    v12[2] = (_QWORD)(v8);
     v12[0] = v9 | 1;
     goto LABEL_9;
   }
@@ -1492,7 +1491,7 @@ __int64 nvidia_dlss_abac0(__int64 a1, __int64 a2, _DWORD* a3)
   v8[v7] = 0;
   v10 = NgxRoutine_2b2a0((_QWORD*)(a1 + 8), (unsigned __int8*)v12);
   if ((v12[0] & 1) != 0) {
-    NgxRoutine_430(v13, v12[0] & 0xFFFFFFFFFFFFFFFELL);
+    NgxRoutine_430(((char*)v12[2]), v12[0] & 0xFFFFFFFFFFFFFFFELL);
   }
   if (v10 == nullptr) {
     return 3134193680LL;
@@ -1508,8 +1507,7 @@ _QWORD* nvidia_dlss_abbc0(__int64 a1, __int64 a2, __int64 a3)
   char* v8;
   __int64 v9;
   _QWORD* result;
-  _QWORD v11[2];
-  char* v12;
+  _QWORD v11[3];
 
   v6 = strlen_plt(a2);
   if (v6 >= 0xFFFFFFFFFFFFFFF7LL) {
@@ -1525,7 +1523,7 @@ _QWORD* nvidia_dlss_abbc0(__int64 a1, __int64 a2, __int64 a3)
     }
     v8 = (char*)NgxRoutine_420_alt1(v9);
     v11[1] = v7;
-    v12 = v8;
+    v11[2] = (_QWORD)(v8);
     v11[0] = v9 | 1;
     goto LABEL_9;
   }
@@ -1539,7 +1537,8 @@ _QWORD* nvidia_dlss_abbc0(__int64 a1, __int64 a2, __int64 a3)
   result = (_QWORD*)NgxRoutine_ac720(a1 + 8, v11);
   *result = a3;
   if ((v11[0] & 1) != 0) {
-    return (_QWORD*)NgxRoutine_430(v12, v11[0] & 0xFFFFFFFFFFFFFFFELL);
+    return (_QWORD*)NgxRoutine_430(((char*)v11[2]),
+                                   v11[0] & 0xFFFFFFFFFFFFFFFELL);
   }
   return result;
 }
@@ -1551,8 +1550,7 @@ float* nvidia_dlss_abca0(__int64 a1, __int64 a2, float a3)
   char* v8;
   __int64 v9;
   float* result;
-  _QWORD v11[2];
-  char* v12;
+  _QWORD v11[3];
 
   v6 = strlen_plt(a2);
   if (v6 >= 0xFFFFFFFFFFFFFFF7LL) {
@@ -1568,7 +1566,7 @@ float* nvidia_dlss_abca0(__int64 a1, __int64 a2, float a3)
     }
     v8 = (char*)NgxRoutine_420_alt1(v9);
     v11[1] = v7;
-    v12 = v8;
+    v11[2] = (_QWORD)(v8);
     v11[0] = v9 | 1;
     goto LABEL_9;
   }
@@ -1582,7 +1580,8 @@ float* nvidia_dlss_abca0(__int64 a1, __int64 a2, float a3)
   result = (float*)NgxRoutine_ac720(a1 + 8, v11);
   *result = a3;
   if ((v11[0] & 1) != 0) {
-    return (float*)NgxRoutine_430(v12, v11[0] & 0xFFFFFFFFFFFFFFFELL);
+    return (float*)NgxRoutine_430(((char*)v11[2]),
+                                  v11[0] & 0xFFFFFFFFFFFFFFFELL);
   }
   return result;
 }
@@ -1594,8 +1593,7 @@ double* nvidia_dlss_abd90(__int64 a1, __int64 a2, double a3)
   char* v8;
   __int64 v9;
   double* result;
-  _QWORD v11[2];
-  char* v12;
+  _QWORD v11[3];
 
   v6 = strlen_plt(a2);
   if (v6 >= 0xFFFFFFFFFFFFFFF7LL) {
@@ -1611,7 +1609,7 @@ double* nvidia_dlss_abd90(__int64 a1, __int64 a2, double a3)
     }
     v8 = (char*)NgxRoutine_420_alt1(v9);
     v11[1] = v7;
-    v12 = v8;
+    v11[2] = (_QWORD)(v8);
     v11[0] = v9 | 1;
     goto LABEL_9;
   }
@@ -1625,7 +1623,8 @@ double* nvidia_dlss_abd90(__int64 a1, __int64 a2, double a3)
   result = (double*)NgxRoutine_ac720(a1 + 8, v11);
   *result = a3;
   if ((v11[0] & 1) != 0) {
-    return (double*)NgxRoutine_430(v12, v11[0] & 0xFFFFFFFFFFFFFFFELL);
+    return (double*)NgxRoutine_430(((char*)v11[2]),
+                                   v11[0] & 0xFFFFFFFFFFFFFFFELL);
   }
   return result;
 }
@@ -1637,8 +1636,7 @@ __int64 nvidia_dlss_abe80(__int64 a1, __int64 a2, _QWORD* a3)
   char* v8;
   __int64 v9;
   __int64* v10;
-  _QWORD v12[2];
-  char* v13;
+  _QWORD v12[3];
 
   v6 = strlen_plt(a2);
   if (v6 >= 0xFFFFFFFFFFFFFFF7LL) {
@@ -1654,7 +1652,7 @@ __int64 nvidia_dlss_abe80(__int64 a1, __int64 a2, _QWORD* a3)
     }
     v8 = (char*)NgxRoutine_420_alt1(v9);
     v12[1] = v7;
-    v13 = v8;
+    v12[2] = (_QWORD)(v8);
     v12[0] = v9 | 1;
     goto LABEL_9;
   }
@@ -1667,7 +1665,7 @@ __int64 nvidia_dlss_abe80(__int64 a1, __int64 a2, _QWORD* a3)
   v8[v7] = 0;
   v10 = NgxRoutine_2b2a0((_QWORD*)(a1 + 8), (unsigned __int8*)v12);
   if ((v12[0] & 1) != 0) {
-    NgxRoutine_430(v13, v12[0] & 0xFFFFFFFFFFFFFFFELL);
+    NgxRoutine_430(((char*)v12[2]), v12[0] & 0xFFFFFFFFFFFFFFFELL);
   }
   if (v10 == nullptr) {
     return 3134193680LL;
@@ -1683,8 +1681,7 @@ __int64 nvidia_dlss_abf80(__int64 a1, __int64 a2, _DWORD* a3)
   char* v8;
   __int64 v9;
   __int64* v10;
-  _QWORD v12[2];
-  char* v13;
+  _QWORD v12[3];
 
   v6 = strlen_plt(a2);
   if (v6 >= 0xFFFFFFFFFFFFFFF7LL) {
@@ -1700,7 +1697,7 @@ __int64 nvidia_dlss_abf80(__int64 a1, __int64 a2, _DWORD* a3)
     }
     v8 = (char*)NgxRoutine_420_alt1(v9);
     v12[1] = v7;
-    v13 = v8;
+    v12[2] = (_QWORD)(v8);
     v12[0] = v9 | 1;
     goto LABEL_9;
   }
@@ -1713,7 +1710,7 @@ __int64 nvidia_dlss_abf80(__int64 a1, __int64 a2, _DWORD* a3)
   v8[v7] = 0;
   v10 = NgxRoutine_2b2a0((_QWORD*)(a1 + 8), (unsigned __int8*)v12);
   if ((v12[0] & 1) != 0) {
-    NgxRoutine_430(v13, v12[0] & 0xFFFFFFFFFFFFFFFELL);
+    NgxRoutine_430(((char*)v12[2]), v12[0] & 0xFFFFFFFFFFFFFFFELL);
   }
   if (v10 == nullptr) {
     return 3134193680LL;
@@ -1729,8 +1726,7 @@ __int64 nvidia_dlss_ac080(__int64 a1, __int64 a2, _QWORD* a3)
   char* v8;
   __int64 v9;
   __int64* v10;
-  _QWORD v12[2];
-  char* v13;
+  _QWORD v12[3];
 
   v6 = strlen_plt(a2);
   if (v6 >= 0xFFFFFFFFFFFFFFF7LL) {
@@ -1746,7 +1742,7 @@ __int64 nvidia_dlss_ac080(__int64 a1, __int64 a2, _QWORD* a3)
     }
     v8 = (char*)NgxRoutine_420_alt1(v9);
     v12[1] = v7;
-    v13 = v8;
+    v12[2] = (_QWORD)(v8);
     v12[0] = v9 | 1;
     goto LABEL_9;
   }
@@ -1759,7 +1755,7 @@ __int64 nvidia_dlss_ac080(__int64 a1, __int64 a2, _QWORD* a3)
   v8[v7] = 0;
   v10 = NgxRoutine_2b2a0((_QWORD*)(a1 + 8), (unsigned __int8*)v12);
   if ((v12[0] & 1) != 0) {
-    NgxRoutine_430(v13, v12[0] & 0xFFFFFFFFFFFFFFFELL);
+    NgxRoutine_430(((char*)v12[2]), v12[0] & 0xFFFFFFFFFFFFFFFELL);
   }
   if (v10 == nullptr) {
     return 3134193680LL;

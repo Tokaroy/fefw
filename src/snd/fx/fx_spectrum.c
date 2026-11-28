@@ -34,52 +34,52 @@ __int64 FxSpectrum_Destructor_16f0e0(_QWORD* a1)
   if (v3 != 0) {
     v5 = *snd_g_memory_ptr[0];
     a1[831] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v5 + 24LL))(v5);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v5 + 24LL))(v5, (__int64)v3);
     v6 = a1[830];
     a1[830] = 0;
     if (v6 != 0) {
-      (*(void (**)(__int64))(*(_QWORD*)*v4 + 24LL))(*v4);
+      (*(void (**)(__int64, _QWORD))(*(_QWORD*)*v4 + 24LL))(*v4, (_QWORD)v6);
     }
     v7 = a1[829];
     a1[829] = 0;
     if (v7 != 0) {
-      (*(void (**)(__int64))(*(_QWORD*)*v4 + 24LL))(*v4);
+      (*(void (**)(__int64, _QWORD))(*(_QWORD*)*v4 + 24LL))(*v4, (_QWORD)v7);
     }
     v8 = a1[828];
     a1[828] = 0;
     if (v8 != 0) {
-      (*(void (**)(__int64))(*(_QWORD*)*v4 + 24LL))(*v4);
+      (*(void (**)(__int64, _QWORD))(*(_QWORD*)*v4 + 24LL))(*v4, (_QWORD)v8);
     }
     v9 = a1[827];
     a1[827] = 0;
     if (v9 != 0) {
-      (*(void (**)(__int64))(*(_QWORD*)*v4 + 24LL))(*v4);
+      (*(void (**)(__int64, _QWORD))(*(_QWORD*)*v4 + 24LL))(*v4, (_QWORD)v9);
     }
     v10 = a1[831];
     a1[831] = 0;
     if (v10 != 0) {
-      (*(void (**)(__int64))(*(_QWORD*)*v4 + 24LL))(*v4);
+      (*(void (**)(__int64, _QWORD))(*(_QWORD*)*v4 + 24LL))(*v4, (_QWORD)v10);
     }
   }
   v11 = a1[830];
   a1[830] = 0;
   if (v11 != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)*v4 + 24LL))(*v4);
+    (*(void (**)(__int64, _QWORD))(*(_QWORD*)*v4 + 24LL))(*v4, (_QWORD)v11);
   }
   v12 = a1[829];
   a1[829] = 0;
   if (v12 != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)*v4 + 24LL))(*v4);
+    (*(void (**)(__int64, _QWORD))(*(_QWORD*)*v4 + 24LL))(*v4, (_QWORD)v12);
   }
   v13 = a1[828];
   a1[828] = 0;
   if (v13 != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)*v4 + 24LL))(*v4);
+    (*(void (**)(__int64, _QWORD))(*(_QWORD*)*v4 + 24LL))(*v4, (_QWORD)v13);
   }
   v14 = a1[827];
   a1[827] = 0;
   if (v14 != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)*v4 + 24LL))(*v4);
+    (*(void (**)(__int64, _QWORD))(*(_QWORD*)*v4 + 24LL))(*v4, (_QWORD)v14);
   }
   return GameRoutine_1679b0(a1);
 }

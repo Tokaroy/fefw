@@ -1607,8 +1607,19 @@ LABEL_83:
   v83 = v11[158];
   v138 = result;
   if (v83 != 0) {
-    if ((*(unsigned int (**)(__int64, __int64, __int64, __int64, __int64))(
-            *(_QWORD*)a1[1] + 376LL))(a1[1], a2, v83, 64, 8) != 0) {
+    v17 = (*(unsigned int (**)(__int64, __int64, __int64, __int64, __int64))(
+        *(_QWORD*)a1[1] + 376LL))(a1[1], a2, v83, 64, 8),
+    v81 = COERCE_AS(__typeof__(v81),
+                    PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
+    v82 = COERCE_AS(__typeof__(v82),
+                    PSEUDO_REGISTER(unsigned long long, "x4", "=r")),
+    v88 = COERCE_AS(__typeof__(v88),
+                    PSEUDO_REGISTER(unsigned long long, "x4", "=r")),
+    v92 = COERCE_AS(__typeof__(v92),
+                    PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
+    v93 = COERCE_AS(__typeof__(v93),
+                    PSEUDO_REGISTER(unsigned long long, "x4", "=r"));
+    if (v17 != 0) {
       return 3134193666LL;
     }
     if (*(_BYTE*)(*a1 + 2346) == 1) {
@@ -1641,8 +1652,19 @@ LABEL_83:
   }
   v84 = v11[159];
   if (v84 != 0) {
-    if ((*(unsigned int (**)(__int64, __int64, __int64, __int64, __int64))(
-            *(_QWORD*)a1[1] + 376LL))(a1[1], a2, v84, 64, 8) != 0) {
+    v17 = (*(unsigned int (**)(__int64, __int64, __int64, __int64, __int64))(
+        *(_QWORD*)a1[1] + 376LL))(a1[1], a2, v84, 64, 8),
+    v81 = COERCE_AS(__typeof__(v81),
+                    PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
+    v82 = COERCE_AS(__typeof__(v82),
+                    PSEUDO_REGISTER(unsigned long long, "x4", "=r")),
+    v88 = COERCE_AS(__typeof__(v88),
+                    PSEUDO_REGISTER(unsigned long long, "x4", "=r")),
+    v92 = COERCE_AS(__typeof__(v92),
+                    PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
+    v93 = COERCE_AS(__typeof__(v93),
+                    PSEUDO_REGISTER(unsigned long long, "x4", "=r"));
+    if (v17 != 0) {
       return 3134193666LL;
     }
     if (*(_BYTE*)(*a1 + 2346) == 1) {
@@ -1675,30 +1697,13 @@ LABEL_83:
   }
   if (v216 != 0) {
     if ((*(_BYTE*)(*(_QWORD*)(a4 + 608) + 104LL) & 1) != 0) {
+      // The call leaves x4 to x7 as they were, so only x2 is captured.
       nvidia_dlss_rel_source_features_dlaa_75360(a4 + 776, a2,
                                                  *(_DWORD*)(a4 + 2996)),
-          v42 = COERCE_AS(__typeof__(v42),
-                          PSEUDO_REGISTER(unsigned long long, "x5", "=r")),
-          v43 = COERCE_AS(__typeof__(v43),
-                          PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
-          v44 = COERCE_AS(__typeof__(v44),
-                          PSEUDO_REGISTER(unsigned long long, "x7", "=r")),
           v81 = COERCE_AS(__typeof__(v81),
                           PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-          v82 = COERCE_AS(__typeof__(v82),
-                          PSEUDO_REGISTER(unsigned long long, "x4", "=r")),
-          v88 = COERCE_AS(__typeof__(v88),
-                          PSEUDO_REGISTER(unsigned long long, "x4", "=r")),
-          v89 = COERCE_AS(__typeof__(v89),
-                          PSEUDO_REGISTER(unsigned long long, "x5", "=r")),
-          v90 = COERCE_AS(__typeof__(v90),
-                          PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
-          v91 = COERCE_AS(__typeof__(v91),
-                          PSEUDO_REGISTER(unsigned long long, "x7", "=r")),
           v92 = COERCE_AS(__typeof__(v92),
-                          PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-          v93 = COERCE_AS(__typeof__(v93),
-                          PSEUDO_REGISTER(unsigned long long, "x4", "=r"));
+                          PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
     }
     else {
       v85 = *(_QWORD*)(a4 + 704);
@@ -1712,15 +1717,18 @@ LABEL_83:
           v85 = *(_QWORD*)(a4 + 704);
           v86 = v87++;
           if (v86 >= (*(_QWORD*)(a4 + 712) - v85) >> 4) {
+            // The calls above leave a5 in x4.
+            v93 = (__int64)a5;
             goto LABEL_132;
           }
         }
+        // The failed call above still holds a5 in x4.
         NgxRoutine_b4c00(
             (__int64)"C:/dvs/git/dirty/git-master_hos/gpu/drv_secured_g/"
                      "drivers/nvn2/dlss/rel/source/features/dlaa/dltss.cpp",
             1944, (__int64)"EvaluateDltss",
-            (__int64)"NVSDK_NGX_Result_FAIL_PlatformError", v88, v89, v90, v91,
-            v137),
+            (__int64)"NVSDK_NGX_Result_FAIL_PlatformError", (__int64)a5, v89,
+            v90, v91, v137),
             v42 = COERCE_AS(__typeof__(v42),
                             PSEUDO_REGISTER(unsigned long long, "x5", "=r")),
             v43 = COERCE_AS(__typeof__(v43),
@@ -1752,20 +1760,17 @@ LABEL_132:
     if (v192 == 0) {
       goto LABEL_149;
     }
+    // The calls below take their x2 from what this check leaves.
     if (*(_BYTE*)(*(_QWORD*)(a4 + 608) + 104LL) == 1) {
-      if ((*(unsigned int (**)(__int64, __int64, _QWORD, _QWORD))(
-              *(_QWORD*)a1[1] + 360LL))(a1[1], a2, *(_QWORD*)(a4 + 1144), 0) !=
-          0) {
-        return 3134193666LL;
-      }
+      v92 = *(_QWORD*)(a4 + 1144);
     }
-    else if ((*(unsigned int (**)(__int64, __int64, _QWORD, _QWORD))(
-                 *(_QWORD*)a1[1] + 360LL))(
-                 a1[1], a2,
-                 *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(*(_QWORD*)(a4 + 712) - 16LL) +
-                                       120LL) +
-                            64LL),
-                 0) != 0) {
+    else {
+      v92 = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(*(_QWORD*)(a4 + 712) - 16LL) +
+                                  120LL) +
+                       64LL);
+    }
+    if ((*(unsigned int (**)(__int64, __int64, _QWORD, _QWORD))(
+            *(_QWORD*)a1[1] + 360LL))(a1[1], a2, v92, 0) != 0) {
       return 3134193666LL;
     }
     if (*(_BYTE*)(a4 + 639) == 1) {
@@ -1822,6 +1827,7 @@ LABEL_132:
           v93 = COERCE_AS(__typeof__(v93),
                           PSEUDO_REGISTER(unsigned long long, "x4", "=r"));
     }
+    v84 = v92;
     if (!v54) {
       goto LABEL_149;
     }

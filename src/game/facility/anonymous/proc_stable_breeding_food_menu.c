@@ -4,7 +4,7 @@
 
 __attribute__((swiftcall)) void GameRoutine_1560070(PSEUDO_X8, _QWORD, _QWORD);
 __int64 GameRoutine_15d2910(_QWORD, _QWORD);
-__int64 GameRoutine_15e5fa0(void);
+__int64 GameRoutine_15e5fa0(_QWORD);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_GameVariableTable_Find(_QWORD, _QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
@@ -167,7 +167,7 @@ __int64 ProcStableBreedingFoodMenu_Unknown101(_QWORD* a1)
     return 3;
   }
   if (a1[133] != 0) {
-    GameRoutine_15e5fa0();
+    GameRoutine_15e5fa0(a1[133]);
   }
   (*(void (**)(_QWORD*))(a1[132] + 104LL))(a1 + 132);
   result = a1[42];

@@ -27,8 +27,8 @@ _QWORD* Effect_Destructor_10a9a0(_QWORD* result)
     if (v2 != result + 197) {
       do {
         v5 = (_QWORD*)v2[1];
-        result = (_QWORD*)(*(__int64 (**)(__int64))(*(_QWORD*)snd_g_memory +
-                                                    24LL))(snd_g_memory);
+        result = (_QWORD*)(*(__int64 (**)(__int64, _QWORD*))(
+            *(_QWORD*)snd_g_memory + 24LL))(snd_g_memory, v2);
         v2 = v5;
       } while (v5 != v3);
     }

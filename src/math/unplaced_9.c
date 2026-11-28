@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_1a0a020(__int64);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 std___1_random_device_random_device(__int64, __int64);
 extern _UNKNOWN GameData_21a5688;
 extern _UNKNOWN GameData_21a56a0;
@@ -21,6 +21,8 @@ __int64 math_624e60(__int64 a1, __int64 a2, _DWORD* a3);
 __int64 math_625020();
 float math_625180(float32x4_t* a1, float32x4_t* a2);
 __int64 math_6252a0(__int64 result);
+extern _UNKNOWN* GameData_1f50948;
+extern __int64 GameData_212c308;
 
 __int64 math_624e60(__int64 a1, __int64 a2, _DWORD* a3)
 {
@@ -144,7 +146,8 @@ __int64 math_625020()
     nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr + v0,
                                   v14_.v15);
   }
-  GameRoutine_2b0();
+  GameRoutine_2b0(GameData_212c308, (__int64)&GameData_21a5688,
+                  (__int64)&GameData_1f50948);
   LODWORD(result) = GameRoutine_1a0a020((__int64)&GameData_21a5688);
   v2 = -623;
   v3 = 1;

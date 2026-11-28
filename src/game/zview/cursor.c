@@ -86,7 +86,7 @@ __int64 std___1___shared_weak_count___release_weak_alt2(__int64) __asm__(
 void Cursor_Impl_Destructor(__int64 a1);
 int __cxa_guard_acquire_alt2(__int64);
 void __cxa_guard_release_alt2(__int64);
-float game_d26b60_alt1();
+float game_d26b60_alt1(__int64);
 
 __int64 Cursor_Destructor_f565b0(_QWORD* a1)
 {
@@ -334,7 +334,7 @@ void Cursor_f56980(int8x16_t* a1)
   v3 = COERCE_AS(__typeof__(v3), PSEUDO_REGISTER(float, "s1", "=w"));
   LANES128(a1[18]).n128_u32[0] = LANES128(a1[17]).n128_u32[2];
   LANES128(a1[18]).n128_u32[1] = LANES128(a1[17]).n128_u32[3];
-  v2 = game_d26b60_alt1(),
+  v2 = game_d26b60_alt1(*GameData_212ed08[0]),
   v3 = COERCE_AS(__typeof__(v3), PSEUDO_REGISTER(float, "s1", "=w"));
   v4 = LANES128(a1[13]).n128_f32[1];
   v5 = game_script_hub_g_frame_counter_ptr[0];

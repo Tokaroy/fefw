@@ -14,7 +14,7 @@ __int64 GameRoutine_14877f0(_QWORD, _QWORD);
 
 __int64 GameRoutine_1562680(_QWORD, _QWORD, float);
 
-__int64 GameRoutine_15e5fa0(void);
+__int64 GameRoutine_15e5fa0(_QWORD*);
 
 __int64 GameRoutine_809fd0(_QWORD, float);
 
@@ -104,7 +104,7 @@ __int64 GameHr_1955080(__int64 a1)
 
   result = *(_QWORD*)(a1 + 296);
   if (result != 0) {
-    return GameRoutine_15e5fa0();
+    return GameRoutine_15e5fa0((_QWORD*)result);
   }
   return result;
 }

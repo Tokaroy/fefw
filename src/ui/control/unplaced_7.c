@@ -17,8 +17,10 @@ __int64 ui_control_18899f0(__int64 a1)
   unsigned int v7;
   float v8;
   float v9;
-  __int16 v11;
-  __int16 v12;
+  struct {
+    __int16 v11;
+    __int16 v12;
+  } v11_;
   unsigned __int64 v13;
 
   v2 = COERCE_AS(__typeof__(v2), PSEUDO_REGISTER(float, "s0", "=w")),
@@ -35,18 +37,19 @@ __int64 ui_control_18899f0(__int64 a1)
       v5 = Pane_58f8a0(v4),
       v2 = COERCE_AS(__typeof__(v2), PSEUDO_REGISTER(float, "s0", "=w")),
       v3 = COERCE_AS(__typeof__(v3), PSEUDO_REGISTER(float, "s1", "=w"));
-      (*(void (**)(__int64))(**(_QWORD**)(*(_QWORD*)(v5 + 24) + 8LL) + 32LL))(
-          *(_QWORD*)(*(_QWORD*)(v5 + 24) + 8LL)),
+      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+          **(_QWORD**)(*(_QWORD*)(v5 + 24) + 8LL) + 32LL))(
+          (void*)(&v11_.v11), *(_QWORD*)(*(_QWORD*)(v5 + 24) + 8LL)),
           v2 = COERCE_AS(__typeof__(v2), PSEUDO_REGISTER(float, "s0", "=w")),
           v3 = COERCE_AS(__typeof__(v3), PSEUDO_REGISTER(float, "s1", "=w"));
       {
         __typeof__(v6) z_ = (__typeof__(v6)){0};
-        LOWORD(z_) = v11;
+        LOWORD(z_) = v11_.v11;
         v6 = z_;
       }
       {
         __typeof__(v7) z_ = (__typeof__(v7)){0};
-        LOWORD(z_) = v12;
+        LOWORD(z_) = v11_.v12;
         v7 = z_;
       }
       v2 = (float)v6;

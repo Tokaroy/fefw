@@ -1530,10 +1530,6 @@ __int64 nn_gs_47c140(__int64 result, __int64 a2, unsigned __int64 a3,
   unsigned __int64 v59;
   __int64 v60;
   __int64 v61;
-  __int64 v62;
-  __int64 v63;
-  __int64 vars0;
-  __int64 _28;
 
   v4 = (_QWORD*)*a4;
   v5 = a3 & 0xFFFFFFFFFFFFF000LL;
@@ -1703,8 +1699,6 @@ LABEL_26:
     result = *(_QWORD*)v8 + 48LL;
     v34 = *(void (**)(__int64, __int64))(*(_QWORD*)v8 + 16LL);
     v35 = *(_QWORD*)(*(_QWORD*)v8 + 32LL);
-    vars0 = v62;
-    _28 = v63;
     v43 = *(__int64*)((char*)((__int64*)0x4LL) + (v20 & 0xFFFFFFFFFFFFF000LL) +
                       4);
     *v33 = 0;

@@ -10,6 +10,8 @@ __int64 GameRoutine_3697a0(__int64 result, __int64, __int64, unsigned int,
                            __int64*, float, float, __int64, int, int, char);
 __int64 GameRoutine_55b6d0(atomic_uint*, unsigned int);
 __int64 physx_Dy_FeatherstoneArticulation_saveVelocity(__int64 result);
+__int64 physx_Dy_FeatherstoneArticulation_saveVelocity_alt1(
+    __int64, __int64) __asm__("physx_Dy_FeatherstoneArticulation_saveVelocity");
 __int64
 physx_Dy_FeatherstoneArticulation_writebackInternalConstraints(__int64 result,
                                                                char);
@@ -52,6 +54,9 @@ __int64 physx_source_lowleveldynamics_src_373020(__int64 a1, __int64 a2,
                                                  float a5, float a6,
                                                  int32x2_t a7, float a8,
                                                  float a9);
+int32x4_t** physx_Dy_solveContact4_Block(int32x4_t** result, __int64);
+int32x4_t** physx_source_lowleveldynamics_src_369aa0(int32x4_t** a1, __int64 a2,
+                                                     __int64 a3);
 
 __int64 physx_source_lowleveldynamics_src_32d400(__int64 a1, __int64 a2,
                                                  __int64* a3)
@@ -3607,8 +3612,9 @@ void physx_source_lowleveldynamics_src_3678e0(__int64 a1)
           }
         }
       LABEL_12:
-        ((void (*)(__int64, unsigned int, void*))
-             v14[*((unsigned __int16*)v16 + 3)])(v13 + (v17 << 6), v18, &v69);
+        ((void (*)(__int64, unsigned int,
+                   void*))v14[*((unsigned __int16*)v16 + 3)])(v13 + (v17 << 6),
+                                                              v18, &v69);
         if (++v15 == v4) {
           goto LABEL_27;
         }
@@ -3640,7 +3646,7 @@ void physx_source_lowleveldynamics_src_3678e0(__int64 a1)
       do {
         v33 = *v32;
         v32 += 9;
-        physx_Dy_FeatherstoneArticulation_saveVelocity(v33);
+        physx_Dy_FeatherstoneArticulation_saveVelocity_alt1(v33, (v2));
         --v31;
       } while (v31 != 0);
     }
@@ -3710,9 +3716,9 @@ void physx_source_lowleveldynamics_src_3678e0(__int64 a1)
           }
         }
       LABEL_42:
-        ((void (*)(__int64, unsigned int, void*))(*(
-            (void (**)(void))GameData_21358c0 +
-            *((unsigned __int16*)v38 + 3))))(v13 + (v39 << 6), v40, &v69);
+        ((void (*)(__int64, unsigned int, void*))(
+            *((void (**)(void))GameData_21358c0 +
+              *((unsigned __int16*)v38 + 3))))(v13 + (v39 << 6), v40, &v69);
         if (++v37 == v4) {
           goto LABEL_57;
         }
@@ -3775,8 +3781,9 @@ void physx_source_lowleveldynamics_src_3678e0(__int64 a1)
           }
         }
       LABEL_66:
-        ((void (*)(__int64, unsigned int, void*))
-             v53[*((unsigned __int16*)v54 + 3)])(v13 + (v55 << 6), v56, &v69);
+        ((void (*)(__int64, unsigned int,
+                   void*))v53[*((unsigned __int16*)v54 + 3)])(v13 + (v55 << 6),
+                                                              v56, &v69);
         if (++v52 == v4) {
           goto LABEL_81;
         }
@@ -5088,6 +5095,12 @@ LABEL_226:
       } while (v164 < (unsigned int)v227_.v296);
     }
   }
+}
+
+int32x4_t** physx_source_lowleveldynamics_src_369aa0(int32x4_t** a1, __int64 a2,
+                                                     __int64 a3)
+{
+  return physx_Dy_solveContact4_Block(a1, a3);
 }
 
 __int64 physx_source_lowleveldynamics_src_373020(__int64 a1, __int64 a2,

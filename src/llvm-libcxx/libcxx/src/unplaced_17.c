@@ -1179,7 +1179,6 @@ __int64 llvm_libcxx_libcxx_src_7f5d90(__int64 a1)
     char gap8_[7];
     char v43;
   } v42_;
-  _QWORD vars0[2];
 
   if (*(_QWORD*)(a1 + 120) == 0) {
     return 0xFFFFFFFFLL;
@@ -1221,11 +1220,11 @@ __int64 llvm_libcxx_libcxx_src_7f5d90(__int64 a1)
       goto LABEL_15;
     }
   }
-  v9 = (unsigned __int8*)vars0;
+  v9 = (unsigned __int8*)(&v42_.v43 + 1);
   *(_QWORD*)(a1 + 16) = &v42_.v43;
-  *(_QWORD*)(a1 + 24) = vars0;
-  *(_QWORD*)(a1 + 32) = vars0;
-  v10 = (unsigned __int8*)vars0;
+  *(_QWORD*)(a1 + 24) = v9;
+  *(_QWORD*)(a1 + 32) = v9;
+  v10 = v9;
   if ((v1 & 8) == 0) {
   LABEL_9:
     v11 = 0;

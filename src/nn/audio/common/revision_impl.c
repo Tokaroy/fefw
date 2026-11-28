@@ -18,6 +18,17 @@ __int64 revision_235c20();
 __int64 revision_235c30();
 __int64 revision_235c40();
 __int64 revision_235c50();
+void nn_detail_UnexpectedDefaultImpl_plt_857150();
+void __attribute__((noreturn)) revision_235924();
+
+void __attribute__((noreturn)) revision_235924()
+{
+
+#pragma clang fp contract(on)
+
+  nn_detail_UnexpectedDefaultImpl_plt_857150();
+}
+
 __int64 revision_235b60() { return 1079395666; }
 
 __int64 revision_235b70() { return 1062618450; }

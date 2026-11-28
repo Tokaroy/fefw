@@ -543,8 +543,7 @@ __int64 vi2_frontend_5e7b00(__int64 a1, __int64* a2, unsigned int a3, char a4)
   } v23_;
   __int64 v31;
 
-  v21 = COERCE_AS(__typeof__(v21),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v21 = COERCE_AS(__typeof__(v21), (unsigned long long)(a2));
   v4 = a1 + 32LL * a3;
   v7 = *(_QWORD*)(v4 + 184);
   v8 = *(_DWORD*)(a1 + 24) != 0 || (a4 & 1) == 0;

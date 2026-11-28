@@ -79,7 +79,8 @@ __int64 WaveMultiStreamPlayer_Destructor(__int64** a1)
   v3 = a1[1395];
   if (v3 != nullptr) {
     a1[1396] = v3;
-    (*(void (**)(__int64))(*(_QWORD*)snd_g_memory + 24LL))(snd_g_memory);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)snd_g_memory + 24LL))(
+        snd_g_memory, (__int64)v3);
   }
   return ConstructSet(a1);
 }

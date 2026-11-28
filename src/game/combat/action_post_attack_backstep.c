@@ -107,6 +107,7 @@ LABEL_15:
   if (*v2 == 0 || (v14 = *(_QWORD*)(*v2 + 8)) == 0 ||
       (~*(_DWORD*)(v14 + 112) & 0x28000) != 0) {
     v15 = *(_QWORD*)(*(_QWORD*)(v13 + 808) + 88LL);
+    (void)*(volatile __int64*)(*(_QWORD*)(*(_QWORD*)(v13 + 808) + 80LL) + 8);
     v16 = *(_QWORD*)(v15 + 392);
     v17 = *(_QWORD*)(v15 + 400);
     if (v17 != 0) {

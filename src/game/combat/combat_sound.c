@@ -13,6 +13,7 @@ game_combat_CombatSound_SetEnableSignalSound_lambda0_Invoke(__int64 result,
   __int64 v2;
 
   if (**(_QWORD**)(result + 8) != *(_QWORD*)a2) {
+    (void)*(volatile __int64*)(*(_QWORD*)(*(_QWORD*)a2 + 80LL) + 8);
     v2 = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)a2 + 88LL) + 120LL);
     if (v2 != 0) {
       *(_BYTE*)(v2 + 416) = **(_BYTE**)(result + 16);

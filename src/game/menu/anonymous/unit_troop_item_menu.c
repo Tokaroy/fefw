@@ -52,7 +52,7 @@ char* game_util_Format_alt1(const char*, ...) __asm__("game_util_Format");
 void snd_Fade_Fade_10c830_alt1(__int64, float) __asm__("snd_Fade_Fade_10c830");
 __int64 GameRoutine_156d790(__int64);
 __int64 GameRoutine_156d8f0(__int64);
-__int64 GameRoutine_178bdb0(__int64);
+__int64 GameRoutine_178bdb0(__int64, __int64, char);
 __int64 GameRoutine_1841300(__int64, unsigned __int8);
 __int64 LayoutAccessor_155e830(__int64 result, char);
 __int64
@@ -404,7 +404,7 @@ __int64 UnitTroopItemMenu_Unknown144(__int64 a1, char a2)
       game_sound_PlayCursorHorizontalLeftSe();
       v5 = __dynamic_cast(*(_QWORD*)(v4 + 1056), GameData_21319e8[0],
                           &GameData_20c9638, 0);
-      GameRoutine_178bdb0(v5);
+      GameRoutine_178bdb0(v5, 0xFFFFFFFFLL, a2 & 1);
       a1 = v4;
       v6 = *(int*)(v4 + 1068);
       v3 = 0;
@@ -1084,9 +1084,9 @@ __int64 UnitTroopItemMenu_Unknown7(__int64 a1, char a2)
       game_sound_PlayCursorHorizontalLeftSe();
       v6 = __dynamic_cast(*(_QWORD*)(a1 + 880), GameData_21319e8[0],
                           &GameData_20c9638, 0);
-      GameRoutine_178bdb0(v6);
+      GameRoutine_178bdb0(v6, 0xFFFFFFFFLL, a2 & 1);
       v3 = 0;
-      v2 = (int)(&GameData_20c8938)[2 * *(int*)(a1 + 892) + 1];
+      v2 = (int)(&GameData_20c8938)[2 * (__int64)*(int*)(a1 + 892) + 1];
     }
     else {
       v3 = 13;

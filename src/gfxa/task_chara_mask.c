@@ -134,12 +134,9 @@ __int64 TaskCharaMask_bfa6d0(__int64 a1, _QWORD* a2, _QWORD* a3, __int64* a4,
   __int64 v24;
   _QWORD v26[2];
 
-  v12 = COERCE_AS(__typeof__(v12),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v18 = COERCE_AS(__typeof__(v18),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v22 = COERCE_AS(__typeof__(v22),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v12 = COERCE_AS(__typeof__(v12), (unsigned long long)(a2)),
+  v18 = COERCE_AS(__typeof__(v18), (unsigned long long)(a2)),
+  v22 = COERCE_AS(__typeof__(v22), (unsigned long long)(a2));
   ((void (*)(__int64, __int64))*GameData_212e738)(*a4 + 8, 49),
       v12 = COERCE_AS(__typeof__(v12),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),

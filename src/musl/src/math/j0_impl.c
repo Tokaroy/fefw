@@ -52,9 +52,9 @@ double common(void* a1, int a2, double a3)
   double* v27;
   double* v28;
 
-  v10 = COERCE_AS(__typeof__(v10), PSEUDO_REGISTER(double, "d0", "=w")),
-  v13 = COERCE_AS(__typeof__(v13), PSEUDO_REGISTER(double, "d0", "=w")),
-  v7 = COERCE_AS(__typeof__(v7), PSEUDO_REGISTER(double, "d0", "=w"));
+  v10 = COERCE_AS(__typeof__(v10), COERCE_AS(double, a3)),
+  v13 = COERCE_AS(__typeof__(v13), COERCE_AS(double, a3)),
+  v7 = COERCE_AS(__typeof__(v7), COERCE_AS(double, a3));
   v5 = (unsigned int)a1;
   v6 = (void*)sin_plt(a1, a3),
   v10 = COERCE_AS(__typeof__(v10), PSEUDO_REGISTER(double, "d0", "=w")),

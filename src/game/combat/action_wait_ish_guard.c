@@ -4,7 +4,7 @@
 
 __attribute__((swiftcall)) void GameRoutine_10691b0(PSEUDO_X8, __int64 result);
 __int64 CharacterAnimator_1079e10(__int64);
-__n128 std___1___shared_weak_count___release_weak();
+__n128 std___1___shared_weak_count___release_weak(_QWORD);
 extern _QWORD GameData_1bb1b18[3];
 extern __int64 GameData_21ec7b0;
 float CharacterAnimator_1079580(__int64, int, long double, float, float);
@@ -36,6 +36,7 @@ __n128 ActionWaitIshGuard_Unknown7(__int64 a1, __n128 result)
   if (GameData_21ec7b0 == 0 || (v2 = *(_QWORD*)(GameData_21ec7b0 + 8)) == 0 ||
       (*(_WORD*)(v2 + 113) & 0x180) == 0) {
     v3 = *(_QWORD*)(a1 + 8);
+    (void)*(volatile __int64*)(*(_QWORD*)(v3 + 80) + 8);
     if (*(_BYTE*)(*(_QWORD*)(*(_QWORD*)(v3 + 88) + 8LL) + 289LL) == 1) {
       v4 = *(_QWORD*)(a1 + 24);
       GameRoutine_10691b0((void*)(&v21), *(_QWORD*)(a1 + 8));
@@ -60,18 +61,19 @@ __n128 ActionWaitIshGuard_Unknown7(__int64 a1, __n128 result)
                                   memory_order_relaxed);
         v10 = *(float32x4_t**)(v8 + 40);
         if (*(_QWORD*)(v9 + 8) == -1 || v10 == nullptr) {
-          return std___1___shared_weak_count___release_weak();
+          return std___1___shared_weak_count___release_weak(v9);
         }
+        (void)*(volatile __int64*)(v9 + 8);
         v12 = LANES128(v10[5]).n128_u64[0];
         if (v12 == 0) {
-          return std___1___shared_weak_count___release_weak();
+          return std___1___shared_weak_count___release_weak(v9);
         }
         v13 = *(_QWORD*)(v12 + 8) == -1 || LANES128(v10[5]).n128_u64[1] == 0;
         if (v13 || *(_QWORD*)(v9 + 8) == -1) {
-          return std___1___shared_weak_count___release_weak();
+          return std___1___shared_weak_count___release_weak(v9);
         }
         else {
-          std___1___shared_weak_count___release_weak();
+          std___1___shared_weak_count___release_weak(v9);
           v15 = *(_QWORD*)(a1 + 8);
           *(_DWORD*)(v15 + 40) = LANES128(v10[2]).n128_u32[2];
           *(_DWORD*)(v15 + 44) = LANES128(v10[2]).n128_u32[3];

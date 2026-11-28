@@ -74,17 +74,26 @@ private:
   nn::audio::FinalMixType m_FinalMix;
 };
 
-// Only the parts the sound engine effects call.
+// The vtable has twelve slots. The base vtable at 0x1f80190 leaves the five
+// slots from 0x10 to 0x30 pure. The names of the slots at 0x20, 0x38 and
+// 0x50 are guesses. The derived classes declare their overrides after
+// RemoveEffect, the key function, since no C++ source defines them yet.
 class EffectBase {
 public:
   virtual ~EffectBase();
 
-  virtual size_t GetRequiredMemSize();
-  virtual void reserved18();
-  virtual void reserved20();
+  virtual size_t GetRequiredMemSize() = 0;
+  virtual bool AddEffect(nn::audio::AudioRendererConfig* config,
+    OutputMixer* mixer) = 0;
+  virtual void SetEffectInputOutput(const int8_t* bus) = 0;
   virtual void RemoveEffect(nn::audio::AudioRendererConfig* config,
-    OutputMixer* mixer);
-  virtual bool IsRemovable() const;
+    OutputMixer* mixer) = 0;
+  virtual bool IsRemovable() const = 0;
+  virtual void reserved38();
+  virtual void GetChannelIndex(int* index) const;
+  virtual int GetChannelSettingCountMax() const;
+  virtual void reserved50();
+  virtual void SetEffectBuffer(void* buffer, size_t size);
 
   void SetActive(bool isActive);
 
@@ -103,6 +112,14 @@ public:
   void RemoveEffect(nn::audio::AudioRendererConfig* config,
     OutputMixer* mixer) override;
   bool IsRemovable() const override;
+
+  ~EffectReverb() override;
+  size_t GetRequiredMemSize() override;
+  bool AddEffect(nn::audio::AudioRendererConfig* config,
+    OutputMixer* mixer) override;
+  void SetEffectInputOutput(const int8_t* bus) override;
+  void GetChannelIndex(int* index) const override;
+  int GetChannelSettingCountMax() const override;
 
   bool IsEnabled() const;
   void SetEnabled(bool isEnabled);
@@ -147,6 +164,14 @@ public:
     OutputMixer* mixer) override;
   bool IsRemovable() const override;
 
+  ~EffectI3dl2Reverb() override;
+  size_t GetRequiredMemSize() override;
+  bool AddEffect(nn::audio::AudioRendererConfig* config,
+    OutputMixer* mixer) override;
+  void SetEffectInputOutput(const int8_t* bus) override;
+  void GetChannelIndex(int* index) const override;
+  int GetChannelSettingCountMax() const override;
+
   bool IsEnabled() const;
   void SetEnabled(bool isEnabled);
   void SetChannelMode(int mode);
@@ -174,6 +199,14 @@ public:
   void RemoveEffect(nn::audio::AudioRendererConfig* config,
     OutputMixer* mixer) override;
   bool IsRemovable() const override;
+
+  ~EffectDelay() override;
+  size_t GetRequiredMemSize() override;
+  bool AddEffect(nn::audio::AudioRendererConfig* config,
+    OutputMixer* mixer) override;
+  void SetEffectInputOutput(const int8_t* bus) override;
+  void GetChannelIndex(int* index) const override;
+  int GetChannelSettingCountMax() const override;
 
   bool IsEnabled() const;
   void SetEnabled(bool isEnabled);
@@ -210,6 +243,14 @@ public:
     OutputMixer* mixer) override;
   bool IsRemovable() const override;
 
+  ~EffectLightLimiter() override;
+  size_t GetRequiredMemSize() override;
+  bool AddEffect(nn::audio::AudioRendererConfig* config,
+    OutputMixer* mixer) override;
+  void SetEffectInputOutput(const int8_t* bus) override;
+  void GetChannelIndex(int* index) const override;
+  int GetChannelSettingCountMax() const override;
+
   bool IsEnabled() const;
   void SetEnabled(bool isEnabled);
   void SetChannelMode(int mode);
@@ -243,6 +284,14 @@ public:
   void RemoveEffect(nn::audio::AudioRendererConfig* config,
     OutputMixer* mixer) override;
   bool IsRemovable() const override;
+
+  ~EffectCompressor() override;
+  size_t GetRequiredMemSize() override;
+  bool AddEffect(nn::audio::AudioRendererConfig* config,
+    OutputMixer* mixer) override;
+  void SetEffectInputOutput(const int8_t* bus) override;
+  void GetChannelIndex(int* index) const override;
+  int GetChannelSettingCountMax() const override;
 
   bool IsEnabled() const;
   void SetEnabled(bool isEnabled);

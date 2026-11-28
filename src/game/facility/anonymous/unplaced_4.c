@@ -17,7 +17,7 @@ __int64 GameRoutine_1437860();
 __int64 GameRoutine_1437970();
 __int64 GameRoutine_1553130(__int64 result);
 __int64 GameRoutine_1567590(__int64 result, char);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 GameRoutine_60a020(__int64, const char*);
 __int64 LayoutAccessor_155ea30(__int64*);
 __int64 ProcInst_657850(__int64, __int64, __int64, char, __int64);
@@ -354,6 +354,8 @@ __int64 game_facility_anonymous_16bc520(__int64 a1, const char* a2, int* a3);
 __int64 game_facility_anonymous_1935e90(__int64 a1, char a2);
 void game_facility_anonymous_196abd0(__int64 a1, char a2);
 __int64 game_facility_anonymous_19e7820();
+extern _UNKNOWN* GameData_1f50948;
+__int64 GameRoutine_19e20c0();
 
 __int64 game_facility_anonymous_14368c0(__int64 a1, char a2)
 {
@@ -1979,7 +1981,9 @@ __int64 game_facility_anonymous_19e7820()
     v127 = 56;
   }
   nn_mem_StandardAllocator_Free(*v1 + v127, (__int64)v146);
-  return GameRoutine_2b0();
+  return GameRoutine_2b0((__int64)GameRoutine_19e20c0,
+                         (__int64)&GameData_22736a8,
+                         (__int64)&GameData_1f50948);
 }
 
 #pragma GCC visibility pop

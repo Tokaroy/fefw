@@ -231,6 +231,7 @@ LABEL_32:
     }
   }
   v20 = *(_QWORD*)(a1 + 40);
+  (void)*(volatile __int64*)(*(_QWORD*)(a1 + 32) + 8);
   v22 = *(_QWORD*)(v20 + 392);
   v23 = *(_QWORD*)(v20 + 400);
   if (v23 == 0) {
@@ -528,6 +529,7 @@ __int64 CharacterAnimator_1079d90(__int64 a1, __int64 a2)
   __int64 v6;
 
   v2 = *(_QWORD*)(a1 + 40);
+  (void)*(volatile __int64*)(*(_QWORD*)(a1 + 32) + 8);
   v3 = *(_QWORD*)(v2 + 392);
   v4 = *(_QWORD*)(v2 + 400);
   if (v4 == 0) {
@@ -621,6 +623,7 @@ LABEL_12:
   v11 = v10 != nullptr ? *v10 : 0.0f;
   v12 = *(_QWORD*)(a1 + 40);
   v13 = *(unsigned int*)(a1 + 120);
+  (void)*(volatile __int64*)(*(_QWORD*)(a1 + 32) + 8);
   v14 = *(_QWORD*)(v12 + 392);
   v15 = *(_QWORD*)(v12 + 400);
   if (v15 != 0) {
@@ -679,6 +682,7 @@ void CharacterAnimator_1079fe0(__int64 a1)
   void* v18;
 
   v1 = *(_QWORD*)(a1 + 40);
+  (void)*(volatile __int64*)(*(_QWORD*)(a1 + 32) + 8);
   v3 = *(_QWORD*)(v1 + 392);
   v4 = *(_QWORD*)(v1 + 400);
   if (v4 == 0) {
@@ -960,6 +964,7 @@ LABEL_12:
               goto LABEL_53;
             }
             v15 = *(_QWORD*)(v11 + 40);
+            (void)*(volatile __int64*)(*(_QWORD*)(v11 + 32) + 8);
             v16 = *(_QWORD*)(v15 + 392);
             v17 = *(_QWORD*)(v15 + 400);
             if (v17 != 0) {
@@ -984,6 +989,7 @@ LABEL_12:
             }
             v29 = *(_QWORD*)(v11 + 40);
             v30 = (__int64)v28;
+            (void)*(volatile __int64*)(*(_QWORD*)(v11 + 32) + 8);
             v31 = *(_QWORD*)(v29 + 392);
             v32 = *(_QWORD*)(v29 + 400);
             if (v32 != 0) {
@@ -1040,6 +1046,7 @@ LABEL_12:
       else if (v13 != 0 && v10 != v9 &&
                *(__int64 (**)(void))(v13 + 16) == eft_ClampCurve_ptr) {
         v20 = *(_QWORD*)(v11 + 40);
+        (void)*(volatile __int64*)(*(_QWORD*)(v11 + 32) + 8);
         v21 = *(_QWORD*)(v20 + 392);
         v22 = *(_QWORD*)(v20 + 400);
         if (v22 != 0) {
@@ -1152,6 +1159,7 @@ __int64* CharacterAnimator_107a7e0(__int64 a1)
 
   v1 = *(_QWORD*)(a1 + 40);
   v2 = *(unsigned int*)(a1 + 120);
+  (void)*(volatile __int64*)(*(_QWORD*)(a1 + 32) + 8);
   v3 = *(_QWORD*)(v1 + 392);
   v4 = *(_QWORD*)(v1 + 400);
   if (v4 == 0) {
@@ -1284,6 +1292,7 @@ bool CharacterAnimator_107aaa0(__int64 a1, int a2)
   __int64 v15;
 
   v2 = *(_QWORD*)(a1 + 40);
+  (void)*(volatile __int64*)(*(_QWORD*)(a1 + 32) + 8);
   v4 = *(_QWORD*)(v2 + 392);
   v5 = *(_QWORD*)(v2 + 400);
   if (v5 != 0) {

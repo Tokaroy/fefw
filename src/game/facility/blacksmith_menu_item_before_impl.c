@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 BasicMenuCursor_16e0c00(_QWORD, _QWORD);
-__int64 GameRoutine_2b0(_QWORD);
+__int64 GameRoutine_2b0(_QWORD, __int64, __int64);
 __int64 GameRoutine_6ed500();
 __int64 __cxa_guard_acquire(_QWORD, _QWORD);
 __int64 __cxa_guard_release(_QWORD);
@@ -21,6 +21,7 @@ extern __int64 fw_memory_g_heap_manager_ptr;
 extern __int64 game_TransporterConst_List_instance__ptr[6];
 extern __int64* GameData_212c878[6];
 __int64 BlacksmithMenuItemBefore_1878850(__int64 a1, int* a2);
+extern _UNKNOWN* GameData_1f50948;
 
 __int64 BlacksmithMenuItemBefore_1878850(__int64 a1, int* a2)
 {
@@ -90,7 +91,8 @@ __int64 BlacksmithMenuItemBefore_1878850(__int64 a1, int* a2)
       GameData_21ca320 = 0;
       GameData_21ca328 = 0;
       GameData_21ca318 = 0;
-      GameRoutine_2b0(GameRoutine_6ed500);
+      GameRoutine_2b0(GameRoutine_6ed500, (__int64)&GameData_21ca318,
+                      (__int64)&GameData_1f50948);
       __cxa_guard_release(&GameData_21ca350);
       v10 = v17;
       v8 = v18;

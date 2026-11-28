@@ -1307,8 +1307,7 @@ __int64 game_gmap_172a580(__int64 a1, int a2)
 
   v10 = COERCE_AS(__typeof__(v10),
                   PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v9 = COERCE_AS(__typeof__(v9),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v9 = COERCE_AS(__typeof__(v9), (unsigned long long)(a2));
   v2 = *(_QWORD*)(a1 + 304);
   v34_.v35 = a2;
   if (v2 == 0 ||

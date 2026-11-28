@@ -2,12 +2,12 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 BaseNx_278690(__int64);
+__int64 BaseNx_278690(__int64, unsigned int);
 __int64 BaseNx_278b50(__int64, unsigned int, __int64);
 __int64 BaseNx_2888d0(__int64 result, __int64, char);
 __int64 BaseNx_288b50(__int64, unsigned int);
 __int64 BaseNx_2ae880(__int64*);
-__int64 GameRoutine_27ba20(__int64);
+__int64 GameRoutine_27ba20(__int64, __int64);
 __int64 GameRoutine_2adfb0(__int64);
 __int64 SoundArchivePlayer_2a5660(__int64, unsigned int, __int64, __int64);
 __int64 WaveSound_2ac1a0(__int64, __int64, __int64, __int64*, char);
@@ -293,7 +293,7 @@ __int64 nn_atk_2aed70(__int64 a1, __int64 a2, __int64 a3, unsigned int a4,
   v50_.v51 = 0;
   v14 = *(_DWORD*)(v12 + 72);
   if (*(_QWORD*)(a1 + 136) != 0) {
-    v15 = BaseNx_278690(a2);
+    v15 = BaseNx_278690(a2, *(_DWORD*)(a5 + 280));
     if (v15 != 0) {
       v16 = v15;
       v17 = *(_BYTE**)(a1 + 136);
@@ -353,7 +353,7 @@ __int64 nn_atk_2aed70(__int64 a1, __int64 a2, __int64 a3, unsigned int a4,
       }
     }
   }
-  v32 = GameRoutine_27ba20(a3);
+  v32 = GameRoutine_27ba20(a3, *((unsigned int*)(a6)));
   v33 = *(_DWORD*)(a5 + 280);
   v50_.v51 = v32;
   LODWORD(v50_.v50) = v33;

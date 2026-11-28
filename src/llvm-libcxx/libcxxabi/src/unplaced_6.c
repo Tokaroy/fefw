@@ -190,8 +190,7 @@ __int64 llvm_libcxx_libcxxabi_src_83c500(unsigned __int16** a1)
   __int64 v62;
   unsigned __int64 v63;
 
-  v12 = COERCE_AS(__typeof__(v12),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
+  v12 = COERCE_AS(__typeof__(v12), (unsigned long long)(a1)),
   v21 = COERCE_AS(__typeof__(v21),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v57 = COERCE_AS(__typeof__(v57),
@@ -674,8 +673,7 @@ __int64 llvm_libcxx_libcxxabi_src_846dc0(__int64 a1)
   __int64 v59;
   unsigned __int64 v60;
 
-  v12 = COERCE_AS(__typeof__(v12),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
+  v12 = COERCE_AS(__typeof__(v12), (unsigned long long)(a1)),
   v48 = COERCE_AS(__typeof__(v48),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v55 = COERCE_AS(__typeof__(v55),

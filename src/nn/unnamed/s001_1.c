@@ -24,7 +24,7 @@ __int64 SdkRoutine_433800();
 
 __int64 SdkRoutine_45a7d0(_QWORD, _QWORD, _QWORD, _QWORD);
 
-__int64 SdkRoutine_4880b0(void);
+__int64 SdkRoutine_4880b0(_QWORD*);
 
 __int64 SdkRoutine_488dc0(void);
 
@@ -34,7 +34,7 @@ __int64 SdkRoutine_489000(_QWORD, _QWORD, _QWORD, _QWORD);
 
 __int64 SdkRoutine_489120(_QWORD, _QWORD, _QWORD, _QWORD);
 
-__int64 SdkRoutine_489460(void);
+__int64 SdkRoutine_489460(_QWORD*);
 
 __int64 SdkRoutine_489980(void);
 
@@ -602,7 +602,7 @@ __int64 SdkHr_487f90(_QWORD* a1)
   _BYTE* v12;
   char** v13;
 
-  SdkRoutine_4880b0();
+  SdkRoutine_4880b0(a1);
   v2 = *a1;
   v7[0] = 0;
   v8 = (char*)a1 + 395;
@@ -659,7 +659,7 @@ __int64 SdkHr_489340(_QWORD* a1)
   _BYTE* v12;
   char** v13;
 
-  SdkRoutine_489460();
+  SdkRoutine_489460(a1);
   v2 = *a1;
   v7[0] = 0;
   v8 = (char*)a1 + 300;

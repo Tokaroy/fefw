@@ -64,10 +64,9 @@ __int64 opus_celt_23220(__int64 a1, int a2, int a3, int a4)
   __int64 v59;
   __int64 v60;
   __int16 v61;
-  _QWORD vars0[2];
 
   v8 = 2LL * a3 * a2;
-  v9 = (char*)vars0 - ((v8 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+  v9 = (char*)__builtin_alloca((v8 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt((__int64)v9, 0, v8);
   if (a4 == 0) {
     if (a3 < 1 || a2 < 1) {
@@ -75,7 +74,7 @@ __int64 opus_celt_23220(__int64 a1, int a2, int a3, int a4)
     }
     v36 = v9 + 8;
     v37 = 0;
-    v38 = (char*)vars0 - ((v8 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+    v38 = v9;
     v39 = (_WORD*)a1;
     v40 = 2LL * (unsigned int)a2;
     v41 = 2LL * (unsigned int)a3;

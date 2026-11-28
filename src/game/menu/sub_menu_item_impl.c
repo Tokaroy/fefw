@@ -2,10 +2,10 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 Alignment_56b600(void);
+__int64 Alignment_56b600(__int64);
 __int64 GameRoutine_190a0c0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 game_menu_GameMenuItem_DrawText(void);
+__int64 game_menu_GameMenuItem_DrawText(__int64);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 __int64 std___1___shared_weak_count_lock(_QWORD);
 __int64 ui_LayoutAccessor_FindAlignment(_QWORD, _QWORD);
@@ -30,7 +30,7 @@ __int64 SubMenuItem_16ec270(_QWORD* a1)
   _DWORD v12[2];
   _BYTE v13[8];
 
-  game_menu_GameMenuItem_DrawText();
+  game_menu_GameMenuItem_DrawText(((__int64)(a1)));
   result = a1[7];
   if (result != 0) {
     result = std___1___shared_weak_count_lock(result);
@@ -67,7 +67,7 @@ __int64 SubMenuItem_16ec270(_QWORD* a1)
             }
             result = ui_LayoutAccessor_FindAlignment(v3, "A_Contents");
             if (result != 0) {
-              result = Alignment_56b600();
+              result = Alignment_56b600(result);
             }
           }
         }

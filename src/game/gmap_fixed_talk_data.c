@@ -8,9 +8,9 @@ __int64 game_GmapFixedTalkData_IsCondition_lambda0_Invoke(__int64 result,
                                                           _QWORD* a2);
 __int64 game_GmapFixedTalkData_IsCondition_lambda1_Invoke(__int64 a1,
                                                           _QWORD* a2);
-__int64 Signal_Shoot_821040();
+__int64 Signal_Shoot_821040(int);
 __int64 TroopMgr_1345b40();
-__int64 game_Unit_GetParam(__int64);
+__int64 game_Unit_GetParam(__int64, __int64, __int64);
 extern __int64 (*GameData_2045630[])();
 extern __int64 (*GameData_20456b0[])();
 extern __int64 game_GameModeData_instance_;
@@ -133,13 +133,14 @@ LABEL_38:
     v18 = *(__int16*)(a3 + 492);
     v19 = a1;
     LOBYTE(v22_.v22[0]) = 0;
-    if ((int)game_Unit_GetParam(a3) < 2 * v18) {
+    if ((int)game_Unit_GetParam(a3, (_QWORD) & (unsigned char){0}, 1) <
+        2 * v18) {
       return 0;
     }
     v3 = *(_WORD*)(v19 + 42);
   }
   if ((v3 & 0x100) != 0) {
-    if ((Signal_Shoot_821040() & 1) == 0) {
+    if ((Signal_Shoot_821040(4) & 1) == 0) {
       return 0;
     }
     v24[0] = 0;

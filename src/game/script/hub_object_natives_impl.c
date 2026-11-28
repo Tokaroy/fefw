@@ -6,7 +6,7 @@ __int64 Config_bc7520(_QWORD, _QWORD);
 __int64 GameRoutine_60a060(_QWORD);
 __int64 GameRoutine_64df20(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_dbc2c0(_QWORD*, __int64);
-__int64 GameRoutine_e02a40(void);
+__int64 GameRoutine_e02a40(__int64);
 __int64 MapAnimModule_c08540(_QWORD, _QWORD, _QWORD, _QWORD, double);
 __int64 SpineModel_64dde0(_QWORD, _QWORD, _QWORD);
 __int64 __cxa_guard_acquire(_QWORD, long double, long double);
@@ -156,7 +156,7 @@ __int64 HubObjectNatives_dfd9e0(__int64 a1)
   LABEL_13:
     result = *(_QWORD*)(a1 + 736);
     if (result != 0 && (*(_BYTE*)(result + 16) & 1) == 0) {
-      return GameRoutine_e02a40();
+      return GameRoutine_e02a40(result);
     }
   }
   else {

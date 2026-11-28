@@ -2,7 +2,7 @@
  "modules": {
   "main": {
    "text": 27316080,
-   "functions": 89437
+   "functions": 89793
   },
   "rtld": {
    "text": 10048,
@@ -10,7 +10,7 @@
   },
   "sdk": {
    "text": 8902192,
-   "functions": 45454
+   "functions": 45455
   },
   "subsdk0": {
    "text": 932432,

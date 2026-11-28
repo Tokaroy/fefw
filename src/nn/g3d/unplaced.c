@@ -23,6 +23,9 @@ extern __int64 (*GameData_1f8dbd8[4])();
 extern int* GameData_2136530;
 float powf(float, float);
 float32x4_t* GameRoutine_5f80f0(float32x4_t* result, float32x4_t*, float);
+float32x4_t* GameRoutine_5f80f0_alt1(float32x4_t*, float32x4_t*, float, double,
+                                     double, double, double,
+                                     double) __asm__("GameRoutine_5f80f0");
 int8x16_t* GameRoutine_5f7910(int8x16_t* result, unsigned int, float32x4_t,
                               float);
 __int64 nn_g3d_5e2c00(__int64 result);
@@ -58,6 +61,37 @@ float GameRoutine_1a0a550(float, float);
 float32x4_t* nn_g3d_5f80f0(float32x4_t* result, float32x4_t*, float, double);
 int8x16_t* nn_g3d_5f7910(int8x16_t* result, unsigned int, float32x4_t, float);
 float GameRoutine_1a0a550_alt1(float, float);
+__int64 nn_g3d_5ed7e0(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, int a7, int a8, float a9,
+                      float a10);
+__int64 nn_g3d_5ed940(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, int a7, int a8, float a9);
+__int64 nn_g3d_5edaa0(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, int a7, int a8, float a9,
+                      float a10);
+__int64 nn_g3d_5edc00(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, int a7, int a8, float a9);
+__int64 nn_g3d_5edf20(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, int a7, int a8, float a9);
+__int64 nn_g3d_5ee120(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, float a7, __int64 a8,
+                      unsigned int a9);
+__int64 nn_g3d_5ee360(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, int a7, int a8, float a9,
+                      float a10);
+__int64 nn_g3d_5ee500(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, int a7, int a8, float a9);
+__int64 nn_g3d_5ee6a0(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, int a7, int a8, float a9,
+                      float a10);
+__int64 nn_g3d_5ee840(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, int a7, int a8, float a9);
+__int64 nn_g3d_5eec20(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, int a7, int a8, float a9);
+float nn_g3d_5eee60(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
+                    __int64 a6, float result, __int64 a8, int a9);
+extern _UNKNOWN* nn_g3d_5f09e0_ptr_ptr;
+__int64 nn_g3d_5f1f20(__int64 a1, __int64 a2);
 
 __int64 nn_g3d_5e2c00(__int64 result)
 {
@@ -849,6 +883,1101 @@ LABEL_13:
   return result;
 }
 
+__int64 nn_g3d_5ed7e0(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, int a7, int a8, float a9,
+                      float a10)
+{
+
+#pragma clang fp contract(off)
+  _BYTE* v10;
+  unsigned __int8* v11;
+  int i;
+  unsigned __int8* v13;
+  _BYTE* v14;
+  __int64 v15;
+  unsigned __int8* v16;
+  _BYTE* v17;
+  unsigned int v18;
+  unsigned int v19;
+  unsigned int v20;
+  unsigned int v21;
+  unsigned int v22;
+  unsigned int v23;
+  unsigned int v24;
+  int v25;
+  unsigned int v26;
+
+  if (a8 != 0 && a7 >= 1) {
+    v10 = (_BYTE*)(result + a2);
+    v11 = (unsigned __int8*)(a4 + a5);
+    for (i = 0; i != a8; ++i) {
+      v13 = v11;
+      v14 = v10;
+      if ((unsigned int)a7 >= 8) {
+        v15 = 0;
+        do {
+          v16 = &v11[v15];
+          v17 = &v10[v15];
+          v15 += 8;
+          {
+            __typeof__(a10) z_ = (__typeof__(a10)){0};
+            LOBYTE(z_) = *v16;
+            a10 = z_;
+          }
+          *(float*)&v18 = a9 * (float)LODWORD(a10);
+          *v17 = (int)*(float*)&v18;
+          {
+            __typeof__(v18) z_ = (__typeof__(v18)){0};
+            LOBYTE(z_) = v16[1];
+            v18 = z_;
+          }
+          *(float*)&v19 = a9 * (float)v18;
+          v17[1] = (int)*(float*)&v19;
+          {
+            __typeof__(v19) z_ = (__typeof__(v19)){0};
+            LOBYTE(z_) = v16[2];
+            v19 = z_;
+          }
+          *(float*)&v20 = a9 * (float)v19;
+          v17[2] = (int)*(float*)&v20;
+          {
+            __typeof__(v20) z_ = (__typeof__(v20)){0};
+            LOBYTE(z_) = v16[3];
+            v20 = z_;
+          }
+          *(float*)&v21 = a9 * (float)v20;
+          v17[3] = (int)*(float*)&v21;
+          {
+            __typeof__(v21) z_ = (__typeof__(v21)){0};
+            LOBYTE(z_) = v16[4];
+            v21 = z_;
+          }
+          *(float*)&v22 = a9 * (float)v21;
+          v17[4] = (int)*(float*)&v22;
+          {
+            __typeof__(v22) z_ = (__typeof__(v22)){0};
+            LOBYTE(z_) = v16[5];
+            v22 = z_;
+          }
+          *(float*)&v23 = a9 * (float)v22;
+          v17[5] = (int)*(float*)&v23;
+          {
+            __typeof__(v23) z_ = (__typeof__(v23)){0};
+            LOBYTE(z_) = v16[6];
+            v23 = z_;
+          }
+          *(float*)&v24 = a9 * (float)v23;
+          v17[6] = (int)*(float*)&v24;
+          {
+            __typeof__(v24) z_ = (__typeof__(v24)){0};
+            LOBYTE(z_) = v16[7];
+            v24 = z_;
+          }
+          a10 = a9 * (float)v24;
+          v17[7] = (int)a10;
+        } while ((a7 & 0x7FFFFFF8) != (_DWORD)v15);
+        v13 = &v11[v15];
+        v14 = &v10[v15];
+      }
+      if ((a7 & 7) != 0) {
+        v25 = a7 & 7;
+        do {
+          v26 = *v13++;
+          --v25;
+          a10 = a9 * (float)v26;
+          *v14++ = (int)a10;
+        } while (v25 != 0);
+      }
+      v10 += a3;
+      v11 += a6;
+    }
+  }
+  return result;
+}
+
+__int64 nn_g3d_5ed940(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, int a7, int a8, float a9)
+{
+
+#pragma clang fp contract(off)
+  _BYTE* v9;
+  char* v10;
+  int i;
+  char* v12;
+  _BYTE* v13;
+  __int64 v14;
+  char* v15;
+  _BYTE* v16;
+  int v17;
+  int v18;
+
+  if (a8 != 0 && a7 >= 1) {
+    v9 = (_BYTE*)(result + a2);
+    v10 = (char*)(a4 + a5);
+    for (i = 0; i != a8; ++i) {
+      v12 = v10;
+      v13 = v9;
+      if ((unsigned int)a7 >= 8) {
+        v14 = 0;
+        do {
+          v15 = &v10[v14];
+          v16 = &v9[v14];
+          v14 += 8;
+          *v16 = (int)(float)(a9 * (float)*v15);
+          v16[1] = (int)(float)(a9 * (float)v15[1]);
+          v16[2] = (int)(float)(a9 * (float)v15[2]);
+          v16[3] = (int)(float)(a9 * (float)v15[3]);
+          v16[4] = (int)(float)(a9 * (float)v15[4]);
+          v16[5] = (int)(float)(a9 * (float)v15[5]);
+          v16[6] = (int)(float)(a9 * (float)v15[6]);
+          v16[7] = (int)(float)(a9 * (float)v15[7]);
+        } while ((a7 & 0x7FFFFFF8) != (_DWORD)v14);
+        v12 = &v10[v14];
+        v13 = &v9[v14];
+      }
+      if ((a7 & 7) != 0) {
+        v17 = a7 & 7;
+        do {
+          v18 = *v12++;
+          --v17;
+          *v13++ = (int)(float)(a9 * (float)v18);
+        } while (v17 != 0);
+      }
+      v9 += a3;
+      v10 += a6;
+    }
+  }
+  return result;
+}
+
+__int64 nn_g3d_5edaa0(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, int a7, int a8, float a9,
+                      float a10)
+{
+
+#pragma clang fp contract(off)
+  _WORD* v10;
+  unsigned __int16* v11;
+  int i;
+  unsigned __int16* v13;
+  _WORD* v14;
+  __int64 v15;
+  int v16;
+  unsigned __int16* v17;
+  _WORD* v18;
+  unsigned int v19;
+  unsigned int v20;
+  unsigned int v21;
+  unsigned int v22;
+  unsigned int v23;
+  unsigned int v24;
+  unsigned int v25;
+  int v26;
+  unsigned int v27;
+
+  if (a8 != 0 && a7 >= 1) {
+    v10 = (_WORD*)(result + a2);
+    v11 = (unsigned __int16*)(a4 + a5);
+    for (i = 0; i != a8; ++i) {
+      v13 = v11;
+      v14 = v10;
+      if ((unsigned int)a7 >= 8) {
+        v15 = 0;
+        v16 = a7 & 0x7FFFFFF8;
+        do {
+          v17 = &v11[v15];
+          v18 = &v10[v15];
+          v15 += 8;
+          v16 -= 8;
+          {
+            __typeof__(a10) z_ = (__typeof__(a10)){0};
+            LOWORD(z_) = *v17;
+            a10 = z_;
+          }
+          *(float*)&v19 = a9 * (float)LODWORD(a10);
+          *v18 = (int)*(float*)&v19;
+          {
+            __typeof__(v19) z_ = (__typeof__(v19)){0};
+            LOWORD(z_) = v17[1];
+            v19 = z_;
+          }
+          *(float*)&v20 = a9 * (float)v19;
+          v18[1] = (int)*(float*)&v20;
+          {
+            __typeof__(v20) z_ = (__typeof__(v20)){0};
+            LOWORD(z_) = v17[2];
+            v20 = z_;
+          }
+          *(float*)&v21 = a9 * (float)v20;
+          v18[2] = (int)*(float*)&v21;
+          {
+            __typeof__(v21) z_ = (__typeof__(v21)){0};
+            LOWORD(z_) = v17[3];
+            v21 = z_;
+          }
+          *(float*)&v22 = a9 * (float)v21;
+          v18[3] = (int)*(float*)&v22;
+          {
+            __typeof__(v22) z_ = (__typeof__(v22)){0};
+            LOWORD(z_) = v17[4];
+            v22 = z_;
+          }
+          *(float*)&v23 = a9 * (float)v22;
+          v18[4] = (int)*(float*)&v23;
+          {
+            __typeof__(v23) z_ = (__typeof__(v23)){0};
+            LOWORD(z_) = v17[5];
+            v23 = z_;
+          }
+          *(float*)&v24 = a9 * (float)v23;
+          v18[5] = (int)*(float*)&v24;
+          {
+            __typeof__(v24) z_ = (__typeof__(v24)){0};
+            LOWORD(z_) = v17[6];
+            v24 = z_;
+          }
+          *(float*)&v25 = a9 * (float)v24;
+          v18[6] = (int)*(float*)&v25;
+          {
+            __typeof__(v25) z_ = (__typeof__(v25)){0};
+            LOWORD(z_) = v17[7];
+            v25 = z_;
+          }
+          a10 = a9 * (float)v25;
+          v18[7] = (int)a10;
+        } while (v16 != 0);
+        v13 = &v11[v15];
+        v14 = &v10[v15];
+      }
+      if ((a7 & 7) != 0) {
+        v26 = a7 & 7;
+        do {
+          v27 = *v13++;
+          --v26;
+          a10 = a9 * (float)v27;
+          *v14++ = (int)a10;
+        } while (v26 != 0);
+      }
+      v10 = (_WORD*)((char*)v10 + a3);
+      v11 = (unsigned __int16*)((char*)v11 + a6);
+    }
+  }
+  return result;
+}
+
+__int64 nn_g3d_5edc00(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, int a7, int a8, float a9)
+{
+
+#pragma clang fp contract(off)
+  _WORD* v9;
+  __int16* v10;
+  int i;
+  __int16* v12;
+  _WORD* v13;
+  __int64 v14;
+  int v15;
+  __int16* v16;
+  _WORD* v17;
+  int v18;
+  int v19;
+
+  if (a8 != 0 && a7 >= 1) {
+    v9 = (_WORD*)(result + a2);
+    v10 = (__int16*)(a4 + a5);
+    for (i = 0; i != a8; ++i) {
+      v12 = v10;
+      v13 = v9;
+      if ((unsigned int)a7 >= 8) {
+        v14 = 0;
+        v15 = a7 & 0x7FFFFFF8;
+        do {
+          v16 = &v10[v14];
+          v17 = &v9[v14];
+          v14 += 8;
+          v15 -= 8;
+          *v17 = (int)(float)(a9 * (float)*v16);
+          v17[1] = (int)(float)(a9 * (float)v16[1]);
+          v17[2] = (int)(float)(a9 * (float)v16[2]);
+          v17[3] = (int)(float)(a9 * (float)v16[3]);
+          v17[4] = (int)(float)(a9 * (float)v16[4]);
+          v17[5] = (int)(float)(a9 * (float)v16[5]);
+          v17[6] = (int)(float)(a9 * (float)v16[6]);
+          v17[7] = (int)(float)(a9 * (float)v16[7]);
+        } while (v15 != 0);
+        v12 = &v10[v14];
+        v13 = &v9[v14];
+      }
+      if ((a7 & 7) != 0) {
+        v18 = a7 & 7;
+        do {
+          v19 = *v12++;
+          --v18;
+          *v13++ = (int)(float)(a9 * (float)v19);
+        } while (v18 != 0);
+      }
+      v9 = (_WORD*)((char*)v9 + a3);
+      v10 = (__int16*)((char*)v10 + a6);
+    }
+  }
+  return result;
+}
+
+__int64 nn_g3d_5edf20(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, int a7, int a8, float a9)
+{
+
+#pragma clang fp contract(off)
+  float* v9;
+  float* v10;
+  int i;
+  float* v12;
+  float* v13;
+  __int64 v14;
+  int v15;
+  float* v16;
+  float* v17;
+  int v18;
+  float v19;
+
+  if (a8 != 0 && a7 >= 1) {
+    v9 = (float*)(result + a2);
+    v10 = (float*)(a4 + a5);
+    for (i = 0; i != a8; ++i) {
+      v12 = v10;
+      v13 = v9;
+      if ((unsigned int)a7 >= 8) {
+        v14 = 0;
+        v15 = a7 & 0x7FFFFFF8;
+        do {
+          v16 = &v10[v14];
+          v17 = &v9[v14];
+          v14 += 8;
+          v15 -= 8;
+          *v17 = a9 * *v16;
+          v17[1] = a9 * v16[1];
+          v17[2] = a9 * v16[2];
+          v17[3] = a9 * v16[3];
+          v17[4] = a9 * v16[4];
+          v17[5] = a9 * v16[5];
+          v17[6] = a9 * v16[6];
+          v17[7] = a9 * v16[7];
+        } while (v15 != 0);
+        v12 = &v10[v14];
+        v13 = &v9[v14];
+      }
+      if ((a7 & 7) != 0) {
+        v18 = a7 & 7;
+        do {
+          v19 = *v12++;
+          --v18;
+          *v13++ = a9 * v19;
+        } while (v18 != 0);
+      }
+      v9 = (float*)((char*)v9 + a3);
+      v10 = (float*)((char*)v10 + a6);
+    }
+  }
+  return result;
+}
+
+__int64 nn_g3d_5ee120(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, float a7, __int64 a8,
+                      unsigned int a9)
+{
+
+#pragma clang fp contract(off)
+  float* v9;
+  float* v10;
+  int v11;
+  unsigned int v12;
+  float v13;
+  float v14;
+  float v15;
+  float v16;
+  float* v17;
+  float* v18;
+  float v19;
+  float v20;
+  float v21;
+  float v22;
+  float* v23;
+  float* v24;
+  float v25;
+  float v26;
+  float v27;
+  float v28;
+  float* v29;
+  float* v30;
+  float v31;
+  float v32;
+  float v33;
+  float v34;
+  float* v35;
+  float* v36;
+  float v37;
+  float v38;
+  float v39;
+  float v40;
+
+  if (a9 != 0) {
+    v9 = (float*)(a4 + a5);
+    v10 = (float*)(result + a2);
+    v11 = a9 & 3;
+    if (a9 >= 4) {
+      v12 = a9 & 0xFFFFFFFC;
+      do {
+        v13 = *v9;
+        v14 = v9[1];
+        v15 = v9[2];
+        v16 = v9[3];
+        v17 = (float*)((char*)v9 + a6);
+        v12 -= 4;
+        *v10 = a7 * v13;
+        v10[1] = a7 * v14;
+        v10[2] = a7 * v15;
+        v10[3] = a7 * v16;
+        v18 = (float*)((char*)v10 + a3);
+        v19 = *v17;
+        v20 = v17[1];
+        v21 = v17[2];
+        v22 = v17[3];
+        v23 = (float*)((char*)v17 + a6);
+        *v18 = a7 * v19;
+        v18[1] = a7 * v20;
+        v18[2] = a7 * v21;
+        v18[3] = a7 * v22;
+        v24 = (float*)((char*)v18 + a3);
+        v25 = *v23;
+        v26 = v23[1];
+        v27 = v23[2];
+        v28 = v23[3];
+        v29 = (float*)((char*)v23 + a6);
+        v30 = (float*)((char*)v24 + a3);
+        *v24 = a7 * v25;
+        v24[1] = a7 * v26;
+        v24[2] = a7 * v27;
+        v24[3] = a7 * v28;
+        v10 = (float*)((char*)v24 + a3 + a3);
+        v31 = *v29;
+        v32 = v29[1];
+        v33 = v29[2];
+        v34 = v29[3];
+        v9 = (float*)((char*)v29 + a6);
+        *v30 = a7 * v31;
+        v30[1] = a7 * v32;
+        v30[2] = a7 * v33;
+        v30[3] = a7 * v34;
+      } while (v12 != 0);
+    }
+    if ((a9 & 3) != 0) {
+      v35 = v10 + 2;
+      v36 = v9 + 2;
+      do {
+        v37 = *(v36 - 2);
+        v38 = *(v36 - 1);
+        v39 = *v36;
+        v40 = v36[1];
+        --v11;
+        v36 = (float*)((char*)v36 + a6);
+        *(v35 - 2) = a7 * v37;
+        *(v35 - 1) = a7 * v38;
+        *v35 = a7 * v39;
+        v35[1] = a7 * v40;
+        v35 = (float*)((char*)v35 + a3);
+      } while (v11 != 0);
+    }
+  }
+  return result;
+}
+
+__int64 nn_g3d_5ee360(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, int a7, int a8, float a9,
+                      float a10)
+{
+
+#pragma clang fp contract(off)
+  _BYTE* v10;
+  unsigned __int8* v11;
+  int i;
+  unsigned __int8* v13;
+  _BYTE* v14;
+  __int64 v15;
+  unsigned __int8* v16;
+  _BYTE* v17;
+  unsigned int v18;
+  char v19;
+  unsigned int v20;
+  char v21;
+  char v22;
+  unsigned int v23;
+  char v24;
+  char v25;
+  unsigned int v26;
+  char v27;
+  char v28;
+  unsigned int v29;
+  char v30;
+  char v31;
+  unsigned int v32;
+  char v33;
+  char v34;
+  unsigned int v35;
+  int v36;
+  unsigned int v37;
+
+  if (a8 != 0 && a7 >= 1) {
+    v10 = (_BYTE*)(result + a2);
+    v11 = (unsigned __int8*)(a4 + a5);
+    for (i = 0; i != a8; ++i) {
+      v13 = v11;
+      v14 = v10;
+      if ((unsigned int)a7 >= 8) {
+        v15 = 0;
+        do {
+          v16 = &v11[v15];
+          v17 = &v10[v15];
+          v15 += 8;
+          {
+            __typeof__(a10) z_ = (__typeof__(a10)){0};
+            LOBYTE(z_) = *v16;
+            a10 = z_;
+          }
+          *(float*)&v18 = a9 * (float)LODWORD(a10);
+          v19 = v17[1];
+          *v17 += (int)*(float*)&v18;
+          {
+            __typeof__(v18) z_ = (__typeof__(v18)){0};
+            LOBYTE(z_) = v16[1];
+            v18 = z_;
+          }
+          *(float*)&v20 = a9 * (float)v18;
+          v21 = v19 + (int)*(float*)&v20;
+          v22 = v17[2];
+          v17[1] = v21;
+          {
+            __typeof__(v20) z_ = (__typeof__(v20)){0};
+            LOBYTE(z_) = v16[2];
+            v20 = z_;
+          }
+          *(float*)&v23 = a9 * (float)v20;
+          v24 = v22 + (int)*(float*)&v23;
+          v25 = v17[3];
+          v17[2] = v24;
+          {
+            __typeof__(v23) z_ = (__typeof__(v23)){0};
+            LOBYTE(z_) = v16[3];
+            v23 = z_;
+          }
+          *(float*)&v26 = a9 * (float)v23;
+          v27 = v25 + (int)*(float*)&v26;
+          v28 = v17[4];
+          v17[3] = v27;
+          {
+            __typeof__(v26) z_ = (__typeof__(v26)){0};
+            LOBYTE(z_) = v16[4];
+            v26 = z_;
+          }
+          *(float*)&v29 = a9 * (float)v26;
+          v30 = v28 + (int)*(float*)&v29;
+          v31 = v17[5];
+          v17[4] = v30;
+          {
+            __typeof__(v29) z_ = (__typeof__(v29)){0};
+            LOBYTE(z_) = v16[5];
+            v29 = z_;
+          }
+          *(float*)&v32 = a9 * (float)v29;
+          v33 = v31 + (int)*(float*)&v32;
+          v34 = v17[6];
+          v17[5] = v33;
+          {
+            __typeof__(v32) z_ = (__typeof__(v32)){0};
+            LOBYTE(z_) = v16[6];
+            v32 = z_;
+          }
+          *(float*)&v35 = a9 * (float)v32;
+          v17[6] = v34 + (int)*(float*)&v35;
+          {
+            __typeof__(v35) z_ = (__typeof__(v35)){0};
+            LOBYTE(z_) = v16[7];
+            v35 = z_;
+          }
+          a10 = a9 * (float)v35;
+          v17[7] += (int)a10;
+        } while ((a7 & 0x7FFFFFF8) != (_DWORD)v15);
+        v13 = &v11[v15];
+        v14 = &v10[v15];
+      }
+      if ((a7 & 7) != 0) {
+        v36 = a7 & 7;
+        do {
+          v37 = *v13++;
+          --v36;
+          a10 = a9 * (float)v37;
+          *v14++ += (int)a10;
+        } while (v36 != 0);
+      }
+      v10 += a3;
+      v11 += a6;
+    }
+  }
+  return result;
+}
+
+__int64 nn_g3d_5ee500(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, int a7, int a8, float a9)
+{
+
+#pragma clang fp contract(off)
+  _BYTE* v9;
+  char* v10;
+  int i;
+  char* v12;
+  _BYTE* v13;
+  __int64 v14;
+  char* v15;
+  _BYTE* v16;
+  char v17;
+  char v18;
+  char v19;
+  char v20;
+  char v21;
+  char v22;
+  char v23;
+  char v24;
+  char v25;
+  char v26;
+  char v27;
+  int v28;
+  int v29;
+
+  if (a8 != 0 && a7 >= 1) {
+    v9 = (_BYTE*)(result + a2);
+    v10 = (char*)(a4 + a5);
+    for (i = 0; i != a8; ++i) {
+      v12 = v10;
+      v13 = v9;
+      if ((unsigned int)a7 >= 8) {
+        v14 = 0;
+        do {
+          v15 = &v10[v14];
+          v16 = &v9[v14];
+          v14 += 8;
+          v17 = v16[1];
+          *v16 += (int)(float)(a9 * (float)*v15);
+          v18 = v17 + (int)(float)(a9 * (float)v15[1]);
+          v19 = v16[2];
+          v16[1] = v18;
+          v20 = v19 + (int)(float)(a9 * (float)v15[2]);
+          v21 = v16[3];
+          v16[2] = v20;
+          v22 = v21 + (int)(float)(a9 * (float)v15[3]);
+          v23 = v16[4];
+          v16[3] = v22;
+          v24 = v23 + (int)(float)(a9 * (float)v15[4]);
+          v25 = v16[5];
+          v16[4] = v24;
+          v26 = v25 + (int)(float)(a9 * (float)v15[5]);
+          v27 = v16[6];
+          v16[5] = v26;
+          v16[6] = v27 + (int)(float)(a9 * (float)v15[6]);
+          v16[7] += (int)(float)(a9 * (float)v15[7]);
+        } while ((a7 & 0x7FFFFFF8) != (_DWORD)v14);
+        v12 = &v10[v14];
+        v13 = &v9[v14];
+      }
+      if ((a7 & 7) != 0) {
+        v28 = a7 & 7;
+        do {
+          v29 = *v12++;
+          --v28;
+          *v13++ += (int)(float)(a9 * (float)v29);
+        } while (v28 != 0);
+      }
+      v9 += a3;
+      v10 += a6;
+    }
+  }
+  return result;
+}
+
+__int64 nn_g3d_5ee6a0(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, int a7, int a8, float a9,
+                      float a10)
+{
+
+#pragma clang fp contract(off)
+  _WORD* v10;
+  unsigned __int16* v11;
+  int i;
+  unsigned __int16* v13;
+  _WORD* v14;
+  __int64 v15;
+  int v16;
+  unsigned __int16* v17;
+  _WORD* v18;
+  unsigned int v19;
+  __int16 v20;
+  unsigned int v21;
+  __int16 v22;
+  __int16 v23;
+  unsigned int v24;
+  __int16 v25;
+  __int16 v26;
+  unsigned int v27;
+  __int16 v28;
+  __int16 v29;
+  unsigned int v30;
+  __int16 v31;
+  __int16 v32;
+  unsigned int v33;
+  __int16 v34;
+  __int16 v35;
+  unsigned int v36;
+  int v37;
+  unsigned int v38;
+
+  if (a8 != 0 && a7 >= 1) {
+    v10 = (_WORD*)(result + a2);
+    v11 = (unsigned __int16*)(a4 + a5);
+    for (i = 0; i != a8; ++i) {
+      v13 = v11;
+      v14 = v10;
+      if ((unsigned int)a7 >= 8) {
+        v15 = 0;
+        v16 = a7 & 0x7FFFFFF8;
+        do {
+          v17 = &v11[v15];
+          v18 = &v10[v15];
+          v15 += 8;
+          v16 -= 8;
+          {
+            __typeof__(a10) z_ = (__typeof__(a10)){0};
+            LOWORD(z_) = *v17;
+            a10 = z_;
+          }
+          *(float*)&v19 = a9 * (float)LODWORD(a10);
+          v20 = v18[1];
+          *v18 += (int)*(float*)&v19;
+          {
+            __typeof__(v19) z_ = (__typeof__(v19)){0};
+            LOWORD(z_) = v17[1];
+            v19 = z_;
+          }
+          *(float*)&v21 = a9 * (float)v19;
+          v22 = v20 + (int)*(float*)&v21;
+          v23 = v18[2];
+          v18[1] = v22;
+          {
+            __typeof__(v21) z_ = (__typeof__(v21)){0};
+            LOWORD(z_) = v17[2];
+            v21 = z_;
+          }
+          *(float*)&v24 = a9 * (float)v21;
+          v25 = v23 + (int)*(float*)&v24;
+          v26 = v18[3];
+          v18[2] = v25;
+          {
+            __typeof__(v24) z_ = (__typeof__(v24)){0};
+            LOWORD(z_) = v17[3];
+            v24 = z_;
+          }
+          *(float*)&v27 = a9 * (float)v24;
+          v28 = v26 + (int)*(float*)&v27;
+          v29 = v18[4];
+          v18[3] = v28;
+          {
+            __typeof__(v27) z_ = (__typeof__(v27)){0};
+            LOWORD(z_) = v17[4];
+            v27 = z_;
+          }
+          *(float*)&v30 = a9 * (float)v27;
+          v31 = v29 + (int)*(float*)&v30;
+          v32 = v18[5];
+          v18[4] = v31;
+          {
+            __typeof__(v30) z_ = (__typeof__(v30)){0};
+            LOWORD(z_) = v17[5];
+            v30 = z_;
+          }
+          *(float*)&v33 = a9 * (float)v30;
+          v34 = v32 + (int)*(float*)&v33;
+          v35 = v18[6];
+          v18[5] = v34;
+          {
+            __typeof__(v33) z_ = (__typeof__(v33)){0};
+            LOWORD(z_) = v17[6];
+            v33 = z_;
+          }
+          *(float*)&v36 = a9 * (float)v33;
+          v18[6] = v35 + (int)*(float*)&v36;
+          {
+            __typeof__(v36) z_ = (__typeof__(v36)){0};
+            LOWORD(z_) = v17[7];
+            v36 = z_;
+          }
+          a10 = a9 * (float)v36;
+          v18[7] += (int)a10;
+        } while (v16 != 0);
+        v13 = &v11[v15];
+        v14 = &v10[v15];
+      }
+      if ((a7 & 7) != 0) {
+        v37 = a7 & 7;
+        do {
+          v38 = *v13++;
+          --v37;
+          a10 = a9 * (float)v38;
+          *v14++ += (int)a10;
+        } while (v37 != 0);
+      }
+      v10 = (_WORD*)((char*)v10 + a3);
+      v11 = (unsigned __int16*)((char*)v11 + a6);
+    }
+  }
+  return result;
+}
+
+__int64 nn_g3d_5ee840(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, int a7, int a8, float a9)
+{
+
+#pragma clang fp contract(off)
+  _WORD* v9;
+  __int16* v10;
+  int i;
+  __int16* v12;
+  _WORD* v13;
+  __int64 v14;
+  int v15;
+  __int16* v16;
+  _WORD* v17;
+  __int16 v18;
+  __int16 v19;
+  __int16 v20;
+  __int16 v21;
+  __int16 v22;
+  __int16 v23;
+  __int16 v24;
+  __int16 v25;
+  __int16 v26;
+  __int16 v27;
+  __int16 v28;
+  int v29;
+  int v30;
+
+  if (a8 != 0 && a7 >= 1) {
+    v9 = (_WORD*)(result + a2);
+    v10 = (__int16*)(a4 + a5);
+    for (i = 0; i != a8; ++i) {
+      v12 = v10;
+      v13 = v9;
+      if ((unsigned int)a7 >= 8) {
+        v14 = 0;
+        v15 = a7 & 0x7FFFFFF8;
+        do {
+          v16 = &v10[v14];
+          v17 = &v9[v14];
+          v14 += 8;
+          v15 -= 8;
+          v18 = v17[1];
+          *v17 += (int)(float)(a9 * (float)*v16);
+          v19 = v18 + (int)(float)(a9 * (float)v16[1]);
+          v20 = v17[2];
+          v17[1] = v19;
+          v21 = v20 + (int)(float)(a9 * (float)v16[2]);
+          v22 = v17[3];
+          v17[2] = v21;
+          v23 = v22 + (int)(float)(a9 * (float)v16[3]);
+          v24 = v17[4];
+          v17[3] = v23;
+          v25 = v24 + (int)(float)(a9 * (float)v16[4]);
+          v26 = v17[5];
+          v17[4] = v25;
+          v27 = v26 + (int)(float)(a9 * (float)v16[5]);
+          v28 = v17[6];
+          v17[5] = v27;
+          v17[6] = v28 + (int)(float)(a9 * (float)v16[6]);
+          v17[7] += (int)(float)(a9 * (float)v16[7]);
+        } while (v15 != 0);
+        v12 = &v10[v14];
+        v13 = &v9[v14];
+      }
+      if ((a7 & 7) != 0) {
+        v29 = a7 & 7;
+        do {
+          v30 = *v12++;
+          --v29;
+          *v13++ += (int)(float)(a9 * (float)v30);
+        } while (v29 != 0);
+      }
+      v9 = (_WORD*)((char*)v9 + a3);
+      v10 = (__int16*)((char*)v10 + a6);
+    }
+  }
+  return result;
+}
+
+__int64 nn_g3d_5eec20(__int64 result, __int64 a2, __int64 a3, __int64 a4,
+                      __int64 a5, __int64 a6, int a7, int a8, float a9)
+{
+  float* v9;
+  float* v10;
+  int i;
+  float* v12;
+  float* v13;
+  __int64 v14;
+  int v15;
+  float* v16;
+  float* v17;
+  float v18;
+  float v19;
+  float v20;
+  float v21;
+  float v22;
+  float v23;
+  float v24;
+  float v25;
+  int v26;
+  float v27;
+
+  if (a8 != 0 && a7 >= 1) {
+    v9 = (float*)(result + a2);
+    v10 = (float*)(a4 + a5);
+    for (i = 0; i != a8; ++i) {
+      v12 = v10;
+      v13 = v9;
+      if ((unsigned int)a7 >= 8) {
+        v14 = 0;
+        v15 = a7 & 0x7FFFFFF8;
+        do {
+          v16 = &v10[v14];
+          v17 = &v9[v14];
+          v14 += 8;
+          v15 -= 8;
+          v18 = v17[1];
+          *v17 = *v17 + (float)(*v16 * a9);
+          v17[1] = v18 + (float)(v16[1] * a9);
+          v19 = v17[3];
+          v17[2] = v17[2] + (float)(v16[2] * a9);
+          v20 = v19 + (float)(v16[3] * a9);
+          v21 = v17[4];
+          v22 = v17[5];
+          v17[3] = v20;
+          v17[4] = v21 + (float)(v16[4] * a9);
+          v23 = v22 + (float)(v16[5] * a9);
+          v24 = v17[6];
+          v25 = v17[7];
+          v17[5] = v23;
+          v17[6] = v24 + (float)(v16[6] * a9);
+          v17[7] = v25 + (float)(v16[7] * a9);
+        } while (v15 != 0);
+        v12 = &v10[v14];
+        v13 = &v9[v14];
+      }
+      if ((a7 & 7) != 0) {
+        v26 = a7 & 7;
+        do {
+          v27 = *v12++;
+          --v26;
+          *v13 = *v13 + (float)(v27 * a9);
+          ++v13;
+        } while (v26 != 0);
+      }
+      v9 = (float*)((char*)v9 + a3);
+      v10 = (float*)((char*)v10 + a6);
+    }
+  }
+  return result;
+}
+
+float nn_g3d_5eee60(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
+                    __int64 a6, float result, __int64 a8, int a9)
+{
+  float* v9;
+  float* v10;
+  unsigned int v11;
+  float v12;
+  float v13;
+  float v14;
+  float v15;
+  float* v16;
+  float v17;
+  float v18;
+  float v19;
+  float* v20;
+  float v21;
+  float v22;
+  float v23;
+  float v24;
+  float v25;
+  float v26;
+  float v27;
+  float v28;
+  float v29;
+  float v30;
+
+  if (a9 != 0) {
+    v9 = (float*)(a4 + a5);
+    v10 = (float*)(a1 + a2);
+    if (a9 != 1) {
+      v11 = a9 & 0xFFFFFFFE;
+      do {
+        v12 = *v9;
+        v13 = v9[1];
+        v14 = v9[2];
+        v15 = v9[3];
+        v16 = (float*)((char*)v9 + a6);
+        v11 -= 2;
+        v17 = v10[1] + (float)(v13 * result);
+        v18 = v10[2] + (float)(v14 * result);
+        v19 = v10[3] + (float)(v15 * result);
+        *v10 = *v10 + (float)(v12 * result);
+        v10[1] = v17;
+        v10[2] = v18;
+        v10[3] = v19;
+        v20 = (float*)((char*)v10 + a3);
+        v21 = *v16;
+        v22 = v16[1];
+        v23 = v16[2];
+        v24 = v16[3];
+        v9 = (float*)((char*)v16 + a6);
+        v25 = v20[1] + (float)(v22 * result);
+        v26 = v20[2] + (float)(v23 * result);
+        v27 = v20[3] + (float)(v24 * result);
+        *v20 = *v20 + (float)(v21 * result);
+        v20[1] = v25;
+        v20[2] = v26;
+        v20[3] = v27;
+        v10 = (float*)((char*)v20 + a3);
+      } while (v11 != 0);
+    }
+    if ((a9 & 1) != 0) {
+      v28 = *v10 + (float)(*v9 * result);
+      v29 = v10[1] + (float)(v9[1] * result);
+      v30 = v10[2] + (float)(v9[2] * result);
+      result = v10[3] + (float)(v9[3] * result);
+      *v10 = v28;
+      v10[1] = v29;
+      v10[2] = v30;
+      v10[3] = result;
+    }
+  }
+  return result;
+}
+
+__int64 nn_g3d_5f1f20(__int64 a1, __int64 a2)
+{
+  __int64 (*v2)(__int64, __int64, void*);
+
+  v2 = *((__int64 (**)(__int64, __int64, void*))nn_g3d_5f09e0_ptr_ptr +
+         2 * (((unsigned __int64)*(unsigned int*)(*(_QWORD*)(a1 + 104) + 4LL) >>
+               12) &
+              7));
+  return v2(a1, *(_QWORD*)(a2 + 32), v2);
+}
+
 void nn_g3d_5f1f50(__int64* a1, __int64 a2, float a3)
 {
 
@@ -1020,7 +2149,8 @@ void nn_g3d_5f2710(__int64* a1, __int64 a2, double a3, double a4,
       v21 = (float32x4_t*)(v8 + v13);
       v22 = v9 + 80LL * v20;
       if ((*(_BYTE*)(v8 + v13 + 2) & 0x30) != 0) {
-        v23 = GameRoutine_5f80f0((float32x4_t*)v22, v21, *(float*)&a3),
+        v23 = GameRoutine_5f80f0_alt1((float32x4_t*)v22, v21, *(float*)&a3, a4,
+                                      *(double*)&a5, a6, a7, a8),
         v28 = COERCE_AS(__typeof__(v28),
                         PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
         v30 = COERCE_AS(__typeof__(v30),
@@ -1042,23 +2172,19 @@ void nn_g3d_5f2710(__int64* a1, __int64 a2, double a3, double a4,
         v24 = v8 + v13;
         if ((*((_BYTE*)a1 + 12) & 1) != 0) {
         LABEL_12:
-          *(float *)&v27 = powf(*(float *)(v24 + 4), *(float *)&a3),
-                  v28 = COERCE_AS(
-                      __typeof__(v28),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-                  v30 = COERCE_AS(
-                      __typeof__(v30),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+          *(float*)&v27 = powf(*(float*)(v24 + 4), *(float*)&a3),
+          v28 = COERCE_AS(__typeof__(v28),
+                          PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
+          v30 = COERCE_AS(__typeof__(v30),
+                          PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
           v34 = v27;
-          *(float *)&v29 = powf(*(float *)(v24 + 8), *(float *)&a3),
-                  v28 = COERCE_AS(
-                      __typeof__(v28),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-                  v30 = COERCE_AS(
-                      __typeof__(v30),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+          *(float*)&v29 = powf(*(float*)(v24 + 8), *(float*)&a3),
+          v28 = COERCE_AS(__typeof__(v28),
+                          PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
+          v30 = COERCE_AS(__typeof__(v30),
+                          PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
           v33 = v29;
-          v31 = powf(*(float *)(v24 + 12), *(float *)&a3),
+          v31 = powf(*(float*)(v24 + 12), *(float*)&a3),
           v28 = COERCE_AS(__typeof__(v28),
                           PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
           v30 = COERCE_AS(__typeof__(v30),
@@ -1535,17 +2661,17 @@ void nn_g3d_5f31a0(__int64* a1, __int64 a2, float a3)
         v28 = v4 + v9;
         if ((*((_BYTE*)a1 + 12) & 1) != 0) {
         LABEL_12:
-          f_.v38 = GameRoutine_1a0a550(*(float *)(v28 + 4), f_.v39),
+          f_.v38 = GameRoutine_1a0a550(*(float*)(v28 + 4), f_.v39),
           v32 = COERCE_AS(__typeof__(v32),
                           PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
           v33 = COERCE_AS(__typeof__(v33),
                           PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
-          f_.v37 = GameRoutine_1a0a550(*(float *)(v28 + 8), f_.v39),
+          f_.v37 = GameRoutine_1a0a550(*(float*)(v28 + 8), f_.v39),
           v32 = COERCE_AS(__typeof__(v32),
                           PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
           v33 = COERCE_AS(__typeof__(v33),
                           PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
-          v34 = GameRoutine_1a0a550(*(float *)(v28 + 12), f_.v39),
+          v34 = GameRoutine_1a0a550(*(float*)(v28 + 12), f_.v39),
           v32 = COERCE_AS(__typeof__(v32),
                           PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
           v33 = COERCE_AS(__typeof__(v33),

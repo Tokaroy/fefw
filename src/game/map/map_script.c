@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 ScriptBase_Destructor(void);
+__int64 ScriptBase_Destructor(_QWORD*);
 __int64 nn_mem_StandardAllocator_Free(_QWORD);
 extern __int64 (*GameData_1fd3478[])();
 extern __int64 GameData_21cd150;
@@ -30,7 +30,7 @@ __int64 MapScript_c8ccf0(__int64 a1)
 {
   __int64 result;
 
-  result = ScriptBase_Destructor();
+  result = ScriptBase_Destructor(((_QWORD*)(a1)));
   *(_QWORD*)(a1 - 8) = GameData_1fd3478;
   if (GameData_21cd150 == a1 - 8) {
     GameData_21cd150 = 0;

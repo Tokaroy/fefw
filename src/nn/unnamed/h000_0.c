@@ -3,10 +3,9 @@
 #pragma GCC visibility push(hidden)
 
 extern _UNKNOWN SdkData_c7e100;
-__int64 SdkRoutine_44eee0(_QWORD, _QWORD);
 __int64 SdkRoutine_65dfe0(_QWORD, _QWORD, _QWORD);
 __int64 SdkRoutine_664890(_QWORD);
-__int64 SdkRoutine_66d050(void);
+__int64 SdkRoutine_66d050(__int64, __int64);
 __int64 SdkRoutine_66d8e0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 SdkRoutine_66dbf0(void);
 __int64 SdkRoutine_86acf0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
@@ -168,7 +167,8 @@ __int64 SdkHr_44ec60(__int64 a1, int* a2, __int64 a3, __int16 a4)
     }
   }
 LABEL_26:
-  result = SdkRoutine_44eee0(a1, v6);
+  result =
+      nn_fontll_itype_44eee0(a1, v6, *(_WORD*)v7, *(_WORD*)(v7 + 2), a3, v8);
   if (result != 0) {
     *(_WORD*)(result + 36) = v8;
     *(_BYTE*)(result + 34) = 1;
@@ -544,7 +544,7 @@ __int64 SdkHr_65d580(__int64 a1, __int64 a2)
     return *(_QWORD*)(a1 + 24) + ((__int64)(*(_QWORD*)(a2 + 24) << 16) >> 16);
   }
   else {
-    return SdkRoutine_66d050();
+    return SdkRoutine_66d050(a1, a2);
   }
 }
 

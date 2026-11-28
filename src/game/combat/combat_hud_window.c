@@ -11,7 +11,8 @@ __int64 GameRoutine_15636c0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_15638b0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_156c910(_QWORD, const char*, ...);
 __int64 GameRoutine_1832b70(__int64, unsigned int, char);
-__int64 GameRoutine_18334c0(__int64 result, char, unsigned __int8, int, int);
+__int64 GameRoutine_18334c0(__int64 result, char, unsigned __int8, int, int,
+                            int);
 __int64 GameRoutine_18337f0(__int64, char, int, int, char);
 __int64 GameRoutine_1837780(_QWORD, _QWORD);
 __int64 GameRoutine_79d030(_QWORD);
@@ -568,7 +569,7 @@ __int64 CombatHUDWindow_183e6e0(__int64 result, unsigned int a2)
           GameRoutine_156c910(v17, "%d", 1);
         }
       }
-      GameRoutine_18334c0(v3, v12 & 1, v2, v10, v10);
+      GameRoutine_18334c0(v3, v12 & 1, v2, v10, v10, v6);
       return GameRoutine_18337f0(v3, v12 & 1, v10, v6, 1);
     }
   }

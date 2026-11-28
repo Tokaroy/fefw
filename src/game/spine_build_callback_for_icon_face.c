@@ -30,7 +30,7 @@ __int64 memchr(__int64, int, unsigned __int64);
 __int64 spine_AnimationState_getCurrent(__int64, unsigned __int64);
 __int64 spine_AnimationState_setEmptyAnimation(__int64, __int64, float);
 __int64 spine_AnimationState_setTimeScale(double);
-__int64 spine_Skeleton_getScaleY();
+__int64 spine_Skeleton_getScaleY(__int64);
 __int64 spine_Skeleton_setScaleY(_QWORD, float);
 __int64 spine_TrackEntry_setTrackTime(float);
 extern __int64 GameData_21ca070;
@@ -109,7 +109,7 @@ void SpineBuildCallbackForIconFace_Unknown2(__int64 a1, int a2, __int64 a3,
         v7 = COERCE_AS(__typeof__(v7), PSEUDO_REGISTER(float, "s0", "=w"));
     if (a2 == 1) {
       if (*(_BYTE*)(a3 + 1041) == 1 && *(_QWORD*)(a3 + 96) != 0) {
-        spine_Skeleton_getScaleY(),
+        spine_Skeleton_getScaleY((*(_QWORD*)(a3 + 96))),
             v7 = COERCE_AS(__typeof__(v7), PSEUDO_REGISTER(float, "s0", "=w"));
         spine_Skeleton_setScaleY(*(_QWORD*)(a3 + 96), -fabsf(v7)),
             v7 = COERCE_AS(__typeof__(v7), PSEUDO_REGISTER(float, "s0", "=w"));

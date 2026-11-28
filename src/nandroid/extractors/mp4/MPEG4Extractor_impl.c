@@ -41,7 +41,7 @@ __int64 nandroid_U32_AT_plt(_QWORD);
 __int64 nandroid_VectorImpl_Destroy_VectorImpl_plt(_QWORD);
 __int64 nandroid_VectorImpl_clear_plt(_QWORD);
 __int64 nandroid_VectorImpl_finish_vector_plt(_QWORD);
-__int64 nandroid_extractors_mp4_4f4780(_QWORD);
+__int64 nandroid_extractors_mp4_4f4780(_QWORD, __int64*);
 __int64 nandroid_extractors_mp4_4f4ab0(_QWORD, _QWORD);
 __int64 nandroid_extractors_mp4_4f4d50();
 __int64 nandroid_extractors_mp4_4f6440(__int64 result);
@@ -760,7 +760,7 @@ __int64 MPEG4Extractor_4f01a0(__int64 a1, __int64* a2)
 
   v2 = *(_QWORD*)(a1 + 8);
   if (v2 >= *(_QWORD*)(a1 + 16)) {
-    result = nandroid_extractors_mp4_4f4780(a1);
+    result = nandroid_extractors_mp4_4f4780(a1, (__int64*)((__int64)(a2)));
     *(_QWORD*)(a1 + 8) = result;
   }
   else {

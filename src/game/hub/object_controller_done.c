@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_80a5b0(_QWORD, _QWORD);
-__int64 GameRoutine_989ea0(_QWORD, _QWORD);
+__int64 GameRoutine_989ea0(_QWORD, _QWORD, __int64);
 __int64 GameRoutine_a7d640(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_dbc1e0(_QWORD, _QWORD);
 __int64 GameRoutine_dbc2c0(_QWORD, _QWORD);
@@ -229,7 +229,7 @@ __int64 ObjectControllerDone_ec05a0(__int64 a1)
             goto LABEL_8;
           }
         }
-        GameRoutine_989ea0(*(_QWORD*)(v4 + 816), 1);
+        GameRoutine_989ea0(*(_QWORD*)(v4 + 816), 1, *(_QWORD*)(v6 + 8));
         v4 = *(_QWORD*)(a1 + 8);
       }
     }

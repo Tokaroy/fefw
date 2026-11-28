@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 BasicSoundPlayer_Unknown2(_QWORD);
+__int64 BasicSoundPlayer_Unknown2(_QWORD, __int64, __int64);
 __int64 GameRoutine_27ff10(_QWORD, _QWORD);
 __int64 GameRoutine_280000(_QWORD, _QWORD);
 __int64 GameRoutine_2829c0(_QWORD);
@@ -12,14 +12,14 @@ __int64 GameRoutine_288cb0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_288da0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_2a1b90(_QWORD);
 __int64 GameRoutine_2a6460(void);
-__int64 GameRoutine_2a64c0(void);
+__int64 GameRoutine_2a64c0(__int64);
 __int64 GameRoutine_2a6520(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_2a6920(_QWORD, _QWORD);
 __int64 GameRoutine_2a6930(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_2a6b30(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 SoundThread_2a1fa0(_QWORD, _QWORD);
 __int64 SoundThread_2a1fd0(_QWORD, _QWORD);
-__int64 AdvancedWaveSoundPlayer_Unknown2(__int64 result);
+__int64 AdvancedWaveSoundPlayer_Unknown2(__int64 result, __int64, __int64);
 _BYTE* AdvancedWaveSoundPlayer_Unknown3(_BYTE* result);
 _BYTE* AdvancedWaveSoundPlayer_Unknown5(_BYTE* result);
 __int64 AdvancedWaveSoundPlayer_27f6e0(__int64 a1, __int64 a2);
@@ -39,17 +39,16 @@ __int64 GameRoutine_2a6520_alt1(__int64, unsigned int*, int, __int64,
                                 unsigned int) __asm__("GameRoutine_2a6520");
 __int64 GameRoutine_2a6920_alt1(__int64 result,
                                 int) __asm__("GameRoutine_2a6920");
-__int64 GameRoutine_2a6930_alt1(__int64) __asm__("GameRoutine_2a6930");
 __int64 GameRoutine_2a6b30_alt1(unsigned int, unsigned int, __int64,
                                 __int64) __asm__("GameRoutine_2a6b30");
 
-__int64 AdvancedWaveSoundPlayer_Unknown2(__int64 result)
+__int64 AdvancedWaveSoundPlayer_Unknown2(__int64 result, __int64 a2, __int64 a3)
 {
   __int64 v1;
 
   v1 = result;
   if ((*(_BYTE*)(result + 1913) & 1) == 0) {
-    result = BasicSoundPlayer_Unknown2(result);
+    result = BasicSoundPlayer_Unknown2(result, a2, a3);
     *(_BYTE*)(v1 + 1913) = 1;
   }
   *(_BYTE*)(v1 + 1912) = 0;
@@ -106,7 +105,7 @@ LABEL_7:
           result = (_BYTE*)*v9;
           if (*v9 != 0) {
             if (result[193] != 0) {
-              result = (_BYTE*)GameRoutine_2a64c0();
+              result = (_BYTE*)GameRoutine_2a64c0((__int64)result);
             }
             *v9 = 0;
             v7 = *v6;
@@ -415,7 +414,7 @@ __int64 AdvancedWaveSoundPlayer_27f940(__int64 a1, double a2, float a3)
             if (v30 != 0) {
               v31 = v30;
               GameRoutine_2a6920_alt1(v30, *(_DWORD*)(a1 + 1904));
-              GameRoutine_2a6930_alt1(v31);
+              GameRoutine_2a6930(v31, *(_QWORD*)(a1 + 48), *(_QWORD*)(a1 + 56));
               GameRoutine_2a6520_alt1(
                   v31, (unsigned int*)&v37_.v37, *(_DWORD*)(a1 + v11 + 244),
                   (unsigned int)((__int64)(SHIDWORD(v37_.v38) *

@@ -20,6 +20,12 @@ __int64 physx_source_simulationcontroller_src_3893d0();
 __int64 GameRoutine_1a09fb0(float);
 float GameRoutine_1a0a010(_QWORD);
 long double GameRoutine_1a09fc0(float);
+__int64 GameRoutine_386590(void);
+extern __int64 GameData_21a35c8;
+__int64 physx_source_simulationcontroller_src_37b5b0(__int64 result, float a2);
+__int64 physx_source_simulationcontroller_src_386540();
+extern __int64* GameData_2135718;
+__int64* physx_source_simulationcontroller_src_386570(__int64* result);
 // The original always calls sqrtf, with no inline fsqrt.
 __attribute__((no_builtin("sqrtf"))) void
 
@@ -718,6 +724,45 @@ float physx_source_simulationcontroller_src_312a20(__int64 a1)
       *(_QWORD*)(v4 + 124) = *(_QWORD*)(v5 + 12);
     }
   }
+  return result;
+}
+
+__int64 physx_source_simulationcontroller_src_37b5b0(__int64 result, float a2)
+{
+
+#pragma clang fp contract(off)
+  __int64 v2;
+
+  v2 = *(_QWORD*)(result + 72);
+  *(float*)(result + 68) = a2;
+  if (v2 != 0) {
+    *(float*)(v2 + 68) = a2;
+  }
+  return result;
+}
+
+__int64 physx_source_simulationcontroller_src_386540()
+{
+  __int64 result;
+
+  result = GameRoutine_386590();
+  GameData_21a35c8 = 0;
+  return result;
+}
+
+__int64* physx_source_simulationcontroller_src_386570(__int64* result)
+{
+  __int64 v1;
+  void* v2;
+  __int64* v3;
+
+  v1 = *result;
+  v2 = (void*)result[2];
+  v3 = GameData_2135718;
+  *(_UNKNOWN**)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)GameData_2135718) =
+      (_UNKNOWN*)result[1];
+  *(_UNKNOWN**)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)v3 + 8) = v2;
+  *v3 = v1;
   return result;
 }
 

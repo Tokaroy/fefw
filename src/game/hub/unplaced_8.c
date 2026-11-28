@@ -44,7 +44,7 @@ void game_hub_d9a9c0(_QWORD* a1);
 void game_hub_d9ac20(_QWORD* a1);
 __int64 game_hub_e1dce0();
 __int64 game_hub_f8ad80_alt1(__int64 result);
-bool llvm_libcxx_21_libcxx_include___memory_d2d4e0_alt1();
+bool llvm_libcxx_21_libcxx_include___memory_d2d4e0_alt1(__int64);
 void game_zview_d12d30_alt1(__int64, int32x2_t*, char);
 float game_hub_fb48a0_alt1();
 void game_hub_f8ad80(__int64 a1);
@@ -1040,7 +1040,11 @@ void game_hub_f8ad80(__int64 a1)
         LANES128(v35).n128_u64[0] = LODWORD(v25);
         LANES128(v35).n128_u64[1] = v34;
         f_.v43 = v35;
-        v36 = llvm_libcxx_21_libcxx_include___memory_d2d4e0_alt1();
+        v36 = llvm_libcxx_21_libcxx_include___memory_d2d4e0_alt1(
+            *(unsigned int*)(*(_QWORD*)(*(_QWORD*)(LANES128(v6[1]).n128_u64[1] +
+                                                   8) +
+                                        344) +
+                             360));
         LANES128(v37).n128_u32[0] = 0;
         LANES128(v37).n128_u64[1] = 0;
         v38 = v33 * 0x1.3333340000000p-1f;

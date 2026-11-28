@@ -21,7 +21,7 @@ __int64 nn_os_LockMutex(__int64);
 __int64 nn_os_UnlockMutex(__int64);
 __int64 snd_Voice_getBufferOutputLine(__int64);
 __int64 snd_Voice_isForcedFront(__int64);
-bool GameRoutine_27be00(_QWORD*);
+bool GameRoutine_27be00(_QWORD*, __int64);
 bool SeqVoice_1471b0(__int64);
 extern __int64 snd_g_proxy;
 extern float snd_g_semitoneRatios[170];
@@ -158,7 +158,7 @@ __int64 snd_target_1601d0(__int64 a1, __int64 a2, __int64 a3, char a4)
     v98 = 0x3F8000003F800000LL;
     v100 = 0x3F8000003F800000LL;
     v99 = 0x3F8000003F800000LL;
-    GameRoutine_27be00((_QWORD*)(a3 + 32)),
+    GameRoutine_27be00((_QWORD*)(a3 + 32), (__int64)&v82),
         v46 = COERCE_AS(__typeof__(v46),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
         v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w"));

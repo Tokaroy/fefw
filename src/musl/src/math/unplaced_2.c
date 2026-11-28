@@ -219,9 +219,9 @@ double musl_src_math_7ac7a0(void* a1, int a2, int a3, double a4)
   double* v29;
   double v30;
 
-  v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(double, "d0", "=w")),
-  v15 = COERCE_AS(__typeof__(v15), PSEUDO_REGISTER(double, "d0", "=w")),
-  v9 = COERCE_AS(__typeof__(v9), PSEUDO_REGISTER(double, "d0", "=w"));
+  v12 = COERCE_AS(__typeof__(v12), COERCE_AS(double, a4)),
+  v15 = COERCE_AS(__typeof__(v15), COERCE_AS(double, a4)),
+  v9 = COERCE_AS(__typeof__(v9), COERCE_AS(double, a4));
   v7 = (unsigned int)a1;
   v8 = (void*)sin_plt(a1, a4),
   v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -382,8 +382,7 @@ float musl_src_math_7acd10(unsigned int a1, int a2, int a3, float a4)
   double v42;
   double v44;
 
-  v17 = COERCE_AS(__typeof__(v17),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v17 = COERCE_AS(__typeof__(v17), (unsigned long long)(a1));
   v8 = sinf_plt(a4),
   v17 = COERCE_AS(__typeof__(v17),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));

@@ -5,7 +5,7 @@
 __int64 GameRoutine_137b260(__int64);
 __int64 GameRoutine_80c680(_QWORD);
 __int64 TelopBmapPhase_Unknown35(__int64 a1);
-__int64 ControlCreator_13633c0(void);
+__int64 ControlCreator_13633c0(__int64);
 __int64 GameRoutine_14a10d0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_155f760(_QWORD, _QWORD, _QWORD);
 __int64 Manager_bc6460(_QWORD, _QWORD, _QWORD);
@@ -134,7 +134,7 @@ __int64 TelopBmapPhase_137b260(__int64 a1)
     if (v5 != 0) {
       v6 = v5;
       if (*(_QWORD*)(a1 + 168) != 0) {
-        ControlCreator_13633c0();
+        ControlCreator_13633c0(*(_QWORD*)(a1 + 168));
       }
       if (atomic_fetch_add((atomic_ullong* volatile)(v6 + 8),
                            0xFFFFFFFFFFFFFFFFLL) == 0) {

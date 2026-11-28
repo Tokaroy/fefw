@@ -34,7 +34,8 @@ __int64 MapScoreInfo_Unknown5(__int64 result);
 __int64 LayoutAccessor_155e830(_QWORD, _QWORD);
 __int64 MapScoreInfo_DeletingDestructor(__int64 result);
 __int64 GameRoutine_1840740(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_1840a20(void);
+__int64 GameRoutine_1840a20(__int64, unsigned int, __int64*, unsigned __int8,
+                            char);
 __int64 LayoutAccessor_155fbe0(_QWORD, _QWORD);
 __int64 game_HasSkill(_QWORD, _QWORD);
 __int64 game_UnitPool_GetFirst(_QWORD);
@@ -244,7 +245,12 @@ __int64 MapScoreInfo_19aa980(__int64 a1, char a2)
           result = __dynamic_cast(result, GameData_212d670[0],
                                   GameData_212d678[0], 0);
           if (result != 0) {
-            result = GameRoutine_1840a20();
+            result = GameRoutine_1840a20(
+                result, 0,
+                game_GameModeData_instance_ != 0
+                    ? *(__int64**)(game_GameModeData_instance_ + 96)
+                    : 0,
+                6, 1);
           }
         }
         goto LABEL_24;

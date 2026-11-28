@@ -731,8 +731,7 @@ opus_31b6e0(void (*a1)(__int64, void*, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD),
     int v85;
   } v84_;
 
-  v21 = COERCE_AS(__typeof__(v21),
-                  PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
+  v21 = COERCE_AS(__typeof__(v21), (unsigned long long)(a4));
   if (a5 == 0) {
     return 0;
   }

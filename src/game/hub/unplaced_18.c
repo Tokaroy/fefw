@@ -11,9 +11,9 @@ extern _UNKNOWN GameData_21a6130;
 extern __int128 GameData_21a6120;
 int __cxa_guard_acquire(__int64);
 void __cxa_guard_release(__int64);
-float game_hub_10c3ca0();
+float game_hub_10c3ca0(__int64);
 
-float game_hub_10c3ca0()
+float game_hub_10c3ca0(__int64 a1)
 {
   _QWORD* v0;
   __int64 v1;
@@ -29,8 +29,7 @@ float game_hub_10c3ca0()
   float result;
   __int128 v12;
 
-  v0 = COERCE_AS(__typeof__(v0),
-                 PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
+  v0 = COERCE_AS(__typeof__(v0), (unsigned long long)(a1)),
   v8 = COERCE_AS(__typeof__(v8), PSEUDO_REGISTER(__n128, "v0", "=w"));
   v1 = v0[3];
   v2 = *(_QWORD*)(*(_QWORD*)(v0[1] + 24LL) + 16LL);

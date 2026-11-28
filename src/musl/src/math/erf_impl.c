@@ -30,8 +30,7 @@ void erfc2_7aa560(unsigned int a1, double a2)
   double v18;
   double v19;
 
-  v3 = COERCE_AS(__typeof__(v3),
-                 PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v3 = COERCE_AS(__typeof__(v3), (unsigned long long)(a1));
   v4 = fabs_plt(a2),
   v3 = COERCE_AS(__typeof__(v3),
                  PSEUDO_REGISTER(unsigned long long, "x0", "=r"));

@@ -560,7 +560,6 @@ nn_sf_hipc_server_v1_detail_HipcAllInOneServerManagerBase_ProcessAsSession_17cfb
   __int64 v8;
   __int64 result;
   __int64 v10;
-  __int64 v11;
   __int64 v12;
   __int64 v13;
   __int64 v14;
@@ -579,14 +578,8 @@ nn_sf_hipc_server_v1_detail_HipcAllInOneServerManagerBase_ProcessAsSession_17cfb
   char v28[4];
   __int64 v29;
   __int64 v30;
-  __int64* v31;
-  __int64 v32;
-  __int64 v33;
   char v34[4];
-  __int64 v35;
-  __int64 v36;
   char v37[4];
-  __int64 vars0;
 
   v8 = nn_os_GetMultiWaitHolderUserData_plt(a2);
   if (v8 == 1) {
@@ -601,11 +594,6 @@ nn_sf_hipc_server_v1_detail_HipcAllInOneServerManagerBase_ProcessAsSession_17cfb
     return result;
   }
   v10 = nn_diag_detail_AbortImpl_plt_856170(v8);
-  v31 = &vars0;
-  v32 = v11;
-  v33 = a2;
-  v35 = a3;
-  v36 = a4;
   v13 = v12;
   v14 = v10;
   v15 = nn_os_GetMultiWaitHolderUserData_plt(v12);

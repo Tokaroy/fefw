@@ -30,6 +30,7 @@ __int64 nn_os_LockMutex_alt1(__int64) __asm__("nn_os_LockMutex");
 __int64 nn_os_UnlockMutex_alt1(__int64) __asm__("nn_os_UnlockMutex");
 void nn_diag_detail_AbortImpl_1a0a590_alt1() __asm__(
     "nn_diag_detail_AbortImpl_1a0a590");
+__int64 FxSurround_175410(__int64 result, char a2);
 
 __int64 FxSurround_Destructor(_QWORD* a1)
 {
@@ -417,6 +418,15 @@ __int64 FxSurround_Unknown5(__int64 result, __int64 a2, int* a3)
       return nn_os_UnlockMutex_alt1((__int64)(v12 + 6192));
     }
   }
+  return result;
+}
+
+__int64 FxSurround_175410(__int64 result, char a2)
+{
+
+#pragma clang fp contract(on)
+
+  *(_BYTE*)(result + 104) = a2;
   return result;
 }
 

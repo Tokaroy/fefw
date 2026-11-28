@@ -27,7 +27,8 @@ unsigned __int16* BlacksmithMenuUtil_187cca0(unsigned __int16* result,
                                              __int64 a2);
 __int64 game_facility_BlacksmithMenuUtil_EachItem_lambda0_Invoke(__int64 a1,
                                                                  int* a2);
-__int64 GameRoutine_2b0_alt1() __asm__("GameRoutine_2b0");
+__int64 GameRoutine_2b0_alt1(__int64, __int64,
+                             __int64) __asm__("GameRoutine_2b0");
 __int64 game_GameVariableTable_Find_alt1(_QWORD*, unsigned __int64*) __asm__(
     "game_GameVariableTable_Find");
 __int64 game_HashString_alt1(__int64 result) __asm__("game_HashString");
@@ -35,6 +36,7 @@ int __cxa_guard_acquire_alt1(__int64) __asm__("__cxa_guard_acquire");
 void __attribute__((noreturn))
 GameRoutine_60a310_alt1() __asm__("GameRoutine_60a310");
 void __cxa_guard_release_alt1(__int64) __asm__("__cxa_guard_release");
+extern _UNKNOWN* GameData_1f50948;
 
 __int64 game_facility_BlacksmithMenuUtil_CanRefine(unsigned __int16* a1,
                                                    __int64 a2)
@@ -97,7 +99,9 @@ __int64 game_facility_BlacksmithMenuUtil_CanRefine(unsigned __int16* a1,
             GameData_21ca320 = 0;
             GameData_21ca328 = 0;
             GameData_21ca318 = 0;
-            GameRoutine_2b0_alt1();
+            GameRoutine_2b0_alt1((__int64)GameRoutine_6ed500,
+                                 (__int64)&GameData_21ca318,
+                                 (__int64)&GameData_1f50948);
             __cxa_guard_release_alt1((__int64)&GameData_21ca350);
           }
           v14 = *(_QWORD*)(*(_QWORD*)v6 + 528LL);
@@ -190,7 +194,9 @@ unsigned __int16* BlacksmithMenuUtil_187cca0(unsigned __int16* result,
         GameData_21ca320 = 0;
         GameData_21ca328 = 0;
         GameData_21ca318 = 0;
-        GameRoutine_2b0_alt1();
+        GameRoutine_2b0_alt1((__int64)GameRoutine_6ed500,
+                             (__int64)&GameData_21ca318,
+                             (__int64)&GameData_1f50948);
         __cxa_guard_release_alt1((__int64)&GameData_21ca350);
       }
       v13 = *(_QWORD*)(*(_QWORD*)v4 + 528LL);

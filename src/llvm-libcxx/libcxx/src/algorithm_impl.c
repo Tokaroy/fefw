@@ -247,10 +247,8 @@ __int64 std___1___introsort_7bc8c0(__int64 result, unsigned __int8* a2,
   unsigned __int8* v160;
   unsigned __int8* v161;
 
-  v56 = COERCE_AS(__typeof__(v56),
-                  PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v58 = COERCE_AS(__typeof__(v58),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v56 = COERCE_AS(__typeof__(v56), (unsigned long long)(a3)),
+  v58 = COERCE_AS(__typeof__(v58), (unsigned long long)(a2));
   v7 = (unsigned __int8*)result;
 LABEL_2:
   v8 = v7;
@@ -1169,10 +1167,8 @@ void std___1___introsort_7bd280(unsigned int* result, unsigned int* a2,
   unsigned int v118;
   unsigned int v119;
 
-  v54 = COERCE_AS(__typeof__(v54),
-                  PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v56 = COERCE_AS(__typeof__(v56),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v54 = COERCE_AS(__typeof__(v54), (unsigned long long)(a3)),
+  v56 = COERCE_AS(__typeof__(v56), (unsigned long long)(a2));
   v7 = result;
 LABEL_2:
   v8 = v7;
@@ -1903,10 +1899,8 @@ __int64 std___1___introsort_7bd8c0(__int64 result, char* a2, __int64 a3,
   char* v160;
   char* v161;
 
-  v56 = COERCE_AS(__typeof__(v56),
-                  PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v58 = COERCE_AS(__typeof__(v58),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v56 = COERCE_AS(__typeof__(v56), (unsigned long long)(a3)),
+  v58 = COERCE_AS(__typeof__(v58), (unsigned long long)(a2));
   v7 = (char*)result;
 LABEL_2:
   v8 = v7;
@@ -2839,10 +2833,8 @@ __int64 std___1___introsort_7be2c0(__int64 result, char* a2, __int64 a3,
   int v123;
   int v124;
 
-  v55 = COERCE_AS(__typeof__(v55),
-                  PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v57 = COERCE_AS(__typeof__(v57),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v55 = COERCE_AS(__typeof__(v55), (unsigned long long)(a3)),
+  v57 = COERCE_AS(__typeof__(v57), (unsigned long long)(a2));
   v7 = (__int16*)result;
 LABEL_2:
   v8 = (unsigned __int64)v7;
@@ -3547,10 +3539,8 @@ __int64 std___1___introsort_7be960(__int64 result, unsigned __int16* a2,
   unsigned int v123;
   unsigned int v124;
 
-  v55 = COERCE_AS(__typeof__(v55),
-                  PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v57 = COERCE_AS(__typeof__(v57),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v55 = COERCE_AS(__typeof__(v55), (unsigned long long)(a3)),
+  v57 = COERCE_AS(__typeof__(v57), (unsigned long long)(a2));
   v7 = (unsigned __int16*)result;
 LABEL_2:
   v8 = v7;
@@ -4247,10 +4237,8 @@ int* std___1___introsort_7bf000(int* result, int* a2, __int64 a3, __int64 a4,
   int v118;
   int v119;
 
-  v54 = COERCE_AS(__typeof__(v54),
-                  PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v56 = COERCE_AS(__typeof__(v56),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v54 = COERCE_AS(__typeof__(v54), (unsigned long long)(a3)),
+  v56 = COERCE_AS(__typeof__(v56), (unsigned long long)(a2));
   v7 = result;
 LABEL_2:
   v8 = v7;
@@ -4944,10 +4932,8 @@ __int64* std___1___introsort_7bf680(__int64* result, __int64* a2, __int64 a3,
   __int64 v117;
   __int64 v118;
 
-  v53 = COERCE_AS(__typeof__(v53),
-                  PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v55 = COERCE_AS(__typeof__(v55),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v53 = COERCE_AS(__typeof__(v53), (unsigned long long)(a3)),
+  v55 = COERCE_AS(__typeof__(v55), (unsigned long long)(a2));
   v7 = result;
 LABEL_2:
   v8 = v7;

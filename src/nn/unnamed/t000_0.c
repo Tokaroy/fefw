@@ -16,7 +16,8 @@ extern __int64 SdkData_f38ec0;
 
 __int64 SdkRoutine_421b40(_QWORD, _QWORD, _QWORD, _QWORD);
 
-__int64 SdkRoutine_421c60(_QWORD, _QWORD);
+__int64 SdkRoutine_421c60(_QWORD, _QWORD, unsigned int, unsigned int,
+                          unsigned int, unsigned int, unsigned int, __int64);
 
 __int64 SdkRoutine_469140(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                           _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
@@ -76,14 +77,14 @@ __int64 SdkHr_421e90(__int64 a1, _DWORD* a2, __int64 a3)
   v3 = *(_DWORD**)(a1 + 56);
   v4 = a2[13];
   v8 = a2[1];
-  v9 = (a2[14] << 16) / 100;
+  v9 = (int)(a2[14] << 16) / 100;
   v10 = *(unsigned __int16*)(*(_QWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 48) + 56LL) +
                                         48LL) +
                              18LL);
-  v11 = v3[2] / v10;
-  v12 = v3[4] / v10;
-  v13 = v3[3] / v10;
-  v14 = v3[5] / v10;
+  v11 = (int)v3[2] / v10;
+  v12 = (int)v3[4] / v10;
+  v13 = (int)v3[3] / v10;
+  v14 = (int)v3[5] / v10;
   LODWORD(v3) = *a2 * v12 + v8 * v14;
   v15 = a2[6];
   v16 = a2[7];
@@ -113,9 +114,11 @@ __int64 SdkHr_421e90(__int64 a1, _DWORD* a2, __int64 a3)
     }
     return 0;
   }
-  result = SdkRoutine_421c60(a1, (unsigned int)a2[2]);
+  result = SdkRoutine_421c60(a1, (unsigned int)a2[2], a2[3], a2[4], a2[5],
+                             a2[6], a2[7], a3);
   if ((_DWORD)result == 0) {
-    result = SdkRoutine_421c60(a1, (unsigned int)a2[8]);
+    result = SdkRoutine_421c60(a1, (unsigned int)a2[8], a2[9], a2[10], a2[11],
+                               a2[12], a2[13], a3);
     if ((_DWORD)result == 0) {
       return 0;
     }

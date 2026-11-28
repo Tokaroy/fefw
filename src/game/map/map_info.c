@@ -6,8 +6,8 @@ __int64 GameRoutine_155e830(_QWORD, _QWORD);
 __int64 GameRoutine_155ea30(_QWORD);
 __int64 GameRoutine_156af20(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1827b90(_QWORD);
-__int64 GameRoutine_182aaa0(void);
-__int64 GameRoutine_182ac80(void);
+__int64 GameRoutine_182aaa0(__int64, char);
+__int64 GameRoutine_182ac80(__int64, char);
 __int64 GameRoutine_826140(_QWORD, _QWORD);
 __int64 MapBattleHUD_Destructor(_QWORD);
 __int64 MapOnMapInfo_1601bf0(_QWORD);
@@ -62,7 +62,7 @@ __int64 MapInfo_825b30();
 __int64 MapInfo_Unknown5();
 __int64 LayoutAccessor_155e830(_QWORD, _QWORD);
 __int64 LayoutAccessor_155ea30(_QWORD);
-__int64 MapUnitInfo_182aaa0(void);
+__int64 MapUnitInfo_182aaa0(__int64, char);
 __int64 MapInfo_DeletingDestructor();
 __int64 LayoutAccessor_155e830_alt1(__int64 result,
                                     char) __asm__("LayoutAccessor_155e830");
@@ -606,7 +606,7 @@ __int64 MapInfo_824f10()
   *(_BYTE*)(GameData_21cd128 + 32) = 0;
   *(_DWORD*)(v0 + 116) = v1 + 1;
   if (*(_BYTE*)(GameData_21cf840 + 152) == 0) {
-    GameRoutine_182ac80();
+    GameRoutine_182ac80(GameData_21cf840, 0);
   }
   v2 = GameData_21ed0a0;
   v3 = GameRoutine_155ea30(GameData_21ed0a0 + 40) & 1;
@@ -1288,7 +1288,7 @@ __int64 MapInfo_Unknown4()
   int v1;
 
   if (*(_BYTE*)(GameData_21cf840 + 152) == 0) {
-    GameRoutine_182ac80();
+    GameRoutine_182ac80(GameData_21cf840, 0);
   }
   v0 = GameData_21ed0a0;
   v1 = GameRoutine_155ea30(GameData_21ed0a0 + 40) & 1;
@@ -1311,7 +1311,7 @@ __int64 MapInfo_825b30()
   int v1;
 
   if (*(_BYTE*)(GameData_21cf840 + 152) == 0) {
-    GameRoutine_182ac80();
+    GameRoutine_182ac80(GameData_21cf840, 0);
   }
   v0 = GameData_21ed0a0;
   v1 = GameRoutine_155ea30(GameData_21ed0a0 + 40) & 1;
@@ -1345,7 +1345,7 @@ __int64 MapInfo_Unknown5()
     v0 = *(_QWORD*)(GameData_21cf840 + 160);
     if (v0 != 0 && (*(_BYTE*)(v0 + 417) & 0x1C) == 0 &&
         *(_BYTE*)(GameData_21cf840 + 152) == 0) {
-      GameRoutine_182aaa0();
+      GameRoutine_182aaa0(GameData_21cf840, 0);
     }
   }
   v2 = GameData_21ed0a0;
@@ -1414,7 +1414,7 @@ __int64 MapInfo_DeletingDestructor()
     v0 = *(_QWORD*)(GameData_21cf840 + 160);
     if (v0 != 0 && (*(_BYTE*)(v0 + 417) & 0x1C) == 0 &&
         *(_BYTE*)(GameData_21cf840 + 152) == 0) {
-      MapUnitInfo_182aaa0();
+      MapUnitInfo_182aaa0(GameData_21cf840, 0);
     }
   }
   v2 = GameData_21ed0a0;

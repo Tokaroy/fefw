@@ -3,8 +3,8 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_55dc90(__int64 result);
-__int64 GameRoutine_5fd120(_QWORD);
-__int64 GameRoutine_5fd2e0(_QWORD);
+__int64 GameRoutine_5fd120(__int64, __int64);
+__int64 GameRoutine_5fd2e0(__int64, __int64);
 __int64 GameRoutine_5fdd40(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_5fdf40(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 __cxa_guard_acquire(_QWORD);
@@ -216,10 +216,10 @@ __int64 DrawInfo_576aa0(__int64 a1, __int64 a2)
   GameRoutine_5fdf40(a2, 0, 1, a1 + 304);
   result = GameRoutine_5fdd40(a2, 0, 1, a1 + 256);
   if (*(_QWORD*)(a1 + 344) != 0) {
-    result = GameRoutine_5fd2e0(a2);
+    result = GameRoutine_5fd2e0(a2, *(_QWORD*)(a1 + 344));
   }
   if (*(_QWORD*)(a1 + 352) != 0) {
-    return GameRoutine_5fd120(a2);
+    return GameRoutine_5fd120(a2, *(_QWORD*)(a1 + 352));
   }
   return result;
 }

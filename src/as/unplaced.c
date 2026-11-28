@@ -391,6 +391,7 @@ __int64 as_607560(__int64 a1)
       *(_DWORD*)(a1 + 10708) = v36;
       *(_DWORD*)(v37 + 5208) += v36;
       v38 = *(_QWORD*)(a1 + 16);
+      (void)*(volatile char*)(v38 + 4785);
       if (*(_BYTE*)(v38 + 4785) == 1) {
         nn_os_LockMutex(v38 + 4792),
             v67 =
@@ -492,6 +493,7 @@ __int64 as_607560(__int64 a1)
       *(_DWORD*)(a1 + 10712) = v66;
       *(_DWORD*)(v68 + 5212) += v66;
       v69 = *(_QWORD*)(a1 + 16);
+      (void)*(volatile char*)(v69 + 4785);
       if (*(_BYTE*)(v69 + 4785) == 1) {
         *(__n128*)&v67 = nn_os_UnlockMutex(v69 + 4792),
         v67 = COERCE_AS(__typeof__(v67), PSEUDO_REGISTER(__n128, "v0", "=w"));

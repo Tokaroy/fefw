@@ -5,7 +5,7 @@
 __int64 CmdbtlPartyNatives_e73d00(__int64);
 __int64 GameRoutine_1a0b950(__int64, __int64, unsigned __int64);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
-__int64 game_Unit_GetParam(__int64);
+__int64 game_Unit_GetParam(__int64, __int64, __int64);
 __int64 std___1___shared_weak_count___release_weak(__int64);
 __int64 std___1___shared_weak_count_lock(__int64);
 extern __int64 GameData_21f4cc0;
@@ -160,7 +160,8 @@ void game_script_e74040(__int64 a1, _QWORD* a2)
           }
         }
       }
-      v23 = game_Unit_GetParam(*(_QWORD*)(v24 + 16));
+      v23 = game_Unit_GetParam(*(_QWORD*)(v24 + 16),
+                               (_QWORD) & (unsigned char){0}, 1);
     LABEL_21:
       v22 += v23;
       v21 += 2;

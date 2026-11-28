@@ -22,26 +22,28 @@ __int64 PlayerManager_Destructor(_QWORD* a1)
   v3 = a1[29];
   a1[29] = 0;
   if (v3 != 0) {
-    result =
-        (*(__int64 (**)(__int64))(*(_QWORD*)snd_g_memory + 24LL))(snd_g_memory);
+    result = (*(__int64 (**)(__int64, __int64))(*(_QWORD*)snd_g_memory + 24LL))(
+        snd_g_memory, v3);
   }
   v4 = a1[26];
   a1[26] = 0;
   if (v4 != 0) {
-    result =
-        (*(__int64 (**)(__int64))(*(_QWORD*)snd_g_memory + 24LL))(snd_g_memory);
+    result = (*(__int64 (**)(__int64, __int64))(*(_QWORD*)snd_g_memory + 24LL))(
+        snd_g_memory, v4);
   }
   v5 = a1[8];
   if (v5 != 0) {
     v6 = snd_g_memory;
     a1[9] = v5;
-    result = (*(__int64 (**)(__int64))(*(_QWORD*)v6 + 24LL))(v6);
+    result = (*(__int64 (**)(__int64, __int64))(*(_QWORD*)v6 + 24LL))(
+        v6, (__int64)v5);
   }
   v7 = a1[4];
   if (v7 != 0) {
     v8 = snd_g_memory;
     a1[5] = v7;
-    return (*(__int64 (**)(__int64))(*(_QWORD*)v8 + 24LL))(v8);
+    return (*(__int64 (**)(__int64, __int64))(*(_QWORD*)v8 + 24LL))(
+        v8, (__int64)v7);
   }
   return result;
 }

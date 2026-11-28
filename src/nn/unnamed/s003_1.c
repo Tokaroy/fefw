@@ -4,19 +4,19 @@
 
 __int64 SdkRoutine_617a60(_QWORD);
 
-__int64 SdkRoutine_631ec0(void);
+__int64 SdkRoutine_631ec0(__int64*, unsigned __int64);
 
-__int64 SdkRoutine_632040(void);
+__int64 SdkRoutine_632040(_QWORD*, unsigned __int64);
 
 __int64 SdkRoutine_632390(__int64);
 
 __int64 SdkRoutine_632550(__int64);
 
-__int64 SdkRoutine_634ea0(void);
+__int64 SdkRoutine_634ea0(__int64);
 
-__int64 SdkRoutine_638990(void);
+__int64 SdkRoutine_638990(__int64*, unsigned __int64);
 
-__int64 SdkRoutine_638a20(void);
+__int64 SdkRoutine_638a20(__int64*, unsigned __int64);
 
 __int64 SdkRoutine_875f80(_QWORD);
 
@@ -72,7 +72,7 @@ __int64 SdkHr_631e20(_QWORD* a1, unsigned __int64 a2)
   unsigned __int64 v5;
   __int64 v6;
 
-  result = SdkRoutine_631ec0();
+  result = SdkRoutine_631ec0(a1, a2);
   if ((_DWORD)result == 0) {
     v5 = a1[1];
     if (v5 <= a2) {
@@ -95,7 +95,7 @@ __int64 SdkHr_631fc0(_QWORD* a1, unsigned __int64 a2)
   __int64 result;
   unsigned __int64 v5;
 
-  result = SdkRoutine_632040();
+  result = SdkRoutine_632040(a1, a2);
   if ((_DWORD)result == 0) {
     v5 = a1[1];
     if (v5 <= a2) {
@@ -118,7 +118,7 @@ __int64 SdkHr_634e30(__int64 a1)
   __int64 result;
   unsigned int v5;
 
-  v2 = SdkRoutine_634ea0();
+  v2 = SdkRoutine_634ea0(a1);
   v3 = SdkRoutine_632550(a1);
   if (v2 != 0) {
     v3 = v2;
@@ -141,7 +141,7 @@ __int64 SdkHr_637730(__int64 a1, __int64 a2)
 {
   __int64 result;
 
-  result = SdkRoutine_638990();
+  result = SdkRoutine_638990(((__int64*)(a1)), a2);
   if ((_DWORD)result == 0 && *(_QWORD*)(a1 + 8) != a2) {
     *(_QWORD*)(a1 + 8) = a2;
   }
@@ -154,7 +154,7 @@ __int64 SdkHr_637780(_QWORD* a1, unsigned __int64 a2)
   unsigned __int64 v5;
   _QWORD* v6;
 
-  result = SdkRoutine_638a20();
+  result = SdkRoutine_638a20(a1, a2);
   if ((_DWORD)result == 0) {
     v5 = a1[1];
     if (v5 <= a2) {

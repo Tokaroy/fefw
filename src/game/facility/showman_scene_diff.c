@@ -110,7 +110,7 @@ __n128 game_facility_ShowmanSceneDiff_StartCameraWork_lambda0_Invoke_alt1(
 __int64 ShowmanSceneDiff_147d3c0(__int64* a1);
 __int64 SceneManager_138c360_alt1(_QWORD*, unsigned __int8*, __int64,
                                   __int64) __asm__("SceneManager_138c360");
-__int64 SceneManager_138e5e0_alt1(__int64) __asm__("SceneManager_138e5e0");
+__int64 SceneManager_138e5e0_alt1(__int64, int) __asm__("SceneManager_138e5e0");
 __int64 game_facility_14107c0_alt1(__int64,
                                    __int64) __asm__("game_facility_14107c0");
 __int64 memcpy_alt1(__int64, __int64, unsigned __int64) __asm__("memcpy");
@@ -150,6 +150,7 @@ extern __int64 (*ShowmanSceneDiff_147bc20_ptr)();
 void game_facility_ShowmanSceneDiff_Initialize(unsigned __int64 a1);
 void game_facility_ShowmanSceneDiff_StartCameraWork(__int64 a1);
 void game_facility_ShowmanSceneDiff_Initialize_lambda3_Invoke();
+void __attribute__((noreturn)) ShowmanSceneDiff_147bf30();
 
 void game_facility_ShowmanSceneDiff_Initialize(unsigned __int64 a1)
 {
@@ -777,6 +778,14 @@ void ShowmanSceneDiff_147bc20(__int64 a1)
   }
 }
 
+void __attribute__((noreturn)) ShowmanSceneDiff_147bf30()
+{
+
+#pragma clang fp contract(on)
+
+  __udf(0x8002u);
+}
+
 void game_facility_ShowmanSceneDiff_Initialize_lambda0_Invoke(__int64 a1)
 {
   __int64 v1;
@@ -1135,7 +1144,7 @@ void game_facility_ShowmanSceneDiff_Initialize_lambda1_Invoke(__int64 a1)
 
   v1 = *(_QWORD*)(a1 + 8);
   v2 = (__int64*)GameData_212dce8;
-  v3 = SceneManager_138e5e0_alt1(*(_QWORD*)GameData_212dce8);
+  v3 = SceneManager_138e5e0_alt1(*(_QWORD*)GameData_212dce8, 0);
   if (v3 != 0) {
     v4 = v3;
     ProcShowmanScene_147ab40((void*)(v30_.v30), v1);

@@ -15,7 +15,7 @@ __int64 game_HasSkill(_QWORD*, unsigned int*);
 __int64 game_HashString(__int64 result);
 __int64 game_UnitSkillList_GetMaxValue(_QWORD*, __int64*);
 __int64 game_Unit_GetJob(__int64);
-__int64 game_Unit_GetParam(__int64);
+__int64 game_Unit_GetParam(__int64, __int64, __int64);
 extern _QWORD game_g_shared_system_skills_ptr;
 extern _UNKNOWN GameData_1aa82ac;
 extern _UNKNOWN GameData_1aafe47;
@@ -705,7 +705,7 @@ __int64 BonusExpList_7ff4f0(__int64 a1, __int64* a2)
             v32 = 99;
           }
           *(_QWORD*)a1 = v31 | (unsigned int)(v32 << 15);
-          v33 = game_Unit_GetParam(v4);
+          v33 = game_Unit_GetParam(v4, (_QWORD) & (unsigned char){0}, 1);
           if (v33 < 1) {
             v37 = *(_QWORD*)a1 & 0xFE03FFFFFFFFFFFFLL;
           }

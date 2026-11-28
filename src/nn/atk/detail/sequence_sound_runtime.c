@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 _QWORD* SequenceSoundPlayer_291220(_QWORD* result, __int64);
-__int64 BaseNx_278690(__int64);
+__int64 BaseNx_278690(__int64, unsigned int);
 __int64 BaseNx_2832c0(unsigned int*, char);
 __int64 BaseNx_2a1b90(_QWORD);
 __int64 GameRoutine_27ba20(_QWORD, _QWORD);
@@ -14,7 +14,7 @@ __int64 GameRoutine_2912e0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_2a4d20(_QWORD);
 __int64 SequenceNoteOnCallback_291fa0(_QWORD);
 __int64 SequenceNoteOnCallback_292160(_QWORD, _QWORD);
-__int64 SequenceNoteOnCallback_2923e0(void);
+__int64 SequenceNoteOnCallback_2923e0(unsigned int*);
 __int64 SoundThread_2a1ee0(_QWORD, _QWORD);
 __int64 SoundThread_2a1f40(_QWORD, _QWORD);
 __int64 nn_os_SleepThread(_QWORD);
@@ -130,8 +130,8 @@ __int64 SequenceSoundRuntime_2922e0(_QWORD* a1)
   __int64 v8;
 
   a1[17] = 0;
-  for (i = SequenceNoteOnCallback_2923e0(); (_QWORD*)a1[16] != a1 + 15;
-       i = nn_os_SleepThread(5000000))
+  for (i = SequenceNoteOnCallback_2923e0((unsigned int*)a1);
+       (_QWORD*)a1[16] != a1 + 15; i = nn_os_SleepThread(5000000))
     ;
   v3 = a1[12] / 0x4B0uLL;
   if ((int)v3 >= 1) {
@@ -182,7 +182,7 @@ __int64 SequenceSoundRuntime_292c10(__int64 a1, __int64 a2, __int64 a3,
     *(_DWORD*)(a2 + 16) = v17;
     return 0;
   }
-  v13 = BaseNx_278690(a4);
+  v13 = BaseNx_278690(a4, *(_DWORD*)(a3 + 280));
   if (v13 == 0 ||
       (v14 = v13, *(_BYTE*)((v15 = *(_QWORD*)(a1 + 232)) + 8) != 1)) {
     *(_QWORD*)a2 = 0;

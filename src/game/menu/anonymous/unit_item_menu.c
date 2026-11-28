@@ -48,7 +48,7 @@ __int64 game_menu_BasicMenu_Unknown96(__int64 result);
 __int64 snd_Fade_Destroy_Fade(_QWORD);
 __n128 GameRoutine_1567590_alt1(__int64, char) __asm__("GameRoutine_1567590");
 __n128 snd_Fade_Fade_10c830(_QWORD, double);
-__n128 std___1___shared_weak_count___release_weak_alt1() __asm__(
+__n128 std___1___shared_weak_count___release_weak_alt1(_QWORD) __asm__(
     "std___1___shared_weak_count___release_weak");
 __int64 UnitItemMenu_Unknown75(__int64 a1, int a2);
 __n128 UnitItemMenu_Unknown96(__int64 a1);
@@ -280,11 +280,11 @@ __n128 UnitItemMenu_Unknown96(__int64 a1)
           (*(void (**)(__int64))(*(_QWORD*)v13 + 16LL))(v13),
               result = COERCE_AS(__typeof__(result),
                                  PSEUDO_REGISTER(__n128, "v0", "=w"));
-          result = std___1___shared_weak_count___release_weak_alt1();
+          result = std___1___shared_weak_count___release_weak_alt1(v13);
         }
       }
       if (v18[1] != nullptr) {
-        return std___1___shared_weak_count___release_weak_alt1();
+        return std___1___shared_weak_count___release_weak_alt1((__int64)v18[1]);
       }
     }
   }

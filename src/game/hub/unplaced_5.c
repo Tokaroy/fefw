@@ -2656,10 +2656,8 @@ void game_hub_e22600(__int64 a1, _QWORD* a2, unsigned __int8* a3)
     char* v272;
   } v270_;
 
-  v164 = COERCE_AS(__typeof__(v164),
-                   PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v166 = COERCE_AS(__typeof__(v166),
-                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v164 = COERCE_AS(__typeof__(v164), (unsigned long long)(a1)),
+  v166 = COERCE_AS(__typeof__(v166), (unsigned long long)(a1));
   if (*((float*)a3 + 6) <= 0x0.0p+0f) {
     return;
   }

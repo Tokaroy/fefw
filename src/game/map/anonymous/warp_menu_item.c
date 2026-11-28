@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_60a020(_QWORD, _QWORD);
-__int64 GameRoutine_7ca370(_QWORD, _QWORD, _QWORD);
+__int64 GameRoutine_7ca370(_QWORD, _QWORD, _QWORD, __int64);
 __int64 GameRoutine_a4dbe0(_QWORD, _QWORD, _QWORD, _QWORD);
 extern __int64 (*msg_TagSelector_vtable[])();
 extern __int64* GameData_212cfb8[11];
@@ -36,7 +36,7 @@ __int64 WarpMenuItem_Unknown70(_BYTE* a1, __int64 a2)
   if (result != 0) {
     result = GameRoutine_7ca370(*GameData_212cfb8[0],
                                 (unsigned int)*(char*)(result + 584),
-                                (unsigned int)*(char*)(result + 585));
+                                (unsigned int)*(char*)(result + 585), result);
     if (result != 0) {
       result = (*(__int64 (**)(__int64))(*(_QWORD*)result + 224LL))(result);
       if (result != 0) {

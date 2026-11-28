@@ -8,7 +8,7 @@ extern __int64 GameData_21c99b8;
 _QWORD* TutorialFile_97ffe0(__int64 a1);
 _QWORD* TutorialFile_980100(__int64 a1);
 __int64 Format_7a7fc0(const char**);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 GameRoutine_60a020(_QWORD, _QWORD);
 __int64 GameRoutine_6ed1a0(void);
 __int64 GameRoutine_6fbd80(_QWORD, _QWORD);
@@ -90,6 +90,8 @@ void nn_mem_StandardAllocator_Free_alt2(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
 void TutorialFile_980240(_QWORD* a1, char a2, int a3);
 __int64 memcpy_alt1(__int64, __int64, unsigned __int64) __asm__("memcpy");
+extern _UNKNOWN* GameData_1f50948;
+__int64 GameRoutine_762680();
 
 void TutorialFile_Unknown4()
 {
@@ -1726,7 +1728,8 @@ __int64* TutorialFile_980b00()
     *v1 = GameData_21f4cf8;
     v1[1] = v2;
     v1[2] = v3;
-    GameRoutine_2b0();
+    GameRoutine_2b0((__int64)GameRoutine_762680, (__int64)&GameData_21f4d18,
+                    (__int64)&GameData_1f50948);
     __cxa_guard_release(&GameData_21f4d30);
   }
   return &GameData_21f4d18;

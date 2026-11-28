@@ -2,6 +2,8 @@
 
 #pragma GCC visibility push(hidden)
 
+__int64 SdkRoutine_e03d0();
+extern _UNKNOWN* SdkData_e4c300;
 extern __int64 (*SdkData_e53b88[])();
 
 extern __int64 (*SdkData_e53c80)();
@@ -321,7 +323,7 @@ __int64 SdkRoutine_1db258(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
 
 __int64 SdkRoutine_1db5e8(_QWORD);
 
-__int64 SdkRoutine_1db6cc(_QWORD, _QWORD, _QWORD);
+__int64 SdkRoutine_1db6cc(_QWORD, _QWORD, _QWORD, __int64);
 
 __int64 SdkRoutine_1db850(_QWORD, _QWORD, _QWORD, _QWORD);
 
@@ -351,7 +353,7 @@ __int64 SdkRoutine_1e6880(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                           _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _DWORD,
                           _QWORD);
 
-__int64 SdkRoutine_2d0();
+__int64 SdkRoutine_2d0(__int64, __int64, __int64);
 
 __int64 SdkRoutine_856170(_QWORD);
 
@@ -2090,7 +2092,8 @@ __int64 SdkHr_1c9568()
     v1 = SdkRoutine_8584b0(&SdkData_f00a18);
     if ((_DWORD)v1 != 0) {
       SdkRoutine_1c9668(v1, v2);
-      SdkRoutine_2d0();
+      SdkRoutine_2d0((__int64)SdkRoutine_e03d0, (__int64)&SdkData_f00a10,
+                     (__int64)&SdkData_e4c300);
       SdkRoutine_8584c0(&SdkData_f00a18);
     }
   }
@@ -2106,7 +2109,8 @@ __int64 SdkHr_1c9668()
   v2[2] = 0;
   v2[0] = &SdkData_efeef0;
   v2[1] = "appletAE";
-  LODWORD(v2[0]) = SdkRoutine_1db6cc(&SdkData_f009f0, v2, SdkRoutine_1dcb20);
+  LODWORD(v2[0]) = SdkRoutine_1db6cc(&SdkData_f009f0, v2, SdkRoutine_1dcb20,
+                                     (__int64)&SdkData_efeef0);
   if (LODWORD(v2[0]) != 0) {
     v1 = SdkRoutine_858db0(v2);
     return SdkRoutine_1c96e4(v1);

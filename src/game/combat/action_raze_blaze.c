@@ -147,6 +147,7 @@ void ActionRazeBlaze_Unknown6(__int64 a1)
       }
       *(_DWORD*)(a1 + 16) = v4;
     }
+    (void)*(volatile __int64*)(*(_QWORD*)(*(_QWORD*)(a1 + 8) + 80LL) + 8);
     GameRoutine_10a6ac0(
         *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 8) + 88LL) + 128LL));
   }

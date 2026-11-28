@@ -14,7 +14,7 @@ __int64 CmdbtlRecordNatives_ebd760_alt2(__int64 result) __asm__(
     "CmdbtlRecordNatives_ebd760");
 __int64 CmdbtlRecordNatives_ebd9a0(__int64* a1, __int64 a2);
 __int64 CmdBtlRecord_ebccc0(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 CmdBtlRecord_ebd060(_QWORD);
+__int64 CmdBtlRecord_ebd060(_QWORD, __int64);
 __int64 CmdbtlRecordNatives_ebd760_alt1(_QWORD) __asm__(
     "CmdbtlRecordNatives_ebd760");
 __int64 game_HashString(_QWORD);
@@ -303,7 +303,7 @@ LABEL_9:
               if (v21[2] == result) {
               LABEL_42:
                 if (v21[3] != 0) {
-                  return CmdBtlRecord_ebd060(v12);
+                  return CmdBtlRecord_ebd060(v12, v21[3]);
                 }
                 return result;
               }
@@ -428,7 +428,7 @@ LABEL_9:
               if (v21[2] == result) {
               LABEL_42:
                 if (v21[3] != 0) {
-                  return CmdBtlRecord_ebd060(v12);
+                  return CmdBtlRecord_ebd060(v12, v21[3]);
                 }
                 return result;
               }

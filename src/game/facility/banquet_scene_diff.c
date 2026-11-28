@@ -83,7 +83,7 @@ __int64* game_facility_BanquetSceneDiff_StartCameraWork_alt1(
 __int64
 GameRoutine_14127e0_alt1(__int64,
                          unsigned __int8*) __asm__("GameRoutine_14127e0");
-__int64 SceneManager_138e5e0_alt1(__int64) __asm__("SceneManager_138e5e0");
+__int64 SceneManager_138e5e0_alt1(__int64, int) __asm__("SceneManager_138e5e0");
 __int64 game_HashString_alt1(__int64 result) __asm__("game_HashString");
 __int64 memmove_alt1(__int64, __int64, unsigned __int64) __asm__("memmove");
 __int64 std___1___shared_weak_count___release_weak_alt1(__int64) __asm__(
@@ -119,6 +119,7 @@ __int64 SceneCharacterLookAt_1400060(__int64, float32x4_t*);
 extern char GameData_1a86e98[];
 void game_195ab40(__int64, __int64);
 void game_facility_BanquetSceneDiff_Initialize_lambda1_Invoke(__int64 a1);
+void __attribute__((noreturn)) BanquetSceneDiff_142c470();
 
 __n128 game_facility_BanquetSceneDiff_Initialize(unsigned __int64 a1,
                                                  __int64 a2)
@@ -797,6 +798,14 @@ void BanquetSceneDiff_142c160(__int64 a1)
   }
 }
 
+void __attribute__((noreturn)) BanquetSceneDiff_142c470()
+{
+
+#pragma clang fp contract(on)
+
+  __udf(0x8002u);
+}
+
 void game_facility_BanquetSceneDiff_Initialize_lambda0_Invoke(__int64 a1)
 {
   __int64 v1;
@@ -1028,7 +1037,7 @@ void game_facility_BanquetSceneDiff_Initialize_lambda1_Invoke(__int64 a1)
   v3 = (__int64*)GameData_212dce8;
   v4 = (__int64*)fw_memory_g_heap_manager_ptr;
   do {
-    v5 = SceneManager_138e5e0_alt1(*v3);
+    v5 = SceneManager_138e5e0_alt1(*v3, v2);
     if (v5 == 0) {
       break;
     }
@@ -1165,7 +1174,7 @@ void game_facility_BanquetSceneDiff_Initialize_lambda2_Invoke(__int64 a1)
   v7 = (__int64*)GameData_212dce8;
   v27 = v1;
   do {
-    v8 = SceneManager_138e5e0_alt1(*v7);
+    v8 = SceneManager_138e5e0_alt1(*v7, v4);
     if (v8 == 0) {
       break;
     }

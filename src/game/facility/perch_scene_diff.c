@@ -87,7 +87,7 @@ __int64 SceneManager_138c000_alt1(_QWORD*, unsigned __int8*, __int64,
                                   __int64) __asm__("SceneManager_138c000");
 __int64 SceneManager_138c360_alt1(_QWORD*, unsigned __int8*, __int64,
                                   __int64) __asm__("SceneManager_138c360");
-__int64 SceneManager_138e5e0_alt1(__int64) __asm__("SceneManager_138e5e0");
+__int64 SceneManager_138e5e0_alt1(__int64, int) __asm__("SceneManager_138e5e0");
 __int64 memmove_alt1(__int64, __int64, unsigned __int64) __asm__("memmove");
 __int64 std___1___shared_weak_count___release_weak_alt1(__int64) __asm__(
     "std___1___shared_weak_count___release_weak");
@@ -1146,7 +1146,7 @@ void game_facility_PerchSceneDiff_Initialize_lambda2_Invoke(__int64 a1)
 
   v3 = *(_QWORD*)(a1 + 8);
   v4 = (__int64*)GameData_212dce8;
-  v5 = SceneManager_138e5e0_alt1(*(_QWORD*)GameData_212dce8);
+  v5 = SceneManager_138e5e0_alt1(*(_QWORD*)GameData_212dce8, 0);
   if (v5 == 0) {
     return;
   }
@@ -1352,7 +1352,7 @@ void game_facility_PerchSceneDiff_Initialize_lambda3_Invoke()
     __int64 v12;
   } v10_;
 
-  v0 = SceneManager_138e5e0_alt1(*(_QWORD*)GameData_212dce8);
+  v0 = SceneManager_138e5e0_alt1(*(_QWORD*)GameData_212dce8, 0);
   if (v0 != 0) {
     v1 = (_QWORD*)v0;
     v2 = *(_QWORD*)(v0 + 192);

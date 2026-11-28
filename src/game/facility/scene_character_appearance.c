@@ -21,7 +21,7 @@ __int64 GameRoutine_140f040(__int64*, __int64*);
 __int64 GameRoutine_140f040_alt1(_QWORD, _QWORD) __asm__("GameRoutine_140f040");
 __int64 GameRoutine_140f1a0(__int64*, __int64*);
 __int64 GameRoutine_140f1a0_alt1(_QWORD, _QWORD) __asm__("GameRoutine_140f1a0");
-__int64 GameRoutine_14101c0(void);
+__int64 GameRoutine_14101c0(__int64, __int64, __int64, __int64);
 __int64 GameRoutine_14101c0_alt2(long double) __asm__("GameRoutine_14101c0");
 __int64 GameRoutine_6c2b50(_QWORD);
 __int64 GameRoutine_6d36d0(_QWORD);
@@ -363,7 +363,9 @@ SceneCharacterAppearance_140ebb0(PSEUDO_X8 x8_, __int64* a1, __int64 a2)
     *(_QWORD*)(v12 + 32) = v11;
   }
   if (v12 + 56 != a2 + 32) {
-    GameRoutine_14101c0();
+    GameRoutine_14101c0(v12 + 56, *(_QWORD*)(a2 + 32), *(_QWORD*)(a2 + 40),
+                        (__int64)(*(_QWORD*)(a2 + 40) - *(_QWORD*)(a2 + 32)) >>
+                            3);
   }
   SceneCharacterAppearance_140e910_alt1(v12, *(_BYTE*)(a2 + 56));
   v13 = *(_QWORD*)(v12 + 24);

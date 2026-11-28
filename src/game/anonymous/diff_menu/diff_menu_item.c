@@ -43,8 +43,7 @@ __int64 DiffMenuItem_Unknown55(_QWORD* a1)
   __int64 v17;
   __int64 v18;
   __int64 v19;
-  _QWORD v20[2];
-  char* v21;
+  _QWORD v20[3];
   _QWORD v22[4];
   int v23;
   int v24;
@@ -93,7 +92,7 @@ __int64 DiffMenuItem_Unknown55(_QWORD* a1)
         v12 = (char*)fw_memory_HeapManager_Allocate(fw_memory_g_heap_manager,
                                                     v13, 16, 0);
         v20[1] = v11;
-        v21 = v12;
+        v20[2] = (_QWORD)(v12);
         v20[0] = v13 | 1;
       }
       else {
@@ -107,14 +106,14 @@ __int64 DiffMenuItem_Unknown55(_QWORD* a1)
     LABEL_13:
       v12[v11] = 0;
       if ((v20[0] & 1) != 0) {
-        v14 = v21;
+        v14 = ((char*)v20[2]);
       }
       else {
         v14 = (char*)v20 + 1;
       }
       GameRoutine_1562060(v3, "T_Name", v14);
       if ((v20[0] & 1) != 0) {
-        v15 = v21;
+        v15 = ((char*)v20[2]);
       }
       else {
         v15 = (char*)v20 + 1;
@@ -148,13 +147,14 @@ __int64 DiffMenuItem_Unknown55(_QWORD* a1)
           result = GameRoutine_156c5d0(result, v18, 0);
         }
       }
-      if ((v20[0] & 1) != 0 && v21 != nullptr) {
+      if ((v20[0] & 1) != 0 && ((char*)v20[2]) != nullptr) {
         v19 = 128;
         if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
           v19 = 56;
         }
         result = nn_mem_StandardAllocator_Free(
-            *(_QWORD*)fw_memory_g_heap_manager_ptr + v19, (_QWORD)(v21));
+            *(_QWORD*)fw_memory_g_heap_manager_ptr + v19,
+            (_QWORD)(((char*)v20[2])));
       }
       goto LABEL_27;
     }

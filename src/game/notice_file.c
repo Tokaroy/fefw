@@ -19,7 +19,7 @@ __int64 NoticeFile_Unknown4_alt1(__int64 result, __int64 a2, __int64 a3,
                                  __int64 a6) __asm__("NoticeFile_Unknown4");
 __int64 NoticeFile_Unknown5_alt1() __asm__("NoticeFile_Unknown5");
 __int64 NoticeFile_9cb420_alt1() __asm__("NoticeFile_9cb420");
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 __cxa_guard_acquire(_QWORD);
 __int64 __cxa_guard_release(_QWORD);
 __int64 fw_memory_HeapManager_Allocate_alt1(
@@ -48,6 +48,8 @@ void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
 void NoticeFile_Unknown4();
 void NoticeFile_9cb420();
 void NoticeFile_Unknown5();
+extern _UNKNOWN* GameData_1f50948;
+__int64 GameRoutine_762680();
 
 __int64* NoticeFile_9ca9c0()
 {
@@ -74,7 +76,8 @@ __int64* NoticeFile_9ca9c0()
     GameData_21f8198 = (__int64)(v1 + 2);
     *v1 = GameData_21f8170;
     v1[1] = v2;
-    GameRoutine_2b0();
+    GameRoutine_2b0((__int64)GameRoutine_762680, (__int64)&GameData_21f8188,
+                    (__int64)&GameData_1f50948);
     __cxa_guard_release(&GameData_21f81a0);
   }
   return &GameData_21f8188;

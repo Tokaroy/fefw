@@ -63,18 +63,12 @@ __int64 gfxa_TaskGBuffer_Execute(_QWORD* a1, _QWORD* a2, __int64* a3,
   } v44_;
   _QWORD v46[10];
 
-  v10 = COERCE_AS(__typeof__(v10),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v13 = COERCE_AS(__typeof__(v13),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v15 = COERCE_AS(__typeof__(v15),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v17 = COERCE_AS(__typeof__(v17),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v19 = COERCE_AS(__typeof__(v19),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v21 = COERCE_AS(__typeof__(v21),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v10 = COERCE_AS(__typeof__(v10), (unsigned long long)(a2)),
+  v13 = COERCE_AS(__typeof__(v13), (unsigned long long)(a2)),
+  v15 = COERCE_AS(__typeof__(v15), (unsigned long long)(a2)),
+  v17 = COERCE_AS(__typeof__(v17), (unsigned long long)(a2)),
+  v19 = COERCE_AS(__typeof__(v19), (unsigned long long)(a2)),
+  v21 = COERCE_AS(__typeof__(v21), (unsigned long long)(a2));
   v8 = (*(__int64 (**)(_QWORD))(*(_QWORD*)a2[5] + 16LL))(a2[5]),
   v10 = COERCE_AS(__typeof__(v10),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),

@@ -14,7 +14,6 @@ __int64 game_11f5140(_QWORD);
 __int64 game_HasSkill(_QWORD, _QWORD);
 __int64 game_HasSkill_alt1(_QWORD*, unsigned int*) __asm__("game_HasSkill");
 __int64 game_Unit_GetParam(_QWORD, _QWORD, _QWORD);
-__int64 game_Unit_GetParam_alt1(__int64) __asm__("game_Unit_GetParam");
 extern _QWORD game_g_shared_system_skills_ptr;
 extern __int64 (*GameData_2017b68[])();
 extern __int64 (*GameData_2017bf8[])();
@@ -277,7 +276,7 @@ __int64 AIOrder_11ec3e0(__int64 result)
             v4 = *(unsigned __int8*)(v2 + 1983);
             if (v4 >= 0x64) {
               v35_.v36 = 10;
-              result = game_Unit_GetParam_alt1(v2);
+              result = game_Unit_GetParam(v2, (_QWORD)&v35_.v36, 1);
               *(_BYTE*)(v1 + *(int*)(v1 + 800)) = *(_BYTE*)(v2 + 490);
               *(_DWORD*)(v1 + 160 + 4LL * (int)(*(_DWORD*)(v1 + 800))++) =
                   ((v4 << 8) | 0x10) - result;
@@ -738,7 +737,7 @@ __int64 AIOrder_11ecb20(__int64 result, __int64 a2)
           }
           v11 = v10 - v13;
           LOBYTE(v43) = 10;
-          result = game_Unit_GetParam_alt1(v5);
+          result = game_Unit_GetParam(v5, (_QWORD)&v43, 1);
           *(_BYTE*)(v2 + *(int*)(v2 + 800)) = *(_BYTE*)(v5 + 490);
           *(_DWORD*)(v2 + 160 + 4LL * (int)(*(_DWORD*)(v2 + 800))++) =
               ((v11 << 8) | 0x10) - result;

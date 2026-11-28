@@ -57,6 +57,7 @@ __int64 GameMenuItem_16eacc0(_QWORD* a1)
   __int64 v27;
   int v28;
   __int64 v29;
+  bool v30;
 
   result = a1[7];
   if (result != 0) {
@@ -92,12 +93,20 @@ __int64 GameMenuItem_16eacc0(_QWORD* a1)
       LABEL_16:
         v12 = v9 != v7 && v9 - v5 != -1;
         result = std___1___shared_weak_count_lock_alt1(v3[1]);
-        if (result != 0 &&
-            atomic_fetch_add((atomic_ullong* volatile)(result + 8),
-                             0xFFFFFFFFFFFFFFFFLL) == 0) {
-          v13 = result;
-          (*(void (**)(__int64))(*(_QWORD*)result + 16LL))(result);
-          result = std___1___shared_weak_count___release_weak_alt1(v13);
+        v30 = 1;
+        if (result != 0) {
+          if (*v3 != 0) {
+            v30 = (*(_BYTE*)(*v3 + 24) != 0 ? *v3 + 152 : 0) != v3[2];
+          }
+          if (atomic_fetch_add((atomic_ullong* volatile)(result + 8),
+                               0xFFFFFFFFFFFFFFFFLL) == 0) {
+            v13 = result;
+            (*(void (**)(__int64))(*(_QWORD*)result + 16LL))(result);
+            result = std___1___shared_weak_count___release_weak_alt1(v13);
+          }
+        }
+        if (v30) {
+          (void)*(volatile __int64*)(v3[1] + 8);
         }
         v14 = *(_QWORD*)(v3[2] + 24);
         v15 = *(_QWORD*)(v14 + 40);

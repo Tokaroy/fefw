@@ -4,7 +4,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 fw_text_String_CopyTerminated(__int64*, __int64, unsigned __int64);
 double cos(double);
 double sin(double);
@@ -36,6 +36,9 @@ __int64 game_hub_d6b220(__int64 a1, float32x4_t* a2, double a3, double a4,
 __attribute__((swiftcall)) void
 game_hub_d6d640(PSEUDO_X8 x8_, __int64 a1, double unused_float0, double a3);
 __int64 game_hub_e24660();
+extern _UNKNOWN* GameData_1f50948;
+extern __int64 GameData_212dd70;
+__int64 GameRoutine_e245c0();
 
 __int64 game_hub_d6b220(__int64 a1, float32x4_t* a2, double a3, double a4,
                         double a5)
@@ -725,7 +728,8 @@ __int64 game_hub_e24660()
 {
   __int64 result;
 
-  GameRoutine_2b0();
+  GameRoutine_2b0(GameData_212dd70, (__int64)GameData_21676f8,
+                  (__int64)&GameData_1f50948);
   if ((GameData_21676f8[0] & 1) != 0) {
     fw_text_String_CopyTerminated(&GameData_2216268, GameData_2167708,
                                   GameData_2167700);
@@ -737,7 +741,8 @@ __int64 game_hub_e24660()
   }
   GameData_2216280 = 22;
   strcpy(GameData_2216281, "Hub_000_A60");
-  result = GameRoutine_2b0();
+  result = GameRoutine_2b0((__int64)GameRoutine_e245c0, 0,
+                           (__int64)&GameData_1f50948);
   GameData_2216258 = (__int64)&GameData_2216268;
   GameData_2216260 = 1;
   return result;

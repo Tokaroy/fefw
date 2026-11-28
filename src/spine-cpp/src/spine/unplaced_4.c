@@ -16,6 +16,9 @@ float spine_MathUtil_sin(float);
 float spine_cpp_src_spine_19f40(float);
 void GameRoutine_16c30();
 float spine_cpp_src_spine_4efc0(__int64 a1);
+__int64 GameRoutine_4e860(__int64);
+__int64 spine_CurveTimeline2_Destroy_CurveTimeline2(_QWORD*);
+__int64 spine_cpp_src_spine_50510(_QWORD* a1);
 
 float spine_cpp_src_spine_4efc0(__int64 a1)
 {
@@ -568,6 +571,12 @@ float spine_cpp_src_spine_4efc0(__int64 a1)
     } while (v34 < *(_QWORD*)(a1 + 24));
   }
   return result;
+}
+
+__int64 spine_cpp_src_spine_50510(_QWORD* a1)
+{
+  spine_CurveTimeline2_Destroy_CurveTimeline2(a1);
+  return GameRoutine_4e860((__int64)a1);
 }
 
 #pragma GCC visibility pop

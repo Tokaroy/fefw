@@ -13,7 +13,7 @@ __int64 GameRoutine_28f770(float);
 __int64 GameRoutine_28f850(float);
 __int64 GameRoutine_28fcd0(void);
 __int64 GameRoutine_293dd0(void);
-__int64 GameRoutine_294020(void);
+__int64 GameRoutine_294020(__int64);
 __int64 GameRoutine_294a00(_QWORD, _QWORD);
 __int64 GameRoutine_2a1b90(_QWORD);
 __int64 SoundThread_2a1fd0(_QWORD, _QWORD);
@@ -166,7 +166,7 @@ __int64 SequenceSoundPlayer_28dff0(__int64 a1)
   *(_BYTE*)(a1 + 65) = 0;
   if (*(_QWORD*)(a1 + 344) != 0) {
   LABEL_4:
-    GameRoutine_294020();
+    GameRoutine_294020(*(_QWORD*)(a1 + 344));
     (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 320) + 24LL))(
         *(_QWORD*)(a1 + 320), *(_QWORD*)(a1 + 344));
     *(_QWORD*)(a1 + 344) = 0;
@@ -174,92 +174,92 @@ __int64 SequenceSoundPlayer_28dff0(__int64 a1)
 
 LABEL_5:
   if (*(_QWORD*)(a1 + 352) != 0) {
-    GameRoutine_294020();
+    GameRoutine_294020(*(_QWORD*)(a1 + 352));
     (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 320) + 24LL))(
         *(_QWORD*)(a1 + 320), *(_QWORD*)(a1 + 352));
     *(_QWORD*)(a1 + 352) = 0;
   }
   if (*(_QWORD*)(a1 + 360) != 0) {
-    GameRoutine_294020();
+    GameRoutine_294020(*(_QWORD*)(a1 + 360));
     (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 320) + 24LL))(
         *(_QWORD*)(a1 + 320), *(_QWORD*)(a1 + 360));
     *(_QWORD*)(a1 + 360) = 0;
   }
   if (*(_QWORD*)(a1 + 368) != 0) {
-    GameRoutine_294020();
+    GameRoutine_294020(*(_QWORD*)(a1 + 368));
     (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 320) + 24LL))(
         *(_QWORD*)(a1 + 320), *(_QWORD*)(a1 + 368));
     *(_QWORD*)(a1 + 368) = 0;
   }
   if (*(_QWORD*)(a1 + 376) != 0) {
-    GameRoutine_294020();
+    GameRoutine_294020(*(_QWORD*)(a1 + 376));
     (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 320) + 24LL))(
         *(_QWORD*)(a1 + 320), *(_QWORD*)(a1 + 376));
     *(_QWORD*)(a1 + 376) = 0;
   }
   if (*(_QWORD*)(a1 + 384) != 0) {
-    GameRoutine_294020();
+    GameRoutine_294020(*(_QWORD*)(a1 + 384));
     (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 320) + 24LL))(
         *(_QWORD*)(a1 + 320), *(_QWORD*)(a1 + 384));
     *(_QWORD*)(a1 + 384) = 0;
   }
   if (*(_QWORD*)(a1 + 392) != 0) {
-    GameRoutine_294020();
+    GameRoutine_294020(*(_QWORD*)(a1 + 392));
     (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 320) + 24LL))(
         *(_QWORD*)(a1 + 320), *(_QWORD*)(a1 + 392));
     *(_QWORD*)(a1 + 392) = 0;
   }
   if (*(_QWORD*)(a1 + 400) != 0) {
-    GameRoutine_294020();
+    GameRoutine_294020(*(_QWORD*)(a1 + 400));
     (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 320) + 24LL))(
         *(_QWORD*)(a1 + 320), *(_QWORD*)(a1 + 400));
     *(_QWORD*)(a1 + 400) = 0;
   }
   if (*(_QWORD*)(a1 + 408) != 0) {
-    GameRoutine_294020();
+    GameRoutine_294020(*(_QWORD*)(a1 + 408));
     (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 320) + 24LL))(
         *(_QWORD*)(a1 + 320), *(_QWORD*)(a1 + 408));
     *(_QWORD*)(a1 + 408) = 0;
   }
   if (*(_QWORD*)(a1 + 416) != 0) {
-    GameRoutine_294020();
+    GameRoutine_294020(*(_QWORD*)(a1 + 416));
     (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 320) + 24LL))(
         *(_QWORD*)(a1 + 320), *(_QWORD*)(a1 + 416));
     *(_QWORD*)(a1 + 416) = 0;
   }
   if (*(_QWORD*)(a1 + 424) != 0) {
-    GameRoutine_294020();
+    GameRoutine_294020(*(_QWORD*)(a1 + 424));
     (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 320) + 24LL))(
         *(_QWORD*)(a1 + 320), *(_QWORD*)(a1 + 424));
     *(_QWORD*)(a1 + 424) = 0;
   }
   if (*(_QWORD*)(a1 + 432) != 0) {
-    GameRoutine_294020();
+    GameRoutine_294020(*(_QWORD*)(a1 + 432));
     (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 320) + 24LL))(
         *(_QWORD*)(a1 + 320), *(_QWORD*)(a1 + 432));
     *(_QWORD*)(a1 + 432) = 0;
   }
   if (*(_QWORD*)(a1 + 440) != 0) {
-    GameRoutine_294020();
+    GameRoutine_294020(*(_QWORD*)(a1 + 440));
     (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 320) + 24LL))(
         *(_QWORD*)(a1 + 320), *(_QWORD*)(a1 + 440));
     *(_QWORD*)(a1 + 440) = 0;
   }
   if (*(_QWORD*)(a1 + 448) != 0) {
-    GameRoutine_294020();
+    GameRoutine_294020(*(_QWORD*)(a1 + 448));
     (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 320) + 24LL))(
         *(_QWORD*)(a1 + 320), *(_QWORD*)(a1 + 448));
     *(_QWORD*)(a1 + 448) = 0;
   }
   if (*(_QWORD*)(a1 + 456) != 0) {
-    GameRoutine_294020();
+    GameRoutine_294020(*(_QWORD*)(a1 + 456));
     (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 320) + 24LL))(
         *(_QWORD*)(a1 + 320), *(_QWORD*)(a1 + 456));
     *(_QWORD*)(a1 + 456) = 0;
   }
   result = *(_QWORD*)(a1 + 464);
   if (result != 0) {
-    GameRoutine_294020();
+    GameRoutine_294020(*(_QWORD*)(a1 + 464));
     result = (*(__int64 (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 320) + 24LL))(
         *(_QWORD*)(a1 + 320), *(_QWORD*)(a1 + 464));
     *(_QWORD*)(a1 + 464) = 0;

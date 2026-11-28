@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_6171e0(void);
+__int64 GameRoutine_6171e0(_QWORD*);
 __int64 nn_hid_VibrationNode_SetModulationTo(_QWORD, _QWORD, _QWORD);
 __int64 nn_hid_VibrationPlayer_IsPlaying(_QWORD);
 __int64 nn_hid_VibrationPlayer_Play(_QWORD);
@@ -41,12 +41,12 @@ __int64 TargetVibration_Destructor(_QWORD* a1)
 
   *a1 = snd_TargetVibration_vtable;
   if (a1[4] != 0) {
-    GameRoutine_6171e0();
+    GameRoutine_6171e0((_QWORD*)a1[4]);
     a1[4] = 0;
   }
   result = a1[5];
   if (result != 0) {
-    result = GameRoutine_6171e0();
+    result = GameRoutine_6171e0((_QWORD*)result);
     a1[5] = 0;
   }
   return result;

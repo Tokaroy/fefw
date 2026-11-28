@@ -463,8 +463,7 @@ void ProcClassRankMenu_16bb880(_QWORD* a1, __int64 a2)
   } v12_;
   __int64 v14;
 
-  v3 = COERCE_AS(__typeof__(v3),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v3 = COERCE_AS(__typeof__(v3), (unsigned long long)(a2));
   a1[133] = a2;
   game_facility_1467a30(a2),
       v3 = COERCE_AS(__typeof__(v3),

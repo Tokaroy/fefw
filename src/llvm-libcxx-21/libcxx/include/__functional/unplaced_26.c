@@ -6,11 +6,12 @@ __int64* VariableRegister_832b40(__int64*, __int64);
 __int64 GameRoutine_1a09be0(__int64, const char*);
 __int64 GameRoutine_1a0a670(__int64, const char*);
 __int64 GameRoutine_656f20(__int64, const char*, int);
-__int64 GameRoutine_6570d0(__int64);
+__int64 GameRoutine_6570d0(__int64, __int64, __int64, __int64);
 __int64 GameRoutine_832460(__int64 result, unsigned __int8*);
 __int64 GameRoutine_832620(__int64 result, _QWORD*);
 __int64 VariableRegister_831e20(__int64*, __int64*, __int64*);
-__int64 VariableRegister_832080(__int64*, __int64*, __int64*, __int64*);
+__int64 VariableRegister_832080(__int64*, __int64*, __int64*, __int64*,
+                                __int64);
 __int64 VariableRegister_832230(__int64*, __int64*, __int64*, __int64*,
                                 __int64*, __int64);
 __int64 _657350(__int64, const char*);
@@ -81,8 +82,7 @@ unsigned int llvm_libcxx_21_libcxx_include___functional_8319e0(
   __int64 v50;
   __int64 v51;
 
-  v30 = COERCE_AS(__typeof__(v30),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v30 = COERCE_AS(__typeof__(v30), (unsigned long long)(a2));
   v8 = result;
 LABEL_2:
   v9 = (unsigned __int8*)v8;
@@ -100,7 +100,7 @@ LABEL_3:
                                        (__int64*)a2 - 3);
       case 4uLL:
         return VariableRegister_832080((__int64*)v9, (__int64*)v9 + 3,
-                                       (__int64*)v9 + 6, (__int64*)a2 - 3);
+                                       (__int64*)v9 + 6, (__int64*)a2 - 3, a3);
       case 5uLL:
         return VariableRegister_832230((__int64*)v9, (__int64*)v9 + 3,
                                        (__int64*)v9 + 6, (__int64*)v9 + 9,
@@ -547,7 +547,8 @@ __int64 llvm_libcxx_21_libcxx_include___functional_87bf20(__int64 result,
                 if (((unsigned int)v32 & v24) == 0) {
                   LODWORD(v32) = v32 | v24;
                   GameRoutine_8759f0((unsigned __int8*)v31, v23 + 208);
-                  result = GameRoutine_6570d0(v2);
+                  result =
+                      GameRoutine_6570d0(v2, *(_QWORD*)(v23 + 216), 0, 256);
                 }
               }
             }

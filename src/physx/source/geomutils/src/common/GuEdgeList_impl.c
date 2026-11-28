@@ -345,17 +345,11 @@ __int64 physx_Gu_EdgeList_computeActiveEdges(unsigned int* a1, float a2,
   float v335;
   __int64 v336;
   __int64 v337;
-  __int64 vars0;
-  __int64 _D8;
-  __int64 vars40;
-  __int64 _118;
 
   if (a6 == 0 || (v6 = a5, (a4 | a5) == 0)) {
     v16 = "EdgeList::ComputeActiveEdges: NULL parameter!";
     v17 = 299;
   LABEL_9:
-    vars40 = vars0;
-    _118 = _D8;
     v295 = v16;
     v296 = v17;
     v297 = PxGetFoundation_alt2();

@@ -8,6 +8,7 @@ extern __int64 (*game_evt_ScriptBase_vtable)();
 extern __int64 fw_memory_g_heap_manager_ptr;
 __int64 ScriptBase_Destructor(_QWORD* a1);
 _QWORD* ScriptBase_1196740(_QWORD* result);
+void __attribute__((noreturn)) game_evt_1195690();
 
 __int64 ScriptBase_Destructor(_QWORD* a1)
 {
@@ -52,6 +53,14 @@ __int64 ScriptBase_Destructor(_QWORD* a1)
     return nn_mem_StandardAllocator_Free(*(_QWORD*)v5 + v8, v7);
   }
   return result;
+}
+
+void __attribute__((noreturn)) game_evt_1195690()
+{
+
+#pragma clang fp contract(on)
+
+  __udf(0x8002u);
 }
 
 _QWORD* ScriptBase_1196740(_QWORD* result)

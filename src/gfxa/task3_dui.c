@@ -99,16 +99,11 @@ __int64 gfxa_Task3DUI_Impl_draw(__int64 a1, _QWORD* a2, _QWORD* a3, __int64* a4,
   } v60_;
   _QWORD v62[6];
 
-  v11 = COERCE_AS(__typeof__(v11),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v15 = COERCE_AS(__typeof__(v15),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v19 = COERCE_AS(__typeof__(v19),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v25 = COERCE_AS(__typeof__(v25),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v54 = COERCE_AS(__typeof__(v54),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v11 = COERCE_AS(__typeof__(v11), (unsigned long long)(a2)),
+  v15 = COERCE_AS(__typeof__(v15), (unsigned long long)(a2)),
+  v19 = COERCE_AS(__typeof__(v19), (unsigned long long)(a2)),
+  v25 = COERCE_AS(__typeof__(v25), (unsigned long long)(a2)),
+  v54 = COERCE_AS(__typeof__(v54), (unsigned long long)(a2));
   v9 = (*(__int64 (**)(_QWORD))(*(_QWORD*)*a3 + 16LL))(*a3),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),

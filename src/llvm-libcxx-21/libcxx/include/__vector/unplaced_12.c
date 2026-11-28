@@ -243,7 +243,7 @@ LABEL_2:
   v226 = a2;
   while (1) {
     a1 = v8;
-    v9 = a2 - v8;
+    v9 = ((char*)a2 - (char*)v8) >> 3;
     v10 = v9 - 2;
     if (v9 > 2) {
       if (v9 == 3) {

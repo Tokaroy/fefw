@@ -43,6 +43,7 @@ __int64 GambitMainMotion_Dispatch(__int64 result)
     if (*(_QWORD*)(v3 + 8) == -1 || v4 == 0) {
       return std___1___shared_weak_count___release_weak(v3);
     }
+    (void)*(volatile __int64*)(v3 + 8);
     v6 = *(_QWORD*)(v4 + 80);
     if (v6 == 0) {
       return std___1___shared_weak_count___release_weak(v3);

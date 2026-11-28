@@ -2,13 +2,13 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 Alignment_56b600(void);
+__int64 Alignment_56b600(__int64);
 __int64 GameRoutine_1467a30(_QWORD);
 __int64 GameRoutine_1562cf0(_QWORD, _QWORD);
 __int64 GameRoutine_15760a0(_QWORD, _QWORD);
 __int64 GameRoutine_1840740(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 game_menu_GameMenuItem_DrawText(void);
+__int64 game_menu_GameMenuItem_DrawText(__int64);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 __int64 std___1___shared_weak_count_lock(_QWORD);
 __int64 ui_LayoutAccessor_FindAlignment(_QWORD, _QWORD);
@@ -134,7 +134,7 @@ __int64 ClassJobRecycleMenuItem_DrawText(_QWORD* a1)
   __int64 v17;
   __int64 v18;
 
-  game_menu_GameMenuItem_DrawText();
+  game_menu_GameMenuItem_DrawText((__int64)a1);
   result = a1[7];
   if (result != 0) {
     result = std___1___shared_weak_count_lock(result);
@@ -187,7 +187,7 @@ __int64 ClassJobRecycleMenuItem_DrawText(_QWORD* a1)
         GameRoutine_1562cf0(v3, v11);
         result = ui_LayoutAccessor_FindAlignment(v3, "A_Txt");
         if (result != 0) {
-          result = Alignment_56b600();
+          result = Alignment_56b600(result);
         }
       }
       if (atomic_fetch_add((atomic_ullong* volatile)(v4 + 8),

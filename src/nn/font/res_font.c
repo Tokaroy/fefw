@@ -9,7 +9,7 @@ __int64 GameRoutine_55f150(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
 __int64 GameRoutine_55fc60(_QWORD, _QWORD);
 __int64 GameRoutine_55feb0(_QWORD, _QWORD);
 __int64 GameRoutine_55ffe0(void);
-__int64 ResFontBase_DeletingDestructor(void);
+__int64 ResFontBase_DeletingDestructor(__int64);
 __int64 nn_util_SNPrintf(_QWORD, _QWORD, const char*, ...);
 extern __int64 (*nn_font_ResFont_vtable[])();
 __int64 ResFont_DeletingDestructor(_QWORD* a1);
@@ -20,7 +20,7 @@ __int64 ResFont_55eae0(__int64 a1, __int64 a2, unsigned int* a3, __int64 a4,
 __int64 ResFont_DeletingDestructor(_QWORD* a1)
 {
   *a1 = nn_font_ResFont_vtable;
-  return ResFontBase_DeletingDestructor();
+  return ResFontBase_DeletingDestructor((__int64)a1);
 }
 
 _QWORD* ResFont_Unknown3(_QWORD* result)

@@ -347,8 +347,8 @@ LABEL_68:
       if (v46 != nullptr) {
         if (v44 == v46) {
           *((_QWORD*)v45 + 4) = v45;
-          (*(void (**)(__int64))(**((_QWORD**)v44 + 4) + 24LL))(
-              *((_QWORD*)v44 + 4));
+          (*(void (**)(__int64, __int64))(**((_QWORD**)v44 + 4) + 24LL))(
+              *((_QWORD*)v44 + 4), (__int64)v45);
         }
         else {
           *((_QWORD*)v45 + 4) = v46;

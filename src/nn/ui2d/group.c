@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 LayoutEx_5791a0(void);
+__int64 LayoutEx_5791a0(__int64);
 extern __int64* GameData_21361f8[2];
 _QWORD* Group_Destructor_578be0(_QWORD* a1);
 
@@ -24,7 +24,7 @@ _QWORD* Group_Destructor_578be0(_QWORD* a1)
       *v3 = *result;
       *(_QWORD*)(v4 + 8) = result;
       *result = v4;
-      LayoutEx_5791a0();
+      LayoutEx_5791a0((__int64)result);
       result = v3;
     } while (v3 != v1);
   }

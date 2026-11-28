@@ -3,8 +3,8 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_1841930(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_18aadd0(void);
-__int64 GameRoutine_18ab160(void);
+__int64 GameRoutine_18aadd0(__int64, _QWORD, char);
+__int64 GameRoutine_18ab160(__int64, _QWORD, char);
 __int64 LayoutAccessor_155e830(_QWORD, _QWORD);
 __int64 LayoutAccessor_1562680(_QWORD, _QWORD, float);
 __int64 LayoutAccessor_1562cf0(_QWORD, _QWORD);
@@ -379,10 +379,12 @@ __int64 IconLegion_19ac290(__int64 result, __int64* a2)
       result = *v4;
       if (*v4 != 0) {
         if (*(_QWORD*)(v2 + 1096) != 0) {
-          result = GameRoutine_18ab160();
+          result = GameRoutine_18ab160(result, *(_QWORD*)(v2 + 1096),
+                                       *(unsigned __int8*)(v2 + 1112));
         }
         else {
-          result = GameRoutine_18aadd0();
+          result = GameRoutine_18aadd0(result, *(_QWORD*)(v2 + 1104),
+                                       *(unsigned __int8*)(v2 + 1112));
         }
       }
       if (atomic_fetch_add((atomic_ullong* volatile)(v5 + 8),

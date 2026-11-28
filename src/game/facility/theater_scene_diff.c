@@ -95,7 +95,7 @@ __int64 GameRoutine_60a020_alt2(__int64,
                                 const char*) __asm__("GameRoutine_60a020");
 __int64 SceneManager_138c000_alt2(_QWORD*, unsigned __int8*, __int64,
                                   __int64) __asm__("SceneManager_138c000");
-__int64 SceneManager_138e5e0_alt1(__int64) __asm__("SceneManager_138e5e0");
+__int64 SceneManager_138e5e0_alt1(__int64, int) __asm__("SceneManager_138e5e0");
 __int64 memmove_alt1(__int64, __int64, unsigned __int64) __asm__("memmove");
 __int64 std___1___shared_weak_count___release_weak_alt2(__int64) __asm__(
     "std___1___shared_weak_count___release_weak");
@@ -861,7 +861,7 @@ void game_facility_TheaterSceneDiff_Initialize_lambda1_Invoke(__int64 a1)
     v3 = (__int64*)GameData_212dce8;
     v4 = (__int64*)fw_memory_g_heap_manager_ptr;
     while (1) {
-      v5 = SceneManager_138e5e0_alt1(*v3);
+      v5 = SceneManager_138e5e0_alt1(*v3, v2);
       if (v5 != 0) {
         break;
       }

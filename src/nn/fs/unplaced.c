@@ -347,8 +347,7 @@ __int64 nn_fs_Commit(void* this_, const char* const* a2)
   unsigned int v116;
   void* v117;
 
-  v42 = COERCE_AS(__typeof__(v42),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v42 = COERCE_AS(__typeof__(v42), (unsigned long long)(a2));
   v2 = (int)a2;
   v117 = this_;
   v116 = (unsigned int)a2;
@@ -3664,8 +3663,7 @@ __int64 nn_fs_dbe80(__int64* a1, __int64 a2, __int64 a3)
     __int64 v28;
   } v20_;
 
-  v13 = COERCE_AS(__typeof__(v13),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v13 = COERCE_AS(__typeof__(v13), (unsigned long long)(a2));
   v3 = a1 + 1;
   v4 = *a1;
   v20_.v27 = 0;
@@ -4696,8 +4694,7 @@ __int64 nn_fs_dcb60(__int64* a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
     __int64 v29;
   } v24_;
 
-  v17 = COERCE_AS(__typeof__(v17),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v17 = COERCE_AS(__typeof__(v17), (unsigned long long)(a2));
   v5 = a1 + 1;
   v6 = *a1;
   v20_.v23 = *a1;

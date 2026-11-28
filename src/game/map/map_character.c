@@ -740,16 +740,19 @@ __int64 game_map_MapCharacter_Create_lambda0_Invoke(__int64 a1, float* a2)
 {
   __int64 v2;
   __int64 v3;
+  float v4;
 
   v2 = *(_QWORD*)(a1 + 16);
   if (v2 == 0) {
     return 0;
   }
+  v4 = *(volatile float*)a2;
   v3 = *(_QWORD*)(a1 + 24);
   if (*(_QWORD*)(v2 + 8) == -1 || v3 == 0) {
     return 0;
   }
-  GameRoutine_1084940(v3, 0, *a2);
+  (void)*(volatile __int64*)(v2 + 8);
+  GameRoutine_1084940(v3, 0, v4);
   return 1;
 }
 

@@ -6,10 +6,10 @@ _QWORD* GameRoutine_2abdc0(_QWORD* result);
 extern _UNKNOWN GameData_219d128;
 extern __int64 GameData_219d130;
 void* SequenceSoundPlayer_2910d0();
-_QWORD* nn_atk_detail_2911a0();
+_QWORD* nn_atk_detail_2911a0(__int64 a1, __int64 a2, __int64 a3);
 __int64 nn_atk_detail_2abbc0(__int64 a1);
 
-_QWORD* nn_atk_detail_2911a0()
+_QWORD* nn_atk_detail_2911a0(__int64 a1, __int64 a2, __int64 a3)
 {
   _QWORD* v0;
   _QWORD* result;
@@ -22,7 +22,8 @@ _QWORD* nn_atk_detail_2911a0()
     result = v0;
     do {
       v2 = (_QWORD*)result[1];
-      (*(void (**)(void*))(*(result - 1) + 16LL))((void*)(result - 1));
+      (*(void (**)(void*, __int64, __int64))(*(result - 1) + 16LL))(
+          (void*)(result - 1), a2, a2 + a3);
       SequenceSoundPlayer_2910d0();
       result = v2;
     } while (v2 != (_QWORD*)&GameData_219d128);

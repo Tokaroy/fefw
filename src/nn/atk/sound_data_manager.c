@@ -26,11 +26,14 @@ __int64 SoundDataManager_27baa0(__int64 a1, unsigned int a2);
 __int64 SoundDataManager_Unknown3(__int64 a1, unsigned int a2, __int64 a3);
 __int64 SoundDataManager_27bb30(__int64 a1, unsigned int a2, __int64 a3);
 __int64 SoundDataManager_Unknown4(__int64 a1, unsigned int a2);
-__int64 SoundDataManager_287ff0(__int64 a1);
+__int64 SoundDataManager_287ff0(__int64 a1, __int64 a2);
 __int64 SoundDataManager_Unknown3_27bb80(__int64 a1, unsigned int a2);
 __int64 BaseNx_2a0820(__int64, __int64, __int64);
 __int64 BaseNx_2a0e80(__int64, _QWORD*);
 void* BaseNx_2a1860();
+_QWORD* BaseNx_283000(_QWORD* result, __int64);
+__int64 BaseNx_2830f0(__int64, __int64, unsigned int);
+__int64 SoundDataManager_27bbc0(__int64 a1, __int64 a2);
 
 __int64 SoundDataManager_27b710(__int64 a1, __int64 a2)
 {
@@ -248,13 +251,53 @@ __int64 SoundDataManager_Unknown3_27bb80(__int64 a1, unsigned int a2)
   }
 }
 
-__int64 SoundDataManager_287ff0(__int64 a1)
+__int64 SoundDataManager_27bbc0(__int64 a1, __int64 a2)
+{
+
+#pragma clang fp contract(on)
+
+  int v3;
+  unsigned int v4;
+  struct {
+    __int64 v6;
+    __int64 v7;
+  } v6_;
+  _QWORD v8[3];
+
+  if (a2 == 0) {
+    return 0;
+  }
+  memset(v8, 0, sizeof(v8));
+  BaseNx_283000(v8, a2);
+  v3 = *(_DWORD*)v8[0];
+  if (*(_DWORD*)v8[0] == 0) {
+    return 1;
+  }
+  v4 = 0;
+  while (1) {
+    v6_.v6 = 0;
+    v6_.v7 = 0;
+    if ((BaseNx_2830f0((__int64)v8, (__int64)&v6_.v6, v4) & 1) == 0 ||
+        v6_.v7 == 0) {
+      break;
+    }
+    (*(void (**)(__int64, _QWORD))(*(_QWORD*)a1 + 24LL))(a1,
+                                                         (unsigned int)v6_.v6);
+    if (v3 == ++v4) {
+      return 1;
+    }
+  }
+  return 0;
+}
+
+__int64 SoundDataManager_287ff0(__int64 a1, __int64 a2)
 {
   __int64 result;
 
   result = *(_QWORD*)(a1 + 8);
   if (result != 0) {
-    return (*(__int64 (**)(__int64))(*(_QWORD*)result + 16LL))(result);
+    return (*(__int64 (**)(__int64, __int64))(*(_QWORD*)result + 16LL))(result,
+                                                                        a2);
   }
   return result;
 }

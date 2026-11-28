@@ -77,7 +77,6 @@ __int64 GameRoutine_7dbc20_alt1(unsigned __int64,
 __int64 fw_memory_HeapManager_Allocate_alt1(
     __int64, __int64, __int64,
     unsigned int) __asm__("fw_memory_HeapManager_Allocate");
-__int64 game_Unit_GetParam_alt1(__int64) __asm__("game_Unit_GetParam");
 __int64 memcpy_alt1(__int64, __int64, unsigned __int64) __asm__("memcpy");
 __int64 nn_os_LockMutex_alt1(__int64) __asm__("nn_os_LockMutex");
 __int64 nn_os_UnlockMutex_alt1(__int64) __asm__("nn_os_UnlockMutex");
@@ -581,7 +580,7 @@ void game_gmap_anonymous_ProcGmapCycleExp_CalcExp_closure_Invoke(__int64 a1,
   v3 = *(_QWORD*)(a1 + 8);
   v4 = *a2;
   v73_.v76 = 5;
-  v5 = game_Unit_GetParam_alt1(v4);
+  v5 = game_Unit_GetParam(v4, (_QWORD)&v73_.v76, 1);
   if (v5 <= 1) {
     v13 = 0;
   }

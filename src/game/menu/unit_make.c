@@ -7,7 +7,7 @@
 __attribute__((swiftcall)) void GameRoutine_1560070(PSEUDO_X8, _QWORD, _QWORD);
 __int64 GameRoutine_14a1390(_QWORD, _QWORD);
 __int64 GameRoutine_14a1520(_QWORD, _QWORD);
-__int64 GameRoutine_14a3920(void);
+__int64 GameRoutine_14a3920(__int64);
 __int64 GameRoutine_155ca60(_QWORD);
 __int64 GameRoutine_155e140(_QWORD);
 __int64 GameRoutine_1562680(_QWORD, _QWORD, float);
@@ -177,6 +177,10 @@ __attribute__((swiftcall)) void GameHr_1366ac0(PSEUDO_X8, __int64, __int64);
 __attribute__((swiftcall)) void game_1366bd0(PSEUDO_X8, __int64, __int64,
                                              __int64);
 void UnitMake_162e480(_QWORD* a1);
+_QWORD* game_menu_1631660(_QWORD*, char, char);
+__int64 LayoutAccessor_1562680_alt1(__int64 result, const char*, float);
+__int64 UnitMake_1633490_alt2(__int64 result);
+__int64 UnitMake_1632800(__int64 result, int a2);
 
 void UnitMake_162e480(_QWORD* a1)
 {
@@ -1628,7 +1632,7 @@ __int64* UnitMake_1631b00(__int64* result, int a2)
             }
           }
         }
-        GameRoutine_14a3920();
+        GameRoutine_14a3920((__int64)result);
         result = (__int64*)GameRoutine_14a1520(&v2[2 * v4], 1);
         v5 = GameData_1a834a0;
       }
@@ -1854,6 +1858,51 @@ __int64 UnitMake_16325f0(__int64 result, char a2, char a3)
     }
     else if ((*(_WORD*)(v8 + 136) & 1) == 0) {
       return GameRoutine_657a50(v8, 1);
+    }
+  }
+  return result;
+}
+
+__int64 UnitMake_1632800(__int64 result, int a2)
+{
+
+#pragma clang fp contract(on)
+
+  __int64 v2;
+  int v3;
+  unsigned int v4;
+  char v5;
+  __int64 v6;
+  __int64 v7;
+  __int64 v8;
+  __int64 v9;
+
+  v2 = *(int*)(result + 152);
+  v3 = *(_DWORD*)(result + 156 + 4 * v2);
+  if (v3 != a2) {
+    *(_DWORD*)(result + 156 + 4 * v2) = a2;
+    v4 = v2 - 1;
+    v5 = *(_DWORD*)(result + 156) != 0 ? 2 : 1;
+    *(_BYTE*)(result + 276) = v5;
+    if (v4 <= 3) {
+      if ((v3 & 0x80000000) == 0) {
+        v6 = GameData_2233d70;
+        if (GameData_2233d70 != 0 &&
+            (*(_BYTE*)(GameData_2233d70 + 221) & 1) == 0) {
+          v7 = result;
+          LayoutAccessor_1562680_alt1(*(_QWORD*)(GameData_2233d70 + 160),
+                                      "Face_Switch", 0x1.0000000000000p+0f);
+          result = v7;
+          *(_BYTE*)(v6 + 221) = 1;
+        }
+        v8 = result;
+        UnitMake_16328c0(result);
+        v5 = *(_BYTE*)(v8 + 276);
+        result = v8;
+      }
+      v9 = result;
+      game_menu_1631660((_QWORD*)result, v5, 0);
+      return UnitMake_1633490_alt2(v9);
     }
   }
   return result;

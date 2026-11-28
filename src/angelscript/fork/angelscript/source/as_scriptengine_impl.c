@@ -21,6 +21,12 @@ bool GameRoutine_2606c0(__int64, __int64, __int64, __int64, __int64, __int64,
 void GameRoutine_1cf860();
 __int64 asCScriptEngine_1d1000(_QWORD* a1, __int64 a2, __int64 a3, __int64 a4,
                                __int64* a5, __int64 a6, __int64 a7, __int64 a8);
+_QWORD* asCGeneric_asCGeneric(_QWORD* result, __int64, __int64, __int64,
+                              __int64);
+__int64 asCGeneric_Destroy_asCGeneric_1be220(_QWORD);
+__int64 asCGeneric_GetReturnPointer(__int64);
+__int64 angelscript_fork_angelscript_source_1cf860(__int64 a1, __int64 a2,
+                                                   unsigned int a3);
 
 __int64 asCScriptEngine_RegisterGlobalFunction_181f90(__int64 a1, char a2)
 {
@@ -212,6 +218,51 @@ LABEL_56:
     }
   }
   return result;
+}
+
+__int64 angelscript_fork_angelscript_source_1cf860(__int64 a1, __int64 a2,
+                                                   unsigned int a3)
+{
+  __int64 v3;
+  __int64 v4;
+  int v5;
+  int v7;
+  _QWORD* v8;
+  __int64 (*v9)(__int64);
+  _QWORD* v10;
+  __int64 v12;
+  _QWORD v13[7];
+
+  v3 = *(_QWORD*)(*(_QWORD*)(a1 + 1928) + 8LL * a3);
+  v4 = *(_QWORD*)(v3 + 344);
+  v5 = *(_DWORD*)(v4 + 12);
+  if (v5 == 6 | v5 == 8) {
+    v7 = *(_DWORD*)(v4 + 8);
+    v8 = (_QWORD*)(a2 + *(int*)(v4 + 68));
+    if (*(_BYTE*)(v4 + 72) == 1) {
+      v9 = *(__int64 (**)(__int64))v4;
+      v10 = (_QWORD*)(*v8 + (v7 >> 1));
+      if ((v7 & 1) == 0) {
+        return v9((__int64)v10);
+      }
+    }
+    else {
+      v9 = *(__int64 (**)(__int64))v4;
+      v10 = (_QWORD*)((char*)v8 + (v7 >> 1));
+      if ((v7 & 1) == 0) {
+        return v9((__int64)v10);
+      }
+    }
+    return (*(__int64 (**)(_QWORD*))((char*)v9 + *v10))(v10);
+  }
+  if (v5 != 14) {
+    return (*(__int64 (**)(__int64))v4)(a2);
+  }
+  asCGeneric_asCGeneric(v13, a1, v3, a2, 0);
+  (*(void (**)(_QWORD*))v4)(v13);
+  v12 = *(_QWORD*)asCGeneric_GetReturnPointer((__int64)v13);
+  asCGeneric_Destroy_asCGeneric_1be220(v13);
+  return v12;
 }
 
 __int64 asCScriptEngine_1d1000(_QWORD* a1, __int64 a2, __int64 a3, __int64 a4,

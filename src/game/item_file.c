@@ -59,7 +59,6 @@ __int64 ItemFile_DeletingDestructor_6ef1b0(_QWORD* a1);
 __int64 ItemFile_Destructor(_QWORD* a1);
 __int64 ItemFile_DeletingDestructor_6ef2e0(_QWORD* a1);
 __int64 GameHr_6f1340(__int64 result, __int64*, __int64, char);
-__int64 GameRoutine_2b0_alt1() __asm__("GameRoutine_2b0");
 __int64 Resources_66bfc0_alt1(unsigned __int64*) __asm__("Resources_66bfc0");
 __int64 fw_memory_HeapManager_Allocate_alt1(
     __int64, __int64, __int64,
@@ -906,7 +905,9 @@ LABEL_173:
               GameData_21ca320 = 0;
               GameData_21ca328 = 0;
               GameData_21ca318 = 0;
-              GameRoutine_2b0_alt1();
+              GameRoutine_2b0((__int64)GameRoutine_6ed500,
+                              (__int64)&GameData_21ca318,
+                              (__int64)&GameData_1f50948);
               __cxa_guard_release_alt1((__int64)&GameData_21ca350);
               v3 = v203;
             }

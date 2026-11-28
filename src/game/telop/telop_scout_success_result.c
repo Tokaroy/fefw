@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_136a920(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_136afb0(_QWORD, _QWORD);
+__int64 GameRoutine_136afb0(_QWORD, _QWORD, const char*);
 __int64 GameRoutine_156c5d0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1760e40(__int64, unsigned int);
 __int64 GameRoutine_1840a20(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
@@ -187,7 +187,8 @@ __int64 TelopScoutSuccessResult_Unknown57(__int64 a1)
       if (v14 != 0) {
         v18 = (_BYTE*)v17[6];
         if (v18 != nullptr && *v18 != 0) {
-          result = GameRoutine_136afb0(ui_Manager_instance_ + 1264, 5);
+          result =
+              GameRoutine_136afb0(ui_Manager_instance_ + 1264, 5, (char*)v18);
           if ((result & 1) != 0) {
             return GameRoutine_136a920(ui_Manager_instance_ + 1264, v14, 0, 5,
                                        v17[6]);

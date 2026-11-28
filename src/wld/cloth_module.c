@@ -230,7 +230,9 @@ void wld_ClothModule_ClothModule_lambda0_Invoke(__int64 a1, float32x4_t a2,
 
   v7 = *(_QWORD*)(a1 + 8);
   if (*(_BYTE*)(v7 + 16) == 1) {
-    ((uint32_t*)&a2)[0] = *(_DWORD*)(as_g_base_frame_counter + 156);
+    // The ldr into s0 clears the upper lanes.
+    a2 = vreinterpretq_f32_u32(
+        (uint32x4_t){*(_DWORD*)(as_g_base_frame_counter + 156)});
     GameRoutine_a58fe0(v7 + 24, *(_QWORD*)(v7 + 72), *(float32x4_t**)(v7 + 80),
                        *(_BYTE*)(v7 + 96), a2, a3, a4, a5, a6, a7);
   }

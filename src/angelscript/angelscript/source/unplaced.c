@@ -18,7 +18,7 @@ __int64 asCBuilder_RegisterTypesFromScript(__int64 result, __int64, __int64,
 __int64 asCBuilder_RegisterVirtualProperty(__int64, __int64, __int64, __int64,
                                            char, char, __int64, char);
 __int64 asCContext_PopCallState(__int64);
-__int64 asCDataType_GetSizeInMemoryDWords();
+__int64 asCDataType_GetSizeInMemoryDWords(__int64);
 __int64 asCParser_Destroy_asCParser(__int64);
 __int64 asCParser_GetScriptNode(_QWORD);
 __int64 asCParser_ParseScript_202170(unsigned __int8*, __int64);
@@ -136,7 +136,7 @@ LABEL_26:
   *(_QWORD*)(a1 + 536) = *(_QWORD*)(v5 + 56);
   *(_QWORD*)(a1 + 544) = *(_QWORD*)(v5 + 64);
   if (asCScriptFunction_DoesReturnOnStack(v14)) {
-    v16 = asCDataType_GetSizeInMemoryDWords();
+    v16 = asCDataType_GetSizeInMemoryDWords(*(_QWORD*)(a1 + 184) + 96LL);
   }
   else {
     v16 = 0;

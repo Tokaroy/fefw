@@ -37,7 +37,7 @@ __int64 std___1___shared_weak_count___release_weak(__int64);
 __int64 std___1___shared_weak_count_lock(__int64);
 __int64 ui_LayoutAccessor_FindPane(__int64*, __int64);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* LayoutAccessor_1562060(char* result, __int64, const char*);
 extern _UNKNOWN* GameData_212da30;
 extern __int64* GameData_212d670[3];
@@ -56,7 +56,7 @@ __int64 game_156c910(__int64 result, const char*, int, ...);
 __int64 GameSubquestData_125b8e0_alt2(_QWORD*, const char*, unsigned __int8);
 void Manager_a51e10(__int64, unsigned int, int, int);
 void game_156c5d0(__int64, __int64, char);
-char* task_a4dbe0(__int64, const char*, char);
+char* task_a4dbe0(__int64, const char*, char, void*);
 
 __int64 LessonMenuItem_ACall(_QWORD* a1)
 {
@@ -408,7 +408,7 @@ __int64 LessonMenuItem_DrawText(_QWORD* a1)
     v51_.v71 = 8;
     v51_.v57 = -65529;
     v51_.v58 = -65528;
-    v23 = task_a4dbe0(v22, v20, 0);
+    v23 = task_a4dbe0(v22, v20, 0, &v51_.v53);
     if (v23 != nullptr) {
       v24 = (__int64)v23;
       v25 = ui_LayoutAccessor_FindTextBox((__int64*)v4, (__int64)"T_Type");
@@ -546,10 +546,10 @@ LABEL_60:
   v44 = v49;
   if (v49 == nullptr) {
   LABEL_64:
-  }
-  {
-    v44 = ui_LayoutAccessor_empty__ptr[0];
-    __asm__ volatile("" ::"r"(v44));
+    {
+      v44 = ui_LayoutAccessor_empty__ptr[0];
+      __asm__ volatile("" ::"r"(v44));
+    }
   }
 LABEL_65:
   LayoutAccessor_1560070((void*)(&v51_.v51), v44, "L_State");

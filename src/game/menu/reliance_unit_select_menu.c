@@ -10,14 +10,14 @@ extern __int64 fw_memory_g_heap_manager_ptr;
 _QWORD* RelianceUnitSelectMenu_184f060(__int64 a1, unsigned int a2);
 __attribute__((swiftcall)) void GameRoutine_1560070(PSEUDO_X8, _QWORD, _QWORD);
 __int64 GameRoutine_149e3e0(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_15997d0(_QWORD);
+__int64 GameRoutine_15997d0(_QWORD, __int64, char);
 __int64 GameRoutine_906440(_QWORD, _QWORD);
 __int64 UnitUtil_12122d0(_QWORD);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_GameVariableTable_Find(_QWORD, _QWORD);
 __int64 game_GetHero(_QWORD);
 __int64 game_UnitPool_GetFirst(_QWORD);
-__int64 game_menu_UnitGridSelectMenu_Unknown88(void);
+__int64 game_menu_UnitGridSelectMenu_Unknown88(__int64);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
@@ -454,12 +454,16 @@ __int64 RelianceUnitSelectMenu_184fb20(__int64 a1)
   __int64 v4;
   __int64 v5;
   __int64 v6;
+  __int64 v7;
+  __int64 v8;
+  __int64 v9;
 
-  game_menu_UnitGridSelectMenu_Unknown88();
+  game_menu_UnitGridSelectMenu_Unknown88(a1);
   result = *(_QWORD*)(a1 + 336);
   if (result != 0) {
     result = __dynamic_cast(result, GameData_212e008[0], &GameData_20e8388, 0);
     if (result != 0) {
+      v7 = result;
       GameRoutine_1560070((void*)&v5, a1 + 848, "L_UnitInfoDetail");
       result = v6;
       if (v6 != 0) {
@@ -470,7 +474,13 @@ __int64 RelianceUnitSelectMenu_184fb20(__int64 a1)
           result = std___1___shared_weak_count___release_weak(v6);
         }
         if (v3 != 0 && v4 != 0) {
-          result = GameRoutine_15997d0(v4);
+          v8 = *(_QWORD*)(v7 + 88);
+          v9 = *(_QWORD*)(v8 + 440);
+          result = GameRoutine_15997d0(
+              v4, v8,
+              (v9 != 0 && *(_BYTE*)(v9 + 16) == 8) &
+                  (game_GameModeData_instance_ != 0 &&
+                   *(_DWORD*)(game_GameModeData_instance_ + 60) == 1));
         }
         else if (v3 == 0) {
           return result;

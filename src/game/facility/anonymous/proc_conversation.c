@@ -53,6 +53,7 @@ __attribute__((swiftcall)) void game_facility_144f120(PSEUDO_X8, __int64,
                                                       __int64);
 __int64 GameHr_14127e0(__int64, unsigned __int8*);
 __int64 SceneManager_138e5e0(__int64);
+__int64 SceneManager_138e5e0_alt1(__int64, int) __asm__("SceneManager_138e5e0");
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 __int64 memmove(__int64, __int64, unsigned __int64);
 char* game_util_Format(const char*, ...);
@@ -124,7 +125,7 @@ void game_facility_anonymous_ProcConversation_PlaySpecialTelop()
 
   v0 = (__int64*)GameData_212dce8;
   v1 = (char*)&v35_.v35 + 1;
-  v2 = SceneManager_138e5e0(*(_QWORD*)GameData_212dce8);
+  v2 = SceneManager_138e5e0_alt1(*(_QWORD*)GameData_212dce8, 0);
   if (v2 == 0) {
     goto LABEL_26;
   }
@@ -195,7 +196,7 @@ LABEL_21:
         *(_QWORD*)fw_memory_g_heap_manager_ptr + v12, (__int64)v35_.v37);
   }
 LABEL_26:
-  v13 = SceneManager_138e5e0(*v0);
+  v13 = SceneManager_138e5e0_alt1(*v0, 1);
   if (v13 == 0) {
     goto LABEL_51;
   }

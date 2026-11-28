@@ -18,7 +18,7 @@ extern __int128 SdkData_bb4ee0;
 extern _DWORD SdkData_c924c4[5];
 __int64 SdkRoutine_64b750(_QWORD, _QWORD, _QWORD);
 __int64 SdkRoutine_6859f0(_QWORD, _QWORD, _QWORD);
-__int64 SdkRoutine_6a0be0(void);
+__int64 SdkRoutine_6a0be0(__int64);
 
 int32x4_t SdkHr_681260(__int64* a1, unsigned __int16 a2)
 {
@@ -1158,7 +1158,7 @@ int32x4_t SdkHr_6a0500(__int64 a1, int a2, int a3, int a4)
   __int64* v9;
   int32x4_t result;
 
-  v7 = SdkRoutine_6a0be0();
+  v7 = SdkRoutine_6a0be0(a1);
   v8 = *(_QWORD*)v7;
   v9 = (__int64*)v7;
   if ((unsigned __int64)(*(_QWORD*)v7 + 172LL) > *(_QWORD*)(v7 + 8)) {

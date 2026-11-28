@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_1562cf0(_QWORD, _QWORD);
-__int64 GameRoutine_18607b0(void);
+__int64 GameRoutine_18607b0(_QWORD*);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 __int64 std___1___shared_weak_count_lock(_QWORD);
 extern __int64 game_gmap_GmapClock_instance_;
@@ -43,7 +43,7 @@ __int64 BreedingRideMenuItem_Unknown55(_QWORD* a1)
   const char* v6;
   __int16* v7;
 
-  GameRoutine_18607b0();
+  GameRoutine_18607b0(a1);
   result = a1[7];
   if (result != 0) {
     result = std___1___shared_weak_count_lock(result);

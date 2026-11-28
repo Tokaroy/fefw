@@ -243,8 +243,7 @@ void ModelEmitter_Unknown2(__int64 a1, __int64* a2)
   } v84_;
   _QWORD v91[4];
 
-  v33 = COERCE_AS(__typeof__(v33),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v33 = COERCE_AS(__typeof__(v33), (unsigned long long)(a2));
   v2 = *a2;
   v5 = (__int64*)fw_memory_g_heap_manager_ptr;
   v6 = fw_memory_HeapManager_Allocate_alt1(

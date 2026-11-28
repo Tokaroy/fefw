@@ -144,8 +144,7 @@ void* NgxHr_66c80(__int64 a1, __int64 a2, unsigned int a3, __int64* a4,
   __int64 v63;
   __int64 v64;
   __int64 v65;
-  _QWORD v66[2];
-  __int64 v67;
+  _QWORD v66[3];
 
   v16 = a3;
   if (a3 > 5) {
@@ -181,7 +180,7 @@ void* NgxHr_66c80(__int64 a1, __int64 a2, unsigned int a3, __int64* a4,
     v16 = v62;
     v22 = (char*)v35;
     v66[1] = v21;
-    v67 = v35;
+    v66[2] = (_QWORD)(v35);
     v66[0] = v36;
   LABEL_26:
     NgxRoutine_e3100(v22, v19, v21);
@@ -224,7 +223,7 @@ LABEL_9:
   NgxRoutine_baf10(v25);
   if ((v66[0] & 1) != 0) {
   LABEL_12:
-    NgxRoutine_430(v67, v66[0] & 0xFFFFFFFFFFFFFFFELL);
+    NgxRoutine_430(((__int64)v66[2]), v66[0] & 0xFFFFFFFFFFFFFFFELL);
   }
 LABEL_13:
   *(_QWORD*)(a1 + 320) = 0;
@@ -514,8 +513,7 @@ _QWORD* NgxHr_b3b40(__int64 a1)
   __int64 v19;
   __int64 v20;
   __int64 v21;
-  _QWORD v22[2];
-  char* v23;
+  _QWORD v22[3];
   __int64* v24;
 
   v1 = *(_QWORD*)(a1 + 8);
@@ -559,7 +557,7 @@ _QWORD* NgxHr_b3b40(__int64 a1)
       }
       v16 = (char*)NgxRoutine_420(v17);
       v22[1] = v15;
-      v23 = v16;
+      v22[2] = (_QWORD)(v16);
       v22[0] = v17 | 1;
     LABEL_21:
       NgxRoutine_e3120(v16, v11, v15);
@@ -590,7 +588,8 @@ _QWORD* NgxHr_b3b40(__int64 a1)
         goto LABEL_12;
       }
     LABEL_27:
-      result = (_QWORD*)NgxRoutine_430(v23, v22[0] & 0xFFFFFFFFFFFFFFFELL);
+      result = (_QWORD*)NgxRoutine_430(((char*)v22[2]),
+                                       v22[0] & 0xFFFFFFFFFFFFFFFELL);
       goto LABEL_12;
     }
     (*(void (**)(__int64))(*(_QWORD*)v21 + 16LL))(v21);
@@ -1817,7 +1816,8 @@ __int64* NgxHr_beb00(__int64* result, __int64 a2, __int64* a3)
     if (v7 != 0) {
       NgxRoutine_bf2e0_alt1(a3, (__int64)": ", 2u);
     }
-    (*(void (**)(__int64))(**(_QWORD**)(a2 + 8) + 48LL))(*(_QWORD*)(a2 + 8));
+    (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64, int))(
+        **(_QWORD**)(a2 + 8) + 48LL))(&v13_, *(_QWORD*)(a2 + 8), *(_DWORD*)a2);
     if ((v13_.v13[0] & 1) != 0) {
       v8 = v13_.v14;
     }

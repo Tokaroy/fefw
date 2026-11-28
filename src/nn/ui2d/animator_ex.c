@@ -7,10 +7,10 @@ __int64 AnimTransformBasic_56e6c0(_QWORD);
 __int64 AnimTransformBasic_570f40(_QWORD);
 __int64 AnimTransformBasic_570f60(_QWORD);
 __int64 GameRoutine_56e670(_QWORD);
-__int64 GameRoutine_56e690(void);
+__int64 GameRoutine_56e690(__int64, __int64);
 __int64 GameRoutine_578d60(__int64, __int64);
 __int64 GameRoutine_5825a0(__int64 result, float);
-__int64 GameRoutine_5825c0(void);
+__int64 GameRoutine_5825c0(__int64);
 float GameRoutine_582600(__int64);
 __int64 AnimatorEx_Unknown4(__int64 a1, char a2);
 __int64 AnimatorEx_584880(_QWORD* a1, __int64 a2, __int64 a3, __int64 a4,
@@ -28,6 +28,7 @@ __int64 GameRoutine_56e670_alt1(__int64) __asm__("GameRoutine_56e670");
 extern int* GameData_2136208[16];
 __int64 AnimatorEx_Unknown34(__int64 a1, unsigned int a2, float a3);
 __int64 AnimatorEx_Unknown35(__int64 a1);
+__int64 nn_ui2d_584ba0(float* a1, float a2, float a3);
 
 __int64 AnimatorEx_Unknown4(__int64 a1, char a2)
 {
@@ -36,7 +37,7 @@ __int64 AnimatorEx_Unknown4(__int64 a1, char a2)
   __int64 v6;
   __int64 v7;
 
-  result = GameRoutine_56e690();
+  result = GameRoutine_56e690(a1, ((__int64)(a2)));
   if ((a2 & 1) != 0) {
     if (*(_QWORD*)(a1 + 80) == a1 + 72) {
       v5 = *(_QWORD*)(*(_QWORD*)(a1 + 88) + 96LL);
@@ -158,6 +159,19 @@ __int64 AnimatorEx_Unknown25(__int64 a1, int a2, float a3)
       *(_QWORD*)(*(_QWORD*)(a1 + 88) + 96LL), 1, a1);
 }
 
+__int64 nn_ui2d_584ba0(float* a1, float a2, float a3)
+{
+
+#pragma clang fp contract(on)
+
+#pragma clang fp contract(off)
+  __int64 v3;
+
+  v3 = *(_QWORD*)a1;
+  a1[8] = a2;
+  return (*(__int64 (**)(float*, float))(v3 + 200))(a1, a3);
+}
+
 __int64 AnimatorEx_Unknown34(__int64 a1, unsigned int a2, float a3)
 {
 
@@ -198,7 +212,7 @@ __int64 AnimatorEx_Unknown26(_QWORD* a1, float a2)
 
 __int64 AnimatorEx_Unknown27(_QWORD* a1)
 {
-  GameRoutine_5825c0();
+  GameRoutine_5825c0((__int64)a1);
   (*(void (**)(_QWORD*, __int64))(*a1 + 32LL))(a1, 1);
   return (*(__int64 (**)(_QWORD, __int64, _QWORD*))(
       **(_QWORD**)(a1[11] + 96LL) + 120LL))(*(_QWORD*)(a1[11] + 96LL), 3, a1);

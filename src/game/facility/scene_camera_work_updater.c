@@ -2052,8 +2052,8 @@ LABEL_23:
   if (v20 != 0) {
     if (v20 == v19) {
       v13[8] = v13 + 4;
-      (*(void (**)(_QWORD))(**(_QWORD**)(v19 + 32) + 24LL))(
-          *(_QWORD*)(v19 + 32));
+      (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(v19 + 32) + 24LL))(
+          *(_QWORD*)(v19 + 32), v13 + 4);
     }
     else {
       v13[8] = (*(__int64 (**)(__int64))(*(_QWORD*)v20 + 16LL))(v20);

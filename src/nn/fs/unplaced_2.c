@@ -624,14 +624,12 @@ __int64 nn_fs_118da0(__int64 a1)
 {
   __int64 result;
   __int64 v2;
-  __int64 v3;
   char v4[64];
   _QWORD v5[2];
   _QWORD v6[3];
   char v7[56];
   _QWORD v8[2];
   __int64 v9;
-  __int64 vars0;
 
   strcpy(v7, "Error: FS Access Log failed to allocate memory.\n");
   if ((SdkData_eafa2c & 2) != 0) {
@@ -654,8 +652,6 @@ __int64 nn_fs_118da0(__int64 a1)
     }
     LODWORD(v8[0]) = 1752066;
     v2 = nn_diag_detail_AbortImpl_plt_858db0(v8);
-    v6[1] = &vars0;
-    v6[2] = v3;
     v6[0] = 0;
     strcpy(v4, "Error: FS Access Log to SD Card failed to allocate memory.\n");
     nn_fs_detail_GetFileSystemProxyServiceObject_plt((void*)v6, v2);
@@ -2037,8 +2033,7 @@ __int64 nn_fs_EnableIndividualFileDataCache(void* this_, const char* a2,
   size_t v24;
   const char* v25;
 
-  v12 = COERCE_AS(__typeof__(v12),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v12 = COERCE_AS(__typeof__(v12), (unsigned long long)(a2));
   v25 = a2;
   v23 = 0;
   v24 = a3;
@@ -2728,8 +2723,7 @@ __int64 nn_fs_EnsureApplicationSaveData(__int64* a1, __int64 a2, __int64* a3,
     __int64 v67;
   } v56_;
 
-  v10 = COERCE_AS(__typeof__(v10),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v10 = COERCE_AS(__typeof__(v10), (unsigned long long)(a2));
   v51 = a2;
   if (a1 != nullptr) {
     v50 = nullptr;

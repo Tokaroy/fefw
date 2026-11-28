@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_163fd00(void);
+__int64 GameRoutine_163fd00(__int64);
 __int64 GameRoutine_657850(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 extern _UNKNOWN* GameData_21319e0;
@@ -27,7 +27,7 @@ __int64 BanquetMenuItem_ACall(_QWORD* a1)
   }
   v4 = fw_memory_HeapManager_Allocate(*(_QWORD*)fw_memory_g_heap_manager_ptr,
                                       448, 16, 0);
-  GameRoutine_163fd00();
+  GameRoutine_163fd00(v4);
   GameRoutine_657850(v4, GameData_21319e0, "GmapBanquetMenu", 1, v3);
   return 9;
 }

@@ -238,6 +238,7 @@ LegionStateBattleNonTarget_Unknown6(PSEUDO_X8 x8_, __int64 a1)
                                 memory_order_relaxed);
       v29 = *(_QWORD*)(v27 + 40);
       if (*(_QWORD*)(v28 + 8) != -1 && v29 != 0) {
+        (void)*(volatile __int64*)(v28 + 8);
         v31 = *(_QWORD*)(v29 + 80);
         if (v31 != 0) {
           v32 = *(_QWORD*)(v31 + 8) == -1 || *(_QWORD*)(v29 + 88) == 0;
@@ -272,7 +273,9 @@ LABEL_35:
                             memory_order_relaxed);
   v35 = *(_QWORD*)(v33 + 40);
   v36 = *(_QWORD*)(v34 + 8) == -1 || v35 == 0;
-  if (v36 || (v37 = *(_QWORD*)(v35 + 80)) == 0 ||
+  if (v36 ||
+      ((void)*(volatile __int64*)(v34 + 8),
+       (v37 = *(_QWORD*)(v35 + 80)) == 0) ||
       (*(_QWORD*)(v37 + 8) != -1 ? (v38 = *(_QWORD*)(v35 + 88) == 0)
                                  : (v38 = true),
        v38)) {

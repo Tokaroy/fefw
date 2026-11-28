@@ -80,7 +80,8 @@ __int64 VibrationGroup_Destructor(__int64 result)
   if (v4 != 0) {
     v6 = *snd_g_memory_ptr[0];
     *(_QWORD*)(v1 + 40) = v4;
-    result = (*(__int64 (**)(__int64))(*(_QWORD*)v6 + 24LL))(v6);
+    result = (*(__int64 (**)(__int64, __int64))(*(_QWORD*)v6 + 24LL))(
+        v6, (__int64)v4);
   }
   v7 = *(_QWORD*)(v1 + 8);
   if (v7 != 0) {
@@ -219,7 +220,7 @@ __n128 VibrationGroup_13e780(__int64 a1, char* a2)
   LABEL_18:
     v20 = *v12;
     v24_.v28 = v19;
-    (*(void (**)(__int64))(*(_QWORD*)v20 + 24LL))(v20);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v20 + 24LL))(v20, (__int64)v19);
     goto LABEL_19;
   }
   v6 = 0xAAAAAAAAAAAAAAABLL * (v5 >> 4);

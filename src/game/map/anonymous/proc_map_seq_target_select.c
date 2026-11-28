@@ -55,7 +55,7 @@ extern __int64 GameData_21cd0e8;
 extern __int64 GameData_21cd108;
 extern __int64 GameData_21cf830;
 extern __int64 GameData_21d3f58;
-long double Height_7c4d10(_QWORD, float);
+long double Height_7c4d10(_QWORD, float, float);
 __attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, _QWORD, _QWORD,
                                                _QWORD, _QWORD, _QWORD, _QWORD,
                                                double, float);
@@ -109,7 +109,7 @@ float game_map_anonymous_ProcMapSeqTargetSelect_UpdateFocus_closure_Invoke(
       v10 = (float)(v3 + 2 * **(_DWORD**)(a1 + 24)) * 2.5;
       v6 = a1;
       v7 = Height_7c4d10(*(_QWORD*)(GameData_21ca2e8 + 61456),
-                         (float)(v3 + 2 * **(_DWORD**)(a1 + 16)) * 2.5);
+                         (float)(v3 + 2 * **(_DWORD**)(a1 + 16)) * 2.5, v10);
       v5 = v10;
       a1 = v6;
     }

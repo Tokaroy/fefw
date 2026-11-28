@@ -9,7 +9,7 @@ __int64 GameRoutine_95e0e0(_QWORD, _QWORD);
 __int64 GameRoutine_95f930(_QWORD, _QWORD, _QWORD);
 __int64 GameVariable_828dc0(_QWORD, _QWORD, _QWORD);
 __int64 game_149e9e0(_QWORD);
-__int64 game_UnitItemList_Find_70f780(_QWORD);
+__int64 game_UnitItemList_Find_70f780(_QWORD, __int64);
 __int64 game_Unit_RemoveItem(_QWORD, _QWORD);
 __int64 game_Unit_RollPercent(_QWORD, _QWORD);
 __int64 nn_os_LockMutex(_QWORD);
@@ -62,7 +62,9 @@ __int64 ui_control_8b7900(__int64 a1)
     *(_DWORD*)(*GameData_212dcd0 + 32) = -1;
   }
   if (*(_QWORD*)(*(_QWORD*)(a1 + 160) + 480LL) != 0) {
-    v3 = game_UnitItemList_Find_70f780(*(_QWORD*)(a1 + 152) + 828LL);
+    v3 = game_UnitItemList_Find_70f780(
+        *(_QWORD*)(a1 + 152) + 828LL,
+        (*(_QWORD*)(*(_QWORD*)(a1 + 160) + 480LL)));
     if ((v3 & 0x80000000) != 0) {
       v12 = *(_QWORD*)(a1 + 160);
       v33 = 0;

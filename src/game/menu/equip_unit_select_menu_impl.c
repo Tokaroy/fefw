@@ -3,8 +3,8 @@
 #pragma GCC visibility push(hidden)
 
 __attribute__((swiftcall)) void GameRoutine_1560070(PSEUDO_X8, _QWORD, _QWORD);
-__int64 Alignment_56b600(void);
-__int64 ControlCreator_13633c0(void);
+__int64 Alignment_56b600(__int64);
+__int64 ControlCreator_13633c0(__int64);
 __int64 GameRoutine_1574c20(_QWORD);
 __int64 GameRoutine_1574d80(_QWORD, _QWORD);
 __int64 GameRoutine_1593d90(_QWORD, _QWORD);
@@ -618,7 +618,7 @@ __int64 EquipUnitSelectMenu_16cdaa0(_QWORD* a1, _QWORD* a2)
             if (v29 != 0) {
               v30 = v29;
               if (*v6 != 0) {
-                ControlCreator_13633c0();
+                ControlCreator_13633c0(*v6);
               }
               if (atomic_fetch_add((atomic_ullong* volatile)(v30 + 8),
                                    0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -629,7 +629,7 @@ __int64 EquipUnitSelectMenu_16cdaa0(_QWORD* a1, _QWORD* a2)
           }
           result = ui_LayoutAccessor_FindAlignment(v6, "A_KeyHelp");
           if (result != 0) {
-            result = Alignment_56b600();
+            result = Alignment_56b600(result);
           }
           goto LABEL_70;
         }

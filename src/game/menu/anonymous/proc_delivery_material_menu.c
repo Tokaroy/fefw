@@ -6,7 +6,7 @@ __attribute__((swiftcall)) void GameRoutine_1560070(PSEUDO_X8, _QWORD, _QWORD);
 __int64 GameRoutine_15d2910(_QWORD, _QWORD);
 __int64 GameRoutine_17a1f20(_QWORD, _QWORD);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 game_menu_BasicMenu_Unknown96(void);
+__int64 game_menu_BasicMenu_Unknown96(__int64);
 __int64 std___1___shared_weak_count___release_weak();
 __int64 std___1___shared_weak_count_lock(_QWORD);
 extern __int64 GameData_20cd4c8;
@@ -90,7 +90,7 @@ __int64 memcpy(__int64, __int64, unsigned __int64);
 __int64 ui_LayoutAccessor_FindTextBox_alt1(__int64*, const char*) __asm__(
     "ui_LayoutAccessor_FindTextBox");
 __int64 ui_LayoutAccessor_SetPaneVisible(__int64 result, const char*, char);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 extern __int64 (*GameData_20cd4f0[])();
 extern __int64 (*GameData_20cd570[])();
 extern __int64 (*GameData_20cd5e0[])();
@@ -219,7 +219,7 @@ __int64 ProcDeliveryMaterialMenu_Unknown85(__int64 a1)
   v24_.v45 = 8;
   v24_.v31 = -65529;
   v24_.v32 = -65528;
-  v7 = GameRoutine_a4dbe0(v6, v5, 0);
+  v7 = GameRoutine_a4dbe0(v6, v5, 0, &v24_.v27);
   if (v7 != nullptr) {
     v8 = (__int64)v7;
     v9 = ui_LayoutAccessor_FindTextBox_alt1((__int64*)(a1 + 952), "T_Title");
@@ -345,7 +345,7 @@ void ProcDeliveryMaterialMenu_Unknown88(__int64 a1)
 
 __int64 ProcDeliveryMaterialMenu_Unknown96(_QWORD* a1)
 {
-  game_menu_BasicMenu_Unknown96();
+  game_menu_BasicMenu_Unknown96((__int64)a1);
   if ((*(unsigned int (**)(_QWORD*))(*a1 + 168LL))(a1)-8 <= 0xFFFFFFF9) {
     (*(void (**)(_QWORD*))(a1[132] + 96LL))(a1 + 132);
   }

@@ -110,12 +110,14 @@ _QWORD* FileStreamManager_Destructor(_QWORD* result)
   if (*v9 != 0) {
     v20 = *v5;
     v1[5] = *v9;
-    result = (_QWORD*)(*(__int64 (**)(__int64))(*(_QWORD*)v20 + 24LL))(v20);
+    result = (_QWORD*)(*(__int64 (**)(__int64, __int64))(*(_QWORD*)v20 + 24LL))(
+        v20, (__int64)(*v9));
   }
   if (*v4 != 0) {
     v21 = *v5;
     v1[2] = *v4;
-    return (_QWORD*)(*(__int64 (**)(__int64))(*(_QWORD*)v21 + 24LL))(v21);
+    return (_QWORD*)(*(__int64 (**)(__int64, __int64))(*(_QWORD*)v21 + 24LL))(
+        v21, (__int64)(*v4));
   }
   return result;
 }

@@ -94,6 +94,8 @@ __int64 std___1___shared_weak_count_lock(__int64);
 extern __int64 (*GameData_211a4e0[])();
 extern __int64 GameData_21f4000;
 void game_facility_anonymous_ProcDivinationSceneVisitor_PrepareScene();
+void game_facility_anonymous_196ace0(__int64, unsigned __int8);
+void game_facility_anonymous_1968f00(__int64 a1);
 
 void game_facility_anonymous_ProcDivinationSceneVisitor_PrepareScene()
 {
@@ -167,6 +169,14 @@ void game_facility_anonymous_ProcDivinationSceneVisitor_PrepareScene()
       }
     }
   }
+}
+
+void game_facility_anonymous_1968f00(__int64 a1)
+{
+
+#pragma clang fp contract(on)
+
+  game_facility_anonymous_196ace0(a1, *(_BYTE*)(a1 + 240));
 }
 
 __attribute__((swiftcall)) void

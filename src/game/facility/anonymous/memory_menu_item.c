@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 TitleMenuItem_169ebd0(void);
+__int64 TitleMenuItem_169ebd0(_QWORD*);
 __int64 game_facility_anonymous_MemoryMenuItem_ACall_closure_Invoke(__int64 a1,
                                                                     _QWORD* a2);
 _QWORD* BasicMenuCursor_16e0c00(_QWORD* result, __int64);
@@ -160,8 +160,11 @@ LABEL_16:
 __int64 game_facility_anonymous_MemoryMenuItem_ACall_closure_Invoke(__int64 a1,
                                                                     _QWORD* a2)
 {
-  *(_QWORD*)(*(_QWORD*)(a1 + 8) + 104LL) = *a2;
-  return TitleMenuItem_169ebd0();
+  _QWORD* v2;
+
+  v2 = *(_QWORD**)(a1 + 8);
+  v2[13] = *a2;
+  return TitleMenuItem_169ebd0(v2);
 }
 
 #pragma GCC visibility pop

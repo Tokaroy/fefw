@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameVariable_828dc0(_QWORD, _QWORD, _QWORD);
-__int64 game_HashString(void);
+__int64 game_HashString(__int64);
 extern _UNKNOWN GameData_1ad7c10;
 extern __int64 GameData_212d750;
 extern __int64 GameData_21c96e8;
@@ -128,7 +128,7 @@ __int64 game_gmap_anonymous_RecruitItem_ACall_closure_Invoke()
   }
   if ((*(_WORD*)(v4 + 544) & 0x80) == 0) {
     v10[1] = &GameData_1ad7c10;
-    v10[0] = game_HashString();
+    v10[0] = game_HashString((__int64)&GameData_1ad7c10);
     if (game_GameModeData_instance_ != 0) {
       GameVariable_828dc0(*(_QWORD*)(game_GameModeData_instance_ + 48), v10, 1);
     }

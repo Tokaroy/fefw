@@ -39,6 +39,30 @@ extern __int64 (*GameData_2108e48[])();
 extern __int64 game_g_frame_clock;
 __int64 omovie_MovieVideoRenderer_Initialize(__int64 a1, __int64 a2,
                                              unsigned int a3);
+__int64 gxc_NvnStateCache_BindBlendState(__int64 result, int);
+__int64 gxc_NvnStateCache_BindDepthStencilState(__int64 result, int);
+__int64 gxc_NvnStateCache_BindMultisampleState(__int64 result, int);
+__int64 gxc_NvnStateCache_BindPolygonState(__int64 result, int);
+__int64 gxc_NvnStateCache_ClearCommandList(_QWORD);
+__int64 gxc_NvnStateCache_Reset(__int64 result);
+__int64 gxc_NvnStateCache_SetCommandList(_QWORD, _QWORD);
+extern _UNKNOWN** GameData_212e778[2];
+extern _UNKNOWN** GameData_212e780;
+extern _UNKNOWN** GameData_2132110[9];
+extern _UNKNOWN** GameData_2132118[8];
+extern _UNKNOWN** GameData_2132120[7];
+extern _UNKNOWN** GameData_2132128[6];
+extern _UNKNOWN** GameData_2132130[5];
+extern _UNKNOWN** GameData_2132138[4];
+extern _UNKNOWN** GameData_2132140[3];
+extern _UNKNOWN** GameData_2132148[2];
+extern int GameData_21fdeb8;
+extern int GameData_21fdee0;
+extern int GameData_21fdf08;
+extern int GameData_21fdf14;
+void nn_diag_detail_AbortImpl_1a0a590_alt2();
+__int64 MovieVideoRenderer_18ce260(__int64 result, int a2, int a3, int a4,
+                                   int a5, int a6, _QWORD* a7);
 
 __int64 omovie_MovieVideoRenderer_Initialize(__int64 a1, __int64 a2,
                                              unsigned int a3)
@@ -208,6 +232,345 @@ __int64 omovie_MovieVideoRenderer_Initialize(__int64 a1, __int64 a2,
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   *(_QWORD*)(a1 + 232) = *(_QWORD*)(game_g_frame_clock + 568);
   atomic_store(1u, (unsigned int*)(a1 + 12));
+  return result;
+}
+
+__int64 MovieVideoRenderer_18ce260(__int64 result, int a2, int a3, int a4,
+                                   int a5, int a6, _QWORD* a7)
+{
+
+#pragma clang fp contract(on)
+
+  unsigned int v7;
+  int v8;
+  __int64 v12;
+  unsigned __int64 v15;
+  __int64 v16;
+  __int64 v17;
+  __int64 v18;
+  __int64 v19;
+  __int64 v20;
+  __int64 v21;
+  __int64 v22;
+  __int64 v23;
+  __int64 v24;
+  __int64 v25;
+  _UNKNOWN** v26;
+  __int64 v27;
+  int v28;
+  __int64 v29;
+  __int64 v30;
+  __int64 v31;
+  __int64 v32;
+  __int64 v33;
+  __int64 v34;
+  __int64 (**v35)(__int64);
+  __int64 (**v36)(__int64);
+  unsigned int v37;
+  __int64 v38;
+  unsigned int v39;
+  __int64 v40;
+  __int64 v41;
+  __int64 v42;
+  unsigned int v43;
+  __int64 v44;
+  __int64 v45;
+  unsigned int v46;
+  struct {
+    __int64 v47;
+    int v48;
+    int v49;
+    int v50;
+    int v51;
+  } v47_;
+  __int64* v52;
+  __int64 v53;
+  struct {
+    __int64 v54;
+    int v55;
+    int v56;
+    int v57;
+    int v58;
+  } v54_;
+
+  v43 = COERCE_AS(__typeof__(v43),
+                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+  v46 = COERCE_AS(__typeof__(v46),
+                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v7 = atomic_load((unsigned int*)(result + 12));
+  if (v7 != 1) {
+    nn_diag_detail_AbortImpl_1a0a590_alt2(),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  }
+  v8 = *(_DWORD*)(result + 56);
+  v12 = result;
+  *(_BYTE*)(result + 272) = 1;
+  if (v8 == 1) {
+    v54_.v55 = 0;
+    v54_.v56 = a2;
+    v47_.v48 = 0;
+    v47_.v49 = a2;
+    v17 = *(_QWORD*)(result + 128);
+    v18 = *(_QWORD*)(v12 + 136);
+    v47_.v50 = a3;
+    v47_.v51 = 1;
+    v47_.v47 = 0;
+    v54_.v57 = a3;
+    v54_.v58 = 1;
+    v19 = *a7;
+    v54_.v54 = 0;
+    v20 = (*(__int64 (**)(__int64))(*(_QWORD*)v17 + 32LL))(v17),
+    v43 = COERCE_AS(__typeof__(v43),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+    v46 = COERCE_AS(__typeof__(v46),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    (*(void (**)(__int64, __int64, _QWORD, __int64*, __int64, _QWORD, __int64*,
+                 _QWORD))GameData_2132140[0])(v19 + 8, v18, 0, &v54_.v54, v20,
+                                              0, &v47_.v47, 0),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    (*(void (**)(__int64, __int64))GameData_2132148[0])(*a7 + 8LL, 18),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    return (
+        *(__int64 (**)(__int64, _QWORD, _QWORD, __int64))GameData_2132120[0])(
+        *a7 + 8LL, *(_QWORD*)(v12 + 144), 0, 1);
+  }
+  else if (v8 == 0) {
+    (*(void (**)(__int64, _QWORD))GameData_2132110[0])(*a7 + 8LL, a5),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    if (*(_QWORD*)(v12 + 40) != 0) {
+      v15 = 0;
+      LODWORD(v16) = 0;
+      do {
+        if ((*(__int64 (**)(_QWORD))(**(_QWORD**)(v12 + 184 + 8 * v15) + 56LL))(
+                *(_QWORD*)(v12 + 184 + 8 * v15)) == *(_QWORD*)(v12 + 152)) {
+          v16 = (unsigned int)v15;
+        }
+        else {
+          v16 = (unsigned int)v16;
+        }
+        ++v15;
+      } while (*(_QWORD*)(v12 + 40) > v15);
+    }
+    else {
+      v16 = 0;
+    }
+    v21 = v12 + 8 * v16;
+    v22 = *a7;
+    v54_.v54 = 0;
+    v54_.v55 = 0;
+    v54_.v56 = a2;
+    v23 = *(_QWORD*)(v21 + 184);
+    v54_.v57 = a3;
+    v54_.v58 = 1;
+    v24 = (*(__int64 (**)(__int64))(*(_QWORD*)v23 + 48LL))(v23) + a4,
+    v43 = COERCE_AS(__typeof__(v43),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+    v46 = COERCE_AS(__typeof__(v46),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v25 = (*(__int64 (**)(_QWORD))(**(_QWORD**)(v12 + 112) + 32LL))(
+        *(_QWORD*)(v12 + 112)),
+    v43 = COERCE_AS(__typeof__(v43),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+    v46 = COERCE_AS(__typeof__(v46),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v26 = GameData_2132118[0];
+    (*(void (**)(__int64, __int64, __int64, _QWORD, __int64*,
+                 _QWORD))GameData_2132118[0])(v22 + 8, v24, v25, 0, &v54_.v54,
+                                              0),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v27 = *(_QWORD*)(v21 + 184);
+    v28 = a3;
+    v29 = *a7;
+    v54_.v56 = a2 / 2;
+    v54_.v57 = v28 / 2;
+    v30 = (*(__int64 (**)(__int64))(*(_QWORD*)v27 + 48LL))(v27) + a6,
+    v43 = COERCE_AS(__typeof__(v43),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+    v46 = COERCE_AS(__typeof__(v46),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v31 = (*(__int64 (**)(_QWORD))(**(_QWORD**)(v12 + 120) + 32LL))(
+        *(_QWORD*)(v12 + 120)),
+    v43 = COERCE_AS(__typeof__(v43),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+    v46 = COERCE_AS(__typeof__(v46),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    ((void (*)(__int64, __int64, __int64, _QWORD, __int64*, _QWORD))*v26)(
+        v29 + 8, v30, v31, 0, &v54_.v54, 0),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    (*(void (**)(__int64, __int64, _QWORD, __int64))GameData_2132120[0])(
+        *a7 + 8LL, v12 + (v16 << 6) + 280, 0, 1),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v32 = (*(__int64 (**)(_QWORD))(**(_QWORD**)(v12 + 128) + 32LL))(
+        *(_QWORD*)(v12 + 128)),
+    v43 = COERCE_AS(__typeof__(v43),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+    v46 = COERCE_AS(__typeof__(v46),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v33 = *a7;
+    v34 = v32;
+    v35 = (__int64 (**)(__int64))GameData_212e778[0],
+    v43 = COERCE_AS(__typeof__(v43),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+    v46 = COERCE_AS(__typeof__(v46),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    LODWORD(v24) = (*(__int64 (**)(void))GameData_212e778[0])(),
+    v43 = COERCE_AS(__typeof__(v43),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+    v46 = COERCE_AS(__typeof__(v46),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v36 = (__int64 (**)(__int64))GameData_212e780,
+    v43 = COERCE_AS(__typeof__(v43),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+    v46 = COERCE_AS(__typeof__(v46),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v37 = ((__int64 (*)(__int64))*GameData_212e780)(v34),
+    v43 = COERCE_AS(__typeof__(v43),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+    v46 = COERCE_AS(__typeof__(v46),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    (*(void (**)(__int64, _QWORD, _QWORD, _QWORD, _QWORD))(
+        *(_QWORD*)v33 + 72LL))(v33, 0, 0, (unsigned int)v24, v37),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v38 = *a7;
+    LODWORD(v24) = (*v35)(v34);
+    v39 = (*v36)(v34);
+    (*(void (**)(__int64, _QWORD, _QWORD, _QWORD, _QWORD))(
+        *(_QWORD*)v38 + 88LL))(v38, 0, 0, (unsigned int)v24, v39),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    (*(void (**)(__int64*))GameData_2132128[0])(&v47_.v47),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    (*(void (**)(__int64*, __int64))GameData_2132130[0])(&v47_.v47, 37),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v52 = &v47_.v47;
+    v53 = v34;
+    (*(void (**)(__int64, __int64, __int64*, __int64**, _QWORD,
+                 _QWORD))GameData_2132138[0])(*a7 + 8LL, 1, &v53, &v52, 0, 0),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    gxc_NvnStateCache_Reset(a7[1]),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    gxc_NvnStateCache_SetCommandList(a7[1], *a7),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v40 = a7[1];
+    gxc_NvnStateCache_BindDepthStencilState(v40, GameData_21fdeb8),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    gxc_NvnStateCache_BindBlendState(v40, GameData_21fdee0),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    gxc_NvnStateCache_BindPolygonState(v40, GameData_21fdf08),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    gxc_NvnStateCache_BindMultisampleState(v40, GameData_21fdf14),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    gxc_NvnStateCache_ClearCommandList(a7[1]),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v41 = *a7;
+    v42 = (*(__int64 (**)(_QWORD))(**(_QWORD**)(v12 + 112) + 40LL))(
+        *(_QWORD*)(v12 + 112)),
+    v43 = COERCE_AS(__typeof__(v43),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+    v46 = COERCE_AS(__typeof__(v46),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    (*(void (**)(__int64, __int64, _QWORD, __int64, _QWORD, _QWORD))(
+        *(_QWORD*)v41 + 248LL))(v41, 2, 0, v42, v43,
+                                *(unsigned int*)(v12 + 656)),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v44 = *a7;
+    v45 = (*(__int64 (**)(_QWORD))(**(_QWORD**)(v12 + 120) + 40LL))(
+        *(_QWORD*)(v12 + 120)),
+    v43 = COERCE_AS(__typeof__(v43),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+    v46 = COERCE_AS(__typeof__(v46),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    (*(void (**)(__int64, __int64, __int64, __int64, _QWORD, _QWORD))(
+        *(_QWORD*)v44 + 248LL))(v44, 2, 1, v45, v46,
+                                *(unsigned int*)(v12 + 656)),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    (*(void (**)(_QWORD, __int64, _QWORD, _QWORD, _QWORD))(
+        *(_QWORD*)*a7 + 224LL))(*a7, 2, 0, *(_QWORD*)(v12 + 160),
+                                *(_QWORD*)(v12 + 168)),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    (*(void (**)(_QWORD, __int64, _QWORD))(*(_QWORD*)*a7 + 200LL))(
+        *a7, 3, *(_QWORD*)(*(_QWORD*)(v12 + 664) + 144LL)),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    (*(void (**)(_QWORD, __int64))(*(_QWORD*)*a7 + 264LL))(*a7, 1),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    (*(void (**)(_QWORD, __int64, _QWORD))(*(_QWORD*)*a7 + 272LL))(*a7, 3, 0),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v46 = COERCE_AS(__typeof__(v46),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    return (*(__int64 (**)(__int64, _QWORD))GameData_2132110[0])(*a7 + 8LL, 0);
+  }
   return result;
 }
 

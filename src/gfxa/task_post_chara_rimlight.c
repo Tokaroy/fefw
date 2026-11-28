@@ -164,8 +164,7 @@ __int64 TaskPostCharaRimlight_b70bc0(__int64 a1, _QWORD** a2, _QWORD* a3,
   _QWORD v26[2];
   _QWORD v27[2];
 
-  v9 = COERCE_AS(__typeof__(v9),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v9 = COERCE_AS(__typeof__(v9), (unsigned long long)(a2));
   ((void (*)(__int64, __int64))*GameData_212e738)(*a4 + 8, 49),
       v9 = COERCE_AS(__typeof__(v9),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));

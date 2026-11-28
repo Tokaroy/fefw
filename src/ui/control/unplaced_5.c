@@ -8,7 +8,7 @@ __attribute__((swiftcall)) void GameRoutine_9d52c0(PSEUDO_X8, __int64, __int64);
 __attribute__((swiftcall)) void Layout_1363f00(PSEUDO_X8, __int64, __int64);
 __int64* nn_ui2d_Pane_GetRuntimeTypeInfoStatic();
 __int64* ui_control_18883e0(__int64, unsigned __int8*, char*);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 __int64 memcpy(__int64, __int64, unsigned __int64);
@@ -82,6 +82,8 @@ __int64 ui_control_8b76c0();
 void ui_control_1885260(__int64 a1, __int64 a2);
 void ui_control_18855c0(_QWORD* a1, _QWORD* a2);
 __int64 ui_control_188d7a0(__int64* a1);
+extern _UNKNOWN* GameData_1f50948;
+__int64 GameRoutine_8b4780();
 
 __int64 ui_control_8b76c0()
 {
@@ -165,7 +167,9 @@ __int64 ui_control_8b76c0()
   GameData_21f1cc0 = 0;
   GameData_21f1cf8 = v3 + 12;
   GameData_21f1d00 = v3 + 12;
-  return GameRoutine_2b0();
+  return GameRoutine_2b0((__int64)GameRoutine_8b4780,
+                         (__int64)&GameData_21f1c48,
+                         (__int64)&GameData_1f50948);
 }
 
 void ui_control_1885260(__int64 a1, __int64 a2)

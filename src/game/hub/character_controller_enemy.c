@@ -117,8 +117,7 @@ __int64 CharacterControllerEnemy_10c5bc0(float32x4_t* a1, float32x4_t* a2);
 __attribute__((swiftcall)) void CharacterControllerEnemy_10c6180(PSEUDO_X8 x8_);
 __attribute__((swiftcall)) void CharacterControllerEnemy_10c6310(PSEUDO_X8 x8_);
 __int64 CharacterControllerEnemy_StateWait_Unknown3(__int64 a1);
-__int64 CharacterControllerEnemy_StateWait_Unknown4(__int64 result, double a2,
-                                                    double a3);
+__int64 CharacterControllerEnemy_StateWait_Unknown4(__int64 result);
 __int64 CharacterControllerEnemy_StateReturn_Unknown4(__int64 result);
 __int64 CharacterControllerEnemy_StateDiscovery_Unknown4(__int64 a1);
 __int64 CharacterControllerEnemy_StateTracking_Unknown4(float32x4_t* a1);
@@ -605,7 +604,7 @@ void game_hub_CharacterControllerEnemy_CharacterControllerEnemy(__int64 a1,
     if (f_.v199 != nullptr) {
       if (f_.v199 == f_.v198) {
         v7[6] = v7 + 2;
-        (*(void (**)(_QWORD*))(*v8 + 24LL))(v8),
+        (*(void (**)(_QWORD*, _QWORD*))(*v8 + 24LL))(v8, v7 + 2),
             v19 = COERCE_AS(__typeof__(v19),
                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
       }
@@ -691,7 +690,7 @@ LABEL_24:
     if (f_.v195 != nullptr) {
       if (f_.v195 == f_.v194) {
         v18[6] = v19;
-        (*(void (**)(_QWORD*))(*v20 + 24LL))(v20),
+        (*(void (**)(_QWORD*, _QWORD*))(*v20 + 24LL))(v20, v19),
             v19 = COERCE_AS(__typeof__(v19),
                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
       }
@@ -2837,8 +2836,7 @@ __int64 CharacterControllerEnemy_StateWait_Unknown3(__int64 a1)
   return game_d523c0(*(_QWORD*)(*(_QWORD*)(v3 + 16) + 488LL));
 }
 
-__int64 CharacterControllerEnemy_StateWait_Unknown4(__int64 result, double a2,
-                                                    double a3)
+__int64 CharacterControllerEnemy_StateWait_Unknown4(__int64 result)
 {
 
 #pragma clang fp contract(off)
@@ -2877,8 +2875,7 @@ __int64 CharacterControllerEnemy_StateWait_Unknown4(__int64 result, double a2,
     if (*(_QWORD*)(*(_QWORD*)(v8 + 88) + 32LL) ==
         *(_QWORD*)(*(_QWORD*)(v8 + 88) + 24LL)) {
       LANES128(v10).n128_u64[0] = *(_QWORD*)(v8 + 392);
-      LODWORD(a3) = *(_DWORD*)(v8 + 400);
-      LANES128(v10).n128_f64[1] = a3;
+      LANES128(v10).n128_u64[1] = *(unsigned int*)(v8 + 400);
       v11 = vsubq_f32(
           v10, *(float32x4_t*)(*(_QWORD*)(*(_QWORD*)(v8 + 24) + 16LL) + 560LL));
       v12 = vmulq_f32(v11, v11);

@@ -70,7 +70,7 @@ __int64 FxMultiBridge_Destructor_178880(_QWORD* a1)
   if (v10 != 0) {
     v11 = *v5;
     *v4 = v10;
-    (*(void (**)(__int64))(*(_QWORD*)v11 + 24LL))(v11);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v11 + 24LL))(v11, (__int64)v10);
   }
   return GameRoutine_1679b0(a1);
 }

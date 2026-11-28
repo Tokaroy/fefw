@@ -4611,6 +4611,7 @@ LABEL_82:
     if (!(v78 > 4)) {
       if (v78 == 3) {
         v89 = *(_QWORD*)(v77 + 40);
+        (void)*(volatile __int64*)(*(_QWORD*)(v77 + 32) + 8);
         v90 = *(_QWORD*)(v89 + 392);
         v91 = *(_QWORD*)(v89 + 400);
         if (v91 != 0) {
@@ -4634,6 +4635,7 @@ LABEL_82:
       }
       else {
         v79 = *(_QWORD*)(v77 + 40);
+        (void)*(volatile __int64*)(*(_QWORD*)(v77 + 32) + 8);
         v80 = *(_QWORD*)(v79 + 392);
         v81 = *(_QWORD*)(v79 + 400);
         if (v81 != 0) {
@@ -4689,15 +4691,19 @@ LABEL_110:
                                 memory_order_relaxed);
       v99 = *(_QWORD*)(v97 + 40);
       if (*(_QWORD*)(v98 + 8) == -1 || v99 == 0 ||
-          (v100 = *(_QWORD*)(v99 + 80)) == 0 || *(_QWORD*)(v100 + 8) == -1 ||
-          *(_QWORD*)(v99 + 88) == 0 || *(_QWORD*)(v98 + 8) == -1) {
+          ((void)*(volatile __int64*)(v98 + 8),
+           (v100 = *(_QWORD*)(v99 + 80)) == 0) ||
+          *(_QWORD*)(v100 + 8) == -1 || *(_QWORD*)(v99 + 88) == 0 ||
+          *(_QWORD*)(v98 + 8) == -1) {
         std___1___shared_weak_count___release_weak(v98);
       }
       else {
         std___1___shared_weak_count___release_weak(v98);
+        (void)*(volatile __int64*)(*(_QWORD*)(*a1 + 80) + 8);
         v101 = *(_QWORD*)(*(_QWORD*)(*a1 + 88) + 112LL);
         *(_DWORD*)(v101 + 148) = 1065353216;
         *(_DWORD*)(v101 + 152) = *(_DWORD*)(*(_QWORD*)GameData_212d270 + 512LL);
+        (void)*(volatile __int64*)(*(_QWORD*)(v99 + 80) + 8);
         v102 = CharacterBuilder_1084a50(*(_QWORD*)(v99 + 88), "-Jnt_C_Head");
         if (v102 == 0) {
           GameRoutine_8123d0();

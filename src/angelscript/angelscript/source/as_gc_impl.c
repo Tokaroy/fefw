@@ -27,7 +27,7 @@ __int64 asCGarbageCollector_ReportAndReleaseUndestroyedObjects(__int64 a1)
   unsigned int v13;
   __int64 v14;
   const char* v15;
-  int v17;
+  _QWORD v17[3];
 
   if (*(_DWORD*)(a1 + 64) != 0) {
     v2 = 0;
@@ -61,7 +61,10 @@ __int64 asCGarbageCollector_ReportAndReleaseUndestroyedObjects(__int64 a1)
           "Object {%d}. GC cannot destroy an object of type '%s' as it can't "
           "see all references. Current ref count is %d.",
           v9, v14, v11);
-      (*(void (**)(void*))(**(_QWORD**)a1 + 56LL))((void*)*(_QWORD**)a1);
+      (*(void (**)(void*, const char*, int, int, int, const char*))(
+          **(_QWORD**)a1 + 56LL))((void*)*(_QWORD**)a1, "", 0, 0, 2,
+                                  *(_DWORD*)v17 < 0xC ? (const char*)&v17[1]
+                                                      : (const char*)v17[1]);
       if (GameRoutine_2606c0(v12, "$func")) {
         v4 = (const char*)(*(__int64 (**)(__int64))(*(_QWORD*)v7 + 104LL))(v7);
         v5 = (*(__int64 (**)(__int64))(*(_QWORD*)v7 + 32LL))(v7);
@@ -78,7 +81,10 @@ __int64 asCGarbageCollector_ReportAndReleaseUndestroyedObjects(__int64 a1)
         asCString_Format(
             &v17, "The builtin type in previous message is named '%s'", v15);
       }
-      (*(void (**)(void*))(**(_QWORD**)a1 + 56LL))((void*)*(_QWORD**)a1);
+      (*(void (**)(void*, const char*, int, int, int, const char*))(
+          **(_QWORD**)a1 + 56LL))((void*)*(_QWORD**)a1, "", 0, 0, 1,
+                                  *(_DWORD*)v17 < 0xC ? (const char*)&v17[1]
+                                                      : (const char*)v17[1]);
     LABEL_5:
       ++v3;
       asCString_Destroy_asCString((__int64)&v17);

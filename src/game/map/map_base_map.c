@@ -63,12 +63,9 @@ _QWORD* game_map_MapBaseMap_CreatePersonSkillDataList(__int64 a1, __int64 a2,
   __int64 v45;
   bool v46;
 
-  v10 = COERCE_AS(__typeof__(v10),
-                  PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v11 = COERCE_AS(__typeof__(v11),
-                  PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
-  v9 = COERCE_AS(__typeof__(v9),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v10 = COERCE_AS(__typeof__(v10), (unsigned long long)(a3)),
+  v11 = COERCE_AS(__typeof__(v11), (unsigned long long)(a4)),
+  v9 = COERCE_AS(__typeof__(v9), (unsigned long long)(a2));
   a4[1] = *a4;
   v7 = *(unsigned __int8*)(a2 + 440);
   v46 = v7 == 1;

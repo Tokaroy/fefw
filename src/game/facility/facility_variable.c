@@ -42,7 +42,7 @@ __attribute__((swiftcall)) void TransporterConst_89b3d0(PSEUDO_X8, _QWORD,
 __attribute__((swiftcall)) void
 game_12dd620(PSEUDO_X8, unsigned __int16* result, int, int, int);
 __int64* game_149e9e0(unsigned __int8);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 GameRoutine_682cd0(__int64, __int64, __int64);
 __int64 GameVariable_828dc0_alt1(__int64, unsigned __int64*,
                                  int) __asm__("GameVariable_828dc0");
@@ -111,6 +111,8 @@ _QWORD* GameVariable_826e40_alt1(__int64, unsigned int, _QWORD*, int, int, int,
                                  int, char) __asm__("GameVariable_826e40");
 void __attribute__((noreturn))
 GameRoutine_60a310_alt1() __asm__("GameRoutine_60a310");
+extern _UNKNOWN* GameData_1f50948;
+extern __int64 (*GameData_212dfa0)();
 
 void game_facility_FacilityVariable_EntryState()
 {
@@ -186,7 +188,8 @@ __int64* FacilityVariable_1472240()
     GameData_2249410 = 0;
     GameData_2249400 = 0;
     GameData_2249440 = 0;
-    GameRoutine_2b0();
+    GameRoutine_2b0((__int64)GameData_212dfa0, (__int64)&GameData_2249350,
+                    (__int64)&GameData_1f50948);
     __cxa_guard_release(&GameData_2249450);
   }
   if (GameData_2249350 == 0) {

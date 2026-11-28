@@ -136,10 +136,8 @@ unsigned __int64* llvm_libcxx_libcxx_src_7c0940(unsigned __int64* result,
   unsigned __int64 v117;
   unsigned __int64 v118;
 
-  v53 = COERCE_AS(__typeof__(v53),
-                  PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v55 = COERCE_AS(__typeof__(v55),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v53 = COERCE_AS(__typeof__(v53), (unsigned long long)(a3)),
+  v55 = COERCE_AS(__typeof__(v55), (unsigned long long)(a2));
   v7 = result;
 LABEL_2:
   v8 = v7;

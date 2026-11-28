@@ -2941,7 +2941,8 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     v113 = v126_.v138;
     v114 = v126_.v137;
-    (*(void (**)(__int64))(*(_QWORD*)*a4 + 96LL))(*a4),
+    (*(void (**)(__int64, __int64, __int64))(*(_QWORD*)*a4 + 96LL))(*a4, v114,
+                                                                    v113),
         v12 = COERCE_AS(__typeof__(v12),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
         v14 = COERCE_AS(__typeof__(v14),
@@ -3143,7 +3144,8 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
       v76 = v59;
     }
     v112 = v76;
-    (*(void (**)(void*))(*(_QWORD*)*a4 + 72LL))((void*)*a4),
+    (*(void (**)(void*, _QWORD, _QWORD, _QWORD, _QWORD))(*(_QWORD*)*a4 + 72LL))(
+        (void*)*a4, 0, 0, (unsigned int)v77, (unsigned int)v74),
         v12 = COERCE_AS(__typeof__(v12),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
         v14 = COERCE_AS(__typeof__(v14),

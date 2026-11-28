@@ -40,7 +40,7 @@ __int64 GameRoutine_daa340(_QWORD);
 
 __int64 GameRoutine_dbc400(_QWORD, _QWORD, _QWORD);
 
-__int64 GameRoutine_f482e0(void);
+__int64 GameRoutine_f482e0(__int64);
 
 __int64 GameRoutine_f4f8b0(_QWORD, _QWORD, _QWORD);
 
@@ -209,7 +209,7 @@ __int64 GameHr_da7580(__int64 a1)
     v9 = 1;
   }
   *(_DWORD*)(v8 + 232) = v9;
-  return GameRoutine_f482e0();
+  return GameRoutine_f482e0(v8);
 }
 
 __int64 GameHr_daa180(__int64 a1, int* a2, long double a3)

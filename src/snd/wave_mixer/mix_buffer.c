@@ -37,6 +37,7 @@ _QWORD* MixBuffer_Destructor(_QWORD* result)
   __int64 v5;
   __int64 v6;
   __int64 v7;
+  __int64 v8;
 
   v1 = result;
   v2 = result[1];
@@ -45,22 +46,29 @@ _QWORD* MixBuffer_Destructor(_QWORD* result)
   if (v2 != 0) {
     v4 = *snd_g_memory_ptr[0];
     v1[1] = 0;
-    result = (_QWORD*)(*(__int64 (**)(__int64))(*(_QWORD*)v4 + 24LL))(v4);
+    result = (_QWORD*)(*(__int64 (**)(__int64, __int64))(*(_QWORD*)v4 + 24LL))(
+        v4, (__int64)v2);
   }
-  if (v1[2] != 0) {
+  v8 = v1[2];
+  if (v8 != 0) {
     v5 = *v3;
     v1[2] = 0;
-    result = (_QWORD*)(*(__int64 (**)(__int64))(*(_QWORD*)v5 + 24LL))(v5);
+    result = (_QWORD*)(*(__int64 (**)(__int64, __int64))(*(_QWORD*)v5 + 24LL))(
+        v5, (__int64)v8);
   }
-  if (v1[3] != 0) {
+  v8 = v1[3];
+  if (v8 != 0) {
     v6 = *v3;
     v1[3] = 0;
-    result = (_QWORD*)(*(__int64 (**)(__int64))(*(_QWORD*)v6 + 24LL))(v6);
+    result = (_QWORD*)(*(__int64 (**)(__int64, __int64))(*(_QWORD*)v6 + 24LL))(
+        v6, (__int64)v8);
   }
-  if (v1[4] != 0) {
+  v8 = v1[4];
+  if (v8 != 0) {
     v7 = *v3;
     v1[4] = 0;
-    return (_QWORD*)(*(__int64 (**)(__int64))(*(_QWORD*)v7 + 24LL))(v7);
+    return (_QWORD*)(*(__int64 (**)(__int64, __int64))(*(_QWORD*)v7 + 24LL))(
+        v7, (__int64)v8);
   }
   return result;
 }
@@ -952,6 +960,7 @@ void MixBuffer_DeletingDestructor(_QWORD* a1)
   __int64 v5;
   __int64 v6;
   __int64 v7;
+  __int64 v8;
 
   v2 = a1[1];
   *a1 = GameData_2134c08[0] + 2;
@@ -959,22 +968,25 @@ void MixBuffer_DeletingDestructor(_QWORD* a1)
   if (v2 != 0) {
     v4 = *snd_g_memory_ptr[0];
     a1[1] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v4 + 24LL))(v4);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v4 + 24LL))(v4, (__int64)v2);
   }
-  if (a1[2] != 0) {
+  v8 = a1[2];
+  if (v8 != 0) {
     v5 = *v3;
     a1[2] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v5 + 24LL))(v5);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v5 + 24LL))(v5, (__int64)v8);
   }
-  if (a1[3] != 0) {
+  v8 = a1[3];
+  if (v8 != 0) {
     v6 = *v3;
     a1[3] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v6 + 24LL))(v6);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v6 + 24LL))(v6, (__int64)v8);
   }
-  if (a1[4] != 0) {
+  v8 = a1[4];
+  if (v8 != 0) {
     v7 = *v3;
     a1[4] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v7 + 24LL))(v7);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v7 + 24LL))(v7, (__int64)v8);
   }
   GameRoutine_651250(a1, 0x38u);
 }

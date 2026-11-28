@@ -402,6 +402,8 @@ void QuestIconList_Unknown3(_QWORD* a1, __int64 a2, int* a3)
     unsigned __int8 v80;
   } v77_;
 
+  // The original keeps this word on the stack and leaves bytes of it unset.
+  __asm__ volatile("" : : "r"(&v71) : "memory");
   v4 = (_QWORD*)a1[6];
   for (i = (_QWORD*)a1[7]; i != v4; i -= 11) {
     if (*((_BYTE*)i - 8) == 1 && (*(_BYTE*)(i - 4) & 1) != 0) {

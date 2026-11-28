@@ -57,8 +57,10 @@ __int64 ui_text_190a4b0(_QWORD** a1, unsigned int a2, unsigned int a3)
   float* v11;
   float v12;
   float v13;
-  _QWORD v14[13];
-  float v15[70];
+  struct {
+    _QWORD v14[13];
+    float v15[70];
+  } v14_;
   _QWORD v16[13];
 
   result = GameRoutine_59d3b0(**a1);
@@ -75,15 +77,17 @@ __int64 ui_text_190a4b0(_QWORD** a1, unsigned int a2, unsigned int a3)
       v9 = *(_QWORD*)(v9 + 16);
     }
     v16[5] = v9;
-    qmemcpy(v14, v16, sizeof(v14));
-    memset_alt1((__int64)v15, 0, 0x114u);
-    GameRoutine_55c190_alt1((__int64)v14, *(float*)a1[2], *((float*)a1[2] + 1));
+    qmemcpy(v14_.v14, v16, sizeof(v14_.v14));
+    memset_alt1((__int64)v14_.v15, 0, 0x114u);
+    GameRoutine_55c190_alt1((__int64)v14_.v14, *(float*)a1[2],
+                            *((float*)a1[2] + 1));
     v10 = a1[4];
-    LODWORD(v14[8]) = *(_DWORD*)a1[3];
-    GameRoutine_19083e0_alt1((__int64)v14, *v10, v10[1], (__int64)v14);
+    LODWORD(v14_.v14[8]) = *(_DWORD*)a1[3];
+    GameRoutine_19083e0_alt1((__int64)v14_.v14, *v10, v10[1],
+                             (__int64)v14_.v14);
     v11 = (float*)a1[1];
-    v12 = v15[3] - v15[1];
-    *v11 = v15[2] - v15[0];
+    v12 = v14_.v15[3] - v14_.v15[1];
+    *v11 = v14_.v15[2] - v14_.v15[0];
     v11[1] = v12;
     v13 = 0x1.0000000000000p+0f;
     if (v8 != 0x0.0p+0f) {
@@ -91,7 +95,7 @@ __int64 ui_text_190a4b0(_QWORD** a1, unsigned int a2, unsigned int a3)
     }
     *(float*)a1[5] = v13 * *(float*)a1[5];
     *(float*)a1[6] = v13 * *(float*)a1[6];
-    GameRoutine_5662e0(v14);
+    GameRoutine_5662e0(v14_.v14);
     return GameRoutine_5662e0(v16);
   }
   return result;

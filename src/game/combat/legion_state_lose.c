@@ -204,6 +204,7 @@ _QWORD* LegionStateLose_Unknown3(__int64 a1)
   v10 = v8 + 17;
   v11 = (char*)v8[17];
   v12 = (char*)v8[18];
+  (void)*(volatile __int64*)(*(_QWORD*)(v9 + 48) + 8);
   if ((*(_BYTE*)(*(_QWORD*)(v9 + 56) + 340LL) & 0x1C) == 0) {
     v24 = (unsigned __int16)v6;
     v25 = v12 - v11;

@@ -9,7 +9,7 @@ __int64 std___1___shared_weak_count___release_weak(_QWORD);
 __int64 std___1___shared_weak_count_lock(_QWORD);
 __int64* GameRoutine_1899480(__int64, unsigned int, char, char);
 __int64 MenuItemMorphRage_18bbd50(__int64 a1);
-__int64 GameRoutine_18ab7b0(_QWORD);
+__int64 GameRoutine_18ab7b0(_QWORD, unsigned int*, __int64, __int64, char);
 extern __int64 GameData_21f1e08;
 __attribute__((swiftcall)) void
 MenuItemMorphRage_Unknown2(PSEUDO_X8 x8_, __int64 result, __int64 a2);
@@ -79,7 +79,9 @@ MenuItemMorphRage_Unknown2(PSEUDO_X8 x8_, __int64 result, __int64 a2)
         if (v4 != 0 && *(_QWORD*)(v5 + 24) != 0) {
           v9 = v5 + 40;
           if ((*(_WORD*)(v5 + 40) & 0xFFF) != 0) {
-            result = GameRoutine_18ab7b0(v4);
+            result = GameRoutine_18ab7b0(v4, ((unsigned int*)(result + 40)),
+                                         (*(_QWORD*)(result + 24)),
+                                         *(_QWORD*)(result + 32), 0);
             a3 = v7;
           }
         }

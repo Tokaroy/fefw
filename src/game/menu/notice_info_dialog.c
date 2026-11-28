@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 Alignment_56b600(void);
+__int64 Alignment_56b600(__int64);
 __int64 GameRoutine_1562060(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1562680(_QWORD, _QWORD, float);
 __int64 GameRoutine_1562cf0(_QWORD, _QWORD);
@@ -112,7 +112,7 @@ __int64 NoticeInfoDialog_1904750(__int64 a1, int a2)
   }
   result = ui_LayoutAccessor_FindAlignment(a1 + 848, "A_Dialog");
   if (result != 0) {
-    return Alignment_56b600();
+    return Alignment_56b600(result);
   }
   return result;
 }

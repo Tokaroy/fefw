@@ -4,7 +4,7 @@
 
 _QWORD* GameRoutine_c555b0(__int64, __int64);
 __int64 GameHr_a99910(__int64 result, __int64, __int64, int);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 __int64 memcpy(__int64, __int64, unsigned __int64);
 __int64 memset(__int64, int, unsigned __int64);
@@ -26,6 +26,8 @@ void __attribute__((noreturn)) GameRoutine_a71b40();
 void __cxa_guard_release(__int64);
 void nn_mem_StandardAllocator_Free(__int64, __int64);
 void memory_a6eb40(int* a1, __int64 a2, int* a3);
+extern _UNKNOWN* GameData_1f50948;
+extern __int64 (*GameData_21323b0)();
 
 void memory_a6eb40(int* a1, __int64 a2, int* a3)
 {
@@ -80,7 +82,8 @@ void memory_a6eb40(int* a1, __int64 a2, int* a3)
     GameData_226b910 = 0;
     GameData_226b8f8 = (__int64)&GameData_1c20018;
     GameData_226b900 = 0;
-    GameRoutine_2b0(),
+    GameRoutine_2b0((__int64)GameData_21323b0, (__int64)&GameData_226b8f8,
+                    (__int64)&GameData_1f50948),
         v30 = COERCE_AS(__typeof__(v30),
                         PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
     __cxa_guard_release((__int64)&GameData_226b918),

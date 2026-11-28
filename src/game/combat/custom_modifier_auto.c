@@ -76,7 +76,8 @@ __int64 CustomModifier_Auto_Unknown3(__int64 a1)
                               memory_order_relaxed);
     v5 = *(_QWORD*)(v3 + 40);
     v6 = *(_QWORD*)(v4 + 8) == -1 || v5 == 0;
-    if (v6 || (v7 = *(_QWORD*)(v5 + 80)) == 0 ||
+    if (v6 ||
+        ((void)*(volatile __int64*)(v4 + 8), (v7 = *(_QWORD*)(v5 + 80)) == 0) ||
         (*(_QWORD*)(v7 + 8) != -1 ? (v8 = *(_QWORD*)(v5 + 88) == 0)
                                   : (v8 = true),
          v8 || *(_QWORD*)(v4 + 8) == -1)) {
@@ -85,6 +86,7 @@ __int64 CustomModifier_Auto_Unknown3(__int64 a1)
     else {
       std___1___shared_weak_count___release_weak(v4);
       v9 = *(_QWORD*)(v5 + 88);
+      (void)*(volatile __int64*)(*(_QWORD*)(v5 + 80) + 8);
       v10 = *(_QWORD*)(v9 + 392);
       v11 = *(_QWORD*)(v9 + 400);
       if (v11 != 0) {
@@ -113,7 +115,9 @@ __int64 CustomModifier_Auto_Unknown3(__int64 a1)
                               memory_order_relaxed);
     v19 = *(_QWORD*)(v17 + 64);
     v20 = *(_QWORD*)(v18 + 8) == -1 || v19 == 0;
-    if (v20 || (v21 = *(_QWORD*)(v19 + 80)) == 0 ||
+    if (v20 ||
+        ((void)*(volatile __int64*)(v18 + 8),
+         (v21 = *(_QWORD*)(v19 + 80)) == 0) ||
         (*(_QWORD*)(v21 + 8) != -1 ? (v22 = *(_QWORD*)(v19 + 88) == 0)
                                    : (v22 = true),
          v22 || *(_QWORD*)(v18 + 8) == -1)) {
@@ -122,6 +126,7 @@ __int64 CustomModifier_Auto_Unknown3(__int64 a1)
     else {
       std___1___shared_weak_count___release_weak(v18);
       v23 = *(_QWORD*)(v19 + 88);
+      (void)*(volatile __int64*)(*(_QWORD*)(v19 + 80) + 8);
       v24 = *(_QWORD*)(v23 + 392);
       v25 = *(_QWORD*)(v23 + 400);
       if (v25 != 0) {

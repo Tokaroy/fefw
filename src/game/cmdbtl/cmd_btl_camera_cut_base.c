@@ -50,6 +50,7 @@ __int64 std___1___shared_weak_count___release_weak_alt2(__int64) __asm__(
     "std___1___shared_weak_count___release_weak");
 __int64 std___1___shared_weak_count_lock_alt1(__int64) __asm__(
     "std___1___shared_weak_count_lock");
+void __attribute__((noreturn)) CmdBtlCameraCutBase_e82500();
 
 void CmdBtlCameraCutBase_e822b0(__int64 a1)
 {
@@ -180,6 +181,14 @@ void CmdBtlCameraCutBase_e822b0(__int64 a1)
   }
   *(_DWORD*)(*(_QWORD*)v1 + 8LL) = 2;
   *(_DWORD*)(*(_QWORD*)v1 + 92LL) = 0;
+}
+
+void __attribute__((noreturn)) CmdBtlCameraCutBase_e82500()
+{
+
+#pragma clang fp contract(on)
+
+  __udf(0x8002u);
 }
 
 float CmdBtlCameraCutBase_e82510(__int64 a1, __int64 a2)

@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 _Unwind_Resume_plt(_QWORD);
-__int64 __cxxabiv1___aligned_free_with_fallback(void);
+__int64 __cxxabiv1___aligned_free_with_fallback(__int64);
 __int64 __cxxabiv1_anonymous_construct__alt1(_QWORD) __asm__(
     "__cxxabiv1_anonymous_construct_");
 __int64 nn_diag_detail_AbortImpl_plt_856170(_QWORD);
@@ -19,7 +19,7 @@ extern int SdkData_1061698;
 void __attribute__((noreturn)) SdkRoutine_84c1f0(const char*, ...);
 __int64 __cxa_get_globals_fast();
 __int64 __cxxabiv1_anonymous_construct_();
-__int64 __cxxabiv1_anonymous_destruct_();
+__int64 __cxxabiv1_anonymous_destruct_(__int64);
 
 __int64 __cxa_get_globals_fast()
 {
@@ -61,9 +61,9 @@ __int64 __cxxabiv1_anonymous_construct_()
   return result;
 }
 
-__int64 __cxxabiv1_anonymous_destruct_()
+__int64 __cxxabiv1_anonymous_destruct_(__int64 a1)
 {
-  __cxxabiv1___aligned_free_with_fallback();
+  __cxxabiv1___aligned_free_with_fallback(a1);
   return nn_os_SetTlsValue_plt((unsigned int)SdkData_1061698, 0);
 }
 

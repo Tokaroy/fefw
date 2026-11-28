@@ -94,8 +94,7 @@ void eft_res_Manager_Manager(__int64 a1, __int64 a2)
     _QWORD* v17;
   } v16_;
 
-  v5 = COERCE_AS(__typeof__(v5),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v5 = COERCE_AS(__typeof__(v5), (unsigned long long)(a2));
   *(_BYTE*)(a1 + 200) = 0;
   *(_QWORD*)(a1 + 208) = 0;
   *(_BYTE*)(a1 + 216) = 0;

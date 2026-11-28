@@ -28,7 +28,7 @@ __int64 CudaDriverRoutine_119530(_QWORD, _QWORD);
 __int64 CudaDriverRoutine_1216a0(_QWORD);
 __int64 CudaDriverRoutine_121b40(_QWORD);
 __int64 CudaDriverRoutine_121c60(__int64*);
-__int64 CudaDriverRoutine_123580(void);
+__int64 CudaDriverRoutine_123580(__int64);
 __int64 CudaDriverRoutine_12de40(unsigned int*);
 __int64 CudaDriverRoutine_12dec0(_QWORD);
 __int64 CudaDriverRoutine_12df40(_QWORD, _QWORD);
@@ -38,7 +38,7 @@ __int64
     CudaDriverRoutine_12e340_alt1(_QWORD) __asm__("CudaDriverRoutine_12e340");
 __int64 CudaDriverRoutine_138c10(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 CudaDriverRoutine_139030(_QWORD);
-__int64 CudaDriverRoutine_1391a0(void);
+__int64 CudaDriverRoutine_1391a0(__int64);
 __int64 CudaDriverRoutine_15d80(__int64);
 __int64 CudaDriverRoutine_15e30(_DWORD**, __int64, unsigned int);
 __int64 CudaDriverRoutine_15f20(__int64, unsigned int*);
@@ -47,10 +47,10 @@ __int64 CudaDriverRoutine_1947b0(_QWORD);
 __int64 CudaDriverRoutine_194b20(int*, unsigned int);
 __int64 CudaDriverRoutine_194f20(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 CudaDriverRoutine_195ad0(_QWORD);
-__int64 CudaDriverRoutine_195d80(void);
+__int64 CudaDriverRoutine_195d80(__int64);
 __int64
     CudaDriverRoutine_195d80_alt1(_QWORD) __asm__("CudaDriverRoutine_195d80");
-__int64 CudaDriverRoutine_199dd0(void);
+__int64 CudaDriverRoutine_199dd0(__int64);
 __int64 CudaDriverRoutine_19a4a0(_QWORD);
 __int64 CudaDriverRoutine_19b120(_QWORD);
 __int64 CudaDriverRoutine_1a0a80(__int64, __int64);
@@ -95,7 +95,7 @@ __int64 CudaDriverRoutine_ed630(_QWORD, _QWORD, const char*, ...);
 __int64 CudaDriverRoutine_ee030(__int64, __int64, _QWORD*, __int128*);
 __int64 CudaDriverRoutine_ee2a0(__int64, __int64);
 __int64 CudaDriverRoutine_f7c90(_QWORD);
-__int64 CudaDriverRoutine_f910(void);
+__int64 CudaDriverRoutine_f910(__int64);
 __int64 CudaDriverStub_102e00(_QWORD);
 __int64 CudaDriverStub_105c00(void);
 __int64 CudaDriverStub_107f90(char*);
@@ -1210,7 +1210,7 @@ __int64 cuda_driver_misc_helpers_4f60(__int64 a1)
           v7 + ((unsigned __int8)v6 << 7);
     } while (*(_DWORD*)(v1 + 4384) > (unsigned int)(unsigned __int16)v2);
   }
-  return CudaDriverRoutine_f910();
+  return CudaDriverRoutine_f910(a1);
 }
 
 __int64 cuda_driver_misc_helpers_5020(__int64 a1, double* a2)
@@ -1367,7 +1367,7 @@ __int64 cuda_driver_misc_helpers_5330(__int64 a1)
   __int64 v14;
   __int64 v15;
 
-  result = CudaDriverRoutine_199dd0();
+  result = CudaDriverRoutine_199dd0(a1);
   if ((_DWORD)result == 0) {
     result = CudaDriverRoutine_194640(a1);
     if ((_DWORD)result == 0) {
@@ -1458,7 +1458,7 @@ __int64 cuda_driver_misc_helpers_5330(__int64 a1)
 
 __int64 cuda_driver_misc_helpers_5390(__int64 a1)
 {
-  CudaDriverRoutine_195d80();
+  CudaDriverRoutine_195d80(a1);
   CudaDriverRoutine_1947b0(a1);
   CudaDriverRoutine_19a4a0(a1);
   return CudaDriverRoutine_1edf90(a1);
@@ -3174,7 +3174,7 @@ __int64 cuda_driver_misc_helpers_18780(__int64 a1)
   unsigned int v8;
   _QWORD v9[29];
 
-  result = CudaDriverRoutine_199dd0();
+  result = CudaDriverRoutine_199dd0(a1);
   if ((_DWORD)result == 0) {
     result = CudaDriverRoutine_194640(a1);
     if ((_DWORD)result == 0) {
@@ -3268,7 +3268,7 @@ __int64 cuda_driver_misc_helpers_18780(__int64 a1)
 
 __int64 cuda_driver_misc_helpers_187e0(__int64 a1)
 {
-  CudaDriverRoutine_1391a0();
+  CudaDriverRoutine_1391a0(a1);
   CudaDriverRoutine_195d80_alt1(a1);
   CudaDriverRoutine_1947b0(a1);
   CudaDriverRoutine_19a4a0(a1);
@@ -5122,7 +5122,7 @@ __int64 cuda_driver_misc_helpers_deeb0(__int64 a1, char a2)
     if (v5 == 5) {
       v6 = a1;
       v7 = a2;
-      CudaDriverRoutine_123580();
+      CudaDriverRoutine_123580(a1);
       v4 = *(_QWORD*)(v6 + 64);
       a2 = v7;
       a1 = v6;

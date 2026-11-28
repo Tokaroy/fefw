@@ -137,8 +137,7 @@ __int64 game_combat_CombatUniverse_Setup(__int64 a1, __int64* a2)
     __int64 v15;
   } v14_;
 
-  v9 = COERCE_AS(__typeof__(v9),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v9 = COERCE_AS(__typeof__(v9), (unsigned long long)(a2));
   v3 = *a2;
   v2 = a2[1];
   if (v2 != 0) {

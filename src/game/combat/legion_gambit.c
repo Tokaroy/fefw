@@ -434,7 +434,8 @@ float32x4_t LegionGambit_e4c8c0(__int64 a1, _QWORD* a2, _QWORD* a3, char a4)
                               memory_order_relaxed);
     v10 = *(float32x4_t**)(v8 + 40);
     v11 = *(_QWORD*)(v9 + 8) == -1 || v10 == nullptr;
-    if (v11 || (v12 = LANES128(v10[5]).n128_i64[0]) == 0) {
+    if (v11 || ((void)*(volatile __int64*)(v9 + 8),
+                (v12 = LANES128(v10[5]).n128_i64[0]) == 0)) {
       return std___1___shared_weak_count___release_weak_alt1(v9);
     }
     v13 = *(_QWORD*)(v12 + 8) == -1 || LANES128(v10[5]).n128_u64[1] == 0;
@@ -1331,6 +1332,7 @@ LABEL_34:
   GameRoutine_e3f8b0(v35, LANES128(v33).n128_f64[0], LANES128(v34).n128_f64[0],
                      v7, v32);
 LABEL_38:
+  (void)*(volatile __int64*)(*(_QWORD*)(v5 + 48) + 8);
   result = *(_QWORD*)(*(_QWORD*)(v5 + 56) + 104LL);
   if (*(_BYTE*)(result + 16) != 0) {
     v37 = *(_BYTE*)(result + 17);
@@ -1556,7 +1558,8 @@ game_combat_LegionGambit_MakeTimeline_Chariot_lambda1_Invoke(
                             memory_order_relaxed);
   v9 = *(_QWORD*)(v7 + 40);
   v10 = *(_QWORD*)(v8 + 8) == -1 || v9 == 0;
-  if (v10 || (v11 = *(_QWORD*)(v9 + 80)) == 0 ||
+  if (v10 ||
+      ((void)*(volatile __int64*)(v8 + 8), (v11 = *(_QWORD*)(v9 + 80)) == 0) ||
       (*(_QWORD*)(v11 + 8) != -1 ? (v12 = *(_QWORD*)(v9 + 88) == 0)
                                  : (v12 = true),
        v12)) {
@@ -1736,7 +1739,8 @@ game_combat_LegionGambit_MakeTimeline_Chariot_lambda3_Invoke(
                             memory_order_relaxed);
   v9 = *(_QWORD*)(v7 + 40);
   v10 = *(_QWORD*)(v8 + 8) == -1 || v9 == 0;
-  if (v10 || (v11 = *(_QWORD*)(v9 + 80)) == 0 ||
+  if (v10 ||
+      ((void)*(volatile __int64*)(v8 + 8), (v11 = *(_QWORD*)(v9 + 80)) == 0) ||
       (*(_QWORD*)(v11 + 8) != -1 ? (v12 = *(_QWORD*)(v9 + 88) == 0)
                                  : (v12 = true),
        v12)) {
@@ -2090,7 +2094,8 @@ game_combat_LegionGambit_MakeTimeline_Area_lambda1_Invoke(PSEUDO_X8 x8_,
                             memory_order_relaxed);
   v9 = *(_QWORD*)(v7 + 40);
   v10 = *(_QWORD*)(v8 + 8) == -1 || v9 == 0;
-  if (v10 || (v11 = *(_QWORD*)(v9 + 80)) == 0 ||
+  if (v10 ||
+      ((void)*(volatile __int64*)(v8 + 8), (v11 = *(_QWORD*)(v9 + 80)) == 0) ||
       (*(_QWORD*)(v11 + 8) != -1 ? (v12 = *(_QWORD*)(v9 + 88) == 0)
                                  : (v12 = true),
        v12)) {

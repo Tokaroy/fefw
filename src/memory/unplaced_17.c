@@ -25,7 +25,7 @@ __int64 game_gmap_GmapSpotNameManager_Update(_QWORD, _QWORD);
 __int64 game_gmap_SpotMgr_GetCurrentSpot(long double);
 __int64 std___1___shared_weak_count_lock(_QWORD);
 __n128 game_telop_175cd90(__int64*);
-__n128 std___1___shared_weak_count___release_weak();
+__n128 std___1___shared_weak_count___release_weak(_QWORD);
 __n128 ui_LayoutAccessor_SetPaneVisible(_QWORD, _QWORD, _QWORD);
 extern _UNKNOWN GameData_1ade186;
 extern __int64 (*GameData_20d8930[])();
@@ -251,7 +251,7 @@ float memory_17bc5a0(float32x4_t* a1)
           if (atomic_fetch_add((atomic_ullong* volatile)(v66 + 8),
                                0xFFFFFFFFFFFFFFFFLL) == 0) {
             (*(void (**)(unsigned __int64))(*(_QWORD*)v66 + 16LL))(v66);
-            *(__n128*)&v30 = std___1___shared_weak_count___release_weak();
+            *(__n128*)&v30 = std___1___shared_weak_count___release_weak(v66);
           }
           v32 = LANES128(a1[354]).n128_u64[0];
         }
@@ -263,7 +263,7 @@ float memory_17bc5a0(float32x4_t* a1)
         }
       }
       if (LANES128(v79).n128_u64[1] != 0) {
-        std___1___shared_weak_count___release_weak();
+        std___1___shared_weak_count___release_weak(LANES128(v79).n128_u64[1]);
       }
       LANES128(a1[364]).n128_u8[8] = 1;
     }
@@ -350,7 +350,8 @@ LABEL_60:
     v51 = std___1___shared_weak_count_lock(LANES128(v79).n128_u64[1]);
     v53 = LANES128(v79).n128_u64[0];
     if (LANES128(v79).n128_u64[1] != 0) {
-      *(__n128*)&v52 = std___1___shared_weak_count___release_weak();
+      *(__n128*)&v52 =
+          std___1___shared_weak_count___release_weak(LANES128(v79).n128_u64[1]);
     }
     if (v51 == 0 || v53 == 0) {
       if (v51 == 0) {
@@ -405,7 +406,7 @@ LABEL_60:
       if (atomic_fetch_add((atomic_ullong* volatile)(v51 + 8),
                            0xFFFFFFFFFFFFFFFFLL) == 0) {
         (*(void (**)(__int64))(*(_QWORD*)v51 + 16LL))(v51);
-        std___1___shared_weak_count___release_weak();
+        std___1___shared_weak_count___release_weak(v51);
       }
       goto LABEL_119;
     }

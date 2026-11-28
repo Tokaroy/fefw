@@ -20,8 +20,8 @@ __attribute__((swiftcall)) void
 GameRoutine_17d7bc0_alt1(PSEUDO_X8, unsigned __int8*, unsigned __int64,
                          __int64) __asm__("GameRoutine_17d7bc0");
 __int64 memchr_alt1(__int64, int, unsigned __int64) __asm__("memchr");
-char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 char* game_util_Format_alt1(__int64, ...) __asm__("game_util_Format");
 unsigned __int64 strlen_alt1(const char*) __asm__("strlen");
 void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
@@ -103,7 +103,7 @@ char* Format_7a7fc0(char** a1)
     v20_.v38 = 8;
     v20_.v24 = -65529;
     v20_.v25 = -65528;
-    return GameRoutine_a4dbe0_alt1(v4, v3, 0);
+    return GameRoutine_a4dbe0_alt1(v4, v3, 0, &v20_.v20);
   default:
     v8 = nullptr;
     goto LABEL_10;
@@ -129,7 +129,7 @@ char* Format_7a7fc0(char** a1)
   v20_.v24 = -65529;
   v20_.v25 = -65528;
   ++v1;
-  v8 = GameRoutine_a4dbe0_alt1(v7, v6, 0);
+  v8 = GameRoutine_a4dbe0_alt1(v7, v6, 0, &v20_.v20);
 LABEL_10:
   v9 = strlen_alt1(v1);
   if (v9 >= 1) {

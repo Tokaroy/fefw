@@ -39,7 +39,7 @@ __int64 CudaDriverRoutine_12e060(__int64, unsigned int, _DWORD*, int, int);
 __int64 CudaDriverRoutine_12e300(const char*, void*, __int64);
 extern const char CudaDriverData_111e3e8[];
 __int64 CudaDriverRoutine_12e340(__int64 result);
-__int64 CudaDriverRoutine_12e510();
+__int64 CudaDriverRoutine_12e510(__int64, __int64);
 __int64 CudaDriverRoutine_19b630(__int64, unsigned int, unsigned int,
                                  unsigned int, unsigned int, unsigned int,
                                  __int64, __int64);
@@ -211,11 +211,11 @@ __int64 cuda_driver_1fd6c0();
 __int64 cuda_driver_20b420(unsigned int, unsigned int, __int64);
 __int64 cuda_driver_4c3f0();
 __int64 cuda_driver_8c000(__int64, int, int);
-__int64 cuda_driver_bcfd0();
+__int64 cuda_driver_bcfd0(__int64);
 __int64 cuda_driver_checks_bae90(__int64, __int64, __int64*);
 __int64 cuda_driver_helpers_1b7ba0();
 __int64 cuda_driver_helpers_1b7c80();
-__int64 cuda_driver_helpers_b8480(__int64);
+__int64 cuda_driver_helpers_b8480(__int64, __int64, __int64, __int64);
 __int64 cuda_driver_predicates_1dc7a0(unsigned int);
 unsigned __int8 cuda_driver_predicates_9af30(__int64, __int64);
 __int64 memcpy_plt(__int64, __int64, unsigned __int64);
@@ -452,8 +452,7 @@ __int64 nvidia_bd5e0(__int64** a1, __int64 a2)
   __int64 v48;
   unsigned int v49;
 
-  v41 = COERCE_AS(__typeof__(v41),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v41 = COERCE_AS(__typeof__(v41), (unsigned long long)(a1));
   v2 = *a1;
   v5 = **a1;
   if (!CudaDriverRoutine_9aa20(*(_QWORD*)(v5 + 64)) &&
@@ -470,7 +469,7 @@ __int64 nvidia_bd5e0(__int64** a1, __int64 a2)
   v10 = v6[2];
   if (v9 > 34066) {
     if (((unsigned int)(v9 - 35864) > 0x12 |
-         ((1 << (v9 - 24)) & 0x40005) == 0) &&
+         ((1u << ((v9 - 35864) & 31)) & 0x40005) == 0) &&
         v9 != 34067 && v9 != 36161) {
       return result;
     }
@@ -781,109 +780,123 @@ LABEL_31:
   }
   CudaDriverData_1432d38 = v34;
 LABEL_74:
-  CudaDriverData_1432d40 = (_UNKNOWN*)cuda_driver_bcfd0(),
+  CudaDriverData_1432d40 =
+      (_UNKNOWN*)cuda_driver_bcfd0((__int64)"glTextureSubImage3DEXT"),
   v41 = COERCE_AS(__typeof__(v41),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   if (CudaDriverData_1432d40 == nullptr) {
     return 219;
   }
-  CudaDriverData_1432d48 = (_UNKNOWN*)cuda_driver_bcfd0(),
+  CudaDriverData_1432d48 =
+      (_UNKNOWN*)cuda_driver_bcfd0((__int64)"glIsRenderbuffer"),
   v41 = COERCE_AS(__typeof__(v41),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   if (CudaDriverData_1432d48 == nullptr) {
     return 219;
   }
-  CudaDriverData_1432d50 = (_UNKNOWN*)cuda_driver_bcfd0(),
+  CudaDriverData_1432d50 =
+      (_UNKNOWN*)cuda_driver_bcfd0((__int64)"glBindRenderbuffer"),
   v41 = COERCE_AS(__typeof__(v41),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   if (CudaDriverData_1432d50 == nullptr) {
     return 219;
   }
-  CudaDriverData_1432d78 = (_UNKNOWN*)cuda_driver_bcfd0(),
+  CudaDriverData_1432d78 =
+      (_UNKNOWN*)cuda_driver_bcfd0((__int64)"glGetRenderbufferParameteriv"),
   v41 = COERCE_AS(__typeof__(v41),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   if (CudaDriverData_1432d78 == nullptr) {
     return 219;
   }
-  CudaDriverData_1432d60 = (_UNKNOWN*)cuda_driver_bcfd0(),
+  CudaDriverData_1432d60 =
+      (_UNKNOWN*)cuda_driver_bcfd0((__int64)"glBindFramebuffer"),
   v41 = COERCE_AS(__typeof__(v41),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   if (CudaDriverData_1432d60 == nullptr) {
     return 219;
   }
-  CudaDriverData_1432d70 = (_UNKNOWN*)cuda_driver_bcfd0(),
+  CudaDriverData_1432d70 =
+      (_UNKNOWN*)cuda_driver_bcfd0((__int64)"glDeleteFramebuffers"),
   v41 = COERCE_AS(__typeof__(v41),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   if (CudaDriverData_1432d70 == nullptr) {
     return 219;
   }
-  CudaDriverData_1432d58 = (_UNKNOWN*)cuda_driver_bcfd0(),
+  CudaDriverData_1432d58 =
+      (_UNKNOWN*)cuda_driver_bcfd0((__int64)"glGenFramebuffers"),
   v41 = COERCE_AS(__typeof__(v41),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   if (CudaDriverData_1432d58 == nullptr) {
     return 219;
   }
-  CudaDriverData_1432d68 = (_UNKNOWN*)cuda_driver_bcfd0(),
+  CudaDriverData_1432d68 =
+      (_UNKNOWN*)cuda_driver_bcfd0((__int64)"glFramebufferRenderbuffer"),
   v41 = COERCE_AS(__typeof__(v41),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   if (CudaDriverData_1432d68 == nullptr) {
     return 219;
   }
-  CudaDriverData_1432da8 = (_UNKNOWN*)cuda_driver_bcfd0(),
+  CudaDriverData_1432da8 =
+      (_UNKNOWN*)cuda_driver_bcfd0((__int64)"glFramebufferTexture2D"),
   v41 = COERCE_AS(__typeof__(v41),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   if (CudaDriverData_1432da8 == nullptr) {
     return 219;
   }
-  CudaDriverData_1432dc0 = (_UNKNOWN*)cuda_driver_bcfd0(),
+  CudaDriverData_1432dc0 =
+      (_UNKNOWN*)cuda_driver_bcfd0((__int64)"glBlitFramebuffer"),
   v41 = COERCE_AS(__typeof__(v41),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   if (CudaDriverData_1432dc0 == nullptr) {
     return 219;
   }
-  CudaDriverData_1432d00 = (_UNKNOWN*)cuda_driver_bcfd0(),
+  CudaDriverData_1432d00 = (_UNKNOWN*)cuda_driver_bcfd0((__int64)"glGetError"),
   v41 = COERCE_AS(__typeof__(v41),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   if (CudaDriverData_1432d00 == nullptr) {
     return 219;
   }
-  CudaDriverData_1432d10 = (_UNKNOWN*)cuda_driver_bcfd0(),
+  CudaDriverData_1432d10 =
+      (_UNKNOWN*)cuda_driver_bcfd0((__int64)"glGetIntegerv"),
   v41 = COERCE_AS(__typeof__(v41),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   if (CudaDriverData_1432d10 == nullptr) {
     return 219;
   }
-  CudaDriverData_1432d88 = (_UNKNOWN*)cuda_driver_bcfd0(),
+  CudaDriverData_1432d88 =
+      (_UNKNOWN*)cuda_driver_bcfd0((__int64)"glReadPixels"),
   v41 = COERCE_AS(__typeof__(v41),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   if (CudaDriverData_1432d88 == nullptr) {
     return 219;
   }
-  CudaDriverData_1432db0 = (_UNKNOWN*)cuda_driver_bcfd0(),
+  CudaDriverData_1432db0 =
+      (_UNKNOWN*)cuda_driver_bcfd0((__int64)"glPushAttrib"),
   v41 = COERCE_AS(__typeof__(v41),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   if (CudaDriverData_1432db0 == nullptr) {
     return 219;
   }
-  CudaDriverData_1432dc8 = (_UNKNOWN*)cuda_driver_bcfd0(),
+  CudaDriverData_1432dc8 = (_UNKNOWN*)cuda_driver_bcfd0((__int64)"glPopAttrib"),
   v41 = COERCE_AS(__typeof__(v41),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   if (CudaDriverData_1432dc8 == nullptr) {
     return 219;
   }
-  CudaDriverData_1432db8 = (_UNKNOWN*)cuda_driver_bcfd0(),
+  CudaDriverData_1432db8 = (_UNKNOWN*)cuda_driver_bcfd0((__int64)"glDisable"),
   v41 = COERCE_AS(__typeof__(v41),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   if (CudaDriverData_1432db8 == nullptr) {
     return 219;
   }
-  CudaDriverData_1432d80 = (_UNKNOWN*)cuda_driver_bcfd0(),
+  CudaDriverData_1432d80 =
+      (_UNKNOWN*)cuda_driver_bcfd0((__int64)"glReadBuffer"),
   v41 = COERCE_AS(__typeof__(v41),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   if (CudaDriverData_1432d80 == nullptr) {
     return 219;
   }
-  CudaDriverData_1432d08 = (_UNKNOWN*)cuda_driver_bcfd0(),
+  CudaDriverData_1432d08 = (_UNKNOWN*)cuda_driver_bcfd0((__int64)"glGetString"),
   v41 = COERCE_AS(__typeof__(v41),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   if (CudaDriverData_1432d08 == nullptr) {
@@ -1202,7 +1215,9 @@ __int64 nvidia_103520(__int64 result, int* a2)
     for (i = 0; i < v8; ++i) {
       v11 = *(_QWORD*)(*(_QWORD*)(v3 + 80) + 8 * i);
       if (v11 != 0) {
-        cuda_driver_helpers_b8480(v11);
+        // The thunk forwards x1 to x3 to the vtable slot it jumps to.
+        cuda_driver_helpers_b8480(v11, 1LL << *a2, v9 + *(_QWORD*)(v3 + 24),
+                                  *(_QWORD*)v11);
         v8 = *(unsigned int*)(v3 + 68);
       }
       v9 += 0x20000000;
@@ -2083,7 +2098,7 @@ LABEL_25:
   *(_QWORD*)&f_.v64[12] = 0x100000001LL;
   f_.v63[0] = 92;
   v22 = **(_QWORD**)(a1 + 632);
-  v23 = (_QWORD*)CudaDriverRoutine_12e510();
+  v23 = (_QWORD*)CudaDriverRoutine_12e510(1, 72);
   v16 = (__int64)v23;
   if (v23 == nullptr) {
     v29 = 2;

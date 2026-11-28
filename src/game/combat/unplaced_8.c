@@ -422,7 +422,8 @@ float game_combat_110ac10(__int64 a1, float result)
                               memory_order_relaxed);
     v7 = *(_QWORD*)(v5 + 40);
     v8 = *(_QWORD*)(v6 + 8) == -1 || v7 == 0;
-    if (v8 || (v9 = *(_QWORD*)(v7 + 80)) == 0 ||
+    if (v8 ||
+        ((void)*(volatile __int64*)(v6 + 8), (v9 = *(_QWORD*)(v7 + 80)) == 0) ||
         (*(_QWORD*)(v9 + 8) != -1 ? (v10 = *(_QWORD*)(v7 + 88) == 0)
                                   : (v10 = true),
          v10)) {
@@ -462,6 +463,8 @@ float game_combat_110ac10(__int64 a1, float result)
       if (GameData_21ec7b0 == 0 ||
           (v15 = *(_QWORD*)(GameData_21ec7b0 + 8)) == 0 ||
           (~*(_DWORD*)(v15 + 112) & 0x28000) != 0) {
+        (void)*(volatile __int64*)(*(_QWORD*)(*(_QWORD*)(v13 + 808) + 80LL) +
+                                   8);
         v16 = *(_QWORD*)(*(_QWORD*)(v13 + 808) + 88LL);
         v17 = *(_QWORD*)(v16 + 392);
         v18 = *(_QWORD*)(v16 + 400);

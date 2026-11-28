@@ -2,6 +2,8 @@
 
 #pragma GCC visibility push(hidden)
 
+extern _UNKNOWN* GameData_1f50948;
+__int64 GameRoutine_762680();
 __int64 GameRoutine_826320(_QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 extern __int64 (*game_GameVariable_vtable[])();
@@ -148,7 +150,7 @@ __int64* game_9a6e00();
 __int64 AssetTableFile_7e7200(__int64);
 __int64 GameConst_7f8610(__int64);
 __int64 GameRoutine_1a09d20(_QWORD, _QWORD);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 GameRoutine_8319e0(__int64 result, char*, __int64, __int64, char);
 __int64 GameRoutine_834b40();
 __int64 GameRoutine_834c40(__int64 result, __int64*,
@@ -5453,7 +5455,9 @@ LABEL_97:
             v209 = GameData_1f9cb00;
             *v202 = GameData_1f9caf8;
             v202[1] = v209;
-            GameRoutine_2b0();
+            GameRoutine_2b0((__int64)GameRoutine_762680,
+                            (__int64)&GameData_21d9fb8,
+                            (__int64)&GameData_1f50948);
             __cxa_guard_release(&GameData_21d9fd0);
           }
           v201 = GameVariable_827070_alt1(a1, 9u, (unsigned __int64*)&f_.v343,
@@ -7463,8 +7467,7 @@ _QWORD* game_GameVariable_Impl_RegisterUpdate_closure_Invoke_8346a0(
 
   v10 = COERCE_AS(__typeof__(v10),
                   PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v9 = COERCE_AS(__typeof__(v9),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v9 = COERCE_AS(__typeof__(v9), (unsigned long long)(a2));
   v2 = *(_QWORD**)(a1 + 8);
   result = (_QWORD*)game_GameVariableTable_Find_alt1(v2, a2),
   v10 = COERCE_AS(__typeof__(v10),
@@ -8589,7 +8592,8 @@ __int64 GameVariable_837b00()
   *v1 = "OFF";
   v1[1] = "ON";
   GameData_21ed0a8 = (__int64)v1;
-  GameRoutine_2b0();
+  GameRoutine_2b0((__int64)GameRoutine_762680, (__int64)&GameData_21ed0a8,
+                  (__int64)&GameData_1f50948);
   v2 = (_QWORD*)fw_memory_HeapManager_Allocate_alt1(*v0, 24, 16, 0);
   *v2 = &GameData_1ab387d;
   v2[1] = &GameData_1ada3ab;
@@ -8597,7 +8601,8 @@ __int64 GameVariable_837b00()
   GameData_21ed0d0 = (__int64)(v2 + 3);
   GameData_21ed0c0 = (__int64)v2;
   v2[2] = &GameData_1af1395;
-  GameRoutine_2b0();
+  GameRoutine_2b0((__int64)GameRoutine_762680, (__int64)&GameData_21ed0c0,
+                  (__int64)&GameData_1f50948);
   v3 = (_QWORD*)fw_memory_HeapManager_Allocate_alt1(*v0, 24, 16, 0);
   *v3 = &GameData_1abbaec;
   v3[1] = &GameData_1aed59f;
@@ -8605,7 +8610,9 @@ __int64 GameVariable_837b00()
   v3[2] = &GameData_1af510e;
   GameData_21ed0e0 = (__int64)(v3 + 3);
   GameData_21ed0e8 = (__int64)(v3 + 3);
-  return GameRoutine_2b0();
+  return GameRoutine_2b0((__int64)GameRoutine_762680,
+                         (__int64)&GameData_21ed0d8,
+                         (__int64)&GameData_1f50948);
 }
 
 #pragma GCC visibility pop

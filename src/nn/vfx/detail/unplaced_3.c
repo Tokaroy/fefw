@@ -4,7 +4,7 @@
 
 __int64 GameRoutine_5df100(_QWORD, _QWORD);
 __int64 GameRoutine_5df110(_QWORD, long double, long double);
-__int64 StripeSystem_5caa80(float, float, __int64, __int64, __int64, __int64);
+void StripeSystem_5caa80(float, float, __int64, __int64, __int64);
 extern __int128 GameData_1a83610;
 float32x4_t game_5c05c0(float32x4_t*, float32x2_t*, float32x4_t*, float);
 void GameRoutine_5c2180(float, float, __int64, float32x4_t*, __int64,
@@ -662,8 +662,8 @@ LABEL_44:
     }
   }
   else {
-    StripeSystem_5caa80(LANES128(v58).n128_f32[0], *(float*)&v38, v34,
-                        (__int64)a3, v7, v8 + 80LL * v107),
+    StripeSystem_5caa80(LANES128(v58).n128_f32[0], *(float*)&v38, (__int64)a3,
+                        v7, v8 + 80LL * v107),
         v34 = COERCE_AS(__typeof__(v34),
                         PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   }

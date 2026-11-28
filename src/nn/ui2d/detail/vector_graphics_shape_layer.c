@@ -1666,7 +1666,7 @@ void VectorGraphicsShapeLayer_5ab480(__int64 a1, __int64 a2, float a3)
   float v33;
   float v34;
 
-  v32 = COERCE_AS(__typeof__(v32), PSEUDO_REGISTER(float, "s0", "=w"));
+  v32 = COERCE_AS(__typeof__(v32), COERCE_AS(float, a3));
   if (*(_DWORD*)(a1 + 192) != 0) {
     v6 = 0;
     while (1) {
@@ -1910,9 +1910,9 @@ void VectorGraphicsShapeLayer_5ab720(__int64 a1, __int64 a2, float32x2_t* a3,
   int v116[4];
   __int64 v117;
 
-  v60 = COERCE_AS(__typeof__(v60), PSEUDO_REGISTER(float, "s0", "=w")),
-  v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
-  v91 = COERCE_AS(__typeof__(v91), PSEUDO_REGISTER(float, "s0", "=w"));
+  v60 = COERCE_AS(__typeof__(v60), COERCE_AS(float, a4)),
+  v74 = COERCE_AS(__typeof__(v74), COERCE_AS(float, a4)),
+  v91 = COERCE_AS(__typeof__(v91), COERCE_AS(float, a4));
   v4 = *(unsigned int*)(a1 + 192);
   v6 = a1;
   v117 = 0;
@@ -2466,8 +2466,7 @@ void VectorGraphicsShapeLayer_Unknown6(__int64 a1, __int64 a2, __int64 a3,
     float32x4_t v28;
   } v26_;
 
-  v13 = COERCE_AS(__typeof__(v13),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v13 = COERCE_AS(__typeof__(v13), (unsigned long long)(a1));
   VectorGraphicsLayer_Unknown6_alt1(a1, a2, a3, a4),
       v13 = COERCE_AS(__typeof__(v13),
                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));

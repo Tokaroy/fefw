@@ -2,14 +2,16 @@
 
 #pragma GCC visibility push(hidden)
 
+extern __int64 (*GameData_212e358[2])();
+extern _UNKNOWN* GameData_1f50948;
 __attribute__((swiftcall)) void BlendLayer_d2b700(PSEUDO_X8, __int64*);
 __attribute__((swiftcall)) void collision_670c60(PSEUDO_X8, float32x4_t* result,
                                                  float32x4_t*, __int64);
 __attribute__((swiftcall)) void collision_672120(PSEUDO_X8, __int128*, __int64,
                                                  float);
 __attribute__((swiftcall)) void memory_a6ea10(PSEUDO_X8, __int64, int);
-__int64 AnimLayerCtrlModule_ce3880(__int64, __int64, int);
-__int64 GameRoutine_2b0();
+__int64 AnimLayerCtrlModule_ce3880(__int64, __int64, int, float);
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 GameRoutine_ce3010(__int64, __int64, __int64, unsigned int,
                            unsigned int);
 __int64 ResFile_5e5f00(__int64);
@@ -81,10 +83,12 @@ void game_character_10b3d80(__int64 a1)
     v1 = *(_QWORD*)(a1 + 32);
     if (v1 != 0 && *(_QWORD*)(v1 + 160) != 0) {
       AnimLayerCtrlModule_ce3880(*(_QWORD*)(a1 + 16),
-                                 *(_QWORD*)(a1 + 24) + 136LL, 2),
+                                 *(_QWORD*)(a1 + 24) + 136LL, 2,
+                                 0x1.5555560000000p-3f),
           v3 = COERCE_AS(__typeof__(v3), PSEUDO_REGISTER(__n128, "v0", "=w"));
       AnimLayerCtrlModule_ce3880(*(_QWORD*)(a1 + 16),
-                                 *(_QWORD*)(a1 + 32) + 136LL, 3),
+                                 *(_QWORD*)(a1 + 32) + 136LL, 3,
+                                 0x1.5555560000000p-3f),
           v3 = COERCE_AS(__typeof__(v3), PSEUDO_REGISTER(__n128, "v0", "=w"));
       *(float*)&v4 = SkeletalBlendCallback_ce4db0(*(_QWORD*)(a1 + 16), 2, v3),
       v3 = COERCE_AS(__typeof__(v3), PSEUDO_REGISTER(__n128, "v0", "=w"));
@@ -727,7 +731,8 @@ __int64 game_character_10b5460(__int64 result)
                       *(_QWORD*)(result + 112) != 0 ||
                       *(_QWORD*)(result + 120) != 0) {
                     v120 = result;
-                    AnimLayerCtrlModule_ce3880(v117, result + 64, 0);
+                    AnimLayerCtrlModule_ce3880(v117, result + 64, 0,
+                                               (0x1.99999a0000000p-3f));
                     result = v120;
                   }
                   *(_DWORD*)(result + 352) = 0;
@@ -910,7 +915,8 @@ void game_character_11182e0(__int128* a1)
            1) == 0 &&
           __cxa_guard_acquire((__int64)&GameData_21fde98) != 0) {
         GameHr_a5aca0((__int64)GameData_21fdd90);
-        GameRoutine_2b0();
+        GameRoutine_2b0((__int64)GameData_212e358[0],
+                        (__int64)&GameData_21fdd90, (__int64)&GameData_1f50948);
         __cxa_guard_release((__int64)&GameData_21fde98);
       }
       collision_670c60((void*)((__int64)&v36_.v36), &v35, &v31, 1);

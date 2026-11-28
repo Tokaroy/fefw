@@ -2479,7 +2479,6 @@ __int64 SdkHr_83f360(unsigned __int8** a1, __int64 a2, __int64 a3, __int64 a4,
   unsigned __int64 v93;
   _QWORD v94[3];
   _QWORD v95[8];
-  __int64 vars0;
 
   if (a2 != 0) {
     a1[84] = a1[83];
@@ -2548,7 +2547,7 @@ __int64 SdkHr_83f360(unsigned __int8** a1, __int64 a2, __int64 a3, __int64 a4,
     v91 = a1[98];
     a1[98] = (unsigned __int8*)((v29 - (unsigned __int8*)v28) >> 3);
     v93 = (v29 - (unsigned __int8*)v28) >> 3;
-    v94[2] = &vars0;
+    v94[2] = v95 + 8;
     v95[0] = 0;
     if (v29 != a1[85]) {
     LABEL_41:

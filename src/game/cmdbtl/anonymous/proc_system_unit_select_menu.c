@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_1637be0(void);
+__int64 GameRoutine_1637be0(__int64);
 __int64 GameRoutine_1638380(_QWORD);
 __int64 GameRoutine_178a2c0(void);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -17,7 +17,7 @@ void __attribute__((noreturn)) GameRoutine_874520(_QWORD);
 __int64 ProcSystemUnitSelectMenu_Unknown101(__int64 a1);
 __int64 ProcSystemUnitSelectMenu_Unknown139_alt1(
     __int64 a1, __int64* a2) __asm__("ProcSystemUnitSelectMenu_Unknown139");
-__int64 GameRoutine_1625030(void);
+__int64 GameRoutine_1625030(__int64);
 extern __int64 GameData_225ca88;
 __int64 game_cmdbtl_anonymous_ProcSystemUnitSelectMenu_PlusCall_closure_Invoke(
     __int64 a1);
@@ -43,7 +43,7 @@ void ProcSystemUnitSelectMenu_Unknown139(__int64 a1, __int64* a2);
 
 __int64 ProcSystemUnitSelectMenu_Unknown101(__int64 a1)
 {
-  if ((int)GameRoutine_1637be0() < 1) {
+  if ((int)GameRoutine_1637be0(a1) < 1) {
     return 1;
   }
   GameRoutine_1638380(a1);
@@ -266,7 +266,7 @@ __int64 game_cmdbtl_anonymous_ProcSystemUnitSelectMenu_PlusCall_closure_Invoke(
 {
   GameRoutine_1638380(*(_QWORD*)(a1 + 8));
   if (GameData_225ca88 != 0) {
-    GameRoutine_1625030();
+    GameRoutine_1625030(GameData_225ca88);
   }
   return 4;
 }

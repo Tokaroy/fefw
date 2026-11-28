@@ -117,6 +117,7 @@ __int64 Actor_Destructor_101a70(__int64 a1)
   bool v5;
   __int64 v6;
   _QWORD* v7;
+  __int64 v8;
 
   v2 = GameData_2134488;
   *(_QWORD*)a1 = GameData_2134488 + 2;
@@ -134,8 +135,9 @@ __int64 Actor_Destructor_101a70(__int64 a1)
   (*(void (**)(void*))(*(_QWORD*)*v4 + v6))((void*)*v4);
   if (*(_QWORD*)(a1 + 5632) != 0) {
     v7 = (_QWORD*)*v4;
+    v8 = *(_QWORD*)(a1 + 5632);
     *(_QWORD*)(a1 + 5632) = 0;
-    (*(void (**)(_QWORD*))(*v7 + 480LL))(v7);
+    (*(void (**)(_QWORD*, __int64))(*v7 + 480LL))(v7, v8);
   }
   nn_os_FinalizeMutex(a1 + 5736);
   *(_QWORD*)(a1 + 5592) = GameData_2134248[0] + 2;
@@ -1177,8 +1179,8 @@ __int64 Actor_Unknown30(__int64 result, __int64 a2)
     snd_Manager_stopImpl_alt1(v3, a2, (__int64)&v12_.v12);
     v6 = snd_s_target_ptr;
     if (v4[704] != 0) {
-      (*(void (**)(_QWORD))(*(_QWORD*)*snd_s_target_ptr + 480LL))(
-          *snd_s_target_ptr);
+      (*(void (**)(_QWORD, _QWORD))(*(_QWORD*)*snd_s_target_ptr + 480LL))(
+          *snd_s_target_ptr, v4[704]);
     }
     v7 = v4[4];
     v4[704] = v4[703];
@@ -1225,8 +1227,7 @@ __int64 Actor_Unknown31(__int64 result, __int64 a2)
     int v25;
   } v24_;
 
-  v16 = COERCE_AS(__typeof__(v16),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+  v16 = COERCE_AS(__typeof__(v16), (unsigned long long)(a2)),
   v17 = COERCE_AS(__typeof__(v17),
                   PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
   v2 = (_BYTE*)(result + 4096);
@@ -1234,8 +1235,8 @@ __int64 Actor_Unknown31(__int64 result, __int64 a2)
     v4 = result;
     v5 = snd_s_target_ptr;
     if (*(_QWORD*)(result + 5632) != 0) {
-      (*(void (**)(_QWORD))(*(_QWORD*)*snd_s_target_ptr + 480LL))(
-          *snd_s_target_ptr),
+      (*(void (**)(_QWORD, _QWORD))(*(_QWORD*)*snd_s_target_ptr + 480LL))(
+          *snd_s_target_ptr, *(_QWORD*)(result + 5632)),
           v16 = COERCE_AS(__typeof__(v16),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v17 = COERCE_AS(__typeof__(v17),
@@ -1409,8 +1410,7 @@ _QWORD* snd_Actor_renewActorRestartVoice_lambda0_Invoke(__int64 a1, __int64* a2)
   } v21_;
   __int64 v23;
 
-  v10 = COERCE_AS(__typeof__(v10),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+  v10 = COERCE_AS(__typeof__(v10), (unsigned long long)(a2)),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
   v2 = *a2;

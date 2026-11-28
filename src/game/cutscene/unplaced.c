@@ -15,7 +15,7 @@ __int64 GameRoutine_a84710(_QWORD);
 __int64 GameRoutine_a86500(_QWORD);
 __int64 GameRoutine_a867a0(_QWORD, long double);
 __int64 GameRoutine_ce5aa0(_QWORD);
-__int64 GameRoutine_ce68a0(void);
+__int64 GameRoutine_ce68a0(__int64);
 __int64 GameRoutine_f8e6c0(_QWORD);
 __int64 Manager_18cf680(_QWORD);
 __int64 __cxa_guard_acquire(_QWORD);
@@ -1124,7 +1124,7 @@ void game_cutscene_181aa10(__int64 a1, char a2)
   }
   else {
     v5 = *(float*)(v3 + 104);
-    GameRoutine_ce68a0();
+    GameRoutine_ce68a0(v3);
     GameRoutine_1811fa0(*(_QWORD*)(a1 + 56), v5,
                         *(float*)(*(_QWORD*)(a1 + 48) + 104LL));
     v6 = *(_QWORD*)(a1 + 48);

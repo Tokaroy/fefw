@@ -45,7 +45,7 @@ float GameRoutine_103f060(int32x4_t*);
 float atan2f(float, float);
 float fmodf(float, float);
 float game_d26b60(__int64);
-float game_d27af0(float, float, float, float);
+float game_d27af0(float, float, float, float, __int64);
 float powf(float, float);
 float32x4_t game_zview_103fb80(__int64);
 int __cxa_guard_acquire(__int64);
@@ -1261,7 +1261,7 @@ LABEL_211:
     if ((v148 & 1) != 0) {
       v151 = 0x1.0624de0000000p-9f;
     }
-    v146 = game_d27af0(v151, v150, 0x1.e666660000000p-1f, v149),
+    v146 = game_d27af0(v151, v150, 0x1.e666660000000p-1f, v149, *v147),
     v152 = COERCE_AS(__typeof__(v152), PSEUDO_REGISTER(float, "s1", "=w")),
     v156 = COERCE_AS(__typeof__(v156), PSEUDO_REGISTER(float, "s0", "=w")),
     v235 = COERCE_AS(__typeof__(v235), PSEUDO_REGISTER(float, "s1", "=w"));
@@ -1661,7 +1661,7 @@ LABEL_298:
     if ((v231 & 1) != 0) {
       v234 = 0x1.0624de0000000p-9f;
     }
-    v229 = game_d27af0(v234, v233, 0x1.e666660000000p-1f, v232),
+    v229 = game_d27af0(v234, v233, 0x1.e666660000000p-1f, v232, *v147),
     v152 = COERCE_AS(__typeof__(v152), PSEUDO_REGISTER(float, "s1", "=w")),
     v156 = COERCE_AS(__typeof__(v156), PSEUDO_REGISTER(float, "s0", "=w")),
     v235 = COERCE_AS(__typeof__(v235), PSEUDO_REGISTER(float, "s1", "=w"));

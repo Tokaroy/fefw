@@ -27,6 +27,7 @@ __int64 FxPCMPlayer_Destructor(_QWORD* a1)
   __int64 v7;
   __int64 v8;
   __int64 v9;
+  __int64 v10;
 
   v2 = a1[13];
   *a1 = GameData_2134cc0 + 16;
@@ -34,32 +35,37 @@ __int64 FxPCMPlayer_Destructor(_QWORD* a1)
   if (v2 != 0) {
     v4 = *snd_g_memory_ptr[0];
     a1[13] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v4 + 24LL))(v4);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v4 + 24LL))(v4, (__int64)v2);
   }
-  if (a1[14] != 0) {
+  v10 = a1[14];
+  if (v10 != 0) {
     v5 = *v3;
     a1[14] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v5 + 24LL))(v5);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v5 + 24LL))(v5, (__int64)v10);
   }
-  if (a1[15] != 0) {
+  v10 = a1[15];
+  if (v10 != 0) {
     v6 = *v3;
     a1[15] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v6 + 24LL))(v6);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v6 + 24LL))(v6, (__int64)v10);
   }
-  if (a1[16] != 0) {
+  v10 = a1[16];
+  if (v10 != 0) {
     v7 = *v3;
     a1[16] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v7 + 24LL))(v7);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v7 + 24LL))(v7, (__int64)v10);
   }
-  if (a1[17] != 0) {
+  v10 = a1[17];
+  if (v10 != 0) {
     v8 = *v3;
     a1[17] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v8 + 24LL))(v8);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v8 + 24LL))(v8, (__int64)v10);
   }
-  if (a1[18] != 0) {
+  v10 = a1[18];
+  if (v10 != 0) {
     v9 = *v3;
     a1[18] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v9 + 24LL))(v9);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v9 + 24LL))(v9, (__int64)v10);
   }
   nn_os_FinalizeMutex(a1 + 25);
   return GameRoutine_2af380(a1);

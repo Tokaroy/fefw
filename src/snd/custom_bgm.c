@@ -16,7 +16,7 @@ __int64 snd_BGM_stop_d9070(_QWORD, _QWORD, _QWORD);
 __int64 snd_BGM_update(_QWORD);
 __int64 snd_Fade_Destroy_Fade(_QWORD);
 __int64 snd_Fade_Fade_10cb00(_QWORD, _QWORD);
-__int64 snd_Fade_Fade_10cd70(_QWORD);
+__int64 snd_Fade_Fade_10cd70(_QWORD, __int64);
 __int64 snd_Voice_hasFeature(_QWORD, _QWORD);
 __int64 snd_data_getMuseumData(_QWORD);
 __int64 snd_data_getMuseumDataCount(void);
@@ -992,7 +992,7 @@ __int64 CustomBGM_stop(__int64 a1, __int64 a2, char a3)
   _BYTE v6[200];
   _BYTE v7[200];
 
-  snd_Fade_Fade_10cd70(v7);
+  snd_Fade_Fade_10cd70(v7, a2);
   if (*(_BYTE*)(game_sound_g_game_sound + 601) == 1) {
     snd_Fade_Fade_10cb00(v6, "FadeTime_AllSounds_Skip_Out");
     GameRoutine_10d050(v7, v6);

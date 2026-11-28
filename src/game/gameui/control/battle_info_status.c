@@ -4,7 +4,7 @@
 
 __int64 Element_1886290(_QWORD, _QWORD);
 __int64 GameRoutine_156c910(_QWORD, const char*, ...);
-__int64 GameRoutine_18a82e0(void);
+__int64 GameRoutine_18a82e0(__int64, unsigned int, __int64, char);
 __int64 GameRoutine_a4dbe0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 LayoutAccessor_1562cf0(_QWORD, _QWORD);
 __int64 __cxa_guard_acquire(_QWORD);
@@ -381,8 +381,10 @@ bool BattleInfoStatus_19ad8a0(_QWORD* a1)
 __int64 BattleInfoStatus_19ad9c0(__int64 result, __int64* a2)
 {
   __int64 v3;
+  __int64 v4;
 
   if (*(_QWORD*)(result + 1080) != 0) {
+    v4 = result;
     result = a2[1];
     if (result != 0) {
       result = std___1___shared_weak_count_lock(result);
@@ -390,7 +392,8 @@ __int64 BattleInfoStatus_19ad9c0(__int64 result, __int64* a2)
         v3 = result;
         result = *a2;
         if (*a2 != 0) {
-          result = GameRoutine_18a82e0();
+          result = GameRoutine_18a82e0(*a2, *(_BYTE*)(v4 + 1092) != 0 ? 13 : 10,
+                                       *(_QWORD*)(v4 + 1080), 0);
         }
         if (atomic_fetch_add((atomic_ullong* volatile)(v3 + 8),
                              0xFFFFFFFFFFFFFFFFLL) == 0) {

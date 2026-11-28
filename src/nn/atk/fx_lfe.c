@@ -14,7 +14,7 @@ extern __int64 GameData_2134730[21];
 extern __int64* snd_g_memory_ptr[2];
 __int64 FxLFE_Destructor(_QWORD* a1);
 float* FxLFE_Unknown5(float* result, __int64 a2, int* a3);
-__int64 snd_coef_BiQuadCoef_BiQuadCoef(void);
+__int64 snd_coef_BiQuadCoef_BiQuadCoef(__int64);
 extern __int64 GameData_2134738[20];
 __int64 FxLFE_176350(_QWORD* a1);
 __int64 nn_os_LockMutex_alt1(__int64) __asm__("nn_os_LockMutex");
@@ -200,7 +200,7 @@ __int64 FxLFE_176350(_QWORD* a1)
   v2 = snd_g_memory_ptr[0];
   v3 = (*(__int64 (**)(_QWORD, __int64, __int64))(
       **(_QWORD**)snd_g_memory_ptr[0] + 16LL))(*snd_g_memory_ptr[0], 248, 32);
-  snd_coef_BiQuadCoef_BiQuadCoef();
+  snd_coef_BiQuadCoef_BiQuadCoef(v3);
   v4 = (void (***)(_QWORD))a1[1];
   a1[1] = v3;
   if (v4 != nullptr) {

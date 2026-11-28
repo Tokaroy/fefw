@@ -812,8 +812,7 @@ __int64 SkillUnitMenu_15ba470(__int64 a1, __int64 a2, __int64 a3,
   __int64 v21;
   __int64 v23;
   __int64 v24;
-  _QWORD v25[2];
-  char* v26;
+  _QWORD v25[3];
 
   v8 = game_util_Format("L_SubInfo%02d", a4);
   v9 = strlen(v8);
@@ -831,7 +830,7 @@ __int64 SkillUnitMenu_15ba470(__int64 a1, __int64 a2, __int64 a3,
     v11 = (char*)fw_memory_HeapManager_Allocate_alt1(fw_memory_g_heap_manager,
                                                      v12, 16, 0);
     v25[1] = v10;
-    v26 = v11;
+    v25[2] = (_QWORD)(v11);
     v25[0] = v12 | 1;
     goto LABEL_9;
   }
@@ -843,7 +842,7 @@ __int64 SkillUnitMenu_15ba470(__int64 a1, __int64 a2, __int64 a3,
   }
   v11[v10] = 0;
   if ((v25[0] & 1) != 0) {
-    v13 = v26;
+    v13 = ((char*)v25[2]);
   }
   else {
     v13 = (char*)v25 + 1;
@@ -866,7 +865,7 @@ __int64 SkillUnitMenu_15ba470(__int64 a1, __int64 a2, __int64 a3,
     v15 = 0;
   }
   if ((v25[0] & 1) != 0) {
-    v16 = v26;
+    v16 = ((char*)v25[2]);
   }
   else {
     v16 = (char*)v25 + 1;
@@ -908,13 +907,14 @@ __int64 SkillUnitMenu_15ba470(__int64 a1, __int64 a2, __int64 a3,
     return v20;
   }
 LABEL_32:
-  if (v26 != nullptr) {
+  if (((char*)v25[2]) != nullptr) {
     v21 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v21 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(*(_QWORD*)fw_memory_g_heap_manager_ptr +
-                                       v21, (_QWORD)(v26));
+                                           v21,
+                                       (_QWORD)(((char*)v25[2])));
   }
   return v20;
 }

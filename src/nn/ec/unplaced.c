@@ -313,8 +313,7 @@ __int64 nn_ec_EndGetConsumableRightData_3f39c0(void* this_, int* a2, void* a3,
   unsigned __int64 v26;
   unsigned __int64 v27;
 
-  v27 = COERCE_AS(__typeof__(v27),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v27 = COERCE_AS(__typeof__(v27), (unsigned long long)(a2));
   v9 = (int)a3;
   v11 = nn_mem_StandardAllocator_Allocate_plt_85d030(a5, 104LL * (int)a3),
   v27 = COERCE_AS(__typeof__(v27),
@@ -5348,7 +5347,6 @@ __int64 nn_ec_3f8d30(_QWORD* a1)
   void (***v2)(_QWORD);
   __int64 v3;
   __int64 v5;
-  __int64 v6;
   __int64 v7;
   __int64 v8;
   __int64 v9;
@@ -5365,7 +5363,6 @@ __int64 nn_ec_3f8d30(_QWORD* a1)
   _QWORD v20[7];
   __int64 v21;
   __int64* v22;
-  __int64 vars0;
 
   if ((atomic_load_explicit((atomic_uchar* volatile)&SdkData_f2a770,
                             memory_order_acquire) &
@@ -5395,10 +5392,6 @@ __int64 nn_ec_3f8d30(_QWORD* a1)
     return nn_os_SdkMutexType_Unlock_plt(&SdkData_f2a760);
   }
   v5 = nn_diag_detail_AbortImpl_plt_858db0((char*)&v21 + 4);
-  v20[1] = &vars0;
-  v20[2] = v6;
-  v20[5] = &SdkData_f2a760;
-  v20[6] = a1;
   v8 = v7;
   v10 = v9;
   v11 = v5;
@@ -5503,8 +5496,7 @@ nn_ec_InitializeShopServiceAccessorForMicroApplication(void* this_,
   __int64 v12;
   __int64 v13;
 
-  v13 = COERCE_AS(__typeof__(v13),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v13 = COERCE_AS(__typeof__(v13), (unsigned long long)(a2));
   v2 = a2;
   v3 = this_;
   if ((atomic_load_explicit((atomic_uchar* volatile)&SdkData_f2a7c0,

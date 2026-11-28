@@ -37,7 +37,6 @@ __int64*
 RelianceExpChange_174e380_alt1(__int64*, __int64*, __int64*,
                                __int64*) __asm__("RelianceExpChange_174e380");
 __int64 GaugeUtil_1752580(__int64, int);
-__int64 game_Unit_GetParam_alt1(__int64) __asm__("game_Unit_GetParam");
 __int64 std___1___shared_weak_count___release_weak_alt1(__int64) __asm__(
     "std___1___shared_weak_count___release_weak");
 __int64 std___1___shared_weak_count_lock_alt1(__int64) __asm__(
@@ -159,7 +158,7 @@ __int64 BauquetHPChange_1752390(__int64* a1, __int64* a2, __int64 a3,
         }
         a1[18] = a3;
         v24_.v26 = 0;
-        v16 = game_Unit_GetParam_alt1(a3);
+        v16 = game_Unit_GetParam(a3, (_QWORD)&v24_.v26, 1);
         (*(void (**)(__int64*, _QWORD, _QWORD, _QWORD, _QWORD))(*a1 + 8))(
             a1, a4, a5, 0, v16);
         LOWORD(v22_.v22) = 0;
@@ -237,7 +236,8 @@ __int64 BauquetHPChange_1752840(__int64 a1)
       v3 = *(__int64**)(a1 + 128);
       v4 = result;
       if (v3 != nullptr) {
-        v5 = game_Unit_GetParam_alt1(*(_QWORD*)(a1 + 144));
+        v5 = game_Unit_GetParam(*(_QWORD*)(a1 + 144),
+                                (_QWORD) & (unsigned char){0}, 1);
         v6 = LayoutAccessor_155fbe0(v3, "L_HP_Gauge");
         v7 = *(float*)(a1 + 32) / (float)v5;
         GameHr_1562680((unsigned __int64)v6, "GaugeUp", 0x0.0p+0f);

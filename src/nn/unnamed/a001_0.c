@@ -10,7 +10,7 @@ extern __int64 (*SdkData_e76690[])();
 
 extern _UNKNOWN* SdkData_e89ba0;
 
-struct PseudoSret SdkRoutine_61cee0(void);
+struct PseudoSret SdkRoutine_61cee0(__int64);
 
 __int64 SdkRoutine_6496b0(_QWORD, _QWORD);
 
@@ -39,7 +39,7 @@ __int64 SdkRoutine_664890(_QWORD);
 
 __int64 SdkRoutine_666b40(_QWORD, _QWORD, _QWORD, _QWORD);
 
-__int64 SdkRoutine_66eaa0(_QWORD);
+__int64 SdkRoutine_66eaa0(_QWORD, int, __int64);
 
 __int64 SdkRoutine_856130(_QWORD, _QWORD, _QWORD);
 
@@ -58,7 +58,7 @@ __int64 SdkHr_61b980(__int64 a1, __int64 a2)
   int v9;
   char v10;
 
-  *(struct PseudoSret*)(&v7) = SdkRoutine_61cee0();
+  *(struct PseudoSret*)(&v7) = SdkRoutine_61cee0(a1);
   if ((v7 & 1) == 0) {
     return HIDWORD(v7);
   }
@@ -202,7 +202,7 @@ void SdkHr_6642b0(__int64 a1, int a2, unsigned __int64 a3, __int64 a4)
       v35 = *v33;
       *(_BYTE*)(a4 + 11448) = 1;
       *(_QWORD*)a4 += 8 * HIDWORD(v35);
-      v36 = SdkRoutine_66eaa0(a4 + 40);
+      v36 = SdkRoutine_66eaa0(a4 + 40, SHIDWORD(v35), (__int64)(v33 + 1));
       SdkRoutine_64b2a0(a4 + 11240, a4 + 9648, 512);
       *(_QWORD*)(a4 + 11320) = *(_QWORD*)(a4 + 11280);
       if ((v36 & 1) != 0) {

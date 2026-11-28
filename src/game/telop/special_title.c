@@ -6,7 +6,7 @@ __int64 GameRoutine_14a1390(_QWORD, _QWORD);
 __int64 GameRoutine_14a1520(_QWORD, _QWORD);
 __int64 LayoutAccessor_1562060(_QWORD, _QWORD, _QWORD);
 __int64 TelopReliance_1386f80(_QWORD);
-__int64 TelopSequence_1375be0(void);
+__int64 TelopSequence_1375be0(_QWORD*);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 __int64 std___1___shared_weak_count___release_weak();
 __int64 ui_LayoutAccessor_SetPaneVisible(_QWORD, _QWORD, _QWORD);
@@ -58,7 +58,7 @@ __int64 SpecialTitle_Unknown41(__int64 a1)
     return 1;
   }
   else {
-    return TelopSequence_1375be0();
+    return TelopSequence_1375be0((_QWORD*)a1);
   }
 }
 

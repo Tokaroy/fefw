@@ -440,20 +440,14 @@ __int64 nn_irsensor_detail_GetImageTransferProcessorState(__int64 a1,
   unsigned int v14;
   _BOOL4 v16;
   __int64 v18;
-  __int64 v19;
   __int64 v20;
   __int64 v21;
   __int64 v22;
   __int64 v23;
   __int64 v24;
   int v25;
-  __int64* v26;
-  __int64 v27;
-  __int64 v28;
-  __int64 v29;
   unsigned int v30;
   __int64 v31;
-  __int64 vars0;
 
   v8 = nn_irsensor_detail_GetSessionManager_plt(a1);
   v31 = nn_irsensor_detail_GetAppletResourceUserId_plt();
@@ -491,10 +485,6 @@ __int64 nn_irsensor_detail_GetImageTransferProcessorState(__int64 a1,
       }
       v30 = v14;
       v18 = nn_diag_detail_AbortImpl_plt_858db0(&v30);
-      v26 = &vars0;
-      v27 = v19;
-      v28 = a4;
-      v29 = 82125;
       v20 = v18;
       v24 = 0xF0014000000000LL;
       v25 = 1769480;

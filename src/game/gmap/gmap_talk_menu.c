@@ -11,10 +11,10 @@ __int64 GameRoutine_1562cf0(_QWORD, _QWORD);
 __int64 GameRoutine_1563f90(_QWORD, _QWORD);
 __int64 GameRoutine_1564060(_QWORD);
 __int64 GameRoutine_157e0f0(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_16ca2e0(void);
+__int64 GameRoutine_16ca2e0(__int64);
 __int64 GameRoutine_17b8e80(_QWORD, _QWORD);
 __int64 game_menu_BasicMenu_Destroy_BasicMenu(_QWORD);
-__int64 game_menu_BasicMenu_Unknown16defa0(void);
+__int64 game_menu_BasicMenu_Unknown16defa0(__int64);
 __int64 game_menu_BasicMenu_Unknown96(_QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
@@ -205,7 +205,7 @@ __int64 GmapTalkMenu_Unknown84(__int64 a1)
 {
   __int64 v2;
 
-  GameRoutine_16ca2e0();
+  GameRoutine_16ca2e0(a1);
   GameRoutine_1562cf0(a1 + 952, "Menu_09_Header");
   v2 = GameRoutine_155fbe0(a1 + 952, "L_MenuItem_InfoHeader");
   GameRoutine_157e0f0(v2, "MID_Menu_Detail", 0);
@@ -217,7 +217,7 @@ __int64 GmapTalkMenu_Unknown96(_QWORD* a1)
 {
   __int64 v2;
 
-  game_menu_BasicMenu_Unknown16defa0();
+  game_menu_BasicMenu_Unknown16defa0((__int64)a1);
   game_menu_BasicMenu_Unknown96(a1);
   if ((*(unsigned int (**)(_QWORD*))(*a1 + 168LL))(a1)-8 <= 0xFFFFFFF9) {
     (*(void (**)(_QWORD*))(a1[132] + 96LL))(a1 + 132);

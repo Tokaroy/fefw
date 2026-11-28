@@ -9,7 +9,7 @@ __int64 memmove_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_diag_detail_Backtrace_GetReturnAddress_plt(_QWORD);
 __int64 nn_diag_detail_Backtrace_Initialize_plt_859f80(_QWORD, _QWORD, _QWORD,
                                                        _QWORD);
-__int64 nn_diag_detail_Backtrace_SetStackInfo_plt(void);
+__int64 nn_diag_detail_Backtrace_SetStackInfo_plt(void*, _QWORD, _QWORD);
 __int64 nn_diag_detail_Backtrace_Step_plt(_QWORD);
 __int64 nn_diag_detail_CallAllLogObserver_plt(_QWORD, _QWORD);
 __int64 nn_diag_detail_GetValidSizeAsUtf8String_plt(void);
@@ -139,13 +139,12 @@ __int64 diag_log_misc_bd050(__int64 a1)
 __int64 nn_diag_detail_Backtrace_Initialize(void* this_)
 {
   _QWORD v2[4];
-  __int64 vars0;
 
   v2[3] = this_;
   v2[0] = this_;
-  v2[2] = &vars0;
+  v2[2] = (_QWORD)__builtin_frame_address(0);
   v2[1] = v2;
-  nn_diag_detail_Backtrace_SetStackInfo_plt();
+  nn_diag_detail_Backtrace_SetStackInfo_plt(this_, v2[2], v2[1]);
   return nn_diag_detail_Backtrace_Step_plt(v2[0]);
 }
 

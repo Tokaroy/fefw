@@ -9,7 +9,7 @@ __attribute__((swiftcall)) void GameRoutine_10690a0(PSEUDO_X8, __int64);
 __attribute__((swiftcall)) void collision_670c60(PSEUDO_X8, float32x4_t* result,
                                                  float32x4_t*, __int64);
 __int64 GameRoutine_11085c0(__int64);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 __cxa_guard_acquire(_QWORD);
 __int64 __cxa_guard_release(_QWORD);
 __int64 nn_os_ConvertToTimeSpan(_QWORD, long double);
@@ -41,6 +41,8 @@ int __cxa_guard_acquire_alt1(__int64) __asm__("__cxa_guard_acquire");
 void GameHr_a5aca0(__int64);
 void __cxa_guard_release_alt1(__int64) __asm__("__cxa_guard_release");
 __int64 ActionIshAppear_Unknown6(__int64 result);
+extern _UNKNOWN* GameData_1f50948;
+extern __int64 (*GameData_212e358[2])();
 
 __int64 ActionIshAppear_Unknown6(__int64 result)
 {
@@ -148,7 +150,9 @@ __int64 ActionIshAppear_Unknown6(__int64 result)
                                   memory_order_relaxed);
         v36 = *(_QWORD*)(v34 + 40);
         v37 = *(_QWORD*)(v35 + 8) == -1 || v36 == 0;
-        if (v37 || (v38 = *(_QWORD*)(v36 + 80)) == 0 ||
+        if (v37 ||
+            ((void)*(volatile __int64*)(v35 + 8),
+             (v38 = *(_QWORD*)(v36 + 80)) == 0) ||
             (*(_QWORD*)(v38 + 8) != -1 ? (v39 = *(_QWORD*)(v36 + 88) == 0)
                                        : (v39 = true),
              v39)) {
@@ -177,7 +181,9 @@ __int64 ActionIshAppear_Unknown6(__int64 result)
                                   memory_order_relaxed);
         v46 = *(_QWORD*)(v44 + 40);
         v47 = *(_QWORD*)(v45 + 8) == -1 || v46 == 0;
-        if (v47 || (v48 = *(_QWORD*)(v46 + 80)) == 0 ||
+        if (v47 ||
+            ((void)*(volatile __int64*)(v45 + 8),
+             (v48 = *(_QWORD*)(v46 + 80)) == 0) ||
             (*(_QWORD*)(v48 + 8) != -1 ? (v49 = *(_QWORD*)(v46 + 88) == 0)
                                        : (v49 = true),
              v49)) {
@@ -212,13 +218,16 @@ __int64 ActionIshAppear_Unknown6(__int64 result)
              1) == 0 &&
             __cxa_guard_acquire_alt1((__int64)&GameData_21fde98) != 0) {
           GameHr_a5aca0((__int64)GameData_21fdd90_alt1);
-          GameRoutine_2b0();
+          GameRoutine_2b0((__int64)GameData_212e358[0],
+                          (__int64)GameData_21fdd90,
+                          (__int64)&GameData_1f50948);
           __cxa_guard_release_alt1((__int64)&GameData_21fde98);
         }
         collision_670c60((void*)((__int64)v66_.v66), &v65, &v64, 3);
         if ((v66_.v67 & 1) != 0) {
           LANES128(v64).n128_f32[1] = v66_.v66[1];
         }
+        (void)*(volatile __int64*)(*(_QWORD*)(v7 + 80) + 8);
         v57 = *(float32x4_t**)(*(_QWORD*)(v7 + 88) + 8LL);
         v58 = LANES128(v64).n128_u32[2];
         v59 = vsubq_f32(v57[19], v64);

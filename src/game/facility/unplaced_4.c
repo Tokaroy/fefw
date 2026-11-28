@@ -39,7 +39,7 @@ __int64 ObjectBuildCreate_c21360(__int64, __int64, unsigned __int64);
 __int64 Pane_58f8a0(__int64);
 __int64 SceneManager_138c8e0(__int64, __int64);
 __int64 SceneManager_138e060(_QWORD*);
-__int64 SceneManager_138e5e0(__int64);
+__int64 SceneManager_138e5e0(__int64, int);
 __int64 Util_15792c0(__int64*, unsigned __int16*, char, unsigned __int8,
                      __int64, const char*, __int64, char);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -73,8 +73,8 @@ extern _UNKNOWN GameData_1aaffc1;
 extern _UNKNOWN GameData_1ae37d2;
 extern _UNKNOWN GameData_1afaa0d;
 extern _UNKNOWN GameData_1afac00;
-extern _UNKNOWN GameData_21ca3d8;
-extern _UNKNOWN GameData_21ca3dc;
+extern unsigned int GameData_21ca3d8;
+extern unsigned int GameData_21ca3dc;
 extern _UNKNOWN GameData_22594f0;
 extern _UNKNOWN game_g_random_mutex;
 extern __int64 (*GameData_20330a8[])();
@@ -165,6 +165,7 @@ void game_facility_197fb20(__int64 a1);
 __int64 GameRoutine_9b11a0_alt1(_QWORD*, unsigned __int64*, unsigned int);
 __int64 GameRoutine_9db9e0_alt1(unsigned __int8, unsigned int);
 __int64 game_facility_94b3c0(__int64 a1);
+void __attribute__((noreturn)) game_facility_1429ed0();
 
 __int64 game_facility_94b3c0(__int64 a1)
 {
@@ -566,6 +567,8 @@ LABEL_32:
     }
   }
 }
+
+void __attribute__((noreturn)) game_facility_1429ed0() { __udf(0x8002u); }
 
 __int64 game_facility_142a920(__int64 result)
 {
@@ -3747,7 +3750,7 @@ void game_facility_19548c0()
   } v33_;
 
   v0 = (__int64*)GameData_212dce8;
-  v1 = SceneManager_138e5e0(*(_QWORD*)GameData_212dce8);
+  v1 = SceneManager_138e5e0(*(_QWORD*)GameData_212dce8, 0);
   if (v1 == 0) {
     goto LABEL_17;
   }

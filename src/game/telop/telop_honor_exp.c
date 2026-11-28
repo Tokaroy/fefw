@@ -43,8 +43,8 @@ __int64 std___1___shared_weak_count_lock_alt1(__int64) __asm__(
     "std___1___shared_weak_count_lock");
 __int64 ui_LayoutAccessor_FindTextBox_alt1(__int64*, __int64) __asm__(
     "ui_LayoutAccessor_FindTextBox");
-char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 void GameRoutine_156c5d0_alt1(__int64, __int64,
                               char) __asm__("GameRoutine_156c5d0");
 void TelopReliance_1386f80(__int64);
@@ -116,7 +116,7 @@ __int64 TelopHonorExp_Unknown33(__int64 a1)
   v16_.v36 = 8;
   v16_.v22 = -65529;
   v16_.v23 = -65528;
-  v4 = GameRoutine_a4dbe0_alt1(v3, v1, 0);
+  v4 = GameRoutine_a4dbe0_alt1(v3, v1, 0, &v16_.v18);
   if (v4 != nullptr) {
     v5 = (__int64)v4;
     v6 = ui_LayoutAccessor_FindTextBox_alt1((__int64*)(a1 + 168),

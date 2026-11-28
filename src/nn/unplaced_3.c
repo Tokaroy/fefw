@@ -2609,9 +2609,10 @@ __int64 nn_657150(__int64 result)
   }
   *(_QWORD*)(result + 24) = v1;
   *(_DWORD*)(result + 32) = 12;
-  v3 = v1[2];
+  // The original reads through a null v1, integer addresses keep the check.
+  v3 = *(int*)((__int64)v1 + 8);
   if (v3 == 0) {
-    v3 = *v1;
+    v3 = *(int*)(__int64)v1;
   }
   *(_DWORD*)(result + 36) = v3;
   return result;
@@ -5298,26 +5299,18 @@ __int64 nn_660780(__int64 a1, int a2, int8x16_t* a3)
   unsigned __int64* v17;
   __int64 v18;
   __int64 v19;
-  _QWORD v21[4];
-  _QWORD v22[14];
-  _QWORD v23[2];
-  struct {
-    _QWORD v24[6];
-    __int64 v25;
-  } v24_;
+  __attribute__((aligned(16))) _QWORD v23[9];
+  __attribute__((aligned(16))) _QWORD v21[18];
 
-  v24_.v25 = 0;
-  *(_OWORD*)v23 = (__typeof__(*(_OWORD*)v23)){0};
-  memset(v24_.v24, 0, sizeof(v24_.v24));
+  memset(v23, 0, sizeof(v23));
   memset(v21, 0, sizeof(v21));
-  memset(v22, 0, sizeof(v22));
   if (a2 >= 1) {
     if ((unsigned int)a2 < 4) {
       v3 = 0;
     LABEL_7:
       v14 = (unsigned int)a2 - v3;
       v15 = &v23[v3];
-      v16 = (_QWORD*)((unsigned __int64)&v21[2 * v3] | 8);
+      v16 = &v21[2 * v3 + 1];
       v17 = &LANES128(a3[1]).n128_u64[3 * (unsigned int)v3];
       do {
         v18 = *(v17 - 1);
@@ -5334,8 +5327,8 @@ __int64 nn_660780(__int64 a1, int a2, int8x16_t* a3)
     }
     v3 = a2 & 0x7FFFFFFC;
     v4 = a3;
-    v5 = (int8x16_t*)v22;
-    v6 = (int8x16_t*)v24_.v24;
+    v5 = (int8x16_t*)&v21[4];
+    v6 = (int8x16_t*)&v23[2];
     v7 = v3;
     do {
       v8 = *v4;
@@ -5515,7 +5508,6 @@ __int64 nn_660f20(__int64 a1, __int64 a2, __int64 a3)
   __int64 v167;
   __int64 v168;
   __int64 v169;
-  _QWORD v170[2];
   struct {
     __int128 v171;
     __int128 v172;
@@ -5532,6 +5524,7 @@ __int64 nn_660f20(__int64 a1, __int64 a2, __int64 a3)
     _QWORD v179[4];
     _QWORD* v180;
   } v179_;
+  _QWORD v170[9];
 
   v4 = a1;
   *(_QWORD*)(a1 + 128) = *(_QWORD*)(a1 + 128) & 0xFFFFFFFF0FFFFFFFLL |
@@ -6064,11 +6057,7 @@ __int64 nn_660f20(__int64 a1, __int64 a2, __int64 a3)
     goto LABEL_173;
   }
   v15 = *(unsigned int*)(a2 + 28);
-  v171_.v174 = 0;
-  *(_OWORD*)v170 = (__typeof__(*(_OWORD*)v170)){0};
-  v171_.v171 = (__typeof__(v171_.v171)){0};
-  v171_.v172 = (__typeof__(v171_.v172)){0};
-  v171_.v173 = (__typeof__(v171_.v173)){0};
+  memset(v170, 0, sizeof(v170));
   if ((int)v15 >= 1) {
     v16 = *(_QWORD*)(a2 + 32);
     if ((unsigned int)v15 >= 4) {
@@ -6077,7 +6066,7 @@ __int64 nn_660f20(__int64 a1, __int64 a2, __int64 a3)
       v31 = vdupq_n_s64(0x30u);
       v17 = v15 & 0x7FFFFFFC;
       v32 = v17;
-      v33 = (int64x2_t*)&v171_.v171;
+      v33 = (int64x2_t*)&v170[2];
       v34 = vdupq_n_s64(4u);
       do {
         v32 -= 4;

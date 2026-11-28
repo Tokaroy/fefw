@@ -42,7 +42,7 @@ __int64 ui_LayoutAccessor_SetPaneVisible(__int64 result, __int64, char);
 char* GameHr_1244be0(__int64);
 char* GameHr_1592ea0(const char**);
 char* GameHr_6ed030(__int64);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* game_util_Format(const char*, ...);
 extern _UNKNOWN* GameData_212da30;
 extern __int64 (***GameData_212dae8)();
@@ -557,7 +557,7 @@ LABEL_17:
           v150_.v151 = -65529;
           v150_.v152 = -65528;
           v36 = GameRoutine_a4dbe0(
-              v35, "MID_ScoutInfo_NegotiationConditions_Clear", 0),
+              v35, "MID_ScoutInfo_NegotiationConditions_Clear", 0, &v149[0]),
           v50 = COERCE_AS(__typeof__(v50),
                           PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
           if (v36 != nullptr) {
@@ -1128,7 +1128,7 @@ LABEL_82:
     v154_.v165 = 8;
     v150_.v151 = -65529;
     v150_.v152 = -65528;
-    v99 = GameRoutine_a4dbe0(v98, "MID_Sys_Gold", 0),
+    v99 = GameRoutine_a4dbe0(v98, "MID_Sys_Gold", 0, &v149[0]),
     v50 = COERCE_AS(__typeof__(v50),
                     PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
     if (v99 != nullptr) {

@@ -5,7 +5,7 @@
 __int64 BasicMenuItem_16e5720(_QWORD, _QWORD);
 __int64 GameRoutine_1562680(_QWORD, _QWORD, float);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 game_menu_BasicMenuItem_Update(void);
+__int64 game_menu_BasicMenuItem_Update(__int64);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 __int64 snd_fnd_WeakHandle_isValid(_QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
@@ -326,7 +326,7 @@ __int64 TalkLogMenuItem_OnDeselect(__int64 a1)
 __int64 TalkLogMenuItem_Update(__int64 result)
 {
   if ((*(_BYTE*)(result + 93) & 1) != 0 || (*(_BYTE*)(result + 94) & 1) == 0) {
-    return game_menu_BasicMenuItem_Update();
+    return game_menu_BasicMenuItem_Update(result);
   }
   return result;
 }

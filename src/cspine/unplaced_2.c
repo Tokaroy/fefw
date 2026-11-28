@@ -232,9 +232,9 @@ __int64 cspine_1911530(__int64* a1, __int64* a2, __int64 a3,
     }
     if (v36 == 0 ||
         ((v54_.v54 & 1) != 0 ? (v37 = v54_.v56) : (v37 = (char*)&v54_.v54 + 1),
-         ((*(__int64 (**)(_QWORD, char*))(
+         ((*(__int64 (**)(_QWORD, char*, __int64, __int64))(
               **(_QWORD**)(game_g_frame_clock + 13432) + 96LL))(
-              *(_QWORD*)(game_g_frame_clock + 13432), v37) &
+              *(_QWORD*)(game_g_frame_clock + 13432), v37, v36, 255) &
           1) == 0)) {
       if ((*(_BYTE*)a2 & 1) != 0) {
         *(_BYTE*)a2[2] = 0;

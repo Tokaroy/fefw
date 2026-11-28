@@ -24,6 +24,12 @@ __int64 DynamicRenderingTexture_576230(__int64 a1, _DWORD* a2, _DWORD* a3,
 __int64 DynamicRenderingTexture_576260(char* a1, __int64 a2, _DWORD* a3,
                                        _DWORD* a4, int a5, __int64 a6);
 __int64 DynamicRenderingTexture_576440(__int64 a1, __int64 a2, __int64 a3);
+long double DrawInfo_576b40_alt1(__int64, __int64);
+long double DynamicRenderingTexture_576270(char* a1, __int64 a2, _DWORD* a3,
+                                           _DWORD* a4, int a5, __int64 a6,
+                                           float a7, float a8);
+__int64 DynamicRenderingTexture_576270_alt1(char*, __int64, _DWORD*, _DWORD*,
+                                            int, __int64, float, float);
 
 __int64 DynamicRenderingTexture_Unknown3(__int64 a1, __int64 a2)
 {
@@ -294,96 +300,111 @@ __int64 DynamicRenderingTexture_576230(__int64 a1, _DWORD* a2, _DWORD* a3,
 __int64 DynamicRenderingTexture_576260(char* a1, __int64 a2, _DWORD* a3,
                                        _DWORD* a4, int a5, __int64 a6)
 {
-  __int64 v6;
-  float* v7;
-  float v8;
-  float v9;
+
+#pragma clang fp contract(on)
+
+  return DynamicRenderingTexture_576270_alt1(a1, a2, a3, a4, a5, a6, 0x0.0p+0f,
+                                             0x0.0p+0f);
+}
+
+long double DynamicRenderingTexture_576270(char* a1, __int64 a2, _DWORD* a3,
+                                           _DWORD* a4, int a5, __int64 a6,
+                                           float a7, float a8)
+{
+
+#pragma clang fp contract(on)
+
+#pragma clang fp contract(off)
+  __int64 v8;
+  float* v9;
   float v10;
   float v11;
-  __int64 v12;
-  float* v13;
-  float v14;
-  float v15;
+  float v12;
+  float v13;
+  __int64 v14;
+  float* v15;
   float v16;
   float v17;
-  __int64 v18;
-  float* v19;
-  float v20;
-  float v21;
+  float v18;
+  float v19;
+  __int64 v20;
+  float* v21;
   float v22;
   float v23;
+  float v24;
+  float v25;
 
   if (a5 >= 1 && a6 != 0) {
-    v6 = (unsigned int)a1[400];
-    if ((v6 & 0x80000000) == 0) {
-      if (a5 > (int)v6) {
-        v7 = (float*)(a6 + 32 * v6);
-        *(float*)(a2 + 224) = *v7 + 0.0;
-        v8 = v7[1];
+    v8 = (unsigned int)a1[400];
+    if ((v8 & 0x80000000) == 0) {
+      if (a5 > (int)v8) {
+        v9 = (float*)(a6 + 32 * v8);
+        *(float*)(a2 + 224) = a7 + *v9;
+        v10 = v9[1];
         *(_QWORD*)(a2 + 232) = 0x3F80000000000000LL;
-        *(float*)(a2 + 228) = v8 + 0.0;
-        *(float*)(a2 + 240) = v7[2] + 0.0;
-        v9 = v7[3];
+        *(float*)(a2 + 228) = a8 + v10;
+        *(float*)(a2 + 240) = a7 + v9[2];
+        v11 = v9[3];
         *(_QWORD*)(a2 + 248) = 0x3F80000000000000LL;
-        *(float*)(a2 + 244) = v9 + 0.0;
-        *(float*)(a2 + 256) = v7[4] + 0.0;
-        v10 = v7[5];
+        *(float*)(a2 + 244) = a8 + v11;
+        *(float*)(a2 + 256) = a7 + v9[4];
+        v12 = v9[5];
         *(_QWORD*)(a2 + 264) = 0x3F80000000000000LL;
-        *(float*)(a2 + 260) = v10 + 0.0;
-        *(float*)(a2 + 272) = v7[6] + 0.0;
-        v11 = v7[7];
+        *(float*)(a2 + 260) = a8 + v12;
+        *(float*)(a2 + 272) = a7 + v9[6];
+        v13 = v9[7];
         *(_QWORD*)(a2 + 280) = 0x3F80000000000000LL;
-        *(float*)(a2 + 276) = v11 + 0.0;
+        *(float*)(a2 + 276) = a8 + v13;
       }
-      v12 = (unsigned int)a1[401];
-      if ((v12 & 0x80000000) == 0) {
-        if (a5 > (int)v12) {
-          v13 = (float*)(a6 + 32 * v12);
-          *(float*)(a2 + 288) = *v13 + 0.0;
-          v14 = v13[1];
+      v14 = (unsigned int)a1[401];
+      if ((v14 & 0x80000000) == 0) {
+        if (a5 > (int)v14) {
+          v15 = (float*)(a6 + 32 * v14);
+          *(float*)(a2 + 288) = a7 + *v15;
+          v16 = v15[1];
           *(_QWORD*)(a2 + 296) = 0x3F80000000000000LL;
-          *(float*)(a2 + 292) = v14 + 0.0;
-          *(float*)(a2 + 304) = v13[2] + 0.0;
-          v15 = v13[3];
+          *(float*)(a2 + 292) = a8 + v16;
+          *(float*)(a2 + 304) = a7 + v15[2];
+          v17 = v15[3];
           *(_QWORD*)(a2 + 312) = 0x3F80000000000000LL;
-          *(float*)(a2 + 308) = v15 + 0.0;
-          *(float*)(a2 + 320) = v13[4] + 0.0;
-          v16 = v13[5];
+          *(float*)(a2 + 308) = a8 + v17;
+          *(float*)(a2 + 320) = a7 + v15[4];
+          v18 = v15[5];
           *(_QWORD*)(a2 + 328) = 0x3F80000000000000LL;
-          *(float*)(a2 + 324) = v16 + 0.0;
-          *(float*)(a2 + 336) = v13[6] + 0.0;
-          v17 = v13[7];
+          *(float*)(a2 + 324) = a8 + v18;
+          *(float*)(a2 + 336) = a7 + v15[6];
+          v19 = v15[7];
           *(_QWORD*)(a2 + 344) = 0x3F80000000000000LL;
-          *(float*)(a2 + 340) = v17 + 0.0;
+          *(float*)(a2 + 340) = a8 + v19;
         }
-        v18 = (unsigned int)a1[402];
-        if (a5 > (unsigned int)v18) {
-          v19 = (float*)(a6 + 32 * v18);
-          *(float*)(a2 + 352) = *v19 + 0.0;
-          v20 = v19[1];
+        v20 = (unsigned int)a1[402];
+        if (a5 > (unsigned int)v20) {
+          v21 = (float*)(a6 + 32 * v20);
+          *(float*)(a2 + 352) = a7 + *v21;
+          v22 = v21[1];
           *(_QWORD*)(a2 + 360) = 0x3F80000000000000LL;
-          *(float*)(a2 + 356) = v20 + 0.0;
-          *(float*)(a2 + 368) = v19[2] + 0.0;
-          v21 = v19[3];
+          *(float*)(a2 + 356) = a8 + v22;
+          *(float*)(a2 + 368) = a7 + v21[2];
+          v23 = v21[3];
           *(_QWORD*)(a2 + 376) = 0x3F80000000000000LL;
-          *(float*)(a2 + 372) = v21 + 0.0;
-          *(float*)(a2 + 384) = v19[4] + 0.0;
-          v22 = v19[5];
+          *(float*)(a2 + 372) = a8 + v23;
+          *(float*)(a2 + 384) = a7 + v21[4];
+          v24 = v21[5];
           *(_QWORD*)(a2 + 392) = 0x3F80000000000000LL;
-          *(float*)(a2 + 388) = v22 + 0.0;
-          *(float*)(a2 + 400) = v19[6] + 0.0;
-          v23 = v19[7];
+          *(float*)(a2 + 388) = a8 + v24;
+          *(float*)(a2 + 400) = a7 + v21[6];
+          v25 = v21[7];
           *(_QWORD*)(a2 + 408) = 0x3F80000000000000LL;
-          *(float*)(a2 + 404) = v23 + 0.0;
+          *(float*)(a2 + 404) = a8 + v25;
         }
       }
     }
   }
-  *(_DWORD*)(a2 + 528) = *a4;
+  *(_DWORD*)(a2 + 528) = *(_DWORD*)a4;
   *(_DWORD*)(a2 + 532) = a4[1];
-  *(_DWORD*)(a2 + 536) = *a3;
+  *(_DWORD*)(a2 + 536) = *(_DWORD*)a3;
   *(_DWORD*)(a2 + 540) = a3[1];
-  return DrawInfo_576b40(a1, a2 + 64);
+  return DrawInfo_576b40_alt1((__int64)a1, a2 + 64);
 }
 
 __int64 DynamicRenderingTexture_576440(__int64 a1, __int64 a2, __int64 a3)

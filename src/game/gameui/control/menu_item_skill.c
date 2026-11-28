@@ -64,8 +64,8 @@ extern char* GameData_2102728;
 extern char* GameData_2102738;
 struct PseudoSret Layout_1363f00(_QWORD, _QWORD);
 void __attribute__((noreturn)) GameRoutine_8123d0(_QWORD);
-__attribute__((swiftcall)) void MenuItemSkill_1898db0(PSEUDO_X8 x8_,
-                                                      __int64 a1);
+__attribute__((swiftcall)) void MenuItemSkill_1898db0(PSEUDO_X8 x8_, __int64 a1,
+                                                      __int64 a3, __int64 a4);
 __attribute__((swiftcall)) void MenuItemSkill_1899140(PSEUDO_X8 x8_, __int64 a1,
                                                       __int64 a2);
 __attribute__((swiftcall)) void
@@ -171,7 +171,7 @@ const char* GameRoutine_576740_alt1(__int64,
                                     const char*) __asm__("GameRoutine_576740");
 const char* Pane_58fac0_alt1(__int64, const char*) __asm__("Pane_58fac0");
 unsigned __int64 strlen_alt1(const char*) __asm__("strlen");
-void ui_control_188ca50(_QWORD*, __int64);
+void ui_control_188ca50(_QWORD*, __int64, __int64, __int64);
 __int64 FloatingHelp_18ae4d0(__int64, _QWORD*, unsigned int);
 __int64 Util_1583920(__int64 result, __int64, __int64);
 char* game_util_Format(const char*, ...);
@@ -182,7 +182,8 @@ void MenuItemSkill_189bf80(_QWORD* a1, char a2);
 void MenuItemSkill_189c0a0(_QWORD* a1, char a2, int a3);
 void MenuItemSkill_189c1c0(_QWORD* a1, char a2, int a3);
 
-__attribute__((swiftcall)) void MenuItemSkill_1898db0(PSEUDO_X8 x8_, __int64 a1)
+__attribute__((swiftcall)) void MenuItemSkill_1898db0(PSEUDO_X8 x8_, __int64 a1,
+                                                      __int64 a3, __int64 a4)
 {
   __int64* a2 = (__int64*)PSEUDO_X8_VALUE(x8_);
   _QWORD* v4;
@@ -218,7 +219,7 @@ __attribute__((swiftcall)) void MenuItemSkill_1898db0(PSEUDO_X8 x8_, __int64 a1)
   v4[1] = 0;
   v4[2] = 0;
   *v4 = GameData_2102758;
-  ui_control_188ca50(v4 + 3, a1);
+  ui_control_188ca50(v4 + 3, a1, a3, a4);
   *((_BYTE*)v6 + 1100) = 0;
   *((_BYTE*)v6 + 1104) = 0;
   v6[139] = 0;

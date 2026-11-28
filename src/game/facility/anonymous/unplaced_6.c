@@ -6,6 +6,7 @@ _QWORD* SceneCharacter_14020c0(__int64);
 __attribute__((swiftcall)) void
 SceneTalk_1497520(PSEUDO_X8, __int64, __int64, __int64, __int64, __int64, int);
 __int64 SceneManager_138e5e0(__int64);
+__int64 SceneManager_138e5e0_alt1(__int64, int) __asm__("SceneManager_138e5e0");
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 const char* game_HashString32(const char* result);
 extern _UNKNOWN GameData_1ae1fdd;
@@ -40,7 +41,7 @@ void game_facility_anonymous_196c0e0(__int64 a1)
   } v17_;
 
   v1 = *(_DWORD*)(a1 + 256);
-  v3 = SceneManager_138e5e0(*(_QWORD*)GameData_212dce8);
+  v3 = SceneManager_138e5e0_alt1(*(_QWORD*)GameData_212dce8, v1);
   if (v3 != 0) {
     v4 = *(unsigned __int8*)(a1 + v1 + 233);
     v5 = SceneCharacter_14020c0(v3);

@@ -14,7 +14,7 @@ __int64 MenuItemAnimalAttack_1893370(_QWORD*);
 __int64 MenuItemAnimalName_1892e90(__int64);
 __int64 MenuItemAnimalSkill_1893870(_QWORD*);
 __int64 MenuItemAnimalRage_1894570(_QWORD* a1);
-__int64 GameRoutine_18ab7b0(_QWORD);
+__int64 GameRoutine_18ab7b0(_QWORD, unsigned int*, __int64, __int64, char);
 extern _UNKNOWN* GameData_212c8a8;
 extern __int64* GameData_212c880[5];
 extern __int64 GameData_212d8b0[3];
@@ -120,7 +120,8 @@ MenuItemAnimalRage_Unknown2(PSEUDO_X8 x8_, __int64 result, __int64 a2)
               }
             LABEL_14:
               if ((*v15 & 0xFFF) != 0) {
-                result = GameRoutine_18ab7b0(v5);
+                result = GameRoutine_18ab7b0(v5, ((unsigned int*)(v15)),
+                                             (*(_QWORD*)(result + 24)), 0, 0);
                 a3 = v8;
               }
             }

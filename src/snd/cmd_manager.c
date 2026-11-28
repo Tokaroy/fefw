@@ -24,8 +24,8 @@ _QWORD* CmdManager_Destructor(_QWORD* result)
     if (v1 != result + 2) {
       do {
         v4 = (_QWORD*)v1[1];
-        result = (_QWORD*)(*(__int64 (**)(__int64))(*(_QWORD*)snd_g_memory +
-                                                    24LL))(snd_g_memory);
+        result = (_QWORD*)(*(__int64 (**)(__int64, _QWORD*))(
+            *(_QWORD*)snd_g_memory + 24LL))(snd_g_memory, v1);
         v1 = v4;
       } while (v4 != v2);
     }

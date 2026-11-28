@@ -14,9 +14,9 @@ __int64 GameConverge_DeletingDestructor_alt1(_QWORD* a1) __asm__(
 __int64 GameRecord_99d540(_QWORD);
 __int64 GameRoutine_130a9a0(_QWORD, _QWORD);
 __int64 GameRoutine_130b1a0(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_1327310(void);
+__int64 GameRoutine_1327310(__int64);
 __int64 GameRoutine_6c3980(_QWORD, _QWORD);
-__int64 GameRoutine_6d86a0(_QWORD, _QWORD);
+__int64 GameRoutine_6d86a0(_QWORD, _QWORD, int);
 __int64 GameRoutine_7152e0(_QWORD);
 __int64 GameRoutine_8305a0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_89b540(__int64);
@@ -615,8 +615,7 @@ _QWORD* game_GameConverge_Impl_GetUnitList(__int64 a1, _QWORD* a2,
   } v43_;
   __int64 v45;
 
-  v32 = COERCE_AS(__typeof__(v32),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v32 = COERCE_AS(__typeof__(v32), (unsigned long long)(a2));
   v4 = a2[1];
   v5 = a2[2];
   for (i = a2; v5 != v4; v5 -= 16) {
@@ -1029,7 +1028,7 @@ __int64 game_GameConverge_Impl_Commit(__int64 result, __int64* a2)
     result = SpotMgr_132ffa0(&v58);
     if (result != 0) {
       v16 = result;
-      result = GameRoutine_1327310();
+      result = GameRoutine_1327310(result);
       if ((result & 1) == 0) {
         v17 = *(unsigned __int8*)(v16 + 176);
         v18 = *((unsigned __int8*)v14 + 4);
@@ -4290,7 +4289,8 @@ void game_GameConverge_Impl_RouteInfo_ResetReceived(__int64* a1)
       if (v29_.v31 == nullptr) {
         GameRoutine_60a310_alt1();
       }
-      (*(void (**)(_QWORD*))(*v29_.v31 + 48LL))(v29_.v31);
+      (*(void (**)(_QWORD*, __int64))(*v29_.v31 + 48LL))(
+          v29_.v31, *(_QWORD*)(v2 + 8) + v5);
     }
     v5 += 12;
   } while (v6 != v5);
@@ -4612,7 +4612,7 @@ LABEL_26:
     return (*(__int64 (**)(unsigned __int64, __int64))(*(_QWORD*)result + v16))(
         result, v13);
   }
-  GameRoutine_6d86a0(*(_QWORD*)(v14 + 556216), v12);
+  GameRoutine_6d86a0(*(_QWORD*)(v14 + 556216), v12, 0);
   v20[0] = 6;
   game_Unit_Unknown6c46e0(v15, v20);
   result = (unsigned __int64)v19;
@@ -5305,6 +5305,9 @@ _QWORD* game_GameConverge_Impl_CommitEndBind_closure_Clone(__int64 a1)
     v6[3] = (char*)v8 + v7;
     do {
       GameConverge_8f24c0(v8, v4);
+      // The callee returns its first argument, the original keeps its own
+      // pointer.
+      __asm__("" : "+r"(v8));
       v4 += 6;
       v8 += 6;
     } while (v4 != v5);
@@ -5350,15 +5353,17 @@ __int64 game_GameConverge_Impl_TryJoin_closure0_Invoke(__int64 a1, __int64* a2)
   __int64 v2;
   __int64 v3;
   __int64 v4;
+  int v5;
   _QWORD v6[2];
 
   v2 = *a2;
   v3 = *(_QWORD*)(a1 + 8);
   if (*(_BYTE*)(a1 + 16) == 1) {
     v4 = GameRoutine_7152e0(a1);
+    v5 = (int)v4;
     if ((_DWORD)v4 == 0) {
     LABEL_3:
-      GameRoutine_7152e0(v4);
+      v5 = (int)GameRoutine_7152e0(v4);
     }
   }
   else {
@@ -5370,11 +5375,11 @@ __int64 game_GameConverge_Impl_TryJoin_closure0_Invoke(__int64 a1, __int64* a2)
     }
     v4 = game_GameVariableTable_Find(
         *(_QWORD*)(game_GameModeData_instance_ + 48), v6);
-    if (v4 == 0 || *(_DWORD*)(v4 + 32) == 0) {
+    if (v4 == 0 || (v5 = *(_DWORD*)(v4 + 32)) == 0) {
       goto LABEL_3;
     }
   }
-  return GameRoutine_6d86a0(v2, v3);
+  return GameRoutine_6d86a0(v2, v3, v5);
 }
 
 void game_GameConverge_Impl_GetUnitList_closure_Invoke(__int64 a1, __int64* a2)

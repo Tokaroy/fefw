@@ -53,8 +53,7 @@ __attribute__((swiftcall)) void hub_schedule_GameRouteToRouteMsg(PSEUDO_X8 x8_,
   char* v15;
   __int64 result;
   __int64 v17;
-  _QWORD v18[2];
-  char* v19;
+  _QWORD v18[3];
 
   v4 = *as_g_script_manager_ptr;
   v5 = *(
@@ -105,7 +104,7 @@ LABEL_9:
     v13 = (char*)fw_memory_HeapManager_Allocate(fw_memory_g_heap_manager, v14,
                                                 16, 0);
     v18[1] = v12;
-    v19 = v13;
+    v18[2] = (_QWORD)(v13);
     v18[0] = v14 | 1;
     goto LABEL_20;
   }
@@ -117,20 +116,20 @@ LABEL_9:
   }
   v13[v12] = 0;
   if ((v18[0] & 1) != 0) {
-    v15 = v19;
+    v15 = ((char*)v18[2]);
   }
   else {
     v15 = (char*)v18 + 1;
   }
   result = GameRoutine_25eca0(a2, v15);
-  if ((v18[0] & 1) != 0 && v19 != nullptr) {
+  if ((v18[0] & 1) != 0 && ((char*)v18[2]) != nullptr) {
     v17 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v17 = 56;
     }
     {
       nn_mem_StandardAllocator_Free(
-          *(_QWORD*)fw_memory_g_heap_manager_ptr + v17, v19);
+          *(_QWORD*)fw_memory_g_heap_manager_ptr + v17, ((char*)v18[2]));
       return;
     }
   }

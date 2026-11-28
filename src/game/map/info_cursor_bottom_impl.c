@@ -1089,8 +1089,7 @@ __int64 InfoCursorBottomImpl_100e280(__int64 result, __int128* a2, int32x2_t a3)
     __int64 v38;
   } v31_;
 
-  v14 = COERCE_AS(__typeof__(v14),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v14 = COERCE_AS(__typeof__(v14), (unsigned long long)(a2));
   if (*(_BYTE*)(result + 128) == 1) {
     v4 = fw_memory_HeapManager_Allocate_alt1(
         *(_QWORD*)fw_memory_g_heap_manager_ptr, 296, 16, 0),
@@ -1538,8 +1537,7 @@ void InfoCursorBottomImpl_100eaa0(__int64* a1)
   __int64 v52;
   _QWORD v53[8];
 
-  v43 = COERCE_AS(__typeof__(v43),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v43 = COERCE_AS(__typeof__(v43), (unsigned long long)(a1));
   v1 = (_OWORD*)a1[7];
   if (v1 != nullptr) {
     v3 = a1[8];

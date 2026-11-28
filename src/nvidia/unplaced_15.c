@@ -70,7 +70,7 @@ extern _UNKNOWN NgxData_2b89e90;
 extern _UNKNOWN NgxData_2b89ea0;
 extern _UNKNOWN NgxData_2b89eb8;
 extern _UNKNOWN NgxData_2b8a0f8;
-extern _UNKNOWN NgxData_2b8a168;
+extern __int64 NgxData_2b8a168;
 extern _UNKNOWN NgxData_2b8a178;
 extern __int64 (*NgxData_94fbc8[])();
 extern __int64* NgxData_951200[27];

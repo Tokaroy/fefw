@@ -165,8 +165,8 @@ PlaylistFetcher::PlaylistFetcher(
       mStreamTypeMask(0),
       mStartTimeUs(-1LL),
       mSegmentStartTimeUs(-1LL),
-      mDiscontinuitySeq(-1LL),
       mStartDiscontinuitySeq(-1),
+      mDiscontinuitySeq(-1LL),
       mStartTimeUsRelative(false),
       mPacketSourcesPrepared(false),
       mLastPlaylistFetchTimeUs(-1LL),
@@ -199,6 +199,16 @@ PlaylistFetcher::PlaylistFetcher(
 }
 
 PlaylistFetcher::~PlaylistFetcher() {
+    if (mPlaylist != NULL) {
+        mPlaylist.clear();
+        mPlaylist = NULL;
+    }
+
+    if (mHTTPDownloader != NULL) {
+        mHTTPDownloader->disconnect();
+        mHTTPDownloader.clear();
+        mHTTPDownloader = NULL;
+    }
 }
 
 int32_t PlaylistFetcher::getFetcherID() const {

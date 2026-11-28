@@ -1029,7 +1029,7 @@ __int64 GameRoutine_60a020_alt1(__int64,
 __int64 GameRoutine_6c2b50_alt1(__int64) __asm__("GameRoutine_6c2b50");
 __int64 GameRoutine_6c3980_alt1(__int64 result,
                                 __int64) __asm__("GameRoutine_6c3980");
-__int64 SceneManager_138e5e0(__int64);
+__int64 SceneManager_138e5e0(__int64, int);
 __int64 memset(__int64, int, unsigned __int64);
 __int64 std___1___shared_weak_count___release_weak(__int64);
 __int64 std___1___shared_weak_count_lock(__int64);
@@ -2600,7 +2600,7 @@ void GameHr_13dd670(__int64 a1)
 
   if (*(_QWORD*)(a1 + 280) != 0) {
     v2 = GameData_212dce8;
-    v3 = SceneManager_138e5e0(*(_QWORD*)GameData_212dce8);
+    v3 = SceneManager_138e5e0(*(_QWORD*)GameData_212dce8, *(_DWORD*)(a1 + 264));
     if (v3 != 0) {
       v4 = *(_QWORD*)(*(_QWORD*)v2 + 264LL);
       if (v4 != 0) {
@@ -2782,7 +2782,8 @@ __int64 GameHr_13ddad0(__int64 result)
   if (*(_QWORD*)(result + 280) != 0) {
     v1 = result;
     v2 = GameData_212dce8;
-    result = SceneManager_138e5e0(*(_QWORD*)GameData_212dce8);
+    result = SceneManager_138e5e0(*(_QWORD*)GameData_212dce8,
+                                  *(_DWORD*)(result + 264));
     if (result != 0) {
       v3 = *(_QWORD*)(*(_QWORD*)v2 + 264LL);
       if (v3 != 0) {

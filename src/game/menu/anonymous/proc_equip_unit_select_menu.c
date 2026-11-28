@@ -2,10 +2,10 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_12f1a00(void);
-__int64 GameRoutine_12f2150(void);
-__int64 GameRoutine_12f21e0(void);
-__int64 GameRoutine_12f2270(void);
+__int64 GameRoutine_12f1a00(__int64);
+__int64 GameRoutine_12f2150(__int64);
+__int64 GameRoutine_12f21e0(__int64);
+__int64 GameRoutine_12f2270(__int64);
 __int64 GameRoutine_16cd2a0(_QWORD, _QWORD);
 __int64 GameRoutine_16cdaa0(_QWORD, _QWORD);
 __int64 GameRoutine_17ae020(_QWORD, _QWORD, _QWORD);
@@ -498,6 +498,7 @@ __int64 ProcEquipUnitSelectMenu_Unknown112(__int64* a1)
   __int64 v14;
   int v15;
   unsigned int v16;
+  __int64 v17;
   int v18;
   __int64 v19;
 
@@ -530,16 +531,16 @@ __int64 ProcEquipUnitSelectMenu_Unknown112(__int64* a1)
   if (!v12 && (v13 = a1[42]) != 0 &&
       (v14 = __dynamic_cast(v13, GameData_212e008[0], &GameData_20d2170, 0)) !=
           0 &&
-      *(_QWORD*)(v14 + 88) != 0) {
+      (v17 = *(_QWORD*)(v14 + 88)) != 0) {
     v15 = *((_DWORD*)a1 + 338);
     v16 = 0;
     if (v15 <= 5) {
       if (v15 == 0) {
-        GameRoutine_12f1a00();
+        GameRoutine_12f1a00(v17);
         goto LABEL_32;
       }
       if (v15 == 4) {
-        GameRoutine_12f2150();
+        GameRoutine_12f2150(v17);
         goto LABEL_32;
       }
       if (v15 != 5) {
@@ -549,11 +550,11 @@ __int64 ProcEquipUnitSelectMenu_Unknown112(__int64* a1)
     }
     if (v15 == 6) {
     LABEL_29:
-      GameRoutine_12f21e0();
+      GameRoutine_12f21e0(v17);
       goto LABEL_32;
     }
     if (v15 == 7 || v15 == 8) {
-      GameRoutine_12f2270();
+      GameRoutine_12f2270(v17);
     LABEL_32:
       v18 = GameRoutine_16cd2a0(a1, *((unsigned int*)a1 + 338));
       v19 = *a1;

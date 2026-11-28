@@ -6,8 +6,8 @@
 
 __int64 GameRoutine_56ba40(_QWORD, _QWORD);
 __int64 GameRoutine_56c520(_QWORD, _QWORD);
-__int64 GameRoutine_58c830(void);
-__int64 GameRoutine_58c910(void);
+__int64 GameRoutine_58c830(__int64);
+__int64 GameRoutine_58c910(__int64, __int64, __int64);
 __int64 GameRoutine_58d880(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_58e740(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 Pane_58f7c0(_QWORD, _QWORD, _QWORD);
@@ -15,7 +15,7 @@ __int64 Pane_590310(_QWORD);
 extern __int64 (*nn_ui2d_Alignment_vtable[])();
 extern __int64* GameData_2136058[3];
 extern __int64* GameData_2136060[2];
-float Alignment_56b590(__int64 a1, __int64 a2);
+float Alignment_56b590(__int64 a1, __int64 a2, __int64 a3);
 __int64 Alignment_56b600(__int64 result);
 float Alignment_56b610(__int64 a1, __int64 a2);
 __int64 Alignment_Unknown26(__int64 a1, __int64 a2, __int64 a3, char a4);
@@ -59,12 +59,12 @@ bool Pane_590310_alt3(__int64);
 int __cxa_guard_acquire_alt2(__int64);
 void __cxa_guard_release_alt2(__int64);
 
-float Alignment_56b590(__int64 a1, __int64 a2)
+float Alignment_56b590(__int64 a1, __int64 a2, __int64 a3)
 {
   float result;
   char v5;
 
-  GameRoutine_58c910();
+  GameRoutine_58c910(a1, a2, a3);
   *(_QWORD*)a1 = GameData_2136058[0] + 2;
   *(_DWORD*)(a1 + 212) = *(_DWORD*)(a2 + 84);
   result = *(float*)(a2 + 88);
@@ -86,7 +86,7 @@ float Alignment_56b610(__int64 a1, __int64 a2)
 {
   float result;
 
-  GameRoutine_58c830();
+  GameRoutine_58c830(a1);
   *(_QWORD*)a1 = GameData_2136060[0] + 2;
   *(_QWORD*)(a1 + 32) = a1 + 32;
   *(_QWORD*)(a1 + 40) = a1 + 32;
@@ -343,7 +343,7 @@ __int64 Alignment_56ba40(float32x4_t* a1, __int64 a2)
   __int64* v29;
   __int64* v30;
   unsigned __int64 v32;
-  void (*v33)(__int64, float, float);
+  __attribute__((swiftcall)) void (*v33)(PSEUDO_X8, __int64);
   unsigned int v34;
   int v35;
   int v36;
@@ -410,6 +410,8 @@ __int64 Alignment_56ba40(float32x4_t* a1, __int64 a2)
     float v94;
     float v95;
   } v94_;
+  float v96;
+  float v97;
 
   v17 = COERCE_AS(__typeof__(v17), PSEUDO_REGISTER(__n128, "v1", "=w")),
   v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
@@ -824,15 +826,17 @@ __int64 Alignment_56ba40(float32x4_t* a1, __int64 a2)
       }
       v32 = LANES128(*(a1)).n128_u64[0];
       v91_.v91 = (__typeof__(v91_.v91)){0};
-      (*(void (**)(__int64))(v32 + 360))((__int64)a1),
+      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(v32 + 360))(
+          (void*)(&v91_.v91), (__int64)a1),
           v17 = COERCE_AS(__typeof__(v17), PSEUDO_REGISTER(__n128, "v1", "=w")),
           v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
           v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v1", "=w")),
           v27 = COERCE_AS(__typeof__(v27), PSEUDO_REGISTER(__n128, "v2", "=w")),
           v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(__n128, "v2", "=w")),
           v87 = COERCE_AS(__typeof__(v87), PSEUDO_REGISTER(__n128, "v1", "=w"));
-      v33 = *(void (**)(__int64, float, float))(LANES128(*(a1)).n128_u64[0] +
-                                                360),
+      v96 = LANES128(v91_.v91).n128_f32[2] - LANES128(v91_.v91).n128_f32[0];
+      v33 = *(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+          LANES128(*(a1)).n128_u64[0] + 360),
       v17 = COERCE_AS(__typeof__(v17), PSEUDO_REGISTER(__n128, "v1", "=w")),
       v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
       v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v1", "=w")),
@@ -840,13 +844,14 @@ __int64 Alignment_56ba40(float32x4_t* a1, __int64 a2)
       v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(__n128, "v2", "=w")),
       v87 = COERCE_AS(__typeof__(v87), PSEUDO_REGISTER(__n128, "v1", "=w"));
       v91_.v91 = (__typeof__(v91_.v91)){0};
-      v33((__int64)a1, 0x0.0p+0f, 0x0.0p+0f),
+      v33((void*)(&v91_.v91), (__int64)a1),
           v17 = COERCE_AS(__typeof__(v17), PSEUDO_REGISTER(__n128, "v1", "=w")),
           v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
           v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v1", "=w")),
           v27 = COERCE_AS(__typeof__(v27), PSEUDO_REGISTER(__n128, "v2", "=w")),
           v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(__n128, "v2", "=w")),
           v87 = COERCE_AS(__typeof__(v87), PSEUDO_REGISTER(__n128, "v1", "=w"));
+      v97 = LANES128(v91_.v91).n128_f32[1] - LANES128(v91_.v91).n128_f32[3];
       v34 = LANES128(a1[5]).n128_u8[11];
       v20 = 0x0.0p+0f;
       v91_.v91 = (__typeof__(v91_.v91)){0};
@@ -868,8 +873,7 @@ __int64 Alignment_56ba40(float32x4_t* a1, __int64 a2)
       if (v36 == 1) {
         v40 = 0x0.0p+0f;
       }
-      Alignment_56ce20((__int64)&v91_.v91, a1, v37, v38, v39, v40,
-                       0x0.0p+0f - 0x0.0p+0f, 0x0.0p+0f - 0x0.0p+0f),
+      Alignment_56ce20((__int64)&v91_.v91, a1, v37, v38, v39, v40, v96, v97),
           v17 = COERCE_AS(__typeof__(v17), PSEUDO_REGISTER(__n128, "v1", "=w")),
           v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
           v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v1", "=w")),

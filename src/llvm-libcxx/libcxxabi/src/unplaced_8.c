@@ -18,7 +18,7 @@ __int64 anonymous_itanium_demangle_AbstractManglingParser_make_83a8b0(__int64,
 __int64 anonymous_itanium_demangle_AbstractManglingParser_make_83a960(
     __int64, __int64, __int64*, __int64, char);
 __int64 anonymous_itanium_demangle_AbstractManglingParser_make_83aa20(
-    __int64, __int64, __int64, __int64, __int64, __int64, char, char);
+    __int64, __int64, __int64, __int64, __int64, __int64, char, char, char);
 __int64 anonymous_itanium_demangle_AbstractManglingParser_make_83ab10(
     __int64, __int64, __int64, __int64, char, char);
 __int64 anonymous_itanium_demangle_AbstractManglingParser_make_83abe0(
@@ -78,7 +78,7 @@ extern __int64 (*SdkData_e83310[])();
 extern __int64 (*SdkData_e83568[])();
 extern __int64 (*SdkData_e83dd8[])();
 unsigned __int64 strlen_plt(const char*);
-void __attribute__((noreturn)) SdkRoutine_84c1f0(__int64, ...);
+void SdkRoutine_84c1f0(__int64, ...);
 void __attribute__((noreturn)) std_terminate_plt(void);
 void abort_plt();
 char* llvm_libcxx_libcxxabi_src_8393e0(unsigned __int16** a1);
@@ -938,7 +938,7 @@ char* llvm_libcxx_libcxxabi_src_8393e0(unsigned __int16** a1)
           return (char*)
               anonymous_itanium_demangle_AbstractManglingParser_make_83aa20(
                   (__int64)a1, v192, v121, (__int64)v122, v125, v126, v8,
-                  v16[3] & 1);
+                  v16[3] & 1, v16[3] >> 1);
         }
         return nullptr;
       case 6LL:
@@ -1661,6 +1661,8 @@ char* llvm_libcxx_libcxxabi_src_8393e0(unsigned __int16** a1)
                          PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
         v187 = COERCE_AS(__typeof__(v187),
                          PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    // The original lets this call return into the terminate call.
+    goto LABEL_288;
   }
   switch (v10) {
   case 'f':

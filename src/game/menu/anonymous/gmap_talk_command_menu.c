@@ -252,7 +252,8 @@ __int64 GmapTalkCommandMenu_e94ee0(_QWORD* a1, __int64* a2)
   if (v11 != 0) {
     if ((__int64*)v11 == a2 + 4) {
       a1[8] = a1 + 4;
-      v11 = (*(__int64 (**)(__int64))(*(_QWORD*)a2[8] + 24LL))(a2[8]);
+      v11 = (*(__int64 (**)(__int64, _QWORD*))(*(_QWORD*)a2[8] + 24LL))(a2[8],
+                                                                        a1 + 4);
     }
     else {
       v11 = (*(__int64 (**)(__int64))(*(_QWORD*)v11 + 16LL))(v11);
@@ -319,7 +320,8 @@ __int64 GmapTalkCommandMenu_e94ee0(_QWORD* a1, __int64* a2)
   if (result != 0) {
     if ((__int64*)result == a2 + 16) {
       a1[20] = a1 + 16;
-      result = (*(__int64 (**)(__int64))(*(_QWORD*)a2[20] + 24LL))(a2[20]);
+      result = (*(__int64 (**)(__int64, _QWORD*))(*(_QWORD*)a2[20] + 24LL))(
+          a2[20], a1 + 16);
     }
     else {
       result = (*(__int64 (**)(__int64))(*(_QWORD*)result + 16LL))(result);

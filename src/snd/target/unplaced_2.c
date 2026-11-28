@@ -7,7 +7,7 @@ __int64* GameRoutine_27e260(__int64* result);
 __int64 BaseNx_278800(__int64, __int64, unsigned int, unsigned int);
 __int64 GameRoutine_27e060(__int64 result, __int64*);
 __int64 GameRoutine_27e180(__int64 result, __int64*);
-__int64 StreamSound_2964c0(__int64);
+__int64 StreamSound_2964c0(__int64, __int64);
 __int64 WaveSound_2ac560(__int64, __int64);
 __int64 nn_os_LockMutex(__int64);
 __int64 nn_os_UnlockMutex(__int64);
@@ -80,7 +80,7 @@ __int64 snd_target_14c760(__int64 a1)
     goto LABEL_8;
   }
 LABEL_4:
-  v7 = StreamSound_2964c0(v6);
+  v7 = StreamSound_2964c0(v6, (__int64)v26);
   v4 = v26[0];
   v8 = v7;
   GameRoutine_27e140(&v27);

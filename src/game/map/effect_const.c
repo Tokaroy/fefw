@@ -265,10 +265,6 @@ const char* EffectConst_961520(__int64** a1, __int64 a2, __int64* a3, int a4,
   struct {
     __int64 v36;
     __int64 v37;
-    __int64 v38;
-    __int64 vars0;
-    __int64 vars8;
-    __int64 vars10;
   } v36_;
 
   v14 = COERCE_AS(__typeof__(v14),
@@ -363,9 +359,6 @@ const char* EffectConst_961520(__int64** a1, __int64 a2, __int64* a3, int a4,
     }
     result = (const char*)v16;
     if (&game_map_anonymous_CameraShakeCallback_vtable_ptr != nullptr) {
-      v36_.v38 = v36_.vars0;
-      v36_.vars0 = v36_.vars8;
-      v36_.vars8 = v36_.vars10;
       v25 = *v16;
       v16[12] = (__int64)&game_map_anonymous_CameraShakeCallback_vtable_ptr;
       if (v25 != 0 && *(_DWORD*)(v25 + 16) == *((_DWORD*)v16 + 2) &&
@@ -1633,8 +1626,7 @@ __int64 EffectConst_963740(__int64 a1, __int64* a2, int a3, int a4)
     __int64 v72;
   } v70_;
 
-  v11 = COERCE_AS(__typeof__(v11),
-                  PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
+  v11 = COERCE_AS(__typeof__(v11), (unsigned long long)(a4)),
   v12 = COERCE_AS(__typeof__(v12),
                   PSEUDO_REGISTER(unsigned long long, "x4", "=r")),
   v13 = COERCE_AS(__typeof__(v13),

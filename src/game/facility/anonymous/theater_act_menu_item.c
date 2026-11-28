@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_16ed000(void);
+__int64 GameRoutine_16ed000(__int64);
 __int64 GameRoutine_16ed430(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_949ea0(_QWORD);
 extern __int64 game_gmap_GmapClock_instance_;
@@ -37,7 +37,7 @@ __int64 TheaterActMenuItem_Unknown55(__int64 a1)
   __int64 v2;
   _BOOL8 v3;
 
-  GameRoutine_16ed000();
+  GameRoutine_16ed000(a1);
   if (game_gmap_GmapClock_instance_ != 0) {
     v2 = game_gmap_GmapClock_instance_ + 8;
   }

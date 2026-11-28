@@ -18,7 +18,7 @@ __attribute__((swiftcall)) void GameRoutine_1096110(PSEUDO_X8, __int64 result,
                                                     long double);
 __int64 GameRoutine_10fa840(_QWORD);
 __int64 GameRoutine_14a0820(_QWORD);
-__int64 GameRoutine_2b0(_QWORD);
+__int64 GameRoutine_2b0(_QWORD, __int64, __int64);
 __int64 __cxa_guard_acquire(_QWORD);
 __int64 __cxa_guard_release(_QWORD);
 __int64 game_HashString(_QWORD);
@@ -65,6 +65,7 @@ __n128 game_character_PhysicsObject_PhysicsObject_lambda0_Invoke(__int64 a1,
 void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
 void PhysicsObject_DeletingDestructor(_QWORD* a1);
+extern _UNKNOWN* GameData_1f50948;
 
 __int64 PhysicsObject_10f9fe0(__int64 result, _OWORD* a2)
 {
@@ -125,7 +126,8 @@ __int64 PhysicsObject_10f9fe0(__int64 result, _OWORD* a2)
               *(_UNKNOWN**)((char*)((_UNKNOWN**)0x38LL) + (_QWORD)v9) =
                   (_UNKNOWN*)1065353216;
               GameRoutine_14a0820(GameData_212c838);
-              GameRoutine_2b0(GameData_212c848[0]);
+              GameRoutine_2b0(GameData_212c848[0], (__int64)GameData_212c838,
+                              (__int64)&GameData_1f50948);
               __cxa_guard_release(GameData_212c840);
               v9 = GameData_212c838;
             }
@@ -207,7 +209,8 @@ __int64 PhysicsObject_10fa1a0(__int64 result, _OWORD* a2)
               *(_UNKNOWN**)((char*)((_UNKNOWN**)0x38LL) + (_QWORD)v9) =
                   (_UNKNOWN*)1065353216;
               GameRoutine_14a0820(GameData_212c838);
-              GameRoutine_2b0(GameData_212c848[0]);
+              GameRoutine_2b0(GameData_212c848[0], (__int64)GameData_212c838,
+                              (__int64)&GameData_1f50948);
               __cxa_guard_release(GameData_212c840);
               v9 = GameData_212c838;
             }
@@ -408,7 +411,8 @@ _QWORD* PhysicsObject_10fa360(_QWORD* result, float32x4_t* a2)
               *(_UNKNOWN**)((char*)((_UNKNOWN**)0x38LL) + (_QWORD)v35) =
                   (_UNKNOWN*)1065353216;
               GameRoutine_14a0820(GameData_212c838);
-              GameRoutine_2b0(GameData_212c848[0]);
+              GameRoutine_2b0(GameData_212c848[0], (__int64)GameData_212c838,
+                              (__int64)&GameData_1f50948);
               __cxa_guard_release(GameData_212c840);
               v27 = v57;
               v35 = GameData_212c838;

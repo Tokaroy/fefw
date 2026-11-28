@@ -6,7 +6,7 @@
 
 __attribute__((swiftcall)) void GameRoutine_1560070(PSEUDO_X8, _QWORD, _QWORD);
 __int64 GameRoutine_1374ee0(_QWORD, _QWORD);
-__int64 GameRoutine_173fe30(void);
+__int64 GameRoutine_173fe30(__int64);
 __int64 LayoutAccessor_155cda0(_QWORD, _QWORD, _QWORD);
 __int64 LayoutAccessor_155d940(_QWORD);
 __int64 LayoutAccessor_1563280(_QWORD, _QWORD, _QWORD);
@@ -1056,7 +1056,7 @@ __int64 TelopSequence_1375be0(_QWORD* a1)
   }
 LABEL_18:
   v11 = (*(__int64 (**)(_QWORD*))(*a1 + 216LL))(a1);
-  if (a1[99] == 0 || (GameRoutine_173fe30() & 1) == 0) {
+  if (a1[99] == 0 || (GameRoutine_173fe30(a1[99]) & 1) == 0) {
     v12 = LayoutAccessor_1563280(a1 + 21, v11, 0) ^ 1;
     return v12 & 1;
   }

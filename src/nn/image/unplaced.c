@@ -181,8 +181,7 @@ __int64 nn_image_63d60(_QWORD* a1, __int64 a2, __int64 a3, unsigned __int64 a4,
 
   v17 = COERCE_AS(__typeof__(v17),
                   PSEUDO_REGISTER(unsigned long long, "x8", "=r")),
-  v23 = COERCE_AS(__typeof__(v23),
-                  PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
+  v23 = COERCE_AS(__typeof__(v23), (unsigned long long)(a4));
   v91 = a2;
   if (a5 == 10) {
     goto LABEL_6;

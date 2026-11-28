@@ -7,7 +7,7 @@ __int64 GameRoutine_17b95c0(_QWORD, _QWORD);
 __int64 GameRoutine_65c660(_QWORD, _QWORD);
 __int64 GameRoutine_714b20(void);
 __int64 GameRoutine_842b40(_QWORD, _QWORD);
-__int64 GameRoutine_95f930(_QWORD, _QWORD);
+__int64 GameRoutine_95f930(_QWORD, _QWORD, __int64);
 __int64 GameRoutine_d541e0(_QWORD);
 __int64 GameRoutine_d8b9c0(_QWORD, _QWORD);
 __int64 GameRoutine_d8bae0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
@@ -1651,7 +1651,7 @@ LABEL_37:
                   if (v26[2] == result) {
                   LABEL_67:
                     if (v26[3] != 0) {
-                      return GameRoutine_95f930(1, v19);
+                      return GameRoutine_95f930(1, v19, v26[3]);
                     }
                     return result;
                   }

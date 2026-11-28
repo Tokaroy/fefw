@@ -236,7 +236,11 @@ struct ObjectAllocator {
     if (pointer == nullptr) {
       return nullptr;
     }
-    T* array = new (pointer) T[length]{T()};
+    T* array = new (pointer) T();
+    for (size_t i = 1; i < length; ++i) {
+      new (&array[i]) T();
+    }
+
     count.fetch_add(1, std::memory_order_relaxed);
     return array;
   }

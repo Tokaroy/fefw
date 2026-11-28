@@ -12,7 +12,7 @@ __int64 ProcGmapExploreSeq_Destructor_alt1(__int64 a1) __asm__(
     "ProcGmapExploreSeq_Destructor");
 __int64 ProcGmapExploreSeq_DeletingDestructor_alt1(__int64 a1) __asm__(
     "ProcGmapExploreSeq_DeletingDestructor");
-__int64 GameRoutine_135c560(void);
+__int64 GameRoutine_135c560(__int64, char);
 __int64 GameRoutine_1769a80(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_9b11a0(_QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -227,9 +227,11 @@ LABEL_13:
 
 __int64 ProcGmapExploreSeq_135ece0(__int64 a1)
 {
-  *(_QWORD*)(*(_QWORD*)(a1 + 152) + 40LL) =
-      *(_QWORD*)(*(_QWORD*)(a1 + 152) + 32LL);
-  return GameRoutine_135c560();
+  __int64 v1;
+
+  v1 = *(_QWORD*)(a1 + 152);
+  *(_QWORD*)(v1 + 40) = *(_QWORD*)(v1 + 32);
+  return GameRoutine_135c560(v1, 0);
 }
 
 __int64 ProcGmapExploreSeq_135ed00(__int64 result)

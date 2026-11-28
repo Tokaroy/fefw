@@ -12,7 +12,7 @@ __int64 GameRoutine_64df20(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_99c720(char*, __int64);
 __int64 GameRoutine_99d110(char*, __int64);
 __int64 GameRoutine_9a0e40(_QWORD, _QWORD);
-__int64 GameRoutine_9a10e0(_QWORD);
+__int64 GameRoutine_9a10e0(_QWORD, _QWORD);
 __int64 SpineModel_64dde0(_QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 fw_text_String_CopyTerminated(_QWORD, _QWORD, _QWORD);
@@ -396,7 +396,7 @@ _QWORD* GameRecord_99d840(_QWORD* result, unsigned __int8* a2)
   LABEL_13:
     if (v4 >= result[4]) {
       v21 = result;
-      result = (_QWORD*)GameRoutine_9a10e0(result + 2);
+      result = (_QWORD*)GameRoutine_9a10e0(result + 2, (__int64)a2);
       v21[3] = result;
     }
     else {

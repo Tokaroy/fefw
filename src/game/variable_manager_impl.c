@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_127be60(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_95f930(_QWORD, _QWORD);
+__int64 GameRoutine_95f930(_QWORD, _QWORD, __int64);
 __int64 GameRoutine_9a28e0(_QWORD);
 __int64 ProcEquipUnitSelectMenu_12f1a00(_QWORD);
 __int64 game_GetHero(_QWORD);
@@ -153,7 +153,7 @@ LABEL_36:
 
 LABEL_39:
   if (v14 != v20) {
-    result = GameRoutine_95f930(1, v1);
+    result = GameRoutine_95f930(1, v1, v20);
     if ((result & 1) != 0) {
       return ProcEquipUnitSelectMenu_12f1a00(v1);
     }

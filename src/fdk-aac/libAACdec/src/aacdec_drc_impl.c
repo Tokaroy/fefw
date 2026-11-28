@@ -1575,12 +1575,9 @@ unsigned __int64 nn_codec_aacDecoder_drcApply(unsigned __int64 result,
   unsigned int v127;
   _WORD* v128;
   int v132;
-  __int64 v133;
-  __int64 v134;
-  _QWORD v135[6];
-  __int64 v136;
-  __int64 v137;
-  _QWORD v138[6];
+  // The original indexes each of these as one array of 16 ints.
+  int v133[16];
+  int v136[16];
   int v139[3];
 
   v8 = *a3;
@@ -1618,12 +1615,8 @@ unsigned __int64 nn_codec_aacDecoder_drcApply(unsigned __int64 result,
   v17 = (_WORD*)(a4 + 8);
   v16 = *(unsigned __int16*)(a4 + 8);
   v18 = *(unsigned int*)(a4 + 4);
-  memset(v138, 0, sizeof(v138));
-  v136 = 0;
-  v137 = 0;
-  v133 = 0;
-  v134 = 0;
-  memset(v135, 0, sizeof(v135));
+  memset(v136, 0, sizeof(v136));
+  memset(v133, 0, sizeof(v133));
   if (v16 >= (a7 >> 2) - 1) {
     LOWORD(v16) = (a7 >> 2) - 1;
   }
@@ -1678,8 +1671,8 @@ LABEL_23:
   v128 = v13;
   v30 = v18;
   v31 = (unsigned __int8*)(a4 + 42);
-  v32 = (int*)&v133;
-  v33 = &v136;
+  v32 = v133;
+  v33 = (__int64*)v136;
   v127 = v9;
   v126 = v30;
   do {
@@ -1737,8 +1730,8 @@ LABEL_23:
     v43 = 0;
     LODWORD(v44) = 0;
     v45 = a8;
-    v47 = (int*)v135;
-    v48 = (signed int*)v138;
+    v47 = &v133[4];
+    v48 = &v136[4];
     do {
       v46 -= 8;
       if (v43 <= *(v48 - 4)) {
@@ -1817,8 +1810,8 @@ LABEL_23:
       goto LABEL_86;
     }
   LABEL_79:
-    v54 = (int*)&v133 + v42;
-    v55 = (signed int*)&v136 + v42;
+    v54 = v133 + v42;
+    v55 = v136 + v42;
     do {
       v57 = *v55++;
       v56 = v57;
@@ -1849,7 +1842,7 @@ LABEL_86:
     v63 = true;
     if (v45 != 0) {
       return nn_codec_sbrDecoder_drcFeedChannel_plt(
-          a2, a6, *(unsigned int*)(a4 + 4), &v136, v44,
+          a2, a6, *(unsigned int*)(a4 + 4), (__int64)v136, v44,
           *(unsigned __int16*)(a4 + 40), v9, v17);
     }
     goto LABEL_97;
@@ -1864,8 +1857,8 @@ LABEL_86:
   v61 = v18 & 7;
   if ((unsigned int)v18 >= 8) {
     v64 = 0;
-    v65 = v135;
-    v66 = v138;
+    v65 = (_DWORD*)&v133[4];
+    v66 = (_DWORD*)&v136[4];
     do {
       v64 -= 8;
       v67 = *(v66 - 3) << v60;
@@ -1906,8 +1899,8 @@ LABEL_86:
       goto LABEL_106;
     }
   LABEL_104:
-    v75 = (_DWORD*)&v133 + v62;
-    v76 = (_DWORD*)&v136 + v62;
+    v75 = (_DWORD*)v133 + v62;
+    v76 = (_DWORD*)v136 + v62;
     do {
       --v61;
       *v76++ <<= v60;
@@ -1919,8 +1912,8 @@ LABEL_106:
   if ((unsigned int)(v18 - 1) >= 3) {
     v80 = 0;
     v79 = 0;
-    v81 = &v134;
-    v82 = (int*)&v137;
+    v81 = (__int64*)&v133[2];
+    v82 = &v136[2];
     while (1) {
       v87 = *((_DWORD*)v81 - 2);
       v24 = __OFSUB__((_DWORD)v44, v87);
@@ -2000,8 +1993,8 @@ LABEL_106:
   v79 = 0;
   if ((v18 & 3) != 0) {
   LABEL_136:
-    v99 = (int*)&v136 + v78;
-    v100 = (int*)&v133 + v78;
+    v99 = v136 + v78;
+    v100 = v133 + v78;
     do {
       while (1) {
         v102 = *v100++;
@@ -2029,7 +2022,7 @@ LABEL_144:
   v63 = v79 == 0;
   if (v45 != 0) {
     return nn_codec_sbrDecoder_drcFeedChannel_plt(
-        a2, a6, *(unsigned int*)(a4 + 4), &v136, v44,
+        a2, a6, *(unsigned int*)(a4 + 4), (__int64)v136, v44,
         *(unsigned __int16*)(a4 + 40), v9, v17);
   }
 LABEL_97:
@@ -2046,7 +2039,7 @@ LABEL_97:
         LODWORD(v107) = a7;
       }
       if ((int)v106 < (int)v107) {
-        v108 = *((_DWORD*)&v136 + v105);
+        v108 = *((_DWORD*)v136 + v105);
         v109 = (int)v106;
         v110 = ((int)v107 - (int)v106) & 7LL;
         if (v110 != 0) {

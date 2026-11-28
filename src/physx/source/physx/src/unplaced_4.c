@@ -100,6 +100,10 @@ __int64 physx_source_physx_src_2fa5a0(__int64 a1, float* a2, char a3);
 void __attribute__((noreturn)) physx_source_physx_src_2fc130();
 __int64 physx_source_physx_src_2fc140(__int64 a1);
 void __attribute__((noreturn)) physx_source_physx_src_2fc160();
+__int64 physx_source_simulationcontroller_src_310d50(_QWORD);
+__int64 physx_source_simulationcontroller_src_310d80(_QWORD);
+__int64 physx_source_physx_src_2fcf80(__int64 a1);
+__int64 physx_source_physx_src_2fd030(__int64 a1);
 
 __int64 physx_source_physx_src_2d8830(__int64 a1, __int64 a2)
 {
@@ -820,18 +824,22 @@ __int64 physx_source_physx_src_2f19f0(__int64 result, __int64 a2)
     float v143;
     float v144;
   } v142_;
-  float v145;
-  float v146;
-  float v147;
-  float v148;
-  __int64 v149;
-  float v150;
-  float v151;
-  float v152;
-  float v153;
-  float v154;
-  __int64 v155;
-  float v156;
+  struct {
+    float v145;
+    float v146;
+    float v147;
+    float v148;
+    __int64 v149;
+    float v150;
+  } v145_;
+  struct {
+    float v151;
+    float v152;
+    float v153;
+    float v154;
+    __int64 v155;
+    float v156;
+  } v151_;
   struct {
     float v157;
     float v158;
@@ -857,27 +865,31 @@ __int64 physx_source_physx_src_2f19f0(__int64 result, __int64 a2)
                                            result, a2),
         v7 = COERCE_AS(__typeof__(v7),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    (*(void (**)(__int64))(**(_QWORD**)(v4 + 264) + 88LL))(
-        *(_QWORD*)(v4 + 264)),
+    (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+        **(_QWORD**)(v4 + 264) + 88LL))((void*)(&v151_.v151),
+                                        *(_QWORD*)(v4 + 264)),
         v7 = COERCE_AS(__typeof__(v7),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     v5 = (float)(v157_.v160 * v157_.v160) + -0x1.0000000000000p-1f;
-    v6 = (float)((float)(PSEUDO_UNFUSED(
-                     (float)(*((float*)&v155 + 1) + *((float*)&v155 + 1)) *
-                     v157_.v158)) +
-                 (float)(v157_.v157 *
-                         (float)(*(float*)&v155 + *(float*)&v155))) +
-         (float)(v157_.v159 * (float)(v156 + v156));
+    v6 = (float)((float)(PSEUDO_UNFUSED((float)(*((float*)&v151_.v155 + 1) +
+                                                *((float*)&v151_.v155 + 1)) *
+                                        v157_.v158)) +
+                 (float)(v157_.v157 * (float)(*(float*)&v151_.v155 +
+                                              *(float*)&v151_.v155))) +
+         (float)(v157_.v159 * (float)(v151_.v156 + v151_.v156));
     v157_.v167 =
         *(float*)&v157_.v161 +
         (float)((float)((float)(PSEUDO_UNFUSED(
                             v157_.v160 *
-                            (float)((float)(v157_.v158 * (float)(v156 + v156)) -
+                            (float)((float)(v157_.v158 *
+                                            (float)(v151_.v156 + v151_.v156)) -
                                     (float)(PSEUDO_UNFUSED(
                                         v157_.v159 *
-                                        (float)(*((float*)&v155 + 1) +
-                                                *((float*)&v155 + 1))))))) +
-                        (float)((float)(*(float*)&v155 + *(float*)&v155) *
+                                        (float)(*((float*)&v151_.v155 + 1) +
+                                                *((float*)&v151_.v155 +
+                                                  1))))))) +
+                        (float)((float)(*(float*)&v151_.v155 +
+                                        *(float*)&v151_.v155) *
                                 v5)) +
                 (float)(v157_.v157 * v6));
     v157_.v168 =
@@ -885,117 +897,137 @@ __int64 physx_source_physx_src_2f19f0(__int64 result, __int64 a2)
         (float)((float)((float)(PSEUDO_UNFUSED(
                             v157_.v160 *
                             (float)((float)(v157_.v159 *
-                                            (float)(*(float*)&v155 +
-                                                    *(float*)&v155)) -
+                                            (float)(*(float*)&v151_.v155 +
+                                                    *(float*)&v151_.v155)) -
                                     (float)(PSEUDO_UNFUSED(
-                                        v157_.v157 * (float)(v156 + v156)))))) +
-                        (float)((float)(*((float*)&v155 + 1) +
-                                        *((float*)&v155 + 1)) *
+                                        v157_.v157 *
+                                        (float)(v151_.v156 + v151_.v156)))))) +
+                        (float)((float)(*((float*)&v151_.v155 + 1) +
+                                        *((float*)&v151_.v155 + 1)) *
                                 v5)) +
                 (float)(v157_.v158 * v6));
-    v157_.v163 = (float)((float)((float)(PSEUDO_UNFUSED(v157_.v157 * v154)) +
-                                 (float)(v157_.v160 * v151)) +
-                         (float)(v157_.v158 * v153)) -
-                 (float)(v152 * v157_.v159);
-    v157_.v164 = (float)((float)((float)(PSEUDO_UNFUSED(v157_.v158 * v154)) +
-                                 (float)(v157_.v160 * v152)) +
-                         (float)(v157_.v159 * v151)) -
-                 (float)(v153 * v157_.v157);
+    v157_.v163 =
+        (float)((float)((float)(PSEUDO_UNFUSED(v157_.v157 * v151_.v154)) +
+                        (float)(v157_.v160 * v151_.v151)) +
+                (float)(v157_.v158 * v151_.v153)) -
+        (float)(v151_.v152 * v157_.v159);
+    v157_.v164 =
+        (float)((float)((float)(PSEUDO_UNFUSED(v157_.v158 * v151_.v154)) +
+                        (float)(v157_.v160 * v151_.v152)) +
+                (float)(v157_.v159 * v151_.v151)) -
+        (float)(v151_.v153 * v157_.v157);
     v157_.v169 =
         v157_.v162 +
         (float)((float)((float)(PSEUDO_UNFUSED(
                             v157_.v160 *
                             (float)((float)(v157_.v157 *
-                                            (float)(*((float*)&v155 + 1) +
-                                                    *((float*)&v155 + 1))) -
+                                            (float)(*((float*)&v151_.v155 + 1) +
+                                                    *((float*)&v151_.v155 +
+                                                      1))) -
                                     (float)(PSEUDO_UNFUSED(
                                         v157_.v158 *
-                                        (float)(*(float*)&v155 +
-                                                *(float*)&v155)))))) +
-                        (float)((float)(v156 + v156) * v5)) +
+                                        (float)(*(float*)&v151_.v155 +
+                                                *(float*)&v151_.v155)))))) +
+                        (float)((float)(v151_.v156 + v151_.v156) * v5)) +
                 (float)(v157_.v159 * v6));
-    v157_.v165 = (float)((float)((float)(PSEUDO_UNFUSED(v157_.v159 * v154)) +
-                                 (float)(v157_.v160 * v153)) +
-                         (float)(v157_.v157 * v152)) -
-                 (float)(v151 * v157_.v158);
-    v157_.v166 = (float)((float)((float)(v157_.v160 * v154) -
-                                 (float)(PSEUDO_UNFUSED(v157_.v157 * v151))) -
-                         (float)(v157_.v158 * v152)) -
-                 (float)(v157_.v159 * v153);
-    physx_NpArticulationLink_getGlobalPose((void*)((__int64)&v151), v2, v7),
+    v157_.v165 =
+        (float)((float)((float)(PSEUDO_UNFUSED(v157_.v159 * v151_.v154)) +
+                        (float)(v157_.v160 * v151_.v153)) +
+                (float)(v157_.v157 * v151_.v152)) -
+        (float)(v151_.v151 * v157_.v158);
+    v157_.v166 =
+        (float)((float)((float)(v157_.v160 * v151_.v154) -
+                        (float)(PSEUDO_UNFUSED(v157_.v157 * v151_.v151))) -
+                (float)(v157_.v158 * v151_.v152)) -
+        (float)(v157_.v159 * v151_.v153);
+    physx_NpArticulationLink_getGlobalPose((void*)((__int64)&v151_.v151), v2,
+                                           v7),
         v7 = COERCE_AS(__typeof__(v7),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    (*(void (**)(__int64))(**(_QWORD**)(v4 + 264) + 64LL))(
-        *(_QWORD*)(v4 + 264)),
+    (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+        **(_QWORD**)(v4 + 264) + 64LL))((void*)(&v145_.v145),
+                                        *(_QWORD*)(v4 + 264)),
         v7 = COERCE_AS(__typeof__(v7),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    *(float*)&v8 = v153;
-    v9 = (float)(v154 * v154) + -0x1.0000000000000p-1f;
+    *(float*)&v8 = v151_.v153;
+    v9 = (float)(v151_.v154 * v151_.v154) + -0x1.0000000000000p-1f;
     v10 = *(_QWORD*)a2;
-    v11 = (float)((float)(PSEUDO_UNFUSED(
-                      (float)(*((float*)&v149 + 1) + *((float*)&v149 + 1)) *
-                      v152)) +
-                  (float)(v151 * (float)(*(float*)&v149 + *(float*)&v149))) +
-          (float)(v153 * (float)(v150 + v150));
+    v11 = (float)((float)(PSEUDO_UNFUSED((float)(*((float*)&v145_.v149 + 1) +
+                                                 *((float*)&v145_.v149 + 1)) *
+                                         v151_.v152)) +
+                  (float)(v151_.v151 * (float)(*(float*)&v145_.v149 +
+                                               *(float*)&v145_.v149))) +
+          (float)(v151_.v153 * (float)(v145_.v150 + v145_.v150));
     *(float*)&v157_.v161 =
-        *(float*)&v155 +
+        *(float*)&v151_.v155 +
         (float)((float)((float)(PSEUDO_UNFUSED(
-                            v154 *
-                            (float)((float)(v152 * (float)(v150 + v150)) -
+                            v151_.v154 *
+                            (float)((float)(v151_.v152 *
+                                            (float)(v145_.v150 + v145_.v150)) -
                                     (float)(PSEUDO_UNFUSED(
-                                        v153 *
-                                        (float)(*((float*)&v149 + 1) +
-                                                *((float*)&v149 + 1))))))) +
-                        (float)((float)(*(float*)&v149 + *(float*)&v149) *
+                                        v151_.v153 *
+                                        (float)(*((float*)&v145_.v149 + 1) +
+                                                *((float*)&v145_.v149 +
+                                                  1))))))) +
+                        (float)((float)(*(float*)&v145_.v149 +
+                                        *(float*)&v145_.v149) *
                                 v9)) +
-                (float)(v151 * v11));
+                (float)(v151_.v151 * v11));
     *((float*)&v157_.v161 + 1) =
-        *((float*)&v155 + 1) +
+        *((float*)&v151_.v155 + 1) +
         (float)((float)((float)(PSEUDO_UNFUSED(
-                            v154 *
-                            (float)((float)(v153 * (float)(*(float*)&v149 +
-                                                           *(float*)&v149)) -
+                            v151_.v154 *
+                            (float)((float)(v151_.v153 *
+                                            (float)(*(float*)&v145_.v149 +
+                                                    *(float*)&v145_.v149)) -
                                     (float)(PSEUDO_UNFUSED(
-                                        v151 * (float)(v150 + v150)))))) +
-                        (float)((float)(*((float*)&v149 + 1) +
-                                        *((float*)&v149 + 1)) *
+                                        v151_.v151 *
+                                        (float)(v145_.v150 + v145_.v150)))))) +
+                        (float)((float)(*((float*)&v145_.v149 + 1) +
+                                        *((float*)&v145_.v149 + 1)) *
                                 v9)) +
-                (float)(v152 * v11));
+                (float)(v151_.v152 * v11));
     v157_.v162 =
-        v156 +
+        v151_.v156 +
         (float)((float)((float)(PSEUDO_UNFUSED(
-                            v154 *
-                            (float)((float)(v151 *
-                                            (float)(*((float*)&v149 + 1) +
-                                                    *((float*)&v149 + 1))) -
+                            v151_.v154 *
+                            (float)((float)(v151_.v151 *
+                                            (float)(*((float*)&v145_.v149 + 1) +
+                                                    *((float*)&v145_.v149 +
+                                                      1))) -
                                     (float)(PSEUDO_UNFUSED(
-                                        v152 * (float)(*(float*)&v149 +
-                                                       *(float*)&v149)))))) +
-                        (float)((float)(v150 + v150) * v9)) +
-                (float)(v153 * v11));
+                                        v151_.v152 *
+                                        (float)(*(float*)&v145_.v149 +
+                                                *(float*)&v145_.v149)))))) +
+                        (float)((float)(v145_.v150 + v145_.v150) * v9)) +
+                (float)(v151_.v153 * v11));
     v12 = *(__int64 (**)(__int64, float, float, float, float, double, float,
                          float))(v10 + 16),
     v7 = COERCE_AS(__typeof__(v7),
                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v157_.v157 = (float)((float)((float)(PSEUDO_UNFUSED(v151 * v148)) +
-                                 (float)(v154 * v145)) +
-                         (float)(v152 * v147)) -
-                 (float)(v146 * v153);
-    v157_.v158 = (float)((float)((float)(PSEUDO_UNFUSED(v152 * v148)) +
-                                 (float)(v154 * v146)) +
-                         (float)(v153 * v145)) -
-                 (float)(v147 * v151);
-    v157_.v159 = (float)((float)((float)(PSEUDO_UNFUSED(v153 * v148)) +
-                                 (float)(v154 * v147)) +
-                         (float)(v151 * v146)) -
-                 (float)(v145 * v152);
-    v157_.v160 = (float)((float)((float)(v154 * v148) -
-                                 (float)(PSEUDO_UNFUSED(v151 * v145))) -
-                         (float)(v152 * v146)) -
-                 (float)(v153 * v147);
+    v157_.v157 =
+        (float)((float)((float)(PSEUDO_UNFUSED(v151_.v151 * v145_.v148)) +
+                        (float)(v151_.v154 * v145_.v145)) +
+                (float)(v151_.v152 * v145_.v147)) -
+        (float)(v145_.v146 * v151_.v153);
+    v157_.v158 =
+        (float)((float)((float)(PSEUDO_UNFUSED(v151_.v152 * v145_.v148)) +
+                        (float)(v151_.v154 * v145_.v146)) +
+                (float)(v151_.v153 * v145_.v145)) -
+        (float)(v145_.v147 * v151_.v151);
+    v157_.v159 =
+        (float)((float)((float)(PSEUDO_UNFUSED(v151_.v153 * v145_.v148)) +
+                        (float)(v151_.v154 * v145_.v147)) +
+                (float)(v151_.v151 * v145_.v146)) -
+        (float)(v145_.v145 * v151_.v152);
+    v157_.v160 =
+        (float)((float)((float)(v151_.v154 * v145_.v148) -
+                        (float)(PSEUDO_UNFUSED(v151_.v151 * v145_.v145))) -
+                (float)(v151_.v152 * v145_.v146)) -
+        (float)(v151_.v153 * v145_.v147);
     result =
         v12(a2, v157_.v162, *(float*)&v157_.v161, *((float*)&v157_.v161 + 1),
-            v157_.v160, v8, v148, -(float)(v151 * v145)),
+            v157_.v160, v8, v145_.v148, -(float)(v151_.v151 * v145_.v145)),
     v7 = COERCE_AS(__typeof__(v7),
                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     v13 = v157_.v164;
@@ -1005,12 +1037,12 @@ __int64 physx_source_physx_src_2f19f0(__int64 result, __int64 a2)
     v16 = v157_.v160;
     v18 = v157_.v162;
     v19 = *(_QWORD*)(v4 + 264);
-    v155 = v157_.v161;
-    v156 = v157_.v162;
-    v151 = v157_.v157;
-    v152 = v157_.v158;
-    v153 = v157_.v159;
-    v154 = v157_.v160;
+    v151_.v155 = v157_.v161;
+    v151_.v156 = v157_.v162;
+    v151_.v151 = v157_.v157;
+    v151_.v152 = v157_.v158;
+    v151_.v153 = v157_.v159;
+    v151_.v154 = v157_.v160;
     v133 = v157_.v165;
     v135 = v157_.v163;
     v137 = v157_.v166;
@@ -1035,7 +1067,7 @@ __int64 physx_source_physx_src_2f19f0(__int64 result, __int64 a2)
            (float)(v157_.v168 - *((float*)&v157_.v161 + 1));
     if (*(_BYTE*)(v19 + 386) != 0) {
       result = (*(__int64 (**)(__int64, __int64, float, float))(
-          *(_QWORD*)a2 + 32LL))(a2, (__int64)&v151, *(float*)(v19 + 104),
+          *(_QWORD*)a2 + 32LL))(a2, (__int64)&v151_.v151, *(float*)(v19 + 104),
                                 *(float*)(v19 + 108)),
       v7 = COERCE_AS(__typeof__(v7),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -1049,17 +1081,17 @@ __int64 physx_source_physx_src_2f19f0(__int64 result, __int64 a2)
       v25 = *(float*)(v19 + 112);
       v24 = *(float*)(v19 + 116);
       v26 = v17;
-      v27 = v151;
-      v28 = v152;
+      v27 = v151_.v151;
+      v28 = v151_.v152;
       v29 = v13;
-      v30 = v153;
-      v31 = v154;
+      v30 = v151_.v153;
+      v31 = v151_.v154;
       v131 = v23;
       v128 = v22;
-      v149 = v155;
+      v145_.v149 = v151_.v155;
       v123 = v24;
       v125 = v25;
-      v150 = v156;
+      v145_.v150 = v151_.v156;
       v32 = GameRoutine_1a09fb0(-0x1.921fb60000000p-1f),
       v7 = COERCE_AS(__typeof__(v7),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -1084,13 +1116,14 @@ __int64 physx_source_physx_src_2f19f0(__int64 result, __int64 a2)
             (float)(v32 * v27);
       v17 = v26;
       v15 = v139;
-      v145 = (float)(v37 + (float)(v28 * v32)) -
-             (float)((float)(v32 * 0x0.0p+0f) * v30);
-      v146 = v40;
-      v147 = v36 - (float)((float)(v32 * 0x0.0p+0f) * v28);
-      v148 = (float)(v39 - (float)(v28 * (float)(v32 * 0x0.0p+0f))) -
-             (float)(v30 * v32);
-      result = v34(a2, (__int64)&v145, -v123, -v125, v145, v40, v147, v35),
+      v145_.v145 = (float)(v37 + (float)(v28 * v32)) -
+                   (float)((float)(v32 * 0x0.0p+0f) * v30);
+      v145_.v146 = v40;
+      v145_.v147 = v36 - (float)((float)(v32 * 0x0.0p+0f) * v28);
+      v145_.v148 = (float)(v39 - (float)(v28 * (float)(v32 * 0x0.0p+0f))) -
+                   (float)(v30 * v32);
+      result = v34(a2, (__int64)&v145_.v145, -v123, -v125, v145_.v145, v40,
+                   v145_.v147, v35),
       v7 = COERCE_AS(__typeof__(v7),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
       v22 = v128;
@@ -1109,15 +1142,15 @@ __int64 physx_source_physx_src_2f19f0(__int64 result, __int64 a2)
       v47 = *(float*)(v19 + 124);
       v124 = v13;
       v126 = v17;
-      v49 = v151;
-      v50 = v152;
-      v52 = v153;
-      v51 = v154;
+      v49 = v151_.v151;
+      v50 = v151_.v152;
+      v52 = v151_.v153;
+      v51 = v151_.v154;
       v122 = v46;
-      v149 = v155;
+      v145_.v149 = v151_.v155;
       v120 = v47;
       v121 = v48;
-      v150 = v156;
+      v145_.v150 = v151_.v156;
       v53 = GameRoutine_1a09fb0(0x1.921fb60000000p-1f),
       v7 = COERCE_AS(__typeof__(v7),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -1146,11 +1179,11 @@ __int64 physx_source_physx_src_2f19f0(__int64 result, __int64 a2)
             (float)(v53 * v52);
       v13 = v124;
       v17 = v126;
-      v145 = v65;
-      v146 = v62;
-      v147 = v64;
-      v148 = v63 - (float)(v52 * (float)(v53 * 0x0.0p+0f));
-      result = v55(a2, (__int64)&v145, -v120, -v121, v65, v62, v64, v56),
+      v145_.v145 = v65;
+      v145_.v146 = v62;
+      v145_.v147 = v64;
+      v145_.v148 = v63 - (float)(v52 * (float)(v53 * 0x0.0p+0f));
+      result = v55(a2, (__int64)&v145_.v145, -v120, -v121, v65, v62, v64, v56),
       v7 = COERCE_AS(__typeof__(v7),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
       v46 = v122;
@@ -1191,9 +1224,9 @@ __int64 physx_source_physx_src_2f19f0(__int64 result, __int64 a2)
         v85 = 0xFFFFFF;
       }
       v86 = *(_QWORD*)a2;
-      v145 = v82 + *(float*)&v157_.v161;
-      v146 = v84;
-      v147 = v83 + v157_.v162;
+      v145_.v145 = v82 + *(float*)&v157_.v161;
+      v145_.v146 = v84;
+      v145_.v147 = v83 + v157_.v162;
       v87 = *(__int64 (**)(__int64, __int64, __int64, __int64, float, float,
                            float, float, float, float, float, float))(v86 + 56),
       v7 = COERCE_AS(__typeof__(v7),
@@ -1202,9 +1235,9 @@ __int64 physx_source_physx_src_2f19f0(__int64 result, __int64 a2)
       v142_.v143 = (float)(PSEUDO_UNFUSED(v79 * (float)(v70 + v74))) +
                    *((float*)&v157_.v161 + 1);
       v142_.v144 = (float)(PSEUDO_UNFUSED(v79 * v75)) + v157_.v162;
-      result = v87(a2, (__int64)&v145, (__int64)&v142_.v142, v85, v142_.v142,
-                   v142_.v143, v142_.v144, v75, v83 + v157_.v162, v79, v84,
-                   *(float*)&v157_.v161),
+      result = v87(a2, (__int64)&v145_.v145, (__int64)&v142_.v142, v85,
+                   v142_.v142, v142_.v143, v142_.v144, v75, v83 + v157_.v162,
+                   v79, v84, *(float*)&v157_.v161),
       v7 = COERCE_AS(__typeof__(v7),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
       v73 = (float)(v138 * v138) + -0x1.0000000000000p-1f;
@@ -1238,9 +1271,9 @@ __int64 physx_source_physx_src_2f19f0(__int64 result, __int64 a2)
         v104 = 0xFFFFFF;
       }
       v105 = *(_QWORD*)a2;
-      v145 = v101 + *(float*)&v157_.v161;
-      v146 = v103;
-      v147 = v102 + v157_.v162;
+      v145_.v145 = v101 + *(float*)&v157_.v161;
+      v145_.v146 = v103;
+      v145_.v147 = v102 + v157_.v162;
       v106 =
           *(__int64 (**)(__int64, __int64, __int64, __int64, float, float,
                          float, float, float, float, float, float))(v105 + 56),
@@ -1250,9 +1283,9 @@ __int64 physx_source_physx_src_2f19f0(__int64 result, __int64 a2)
       v142_.v143 =
           (float)(PSEUDO_UNFUSED(v98 * v93)) + *((float*)&v157_.v161 + 1);
       v142_.v144 = (float)(PSEUDO_UNFUSED(v98 * v91)) + v157_.v162;
-      result = v106(a2, (__int64)&v145, (__int64)&v142_.v142, v104, v142_.v142,
-                    v142_.v143, v142_.v144, v91, v102 + v157_.v162, v98, v103,
-                    *(float*)&v157_.v161),
+      result = v106(a2, (__int64)&v145_.v145, (__int64)&v142_.v142, v104,
+                    v142_.v142, v142_.v143, v142_.v144, v91, v102 + v157_.v162,
+                    v98, v103, *(float*)&v157_.v161),
       v7 = COERCE_AS(__typeof__(v7),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
       v42 = v132;
@@ -1281,9 +1314,9 @@ __int64 physx_source_physx_src_2f19f0(__int64 result, __int64 a2)
         v117 = 0xFFFFFF;
       }
       v118 = *(_QWORD*)a2;
-      v145 = v114 + *(float*)&v157_.v161;
-      v146 = v115;
-      v147 = v116 + v157_.v162;
+      v145_.v145 = v114 + *(float*)&v157_.v161;
+      v145_.v146 = v115;
+      v145_.v147 = v116 + v157_.v162;
       v119 =
           *(__int64 (**)(__int64, __int64, __int64, __int64, float, float,
                          float, float, float, float, float, float))(v118 + 56),
@@ -1293,9 +1326,9 @@ __int64 physx_source_physx_src_2f19f0(__int64 result, __int64 a2)
       v142_.v143 = (float)(PSEUDO_UNFUSED(v110 * (float)(v88 - v90))) +
                    *((float*)&v157_.v161 + 1);
       v142_.v144 = (float)(PSEUDO_UNFUSED(v110 * v107)) + v157_.v162;
-      return v119(a2, (__int64)&v145, (__int64)&v142_.v142, v117, v142_.v142,
-                  v142_.v143, v142_.v144, v107, v116 + v157_.v162, v110, v115,
-                  *(float*)&v157_.v161);
+      return v119(a2, (__int64)&v145_.v145, (__int64)&v142_.v142, v117,
+                  v142_.v142, v142_.v143, v142_.v144, v107, v116 + v157_.v162,
+                  v110, v115, *(float*)&v157_.v161);
     }
   }
   return result;
@@ -1697,6 +1730,16 @@ __int64 physx_source_physx_src_2fc140(__int64 a1)
 void __attribute__((noreturn)) physx_source_physx_src_2fc160()
 {
   __udf(0x8002u);
+}
+
+__int64 physx_source_physx_src_2fcf80(__int64 a1)
+{
+  return physx_source_simulationcontroller_src_310d50(a1 + 112);
+}
+
+__int64 physx_source_physx_src_2fd030(__int64 a1)
+{
+  return physx_source_simulationcontroller_src_310d80(a1 + 112);
 }
 
 #pragma GCC visibility pop

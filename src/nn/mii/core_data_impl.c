@@ -73,8 +73,7 @@ __int64 nn_mii_detail_CharInfoRaw_SetFromStoreDataRaw(void* this_, void* a2)
   __int64 v4;
   __int64 result;
 
-  v4 = COERCE_AS(__typeof__(v4),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v4 = COERCE_AS(__typeof__(v4), (unsigned long long)(a2));
   nn_mii_detail_StoreDataRaw_GetNickname_plt(a2, (char*)this_ + 16),
       v4 = COERCE_AS(__typeof__(v4),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));

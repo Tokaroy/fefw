@@ -1047,8 +1047,8 @@ LABEL_24:
   v226_.v226 = 0;
   v226_.v227 = 0;
   {
-    v224 = -(float)(*((float*)&v10 + 1) - (float)(v21 * 0x1.0000000000000p-1f));
-    __asm__ volatile("" ::"w"(v224));
+    v224 = (float)(v21 * 0x1.0000000000000p-1f) - *((float*)&v10 + 1);
+    __asm__("" : "+w"(v224));
   }
   {
     v225 = *(float*)&v10 + (float)(v20 * 0x1.0000000000000p-1f);
@@ -1097,11 +1097,11 @@ LABEL_24:
         }
         if (!(v35 <= 0x0.0p+0f)) {
           v36 = v34 / v35;
-          if (v36 <= 0x1.0000000000000p+0f) {
-            v33 = v36;
+          if (v36 > 0x1.0000000000000p+0f) {
+            v33 = 0x1.0000000000000p+0f;
           }
           else {
-            v33 = 0x1.0000000000000p+0f;
+            v33 = v36;
           }
         }
       }
@@ -1113,18 +1113,18 @@ LABEL_24:
         v38 = *((float*)v31 + 1);
         __asm__ volatile("" ::"w"(v38));
       }
-      if (v38 > 0x0.0p+0f) {
+      if (!(v38 <= 0x0.0p+0f)) {
         {
           v39 = *((float*)v31 + 2);
           __asm__ volatile("" ::"w"(v39));
         }
-        if (v39 > 0x0.0p+0f) {
+        if (!(v39 <= 0x0.0p+0f)) {
           v40 = v38 / v39;
-          if (v40 <= 0x1.0000000000000p+0f) {
-            v32 = v40;
+          if (v40 > 0x1.0000000000000p+0f) {
+            v32 = 0x1.0000000000000p+0f;
           }
           else {
-            v32 = 0x1.0000000000000p+0f;
+            v32 = v40;
           }
         }
       }
@@ -1135,7 +1135,8 @@ LABEL_24:
                           PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
       v26 = (float*)((char*)&v226_.v226 + v22 * 4);
       *v26 = v225 + v24;
-      v26[1] = v224 + (float)(PSEUDO_UNFUSED((float)(v32 * (float)-v30) * v25));
+      v26[1] = v224 + (float)PSEUDO_ROUNDED(
+          (float)(v32 * PSEUDO_ROUNDED(-v30)) * v25);
     }
     ++v23;
     v22 += 2;
@@ -1245,6 +1246,11 @@ LABEL_24:
     }
     else {
       if (v59 != 2) {
+        // The default color takes the bytes of the registers set above.
+        v55 = (unsigned int)v53;
+        v56 = (unsigned int)(__int64)GameData_212c958;
+        v57 = 1;
+        v58 = 3;
         goto LABEL_54;
       }
       v55 = GameData_22594e4;

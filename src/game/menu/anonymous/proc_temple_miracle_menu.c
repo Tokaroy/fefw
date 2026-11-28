@@ -1,4 +1,5 @@
 #include "decomp/pseudo_helpers.h"
+#include "msg/tag_selector.h"
 
 #pragma GCC visibility push(hidden)
 
@@ -17,8 +18,8 @@ __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
 __int64 ui_LayoutAccessor_SetPaneVisible(__int64 result, __int64, char);
 __n128 GameRoutine_15940f0(__int64, unsigned int, unsigned int);
 __n128 std___1___shared_weak_count___release_weak();
-char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 extern __int64 game_GameModeData_instance_;
 void GameRoutine_156c5d0(__int64, __int64, char);
 __n128 ProcTempleMiracleMenu_Unknown84_alt1(__int64 a1) __asm__(
@@ -128,7 +129,8 @@ __int64 ProcTempleMiracleMenu_Unknown84(__int64 a1)
   v21_.v41 = 8;
   v21_.v27 = -65529;
   v21_.v28 = -65528;
-  v3 = GameRoutine_a4dbe0_alt1(v2, "MID_MiracleEquipMenu_EquippedNum", 0);
+  v3 = GameRoutine_a4dbe0_alt1(v2, "MID_MiracleEquipMenu_EquippedNum", 0,
+                               &v21_.v23);
   if (v3 != nullptr) {
     v4 = (__int64)v3;
     v5 = ui_LayoutAccessor_FindTextBox((__int64*)(a1 + 848),
@@ -317,7 +319,7 @@ __int64 ProcTempleMiracleMenu_Unknown88(__int64 a1)
     v67_.v68 = 0xFFFF0001FFFF0000LL;
     v67_.v69 = 0xFFFF0004FFFF0002LL;
     v67_.v70 = 0xFFFF0006FFFF0005LL;
-    v10 = GameRoutine_a4dbe0_alt1(v8, v6, 0);
+    v10 = GameRoutine_a4dbe0_alt1(v8, v6, 0, &v67_.v67);
     if (v10 != nullptr) {
       v11 = v10;
     }
@@ -345,7 +347,7 @@ __int64 ProcTempleMiracleMenu_Unknown88(__int64 a1)
     v67_.v68 = 0xFFFF0001FFFF0000LL;
     v67_.v69 = 0xFFFF0004FFFF0002LL;
     v67_.v70 = 0xFFFF0006FFFF0005LL;
-    v13 = GameRoutine_a4dbe0_alt1(v12, "MID_MiracleMenu_Detail", 0);
+    v13 = GameRoutine_a4dbe0_alt1(v12, "MID_MiracleMenu_Detail", 0, &v67_.v67);
     if (v13 != nullptr) {
       v14 = (__int64)v13;
       v15 = ui_LayoutAccessor_FindTextBox(v5, (__int64)"T_Txt");
@@ -423,7 +425,7 @@ __int64 ProcTempleMiracleMenu_Unknown88(__int64 a1)
       v67_.v85 = 8;
       v67_.v71 = -65529;
       v67_.v72 = -65528;
-      v52 = GameRoutine_a4dbe0_alt1(v51, "MID_Sys_Minus", 0);
+      v52 = GameRoutine_a4dbe0_alt1(v51, "MID_Sys_Minus", 0, &v67_.v67);
       if (v52 != nullptr) {
         v53 = (__int64)v52;
         v54 =
@@ -605,7 +607,9 @@ char* ProcTempleMiracleMenu_Unknown143(__int64 a1)
   __int64* v2;
   __int64 v3;
   char* v4;
+  msg_TagSelector tag_;
 
+  msg_TagSelector_Construct(&tag_, GameData_212e348 + 2);
   v1 = *(unsigned __int8*)(a1 + 1064);
   v2 = msg_MessageManager_instance__ptr[0];
   v3 = *msg_MessageManager_instance__ptr[0];
@@ -617,7 +621,7 @@ char* ProcTempleMiracleMenu_Unknown143(__int64 a1)
     v3 = *v2;
     v4 = "MID_MiracleEquipMenu_Help";
   }
-  return GameRoutine_a4dbe0_alt1(v3, v4, 0);
+  return GameRoutine_a4dbe0_alt1(v3, v4, 0, &tag_);
 }
 
 char* ProcTempleMiracleMenu_Unknown6(__int64 a1)
@@ -626,7 +630,9 @@ char* ProcTempleMiracleMenu_Unknown6(__int64 a1)
   __int64* v2;
   __int64 v3;
   char* v4;
+  msg_TagSelector tag_;
 
+  msg_TagSelector_Construct(&tag_, GameData_212e348 + 2);
   v1 = *(unsigned __int8*)(a1 + 8);
   v2 = msg_MessageManager_instance__ptr[0];
   v3 = *msg_MessageManager_instance__ptr[0];
@@ -638,7 +644,7 @@ char* ProcTempleMiracleMenu_Unknown6(__int64 a1)
     v3 = *v2;
     v4 = "MID_MiracleEquipMenu_Help";
   }
-  return GameRoutine_a4dbe0_alt1(v3, v4, 0);
+  return GameRoutine_a4dbe0_alt1(v3, v4, 0, &tag_);
 }
 
 #pragma GCC visibility pop

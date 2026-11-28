@@ -4,9 +4,10 @@
 
 __int64 CharacterController_d15100(float*, char);
 float Unit_6c7fa0(__int64, __int64);
-unsigned __int64 game_zview_d12690(__int64 a1);
+unsigned __int128 game_zview_d12690(__int64 a1);
 
-unsigned __int64 game_zview_d12690(__int64 a1)
+// The second word says a position was found.
+unsigned __int128 game_zview_d12690(__int64 a1)
 {
   __int64 v1;
   __int64 v2;
@@ -31,7 +32,8 @@ unsigned __int64 game_zview_d12690(__int64 a1)
     if (v4 == 0) {
       LOBYTE(v3) = 0;
       v8 = 0;
-      return v8 | (unsigned __int8)v3 | (unsigned __int64)(v1 << 32);
+      return (unsigned __int64)(v8 | (unsigned __int8)v3 |
+                                (unsigned __int64)(v1 << 32));
     }
     v5 = *(_DWORD*)(v4 + 592);
     v6 = (float)(unsigned int)(v5 - 1) * 0x1.4000000000000p+1f;
@@ -60,7 +62,9 @@ unsigned __int64 game_zview_d12690(__int64 a1)
     v1 = v10;
   }
   v8 = v3 & 0xFFFFFF00;
-  return v8 | (unsigned __int8)v3 | (unsigned __int64)(v1 << 32);
+  return (unsigned __int64)(v8 | (unsigned __int8)v3 |
+                            (unsigned __int64)(v1 << 32)) |
+         (unsigned __int128)1 << 64;
 }
 
 #pragma GCC visibility pop

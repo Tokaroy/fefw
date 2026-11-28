@@ -411,8 +411,7 @@ void game_hub_anonymous_f8dc00(__int64 a1)
   } v32_;
   __int64 v34[26];
 
-  v18 = COERCE_AS(__typeof__(v18),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v18 = COERCE_AS(__typeof__(v18), (unsigned long long)(a1));
   v2 = fw_memory_g_heap_manager_ptr;
   v3 = (char*)fw_memory_HeapManager_Allocate(
       *(_QWORD*)fw_memory_g_heap_manager_ptr, 26, 16, 0),

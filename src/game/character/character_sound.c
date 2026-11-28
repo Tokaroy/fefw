@@ -191,6 +191,7 @@ __int64 CharacterSound_Unknown7(__int64 result)
         v14 = (long double*)(v13 + 48);
       }
       else {
+        (void)*(volatile __int64*)(*(_QWORD*)(result + 32) + 8);
         v14 =
             (long double*)(*(_QWORD*)(*(_QWORD*)(result + 40) + 408LL) + 304LL);
       }
@@ -572,6 +573,7 @@ CharacterSound_1095a00(PSEUDO_X8 x8_, __int64 a1, const char* a2,
       }
       if (v22 == -2001207891) {
         v40 = *(_QWORD*)(a1 + 40);
+        (void)*(volatile __int64*)(*(_QWORD*)(a1 + 32) + 8);
         v41 = *(const char***)(v40 + 392);
         v42 = *(_QWORD*)(v40 + 400);
         if (v42 != 0) {
@@ -590,6 +592,7 @@ CharacterSound_1095a00(PSEUDO_X8 x8_, __int64 a1, const char* a2,
         v24 = *(const char**)(a1 + 120);
         if (v24 == nullptr) {
           v49 = *(_QWORD*)(a1 + 40);
+          (void)*(volatile __int64*)(*(_QWORD*)(a1 + 32) + 8);
           v50 = *(_QWORD*)(v49 + 392);
           v51 = *(_QWORD*)(v49 + 400);
           if (v51 != 0) {
@@ -621,6 +624,7 @@ CharacterSound_1095a00(PSEUDO_X8 x8_, __int64 a1, const char* a2,
     if (v22 > 2109972008) {
       if (v22 == 2109972009) {
         v46 = *(_QWORD*)(a1 + 40);
+        (void)*(volatile __int64*)(*(_QWORD*)(a1 + 32) + 8);
         v47 = *(_QWORD*)(v46 + 392);
         v48 = *(_QWORD*)(v46 + 400);
         if (v48 != 0) {
@@ -690,6 +694,7 @@ CharacterSound_1095a00(PSEUDO_X8 x8_, __int64 a1, const char* a2,
     }
     else if (v22 == 191034013) {
       v43 = *(_QWORD*)(a1 + 40);
+      (void)*(volatile __int64*)(*(_QWORD*)(a1 + 32) + 8);
       v44 = *(_QWORD*)(v43 + 392);
       v45 = *(_QWORD*)(v43 + 400);
       if (v45 != 0 &&
@@ -713,6 +718,7 @@ CharacterSound_1095a00(PSEUDO_X8 x8_, __int64 a1, const char* a2,
     }
     else if (v22 == 926002810) {
       v29 = *(_QWORD*)(a1 + 40);
+      (void)*(volatile __int64*)(*(_QWORD*)(a1 + 32) + 8);
       v30 = *(_QWORD*)(v29 + 392);
       v31 = *(_QWORD*)(v29 + 400);
       if (v31 != 0) {

@@ -19,8 +19,6 @@ __int64 physx_source_geomutils_src_mesh_4a4dc0(__int64 a1, unsigned int a2,
                                                char a3);
 void GameRoutine_4a5a10_alt1(float*, float*, float*, float*, float*, float*,
                              float*, float*, float, float);
-void GameRoutine_4a2290_alt1(float*, float*, float*, float*, float*, float*,
-                             float*, float*, float, float);
 
 __int64 physx_source_geomutils_src_mesh_4a1740(__int64 a1, unsigned int a2)
 {
@@ -453,9 +451,9 @@ __int64 physx_source_geomutils_src_mesh_4a1740(__int64 a1, unsigned int a2)
       f_.v142 = v78;
       v83 = v74;
       f_.v136 = v73;
-      GameRoutine_4a2290_alt1((float*)a1, f_.v201, f_.v198, f_.v200, f_.v197,
-                              f_.v190, (float*)(a1 + 72), &f_.v204, f_.v138,
-                              f_.v179);
+      GameRoutine_4a2290((float*)a1, f_.v201, f_.v198, f_.v200, f_.v197,
+                         f_.v190, (float*)(a1 + 72), &f_.v204, f_.v138, f_.v179,
+                         f_.v203);
       v73 = f_.v136;
       v74 = v83;
       v78 = f_.v142;
@@ -508,9 +506,9 @@ __int64 physx_source_geomutils_src_mesh_4a1740(__int64 a1, unsigned int a2)
       f_.v157 = v86;
       f_.v151 = v84;
       f_.v153 = v87;
-      GameRoutine_4a2290_alt1((float*)a1, f_.v200, f_.v197, f_.v202, f_.v199,
-                              f_.v189, (float*)(a1 + 72), &f_.v204, f_.v138,
-                              f_.v179);
+      GameRoutine_4a2290((float*)a1, f_.v200, f_.v197, f_.v202, f_.v199,
+                         f_.v189, (float*)(a1 + 72), &f_.v204, f_.v138, f_.v179,
+                         f_.v203);
       v84 = f_.v151;
       v87 = f_.v153;
       v90 = f_.v155;
@@ -558,9 +556,8 @@ __int64 physx_source_geomutils_src_mesh_4a1740(__int64 a1, unsigned int a2)
     f_.v182 = v93;
     f_.v176 = v100;
     f_.v178 = v103;
-    GameRoutine_4a2290_alt1((float*)a1, f_.v202, f_.v199, f_.v201, f_.v198,
-                            f_.v188, (float*)(a1 + 72), &f_.v204, f_.v138,
-                            v110);
+    GameRoutine_4a2290((float*)a1, f_.v202, f_.v199, f_.v201, f_.v198, f_.v188,
+                       (float*)(a1 + 72), &f_.v204, f_.v138, v110, f_.v203);
     v100 = f_.v176;
     v103 = f_.v178;
     v102 = f_.v180;

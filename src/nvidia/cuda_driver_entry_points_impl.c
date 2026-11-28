@@ -148,8 +148,7 @@ void cuda_driver_entry_points_13ccb0(__int64 a1, int a2, int a3)
   int v28;
   int v29;
 
-  v7 = COERCE_AS(__typeof__(v7),
-                 PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v7 = COERCE_AS(__typeof__(v7), (unsigned long long)(a1));
   v26 = 0;
   v27 = 0;
   v29 = 999;
@@ -259,8 +258,7 @@ void cuda_driver_entry_points_13cf00(__int64 a1, __int64 a2, int a3, int a4,
   int v33;
   int v34;
 
-  v11 = COERCE_AS(__typeof__(v11),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v11 = COERCE_AS(__typeof__(v11), (unsigned long long)(a1));
   v31 = 0;
   v32 = 0;
   v34 = 999;
@@ -371,8 +369,7 @@ void cuda_driver_entry_points_13d160(__int64 a1, __int64 a2, int a3, int a4)
   __int64 v30;
   int v31;
 
-  v9 = COERCE_AS(__typeof__(v9),
-                 PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v9 = COERCE_AS(__typeof__(v9), (unsigned long long)(a1));
   v29 = 0;
   v30 = 0;
   v31 = 999;

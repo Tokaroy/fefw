@@ -52,6 +52,8 @@ __int64 nvidia_dlss_rel_source_features_dlaa_96580(_QWORD* a1, __int64* a2,
                                                    _QWORD* a3, __int64* a4);
 __int64 nvidia_dlss_rel_source_features_dlaa_968a0(_QWORD* a1, __int64* a2,
                                                    _QWORD* a3, __int64* a4);
+__int64 nvidia_dlss_rel_source_features_dlaa_902c0(__int64* a1, __int64* a2,
+                                                   __int64* a3, __int64* a4);
 
 __int64 nvidia_dlss_rel_source_features_dlaa_7f4a0(_QWORD* a1, __int64* a2,
                                                    _QWORD* a3, __int64* a4)
@@ -260,9 +262,10 @@ LABEL_11:
   return result;
 }
 
-__attribute__((no_builtin("memset", "memcpy", "memmove")))
-__int64 nvidia_dlss_rel_source_features_dlaa_7fa60(_QWORD* a1, __int64* a2,
-                                                   _QWORD* a3, __int64* a4)
+__attribute__((no_builtin("memset", "memcpy", "memmove"))) __int64
+
+nvidia_dlss_rel_source_features_dlaa_7fa60(_QWORD* a1, __int64* a2, _QWORD* a3,
+                                           __int64* a4)
 {
   __int64 v5;
   unsigned __int64 v8;
@@ -798,9 +801,10 @@ LABEL_11:
   return result;
 }
 
-__attribute__((no_builtin("memset", "memcpy", "memmove")))
-__int64 nvidia_dlss_rel_source_features_dlaa_83b00(_QWORD* a1, __int64* a2,
-                                                   _QWORD* a3, __int64* a4)
+__attribute__((no_builtin("memset", "memcpy", "memmove"))) __int64
+
+nvidia_dlss_rel_source_features_dlaa_83b00(_QWORD* a1, __int64* a2, _QWORD* a3,
+                                           __int64* a4)
 {
   __int64 v5;
   unsigned __int64 v8;
@@ -970,9 +974,10 @@ __int64 nvidia_dlss_rel_source_features_dlaa_83b00(_QWORD* a1, __int64* a2,
   return result;
 }
 
-__attribute__((no_builtin("memset", "memcpy", "memmove")))
-__int64 nvidia_dlss_rel_source_features_dlaa_84360(_QWORD* a1, __int64* a2,
-                                                   _QWORD* a3, __int64* a4)
+__attribute__((no_builtin("memset", "memcpy", "memmove"))) __int64
+
+nvidia_dlss_rel_source_features_dlaa_84360(_QWORD* a1, __int64* a2, _QWORD* a3,
+                                           __int64* a4)
 {
   __int64 v5;
   unsigned __int64 v8;
@@ -1327,9 +1332,10 @@ LABEL_11:
   return result;
 }
 
-__attribute__((no_builtin("memset", "memcpy", "memmove")))
-__int64 nvidia_dlss_rel_source_features_dlaa_88780(_QWORD* a1, __int64* a2,
-                                                   _QWORD* a3, __int64* a4)
+__attribute__((no_builtin("memset", "memcpy", "memmove"))) __int64
+
+nvidia_dlss_rel_source_features_dlaa_88780(_QWORD* a1, __int64* a2, _QWORD* a3,
+                                           __int64* a4)
 {
   __int64 v5;
   unsigned __int64 v8;
@@ -1472,9 +1478,10 @@ __int64 nvidia_dlss_rel_source_features_dlaa_88780(_QWORD* a1, __int64* a2,
   return result;
 }
 
-__attribute__((no_builtin("memset", "memcpy", "memmove")))
-__int64 nvidia_dlss_rel_source_features_dlaa_8b2a0(_QWORD* a1, __int64* a2,
-                                                   _QWORD* a3, __int64* a4)
+__attribute__((no_builtin("memset", "memcpy", "memmove"))) __int64
+
+nvidia_dlss_rel_source_features_dlaa_8b2a0(_QWORD* a1, __int64* a2, _QWORD* a3,
+                                           __int64* a4)
 {
   unsigned __int64* v5;
   unsigned __int64 v8;
@@ -1645,9 +1652,10 @@ __int64 nvidia_dlss_rel_source_features_dlaa_8b2a0(_QWORD* a1, __int64* a2,
   return result;
 }
 
-__attribute__((no_builtin("memset", "memcpy", "memmove")))
-__int64 nvidia_dlss_rel_source_features_dlaa_8b5c0(_QWORD* a1, __int64* a2,
-                                                   _QWORD* a3, __int64* a4)
+__attribute__((no_builtin("memset", "memcpy", "memmove"))) __int64
+
+nvidia_dlss_rel_source_features_dlaa_8b5c0(_QWORD* a1, __int64* a2, _QWORD* a3,
+                                           __int64* a4)
 {
   __int64 v5;
   unsigned __int64 v8;
@@ -1990,9 +1998,10 @@ __int64 nvidia_dlss_rel_source_features_dlaa_8da80(_QWORD* a1, __int64* a2,
   return result;
 }
 
-__attribute__((no_builtin("memset", "memcpy", "memmove")))
-__int64 nvidia_dlss_rel_source_features_dlaa_8f740(_QWORD* a1, __int64* a2,
-                                                   _QWORD* a3, __int64* a4)
+__attribute__((no_builtin("memset", "memcpy", "memmove"))) __int64
+
+nvidia_dlss_rel_source_features_dlaa_8f740(_QWORD* a1, __int64* a2, _QWORD* a3,
+                                           __int64* a4)
 {
   __int64 v5;
   unsigned __int64 v8;
@@ -2158,6 +2167,255 @@ __int64 nvidia_dlss_rel_source_features_dlaa_8f740(_QWORD* a1, __int64* a2,
       ++v22;
       v23 += 64;
     } while (v22 != v9);
+  }
+  return result;
+}
+
+__attribute__((no_builtin("memset", "memcpy", "memmove"))) __int64
+
+nvidia_dlss_rel_source_features_dlaa_902c0(__int64* a1, __int64* a2,
+                                           __int64* a3, __int64* a4)
+{
+  __int64 v4;
+  __int64 v5;
+  __int64 v10;
+  __int64 v11;
+  _QWORD* v12;
+  __int64 v13;
+  __int64 v14;
+  _QWORD* v15;
+  __int64 v16;
+  __int64 v17;
+  __int64 v18;
+  __int64 v19;
+  __int64 v20;
+  unsigned int v21;
+  __int64 v22;
+  __int64 v23;
+  int v24;
+  __int64 v25;
+  int v26;
+  __int64 v27;
+  __int64 v28;
+  __int64 v29;
+  _WORD* v30;
+  int v31;
+  __int64 v32;
+  __int64 v33;
+  __int64 v34;
+  __int64 v35;
+  __int64 v36;
+  __int16 v37;
+  __int64 v38;
+  __int64 v39;
+  unsigned int v40;
+  unsigned int i;
+  __int64 v42;
+  int v43;
+  __int64 v44;
+  int v45;
+  __int64 result;
+  __int64 v47;
+  __int64 v48;
+  _WORD* v49;
+  int v50;
+  __int64 v51;
+  __int64 v52;
+  __int64 v53;
+  __int64 v54;
+  __int64 v55;
+  __int16 v56;
+  _QWORD v57[2];
+  __int64 v58;
+
+  result = COERCE_AS(__typeof__(result),
+                     PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v5 = *a2;
+  v4 = a2[1];
+  v10 = v4 - *a2;
+  if (v4 == *a2) {
+    v12 = nullptr;
+    v14 = 0;
+    v16 = *a4;
+    if (*a4 != 0) {
+    LABEL_9:
+      v17 = a4[2];
+      a4[1] = v16;
+      NgxRoutine_430(v16, v17 - v16),
+          result = COERCE_AS(__typeof__(result),
+                             PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+    }
+  }
+  else {
+    if (v10 < 0) {
+      nvidia_dlss_rel_source_common_33410(),
+          result = COERCE_AS(__typeof__(result),
+                             PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+    }
+    v11 = NgxRoutine_420(v4 - *a2),
+    result = COERCE_AS(__typeof__(result),
+                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+    v12 = (_QWORD*)(v11 + v10);
+    v13 = v10 & 7;
+    v14 = v11;
+    v15 = (_QWORD*)v11;
+    if ((v10 & 7) != 0) {
+      v15 = (_QWORD*)v11;
+      do {
+        *(_BYTE*)v15 = 0;
+        v15 = (_QWORD*)((char*)v15 + 1);
+        --v13;
+      } while (v13 != 0);
+    }
+    if ((unsigned __int64)(v5 - v4) <= 0xFFFFFFFFFFFFFFF8LL) {
+      do {
+        *v15++ = 0;
+      } while (v15 != v12);
+    }
+    v16 = *a4;
+    if (*a4 != 0) {
+      goto LABEL_9;
+    }
+  }
+  v18 = *a1;
+  *a4 = v14;
+  a4[1] = (__int64)v12;
+  a4[2] = (__int64)v12;
+  *a3 = v18;
+  if (a3 == a1) {
+    a3[4] = a1[4];
+  }
+  else {
+    nvidia_dlss_rel_source_features_dlaa_76570(a3 + 1, a1[1], a1[2],
+                                               (a1[2] - a1[1]) >> 3),
+        result = COERCE_AS(__typeof__(result),
+                           PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+    a3[4] = a1[4];
+    nvidia_dlss_rel_source_features_dlaa_76570(a3 + 5, a1[5], a1[6],
+                                               (a1[6] - a1[5]) >> 3),
+        result = COERCE_AS(__typeof__(result),
+                           PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  }
+  v57[0] = 2;
+  v57[1] = 12288;
+  nvidia_dlss_rel_source_features_dlaa_97540_alt1((__int64)(a3 + 1),
+                                                  (__int64)v57, &v58, 2u),
+      result = COERCE_AS(__typeof__(result),
+                         PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v19 = *a2;
+  v20 = *a4;
+  v21 = 0;
+  v22 = *a2 + 8;
+  do {
+    v23 = 0;
+    v24 = v21 & 8;
+    v25 = 4 * (v21 & 7);
+    v26 = 3;
+    v27 = (4 * (v21 & 7)) | 1;
+    v28 = (4 * (v21 & 7)) | 2;
+    v29 = (4 * (v21 & 7)) | 3;
+    v30 = (_WORD*)(v22 + 2LL * (96 * (v21 >> 6) + 384 * (v21 & 0x3F)));
+    v31 = 6 * (v21 >> 4);
+    do {
+      v32 = ((_BYTE)v26 - 3) & 4 | (unsigned int)v24;
+      *(_WORD*)(v20 +
+                ((unsigned __int64)(v31 + ((unsigned int)v23 >> 4)) << 9) +
+                16 * v25 + v32) = *(v30 - 4);
+      *(_WORD*)(v20 +
+                ((unsigned __int64)(v31 + ((unsigned int)(v23 + 1) >> 4))
+                 << 9) +
+                16 * v25 + v32 + 2) = *(v30 - 3);
+      v33 = ((_BYTE)v26 - 2) & 4 | (unsigned int)v24;
+      *(_WORD*)(v20 +
+                ((unsigned __int64)(v31 + ((unsigned int)(v23 + 2) >> 4))
+                 << 9) +
+                16 * v27 + v33) = *(v30 - 2);
+      *(_WORD*)(v20 +
+                ((unsigned __int64)(v31 + ((unsigned int)(v23 + 3) >> 4))
+                 << 9) +
+                16 * v27 + v33 + 2) = *(v30 - 1);
+      v34 = ((_BYTE)v26 - 1) & 4 | (unsigned int)v24;
+      *(_WORD*)(v20 +
+                ((unsigned __int64)(v31 + ((unsigned int)(v23 + 4) >> 4))
+                 << 9) +
+                16 * v28 + v34) = *v30;
+      v35 = v20 +
+            ((unsigned __int64)(v31 + ((unsigned int)(v23 + 5) >> 4)) << 9) +
+            16 * v28 + v34;
+      LODWORD(v34) = v26 & 4;
+      v26 += 4;
+      *(_WORD*)(v35 + 2) = v30[1];
+      v36 = (unsigned int)v34 | v24;
+      *(_WORD*)(v20 +
+                ((unsigned __int64)(v31 + ((unsigned int)(v23 + 6) >> 4))
+                 << 9) +
+                16 * v29 + v36) = v30[2];
+      LODWORD(v35) = v23 + 7;
+      v23 += 8;
+      v37 = v30[3];
+      v30 += 8;
+      *(_WORD*)(v20 +
+                ((unsigned __int64)(v31 + ((unsigned int)v35 >> 4)) << 9) +
+                16 * v29 + v36 + 2) = v37;
+    } while (v23 != 96);
+    ++v21;
+  } while (v21 != 128);
+  v38 = v20 + 24576;
+  v39 = v19 + 8;
+  v40 = 128;
+  for (i = 0; i != 128; ++i) {
+    v42 = 0;
+    v43 = i & 8;
+    v44 = 4 * (i & 7);
+    v45 = 3;
+    result = (4 * (i & 7)) | 1;
+    v47 = (4 * (i & 7)) | 2;
+    v48 = (4 * (i & 7)) | 3;
+    v49 = (_WORD*)(v39 + 2LL * (96 * (v40 >> 6) + 384 * (i & 0x3F)));
+    v50 = 6 * (i >> 4);
+    do {
+      v51 = ((_BYTE)v45 - 3) & 4 | (unsigned int)v43;
+      *(_WORD*)(v38 +
+                ((unsigned __int64)(v50 + ((unsigned int)v42 >> 4)) << 9) +
+                16 * v44 + v51) = *(v49 - 4);
+      *(_WORD*)(v38 +
+                ((unsigned __int64)(v50 + ((unsigned int)(v42 + 1) >> 4))
+                 << 9) +
+                16 * v44 + v51 + 2) = *(v49 - 3);
+      v52 = ((_BYTE)v45 - 2) & 4 | (unsigned int)v43;
+      *(_WORD*)(v38 +
+                ((unsigned __int64)(v50 + ((unsigned int)(v42 + 2) >> 4))
+                 << 9) +
+                16 * result + v52) = *(v49 - 2);
+      *(_WORD*)(v38 +
+                ((unsigned __int64)(v50 + ((unsigned int)(v42 + 3) >> 4))
+                 << 9) +
+                16 * result + v52 + 2) = *(v49 - 1);
+      v53 = ((_BYTE)v45 - 1) & 4 | (unsigned int)v43;
+      *(_WORD*)(v38 +
+                ((unsigned __int64)(v50 + ((unsigned int)(v42 + 4) >> 4))
+                 << 9) +
+                16 * v47 + v53) = *v49;
+      v54 = v38 +
+            ((unsigned __int64)(v50 + ((unsigned int)(v42 + 5) >> 4)) << 9) +
+            16 * v47 + v53;
+      LODWORD(v53) = v45 & 4;
+      v45 += 4;
+      *(_WORD*)(v54 + 2) = v49[1];
+      v55 = (unsigned int)v53 | v43;
+      *(_WORD*)(v38 +
+                ((unsigned __int64)(v50 + ((unsigned int)(v42 + 6) >> 4))
+                 << 9) +
+                16 * v48 + v55) = v49[2];
+      LODWORD(v54) = v42 + 7;
+      v42 += 8;
+      v56 = v49[3];
+      v49 += 8;
+      *(_WORD*)(v38 +
+                ((unsigned __int64)(v50 + ((unsigned int)v54 >> 4)) << 9) +
+                16 * v48 + v55 + 2) = v56;
+    } while (v42 != 96);
+    ++v40;
   }
   return result;
 }
@@ -3249,9 +3507,10 @@ LABEL_11:
   return result;
 }
 
-__attribute__((no_builtin("memset", "memcpy", "memmove")))
-__int64 nvidia_dlss_rel_source_features_dlaa_968a0(_QWORD* a1, __int64* a2,
-                                                   _QWORD* a3, __int64* a4)
+__attribute__((no_builtin("memset", "memcpy", "memmove"))) __int64
+
+nvidia_dlss_rel_source_features_dlaa_968a0(_QWORD* a1, __int64* a2, _QWORD* a3,
+                                           __int64* a4)
 {
   unsigned __int64* v5;
   unsigned __int64 v8;

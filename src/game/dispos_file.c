@@ -46,6 +46,156 @@ void DisposFile_Unknown4();
 void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
 void DisposFile_Unknown5();
+__int64 fw_text_String_CopyTerminated(__int64*, __int64, unsigned __int64);
+extern _UNKNOWN* GameData_212ce38;
+unsigned __int64 GameRoutine_1a09c70(const char*);
+unsigned int* game_6b7f00(unsigned int*, unsigned __int64, unsigned int*,
+                          __int64, __int64*);
+void nn_mem_StandardAllocator_Free_alt2(__int64, __int64);
+void DisposFile_6b81a0(_QWORD* a1, __int64 a2);
+
+void DisposFile_6b81a0(_QWORD* a1, __int64 a2)
+{
+
+#pragma clang fp contract(on)
+
+  unsigned __int64 v2;
+  __int64 v3;
+  unsigned __int64 v6;
+  unsigned __int64 v7;
+  __int64 v8;
+  unsigned __int64 v9;
+  __int64 v10;
+  unsigned __int64 v11;
+  char* v12;
+  unsigned __int64 v13;
+  unsigned int* v14;
+  unsigned int* v15;
+  unsigned __int64 v16;
+  unsigned __int64 v17;
+  __int64 v18;
+  int v19;
+  __int64 v20;
+  __int64 v21;
+  int v22;
+  struct {
+    __int64 v23;
+    unsigned __int64 v24;
+    char* v25;
+  } v23_;
+  __int64 v26[2];
+
+  v16 = COERCE_AS(__typeof__(v16),
+                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v2 = a1[7] + a1[6] - 1LL;
+  v3 = *(_QWORD*)(*(_QWORD*)(a1[3] + 8 * (v2 >> 9)) + 8 * (v2 & 0x1FF));
+  if (v3 == 0) {
+    return;
+  }
+  if ((*(_BYTE*)a2 & 1) != 0) {
+    fw_text_String_CopyTerminated(&v23_.v23, *(_QWORD*)(a2 + 16),
+                                  *(_QWORD*)(a2 + 8)),
+        v16 = COERCE_AS(__typeof__(v16),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  }
+  else {
+    v6 = *(_QWORD*)(a2 + 8);
+    v23_.v23 = *(_QWORD*)a2;
+    v23_.v24 = v6;
+    v23_.v25 = *(const char**)(a2 + 16);
+  }
+  if ((v23_.v23 & 1) != 0) {
+    v7 = v23_.v24;
+  }
+  else {
+    v7 = (unsigned __int64)(unsigned __int8)v23_.v23 >> 1;
+  }
+  if ((v23_.v23 & 1) != 0 && v23_.v25 != nullptr) {
+    v8 = 128;
+    if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
+      v8 = 56;
+    }
+    nn_mem_StandardAllocator_Free_alt2(
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v8, (__int64)v23_.v25),
+        v16 = COERCE_AS(__typeof__(v16),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  }
+  if (v7 != 0) {
+    v9 = a1[7] + a1[6] - 1LL;
+    v10 = *(_QWORD*)(*(_QWORD*)(a1[3] + 8 * (v9 >> 9)) + 8 * (v9 & 0x1FF));
+    if ((*(_BYTE*)a2 & 1) != 0) {
+      fw_text_String_CopyTerminated(&v23_.v23, *(_QWORD*)(a2 + 16),
+                                    *(_QWORD*)(a2 + 8)),
+          v16 = COERCE_AS(__typeof__(v16),
+                          PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    }
+    else {
+      v11 = *(_QWORD*)(a2 + 8);
+      v23_.v23 = *(_QWORD*)a2;
+      v23_.v24 = v11;
+      v23_.v25 = *(const char**)(a2 + 16);
+    }
+    if ((*(_BYTE*)v10 & 0x7F) == 8 &&
+        ((v23_.v23 & 1) == 0 ? (v12 = (char*)&v23_.v23 + 1) : (v12 = v23_.v25),
+         v13 = ({
+           __auto_type t_ = GameRoutine_1a09c70(v12);
+           v16 = COERCE_AS(__typeof__(v16),
+                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+           t_;
+         }),
+         v14 = *(unsigned int**)(v10 + 1), v26[0] = (__int64)v12, v26[1] = v13,
+         v15 = ({
+           __auto_type t_ = game_6b7f00(v14, 0, v14, v14[1], v26);
+           v16 = COERCE_AS(__typeof__(v16),
+                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+           t_;
+         }),
+         v16 != v14[1])) {
+      v17 = *v15;
+      if (v16 >= v17) {
+        v19 = v16 - v17;
+        v20 = __clz((unsigned int)(v19 + 16));
+        v18 = *(_QWORD*)(*((_QWORD*)v15 + 2) + 8 * (27 - v20) + 8) +
+              32LL *
+                  (unsigned int)(v19 - *((_DWORD*)GameData_212ce38 + 28 - v20));
+      }
+      else {
+        v18 = *((_QWORD*)v15 + 1) + 32 * v16;
+      }
+      v3 = v18 + 16;
+      if ((v23_.v23 & 1) == 0) {
+        goto LABEL_32;
+      }
+    }
+    else {
+      v3 = 0;
+      if ((v23_.v23 & 1) == 0) {
+        goto LABEL_32;
+      }
+    }
+    if (v23_.v25 != nullptr) {
+      v21 = 128;
+      if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
+        v21 = 56;
+      }
+      nn_mem_StandardAllocator_Free_alt2(
+          *(_QWORD*)fw_memory_g_heap_manager_ptr + v21, (__int64)v23_.v25),
+          v16 = COERCE_AS(__typeof__(v16),
+                          PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    }
+  LABEL_32:
+    if (v3 == 0) {
+      return;
+    }
+  }
+  if ((*(_BYTE*)v3 & 0xFE) == 2) {
+    v22 = *(_DWORD*)(v3 + 8);
+  }
+  else {
+    v22 = 0;
+  }
+  **(_DWORD**)(a2 + 24) = v22;
+}
 
 void DisposFile_Unknown4()
 {

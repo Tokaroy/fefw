@@ -4,7 +4,7 @@
 extern int CudaDriverData_14358d0;
 extern __int64 CudaDriverData_1438938;
 extern __int16 CudaDriverData_1438958;
-__int64 CudaDriverRoutine_105dd0(void);
+__int64 CudaDriverRoutine_105dd0(__int64);
 __int64 CudaDriverRoutine_1a2b00(_QWORD, _QWORD, _QWORD);
 __int64 CudaDriverRoutine_1b76a0(_QWORD, _QWORD);
 __int64 CudaDriverRoutine_1b77e0(_QWORD);
@@ -137,7 +137,7 @@ __int64 CudaDriverHr_92ca0(__int64 a1)
   __int64 v5;
   _QWORD v7[2];
 
-  if ((unsigned __int8)CudaDriverRoutine_105dd0() == 0) {
+  if ((unsigned __int8)CudaDriverRoutine_105dd0(a1) == 0) {
     return 0;
   }
   v2 = *(_QWORD*)(a1 + 224);

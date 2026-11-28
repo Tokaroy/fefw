@@ -83,7 +83,7 @@ __int64 CudaDriverStub_12dd30(_QWORD);
 __int64 CudaDriverStub_12dd40(__int64, __int64, unsigned int);
 __int64 CudaDriverStub_12dd70(int*, __int64);
 __int64 CudaDriverStub_12e260(_QWORD);
-__int64 CudaDriverStub_1a0ee0(void);
+__int64 CudaDriverStub_1a0ee0(__int64, __int64);
 __int64 CudaDriverStub_1db190(_QWORD);
 __int64 CudaDriverStub_1db1a0(_QWORD);
 __int64 CudaDriverStub_1dbf90(_QWORD);
@@ -604,8 +604,7 @@ __int64 cuda_driver_5fc00(__int64* a1, int a2)
     __int128 v35;
   } v33_;
 
-  v20 = COERCE_AS(__typeof__(v20),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+  v20 = COERCE_AS(__typeof__(v20), (unsigned long long)(a2)),
   v21 = COERCE_AS(__typeof__(v21),
                   PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
   v3 = *((unsigned int*)a1 + 7);
@@ -3958,7 +3957,9 @@ __int64 cuda_driver_71150(unsigned int a1, unsigned int a2, unsigned int a3,
       if ((unsigned int)CudaDriverData_14324b8 < 0x63 ||
           *(_BYTE*)(*(_QWORD*)(*(_QWORD*)CudaDriverData_1423000 + 8LL * a1) +
                     5LL) == 1) {
-        v9 = CudaDriverStub_1a0ee0();
+        v9 = CudaDriverStub_1a0ee0(
+            (*(_QWORD*)(*(_QWORD*)CudaDriverData_1423000 + 8LL * a1)),
+            *(__int64*)&a2);
         if (v9 != 0) {
           v10 = *(_QWORD*)(v9 + 24);
           v11 = *(_DWORD*)(v9 + 32);
@@ -3994,7 +3995,11 @@ __int64 cuda_driver_71430(unsigned int a1, unsigned int a2, unsigned int a3,
       if ((_DWORD)result == 0) {
         result = CudaDriverRoutine_6cac0(0xFFu, a1, a2, a3, 0xFFFFFFFF);
         if ((_DWORD)result == 0) {
-          v13 = CudaDriverStub_1a0ee0();
+          v13 = CudaDriverStub_1a0ee0(
+              (*(_QWORD*)(*(_QWORD*)CudaDriverData_1423000 + 8LL * a1)),
+              *(_QWORD*)((*(_QWORD*)(*(_QWORD*)CudaDriverData_1423000 +
+                                     8LL * a1)) +
+                         91280LL * a2 + 1424LL * a3 + 1248));
           if (v13 != 0) {
             v14 = v13;
             v15 = *(_QWORD*)(v13 + 8);
@@ -4034,7 +4039,11 @@ __int64 cuda_driver_71580(unsigned int a1, unsigned int a2, unsigned int a3,
     if ((_DWORD)result == 0) {
       result = CudaDriverRoutine_6cac0(0xFFu, a1, a2, a3, 0xFFFFFFFF);
       if ((_DWORD)result == 0) {
-        v13 = CudaDriverStub_1a0ee0();
+        v13 = CudaDriverStub_1a0ee0(
+            (*(_QWORD*)(*(_QWORD*)CudaDriverData_1423000 + 8LL * a1)),
+            *(_QWORD*)((*(_QWORD*)(*(_QWORD*)CudaDriverData_1423000 +
+                                   8LL * a1)) +
+                       91280LL * a2 + 1424LL * a3 + 1248));
         if (v13 != 0) {
           v14 = v13;
           v15 = *(_QWORD*)(v13 + 8);

@@ -12,7 +12,7 @@ __int64 GameRoutine_682bc0(_QWORD, _QWORD);
 __int64 GameRoutine_82cfe0(__int64, __int16*);
 __int64 GameRoutine_82d270(__int64 result, __int16*);
 __int64 GameRoutine_867df0(__int64);
-__int64 GameRoutine_86ad40(void);
+__int64 GameRoutine_86ad40(__int64, __int16*);
 __int64 GameRoutine_8aef60(_QWORD, _QWORD);
 __int64 GameRoutine_9a28e0(_QWORD);
 __int64 ProcProgress_86b660(_QWORD, _QWORD);
@@ -162,7 +162,7 @@ __int64 ScheduleNatives_869280(__int64 result, __int16* a2)
     v7 = *(__int16*)(result + 8);
     *(_DWORD*)(result + 16) = *((_DWORD*)a2 + 2);
     *(_QWORD*)(result + 8) = v2;
-    GameRoutine_86ad40();
+    GameRoutine_86ad40(result, (__int16*)(result + 8));
     if (v3 * v7 * v5 != 0) {
       v8 = game_script_hub_schedule_kHourCycles[v6 % 24];
     }

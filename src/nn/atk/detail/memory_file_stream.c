@@ -7,6 +7,9 @@ _QWORD* MemoryFileStream_Unknown2(_QWORD* result);
 unsigned __int64 MemoryFileStream_Unknown4(_QWORD* a1, __int64 a2,
                                            unsigned __int64 a3);
 __int64 MemoryFileStream_Unknown6(__int64 a1, __int64 a2, int a3);
+extern _UNKNOWN* GameData_1f7fe58;
+extern _UNKNOWN* GameData_1f7fe70;
+float nn_atk_detail_2a51c0(_BYTE* a1, int a2, float a3);
 
 _QWORD* MemoryFileStream_Unknown2(_QWORD* result)
 {
@@ -50,6 +53,56 @@ __int64 MemoryFileStream_Unknown6(__int64 a1, __int64 a2, int a3)
   else {
     *(_QWORD*)(a1 + 24) = a2;
     return 0;
+  }
+}
+
+float nn_atk_detail_2a51c0(_BYTE* a1, int a2, float a3)
+{
+
+#pragma clang fp contract(on)
+
+  float v3;
+  _UNKNOWN** v4;
+  float* v5;
+  float v6;
+  float v7;
+  float v8;
+  float v9;
+  float v10;
+
+  v3 = (float)(fminf(a3, 0x1.0000000000000p+0f) + 0x1.0000000000000p+0f) *
+       0x1.0000000000000p-1f;
+  if ((a1[6] & 1) == 0 && a2 == 2 && (a1[7] & 1) != 0) {
+    v4 = &GameData_1f7fe58;
+  }
+  else {
+    v4 = &GameData_1f7fe70;
+  }
+  v5 = (float*)v4[*(unsigned int*)a1];
+  v6 = (float)(v3 * 0x1.0000000000000p+8f) + 0x1.0000000000000p-1f;
+  if (a3 >= -0x1.0000000000000p+0f) {
+    v7 = v6;
+  }
+  else {
+    v7 = 0x1.0000000000000p-1f;
+  }
+  v8 = v5[(int)v7];
+  if (a1[4] == 1) {
+    v8 = v8 / v5[128];
+  }
+  v9 = 0x0.0p+0f;
+  v10 = 0x1.0000000000000p+1f;
+  if (v8 >= 0x0.0p+0f) {
+    v9 = v8;
+  }
+  if (a1[5] != 0) {
+    v10 = 0x1.0000000000000p+0f;
+  }
+  if (v8 <= v10) {
+    return v9;
+  }
+  else {
+    return v10;
   }
 }
 

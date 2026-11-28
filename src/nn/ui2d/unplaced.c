@@ -1888,7 +1888,7 @@ float nn_ui2d_5a3700(unsigned __int16* a1, float a2)
   float v16;
   float v17;
 
-  v17 = COERCE_AS(__typeof__(v17), PSEUDO_REGISTER(float, "s0", "=w"));
+  v17 = COERCE_AS(__typeof__(v17), COERCE_AS(float, a2));
   v2 = *a1;
   if (v2 <= 1) {
     return *((float*)a1 + 2);

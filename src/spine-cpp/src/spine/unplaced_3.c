@@ -77,6 +77,250 @@ float* spine_cpp_src_spine_3ecc0(__int64 a1, __int64 a2);
 __int64 GameRoutine_4d190_alt1(__int64, __int64);
 float spine_RegionAttachment_updateRegion_alt1(__int64 result);
 float toColor_alt1(float*, const char*, char);
+__int64 GameRoutine_3df80(_QWORD);
+__int64 GameRoutine_3e300(_QWORD);
+__int64 __assert_fail_alt1(_QWORD, _QWORD, _QWORD, _QWORD);
+__int64 spine_ConstraintData_getName(_QWORD);
+__int64 spine_EventData_getName(_QWORD);
+__int64 spine_SkeletonData_findSkin_alt1(_QWORD);
+__int64 spine_SlotData_getName(_QWORD);
+__int64 spine_cpp_src_spine_3e140_alt1(_QWORD);
+__int64 spine_cpp_src_spine_3e220_alt1(_QWORD);
+__int64 spine_cpp_src_spine_3dce0(__int64 a1, __int64 a2);
+__int64 spine_cpp_src_spine_3dea0(__int64 a1, __int64 a2);
+__int64 spine_cpp_src_spine_3e060(__int64 a1, __int64 a2);
+__int64 spine_cpp_src_spine_3e140(__int64 a1, __int64 a2);
+__int64 spine_cpp_src_spine_3e220(__int64 a1, __int64 a2);
+
+__int64 spine_cpp_src_spine_3dce0(__int64 a1, __int64 a2)
+{
+  __int64 v4;
+  __int64 v5;
+  __int64 v6;
+  char* v7;
+  char* v8;
+  bool v9;
+  bool v10;
+  __int64 v12;
+
+  if (*(_QWORD*)(a2 + 8) != 0) {
+    if (*(_QWORD*)(a1 + 80) != 0) {
+      v4 = 0;
+      while (1) {
+        v5 = *(_QWORD*)(*(_QWORD*)(a1 + 96) + 8 * v4);
+        v6 = spine_SlotData_getName(v5);
+        v7 = *(const char**)(v6 + 16);
+        v8 = *(const char**)(a2 + 16);
+        if (v7 == v8) {
+          break;
+        }
+        v9 = *(_QWORD*)(v6 + 8) != *(_QWORD*)(a2 + 8) | v7 == nullptr;
+        v10 = v9 || v8 == nullptr;
+        if (!v10 && GameRoutine_1a09d30(v7, v8) == 0) {
+          break;
+        }
+        if ((unsigned __int64)++v4 >= *(_QWORD*)(a1 + 80)) {
+          return 0;
+        }
+      }
+      return v5;
+    }
+    else {
+      return 0;
+    }
+  }
+  else {
+    v12 = __assert_fail_alt1(
+        "name.length() > 0",
+        "/Program/Externals/Spine/include\\spine/ContainerUtil.h", 49,
+        "findWithName");
+    return spine_SkeletonData_findSkin_alt1(v12);
+  }
+}
+
+__int64 spine_cpp_src_spine_3dea0(__int64 a1, __int64 a2)
+{
+  __int64 v4;
+  __int64 v5;
+  __int64 v6;
+  char* v7;
+  char* v8;
+  bool v9;
+  bool v10;
+  __int64 v12;
+
+  if (*(_QWORD*)(a2 + 8) != 0) {
+    if (*(_QWORD*)(a1 + 152) != 0) {
+      v4 = 0;
+      while (1) {
+        v5 = *(_QWORD*)(*(_QWORD*)(a1 + 168) + 8 * v4);
+        v6 = spine_EventData_getName(v5);
+        v7 = *(const char**)(v6 + 16);
+        v8 = *(const char**)(a2 + 16);
+        if (v7 == v8) {
+          break;
+        }
+        v9 = *(_QWORD*)(v6 + 8) != *(_QWORD*)(a2 + 8) | v7 == nullptr;
+        v10 = v9 || v8 == nullptr;
+        if (!v10 && GameRoutine_1a09d30(v7, v8) == 0) {
+          break;
+        }
+        if ((unsigned __int64)++v4 >= *(_QWORD*)(a1 + 152)) {
+          return 0;
+        }
+      }
+      return v5;
+    }
+    else {
+      return 0;
+    }
+  }
+  else {
+    v12 = __assert_fail_alt1(
+        "name.length() > 0",
+        "/Program/Externals/Spine/include\\spine/ContainerUtil.h", 49,
+        "findWithName");
+    return GameRoutine_3df80(v12);
+  }
+}
+
+__int64 spine_cpp_src_spine_3e060(__int64 a1, __int64 a2)
+{
+  __int64 v4;
+  __int64 v5;
+  __int64 v6;
+  char* v7;
+  char* v8;
+  bool v9;
+  bool v10;
+  __int64 v12;
+
+  if (*(_QWORD*)(a2 + 8) != 0) {
+    if (*(_QWORD*)(a1 + 216) != 0) {
+      v4 = 0;
+      while (1) {
+        v5 = *(_QWORD*)(*(_QWORD*)(a1 + 232) + 8 * v4);
+        v6 = spine_ConstraintData_getName(v5);
+        v7 = *(const char**)(v6 + 16);
+        v8 = *(const char**)(a2 + 16);
+        if (v7 == v8) {
+          break;
+        }
+        v9 = *(_QWORD*)(v6 + 8) != *(_QWORD*)(a2 + 8) | v7 == nullptr;
+        v10 = v9 || v8 == nullptr;
+        if (!v10 && GameRoutine_1a09d30(v7, v8) == 0) {
+          break;
+        }
+        if ((unsigned __int64)++v4 >= *(_QWORD*)(a1 + 216)) {
+          return 0;
+        }
+      }
+      return v5;
+    }
+    else {
+      return 0;
+    }
+  }
+  else {
+    v12 = __assert_fail_alt1(
+        "name.length() > 0",
+        "/Program/Externals/Spine/include\\spine/ContainerUtil.h", 49,
+        "findWithName");
+    return spine_cpp_src_spine_3e140_alt1(v12);
+  }
+}
+
+__int64 spine_cpp_src_spine_3e140(__int64 a1, __int64 a2)
+{
+  __int64 v4;
+  __int64 v5;
+  __int64 v6;
+  char* v7;
+  char* v8;
+  bool v9;
+  bool v10;
+  __int64 v12;
+
+  if (*(_QWORD*)(a2 + 8) != 0) {
+    if (*(_QWORD*)(a1 + 248) != 0) {
+      v4 = 0;
+      while (1) {
+        v5 = *(_QWORD*)(*(_QWORD*)(a1 + 264) + 8 * v4);
+        v6 = spine_ConstraintData_getName(v5);
+        v7 = *(const char**)(v6 + 16);
+        v8 = *(const char**)(a2 + 16);
+        if (v7 == v8) {
+          break;
+        }
+        v9 = *(_QWORD*)(v6 + 8) != *(_QWORD*)(a2 + 8) | v7 == nullptr;
+        v10 = v9 || v8 == nullptr;
+        if (!v10 && GameRoutine_1a09d30(v7, v8) == 0) {
+          break;
+        }
+        if ((unsigned __int64)++v4 >= *(_QWORD*)(a1 + 248)) {
+          return 0;
+        }
+      }
+      return v5;
+    }
+    else {
+      return 0;
+    }
+  }
+  else {
+    v12 = __assert_fail_alt1(
+        "name.length() > 0",
+        "/Program/Externals/Spine/include\\spine/ContainerUtil.h", 49,
+        "findWithName");
+    return spine_cpp_src_spine_3e220_alt1(v12);
+  }
+}
+
+__int64 spine_cpp_src_spine_3e220(__int64 a1, __int64 a2)
+{
+  __int64 v4;
+  __int64 v5;
+  __int64 v6;
+  char* v7;
+  char* v8;
+  bool v9;
+  bool v10;
+  __int64 v12;
+
+  if (*(_QWORD*)(a2 + 8) != 0) {
+    if (*(_QWORD*)(a1 + 280) != 0) {
+      v4 = 0;
+      while (1) {
+        v5 = *(_QWORD*)(*(_QWORD*)(a1 + 296) + 8 * v4);
+        v6 = spine_ConstraintData_getName(v5);
+        v7 = *(const char**)(v6 + 16);
+        v8 = *(const char**)(a2 + 16);
+        if (v7 == v8) {
+          break;
+        }
+        v9 = *(_QWORD*)(v6 + 8) != *(_QWORD*)(a2 + 8) | v7 == nullptr;
+        v10 = v9 || v8 == nullptr;
+        if (!v10 && GameRoutine_1a09d30(v7, v8) == 0) {
+          break;
+        }
+        if ((unsigned __int64)++v4 >= *(_QWORD*)(a1 + 280)) {
+          return 0;
+        }
+      }
+      return v5;
+    }
+    else {
+      return 0;
+    }
+  }
+  else {
+    v12 = __assert_fail_alt1(
+        "name.length() > 0",
+        "/Program/Externals/Spine/include\\spine/ContainerUtil.h", 49,
+        "findWithName");
+    return GameRoutine_3e300(v12);
+  }
+}
 
 float* spine_cpp_src_spine_3ecc0(__int64 a1, __int64 a2)
 {

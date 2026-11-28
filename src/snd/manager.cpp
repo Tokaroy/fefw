@@ -2,7 +2,13 @@
 
 #include "snd/target/base.hpp"
 
+extern "C" void GameHr_106f20(snd::DataCache* cache);
+
 namespace snd {
+
+void DataCache::unloadUnused() {
+  GameHr_106f20(this);
+}
 
 void Manager::setListenerIndex(int index) {
   listenerIndex_ = index;

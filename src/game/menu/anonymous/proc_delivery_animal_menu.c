@@ -9,7 +9,7 @@ __int64 GameRoutine_1562cf0(_QWORD, _QWORD);
 __int64 GameRoutine_16e0c00(_QWORD, _QWORD);
 __int64 GameRoutine_171e560(_QWORD);
 __int64 GameRoutine_171e690(_QWORD, _QWORD);
-__int64 GameRoutine_1861460(void);
+__int64 GameRoutine_1861460(__int64*);
 __int64 GameRoutine_1862ec0(_QWORD, _QWORD);
 __int64 GameRoutine_19efcc0(_QWORD, _QWORD);
 __int64 GameRoutine_1a06b90(_QWORD, _QWORD, _QWORD);
@@ -329,7 +329,7 @@ LABEL_39:
 
 __int64 ProcDeliveryAnimalMenu_Unknown84(__int64 a1)
 {
-  GameRoutine_1861460();
+  GameRoutine_1861460((__int64*)a1);
   return GameRoutine_1562cf0(a1 + 848, "Menu_Quest");
 }
 

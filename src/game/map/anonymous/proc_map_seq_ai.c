@@ -8,7 +8,7 @@ __int64 GameRoutine_1567000(_QWORD, _QWORD);
 __int64 GameRoutine_1567280(_QWORD, _QWORD);
 __int64 GameRoutine_658c00(_QWORD);
 __int64 GameRoutine_743a00(_QWORD);
-__int64 MapInfo_825790(void);
+__int64 MapInfo_825790(_QWORD*);
 __int64 game_ProcInst_Unregister(_QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 extern _DWORD* GameData_2130680;
@@ -157,7 +157,7 @@ __int64 ProcMapSeqAI_Destructor(__int64 a1)
     }
   }
   if (*GameData_212cff8[0] != 0) {
-    MapInfo_825790();
+    MapInfo_825790(*(_QWORD**)GameData_212cff8[0]);
   }
   v28 = *(_QWORD*)(a1 + 192);
   if (v28 != 0) {

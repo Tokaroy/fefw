@@ -7,7 +7,7 @@ __int64 GameRoutine_15792c0(__int64*, unsigned __int16*, char, unsigned __int8,
                             __int64, __int64, __int64, int);
 __int64 GameRoutine_16e0c00(_QWORD, _QWORD);
 __int64 GameRoutine_6e8bc0(_QWORD, _QWORD);
-__int64 GameRoutine_6e91b0(_QWORD);
+__int64 GameRoutine_6e91b0(_QWORD, _QWORD);
 __int64 GameRoutine_820d50(_QWORD);
 __int64 GameRoutine_996d60(_QWORD, _QWORD, _QWORD);
 __int64 Pane_58f8a0(_QWORD, _QWORD, _QWORD);
@@ -227,10 +227,11 @@ __int64 ItemMenuItem_IsActive(__int64 a1)
   }
   v7 = *(int*)(a1 + 40);
   if ((_DWORD)v7 == -1) {
-    return GameRoutine_6e91b0(v4);
+    return GameRoutine_6e91b0(v4, *(_QWORD*)(a1 + 88));
   }
   else {
-    return GameRoutine_6e91b0(*(_QWORD*)(a1 + 88) + 8 * v7 + 828);
+    return GameRoutine_6e91b0(*(_QWORD*)(a1 + 88) + 8 * v7 + 828,
+                              *(_QWORD*)(a1 + 88));
   }
 }
 
@@ -319,10 +320,8 @@ __int64 ItemMenuItem_Unknown70(__int64 a1, _QWORD* a2)
   } v59_;
   __int64 v61;
 
-  v29 = COERCE_AS(__typeof__(v29),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v54 = COERCE_AS(__typeof__(v54),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v29 = COERCE_AS(__typeof__(v29), (unsigned long long)(a2)),
+  v54 = COERCE_AS(__typeof__(v54), (unsigned long long)(a2));
   v4 = (__int64*)fw_memory_g_heap_manager_ptr;
   v5 = fw_memory_HeapManager_Allocate_alt1(
       *(_QWORD*)fw_memory_g_heap_manager_ptr, 160, 16, 0),
@@ -688,8 +687,10 @@ bool ItemMenuItem_Unknown71(__int64 a1)
   __int64 v36;
   __int64 v37;
   __int64 v38;
+  __int64 v39;
 
-  v2 = (unsigned __int16*)(*(_QWORD*)(a1 + 88) + 8LL * *(int*)(a1 + 40) + 828);
+  v39 = *(_QWORD*)(a1 + 88);
+  v2 = (unsigned __int16*)(v39 + 8LL * *(int*)(a1 + 40) + 828);
   v3 = GameData_212c878[0];
   v4 = *(_QWORD*)(*(_QWORD*)(*GameData_212c878[0] + 64) + 8LL * *v2);
   if (*(_BYTE*)(v4 + 72) != 14) {
@@ -740,7 +741,7 @@ bool ItemMenuItem_Unknown71(__int64 a1)
   v2 = v9;
 
 LABEL_14:
-  GameRoutine_6e91b0(v2);
+  GameRoutine_6e91b0(v2, v39);
   v12 = *(_QWORD*)(a1 + 88);
   v13 = v12 + 8LL * *(int*)(a1 + 40);
   v18 = (*(_BYTE*)(v13 + 831) & 0x20) == 0 &&
@@ -805,7 +806,7 @@ LABEL_14:
   }
 
 LABEL_36:
-  GameRoutine_6e91b0(v20);
+  GameRoutine_6e91b0(v20, v19);
   v29 = *(_QWORD*)(a1 + 88) + 8LL * *(int*)(a1 + 40);
   v30 = *(unsigned __int16*)(v29 + 828);
   if (*(_WORD*)(v29 + 828) == 0 ||

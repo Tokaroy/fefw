@@ -74,7 +74,7 @@ bool game_facility_anonymous_ProcLegionShopMenu_SortAndFilter_closure_Invoke_188
 __int64 GameRoutine_1595570(__int64*);
 __int64 std___1___shared_weak_count_lock(__int64);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 extern __int64 (*msg_TagSelector_vtable[])();
 extern __int64* msg_MessageManager_instance__ptr[2];
 extern char* GameData_20fe5f8[4];
@@ -196,7 +196,7 @@ __int64 ProcLegionShopMenu_Unknown85(__int64 a1)
   v13_.v31 = 8;
   v13_.v17 = -65529;
   v13_.v18 = -65528;
-  v7 = GameRoutine_a4dbe0(v6, v5, 0);
+  v7 = GameRoutine_a4dbe0(v6, v5, 0, &v13_.v13);
   if (v7 != nullptr) {
     v8 = (__int64)v7;
     v9 = ui_LayoutAccessor_FindTextBox((__int64*)(a1 + 952), (__int64)"T_Type");

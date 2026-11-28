@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_f5f030(void);
+__int64 GameRoutine_f5f030(__int64, char);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 extern __int64* game_g_frame_clock_ptr[3];
 extern char GameData_2167620;
@@ -105,7 +105,7 @@ __int64 DungeonController_f5e870(__int64 a1)
   __int64 v7;
 
   *(_DWORD*)(a1 + 64) = 0;
-  result = GameRoutine_f5f030();
+  result = GameRoutine_f5f030(a1, 0);
   v3 = *(float*)(a1 + 64);
   v4 = *(_QWORD*)(*game_g_frame_clock_ptr[0] + 13224);
   v5 = *(_QWORD*)(v4 + 48);

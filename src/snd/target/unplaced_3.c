@@ -132,8 +132,9 @@ __int64 snd_target_15b660(__int64 result, char* a2, __int64 a3,
             else {
               v27 = v26;
             }
-            v28 = (*(__int64 (**)(__int64))(*(_QWORD*)snd_g_memory + 16LL))(
-                (__int64)snd_g_memory);
+            v28 = (*(__int64 (**)(__int64, __int64, __int64))(
+                *(_QWORD*)snd_g_memory + 16LL))((__int64)snd_g_memory, 8 * v27,
+                                                32);
             v29 = (__int64*)(v28 + v23);
             *v29 = v18;
             v21 = v28 + v23 + 8;
@@ -179,7 +180,8 @@ __int64 snd_target_15b660(__int64 result, char* a2, __int64 a3,
         v38 = *(_QWORD*)(v16 + 1368);
         *(_QWORD*)(v16 + 1368) = v37;
         if (v38 != 0) {
-          (*(void (**)(__int64))(*(_QWORD*)snd_g_memory + 24LL))(snd_g_memory);
+          (*(void (**)(__int64, __int64))(*(_QWORD*)snd_g_memory + 24LL))(
+              snd_g_memory, (__int64)v38);
           v39 = *(_QWORD*)(v16 + 1368);
         }
         else {

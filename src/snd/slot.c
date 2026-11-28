@@ -1169,8 +1169,7 @@ __int64 Slot_1332e0(__int64 a1, __int64 a2)
   } v10_;
   __int64 v12;
 
-  v4 = COERCE_AS(__typeof__(v4),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v4 = COERCE_AS(__typeof__(v4), (unsigned long long)(a2));
   GameRoutine_119040_alt1(),
       v4 = COERCE_AS(__typeof__(v4),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -1254,8 +1253,7 @@ __int64 Slot_133420(__int64 a1, __int64 a2)
   __int64 v20;
   __int64 v21;
 
-  v3 = COERCE_AS(__typeof__(v3),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v3 = COERCE_AS(__typeof__(v3), (unsigned long long)(a2));
   v20 = a2;
   GameRoutine_119040_alt1(),
       v3 = COERCE_AS(__typeof__(v3),
@@ -1422,8 +1420,7 @@ __int64 Slot_133660(__int64 a1, __int64 a2)
   } v10_;
   __int64 v12;
 
-  v4 = COERCE_AS(__typeof__(v4),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v4 = COERCE_AS(__typeof__(v4), (unsigned long long)(a2));
   GameRoutine_119040_alt1(),
       v4 = COERCE_AS(__typeof__(v4),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -1507,8 +1504,7 @@ __int64 Slot_1337a0(__int64 a1, __int64 a2)
   __int64 v20;
   __int64 v21;
 
-  v3 = COERCE_AS(__typeof__(v3),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v3 = COERCE_AS(__typeof__(v3), (unsigned long long)(a2));
   v20 = a2;
   GameRoutine_119040_alt1(),
       v3 = COERCE_AS(__typeof__(v3),
@@ -1609,8 +1605,7 @@ __int64 Slot_133900(__int64 a1, __int64 a2)
   } v10_;
   __int64 v12;
 
-  v4 = COERCE_AS(__typeof__(v4),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v4 = COERCE_AS(__typeof__(v4), (unsigned long long)(a2));
   GameRoutine_119040_alt1(),
       v4 = COERCE_AS(__typeof__(v4),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -1693,8 +1688,7 @@ __int64 Slot_133a40(__int64 a1, __int64 a2)
   __int64 v20;
   __int64 v21;
 
-  v3 = COERCE_AS(__typeof__(v3),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v3 = COERCE_AS(__typeof__(v3), (unsigned long long)(a2));
   v20 = a2;
   GameRoutine_119040_alt1(),
       v3 = COERCE_AS(__typeof__(v3),
@@ -3629,8 +3623,7 @@ __int64 Slot_135520(_QWORD* a1, const char* a2)
   __int64 v30[3];
   __int64 v31;
 
-  v14 = COERCE_AS(__typeof__(v14),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v14 = COERCE_AS(__typeof__(v14), (unsigned long long)(a2));
   nn_os_LockMutex_alt1((__int64)(a1 + 743)),
       v14 = COERCE_AS(__typeof__(v14),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -3836,10 +3829,8 @@ __int64 Slot_1357a0(_QWORD* a1, __int64 a2, __int64 a3)
   } v25_;
   __int64 v27;
 
-  v13 = COERCE_AS(__typeof__(v13),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v14 = COERCE_AS(__typeof__(v14),
-                  PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+  v13 = COERCE_AS(__typeof__(v13), (unsigned long long)(a2)),
+  v14 = COERCE_AS(__typeof__(v14), (unsigned long long)(a3));
   nn_os_LockMutex_alt1((__int64)(a1 + 743)),
       v13 = COERCE_AS(__typeof__(v13),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -3995,8 +3986,7 @@ __int64 Slot_135980(_QWORD* a1, __int64 a2)
   } v22_;
   __int64 v24;
 
-  v11 = COERCE_AS(__typeof__(v11),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v11 = COERCE_AS(__typeof__(v11), (unsigned long long)(a2));
   nn_os_LockMutex_alt1((__int64)(a1 + 743)),
       v11 = COERCE_AS(__typeof__(v11),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -4130,10 +4120,8 @@ __int64 Slot_135b40(_QWORD* a1, unsigned int a2, __int64 a3)
   } v25_;
   __int64 v27;
 
-  v13 = COERCE_AS(__typeof__(v13),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v14 = COERCE_AS(__typeof__(v14),
-                  PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+  v13 = COERCE_AS(__typeof__(v13), (unsigned long long)(a2)),
+  v14 = COERCE_AS(__typeof__(v14), (unsigned long long)(a3));
   nn_os_LockMutex_alt1((__int64)(a1 + 743)),
       v13 = COERCE_AS(__typeof__(v13),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -4289,8 +4277,7 @@ __int64 Slot_135d20(_QWORD* a1, __int64 a2)
   } v22_;
   __int64 v24;
 
-  v11 = COERCE_AS(__typeof__(v11),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v11 = COERCE_AS(__typeof__(v11), (unsigned long long)(a2));
   nn_os_LockMutex_alt1((__int64)(a1 + 743)),
       v11 = COERCE_AS(__typeof__(v11),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -5083,8 +5070,7 @@ __int64 Slot_136c00(_QWORD* a1, __int64 a2)
   } v27_;
   __int64 v29;
 
-  v13 = COERCE_AS(__typeof__(v13),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v13 = COERCE_AS(__typeof__(v13), (unsigned long long)(a2));
   nn_os_LockMutex_alt1((__int64)(a1 + 743)),
       v13 = COERCE_AS(__typeof__(v13),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -5280,8 +5266,7 @@ __int64 Slot_136e40(__int64** a1, const char* a2)
   __int64 v26[3];
   __int64 v27;
 
-  v11 = COERCE_AS(__typeof__(v11),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+  v11 = COERCE_AS(__typeof__(v11), (unsigned long long)(a2)),
   v12 = COERCE_AS(__typeof__(v12),
                   PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
   nn_os_LockMutex_alt1((__int64)(a1 + 743)),

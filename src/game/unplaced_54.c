@@ -4,8 +4,9 @@
 
 __int64 game_14a3920(__int64 result);
 __int64 std___1___shared_weak_count___release_weak(__int64);
-__n64 llvm_libcxx_21_libcxx_include___vector_a6c440(float32x4_t*, __int128*,
-                                                    float32x4_t*);
+float32x4_t llvm_libcxx_21_libcxx_include___vector_a6c440(float32x4_t*,
+                                                          __int128*,
+                                                          float32x4_t*);
 extern __int64 GameData_21c6978;
 extern __int64 GameData_21f5390;
 extern __int64 GameData_21f5398;
@@ -94,8 +95,9 @@ void game_9a3940()
               v24[1] = v10;
               v24[2] = v11;
               v24[3] = v12;
-              *(__n64*)&v13 = llvm_libcxx_21_libcxx_include___vector_a6c440(
-                  v0 + 1, (__int128*)v25, v24),
+              v13 = COERCE_AS(__int128,
+                              llvm_libcxx_21_libcxx_include___vector_a6c440(
+                                  v0 + 1, (__int128*)v25, v24)),
               v10 = COERCE_AS(__typeof__(v10),
                               PSEUDO_REGISTER(__n128, "v1", "=w")),
               v11 = COERCE_AS(__typeof__(v11),

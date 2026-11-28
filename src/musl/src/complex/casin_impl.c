@@ -12,8 +12,8 @@ double casin(double a1, double a2)
   double v5;
   double v6;
 
-  v5 = COERCE_AS(__typeof__(v5), PSEUDO_REGISTER(double, "d1", "=w")),
-  v6 = COERCE_AS(__typeof__(v6), PSEUDO_REGISTER(double, "d1", "=w"));
+  v5 = COERCE_AS(__typeof__(v5), COERCE_AS(double, a2)),
+  v6 = COERCE_AS(__typeof__(v6), COERCE_AS(double, a2));
   v4 = csqrt_plt(0x1.0000000000000p+0 - (a1 - a2) * (a1 + a2),
                  a2 * (a1 * -0x1.0000000000000p+1)),
   v5 = COERCE_AS(__typeof__(v5), PSEUDO_REGISTER(double, "d1", "=w")),

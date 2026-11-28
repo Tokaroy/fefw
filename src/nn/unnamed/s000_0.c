@@ -409,19 +409,15 @@ __int64 SdkHr_ae0a0(__int64 a1)
 void __attribute__((noreturn)) SdkHr_aebd0(__int64 a1, __int64 a2)
 {
   __int64 v2;
-  __int64 v3;
   _QWORD* v4;
   __int64 v5;
   __int64 v6;
   _QWORD v7[7];
   int v8;
-  __int64 vars0;
 
   v8 = 0;
   v2 = SdkRoutine_859330(&SdkData_bbbd5c, "abort", &SdkData_bbbd5c, 0, &v8, 0,
                          a1, a2);
-  v7[4] = &vars0;
-  v7[5] = v3;
   v5 = v4[1];
   v7[0] = *v4;
   v7[1] = v5;

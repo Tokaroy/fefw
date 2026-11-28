@@ -6,7 +6,7 @@
 
 __int64 GameRoutine_d7a520(_QWORD, _QWORD);
 __int64 GameRoutine_d7c8b0(_QWORD);
-__int64 GameRoutine_f7fa20(void);
+__int64 GameRoutine_f7fa20(__int64);
 __int64 GameRoutine_f7fa70(_QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD);
 extern __int64 GameData_220b6e0;
@@ -850,7 +850,7 @@ LABEL_32:
   }
   if ((v3 & 0xAC0) != 0) {
     if (v5 <= 2) {
-      if (GameRoutine_f7fa20() != 0) {
+      if (GameRoutine_f7fa20(a1) != 0) {
         return 1;
       }
       else {

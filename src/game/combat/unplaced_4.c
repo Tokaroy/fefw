@@ -2690,6 +2690,7 @@ __int64 game_combat_e414c0(__int64 a1, float* a2)
     v46 = a2;
     v47 = *(unsigned int*)a2;
     v48 = *(_QWORD*)(*(_QWORD*)(v43 + 8) + 40LL);
+    (void)*(volatile __int64*)(*(_QWORD*)(*(_QWORD*)(v43 + 8) + 32LL) + 8);
     v49 = *(_QWORD*)(v48 + 392);
     v50 = *(_QWORD*)(v48 + 400);
     if (v50 != 0) {
@@ -2751,6 +2752,7 @@ LABEL_34:
   v2 = a2;
   v27 = *(unsigned int*)a2;
   v28 = *(_QWORD*)(*(_QWORD*)(v24 + 8) + 40LL);
+  (void)*(volatile __int64*)(*(_QWORD*)(*(_QWORD*)(v24 + 8) + 32LL) + 8);
   v29 = *(_QWORD*)(v28 + 392);
   v30 = *(_QWORD*)(v28 + 400);
   if (v30 != 0) {
@@ -10124,6 +10126,7 @@ void game_combat_1068b40(__int64 a1, char a2)
     v10 = LANES128(v6[19]).n128_f32[1];
     goto LABEL_18;
   }
+  (void)*(volatile __int64*)(v2 + 8);
   *(_QWORD*)&v7 = *(_QWORD*)(a1 + 40);
   *(_QWORD*)&v9 = (unsigned int)v7 | 0x4348000000000000LL;
   DWORD1(v7) = -1027080192;

@@ -14,7 +14,7 @@ __int64 GameRoutine_15252f0();
 __int64 GameRoutine_1525390();
 __int64 GameRoutine_657850(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_65f240(_QWORD, _QWORD);
-__int64 GameRoutine_70e760(void);
+__int64 GameRoutine_70e760(__int16*, __int16*);
 __int64 SpotMgr_132ffa0(_QWORD);
 __int64 __cxa_guard_acquire(_QWORD);
 __int64 __cxa_guard_release(_QWORD);
@@ -413,7 +413,7 @@ __int16* SpotAttachmentReconstruction_Unknown17(__int16* a1, int a2)
                          ((__int64)result[2] << 18) +
                          ((__int64)result[3] << 12) +
                          ((__int64)result[4] << 6) + result[5])) {
-    result = (__int16*)GameRoutine_70e760();
+    result = (__int16*)GameRoutine_70e760(result, v3);
     a2 += ~(_DWORD)result;
   }
   if (a2 >= 1) {

@@ -386,10 +386,8 @@ make_graymap(__int64 a1, __int64 a2, __int64 a3, int a4)
   unsigned int v234;
   __int64 v235;
 
-  v27 = COERCE_AS(__typeof__(v27),
-                  PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
-  v29 = COERCE_AS(__typeof__(v29),
-                  PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
+  v27 = COERCE_AS(__typeof__(v27), (unsigned long long)(a4)),
+  v29 = COERCE_AS(__typeof__(v29), (unsigned long long)(a4));
   if (a2 != 0) {
     if ((a4 & 2) != 0) {
       v4 = 2;

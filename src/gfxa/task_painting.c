@@ -349,10 +349,8 @@ __int64 TaskPainting_b6fcd0(__int64 a1, _QWORD* a2, _QWORD* a3, _QWORD* a4,
   __int64 v25;
   _QWORD v27[2];
 
-  v13 = COERCE_AS(__typeof__(v13),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v23 = COERCE_AS(__typeof__(v23),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v13 = COERCE_AS(__typeof__(v13), (unsigned long long)(a2)),
+  v23 = COERCE_AS(__typeof__(v23), (unsigned long long)(a2));
   ((void (*)(__int64, __int64))*GameData_212e738)(*a4 + 8LL, 18),
       v13 = COERCE_AS(__typeof__(v13),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),

@@ -46,6 +46,9 @@ float nerd_sensors_SensorState_GetUnbiasedAngularAcceleration(void* this_);
 __int64
 nerd_sensors_SensorState_GetUnbiasedAccelerationAtLocationOffset(__int64 a1,
                                                                  __int64 a2);
+__int64 nerd_gyro_pointing_GyroPointingStateDetector_IsMoving_plt_alt1(__int64);
+__int64 nerd_gyro_pointing_GyroPointing_FeedImuSample_plt(__int64, __int64);
+float nerd_sensors_SensorState_GyroPointing_6fe6c0(void* this_, void* a2);
 
 double nerd_sensors_SensorState_SensorState(__int64 a1, __int64 a2)
 {
@@ -127,6 +130,90 @@ void nerd_sensors_SensorState_Destroy_SensorState(void* this_)
       *((_QWORD*)this_ + 967) = 0;
     }
   }
+}
+
+float nerd_sensors_SensorState_GyroPointing_6fe6c0(void* this_, void* a2)
+{
+
+#pragma clang fp contract(off)
+  __int64 v2;
+  unsigned __int64 v3;
+  float* v4;
+  __int64 v7;
+  int v8;
+  int v9;
+  int v10;
+  float result;
+  float v12;
+  float v13;
+  float v14;
+  float v15;
+  _QWORD v16[2];
+  int v17;
+  __int64 v18;
+  int v19;
+  __int64 v20;
+  float v21;
+  bool v22;
+  char v23;
+  bool v24;
+  char v25;
+  _BOOL8 v26;
+
+  result = COERCE_AS(__typeof__(result), PSEUDO_REGISTER(float, "s0", "=w"));
+  v2 = *(_QWORD*)((char*)a2 + 36);
+  v3 = *((_QWORD*)a2 + 1);
+  v4 = (float*)((char*)this_ + 28672);
+  v16[0] = *(_QWORD*)a2;
+  v16[1] = v2;
+  v7 = *((_QWORD*)a2 + 3);
+  v17 = *((_DWORD*)a2 + 11);
+  v8 = *((_DWORD*)a2 + 16);
+  v9 = *((_DWORD*)a2 + 8);
+  v18 = v7;
+  v20 = 0;
+  v19 = v9;
+  v22 = (v8 & 0x20) != 0;
+  v24 = (v8 & 2) != 0;
+  v23 = 1;
+  v25 = 1;
+  v26 = (v8 & 0x40) != 0;
+  v21 = (float)v3 / 0x1.dcd6500000000p+29f;
+  if ((v8 & 0x1000) != 0) {
+    v10 = *((_DWORD*)a2 + 15);
+    BYTE4(v20) = 1;
+    LODWORD(v20) = v10;
+  }
+  nerd_gyro_pointing_GyroPointing_FeedImuSample_plt((__int64)this_,
+                                                    (__int64)v16),
+      result =
+          COERCE_AS(__typeof__(result), PSEUDO_REGISTER(float, "s0", "=w"));
+  if (*((_BYTE*)v4 + 24) == 1) {
+    if ((*((_BYTE*)a2 + 65) & 0x10) != 0) {
+      v12 = *((float*)a2 + 15) + v4[2];
+      ++*((_QWORD*)this_ + 3583);
+      v4[2] = v12;
+    }
+    if ((({
+           __auto_type t_ =
+               nerd_gyro_pointing_GyroPointingStateDetector_IsMoving_plt_alt1(
+                   (__int64)this_ + 23832);
+           result = COERCE_AS(__typeof__(result),
+                              PSEUDO_REGISTER(float, "s0", "=w"));
+           t_;
+         }) &
+         1) == 0) {
+      v13 = *((float*)a2 + 11);
+      v14 = *((float*)a2 + 9) + v4[3];
+      v15 = *((float*)a2 + 10) + v4[4];
+      ++*((_QWORD*)this_ + 3584);
+      v4[3] = v14;
+      v4[4] = v15;
+      result = v13 + v4[5];
+      v4[5] = result;
+    }
+  }
+  return result;
 }
 
 bool nerd_sensors_SensorState_IsStill(void* this_)

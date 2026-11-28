@@ -19,7 +19,7 @@ __int64 LegionStackAttack_DeletingDestructor_alt1(__int64 a1) __asm__(
 __int64 Signal_d30dc0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 LegionStackAttack_e35470_alt1(__int64 result) __asm__(
     "LegionStackAttack_e35470");
-__int64 CharacterAnimator_107a7e0(void);
+__int64 CharacterAnimator_107a7e0(__int64);
 __int64 GameRoutine_e3f8b0(_QWORD);
 __int64 GameRoutine_e41bc0(_QWORD);
 __int64 game_combat_LegionStackAttack_OnEnter_lambda2_Invoke(__int64 result,
@@ -175,6 +175,7 @@ __int64 (***LegionStackAttack_Unknown2(__int64 a1))()
     }
   LABEL_19:
     v8 = *(_QWORD*)(*(_QWORD*)(a1 + 40) + 56LL);
+    (void)*(volatile __int64*)(*(_QWORD*)(*(_QWORD*)(a1 + 40) + 48LL) + 8);
     v9 = *(_QWORD*)(v8 + 392);
     v10 = *(_QWORD*)(v8 + 400);
     if (v10 != 0) {
@@ -879,7 +880,7 @@ __int64 game_combat_LegionStackAttack_OnEnter_lambda2_Invoke(__int64 result,
       v18 = v16 * v12;
       v19 = v7 - v17;
       v20 = v8 - v18;
-      result = CharacterAnimator_107a7e0();
+      result = CharacterAnimator_107a7e0(result);
       v21 = *(float*)(result + 4);
       v22 = *(_QWORD*)(*(_QWORD*)(v2 + 40) + 120LL);
       *(_QWORD*)(v22 + 120) = 0;

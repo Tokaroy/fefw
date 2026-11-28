@@ -11,7 +11,7 @@ __attribute__((swiftcall)) void Manager_6297a0(PSEUDO_X8, __int64 result,
 __attribute__((swiftcall)) void as_629480(PSEUDO_X8, __int64 result);
 __int64* VariableAssign_62da90(__int64*, __int64, unsigned __int64);
 __int64 GameHr_62ddc0(__int64, __int64);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 Registration_629e60(__int64 result);
 __int64 as_string_c_str(__int64);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
@@ -78,6 +78,8 @@ __attribute__((swiftcall)) void as_628be0(PSEUDO_X8 x8_, __int64 a1, char* a2,
 __int64 as_c788e0(__int64 a1, __int64* a2, __int64* a3, __int64* a4,
                   __int64* a5, __int64* a6, __int64* a7, __int64* a8,
                   __int64* a9, __int64* a10, __int64* a11);
+extern _UNKNOWN* GameData_1f50948;
+__int64 GameRoutine_c790c0();
 
 __attribute__((swiftcall)) void as_628be0(PSEUDO_X8 x8_, __int64 a1, char* a2,
                                           char a3, char a4)
@@ -695,7 +697,8 @@ __int64 as_c788e0(__int64 a1, __int64* a2, __int64* a3, __int64* a4,
       ConstructString_25ee20(&GameData_2204738);
       ConstructString_25ee20(&GameData_2204750);
       ConstructString_25ee20(&GameData_2204768);
-      GameRoutine_2b0();
+      GameRoutine_2b0((__int64)GameRoutine_c790c0, 0,
+                      (__int64)&GameData_1f50948);
       __cxa_guard_release((__int64)&GameData_2204780);
       a2 = v88;
     }

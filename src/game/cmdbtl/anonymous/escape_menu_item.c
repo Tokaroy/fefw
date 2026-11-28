@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_ec1aa0(void);
+__int64 GameRoutine_ec1aa0(_BOOL8);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 extern __int64 GameData_21f4cc0;
 extern __int64 GameData_2203490;
@@ -85,7 +85,7 @@ __int64 EscapeMenuItem_Unknown6()
 LABEL_9:
   (*(void (**)(__int64))(*(_QWORD*)v1 + 16LL))(v1);
   if ((*(_BYTE*)(GameData_21f4cc0 + 13) & 1) != 0) {
-    return GameRoutine_ec1aa0();
+    return GameRoutine_ec1aa0(GameData_21f4cc0);
   }
   if ((GameData_2216858 & 1) == 0) {
     GameRoutine_8123d0();
@@ -94,7 +94,7 @@ LABEL_9:
     return 0;
   }
   else {
-    return GameRoutine_ec1aa0();
+    return GameRoutine_ec1aa0(GameData_21f4cc0);
   }
 }
 

@@ -37,8 +37,7 @@ unsigned int* timeline_cca0(unsigned int* result, unsigned __int64 a2,
   } v21_;
   unsigned int* v23[2];
 
-  v15 = COERCE_AS(__typeof__(v15),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v15 = COERCE_AS(__typeof__(v15), (unsigned long long)(a2));
   v21_.v21 = result;
   v21_.v22 = a2;
   if (a2 == a4) {

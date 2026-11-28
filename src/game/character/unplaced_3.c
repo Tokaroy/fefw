@@ -9,7 +9,7 @@ __attribute__((swiftcall)) void math_6221a0(PSEUDO_X8, float32x4_t*);
 __attribute__((swiftcall)) void math_Quat_FromEulerianAngle(PSEUDO_X8, float*);
 __int128* math_6225d0();
 __int64 AnimLayerCtrlModule_ce3880(__int64, __int64, int, double);
-__int64 AnimLayerCtrlModule_ce3970(__int64, __int64, __int64, int);
+__int64 AnimLayerCtrlModule_ce3970(__int64, __int64, __int64, int, float);
 __int64 GameRoutine_ce3010(__int64, __int64, __int64, unsigned int,
                            unsigned int);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
@@ -364,7 +364,8 @@ __int64 game_character_10b3240(__int64 result, _QWORD* a2)
           v64 = GameRoutine_10ad920((_DWORD*)(v62 + 1432), "BrowUp");
         }
         if (v64 != nullptr) {
-          AnimLayerCtrlModule_ce3970(*v21, (__int64)(v64 + 10), v7 + 40, 6);
+          AnimLayerCtrlModule_ce3970(*v21, (__int64)(v64 + 10), v7 + 40, 6,
+                                     0.16666667f);
         }
         v66 = a2[49];
         v67 = a2[50];
@@ -389,8 +390,8 @@ __int64 game_character_10b3240(__int64 result, _QWORD* a2)
         else {
           v70 = (_DWORD*)v7;
         }
-        result =
-            AnimLayerCtrlModule_ce3970(*v21, (__int64)(v70 + 10), v7 + 40, 7);
+        result = AnimLayerCtrlModule_ce3970(*v21, (__int64)(v70 + 10), v7 + 40,
+                                            7, 0.16666667f);
         if (*v21 != 0) {
           *(_DWORD*)(*(_QWORD*)(*v21 + 32) + 496LL) = 0;
           *(_DWORD*)(*(_QWORD*)(*v21 + 32) + 568LL) = 0;

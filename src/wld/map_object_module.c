@@ -43,6 +43,8 @@ __attribute__((swiftcall)) void
 GameRoutine_a5cb20_alt2(PSEUDO_X8, __int64, __int64,
                         unsigned __int64) __asm__("GameRoutine_a5cb20");
 __int64 GameRoutine_2b0_alt1() __asm__("GameRoutine_2b0");
+__int64 GameRoutine_2b0_alt2(__int64, __int64,
+                             __int64) __asm__("GameRoutine_2b0");
 __int64 fw_memory_HeapManager_Allocate_alt1(
     __int64, __int64, __int64,
     unsigned int) __asm__("fw_memory_HeapManager_Allocate");
@@ -451,7 +453,9 @@ __attribute__((swiftcall)) void MapObjectModule_a7d410(PSEUDO_X8 x8_,
         result = v16;
         if (v17 != 0) {
           GameHr_a5aca0((__int64)&GameData_21fdd90);
-          GameRoutine_2b0_alt1();
+          GameRoutine_2b0_alt2((__int64)GameData_212e358[0],
+                               (__int64)&GameData_21fdd90,
+                               (__int64)&GameData_1f50948);
           __cxa_guard_release_alt1((__int64)&GameData_21fde98);
           result = v16;
         }
@@ -508,7 +512,9 @@ __attribute__((swiftcall)) void MapObjectModule_a7d410(PSEUDO_X8 x8_,
           result = v6;
           if (v19 != 0) {
             GameHr_a5aca0((__int64)&GameData_21fdd90);
-            GameRoutine_2b0_alt1();
+            GameRoutine_2b0_alt2((__int64)GameData_212e358[0],
+                                 (__int64)&GameData_21fdd90,
+                                 (__int64)&GameData_1f50948);
             __cxa_guard_release_alt1((__int64)&GameData_21fde98);
             result = v6;
             a2 = v4;
@@ -615,7 +621,9 @@ void MapObjectModule_a7d780(__int64 a1)
          1) == 0 &&
         __cxa_guard_acquire_alt1((__int64)&GameData_21fde98) != 0) {
       GameHr_a5aca0((__int64)GameData_21fdd90_alt1);
-      GameRoutine_2b0_alt1();
+      GameRoutine_2b0_alt2((__int64)GameData_212e358[0],
+                           (__int64)GameData_21fdd90,
+                           (__int64)&GameData_1f50948);
       __cxa_guard_release_alt1((__int64)&GameData_21fde98);
     }
     v4_.v4 = v1;
@@ -1035,7 +1043,9 @@ __int64* MapObjectModule_a7dcc0(__int64 a1)
            1) == 0 &&
           __cxa_guard_acquire_alt1((__int64)&GameData_21fde98) != 0) {
         GameHr_a5aca0((__int64)&GameData_21fdd90);
-        GameRoutine_2b0_alt1();
+        GameRoutine_2b0_alt2((__int64)GameData_212e358[0],
+                             (__int64)GameData_21fdd90,
+                             (__int64)&GameData_1f50948);
         __cxa_guard_release_alt1((__int64)&GameData_21fde98);
       }
       if (GameData_21fdde0 == GameData_21fdde8) {

@@ -33,16 +33,10 @@ __int64 nn_codec_hwacod_shim_IoBufferManager_Initialize(__int64 a1, __int64 a2,
   __int64 v18;
   __int64 v19;
   __int64 v21;
-  __int64 v22;
   _QWORD* v23;
   __int64 v24;
   int v25;
-  __int64* v26;
-  __int64 v27;
-  unsigned int* v28;
-  __int64 v29;
   int v30;
-  __int64 vars0;
 
   v5 = (int)a4[2];
   v11 = (a2 + 7) & 0xFFFFFFFFFFFFFFF8LL;
@@ -95,10 +89,6 @@ __int64 nn_codec_hwacod_shim_IoBufferManager_Initialize(__int64 a1, __int64 a2,
     }
   LABEL_13:
     v21 = nn_diag_detail_AbortImpl_plt_856170(v13);
-    v26 = &vars0;
-    v27 = v22;
-    v28 = a4;
-    v29 = a5;
     v23 = (_QWORD*)v21;
     nn_os_SdkMutexType_Lock_plt(v21 + 320);
     v25 = 0;

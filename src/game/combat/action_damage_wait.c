@@ -164,6 +164,7 @@ void ActionDamageWait_Unknown7(__int64 a1)
           (v6 = *(_QWORD*)(GameData_21ec7b0 + 8)) == 0 ||
           (~*(_DWORD*)(v6 + 112) & 0x28000) != 0) {
         v7 = *(_QWORD*)(*(_QWORD*)(v2 + 808) + 88LL);
+        (void)*(volatile __int64*)(*(_QWORD*)(*(_QWORD*)(v2 + 808) + 80LL) + 8);
         v8 = *(_QWORD*)(v7 + 392);
         v9 = *(_QWORD*)(v7 + 400);
         if (v9 != 0) {
@@ -199,7 +200,9 @@ void ActionDamageWait_Unknown7(__int64 a1)
                                     memory_order_relaxed);
           v19 = *(_QWORD*)(v17 + 40);
           v20 = *(_QWORD*)(v18 + 8) == -1 || v19 == 0;
-          if (v20 || (v21 = *(_QWORD*)(v19 + 80)) == 0 ||
+          if (v20 ||
+              ((void)*(volatile __int64*)(v18 + 8),
+               (v21 = *(_QWORD*)(v19 + 80)) == 0) ||
               (*(_QWORD*)(v21 + 8) != -1 ? (v22 = *(_QWORD*)(v19 + 88) == 0)
                                          : (v22 = true),
                v22 || *(_QWORD*)(v18 + 8) == -1)) {
@@ -212,6 +215,9 @@ void ActionDamageWait_Unknown7(__int64 a1)
                 (v24 = *(_QWORD*)(GameData_21ec7b0 + 8)) == 0 ||
                 (~*(_DWORD*)(v24 + 112) & 0x28000) != 0) {
               v25 = *(_QWORD*)(*(_QWORD*)(v23 + 808) + 88LL);
+              (void)*(
+                  volatile __int64*)(*(_QWORD*)(*(_QWORD*)(v23 + 808) + 80LL) +
+                                     8);
               v26 = *(_QWORD*)(v25 + 392);
               v27 = *(_QWORD*)(v25 + 400);
               if (v27 != 0) {

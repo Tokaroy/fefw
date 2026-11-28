@@ -91,6 +91,7 @@ __int16* Dir_70dd80_alt1(__int16* result, __int16*) __asm__("Dir_70dd80");
 unsigned __int16*
 Dir_70d7a0_alt1(unsigned __int16* result) __asm__("Dir_70d7a0");
 void* SpotAttachmentBase_14d4e10(__int64 a1);
+void __attribute__((noreturn)) SpotAttachmentBase_14d5050();
 
 __int64 SpotAttachmentBase_14d44d0(__int16* a1)
 {
@@ -609,5 +610,7 @@ void* SpotAttachmentBase_14d4e10(__int64 a1)
   *(_WORD*)(a1 + 18) = v17;
   return result;
 }
+
+void __attribute__((noreturn)) SpotAttachmentBase_14d5050() { __udf(0x8002u); }
 
 #pragma GCC visibility pop

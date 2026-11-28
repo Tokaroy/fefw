@@ -770,8 +770,9 @@ __attribute__((swiftcall)) void game_gameui_18acd40(PSEUDO_X8 x8_,
     v18 = v7[6];
     if (v18 != 0) {
       LODWORD(v177_.v177) = v182_.v183;
-      result = (*(__int64 (**)(__int64, __int64, __int64))(
-          *(_QWORD*)v18 + 48LL))(v18, (__int64)a2, (__int64)&v177_.v177);
+      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64, __int64,
+                                              __int64))(*(_QWORD*)v18 + 48LL))(
+          (void*)a5, v18, (__int64)a2, (__int64)&v177_.v177);
       if (*a5 != 0) {
         result;
         return;

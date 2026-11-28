@@ -1026,8 +1026,7 @@ __int64 game_HubDisposFileReader_CalcGroupNames(__int64 a1, __int64 a2,
     char* v406;
   } v404_;
   __int64* v407;
-  _QWORD v408[2];
-  char* v409;
+  _QWORD v408[3];
   struct {
     __int64 v410;
     _QWORD* v411;
@@ -2465,7 +2464,7 @@ LABEL_121:
                 v308 =
                     (char*)fw_memory_HeapManager_Allocate(*v234, v309, 16, 0);
                 v408[1] = v307;
-                v409 = v308;
+                v408[2] = (_QWORD)(v308);
                 v408[0] = v309 | 1;
               }
               else {
@@ -2487,14 +2486,15 @@ LABEL_121:
                     v310 = 40;
                     goto LABEL_589;
                   }
-                  if ((v408[0] & 1) != 0 && v409 != nullptr) {
+                  if ((v408[0] & 1) != 0 && ((char*)v408[2]) != nullptr) {
                     if (*(_QWORD*)(*v234 + 200LL) != 0) {
                       v311 = 128;
                     }
                     else {
                       v311 = 56;
                     }
-                    nn_mem_StandardAllocator_Free_alt1(*v234 + v311, v409);
+                    nn_mem_StandardAllocator_Free_alt1(*v234 + v311,
+                                                       ((char*)v408[2]));
                   }
                   v312 = v403[16];
                   if (v312 >= v403[17]) {
