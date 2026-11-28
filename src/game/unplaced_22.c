@@ -1,9 +1,11 @@
 #include "decomp/pseudo_helpers.h"
+#include "msg/tag_selector.h"
 
 #include "decomp/pseudo_float.h"
 
 #pragma GCC visibility push(hidden)
 
+extern __int64* GameData_212e348;
 _QWORD* GameRoutine_64df20(_QWORD*, __int64, unsigned __int64);
 _QWORD* GameRoutine_70f550(_QWORD* result, _QWORD*);
 _QWORD* game_UnitPool_Find_6ead60(__int64*, int*);
@@ -34,7 +36,7 @@ __int64 GameRoutine_10bfee0(__int64, __int64, char);
 __int64 GameRoutine_1115db0(__int64 result, __int64, char);
 __int64 GameRoutine_117bca0(int, __int64);
 __int64 GameRoutine_18c8060(__int64);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 GameRoutine_65c660(_QWORD*, unsigned __int64*);
 __int64 GameRoutine_9ab6d0();
 __int64 GameRoutine_9ab760();
@@ -466,7 +468,7 @@ bool GameRoutine_10bfbf0(float32x4_t*);
 bool GameRoutine_11cc300(__int64);
 bool game_ffbf60(const char*);
 char* GameRoutine_60a060(char*, __int64, unsigned __int64);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* game_util_Format(const char*, ...);
 extern _UNKNOWN* GameData_1f50948;
 extern _UNKNOWN* GameData_212c550;
@@ -4737,6 +4739,9 @@ void game_1308480();
 char* game_1603a50(float a1);
 __int64 game_1824950(_QWORD* a1);
 unsigned int game_195b260(__int64 a1, unsigned __int8 a2, int a3);
+__int64 GameRoutine_10e7f30();
+__int64 GameRoutine_874760();
+__int64 GameRoutine_f83d50();
 
 __int64 game_1b0(unsigned __int64 a1)
 {
@@ -5382,7 +5387,9 @@ __int64 game_87ddf0()
   GameData_21eea40 = (__int64)&GameData_21eea40;
   GameData_21eea48 = (__int64)&GameData_21eea40;
   GameData_21eea50 = 0;
-  result = GameRoutine_2b0();
+  result =
+      GameRoutine_2b0((__int64)GameRoutine_874760, (__int64)&GameData_21eea40,
+                      (__int64)&GameData_1f50948);
   GameData_21eea60 = 0;
   GameData_21eea64 = 0x10000000000LL;
   GameData_21eea6c = 0;
@@ -5952,7 +5959,7 @@ __int64 game_ebf9c0(__int64 result, __int64* a2, __int64* a3,
   v5 = *(char**)result;
   v8 = a2;
   v9 = (char**)result;
-  if (a4 <= (v4 - *(_QWORD*)result) >> 4) {
+  if (a4 <= (__int64)(v4 - *(_QWORD*)result) >> 4) {
     v12 = *(char**)(result + 8);
     if (a4 <= (v12 - v5) >> 4) {
       if (a2 != a3) {
@@ -6128,7 +6135,9 @@ __int64 game_f86330()
   *v0 = 13;
   GameData_2226690 = (__int64)(v0 + 1);
   GameData_2226698 = (__int64)(v0 + 1);
-  return GameRoutine_2b0();
+  return GameRoutine_2b0((__int64)GameRoutine_f83d50,
+                         (__int64)&GameData_2226688,
+                         (__int64)&GameData_1f50948);
 }
 
 void game_ffa3e0(_QWORD* a1, _QWORD* a2, _DWORD* a3)
@@ -7900,7 +7909,9 @@ __int64 game_103d970()
   *v0 = 1;
   GameData_22346a0 = (__int64)(v0 + 1);
   GameData_22346a8 = (__int64)(v0 + 1);
-  return GameRoutine_2b0();
+  return GameRoutine_2b0((__int64)GameRoutine_f83d50,
+                         (__int64)&GameData_2234698,
+                         (__int64)&GameData_1f50948);
 }
 
 __int64 game_1096780(__int64 a1, float* a2, char a3)
@@ -8126,7 +8137,9 @@ __int64 game_10e8630()
   GameData_2236520 = 1051372203;
   GameData_223652c = 0x4040000000000000LL;
   GameData_2236534 = 1069547520;
-  return GameRoutine_2b0();
+  return GameRoutine_2b0((__int64)GameRoutine_10e7f30,
+                         (__int64)&GameData_2236520,
+                         (__int64)&GameData_1f50948);
 }
 
 __attribute__((swiftcall)) void game_111d920(PSEUDO_X8 x8_, __int64 a1,
@@ -13323,11 +13336,13 @@ char* game_1603a50(float a1)
 
 #pragma clang fp contract(off)
   __int64* v1;
+  msg_TagSelector tag_;
 
+  msg_TagSelector_Construct(&tag_, GameData_212e348 + 2);
   v1 = msg_MessageManager_instance__ptr[0];
   GameHr_a51e10(*msg_MessageManager_instance__ptr[0] + 14704, 0,
                 ((long long)vcvtas_s32_f32(a1)), 0);
-  return GameRoutine_a4dbe0(*v1, "MID_Sys_Distance", 0);
+  return GameRoutine_a4dbe0(*v1, "MID_Sys_Distance", 0, &tag_);
 }
 
 __int64 game_1824950(_QWORD* a1)

@@ -580,7 +580,6 @@ __int64 cuda_driver_86100(__int64 a1, unsigned int a2, unsigned __int64* a3,
   __int64 v27;
   unsigned __int64 v28;
   __int64 v29;
-  char v30;
   __int64 v31;
   __int64 v32;
   __int64 (**v33)(__int64, _QWORD, _QWORD);
@@ -631,12 +630,9 @@ __int64 cuda_driver_86100(__int64 a1, unsigned int a2, unsigned __int64* a3,
     v29 = 91280LL * a2 + 1256;
     while (1) {
       if (v28 > 0x3F) {
-        v30 = 64 - v28;
-        if ((unsigned int)v28 > 0x40) {
-          v30 = 0;
-        }
-        if (((*(_QWORD*)(v27 + 56) >> v28 << v30) & 1) == 0 ||
-            ((a3[1] >> ((unsigned __int8)v28 - 64) << v30) & 1) == 0) {
+        // High word bit tests, the shift amount wraps at 64 like lsr.
+        if (((*(_QWORD*)(v27 + 56) >> (v28 & 0x3F)) & 1) == 0 ||
+            ((a3[1] >> ((v28 - 64) & 0x3F)) & 1) == 0) {
           goto LABEL_11;
         }
       }
@@ -919,12 +915,9 @@ unsigned __int64 cuda_driver_88ba0(__int64 a1, __int64* a2, unsigned int a3,
   unsigned int v80;
   unsigned int v81;
 
-  v38 = COERCE_AS(__typeof__(v38),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v55 = COERCE_AS(__typeof__(v55),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v63 = COERCE_AS(__typeof__(v63),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v38 = COERCE_AS(__typeof__(v38), (unsigned long long)(a2)),
+  v55 = COERCE_AS(__typeof__(v55), (unsigned long long)(a2)),
+  v63 = COERCE_AS(__typeof__(v63), (unsigned long long)(a2));
   v9 = *(_DWORD*)a1;
   v10 = *(_DWORD*)(a1 + 8);
   v13 = a5;
@@ -4635,7 +4628,7 @@ __int64 cuda_driver_98c70(__int64 a1, unsigned int a2)
   __builtin_arm_dmb(0xFu);
   *(_DWORD*)(a1 + 15952) = a2;
   __builtin_arm_dmb(0xFu);
-  if (*((_BYTE*)&CudaDriverRoutine_7488 + (_QWORD)CudaDriverData_1422118) !=
+  if (*((_BYTE*)&CudaDriverRoutine_7488 + (_QWORD)CudaDriverData_1422118 + 1) !=
       0) {
     CudaDriverRoutine_98d00((_QWORD*)a1, a2);
   }
@@ -4722,9 +4715,9 @@ __int64 cuda_driver_unplaced_4_98fe0(__int64 a1)
         CudaDriverRoutine_12e270(&v12);
         if (v13 == 5) {
         LABEL_7:
-          if (CudaDriverRoutine_12e2a0(&v12) >=
-              (float)(unsigned int)(1000 * *(_DWORD*)(*(_QWORD*)(a1 + 64) +
-                                                      17052LL))) {
+          if (!(CudaDriverRoutine_12e2a0(&v12) <
+                (float)(unsigned int)(1000 * *(_DWORD*)(*(_QWORD*)(a1 + 64) +
+                                                        17052LL)))) {
             goto LABEL_22;
           }
         }
@@ -4766,8 +4759,8 @@ LABEL_31:
     __builtin_arm_dmb(0xFu);
     *(_DWORD*)(a1 + 15952) = v3;
     __builtin_arm_dmb(0xFu);
-    if (*((_BYTE*)&CudaDriverRoutine_7488 + (_QWORD)CudaDriverData_1422118) !=
-        0) {
+    if (*((_BYTE*)&CudaDriverRoutine_7488 + (_QWORD)CudaDriverData_1422118 +
+          1) != 0) {
       nvidia_98d00((_QWORD*)a1, v3);
     }
     if ((unsigned int)cuda_driver_misc_helpers_de3a0() == 0) {

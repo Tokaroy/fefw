@@ -22,7 +22,11 @@ float CharacterRotate_d52080(__int64);
 float GameRoutine_1a0a550(float, float);
 float GameRoutine_1a0a6a0(float, float);
 float GameRoutine_1a0ab40(float, float);
-float game_zview_ceef60(__int64);
+// A pair of floats comes back in s0 and s1.
+typedef struct {
+  float x, y;
+} game_zview_vec2;
+game_zview_vec2 game_zview_ceef60(__int64);
 int __cxa_guard_acquire(__int64);
 typedef __int64 GameAlign_22110ac __attribute__((aligned(4)));
 extern GameAlign_22110ac GameData_22110ac;
@@ -91,6 +95,7 @@ float game_zview_character_controller_d40ea0()
   float v65;
   float v66;
   float v67;
+  game_zview_vec2 v66_;
   bool v68;
   float v69;
   float v70;
@@ -256,7 +261,7 @@ float game_zview_character_controller_d40ea0()
     }
     v21 = *(_QWORD*)(GameData_220f8b0 + 80);
     if (*(_QWORD*)(v0 + 232) != v15 && (*(_BYTE*)(v0 + 248) & 1) == 0 &&
-        *(_QWORD*)(v0 + 256) == v21 && *(float*)(v0 + 264) > 0x0.0p+0f) {
+        *(_QWORD*)(v0 + 256) == v21 && !(*(float*)(v0 + 264) <= 0x0.0p+0f)) {
       v22 = *(float*)(v0 + 212);
       goto LABEL_50;
     }
@@ -345,7 +350,7 @@ float game_zview_character_controller_d40ea0()
         v46 = *(_QWORD*)(v13 + 104) - *(_QWORD*)(v13 + 96);
         v47 = (float)(*(float*)(v13 + 208) + -0x1.0000000000000p-1f) /
               0x1.c000000000000p+1f;
-        if (v47 <= 0x1.0000000000000p+0f) {
+        if (!(v47 > 0x1.0000000000000p+0f)) {
           v48 = (float)(*(float*)(v13 + 208) + -0x1.0000000000000p-1f) /
                 0x1.c000000000000p+1f;
         }
@@ -378,10 +383,10 @@ float game_zview_character_controller_d40ea0()
           else {
             v62 = (float)(v60 - v216) / v61;
             v63 = 0x1.0000000000000p+0f;
-            if (v62 <= 0x1.0000000000000p+0f) {
+            if (!(v62 > 0x1.0000000000000p+0f)) {
               v63 = v62;
             }
-            if (v62 >= 0x0.0p+0f) {
+            if (!(v62 < 0x0.0p+0f)) {
               v52 = v63;
             }
             else {
@@ -403,11 +408,13 @@ float game_zview_character_controller_d40ea0()
         *(float*)(v13 + 172) = v67;
         v193 = v60;
         if (v65 <= 0x0.0p+0f) {
-          v66 = game_zview_ceef60(*(_QWORD*)(v51 + 8)),
+          v66_ = game_zview_ceef60(*(_QWORD*)(v51 + 8)),
           result =
               COERCE_AS(__typeof__(result), PSEUDO_REGISTER(float, "s0", "=w")),
           v0 = COERCE_AS(__typeof__(v0),
                          PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+          v66 = v66_.x;
+          v67 = v66_.y;
           v51 = *(_QWORD*)(v13 + 8);
           *(float*)(v13 + 168) = v66;
           *(float*)(v13 + 172) = v67;
@@ -432,7 +439,7 @@ float game_zview_character_controller_d40ea0()
               COERCE_AS(__typeof__(result), PSEUDO_REGISTER(float, "s0", "=w")),
           v0 = COERCE_AS(__typeof__(v0),
                          PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
-          if (v87 >= 0x0.0p+0f) {
+          if (!(v87 < 0x0.0p+0f)) {
             v88 = v87 + 0x0.0p+0f;
           }
           else {
@@ -441,7 +448,7 @@ float game_zview_character_controller_d40ea0()
           if (v88 > 0x1.921fb60000000p+1f) {
             v88 = v88 + -0x1.921fb60000000p+2f;
           }
-          if (fabsf(v88) > 0x1.0000000000000p-23f) {
+          if (!(fabsf(v88) <= 0x1.0000000000000p-23f)) {
             v89 = 1;
             goto LABEL_103;
           }
@@ -481,7 +488,7 @@ float game_zview_character_controller_d40ea0()
           if ((*(_BYTE*)(v80 + 96) & 1) == 0 &&
               (*(_BYTE*)(v80 + 176) & 1) == 0) {
             v81 = *(_BYTE*)(v79 + 388);
-            if (v77 >= 0x0.0p+0f) {
+            if (!(v77 < 0x0.0p+0f)) {
               v82 = v77 + 0x0.0p+0f;
             }
             else {
@@ -490,7 +497,7 @@ float game_zview_character_controller_d40ea0()
             if (v82 > 0x1.921fb60000000p+1f) {
               v82 = v82 + -0x1.921fb60000000p+2f;
             }
-            if ((v81 & 0x40) == 0 && fabsf(v82) >= 0x1.921fb60000000p-1f) {
+            if ((v81 & 0x40) == 0 && !(fabsf(v82) < 0x1.921fb60000000p-1f)) {
               if ((atomic_load_explicit(
                        (atomic_uchar* volatile)&GameData_22110b8,
                        memory_order_acquire) &
@@ -543,7 +550,7 @@ float game_zview_character_controller_d40ea0()
       LABEL_103:
         v90 = (float)(*(float*)(v13 + 64) + -0x1.0000000000000p+0f) /
               0x1.6000000000000p+3f;
-        if (v90 <= 0x1.0000000000000p+0f) {
+        if (!(v90 > 0x1.0000000000000p+0f)) {
           v91 = (float)(*(float*)(v13 + 64) + -0x1.0000000000000p+0f) /
                 0x1.6000000000000p+3f;
         }
@@ -555,7 +562,7 @@ float game_zview_character_controller_d40ea0()
           v91 = 0x0.0p+0f;
         }
         v93 = fminf(v92, 0x1.0000000000000p+0f);
-        if (v47 >= 0x0.0p+0f) {
+        if (!(v47 < 0x0.0p+0f)) {
           v94 = v93;
         }
         else {
@@ -584,9 +591,9 @@ float game_zview_character_controller_d40ea0()
         }
         v97 = v96 + (float)(roundf(v96 * 0x1.45f3060000000p-3f) *
                             -0x1.921fb60000000p+2f);
-        if (v97 <= 0x1.921fb60000000p+0f) {
+        if (!(v97 > 0x1.921fb60000000p+0f)) {
           v99 = 0x1.0000000000000p+0f;
-          if (v97 >= -0x1.921fb60000000p+0f) {
+          if (!(v97 < -0x1.921fb60000000p+0f)) {
           LABEL_117:
             v100 =
                 v97 *
@@ -671,13 +678,13 @@ float game_zview_character_controller_d40ea0()
                                    (float)(v104 * v103)) +
                            -0x1.99999a0000000p-3f) /
                    -0x1.2666660000000p+0f;
-            if (v109 <= 0x1.0000000000000p+0f) {
+            if (!(v109 > 0x1.0000000000000p+0f)) {
               v110 = v109;
             }
             else {
               v110 = 0x1.0000000000000p+0f;
             }
-            if (v109 >= 0x0.0p+0f) {
+            if (!(v109 < 0x0.0p+0f)) {
               v111 = v110;
             }
             else {
@@ -690,7 +697,7 @@ float game_zview_character_controller_d40ea0()
                            PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
             v113 = v216;
             v114 = *(_QWORD*)(v13 + 8);
-            if (*(float*)(v13 + 192) >= v112) {
+            if (!(*(float*)(v13 + 192) < v112)) {
               v112 = *(float*)(v13 + 192);
             }
             *(float*)(v13 + 192) = v112;
@@ -702,7 +709,7 @@ float game_zview_character_controller_d40ea0()
               v116 = v193;
               v117 = (float)(*(float*)(v13 + 176) + -0x1.99999a0000000p-4f) /
                      0x1.99999a0000000p-2f;
-              if (v117 <= 0x1.0000000000000p+0f) {
+              if (!(v117 > 0x1.0000000000000p+0f)) {
                 v118 = (float)(*(float*)(v13 + 176) + -0x1.99999a0000000p-4f) /
                        0x1.99999a0000000p-2f;
               }
@@ -724,10 +731,10 @@ float game_zview_character_controller_d40ea0()
               if ((float)(v113 + v113) != 0x0.0p+0f) {
                 v123 = v64 / (float)(v113 + v113);
                 v124 = 0x1.0000000000000p+0f;
-                if (v123 <= 0x1.0000000000000p+0f) {
+                if (!(v123 > 0x1.0000000000000p+0f)) {
                   v124 = v123;
                 }
-                if (v123 >= 0x0.0p+0f) {
+                if (!(v123 < 0x0.0p+0f)) {
                   v69 = v124;
                 }
                 else {
@@ -742,7 +749,7 @@ float game_zview_character_controller_d40ea0()
             }
             v125 = v122 + (float)(v94 * v121);
             *(float*)(v13 + 268) = v125;
-            if (v116 >= v125) {
+            if (!(v116 < v125)) {
               if (v64 < v125) {
                 *(_BYTE*)(v13 + 248) = 1;
                 if (v89 == 0) {
@@ -839,9 +846,9 @@ float game_zview_character_controller_d40ea0()
                   v140 = *(float*)(v13 + 196);
                   v141 = fabsf(*(
                       float*)(*(_QWORD*)(*(_QWORD*)(v139 + 8) + 8LL) + 228LL));
-                  if (v140 <= 0x0.0p+0f) {
-                    if (v140 >= 0x0.0p+0f ||
-                        (v140 = v140 + v141) <= 0x0.0p+0f) {
+                  if (!(v140 > 0x0.0p+0f)) {
+                    if (!(v140 < 0x0.0p+0f) ||
+                        !((v140 = v140 + v141) > 0x0.0p+0f)) {
                     LABEL_173:
                       *(float*)(v13 + 196) = v140;
                       v142 = *(__int64**)(GameData_220b6f0 + 32);
@@ -873,7 +880,7 @@ float game_zview_character_controller_d40ea0()
                           v0 = COERCE_AS(
                               __typeof__(v0),
                               PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
-                          if (v162 >= 0x0.0p+0f) {
+                          if (!(v162 < 0x0.0p+0f)) {
                             v163 = v162 + 0x0.0p+0f;
                           }
                           else {
@@ -886,7 +893,7 @@ float game_zview_character_controller_d40ea0()
                           v164 = (float)(v163 + -0x1.921fb60000000p+1f) /
                                  -0x1.921fb60000000p+1f;
                           v165 = 0x1.0000000000000p+0f;
-                          if (v164 <= 0x1.0000000000000p+0f) {
+                          if (!(v164 > 0x1.0000000000000p+0f)) {
                             v166 = v164;
                           }
                           else {
@@ -896,7 +903,7 @@ float game_zview_character_controller_d40ea0()
                                                0x1.0000000000000p+0f) *
                                          0x1.99999a0000000p-1f) +
                                  0x1.99999a0000000p-3f;
-                          if (v164 >= 0x0.0p+0f) {
+                          if (!(v164 < 0x0.0p+0f)) {
                             v168 = v167;
                           }
                           else {
@@ -909,7 +916,7 @@ float game_zview_character_controller_d40ea0()
                               v170 = (float)(*(float*)(v13 + 196) - v169) /
                                      (float)(0x0.0p+0f - v169);
                               v165 = 0x1.0000000000000p+0f;
-                              if (v170 <= 0x1.0000000000000p+0f) {
+                              if (!(v170 > 0x1.0000000000000p+0f)) {
                                 v165 = (float)(*(float*)(v13 + 196) - v169) /
                                        (float)(0x0.0p+0f - v169);
                               }
@@ -940,10 +947,10 @@ float game_zview_character_controller_d40ea0()
                             *(float*)(v13 + 204) = v177;
                             if (v174 != 0x0.0p+0f &&
                                     ((float)(0x0.0p+0f - v174) == 0x0.0p+0f ||
-                                     ((v178 = (float)(*(float*)(v13 + 196) -
-                                                      v174) /
-                                              (float)(0x0.0p+0f - v174)) <=
-                                              0x1.0000000000000p+0f
+                                     (!((v178 = (float)(*(float*)(v13 + 196) -
+                                                        v174) /
+                                                (float)(0x0.0p+0f - v174)) >
+                                        0x1.0000000000000p+0f)
                                           ? (v179 =
                                                  (float)(*(float*)(v13 + 196) -
                                                          v174) /
@@ -951,7 +958,7 @@ float game_zview_character_controller_d40ea0()
                                           : (v179 = 0x1.0000000000000p+0f),
                                       v178 < 0x0.0p+0f ||
                                           v179 < 0x1.0000000000000p+0f)) ||
-                                v176 > v177) {
+                                !(v176 <= v177)) {
                               v183 = *(float*)(v13 + 180);
                               if (v183 > 0x0.0p+0f) {
                                 v183 = 0x0.0p+0f;
@@ -1000,18 +1007,18 @@ float game_zview_character_controller_d40ea0()
                           v186 = fabsf(
                               *(float*)(*(_QWORD*)(*(_QWORD*)(v171 + 8) + 8LL) +
                                         228LL));
-                          if (v185 <= 0x0.0p+0f) {
-                            if (v185 >= 0x0.0p+0f) {
+                          if (!(v185 > 0x0.0p+0f)) {
+                            if (!(v185 < 0x0.0p+0f)) {
                               goto LABEL_232;
                             }
                             v185 = v185 + v186;
-                            if (v185 <= 0x0.0p+0f) {
+                            if (!(v185 > 0x0.0p+0f)) {
                               goto LABEL_232;
                             }
                           }
                           else {
                             v185 = v185 - v186;
-                            if (v185 >= 0x0.0p+0f) {
+                            if (!(v185 < 0x0.0p+0f)) {
                               goto LABEL_232;
                             }
                           }
@@ -1066,15 +1073,17 @@ float game_zview_character_controller_d40ea0()
                                       (float)(LANES128(v152).n128_f32[1] -
                                               *(float*)(v144 + 552))) {
                                 v153 = vsubq_f32(v151, v152);
-                                if ((float)(LANES128_OF(vmulq_f32(v153, v153))
-                                                .n128_f32[2] +
-                                            (float)(LANES128(v153).n128_f32[0] *
-                                                    LANES128(v153)
-                                                        .n128_f32[0])) <=
-                                    (float)((float)(v145 +
-                                                    *(float*)(v149 + 528)) *
-                                            (float)(v145 +
-                                                    *(float*)(v149 + 528)))) {
+                                if (!((float)(LANES128_OF(vmulq_f32(v153, v153))
+                                                  .n128_f32[2] +
+                                              (float)(LANES128(v153)
+                                                          .n128_f32[0] *
+                                                      LANES128(v153)
+                                                          .n128_f32[0])) >
+                                      (float)((float)(v145 +
+                                                      *(float*)(v149 + 528)) *
+                                              (float)(v145 +
+                                                      *(float*)(v149 +
+                                                                528))))) {
                                   break;
                                 }
                               }
@@ -1099,10 +1108,10 @@ float game_zview_character_controller_d40ea0()
                         v158 = v140 - v154;
                         v159 = 0x1.0000000000000p+0f;
                         v160 = v158 / v157;
-                        if (v160 <= 0x1.0000000000000p+0f) {
+                        if (!(v160 > 0x1.0000000000000p+0f)) {
                           v159 = v160;
                         }
-                        if (v160 >= 0x0.0p+0f) {
+                        if (!(v160 < 0x0.0p+0f)) {
                           v156 = v159;
                         }
                         else {
@@ -1114,7 +1123,7 @@ float game_zview_character_controller_d40ea0()
                   }
                   else {
                     v140 = v140 - v141;
-                    if (v140 >= 0x0.0p+0f) {
+                    if (!(v140 < 0x0.0p+0f)) {
                       goto LABEL_173;
                     }
                   }

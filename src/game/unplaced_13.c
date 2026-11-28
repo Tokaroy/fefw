@@ -5324,7 +5324,7 @@ __int64 game_7fbcc0(__int64 a1, unsigned __int8* a2)
   if (*GameData_212c868 != 0) {
     v5 = *(_QWORD*)(a1 + 48);
     v4 = (__int64*)(a1 + 48);
-    v6 = (*(_QWORD*)(a1 + 56) - v5) >> 1;
+    v6 = (__int64)(*(_QWORD*)(a1 + 56) - v5) >> 1;
     v7 = (int)((__int64)(*(_QWORD*)(*GameData_212c868 + 72) -
                          *(_QWORD*)(*GameData_212c868 + 64)) >>
                3);

@@ -1216,7 +1216,7 @@ game_character_CharacterAim_Start_lambda2_Invoke(float32x4_t* result,
 
   v3 = LANES128(*(result)).n128_u64[1];
   v4 = *(float*)(v3 + 160);
-  if (v4 < 0x0.0p+0f ||
+  if (!(v4 >= 0x0.0p+0f) ||
       ((v5 = *(float*)(v3 + 144),
         v6 = *(float*)(v3 + 152) +
              (float)(v5 + fmaxf(*(float*)(v3 + 148), 0x0.0p+0f)),
@@ -1236,7 +1236,7 @@ game_character_CharacterAim_Start_lambda2_Invoke(float32x4_t* result,
       v4 = v5 - v8;
     }
     else {
-      v9 = v5 >= (float)(v4 + v8) || v4 > v5;
+      v9 = !(v5 < (float)(v4 + v8)) || !(v4 <= v5);
       v10 = v5 - v8;
       if (!v9) {
         v4 = v10;
@@ -1252,7 +1252,7 @@ game_character_CharacterAim_Start_lambda2_Invoke(float32x4_t* result,
   (void)*(volatile __int64*)(*(_QWORD*)(v3 + 32) + 8);
   v13 = *(_QWORD*)(v12 + 128);
   v14 = *(float*)(v13 + 144);
-  if (v14 <= 0x0.0p+0f) {
+  if (!(v14 > 0x0.0p+0f)) {
     goto LABEL_39;
   }
   v15 = a3;
@@ -1270,7 +1270,7 @@ game_character_CharacterAim_Start_lambda2_Invoke(float32x4_t* result,
     v18 = 0x1.f400000000000p+9f;
   }
   a3 = v15;
-  if ((float)((float)v17 / v18) >= v14) {
+  if (!((float)((float)v17 / v18) < v14)) {
   LABEL_39:
     v20 = *(float32x4_t**)(v13 + 128);
     v19 = *(float32x4_t**)(v13 + 136);
@@ -1316,7 +1316,7 @@ game_character_CharacterAim_Start_lambda2_Invoke(float32x4_t* result,
             .n64_u32[0];
     v31 = v31 && v30 < 0x1.47ae160000000p-9f;
     v32 = v31;
-    if (v32 || v29 < 0x1.47ae160000000p-9f) {
+    if (v32 || !(v29 >= 0x1.47ae160000000p-9f)) {
     LABEL_41:
       v34 = *(int8x16_t*)(v3 + 112);
       v35 = vmlaq_laneq_f32(
@@ -1508,7 +1508,7 @@ game_character_CharacterAim_Start_lambda2_Invoke(float32x4_t* result,
       }
       else {
         v49 = v48 + fmaxf(*(float*)(v3 + 148), 0x0.0p+0f);
-        if (v49 >= v45) {
+        if (!(v49 < v45)) {
           goto LABEL_47;
         }
         v51 = *(float*)(v3 + 128);

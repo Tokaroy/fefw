@@ -799,7 +799,7 @@ LABEL_54:
       goto LABEL_63;
     }
   }
-  if ((float)(v39 * (float)v14) >= v40) {
+  if (!((float)(v39 * (float)v14) < v40)) {
     v42 = *(_QWORD*)a1;
     v43 = *(__int64**)(*(_QWORD*)a1 + 8 * v4);
     if (v43 == nullptr) {

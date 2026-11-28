@@ -136,13 +136,13 @@ __int64 opus_celt_3b720(__int64 a1, __int64 a2, int a3, int a4, _DWORD* a5)
   v121_.v122 = a5;
   v121_.v123 = a2;
   v10 = 2LL * (a3 >> 2);
-  v11 = (__int16*)((char*)&v121_.v121 - ((v10 + 15) & 0xFFFFFFFFFFFFFFF0LL));
+  v11 = (__int16*)((char*)__builtin_alloca((v10 + 15) & 0xFFFFFFFFFFFFFFF0LL));
   memset_plt((__int64)v11, 0, v10);
   v12 = v7 >> 2;
   v13 = 2LL * (v7 >> 2);
-  v14 = (char*)&v121_.v121 - ((v13 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+  v14 = (char*)__builtin_alloca((v13 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   v15 = (unsigned int)(a4 >> 1);
-  v16 = (char*)&v121_.v121 - ((4LL * (int)v15 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+  v16 = (char*)__builtin_alloca((4LL * (int)v15 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   if (v5 >= 1) {
     v17 = v5 & 7;
     if ((unsigned int)v5 < 8) {
@@ -183,8 +183,7 @@ __int64 opus_celt_3b720(__int64 a1, __int64 a2, int a3, int a4, _DWORD* a5)
     }
   }
 LABEL_10:
-  memset_plt((__int64)&v121_.v121 - ((v13 + 15) & 0xFFFFFFFFFFFFFFF0LL), 0,
-             v13);
+  memset_plt((__int64)v14, 0, v13);
   if (v12 < 1) {
     goto LABEL_19;
   }

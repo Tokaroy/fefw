@@ -644,8 +644,8 @@ long double game_bceb90(__int64 a1)
               (float)(LANES128(v37).n128_f32[0] * LANES128(v37).n128_f32[1])) +
       (float)(LANES128(v34).n128_f32[0] +
               (float)(LANES128(v37).n128_f32[0] * LANES128(v37).n128_f32[1]));
-  if ((float)(v43 - v42) < -0x1.0000000000000p-23f) {
-    if ((float)(v43 + v42) > 0x1.0000000000000p-23f) {
+  if (!((float)(v43 - v42) >= -0x1.0000000000000p-23f)) {
+    if (!((float)(v43 + v42) <= 0x1.0000000000000p-23f)) {
       v44 = (float)((float)(LANES128(v37).n128_f32[0] +
                             LANES128(v37).n128_f32[0]) *
                     LANES128(v37).n128_f32[3]) -

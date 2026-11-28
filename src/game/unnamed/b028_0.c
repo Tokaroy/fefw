@@ -3937,7 +3937,7 @@ __int64 GameRoutine_64dde0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_64df20(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_651b90(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_657850(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_65a7c0(void);
+__int64 GameRoutine_65a7c0(__int64);
 __int64 GameRoutine_664230();
 __int64 GameRoutine_664240();
 __int64 GameRoutine_6643f0();
@@ -4478,8 +4478,9 @@ __int64 GameHr_89ddc0(__int64 result, int* a2, __int64* a3, __int64 a4,
 __int64 physx_Dy_PxcFsFlushVelocity(__int64 result, __int64);
 float physx_Dy_FeatherstoneArticulation_updateRootBody(float*, float*, __int64,
                                                        float);
-void physx_Dy_FeatherstoneArticulation_propagateLinksDown(
-    __int64, __int64, __int64, __int64, __int64, double, double, double, float);
+void physx_Dy_FeatherstoneArticulation_propagateLinksDown(__int64, __int64,
+                                                          __int64, __int64,
+                                                          __int64);
 void GameHr_348260(__int64* a1, __int64 a2, float a3, double a4, double a5,
                    float a6);
 _QWORD* GameRoutine_fadfa0_alt2(_QWORD* result, float*, float*, __int64*,
@@ -7256,7 +7257,7 @@ LABEL_16:
 LABEL_17:
   physx_Dy_FeatherstoneArticulation_propagateLinksDown(
       v11, v11 + 128, *(_QWORD*)(v11 + 320), *(_QWORD*)(v11 + 256),
-      *(_QWORD*)(v11 + 336), v24, a4, a5, a6);
+      *(_QWORD*)(v11 + 336));
   if ((v15 & 1) != 0) {
     goto LABEL_61;
   }
@@ -12006,7 +12007,7 @@ __int64 GameHr_75d120(__int64 a1, char a2)
   *(_QWORD*)(v4 + 88) = 0;
   *(_QWORD*)v4 = v5 + 16;
   *(_QWORD*)(v4 + 8) = 0;
-  GameRoutine_65a7c0();
+  GameRoutine_65a7c0(v4);
   *(_BYTE*)(v4 + 168) = 0;
   *(_BYTE*)(v4 + 208) = 0;
   *(_QWORD*)(v4 + 172) = 0;
@@ -29649,8 +29650,8 @@ LABEL_2:
               v72 = v72 / v74;
               v71 = v71 / v74;
             }
-          } while (v66 < v67 && (float)((float)(PSEUDO_UNFUSED(v47 * v71)) +
-                                        (float)(v72 * v46)) <= v59);
+          } while (v66 < v67 && !((float)((float)(PSEUDO_UNFUSED(v47 * v71)) +
+                                          (float)(v72 * v46)) > v59));
         }
       }
     LABEL_63:
@@ -31838,7 +31839,7 @@ __int64 GameHr_e5fe60(__int64 a1)
   *(_QWORD*)(v3 + 88) = 0;
   *(_QWORD*)v3 = v4 + 16;
   *(_QWORD*)(v3 + 8) = 0;
-  GameRoutine_65a7c0();
+  GameRoutine_65a7c0(v3);
   *(_QWORD*)(v3 + 152) = 0;
   *(_QWORD*)(v3 + 192) = 0;
   GameData_2219068 = v3;
@@ -41511,7 +41512,7 @@ _QWORD* GameHr_1092860(_QWORD* result)
                                 memory_order_relaxed);
       v6 = *(_QWORD**)(v4 + 40);
       v7 = *(_QWORD*)(v5 + 8) == -1 || v6 == nullptr;
-      if (v7 || (v8 = v6[10]) == 0 ||
+      if (v7 || ((void)*(volatile __int64*)(v5 + 8), (v8 = v6[10]) == 0) ||
           (*(_QWORD*)(v8 + 8) != -1 ? (v9 = v6[11] == 0) : (v9 = true),
            v9 || *(_QWORD*)(v5 + 8) == -1)) {
         std___1___shared_weak_count___release_weak(v5);
@@ -41528,7 +41529,7 @@ _QWORD* GameHr_1092860(_QWORD* result)
                                 memory_order_relaxed);
       v12 = *(_QWORD**)(v10 + 64);
       v13 = *(_QWORD*)(v11 + 8) == -1 || v12 == nullptr;
-      if (v13 || (v14 = v12[10]) == 0 ||
+      if (v13 || ((void)*(volatile __int64*)(v11 + 8), (v14 = v12[10]) == 0) ||
           (*(_QWORD*)(v14 + 8) != -1 ? (v15 = v12[11] == 0) : (v15 = true),
            v15 || *(_QWORD*)(v11 + 8) == -1)) {
         std___1___shared_weak_count___release_weak(v11);
@@ -41545,7 +41546,7 @@ _QWORD* GameHr_1092860(_QWORD* result)
                                 memory_order_relaxed);
       v18 = *(_QWORD**)(v16 + 88);
       v19 = *(_QWORD*)(v17 + 8) == -1 || v18 == nullptr;
-      if (v19 || (v20 = v18[10]) == 0 ||
+      if (v19 || ((void)*(volatile __int64*)(v17 + 8), (v20 = v18[10]) == 0) ||
           (*(_QWORD*)(v20 + 8) != -1 ? (v21 = v18[11] == 0) : (v21 = true),
            v21 || *(_QWORD*)(v17 + 8) == -1)) {
         std___1___shared_weak_count___release_weak(v17);
@@ -41562,7 +41563,8 @@ _QWORD* GameHr_1092860(_QWORD* result)
                                 memory_order_relaxed);
       v23 = *(_QWORD**)(v22 + 112);
       v24 = result[1] == -1 || v23 == nullptr;
-      if (v24 || (v25 = v23[10]) == 0 ||
+      if (v24 ||
+          ((void)*(volatile __int64*)(result + 1), (v25 = v23[10]) == 0) ||
           (*(_QWORD*)(v25 + 8) != -1 ? (v26 = v23[11] == 0) : (v26 = true),
            v26 || result[1] == -1)) {
         result = (_QWORD*)std___1___shared_weak_count___release_weak(result);
@@ -41620,7 +41622,8 @@ _QWORD* GameHr_1092860(_QWORD* result)
                               memory_order_relaxed);
     v456 = *(_QWORD**)(v454 + 40);
     v457 = *(_QWORD*)(v455 + 8) == -1 || v456 == nullptr;
-    if (v457 || (v458 = v456[10]) == 0 ||
+    if (v457 ||
+        ((void)*(volatile __int64*)(v455 + 8), (v458 = v456[10]) == 0) ||
         (*(_QWORD*)(v458 + 8) != -1 ? (v459 = v456[11] == 0) : (v459 = true),
          v459)) {
       v460 = nullptr;
@@ -41672,7 +41675,8 @@ LABEL_58:
                                   memory_order_relaxed);
         v34 = *(_QWORD**)(v32 + 40);
         v35 = *(_QWORD*)(v33 + 8) == -1 || v34 == nullptr;
-        if (v35 || (v36 = v34[10]) == 0 ||
+        if (v35 ||
+            ((void)*(volatile __int64*)(v33 + 8), (v36 = v34[10]) == 0) ||
             (*(_QWORD*)(v36 + 8) != -1 ? (v37 = v34[11] == 0) : (v37 = true),
              v37 || *(_QWORD*)(v33 + 8) == -1)) {
           std___1___shared_weak_count___release_weak(v33);
@@ -41722,7 +41726,8 @@ LABEL_58:
                                   memory_order_relaxed);
         v71 = *(_QWORD**)(v69 + 64);
         v72 = *(_QWORD*)(v70 + 8) == -1 || v71 == nullptr;
-        if (v72 || (v73 = v71[10]) == 0 ||
+        if (v72 ||
+            ((void)*(volatile __int64*)(v70 + 8), (v73 = v71[10]) == 0) ||
             (*(_QWORD*)(v73 + 8) != -1 ? (v74 = v71[11] == 0) : (v74 = true),
              v74 || *(_QWORD*)(v70 + 8) == -1)) {
           std___1___shared_weak_count___release_weak(v70);
@@ -41772,7 +41777,8 @@ LABEL_58:
                                   memory_order_relaxed);
         v90 = *(_QWORD**)(v88 + 88);
         v91 = *(_QWORD*)(v89 + 8) == -1 || v90 == nullptr;
-        if (v91 || (v92 = v90[10]) == 0 ||
+        if (v91 ||
+            ((void)*(volatile __int64*)(v89 + 8), (v92 = v90[10]) == 0) ||
             (*(_QWORD*)(v92 + 8) != -1 ? (v93 = v90[11] == 0) : (v93 = true),
              v93 || *(_QWORD*)(v89 + 8) == -1)) {
           std___1___shared_weak_count___release_weak(v89);
@@ -41822,7 +41828,8 @@ LABEL_58:
                                   memory_order_relaxed);
         v109 = *(_QWORD**)(v107 + 112);
         v110 = *(_QWORD*)(v108 + 8) == -1 || v109 == nullptr;
-        if (v110 || (v111 = v109[10]) == 0 ||
+        if (v110 ||
+            ((void)*(volatile __int64*)(v108 + 8), (v111 = v109[10]) == 0) ||
             (*(_QWORD*)(v111 + 8) != -1 ? (v112 = v109[11] == 0)
                                         : (v112 = true),
              v112 || *(_QWORD*)(v108 + 8) == -1)) {
@@ -41883,8 +41890,9 @@ LABEL_58:
                                   memory_order_relaxed);
         v133 = *(_QWORD**)(v131 + 40);
         if (*(_QWORD*)(v132 + 8) == -1 || v133 == nullptr ||
-            (v134 = v133[10]) == 0 || *(_QWORD*)(v134 + 8) == -1 ||
-            v133[11] == 0 || *(_QWORD*)(v132 + 8) == -1) {
+            ((void)*(volatile __int64*)(v132 + 8), (v134 = v133[10]) == 0) ||
+            *(_QWORD*)(v134 + 8) == -1 || v133[11] == 0 ||
+            *(_QWORD*)(v132 + 8) == -1) {
           std___1___shared_weak_count___release_weak(v132);
         }
         else {
@@ -41930,8 +41938,9 @@ LABEL_58:
                                   memory_order_relaxed);
         v147 = *(_QWORD**)(v145 + 64);
         if (*(_QWORD*)(v146 + 8) == -1 || v147 == nullptr ||
-            (v148 = v147[10]) == 0 || *(_QWORD*)(v148 + 8) == -1 ||
-            v147[11] == 0 || *(_QWORD*)(v146 + 8) == -1) {
+            ((void)*(volatile __int64*)(v146 + 8), (v148 = v147[10]) == 0) ||
+            *(_QWORD*)(v148 + 8) == -1 || v147[11] == 0 ||
+            *(_QWORD*)(v146 + 8) == -1) {
           std___1___shared_weak_count___release_weak(v146);
         }
         else {
@@ -41977,8 +41986,9 @@ LABEL_58:
                                   memory_order_relaxed);
         v161 = *(_QWORD**)(v159 + 88);
         if (*(_QWORD*)(v160 + 8) == -1 || v161 == nullptr ||
-            (v162 = v161[10]) == 0 || *(_QWORD*)(v162 + 8) == -1 ||
-            v161[11] == 0 || *(_QWORD*)(v160 + 8) == -1) {
+            ((void)*(volatile __int64*)(v160 + 8), (v162 = v161[10]) == 0) ||
+            *(_QWORD*)(v162 + 8) == -1 || v161[11] == 0 ||
+            *(_QWORD*)(v160 + 8) == -1) {
           std___1___shared_weak_count___release_weak(v160);
         }
         else {
@@ -42024,8 +42034,9 @@ LABEL_58:
                                   memory_order_relaxed);
         v175 = *(_QWORD**)(v173 + 112);
         if (*(_QWORD*)(v174 + 8) == -1 || v175 == nullptr ||
-            (v176 = v175[10]) == 0 || *(_QWORD*)(v176 + 8) == -1 ||
-            v175[11] == 0 || *(_QWORD*)(v174 + 8) == -1) {
+            ((void)*(volatile __int64*)(v174 + 8), (v176 = v175[10]) == 0) ||
+            *(_QWORD*)(v176 + 8) == -1 || v175[11] == 0 ||
+            *(_QWORD*)(v174 + 8) == -1) {
           std___1___shared_weak_count___release_weak(v174);
         }
         else {
@@ -42100,7 +42111,9 @@ LABEL_58:
                                     memory_order_relaxed);
           v198 = *(_QWORD*)(v196 + 40);
           v199 = *(_QWORD*)(v197 + 8) == -1 || v198 == 0;
-          if (v199 || (v200 = *(_QWORD*)(v198 + 80)) == 0 ||
+          if (v199 ||
+              ((void)*(volatile __int64*)(v197 + 8),
+               (v200 = *(_QWORD*)(v198 + 80)) == 0) ||
               (*(_QWORD*)(v200 + 8) != -1 ? (v201 = *(_QWORD*)(v198 + 88) == 0)
                                           : (v201 = true),
                v201)) {
@@ -42374,6 +42387,7 @@ LABEL_58:
                                       memory_order_relaxed);
             v288 = *(_QWORD**)(v285 + 40);
             if (*(_QWORD*)(v286 + 8) != -1 && v288 != nullptr) {
+              (void)*(volatile __int64*)(v286 + 8);
               v289 = v288[10];
               if (v289 != 0) {
                 v287 = nullptr;
@@ -42500,6 +42514,7 @@ LABEL_58:
                                     memory_order_relaxed);
           v328 = *(_QWORD*)(v326 + 40);
           if (*(_QWORD*)(v327 + 8) != -1 && v328 != 0) {
+            (void)*(volatile __int64*)(v327 + 8);
             v329 = *(_QWORD*)(v328 + 80);
             if (v329 != 0) {
               v202 = 0;
@@ -42560,6 +42575,7 @@ LABEL_58:
           v344 = v343;
           *v343 = v473;
           v343[1] = v342;
+          (void)*(volatile __int64*)(*(_QWORD*)(v342 + 80) + 8);
           *(_BYTE*)(*(_QWORD*)(*(_QWORD*)(v342 + 88) + 8LL) + 289LL) = 0;
           v345 = *(_QWORD*)(v202 + 240);
           v346 = *(_QWORD*)(v202 + 248);
@@ -42704,7 +42720,9 @@ LABEL_58:
                                 memory_order_relaxed);
       v371 = *(_QWORD*)(v369 + 88);
       v372 = *(_QWORD*)(v370 + 8) == -1 || v371 == 0;
-      if (v372 || (v373 = *(_QWORD*)(v371 + 80)) == 0 ||
+      if (v372 ||
+          ((void)*(volatile __int64*)(v370 + 8),
+           (v373 = *(_QWORD*)(v371 + 80)) == 0) ||
           ((v374 = *(_QWORD*)(v371 + 88), *(_QWORD*)(v373 + 8) != -1)
                ? (v375 = v374 == 0)
                : (v375 = true),
@@ -42720,6 +42738,7 @@ LABEL_58:
                                   memory_order_relaxed);
         v379 = *(_QWORD*)(v376 + 88);
         if (*(_QWORD*)(v378 + 8) != -1 && v379 != 0) {
+          (void)*(volatile __int64*)(v378 + 8);
           v380 = *(_QWORD*)(v379 + 80);
           if (v380 != 0) {
             v377 = 0;
@@ -42737,6 +42756,7 @@ LABEL_58:
           }
         }
         std___1___shared_weak_count___release_weak(v378);
+        (void)*(volatile __int64*)(*(_QWORD*)(v377 + 80) + 8);
         if ((*(_BYTE*)(*(_QWORD*)(v377 + 88) + 341LL) & 8) == 0) {
           v438 = *v1;
           v439 = 0;
@@ -42745,10 +42765,12 @@ LABEL_58:
                                     memory_order_relaxed);
           v441 = *(_QWORD*)(v438 + 88);
           if (*(_QWORD*)(v440 + 8) != -1 && v441 != 0) {
+            (void)*(volatile __int64*)(v440 + 8);
             v442 = *(_QWORD*)(v441 + 80);
             if (v442 != 0) {
               v439 = 0;
               if (*(_QWORD*)(v442 + 8) != -1 && *(_QWORD*)(v441 + 88) != 0) {
+                (void)*(volatile __int64*)(v440 + 8);
                 v439 = v441;
               }
             }
@@ -42768,6 +42790,7 @@ LABEL_58:
                                 memory_order_relaxed);
       v382 = *(_QWORD*)(v381 + 112);
       if (result[1] != -1 && v382 != 0) {
+        (void)*(volatile __int64*)(result + 1);
         v384 = *(_QWORD*)(v382 + 80);
         if (v384 != 0) {
           v385 = *(_QWORD*)(v382 + 88);
@@ -42781,6 +42804,7 @@ LABEL_58:
                                       memory_order_relaxed);
             v390 = *(_QWORD*)(v387 + 112);
             if (*(_QWORD*)(v389 + 8) != -1 && v390 != 0) {
+              (void)*(volatile __int64*)(v389 + 8);
               v391 = *(_QWORD*)(v390 + 80);
               if (v391 != 0) {
                 v388 = 0;
@@ -42798,6 +42822,7 @@ LABEL_58:
               }
             }
             result = (_QWORD*)std___1___shared_weak_count___release_weak(v389);
+            (void)*(volatile __int64*)(*(_QWORD*)(v388 + 80) + 8);
             if ((*(_BYTE*)(*(_QWORD*)(v388 + 88) + 341LL) & 8) == 0) {
               v443 = *v1;
               v444 = 0;
@@ -42806,11 +42831,13 @@ LABEL_58:
                                         1u, memory_order_relaxed);
               v446 = *(_QWORD*)(v443 + 112);
               if (*(_QWORD*)(v445 + 8) != -1 && v446 != 0) {
+                (void)*(volatile __int64*)(v445 + 8);
                 v447 = *(_QWORD*)(v446 + 80);
                 if (v447 != 0) {
                   v444 = 0;
                   if (*(_QWORD*)(v447 + 8) != -1 &&
                       *(_QWORD*)(v446 + 88) != 0) {
+                    (void)*(volatile __int64*)(v445 + 8);
                     v444 = v446;
                   }
                 }
@@ -42836,7 +42863,7 @@ LABEL_58:
                                 memory_order_relaxed);
       v55 = *(_QWORD**)(v53 + 40);
       v56 = *(_QWORD*)(v54 + 8) == -1 || v55 == nullptr;
-      if (v56 || (v57 = v55[10]) == 0 ||
+      if (v56 || ((void)*(volatile __int64*)(v54 + 8), (v57 = v55[10]) == 0) ||
           (*(_QWORD*)(v57 + 8) != -1 ? (v58 = v55[11] == 0) : (v58 = true),
            v58 || *(_QWORD*)(v54 + 8) == -1)) {
         std___1___shared_weak_count___release_weak(v54);
@@ -42880,7 +42907,8 @@ LABEL_58:
                                 memory_order_relaxed);
       v394 = *(_QWORD**)(v392 + 64);
       v395 = *(_QWORD*)(v393 + 8) == -1 || v394 == nullptr;
-      if (v395 || (v396 = v394[10]) == 0 ||
+      if (v395 ||
+          ((void)*(volatile __int64*)(v393 + 8), (v396 = v394[10]) == 0) ||
           (*(_QWORD*)(v396 + 8) != -1 ? (v397 = v394[11] == 0) : (v397 = true),
            v397 || *(_QWORD*)(v393 + 8) == -1)) {
         std___1___shared_weak_count___release_weak(v393);
@@ -42925,7 +42953,8 @@ LABEL_58:
                                 memory_order_relaxed);
       v410 = *(_QWORD**)(v408 + 88);
       v411 = *(_QWORD*)(v409 + 8) == -1 || v410 == nullptr;
-      if (v411 || (v412 = v410[10]) == 0 ||
+      if (v411 ||
+          ((void)*(volatile __int64*)(v409 + 8), (v412 = v410[10]) == 0) ||
           (*(_QWORD*)(v412 + 8) != -1 ? (v413 = v410[11] == 0) : (v413 = true),
            v413 || *(_QWORD*)(v409 + 8) == -1)) {
         std___1___shared_weak_count___release_weak(v409);
@@ -42972,6 +43001,7 @@ LABEL_58:
       if (result[1] == -1 || v425 == nullptr) {
         return (_QWORD*)std___1___shared_weak_count___release_weak(result);
       }
+      (void)*(volatile __int64*)(result + 1);
       v427 = v425[10];
       if (v427 == 0) {
         return (_QWORD*)std___1___shared_weak_count___release_weak(result);

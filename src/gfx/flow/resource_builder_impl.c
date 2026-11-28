@@ -10622,7 +10622,7 @@ __int64 ResourceBuilder_b78dc0(__int64 a1, _QWORD* a2, _QWORD* a3)
       *a2, 8,
       *(_QWORD*)(*(_QWORD*)(a1 +
                             16LL * ((6 * *((unsigned __int8*)a3 + 92) +
-                                     2 * *((_DWORD*)a3 + 22)) |
+                                     2 * *((int*)a3 + 22)) |
                                     *((unsigned __int8*)a3 + 120)) +
                             8) +
                  144LL));

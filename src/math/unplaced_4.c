@@ -4566,7 +4566,7 @@ __attribute__((swiftcall)) void math_724870(PSEUDO_X8 x8_, float* a1)
   v16 = a1[11];
   v18 = a1[12];
   v17 = a1[13];
-  if (v2 >= 0x0.0p+0f) {
+  if (!(v2 < 0x0.0p+0f)) {
     v46 = a1[18];
     v47 = a1[19];
     v45 = a1[17];

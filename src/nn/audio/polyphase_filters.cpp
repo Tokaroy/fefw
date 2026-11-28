@@ -174,11 +174,18 @@ uint32_t interpolating2Ch16TapFilter(PolyphaseResamplerState* state,
   return Filter<2, 16, true>(*state, input, output, count);
 }
 
-#define DEFINE_POSITIVE(channels, taps) \
-  __attribute__((used, noinline)) static uint32_t \
-  Interpolate##channels##Ch##taps##Positive(PolyphaseResamplerState* state, \
-    const int16_t* input, int16_t* output, uint32_t count) { \
-    return Filter<channels, taps, true>(*state, input, output, count); \
+// The naked entries branch to these by their plain names.
+#define POSITIVE_NAME(name) #name
+#define DEFINE_POSITIVE(channels, taps)                                            \
+  static uint32_t Interpolate##channels##Ch##taps##Positive(                       \
+      PolyphaseResamplerState*, const int16_t*, int16_t*,                          \
+      uint32_t) __asm__(POSITIVE_NAME(Interpolate##channels##Ch##taps##Positive)); \
+  __attribute__((used, noinline)) static uint32_t                                  \
+  Interpolate##channels##Ch##taps##Positive(PolyphaseResamplerState* state,        \
+                                            const int16_t* input,                  \
+                                            int16_t* output, uint32_t count)       \
+  {                                                                                \
+    return Filter<channels, taps, true>(*state, input, output, count);             \
   }
 
 DEFINE_POSITIVE(1, 16)
@@ -188,22 +195,11 @@ DEFINE_POSITIVE(6, 16)
 DEFINE_POSITIVE(6, 32)
 
 #undef DEFINE_POSITIVE
-
+#undef POSITIVE_NAME
 }
 
-#define ASM_NAME(prefix, name) ASM_NAME2(prefix, name)
-#define ASM_NAME2(prefix, name) #prefix #name
-
-#if defined(__APPLE__)
-// Mach-O has no relocation for a conditional branch to another symbol, so the
-// port takes the long way through b.
-#define POSITIVE_BRANCH(name) \
-  "cbz w3, 1f\n" \
-  "b " ASM_NAME(__USER_LABEL_PREFIX__, name) "\n" \
-  "1:\n"
-#else
 #define POSITIVE_BRANCH(name) "cbnz w3, " #name "\n"
-#endif
+
 // Zero-count entries retain their incoming register dependence.
 extern "C" __attribute__((naked)) uint32_t interpolating1Ch16TapFilter(
   PolyphaseResamplerState*, const int16_t*, int16_t*, uint32_t) {
@@ -570,5 +566,3 @@ extern "C" __attribute__((naked)) uint32_t interpolating6Ch32TapFilter(
 }
 
 #undef POSITIVE_BRANCH
-#undef ASM_NAME2
-#undef ASM_NAME

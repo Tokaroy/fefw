@@ -96,7 +96,7 @@ float nerd_gyro_pointing_GyroPointingCore_GetFusedGyroBiasEstimate_plt(_QWORD,
                                                                        float,
                                                                        float);
 float nerd_gyro_pointing_GyroPointingCore_GetHeuristicOrientationWithoutAccumulated_plt(
-    void);
+    void*);
 float sinf_plt(float);
 unsigned __int64* fw_math_LookupStateIndex(unsigned __int64*, __int64*);
 void __attribute__((noreturn)) nn_codec_hwacod_32f020();
@@ -141,9 +141,12 @@ __attribute__((swiftcall)) void nerd_gyro_pointing_720480(PSEUDO_X8, __int64*,
 __int64 math_711380(__int64*);
 __int64 SdkRoutine_879cb0_alt1(__int64, unsigned __int64, __int64,
                                unsigned __int64, unsigned __int64);
-__int64 SdkRoutine_879f80_alt1();
-__int64 SdkRoutine_879f90_alt1();
-__int64 SdkRoutine_879fa0_alt1();
+__attribute__((swiftcall)) void SdkRoutine_879f80_alt1(PSEUDO_X8, _QWORD,
+                                                       _QWORD);
+__attribute__((swiftcall)) void SdkRoutine_879f90_alt1(PSEUDO_X8, _QWORD,
+                                                       _QWORD);
+__attribute__((swiftcall)) void SdkRoutine_879fa0_alt1(PSEUDO_X8, _QWORD,
+                                                       _QWORD);
 __int64 SdkRoutine_879fb0_alt1(__int64, __int64, __int64, __int64, __int64);
 __int64 SdkRoutine_879fd0_alt1(__int64, __int64, __int64, __int64, __int64);
 __int64 SdkRoutine_879fe0_alt1(__int64, __int64, __int64, __int64, __int64,
@@ -479,8 +482,8 @@ void nerd_gyro_pointing_GyroPointingCore_FeedImuSampleNoUpdate(__int64 a1,
   v34 = *(float*)(a1 + 15264);
   v35 = *(_QWORD*)(a1 + 15256);
   v36 = *(_QWORD*)(a1 + 15248);
-  if (v34 >= (float)((float)(__int64)(*(_QWORD*)a2 - *(_QWORD*)(a1 + 15008)) /
-                     0x1.dcd6500000000p+29f)) {
+  if (!(v34 < (float)((float)(__int64)(*(_QWORD*)a2 - *(_QWORD*)(a1 + 15008)) /
+                      0x1.dcd6500000000p+29f))) {
     v34 = (float)(__int64)(*(_QWORD*)a2 - *(_QWORD*)(a1 + 15008)) /
           0x1.dcd6500000000p+29f;
   }
@@ -735,7 +738,7 @@ void nerd_gyro_pointing_GyroPointingCore_FeedImuSampleNoUpdate(__int64 a1,
                                (float)(PSEUDO_UNFUSED(v135 * v135)))) +
                0x1.0000000000000p-126f) *
          0x1.0000000000000p-1f;
-  if ((float)(v137 * v137) <= 0x1.47ae140000000p-5f) {
+  if (!((float)(v137 * v137) > 0x1.47ae140000000p-5f)) {
     v138 =
         (float)((float)((float)((float)((float)((float)((float)((float)((float)((float)(v137 *
                                                                                         v137) *
@@ -1953,6 +1956,7 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
     __int64 v838;
     __int64 v839;
   } v833_;
+  _QWORD v1037[9];
   struct __attribute__((packed)) {
     float v803;
     float v804;
@@ -2201,6 +2205,7 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
     __int64 v1034;
     __int64 v1035;
     __int64 v1036;
+    char gap6084_[216];
   } g_;
 
   v1 = this_ + 12288;
@@ -2401,7 +2406,7 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
     g_.v968 = 3;
     g_.v946 = 3;
     memset_plt_alt2((__int64)&g_.v904, 0, 0x1F8u);
-    SdkRoutine_879f80_alt1();
+    SdkRoutine_879f80_alt1(g_.v1016, (_QWORD)&g_.v971, (_QWORD)&g_.v936);
     v56 = &g_.v971 + 2 * g_.v1008;
     *((_WORD*)v56 + 2) = 0;
     v56[1] = 0;
@@ -2614,7 +2619,7 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
         g_.v1033 = g_.v863;
         g_.v1022 = g_.v852;
         g_.v1023 = g_.v853;
-        SdkRoutine_879f90_alt1();
+        SdkRoutine_879f90_alt1(g_.v867, (_QWORD)g_.v1016, v5 + 8304);
         v99 = *(float*)&g_.v929;
         v100 = g_.v927;
         if (g_.v927 != nullptr) {
@@ -2763,7 +2768,10 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
                   *(float*)&g_.v842 = v130 - (float)(v84 + v82);
                   *(float*)&g_.v845 = v129 - v128;
                   *(float*)&g_.v848 = v131 - (float)(v86 + v97);
-                  SdkRoutine_879fa0_alt1();
+                  SdkRoutine_879fa0_alt1(v1037, (_QWORD)g_.v867,
+                                         (_QWORD)&g_.v840);
+                  qmemcpy(&v831_, v1037, sizeof(v831_));
+                  qmemcpy(&v833_, &v1037[2], sizeof(v833_));
                   math_70b0c0((void*)((__int64)g_.v1016), (float*)&g_.v892, 0x0.0p+0f,
                               0x0.0p+0f, 0x1.ea80000000000p+9f);
                   v138 = *(float*)g_.v1017;
@@ -4195,7 +4203,9 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
                                       *(_QWORD*)&g_.v905[160] = &g_.v971;
                                       g_.v906 = &g_.v971;
                                       *(float*)&g_.v957 = v409;
-                                      SdkRoutine_879f90_alt1();
+                                      SdkRoutine_879f90_alt1(g_.v1016,
+                                                             (_QWORD)&g_.v904,
+                                                             v5 + 8456);
                                       g_.v900 = 0;
                                       g_.v899 = 0;
                                       g_.v898 = 0;
@@ -4205,7 +4215,9 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
                                       g_.v894 = 0;
                                       g_.v893 = 0;
                                       g_.v892 = 0;
-                                      SdkRoutine_879fa0_alt1();
+                                      SdkRoutine_879fa0_alt1(&g_.v892,
+                                                             (_QWORD)g_.v1016,
+                                                             (_QWORD)&g_.v949);
                                       v410 = *(float*)&g_.v894;
                                       v411 = g_.v892;
                                       g_.v875 = 0;
@@ -6625,7 +6637,8 @@ float nerd_gyro_pointing_GyroPointingCore_UpdateStableOrientation()
   v8 = v2;
   v9 = v1;
   v10 =
-      nerd_gyro_pointing_GyroPointingCore_GetHeuristicOrientationWithoutAccumulated_plt(),
+      nerd_gyro_pointing_GyroPointingCore_GetHeuristicOrientationWithoutAccumulated_plt(
+          v7),
   v0 = COERCE_AS(__typeof__(v0),
                  PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
   v1 = COERCE_AS(__typeof__(v1), PSEUDO_REGISTER(float, "s0", "=w")),
@@ -6641,10 +6654,10 @@ float nerd_gyro_pointing_GyroPointingCore_UpdateStableOrientation()
   v14 = v7[3826];
   v17 = (float)(PSEUDO_UNFUSED(v14 * v16)) + (float)(PSEUDO_UNFUSED(v15 * v12));
   v18 = (float)(PSEUDO_UNFUSED(v14 * v10)) + (float)(PSEUDO_UNFUSED(v15 * v11));
-  v20 = -(float)((float)((float)((float)((float)(v10 * v11) + 0x0.0p+0f) +
-                                 (float)(v16 * v12)) +
-                         (float)(v19 * v13)) -
-                 (float)(v15 * v14));
+  v20 = (float)(v15 * v14) -
+        (float)((float)((float)((float)(v10 * v11) + 0x0.0p+0f) +
+                        (float)(v16 * v12)) +
+                (float)(v19 * v13));
   v21 = (float)(PSEUDO_UNFUSED(v14 * v19)) + (float)(PSEUDO_UNFUSED(v15 * v13));
   v22 = (float)(v16 * v13) - (float)(PSEUDO_UNFUSED(v12 * v19));
   v23 = -(float)(v13 * v10);
@@ -6678,10 +6691,10 @@ float nerd_gyro_pointing_GyroPointingCore_UpdateStableOrientation()
   v43 = -(float)(v41 * v34);
   v44 = -(float)(v41 * v39);
   v45 = v40 * v41;
-  v46 = -(float)((float)((float)((float)((float)(v42 * v24) + 0x0.0p+0f) +
-                                 (float)(v43 * v26)) +
-                         (float)(v44 * v25)) -
-                 (float)(v45 * v20));
+  v46 = (float)(v45 * v20) -
+        (float)((float)((float)((float)(v42 * v24) + 0x0.0p+0f) +
+                        (float)(v43 * v26)) +
+                (float)(v44 * v25));
   v47 = (float)((float)(PSEUDO_UNFUSED(v20 * v42)) +
                 (float)(PSEUDO_UNFUSED(v24 * v45))) +
         (float)((float)(v43 * v25) - (float)(PSEUDO_UNFUSED(v26 * v44)));
@@ -6746,7 +6759,7 @@ float nerd_gyro_pointing_GyroPointingCore_UpdateStableOrientation()
                                   (float)(PSEUDO_UNFUSED(v63 * v63)))) +
                   0x1.0000000000000p-126f) *
             0x1.0000000000000p-1f;
-      if ((float)(v65 * v65) <= 0x1.47ae140000000p-5f) {
+      if (!((float)(v65 * v65) > 0x1.47ae140000000p-5f)) {
         v66 =
             (float)((float)((float)((float)((float)((float)((float)((float)((float)((float)(v65 *
                                                                                             v65) *
@@ -6789,12 +6802,11 @@ float nerd_gyro_pointing_GyroPointingCore_UpdateStableOrientation()
       v70 = v7[3101];
       v71 = v7[3102];
       v72 = v7[3103];
-      v7[3103] =
-          -(float)((float)((float)((float)((float)(v69 * (float)(v87 * v67)) +
-                                           0x0.0p+0f) +
-                                   (float)(v70 * (float)(v63 * v67))) +
-                           (float)(v71 * (float)(v64 * v67))) -
-                   (float)(v72 * v68));
+      v7[3103] = (float)(v72 * v68) -
+                 (float)((float)((float)((float)(v69 * (float)(v87 * v67)) +
+                                         0x0.0p+0f) +
+                                 (float)(v70 * (float)(v63 * v67))) +
+                         (float)(v71 * (float)(v64 * v67)));
       v7[3100] = (float)((float)(PSEUDO_UNFUSED(v72 * (float)(v87 * v67))) +
                          (float)(PSEUDO_UNFUSED(v68 * v69))) +
                  (float)((float)(v70 * (float)(v64 * v67)) -
@@ -6810,7 +6822,7 @@ float nerd_gyro_pointing_GyroPointingCore_UpdateStableOrientation()
     }
   }
   v73 = sqrtf(v56 + 0x1.0000000000000p-126f) * 0x1.0000000000000p-1f;
-  if ((float)(v73 * v73) <= 0x1.47ae140000000p-5f) {
+  if (!((float)(v73 * v73) > 0x1.47ae140000000p-5f)) {
     v74 =
         (float)((float)((float)((float)((float)((float)((float)((float)((float)((float)(v73 *
                                                                                         v73) *
@@ -6853,11 +6865,10 @@ float nerd_gyro_pointing_GyroPointingCore_UpdateStableOrientation()
   v78 = v7[3101];
   v79 = v7[3102];
   v80 = v7[3103];
-  v81 = -(float)((float)((float)((float)((float)(v77 * (float)(v35 * v75)) +
-                                         0x0.0p+0f) +
-                                 (float)(v78 * (float)(v38 * v75))) +
-                         (float)(v79 * (float)(v36 * v75))) -
-                 (float)(v80 * v76));
+  v81 = (float)(v80 * v76) -
+        (float)((float)((float)((float)(v77 * (float)(v35 * v75)) + 0x0.0p+0f) +
+                        (float)(v78 * (float)(v38 * v75))) +
+                (float)(v79 * (float)(v36 * v75)));
   v7[3103] = v81;
   v82 = (float)((float)(PSEUDO_UNFUSED(v80 * (float)(v35 * v75))) +
                 (float)(PSEUDO_UNFUSED(v76 * v77))) +
@@ -6936,7 +6947,8 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Recover(void* this_, char a2)
   v9 = COERCE_AS(__typeof__(v9), PSEUDO_REGISTER(float, "s3", "=w"));
   ++*((_QWORD*)this_ + 1945);
   v4 =
-      nerd_gyro_pointing_GyroPointingCore_GetHeuristicOrientationWithoutAccumulated_plt(),
+      nerd_gyro_pointing_GyroPointingCore_GetHeuristicOrientationWithoutAccumulated_plt(
+          this_),
   v5 = COERCE_AS(__typeof__(v5), PSEUDO_REGISTER(float, "s1", "=w")),
   v7 = COERCE_AS(__typeof__(v7), PSEUDO_REGISTER(float, "s2", "=w")),
   v9 = COERCE_AS(__typeof__(v9), PSEUDO_REGISTER(float, "s3", "=w"));
@@ -6961,8 +6973,8 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Recover(void* this_, char a2)
     v14 = (float)(*((_QWORD*)this_ + 1548) - v13);
     v15 = *((_QWORD*)this_ + 1907);
     v16 = *((float*)this_ + 3817);
-    if ((float)(v16 * (float)(v14 / 0x1.dcd6500000000p+29f)) >=
-        *((float*)this_ + 3816)) {
+    if (!((float)(v16 * (float)(v14 / 0x1.dcd6500000000p+29f)) <
+          *((float*)this_ + 3816))) {
       v17 = *((_QWORD*)this_ + 1906);
       v19 = 0;
     }

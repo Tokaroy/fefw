@@ -628,11 +628,12 @@ void game_combat_CombatCharacterSound_CombatCharacterSound_lambda0_Invoke(
   }
   v16 = v8[10];
   if (v16 != 0) {
+    v21 = (*(_BYTE*)(v3 + 32) & 1) != 0 ? *(_QWORD*)(v3 + 48) : v3 + 33;
     v17 = *(float*)(v3 + 56);
+    __asm__ volatile("" ::"r"(v21), "w"(v17));
     v18 = v8[11];
     if (*(_QWORD*)(v16 + 8) != -1 && v18 != 0) {
       v20 = *(_QWORD*)(v18 + 136);
-      v21 = (*(_BYTE*)(v3 + 32) & 1) != 0 ? *(_QWORD*)(v3 + 48) : v3 + 33;
       if (v5 != 0 && (v22 = *(_QWORD*)(v5 + 8)) != 0 &&
               (*(_BYTE*)(v22 + 113) & 0x80) != 0 ||
           (snd_isActive_100100_alt2(v20 + 104) & 1) != 0) {

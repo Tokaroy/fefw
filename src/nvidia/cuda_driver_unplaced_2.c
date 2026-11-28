@@ -5363,8 +5363,8 @@ __int64 cuda_driver_4db20(unsigned __int64* a1, unsigned __int64 a2,
     if (v10 <= v11) {
       v12 = a2 >> 6;
       while (1) {
-        v13 = v12 == v10 ? -1LL << a2 : -1LL;
-        v14 = v12 == v11 ? 0xFFFFFFFFFFFFFFFFLL >> ~(_BYTE)a3 : -1LL;
+        v13 = v12 == v10 ? -1LL << (a2 & 0x3F) : -1LL;
+        v14 = v12 == v11 ? 0xFFFFFFFFFFFFFFFFLL >> (~a3 & 0x3F) : -1LL;
         v15 = v14 & v13 & v8[v12];
         if (v15 != 0) {
           break;
@@ -6527,9 +6527,11 @@ void cuda_driver_59a40(_DWORD* a1, __int64 a2, char a3, char a4)
           if (*((_BYTE*)v9 + 417) != 0) {
             if (*((_BYTE*)v9 + 419) != 0) {
               v18 = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)a1 + 8LL) + 64LL);
-              atomic_fetch_or((atomic_ullong* volatile)(v9 + 360), 0);
-              v19 = (*(__int64 (**)(void*))(v18 + 21464))(
-                  *(void**)(*(_QWORD*)(*(_QWORD*)a1 + 8LL) + 64LL));
+              v12 = atomic_fetch_or((atomic_ullong* volatile)(v9 + 360), 0);
+              v19 = (*(__int64 (**)(__int64, unsigned int, unsigned int,
+                                    __int64))(v18 + 21464))(
+                  v18, (unsigned int)v12, (unsigned int)(v12 >> 32),
+                  *(_QWORD*)(*((_QWORD*)v9 + 131) + 216));
               if (v19 != 0) {
                 CudaDriverRoutine_5e800(v4, v19);
                 return;

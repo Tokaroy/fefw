@@ -529,7 +529,7 @@ unsigned int* CudaDriverRoutine_2250c0(__int64, unsigned int);
 
 __int64 CudaDriverRoutine_225b60(_QWORD, _QWORD, _QWORD, _QWORD);
 
-unsigned int CudaDriverRoutine_226160(_QWORD);
+unsigned int CudaDriverRoutine_226160(__int64, __int64, char**, _QWORD*);
 
 __int64 CudaDriverRoutine_226960(_QWORD, _QWORD);
 
@@ -1671,7 +1671,7 @@ unsigned int CudaDriverHr_225b60(__int64 a1, __int64 a2, char** a3, __int64 a4)
   __int64 v107;
   unsigned int* v108;
   int v109;
-  int v110;
+  _QWORD v110;
 
   v4 = *a3;
   v5 = *a3 + 1;
@@ -1797,7 +1797,7 @@ unsigned int CudaDriverHr_225b60(__int64 a1, __int64 a2, char** a3, __int64 a4)
         return 0;
       case 15LL:
         v79 = a1;
-        result = CudaDriverRoutine_226160(v79);
+        result = CudaDriverRoutine_226160(v79, a4, a3, &v110);
         if ((_DWORD)result != 0) {
           return result;
         }

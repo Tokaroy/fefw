@@ -10528,7 +10528,7 @@ __int64 GameHr_e2fc00(_QWORD* a1, __int64* a2, __int64 a3, int a4)
   }
   if (0xCCCCCCCCCCCCCCCDLL * ((__int64)(a1[1] - *a1) >> 4) >= 0x40) {
     v7 = a4;
-    v8 = GameRoutine_e2ff40((*a1), v12);
+    v8 = GameRoutine_e2ff40(*a1, a1[1]);
     GameRoutine_e2fd80(a1, v8, a1[1]);
     a4 = v7;
   }

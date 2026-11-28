@@ -206,7 +206,7 @@ __int64 opus_silk_301700(unsigned __int16* a1, __int16* a2, __int64 a3,
   v187_.v195 = a6;
   v187_.v190 = a4;
   v16 = 2LL * (int)(a11 + 2);
-  v17 = (_DWORD*)((char*)&v187_.v187 - ((v16 + 15) & 0xFFFFFFFFFFFFFFF0LL));
+  v17 = (_DWORD*)((char*)__builtin_alloca((v16 + 15) & 0xFFFFFFFFFFFFFFF0LL));
   memset_plt((__int64)v17, 0, v16);
   if ((int)a11 < -1) {
     goto LABEL_18;
@@ -306,16 +306,16 @@ LABEL_18:
   *((_DWORD*)a1 + 1) = v38;
   *((_DWORD*)a1 + 2) = v39;
   v40 = (v35 + 15) & 0xFFFFFFFFFFFFFFF0LL;
-  v41 = (char*)&v187_.v187 - v40;
-  memset_plt((__int64)&v187_.v187 - v40, 0, v35);
-  v42 = (char*)&v187_.v187 - v40;
-  memset_plt((__int64)&v187_.v187 - v40, 0, v35);
+  v41 = (char*)__builtin_alloca(v40);
+  memset_plt((__int64)v41, 0, v35);
+  v42 = (char*)__builtin_alloca(v40);
+  memset_plt((__int64)v42, 0, v35);
   v187_.v193 = a2;
   v187_.v187 = v36;
   if ((int)a11 < 1) {
-    v46 = (char*)&v187_.v187 - v40;
-    memset_plt((__int64)&v187_.v187 - v40, 0, 2LL * (int)a11);
-    v47 = (char*)&v187_.v187 - v40;
+    v46 = (char*)__builtin_alloca(v40);
+    memset_plt((__int64)v46, 0, 2LL * (int)a11);
+    v47 = (char*)__builtin_alloca(v40);
     memset_plt((__int64)v47, 0, 2LL * (int)a11);
     goto LABEL_36;
   }
@@ -407,10 +407,10 @@ LABEL_18:
     } while (v44 != 0);
   }
 LABEL_28:
-  v46 = (char*)&v187_.v187 - ((v35 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+  v46 = (char*)__builtin_alloca((v35 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt((__int64)v46, 0, 2LL * (int)a11);
-  v47 = v46;
-  memset_plt((__int64)v46, 0, 2LL * (int)a11);
+  v47 = (char*)__builtin_alloca((v35 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+  memset_plt((__int64)v47, 0, 2LL * (int)a11);
   v66 = a11 & 3;
   if (a11 < 4) {
     v67 = 0;
@@ -419,8 +419,8 @@ LABEL_28:
     }
     goto LABEL_34;
   }
-  v68 = v46 + 4;
-  v69 = v46 + 4;
+  v68 = (_WORD*)(v47 + 4);
+  v69 = (_WORD*)(v46 + 4);
   v70 = 0;
   v71 = (__int16*)v187_.v194 + 3;
   do {
@@ -473,7 +473,7 @@ LABEL_28:
       LOWORD(v37) = *(v81++ - 1);
       v84 = ((v83 >> 1) + (__int16)v37 + 1) >> 1;
       *(_WORD*)&v46[v82] = v84;
-      *(_WORD*)&v46[v82] = v37 - v84;
+      *(_WORD*)&v47[v82] = v37 - v84;
     } while (v66 != 0);
   }
 LABEL_36:

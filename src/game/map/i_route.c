@@ -1316,7 +1316,7 @@ __int64 IRoute_7502e0(__int64 a1, int a2, int a3, __int64 a4, __int64 a5,
     return IRoute_74f280(a1, v14);
   }
   v10 = *(unsigned int*)(a1 + 136);
-  if ((unsigned int)v10 >= 1) {
+  if ((int)v10 >= 1) {
     v13 = (unsigned __int8*)(a1 + 8);
     v14 = 1;
     do {
@@ -1357,8 +1357,7 @@ __int64 IRoute_7502e0(__int64 a1, int a2, int a3, __int64 a4, __int64 a5,
       v25 = GameData_21ca2f0;
       *(_QWORD*)(a1 + 184) = GameData_21ca2f0;
     }
-    if (*(_DWORD*)(a1 + 172) + (int)result <=
-        *(_DWORD*)(*(_QWORD*)(v25 + 8) + 8LL)) {
+    if (*(int*)(a1 + 172) + (int)result <= *(int*)(*(_QWORD*)(v25 + 8) + 8LL)) {
       v26 = a1 + 8;
       v27 = ((int)v20 >> 30) & 2 | (v22 < 0);
       if (v22 > 0) {
@@ -1505,7 +1504,7 @@ __int64 IRoute_7502e0(__int64 a1, int a2, int a3, __int64 a4, __int64 a5,
                  (int*)&f_.v79, a5, a6);
   result = v19[1];
   LODWORD(v49) = a2 + 32 * a3;
-  if ((int)v49 >= 0x400) {
+  if ((unsigned int)v49 >= 0x400) {
     v49 = 0;
   }
   else {
@@ -2430,8 +2429,10 @@ __int64 game_map_IRoute_TryGetEncountPos(__int64 a1, unsigned int* a2,
   int v54;
   __int64 v55;
   __int64 v57;
-  _QWORD v58[4];
-  _QWORD* v59;
+  struct {
+    _QWORD v58[4];
+    _QWORD* v59;
+  } v58_;
   int v60;
   int v61;
 
@@ -2441,17 +2442,17 @@ __int64 game_map_IRoute_TryGetEncountPos(__int64 a1, unsigned int* a2,
     return 0;
   }
   v5 = *(_DWORD*)(a1 + 148);
-  v58[2] = a2;
-  v58[3] = a3;
-  v58[0] = GameData_1f95488;
-  v58[1] = a1;
-  v9 = v58;
-  v59 = v58;
+  v58_.v58[2] = a2;
+  v58_.v58[3] = a3;
+  v58_.v58[0] = GameData_1f95488;
+  v58_.v58[1] = a1;
+  v9 = v58_.v58;
+  v58_.v59 = v58_.v58;
   if ((v5 & 0x80000000) == 0) {
     v10 = *(_DWORD*)(a1 + 152);
     v60 = v10;
     v61 = v5;
-    game_map_IRoute_TryGetEncountPos_lambda0_Invoke_alt1(v58, &v61, &v60);
+    game_map_IRoute_TryGetEncountPos_lambda0_Invoke_alt1(v58_.v58, &v61, &v60);
     if (*(int*)(a1 + 136) >= 1) {
       v11 = 0;
       v12 = (char*)GameData_212cf50;
@@ -2461,16 +2462,17 @@ __int64 game_map_IRoute_TryGetEncountPos(__int64 a1, unsigned int* a2,
         v10 += v13[256];
         v60 = v10;
         v61 = v5;
-        if (v59 == nullptr) {
+        if (v58_.v59 == nullptr) {
           GameRoutine_60a310_alt1(0);
         }
-        (*(void (**)(_QWORD*, int*, int*))(*v59 + 48LL))(v59, &v61, &v60);
+        (*(void (**)(_QWORD*, int*, int*))(*v58_.v59 + 48LL))(v58_.v59, &v61,
+                                                              &v60);
         ++v11;
       } while (v11 < *(int*)(a1 + 136));
     }
-    v9 = v59;
-    if (v59 != v58) {
-      if (v59 != nullptr) {
+    v9 = v58_.v59;
+    if (v58_.v59 != v58_.v58) {
+      if (v58_.v59 != nullptr) {
         v14 = 40;
       LABEL_11:
         (*(void (**)(__int64))(*v9 + v14))((__int64)v9);
@@ -2641,8 +2643,10 @@ bool game_map_IRoute_IsSightOut(_DWORD* a1, __int64 a2, __int64 a3, __int64 a4)
   char* v15;
   char* v16;
   __int64 v17;
-  _QWORD v19[4];
-  _QWORD* v20;
+  struct {
+    _QWORD v19[4];
+    _QWORD* v20;
+  } v19_;
   char v21;
   int v22;
   int v23;
@@ -2660,11 +2664,11 @@ bool game_map_IRoute_IsSightOut(_DWORD* a1, __int64 a2, __int64 a3, __int64 a4)
     return false;
   }
   v7 = a1[37];
-  v8 = v19;
+  v8 = v19_.v19;
   v21 = 0;
-  v19[0] = GameData_1f95508;
-  v19[1] = &v21;
-  v20 = v19;
+  v19_.v19[0] = GameData_1f95508;
+  v19_.v19[1] = &v21;
+  v19_.v20 = v19_.v19;
   if ((v7 & 0x80000000) == 0) {
     v9 = a1[38];
     LOBYTE(v10) = 0;
@@ -2698,16 +2702,17 @@ bool game_map_IRoute_IsSightOut(_DWORD* a1, __int64 a2, __int64 a3, __int64 a4)
         v9 += v16[256];
         v22 = v9;
         v23 = v7;
-        if (v20 == nullptr) {
+        if (v19_.v20 == nullptr) {
           GameRoutine_60a310(0, a2, a3, a4);
         }
-        (*(void (**)(_QWORD*, int*, int*))(*v20 + 48LL))(v20, &v23, &v22);
+        (*(void (**)(_QWORD*, int*, int*))(*v19_.v20 + 48LL))(v19_.v20, &v23,
+                                                              &v22);
         ++v14;
       } while (v14 < (int)a1[34]);
     }
-    v8 = v20;
-    if (v20 != v19) {
-      if (v20 != nullptr) {
+    v8 = v19_.v20;
+    if (v19_.v20 != v19_.v19) {
+      if (v19_.v20 != nullptr) {
         v17 = 40;
       LABEL_23:
         (*(void (**)(_QWORD*, __int64))(*v8 + v17))(v8, a2);
@@ -2970,9 +2975,13 @@ __int64 game_map_IRoute_TryGetEncountPos_lambda0_Invoke(__int64 result, int* a2,
   int v22;
   __int64 v23;
   char* v24;
-  int v25;
-  char* v26;
-  char* v27;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    int v25;
+    char gap4_[4];
+    char* v26;
+    char* v27;
+  } v25_;
   __int64 v28;
 
   if ((**(_DWORD**)(result + 16) & 0x80000000) == 0) {
@@ -3027,13 +3036,13 @@ __int64 game_map_IRoute_TryGetEncountPos_lambda0_Invoke(__int64 result, int* a2,
     }
   }
   else {
-    v25 = 0;
-    v26 = nullptr;
-    v27 = nullptr;
+    v25_.v25 = 0;
+    v25_.v26 = nullptr;
+    v25_.v27 = nullptr;
     v28 = 0;
-    result = (__int64)GameRoutine_74d660((__int64)&v25, v8, v4, v5);
-    if (v26 != v27) {
-      v9 = v26;
+    result = (__int64)GameRoutine_74d660((__int64)&v25_.v25, v8, v4, v5);
+    if (v25_.v26 != v25_.v27) {
+      v9 = v25_.v26;
       v10 = *(_QWORD*)(*GameData_212ce98[0] + 96) + 8LL;
       do {
         v17 = *v9 + 32 * v9[1];
@@ -3059,7 +3068,7 @@ __int64 game_map_IRoute_TryGetEncountPos_lambda0_Invoke(__int64 result, int* a2,
             }
             if ((*(_BYTE*)(v19 - 1807) & 0x10) != 0) {
               v22 = 1;
-              if (v26 == nullptr) {
+              if (v25_.v26 == nullptr) {
                 goto LABEL_41;
               }
               goto LABEL_38;
@@ -3068,18 +3077,18 @@ __int64 game_map_IRoute_TryGetEncountPos_lambda0_Invoke(__int64 result, int* a2,
         }
       LABEL_21:
         v9 += 4;
-      } while (v9 != v27);
+      } while (v9 != v25_.v27);
     }
     v22 = 0;
-    if (v26 != nullptr) {
+    if (v25_.v26 != nullptr) {
     LABEL_38:
-      v27 = v26;
+      v25_.v27 = v25_.v26;
       v23 = 128;
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
         v23 = 56;
       }
       result = nn_mem_StandardAllocator_Free(
-          *(_QWORD*)fw_memory_g_heap_manager_ptr + v23, v26);
+          *(_QWORD*)fw_memory_g_heap_manager_ptr + v23, v25_.v26);
     }
   LABEL_41:
     if (v22 != 0) {

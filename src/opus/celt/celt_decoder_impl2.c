@@ -6,7 +6,7 @@ __int64 MovieRoutine_35700(__int64, int*, int);
 __int64 MovieRoutine_362a0(__int64, __int16*, __int64, int, int, __int64);
 __int64 MovieRoutine_3aa60(__int64, _WORD*, int, int);
 __int64 MovieRoutine_3b720(__int64, __int64, int, int, _DWORD*);
-__int64 _celt_autocorr(__int16*, signed int*, __int64, int, int, int);
+__int64 _celt_autocorr(__int16*, signed int*, __int64, int, int, int, int);
 __int64 celt_fir_c(__int64, __int64, __int64, int, int);
 __int64 celt_lcg_rand(int);
 __int64 celt_sqrt(__int64 result);
@@ -571,6 +571,7 @@ __int64 celt_decode_lost(__int64* a1, int a2, int a3)
     char gap1496_[1324];
     int v534[3];
   } v419_;
+  __int64* buf_top;
 
   v3 = *a1;
   v419_.v519[1] = 0;
@@ -693,31 +694,32 @@ __int64 celt_decode_lost(__int64* a1, int a2, int a3)
     else {
       v113 = (unsigned int)v111;
     }
-    memset_plt((char*)&v419_.v419 - ((v112 + 15) & 0xFFFFFFFFFFFFFFF0LL), 0,
-               4 * v419_.v437);
-    memset_plt(&v419_.v419 - 262, 0, 2096);
+    v115 = (char*)__builtin_alloca((v112 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+    memset_plt(v115, 0, 4 * v419_.v437);
+    // Hex-Rays kept the offsets of this buffer from the frame base.
+    buf_top = (__int64*)((char*)__builtin_alloca(2096) + 2096);
+    memset_plt(buf_top - 262, 0, 2096);
     v114 = 2LL * (int)v113;
-    v419_.v473 = (__int64)&v419_.v419 - ((v114 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+    v419_.v473 = (__int64)__builtin_alloca((v114 + 15) & 0xFFFFFFFFFFFFFFF0LL);
     memset_plt(v419_.v473, 0, v114);
-    v115 = (char*)&v419_.v419 - ((v112 + 15) & 0xFFFFFFFFFFFFFFF0LL);
     v419_.v474 = v114;
     v419_.v475 = v115;
-    v116 = &v419_.v419 - 256;
+    v116 = buf_top - 256;
     v419_.v483 = v113;
     v419_.v427 = (unsigned int)(1024 - v113);
     v117 = *((_QWORD*)v419_.v510 + 8);
-    v118 = (char*)&v419_.v419 - v114 - 2096;
+    v118 = (char*)buf_top - v114 - 2096;
     v119 = v110;
     v419_.v472 = v118;
     v419_.v434 = 1024 - v419_.v487;
-    v419_.v428 = (char*)&v419_.v419 + 2 * v419_.v427 - 2034;
+    v419_.v428 = (char*)buf_top + 2 * v419_.v427 - 2034;
     v419_.v471 = 4LL * (2048 - (int)v419_.v489);
-    v419_.v446 = &v419_.v419 - 261;
+    v419_.v446 = buf_top - 261;
     v419_.v479 = 2048 - (int)v419_.v489;
     v419_.v480 = v117;
     v419_.v433 = 1024 - v419_.v487 - v419_.v489 + 1024;
     v419_.v470 = 2047 - v419_.v489;
-    v419_.v431 = (char*)&v419_.v419 + 2 * v419_.v427 - 2048;
+    v419_.v431 = (char*)buf_top + 2 * v419_.v427 - 2048;
     v419_.v469 = 2046 - v419_.v489;
     v419_.v468 = 2045 - v419_.v489;
     v419_.v467 = 2044 - v419_.v489;
@@ -827,8 +829,8 @@ __int64 celt_decode_lost(__int64* a1, int a2, int a3)
         v419_.v522 = 0;
         v419_.v521 = 0;
         v419_.v520 = 0;
-        _celt_autocorr((__int16*)&v419_.v419 - 1024, (signed int*)&v419_.v520,
-                       v117, v419_.v488, 24, 1024);
+        _celt_autocorr((__int16*)buf_top - 1024, (signed int*)&v419_.v520, v117,
+                       v419_.v488, 24, 1024, *((_DWORD*)a1 + 10));
         LODWORD(v419_.v520) = v419_.v520 + ((int)v419_.v520 >> 13);
         HIDWORD(v419_.v520) -= SHIDWORD(v419_.v520) >> 14;
         LODWORD(v419_.v521) = v419_.v521 - ((int)v419_.v521 >> 12);
@@ -1959,7 +1961,7 @@ __int64 celt_decode_lost(__int64* a1, int a2, int a3)
   }
   v419_.v509 = v13;
   v41 = 2LL * (int)v419_.v512 * (int)v5;
-  v419_.v517 = (__int64)&v419_.v419 - ((v41 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+  v419_.v517 = (__int64)__builtin_alloca((v41 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt(v419_.v517, 0, v41);
   v419_.v511 = v36;
   if (v38 != 0) {
@@ -2300,7 +2302,7 @@ __int64 celt_synthesis(__int16** a1, __int64 a2, int** a3, __int64 a4, int a5,
   v20 = *((_DWORD*)a1 + 10);
   v21 = 4LL * (int)(v20 << a10);
   v22 = (int)(v20 << a10);
-  v23 = (int*)&v131_.v131[-((v21 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+  v23 = (int*)__builtin_alloca((v21 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   v25 = v21;
   v26 = *((_DWORD*)a1 + 8);
   if (a9 != 0) {
@@ -2320,7 +2322,7 @@ __int64 celt_synthesis(__int16** a1, __int64 a2, int** a3, __int64 a4, int a5,
   }
   v131_.v134 = v28;
   v131_.v141 = v26 - v13;
-  memset_plt(&v131_.v131[-((v21 + 15) & 0xFFFFFFFFFFFFFFF0LL)], 0, v21);
+  memset_plt(v23, 0, v21);
   v131_.v146 = v22;
   v131_.v132 = a8;
   if (a7 == 1 && a8 == 2) {
@@ -2330,7 +2332,7 @@ __int64 celt_synthesis(__int16** a1, __int64 a2, int** a3, __int64 a4, int a5,
     result = memcpy_plt(v29, v23, v25);
     v31 = v131_.v133;
     v32 = v131_.v141;
-    if ((unsigned int)v131_.v133 >= 1) {
+    if ((int)v131_.v133 >= 1) {
       v131_.v139 = v23;
       v33 = a1;
       v34 = 0;
@@ -2367,7 +2369,7 @@ __int64 celt_synthesis(__int16** a1, __int64 a2, int** a3, __int64 a4, int a5,
     v58 = v131_.v148;
     v131_.v136 = a2;
     v131_.v139 = v23;
-    if ((unsigned int)v131_.v133 <= 0) {
+    if ((int)v131_.v133 <= 0) {
       v73 = 2 * v22;
       v75 = v131_.v138;
       v74 = v131_.v139;
@@ -2462,7 +2464,7 @@ __int64 celt_synthesis(__int16** a1, __int64 a2, int** a3, __int64 a4, int a5,
       denormalise_bands((__int64)a1, v45 + 2 * v50, v131_.v149,
                         v131_.v138 + 2 * v131_.v140, v49, v48, v51, v52, v44);
   v53 = v131_.v133;
-  if ((unsigned int)v50 >= 1) {
+  if ((int)v50 >= 1) {
     v54 = (__int64)(int)v131_.v136 >> 1;
     v55 = v50 & 7;
     if ((unsigned int)v50 < 8) {
@@ -2516,7 +2518,7 @@ __int64 celt_synthesis(__int16** a1, __int64 a2, int** a3, __int64 a4, int a5,
 LABEL_41:
   v100 = v131_.v141;
   v101 = v131_.v137;
-  if ((unsigned int)v53 >= 1) {
+  if ((int)v53 >= 1) {
     v102 = a1;
     v103 = 0;
     v104 = v53;
@@ -2532,7 +2534,7 @@ LABEL_41:
   }
 LABEL_44:
   v106 = v131_.v146;
-  if ((unsigned int)v131_.v146 >= 1) {
+  if ((int)v131_.v146 >= 1) {
     v107 = v131_.v146 & 0x7FFFFFF8;
     v108 = 0;
     if (v131_.v132 <= 1) {

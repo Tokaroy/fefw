@@ -386,7 +386,7 @@ __int64 GameHr_17b410(__int64 result)
     v1 = result;
     GameRoutine_1a09b70(&GameData_2199b50);
     GameRoutine_1a09b70(&GameData_2199b90);
-    v2 = *(_DWORD*)(v1 + 20) / 200;
+    v2 = *(int*)(v1 + 20) / 200;
     v3 = GameRoutine_17b320(v1 + 104);
     if (v3 != nullptr) {
       v4 = *(_QWORD*)(v1 + 24);

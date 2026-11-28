@@ -525,7 +525,8 @@ unsigned __int64 SdkHr_688090(unsigned __int64 result, __int64 a2, _DWORD* a3,
       else {
         {
           v15 = *(_DWORD*)(result + 7872) / (v13 * v12 * v14);
-          __asm__ volatile("" ::"r"(v15));
+          // The original tests the quotient, udiv by zero gives 0.
+          __asm__ volatile("" : "+r"(v15));
         }
         v16 = v15;
         if (v15 != 0) {

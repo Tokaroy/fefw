@@ -3127,45 +3127,52 @@ LABEL_25:
   }
   v30 = a3;
 LABEL_49:
-  if (v30 <= 2) {
-    if (v30 == 1) {
-      v48 = *(_QWORD*)(a1 + 48);
-      v49 = *(_QWORD*)(a1 + 56);
-      v53 = (__int64 (*)(__int64, __int64))GameRoutine_a73c70;
+  switch (v30) {
+  case 1:
+    v48 = *(_QWORD*)(a1 + 48);
+    v49 = *(_QWORD*)(a1 + 56);
+    v53 = (__int64 (*)(__int64, __int64))GameRoutine_a73c70;
+    if (v48 != v49) {
+      GameRoutine_a74e00(v48, (__int64*)v49, &v53,
+                         (2 * __clz((v49 - v48) >> 3)) ^ 0x7E, 1);
     }
-    else {
-      if (v30 != 2) {
-        return v8;
-      }
-      v48 = *(_QWORD*)(a1 + 48);
-      v49 = *(_QWORD*)(a1 + 56);
-      v53 = (__int64 (*)(__int64, __int64))GameRoutine_a73c90;
+    break;
+  case 2:
+    v48 = *(_QWORD*)(a1 + 48);
+    v49 = *(_QWORD*)(a1 + 56);
+    v53 = (__int64 (*)(__int64, __int64))GameRoutine_a73c90;
+    if (v48 != v49) {
+      GameRoutine_a74e00(v48, (__int64*)v49, &v53,
+                         (2 * __clz((v49 - v48) >> 3)) ^ 0x7E, 1);
     }
-  }
-  else {
-    switch (v30) {
-    case 3:
-      v48 = *(_QWORD*)(a1 + 48);
-      v49 = *(_QWORD*)(a1 + 56);
-      v53 = (__int64 (*)(__int64, __int64))GameRoutine_a73cb0;
-      break;
-    case 4:
-      v48 = *(_QWORD*)(a1 + 48);
-      v49 = *(_QWORD*)(a1 + 56);
-      v53 = (__int64 (*)(__int64, __int64))GameHr_a73cd0;
-      break;
-    case 5:
-      v48 = *(_QWORD*)(a1 + 48);
-      v49 = *(_QWORD*)(a1 + 56);
-      v53 = (__int64 (*)(__int64, __int64))GameHr_a73d00;
-      break;
-    default:
-      return v8;
+    break;
+  case 3:
+    v48 = *(_QWORD*)(a1 + 48);
+    v49 = *(_QWORD*)(a1 + 56);
+    v53 = (__int64 (*)(__int64, __int64))GameRoutine_a73cb0;
+    if (v48 != v49) {
+      GameRoutine_a74e00(v48, (__int64*)v49, &v53,
+                         (2 * __clz((v49 - v48) >> 3)) ^ 0x7E, 1);
     }
-  }
-  if (v48 != v49) {
-    GameRoutine_a74e00(v48, (__int64*)v49, &v53,
-                       (2 * __clz((v49 - v48) >> 3)) ^ 0x7E, 1);
+    break;
+  case 4:
+    v48 = *(_QWORD*)(a1 + 48);
+    v49 = *(_QWORD*)(a1 + 56);
+    v53 = (__int64 (*)(__int64, __int64))GameHr_a73cd0;
+    if (v48 != v49) {
+      GameRoutine_a74e00(v48, (__int64*)v49, &v53,
+                         (2 * __clz((v49 - v48) >> 3)) ^ 0x7E, 1);
+    }
+    break;
+  case 5:
+    v48 = *(_QWORD*)(a1 + 48);
+    v49 = *(_QWORD*)(a1 + 56);
+    v53 = (__int64 (*)(__int64, __int64))GameHr_a73d00;
+    if (v48 != v49) {
+      GameRoutine_a74e00(v48, (__int64*)v49, &v53,
+                         (2 * __clz((v49 - v48) >> 3)) ^ 0x7E, 1);
+    }
+    break;
   }
   return v8;
 }

@@ -4,6 +4,10 @@
 
 #pragma GCC visibility push(hidden)
 
+struct PseudoSret {
+  _QWORD words[3];
+};
+
 __attribute__((swiftcall)) void Quat_624bc0(PSEUDO_X8, __int64);
 __attribute__((swiftcall)) void math_622ac0(PSEUDO_X8, float32x2_t*);
 __int64 ElfFile_631220(__int64*, const char*);
@@ -94,7 +98,7 @@ __int64 GameConst_7f97f0(__int64);
 __int64 GameRoutine_1a0b940(__int64, __int64, unsigned __int64);
 __int64 GameRoutine_1a0b950(__int64, __int64, unsigned __int64);
 __int64 GameRoutine_89aac0(_QWORD*, _QWORD*);
-__int64 GameRoutine_8ea9a0(__int64);
+__int64 GameRoutine_8ea9a0(__int64, unsigned __int64*);
 __int64 Impl_13261c0(__int64);
 __int64 Message_16f9b50(__int64, __int64*, __int64*);
 __int64 ProcInst_657850(__int64, __int64, const char*, char, __int64);
@@ -103,8 +107,8 @@ __int64 game_HashString(__int64 result);
 __int64 game_UnitPool_GetFirst(int*);
 __int64 game_menu_16dcd30(__int64, __int64, _QWORD*, __int64);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-__int64 snd_play_ff2d0(__int64, __int64, __int64, unsigned int, unsigned int,
-                       int, float, float);
+struct PseudoSret snd_play_ff2d0(__int64, __int64, __int64, unsigned int,
+                                 unsigned int, int, float, float);
 char* game_util_Format(const char*, ...);
 extern _BYTE GameData_225d6e8[12];
 extern _UNKNOWN* GameData_212c730;
@@ -1447,10 +1451,13 @@ long double llvm_libcxx_21_libcxx_include___functional_a79e70(__int64 a1,
                               LANES128_OF(vextq_s8(v75, v75, 8u)).n128_u64[0]),
                     COERCE_AS(float32x2_t, LANES128(v75).n128_u64[0])))
                 .n64_u64[0];
-        if (LANES64_OF(
-                vpadd_f32(COERCE_AS(float32x2_t, LANES128(v75).n128_u64[0]),
-                          COERCE_AS(float32x2_t, LANES128(v75).n128_u64[0])))
-                .n64_f32[0] != 0x0.0p+0f) {
+        if (__builtin_islessgreater(
+                LANES64_OF(
+                    vpadd_f32(
+                        COERCE_AS(float32x2_t, LANES128(v75).n128_u64[0]),
+                        COERCE_AS(float32x2_t, LANES128(v75).n128_u64[0])))
+                    .n64_f32[0],
+                0x0.0p+0f)) {
           *(_QWORD*)(v12 + 304) = LANES128(v73).n128_u64[0];
           v76 = *(_OWORD*)(v12 + 304);
           *(_DWORD*)(v12 + 296) |= 1u;
@@ -3097,9 +3104,11 @@ void llvm_libcxx_21_libcxx_include___functional_1665330(__int64 a1, __int64* a2)
   __int64 v11;
   char* v12;
   __int64 v13;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     _QWORD v14[2];
     char* v15;
+    char gap24_[176];
   } v14_;
   __int64 v16[2];
   __int64 v17[2];
@@ -3235,6 +3244,7 @@ void llvm_libcxx_21_libcxx_include___functional_1665d40(__int64 a1)
     char gap56_[20];
     int v62;
   } v58_;
+  unsigned __int64** v63;
 
   v2 = (_QWORD*)fw_memory_HeapManager_Allocate(
       *(_QWORD*)fw_memory_g_heap_manager_ptr, 1120, 16, 0);
@@ -3530,6 +3540,7 @@ void llvm_libcxx_21_libcxx_include___functional_1665d40(__int64 a1)
     LABEL_73:
       String_60a1d0();
     }
+    v63 = (unsigned __int64**)(v21 + 49);
     v27 = v26;
     v56 = 0;
     while (v27 < 0x17) {
@@ -3557,7 +3568,7 @@ void llvm_libcxx_21_libcxx_include___functional_1665d40(__int64 a1)
           GameRoutine_1a09d30(v33, "Orh") != 0 &&
           GameRoutine_1a09d30(v33, "Anh") != 0) {
         v34 = (_QWORD*)GameRoutine_8ea9a0(
-            *(_QWORD*)(game_GameModeData_instance_ + 176));
+            *(_QWORD*)(game_GameModeData_instance_ + 176), *v63);
         v35 = v34[1];
         v36 = v35 == *v34;
         v37 = v35 != *v34;
@@ -3616,6 +3627,7 @@ void llvm_libcxx_21_libcxx_include___functional_1665d40(__int64 a1)
           v28 = nullptr;
         }
       }
+      v63 = (unsigned __int64**)(v22 + 49);
       if (*(_QWORD*)(v22[49] + 40LL) != 0) {
         v25 = *(const char**)(v22[49] + 40LL);
       }
@@ -3813,8 +3825,7 @@ __int64 llvm_libcxx_21_libcxx_include___functional_16c4ea0(__int64 a1,
     unsigned __int64* v29;
   } v26_;
 
-  v11 = COERCE_AS(__typeof__(v11),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v11 = COERCE_AS(__typeof__(v11), (unsigned long long)(a2));
   v4 = (__int64*)fw_memory_g_heap_manager_ptr;
   v5 = fw_memory_HeapManager_Allocate(*(_QWORD*)fw_memory_g_heap_manager_ptr,
                                       1184, 16, 0),

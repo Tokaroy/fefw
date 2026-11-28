@@ -138,7 +138,7 @@ __int64 opus_src_6c400(int* a1, __int64 a2, int a3, int a4, _BYTE* a5, int a6,
   }
   v17 = v16 + 1LL;
   v18 = (int)v17 * a3;
-  v19 = (char*)&v40_.v40 - ((v18 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+  v19 = (char*)__builtin_alloca((v18 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt((__int64)v19, 0, v18);
   memset_plt((__int64)v39, 0, 0x1F0u);
   opus_repacketizer_init_plt(v39);
@@ -175,7 +175,7 @@ __int64 opus_src_6c400(int* a1, __int64 a2, int a3, int a4, _BYTE* a5, int a6,
         if (v9 == v28) {
           a1[34] = 1002;
         }
-        v30 = MovieRoutine_694e0(a1, v40_.v49 + 2LL * v27 * a1[28], a4, v19,
+        v30 = MovieRoutine_694e0(a1, v40_.v49 + 2LL * (v27 * a1[28]), a4, v19,
                                  v17, v40_.v50, 0, 0, 0, 0, 0, 0, v40_.v48);
         if ((v30 & 0x80000000) != 0 ||
             (opus_repacketizer_cat_plt(v39, v19, v30) & 0x80000000) != 0) {
@@ -197,7 +197,7 @@ __int64 opus_src_6c400(int* a1, __int64 a2, int a3, int a4, _BYTE* a5, int a6,
         v34 = v40_.v49;
         a1[17] = 0;
         a1[4053] = v32 < v9;
-        v35 = MovieRoutine_694e0(a1, v34 + 2LL * v31 * a1[28], a4, v19, v17,
+        v35 = MovieRoutine_694e0(a1, v34 + 2LL * (v31 * a1[28]), a4, v19, v17,
                                  v40_.v50, 0, 0, 0, 0, 0, 0, v40_.v48);
         if ((v35 & 0x80000000) != 0 ||
             (opus_repacketizer_cat_plt(v39, v19, v35) & 0x80000000) != 0) {
@@ -673,13 +673,14 @@ void opus_src_76400(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
     }
   }
   v20 = 4LL * (v312_.v332 + (int)v312_.v338);
-  v312_.v340 = &v312_.v312[-((v20 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+  v312_.v340 = (char*)__builtin_alloca((v20 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt((__int64)v312_.v340, 0, v20);
   v21 = 2LL * (int)v312_.v329;
-  v312_.v325 = (__int16*)&v312_.v312[-((v21 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+  v312_.v325 =
+      (__int16*)(char*)__builtin_alloca((v21 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt((__int64)v312_.v325, 0, v21);
   v22 = 4LL * (int)v312_.v331;
-  v23 = &v312_.v312[-((v22 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+  v23 = (char*)__builtin_alloca((v22 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt((__int64)v23, 0, v22);
   if (a8 > 4) {
     if ((unsigned int)(a8 - 5) >= 2) {
@@ -4957,8 +4958,9 @@ LABEL_4:
          (HIDWORD(v76_.v91) & 0x7FFFFFFF | v76_.v92) != 0;
 }
 
-void* opus_src_81b40(__int64 a1, int a2, unsigned int a3, int* a4, __int64 a5,
-                     int a6, int a7, int a8)
+__attribute__((no_builtin("memset", "memcpy", "memmove"))) void*
+opus_src_81b40(__int64 a1, int a2, unsigned int a3, int* a4, __int64 a5, int a6,
+               int a7, int a8)
 {
   __int64 v8;
   __int64 v9;

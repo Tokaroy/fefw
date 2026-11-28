@@ -689,9 +689,9 @@ fff0,88,verified,src/movie/detail/movie_video_decoder_event_manager.cpp,_ZN5movi
 25350,72,verified,src/opus/celt/celt_decoder.c,celt_decoder_get_size
 253a0,236,verified,src/opus/celt/celt_decoder.c,celt_decoder_init
 254a0,3088,disputed,src/opus/celt/unplaced_3.c,opus_celt_254a0
-270a0,1760,disputed,src/opus/celt/celt_decoder_impl2.c,celt_decode_lost
+270a0,1640,disputed,src/opus/celt/celt_decoder_impl2.c,celt_decode_lost
 29540,3632,verified,src/opus/celt/unplaced_2.c,opus_celt_29540
-2a420,1380,disputed,src/opus/celt/celt_decoder_impl2.c,celt_synthesis
+2a420,1380,verified,src/opus/celt/celt_decoder_impl2.c,celt_synthesis
 2aba0,580,verified,src/opus/celt/celt_decoder.c,opus_custom_decoder_ctl
 2b090,72,verified,src/opus/celt/celt_encoder.c,celt_encoder_get_size
 2b0e0,248,verified,src/opus/celt/celt_encoder.c,celt_encoder_init

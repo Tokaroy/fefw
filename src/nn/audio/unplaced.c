@@ -72,7 +72,7 @@ __int64 nn_os_CreateTransferMemory_plt(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 nn_os_DestroyTransferMemory_plt(_QWORD);
 __int64 nn_os_DetachTransferMemory_plt(_QWORD);
 __int64 nn_os_FlushDataCache_plt(void* this_, const void*, unsigned __int64);
-__int64 nn_os_GetCurrentProcessHandle_plt(_QWORD);
+__int64 nn_os_GetCurrentProcessHandle_plt(void);
 __int64 nn_os_GetSystemTickFrequency_plt(void);
 __int64 nn_os_GetSystemTick_plt(_QWORD);
 __int64 nn_os_InitializeSemaphore_plt(_QWORD, _QWORD, _QWORD);
@@ -344,7 +344,7 @@ LABEL_8:
   memset(v35, 0, sizeof(v35));
   v34[0] = v35;
   v34[1] = 256;
-  v10 = (void*)nn_os_GetCurrentProcessHandle_plt(v8);
+  v10 = (void*)nn_os_GetCurrentProcessHandle_plt();
   if ((_DWORD)v10 == 0) {
     nn_diag_detail_AbortImpl_plt_856170(v10);
   }
@@ -6102,7 +6102,7 @@ __int64 nn_audio_OpenAudioRenderer_22f880(__int64* a1, int* a2, __int64 a3,
     v40 = a2[13];
     BYTE3(v46_.v52) = v38;
     v46_.v54 = v40;
-    v41 = (void*)nn_os_GetCurrentProcessHandle_plt(0);
+    v41 = (void*)nn_os_GetCurrentProcessHandle_plt();
     if ((_DWORD)v41 == 0) {
       nn_diag_detail_AbortImpl_plt_856170(v41);
     }
@@ -6161,7 +6161,7 @@ __int64 nn_audio_OpenAudioRenderer_22f880(__int64* a1, int* a2, __int64 a3,
   v21 = a2[13];
   BYTE3(v46_.v52) = v19;
   v46_.v54 = v21;
-  v22 = (void*)nn_os_GetCurrentProcessHandle_plt(v13);
+  v22 = (void*)nn_os_GetCurrentProcessHandle_plt();
   if ((_DWORD)v22 == 0) {
     nn_diag_detail_AbortImpl_plt_856170(v22);
   }

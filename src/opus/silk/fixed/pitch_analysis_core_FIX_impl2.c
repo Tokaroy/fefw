@@ -493,7 +493,7 @@ __int64 silk_pitch_analysis_core(__int64 a1, __int64 a2, _WORD* a3, _BYTE* a4,
   silk_sum_sqr_shift(&v438, (int*)&v435, a1, v14 * a9);
   v17 = 2LL * (int)(v14 * a9);
   v18 = v435 - __clz(v438);
-  v19 = &v402_.v402[-((v17 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+  v19 = (char*)__builtin_alloca((v17 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   v435 = v18 + 3;
   memset_plt(v19, 0, v17);
   LODWORD(v402_.v417) = a8;
@@ -551,7 +551,7 @@ LABEL_12:
     v29 = 8 * v14;
   }
   v30 = 2LL * v29;
-  v31 = &v402_.v402[-((v30 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+  v31 = (char*)__builtin_alloca((v30 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt(v31, 0, v30);
   v402_.v412 = a9;
   if (a9 == 16) {
@@ -577,7 +577,7 @@ LABEL_20:
   v432[0] = 0;
   v439_.v439 = 0;
   v402_.v406 = v12;
-  v34 = &v402_.v402[-((v33 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+  v34 = (char*)__builtin_alloca((v33 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt(v34, 0, v33);
   v402_.v419 = (char*)v32;
   opus_silk_570e0((int*)&v439_.v439, (__int64)v34, v32, v16);
@@ -601,7 +601,7 @@ LABEL_20:
   }
   v41 = a10;
   v42 = 264LL * (_DWORD)v35;
-  v43 = (__int16*)&v402_.v402[-((v42 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+  v43 = (__int16*)(char*)__builtin_alloca((v42 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt(v43, 0, v42);
   v44 = v400;
   memset_plt(v400, 0, 260);
@@ -1535,14 +1535,14 @@ LABEL_103:
     v402_.v426 = (__int16*)v320;
     v323 = v285;
     v324 = 20LL * (int)v320 * (int)v402_.v430;
-    v325 = &v400[-((v324 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+    v325 = (char*)__builtin_alloca((v324 + 15) & 0xFFFFFFFFFFFFFFF0LL);
     memset_plt(v325, 0, v324);
-    v326 = v325;
-    memset_plt(v325, 0, v324);
+    v326 = (_DWORD*)__builtin_alloca((v324 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+    memset_plt(v326, 0, v324);
     v327 = v402_.v431;
     v328 = v402_.v406;
     v329 = v402_.v404;
-    silk_P_Ana_calc_corr_st3(v325, v402_.v406, v308, v402_.v404, v322, v323,
+    silk_P_Ana_calc_corr_st3(v326, v402_.v406, v308, v402_.v404, v322, v323,
                              v402_.v431);
     silk_P_Ana_calc_energy_st3((__int64)v325, v328, v308, v329, v322, v323,
                                v327);

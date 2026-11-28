@@ -1918,6 +1918,7 @@ unsigned int cuda_driver_dba40(__int64 a1, __int64 a2, __int64 a3, __int64* a4,
     return result;
   case 3:
     v29 = *(_QWORD*)(v5 + 24);
+    __asm__ volatile("" ::"r"(v29));
     if (*(_DWORD*)((char*)((__int64*)0x38LL) +
                    *(_QWORD*)((char*)((_UNKNOWN*)0x98LL) +
                               (_QWORD)CudaDriverData_14225e0) +
@@ -9014,18 +9015,18 @@ __int64 cuda_driver_f43c0(__int64 a1, __int64 a2, int a3, unsigned int a4)
   char* v33;
   __int64 v34;
   unsigned __int64 v35;
-  _QWORD v36[5];
-  _QWORD v37[62];
+  _QWORD v36;
+  _QWORD v37[64];
 
   v4 = *(_QWORD*)(a2 + 8LL * a4);
   v5 = *(_QWORD*)(a1 + 8LL * a4);
   LODWORD(v6) = a3;
-  v36[0] = 0;
+  v36 = 0;
   v34 = v5;
   v35 = 0;
-  CudaDriverRoutine_d56a0(v4, (__int64)v36, &v35);
-  v8 = v36[0];
-  if (v36[0] <= v35) {
+  CudaDriverRoutine_d56a0(v4, (__int64)&v36, &v35);
+  v8 = v36;
+  if (v36 <= v35) {
     v6 = (unsigned int)v6;
     v10 = CudaDriverData_1422118;
     v33 = (char*)CudaDriverData_1422118 + 8LL * a4;
@@ -9039,8 +9040,7 @@ __int64 cuda_driver_f43c0(__int64 a1, __int64 a2, int a3, unsigned int a4)
     }
     CudaDriverRoutine_4d790(*(unsigned __int64**)(v34 + 8), v6);
     v11 = *((_QWORD*)v33 + 2514);
-    memset(&v36[1], 0, 32);
-    memset(v37, 0, 480);
+    __builtin_memset_inline(v37, 0, sizeof(v37));
     v12 = *(_QWORD*)(v11 + 80);
     v13 = (_QWORD*)(v12 + 80 * v8);
     v14 = v12 + 80 * v6;
@@ -9082,7 +9082,7 @@ __int64 cuda_driver_f43c0(__int64 a1, __int64 a2, int a3, unsigned int a4)
         v23 = *(unsigned int*)((char*)((_UNKNOWN*)0x318LL) + (_QWORD)v10);
         if ((_DWORD)v23 != 0) {
           if (v23 >= 8) {
-            v31 = v37;
+            v31 = &v37[4];
             v24 = 0;
             do {
               v32 = v22 >> v24;
@@ -9119,12 +9119,12 @@ __int64 cuda_driver_f43c0(__int64 a1, __int64 a2, int a3, unsigned int a4)
           }
           for (i = v23 & 7; i != 0; --i) {
             if (((v22 >> v24) & 1) != 0) {
-              v36[v24 + 1] = v13;
+              v37[v24] = v13;
             }
             ++v24;
           }
           for (j = 0; j < v23; ++j) {
-            v27 = v36[j + 1];
+            v27 = v37[j];
             if (v27 != 0) {
               v28 = *(_QWORD*)(v10[j + 35] + 16928LL);
               v29 = v27 + 16;

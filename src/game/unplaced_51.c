@@ -35,6 +35,9 @@ int __cxa_guard_acquire(__int64);
 unsigned __int64 GameRoutine_1a09c70(const char*);
 unsigned int* game_6b7f00(unsigned int*, unsigned __int64, unsigned int*,
                           __int64, __int64*);
+unsigned __int128 game_6b7f00_pair(unsigned int*, unsigned __int64,
+                                   unsigned int*, __int64,
+                                   __int64*) __asm__("game_6b7f00");
 void GameRoutine_6b71e0(__int64*);
 void GameRoutine_6b81a0(_QWORD*, __int64);
 void GameRoutine_6b8990(_QWORD*, __int64*);
@@ -43,10 +46,10 @@ void __cxa_guard_release(__int64);
 void nn_mem_StandardAllocator_Free(__int64, __int64);
 void game_6b8da0(_QWORD* a1, __int64* a2);
 __int64 game_90fb60(__int64 a1, _DWORD* a2, int a3, int a4);
-float game_d779b0();
+float game_d779b0(__int64, __int64, __int64, __int64, __int64, __int64);
 __int64 game_10fdef0(float32x4_t* a1, float32x4_t* a2, float32x4_t* a3,
                      float32x4_t* a4, _DWORD* a5);
-unsigned __int64 game_13e51e0(__int64 a1, __int64* a2, unsigned __int8 a3);
+unsigned __int128 game_13e51e0(__int64 a1, __int64* a2, unsigned __int8 a3);
 __int64 game_194bec0(__int64 result, __int64* a2, __int64 a3, __int64 a4,
                      char a5);
 
@@ -152,7 +155,12 @@ void game_6b8da0(_QWORD* a1, __int64* a2)
       ((v76_.v76[0] & 1) == 0 ? (v7 = (char*)v76_.v76 + 1) : (v7 = v76_.v77),
        v8 = GameRoutine_1a09c70(v7), v9 = *(unsigned int**)(v3 + 1),
        v75[0] = (__int64)v7, v75[1] = v8,
-       v10 = game_6b7f00(v9, 0, v9, v9[1], v75), v11 == v9[1])) {
+       v10 = ({
+         unsigned __int128 r_ = game_6b7f00_pair(v9, 0, v9, v9[1], v75);
+         v11 = COERCE_AS(__typeof__(v11), (unsigned long long)(r_ >> 64));
+         (__typeof__(v10))(unsigned long long)r_;
+       }),
+       v11 == v9[1])) {
     v12 = 0;
     if ((v76_.v76[0] & 1) == 0) {
       goto LABEL_20;
@@ -574,7 +582,8 @@ __int64 game_90fb60(__int64 a1, _DWORD* a2, int a3, int a4)
   return v5 & 1;
 }
 
-float game_d779b0()
+float game_d779b0(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
+                  __int64 a6)
 {
   __int64 v0;
   __int64 v1;
@@ -693,18 +702,12 @@ float game_d779b0()
   __int64 v114;
   __int64 v115;
 
-  v0 = COERCE_AS(__typeof__(v0),
-                 PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v1 = COERCE_AS(__typeof__(v1),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v2 = COERCE_AS(__typeof__(v2),
-                 PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v3 = COERCE_AS(__typeof__(v3),
-                 PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
-  v4 = COERCE_AS(__typeof__(v4),
-                 PSEUDO_REGISTER(unsigned long long, "x4", "=r")),
-  v5 = COERCE_AS(__typeof__(v5),
-                 PSEUDO_REGISTER(unsigned long long, "x5", "=r"));
+  v0 = COERCE_AS(__typeof__(v0), (unsigned long long)(a1)),
+  v1 = COERCE_AS(__typeof__(v1), (unsigned long long)(a2)),
+  v2 = COERCE_AS(__typeof__(v2), (unsigned long long)(a3)),
+  v3 = COERCE_AS(__typeof__(v3), (unsigned long long)(a4)),
+  v4 = COERCE_AS(__typeof__(v4), (unsigned long long)(a5)),
+  v5 = COERCE_AS(__typeof__(v5), (unsigned long long)(a6));
   v6 = v5;
   v7 = v4;
   v8 = v3;
@@ -1606,7 +1609,7 @@ LABEL_26:
   return 0;
 }
 
-unsigned __int64 game_13e51e0(__int64 a1, __int64* a2, unsigned __int8 a3)
+unsigned __int128 game_13e51e0(__int64 a1, __int64* a2, unsigned __int8 a3)
 {
   unsigned int v3;
   __int64 v4;
@@ -1659,6 +1662,8 @@ unsigned __int64 game_13e51e0(__int64 a1, __int64* a2, unsigned __int8 a3)
   _QWORD* v58;
   unsigned __int64 v59;
   __int64 v60;
+  int v61;
+  int v62;
 
   if (a3 == 8) {
     v3 = 0;
@@ -1972,48 +1977,61 @@ unsigned __int64 game_13e51e0(__int64 a1, __int64* a2, unsigned __int8 a3)
     } while (v38 != nullptr);
   }
 LABEL_125:
-  if ((int)(v12 + v3) < 100) {
-    v51 = game_HashString((__int64)&GameData_1af69ec);
-    if (v51 != 0 && game_GameModeData_instance_ != 0) {
-      v52 = *(_QWORD**)(game_GameModeData_instance_ + 48);
-      v53 = v52[2];
-      if (v53 != 0 && v52[4] != 0) {
-        v55 = v53 - 1;
-        if ((v53 & (v53 - 1)) != 0) {
-          v56 = v51;
-          if (v51 >= v53) {
-            v56 = v51 % v53;
-          }
+  v61 = (int)(v12 + v3);
+  if (v61 >= 100) {
+    return v3 | (unsigned __int64)(v12 << 32) |
+           (unsigned __int128)((int)v3 < 100) << 64;
+  }
+  v61 &= ~(v61 >> 31);
+  v62 = 0;
+  v51 = game_HashString((__int64)&GameData_1af69ec);
+  if (v51 != 0 && game_GameModeData_instance_ != 0) {
+    v52 = *(_QWORD**)(game_GameModeData_instance_ + 48);
+    v53 = v52[2];
+    if (v53 != 0 && v52[4] != 0) {
+      v55 = v53 - 1;
+      if ((v53 & (v53 - 1)) != 0) {
+        v56 = v51;
+        if (v51 >= v53) {
+          v56 = v51 % v53;
         }
-        else {
-          v56 = v55 & v51;
-        }
-        v57 = *(_QWORD**)(v52[1] + 8 * v56);
-        if (v57 != nullptr) {
-          v58 = (_QWORD*)*v57;
-          if (v58 != nullptr) {
-            if ((v53 & v55) == 0) {
-              while (1) {
-                v60 = v58[1];
-                if (v51 == v60) {
-                  if (v58[2] == v51) {
-                    return v3 | (unsigned __int64)(v12 << 32);
+      }
+      else {
+        v56 = v55 & v51;
+      }
+      v57 = *(_QWORD**)(v52[1] + 8 * v56);
+      if (v57 != nullptr) {
+        v58 = (_QWORD*)*v57;
+        if (v58 != nullptr) {
+          if ((v53 & v55) == 0) {
+            while (1) {
+              v60 = v58[1];
+              if (v51 == v60) {
+                if (v58[2] == v51) {
+                  if (v58[3] != 0) {
+                    v62 = *(int*)(v58[3] + 32);
                   }
-                }
-                else if ((v60 & v55) != v56) {
-                  return v3 | (unsigned __int64)(v12 << 32);
-                }
-                v58 = (_QWORD*)*v58;
-                if (v58 == nullptr) {
-                  return v3 | (unsigned __int64)(v12 << 32);
+                  break;
                 }
               }
+              else if ((v60 & v55) != v56) {
+                break;
+              }
+              v58 = (_QWORD*)*v58;
+              if (v58 == nullptr) {
+                break;
+              }
             }
+          }
+          else {
             do {
               v59 = v58[1];
               if (v51 == v59) {
                 if (v58[2] == v51) {
-                  return v3 | (unsigned __int64)(v12 << 32);
+                  if (v58[3] != 0) {
+                    v62 = *(int*)(v58[3] + 32);
+                  }
+                  break;
                 }
               }
               else {
@@ -2021,7 +2039,7 @@ LABEL_125:
                   v59 %= v53;
                 }
                 if (v59 != v56) {
-                  return v3 | (unsigned __int64)(v12 << 32);
+                  break;
                 }
               }
               v58 = (_QWORD*)*v58;
@@ -2031,7 +2049,8 @@ LABEL_125:
       }
     }
   }
-  return v3 | (unsigned __int64)(v12 << 32);
+  return v3 | (unsigned __int64)(v12 << 32) |
+         (unsigned __int128)(v61 < v62 ? 3 : 2) << 64;
 }
 
 __int64 game_194bec0(__int64 result, __int64* a2, __int64 a3, __int64 a4,
@@ -2206,8 +2225,8 @@ LABEL_2:
         return result;
       }
       if (v12 == 2) {
-        if (*(float*)((char*)v10 + **(_QWORD**)(a3 + 8)) >=
-            *(float*)((char*)v11 + **(_QWORD**)(a3 + 8))) {
+        if (!(*(float*)((char*)v10 + **(_QWORD**)(a3 + 8)) <
+              *(float*)((char*)v11 + **(_QWORD**)(a3 + 8)))) {
           return result;
         }
         {
@@ -2240,7 +2259,7 @@ LABEL_2:
         v99 = *(float*)((char*)v11 + v97 + 16);
         __asm__ volatile("" ::"w"(v99));
       }
-      if (v98 >= *(float*)((char*)v11 + v97)) {
+      if (!(v98 < *(float*)((char*)v11 + v97))) {
         if (v99 < v98) {
           {
             v145 = v11[1];
@@ -2268,7 +2287,7 @@ LABEL_2:
           v100 = *v11;
           __asm__ volatile("" ::"r"(v100));
         }
-        if (v99 >= v98) {
+        if (!(v99 < v98)) {
           *v11 = v11[1];
           v11[1] = v100;
           if (*(float*)((char*)v96 + **(_QWORD**)(a3 + 8)) <
@@ -2448,8 +2467,8 @@ LABEL_2:
               v119 = &v11[v114];
               __asm__ volatile("" ::"r"(v119));
             }
-            if (*(float*)((char*)v117 + v118) >=
-                *(float*)((char*)v119 + v118)) {
+            if (!(*(float*)((char*)v117 + v118) <
+                  *(float*)((char*)v119 + v118))) {
               {
                 v120 = *v119;
                 __asm__ volatile("" ::"r"(v120));
@@ -2488,7 +2507,7 @@ LABEL_2:
                   __asm__ volatile("" ::"w"(v122));
                 }
                 v119 = v123;
-              } while (v121 >= v122);
+              } while (!(v121 < v122));
               *v123 = v120;
             }
           }
@@ -2596,7 +2615,7 @@ LABEL_2:
         v16 = *(float*)((char*)v13 + v14);
         __asm__ volatile("" ::"w"(v16));
       }
-      if (v16 >= *(float*)((char*)v11 + v14)) {
+      if (!(v16 < *(float*)((char*)v11 + v14))) {
         if (v15 < v16) {
           {
             v20 = *v13;
@@ -2647,7 +2666,7 @@ LABEL_2:
         v28 = *(float*)((char*)v160 + v26);
         __asm__ volatile("" ::"w"(v28));
       }
-      if (v27 >= *(float*)((char*)v11 + v26 + 8)) {
+      if (!(v27 < *(float*)((char*)v11 + v26 + 8))) {
         if (v28 < v27) {
           {
             v30 = *v25;
@@ -2671,7 +2690,7 @@ LABEL_2:
           v29 = *v24;
           __asm__ volatile("" ::"r"(v29));
         }
-        if (v28 >= v27) {
+        if (!(v28 < v27)) {
           *v24 = *v25;
           *v25 = v29;
           if (*(float*)((char*)v160 + **(_QWORD**)(a3 + 8)) <
@@ -2699,7 +2718,7 @@ LABEL_2:
         v36 = *(float*)((char*)v159 + v34);
         __asm__ volatile("" ::"w"(v36));
       }
-      if (v35 >= *(float*)((char*)v11 + v34 + 16)) {
+      if (!(v35 < *(float*)((char*)v11 + v34 + 16))) {
         if (v36 < v35) {
           {
             v38 = *v33;
@@ -2723,7 +2742,7 @@ LABEL_2:
           v37 = *v32;
           __asm__ volatile("" ::"r"(v37));
         }
-        if (v36 >= v35) {
+        if (!(v36 < v35)) {
           *v32 = *v33;
           *v33 = v37;
           if (*(float*)((char*)v159 + **(_QWORD**)(a3 + 8)) <
@@ -2749,7 +2768,7 @@ LABEL_2:
         v42 = *(float*)((char*)v33 + v40);
         __asm__ volatile("" ::"w"(v42));
       }
-      if (v41 >= *(float*)((char*)v25 + v40)) {
+      if (!(v41 < *(float*)((char*)v25 + v40))) {
         {
           v43 = *v13;
           __asm__ volatile("" ::"r"(v43));
@@ -2761,8 +2780,8 @@ LABEL_2:
           }
           *v13 = v45;
           v13[1] = v43;
-          if (*(float*)((char*)v13 + **(_QWORD**)(a3 + 8)) >=
-              *(float*)((char*)v25 + **(_QWORD**)(a3 + 8))) {
+          if (!(*(float*)((char*)v13 + **(_QWORD**)(a3 + 8)) <
+                *(float*)((char*)v25 + **(_QWORD**)(a3 + 8)))) {
             v43 = v45;
           }
           else {
@@ -2780,7 +2799,7 @@ LABEL_2:
           v43 = *v25;
           __asm__ volatile("" ::"r"(v43));
         }
-        if (v42 >= v41) {
+        if (!(v42 < v41)) {
           *(v13 - 1) = *v13;
           *v13 = v43;
           if (*(float*)((char*)v33 + **(_QWORD**)(a3 + 8)) <
@@ -2819,7 +2838,7 @@ LABEL_2:
       v18 = *(float*)((char*)v11 + v14);
       __asm__ volatile("" ::"w"(v18));
     }
-    if (v18 >= *(float*)((char*)v13 + v14)) {
+    if (!(v18 < *(float*)((char*)v13 + v14))) {
       if (v15 < v18) {
         {
           v22 = *v11;
@@ -2918,7 +2937,7 @@ LABEL_2:
           __asm__ volatile("" ::"w"(v57));
         }
         v58 = --v56;
-      } while (v57 >= v52);
+      } while (!(v57 < v52));
     LABEL_69:
       if (v54 >= v58) {
         goto LABEL_79;
@@ -2948,7 +2967,7 @@ LABEL_2:
         do {
           v69 = *(float*)((char*)v63-- + v68);
           __asm__ volatile("" ::"w"(v69));
-        } while (v69 >= v66);
+        } while (!(v69 < v66));
       } while (v62 < v63);
       v70 = v62 - 1;
       if (v11 != v62 - 1) {
@@ -2994,7 +3013,7 @@ LABEL_2:
         v73 = *(float*)((char*)&v161 + v48);
         __asm__ volatile("" ::"w"(v73));
       }
-      if (v73 >= *(float*)((char*)v10 + v48)) {
+      if (!(v73 < *(float*)((char*)v10 + v48))) {
         v76 = (unsigned __int64)(v11 + 1);
         do {
           v11 = (__int64*)v76;
@@ -3006,7 +3025,7 @@ LABEL_2:
             __asm__ volatile("" ::"w"(v77));
           }
           v76 += 8LL;
-        } while (v73 >= v77);
+        } while (!(v73 < v77));
       }
       else {
         v74 = v11;
@@ -3016,7 +3035,7 @@ LABEL_2:
             __asm__ volatile("" ::"w"(v75));
           }
           v11 = ++v74;
-        } while (v73 >= v75);
+        } while (!(v73 < v75));
       }
       v78 = a2;
       if (v11 < a2) {
@@ -3048,7 +3067,7 @@ LABEL_2:
         do {
           v85 = *(float*)((char*)v11++ + v83 + 8);
           __asm__ volatile("" ::"w"(v85));
-        } while (v84 >= v85);
+        } while (!(v84 < v85));
         v86 = v83 - 8;
         do {
           v87 = *(float*)((char*)v78-- + v86);
@@ -3076,7 +3095,7 @@ LABEL_2:
     v94 = *(float*)((char*)v10 + v92);
     __asm__ volatile("" ::"w"(v94));
   }
-  if (v93 >= *(float*)((char*)v11 + v92)) {
+  if (!(v93 < *(float*)((char*)v11 + v92))) {
     if (v94 < v93) {
       {
         v142 = v11[1];

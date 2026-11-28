@@ -14,7 +14,7 @@ __int64 GameHr_1151f30();
 __int64 GameHr_f41c80();
 __int64 GameManager_a21ca0(__int64 result, const char*, const char*, char, char,
                            char);
-__int64 GameRoutine_10f3440(float32x4_t*, __int64);
+__int64 GameRoutine_10f3440(float32x4_t*, __int64, bool);
 __int64 GameRoutine_1151c60();
 __int64 GameRoutine_1151d00();
 __int64 GameRoutine_1151d50();
@@ -265,8 +265,7 @@ void game_evt_demo_114a040(__int64 a1, char* a2, __int64 a3)
     __int64 v101;
   } v99_;
 
-  v16 = COERCE_AS(__typeof__(v16),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v16 = COERCE_AS(__typeof__(v16), (unsigned long long)(a1));
   v3 = *a2;
   v99_.v100 = 0;
   v99_.v101 = 0;
@@ -2818,16 +2817,15 @@ void game_evt_demo_11c5ae0(__int64 a1)
           vdup_lane_s32(COERCE_AS(int32x2_t, LANES128(v13).n128_u64[0]), 1);
       *(int8x8_t*)&LANES128(v14).n128_i8[8] =
           vqtbl1_s8(v13, COERCE_AS(int8x8_t, 0x30201000F0E0D0CLL));
-      v17 = vmlaq_f32(vmulq_f32(v12, v13),
-                      COERCE_AS(float32x4_t, GameData_1a83800),
-                      vmulq_f32(v8, v14));
+      v17 = vmlaq_f32(vmulq_f32(v12, v13), vmulq_f32(v8, v14),
+                      COERCE_AS(float32x4_t, GameData_1a83800));
       LANES128(v8).n128_u64[0] =
           LANES64_OF(vqtbl1_s8(v74, COERCE_AS(int8x8_t, 0xB0A090807060504LL)))
               .n64_u64[0];
       LANES128(v15).n128_u64[1] = LANES128(v8).n128_u64[0];
       LANES128(v8).n128_u64[1] = LANES128(v74).n128_u64[0];
-      v18 = vmlaq_f32(v17, COERCE_AS(float32x4_t, GameData_1a83800),
-                      vmulq_f32(v8, v16));
+      v18 = vmlaq_f32(v17, vmulq_f32(v8, v16),
+                      COERCE_AS(float32x4_t, GameData_1a83800));
       LANES128(v8).n128_u64[0] =
           LANES64_OF(vqtbl1_s8(v13, COERCE_AS(int8x8_t, 0xB0A090807060504LL)))
               .n64_u64[0];
@@ -2835,7 +2833,7 @@ void game_evt_demo_11c5ae0(__int64 a1)
           vqtbl1_s8(v13, COERCE_AS(int8x8_t, 0xB0A090803020100LL));
       LANES128(v13).n128_u64[0] = __PAIR64__(v11, v10);
       HIDWORD(v10) = v9;
-      v19 = vmlsq_f32(v18, v8, v15);
+      v19 = vmlsq_f32(v18, v15, v8);
       LANES128(v20).n128_u64[0] = __PAIR64__(v11, v10);
       LANES128(v21).n128_u64[0] = __PAIR64__(v11, v10);
       LANES128(v20).n128_u64[1] = v10;
@@ -2862,32 +2860,30 @@ void game_evt_demo_11c5ae0(__int64 a1)
       LANES128(v20).n128_u64[1] = LANES128(v13).n128_u64[0];
       *(int32x2_t*)&LANES128(v25).n128_i8[8] =
           vdup_lane_s32(COERCE_AS(int32x2_t, LANES128(v19).n128_u64[0]), 1);
-      v26 = vmlaq_f32(vmlaq_f32(vmulq_f32(v22, v19),
-                                COERCE_AS(float32x4_t, GameData_1a83800),
-                                vmulq_f32(v21, v24)),
-                      COERCE_AS(float32x4_t, GameData_1a83800),
-                      vmulq_f32(v20, v25));
+      v26 = vmlaq_f32(vmlaq_f32(vmulq_f32(v22, v19), vmulq_f32(v21, v24),
+                                COERCE_AS(float32x4_t, GameData_1a83800)),
+                      vmulq_f32(v20, v25),
+                      COERCE_AS(float32x4_t, GameData_1a83800));
       LANES128(v20).n128_u64[0] =
           LANES64_OF(vqtbl1_s8(v19, COERCE_AS(int8x8_t, 0xB0A090807060504LL)))
               .n64_u64[0];
       *(int8x8_t*)&LANES128(v20).n128_i8[8] =
           vqtbl1_s8(v19, COERCE_AS(int8x8_t, 0xB0A090803020100LL));
-      v27 = vmlsq_f32(v26, v20, v23);
+      v27 = vmlsq_f32(v26, v23, v20);
       LANES128(v27).n128_u32[3] = 0;
       v28 = vaddq_f32(v75, v27);
       v29 = vsubq_f32(v7[19], v28);
       v30 = vmulq_f32(v29, v29);
       LANES128(v30).n128_u64[0] =
-          LANES64_OF(
-              vadd_f32(
-                  COERCE_AS(float32x2_t,
-                            LANES128_OF(vextq_s8(v30, v30, 8u)).n128_u64[0]),
-                  COERCE_AS(float32x2_t, LANES128(v30).n128_u64[0])))
+          LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v30)),
+                              vget_low_f32(COERCE_AS(float32x4_t, v30))))
               .n64_u64[0];
-      if (LANES64_OF(
-              vpadd_f32(COERCE_AS(float32x2_t, LANES128(v30).n128_u64[0]),
-                        COERCE_AS(float32x2_t, LANES128(v30).n128_u64[0])))
-              .n64_f32[0] != 0x0.0p+0f) {
+      if (__builtin_islessgreater(
+              LANES64_OF(
+                  vpadd_f32(COERCE_AS(float32x2_t, LANES128(v30).n128_u64[0]),
+                            COERCE_AS(float32x2_t, LANES128(v30).n128_u64[0])))
+                  .n64_f32[0],
+              0x0.0p+0f)) {
         LANES128(v7[19]).n128_u64[0] = LANES128(v28).n128_u64[0];
         v31 = v7[19];
         LANES128(v7[18]).n128_u32[2] |= 1u;
@@ -2932,14 +2928,15 @@ void game_evt_demo_11c5ae0(__int64 a1)
     v41 = vsubq_f32(*(float32x4_t*)(v38 + 320), COERCE_AS(float32x4_t, v40));
     v42 = vmulq_f32(v41, v41);
     LANES128(v42).n128_u64[0] =
-        LANES64_OF(
-            vadd_f32(COERCE_AS(float32x2_t,
-                               LANES128_OF(vextq_s8(v42, v42, 8u)).n128_u64[0]),
-                     COERCE_AS(float32x2_t, LANES128(v42).n128_u64[0])))
+        LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v42)),
+                            vget_low_f32(COERCE_AS(float32x4_t, v42))))
             .n64_u64[0];
-    if (LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v42).n128_u64[0]),
-                             COERCE_AS(float32x2_t, LANES128(v42).n128_u64[0])))
-            .n64_f32[0] != 0x0.0p+0f) {
+    if (__builtin_islessgreater(
+            LANES64_OF(
+                vpadd_f32(COERCE_AS(float32x2_t, LANES128(v42).n128_u64[0]),
+                          COERCE_AS(float32x2_t, LANES128(v42).n128_u64[0])))
+                .n64_f32[0],
+            0x0.0p+0f)) {
       *(_DWORD*)(v38 + 320) = 0;
       *(float*)(v38 + 324) = v39;
       *(_OWORD*)(v38 + 320) = *(unsigned __int64*)(v38 + 320);
@@ -3037,8 +3034,9 @@ LABEL_31:
                            *(_BYTE*)(v70 + 288) == 1 &&
                            (*(_BYTE*)(v70 + 300) & 0xFD) != 1);
                 }
-                if ((GameRoutine_10f3440((float32x4_t*)(a1 + 240), v69) & 1) !=
-                    0) {
+                if ((GameRoutine_10f3440((float32x4_t*)(a1 + 240), v69,
+                                         v70 == 0) &
+                     1) != 0) {
                   *(_QWORD*)(v61 + 156) = 0x3F8000003F800000LL;
                   *(_DWORD*)(v61 + 164) = 1065353216;
                   *(_DWORD*)(v61 + 128) = *(_DWORD*)(a1 + 352);

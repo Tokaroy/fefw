@@ -325,7 +325,7 @@ LABEL_25:
   v111_.v141 = v73;
   v74 = 2LL * (int)(v22 * a10);
   v111_.v139 = *v60;
-  v75 = &v111_.v111[-((v74 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+  v75 = (char*)__builtin_alloca((v74 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   v111_.v120 = v75;
   memset_plt(v75, 0, v74);
   v111_.v119 = v75;
@@ -512,6 +512,7 @@ __int64 quant_coarse_energy_impl(__int64 a1, int a2, int a3, __int64 a4,
   v50 = a12;
   v60 = MovieData_a2418[v50];
   v61 = *(__int16*)((char*)&MovieData_a2410 + v50 * 2);
+  __asm__ volatile("" ::"r"(v60), "r"(v61));
   v54 = a15;
   if (a2 >= a3) {
     goto LABEL_56;

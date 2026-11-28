@@ -339,7 +339,7 @@ __int64 SdkRoutine_85b140(_QWORD);
 
 unsigned __int64 SdkRoutine_b5bd0(__int64);
 
-__int64 SdkRoutine_b7b80(_QWORD, _QWORD);
+unsigned __int128 SdkRoutine_b7b80(_QWORD, _QWORD);
 
 _QWORD* SdkRoutine_bbbf0(_QWORD* result);
 
@@ -512,6 +512,7 @@ _QWORD* SdkHr_b7760(_QWORD* result, unsigned __int64 a2, unsigned __int64 a3,
   __int64 v44;
   int v45;
   _QWORD* v46;
+  unsigned __int128 v47;
 
   v6 = a3 - a2;
   if (a3 > a2) {
@@ -556,7 +557,9 @@ _QWORD* SdkHr_b7760(_QWORD* result, unsigned __int64 a2, unsigned __int64 a3,
               }
               else {
                 v26 = v41 + *(unsigned int*)(v11 + 24LL * (unsigned int)v20);
-                v27 = SdkRoutine_b7b80(v14, v26);
+                v47 = SdkRoutine_b7b80(v14, v26);
+                v27 = (__int64)v47;
+                v28 = (_QWORD*)(v47 >> 64);
                 if (v27 == 0 || v28 == nullptr) {
                   v30 = SdkRoutine_8599f0(88);
                   *(_QWORD*)v30 = 0;

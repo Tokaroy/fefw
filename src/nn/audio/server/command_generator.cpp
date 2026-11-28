@@ -1140,11 +1140,13 @@ void CommandGenerator::GenerateVoiceMixCommandsWithSplitter(
       const bool needInitialization = !data->IsBiquadFilterEnabledPrev(j);
       uint8_t* state =
         data->m_BiquadFilterState + sizeof(BiquadFilterState) * j;
-      DetailAspect({this, PerformanceEntryType_Voice,
-        PerformanceDetailType_BiquadFilterAndMix, nodeId})
-        ->m_CommandBuffer->Generate<BiquadFilterAndMixCommand>(nodeId,
-        input, bufferOffset + i, filters[j], state, lastSample,
-        previousVolume, volume, needInitialization, true, isFirst);
+      // The original inlines the aspect here but not in the loop above.
+      [[clang::always_inline]] DetailAspect(
+          {this, PerformanceEntryType_Voice,
+           PerformanceDetailType_BiquadFilterAndMix, nodeId})
+          ->m_CommandBuffer->Generate<BiquadFilterAndMixCommand>(
+              nodeId, input, bufferOffset + i, filters[j], state, lastSample,
+              previousVolume, volume, needInitialization, true, isFirst);
       isFirst = false;
       data->m_IsBiquadFilterEnabledPrev[j] = filters[j].enable;
     }

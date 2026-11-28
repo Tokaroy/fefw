@@ -22,7 +22,7 @@ __int64 GameRoutine_a73760(void);
 __int64 Material_add560(_QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
-__int64 nn_g3d_5ed6f0(void);
+__int64 nn_g3d_5ed6f0(__int64, int, int32x4_t*, int);
 __int64 std___1___hash_memory(_QWORD, _QWORD);
 __n128 memset(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __n128 std___1___shared_weak_count___release_weak_alt1(_QWORD) __asm__(
@@ -142,8 +142,7 @@ void InstanceModel_19859a0(__int64 a1, int a2, unsigned int a3)
   } v47_;
   __int64 v50;
 
-  v37 = COERCE_AS(__typeof__(v37),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v37 = COERCE_AS(__typeof__(v37), (unsigned long long)(a2));
   v3 = a3 - 1;
   v5 = *(char**)a1;
   v4 = *(char**)(a1 + 8);
@@ -1001,10 +1000,12 @@ __int64 InstanceModel_Unknown2(__int64 result)
   float32x4_t v108;
   float32x4_t v109;
   float32x4_t v110;
-  int32x4_t v111;
-  int32x4_t v112;
-  int32x4_t v113;
-  int32x4_t v114;
+  struct {
+    int32x4_t v111;
+    int32x4_t v112;
+    int32x4_t v113;
+    int32x4_t v114;
+  } v111_;
 
   if (*(_DWORD*)(result + 136) != 0) {
     v3 = result;
@@ -1051,6 +1052,7 @@ __int64 InstanceModel_Unknown2(__int64 result)
       if (*(_WORD*)(v96 + 164) != 0) {
         v9 = 0;
         v95 = *(_QWORD*)(*(_QWORD*)(v96 + 168) + 32LL);
+        __asm__ volatile("" ::"r"(v95));
         do {
           LODWORD(v11) = *(_DWORD*)(v3 + 136);
           v1 &= 0xFFFFFFFFFFFFFF00LL;
@@ -1112,10 +1114,10 @@ __int64 InstanceModel_Unknown2(__int64 result)
                         vmulq_n_f32(*v25, LANES128(v20).n128_f32[0]), v26,
                         COERCE_AS(float32x2_t, LANES128(v20).n128_u64[0]), 1),
                     v27, v20, 2));
-            v111 = v28;
-            v112 = v29;
-            v113 = v30;
-            v114 = v31;
+            v111_.v111 = v28;
+            v111_.v112 = v29;
+            v111_.v113 = v30;
+            v111_.v114 = v31;
             if (*(_BYTE*)(v3 + 114) == 1) {
               LANES128(v32).n128_u64[0] =
                   LANES64_OF(
@@ -1192,7 +1194,7 @@ __int64 InstanceModel_Unknown2(__int64 result)
               LANES128(v46).n128_u64[1] = v52;
               *(int8x8_t*)&LANES128(v48).n128_i8[8] =
                   vqtbl1_s8(v47, COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
-              v53 = vmulq_f32(v44, vmlsq_f32(vmulq_f32(v50, v46), v48, v51));
+              v53 = vmulq_f32(v44, vmlsq_f32(vmulq_f32(v50, v46), v51, v48));
               *(int8x8_t*)&LANES128(v34).n128_i8[8] =
                   vqtbl1_s8(v49, COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
               v54 = vmulq_f32(v51, v34);
@@ -1202,8 +1204,8 @@ __int64 InstanceModel_Unknown2(__int64 result)
                       .n64_u64[0];
               *(int8x8_t*)&LANES128(v51).n128_i8[8] =
                   vqtbl1_s8(v49, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
-              v55 = vmulq_f32(v44, vmlsq_f32(v54, v46, v51));
-              v56 = vmulq_f32(v44, vmlsq_f32(vmulq_f32(v48, v51), v34, v50));
+              v55 = vmulq_f32(v44, vmlsq_f32(v54, v51, v46));
+              v56 = vmulq_f32(v44, vmlsq_f32(vmulq_f32(v48, v51), v50, v34));
               v57 = vbicq_s8(v53, v43);
               v58 = vbicq_s8(v55, v43);
               v59 = vbicq_s8(v56, v43);
@@ -1277,12 +1279,12 @@ __int64 InstanceModel_Unknown2(__int64 result)
                 }
               }
               v73 = (int32x4_t*)(v14 + 48LL * v66);
-              v74 = vzip1q_s32(v111, v113);
-              v75 = vzip1q_s32(v112, v114);
+              v74 = vzip1q_s32(v111_.v111, v111_.v113);
+              v75 = vzip1q_s32(v111_.v112, v111_.v114);
               *v73 = vzip1q_s32(v74, v75);
               v73[1] = vzip2q_s32(v74, v75);
-              v73[2] =
-                  vzip1q_s32(vzip2q_s32(v111, v113), vzip2q_s32(v112, v114));
+              v73[2] = vzip1q_s32(vzip2q_s32(v111_.v111, v111_.v113),
+                                  vzip2q_s32(v111_.v112, v111_.v114));
             LABEL_33:
               if (v15 != 0) {
                 v76 = vzip1q_s32(v28, v30);
@@ -1302,19 +1304,20 @@ __int64 InstanceModel_Unknown2(__int64 result)
               v80 = v15;
               v81 = v16;
               v82 = v1;
-              v83 = vzip1q_s32(v111, v113);
-              v84 = vzip1q_s32(v112, v114);
+              v83 = vzip1q_s32(v111_.v111, v111_.v113);
+              v84 = vzip1q_s32(v111_.v112, v111_.v114);
               v85 = *(int32x4_t**)(result + 80);
               v86 = vzip1q_s32(v28, v30);
               *v85 = vzip1q_s32(v83, v84);
               v85[1] = vzip2q_s32(v83, v84);
               v87 = vzip1q_s32(v29, v31);
-              v85[2] =
-                  vzip1q_s32(vzip2q_s32(v111, v113), vzip2q_s32(v112, v114));
+              v85[2] = vzip1q_s32(vzip2q_s32(v111_.v111, v111_.v113),
+                                  vzip2q_s32(v111_.v112, v111_.v114));
               v85[3] = vzip1q_s32(v86, v87);
               v85[4] = vzip2q_s32(v86, v87);
               v85[5] = vzip1q_s32(vzip2q_s32(v28, v30), vzip2q_s32(v29, v31));
-              result = nn_g3d_5ed6f0();
+              result =
+                  nn_g3d_5ed6f0(result, 0, &v111_.v111, *(_DWORD*)(v3 + 344));
               v23 = v103;
               v22 = v104;
               v21 = v105;

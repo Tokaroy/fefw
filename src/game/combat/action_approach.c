@@ -350,7 +350,7 @@ LABEL_50:
     v37 = (float)(PSEUDO_UNFUSED(v35 * v35)) + (float)(v36 * v36);
     v38 = 0x1.0000000000000p+0f;
     v39 = 0x1.0000000000000p+0f;
-    if (v37 >= 0x1.0000000000000p-23f) {
+    if (!(v37 < 0x1.0000000000000p-23f)) {
       v40 = 0x1.0000000000000p+0f / sqrtf(v37);
       v32 = v36 * v40;
       v39 = v35 * v40;
@@ -559,7 +559,7 @@ LABEL_85:
       goto LABEL_139;
     }
   }
-  if (v60 >= v70) {
+  if (!(v60 < v70)) {
     v83 = *(_DWORD*)(a1 + 16);
     if (v83 != 1 && v83 != 3) {
       if (v83 == 2) {
@@ -576,7 +576,7 @@ LABEL_85:
                 (float)((float)(*(float*)(v1 + 736) / *(float*)(v1 + 740)) *
                         0x1.0000000000000p-1f));
     v80 = *(float*)(v1 + 740);
-    if (v79 >= v80) {
+    if (!(v79 < v80)) {
       v81 = *(float*)(v1 + 736);
       GameRoutine_106a7f0(*(float*)(v1 + 740), *(float*)(v1 + 740)),
           v82 = COERCE_AS(__typeof__(v82), PSEUDO_REGISTER(float, "s0", "=w"));

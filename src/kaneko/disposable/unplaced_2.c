@@ -864,11 +864,11 @@ void kaneko_disposable_10ac700(float32x4_t* a1, float32x4_t* a2, float a3)
           (float)(v9 + fmaxf(LANES128(a1[1]).n128_f32[1], 0x0.0p+0f));
     if (v8 < v11) {
       v13 = a2;
-      if (v9 >= (float)(a3 + v8) | v8 > v9) {
-        v15 = v8;
+      if (v9 < (float)(a3 + v8) & v8 <= v9) {
+        v15 = v9 - a3;
       }
       else {
-        v15 = v9 - a3;
+        v15 = v8;
       }
       if (v9 == 0x0.0p+0f) {
         v16 = v9 - a3;
@@ -962,7 +962,7 @@ void kaneko_disposable_10ac700(float32x4_t* a1, float32x4_t* a2, float a3)
       v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v3", "=w"));
       v28 = *((float*)&v27 + 2) != 0x0.0p+0f |
             *(float*)&v27 < -0x1.e000000000000p+4f;
-      if (!v28 & *(float*)&v27 <= 0x1.e780000000000p+10f) {
+      if (!v28 & !(*(float*)&v27 > 0x1.e780000000000p+10f)) {
         v30 = vsubq_f32(
             a1[4], COERCE_FLOAT32X4_T(
                        ((__n128 (*)(float32x4_t*, __n128)) *
@@ -992,6 +992,9 @@ void kaneko_disposable_10ac700(float32x4_t* a1, float32x4_t* a2, float a3)
                   .n64_u32[0];
           v33 = z_;
         }
+        if (v33 != v33) {
+          v33 = 0x0.0p+0f;
+        }
         if (*GameData_212d448[0] == 0 ||
             (v34 = *(_QWORD*)(*GameData_212d448[0] + 8)) == 0 ||
             *(_BYTE*)(v34 + 197) != 1 ||
@@ -999,16 +1002,16 @@ void kaneko_disposable_10ac700(float32x4_t* a1, float32x4_t* a2, float a3)
           v36 = v31[35];
           v35 = 0x1.0000000000000p+0f;
           v37 = v31[36] - v36;
-          if (v37 > 0x0.0p+0f) {
+          if (!(v37 <= 0x0.0p+0f)) {
             v38 = (float)(v33 - v36) / v37;
-            if (v38 <= 0x1.0000000000000p+0f) {
+            if (!(v38 > 0x1.0000000000000p+0f)) {
               v39 = v38;
             }
             else {
               v39 = 0x1.0000000000000p+0f;
             }
             v40 = 0x1.0000000000000p+0f - v39;
-            if (v38 >= 0x0.0p+0f) {
+            if (!(v38 < 0x0.0p+0f)) {
               v35 = v40;
             }
             else {
@@ -1041,7 +1044,7 @@ void kaneko_disposable_10ac700(float32x4_t* a1, float32x4_t* a2, float a3)
           }
           else {
             v48 = v46 + fmaxf(LANES128(a1[1]).n128_f32[1], 0x0.0p+0f);
-            if (v48 >= v42) {
+            if (!(v48 < v42)) {
               goto LABEL_49;
             }
             v50 = LANES128(*(a1)).n128_f32[0];
@@ -1143,7 +1146,7 @@ void kaneko_disposable_10ac700(float32x4_t* a1, float32x4_t* a2, float a3)
         }
         else {
           v52 = v47 + fmaxf(LANES128(a1[1]).n128_f32[1], 0x0.0p+0f);
-          if (v52 >= v42) {
+          if (!(v52 < v42)) {
             goto LABEL_52;
           }
           v54 = LANES128(*(a1)).n128_f32[0];

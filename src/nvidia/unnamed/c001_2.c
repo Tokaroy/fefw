@@ -444,7 +444,7 @@ __int64 cuda_driver_11e8e0(__int64, __int64, __int64, int, char, __int64*, int);
 __int64 memset_plt(__int64, int, unsigned __int64);
 __int64 nvidia_12cef0(__int64*, _QWORD*);
 __int64 nvidia_12d000(__int64*, unsigned __int64, _QWORD*);
-bool CudaDriverRoutine_985b0_alt1(int);
+unsigned __int8 CudaDriverRoutine_985b0_alt1(int);
 int strcmp_plt(const char*, const char*);
 unsigned __int64 CudaDriverRoutine_a79c0_alt1(__int64, __int64, __int64);
 __int64 CudaDriverHr_b02c0(__int64 a1, __int64* a2);
@@ -12581,7 +12581,7 @@ __int64 CudaDriverHr_d3140(int a1)
   v5 = 1;
   if ((unsigned int)CudaDriverRoutine_f2a00(v6, 0, 0, &v12) != 0 ||
       (unsigned int)CudaDriverRoutine_f0380(&v5, 0, v12, 0, 1,
-                                            &v2[8 * a1 + 20112]) != 0) {
+                                            &v2[8LL * a1 + 20112]) != 0) {
     return 0xFFFFFFFFLL;
   }
   *(_QWORD*)(v3 + 21936) = 0;

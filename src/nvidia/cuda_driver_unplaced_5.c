@@ -908,8 +908,7 @@ __int64 cuda_driver_b4d40(__int64 a1, __int64 a2, unsigned int a3, __int64 a4)
   unsigned int v10;
   unsigned int v11;
 
-  v9 = COERCE_AS(__typeof__(v9),
-                 PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
+  v9 = COERCE_AS(__typeof__(v9), (unsigned long long)(a4));
   if (a1 == 0) {
     v10 = 400;
     CudaDriverRoutine_ed630((__int64)"CUDA", 0,
@@ -2068,6 +2067,7 @@ __int64 cuda_driver_bb120(__int64 a1, __int64 a2, unsigned int a3, int a4)
       *(_DWORD*)(a1 + 124) = a3;
       *(_BYTE*)(a1 + 120) = 1;
       v10 = *(_DWORD*)(v9 + 4152);
+      __asm__ volatile("" ::"r"(v10));
       if (a3 == 100) {
         v5 = 0;
         *(_DWORD*)(a1 + 156) = v10;
@@ -6901,7 +6901,7 @@ __int64 cuda_driver_cfc10(_QWORD* a1, __int64 a2, __int64 a3, char* a4, char a5)
     cuda_driver_20b420(2u, 0x27u, (__int64)&v114_.v114);
   }
   v23 = *((_BYTE*)&CudaDriverRoutine_474c + (_QWORD)CudaDriverData_1422118 + 2);
-  if (*((_BYTE*)&CudaDriverRoutine_474c + (_QWORD)CudaDriverData_1422118) ==
+  if (*((_BYTE*)&CudaDriverRoutine_474c + (_QWORD)CudaDriverData_1422118 + 1) ==
       0) {
     v23 = a5;
   }

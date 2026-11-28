@@ -1008,6 +1008,7 @@ __int64 nn_fontll_itype_4451e0(__int64 result)
   v4 = *(_QWORD**)(v1 + 328);
   v6 = *(_DWORD*)(v1 + 400);
   v834 = *(_QWORD*)(v1 + 336);
+  __asm__ volatile("" ::"r"(v3), "r"(v5), "r"(v4), "r"(v6), "r"(v834));
   v7 = *((__int16*)v2 + 40);
   if (*((_WORD*)v2 + 40) == 0) {
     return result;

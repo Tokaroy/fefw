@@ -886,10 +886,10 @@ __int64 math_7264c0(__int64 a1, __int64 a2)
     if (v11 != -1) {
       v12 = *(float*)(v9 + 4 * v11);
       if (*(_BYTE*)(v3 + v11) != 0) {
-        v13 = v12 <= 0x0.0p+0f;
+        v13 = !(v12 > 0x0.0p+0f);
       }
       else {
-        v13 = v12 >= 0x0.0p+0f;
+        v13 = !(v12 < 0x0.0p+0f);
       }
       if (v13) {
         goto LABEL_5;
@@ -962,7 +962,7 @@ __int64 math_7264c0(__int64 a1, __int64 a2)
       }
     }
     else {
-      if (v34 <= *(float*)(*(_QWORD*)(a1 + 24) + 4 * v7)) {
+      if (!(v34 > *(float*)(*(_QWORD*)(a1 + 24) + 4 * v7))) {
         goto LABEL_5;
       }
       if (!math_727520((_QWORD*)a1, v7, 1)) {

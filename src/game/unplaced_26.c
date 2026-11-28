@@ -1247,7 +1247,7 @@ __int64 game_5a65c0(__int64 a1, int a2)
     LANES64(v34).n64_u64[0] = LANES64_OF(vpadd_f32(v33, v33)).n64_u64[0];
     v35 = LANES64_OF(vdiv_f32(vmul_f32(v34, v34), v17)).n64_f32[0];
     v29 = *(float*)(a1 + 52);
-    if (LANES64(v19).n64_f32[0] >= v35) {
+    if (!(LANES64(v19).n64_f32[0] < v35)) {
       v30 = LANES64(v19).n64_f32[0];
     }
     else {
@@ -1260,7 +1260,7 @@ LABEL_9:
   LANES64(v27).n64_u64[0] = LANES64_OF(vmul_f32(v23, v23)).n64_u64[0];
   v28 = LANES64_OF(vpadd_f32(v27, v27)).n64_f32[0];
   v29 = *(float*)(a1 + 52);
-  if (LANES64(v19).n64_f32[0] >= v28) {
+  if (!(LANES64(v19).n64_f32[0] < v28)) {
     v30 = LANES64(v19).n64_f32[0];
   }
   else {
@@ -12001,10 +12001,9 @@ LABEL_62:
                              LANES128_OF(vextq_s8(v37, v37, 8u)).n128_u64[0]),
                    COERCE_AS(float32x2_t, LANES128(v37).n128_u64[0])))
           .n64_u64[0];
-  v32 =
-      !(LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v37).n128_u64[0]),
+  v32 = LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v37).n128_u64[0]),
                              COERCE_AS(float32x2_t, LANES128(v37).n128_u64[0])))
-            .n64_f32[0] > (float)(*(float*)(a1 + 80) * *(float*)(a1 + 80)));
+            .n64_f32[0] <= (float)(*(float*)(a1 + 80) * *(float*)(a1 + 80));
 LABEL_63:
   v38 = snd_fnd_WeakHandle_isValid((__int64*)(a1 + 16));
   v39 = v31 != 0 && v32;
@@ -12058,7 +12057,7 @@ LABEL_63:
   game_14a3920(a1);
   v57 = *(float*)(a1 + 88);
   v58 = *(unsigned __int8*)(a1 + 84);
-  if (v57 < 0x0.0p+0f | v58 == 0) {
+  if (!(v57 >= 0x0.0p+0f) | v58 == 0) {
     if (v57 < 0x0.0p+0f & v58 != 0) {
       GameRoutine_14a3260((__int64*)a1, 1);
     }

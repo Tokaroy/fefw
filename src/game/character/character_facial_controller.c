@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 CharacterTrailModule_d3d7a0(_QWORD, _QWORD, _QWORD);
-__int64 CharacterTrailModule_d3d960(void);
+__int64 CharacterTrailModule_d3d960(__int64, __int64);
 __int64 FileManager_10e120(_QWORD, _QWORD);
 __int64 GameRoutine_10adb80(_QWORD, _QWORD, long double);
 __int64 GameRoutine_10b39a0(_QWORD);
@@ -27,7 +27,7 @@ __int64 CharacterFacialController_10b2a20(__int64 result);
 __n128 CharacterFacialController_Destructor(__int64 a1);
 _QWORD* GameRoutine_10a0100(_QWORD* result, __int64);
 __int64 CharacterFacialController_10b4280(__int64 result, float);
-__int64 GameRoutine_10b3cb0(_QWORD, _QWORD);
+__int64 GameRoutine_10b3cb0(_QWORD, _QWORD, float);
 __int64 MaterialAnimModule_be7090(_QWORD*, __int64, unsigned __int64, float);
 __int64 Model_a661a0(__int64, int, __int64, int);
 __int64 __cxa_guard_acquire(_QWORD);
@@ -265,6 +265,7 @@ void game_character_CharacterFacialController_Startup(__int64 a1)
                     v32 = *(_QWORD**)(v29 + 8);
                     if (v32 != nullptr) {
                       v33 = *(_QWORD*)(a1 + 40);
+                      (void)*(volatile __int64*)(*(_QWORD*)(a1 + 32) + 8);
                       v35 = *(_QWORD*)(v33 + 392);
                       v34 = *(_QWORD*)(v33 + 400);
                       if (v34 != 0) {
@@ -342,6 +343,7 @@ void game_character_CharacterFacialController_Startup(__int64 a1)
               }
             LABEL_77:
               if (*(_DWORD*)(a1 + 360) == 0) {
+                (void)*(volatile __int64*)(*(_QWORD*)(a1 + 32) + 8);
                 v50 = *(_QWORD*)(*(_QWORD*)(a1 + 40) + 72LL);
                 v51 = *(_QWORD*)(a1 + 80);
                 v52 = *(_QWORD*)(a1 + 88);
@@ -455,6 +457,7 @@ void CharacterFacialController_10b2280(__int64 a1, unsigned int a2, float a3)
 
   if (*(_DWORD*)(a1 + 96) == 0) {
     v3 = *(_QWORD*)(a1 + 40);
+    (void)*(volatile __int64*)(*(_QWORD*)(a1 + 32) + 8);
     v6 = *(_QWORD*)(v3 + 392);
     v5 = *(_QWORD*)(v3 + 400);
     if (v5 != 0) {
@@ -482,10 +485,11 @@ void CharacterFacialController_10b2280(__int64 a1, unsigned int a2, float a3)
         v12 = *(float*)(v11 + 12) > 0.0;
       }
       v13 = a3;
-      if ((GameRoutine_10b3cb0(a1 + 120, v10) & 1) != 0) {
+      if ((GameRoutine_10b3cb0(a1 + 120, v10, a3) & 1) != 0) {
         v14 = *(unsigned __int8*)(v10 + 400);
         v15 = (v14 & 1) != 0 ? *(_QWORD*)(v10 + 408) : v14 >> 1;
         if (v15 != 0) {
+          (void)*(volatile __int64*)(*(_QWORD*)(a1 + 32) + 8);
           v16 = *(_QWORD*)(*(_QWORD*)(a1 + 40) + 416LL);
           if (v16 != 0) {
             explicit = atomic_load_explicit(
@@ -880,7 +884,7 @@ __int64 CharacterFacialController_10b2a20(__int64 result)
             v7 = *(_QWORD*)(v6 + 64);
           }
           if (0xCCCCCCCCCCCCCCCDLL * ((v7 - result) >> 4) >= 0x40) {
-            v8 = CharacterTrailModule_d3d960();
+            v8 = CharacterTrailModule_d3d960(result, v7);
             result =
                 CharacterTrailModule_d3d7a0(v6 + 56, v8, *(_QWORD*)(v6 + 64));
           }
@@ -1426,15 +1430,15 @@ void CharacterFacialController_10b4440(float* a1, char a2, float a3)
     v6 = *(float*)(GameData_21d8778 + 372);
     if (v4 != v5) {
       v7 = a1[6];
-      if (v7 > 0x0.0p+0f) {
+      if (!(v7 <= 0x0.0p+0f)) {
         if (v7 >= 0x1.0000000000000p+0f) {
           v4 = a1[5];
         }
-        else if (a3 > 0x0.0p+0f) {
+        else if (!(a3 <= 0x0.0p+0f)) {
           v8 = a3;
           v9 = 0x1.0000000000000p+0f - powf_alt1(0x1.0000000000000p+0f - v7,
                                                  a3 * 0x1.df851e0000000p+4f);
-          if (v9 > 0x0.0p+0f) {
+          if (!(v9 <= 0x0.0p+0f)) {
             if (v9 >= 0x1.0000000000000p+0f) {
               v4 = v5;
             }
@@ -1486,7 +1490,7 @@ void CharacterFacialController_10b4440(float* a1, char a2, float a3)
   }
   v13 = *(_QWORD*)(*(_QWORD*)a1 + 128LL);
   v14 = *(float*)(v13 + 144);
-  if (v14 <= 0x0.0p+0f ||
+  if (!(v14 > 0x0.0p+0f) ||
       ((v15 = GameData_21ec7b0, GameData_21ec7b0 == 0)
            ? (v16 = nn_os_ConvertToTimeSpan_alt1(
                         *(_QWORD*)(game_script_hub_g_frame_counter + 344)) /
@@ -1497,7 +1501,7 @@ void CharacterFacialController_10b4440(float* a1, char a2, float a3)
                         1000 -
                     *(_QWORD*)(v15 + 136),
               v17 = 0x1.e848000000000p+19f),
-       v20 = 0x0.0p+0f, (float)((float)v16 / v17) >= v14)) {
+       v20 = 0x0.0p+0f, !((float)((float)v16 / v17) < v14))) {
     v22 = *(float32x4_t**)(v13 + 128);
     v21 = *(float32x4_t**)(v13 + 136);
     if (v22 == nullptr || v21 == nullptr || *(_QWORD*)(v13 + 120) == 0) {
@@ -1509,10 +1513,8 @@ void CharacterFacialController_10b4440(float* a1, char a2, float a3)
     v28 = vsubq_f32(v25, v26);
     v29 = vmulq_f32(v28, v28);
     LANES128(v27).n128_u64[0] =
-        LANES64_OF(
-            vadd_f32(COERCE_AS(float32x2_t,
-                               LANES128_OF(vextq_s8(v27, v27, 8u)).n128_u64[0]),
-                     COERCE_AS(float32x2_t, LANES128(v27).n128_u64[0])))
+        LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v27)),
+                            vget_low_f32(COERCE_AS(float32x4_t, v27))))
             .n64_u64[0];
     v33 =
         LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v27).n128_u64[0]),
@@ -1520,16 +1522,12 @@ void CharacterFacialController_10b4440(float* a1, char a2, float a3)
             .n64_f32[0] < 0x1.47ae160000000p-9f;
     v30 = vmulq_f32(v26, v26);
     LANES128(v29).n128_u64[0] =
-        LANES64_OF(
-            vadd_f32(COERCE_AS(float32x2_t,
-                               LANES128_OF(vextq_s8(v29, v29, 8u)).n128_u64[0]),
-                     COERCE_AS(float32x2_t, LANES128(v29).n128_u64[0])))
+        LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v29)),
+                            vget_low_f32(COERCE_AS(float32x4_t, v29))))
             .n64_u64[0];
     LANES128(v30).n128_u64[0] =
-        LANES64_OF(
-            vadd_f32(COERCE_AS(float32x2_t,
-                               LANES128_OF(vextq_s8(v30, v30, 8u)).n128_u64[0]),
-                     COERCE_AS(float32x2_t, LANES128(v30).n128_u64[0])))
+        LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v30)),
+                            vget_low_f32(COERCE_AS(float32x4_t, v30))))
             .n64_u64[0];
     LODWORD(v31) =
         LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v29).n128_u64[0]),
@@ -1541,7 +1539,7 @@ void CharacterFacialController_10b4440(float* a1, char a2, float a3)
             .n64_u32[0];
     v33 = v33 && v32 < 0x1.47ae160000000p-9f;
     v34 = v33;
-    if (v34 || v31 < 0x1.47ae160000000p-9f) {
+    if (v34 || !(v31 >= 0x1.47ae160000000p-9f)) {
     LABEL_45:
       v20 = (float)(a1[8] * *(float*)(*(_QWORD*)GameData_212d270 + 368LL)) *
             0x1.1df46a0000000p-6f;

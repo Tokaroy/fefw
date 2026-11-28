@@ -1220,6 +1220,8 @@ __int64* llvm_libcxx_21_libcxx_include___vector_bd49d0(__int64* result)
   float v84;
   float v85;
   float v86;
+  float32x4x4_t mtx_a;
+  float32x4x4_t mtx_b;
   float v87;
   float v88;
   bool v89;
@@ -1425,8 +1427,8 @@ __int64* llvm_libcxx_21_libcxx_include___vector_bd49d0(__int64* result)
           v33 = *(float*)(v3 + 24);
           f_.v110 = vmulq_f32(f_.v110,
                               *(float32x4_t*)(*(_QWORD*)(v4[2] + 120) + 320LL));
-          if ((float)(v33 * LANES128(f_.v110).n128_f32[0]) >=
-              0x1.47ae140000000p-7f) {
+          if (!((float)(v33 * LANES128(f_.v110).n128_f32[0]) <
+                0x1.47ae140000000p-7f)) {
             v34 = v33 * LANES128(f_.v110).n128_f32[0];
           }
           else {
@@ -1600,32 +1602,22 @@ __int64* llvm_libcxx_21_libcxx_include___vector_bd49d0(__int64* result)
                 v65 = *(unsigned __int8*)(v60 + 2454);
                 v66 = *(unsigned __int8*)(v60 + 2455);
                 if (v58 != 0) {
-                  v67 = ((long double (*)(__int64, float)) *
-                         (_QWORD*)(*(_QWORD*)v58 + 16LL))(
-                      v58, 0x1.0000000000000p+0f),
-                  v68 = COERCE_AS(__typeof__(v68),
-                                  PSEUDO_REGISTER(__n128, "v1", "=w")),
-                  v69 = COERCE_AS(__typeof__(v69),
-                                  PSEUDO_REGISTER(__n128, "v2", "=w")),
-                  v70 = COERCE_AS(__typeof__(v70),
-                                  PSEUDO_REGISTER(__n128, "v3", "=w")),
-                  v76 = COERCE_AS(__typeof__(v76),
-                                  PSEUDO_REGISTER(__n128, "v1", "=w"));
-                  f_.v105 = v68;
-                  f_.v106 = v67;
-                  f_.v108 = v69;
-                  f_.v104 = v70;
-                  v71 = LANES128_OF(((__n128 (*)(__int64)) *
-                                     (_QWORD*)(*(_QWORD*)v58 + 24LL))(v58))
-                            .n128_u64[1],
-                  v68 = COERCE_AS(__typeof__(v68),
-                                  PSEUDO_REGISTER(__n128, "v1", "=w")),
-                  v69 = COERCE_AS(__typeof__(v69),
-                                  PSEUDO_REGISTER(__n128, "v2", "=w")),
-                  v70 = COERCE_AS(__typeof__(v70),
-                                  PSEUDO_REGISTER(__n128, "v3", "=w")),
-                  v76 = COERCE_AS(__typeof__(v76),
-                                  PSEUDO_REGISTER(__n128, "v1", "=w"));
+                  // Both virtuals return a 4x4 matrix in q0 to q3.
+                  mtx_a = ((float32x4x4_t (*)(__int64, float)) *
+                           (_QWORD*)(*(_QWORD*)v58 + 16LL))(
+                      v58, 0x1.0000000000000p+0f);
+                  f_.v105 = mtx_a.val[1];
+                  f_.v106 = COERCE_AS(long double, mtx_a.val[0]);
+                  f_.v108 = COERCE_AS(__int128, mtx_a.val[2]);
+                  f_.v104 = COERCE_AS(__int128, mtx_a.val[3]);
+                  mtx_b = ((float32x4x4_t (*)(__int64)) *
+                           (_QWORD*)(*(_QWORD*)v58 + 24LL))(v58);
+                  v71 = LANES128_OF(mtx_b.val[0]).n128_u64[1];
+                  v76 = mtx_b.val[1];
+                  v79 = mtx_b.val[2][2];
+                  v78 = mtx_b.val[2][3];
+                  v72 = mtx_b.val[3][2];
+                  v81 = mtx_b.val[3][3];
                   v73 =
                       *(float*)&f_.v104 +
                       (float)((float)(vmuls_lane_f32(
@@ -1692,7 +1684,7 @@ __int64* llvm_libcxx_21_libcxx_include___vector_bd49d0(__int64* result)
                 }
                 v86 = (float)(v59 - v61) / (float)(v62 - v61);
                 v87 = v59 - v63;
-                if (v86 <= 0x1.0000000000000p+0f) {
+                if (!(v86 > 0x1.0000000000000p+0f)) {
                   v88 = v86;
                 }
                 else {
@@ -1707,14 +1699,14 @@ __int64* llvm_libcxx_21_libcxx_include___vector_bd49d0(__int64* result)
                 if (v65 == 0) {
                   v90 = 0x1.0000000000000p+0f;
                 }
-                if (v91 <= 0x1.0000000000000p+0f) {
+                if (!(v91 > 0x1.0000000000000p+0f)) {
                   v92 = v91;
                 }
                 else {
                   v92 = 0x1.0000000000000p+0f;
                 }
                 v93 = 0x1.0000000000000p+0f - v92;
-                if (v91 >= 0x0.0p+0f) {
+                if (!(v91 < 0x0.0p+0f)) {
                   v94 = v93;
                 }
                 else {
@@ -2150,12 +2142,8 @@ void llvm_libcxx_21_libcxx_include___vector_bd5170(__int64 a1)
             LANES128(v10).n128_u32[1] = 0;
             v47 = vmulq_f32(v10, v10);
             LANES128(v47).n128_u64[0] =
-                LANES64_OF(
-                    vadd_f32(
-                        COERCE_AS(
-                            float32x2_t,
-                            LANES128_OF(vextq_s8(v47, v47, 8u)).n128_u64[0]),
-                        COERCE_AS(float32x2_t, LANES128(v47).n128_u64[0])))
+                LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v47)),
+                                    vget_low_f32(COERCE_AS(float32x4_t, v47))))
                     .n64_u64[0];
             LANES128(v47).n128_u64[0] =
                 LANES64_OF(
@@ -2300,11 +2288,8 @@ void llvm_libcxx_21_libcxx_include___vector_bd5170(__int64 a1)
           }
           v11 = vmulq_f32(v10, v10);
           LANES128(v11).n128_u64[0] =
-              LANES64_OF(
-                  vadd_f32(COERCE_AS(
-                               float32x2_t,
-                               LANES128_OF(vextq_s8(v11, v11, 8u)).n128_u64[0]),
-                           COERCE_AS(float32x2_t, LANES128(v11).n128_u64[0])))
+              LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v11)),
+                                  vget_low_f32(COERCE_AS(float32x4_t, v11))))
                   .n64_u64[0];
           LANES128(v11).n128_u64[0] =
               LANES64_OF(
@@ -2349,13 +2334,10 @@ void llvm_libcxx_21_libcxx_include___vector_bd5170(__int64 a1)
           *(int8x8_t*)&LANES128(v20).n128_i8[8] =
               vqtbl1_s8(COERCE_AS(int8x16_t, GameData_1a83610),
                         COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
-          v21 = vmlsq_f32(vmulq_f32(v15, v17), v11, v20);
+          v21 = vmlsq_f32(vmulq_f32(v15, v17), v20, v11);
           LANES128(v19).n128_u64[0] =
-              LANES64_OF(
-                  vadd_f32(COERCE_AS(
-                               float32x2_t,
-                               LANES128_OF(vextq_s8(v19, v19, 8u)).n128_u64[0]),
-                           COERCE_AS(float32x2_t, LANES128(v19).n128_u64[0])))
+              LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v19)),
+                                  vget_low_f32(COERCE_AS(float32x4_t, v19))))
                   .n64_u64[0];
           LANES128(v11).n128_u64[0] = 0x3F8000003F800000LL;
           LANES128(v11).n128_u64[1] = 0x3F8000003F800000LL;
@@ -2391,7 +2373,7 @@ void llvm_libcxx_21_libcxx_include___vector_bd5170(__int64 a1)
                 (float)(LANES128(v23).n128_f32[0] +
                         (float)(LANES128(v25).n128_f32[0] *
                                 LANES128(v25).n128_f32[1]));
-          if ((float)(v31 - v30) < -0x1.0000000000000p-23f) {
+          if (!((float)(v31 - v30) >= -0x1.0000000000000p-23f)) {
             v32 = a1;
             if (!((float)(v31 + v30) <= 0x1.0000000000000p-23f)) {
               LANES128(v25).n128_f32[0] =

@@ -232,7 +232,7 @@ extern const char CudaDriverData_112d966[];
 extern const char CudaDriverData_1119368[];
 unsigned __int8 cuda_driver_predicates_9ae80();
 unsigned __int8 cuda_driver_predicates_f7a00(int*);
-double pow_plt(double, double, double);
+double pow_plt(double, double);
 extern _BYTE CudaDriverData_4398[8];
 extern _BYTE CudaDriverData_4bd8[8];
 extern _BYTE CudaDriverData_4c38[8];
@@ -455,7 +455,6 @@ CudaDriverRoutine_1dd060_alt1(__int64) __asm__("CudaDriverRoutine_1dd060");
 __int64 cuda_driver_119b20_alt2(__int64 result, __int64);
 unsigned __int8 CudaDriverRoutine_1dd060_alt2(__int64);
 __int64 nvidia_ed630_alt1(__int64, __int64, const char*, ...);
-bool CudaDriverRoutine_1dd060_alt3(__int64);
 __int64 cuda_driver_10a530(__int64 a1, __int64 a2, __int64 a3, _DWORD* a4,
                            int a5, unsigned __int64 a6);
 
@@ -618,14 +617,14 @@ __int64 cuda_driver_fb050(__int64 a1, __int64 a2, char a3, bool* a4, bool* a5)
   unsigned int v9;
   bool v10;
   int v11;
-  char v12;
+  unsigned __int8 v12;
   __int64 v13;
   __int64 v14;
   __int64 v15;
   __int64 v16;
   __int64 v17;
   __int64 v18;
-  bool v19;
+  unsigned __int8 v19;
   int v20;
   __int64 v21;
 
@@ -653,7 +652,7 @@ __int64 cuda_driver_fb050(__int64 a1, __int64 a2, char a3, bool* a4, bool* a5)
     LABEL_11:
       v17 = a1;
       v18 = a2;
-      v19 = CudaDriverRoutine_1dd060_alt3(v13);
+      v19 = CudaDriverRoutine_1dd060_alt1(v13);
       a2 = v18;
       v12 = v19;
       a1 = v17;
@@ -717,7 +716,7 @@ LABEL_19:
       }
     }
   LABEL_27:
-    if (v12 != CudaDriverRoutine_1dd060_alt3(v21)) {
+    if (v12 != CudaDriverRoutine_1dd060_alt1(v21)) {
       goto LABEL_34;
     }
     goto LABEL_31;
@@ -8214,7 +8213,7 @@ float cuda_driver_11f820(_BYTE* a1, float* a2, double a3, double a4, double a5)
     if (v5 > 0x0.0p+0f) {
       if (!(v5 < 0x1.9a5c380000000p-9f)) {
         v8 = a2;
-        v9 = pow_plt(v5, 0x1.aaa8ec0000000p-2, 0x0.0p+0);
+        v9 = pow_plt(v5, 0x1.aaa8ec0000000p-2);
         a2 = v8;
         v7 = (float)(v9 * 0x1.0e147a0000000p+0f) + -0x1.c28f5c0000000p-5f;
       }
@@ -8239,7 +8238,7 @@ float cuda_driver_11f820(_BYTE* a1, float* a2, double a3, double a4, double a5)
     if (v13 > 0x0.0p+0f) {
       if (!(v13 < 0x1.9a5c380000000p-9f)) {
         v15 = a2;
-        v16 = pow_plt(v13, 0x1.aaa8ec0000000p-2, a5);
+        v16 = pow_plt(v13, 0x1.aaa8ec0000000p-2);
         a2 = v15;
         v14 = (float)(v16 * 0x1.0e147a0000000p+0f) + -0x1.c28f5c0000000p-5f;
       }
@@ -8260,7 +8259,7 @@ float cuda_driver_11f820(_BYTE* a1, float* a2, double a3, double a4, double a5)
     v18 = 0x0.0p+0f;
     if (v19 > 0x0.0p+0f) {
       if (!(v19 < 0x1.9a5c380000000p-9f)) {
-        v21 = pow_plt(v19, 0x1.aaa8ec0000000p-2, a5);
+        v21 = pow_plt(v19, 0x1.aaa8ec0000000p-2);
         v20 = (float)(v21 * 0x1.0e147a0000000p+0f) + -0x1.c28f5c0000000p-5f;
       }
       else {

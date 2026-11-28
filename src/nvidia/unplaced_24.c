@@ -1306,7 +1306,10 @@ LABEL_4:
       }
     }
     else {
-      LODWORD(v14) = *(_DWORD*)v11;
+      {
+        LODWORD(v14) = *(_DWORD*)v11;
+        __asm__ volatile("" ::"r"(v14));
+      }
       v16 = 0;
       v17 = 0;
       LODWORD(v15) = *(_DWORD*)v11 & 0xFFFFFF00;
@@ -1316,7 +1319,10 @@ LABEL_4:
     }
   }
   else {
-    LOBYTE(v14) = *(_BYTE*)v11;
+    {
+      LOBYTE(v14) = *(_BYTE*)v11;
+      __asm__ volatile("" ::"r"(v14));
+    }
     LODWORD(v15) = 0;
     v16 = 0;
     v17 = 0;
