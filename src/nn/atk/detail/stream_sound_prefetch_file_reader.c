@@ -177,7 +177,7 @@ __int64 StreamSoundPrefetchFileReader_29ea40(__int64 a1, __int64 a2,
   v4 = *(_QWORD*)(a1 + 24) + 20LL * a3;
   *(_DWORD*)a2 = *(_DWORD*)(v4 + 4);
   *(_DWORD*)(a2 + 4) = *(_DWORD*)(v4 + 8);
-  v5 = GameRoutine_29ec30(v4);
+  v5 = GameRoutine_29ec30(v4 + 4);
   *(_QWORD*)(a2 + 8) = GameRoutine_29ec40(v5);
   return 1;
 }

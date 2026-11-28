@@ -105,8 +105,8 @@ __int64 cuda_driver_requests_65a20(_DWORD* a1);
 __int64 cuda_driver_requests_65aa0(__int64 a1);
 __int64 cuda_driver_requests_65cc0(__int64 a1);
 __int64 cuda_driver_requests_66b60(__int64 a1);
-double cuda_driver_requests_66c60(__int64 a1);
-double cuda_driver_requests_66cb0(__int64 a1);
+__int64 cuda_driver_requests_66c60(__int64 a1);
+__int64 cuda_driver_requests_66cb0(__int64 a1);
 __int64 cuda_driver_requests_66d20(__int64 a1);
 __int64 cuda_driver_requests_66fd0(__int64 a1);
 __int64 cuda_driver_requests_67070(__int64 a1);
@@ -793,43 +793,44 @@ __int64 cuda_driver_requests_66b60(__int64 a1)
   }
 }
 
-double cuda_driver_requests_66c60(__int64 a1)
+__int64 cuda_driver_requests_66c60(__int64 a1)
 {
-  double result;
+  __int64 result;
   double v3;
 
   if (*(_DWORD*)a1 >= 0x14u) {
-    NvRmSyncExtractSyncpoint_plt(*(_QWORD*)(a1 + 4), 0, &v3);
-    result = v3;
+    result = NvRmSyncExtractSyncpoint_plt(*(_QWORD*)(a1 + 4), 0, &v3);
     *(double*)(a1 + 12) = v3;
+    return result;
   }
-  return result;
+  else {
+    return 2;
+  }
 }
 
-double cuda_driver_requests_66cb0(__int64 a1)
+__int64 cuda_driver_requests_66cb0(__int64 a1)
 {
 
 #pragma clang fp contract(off)
   __int64 v4;
-  double result;
+  __int64 result;
   struct {
     _QWORD v6[2];
     double v7;
   } v6_;
 
-  result = COERCE_AS(__typeof__(result), PSEUDO_REGISTER(double, "d0", "=w"));
   if (*(_DWORD*)a1 >= 0x14u) {
-    NvRmGpuTaskSchedulingGroupReadSmErrorState_plt(*(_QWORD*)(a1 + 4), v6_.v6,
-                                                   *(unsigned int*)(a1 + 36)),
-        result =
-            COERCE_AS(__typeof__(result), PSEUDO_REGISTER(double, "d0", "=w"));
+    result = NvRmGpuTaskSchedulingGroupReadSmErrorState_plt(
+        *(_QWORD*)(a1 + 4), v6_.v6, *(unsigned int*)(a1 + 36));
     v4 = v6_.v6[0];
     *(_QWORD*)(a1 + 20) = v6_.v6[1];
     *(_QWORD*)(a1 + 12) = v4;
-    result = v6_.v7;
     *(double*)(a1 + 28) = v6_.v7;
+    return result;
   }
-  return result;
+  else {
+    return 2;
+  }
 }
 
 __int64 cuda_driver_requests_66d20(__int64 a1)

@@ -708,27 +708,30 @@ void LiveSession::onMessageReceived(const sp<AMessage> &msg) {
                 {
                     AString uri;
                     CHECK(msg->findString("uri", &uri));
-                    ssize_t index = mFetcherInfos.indexOfKey(uri);
-                    if (index < 0) {
-                        // ignore msgs from fetchers that's already gone
-                        break;
-                    }
+                    {
+                        Mutex::Autolock autoLock(mFetcherLock);
+                        ssize_t index = mFetcherInfos.indexOfKey(uri);
+                        if (index < 0) {
+                            // ignore msgs from fetchers that's already gone
+                            break;
+                        }
 
-                    ALOGV("fetcher-%d %s",
-                            mFetcherInfos[index].mFetcher->getFetcherID(),
-                            what == PlaylistFetcher::kWhatPaused ?
-                                    "paused" : "stopped");
+                        ALOGV("fetcher-%d %s",
+                                mFetcherInfos[index].mFetcher->getFetcherID(),
+                                what == PlaylistFetcher::kWhatPaused ?
+                                        "paused" : "stopped");
 
-                    if (what == PlaylistFetcher::kWhatStopped) {
-                        mFetcherLooper->unregisterHandler(
-                                mFetcherInfos[index].mFetcher->id());
-                        mFetcherInfos.removeItemsAt(index);
-                    } else if (what == PlaylistFetcher::kWhatPaused) {
-                        int32_t seekMode;
-                        CHECK(msg->findInt32("seekMode", &seekMode));
-                        for (size_t i = 0; i < kMaxStreams; ++i) {
-                            if (mStreams[i].mUri == uri) {
-                                mStreams[i].mSeekMode = (SeekMode) seekMode;
+                        if (what == PlaylistFetcher::kWhatStopped) {
+                            mFetcherLooper->unregisterHandler(
+                                    mFetcherInfos[index].mFetcher->id());
+                            mFetcherInfos.removeItemsAt(index);
+                        } else if (what == PlaylistFetcher::kWhatPaused) {
+                            int32_t seekMode;
+                            CHECK(msg->findInt32("seekMode", &seekMode));
+                            for (size_t i = 0; i < kMaxStreams; ++i) {
+                                if (mStreams[i].mUri == uri) {
+                                    mStreams[i].mSeekMode = (SeekMode) seekMode;
+                                }
                             }
                         }
                     }
@@ -751,6 +754,7 @@ void LiveSession::onMessageReceived(const sp<AMessage> &msg) {
                     int64_t durationUs;
                     CHECK(msg->findInt64("durationUs", &durationUs));
 
+                    Mutex::Autolock autoLock(mFetcherLock);
                     ssize_t index = mFetcherInfos.indexOfKey(uri);
                     if (index >= 0) {
                         FetcherInfo *info = &mFetcherInfos.editValueFor(uri);
@@ -779,6 +783,7 @@ void LiveSession::onMessageReceived(const sp<AMessage> &msg) {
                     // handle EOS on subtitle tracks independently
                     AString uri;
                     if (err == ERROR_END_OF_STREAM && msg->findString("uri", &uri)) {
+                        Mutex::Autolock autoLock(mFetcherLock);
                         ssize_t i = mFetcherInfos.indexOfKey(uri);
                         if (i >= 0) {
                             const sp<PlaylistFetcher> &fetcher = mFetcherInfos.valueAt(i).mFetcher;
@@ -793,11 +798,16 @@ void LiveSession::onMessageReceived(const sp<AMessage> &msg) {
                         }
                     }
 
+                    // The end of a stream that is not live is no failure.
                     // remember the failure index (as mCurBandwidthIndex will be restored
                     // after cancelBandwidthSwitch()), and record last fail time
-                    size_t failureIndex = mCurBandwidthIndex;
-                    mBandwidthItems.editItemAt(
-                            failureIndex).mLastFailureUs = ALooper::GetNowUs();
+                    if (uri.empty()
+                            || mFetcherInfos.valueFor(uri).mFetcher->isLiveStream()
+                            || err != ERROR_END_OF_STREAM) {
+                        size_t failureIndex = mCurBandwidthIndex;
+                        mBandwidthItems.editItemAt(
+                                failureIndex).mLastFailureUs = ALooper::GetNowUs();
+                    }
 
                     if (mSwitchInProgress) {
                         // if error happened when we switch to a variant, try fallback
@@ -820,7 +830,9 @@ void LiveSession::onMessageReceived(const sp<AMessage> &msg) {
                     mPacketSources.valueFor(
                             STREAMTYPE_SUBTITLES)->signalEOS(err);
 
-                    postError(err);
+                    if (err != ERROR_END_OF_STREAM) {
+                        postError(err);
+                    }
                     break;
                 }
 
@@ -856,9 +868,12 @@ void LiveSession::onMessageReceived(const sp<AMessage> &msg) {
                     CHECK(msg->findString("uri", &uri));
 
                     // mark new fetcher mToBeResumed
-                    ssize_t index = mFetcherInfos.indexOfKey(uri);
-                    if (index >= 0) {
-                        mFetcherInfos.editValueAt(index).mToBeResumed = true;
+                    {
+                        Mutex::Autolock autoLock(mFetcherLock);
+                        ssize_t index = mFetcherInfos.indexOfKey(uri);
+                        if (index >= 0) {
+                            mFetcherInfos.editValueAt(index).mToBeResumed = true;
+                        }
                     }
 
                     // temporarily disable packet sources to be swapped to prevent
@@ -899,6 +914,7 @@ void LiveSession::onMessageReceived(const sp<AMessage> &msg) {
                             // continue until the timestamps found in msg, which is stored by the
                             // new fetcher to indicate where the new variant has started buffering.
                             ALOGV("finish switch with resumeUntilAsync");
+                            Mutex::Autolock autoLock(mFetcherLock);
                             for (size_t i = 0; i < mFetcherInfos.size(); i++) {
                                 const FetcherInfo &info = mFetcherInfos.valueAt(i);
                                 if (info.mToBeRemoved) {
@@ -906,6 +922,7 @@ void LiveSession::onMessageReceived(const sp<AMessage> &msg) {
                                 }
                             }
                         }
+                        setPreferredBandwidthSwitch(false);
                     } else {
                         // playback time passed startAt time
                         if (switchUp) {

@@ -373,10 +373,9 @@ fcc0,1900,verified,src/nvidia/unnamed/c000_0.c,CudaDriverHr_fcc0
 18780,96,verified,src/nvidia/cuda_driver_misc_helpers_impl.c,cuda_driver_misc_helpers_18780
 187e0,68,verified,src/nvidia/cuda_driver_misc_helpers_impl.c,cuda_driver_misc_helpers_187e0
 18830,92,verified,src/nvidia/cuda_driver_misc_helpers_impl.c,cuda_driver_misc_helpers_18830
-18890,288,disputed,src/nvidia/cuda_driver_misc_helpers_impl.c,cuda_driver_misc_helpers_18890
+18890,288,verified,src/nvidia/cuda_driver_misc_helpers_impl.c,cuda_driver_misc_helpers_18890
 189b0,288,verified,src/nvidia/cuda_driver_misc_helpers_impl.c,cuda_driver_misc_helpers_189b0
 18ad0,124,verified,src/nvidia/cuda_driver_misc_helpers_impl.c,cuda_driver_misc_helpers_18ad0
-18b50,100,verified,src/nvidia/cuda_driver_misc_helpers_impl.c,cuda_driver_misc_helpers_18b50
 18bc0,16,verified,src/nvidia/cuda_driver_misc_helpers_impl.c,cuda_driver_misc_helpers_18bc0
 18bd0,1012,verified,src/nvidia/cuda_driver_misc_helpers_impl.c,cuda_driver_misc_helpers_18bd0
 18fe0,328,verified,src/nvidia/cuda_driver_misc_helpers_impl.c,cuda_driver_misc_helpers_18fe0
@@ -791,7 +790,7 @@ fcc0,1900,verified,src/nvidia/unnamed/c000_0.c,CudaDriverHr_fcc0
 31520,272,verified,src/nvidia/cuda_driver_node_impl.cpp,_Z35cuGraphBatchMemOpNodeSetParams_implmP24CudaBatchMemOpNodeParams
 31630,188,verified,src/nvidia/cuda_driver_node_impl.cpp,_Z39cuGraphExecBatchMemOpNodeSetParams_implmmP24CudaBatchMemOpNodeParams
 316f0,376,verified,src/nvidia/cuda_driver_unplaced_2.c,cuda_driver_316f0
-31870,464,verified,src/nvidia/unplaced_24.c,nvidia_31870
+31870,1348,verified,src/nvidia/unplaced_24.c,nvidia_31870
 31dc0,348,verified,src/nvidia/unplaced_24.c,nvidia_31dc0
 32230,424,verified,src/nvidia/cuda_driver_unplaced_2.c,cuda_driver_32230
 32540,276,verified,src/nvidia/cuda_driver_object_impl.cpp,_Z35cuGraphConditionalHandleCreate_implmmmjj
@@ -916,6 +915,7 @@ fcc0,1900,verified,src/nvidia/unnamed/c000_0.c,CudaDriverHr_fcc0
 39e80,536,verified,src/nvidia/cuda_driver_unplaced_2.c,cuda_driver_39e80
 3a0a0,268,verified,src/nvidia/cuda_driver_resource_impl.cpp,_Z34cuMemGetHandleForAddressRange_implmmmjm
 3a1b0,192,verified,src/nvidia/unnamed/c000_1.c,CudaDriverHr_3a1b0
+3a270,204,verified,src/nvidia/unnamed/c000_1.c,CudaDriverHr_3a270
 3a340,308,verified,src/nvidia/unnamed/c000_1.c,CudaDriverHr_3a340
 3a490,120,verified,src/nvidia/cuda_driver_unplaced_2.c,cuda_driver_3a490
 3a510,1160,verified,src/nvidia/unnamed/c000_2.c,CudaDriverHr_3a510
@@ -1236,7 +1236,7 @@ fcc0,1900,verified,src/nvidia/unnamed/c000_0.c,CudaDriverHr_fcc0
 4d7e0,96,verified,src/nvidia/unnamed/c000_1.c,CudaDriverHr_4d7e0
 4d860,164,verified,src/nvidia/cuda_driver_unplaced_2.c,cuda_driver_4d860
 4d910,488,verified,src/nvidia/unnamed/o000_0.c,CudaDriverHr_4d910
-4db20,528,verified,src/nvidia/cuda_driver_unplaced_2.c,cuda_driver_4db20
+4db20,528,disputed,src/nvidia/cuda_driver_unplaced_2.c,cuda_driver_4db20
 4dd40,196,verified,src/nvidia/unnamed/c000_1.c,CudaDriverHr_4dd40
 4de20,196,verified,src/nvidia/unplaced_21.c,nvidia_4de20
 4df00,300,verified,src/nvidia/unnamed/c000_1.c,CudaDriverHr_4df00
@@ -1424,9 +1424,9 @@ fcc0,1900,verified,src/nvidia/unnamed/c000_0.c,CudaDriverHr_fcc0
 59490,244,verified,src/nvidia/unnamed/c000_2.c,CudaDriverHr_59490
 595a0,360,verified,src/nvidia/cuda_driver_unplaced_2.c,cuda_driver_595a0
 59730,224,verified,src/nvidia/unnamed/c000_2.c,CudaDriverHr_59730
-59820,348,disputed,src/nvidia/unplaced_24.c,nvidia_59820
+59820,348,verified,src/nvidia/unplaced_24.c,nvidia_59820
 599a0,160,verified,src/nvidia/unnamed/c000_2.c,CudaDriverHr_599a0
-59a40,656,verified,src/nvidia/cuda_driver_unplaced_2.c,cuda_driver_59a40
+59a40,656,disputed,src/nvidia/cuda_driver_unplaced_2.c,cuda_driver_59a40
 59ce0,824,verified,src/nvidia/cuda_driver_unplaced_2.c,cuda_driver_59ce0
 5a060,196,verified,src/nvidia/cuda_driver_unplaced_2.c,cuda_driver_5a060
 5a140,212,verified,src/nvidia/unnamed/c000_2.c,CudaDriverHr_5a140
@@ -1609,7 +1609,7 @@ fcc0,1900,verified,src/nvidia/unnamed/c000_0.c,CudaDriverHr_fcc0
 61ea0,340,verified,src/nvidia/cuda_driver_unplaced_3.c,cuda_driver_61ea0
 62000,304,verified,src/nvidia/unnamed/c000_2.c,CudaDriverHr_62000
 62140,140,verified,src/nvidia/cuda_driver_unplaced_3.c,cuda_driver_62140
-621d0,456,verified,src/nvidia/cuda_driver_unplaced_3.c,cuda_driver_621d0
+621d0,456,disputed,src/nvidia/cuda_driver_unplaced_3.c,cuda_driver_621d0
 626e0,156,verified,src/nvidia/unnamed/c000_2.c,CudaDriverHr_626e0
 62780,12,verified,src/nvidia/unnamed/w000_0.c,CudaDriverHr_62780
 62790,308,verified,src/nvidia/unnamed/c000_2.c,CudaDriverHr_62790
@@ -1839,7 +1839,7 @@ fcc0,1900,verified,src/nvidia/unnamed/c000_0.c,CudaDriverHr_fcc0
 6c700,444,verified,src/nvidia/cuda_driver_unplaced_3.c,cuda_driver_6c700
 6c8c0,500,verified,src/nvidia/unnamed/c000_2.c,CudaDriverHr_6c8c0
 6cac0,680,verified,src/nvidia/unnamed/c000_2.c,CudaDriverHr_6cac0
-6cd90,196,verified,src/nvidia/unnamed/o000_0.c,CudaDriverHr_6cd90
+6cd90,196,disputed,src/nvidia/unnamed/o000_0.c,CudaDriverHr_6cd90
 6ce60,336,verified,src/nvidia/unplaced_35.c,nvidia_6ce60
 6cfc0,4,verified,src/nvidia/cuda_driver_stubs.cpp,_Z20CudaDriverStub_6cfc0v
 6cfd0,228,verified,src/nvidia/cuda_driver_unplaced_3.c,cuda_driver_6cfd0
@@ -1868,7 +1868,7 @@ fcc0,1900,verified,src/nvidia/unnamed/c000_0.c,CudaDriverHr_fcc0
 6f3d0,760,disputed,src/nvidia/cuda_driver_unplaced_3.c,cuda_driver_6f3d0
 6f720,344,verified,src/nvidia/unplaced_27.c,nvidia_6f720
 6f880,796,verified,src/nvidia/unnamed/c000_2.c,CudaDriverHr_6f880
-6fbb0,324,verified,src/nvidia/unplaced_24.c,nvidia_6fbb0
+6fbb0,324,disputed,src/nvidia/unplaced_24.c,nvidia_6fbb0
 6fd00,152,verified,src/nvidia/unnamed/c000_2.c,CudaDriverHr_6fd00
 6fda0,8,verified,src/nvidia/cuda_driver_stubs.cpp,_Z20CudaDriverStub_6fda0v
 6fdb0,196,verified,src/nvidia/unnamed/c000_2.c,CudaDriverHr_6fdb0
@@ -1898,7 +1898,7 @@ fcc0,1900,verified,src/nvidia/unnamed/c000_0.c,CudaDriverHr_fcc0
 70fa0,120,verified,src/nvidia/unnamed/c001_0.c,CudaDriverHr_70fa0
 71020,292,verified,src/nvidia/unplaced_51.c,nvidia_71020
 71150,272,verified,src/nvidia/cuda_driver_unplaced_3.c,cuda_driver_71150
-71260,224,disputed,src/nvidia/unnamed/c001_0.c,CudaDriverHr_71260
+71260,224,verified,src/nvidia/unnamed/c001_0.c,CudaDriverHr_71260
 71340,228,verified,src/nvidia/unplaced_39.c,nvidia_71340
 71430,328,verified,src/nvidia/cuda_driver_unplaced_3.c,cuda_driver_71430
 71580,284,verified,src/nvidia/cuda_driver_unplaced_3.c,cuda_driver_71580
@@ -2154,6 +2154,7 @@ fcc0,1900,verified,src/nvidia/unnamed/c000_0.c,CudaDriverHr_fcc0
 84060,92,verified,src/nvidia/unnamed/c001_0.c,CudaDriverHr_84060
 840c0,912,verified,src/nvidia/unnamed/c001_0.c,CudaDriverHr_840c0
 84450,420,verified,src/nvidia/unplaced_56.c,nvidia_84450
+84600,420,verified,src/nvidia/unnamed/c001_0.c,CudaDriverHr_84600
 847c0,612,verified,src/nvidia/unplaced_35.c,nvidia_847c0
 84a40,888,verified,src/nvidia/cuda_driver_unplaced_3.c,cuda_driver_84a40
 84dc0,220,verified,src/nvidia/unnamed/c001_0.c,CudaDriverHr_84dc0
@@ -2221,7 +2222,7 @@ fcc0,1900,verified,src/nvidia/unnamed/c000_0.c,CudaDriverHr_fcc0
 8a9e0,188,verified,src/nvidia/unnamed/c001_0.c,CudaDriverHr_8a9e0
 8aaa0,56,verified,src/nvidia/cuda_driver_helpers.cpp,_Z23CudaDriverRoutine_8aaa0mm
 8aae0,20,verified,src/nvidia/unplaced_51.c,nvidia_8aae0
-8ab00,20,disputed,src/nvidia/unplaced_57.c,nvidia_8ab00
+8ab00,20,verified,src/nvidia/unplaced_57.c,nvidia_8ab00
 8ab20,148,verified,src/nvidia/unnamed/c001_0.c,CudaDriverHr_8ab20
 8abc0,64,verified,src/nvidia/unnamed/c001_0.c,CudaDriverHr_8abc0
 8ac00,168,verified,src/nvidia/unnamed/c001_0.c,CudaDriverHr_8ac00
@@ -2722,7 +2723,7 @@ b0cd0,16,verified,src/nvidia/unnamed/w000_0.c,CudaDriverHr_b0cd0
 b0ce0,16,verified,src/nvidia/unnamed/w000_0.c,CudaDriverHr_b0ce0
 b0cf0,288,verified,src/nvidia/unnamed/c001_2.c,CudaDriverHr_b0cf0
 b0e10,288,verified,src/nvidia/unnamed/c001_2.c,CudaDriverHr_b0e10
-b0f30,312,verified,src/nvidia/unplaced_24.c,nvidia_b0f30
+b0f30,396,verified,src/nvidia/unplaced_24.c,nvidia_b0f30
 b10c0,772,verified,src/nvidia/unnamed/c001_2.c,CudaDriverHr_b10c0
 b1560,720,verified,src/nvidia/unnamed/c001_2.c,CudaDriverHr_b1560
 b1860,756,verified,src/nvidia/unnamed/c001_2.c,CudaDriverHr_b1860
@@ -2941,6 +2942,7 @@ c3ef0,40,verified,src/nvidia/unnamed/c001_2.c,CudaDriverHr_c3ef0
 c3f20,112,verified,src/nvidia/unnamed/c001_6.c,CudaDriverHr_c3f20
 c3f90,28,verified,src/nvidia/unnamed/c001_2.c,CudaDriverHr_c3f90
 c3fb0,304,verified,src/nvidia/unnamed/c001_2.c,CudaDriverHr_c3fb0
+c40e0,760,verified,src/nvidia/unnamed/c001_2.c,CudaDriverHr_c40e0
 c43e0,336,verified,src/nvidia/unnamed/c001_4.c,CudaDriverHr_c43e0
 c4540,364,verified,src/nvidia/cuda_driver_unplaced_5.c,cuda_driver_c4540
 c46c0,164,verified,src/nvidia/unnamed/c001_6.c,CudaDriverHr_c46c0
@@ -2959,7 +2961,7 @@ c61e0,756,verified,src/nvidia/cuda_driver_unplaced_5.c,cuda_driver_c61e0
 c64e0,208,verified,src/nvidia/cuda_driver_unplaced_5.c,cuda_driver_c64e0
 c65b0,100,verified,src/nvidia/unnamed/c001_2.c,CudaDriverHr_c65b0
 c6620,228,verified,src/nvidia/unnamed/c001_6.c,CudaDriverHr_c6620
-c6720,4212,verified,src/nvidia/unnamed/c001_6.c,CudaDriverHr_c6720
+c6720,4352,disputed,src/nvidia/unnamed/c001_6.c,CudaDriverHr_c6720
 c7900,588,verified,src/nvidia/cuda_driver_unplaced_5.c,cuda_driver_c7900
 c7b70,148,verified,src/nvidia/unnamed/c001_2.c,CudaDriverHr_c7b70
 c7c10,68,verified,src/nvidia/unnamed/c001_2.c,CudaDriverHr_c7c10
@@ -3190,7 +3192,7 @@ e4ea0,1928,verified,src/nvidia/unplaced_16.c,nvidia_e4ea0
 e5650,596,verified,src/nvidia/cuda_driver_unplaced_6.c,cuda_driver_e5650
 e58b0,164,verified,src/nvidia/unnamed/c002_1.c,CudaDriverHr_e58b0
 e5960,152,verified,src/nvidia/unnamed/c002_0.c,CudaDriverHr_e5960
-e5a00,452,disputed,src/nvidia/unplaced_39.c,nvidia_e5a00
+e5a00,452,verified,src/nvidia/unplaced_39.c,nvidia_e5a00
 e5bd0,160,verified,src/nvidia/unnamed/c002_0.c,CudaDriverHr_e5bd0
 e5c70,168,verified,src/nvidia/unnamed/c002_0.c,CudaDriverHr_e5c70
 e5d20,344,verified,src/nvidia/unnamed/c002_0.c,CudaDriverHr_e5d20
@@ -3308,7 +3310,7 @@ f1460,16,verified,src/nvidia/cuda_driver_stubs_forwarders.cpp,_Z20CudaDriverStub
 f1470,16,verified,src/nvidia/cuda_driver_stubs_forwarders.cpp,_Z20CudaDriverStub_f1470m
 f1480,128,verified,src/nvidia/unnamed/c002_0.c,CudaDriverHr_f1480
 f1520,116,verified,src/nvidia/unnamed/c002_0.c,CudaDriverHr_f1520
-f19e0,532,verified,src/nvidia/unnamed/c002_0.c,CudaDriverHr_f19e0
+f19e0,532,disputed,src/nvidia/unnamed/c002_0.c,CudaDriverHr_f19e0
 f1d70,196,verified,src/nvidia/cuda_driver_unplaced_6.c,cuda_driver_f1d70
 f1e40,80,verified,src/nvidia/unnamed/c002_0.c,CudaDriverHr_f1e40
 f1e90,104,verified,src/nvidia/unnamed/c002_0.c,CudaDriverHr_f1e90
@@ -3632,7 +3634,7 @@ ff600,3424,verified,src/nvidia/unplaced_21.c,nvidia_ff600
 10e240,80,verified,src/nvidia/unnamed/c002_1.c,CudaDriverHr_10e240
 10e2a0,244,verified,src/nvidia/unnamed/c002_3.c,CudaDriverHr_10e2a0
 10e3a0,48,verified,src/nvidia/cuda_driver_predicates.cpp,_Z24CudaDriverRoutine_10e3a0mm
-10e3d0,224,verified,src/nvidia/cuda_driver_predicates_impl.c,cuda_driver_predicates_10e3d0
+10e3d0,224,disputed,src/nvidia/cuda_driver_predicates_impl.c,cuda_driver_predicates_10e3d0
 10e4b0,112,verified,src/nvidia/cuda_driver_predicates_impl.c,cuda_driver_predicates_10e4b0
 10e520,248,verified,src/nvidia/unplaced_35.c,nvidia_10e520
 10e620,100,verified,src/nvidia/cuda_driver_predicates_impl.c,cuda_driver_predicates_10e620
@@ -3948,6 +3950,7 @@ ff600,3424,verified,src/nvidia/unplaced_21.c,nvidia_ff600
 122ee0,92,verified,src/nvidia/unnamed/c002_1.c,CudaDriverHr_122ee0
 122f40,80,verified,src/nvidia/unnamed/c002_1.c,CudaDriverHr_122f40
 122fe0,144,verified,src/nvidia/unnamed/c002_1.c,CudaDriverHr_122fe0
+123080,360,verified,src/nvidia/unnamed/c002_1.c,CudaDriverHr_123080
 1231f0,908,verified,src/nvidia/cuda_driver_unplaced_8.c,cuda_driver_1231f0
 123580,108,verified,src/nvidia/unnamed/c002_1.c,CudaDriverHr_123580
 1235f0,120,verified,src/nvidia/unnamed/c002_1.c,CudaDriverHr_1235f0
@@ -3982,6 +3985,7 @@ ff600,3424,verified,src/nvidia/unplaced_21.c,nvidia_ff600
 125990,316,verified,src/nvidia/unnamed/c002_2.c,CudaDriverHr_125990
 125af0,88,verified,src/nvidia/unnamed/c002_2.c,CudaDriverHr_125af0
 125b50,160,verified,src/nvidia/unnamed/c002_2.c,CudaDriverHr_125b50
+125bf0,112,verified,src/nvidia/unnamed/c002_2.c,CudaDriverHr_125bf0
 125c60,56,verified,src/nvidia/unnamed/c002_2.c,CudaDriverHr_125c60
 125ca0,76,verified,src/nvidia/unnamed/c002_2.c,CudaDriverHr_125ca0
 125cf0,144,verified,src/nvidia/unnamed/c002_2.c,CudaDriverHr_125cf0
@@ -6490,7 +6494,7 @@ ff600,3424,verified,src/nvidia/unplaced_21.c,nvidia_ff600
 1c27d0,28,verified,src/nvidia/unnamed/c003_1.c,CudaDriverHr_1c27d0
 1c27f0,96,verified,src/nvidia/unnamed/c003_1.c,CudaDriverHr_1c27f0
 1c2850,128,verified,src/nvidia/unnamed/c003_1.c,CudaDriverHr_1c2850
-1c28e0,312,disputed,src/nvidia/unnamed/c003_1.c,CudaDriverHr_1c28e0
+1c28e0,316,verified,src/nvidia/unnamed/c003_1.c,CudaDriverHr_1c28e0
 1c2a40,40,verified,src/nvidia/unnamed/c003_1.c,CudaDriverHr_1c2a40
 1c2a70,152,verified,src/nvidia/unnamed/c003_1.c,CudaDriverHr_1c2a70
 1c2b10,244,verified,src/nvidia/cuda_driver_unplaced_9.c,cuda_driver_1c2b10
@@ -6578,7 +6582,7 @@ ff600,3424,verified,src/nvidia/unplaced_21.c,nvidia_ff600
 1c80d0,712,verified,src/nvidia/unplaced_16.c,nvidia_1c80d0
 1c83e0,8,verified,src/nvidia/cuda_driver_stubs.cpp,_Z21CudaDriverStub_1c83e0v
 1c8400,716,verified,src/nvidia/unnamed/c003_2.c,CudaDriverHr_1c8400
-1c86f0,392,verified,src/nvidia/unnamed/o001_0.c,CudaDriverHr_1c86f0
+1c86f0,392,disputed,src/nvidia/unnamed/o001_0.c,CudaDriverHr_1c86f0
 1c8880,16,verified,src/nvidia/unnamed/w000_1.c,CudaDriverHr_1c8880
 1c8890,16,verified,src/nvidia/unnamed/w000_1.c,CudaDriverHr_1c8890
 1c88a0,20,verified,src/nvidia/unnamed/w000_1.c,CudaDriverHr_1c88a0
@@ -6697,7 +6701,7 @@ ff600,3424,verified,src/nvidia/unplaced_21.c,nvidia_ff600
 1cbe80,64,verified,src/nvidia/unnamed/c003_2.c,CudaDriverHr_1cbe80
 1cbec0,180,verified,src/nvidia/unnamed/c003_2.c,CudaDriverHr_1cbec0
 1cbf80,1308,verified,src/nvidia/unnamed/c003_2.c,CudaDriverHr_1cbf80
-1cc4e0,400,disputed,src/nvidia/unplaced_35.c,nvidia_1cc4e0
+1cc4e0,428,verified,src/nvidia/unplaced_35.c,nvidia_1cc4e0
 1cc6c0,468,verified,src/nvidia/unnamed/o001_0.c,CudaDriverHr_1cc6c0
 1cc8f0,48,verified,src/nvidia/unplaced_16.c,nvidia_1cc8f0
 1cc920,164,verified,src/nvidia/unnamed/c003_2.c,CudaDriverHr_1cc920
@@ -6823,6 +6827,7 @@ ff600,3424,verified,src/nvidia/unplaced_21.c,nvidia_ff600
 1d4a40,356,verified,src/nvidia/unnamed/c003_2.c,CudaDriverHr_1d4a40
 1d4bb0,40,verified,src/nvidia/unnamed/c003_2.c,CudaDriverHr_1d4bb0
 1d4be0,92,verified,src/nvidia/unnamed/c003_2.c,CudaDriverHr_1d4be0
+1d4c40,128,verified,src/nvidia/unnamed/c003_2.c,CudaDriverHr_1d4c40
 1d4cc0,300,verified,src/nvidia/cuda_driver_unplaced_9.c,cuda_driver_1d4cc0
 1d4df0,648,verified,src/nvidia/cuda_driver_unplaced_9.c,cuda_driver_1d4df0
 1d5080,72,verified,src/nvidia/unnamed/c003_2.c,CudaDriverHr_1d5080
@@ -6929,6 +6934,7 @@ ff600,3424,verified,src/nvidia/unplaced_21.c,nvidia_ff600
 1dc330,8,verified,src/nvidia/cuda_driver_stubs.cpp,_Z21CudaDriverStub_1dc330m
 1dc340,552,verified,src/nvidia/unnamed/c003_3.c,CudaDriverHr_1dc340
 1dc590,28,verified,src/nvidia/unnamed/c003_3.c,CudaDriverHr_1dc590
+1dc5c0,280,verified,src/nvidia/unnamed/c003_3.c,CudaDriverHr_1dc5c0
 1dc6e0,8,verified,src/nvidia/cuda_driver_stubs_forwarders.cpp,_Z21CudaDriverStub_1dc6e0m
 1dc6f0,36,verified,src/nvidia/cuda_driver_predicates.cpp,_Z24CudaDriverRoutine_1dc6f0m
 1dc720,104,verified,src/nvidia/cuda_driver_predicates_impl.c,cuda_driver_predicates_1dc720
@@ -6948,6 +6954,7 @@ ff600,3424,verified,src/nvidia/unplaced_21.c,nvidia_ff600
 1dca20,16,verified,src/nvidia/cuda_driver_helpers_impl.c,cuda_driver_helpers_1dca20
 1dca30,24,verified,src/nvidia/cuda_driver_helpers_impl.c,cuda_driver_helpers_1dca30
 1dca50,204,verified,src/nvidia/cuda_driver_helpers_impl.c,cuda_driver_helpers_1dca50
+1dcb20,264,verified,src/nvidia/cuda_driver_helpers_impl.c,cuda_driver_helpers_1dcb20
 1dce60,44,verified,src/nvidia/cuda_driver_helpers.cpp,_Z24CudaDriverRoutine_1dce60m
 1dcea0,340,verified,src/nvidia/unnamed/c003_3.c,CudaDriverHr_1dcea0
 1dd000,12,verified,src/nvidia/cuda_driver_stubs_thunks2.cpp,_Z21CudaDriverStub_1dd000mmm
@@ -7437,7 +7444,7 @@ ff600,3424,verified,src/nvidia/unplaced_21.c,nvidia_ff600
 1f41e0,68,verified,src/nvidia/unnamed/c004_0.c,CudaDriverHr_1f41e0
 1f4230,184,verified,src/nvidia/unnamed/c004_0.c,CudaDriverHr_1f4230
 1f42f0,284,verified,src/nvidia/cuda_driver_unplaced_10.c,cuda_driver_1f42f0
-1f4420,252,disputed,src/nvidia/unnamed/c004_0.c,CudaDriverHr_1f4420
+1f4420,276,verified,src/nvidia/unnamed/c004_0.c,CudaDriverHr_1f4420
 1f4550,8,verified,src/nvidia/cuda_driver_stubs.cpp,_Z21CudaDriverStub_1f4550v
 1f4560,448,verified,src/nvidia/unnamed/c004_0.c,CudaDriverHr_1f4560
 1f4720,8,verified,src/nvidia/cuda_driver_stubs.cpp,_Z21CudaDriverStub_1f4720v
@@ -8100,7 +8107,7 @@ ff600,3424,verified,src/nvidia/unplaced_21.c,nvidia_ff600
 2177f0,84,verified,src/nvidia/unnamed/c004_2.c,CudaDriverHr_2177f0
 217850,88,verified,src/nvidia/unplaced_41.c,nvidia_217850
 2178b0,56,verified,src/nvidia/unnamed/c004_2.c,CudaDriverHr_2178b0
-2178f0,296,verified,src/nvidia/unnamed/o001_0.c,CudaDriverHr_2178f0
+2178f0,296,disputed,src/nvidia/unnamed/o001_0.c,CudaDriverHr_2178f0
 217a20,236,verified,src/nvidia/unnamed/c004_2.c,CudaDriverHr_217a20
 217b30,332,verified,src/nvidia/unnamed/c004_2.c,CudaDriverHr_217b30
 217c80,244,verified,src/nvidia/unnamed/c004_2.c,CudaDriverHr_217c80
@@ -8297,7 +8304,7 @@ ff600,3424,verified,src/nvidia/unplaced_21.c,nvidia_ff600
 21ef40,16,verified,src/nvidia/unnamed/w000_1.c,CudaDriverHr_21ef40
 21ef60,100,verified,src/nvidia/unnamed/c004_3.c,CudaDriverHr_21ef60
 21efd0,56,verified,src/nvidia/unnamed/c004_3.c,CudaDriverHr_21efd0
-21f010,188,verified,src/nvidia/unplaced_35.c,nvidia_21f010
+21f010,188,disputed,src/nvidia/unplaced_35.c,nvidia_21f010
 21f0d0,36,verified,src/nvidia/unnamed/c004_3.c,CudaDriverHr_21f0d0
 21f100,48,verified,src/nvidia/unnamed/c004_3.c,CudaDriverHr_21f100
 21f130,40,verified,src/nvidia/cuda_driver_helpers2.cpp,_Z24CudaDriverRoutine_21f130mm
@@ -8649,7 +8656,7 @@ ff600,3424,verified,src/nvidia/unplaced_21.c,nvidia_ff600
 22f550,72,verified,src/nvidia/unnamed/c005_0.c,CudaDriverHr_22f550
 22f5a0,48,verified,src/nvidia/unnamed/c005_0.c,CudaDriverHr_22f5a0
 22f5d0,104,verified,src/nvidia/unnamed/c005_0.c,CudaDriverHr_22f5d0
-22f640,452,verified,src/nvidia/unplaced_24.c,nvidia_22f640
+22f640,500,verified,src/nvidia/unplaced_24.c,nvidia_22f640
 22f840,8,verified,src/nvidia/cuda_driver_stubs.cpp,_Z21CudaDriverStub_22f840v
 22f850,8,verified,src/nvidia/cuda_driver_stubs.cpp,_Z21CudaDriverStub_22f850v
 22f860,144,verified,src/nvidia/unnamed/c005_1.c,CudaDriverHr_22f860
@@ -8667,7 +8674,7 @@ ff600,3424,verified,src/nvidia/unplaced_21.c,nvidia_ff600
 230150,520,verified,src/nvidia/cuda_driver_unplaced_12.c,cuda_driver_230150
 2305d0,8,verified,src/nvidia/cuda_driver_stubs.cpp,_Z21CudaDriverStub_2305d0v
 2305e0,8,verified,src/nvidia/cuda_driver_stubs.cpp,_Z21CudaDriverStub_2305e0v
-230600,1976,verified,src/nvidia/unplaced_24.c,nvidia_230600
+230600,3524,verified,src/nvidia/unplaced_24.c,nvidia_230600
 2314c0,312,verified,src/nvidia/cuda_driver_unplaced_12.c,cuda_driver_2314c0
 231610,4,verified,src/nvidia/cuda_driver_stubs.cpp,_Z21CudaDriverStub_231610v
 231620,4,verified,src/nvidia/cuda_driver_stubs.cpp,_Z21CudaDriverStub_231620v

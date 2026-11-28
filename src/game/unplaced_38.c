@@ -12,7 +12,7 @@ extern __int64* game_g_frame_clock_ptr[3];
 extern __int64 fw_memory_g_heap_manager_ptr;
 extern __int64 ui_Manager_instance_;
 float TextBox_59d550(__int64, __int64);
-float ui_text_190a0c0(float*, __int64, float*, _QWORD*, __int64);
+_FLOAT2 ui_text_190a0c0(float*, __int64, float*, _QWORD*, __int64);
 void nn_mem_StandardAllocator_Free(__int64, __int64);
 void game_156c5d0(__int64 a1, __int64 a2, char a3);
 
@@ -30,6 +30,7 @@ void game_156c5d0(__int64 a1, __int64 a2, char a3)
   __int64 v11;
   float v12;
   float v13;
+  _FLOAT2 size;
   float v14;
   float v15;
   float v16;
@@ -40,48 +41,53 @@ void game_156c5d0(__int64 a1, __int64 a2, char a3)
     unsigned __int16 v20;
   } v19_;
   __int64 v21;
-  _QWORD v22[5];
-  int v23;
-  __int16 v24;
-  __int64 v25;
-  __int16 v26;
-  __int64 v27;
-  __int64 v28;
-  __int64 v29;
-  __int64 v30;
-  __int64 v31;
-  __int64 v32;
-  __int64 v33;
-  __int64 v34;
-  __int64 v35;
-  __int64 v36;
-  __int64 v37;
+  // The selector is one object on the stack, its filter reads the pair
+  // count at +0x88 and the mode at +0x8c.
+  struct {
+    _QWORD v22[5];
+    int v23;
+    __int16 v24;
+    __int64 v25 __attribute__((packed));
+    __int16 v26;
+    __int64 v27;
+    __int64 v28;
+    __int64 v29;
+    __int64 v30;
+    __int64 v31;
+    __int64 v32;
+    __int64 v33;
+    __int64 v34;
+    __int64 v35;
+    __int64 v36;
+    __int64 v37;
+  } v22_;
   float v38;
   _BYTE v39[8];
   float v40;
 
   v21 = 0;
-  v28 = -1;
-  v29 = -1;
-  v30 = -1;
-  v31 = -1;
-  v32 = -1;
-  v33 = -1;
-  v34 = -1;
-  v35 = -1;
-  v36 = -1;
-  v25 = 0;
-  v22[0] = GameData_2132270 + 2;
-  v22[1] = 0xFFFF0000FFFFFF00LL;
-  v22[2] = 0xFFFF0002FFFF0001LL;
-  v22[3] = 0xFFFF0005FFFF0004LL;
-  v22[4] = 0xFFFF0007FFFF0006LL;
-  v23 = -65528;
-  v24 = 3;
-  v26 = 16;
-  v37 = 13;
-  v27 = -4293853184LL;
-  TextSelector_19063a0((void*)(&v19_.v19), &v21, a2, a1, (__int64)v22, a3 & 1);
+  v22_.v28 = -1;
+  v22_.v29 = -1;
+  v22_.v30 = -1;
+  v22_.v31 = -1;
+  v22_.v32 = -1;
+  v22_.v33 = -1;
+  v22_.v34 = -1;
+  v22_.v35 = -1;
+  v22_.v36 = -1;
+  v22_.v25 = 0;
+  v22_.v22[0] = GameData_2132270 + 2;
+  v22_.v22[1] = 0xFFFF0000FFFFFF00LL;
+  v22_.v22[2] = 0xFFFF0002FFFF0001LL;
+  v22_.v22[3] = 0xFFFF0005FFFF0004LL;
+  v22_.v22[4] = 0xFFFF0007FFFF0006LL;
+  v22_.v23 = -65528;
+  v22_.v24 = 3;
+  v22_.v26 = 16;
+  v22_.v37 = 13;
+  v22_.v27 = -4293853184LL;
+  TextSelector_19063a0((void*)(&v19_.v19), &v21, a2, a1, (__int64)v22_.v22,
+                       a3 & 1);
   v4 = v19_.v19;
   v5 = *game_g_frame_clock_ptr[0];
   if (v19_.v19 != 0) {
@@ -121,13 +127,15 @@ void game_156c5d0(__int64 a1, __int64 a2, char a3)
     *(_QWORD*)(a1 + 264) = v8;
   }
   Registration_a48280(*GameData_212eb78[0], a1);
-  v12 = ui_text_190a0c0(&v40, (__int64)v39, &v38, (_QWORD*)a1,
-                        *(_QWORD*)(a1 + 216));
+  size = ui_text_190a0c0(&v40, (__int64)v39, &v38, (_QWORD*)a1,
+                         *(_QWORD*)(a1 + 216));
+  v12 = size.f[0];
+  v13 = size.f[1];
   v14 = *(float*)(a1 + 248);
-  v22[0] = __PAIR64__(LODWORD(v13), LODWORD(v12));
+  v22_.v22[0] = __PAIR64__(LODWORD(v13), LODWORD(v12));
   if (vabds_f32(v12, v14) > 0x1.0000000000000p-23f ||
       vabds_f32(v13, *(float*)(a1 + 252)) > 0x1.0000000000000p-23f) {
-    TextBox_59d550(a1, (__int64)v22);
+    TextBox_59d550(a1, (__int64)v22_.v22);
     v15 = v38;
     v16 = *(float*)(a1 + 260);
     v17 = *(_WORD*)(a1 + 276) & 4;

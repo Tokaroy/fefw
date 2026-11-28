@@ -1443,7 +1443,7 @@ __int64 CudaDriverHr_85800(unsigned int* a1, unsigned int a2, _QWORD* a3,
   return result;
 }
 
-unsigned __int64 CudaDriverHr_87d10(_DWORD* a1)
+unsigned __int128 CudaDriverHr_87d10(_DWORD* a1)
 {
   int v1;
   int v3;
@@ -1471,6 +1471,7 @@ unsigned __int64 CudaDriverHr_87d10(_DWORD* a1)
   int v30;
   int v31;
   char v32;
+  unsigned __int64 v33;
 
   v1 = a1[3];
   v3 = CudaDriverRoutine_87a10(v1, a1[4]);
@@ -1529,9 +1530,11 @@ unsigned __int64 CudaDriverHr_87d10(_DWORD* a1)
       v28 = v3 <= 3;
       if (v3 <= 3) {
         v11 = v31;
+        v33 = v3 == 1 || v3 == 2 ? 32 : 0;
       }
       else {
         v11 = v30;
+        v33 = v3 == 4 || v3 == 8 || v3 == 16 ? 16 : 0;
       }
       goto LABEL_93;
     }
@@ -1543,6 +1546,7 @@ unsigned __int64 CudaDriverHr_87d10(_DWORD* a1)
     LABEL_14:
       v11 = 0;
       v12 = 0;
+      v33 = 0;
     LABEL_96:
       if ((unsigned int)(unsigned __int8)v1 - 145 >= 0xE) {
         v32 = 0;
@@ -1550,8 +1554,10 @@ unsigned __int64 CudaDriverHr_87d10(_DWORD* a1)
       else {
         v32 = 2;
       }
-      return (unsigned int)(v12 << v32) |
-             ((unsigned __int64)(unsigned int)(v11 << v32) << 32);
+      // x1 carries a third value that is not scaled by the shift.
+      return ((unsigned int)(v12 << v32) |
+              ((unsigned __int64)(unsigned int)(v11 << v32) << 32)) |
+             (unsigned __int128)v33 << 64;
     }
   }
   if (v3 == 16) {
@@ -1595,9 +1601,11 @@ unsigned __int64 CudaDriverHr_87d10(_DWORD* a1)
   v28 = v3 <= 3;
   if (v3 <= 3) {
     v11 = v26;
+    v33 = v3 == 1 || v3 == 2;
   }
   else {
     v11 = v24;
+    v33 = v3 == 4 || v3 == 8 || v3 == 16;
   }
 LABEL_93:
   if (v28) {

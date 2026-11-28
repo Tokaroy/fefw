@@ -103,12 +103,15 @@ __int64 nvidia_dlss_rel_source_features_dlaa_863c0(_QWORD* a1, __int64* a2,
       do {
         *(_BYTE*)v17 = 0;
         v17 = (_QWORD*)((char*)v17 + 1);
+        // Keeps clang from turning the loops into memset calls.
+        __asm__ volatile("" : "+r"(v17));
         --v15;
       } while (v15 != 0);
     }
     if ((unsigned __int64)(v11 - v10) <= 0xFFFFFFFFFFFFFFF8LL) {
       do {
         *v17++ = 0;
+        __asm__ volatile("" : "+r"(v17));
       } while (v17 != v14);
     }
     result = *a4;

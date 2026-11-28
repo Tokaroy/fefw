@@ -20,6 +20,7 @@ __int64 nn_gs_WaitNativeSync_plt(__int64);
 __int64 nn_os_SdkMutexType_Lock_plt(_QWORD);
 __int64 nn_os_SdkMutexType_Unlock_plt(_QWORD);
 __int64 nn_os_SdkRecursiveMutexType_Lock_plt(__int64);
+__int64 nn_os_SdkRecursiveMutexType_Unlock_plt(void* this_);
 __int64 nn_vi2_5e65a0(__int64, unsigned int);
 extern _DWORD SdkData_c773a8[3];
 extern _UNKNOWN nn_chat_gsv_detail_g_DisplaySession;
@@ -136,7 +137,7 @@ __int64 nn_chat_6b3bf0(unsigned int a1, int a2)
     nn_diag_detail_AbortImpl_plt_858db0((__int64)v7);
   }
   v4 = v8[0];
-  _runlock_0_0((void*)SdkData_e88fe8);
+  nn_os_SdkRecursiveMutexType_Unlock_plt((void*)SdkData_e88fe8);
   if (v4 != 1) {
     return 0;
   }
@@ -222,7 +223,7 @@ __int64 nn_chat_6b43c0(_QWORD* a1, unsigned int a2, unsigned int a3,
   *((_BYTE*)a1 + 152) = 0;
   *((_BYTE*)a1 + 176) = 0;
   *((_BYTE*)a1 + 200) = 0;
-  return _runlock_0_0((void*)SdkData_e88fe8);
+  return nn_os_SdkRecursiveMutexType_Unlock_plt((void*)SdkData_e88fe8);
 }
 
 __int64 nn_chat_6b4550(unsigned __int64 a1)
@@ -299,7 +300,7 @@ LABEL_12:
   nn_gs_WaitNativeSync_plt((__int64)v8);
   nn_chat_gsv_DestroyMetadataPool_plt(a1 + 64);
   nn_chat_gsv_DestroyImagePool_plt(a1);
-  return _runlock_0_0((void*)SdkData_e88fe8);
+  return nn_os_SdkRecursiveMutexType_Unlock_plt((void*)SdkData_e88fe8);
 }
 
 __int64 nn_chat_6b73c0(__int64 a1, unsigned int a2)

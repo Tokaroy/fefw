@@ -636,8 +636,11 @@ game_hub_CharacterSituation_Rebuild(__int64 a1, _DWORD* a2)
   _QWORD* v269;
   char* v270;
   bool v271;
-  char* v272;
-  char* v273;
+  struct {
+    char* v272;
+    char* v273;
+    char gap16_[8];
+  } v272_;
   _QWORD* v274;
 
   if (*a2 == 1 && (*(_BYTE*)(a1 + 80) & 1) == 0 && *(_BYTE*)(a1 + 81) == 0) {
@@ -922,18 +925,18 @@ game_hub_CharacterSituation_Rebuild(__int64 a1, _DWORD* a2)
           }
           LocatorDispos_db43e0((void*)(&f_.v258), *(_QWORD*)GameData_212ec00,
                                v63, v61, v66, v67);
-          v28 =
-              (game_hub_f96800((void*)(&v272), v41, &f_.v258), (void*)(&v272));
-          v69 = v272;
-          v70 = v273;
-          if (v273 == v272) {
+          v28 = (game_hub_f96800((void*)(&v272_.v272), v41, &f_.v258),
+                 (void*)(&v272_.v272));
+          v69 = v272_.v272;
+          v70 = v272_.v273;
+          if (v272_.v273 == v272_.v272) {
             k = (_QWORD*)fw_memory_g_heap_manager_ptr;
-            if (v272 == nullptr) {
+            if (v272_.v272 == nullptr) {
               goto LABEL_287;
             }
           LABEL_277:
-            v155 = v273;
-            if (v69 == v273) {
+            v155 = v272_.v273;
+            if (v69 == v272_.v273) {
               goto LABEL_284;
             }
             do {
@@ -946,15 +949,15 @@ game_hub_CharacterSituation_Rebuild(__int64 a1, _DWORD* a2)
               }
               v155 -= 16;
             } while (v155 != v69);
-            v273 = v69;
-            if (v272 != nullptr) {
+            v272_.v273 = v69;
+            if (v272_.v272 != nullptr) {
             LABEL_284:
               v157 = 128;
               if (*(_QWORD*)(*k + 200LL) == 0) {
                 v157 = 56;
               }
-              v68 =
-                  nn_mem_StandardAllocator_Free_alt1(*k + v157, (_QWORD)(v272));
+              v68 = nn_mem_StandardAllocator_Free_alt1(*k + v157,
+                                                       (_QWORD)(v272_.v272));
             }
             goto LABEL_287;
           }
@@ -997,8 +1000,8 @@ game_hub_CharacterSituation_Rebuild(__int64 a1, _DWORD* a2)
                 v79 = v56[1];
               }
               v28 = (_QWORD*)SpineModel_64dde0(&v265, v78, v79);
-              v69 = v272;
-              v70 = v273;
+              v69 = v272_.v272;
+              v70 = v272_.v273;
             }
             else if ((v73 & 1) != 0) {
               v28 = (_QWORD*)GameRoutine_64df20(&v265, v56[2], v56[1]);
@@ -1474,8 +1477,8 @@ game_hub_CharacterSituation_Rebuild(__int64 a1, _DWORD* a2)
             v68 = nn_mem_StandardAllocator_Free_alt1(*k + v154,
                                                      (_QWORD)(f_.v264));
           }
-          v69 = v272;
-          if (v272 != nullptr) {
+          v69 = v272_.v272;
+          if (v272_.v272 != nullptr) {
             goto LABEL_277;
           }
         LABEL_287:
@@ -1584,11 +1587,11 @@ game_hub_CharacterSituation_Rebuild(__int64 a1, _DWORD* a2)
     }
     do {
       v173 = *v171++;
-      v272 = v173;
+      v272_.v272 = v173;
       if (v261 == nullptr) {
         GameRoutine_60a310(0, v168, v169);
       }
-      (*(void (**)(__int64*, char**))(*v261 + 48))(v261, &v272);
+      (*(void (**)(__int64*, char**))(*v261 + 48))(v261, &v272_.v272);
     } while (v171 != (char**)v172);
     v170 = v261;
     if (v261 == &f_.v258) {
@@ -1720,9 +1723,10 @@ game_hub_CharacterSituation_Rebuild(__int64 a1, _DWORD* a2)
               }
             }
           }
+          // The ldr s1 of the original clears the upper lane.
           if (v202 == v201 ||
               (LANES128(v209).n128_u64[0] = *(_QWORD*)(v200 + 392),
-               LANES64(v182).n64_u32[0] = *(_DWORD*)(v200 + 400),
+               LANES64(v182).n64_u64[0] = *(_DWORD*)(v200 + 400),
                *(float32x2_t*)&LANES128(v209).n128_i8[8] = v182,
                v210 = vsubq_f32(v209, v202[2]), v211 = vmulq_f32(v210, v210),
                LANES64(v182).n64_u64[0] =
@@ -1792,6 +1796,7 @@ game_hub_CharacterSituation_Rebuild(__int64 a1, _DWORD* a2)
         if (v219 != 0) {
           v220 = *(v218 - 3);
           if (v219 == v220) {
+            v224 = v219;
             goto LABEL_397;
           }
           v221 = *(v218 - 3);
@@ -1858,6 +1863,7 @@ game_hub_CharacterSituation_Rebuild(__int64 a1, _DWORD* a2)
         if (v230 != 0) {
           v231 = *(_QWORD*)(v229 - 24);
           if (v230 == v231) {
+            v235 = v230;
             goto LABEL_426;
           }
           v232 = *(_QWORD*)(v229 - 24);
@@ -1924,6 +1930,7 @@ game_hub_CharacterSituation_Rebuild(__int64 a1, _DWORD* a2)
         if (v241 != 0) {
           v242 = *(_QWORD*)(v240 - 24);
           if (v241 == v242) {
+            v246 = v241;
             goto LABEL_455;
           }
           v243 = *(_QWORD*)(v240 - 24);

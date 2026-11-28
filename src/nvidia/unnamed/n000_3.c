@@ -1367,7 +1367,12 @@ LABEL_10:
   return v6;
 }
 
-__int64 NgxHr_bdbf0(__int64 a1, __int64 a2, unsigned int a3, char a4)
+typedef struct {
+  __int64 state;
+  __int64 offset;
+} NgxHr_StreamPos;
+
+NgxHr_StreamPos NgxHr_bdbf0(__int64 a1, __int64 a2, unsigned int a3, char a4)
 {
   unsigned __int64 v4;
   unsigned __int64 v5;
@@ -1382,7 +1387,7 @@ __int64 NgxHr_bdbf0(__int64 a1, __int64 a2, unsigned int a3, char a4)
     v4 = v5;
   }
   if ((a4 & 0x18) == 0 || a3 == 1 && (a4 & 0x18) == 0x18) {
-    return 0;
+    return (NgxHr_StreamPos){0, -1};
   }
   if (v4 == 0) {
     v8 = 0;
@@ -1392,7 +1397,7 @@ __int64 NgxHr_bdbf0(__int64 a1, __int64 a2, unsigned int a3, char a4)
   LABEL_18:
     v9 = a3 + a2;
     if (v9 < 0) {
-      return 0;
+      return (NgxHr_StreamPos){0, -1};
     }
     goto LABEL_23;
   }
@@ -1410,17 +1415,17 @@ LABEL_12:
   if (a3 == 2) {
     v9 = v8 + a2;
     if (v8 + a2 < 0) {
-      return 0;
+      return (NgxHr_StreamPos){0, -1};
     }
     goto LABEL_23;
   }
   if (a3 != 1) {
-    return 0;
+    return (NgxHr_StreamPos){0, -1};
   }
   if ((a4 & 8) == 0) {
     v9 = v5 - *(_QWORD*)(a1 + 40) + a2;
     if (v9 < 0) {
-      return 0;
+      return (NgxHr_StreamPos){0, -1};
     }
   LABEL_23:
     if (v8 >= v9 && (v9 == 0 || ((a4 & 8) == 0 || *(_QWORD*)(a1 + 24) != 0) &&
@@ -1432,14 +1437,15 @@ LABEL_12:
       if ((a4 & 0x10) != 0) {
         *(_QWORD*)(a1 + 48) = *(_QWORD*)(a1 + 40) + v9;
       }
+      return (NgxHr_StreamPos){0, v9};
     }
-    return 0;
+    return (NgxHr_StreamPos){0, -1};
   }
   v9 = *(_QWORD*)(a1 + 24) - *(_QWORD*)(a1 + 16) + a2;
   if (v9 >= 0) {
     goto LABEL_23;
   }
-  return 0;
+  return (NgxHr_StreamPos){0, -1};
 }
 
 __int64 NgxHr_bdd10(_QWORD* a1)
@@ -1784,7 +1790,22 @@ __int64 NgxHr_be860(__int64 result, __int64 a2)
   return result;
 }
 
-__int64 NgxHr_beae0(__int64 a1, unsigned int a2) { return a2; }
+typedef struct {
+  int value;
+  __int64 category;
+} NgxHr_ErrorCondition;
+
+NgxHr_ErrorCondition NgxHr_beae0(__int64 a1, unsigned int a2)
+{
+  NgxHr_ErrorCondition result;
+
+  result.value = a2;
+  result.category = (__int64)NgxData_2b6aae8;
+  if ((int)a2 > 4095) {
+    result.category += 8;
+  }
+  return result;
+}
 
 __int64* NgxHr_beb00(__int64* result, __int64 a2, __int64* a3)
 {

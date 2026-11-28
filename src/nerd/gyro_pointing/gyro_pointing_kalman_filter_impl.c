@@ -157,7 +157,9 @@ gyro_pointing_kalman_filter_728fe0(unsigned __int64* a1, unsigned __int64* a2,
   v6 = *a1;
   v9 = a1 + 937;
   *a2 = v5;
-  a1[a1[970]++ + 937] = v5;
+  // The store can hit the count, so it is read again.
+  a1[a1[970] + 937] = v5;
+  ++a1[970];
   unplaced_4_730ec0(a1 + 548, v5, v6, a4),
       v12 = COERCE_AS(__typeof__(v12),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -167,7 +169,8 @@ gyro_pointing_kalman_filter_728fe0(unsigned __int64* a1, unsigned __int64* a2,
   a1[547] = v10;
   a2[1] = v10;
   v11 = a1[547];
-  v9[a1[970]++] = v11;
+  v9[a1[970]] = v11;
+  ++a1[970];
   unplaced_4_730ec0(a1 + 548, v11, v6 + 1, v12),
       v12 = COERCE_AS(__typeof__(v12),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -178,7 +181,8 @@ gyro_pointing_kalman_filter_728fe0(unsigned __int64* a1, unsigned __int64* a2,
   a1[547] = v14;
   a2[2] = v14;
   v15 = a1[547];
-  v9[a1[970]++] = v15;
+  v9[a1[970]] = v15;
+  ++a1[970];
   unplaced_4_730ec0(a1 + 548, v15, v6 + 2, v16),
       v12 = COERCE_AS(__typeof__(v12),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -566,56 +570,66 @@ float gyro_pointing_kalman_filter_729580(unsigned __int64* a1,
   v5 = *a1;
   v8 = a1 + 937;
   *a2 = v4;
-  a1[a1[970]++ + 937] = v4;
+  // The store can hit the count, so it is read again.
+  a1[a1[970] + 937] = v4;
+  ++a1[970];
   unplaced_4_730ec0_alt1(a1 + 548, v4, v5);
   v9 = a1[547] + 1;
   a1[547] = v9;
   a2[1] = v9;
   v10 = a1[547];
-  v8[a1[970]++] = v10;
+  v8[a1[970]] = v10;
+  ++a1[970];
   unplaced_4_730ec0_alt1(a1 + 548, v10, v5 + 1);
   v11 = a1[547] + 1;
   a1[547] = v11;
   a2[2] = v11;
   v12 = a1[547];
-  v8[a1[970]++] = v12;
+  v8[a1[970]] = v12;
+  ++a1[970];
   unplaced_4_730ec0_alt1(a1 + 548, v12, v5 + 2);
   v13 = a1[547] + 1;
   a1[547] = v13;
   a2[3] = v13;
   v14 = a1[547];
-  v8[a1[970]++] = v14;
+  v8[a1[970]] = v14;
+  ++a1[970];
   unplaced_4_730ec0_alt1(a1 + 548, v14, v5 + 3);
   v15 = a1[547] + 1;
   a1[547] = v15;
   a2[4] = v15;
   v16 = a1[547];
-  v8[a1[970]++] = v16;
+  v8[a1[970]] = v16;
+  ++a1[970];
   unplaced_4_730ec0_alt1(a1 + 548, v16, v5 + 4);
   v17 = a1[547] + 1;
   a1[547] = v17;
   a2[5] = v17;
   v18 = a1[547];
-  v8[a1[970]++] = v18;
+  v8[a1[970]] = v18;
+  ++a1[970];
   unplaced_4_730ec0_alt1(a1 + 548, v18, v5 + 5);
   v19 = a1[547] + 1;
   a1[547] = v19;
   a2[6] = v19;
   v20 = a1[547];
-  v8[a1[970]++] = v20;
+  v8[a1[970]] = v20;
+  ++a1[970];
   unplaced_4_730ec0_alt1(a1 + 548, v20, v5 + 6);
   v21 = a1[547] + 1;
   a1[547] = v21;
   a2[7] = v21;
   v22 = a1[547];
-  v8[a1[970]++] = v22;
+  v8[a1[970]] = v22;
+  ++a1[970];
   unplaced_4_730ec0_alt1(a1 + 548, v22, v5 + 7);
   v23 = v5 + 8;
   v24 = a1[547] + 1;
   a1[547] = v24;
   a2[8] = v24;
   v25 = a1[547];
-  v8[a1[970]++] = v25;
+  v8[a1[970]] = v25;
+  ++a1[970];
   unplaced_4_730ec0_alt1(a1 + 548, v25, v5 + 8);
   v26 = *a1;
   v27 = a1[1];
@@ -906,7 +920,9 @@ float gyro_pointing_kalman_filter_729c20(unsigned __int64* a1,
   v6 = *a1;
   v9 = a1 + 937;
   *a2 = v5;
-  a1[a1[970]++ + 937] = v5;
+  // The store can hit the count, so it is read again.
+  a1[a1[970] + 937] = v5;
+  ++a1[970];
   math_730ec0(a1 + 548, v5, v6, a4),
       v12 = COERCE_AS(__typeof__(v12),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -922,7 +938,8 @@ float gyro_pointing_kalman_filter_729c20(unsigned __int64* a1,
   a1[547] = v10;
   a2[1] = v10;
   v11 = a1[547];
-  v9[a1[970]++] = v11;
+  v9[a1[970]] = v11;
+  ++a1[970];
   math_730ec0(a1 + 548, v11, v6 + 1, v12),
       v12 = COERCE_AS(__typeof__(v12),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -938,7 +955,8 @@ float gyro_pointing_kalman_filter_729c20(unsigned __int64* a1,
   a1[547] = v13;
   a2[2] = v13;
   v14 = a1[547];
-  v9[a1[970]++] = v14;
+  v9[a1[970]] = v14;
+  ++a1[970];
   math_730ec0(a1 + 548, v14, v6 + 2, v15),
       v12 = COERCE_AS(__typeof__(v12),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -954,7 +972,8 @@ float gyro_pointing_kalman_filter_729c20(unsigned __int64* a1,
   a1[547] = v16;
   a2[3] = v16;
   v17 = a1[547];
-  v9[a1[970]++] = v17;
+  v9[a1[970]] = v17;
+  ++a1[970];
   math_730ec0(a1 + 548, v17, v6 + 3, v18),
       v12 = COERCE_AS(__typeof__(v12),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -970,7 +989,8 @@ float gyro_pointing_kalman_filter_729c20(unsigned __int64* a1,
   a1[547] = v19;
   a2[4] = v19;
   v20 = a1[547];
-  v9[a1[970]++] = v20;
+  v9[a1[970]] = v20;
+  ++a1[970];
   math_730ec0(a1 + 548, v20, v6 + 4, v21),
       v12 = COERCE_AS(__typeof__(v12),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -987,7 +1007,8 @@ float gyro_pointing_kalman_filter_729c20(unsigned __int64* a1,
   a1[547] = v23;
   a2[5] = v23;
   v24 = a1[547];
-  v9[a1[970]++] = v24;
+  v9[a1[970]] = v24;
+  ++a1[970];
   math_730ec0(a1 + 548, v24, v6 + 5, v25),
       v12 = COERCE_AS(__typeof__(v12),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r")),

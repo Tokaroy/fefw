@@ -54,7 +54,8 @@ __int64 CudaDriverRoutine_199dd0(__int64);
 __int64 CudaDriverRoutine_19a4a0(_QWORD);
 __int64 CudaDriverRoutine_19b120(_QWORD);
 __int64 CudaDriverRoutine_1a0a80(__int64, __int64);
-__int64 CudaDriverRoutine_1db1b0(_QWORD);
+unsigned __int128
+    CudaDriverRoutine_1db1b0_pair(_QWORD) __asm__("CudaDriverRoutine_1db1b0");
 __int64 CudaDriverRoutine_1dbe40(_QWORD, _QWORD, _QWORD);
 __int64 CudaDriverRoutine_1dc340(_QWORD, _QWORD);
 __int64 CudaDriverRoutine_1dc6f0(_QWORD);
@@ -584,7 +585,7 @@ __int64 cuda_driver_misc_helpers_5330(__int64 a1);
 __int64 cuda_driver_misc_helpers_5390(__int64 a1);
 __int64 cuda_driver_misc_helpers_53d0(int* a1);
 __int64 cuda_driver_misc_helpers_5400(__int64 a1, __int64 a2, char a3);
-double cuda_driver_misc_helpers_5480(__int64 a1, __int64 a2, char a3);
+__int64 cuda_driver_misc_helpers_5480(__int64 a1, __int64 a2, char a3);
 __int64 cuda_driver_misc_helpers_54f0(__int64 a1, __int64 a2, __int64 a3,
                                       __int64 a4, __int64 a5);
 __int64 cuda_driver_misc_helpers_5900(__int64 a1, _DWORD** a2, __int64 a3);
@@ -632,7 +633,7 @@ __int64 cuda_driver_misc_helpers_18890(__int64 a1);
 __int64 cuda_driver_misc_helpers_189b0(__int64 a1, __int64 a2, __int64 a3,
                                        __int64 a4);
 __int64 cuda_driver_misc_helpers_18ad0(__int64 a1, __int64 a2, char a3);
-double cuda_driver_misc_helpers_18b50(__int64 a1, __int64 a2, char a3);
+__int64 cuda_driver_misc_helpers_18b50(__int64 a1, __int64 a2, char a3);
 _QWORD* cuda_driver_misc_helpers_18bc0(_QWORD* a1);
 __int64 cuda_driver_misc_helpers_18bd0(__int64 a1, __int64 a2, __int64 a3,
                                        __int64 a4, __int64 a5);
@@ -1490,7 +1491,7 @@ __int64 cuda_driver_misc_helpers_5400(__int64 a1, __int64 a2, char a3)
   }
 }
 
-double cuda_driver_misc_helpers_5480(__int64 a1, __int64 a2, char a3)
+__int64 cuda_driver_misc_helpers_5480(__int64 a1, __int64 a2, char a3)
 {
 
 #pragma clang fp contract(off)
@@ -1509,7 +1510,7 @@ double cuda_driver_misc_helpers_5480(__int64 a1, __int64 a2, char a3)
   *(_DWORD*)a1 = 537100432;
   *(_DWORD*)(a1 + 4) = HIDWORD(v5) & 0x1FFFF;
   *(_QWORD*)(a1 + 12) = 0x200180C000000000LL;
-  return 0x1.180c000000000p-511;
+  return a1 + 24;
 }
 
 __int64 cuda_driver_misc_helpers_54f0(__int64 a1, __int64 a2, __int64 a3,
@@ -3345,7 +3346,7 @@ LABEL_14:
     return 0;
   }
   v9 = *(_QWORD*)(v5 + 64);
-  CudaDriverRoutine_1db1b0(v7);
+  v10 = (unsigned int)(CudaDriverRoutine_1db1b0_pair(v7) >> 64);
   return CudaDriverRoutine_9b4d0(v9, (v10 >> 9) & 3);
 }
 
@@ -3414,7 +3415,7 @@ __int64 cuda_driver_misc_helpers_18ad0(__int64 a1, __int64 a2, char a3)
   }
 }
 
-double cuda_driver_misc_helpers_18b50(__int64 a1, __int64 a2, char a3)
+__int64 cuda_driver_misc_helpers_18b50(__int64 a1, __int64 a2, char a3)
 {
 
 #pragma clang fp contract(off)
@@ -3433,7 +3434,7 @@ double cuda_driver_misc_helpers_18b50(__int64 a1, __int64 a2, char a3)
   *(_DWORD*)a1 = 537100432;
   *(_DWORD*)(a1 + 4) = HIDWORD(v5) & 0x1FFFF;
   *(_QWORD*)(a1 + 12) = 0x200180C000000000LL;
-  return 0x1.180c000000000p-511;
+  return a1 + 24;
 }
 
 _QWORD* cuda_driver_misc_helpers_18bc0(_QWORD* a1)

@@ -686,9 +686,10 @@ __int64 BattleArea_8b9f80(__int64 a1, __int64 a2, double a3, double a4,
     int v353;
     char gap164_[28];
     unsigned __int8 v354;
-    char gap193_[39];
-    __int64 v355;
+    char gap193_[31];
   } f_;
+  // Sits past the saved d10, outside the record.
+  __int64 v355;
   __int64 (**v337)();
 
   *(_QWORD*)(a1 + 8) = 0;
@@ -757,7 +758,7 @@ __int64 BattleArea_8b9f80(__int64 a1, __int64 a2, double a3, double a4,
   }
   v17 = GameData_21a6120;
   *(_QWORD*)(v9 + 252) = 0;
-  f_.v355 = v9;
+  v355 = v9;
   *(_QWORD*)(v9 + 224) = 0;
   *(_QWORD*)(v9 + 240) = 0;
   *(_WORD*)(v9 + 248) = 0;
@@ -991,7 +992,7 @@ __int64 BattleArea_8b9f80(__int64 a1, __int64 a2, double a3, double a4,
               v62 = game_GameVariableTable_Find_alt2(
                   *(_QWORD**)(game_GameModeData_instance_ + 48),
                   (unsigned __int64*)&GameData_21f2048);
-              v9 = f_.v355;
+              v9 = v355;
               if (v62 != 0) {
                 v61 = *(_DWORD*)(v62 + 32);
               }
@@ -1000,7 +1001,7 @@ __int64 BattleArea_8b9f80(__int64 a1, __int64 a2, double a3, double a4,
               }
             }
             else {
-              v9 = f_.v355;
+              v9 = v355;
             }
             if (v60 > (int)v61) {
               v61 = v60;
@@ -1723,7 +1724,7 @@ LABEL_238:
                 v268 += 4;
               } while (v267 != (char*)v181);
             }
-            v9 = f_.v355;
+            v9 = v355;
             v254 = v264 + 4 * v263;
             v181 = v265 + 4;
             if (v182 != nullptr) {
@@ -2152,7 +2153,7 @@ LABEL_406:
                 v297 |= 0x80000u;
               }
               v285 = v297;
-              *(_QWORD*)(f_.v355 + 240) = v296;
+              *(_QWORD*)(v355 + 240) = v296;
             }
           }
         LABEL_423:

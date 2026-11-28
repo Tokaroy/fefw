@@ -484,16 +484,25 @@ static_assert(sizeof(Wind) == 0x160);
 // the current field.
 class GroupCtrl {
 public:
-  // A loaded name and the hash of the data it came from.
+  // A loaded name and the hash of the data it came from. The declared copy
+  // leaves no move, so a growing list copies its entries.
   struct Load {
     fnd::String name{""};
     uint32_t hash = 0;
+
+    Load() = default;
+    Load(const Load&) = default;
+    Load& operator=(const Load&) = default;
   };
 
   // An added sound archive entry, laid out like a load.
   struct Addon {
     fnd::String name{""};
     uint32_t hash = 0;
+
+    Addon() = default;
+    Addon(const Addon&) = default;
+    Addon& operator=(const Addon&) = default;
   };
 
   // The name and group of a loaded slot, boot, common, then the fields.

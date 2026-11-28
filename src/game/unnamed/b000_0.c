@@ -1694,27 +1694,46 @@ unsigned __int64 GameHr_dc10(unsigned __int8 a1, __int64 a2)
   return v7 | ((unsigned __int64)LODWORD(v6) << 32);
 }
 
-double GameHr_dcd0(unsigned __int8 a1, __int64 a2)
-{
-  double result;
+// The status comes back in x0 and the value in x1. The status is 13 for a kind
+// that holds no number and 34 for an integer a double does not hold exactly.
+typedef struct {
+  int status;
+  double value;
+} GameHr_DoubleResult;
 
-  result = 0.0;
+GameHr_DoubleResult GameHr_dcd0(unsigned __int8 a1, __int64 a2)
+{
+  GameHr_DoubleResult result;
+
+  result.status = 13;
+  result.value = 0.0;
   if (a1 > 3u) {
     if (a1 == 5) {
-      result = *(double*)&a2;
+      result.status = 0;
+      result.value = *(double*)&a2;
     }
     if (a1 == 4) {
-      return *(float*)&a2;
+      result.status = 0;
+      result.value = *(float*)&a2;
     }
   }
   else if (a1 == 2) {
-    if ((unsigned __int64)a2 <= 0x20000000000000LL) {
-      return (float)(unsigned __int64)a2;
+    if ((unsigned __int64)a2 > 0x20000000000000LL) {
+      result.status = 34;
+    }
+    else {
+      result.status = 0;
+      result.value = (float)(unsigned __int64)a2;
     }
   }
-  else if (a1 == 3 && (unsigned __int64)(a2 - 0x20000000000001LL) >=
-                          0xFFBFFFFFFFFFFFFFLL) {
-    return (float)a2;
+  else if (a1 == 3) {
+    if ((unsigned __int64)(a2 - 0x20000000000001LL) >= 0xFFBFFFFFFFFFFFFFLL) {
+      result.status = 0;
+      result.value = (float)a2;
+    }
+    else {
+      result.status = 34;
+    }
   }
   return result;
 }

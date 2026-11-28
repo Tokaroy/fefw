@@ -6,6 +6,7 @@ __int64 nn_diag_detail_AbortImpl_plt_858db0(__int64);
 __int64 nn_os_ConvertToTimeSpan_plt(_QWORD);
 __int64 nn_os_GetSystemTick_plt();
 __int64 nn_os_SdkRecursiveMutexType_Lock_plt(__int64);
+__int64 nn_os_SdkRecursiveMutexType_Unlock_plt(void* this_);
 extern _UNKNOWN SdkData_10464a0;
 extern __int64 SdkData_10464a8;
 extern __int64 SdkData_10464b0;
@@ -247,8 +248,8 @@ __int64 nn_sf_cmif_client_6b2ba0(_DWORD* a1, int a2, __int64* a3, int a4)
     } while ((_DWORD)v40++ != 12);
   }
 LABEL_32:
-  _runlock_0_0((void*)&SdkData_10464a0);
-  return _runlock_0_0((void*)SdkData_e88fe8);
+  nn_os_SdkRecursiveMutexType_Unlock_plt((void*)&SdkData_10464a0);
+  return nn_os_SdkRecursiveMutexType_Unlock_plt((void*)SdkData_e88fe8);
 }
 
 #pragma GCC visibility pop

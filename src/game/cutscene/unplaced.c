@@ -62,7 +62,7 @@ __int64 game_cutscene_17fe320(__int64 a1, _QWORD* a2);
 __attribute__((swiftcall)) void game_cutscene_17ffa60(PSEUDO_X8 x8_, __int64 a1,
                                                       unsigned __int64 a2);
 __int64 game_cutscene_17ffbf0(__int64 a1, unsigned __int64 a2);
-__n128 game_cutscene_17ffe50(__int64* a1);
+float32x4x2_t game_cutscene_17ffe50(__int64* a1);
 __attribute__((swiftcall)) void game_cutscene_1800180(PSEUDO_X8 x8_,
                                                       unsigned __int8* a1);
 __attribute__((swiftcall)) void game_cutscene_18002e0(PSEUDO_X8 x8_,
@@ -666,18 +666,23 @@ __int64 game_cutscene_17ffbf0(__int64 a1, unsigned __int64 a2)
   return v4 & 1;
 }
 
-__n128 game_cutscene_17ffe50(__int64* a1)
+// Two points come back in v0 and v1, each falling back to the default.
+float32x4x2_t game_cutscene_17ffe50(__int64* a1)
 {
   __int64 v1;
-  __n128 result;
+  float32x4x2_t result;
 
+  result.val[1] = *(float32x4_t*)GameData_212c540;
   v1 = *a1;
   if ((unsigned __int64)((a1[1] - *a1) >> 2) < 3) {
-    return *(__n128*)GameData_212c540;
+    result.val[0] = result.val[1];
+    return result;
   }
-  else {
-    LANES128(result).n128_u64[0] = *(_QWORD*)v1;
-    LANES128(result).n128_u64[1] = *(unsigned int*)(v1 + 8);
+  result.val[0] =
+      (float32x4_t){*(float*)v1, *(float*)(v1 + 4), *(float*)(v1 + 8), 0.0f};
+  if ((unsigned __int64)((a1[1] - *a1) >> 2) >= 6) {
+    result.val[1] = (float32x4_t){*(float*)(v1 + 12), *(float*)(v1 + 16),
+                                  *(float*)(v1 + 20), 0.0f};
   }
   return result;
 }

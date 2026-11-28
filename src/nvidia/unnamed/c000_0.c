@@ -302,10 +302,8 @@ void CudaDriverHr_270() { __udf(0x8003u); }
 
 void CudaDriverHr_2c0() { ; }
 
-double CudaDriverHr_aa0(__int64 a1, __int64 a2)
+int CudaDriverHr_aa0(__int64 a1, __int64 a2)
 {
-  double result;
-
   *(_OWORD*)(a2 + 4) = CudaDriverData_1115d60;
   *(_OWORD*)(a2 + 20) = CudaDriverData_1115560;
   *(_OWORD*)(a2 + 36) = CudaDriverData_1115600;
@@ -316,8 +314,7 @@ double CudaDriverHr_aa0(__int64 a1, __int64 a2)
   *(_OWORD*)(a2 + 116) = CudaDriverData_11154d0;
   *(_OWORD*)(a2 + 132) = CudaDriverData_1115f20;
   *(_QWORD*)(a2 + 152) = 0x400000094LL;
-  *(_QWORD*)&result = 0x400000094LL;
-  return result;
+  return 0;
 }
 
 __int64 CudaDriverHr_b20(__int64 a1, __int64 a2, _QWORD* a3)
@@ -4214,10 +4211,8 @@ __int64 CudaDriverHr_121a0(__int64 a1, __int64 a2)
   return result;
 }
 
-double CudaDriverHr_130e0(__int64 a1, __int64 a2)
+int CudaDriverHr_130e0(__int64 a1, __int64 a2)
 {
-  double result;
-
   *(_OWORD*)(a2 + 4) = CudaDriverData_1115d60;
   *(_OWORD*)(a2 + 20) = CudaDriverData_1115560;
   *(_OWORD*)(a2 + 36) = CudaDriverData_1115600;
@@ -4228,8 +4223,7 @@ double CudaDriverHr_130e0(__int64 a1, __int64 a2)
   *(_OWORD*)(a2 + 116) = CudaDriverData_11154d0;
   *(_OWORD*)(a2 + 132) = CudaDriverData_1115f20;
   *(_QWORD*)(a2 + 152) = 0x400000094LL;
-  *(_QWORD*)&result = 0x400000094LL;
-  return result;
+  return 0;
 }
 
 __int64 CudaDriverHr_13160(__int64 a1, __int64 a2, _QWORD* a3)

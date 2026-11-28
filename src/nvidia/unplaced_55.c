@@ -44,7 +44,8 @@ _DWORD* nvidia_5b20(__int64 a1);
 __attribute__((swiftcall)) void nvidia_33440(PSEUDO_X8 x8_, _DWORD* a1,
                                              char* a2);
 __int64 nvidia_afb40(int a1, __int64 a2, __int64 a3);
-_QWORD* nvidia_b10c0(__int64 a1, unsigned __int8* a2, __int64 a3, __int64** a4);
+unsigned __int128 nvidia_b10c0(__int64 a1, unsigned __int8* a2, __int64 a3,
+                               __int64** a4);
 _QWORD* nvidia_c7240(__int64 a1, _QWORD* a2, _QWORD* a3, __int64 a4, _DWORD* a5,
                      unsigned __int64* a6);
 _QWORD* nvidia_c7900(__int64 a1, _QWORD* a2, _QWORD* a3, __int64 a4, _DWORD* a5,
@@ -839,7 +840,8 @@ __int64 nvidia_afb40(int a1, __int64 a2, __int64 a3)
   }
 }
 
-_QWORD* nvidia_b10c0(__int64 a1, unsigned __int8* a2, __int64 a3, __int64** a4)
+unsigned __int128 nvidia_b10c0(__int64 a1, unsigned __int8* a2, __int64 a3,
+                               __int64** a4)
 {
 
 #pragma clang fp contract(off)
@@ -952,7 +954,7 @@ _QWORD* nvidia_b10c0(__int64 a1, unsigned __int8* a2, __int64 a3, __int64** a4)
             v31 = (v27 & 1) != 0 ? (_QWORD*)v18[4] : (_QWORD*)((char*)v18 + 17);
             v32 = (v29 & 1) != 0 ? *((unsigned __int8**)a2 + 2) : a2 + 1;
             if ((unsigned int)memcmp_plt(v31, v32) == 0) {
-              return v18;
+              return (unsigned __int64)v18;
             }
           }
         }
@@ -984,7 +986,7 @@ _QWORD* nvidia_b10c0(__int64 a1, unsigned __int8* a2, __int64 a3, __int64** a4)
           v24 = (v20 & 1) != 0 ? (_QWORD*)v18[4] : (_QWORD*)((char*)v18 + 17);
           v25 = (v22 & 1) != 0 ? *((unsigned __int8**)a2 + 2) : a2 + 1;
           if ((unsigned int)memcmp_plt(v24, v25) == 0) {
-            return v18;
+            return (unsigned __int64)v18;
           }
         }
       }
@@ -1132,7 +1134,7 @@ LABEL_57:
   *v42 = v18;
 LABEL_58:
   ++*(_QWORD*)(a1 + 24);
-  return v18;
+  return (unsigned __int64)v18 | (unsigned __int128)1 << 64;
 }
 
 void __attribute__((noreturn)) nvidia_b3380() { NgxData_954740(); }

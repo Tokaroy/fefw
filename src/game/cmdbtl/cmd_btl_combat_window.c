@@ -927,7 +927,8 @@ LABEL_32:
   }
   *(_DWORD*)(a1 + 316) = v31;
   if (a7 < 0) {
-    if (v10[205] + v10[204] <= 1) {
+    // The original clamps the sum signed.
+    if ((int)(v10[205] + v10[204]) <= 1) {
       a7 = 1;
     }
     else {

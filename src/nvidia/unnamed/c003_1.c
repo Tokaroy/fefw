@@ -9998,10 +9998,8 @@ __int64 CudaDriverHr_1bcb30(__int64 a1, unsigned __int64 a2)
   return a1 + 24;
 }
 
-double CudaDriverHr_1bcb60(__int64 a1, __int64 a2)
+int CudaDriverHr_1bcb60(__int64 a1, __int64 a2)
 {
-  double result;
-
   *(_OWORD*)(a2 + 4) = CudaDriverData_1115d60;
   *(_OWORD*)(a2 + 20) = CudaDriverData_1115520;
   *(_OWORD*)(a2 + 36) = CudaDriverData_1115600;
@@ -10012,8 +10010,7 @@ double CudaDriverHr_1bcb60(__int64 a1, __int64 a2)
   *(_OWORD*)(a2 + 116) = CudaDriverData_11154d0;
   *(_OWORD*)(a2 + 132) = CudaDriverData_1115f20;
   *(_QWORD*)(a2 + 152) = 0x400000034LL;
-  *(_QWORD*)&result = 0x400000034LL;
-  return result;
+  return 0;
 }
 
 __int64 CudaDriverHr_1bcbe0(__int64 a1, __int64 a2, _QWORD* a3)
@@ -10072,12 +10069,11 @@ _DWORD* CudaDriverHr_1bd610(_DWORD* result, _DWORD* a2, _DWORD* a3, _DWORD* a4)
   return result;
 }
 
-double CudaDriverHr_1bd630(__int64 a1, __int64 a2)
+__int64 CudaDriverHr_1bd630(__int64 a1, __int64 a2)
 {
   __int64 v4;
   int v5;
   unsigned __int64 v6;
-  double result;
   int v8;
   int v9;
   unsigned __int64 v10;
@@ -10105,8 +10101,7 @@ double CudaDriverHr_1bd630(__int64 a1, __int64 a2)
   *(_DWORD*)(a1 + 44) = v6;
   *(_DWORD*)(a1 + 52) = *(_DWORD*)(*(_QWORD*)(a2 + 64) + 11708LL) & 7;
   *(_QWORD*)(a1 + 56) = 0x120012086LL;
-  *(_QWORD*)&result = 0x120012086LL;
-  return result;
+  return a1 + 64;
 }
 
 __int64 CudaDriverHr_1be6e0(_QWORD* a1)
@@ -12205,7 +12200,7 @@ __int64 CudaDriverHr_1c28e0(__int64 a1, __int64 a2, unsigned int a3, _QWORD* a4,
           if ((unsigned int)v11 > 0x40) {
             v14 = 0;
           }
-          if (((a4[1] >> v11 << v14) & 1) == 0) {
+          if ((((a4[1] >> (v11 & 0x3F)) << (v14 & 0x3F)) & 1) == 0) {
             goto LABEL_7;
           }
         }
@@ -12214,8 +12209,8 @@ __int64 CudaDriverHr_1c28e0(__int64 a1, __int64 a2, unsigned int a3, _QWORD* a4,
         if ((_DWORD)result != 0) {
           return result;
         }
-        v15 = 1LL << v11;
-        v16 = v12 | (1LL << v11);
+        v15 = 1LL << (v11 & 0x3F);
+        v16 = v12 | (1LL << (v11 & 0x3F));
         if (v11 > 0x3F) {
           v15 = 0;
         }

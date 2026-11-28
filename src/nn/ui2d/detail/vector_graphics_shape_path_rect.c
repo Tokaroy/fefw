@@ -4,6 +4,11 @@
 
 #pragma GCC visibility push(hidden)
 
+// A pair of floats comes back in s0 and s1.
+typedef struct {
+  float x, y;
+} nn_ui2d_vec2;
+
 float GameRoutine_5a3700(unsigned __int16*, float);
 float acosf(float);
 void VectorGraphicsShapePathRect_Unknown5(__int64 a1, float a2);
@@ -12,7 +17,7 @@ __int64 VectorGraphicsShapePathRect_Unknown8(__int64 a1);
 __int64 VectorGraphicsShapePathRect_Unknown9(__int64 a1);
 bool VectorGraphicsShapePathRect_Unknown14(__int64 a1);
 __int64 VectorGraphicsShapePathRect_Unknown4(__int64 a1);
-float VectorGraphicsShapePathRect_Unknown6(__int64 a1);
+nn_ui2d_vec2 VectorGraphicsShapePathRect_Unknown6(__int64 a1);
 __int64 VectorGraphicsShapePathData_5a3ca0(float*, float32x2_t*, unsigned int*,
                                            __int64, _DWORD*);
 extern _UNKNOWN* GameData_2135448;
@@ -682,9 +687,9 @@ __int64 VectorGraphicsShapePathRect_Unknown4(__int64 a1)
   return **(unsigned __int8**)(a1 + 32);
 }
 
-float VectorGraphicsShapePathRect_Unknown6(__int64 a1)
+nn_ui2d_vec2 VectorGraphicsShapePathRect_Unknown6(__int64 a1)
 {
-  return *(float*)(a1 + 40);
+  return *(nn_ui2d_vec2*)(a1 + 40);
 }
 
 #pragma GCC visibility pop

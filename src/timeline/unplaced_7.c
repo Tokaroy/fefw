@@ -6,24 +6,33 @@ __int64 GameRoutine_651190(__int64);
 extern unsigned int GameData_1b37d88[29];
 void GameRoutine_651250(__int64);
 void GameRoutine_6b55a0(__int64, unsigned __int8);
-__int64 timeline_b940(unsigned int** a1);
+// The chunk of a map iterator, 0 for the entries kept inline, and the entry
+// it stands on in x1.
+unsigned __int128 timeline_b940(unsigned int** a1);
 __int64 timeline_bc80(__int64* a1, unsigned int* a2, unsigned __int64 a3);
 __int64 timeline_c000(unsigned int* a1, unsigned __int64 a2);
 __int64 timeline_d0a0(unsigned int* a1, unsigned __int64 a2);
 
-__int64 timeline_b940(unsigned int** a1)
+unsigned __int128 timeline_b940(unsigned int** a1)
 {
   unsigned int* v1;
   unsigned __int64 v2;
+  unsigned __int64 v3;
+  unsigned __int64 v4;
+  unsigned __int64 v5;
 
   v1 = a1[1];
   v2 = **a1;
   if ((unsigned __int64)v1 >= v2) {
-    return 28LL - __clz((unsigned int)((_DWORD)v1 - v2 + 16));
+    v4 = 28LL - __clz((unsigned int)((_DWORD)v1 - v2 + 16));
+    v3 = (unsigned int)((_DWORD)v1 - v2 - GameData_1b37d88[v4]);
+    v5 = *(_QWORD*)(*((_QWORD*)*a1 + 2) + 8 * (v4 - 1) + 8) + 16 * v3;
   }
   else {
-    return 0;
+    v4 = 0;
+    v5 = *((_QWORD*)*a1 + 1) + 16 * (unsigned __int64)v1;
   }
+  return v4 | (unsigned __int128)v5 << 64;
 }
 
 __int64 timeline_bc80(__int64* a1, unsigned int* a2, unsigned __int64 a3)

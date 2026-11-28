@@ -84,7 +84,12 @@ __int64 anonymous_185c1a0(__int64 result)
     __asm__ volatile("" ::"r"(v7));
   }
   while (1) {
-    if ((*v5 & 1) != 0 && v7 != 0) {
+    // The original loads the flag before it tests the table pointer.
+    {
+      v9 = *v5;
+      __asm__ volatile("" ::"r"(v9));
+    }
+    if ((v9 & 1) != 0 && v7 != 0) {
       {
         v8 = *(char*)(v7 + 28);
         __asm__ volatile("" ::"r"(v8));

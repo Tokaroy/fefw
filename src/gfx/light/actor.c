@@ -9,7 +9,7 @@ extern __int64 fw_memory_g_heap_manager_ptr;
 __int64
 Actor_DeletingDestructor_alt1(_QWORD* a1) __asm__("Actor_DeletingDestructor");
 extern _UNKNOWN* GameData_212c2a0;
-long double Actor_Unknown2();
+float32x4x4_t Actor_Unknown2(__int64 a1);
 __int64 std___1___shared_weak_count___release_weak_alt1(__int64) __asm__(
     "std___1___shared_weak_count___release_weak");
 void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
@@ -45,6 +45,10 @@ void Actor_DeletingDestructor(_QWORD* a1)
       *(_QWORD*)fw_memory_g_heap_manager_ptr + v4, (__int64)a1);
 }
 
-long double Actor_Unknown2() { return *(long double*)GameData_212c2a0; }
+// The four matrix rows come back in v0 to v3.
+float32x4x4_t Actor_Unknown2(__int64 a1)
+{
+  return *(float32x4x4_t*)GameData_212c2a0;
+}
 
 #pragma GCC visibility pop

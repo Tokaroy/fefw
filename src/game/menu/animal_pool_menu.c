@@ -494,9 +494,6 @@ __int64 game_menu_AnimalPoolMenu_OnInit(__int64* a1)
     __int64 v126;
     __int64 v127;
   } v126_;
-  const char* v128;
-  __int64 v129;
-  const char** v130;
   struct {
     __int64 v131;
     __int64 v132;
@@ -514,6 +511,13 @@ __int64 game_menu_AnimalPoolMenu_OnInit(__int64* a1)
     __int64 v142;
     __int64 v143;
   } v142_;
+  // One record in the original frame, a std::function self pointer at +0x20.
+  struct {
+    const char* v128;
+    __int64 v129;
+    char gap10_[16];
+    const char** v130;
+  } v128_;
 
   v1 = a1[133];
   v3 = a1 + 106;
@@ -533,28 +537,28 @@ __int64 game_menu_AnimalPoolMenu_OnInit(__int64* a1)
   }
   LayoutAccessor_1562cf0(a1 + 119, v6);
   LayoutAccessor_1560070((void*)(&v131_.v131), a1 + 119, "L_PageTab");
-  v128 = (const char*)GameData_20f0560;
+  v128_.v128 = (const char*)GameData_20f0560;
   v7 = *a1;
-  v130 = &v128;
+  v128_.v130 = &v128_.v128;
   v8 = (*(__int64 (**)(__int64*))(v7 + 192))(a1);
-  game_menu_PageTab_SetupImage(a1 + 82, &v131_.v131, &v128, v8, 14, 15);
-  if (v130 == &v128) {
+  game_menu_PageTab_SetupImage(a1 + 82, &v131_.v131, &v128_.v128, v8, 14, 15);
+  if (v128_.v130 == &v128_.v128) {
     v9 = 32;
   }
   else {
-    if (v130 == nullptr) {
+    if (v128_.v130 == nullptr) {
       goto LABEL_12;
     }
     v9 = 40;
   }
-  (*(void (**)(void*)) & (*v130)[v9])(v130);
+  (*(void (**)(void*)) & (*v128_.v130)[v9])(v128_.v130);
 LABEL_12:
   if (v131_.v132 != 0) {
     std___1___shared_weak_count___release_weak(v131_.v132);
   }
   v10 = a1[107];
-  v128 = "L_Help/L_Skill00";
-  v129 = 16;
+  v128_.v128 = "L_Help/L_Skill00";
+  v128_.v129 = 16;
   if (v10 == 0) {
     goto LABEL_26;
   }
@@ -565,7 +569,7 @@ LABEL_12:
   v12 = *v3;
   v13 = v11;
   if (*v3 != 0) {
-    GameRoutine_1612830((void*)(&v126_.v126), *v3, &v128);
+    GameRoutine_1612830((void*)(&v126_.v126), *v3, &v128_.v128);
   }
   if (atomic_fetch_add((atomic_ullong* volatile)(v13 + 8),
                        0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -600,8 +604,8 @@ LABEL_20:
   }
 LABEL_27:
   v16 = a1[107];
-  v128 = "L_Help/L_Skill01";
-  v129 = 16;
+  v128_.v128 = "L_Help/L_Skill01";
+  v128_.v129 = 16;
   if (v16 == 0) {
     goto LABEL_40;
   }
@@ -612,7 +616,7 @@ LABEL_27:
   v18 = *v3;
   v19 = v17;
   if (*v3 != 0) {
-    GameRoutine_1612830((void*)(&v124_.v124), *v3, &v128);
+    GameRoutine_1612830((void*)(&v124_.v124), *v3, &v128_.v128);
   }
   if (atomic_fetch_add((atomic_ullong* volatile)(v19 + 8),
                        0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -657,20 +661,20 @@ LABEL_33:
     goto LABEL_221;
   }
 LABEL_42:
-  LayoutAccessor_1560070((void*)(&v128), v3, "L_UnitEquipInfo");
-  v22 = v129;
-  if (v129 == 0) {
+  LayoutAccessor_1560070((void*)(&v128_.v128), v3, "L_UnitEquipInfo");
+  v22 = v128_.v129;
+  if (v128_.v129 == 0) {
     goto LABEL_221;
   }
-  if (*(_QWORD*)(v129 + 8) == -1) {
+  if (*(_QWORD*)(v128_.v129 + 8) == -1) {
     goto LABEL_220;
   }
-  v23 = std___1___shared_weak_count_lock(v129);
-  v24 = v128;
+  v23 = std___1___shared_weak_count_lock(v128_.v129);
+  v24 = v128_.v128;
   v25 = v23;
   v140 = "L_UnitInfo";
   v141 = 10;
-  v26 = *((_QWORD*)v128 + 1);
+  v26 = *((_QWORD*)v128_.v128 + 1);
   if (v26 == 0) {
     goto LABEL_51;
   }
@@ -698,12 +702,12 @@ LABEL_42:
     (*(void (**)(__int64))(*(_QWORD*)v25 + 16LL))(v25);
     std___1___shared_weak_count___release_weak(v25);
   }
-  v30 = std___1___shared_weak_count_lock(v129);
-  v31 = v128;
+  v30 = std___1___shared_weak_count_lock(v128_.v129);
+  v31 = v128_.v128;
   v32 = v30;
   v138 = "L_AnimalInfo/L_MenuItem_Name";
   v139 = 28;
-  v33 = *((_QWORD*)v128 + 1);
+  v33 = *((_QWORD*)v128_.v128 + 1);
   if (v33 == 0) {
     goto LABEL_61;
   }
@@ -1152,19 +1156,19 @@ LABEL_130:
   if (v142_.v143 != 0) {
     std___1___shared_weak_count___release_weak(v142_.v143);
   }
-  v22 = v129;
-  if (v129 != 0) {
+  v22 = v128_.v129;
+  if (v128_.v129 != 0) {
   LABEL_220:
     std___1___shared_weak_count___release_weak(v22);
   }
 LABEL_221:
   v120 = game_util_Format("%s/L_Num", "L_EquipPool");
-  LayoutAccessor_1560070((void*)(&v128), v3, v120);
-  if (v129 != 0) {
-    v121 = std___1___shared_weak_count_lock(v129);
-    v122 = v128;
-    if (v129 != 0) {
-      std___1___shared_weak_count___release_weak(v129);
+  LayoutAccessor_1560070((void*)(&v128_.v128), v3, v120);
+  if (v128_.v129 != 0) {
+    v121 = std___1___shared_weak_count_lock(v128_.v129);
+    v122 = v128_.v128;
+    if (v128_.v129 != 0) {
+      std___1___shared_weak_count___release_weak(v128_.v129);
     }
     if (v121 != 0 && v122 != nullptr) {
       GameRoutine_1595490(v122);

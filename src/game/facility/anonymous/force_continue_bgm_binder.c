@@ -2,6 +2,8 @@
 
 #pragma GCC visibility push(hidden)
 
+extern _UNKNOWN* GameData_1f50948;
+extern _UNKNOWN GameData_224adf0;
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 extern __int64 GameData_224ae18;
 extern __int64 fw_memory_g_heap_manager_ptr;
@@ -56,7 +58,7 @@ __attribute__((swiftcall)) void game_80c770_alt1(PSEUDO_X8, __int64 result);
 __int64 GameRoutine_1488300_alt1(__int64, __int64, unsigned __int8);
 __int64 game_HashString_alt1(__int64 result);
 __int64 GameRoutine_1488940_alt1(__int64*, __int64);
-__int64 GameRoutine_2b0_alt1();
+__int64 GameRoutine_2b0_alt1(__int64, __int64, __int64);
 __int64 snd_fnd_WeakHandle_get_alt1(__int64);
 int __cxa_guard_acquire_alt1(__int64);
 void __cxa_guard_release_alt1(__int64);
@@ -412,7 +414,9 @@ __int64 ForceContinueBGMBinder_1488300(__int64 a1, __int64* a2,
                               memory_order_acquire) &
          1) == 0 &&
         __cxa_guard_acquire_alt1((__int64)&GameData_224ae08) != 0) {
-      GameRoutine_2b0_alt1();
+      GameRoutine_2b0_alt1((__int64)GameRoutine_1488900,
+                           (__int64)&GameData_224adf0,
+                           (__int64)&GameData_1f50948);
       __cxa_guard_release_alt1((__int64)&GameData_224ae08);
     }
     v9 = a1 + 24LL * a3;

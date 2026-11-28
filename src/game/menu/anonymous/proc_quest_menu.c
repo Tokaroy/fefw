@@ -152,19 +152,22 @@ __int64 game_menu_anonymous_ProcQuestMenu_OnInit(__int64 a1)
   __int64 v6;
   __int64* v7;
   __int64 result;
-  struct {
-    char* v9;
-    const char* v10;
-  } v9_;
-  char v11;
-  __int64 v12;
-  char v13;
-  char** v14;
   __int64 v15[2];
   struct {
     __int64 v16;
     __int64 v17;
   } v16_;
+  // One record in the original frame, a std::function self pointer at +0x20.
+  struct __attribute__((packed, aligned(8))) {
+    char* v9;
+    const char* v10;
+    char v11;
+    char gap11_[3];
+    __int64 v12;
+    char v13;
+    char gap1d_[3];
+    char** v14;
+  } v9_;
 
   LayoutAccessor_1560070((void*)(&v16_.v16), (__int64*)(a1 + 848), "L_PageTab");
   v2 = v16_.v17;
@@ -175,18 +178,18 @@ __int64 game_menu_anonymous_ProcQuestMenu_OnInit(__int64 a1)
                               memory_order_relaxed);
   }
   v9_.v9 = (char*)GameData_20e3eb8;
-  v14 = &v9_.v9;
+  v9_.v14 = &v9_.v9;
   game_menu_PageTab_SetupLabel(a1 + 656, v15, (__int64)&v9_.v9, 3u, 0xEu, 0xFu);
-  if (v14 == &v9_.v9) {
+  if (v9_.v14 == &v9_.v9) {
     v3 = 32;
   }
   else {
-    if (v14 == nullptr) {
+    if (v9_.v14 == nullptr) {
       goto LABEL_8;
     }
     v3 = 40;
   }
-  (*(void (**)(void*)) & (*v14)[v3])(v14);
+  (*(void (**)(void*)) & (*v9_.v14)[v3])(v9_.v14);
 LABEL_8:
   if (v2 != 0) {
     std___1___shared_weak_count___release_weak_alt1(v2);
@@ -200,12 +203,12 @@ LABEL_8:
       std___1___shared_weak_count___release_weak_alt1((__int64)v9_.v10);
     }
     if (v4 != 0 && v5 != nullptr) {
-      v13 = 0;
-      v14 = nullptr;
+      v9_.v13 = 0;
+      v9_.v14 = nullptr;
       v9_.v9 = &GameData_1a9f09e;
       v9_.v10 = "MID_KeyHelp_FastTravel";
-      v11 = 1;
-      v12 = 0x300000000LL;
+      v9_.v11 = 1;
+      v9_.v12 = 0x300000000LL;
       game_gameui_1593d90(v5, (__int64)&v9_.v9);
       LayoutAccessor_1562cf0((__int64)v5, "Disable");
       LayoutAccessor_155e830((__int64)v5, 0);
@@ -231,12 +234,12 @@ LABEL_19:
     std___1___shared_weak_count___release_weak_alt1((__int64)v9_.v10);
   }
   if (v6 != 0 && v7 != nullptr) {
-    v13 = 0;
-    v14 = nullptr;
+    v9_.v13 = 0;
+    v9_.v14 = nullptr;
     v9_.v9 = "StatusChange";
     v9_.v10 = "MID_KeyHelp_StatusChange";
-    v11 = 1;
-    v12 = 0x300000002LL;
+    v9_.v11 = 1;
+    v9_.v12 = 0x300000002LL;
     game_gameui_1593d90(v7, (__int64)&v9_.v9);
     LayoutAccessor_1562cf0((__int64)v7, "Disable");
     LayoutAccessor_155e830((__int64)v7, 0);

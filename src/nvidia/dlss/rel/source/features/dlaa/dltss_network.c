@@ -91,8 +91,8 @@ __int64 dltss_network_6a650(__int64 a1, __int64 a2, _QWORD* a3, __int64* a4,
                             __int64 a11, char a12, __int64 a13, int a14,
                             int a15, int a16);
 __int64 setupKernel(__int64 a1, unsigned int a2);
-float dltss_network_6aed0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
-                          __int64 a5, unsigned int a6, _QWORD* a7);
+bool dltss_network_6aed0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
+                         __int64 a5, unsigned int a6, _QWORD* a7);
 __int64 dltss_network_6b430(__int64 a1, unsigned int a2, __int64 a3,
                             __int64 a4);
 __int64 setWeightsHelper(__int64 a1, __int64* a2, __int64 a3);
@@ -3217,11 +3217,11 @@ __int64 setupKernel(__int64 a1, unsigned int a2)
   return 0;
 }
 
-float dltss_network_6aed0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
-                          __int64 a5, unsigned int a6, _QWORD* a7)
+bool dltss_network_6aed0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
+                         __int64 a5, unsigned int a6, _QWORD* a7)
 {
   int v10;
-  float result;
+  float v53;
   __int64 v12;
   __int64 v13;
   __int64 v14;
@@ -3424,10 +3424,10 @@ float dltss_network_6aed0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
                   v44 = *(_DWORD*)(a1 + 548);
                   *(_DWORD*)(a2 + 588) = v42;
                   v45 = *(_DWORD*)(a1 + 564);
-                  result = (float)(v40 * v38) * v43;
+                  v53 = (float)(v40 * v38) * v43;
                   *(_DWORD*)(a2 + 576) = v44;
                   v46 = *(_DWORD*)(a1 + 552);
-                  *(float*)(a2 + 584) = result;
+                  *(float*)(a2 + 584) = v53;
                   *(_DWORD*)(a2 + 592) = v45;
                   v47 = *(_DWORD*)(a1 + 572);
                   *(_DWORD*)(a2 + 580) = v46;
@@ -3442,6 +3442,7 @@ float dltss_network_6aed0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
                   *(_DWORD*)(a2 + 604) = v51;
                   *(_DWORD*)(a2 + 608) = *(_DWORD*)(a1 + 580);
                   *(_DWORD*)(a2 + 612) = *(_DWORD*)(a1 + 584);
+                  return true;
                 }
               }
             }
@@ -3450,7 +3451,7 @@ float dltss_network_6aed0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
       }
     }
   }
-  return result;
+  return false;
 }
 
 __int64 dltss_network_6b430(__int64 a1, unsigned int a2, __int64 a3, __int64 a4)

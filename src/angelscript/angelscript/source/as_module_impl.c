@@ -221,7 +221,8 @@ LABEL_35:
   LABEL_42:
     LODWORD(v12) = *(_DWORD*)(v14 + 464);
   } while ((unsigned int)v24 < (unsigned int)v12);
-  v32 = v25 == 0;
+  // Only the low word holds the last init result.
+  v32 = (_DWORD)v25 == 0;
   if (v13 == 0) {
   LABEL_58:
     if (v26 != 0) {

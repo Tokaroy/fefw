@@ -2,6 +2,11 @@
 
 #pragma GCC visibility push(hidden)
 
+// A Vector3f comes back in s0 to s2.
+typedef struct {
+  float x, y, z;
+} nerd_Vector3f;
+
 __int64 SdkRoutine_6fefc0(__int64 result, unsigned __int64);
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 memset_plt(void* this_, void*, int, unsigned __int64);
@@ -10,7 +15,8 @@ __int64 nerd_gyro_pointing_6ff380(__int64 result, unsigned __int64, __int64,
 __int64 nerd_gyro_pointing_GyroPointingStateDetector_IsMoving_plt(_QWORD);
 __int64 nerd_gyro_pointing_GyroPointingStateDetector_IsStillnessDataReady_plt(
     _QWORD);
-__int64 nerd_gyro_pointing_GyroPointing_GetCalibrationState_plt(_QWORD);
+unsigned __int128
+    nerd_gyro_pointing_GyroPointing_GetCalibrationState_plt(_QWORD);
 __int64 nerd_gyro_pointing_GyroPointing_GyroPointing_plt(void);
 __int64 nerd_gyro_pointing_GyroPointing_ResetAll_plt(void* this_);
 __int64 nerd_gyro_pointing_GyroPointing_SetDownsamplingTimestep_plt(_QWORD,
@@ -33,16 +39,17 @@ __int64 nerd_sensors_SensorState_StartCalibration(void* this_);
 __int64 nerd_sensors_SensorState_EndCalibration(void* this_);
 __int64 nerd_sensors_SensorState_GyroPointing_6fe940(__int64 this_);
 __int64 nerd_sensors_SensorState_GyroPointing_6fe960(__int64 this_);
-__int64 nerd_sensors_SensorState_GetCalibrationState(void* this_);
+unsigned __int128 nerd_sensors_SensorState_GetCalibrationState(void* this_);
 double nerd_sensors_SensorState_GetCalibrationTemp(void* this_);
-double nerd_sensors_SensorState_GetCalibrationAccOnJig(void* this_);
+nerd_Vector3f nerd_sensors_SensorState_GetCalibrationAccOnJig(void* this_);
 __int64 nerd_sensors_SensorState_IsCalibrating(void* this_);
 unsigned __int64
 nerd_sensors_SensorState_GetSignalAnalysis(void* this_, __int64 a2, __int64 a3,
                                            unsigned __int64 a4);
-float nerd_sensors_SensorState_GetUnbiasedAcceleration(void* this_);
-float nerd_sensors_SensorState_GetUnbiasedAngularVelocity(void* this_);
-float nerd_sensors_SensorState_GetUnbiasedAngularAcceleration(void* this_);
+nerd_Vector3f nerd_sensors_SensorState_GetUnbiasedAcceleration(void* this_);
+nerd_Vector3f nerd_sensors_SensorState_GetUnbiasedAngularVelocity(void* this_);
+nerd_Vector3f
+nerd_sensors_SensorState_GetUnbiasedAngularAcceleration(void* this_);
 __int64
 nerd_sensors_SensorState_GetUnbiasedAccelerationAtLocationOffset(__int64 a1,
                                                                  __int64 a2);
@@ -273,9 +280,14 @@ __int64 nerd_sensors_SensorState_GyroPointing_6fe960(__int64 this_)
   return this_;
 }
 
-__int64 nerd_sensors_SensorState_GetCalibrationState(void* this_)
+unsigned __int128 nerd_sensors_SensorState_GetCalibrationState(void* this_)
 {
-  return nerd_gyro_pointing_GyroPointing_GetCalibrationState_plt(this_);
+  unsigned __int128 state;
+
+  // The state's second word is 32 bits wide.
+  state = nerd_gyro_pointing_GyroPointing_GetCalibrationState_plt(this_);
+  return (unsigned __int64)state |
+         (unsigned __int128)(unsigned int)(state >> 64) << 64;
 }
 
 double nerd_sensors_SensorState_GetCalibrationTemp(void* this_)
@@ -293,18 +305,19 @@ double nerd_sensors_SensorState_GetCalibrationTemp(void* this_)
   return result;
 }
 
-double nerd_sensors_SensorState_GetCalibrationAccOnJig(void* this_)
+nerd_Vector3f nerd_sensors_SensorState_GetCalibrationAccOnJig(void* this_)
 {
-
-#pragma clang fp contract(off)
   unsigned __int64 v1;
-  double result;
+  nerd_Vector3f result;
 
   v1 = *((_QWORD*)this_ + 3584);
   if (v1 == 0) {
-    return 0x0.0p+0;
+    return (nerd_Vector3f){0};
   }
-  *(float*)&result = *((float*)this_ + 7171) / (float)v1;
+  // The jig sum is averaged over the sample count.
+  result.x = *((float*)this_ + 7171) / (float)v1;
+  result.y = *((float*)this_ + 7172) / (float)v1;
+  result.z = *((float*)this_ + 7173) / (float)v1;
   return result;
 }
 
@@ -732,31 +745,23 @@ LABEL_55:
   return v101 & 1 | ((unsigned __int64)v102 << 32);
 }
 
-float nerd_sensors_SensorState_GetUnbiasedAcceleration(void* this_)
+nerd_Vector3f nerd_sensors_SensorState_GetUnbiasedAcceleration(void* this_)
 {
-
-#pragma clang fp contract(off)
-  return *((float*)this_ + 7118);
+  return *(nerd_Vector3f*)((float*)this_ + 7118);
 }
 
-float nerd_sensors_SensorState_GetUnbiasedAngularVelocity(void* this_)
+nerd_Vector3f nerd_sensors_SensorState_GetUnbiasedAngularVelocity(void* this_)
 {
-
-#pragma clang fp contract(off)
-  return *((float*)this_ + 7121);
+  return *(nerd_Vector3f*)((float*)this_ + 7121);
 }
 
-float nerd_sensors_SensorState_GetUnbiasedAngularAcceleration(void* this_)
+nerd_Vector3f
+nerd_sensors_SensorState_GetUnbiasedAngularAcceleration(void* this_)
 {
-
-#pragma clang fp contract(off)
-  float result;
-
-  result = 0x0.0p+0f;
   if ((*((_QWORD*)this_ + 3563) & 0x100000000LL) != 0) {
-    return *((float*)this_ + 7124);
+    return *(nerd_Vector3f*)((float*)this_ + 7124);
   }
-  return result;
+  return (nerd_Vector3f){0};
 }
 
 __int64

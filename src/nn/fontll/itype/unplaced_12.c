@@ -590,19 +590,19 @@ LABEL_28:
         switch (v77) {
         case 2:
         LABEL_335:
-          if (bswap32(*(_DWORD*)&v74[2 * v79 + 6]) < a4) {
+          if (bswap32(*(_DWORD*)&v74[2 * (unsigned __int64)v79 + 6]) < a4) {
             v79 += 6;
           }
           break;
         case 4:
         LABEL_333:
-          if (bswap32(*(_DWORD*)&v74[2 * v79 + 18]) < a4) {
+          if (bswap32(*(_DWORD*)&v74[2 * (unsigned __int64)v79 + 18]) < a4) {
             v79 += 12;
           }
           goto LABEL_335;
         case 8:
         LABEL_331:
-          if (bswap32(*(_DWORD*)&v74[2 * v79 + 42]) < a4) {
+          if (bswap32(*(_DWORD*)&v74[2 * (unsigned __int64)v79 + 42]) < a4) {
             v79 += 24;
           }
           goto LABEL_333;
@@ -610,8 +610,8 @@ LABEL_28:
           break;
         }
       LABEL_337:
-        v88 = (unsigned __int64)&v73[2 * v79 + 2];
-        v102 = (unsigned __int64)&v73[6 * v29 - 4];
+        v88 = (unsigned __int64)&v73[2 * (unsigned __int64)(v79 + 1)];
+        v102 = (unsigned __int64)&v73[2 * (unsigned __int64)(3 * v29 - 3) + 2];
         for (i = a4 > bswap32(*(_DWORD*)v88);
              i && v88<v102; i = a4> bswap32(v104)) {
           v104 = *(_DWORD*)(v88 + 12);
@@ -632,7 +632,7 @@ LABEL_28:
       if (v77 <= 63) {
         if (v77 == 16) {
         LABEL_329:
-          if (bswap32(*(_DWORD*)&v74[2 * v79 + 90]) < a4) {
+          if (bswap32(*(_DWORD*)&v74[2 * (unsigned __int64)v79 + 90]) < a4) {
             v79 += 48;
           }
           goto LABEL_331;
@@ -641,14 +641,14 @@ LABEL_28:
           goto LABEL_337;
         }
       LABEL_327:
-        if (bswap32(*(_DWORD*)&v74[2 * v79 + 186]) < a4) {
+        if (bswap32(*(_DWORD*)&v74[2 * (unsigned __int64)v79 + 186]) < a4) {
           v79 += 96;
         }
         goto LABEL_329;
       }
       if (v77 == 64) {
       LABEL_325:
-        if (bswap32(*(_DWORD*)&v74[2 * v79 + 378]) < a4) {
+        if (bswap32(*(_DWORD*)&v74[2 * (unsigned __int64)v79 + 378]) < a4) {
           v79 += 192;
         }
         goto LABEL_327;
@@ -657,7 +657,7 @@ LABEL_28:
         goto LABEL_337;
       }
     LABEL_323:
-      if (bswap32(*(_DWORD*)&v74[2 * v79 + 762]) < a4) {
+      if (bswap32(*(_DWORD*)&v74[2 * (unsigned __int64)v79 + 762]) < a4) {
         v79 += 384;
       }
       goto LABEL_325;
@@ -665,14 +665,14 @@ LABEL_28:
     if (v77 <= 2047) {
       if (v77 == 256) {
       LABEL_321:
-        if (bswap32(*(_DWORD*)&v74[2 * v79 + 1530]) < a4) {
+        if (bswap32(*(_DWORD*)&v74[2 * (unsigned __int64)v79 + 1530]) < a4) {
           v79 += 768;
         }
         goto LABEL_323;
       }
       if (v77 == 512) {
       LABEL_319:
-        if (bswap32(*(_DWORD*)&v74[2 * v79 + 3066]) < a4) {
+        if (bswap32(*(_DWORD*)&v74[2 * (unsigned __int64)v79 + 3066]) < a4) {
           v79 += 1536;
         }
         goto LABEL_321;
@@ -681,7 +681,7 @@ LABEL_28:
         goto LABEL_337;
       }
     LABEL_317:
-      if (bswap32(*(_DWORD*)&v74[2 * v79 + 6138]) < a4) {
+      if (bswap32(*(_DWORD*)&v74[2 * (unsigned __int64)v79 + 6138]) < a4) {
         v79 += 3072;
       }
       goto LABEL_319;
@@ -691,18 +691,18 @@ LABEL_28:
         if (v77 != 0x4000) {
           goto LABEL_337;
         }
-        if (bswap32(*(_DWORD*)&v74[2 * v79 + 98298]) < a4) {
+        if (bswap32(*(_DWORD*)&v74[2 * (unsigned __int64)v79 + 98298]) < a4) {
           v79 += 49152;
         }
       }
-      if (bswap32(*(_DWORD*)&v74[2 * v79 + 49146]) < a4) {
+      if (bswap32(*(_DWORD*)&v74[2 * (unsigned __int64)v79 + 49146]) < a4) {
         v79 += 24576;
       }
     }
     else {
       if (v77 == 2048) {
       LABEL_315:
-        if (bswap32(*(_DWORD*)&v74[2 * v79 + 12282]) < a4) {
+        if (bswap32(*(_DWORD*)&v74[2 * (unsigned __int64)v79 + 12282]) < a4) {
           v79 += 6144;
         }
         goto LABEL_317;
@@ -711,7 +711,7 @@ LABEL_28:
         goto LABEL_337;
       }
     }
-    if (bswap32(*(_DWORD*)&v74[2 * v79 + 24570]) < a4) {
+    if (bswap32(*(_DWORD*)&v74[2 * (unsigned __int64)v79 + 24570]) < a4) {
       v79 += 12288;
     }
     goto LABEL_315;
@@ -757,19 +757,19 @@ LABEL_28:
         switch (v68) {
         case 2:
         LABEL_250:
-          if (bswap32(*(_DWORD*)&v65[2 * v70 + 6]) < a4) {
+          if (bswap32(*(_DWORD*)&v65[2 * (unsigned __int64)v70 + 6]) < a4) {
             v70 += 6;
           }
           break;
         case 4:
         LABEL_248:
-          if (bswap32(*(_DWORD*)&v65[2 * v70 + 18]) < a4) {
+          if (bswap32(*(_DWORD*)&v65[2 * (unsigned __int64)v70 + 18]) < a4) {
             v70 += 12;
           }
           goto LABEL_250;
         case 8:
         LABEL_246:
-          if (bswap32(*(_DWORD*)&v65[2 * v70 + 42]) < a4) {
+          if (bswap32(*(_DWORD*)&v65[2 * (unsigned __int64)v70 + 42]) < a4) {
             v70 += 24;
           }
           goto LABEL_248;
@@ -777,8 +777,8 @@ LABEL_28:
           break;
         }
       LABEL_252:
-        v88 = (unsigned __int64)&v64[2 * v70 + 2];
-        v89 = (unsigned __int64)&v64[6 * v60 - 4];
+        v88 = (unsigned __int64)&v64[2 * (unsigned __int64)(v70 + 1)];
+        v89 = (unsigned __int64)&v64[2 * (unsigned __int64)(3 * v60 - 3) + 2];
         i = a4 > bswap32(*(_DWORD*)v88);
         v91 = !i || v88 >= v89;
         if (!v91) {
@@ -793,7 +793,7 @@ LABEL_28:
       if (v68 <= 63) {
         if (v68 == 16) {
         LABEL_244:
-          if (bswap32(*(_DWORD*)&v65[2 * v70 + 90]) < a4) {
+          if (bswap32(*(_DWORD*)&v65[2 * (unsigned __int64)v70 + 90]) < a4) {
             v70 += 48;
           }
           goto LABEL_246;
@@ -802,14 +802,14 @@ LABEL_28:
           goto LABEL_252;
         }
       LABEL_242:
-        if (bswap32(*(_DWORD*)&v65[2 * v70 + 186]) < a4) {
+        if (bswap32(*(_DWORD*)&v65[2 * (unsigned __int64)v70 + 186]) < a4) {
           v70 += 96;
         }
         goto LABEL_244;
       }
       if (v68 == 64) {
       LABEL_240:
-        if (bswap32(*(_DWORD*)&v65[2 * v70 + 378]) < a4) {
+        if (bswap32(*(_DWORD*)&v65[2 * (unsigned __int64)v70 + 378]) < a4) {
           v70 += 192;
         }
         goto LABEL_242;
@@ -818,7 +818,7 @@ LABEL_28:
         goto LABEL_252;
       }
     LABEL_238:
-      if (bswap32(*(_DWORD*)&v65[2 * v70 + 762]) < a4) {
+      if (bswap32(*(_DWORD*)&v65[2 * (unsigned __int64)v70 + 762]) < a4) {
         v70 += 384;
       }
       goto LABEL_240;
@@ -826,14 +826,14 @@ LABEL_28:
     if (v68 <= 2047) {
       if (v68 == 256) {
       LABEL_236:
-        if (bswap32(*(_DWORD*)&v65[2 * v70 + 1530]) < a4) {
+        if (bswap32(*(_DWORD*)&v65[2 * (unsigned __int64)v70 + 1530]) < a4) {
           v70 += 768;
         }
         goto LABEL_238;
       }
       if (v68 == 512) {
       LABEL_234:
-        if (bswap32(*(_DWORD*)&v65[2 * v70 + 3066]) < a4) {
+        if (bswap32(*(_DWORD*)&v65[2 * (unsigned __int64)v70 + 3066]) < a4) {
           v70 += 1536;
         }
         goto LABEL_236;
@@ -842,7 +842,7 @@ LABEL_28:
         goto LABEL_252;
       }
     LABEL_232:
-      if (bswap32(*(_DWORD*)&v65[2 * v70 + 6138]) < a4) {
+      if (bswap32(*(_DWORD*)&v65[2 * (unsigned __int64)v70 + 6138]) < a4) {
         v70 += 3072;
       }
       goto LABEL_234;
@@ -852,18 +852,18 @@ LABEL_28:
         if (v68 != 0x4000) {
           goto LABEL_252;
         }
-        if (bswap32(*(_DWORD*)&v65[2 * v70 + 98298]) < a4) {
+        if (bswap32(*(_DWORD*)&v65[2 * (unsigned __int64)v70 + 98298]) < a4) {
           v70 += 49152;
         }
       }
-      if (bswap32(*(_DWORD*)&v65[2 * v70 + 49146]) < a4) {
+      if (bswap32(*(_DWORD*)&v65[2 * (unsigned __int64)v70 + 49146]) < a4) {
         v70 += 24576;
       }
     }
     else {
       if (v68 == 2048) {
       LABEL_230:
-        if (bswap32(*(_DWORD*)&v65[2 * v70 + 12282]) < a4) {
+        if (bswap32(*(_DWORD*)&v65[2 * (unsigned __int64)v70 + 12282]) < a4) {
           v70 += 6144;
         }
         goto LABEL_232;
@@ -872,7 +872,7 @@ LABEL_28:
         goto LABEL_252;
       }
     }
-    if (bswap32(*(_DWORD*)&v65[2 * v70 + 24570]) < a4) {
+    if (bswap32(*(_DWORD*)&v65[2 * (unsigned __int64)v70 + 24570]) < a4) {
       v70 += 12288;
     }
     goto LABEL_230;
@@ -1081,59 +1081,63 @@ __int64 nn_fontll_itype_423c00(__int64 a1, unsigned int a2)
           goto LABEL_80;
         }
         if (v42 == 0x4000) {
-          if (bswap32(*(_DWORD*)&v39[2 * v44 + 98298]) < v10) {
+          if (bswap32(*(_DWORD*)&v39[2 * (unsigned __int64)v44 + 98298]) <
+              v10) {
             v44 += 49152;
           }
         LABEL_80:
-          if (bswap32(*(_DWORD*)&v39[2 * v44 + 49146]) < v10) {
+          if (bswap32(*(_DWORD*)&v39[2 * (unsigned __int64)v44 + 49146]) <
+              v10) {
             v44 += 24576;
           }
         LABEL_82:
-          if (bswap32(*(_DWORD*)&v39[2 * v44 + 24570]) < v10) {
+          if (bswap32(*(_DWORD*)&v39[2 * (unsigned __int64)v44 + 24570]) <
+              v10) {
             v44 += 12288;
           }
         LABEL_84:
-          if (bswap32(*(_DWORD*)&v39[2 * v44 + 12282]) < v10) {
+          if (bswap32(*(_DWORD*)&v39[2 * (unsigned __int64)v44 + 12282]) <
+              v10) {
             v44 += 6144;
           }
         LABEL_86:
-          if (bswap32(*(_DWORD*)&v39[2 * v44 + 6138]) < v10) {
+          if (bswap32(*(_DWORD*)&v39[2 * (unsigned __int64)v44 + 6138]) < v10) {
             v44 += 3072;
           }
         LABEL_88:
-          if (bswap32(*(_DWORD*)&v39[2 * v44 + 3066]) < v10) {
+          if (bswap32(*(_DWORD*)&v39[2 * (unsigned __int64)v44 + 3066]) < v10) {
             v44 += 1536;
           }
         LABEL_90:
-          if (bswap32(*(_DWORD*)&v39[2 * v44 + 1530]) < v10) {
+          if (bswap32(*(_DWORD*)&v39[2 * (unsigned __int64)v44 + 1530]) < v10) {
             v44 += 768;
           }
         LABEL_92:
-          if (bswap32(*(_DWORD*)&v39[2 * v44 + 762]) < v10) {
+          if (bswap32(*(_DWORD*)&v39[2 * (unsigned __int64)v44 + 762]) < v10) {
             v44 += 384;
           }
         LABEL_94:
-          if (bswap32(*(_DWORD*)&v39[2 * v44 + 378]) < v10) {
+          if (bswap32(*(_DWORD*)&v39[2 * (unsigned __int64)v44 + 378]) < v10) {
             v44 += 192;
           }
         LABEL_96:
-          if (bswap32(*(_DWORD*)&v39[2 * v44 + 186]) < v10) {
+          if (bswap32(*(_DWORD*)&v39[2 * (unsigned __int64)v44 + 186]) < v10) {
             v44 += 96;
           }
         LABEL_98:
-          if (bswap32(*(_DWORD*)&v39[2 * v44 + 90]) < v10) {
+          if (bswap32(*(_DWORD*)&v39[2 * (unsigned __int64)v44 + 90]) < v10) {
             v44 += 48;
           }
         LABEL_100:
-          if (bswap32(*(_DWORD*)&v39[2 * v44 + 42]) < v10) {
+          if (bswap32(*(_DWORD*)&v39[2 * (unsigned __int64)v44 + 42]) < v10) {
             v44 += 24;
           }
         LABEL_102:
-          if (bswap32(*(_DWORD*)&v39[2 * v44 + 18]) < v10) {
+          if (bswap32(*(_DWORD*)&v39[2 * (unsigned __int64)v44 + 18]) < v10) {
             v44 += 12;
           }
         LABEL_104:
-          if (bswap32(*(_DWORD*)&v39[2 * v44 + 6]) < v10) {
+          if (bswap32(*(_DWORD*)&v39[2 * (unsigned __int64)v44 + 6]) < v10) {
             v44 += 6;
           }
         }
@@ -1175,10 +1179,11 @@ __int64 nn_fontll_itype_423c00(__int64 a1, unsigned int a2)
         goto LABEL_96;
       }
     }
+    // The original scales the word indexes at 64 bits.
     v45 = v15 + 8;
     v46 = 3 * v20 - 3;
-    v47 = (unsigned int*)&v45[2 * v44];
-    v48 = (unsigned __int64)&v45[2 * v46 + 2];
+    v47 = (unsigned int*)&v45[2 * (unsigned __int64)v44];
+    v48 = (unsigned __int64)&v45[2 * (unsigned __int64)v46 + 2];
     while ((unsigned __int64)v47 < v48) {
       v49 = bswap32(v47[2]);
       if (v10 >= v49) {

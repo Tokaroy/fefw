@@ -16,6 +16,7 @@ extern __int64 GameData_204fdb0;
 extern __int64* GameData_21319e8[10];
 __attribute__((swiftcall)) void GameRoutine_1560070(PSEUDO_X8, _QWORD, _QWORD);
 __int64 SkillUnitMenu_Unknown88(__int64 a1);
+__int64 game_unnamed_15b9050(__int64, __int64);
 __int64 SkillUnitMenu_Unknown90(_QWORD* a1);
 __int64 SkillUnitMenu_Unknown139(__int64 a1);
 bool GameRoutine_157b780(_BOOL8 result, _DWORD*);
@@ -249,92 +250,10 @@ void SkillUnitMenu_Unknown85(__int64 a1)
 __int64 SkillUnitMenu_Unknown88(__int64 a1)
 {
   __int64 v1;
-  __int64 v2;
-  unsigned int v3;
-  unsigned int v4;
-  __int64 v5;
-  __int64 v6;
-  __int64 v7;
-  unsigned int v8;
-  __int64 v9;
-  __int64 v10;
-  __int64 result;
-  __int64 v13;
-  struct {
-    __int64 v14;
-    __int64 v15;
-  } v14_;
-  struct {
-    __int64 v16;
-    __int64 v17;
-  } v16_;
-  __int64 v18;
-  __int64 v19;
-  __int64 v20;
-  __int64 v21;
-  __int64 v22;
-  __int64 v23;
 
-  result = __dynamic_cast(*(_QWORD*)(a1 + 1056), GameData_21319e8[0],
-                          &GameData_204fdb0, 0);
-  v13 = *(_QWORD*)(a1 + 336);
-  if (v13 == 0) {
-    return result;
-  }
-  v18 = v20;
-  v19 = v21;
-  v23 = v22;
-  v1 = v13;
-  v2 = result;
-  if (*(_QWORD*)(v13 + 88) != 0) {
-    v3 = *(_DWORD*)(v13 + 112);
-    GameRoutine_1560070((void*)(&v16_.v16), result + 200, "L_InfoDetail");
-    result = v16_.v17;
-    if (v16_.v17 == 0) {
-      return result;
-    }
-    v4 = *(unsigned __int8*)(v2 + 376);
-    v5 = *(_QWORD*)(v2 + 360);
-    v6 = std___1___shared_weak_count_lock(v16_.v17);
-    if (v6 != 0) {
-      v7 = v6;
-      if (v16_.v16 != 0) {
-        GameRoutine_15d2c40(v16_.v16, v1 + 108, v4, v5, v3, 0);
-      }
-      if (atomic_fetch_add((atomic_ullong* volatile)(v7 + 8),
-                           0xFFFFFFFFFFFFFFFFLL) == 0) {
-        (*(void (**)(__int64))(*(_QWORD*)v7 + 16LL))(v7);
-        std___1___shared_weak_count___release_weak(v7);
-      }
-    }
-    result = v16_.v17;
-    if (v16_.v17 == 0) {
-      return result;
-    }
-    return std___1___shared_weak_count___release_weak(result);
-  }
-  GameRoutine_1560070((void*)(&v14_.v14), result + 200, "L_InfoDetail");
-  result = v14_.v15;
-  if (v14_.v15 != 0) {
-    v8 = *(unsigned __int8*)(v2 + 376);
-    v9 = std___1___shared_weak_count_lock(v14_.v15);
-    if (v9 != 0) {
-      v10 = v9;
-      if (v14_.v14 != 0) {
-        GameRoutine_15d2c40(v14_.v14, GameData_212c8a8, v8, 0, 0, 0);
-      }
-      if (atomic_fetch_add((atomic_ullong* volatile)(v10 + 8),
-                           0xFFFFFFFFFFFFFFFFLL) == 0) {
-        (*(void (**)(__int64))(*(_QWORD*)v10 + 16LL))(v10);
-        std___1___shared_weak_count___release_weak(v10);
-      }
-    }
-    result = v14_.v15;
-    if (v14_.v15 != 0) {
-      return std___1___shared_weak_count___release_weak(result);
-    }
-  }
-  return result;
+  v1 = __dynamic_cast(*(_QWORD*)(a1 + 1056), GameData_21319e8[0],
+                      &GameData_204fdb0, 0);
+  return game_unnamed_15b9050(v1, *(_QWORD*)(a1 + 336));
 }
 
 __int64 SkillUnitMenu_Unknown90(_QWORD* a1)

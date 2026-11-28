@@ -379,9 +379,12 @@ __int64 SdkHr_6a0be0(__int64 a1)
   }
 }
 
-__int64 SdkHr_6a1f60(__int64 a1)
+unsigned __int128 SdkHr_6a1f60(__int64 a1)
 {
-  return *(_QWORD*)(a1 + 10784) + *(unsigned int*)(a1 + 11040);
+  // The buffer comes back with its 0x900 byte size in x1.
+  return (unsigned __int64)(*(_QWORD*)(a1 + 10784) +
+                            *(unsigned int*)(a1 + 11040)) |
+         (unsigned __int128)0x900 << 64;
 }
 
 __int64 SdkHr_6a2170(__int64 result, _QWORD* a2, _DWORD* a3)

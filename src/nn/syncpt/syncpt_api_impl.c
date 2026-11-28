@@ -40,10 +40,11 @@ __int64 syncpt_api_5d3600_alt1(_QWORD, _QWORD, _QWORD, _QWORD,
 __int64 syncpt_api_5d38e0(__int64, __int64, int*, unsigned int, __int64);
 __int64 syncpt_api_5d2150(__int64 a1, __int64 a2, _DWORD* a3,
                           unsigned __int64 a4);
-unsigned __int64 syncpt_api_5d26a0(__int64 a1, unsigned int a2, __int64 a3,
-                                   unsigned __int8 a4);
-unsigned __int64 syncpt_api_5d26c0(__int64 a1, unsigned int a2, __int64 a3,
-                                   unsigned __int8 a4);
+// The handle pair comes back in x0 and the third argument in x1.
+unsigned __int128 syncpt_api_5d26a0(__int64 a1, unsigned int a2, __int64 a3,
+                                    unsigned __int8 a4);
+unsigned __int128 syncpt_api_5d26c0(__int64 a1, unsigned int a2, __int64 a3,
+                                    unsigned __int8 a4);
 void syncpt_api_5d26e0(__int64 a1, _DWORD* a2, _QWORD* a3, _BYTE* a4,
                        __int64 a5);
 void syncpt_api_5d2700(__int64 a1, _DWORD* a2, _QWORD* a3, _BYTE* a4,
@@ -60,10 +61,12 @@ __int64 syncpt_api_5d3600(__int64 a1, __int64 a2, __int64** a3, int* a4,
 __int64 syncpt_api_5d3a30(__int64 a1, _QWORD* a2);
 __int64 syncpt_api_5d3c00(__int64 a1, __int64 a2);
 void syncpt_api_5d4220(__int64 a1, int* a2, _DWORD* a3, __int64 a4);
-__int64 syncpt_api_5d4240(__int64 a1, int a2);
+unsigned __int128 syncpt_api_5d4240(__int64 a1, int a2, unsigned int a3);
 __int64 syncpt_api_5d4250(__int64 a1, int a2);
 __int64 syncpt_api_5d4260(__int64 a1, int a2);
-__int64 nn_syncpt_sdk_MakeNativeSyncHandleFromSyncPointHandle(__int64 a1);
+// The native handle is two words, so it comes back in x0 and x1.
+unsigned __int128
+nn_syncpt_sdk_MakeNativeSyncHandleFromSyncPointHandle(__int64 a1);
 
 __int64 syncpt_api_5d2150(__int64 a1, __int64 a2, _DWORD* a3,
                           unsigned __int64 a4)
@@ -204,16 +207,16 @@ __int64 syncpt_api_5d2150(__int64 a1, __int64 a2, _DWORD* a3,
   goto LABEL_20;
 }
 
-unsigned __int64 syncpt_api_5d26a0(__int64 a1, unsigned int a2, __int64 a3,
-                                   unsigned __int8 a4)
+unsigned __int128 syncpt_api_5d26a0(__int64 a1, unsigned int a2, __int64 a3,
+                                    unsigned __int8 a4)
 {
-  return a2 | ((unsigned __int64)a4 << 32);
+  return (a2 | (unsigned __int64)a4 << 32) | (unsigned __int128)a3 << 64;
 }
 
-unsigned __int64 syncpt_api_5d26c0(__int64 a1, unsigned int a2, __int64 a3,
-                                   unsigned __int8 a4)
+unsigned __int128 syncpt_api_5d26c0(__int64 a1, unsigned int a2, __int64 a3,
+                                    unsigned __int8 a4)
 {
-  return a2 | ((unsigned __int64)a4 << 32);
+  return (a2 | (unsigned __int64)a4 << 32) | (unsigned __int128)a3 << 64;
 }
 
 void syncpt_api_5d26e0(__int64 a1, _DWORD* a2, _QWORD* a3, _BYTE* a4,
@@ -1113,15 +1116,20 @@ void syncpt_api_5d4220(__int64 a1, int* a2, _DWORD* a3, __int64 a4)
   *a3 = *(_QWORD*)(a4 + 8);
 }
 
-__int64 syncpt_api_5d4240(__int64 a1, int a2) { return (unsigned int)~a2; }
+unsigned __int128 syncpt_api_5d4240(__int64 a1, int a2, unsigned int a3)
+{
+  return (unsigned int)~a2 | (unsigned __int128)a3 << 64;
+}
 
 __int64 syncpt_api_5d4250(__int64 a1, int a2) { return (unsigned int)~a2; }
 
 __int64 syncpt_api_5d4260(__int64 a1, int a2) { return (unsigned int)~a2; }
 
-__int64 nn_syncpt_sdk_MakeNativeSyncHandleFromSyncPointHandle(__int64 a1)
+unsigned __int128
+nn_syncpt_sdk_MakeNativeSyncHandleFromSyncPointHandle(__int64 a1)
 {
-  return *(_QWORD*)a1;
+  return *(unsigned __int64*)a1 |
+         (unsigned __int128)*(unsigned __int64*)(a1 + 8) << 64;
 }
 
 #pragma GCC visibility pop

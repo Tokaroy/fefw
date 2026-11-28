@@ -2,15 +2,21 @@
 
 #pragma GCC visibility push(hidden)
 
-float game_map_f0ea60();
+// Two vectors come back in v0 and v1.
+typedef struct {
+  float32x4_t a, b;
+} game_map_vec4_pair;
 
-float game_map_f0ea60()
+game_map_vec4_pair game_map_f0ea60(float32x4_t a1, float32x4_t a2, float a3);
+
+game_map_vec4_pair game_map_f0ea60(float32x4_t a1, float32x4_t a2, float a3)
 {
+  game_map_vec4_pair result;
 
-#pragma clang fp contract(off)
-  float result;
-
-  result = COERCE_AS(__typeof__(result), PSEUDO_REGISTER(float, "s0", "=w"));
+  result.a = a1;
+  result.b = a2;
+  result.a[3] = a3 * a1[3];
+  result.b[3] = a3 * a2[3];
   return result;
 }
 

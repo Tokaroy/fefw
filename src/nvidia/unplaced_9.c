@@ -3014,8 +3014,10 @@ __int64 nvidia_649d70(__int64 a1, unsigned __int64 a2, unsigned __int64 a3,
     v22 = 3;
   }
   if ((unsigned __int64)&v20[v22 + v14] > v21) {
-    SdkRoutine_64b750_alt2(a1 + 11240, (*(_QWORD*)(a1 + 11240)),
-                           4LL * (*(int*)(a1 + 11344) + (v22 + v14)));
+    // The original zero extends the word count.
+    SdkRoutine_64b750_alt2(
+        a1 + 11240, (*(_QWORD*)(a1 + 11240)),
+        4LL * (unsigned int)(*(_DWORD*)(a1 + 11344) + (v22 + v14)));
     v35 = *(_DWORD**)(a1 + 11240);
   }
   SdkRoutine_687900(v15, &v35, &v36);

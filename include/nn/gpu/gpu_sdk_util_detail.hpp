@@ -685,7 +685,7 @@ template<bool IsInline = false>
   return {};
 }
 
-// Gets the fence of the oldest job some tracker still waits for.
+// Gets the fence of the newest job some tracker still waits for.
 [[gnu::always_inline]] inline bool FindPendingJob(
   syncpt::sdk::SyncPointHandle* pOut, MappingMap* map) {
   map->mutex.Lock();
@@ -698,7 +698,7 @@ template<bool IsInline = false>
         job = tracker->pendingJob;
       }
       else if (!tracker->jobList.IsEmpty()) {
-        job = Job::FromNode(tracker->jobList.next);
+        job = Job::FromNode(tracker->jobList.previous);
       }
       else {
         continue;

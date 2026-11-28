@@ -2,12 +2,17 @@
 
 #pragma GCC visibility push(hidden)
 
+// A Vector3f comes back in s0 to s2.
+typedef struct {
+  float x, y, z;
+} nerd_Vector3f;
+
 __attribute__((swiftcall)) void
     nerd_gyro_pointing_GyroPointingStateDetector_StoreState_plt(PSEUDO_X8,
                                                                 _QWORD);
 __int64 memset_plt(void* this_, void*, int, unsigned __int64);
 __int64 nerd_gyro_pointing_GyroPointingCore_StoreKalmanState_plt(_QWORD);
-float linear_algebra_700970(float* a1, float* a2);
+nerd_Vector3f linear_algebra_700970(float* a1, float* a2);
 __attribute__((swiftcall)) void
 nerd_gyro_pointing_GyroPointing_StoreKalmanState(PSEUDO_X8 x8_, void* this_,
                                                  __int64 unused_int1,
@@ -15,13 +20,23 @@ nerd_gyro_pointing_GyroPointing_StoreKalmanState(PSEUDO_X8 x8_, void* this_,
                                                  unsigned __int64 a2);
 __int64 gyro_pointing_7015c0(__int64 result, __int64 a2);
 
-float linear_algebra_700970(float* a1, float* a2)
+// The rows of the 3x3 matrix dot the vector one at a time.
+nerd_Vector3f linear_algebra_700970(float* a1, float* a2)
 {
 
 #pragma clang fp contract(off)
-  return (float)((float)((float)(*a1 * *a2) + 0x0.0p+0f) +
-                 (float)(a1[1] * a2[1])) +
-         (float)(a1[2] * a2[2]);
+  nerd_Vector3f result;
+
+  result.x = (float)((float)((float)(a1[0] * a2[0]) + 0x0.0p+0f) +
+                     (float)(a1[1] * a2[1])) +
+             (float)(a1[2] * a2[2]);
+  result.y = (float)((float)((float)(a1[3] * a2[0]) + 0x0.0p+0f) +
+                     (float)(a1[4] * a2[1])) +
+             (float)(a1[5] * a2[2]);
+  result.z = (float)((float)((float)(a1[6] * a2[0]) + 0x0.0p+0f) +
+                     (float)(a1[7] * a2[1])) +
+             (float)(a1[8] * a2[2]);
+  return result;
 }
 
 __attribute__((swiftcall)) void

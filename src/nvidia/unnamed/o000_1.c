@@ -652,7 +652,8 @@ __int64 CudaDriverHr_e3160(__int64 result, __int64 a2, __int64 a3, __int64 a4,
       if (v13 != 0 && v15[11] == 0) {
         return 1;
       }
-      if ((_DWORD)a6 != 6 && v15[(unsigned int)a6 + 4] == 0) {
+      // The original adds 4 after widening the input type.
+      if ((_DWORD)a6 != 6 && v15[(unsigned __int64)(unsigned int)a6 + 4] == 0) {
         nvidia_ed630((__int64)"CUDA", 0,
                      (__int64)"Option %u (at index %u) not applicable for "
                               "input type %u\n",

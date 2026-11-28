@@ -2,6 +2,11 @@
 
 #pragma GCC visibility push(hidden)
 
+// The low and high bound come back in q0 and q1.
+typedef struct {
+  long double min, max;
+} MapDrawConst_bounds;
+
 __int64 GameRoutine_10027c0(_QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_UnitPool_GetFirst(_QWORD);
@@ -64,7 +69,7 @@ void __attribute__((noreturn)) String_60a250(_QWORD);
 void game_map_MapDrawConst_AddCellPlaneMask_alt1(
     __int64 a1, float32x4_t* a2, int a3, int a4, int a5,
     unsigned __int64* a6) __asm__("game_map_MapDrawConst_AddCellPlaneMask");
-long double MapDrawConst_fcc280(__int64 a1, unsigned int** a2);
+MapDrawConst_bounds MapDrawConst_fcc280(__int64 a1, unsigned int** a2);
 _QWORD* MapDrawConst_fcc4f0(__int64 a1, _QWORD* a2, int a3, float32x4_t* a4,
                             __int64 a5, __int64 a6, char a7);
 void MeshData_f555a0(float32x4_t*, float32x4_t*, unsigned __int64*,
@@ -689,8 +694,9 @@ __int64 MapDrawConst_fcbcc0(__int64 a1, int a2, char a3, char a4, __int64 a5,
   return v18;
 }
 
-long double MapDrawConst_fcc280(__int64 a1, unsigned int** a2)
+MapDrawConst_bounds MapDrawConst_fcc280(__int64 a1, unsigned int** a2)
 {
+  MapDrawConst_bounds result;
   __int64 v2;
   __int64 v3;
   unsigned int* v4;
@@ -711,7 +717,9 @@ long double MapDrawConst_fcc280(__int64 a1, unsigned int** a2)
   v14 = v13;
   v4 = a2[1];
   if (v4 == nullptr) {
-    return v13;
+    result.min = v13;
+    result.max = v14;
+    return result;
   }
   v5 = *a2;
   v6 = 4LL * (_QWORD)v4;
@@ -728,7 +736,9 @@ long double MapDrawConst_fcc280(__int64 a1, unsigned int** a2)
     v6 -= 4;
     v14 = game_7a7da0(&v14, v10 + 16);
   } while (v6 != 0);
-  return v12;
+  result.min = v12;
+  result.max = v14;
+  return result;
 }
 
 void MapDrawConst_fcc360(__int64 a1, __int64 a2)

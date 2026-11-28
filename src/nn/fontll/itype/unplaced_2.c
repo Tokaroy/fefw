@@ -7824,7 +7824,8 @@ _QWORD* nn_fontll_itype_4380a0(_QWORD* result, __int16 a2, char a3)
         else {
           v16 = -7;
         }
-        v17 = (v16 + (*(_DWORD*)(v8[5] + v13) & 0xF)) << 6 >> a3;
+        // The original shifts the signed delta arithmetically.
+        v17 = (int)((v16 + (*(_DWORD*)(v8[5] + v13) & 0xF)) << 6) >> a3;
         v18 = varmul_64_plt(v17, (unsigned int)*((__int16*)v8 + 14), 14);
         v19 = varmul_64_plt(v17, (unsigned int)*((__int16*)v8 + 15), 14);
         result = (_QWORD*)((__int64 (*)(_QWORD*, _QWORD, _QWORD))v8[13])(

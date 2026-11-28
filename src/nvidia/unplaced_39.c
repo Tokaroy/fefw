@@ -230,11 +230,11 @@ __int64 nvidia_e5a00(__int64* a1, _QWORD* a2)
   if (v7 != 0) {
     goto LABEL_9;
   }
-  v7 =
-      CudaDriverRoutine_ee160((__int64)a2,
-                              4 * *(unsigned int*)(v6 + 3732) *
-                                  (unsigned __int64)*(unsigned int*)(v6 + 3768),
-                              &v15, 0, 3u);
+  v7 = CudaDriverRoutine_ee160(
+      (__int64)a2,
+      4 * ((unsigned __int64)*(unsigned int*)(v6 + 3732) *
+           *(unsigned int*)(v6 + 3768)),
+      &v15, 0, 3u);
   if (v7 != 0) {
     goto LABEL_9;
   }
@@ -243,20 +243,20 @@ __int64 nvidia_e5a00(__int64* a1, _QWORD* a2)
   v10 = cuda_driver_helpers_1db920(a2[10], v9);
   v7 = CudaDriverRoutine_104cd0(
       (__int64)a2, v10,
-      4 * *(unsigned int*)(v6 + 3732) *
-          (unsigned __int64)*(unsigned int*)(v6 + 3768),
+      4 * ((unsigned __int64)*(unsigned int*)(v6 + 3732) *
+           *(unsigned int*)(v6 + 3768)),
       2u);
   if (v7 != 0 ||
       (v7 = CudaDriverRoutine_ee160(
            (__int64)a2,
-           8 * *(unsigned int*)(v6 + 3732) *
-               (unsigned __int64)*(unsigned int*)(v6 + 3768),
+           8 * ((unsigned __int64)*(unsigned int*)(v6 + 3732) *
+                *(unsigned int*)(v6 + 3768)),
            &v15, 0, 3u)) != 0 ||
       (v11 = v15, v5[4] = v15, v12 = cuda_driver_helpers_1db920(a2[10], v11),
        (v7 = CudaDriverRoutine_104cd0(
             (__int64)a2, v12,
-            8 * *(unsigned int*)(v6 + 3732) *
-                (unsigned __int64)*(unsigned int*)(v6 + 3768),
+            8 * ((unsigned __int64)*(unsigned int*)(v6 + 3732) *
+                 *(unsigned int*)(v6 + 3768)),
             2u)) != 0)) {
   LABEL_9:
     v13 = v7;

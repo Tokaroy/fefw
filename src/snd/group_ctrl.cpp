@@ -108,7 +108,8 @@ void GroupCtrl::unloadCurrent(const char* name) {
 void GroupCtrl::unloadGroup(const uint32_t* hash) {
   nn::os::LockMutex(&g_groupMutex);
   if (void* addon = Manager::getInstance()->getAddonManager()->getActive()) {
-    for (Addon& load : addons_) {
+    for (size_t i = 0; i < addons_.size(); i++) {
+      Addon& load = addons_[i];
       if (load.name == "__nogroup") {
         if (load.hash == *hash) {
           const data::AddSoundArcData* data =
@@ -225,9 +226,9 @@ void GroupCtrl::loadCommon() {
 template <typename T>
 [[gnu::always_inline]] inline T& GroupCtrl::findFree(
   std::vector<T, fnd::Allocator<T>>& list) {
-  for (T& entry : list) {
-    if (entry.name.empty()) {
-      return entry;
+  for (size_t i = 0; i < list.size(); i++) {
+    if (list[i].name.empty()) {
+      return list[i];
     }
   }
   T entry = T();
@@ -244,7 +245,8 @@ void GroupCtrl::loadUserGroup(const uint32_t* hash) {
     nn::os::UnlockMutex(&s_groupMutex);
     return;
   }
-  for (Load& load : loads_) {
+  for (size_t i = 0; i < loads_.size(); i++) {
+    Load& load = loads_[i];
     if (!load.name.empty() && load.hash == *hash) {
       nn::os::UnlockMutex(&s_groupMutex);
       return;
@@ -277,7 +279,8 @@ void GroupCtrl::loadAddSoundArc(const uint32_t* hash) {
     nn::os::UnlockMutex(&s_groupMutex);
     return;
   }
-  for (Addon& load : addons_) {
+  for (size_t i = 0; i < addons_.size(); i++) {
+    Addon& load = addons_[i];
     if (!load.name.empty() && load.hash == *hash) {
       nn::os::UnlockMutex(&s_groupMutex);
       return;
@@ -322,7 +325,8 @@ void GroupCtrl::loadGroup(const uint32_t* hash) {
     nn::os::UnlockMutex(&s_groupMutex);
     return;
   }
-  for (Addon& load : addons_) {
+  for (size_t i = 0; i < addons_.size(); i++) {
+    Addon& load = addons_[i];
     if (load.name == "__nogroup" && load.hash == *hash) {
       nn::os::UnlockMutex(&s_groupMutex);
       return;

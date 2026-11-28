@@ -254,9 +254,12 @@ __int64 CudaDriverHr_1d9c30(__int64 result)
 
 bool CudaDriverHr_1da030(__int64 a1) { return *(_BYTE*)(a1 + 80) == 0; }
 
-__int64 CudaDriverHr_1db1b0(__int64 a1)
+unsigned __int128 CudaDriverHr_1db1b0(__int64 a1)
 {
-  return *(_QWORD*)(*(_QWORD*)(a1 + 72) + 240LL);
+  _QWORD* v1;
+
+  v1 = (_QWORD*)(*(_QWORD*)(a1 + 72) + 240LL);
+  return (unsigned __int64)v1[0] | (unsigned __int128)v1[1] << 64;
 }
 
 __int64 CudaDriverHr_1dd030(__int64 a1) { return *(_BYTE*)(a1 + 472) & 1; }

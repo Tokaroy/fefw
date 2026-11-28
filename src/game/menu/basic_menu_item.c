@@ -1,5 +1,7 @@
 #include "decomp/pseudo_helpers.h"
 
+#include "decomp/pseudo_float.h"
+
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_155e830(_QWORD, _QWORD);
@@ -10,12 +12,17 @@ extern __int64 ui_LayoutAccessor_empty_;
 __int64 BasicMenuItem_16e5110(__int64 a1, __int64* a2);
 __int64 BasicMenuItem_16e5340(__int64 result, char a2);
 __int64 ui_LayoutAccessor_FindPane(_QWORD, _QWORD);
-__int64 BasicMenuItem_16e5720(_QWORD* a1);
 __int64 std___1___shared_weak_count___release_weak_alt1(__int64) __asm__(
     "std___1___shared_weak_count___release_weak");
 __int64 std___1___shared_weak_count_lock_alt1(__int64) __asm__(
     "std___1___shared_weak_count_lock");
-__n64 BasicMenuItem_16e54e0(__int64 a1);
+// The pane translation comes back in s0 to s2.
+typedef struct {
+  float x, y, z;
+} BasicMenuItem_vec3;
+
+BasicMenuItem_vec3 BasicMenuItem_16e54e0(__int64 a1);
+BasicMenuItem_vec3 BasicMenuItem_16e5720(_QWORD* a1, __int64 a2);
 
 __int64 BasicMenuItem_16e5110(__int64 a1, __int64* a2)
 {
@@ -299,7 +306,7 @@ LABEL_33:
   return result;
 }
 
-__n64 BasicMenuItem_16e54e0(__int64 a1)
+BasicMenuItem_vec3 BasicMenuItem_16e54e0(__int64 a1)
 {
   int v1;
   __int64 v3;
@@ -316,7 +323,7 @@ __n64 BasicMenuItem_16e54e0(__int64 a1)
   __int64 v14;
   __int64* v15;
   __int64 v16;
-  __n64 result;
+  BasicMenuItem_vec3 result;
   __int64 v18;
   __int64 v19;
   __int64 v20;
@@ -326,7 +333,7 @@ __n64 BasicMenuItem_16e54e0(__int64 a1)
   __int64 v24;
   __int64 v25;
   __int64 v26;
-  int32x4_t* v27;
+  float32x4_t* v27;
 
   v3 = *(_QWORD*)(a1 + 56);
   if (v3 != 0) {
@@ -346,7 +353,7 @@ __n64 BasicMenuItem_16e54e0(__int64 a1)
         if (v5 != nullptr) {
         LABEL_5:
           if (v5[2] == 0) {
-            return ((__n64){0});
+            return (BasicMenuItem_vec3){0};
           }
           goto LABEL_9;
         }
@@ -355,12 +362,12 @@ __n64 BasicMenuItem_16e54e0(__int64 a1)
   }
   v5 = &ui_LayoutAccessor_empty_;
   if (GameData_22587e8 == 0) {
-    return ((__n64){0});
+    return (BasicMenuItem_vec3){0};
   }
 LABEL_9:
   v7 = v5[1];
   if (v7 == 0) {
-    return ((__n64){0});
+    return (BasicMenuItem_vec3){0};
   }
   v8 = std___1___shared_weak_count_lock_alt1(v7);
   if (v8 != 0) {
@@ -393,12 +400,12 @@ LABEL_9:
     if ((v1 & 1) != 0) {
       goto LABEL_20;
     }
-    return ((__n64){0});
+    return (BasicMenuItem_vec3){0};
   }
 LABEL_18:
   v12 = v5[1];
   if (v12 == 0 || *(_QWORD*)(v12 + 8) == -1) {
-    return ((__n64){0});
+    return (BasicMenuItem_vec3){0};
   }
 LABEL_20:
   v13 = *(_QWORD*)(a1 + 56);
@@ -420,7 +427,7 @@ LABEL_20:
   LABEL_25:
     v15 = &ui_LayoutAccessor_empty_;
   }
-  LANES64(result).n64_u64[0] = 0;
+  result = (BasicMenuItem_vec3){0};
   if (v15[2] != 0) {
     v18 = v15[1];
     if (v18 != 0) {
@@ -447,7 +454,6 @@ LABEL_20:
         std___1___shared_weak_count___release_weak_alt1(v24);
       }
       if (!v22) {
-        LANES64(result).n64_u64[0] = 0;
         if (((unsigned __int8)v5 & 1) == 0) {
           return result;
         }
@@ -455,18 +461,17 @@ LABEL_20:
       else {
       LABEL_40:
         v25 = v15[1];
-        LANES64(result).n64_u64[0] = 0;
         if (v25 == 0 || *(_QWORD*)(v25 + 8) == -1) {
           return result;
         }
       }
       v26 = v15[2];
       if (v26 != 0) {
-        v27 = *(int32x4_t**)(v26 + 24);
+        v27 = *(float32x4_t**)(v26 + 24);
         if (v27 != nullptr) {
-          LANES64(result).n64_u32[0] =
-              LANES128_OF(vdupq_laneq_s32(v27[7], 3)).n128_u32[0];
-          LANES64(result).n64_u32[1] = HIDWORD(LANES128(v27[8]).n128_u64[1]);
+          result.x = v27[7][3];
+          result.y = v27[8][3];
+          result.z = v27[9][3];
         }
       }
     }
@@ -474,100 +479,145 @@ LABEL_20:
   return result;
 }
 
-__int64 BasicMenuItem_16e5720(_QWORD* a1)
+BasicMenuItem_vec3 BasicMenuItem_16e5720(_QWORD* a1, __int64 a2)
 {
-  int v1;
-  __int64 result;
+  BasicMenuItem_vec3 result;
+  int v2;
+  __int64 v3;
   __int64* v4;
   __int64 v5;
   __int64 v6;
-  long double v7;
+  _BOOL4 v7;
   __int64 v8;
   __int64 v9;
   __int64 v10;
-  _BOOL4 v11;
-  __int64 v12;
-  __int64 v13;
-  __int64 v14;
-  __int64 v15;
-  __int64 v16;
+  float v11;
+  float v12;
+  float v13;
+  float v14;
+  float v15;
 
-  result = a1[7];
-  if (result != 0) {
-    result = std___1___shared_weak_count_lock(result);
-    if (result != 0) {
-      v4 = (__int64*)a1[6];
-      if (v4 == nullptr || v4[2] == 0 || v4[1] == 0) {
-        goto LABEL_31;
-      }
-      v5 = result;
-      v6 = std___1___shared_weak_count_lock(v4[1]);
-      *(_QWORD*)&v7 = 0;
-      v8 = v6;
-      result = v5;
-      if (v8 == 0) {
-        goto LABEL_16;
-      }
-      v9 = *v4;
-      if (*v4 != 0) {
-        v1 = *(unsigned __int8*)(v9 + 24);
-        v10 = v9 + 152;
-        if (v1 == 0) {
-          v10 = 0;
-        }
-        v11 = v10 != v4[2];
-      }
-      else {
-        v11 = true;
-      }
-      if (atomic_fetch_add((atomic_ullong* volatile)(v8 + 8),
-                           0xFFFFFFFFFFFFFFFFLL) == 0) {
-        (*(void (**)(__int64, long double))(*(_QWORD*)v8 + 16LL))(v8, v7);
-        std___1___shared_weak_count___release_weak(v8);
-        result = v5;
-      }
-      if (!v11) {
-        if ((v1 & 1) == 0) {
-        LABEL_31:
-          if (atomic_fetch_add((atomic_ullong* volatile)(result + 8),
-                               0xFFFFFFFFFFFFFFFFLL) == 0) {
-            v16 = result;
-            (*(void (**)(__int64))(*(_QWORD*)result + 16LL))(result);
-            return std___1___shared_weak_count___release_weak(v16);
-          }
-          return result;
-        }
-      }
-      else {
-      LABEL_16:
-        v12 = v4[1];
-        if (v12 == 0 || *(_QWORD*)(v12 + 8) == -1) {
-          goto LABEL_31;
-        }
-      }
-      if (ui_LayoutAccessor_FindPane(v4, "LctCursor") != 0) {
-        result = v5;
-      }
-      else {
-        if (v4[2] != 0) {
-          v13 = v4[1];
-          if (v13 != 0) {
-            v14 = std___1___shared_weak_count_lock(v13);
-            if (v14 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v14 + 8),
-                                             0xFFFFFFFFFFFFFFFFLL) == 0) {
-              v15 = v14;
-              (*(void (**)(__int64))(*(_QWORD*)v14 + 16LL))(v14);
-              std___1___shared_weak_count___release_weak(v15);
-            }
-          }
-        }
-        if (ui_LayoutAccessor_FindPane(v4, "Frm") == 0) {
-          (*(void (**)(_QWORD*))(*a1 + 88LL))(a1);
-        }
-        result = v5;
-      }
-      goto LABEL_31;
+  result = (BasicMenuItem_vec3){0};
+  if (a1[7] == 0) {
+    return result;
+  }
+  v3 = std___1___shared_weak_count_lock(a1[7]);
+  if (v3 == 0) {
+    return result;
+  }
+  v4 = (__int64*)a1[6];
+  if (v4 == nullptr || v4[2] == 0 || v4[1] == 0) {
+    goto LABEL_RELEASE;
+  }
+  v5 = std___1___shared_weak_count_lock(v4[1]);
+  if (v5 == 0) {
+    goto LABEL_EXPIRED;
+  }
+  if (*v4 != 0) {
+    v2 = *(unsigned __int8*)(*v4 + 24);
+    v6 = *v4 + 152;
+    if (v2 == 0) {
+      v6 = 0;
     }
+    v7 = v6 != v4[2];
+  }
+  else {
+    v7 = true;
+  }
+  if (atomic_fetch_add((atomic_ullong* volatile)(v5 + 8),
+                       0xFFFFFFFFFFFFFFFFLL) == 0) {
+    (*(void (**)(__int64))(*(_QWORD*)v5 + 16LL))(v5);
+    std___1___shared_weak_count___release_weak(v5);
+  }
+  if (!v7) {
+    if ((v2 & 1) == 0) {
+      goto LABEL_RELEASE;
+    }
+  }
+  else {
+  LABEL_EXPIRED:
+    v8 = v4[1];
+    if (v8 == 0 || *(_QWORD*)(v8 + 8) == -1) {
+      goto LABEL_RELEASE;
+    }
+  }
+  v9 = ui_LayoutAccessor_FindPane(v4, "LctCursor");
+  if (v9 != 0) {
+    result.z = *(float*)(v9 + 156);
+    result.x = *(float*)(v9 + 124);
+    result.y = *(float*)(v9 + 140);
+  }
+  else {
+    // Without a cursor locator the cursor sits on the root pane, centred on
+    // the frame height.
+    v11 = 0.0f;
+    v12 = 0.0f;
+    if (v4[2] == 0 || v4[1] == 0) {
+      goto LABEL_FRAME;
+    }
+    v5 = std___1___shared_weak_count_lock(v4[1]);
+    if (v5 != 0) {
+      if (*v4 != 0) {
+        v2 = *(unsigned __int8*)(*v4 + 24);
+        v6 = *v4 + 152;
+        if (v2 == 0) {
+          v6 = 0;
+        }
+        v7 = v6 != v4[2];
+      }
+      else {
+        v7 = true;
+      }
+      if (atomic_fetch_add((atomic_ullong* volatile)(v5 + 8),
+                           0xFFFFFFFFFFFFFFFFLL) == 0) {
+        (*(void (**)(__int64))(*(_QWORD*)v5 + 16LL))(v5);
+        std___1___shared_weak_count___release_weak(v5);
+      }
+      if (!v7) {
+        if ((v2 & 1) == 0) {
+          goto LABEL_FRAME;
+        }
+        goto LABEL_ROOT;
+      }
+    }
+    v8 = v4[1];
+    if (v8 == 0 || *(_QWORD*)(v8 + 8) == -1) {
+      goto LABEL_FRAME;
+    }
+  LABEL_ROOT:
+    if (v4[2] != 0) {
+      v10 = *(_QWORD*)(v4[2] + 24);
+      if (v10 != 0) {
+        result.z = *(float*)(v10 + 156);
+        v11 = *(float*)(v10 + 124);
+        v12 = *(float*)(v10 + 140);
+      }
+    }
+  LABEL_FRAME:
+    v9 = ui_LayoutAccessor_FindPane(v4, "Frm");
+    if (v9 != 0) {
+      v13 = *(float*)(v9 + 84);
+    }
+    else {
+      v13 = (*(float (**)(_QWORD*))(*a1 + 88LL))(a1);
+    }
+    result.y = v12 + PSEUDO_ROUNDED(v13 * 0.5f);
+    result.x = v11 + 4.0f;
+    result.y = result.y + -7.0f;
+  }
+  v14 = 0.0f;
+  v15 = 0.0f;
+  if (a2 != 0) {
+    v14 = *(float*)(a2 + 124);
+    v15 = *(float*)(a2 + 140);
+  }
+  result.x = result.x - v14;
+  result.y = result.y - v15;
+LABEL_RELEASE:
+  if (atomic_fetch_add((atomic_ullong* volatile)(v3 + 8),
+                       0xFFFFFFFFFFFFFFFFLL) == 0) {
+    (*(void (**)(__int64))(*(_QWORD*)v3 + 16LL))(v3);
+    std___1___shared_weak_count___release_weak(v3);
   }
   return result;
 }

@@ -9814,10 +9814,8 @@ __int64 CudaDriverHr_1a5700(__int64 a1, unsigned __int64 a2)
   return a1 + 16;
 }
 
-double CudaDriverHr_1a5730(__int64 a1, __int64 a2)
+int CudaDriverHr_1a5730(__int64 a1, __int64 a2)
 {
-  double result;
-
   *(_OWORD*)(a2 + 4) = CudaDriverData_1115d60;
   *(_OWORD*)(a2 + 20) = CudaDriverData_1115fb0;
   *(_OWORD*)(a2 + 36) = CudaDriverData_1115600;
@@ -9828,8 +9826,7 @@ double CudaDriverHr_1a5730(__int64 a1, __int64 a2)
   *(_OWORD*)(a2 + 116) = CudaDriverData_11154d0;
   *(_OWORD*)(a2 + 132) = CudaDriverData_1115f20;
   *(_QWORD*)(a2 + 152) = 0x40000004CLL;
-  *(_QWORD*)&result = 0x40000004CLL;
-  return result;
+  return 0;
 }
 
 __int64 CudaDriverHr_1a57b0(__int64 a1, __int64 a2, _QWORD* a3)

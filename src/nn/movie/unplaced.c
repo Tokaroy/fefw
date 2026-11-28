@@ -5,7 +5,7 @@
 __int64 fw_rtld_RegisterCrtDestructor();
 __int64 nn_fs_dc120(_QWORD, _QWORD);
 __int64 nn_lmem_CreateExpHeap_plt(_QWORD, _QWORD, _QWORD);
-__int64 nn_movie_detail_AllocateMemory(_QWORD);
+__int64 nn_movie_detail_AllocateMemory(__int64, _QWORD**);
 __int64 nn_movie_detail_FreeMemory(_QWORD, _QWORD);
 extern _UNKNOWN SdkData_f44a40;
 extern __int64 SdkData_f4ca48;
@@ -79,7 +79,7 @@ _QWORD* nn_movie_4c5920(_QWORD* result, unsigned __int64* a2, __int64 a3,
         goto LABEL_13;
       }
     LABEL_20:
-      v18 = (_QWORD*)nn_movie_detail_AllocateMemory(40);
+      v18 = (_QWORD*)nn_movie_detail_AllocateMemory(40, (_QWORD**)result[2]);
       v19 = *v8;
       *v18 = 0;
       v18[1] = 0;

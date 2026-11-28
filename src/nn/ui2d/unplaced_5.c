@@ -256,8 +256,8 @@ float nn_ui2d_58b2b0(__int64 a1, __int64 a2, __int64 a3, unsigned __int16 a4,
         __asm__ volatile("" ::"r"(v69));
       }
       LODWORD(var4[0]) = 0;
-      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8))(v69 + 32))(
-          (void*)(var4)),
+      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64*))(v69 + 32))(
+          (void*)(var4), v68),
           result =
               COERCE_AS(__typeof__(result), PSEUDO_REGISTER(float, "s0", "=w"));
       LOWORD(v70) = var4[0];
@@ -282,8 +282,8 @@ float nn_ui2d_58b2b0(__int64 a1, __int64 a2, __int64 a3, unsigned __int16 a4,
           __asm__ volatile("" ::"r"(v73));
         }
         LODWORD(var4[0]) = 0;
-        (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8))(v73 + 32))(
-            (void*)(var4)),
+        (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64*))(
+            v73 + 32))((void*)(var4), v72),
             result = COERCE_AS(__typeof__(result),
                                PSEUDO_REGISTER(float, "s0", "=w"));
         LOWORD(v74) = var4[0];
@@ -308,8 +308,8 @@ float nn_ui2d_58b2b0(__int64 a1, __int64 a2, __int64 a3, unsigned __int16 a4,
             __asm__ volatile("" ::"r"(v77));
           }
           LODWORD(var4[0]) = 0;
-          (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8))(v77 + 32))(
-              (void*)(var4)),
+          (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64*))(
+              v77 + 32))((void*)(var4), v76),
               result = COERCE_AS(__typeof__(result),
                                  PSEUDO_REGISTER(float, "s0", "=w"));
           LOWORD(v78) = var4[0];

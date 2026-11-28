@@ -1082,7 +1082,8 @@ __int64 nvidia_640c0(__int64 a1, __int64 a2)
 
 __int64 nvidia_8ab00(__int64 a1)
 {
-  return (unsigned int)(1 << (*(_BYTE*)(a1 + 44) + 3));
+  // A 32 bit shift by the low five bits of the word, as lsl w does.
+  return (unsigned int)(1 << ((*(_DWORD*)(a1 + 44) + 3) & 0x1F));
 }
 
 __int64 nvidia_8e2d0(__int64 result)

@@ -56,7 +56,8 @@ bool ResourceTextureInfo_Unknown6(__int64* a1)
   }
   v1 = *a1;
   LODWORD(var4) = 0;
-  (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8))(v1 + 32))((void*)(&var4));
+  (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64*))(v1 + 32))(
+      (void*)(&var4), a1);
   return WORD1(var4) != 0 && (unsigned __int16)var4 != 0;
 }
 

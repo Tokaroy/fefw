@@ -221,9 +221,9 @@ __int64 ProcTalkLogMenu_Unknown84(__int64 a1)
     _BYTE v43[8];
     unsigned __int64 v44;
     __int64 v45;
-    char gap32_[8];
-    __int64 v46;
   } v43_;
+  // Sits past the saved d8, outside the string.
+  __int64 v46;
 
   llvm_libcxx_21_libcxx_include___functional_1139a00((_QWORD*)(a1 + 1056));
   if (game_ProcFadeView_instance_ != 0) {
@@ -263,7 +263,7 @@ __int64 ProcTalkLogMenu_Unknown84(__int64 a1)
   if ((int)v7 >= 1) {
     v8 = *(_QWORD*)(v6 + 32) & 0x7FFFFFFFLL;
     v9 = 0;
-    v43_.v46 = v8 - 2;
+    v46 = v8 - 2;
     v10 = v7 + 7;
     v11 = (__int64*)fw_memory_g_heap_manager_ptr;
     do {
@@ -305,7 +305,7 @@ __int64 ProcTalkLogMenu_Unknown84(__int64 a1)
         else {
           v23 = v8;
         }
-        if ((unsigned __int64)(v43_.v46 - v9) >= 7) {
+        if ((unsigned __int64)(v46 - v9) >= 7) {
           v24 = v23 - 1;
           do {
             v24 -= 8LL;

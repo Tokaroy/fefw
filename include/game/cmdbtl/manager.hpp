@@ -49,9 +49,8 @@ public:
 private:
   uint8_t unknown_00_[0x1a0];
   std::vector<std::shared_ptr<Transition>> transitions_;
-  uint8_t unknown_1b8_[0x10];
   float time_;
-  uint8_t unknown_1cc_[0x1c];
+  uint8_t unknown_1bc_[0x2c];
 };
 
 // The battles of the command battle, as the battle info and the viewer show

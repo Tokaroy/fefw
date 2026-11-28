@@ -2,6 +2,14 @@
 
 #pragma GCC visibility push(hidden)
 
+// The exponent parse gives the offset past the exponent, its value and
+// whether one was present.
+typedef struct {
+  unsigned __int64 offset;
+  int value;
+  bool present;
+} charconv_exponent_result;
+
 __attribute__((swiftcall)) void SdkRoutine_7d2270(PSEUDO_X8,
                                                   unsigned __int64 result, int,
                                                   char, unsigned int, __int64,
@@ -27,8 +35,9 @@ unsigned __int128
 llvmlibcxx_libcxx_7d0300_alt1_pair(unsigned __int64, char, unsigned int,
                                    __int64,
                                    __int64) __asm__("llvmlibcxx_libcxx_7d0300");
-__int64 llvmlibcxx_libcxx_7d0680_alt1(__int64, __int64,
-                                      int) __asm__("llvmlibcxx_libcxx_7d0680");
+unsigned __int128
+llvmlibcxx_libcxx_7d0680_alt1(__int64, __int64,
+                              int) __asm__("llvmlibcxx_libcxx_7d0680");
 __int64
     llvmlibcxx_libcxx_7d18c0_alt1(_QWORD,
                                   _QWORD) __asm__("llvmlibcxx_libcxx_7d18c0");
@@ -51,8 +60,10 @@ unsigned __int128 SdkRoutine_7d0530_pair(__int64,
 void __attribute__((noreturn)) locale_7d3920();
 void __attribute__((noreturn)) std___throw_bad_alloc(_QWORD);
 void std_exception_Destroy_exception_plt_87c890();
-__int64 llvmlibcxx_libcxx_7cd640(__int64 a1, unsigned __int64 a2, __int64 a3,
-                                 unsigned __int8 a4);
+charconv_exponent_result llvmlibcxx_libcxx_7cd640(__int64 a1,
+                                                  unsigned __int64 a2,
+                                                  __int64 a3,
+                                                  unsigned __int8 a4);
 __attribute__((swiftcall)) void
 llvmlibcxx_libcxx_7cfbe0(PSEUDO_X8 x8_, __int64 result, __int64 a2,
                          unsigned __int8* a3, char a4);
@@ -65,9 +76,10 @@ __attribute__((swiftcall)) void llvmlibcxx_libcxx_7cfe20(PSEUDO_X8 x8_,
 __attribute__((swiftcall)) void
 llvmlibcxx_libcxx_7d00e0(PSEUDO_X8 x8_, unsigned __int64 result, __int64 a2,
                          int a3, __int64 a4, char a5);
-unsigned __int64 llvmlibcxx_libcxx_7d0300(unsigned __int64 a1, char a2, int a3,
-                                          __int64 a4, __int64 a5);
-__int64 llvmlibcxx_libcxx_7d0680(__int64 a1, unsigned __int64 a2, int a3);
+unsigned __int128 llvmlibcxx_libcxx_7d0300(unsigned __int64 a1, char a2, int a3,
+                                           __int64 a4, __int64 a5);
+unsigned __int128 llvmlibcxx_libcxx_7d0680(__int64 a1, unsigned __int64 a2,
+                                           int a3);
 __int64 llvmlibcxx_libcxx_7d1080(__int64 result, __int64 a2,
                                  unsigned __int64 a3);
 __int64 llvmlibcxx_libcxx_7d1420(__int64 result, int a2);
@@ -133,8 +145,10 @@ __int64 unplaced_7dbe8c(__int64 a1);
 __int64 std_runtime_error_runtime_error_7dbea0(_QWORD* a1, __int64 a2);
 __int64 charconv_7ced70_alt2(char);
 
-__int64 llvmlibcxx_libcxx_7cd640(__int64 a1, unsigned __int64 a2, __int64 a3,
-                                 unsigned __int8 a4)
+charconv_exponent_result llvmlibcxx_libcxx_7cd640(__int64 a1,
+                                                  unsigned __int64 a2,
+                                                  __int64 a3,
+                                                  unsigned __int8 a4)
 {
   __int64 v4;
   __int64 v5;
@@ -155,22 +169,23 @@ __int64 llvmlibcxx_libcxx_7cd640(__int64 a1, unsigned __int64 a2, __int64 a3,
   bool v23;
   unsigned int v24;
   __int64 v25;
+  unsigned int v26;
 
   v4 = a3 + 1;
   v5 = a3;
   if (a2 <= a3 + 1) {
-    return v5;
+    return (charconv_exponent_result){v5, 0, false};
   }
   if ((unsigned int)tolower_plt(*(unsigned __int8*)(a1 + a3)) != a4) {
-    return v5;
+    return (charconv_exponent_result){v5, 0, false};
   }
   v8 = a1 + v4;
   if ((unsigned int)isspace_plt(*(unsigned __int8*)(a1 + v4)) != 0) {
-    return v5;
+    return (charconv_exponent_result){v5, 0, false};
   }
   v10 = a2 - v4;
   if (a2 == v4) {
-    return v5;
+    return (charconv_exponent_result){v5, 0, false};
   }
   v11 = 0;
   while (1) {
@@ -194,11 +209,11 @@ __int64 llvmlibcxx_libcxx_7cd640(__int64 a1, unsigned __int64 a2, __int64 a3,
       v13 = 0x80000000;
     }
     if (v11 >= v10) {
-      return v5;
+      return (charconv_exponent_result){v5, 0, false};
     }
   }
   else if (v11 >= v10) {
-    return v5;
+    return (charconv_exponent_result){v5, 0, false};
   }
   v14 = *(unsigned __int8*)(v8 + v11);
   if ((charconv_7ced40(v14) & 1) != 0) {
@@ -263,17 +278,22 @@ __int64 llvmlibcxx_libcxx_7cd640(__int64 a1, unsigned __int64 a2, __int64 a3,
       v11 = v18 - 1;
     }
   LABEL_46:
+    if (v11 == 0) {
+      return (charconv_exponent_result){v5, 0, false};
+    }
+    // An out of range exponent saturates to the signed bound.
     if (v17 == 34) {
-      if (v11 == 0) {
-        return v5;
-      }
+      v26 = v13;
     }
-    else if (v11 == 0) {
-      return v5;
+    else if (v13 == 0x80000000) {
+      v26 = -v16;
     }
-    return v11 + v4;
+    else {
+      v26 = v16;
+    }
+    return (charconv_exponent_result){v11 + v4, (int)v26, true};
   }
-  return v5;
+  return (charconv_exponent_result){v5, 0, false};
 }
 
 __attribute__((swiftcall)) void
@@ -441,6 +461,7 @@ __attribute__((swiftcall)) void llvmlibcxx_libcxx_7cfe20(PSEUDO_X8 x8_,
   float v38;
   unsigned __int64 v42;
   __int64 v43;
+  charconv_exponent_result exponent;
 
   v20 = COERCE_AS(__typeof__(v20),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -511,9 +532,9 @@ __attribute__((swiftcall)) void llvmlibcxx_libcxx_7cfe20(PSEUDO_X8 x8_,
     goto LABEL_65;
   }
 LABEL_20:
-  result = llvmlibcxx_libcxx_7cd640(a1, v19, v6, 0x70u),
-  v20 = COERCE_AS(__typeof__(v20),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  exponent = llvmlibcxx_libcxx_7cd640(a1, v19, v6, 0x70u);
+  result = exponent.offset;
+  v20 = exponent.value;
   if (v13 != 0) {
     v21 = a4;
     v22 = v20 + (__int64)v9;
@@ -641,6 +662,7 @@ llvmlibcxx_libcxx_7d00e0(PSEUDO_X8 x8_, unsigned __int64 result, __int64 a2,
   char v27;
   __int64 v29;
   int v30;
+  charconv_exponent_result exponent;
 
   v23 = COERCE_AS(__typeof__(v23),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -723,13 +745,10 @@ llvmlibcxx_libcxx_7d00e0(PSEUDO_X8 x8_, unsigned __int64 result, __int64 a2,
       else {
         v26 = a4;
         v27 = a5;
-        result = llvmlibcxx_libcxx_7cd640(result, v8, v9, 0x65u),
-        v23 = COERCE_AS(__typeof__(v23),
-                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-        v29 = COERCE_AS(__typeof__(v29),
-                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+        exponent = llvmlibcxx_libcxx_7cd640(result, v8, v9, 0x65u);
+        result = exponent.offset;
         v9 = result;
-        if (a3 == 1 && (v29 & 0x100000000LL) == 0) {
+        if (a3 == 1 && !exponent.present) {
           v9 = 0;
           v24 = 22;
           a6 = v18;
@@ -737,7 +756,7 @@ llvmlibcxx_libcxx_7d00e0(PSEUDO_X8 x8_, unsigned __int64 result, __int64 a2,
         }
         a5 = v27;
         a4 = v26;
-        v19 = (int)v29 + (__int64)v11;
+        v19 = exponent.value + (__int64)v11;
         if (v19 <= -255) {
           v19 = -255;
         }
@@ -778,8 +797,8 @@ llvmlibcxx_libcxx_7d00e0(PSEUDO_X8 x8_, unsigned __int64 result, __int64 a2,
   goto LABEL_27;
 }
 
-unsigned __int64 llvmlibcxx_libcxx_7d0300(unsigned __int64 a1, char a2, int a3,
-                                          __int64 a4, __int64 a5)
+unsigned __int128 llvmlibcxx_libcxx_7d0300(unsigned __int64 a1, char a2, int a3,
+                                           __int64 a4, __int64 a5)
 {
 
 #pragma clang fp contract(off)
@@ -815,11 +834,12 @@ unsigned __int64 llvmlibcxx_libcxx_7d0300(unsigned __int64 a1, char a2, int a3,
   v22 = COERCE_AS(__typeof__(v22),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v5 = HIDWORD(a1);
+  // The packed float comes back in x0 and the error code in x1.
   if (SHIDWORD(a1) > 39) {
-    return 0xFF00000000LL;
+    return 0xFF00000000LL | (unsigned __int128)34 << 64;
   }
   if (SHIDWORD(a1) < -55) {
-    return 0;
+    return (unsigned __int128)34 << 64;
   }
   if ((a2 & 1) != 0) {
     v7 = a4;
@@ -923,7 +943,8 @@ LABEL_26:
   return (v26 | (v29 << 32)) & 0xFFFFFFFF00LL | (unsigned __int8)v26;
 }
 
-__int64 llvmlibcxx_libcxx_7d0680(__int64 a1, unsigned __int64 a2, int a3)
+unsigned __int128 llvmlibcxx_libcxx_7d0680(__int64 a1, unsigned __int64 a2,
+                                           int a3)
 {
   unsigned int v4;
   __int64 v5;
@@ -946,6 +967,7 @@ __int64 llvmlibcxx_libcxx_7d0680(__int64 a1, unsigned __int64 a2, int a3)
   int i;
   int v23;
   unsigned int v24;
+  unsigned int ec;
   int v25;
   unsigned int v26;
   bool v27;
@@ -1074,7 +1096,7 @@ __int64 llvmlibcxx_libcxx_7d0680(__int64 a1, unsigned __int64 a2, int a3)
   if (v136_.v136 == 0) {
     v5 = 0;
     v7 = 0;
-    return v7 | (v5 << 32);
+    return (unsigned __int64)(v7 | (v5 << 32));
   }
   v4 = v136_.v137;
   if (v136_.v137 < 1) {
@@ -1086,7 +1108,7 @@ __int64 llvmlibcxx_libcxx_7d0680(__int64 a1, unsigned __int64 a2, int a3)
     if ((int)((217706 * (unsigned __int64)(unsigned int)-v136_.v137) >> 16) >
         150) {
       v7 = 0;
-      return v7 | (v5 << 32);
+      return (unsigned __int64)(v7 | (v5 << 32)) | (unsigned __int128)34 << 64;
     }
   LABEL_17:
     while ((v4 & 0x80000000) != 0) {
@@ -1223,6 +1245,13 @@ __int64 llvmlibcxx_libcxx_7d0680(__int64 a1, unsigned __int64 a2, int a3)
     if ((int)v5 > -126) {
       LODWORD(v7) = v11 + v25;
     LABEL_207:
+      // A subnormal result or one that rounds past the top is out of range.
+      if ((_DWORD)v7 == 0x1000000) {
+        ec = v24 > 0xFD ? 34 : 0;
+      }
+      else {
+        ec = v24 == 0 ? 34 : 0;
+      }
       if ((_DWORD)v7 == 0x1000000) {
         v5 = v24 + 1;
       }
@@ -1235,7 +1264,7 @@ __int64 llvmlibcxx_libcxx_7d0680(__int64 a1, unsigned __int64 a2, int a3)
       else {
         v7 = (unsigned int)v7;
       }
-      return v7 | (v5 << 32);
+      return (unsigned __int64)(v7 | (v5 << 32)) | (unsigned __int128)ec << 64;
     }
     if ((_DWORD)v5 != -126) {
       v34 = v136_.v136;
@@ -1707,7 +1736,7 @@ __int64 llvmlibcxx_libcxx_7d0680(__int64 a1, unsigned __int64 a2, int a3)
 LABEL_24:
   v7 = 0;
   v5 = 255;
-  return v7 | (v5 << 32);
+  return (unsigned __int64)(v7 | (v5 << 32)) | (unsigned __int128)34 << 64;
 }
 
 __int64 llvmlibcxx_libcxx_7d1080(__int64 result, __int64 a2,
@@ -2659,6 +2688,7 @@ __attribute__((swiftcall)) void llvmlibcxx_libcxx_7d1da0(PSEUDO_X8 x8_,
   double v38;
   int v39;
   unsigned __int64 v40;
+  charconv_exponent_result exponent;
 
   v18 = COERCE_AS(__typeof__(v18),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -2733,9 +2763,9 @@ __attribute__((swiftcall)) void llvmlibcxx_libcxx_7d1da0(PSEUDO_X8 x8_,
     goto LABEL_28;
   }
 LABEL_19:
-  result = llvmlibcxx_libcxx_7cd640(v8, v16, v6, 0x70u),
-  v18 = COERCE_AS(__typeof__(v18),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  exponent = llvmlibcxx_libcxx_7cd640(v8, v16, v6, 0x70u);
+  result = exponent.offset;
+  v18 = exponent.value;
   if (v13 == 0) {
     v24 = 0;
     v20 = 0;
@@ -2880,6 +2910,7 @@ __attribute__((swiftcall)) void llvmlibcxx_libcxx_7d2040(PSEUDO_X8 x8_,
     char gap20_[4];
     int v34;
   } v32_;
+  charconv_exponent_result exponent;
 
   v27 = COERCE_AS(__typeof__(v27),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -2958,15 +2989,13 @@ LABEL_13:
   }
   v24 = a4;
   v25 = a5;
-  result = (_QWORD*)llvmlibcxx_libcxx_7cd640((__int64)result, v7, (__int64)v8,
-                                             0x65u),
-  v27 = COERCE_AS(__typeof__(v27),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  exponent = llvmlibcxx_libcxx_7cd640((__int64)result, v7, (__int64)v8, 0x65u);
+  result = (_QWORD*)exponent.offset;
   v8 = result;
-  if (a3 != 1 || (v27 & 0x100000000LL) != 0) {
+  if (a3 != 1 || exponent.present) {
     a5 = v25;
     a4 = v24;
-    v18 = (int)v27 + (__int64)v10;
+    v18 = exponent.value + (__int64)v10;
     if (v18 <= -2047) {
       v18 = -2047;
     }

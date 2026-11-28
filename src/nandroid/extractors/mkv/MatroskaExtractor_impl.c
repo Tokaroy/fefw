@@ -97,9 +97,7 @@ __int64 nandroid_VectorImpl_pop_plt(_QWORD);
 __int64 nandroid_VectorImpl_push_plt_86e780(_QWORD);
 __int64 nandroid_addVorbisCodecInfo_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_movie_4c5aa0(__int64 result, _QWORD*);
-__int64 nn_movie_detail_AllocateMemory(_QWORD);
-__int64 nn_movie_detail_AllocateMemory_alt1(__int64, _QWORD**) __asm__(
-    "nn_movie_detail_AllocateMemory");
+__int64 nn_movie_detail_AllocateMemory(__int64, _QWORD**);
 __int64 nn_movie_detail_FreeMemory(__int64 result, _QWORD*);
 __int64 nn_movie_detail_FreeMemory_alt1(_QWORD, _QWORD) __asm__(
     "nn_movie_detail_FreeMemory");
@@ -203,8 +201,9 @@ __int64 MatroskaExtractor_4e6730(__int64 a1);
 __int64 MatroskaExtractor_4e6740(__int64 a1, __int64 a2, __int64 a3,
                                  __int64 a4);
 __int64 MatroskaExtractor_4e6790(__int64 a1, __int64* a2, __int64* a3);
-__int64 MatroskaExtractor_4e6810(__int64 a1);
-__int64 MatroskaExtractor_4e6820(__int64 a1);
+__int64 MatroskaExtractor_4e6810(__int64 a1, __int64 a2, __int64 a3,
+                                 __int64 a4);
+__int64 MatroskaExtractor_4e6820(__int64 a1, __int64 a2);
 __int64 MatroskaExtractor_4e6830(__int64 a1);
 __int64 MatroskaExtractor_4e6990(__int64 result);
 __int64 MatroskaExtractor_4e6a40(__int64 result);
@@ -373,7 +372,7 @@ _QWORD* MatroskaExtractor_4e1fd0(_QWORD* result, _DWORD* a2)
   else {
     v11 = v10;
   }
-  v12 = nn_movie_detail_AllocateMemory(4 * v11);
+  v12 = nn_movie_detail_AllocateMemory(4 * v11, (_QWORD**)result[3]);
   v14 = v12 + 4 * v11;
   v13 = (_DWORD*)(v12 + v7);
   *v13 = *a2;
@@ -688,8 +687,7 @@ __int64 MatroskaExtractor_4e2540(__int64* a1, __int64** a2)
       }
       else {
       LABEL_24:
-        v24 =
-            (__int64*)nn_movie_detail_AllocateMemory_alt1(48, (_QWORD**)a1[3]);
+        v24 = (__int64*)nn_movie_detail_AllocateMemory(48, (_QWORD**)a1[3]);
         v24[4] = v21;
         v24[5] = (__int64)v6;
         *v24 = 0;
@@ -2803,16 +2801,20 @@ __int64 MatroskaExtractor_4e6790(__int64 a1, __int64* a2, __int64* a3)
   return 0;
 }
 
-__int64 MatroskaExtractor_4e6810(__int64 a1)
+// readAt of the data source helper hands offset, buffer and size on to the
+// callback in x1 to x3.
+__int64 MatroskaExtractor_4e6810(__int64 a1, __int64 a2, __int64 a3,
+                                 __int64 a4)
 {
-  return (**(__int64 (***)(_QWORD))(a1 + 8))(
-      *(_QWORD*)(*(_QWORD*)(a1 + 8) + 32LL));
+  return (**(__int64 (***)(_QWORD, __int64, __int64, __int64))(a1 + 8))(
+      *(_QWORD*)(*(_QWORD*)(a1 + 8) + 32LL), a2, a3, a4);
 }
 
-__int64 MatroskaExtractor_4e6820(__int64 a1)
+// getSize of the data source helper hands the size pointer on in x1.
+__int64 MatroskaExtractor_4e6820(__int64 a1, __int64 a2)
 {
-  return (*(__int64 (**)(_QWORD))(*(_QWORD*)(a1 + 8) + 8LL))(
-      *(_QWORD*)(*(_QWORD*)(a1 + 8) + 32LL));
+  return (*(__int64 (**)(_QWORD, __int64))(*(_QWORD*)(a1 + 8) + 8LL))(
+      *(_QWORD*)(*(_QWORD*)(a1 + 8) + 32LL), a2);
 }
 
 __int64 MatroskaExtractor_4e6830(__int64 a1)

@@ -503,9 +503,10 @@ __int64 ModelModule_Unknown7(__int64 result, long double a2)
           *(_BYTE*)(v7 + v13) = 1;
         LABEL_32:
           v22 = v7 + v13;
+          // The original sign extends the index sum.
           result = GameRoutine_19887e0(
               v7 + v13 - 49, *(_QWORD*)(*(_QWORD*)(v2 + 32) + 392LL) +
-                                 24LL * (*(_DWORD*)(v2 + 176) + (int)v10));
+                                 24LL * (int)(*(_DWORD*)(v2 + 176) + (int)v10));
           if (*(_BYTE*)(v7 + v13) == 1) {
             v23 = *(_QWORD*)(v7 + v13 - 41);
             LODWORD(a2) = *(_DWORD*)(v22 - 45);
@@ -528,7 +529,9 @@ __int64 ModelModule_Unknown7(__int64 result, long double a2)
           v7 = *(_QWORD*)(v2 + 184);
           ++v10;
           v11 = 1;
-          if (0x6DB6DB6DB6DB6DB7LL * ((*(_QWORD*)(v2 + 192) - v7) >> 3) <=
+          // The original shifts the span with asr, as in the loop test.
+          if (0x6DB6DB6DB6DB6DB7LL *
+                  ((__int64)(*(_QWORD*)(v2 + 192) - v7) >> 3) <=
               v10) {
             goto LABEL_37;
           }
@@ -550,7 +553,9 @@ __int64 ModelModule_Unknown7(__int64 result, long double a2)
       v7 = *(_QWORD*)(v2 + 184);
       ++v10;
       v13 += 56;
-    } while (0x6DB6DB6DB6DB6DB7LL * ((*(_QWORD*)(v2 + 192) - v7) >> 3) > v10);
+    } while (0x6DB6DB6DB6DB6DB7LL *
+                 ((__int64)(*(_QWORD*)(v2 + 192) - v7) >> 3) >
+             v10);
     if ((v11 & 1) == 0) {
       goto LABEL_39;
     }

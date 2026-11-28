@@ -36,10 +36,10 @@ bool nerd_gillette_internal_otete_jaimev1_Serialize_744ac0(__int64 a1,
 bool nerd_gillette_internal_otete_jaimev1_DecodeShapeCountROK(
     void* this_, unsigned __int64* a2, const unsigned __int8* a3,
     unsigned __int64* a4, unsigned __int64* a5);
-float nerd_gillette_internal_otete_jaimev1_DecodeShapeROK(float* a1, __int64 a2,
-                                                          __int64 a3,
-                                                          unsigned __int64* a4,
-                                                          float* a5);
+bool nerd_gillette_internal_otete_jaimev1_DecodeShapeROK(float* a1, __int64 a2,
+                                                         __int64 a3,
+                                                         unsigned __int64* a4,
+                                                         float* a5);
 __int64 nerd_gillette_internal_otete_jaimev1_Serialize_745620(float* a1,
                                                               __int64** a2);
 __int64 nerd_gillette_internal_otete_jaimev1_DecodeSilhouetteROK(
@@ -1768,10 +1768,10 @@ LABEL_15:
   return v7 > 3;
 }
 
-float nerd_gillette_internal_otete_jaimev1_DecodeShapeROK(float* a1, __int64 a2,
-                                                          __int64 a3,
-                                                          unsigned __int64* a4,
-                                                          float* a5)
+bool nerd_gillette_internal_otete_jaimev1_DecodeShapeROK(float* a1, __int64 a2,
+                                                         __int64 a3,
+                                                         unsigned __int64* a4,
+                                                         float* a5)
 {
 
 #pragma clang fp contract(off)
@@ -1781,6 +1781,7 @@ float nerd_gillette_internal_otete_jaimev1_DecodeShapeROK(float* a1, __int64 a2,
   float v11;
   unsigned __int64 v12;
   float result;
+  bool ok;
   struct {
     __int64 v14;
     __int64 v15;
@@ -1797,7 +1798,7 @@ float nerd_gillette_internal_otete_jaimev1_DecodeShapeROK(float* a1, __int64 a2,
   v14_.v14 = a2;
   v14_.v15 = v6;
   v17 = &v14_.v14;
-  SdkRoutine_87acc0(a1, &v17);
+  ok = SdkRoutine_87acc0(a1, &v17) & 1;
   v10 = *a1;
   v11 = (float)(a1[2] + -0x1.e000000000000p+7f) * 0x1.1111120000000p-8f;
   a1[1] = (float)(a1[1] + -0x1.4000000000000p+8f) * 0x1.1111120000000p-8f;
@@ -1806,7 +1807,7 @@ float nerd_gillette_internal_otete_jaimev1_DecodeShapeROK(float* a1, __int64 a2,
   result = v10 * (float)(0x1.8e70000000000p+14f / *a5);
   *a1 = result;
   *a4 = v12;
-  return result;
+  return ok;
 }
 
 __int64 nerd_gillette_internal_otete_jaimev1_Serialize_745620(float* a1,

@@ -19,6 +19,7 @@ __int64 nn_os_AttachReadableHandleToSystemEvent_plt(_QWORD, _QWORD, _QWORD,
 __int64 nn_os_SdkMutexType_Lock_plt(_QWORD);
 __int64 nn_os_SdkMutexType_Unlock_plt(_QWORD);
 __int64 nn_os_SdkRecursiveMutexType_Lock_plt(void* this_);
+__int64 nn_os_SdkRecursiveMutexType_Unlock_plt(void* this_);
 __int64 nn_vi2_CreateDisplay_plt(_QWORD, _QWORD);
 __int64 nn_vi2_CreateEndpoint_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_vi2_CreateLayer_plt(_QWORD, _QWORD);
@@ -95,7 +96,7 @@ nn_chat_detail_InitializeUserLayoutCustomizationShimScopedObject(void* this_)
     nn_os_AttachReadableHandleToSystemEvent_plt(SdkData_e89030[0],
                                                 (unsigned int)v7, BYTE4(v7), 0);
   }
-  return _runlock_0_0((void*)SdkData_e88fe8);
+  return nn_os_SdkRecursiveMutexType_Unlock_plt((void*)SdkData_e88fe8);
 }
 
 __int64 unplaced_6b11f0()

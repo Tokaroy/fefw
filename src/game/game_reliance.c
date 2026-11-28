@@ -85,7 +85,7 @@ __int64 GameReliance_8e0520(__int64 a1, int a2);
 __int64 GameReliance_8e05a0(__int64 a1, int a2);
 __int64 GameReliance_8e0880_alt1(__int64 result) __asm__("GameReliance_8e0880");
 unsigned __int64 GameReliance_8e15e0(unsigned __int64 result, __int64 a2);
-__int64 GameReliance_8e17a0(_QWORD* a1, __int64 a2, __int64 a3);
+unsigned int GameReliance_8e17a0(_QWORD* a1, __int64 a2, __int64 a3);
 __int64 game_GameReliance_Impl_EachPlayer_alt1(__int64 a1, __int64 a2) __asm__(
     "game_GameReliance_Impl_EachPlayer");
 __int64 game_GameReliance_Impl_EachScore_alt1(
@@ -1294,7 +1294,7 @@ __int64 (***GameReliance_8e1730(__int64 a1, __int64 a2, __int64 a3))()
   }
 }
 
-__int64 GameReliance_8e17a0(_QWORD* a1, __int64 a2, __int64 a3)
+unsigned int GameReliance_8e17a0(_QWORD* a1, __int64 a2, __int64 a3)
 {
   __int64 v3;
   __int64 v4;

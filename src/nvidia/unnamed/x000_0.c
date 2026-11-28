@@ -62,7 +62,12 @@ __int64 NgxHr_bca20(_QWORD* a1)
   return NgxRoutine_db240(a1 + 1);
 }
 
-__int64 NgxHr_bca70() { return 0; }
+typedef struct {
+  __int64 state;
+  __int64 offset;
+} NgxHr_StreamPos;
+
+NgxHr_StreamPos NgxHr_bca70() { return (NgxHr_StreamPos){0, -1}; }
 
 __int64 NgxHr_bccd0(_QWORD* a1)
 {
@@ -118,7 +123,15 @@ const char* NgxHr_be9e0() { return "generic"; }
 
 void __attribute__((noreturn)) NgxHr_bf6fc(__int64 a1) { NgxRoutine_baf40(a1); }
 
-__int64 NgxHr_c03a0(__int64 a1, unsigned int a2) { return a2; }
+typedef struct {
+  int value;
+  __int64 category;
+} NgxHr_ErrorCondition;
+
+NgxHr_ErrorCondition NgxHr_c03a0(__int64 a1, unsigned int a2)
+{
+  return (NgxHr_ErrorCondition){a2, a1};
+}
 
 void __attribute__((noreturn)) NgxHr_d18f4(__int64 a1) { NgxRoutine_baf40(a1); }
 

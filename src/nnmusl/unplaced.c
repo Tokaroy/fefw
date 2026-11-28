@@ -17,6 +17,7 @@ __int64 __stdio_write(_QWORD, _QWORD, _QWORD);
 __int64 isatty_plt(_QWORD);
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_os_SdkRecursiveMutexType_Lock_plt(void* this_);
+__int64 nn_os_SdkRecursiveMutexType_Unlock_plt(void* this_);
 __int64 nn_socket_GetNameInfo_plt_859960(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                                          _QWORD);
 __int64 nn_socket_Read_plt(void);
@@ -769,7 +770,7 @@ __int64 nnmusl_b0dc0(char* a1, __int64 a2, unsigned __int8* a3, unsigned int a4,
         v17 = (unsigned __int8*)&a1[v13];
         v6 = SdkData_eaa120;
         v18 = (unsigned __int8*)&a1[v14];
-        _runlock_0_0((void*)&SdkData_eaa110);
+        nn_os_SdkRecursiveMutexType_Unlock_plt((void*)&SdkData_eaa110);
         v19 = a3;
         v20 = HIWORD(a4);
         v21 = &a1[a2];
@@ -793,7 +794,7 @@ __int64 nnmusl_b0dc0(char* a1, __int64 a2, unsigned __int8* a3, unsigned int a4,
     else {
       v49 = 3623;
     }
-    _runlock_0_0((void*)&SdkData_eaa110);
+    nn_os_SdkRecursiveMutexType_Unlock_plt((void*)&SdkData_eaa110);
     return v49;
   }
   return result;
@@ -1024,7 +1025,7 @@ __int64 nnmusl_b1220(unsigned __int64* a1, _BYTE* a2, unsigned __int64 a3,
           LABEL_53:
             v50 = v37;
             if (a5 == -100) {
-              _runlock_0_0((void*)&SdkData_eaa110);
+              nn_os_SdkRecursiveMutexType_Unlock_plt((void*)&SdkData_eaa110);
               result = v50;
               if (v36 == 0) {
                 return result;

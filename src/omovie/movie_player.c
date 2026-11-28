@@ -55,7 +55,7 @@ __int64 fw_text_String_CopyTerminated(__int64*, __int64, unsigned __int64);
 __int64 memcpy(__int64, __int64, unsigned __int64);
 __int64 omovie_MovieEventHandler_Initialize(__int64);
 __int64 pthread_create(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 std___1___thread_struct___thread_struct(void);
+__int64 std___1___thread_struct___thread_struct(__int64);
 __int64 std___1___throw_system_error_alt1(int, const char*) __asm__(
     "std___1___throw_system_error");
 __int64 std___1_mutex_lock_alt1(__int64) __asm__("std___1_mutex_lock");
@@ -64,7 +64,6 @@ __int64 std___1_thread_Destroy_thread(__int64);
 __int64 std___1_thread_detach(__int64);
 extern __int64 (*omovie_MoviePlayer_PrepareMovie_lambda0_Unknown0_ptr[])();
 unsigned __int64 strlen(const char*);
-void GameRoutine_18d2c60();
 void __attribute__((noreturn)) String_60a1d0();
 void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
@@ -225,13 +224,13 @@ __int64 omovie_MoviePlayer_PrepareMovie(__int64 a1, const char* a2)
   *(_QWORD*)(v15 + 64) = v12;
   *(_QWORD*)(v15 + 72) = v13;
   v18 = fw_memory_HeapManager_Allocate(v16, 8, 16, 0);
-  std___1___thread_struct___thread_struct();
+  std___1___thread_struct___thread_struct(v18);
   v19 = (_QWORD*)fw_memory_HeapManager_Allocate(*v14, 32, 16, 0);
   v19[2] = 1;
   v19[3] = v15;
   *v19 = v18;
   v19[1] = 24;
-  v20 = pthread_create(v32, 0, &GameRoutine_18d2c60, v19);
+  v20 = pthread_create(v32, 0, (__int64)&MoviePlayer_18d2ca0, v19);
   if (v20 != 0) {
     std___1___throw_system_error_alt1(v20, "thread constructor failed");
   LABEL_38:

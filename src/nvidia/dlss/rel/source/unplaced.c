@@ -111,11 +111,11 @@ bool nvidia_dlss_rel_source_32850(_DWORD* a1);
 __int64 nvidia_dlss_rel_source_32970(__int64 a1);
 __int64 nvidia_dlss_rel_source_32ab0(__int64 a1);
 __int64 nvidia_dlss_rel_source_32b60(__int64 a1);
-unsigned __int64 nvidia_dlss_rel_source_33d50(int a1, int a2, int a3, char a4,
-                                              char a5, char a6,
-                                              unsigned __int8 a7, int a8,
-                                              float a9, float a10, int a11,
-                                              int a12);
+unsigned __int128 nvidia_dlss_rel_source_33d50(int a1, int a2, int a3, char a4,
+                                               char a5, char a6,
+                                               unsigned __int8 a7, int a8,
+                                               float a9, float a10, int a11,
+                                               int a12);
 unsigned __int64 nvidia_dlss_rel_source_34220(unsigned __int64 result, char a2,
                                               char a3, char a4, int a5, int a6,
                                               int a7, int a8, float a9,
@@ -141,14 +141,14 @@ _QWORD* nvidia_dlss_rel_source_39900(_QWORD* a1, _QWORD* a2);
 __int64 nvidia_dlss_rel_source_39e00(__int64 a1, __int64 a2);
 __int64 nvidia_dlss_rel_source_3a0c0(__int64 result);
 __int64 nvidia_dlss_rel_source_3a590(__int64 result);
-__int64 nvidia_dlss_rel_source_3a660(__int64 a1, int* a2, __int64 a3,
-                                     __int64** a4);
+unsigned __int128 nvidia_dlss_rel_source_3a660(__int64 a1, int* a2, __int64 a3,
+                                               __int64** a4);
 __int64 nvidia_dlss_rel_source_3aa00(__int64* a1, __int64* a2);
 __int64 nvidia_dlss_rel_source_3ab70();
 __int64 nvidia_dlss_rel_source_5d6e0(__int64 result, __int64 a2, __int64* a3);
 __int64 nvidia_dlss_rel_source_5d800(__int64* a1);
-_QWORD* nvidia_dlss_rel_source_5d8a0(__int64 a1, unsigned __int64* a2,
-                                     _QWORD* a3);
+unsigned __int128 nvidia_dlss_rel_source_5d8a0(__int64 a1, unsigned __int64* a2,
+                                               _QWORD* a3);
 __int64 nvidia_dlss_rel_source_9e9c0();
 __int64 nvidia_dlss_rel_source_a2480();
 __int64 nvidia_dlss_rel_source_a2740(__int64* a1, _QWORD* a2, __int64 a3,
@@ -182,8 +182,8 @@ __int64 nvidia_dlss_rel_source_b5cd0(__int64 a1, __int64 a2, _QWORD* a3);
 __int64 nvidia_dlss_rel_source_b62a0(__int64 a1, __int64 a2, __int64 a3,
                                      _DWORD* a4, _QWORD* a5);
 __int64 nvidia_dlss_rel_source_b62d0(__int64 a1);
-__int64 nvidia_dlss_rel_source_b6620(__int64 a1, __int64* a2, __int64 a3,
-                                     __int64** a4);
+unsigned __int128 nvidia_dlss_rel_source_b6620(__int64 a1, __int64* a2,
+                                               __int64 a3, __int64** a4);
 __int64 nvidia_dlss_rel_source_b6980(__int64* a1, __int64* a2);
 __int64 nvidia_dlss_rel_source_b6b00(__int64 a1, __int64 a2);
 __int64 nvidia_dlss_rel_source_b6c40();
@@ -2270,11 +2270,11 @@ __int64 nvidia_dlss_rel_source_32b60(__int64 a1)
   return 0;
 }
 
-unsigned __int64 nvidia_dlss_rel_source_33d50(int a1, int a2, int a3, char a4,
-                                              char a5, char a6,
-                                              unsigned __int8 a7, int a8,
-                                              float a9, float a10, int a11,
-                                              int a12)
+unsigned __int128 nvidia_dlss_rel_source_33d50(int a1, int a2, int a3, char a4,
+                                               char a5, char a6,
+                                               unsigned __int8 a7, int a8,
+                                               float a9, float a10, int a11,
+                                               int a12)
 {
 
 #pragma clang fp contract(off)
@@ -2301,7 +2301,17 @@ unsigned __int64 nvidia_dlss_rel_source_33d50(int a1, int a2, int a3, char a4,
     unsigned int v38;
     unsigned int v39;
     unsigned int v40;
+    unsigned __int8 v41;
+    unsigned int v42;
+    unsigned int v43;
   } v37_;
+  unsigned int v44;
+  unsigned int v45;
+  unsigned int v46;
+  unsigned int v47;
+  unsigned int v48;
+  unsigned int v49;
+  unsigned __int64 v50;
 
   v18 = a10 + 0x1.0000000000000p+0f;
   v19 = a8 + ~a11;
@@ -2407,8 +2417,54 @@ unsigned __int64 nvidia_dlss_rel_source_33d50(int a1, int a2, int a3, char a4,
       v35 = ((v34 | 0x800000) >> (126 - v33)) | HIWORD(v37_.v40) & 0x8000;
     }
   }
-  return ((unsigned __int64)(unsigned __int16)v32 << 32) | (v35 << 48) |
-         (unsigned int)(v29 << 16) | (unsigned __int16)v26;
+  v44 = (unsigned __int8)(v37_.v42 >> 23);
+  v45 = v37_.v42 & 0x7FFFFF;
+  v46 = HIWORD(v37_.v42) & 0x8000;
+  if (v44 == 255) {
+    v46 |= 0x7C00u;
+    if (v45 != 0) {
+      v46 = 32256;
+    }
+  }
+  else if (v44 > 0x8E || v44 == 142 && v45 > 0x7FE000) {
+    v46 |= 0x7C00u;
+  }
+  else if (v44 >= 0x66 && (v44 != 102 || v45 >= 0x2000)) {
+    if (v44 > 0x70) {
+      v46 = HIWORD(v37_.v42) & 0x8000 | (v45 >> 13) |
+            ((v37_.v42 >> 23 << 10) + 0x4000);
+    }
+    else {
+      v46 = ((v45 | 0x800000) >> (126 - v44)) | HIWORD(v37_.v42) & 0x8000;
+    }
+  }
+  v47 = (unsigned __int8)(v37_.v43 >> 23);
+  v48 = v37_.v43 & 0x7FFFFF;
+  v49 = HIWORD(v37_.v43) & 0x8000;
+  if (v47 == 255) {
+    v49 |= 0x7C00u;
+    if (v48 != 0) {
+      v49 = 32256;
+    }
+  }
+  else if (v47 > 0x8E || v47 == 142 && v48 > 0x7FE000) {
+    v49 |= 0x7C00u;
+  }
+  else if (v47 >= 0x66 && (v47 != 102 || v48 >= 0x2000)) {
+    if (v47 > 0x70) {
+      v49 = HIWORD(v37_.v43) & 0x8000 | (v48 >> 13) |
+            ((v37_.v43 >> 23 << 10) + 0x4000);
+    }
+    else {
+      v49 = ((v48 | 0x800000) >> (126 - v47)) | HIWORD(v37_.v43) & 0x8000;
+    }
+  }
+  // x1 packs the flag byte and the last two halves of the 28 byte result.
+  v50 = ((unsigned __int64)(unsigned __int16)v49 << 32) |
+        (unsigned int)(v46 << 16) | v37_.v41;
+  return (((unsigned __int64)(unsigned __int16)v32 << 32) | (v35 << 48) |
+          (unsigned int)(v29 << 16) | (unsigned __int16)v26) |
+         (unsigned __int128)v50 << 64;
 }
 
 unsigned __int64 nvidia_dlss_rel_source_34220(unsigned __int64 result, char a2,
@@ -2442,6 +2498,7 @@ unsigned __int64 nvidia_dlss_rel_source_34220(unsigned __int64 result, char a2,
   unsigned __int64* v36;
   char v40;
   int i;
+  unsigned __int128 v41;
 
   v19 = COERCE_AS(__typeof__(v19),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -2454,11 +2511,11 @@ unsigned __int64 nvidia_dlss_rel_source_34220(unsigned __int64 result, char a2,
       v18 = 0;
       do {
         while (1) {
-          result =
+          v41 =
               nvidia_dlss_rel_source_33d50(i, v18, a8, v40 & 1, a2 & 1, a3 & 1,
-                                           v17 & 1, v16, a9, a10, a6, v14),
-          v19 = COERCE_AS(__typeof__(v19),
-                          PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                                           v17 & 1, v16, a9, a10, a6, v14);
+          result = (unsigned __int64)v41;
+          v19 = (unsigned __int64)(v41 >> 64);
           v20 = a11[1];
           v21 = (unsigned __int64)a11[2];
           v22 = result;
@@ -4140,8 +4197,8 @@ __int64 nvidia_dlss_rel_source_3a590(__int64 result)
   return result;
 }
 
-__int64 nvidia_dlss_rel_source_3a660(__int64 a1, int* a2, __int64 a3,
-                                     __int64** a4)
+unsigned __int128 nvidia_dlss_rel_source_3a660(__int64 a1, int* a2, __int64 a3,
+                                               __int64** a4)
 {
 
 #pragma clang fp contract(off)
@@ -4205,7 +4262,7 @@ __int64 nvidia_dlss_rel_source_3a660(__int64 a1, int* a2, __int64 a3,
         v16 = *(_QWORD*)(v13 + 8);
         if (v16 == v10) {
           if (*(_DWORD*)(v13 + 20) == v5 && *(_DWORD*)(v13 + 16) == v6) {
-            return v13;
+            return (unsigned __int64)v13;
           }
         }
         else if ((v16 & v11) != v4) {
@@ -4221,7 +4278,7 @@ __int64 nvidia_dlss_rel_source_3a660(__int64 a1, int* a2, __int64 a3,
       v14 = *(_QWORD*)(v13 + 8);
       if (v14 == v10) {
         if (*(_DWORD*)(v13 + 20) == v5 && *(_DWORD*)(v13 + 16) == v6) {
-          return v13;
+          return (unsigned __int64)v13;
         }
       }
       else {
@@ -4377,7 +4434,7 @@ LABEL_35:
   *v24 = v13;
 LABEL_36:
   ++*(_QWORD*)(a1 + 24);
-  return v13;
+  return (unsigned __int64)v13 | (unsigned __int128)1 << 64;
 }
 
 __int64 nvidia_dlss_rel_source_3aa00(__int64* a1, __int64* a2)
@@ -4541,8 +4598,8 @@ __int64 nvidia_dlss_rel_source_5d800(__int64* a1)
   return result;
 }
 
-_QWORD* nvidia_dlss_rel_source_5d8a0(__int64 a1, unsigned __int64* a2,
-                                     _QWORD* a3)
+unsigned __int128 nvidia_dlss_rel_source_5d8a0(__int64 a1, unsigned __int64* a2,
+                                               _QWORD* a3)
 {
 
 #pragma clang fp contract(off)
@@ -4614,7 +4671,7 @@ _QWORD* nvidia_dlss_rel_source_5d8a0(__int64 a1, unsigned __int64* a2,
         v12 = result[1];
         if (v12 == v4) {
           if (result[2] == v4) {
-            return result;
+            return (unsigned __int64)result;
           }
         }
         else if ((v12 & v8) != v3) {
@@ -4630,7 +4687,7 @@ _QWORD* nvidia_dlss_rel_source_5d8a0(__int64 a1, unsigned __int64* a2,
       v11 = result[1];
       if (v11 == v4) {
         if (result[2] == v4) {
-          return result;
+          return (unsigned __int64)result;
         }
       }
       else {
@@ -4792,7 +4849,7 @@ LABEL_27:
   *v27 = result;
 LABEL_28:
   ++*(_QWORD*)(a1 + 24);
-  return result;
+  return (unsigned __int64)result | (unsigned __int128)1 << 64;
 }
 
 __int64 nvidia_dlss_rel_source_9e9c0()
@@ -6484,8 +6541,8 @@ __int64 nvidia_dlss_rel_source_b62d0(__int64 a1)
   return 1;
 }
 
-__int64 nvidia_dlss_rel_source_b6620(__int64 a1, __int64* a2, __int64 a3,
-                                     __int64** a4)
+unsigned __int128 nvidia_dlss_rel_source_b6620(__int64 a1, __int64* a2,
+                                               __int64 a3, __int64** a4)
 {
 
 #pragma clang fp contract(off)
@@ -6554,7 +6611,7 @@ __int64 nvidia_dlss_rel_source_b6620(__int64 a1, __int64* a2, __int64 a3,
         v15 = *(_QWORD*)(result + 8);
         if (v15 == v10) {
           if (*(_QWORD*)(result + 16) == v5) {
-            return result;
+            return (unsigned __int64)result;
           }
         }
         else if ((v15 & v11) != v4) {
@@ -6570,7 +6627,7 @@ __int64 nvidia_dlss_rel_source_b6620(__int64 a1, __int64* a2, __int64 a3,
       v14 = *(_QWORD*)(result + 8);
       if (v14 == v10) {
         if (*(_QWORD*)(result + 16) == v5) {
-          return result;
+          return (unsigned __int64)result;
         }
       }
       else {
@@ -6720,7 +6777,7 @@ LABEL_27:
   *v21 = result;
 LABEL_28:
   ++*(_QWORD*)(a1 + 24);
-  return result;
+  return (unsigned __int64)result | (unsigned __int128)1 << 64;
 }
 
 __int64 nvidia_dlss_rel_source_b6980(__int64* a1, __int64* a2)

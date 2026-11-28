@@ -9,7 +9,12 @@ __int64 GameRoutine_a157e0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 extern __int64 GameData_21c99b0;
 extern __int64 GameData_21c99b8;
 __int64 MapCombatPrediction_Unknown4(__int64 result);
-__int64 MapCombatPrediction_Unknown5(__int64 a1);
+// The mapped value is two words, so it comes back in x0 and x1.
+typedef struct {
+  __int64 first, second;
+} MapCombatPrediction_Value;
+
+MapCombatPrediction_Value MapCombatPrediction_Unknown5(__int64 a1);
 __int64 MapCombatPrediction_a157e0(_QWORD* a1, int a2, int a3, int a4,
                                    __int64 a5);
 __int64 GameRoutine_19f4d00_alt1(__int64, int*,
@@ -319,7 +324,7 @@ __int64 MapCombatPrediction_Unknown4(__int64 result)
   }
 }
 
-__int64 MapCombatPrediction_Unknown5(__int64 a1)
+MapCombatPrediction_Value MapCombatPrediction_Unknown5(__int64 a1)
 {
   __int64 v1;
   __int64 v2;
@@ -370,11 +375,11 @@ __int64 MapCombatPrediction_Unknown5(__int64 a1)
 
   v1 = *(_QWORD*)(a1 + 96);
   if (v1 == 0) {
-    return 0;
+    return (MapCombatPrediction_Value){0};
   }
   v2 = *(_QWORD*)(a1 + 112);
   if (v2 == 0) {
-    return 0;
+    return (MapCombatPrediction_Value){0};
   }
   if (*(_DWORD*)(a1 + 128) == 1) {
     v3 = *(char*)(v2 + 1);
@@ -452,11 +457,11 @@ __int64 MapCombatPrediction_Unknown5(__int64 a1)
                 }
               }
               else if ((v34 & v29) != v30) {
-                return 0;
+                return (MapCombatPrediction_Value){0};
               }
               v32 = (__int64*)*v32;
               if (v32 == nullptr) {
-                return 0;
+                return (MapCombatPrediction_Value){0};
               }
             }
           }
@@ -472,18 +477,18 @@ __int64 MapCombatPrediction_Unknown5(__int64 a1)
                 v33 %= v26;
               }
               if (v33 != v30) {
-                return 0;
+                return (MapCombatPrediction_Value){0};
               }
             }
             v32 = (__int64*)*v32;
             if (v32 == nullptr) {
-              return 0;
+              return (MapCombatPrediction_Value){0};
             }
           }
         }
       }
     }
-    return 0;
+    return (MapCombatPrediction_Value){0};
   }
   v18 = *(_QWORD**)(a1 + 120);
   if (v18 != nullptr) {
@@ -559,11 +564,11 @@ __int64 MapCombatPrediction_Unknown5(__int64 a1)
                       }
                     }
                     else if ((v48 & v43) != v44) {
-                      return 0;
+                      return (MapCombatPrediction_Value){0};
                     }
                     v46 = (__int64*)*v46;
                     if (v46 == nullptr) {
-                      return 0;
+                      return (MapCombatPrediction_Value){0};
                     }
                   }
                 }
@@ -573,9 +578,11 @@ __int64 MapCombatPrediction_Unknown5(__int64 a1)
                     if (*((_DWORD*)v46 + 4) == v39) {
                     LABEL_98:
                       v50 = (int*)&v49;
-                      return *(_QWORD*)(GameRoutine_19f4d00_alt1(
-                                            a1 + 136, (int*)&v49, &v50) +
-                                        24);
+                      return *(
+                          MapCombatPrediction_Value*)(GameRoutine_19f4d00_alt1(
+                                                          a1 + 136, (int*)&v49,
+                                                          &v50) +
+                                                      24);
                     }
                   }
                   else {
@@ -583,18 +590,18 @@ __int64 MapCombatPrediction_Unknown5(__int64 a1)
                       v47 %= v40;
                     }
                     if (v47 != v44) {
-                      return 0;
+                      return (MapCombatPrediction_Value){0};
                     }
                   }
                   v46 = (__int64*)*v46;
                   if (v46 == nullptr) {
-                    return 0;
+                    return (MapCombatPrediction_Value){0};
                   }
                 }
               }
             }
           }
-          return 0;
+          return (MapCombatPrediction_Value){0};
         }
       }
       else {
@@ -611,7 +618,7 @@ __int64 MapCombatPrediction_Unknown5(__int64 a1)
       }
     }
   }
-  return 0;
+  return (MapCombatPrediction_Value){0};
 }
 
 #pragma GCC visibility pop

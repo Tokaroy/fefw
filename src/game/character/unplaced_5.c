@@ -287,6 +287,7 @@ __int64 game_character_10b5460(__int64 result)
   __int64 v120;
   __int64 v121;
   int v122;
+  int* v140;
   __int64 v123;
   int v124;
   struct {
@@ -724,6 +725,10 @@ __int64 game_character_10b5460(__int64 result)
                                         : (v119 = true),
                                     v119)) {
                     GameData_2235720 = 0;
+                    v140 = &GameData_2235720;
+                  }
+                  else {
+                    v140 = (int*)(*(_QWORD*)(result + 40) + 340);
                   }
                   if (*(_QWORD*)(result + 88) != 0 ||
                       *(_QWORD*)(result + 96) != 0 ||
@@ -731,8 +736,9 @@ __int64 game_character_10b5460(__int64 result)
                       *(_QWORD*)(result + 112) != 0 ||
                       *(_QWORD*)(result + 120) != 0) {
                     v120 = result;
-                    AnimLayerCtrlModule_ce3880(v117, result + 64, 0,
-                                               (0x1.99999a0000000p-3f));
+                    AnimLayerCtrlModule_ce3880(
+                        v117, result + 64, 0,
+                        (*v140 & 0x100) != 0 ? 0x1.99999ap-3f : 0.0f);
                     result = v120;
                   }
                   *(_DWORD*)(result + 352) = 0;

@@ -353,10 +353,17 @@ __int64 nvidia_e1920(__int64 a1, _DWORD* a2);
 __int64 nvidia_e1a10(__int64 a1, __int64 a2, __int64 a3);
 char* nvidia_e1adc(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
                    __int64 a6, __int64 a7, __int64 a8, __int64 a9, __int64 a10);
-char* nvidia_e1af0(char* a1, char* a2, unsigned __int64 a3, signed int a4);
-__int64 nvidia_e1d60(__int64 a1, __int64 a2, unsigned __int64 a3);
-__int64 nvidia_e1e20(__int64 a1, __int64 a2, unsigned __int64 a3);
-__int64 nvidia_e1f00(__int64 a1, __int64 a2, unsigned __int64 a3);
+// ec is 75, errc::value_too_large, when the buffer is too short.
+typedef struct {
+  char* ptr;
+  int ec;
+} nvidia_ToCharsResult;
+
+nvidia_ToCharsResult nvidia_e1af0(char* a1, char* a2, unsigned __int64 a3,
+                                  signed int a4);
+nvidia_ToCharsResult nvidia_e1d60(__int64 a1, __int64 a2, unsigned __int64 a3);
+nvidia_ToCharsResult nvidia_e1e20(__int64 a1, __int64 a2, unsigned __int64 a3);
+nvidia_ToCharsResult nvidia_e1f00(__int64 a1, __int64 a2, unsigned __int64 a3);
 void __attribute__((noreturn)) nvidia_e21bc(__int64 a1);
 void __attribute__((noreturn)) nvidia_e22b4(__int64 a1);
 __attribute__((swiftcall)) void nvidia_e2e10(PSEUDO_X8 x8_, __int64 unused_int0,
@@ -3066,7 +3073,8 @@ char* nvidia_e1adc(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
   return nvidia_e1af0_alt1(v11);
 }
 
-char* nvidia_e1af0(char* a1, char* a2, unsigned __int64 a3, signed int a4)
+nvidia_ToCharsResult nvidia_e1af0(char* a1, char* a2, unsigned __int64 a3,
+                                  signed int a4)
 {
   char* v4;
   int v5;
@@ -3090,10 +3098,10 @@ char* nvidia_e1af0(char* a1, char* a2, unsigned __int64 a3, signed int a4)
   v5 = v6 >> 1;
   if (v5 != 4) {
     if (v5 == 0) {
-      return (char*)nvidia_e1d60((__int64)a1, (__int64)a2, a3);
+      return nvidia_e1d60((__int64)a1, (__int64)a2, a3);
     }
     if (v5 == 3) {
-      return (char*)nvidia_e1e20((__int64)a1, (__int64)a2, a3);
+      return nvidia_e1e20((__int64)a1, (__int64)a2, a3);
     }
     if (v5 != 7) {
       v13 = a1;
@@ -3101,7 +3109,7 @@ char* nvidia_e1af0(char* a1, char* a2, unsigned __int64 a3, signed int a4)
       v21 = a3;
       v16 = NgxRoutine_e1fc0(a3, a4);
       if (v14 < v16) {
-        return a2;
+        return (nvidia_ToCharsResult){a2, 75};
       }
       v17 = a4;
       v18 = v21;
@@ -3112,9 +3120,9 @@ char* nvidia_e1af0(char* a1, char* a2, unsigned __int64 a3, signed int a4)
         v20 = v18 >= v17;
         v18 /= v17;
       } while (v20);
-      return v4;
+      return (nvidia_ToCharsResult){v4, 0};
     }
-    return (char*)nvidia_e1f00((__int64)a1, (__int64)a2, a3);
+    return nvidia_e1f00((__int64)a1, (__int64)a2, a3);
   }
   if (a2 - a1 > 19 || (v7 = (1233 * (64 - (unsigned int)__clz(a3 | 1))) >> 12,
                        a2 - a1 >= v7 - (a3 < NgxData_9385b0[v7]) + 1)) {
@@ -3135,16 +3143,16 @@ char* nvidia_e1af0(char* a1, char* a2, unsigned __int64 a3, signed int a4)
           *(_WORD*)&NgxData_9384e4[2 * ((unsigned __int16)v10 / 0x64u)];
       *((_WORD*)a1 + 4) =
           *(_WORD*)&NgxData_9384e4[2 * ((unsigned __int16)v10 % 0x64u)];
-      return a1 + 10;
+      return (nvidia_ToCharsResult){a1 + 10, 0};
     }
     else {
-      return (char*)NgxRoutine_bffc0(a1, a3);
+      return (nvidia_ToCharsResult){(char*)NgxRoutine_bffc0(a1, a3), 0};
     }
   }
-  return v4;
+  return (nvidia_ToCharsResult){v4, 75};
 }
 
-__int64 nvidia_e1d60(__int64 a1, __int64 a2, unsigned __int64 a3)
+nvidia_ToCharsResult nvidia_e1d60(__int64 a1, __int64 a2, unsigned __int64 a3)
 {
   signed __int64 v3;
   __int64 v5;
@@ -3155,7 +3163,7 @@ __int64 nvidia_e1d60(__int64 a1, __int64 a2, unsigned __int64 a3)
 
   v3 = 64 - __clz(a3 | 1);
   if (a2 - a1 < v3) {
-    return a2;
+    return (nvidia_ToCharsResult){(char*)a2, 75};
   }
   v5 = a1 + v3;
   if (a3 < 0x11) {
@@ -3178,10 +3186,10 @@ __int64 nvidia_e1d60(__int64 a1, __int64 a2, unsigned __int64 a3)
     v8 = v7 > 1;
     v7 >>= 1;
   } while (v8);
-  return v5;
+  return (nvidia_ToCharsResult){(char*)v5, 0};
 }
 
-__int64 nvidia_e1e20(__int64 a1, __int64 a2, unsigned __int64 a3)
+nvidia_ToCharsResult nvidia_e1e20(__int64 a1, __int64 a2, unsigned __int64 a3)
 {
   __int64 v3;
   __int64 v5;
@@ -3193,7 +3201,7 @@ __int64 nvidia_e1e20(__int64 a1, __int64 a2, unsigned __int64 a3)
 
   v3 = (86 * (66 - (unsigned int)__clz(a3 | 1))) >> 8;
   if (a2 - a1 < v3) {
-    return a2;
+    return (nvidia_ToCharsResult){(char*)a2, 75};
   }
   v5 = a1 + v3;
   if (a3 < 0x41) {
@@ -3216,10 +3224,10 @@ __int64 nvidia_e1e20(__int64 a1, __int64 a2, unsigned __int64 a3)
     v10 = v7 > 7;
     v7 >>= 3;
   } while (v10);
-  return v5;
+  return (nvidia_ToCharsResult){(char*)v5, 0};
 }
 
-__int64 nvidia_e1f00(__int64 a1, __int64 a2, unsigned __int64 a3)
+nvidia_ToCharsResult nvidia_e1f00(__int64 a1, __int64 a2, unsigned __int64 a3)
 {
   signed __int64 v3;
   __int64 v5;
@@ -3231,7 +3239,7 @@ __int64 nvidia_e1f00(__int64 a1, __int64 a2, unsigned __int64 a3)
 
   v3 = (67 - __clz(a3 | 1)) >> 2;
   if (a2 - a1 < v3) {
-    return a2;
+    return (nvidia_ToCharsResult){(char*)a2, 75};
   }
   v5 = a1 + v3;
   if (a3 < 0x101) {
@@ -3254,7 +3262,7 @@ __int64 nvidia_e1f00(__int64 a1, __int64 a2, unsigned __int64 a3)
     v10 = v7 > 0xF;
     v7 >>= 4;
   } while (v10);
-  return v5;
+  return (nvidia_ToCharsResult){(char*)v5, 0};
 }
 
 void __attribute__((noreturn)) nvidia_e21bc(__int64 a1)

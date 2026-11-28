@@ -59,8 +59,7 @@ __int64 Window_5892c0(__int64, __int64);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
 extern _UNKNOWN* GameData_2136398;
 extern _UNKNOWN* GameData_21363a0;
-__attribute__((swiftcall)) void Window_Unknown8(PSEUDO_X8 x8_, __int64 a1,
-                                                int a2);
+unsigned __int8 Window_Unknown8(__int64 a1, int a2);
 unsigned __int8* Window_5b0080(unsigned __int8* result, __int64 a2, __int64 a3,
                                __int64 a4, float* a5, unsigned int a6);
 __int64 Window_5b0760(__int64 result, __int64 a2, unsigned __int64* a3,
@@ -174,15 +173,10 @@ __int64 Window_Unknown5(__int64 result, int a2, _DWORD* a3)
   return result;
 }
 
-__attribute__((swiftcall)) void Window_Unknown8(PSEUDO_X8 x8_, __int64 a1,
-                                                int a2)
+// One byte of the four vertex colours, picked by colour then channel.
+unsigned __int8 Window_Unknown8(__int64 a1, int a2)
 {
-  int a3 = (int)PSEUDO_X8_VALUE(x8_);
-  {
-    *(unsigned __int8*)(a1 + 4LL * (a2 / 4) + (int)(a2 - (a3 & 0xFFFFFFFC)) +
-                        232);
-    return;
-  }
+  return *(unsigned __int8*)(a1 + 4LL * (a2 / 4) + a2 % 4 + 232);
 }
 
 __int64 Window_Unknown10(__int64 a1)

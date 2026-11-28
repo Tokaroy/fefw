@@ -6031,10 +6031,11 @@ LABEL_45:
   v13 = *((_DWORD*)v10 + 5);
   if (v13 <= 638) {
     v14 = v13 + 1;
-    if (GameRoutine_1a0a060((&GameData_2167828)[5 * v13 + 5],
+    if (GameRoutine_1a0a060((&GameData_2167828)[5LL * v14],
                             &GameData_1aed6ff) != 0) {
-      v5 = (__int64)(&GameData_2167828)[5 * v14 + 1] & 0xFFFFFF00;
-      LODWORD(v2) = (unsigned __int8)LODWORD((&GameData_2167828)[5 * v14 + 1]);
+      v5 = (__int64)(&GameData_2167828)[5LL * v14 + 1] & 0xFFFFFF00;
+      LODWORD(v2) =
+          (unsigned __int8)LODWORD((&GameData_2167828)[5LL * v14 + 1]);
       goto LABEL_49;
     }
   }

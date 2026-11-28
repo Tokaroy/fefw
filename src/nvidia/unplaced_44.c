@@ -11,15 +11,17 @@ __int64 malloc_plt(_QWORD);
 __int64 memcmp_plt(_QWORD, _QWORD);
 unsigned __int64 NgxRoutine_e2400(unsigned __int64);
 void __attribute__((noreturn)) NgxRoutine_e2320();
-_QWORD* nvidia_28d20(float* a1, unsigned __int8* a2, __int64* a3);
-_QWORD* nvidia_b1640(__int64 a1, unsigned __int8* a2, char* a3);
-__int64 nvidia_ba400(__int64 a1, unsigned __int8* a2, __int64 a3, __int64** a4);
-__int64 nvidia_ba840(__int64 a1, unsigned __int8* a2, __int64 a3, __int64** a4);
+unsigned __int128 nvidia_28d20(float* a1, unsigned __int8* a2, __int64* a3);
+unsigned __int128 nvidia_b1640(__int64 a1, unsigned __int8* a2, char* a3);
+unsigned __int128 nvidia_ba400(__int64 a1, unsigned __int8* a2, __int64 a3,
+                               __int64** a4);
+unsigned __int128 nvidia_ba840(__int64 a1, unsigned __int8* a2, __int64 a3,
+                               __int64** a4);
 unsigned __int8* nvidia_c0ac0(_QWORD** a1, _QWORD* a2, unsigned __int8* a3,
                               unsigned __int8* a4, __int64 a5, _DWORD* a6,
                               char a7);
 
-_QWORD* nvidia_28d20(float* a1, unsigned __int8* a2, __int64* a3)
+unsigned __int128 nvidia_28d20(float* a1, unsigned __int8* a2, __int64* a3)
 {
 
 #pragma clang fp contract(off)
@@ -131,7 +133,7 @@ _QWORD* nvidia_28d20(float* a1, unsigned __int8* a2, __int64* a3)
             v30 = (v26 & 1) != 0 ? (_QWORD*)v17[4] : (_QWORD*)((char*)v17 + 17);
             v31 = (v28 & 1) != 0 ? *((unsigned __int8**)a2 + 2) : a2 + 1;
             if ((unsigned int)memcmp_plt(v30, v31) == 0) {
-              return v17;
+              return (unsigned __int64)v17;
             }
           }
         }
@@ -163,7 +165,7 @@ _QWORD* nvidia_28d20(float* a1, unsigned __int8* a2, __int64* a3)
           v23 = (v19 & 1) != 0 ? (_QWORD*)v17[4] : (_QWORD*)((char*)v17 + 17);
           v24 = (v21 & 1) != 0 ? *((unsigned __int8**)a2 + 2) : a2 + 1;
           if ((unsigned int)memcmp_plt(v23, v24) == 0) {
-            return v17;
+            return (unsigned __int64)v17;
           }
         }
       }
@@ -302,10 +304,10 @@ LABEL_57:
   *v40 = v17;
 LABEL_58:
   ++*((_QWORD*)a1 + 3);
-  return v17;
+  return (unsigned __int64)v17 | (unsigned __int128)1 << 64;
 }
 
-_QWORD* nvidia_b1640(__int64 a1, unsigned __int8* a2, char* a3)
+unsigned __int128 nvidia_b1640(__int64 a1, unsigned __int8* a2, char* a3)
 {
 
 #pragma clang fp contract(off)
@@ -416,7 +418,7 @@ _QWORD* nvidia_b1640(__int64 a1, unsigned __int8* a2, char* a3)
             v30 = (v26 & 1) != 0 ? (_QWORD*)v17[4] : (_QWORD*)((char*)v17 + 17);
             v31 = (v28 & 1) != 0 ? *((unsigned __int8**)a2 + 2) : a2 + 1;
             if ((unsigned int)memcmp_plt(v30, v31) == 0) {
-              return v17;
+              return (unsigned __int64)v17;
             }
           }
         }
@@ -448,7 +450,7 @@ _QWORD* nvidia_b1640(__int64 a1, unsigned __int8* a2, char* a3)
           v23 = (v19 & 1) != 0 ? (_QWORD*)v17[4] : (_QWORD*)((char*)v17 + 17);
           v24 = (v21 & 1) != 0 ? *((unsigned __int8**)a2 + 2) : a2 + 1;
           if ((unsigned int)memcmp_plt(v23, v24) == 0) {
-            return v17;
+            return (unsigned __int64)v17;
           }
         }
       }
@@ -601,10 +603,11 @@ LABEL_62:
   *v39 = v17;
 LABEL_63:
   ++*(_QWORD*)(a1 + 24);
-  return v17;
+  return (unsigned __int64)v17 | (unsigned __int128)1 << 64;
 }
 
-__int64 nvidia_ba400(__int64 a1, unsigned __int8* a2, __int64 a3, __int64** a4)
+unsigned __int128 nvidia_ba400(__int64 a1, unsigned __int8* a2, __int64 a3,
+                               __int64** a4)
 {
 
 #pragma clang fp contract(off)
@@ -718,7 +721,7 @@ __int64 nvidia_ba400(__int64 a1, unsigned __int8* a2, __int64 a3, __int64** a4)
             v31 = (v27 & 1) != 0 ? *(_QWORD*)(v18 + 32) : v18 + 17;
             v32 = (v29 & 1) != 0 ? *((unsigned __int8**)a2 + 2) : a2 + 1;
             if ((unsigned int)memcmp_plt(v31, v32) == 0) {
-              return v18;
+              return (unsigned __int64)v18;
             }
           }
         }
@@ -750,7 +753,7 @@ __int64 nvidia_ba400(__int64 a1, unsigned __int8* a2, __int64 a3, __int64** a4)
           v24 = (v20 & 1) != 0 ? *(_QWORD*)(v18 + 32) : v18 + 17;
           v25 = (v22 & 1) != 0 ? *((unsigned __int8**)a2 + 2) : a2 + 1;
           if ((unsigned int)memcmp_plt(v24, v25) == 0) {
-            return v18;
+            return (unsigned __int64)v18;
           }
         }
       }
@@ -904,10 +907,11 @@ LABEL_60:
   *v43 = v18;
 LABEL_61:
   ++*(_QWORD*)(a1 + 24);
-  return v18;
+  return (unsigned __int64)v18 | (unsigned __int128)1 << 64;
 }
 
-__int64 nvidia_ba840(__int64 a1, unsigned __int8* a2, __int64 a3, __int64** a4)
+unsigned __int128 nvidia_ba840(__int64 a1, unsigned __int8* a2, __int64 a3,
+                               __int64** a4)
 {
 
 #pragma clang fp contract(off)
@@ -1018,7 +1022,7 @@ __int64 nvidia_ba840(__int64 a1, unsigned __int8* a2, __int64 a3, __int64** a4)
             v31 = (v27 & 1) != 0 ? *(_QWORD*)(v18 + 32) : v18 + 17;
             v32 = (v29 & 1) != 0 ? *((unsigned __int8**)a2 + 2) : a2 + 1;
             if ((unsigned int)memcmp_plt(v31, v32) == 0) {
-              return v18;
+              return (unsigned __int64)v18;
             }
           }
         }
@@ -1050,7 +1054,7 @@ __int64 nvidia_ba840(__int64 a1, unsigned __int8* a2, __int64 a3, __int64** a4)
           v24 = (v20 & 1) != 0 ? *(_QWORD*)(v18 + 32) : v18 + 17;
           v25 = (v22 & 1) != 0 ? *((unsigned __int8**)a2 + 2) : a2 + 1;
           if ((unsigned int)memcmp_plt(v24, v25) == 0) {
-            return v18;
+            return (unsigned __int64)v18;
           }
         }
       }
@@ -1189,7 +1193,7 @@ LABEL_57:
   *v40 = v18;
 LABEL_58:
   ++*(_QWORD*)(a1 + 24);
-  return v18;
+  return (unsigned __int64)v18 | (unsigned __int128)1 << 64;
 }
 
 unsigned __int8* nvidia_c0ac0(_QWORD** a1, _QWORD* a2, unsigned __int8* a3,

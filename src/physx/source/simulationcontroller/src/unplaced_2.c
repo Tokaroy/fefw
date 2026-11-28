@@ -4,6 +4,16 @@
 
 #pragma GCC visibility push(hidden)
 
+// The position and velocity residuals come back in s0 to s3.
+typedef struct {
+  float rmsResidual, maxResidual;
+} PxResidual;
+
+typedef struct {
+  PxResidual positionIterationResidual;
+  PxResidual velocityIterationResidual;
+} PxResiduals;
+
 __int64 GameRoutine_1a0b950(__int64, __int64, unsigned __int64);
 __int64 GameRoutine_1a0ba50(__int64, int, unsigned __int64);
 __int64 physx_Cm_FlushPool_allocateNotThreadSafe(__int64, int, unsigned int);
@@ -27,7 +37,7 @@ __int64 physx_source_simulationcontroller_src_312bd0(__int64 a1, __int64* a2);
 __int64 physx_source_simulationcontroller_src_312e00(__int64 a1);
 __int64 physx_source_simulationcontroller_src_388740(__int64 result,
                                                      __int64 a2);
-float physx_source_simulationcontroller_src_389390(__int64 a1);
+PxResiduals physx_source_simulationcontroller_src_389390(__int64 a1);
 __int64 physx_source_simulationcontroller_src_389eb0(__int64 result, __int64 a2,
                                                      unsigned int a3);
 float* physx_source_simulationcontroller_src_3101f0(float* result, float a2);
@@ -199,14 +209,12 @@ __int64 physx_source_simulationcontroller_src_388740(__int64 result, __int64 a2)
   return result;
 }
 
-float physx_source_simulationcontroller_src_389390(__int64 a1)
+PxResiduals physx_source_simulationcontroller_src_389390(__int64 a1)
 {
-
-#pragma clang fp contract(off)
   if ((*(_BYTE*)(a1 + 1222) & 8) == 0) {
     physx_source_simulationcontroller_src_3893d0();
   }
-  return *(float*)(a1 + 4892);
+  return *(PxResiduals*)(a1 + 4892);
 }
 
 __int64 physx_source_simulationcontroller_src_389eb0(__int64 result, __int64 a2,

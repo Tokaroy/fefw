@@ -7,6 +7,7 @@ __int64 _Unwind_RaiseException_plt(_QWORD);
 __int64 __cxa_get_globals_fast_plt(void);
 __int64 __cxa_get_globals_plt(_QWORD);
 __int64 __cxxabiv1___aligned_free_with_fallback(unsigned __int64);
+void* __cxa_begin_catch(void*);
 __int64 std_terminate_plt(_QWORD);
 void __attribute__((noreturn)) SdkRoutine_7cd620(_QWORD);
 void __attribute__((noreturn)) std___terminate(void (*)(void));
@@ -55,7 +56,7 @@ __int64 __cxxabiv1_exception_cleanup_func(__int64 result, __int64 a2)
 
 void __attribute__((noreturn)) __cxxabiv1_failed_throw(__int64 a1)
 {
-  _cxa_begin_catch(a1 + 96);
+  __cxa_begin_catch((void*)(a1 + 96));
   std___terminate(*(void (**)(void))(a1 + 40));
 }
 

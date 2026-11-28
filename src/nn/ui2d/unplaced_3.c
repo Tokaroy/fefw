@@ -4,6 +4,11 @@
 
 #pragma GCC visibility push(hidden)
 
+// The three matrix rows come back in v0 to v2.
+typedef struct {
+  float32x4_t m[3];
+} nn_ui2d_mtx34;
+
 __int64 GameRoutine_597b70(__int64, _BYTE*, char);
 __int64 GameRoutine_59ed50(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                            _QWORD, _QWORD, _QWORD);
@@ -37,7 +42,7 @@ extern int GameData_21a3894;
 int __cxa_guard_acquire(__int64);
 unsigned __int64 strlen(const char*);
 void __cxa_guard_release(__int64);
-float32x4_t nn_ui2d_56d270(float32x4_t* a1);
+nn_ui2d_mtx34 nn_ui2d_56d270(float32x4_t* a1);
 void nn_ui2d_572660_alt1(_QWORD* a1, __int64 a2);
 __int64 nn_ui2d_575670(__int64 a1, unsigned int* a2, signed int a3);
 _QWORD* nn_ui2d_577870(_QWORD* result, _QWORD* a2);
@@ -58,8 +63,9 @@ __int64 nn_ui2d_575670_alt2(__int64, unsigned int*, unsigned int);
 unsigned __int64 GameRoutine_1a09c70(const char*);
 __int64 nn_ui2d_572660(_QWORD* a1, __int64 a2);
 
-float32x4_t nn_ui2d_56d270(float32x4_t* a1)
+nn_ui2d_mtx34 nn_ui2d_56d270(float32x4_t* a1)
 {
+  nn_ui2d_mtx34 result;
   float32x4_t* v1;
   float32x4_t v2;
   float32x4_t v3;
@@ -75,6 +81,15 @@ float32x4_t nn_ui2d_56d270(float32x4_t* a1)
   float v13;
   float v14;
   float v15;
+  float v16;
+  float v17;
+  float v18;
+  float v19;
+  float v20;
+  float v21;
+  float v22;
+  float v23;
+  float v24;
 
   v1 = (float32x4_t*)LANES128(a1[1]).n128_u64[1];
   if (v1 != nullptr) {
@@ -114,20 +129,54 @@ float32x4_t nn_ui2d_56d270(float32x4_t* a1)
     v13 = (float)((float)(v10 * v11) - (float)(PSEUDO_UNFUSED(v8 * v6))) * v5;
     v14 = (float)((float)(v7 * v8) - (float)(PSEUDO_UNFUSED(v9 * v10))) * v5;
     v15 = (float)((float)(v6 * v9) - (float)(PSEUDO_UNFUSED(v11 * v7))) * v5;
-    LANES128(v4).n128_u64[0] = 0;
-    LANES128(v4).n128_u32[2] = 0;
-    LANES128(v4).n128_f32[3] =
-        (float)((float)-(
-                    float)(PSEUDO_UNFUSED(LANES128(v3).n128_f32[3] * v13)) -
-                (float)(v14 * LANES128(v2).n128_f32[3])) -
-        (float)(v15 * LANES128(v4).n128_f32[3]);
-    return vaddq_f32(
-        v4, vmlaq_n_f32(vmlaq_n_f32(vmulq_n_f32(a1[7], v14), a1[8], v13), a1[9],
-                        v15));
+    // The other rows of the inverse come from the same cofactors.
+    v16 = (float)((float)(LANES128(v4).n128_f32[0] * v9) -
+                  (float)(PSEUDO_UNFUSED(v8 * LANES128(v3).n128_f32[0]))) *
+          v5;
+    v17 = (float)((float)(LANES128(v2).n128_f32[0] * v8) -
+                  (float)(PSEUDO_UNFUSED(v11 * LANES128(v4).n128_f32[0]))) *
+          v5;
+    v18 = (float)((float)(LANES128(v3).n128_f32[0] * v11) -
+                  (float)(PSEUDO_UNFUSED(v9 * LANES128(v2).n128_f32[0]))) *
+          v5;
+    // The last row reuses the negated products of the determinant.
+    v19 = (float)((float)(LANES128(v3).n128_f32[0] * v10) +
+                  (float)((float)-v7 * LANES128(v4).n128_f32[0])) *
+          v5;
+    v20 = (float)((float)(LANES128(v4).n128_f32[0] * v6) +
+                  (float)((float)-v10 * LANES128(v2).n128_f32[0])) *
+          v5;
+    v21 = (float)((float)(LANES128(v2).n128_f32[0] * v7) +
+                  (float)((float)-v6 * LANES128(v3).n128_f32[0])) *
+          v5;
+    v24 = (float)(PSEUDO_UNFUSED((float)-LANES128(v3).n128_f32[3] * v13) -
+                  (float)(v14 * LANES128(v2).n128_f32[3])) -
+          (float)(v15 * LANES128(v4).n128_f32[3]);
+    v22 = (float)(PSEUDO_UNFUSED((float)-LANES128(v3).n128_f32[3] * v17) -
+                  (float)(v16 * LANES128(v2).n128_f32[3])) -
+          (float)(v18 * LANES128(v4).n128_f32[3]);
+    v23 = (float)(PSEUDO_UNFUSED((float)-LANES128(v3).n128_f32[3] * v20) -
+                  (float)(v19 * LANES128(v2).n128_f32[3])) -
+          (float)(v21 * LANES128(v4).n128_f32[3]);
+    result.m[0] =
+        vaddq_f32(vsetq_lane_f32(v24, vdupq_n_f32(0.0f), 3),
+                  vmlaq_n_f32(vmlaq_n_f32(vmulq_n_f32(a1[7], v14), a1[8], v13),
+                              a1[9], v15));
+    result.m[1] =
+        vaddq_f32(vsetq_lane_f32(v22, vdupq_n_f32(0.0f), 3),
+                  vmlaq_n_f32(vmlaq_n_f32(vmulq_n_f32(a1[7], v16), a1[8], v17),
+                              a1[9], v18));
+    result.m[2] =
+        vaddq_f32(vsetq_lane_f32(v23, vdupq_n_f32(0.0f), 3),
+                  vmlaq_n_f32(vmlaq_n_f32(vmulq_n_f32(a1[7], v19), a1[8], v20),
+                              a1[9], v21));
   }
   else {
-    return a1[7];
+    result.m[0] = a1[7];
+    result.m[1] = a1[8];
+    result.m[2] = a1[9];
   }
+  return result;
 }
 
 __int64 nn_ui2d_572660(_QWORD* a1, __int64 a2)

@@ -64,7 +64,7 @@ __int64 nandroid_extractors_mp4_4f61b0(unsigned __int64*, __int64,
                                        unsigned __int64);
 __int64 nandroid_sp_report_race_plt(_QWORD);
 __int64 nn_fs_dc120(_QWORD, _QWORD);
-__int64 nn_movie_detail_AllocateMemory(_QWORD);
+__int64 nn_movie_detail_AllocateMemory(__int64, _QWORD**);
 __int64 nn_movie_detail_FreeMemory(__int64 result, _QWORD*);
 __int64 nn_os_GetTlsValue_plt(_QWORD);
 extern __int64 SdkData_e88330;
@@ -1933,7 +1933,8 @@ _QWORD* ATSParser_53b960(__int64 a1, __int64* a2, __int64* a3, _QWORD* a4)
         goto LABEL_107;
       }
     LABEL_62:
-      v43 = (unsigned __int64*)nn_movie_detail_AllocateMemory(80);
+      v43 = (unsigned __int64*)nn_movie_detail_AllocateMemory(80,
+                                                              (_QWORD**)v70[4]);
       v44 = v43;
       if ((v13[4] & 1) != 0) {
         nandroid_extractors_mp4_4f61b0(v43 + 4, v13[6], v13[5]);
@@ -2514,7 +2515,7 @@ unsigned __int64* std___1___tree___emplace_hint_multi(__int64** a1, __int64 a2,
   __int64* v17;
   unsigned __int64 v19;
 
-  v6 = (unsigned __int64*)nn_movie_detail_AllocateMemory(80);
+  v6 = (unsigned __int64*)nn_movie_detail_AllocateMemory(80, (_QWORD**)a1[2]);
   v7 = v6;
   if ((*(_BYTE*)a3 & 1) != 0) {
     nandroid_extractors_mp4_4f61b0(v6 + 4, a3[2], a3[1]);

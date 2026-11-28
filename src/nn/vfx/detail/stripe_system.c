@@ -31,7 +31,7 @@ void GameRoutine_5c38e0(long double, long double, __int64, int8x16_t*, __int64,
                         float*);
 __int64 StripeSystem_5c9d00(__int64* a1);
 bool StripeSystem_5ca220(__int64 a1, double a2, long double a3);
-void StripeSystem_5caa80(float a1, float a2, __int64 a4, __int64 a5,
+void StripeSystem_5caa80(float a1, float a2, __int64 a3, __int64 a4, __int64 a5,
                          __int64 a6);
 void StripeSystem_5cb940(__int64 a1, __int64 a2);
 __int64 StripeSystem_5cc140(__int64 a1, int a2);
@@ -501,7 +501,8 @@ __int64 StripeSystem_Destructor(__int64 a1)
   return result;
 }
 
-void StripeSystem_5caa80(float a1, float a2, __int64 a4, __int64 a5, __int64 a6)
+void StripeSystem_5caa80(float a1, float a2, __int64 a3, __int64 a4, __int64 a5,
+                         __int64 a6)
 {
   int v6;
   int v10;
@@ -878,6 +879,7 @@ void StripeSystem_5cb940(__int64 a1, __int64 a2)
         *(_QWORD*)(a2 + 2096) -=
             (((unsigned __int64)(unsigned int)v14 << 6) + 255) & 0x7FFFFFFF00LL;
         *(__n128*)&v7 = GameRoutine_5c02d0(v12, 1),
+        v6 = PSEUDO_REGISTER(__int64, "x0", "=r"),
         v8 = COERCE_AS(__typeof__(v8), PSEUDO_REGISTER(__n128, "v1", "=w"));
         *(_QWORD*)(v15 + 80) = 0;
         *(_BYTE*)(v15 + 132) = 0;
@@ -1018,8 +1020,10 @@ void StripeSystem_5cb940(__int64 a1, __int64 a2)
           }
         }
         else {
-          StripeSystem_5caa80(*(float*)&v7, *(float*)&v8, v15, v5,
+          // The unused x0 argument is whatever the last call left there.
+          StripeSystem_5caa80(*(float*)&v7, *(float*)&v8, v6, v15, v5,
                               v9 + 80LL * v21),
+              v6 = PSEUDO_REGISTER(__int64, "x0", "=r"),
               v8 = COERCE_AS(__typeof__(v8),
                              PSEUDO_REGISTER(__n128, "v1", "=w"));
         }

@@ -21,6 +21,7 @@ __int64 nn_gs_WaitNativeSync_plt(_QWORD);
 __int64 nn_os_SdkMutexType_Lock_plt(_QWORD);
 __int64 nn_os_SdkMutexType_Unlock_plt(_QWORD);
 __int64 nn_os_SdkRecursiveMutexType_Lock_plt(void* this_);
+__int64 nn_os_SdkRecursiveMutexType_Unlock_plt(void* this_);
 extern _UNKNOWN SdkData_1046578;
 extern __int64 SdkData_1046588;
 extern __int64 SdkData_1046598;
@@ -89,7 +90,7 @@ __int64 nn_chat_CalculateLocalCameraVideoBufferSize(void* this_,
     nn_diag_detail_AbortImpl_plt_858db0(&v10);
   }
   v7 = (int)v12;
-  _runlock_0_0((void*)SdkData_e88fe8);
+  nn_os_SdkRecursiveMutexType_Unlock_plt((void*)SdkData_e88fe8);
   return v7;
 }
 
@@ -157,7 +158,7 @@ __int64 nn_chat_RequestNextLocalCameraImage(_QWORD* a1, __int64 a2,
   v19 = v22_.v23;
   *a1 = v22_.v22;
   a1[1] = v19;
-  return _runlock_0_0((void*)SdkData_e88fe8);
+  return nn_os_SdkRecursiveMutexType_Unlock_plt((void*)SdkData_e88fe8);
 }
 
 __int64 chat_api_6b4850(_QWORD* a1, char a2)
@@ -215,7 +216,7 @@ __int64 chat_api_6b4850(_QWORD* a1, char a2)
   nn_os_SdkMutexType_Unlock_plt(&SdkData_1046578);
   v8 = 0;
 LABEL_7:
-  _runlock_0_0((void*)SdkData_e88fe8);
+  nn_os_SdkRecursiveMutexType_Unlock_plt((void*)SdkData_e88fe8);
   return v8;
 }
 
@@ -283,7 +284,7 @@ __int64 chat_api_6b49b0(__int64* a1, char a2)
     nn_diag_detail_AbortImpl_plt_858db0(&v14);
   }
   nn_os_SdkMutexType_Unlock_plt(&SdkData_1046578);
-  return _runlock_0_0((void*)SdkData_e88fe8);
+  return nn_os_SdkRecursiveMutexType_Unlock_plt((void*)SdkData_e88fe8);
 }
 
 __int64 nn_chat_CalculateRemoteCameraVideoBufferSize(void* this_,
@@ -320,7 +321,7 @@ __int64 nn_chat_CalculateRemoteCameraVideoBufferSize(void* this_,
     nn_diag_detail_AbortImpl_plt_858db0(&v10);
   }
   v7 = (int)v12;
-  _runlock_0_0((void*)SdkData_e88fe8);
+  nn_os_SdkRecursiveMutexType_Unlock_plt((void*)SdkData_e88fe8);
   return v7;
 }
 
@@ -403,7 +404,7 @@ __int64 nn_chat_InitializeRemoteCameraVideoStorage(_QWORD* a1, unsigned int a2,
   *((_BYTE*)a1 + 152) = 0;
   *((_BYTE*)a1 + 176) = 0;
   *((_BYTE*)a1 + 200) = 0;
-  return _runlock_0_0((void*)SdkData_e88fe8);
+  return nn_os_SdkRecursiveMutexType_Unlock_plt((void*)SdkData_e88fe8);
 }
 
 __int64 nn_chat_FinalizeRemoteCameraVideoStorage(__int64 a1)
@@ -478,7 +479,7 @@ LABEL_11:
   nn_gs_WaitNativeSync_plt(v9);
   nn_chat_gsv_DestroyMetadataPool_plt(a1 + 64);
   nn_chat_gsv_DestroyImagePool_plt(a1);
-  return _runlock_0_0((void*)SdkData_e88fe8);
+  return nn_os_SdkRecursiveMutexType_Unlock_plt((void*)SdkData_e88fe8);
 }
 
 __int64 nn_chat_RequestNextRemoteCameraImage(_QWORD* a1, __int64 a2,
@@ -579,7 +580,7 @@ __int64 nn_chat_RequestNextRemoteCameraImage(_QWORD* a1, __int64 a2,
   *a1 = v29_.v29;
   a1[1] = v27;
   nn_os_SdkMutexType_Unlock_plt(&SdkData_1046578);
-  return _runlock_0_0((void*)SdkData_e88fe8);
+  return nn_os_SdkRecursiveMutexType_Unlock_plt((void*)SdkData_e88fe8);
 }
 
 #pragma GCC visibility pop

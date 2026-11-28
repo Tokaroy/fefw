@@ -11,9 +11,14 @@ extern _UNKNOWN GameData_21a6130;
 extern __int128 GameData_21a6120;
 int __cxa_guard_acquire(__int64);
 void __cxa_guard_release(__int64);
-float game_hub_10c3ca0(__int64);
+// The direction pair comes back in s0 and s1.
+typedef struct {
+  float x, y;
+} game_hub_vec2;
 
-float game_hub_10c3ca0(__int64 a1)
+game_hub_vec2 game_hub_10c3ca0(__int64);
+
+game_hub_vec2 game_hub_10c3ca0(__int64 a1)
 {
   _QWORD* v0;
   __int64 v1;
@@ -26,7 +31,7 @@ float game_hub_10c3ca0(__int64 a1)
   __int128 v8;
   float v9;
   __int64 v10;
-  float result;
+  game_hub_vec2 result;
   __int128 v12;
 
   v0 = COERCE_AS(__typeof__(v0), (unsigned long long)(a1)),
@@ -89,16 +94,13 @@ float game_hub_10c3ca0(__int64 a1)
   }
   v8 = GameData_21a6120;
 LABEL_11:
-  *(float*)&v8 = *(float*)&v8 - v3;
-  v9 = *((float*)&v8 + 2) - v4;
-  if (*(float*)&v8 != 0x0.0p+0f || v9 != 0x0.0p+0f) {
-    *(float*)&v8 = *(float*)&v8 / sqrtf((float)(PSEUDO_UNFUSED(v9 * v9)) +
-                                        (float)(*(float*)&v8 * *(float*)&v8));
-  }
-  {
-    __typeof__(result) z_ = (__typeof__(result)){0};
-    LODWORD(z_) = v8;
-    result = z_;
+  result.x = *(float*)&v8 - v3;
+  result.y = *((float*)&v8 + 2) - v4;
+  if (result.x != 0x0.0p+0f || result.y != 0x0.0p+0f) {
+    v9 = sqrtf((float)(PSEUDO_UNFUSED(result.y * result.y)) +
+               (float)(result.x * result.x));
+    result.x = result.x / v9;
+    result.y = result.y / v9;
   }
   return result;
 }

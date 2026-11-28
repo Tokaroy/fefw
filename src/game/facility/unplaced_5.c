@@ -1065,9 +1065,11 @@ __attribute__((swiftcall)) void game_facility_148df80(PSEUDO_X8 x8_,
                                                       __int64 a2, _QWORD* a3,
                                                       __int64 a4);
 void game_facility_1498790(unsigned __int8** a1, __int64 a2);
-_QWORD* game_facility_1498870(_QWORD* a1, const char* a2, __int64 a3);
+// Both inserts return the iterator in x0 and the inserted flag in x1.
+unsigned __int128 game_facility_1498870(_QWORD* a1, const char* a2, __int64 a3);
 void game_facility_14992c0(unsigned __int8** a1, _QWORD* a2);
-_QWORD* game_facility_14994e0(_QWORD* a1, const char** a2, __int64 a3);
+unsigned __int128 game_facility_14994e0(_QWORD* a1, const char** a2,
+                                        __int64 a3);
 __int64 game_facility_16d7050(__int64 a1);
 __int64 game_facility_186ad20(_QWORD* a1, _WORD* a2);
 __attribute__((swiftcall)) void game_facility_19532e0(PSEUDO_X8 x8_, _QWORD* a1,
@@ -7742,7 +7744,7 @@ void game_facility_1498790(unsigned __int8** a1, __int64 a2)
   }
 }
 
-_QWORD* game_facility_1498870(_QWORD* a1, const char* a2, __int64 a3)
+unsigned __int128 game_facility_1498870(_QWORD* a1, const char* a2, __int64 a3)
 {
   _QWORD* result;
   char v5;
@@ -7760,22 +7762,21 @@ _QWORD* game_facility_1498870(_QWORD* a1, const char* a2, __int64 a3)
     char v15;
   } v14_;
 
-  v5 = COERCE_AS(__typeof__(v5), (unsigned long long)(a2));
-  game_facility_1498970((void*)(&v14_.v14), (__int64)a1, a2, a3),
-      v5 = COERCE_AS(__typeof__(v5),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  game_facility_1498970((void*)(&v14_.v14), (__int64)a1, a2, a3);
   result = ({
     unsigned __int128 r_ = GameRoutine_1498aa0_pair(a1, v14_.v14);
     v5 = COERCE_AS(__typeof__(v5), (unsigned long long)(r_ >> 64));
     (_QWORD*)(unsigned long long)r_;
   });
   if ((v5 & 1) != 0) {
-    return result;
+    return (unsigned __int64)result | (unsigned __int128)(unsigned __int8)v5
+                                          << 64;
   }
   v6 = v14_.v14;
   v14_.v14 = 0;
   if (v6 == 0) {
-    return result;
+    return (unsigned __int64)result | (unsigned __int128)(unsigned __int8)v5
+                                          << 64;
   }
   v7 = result;
   v8 = fw_memory_g_heap_manager_ptr;
@@ -7794,18 +7795,14 @@ _QWORD* game_facility_1498870(_QWORD* a1, const char* a2, __int64 a3)
             if (*(_QWORD*)(*(_QWORD*)v8 + 200LL) == 0) {
               v12 = 56;
             }
-            nn_mem_StandardAllocator_Free(*(_QWORD*)v8 + v12, v11),
-                v5 = COERCE_AS(__typeof__(v5),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+            nn_mem_StandardAllocator_Free(*(_QWORD*)v8 + v12, v11);
           }
         }
         goto LABEL_14;
       }
       v10 = 40;
     }
-    (*(void (**)(__int64))(*v9 + v10))((__int64)v9),
-        v5 = COERCE_AS(__typeof__(v5),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    (*(void (**)(__int64))(*v9 + v10))((__int64)v9);
     goto LABEL_9;
   }
 LABEL_14:
@@ -7813,10 +7810,8 @@ LABEL_14:
   if (*(_QWORD*)(*(_QWORD*)v8 + 200LL) == 0) {
     v13 = 56;
   }
-  nn_mem_StandardAllocator_Free(*(_QWORD*)v8 + v13, v6),
-      v5 = COERCE_AS(__typeof__(v5),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  return v7;
+  nn_mem_StandardAllocator_Free(*(_QWORD*)v8 + v13, v6);
+  return (unsigned __int64)v7 | (unsigned __int128)(unsigned __int8)v5 << 64;
 }
 
 void game_facility_14992c0(unsigned __int8** a1, _QWORD* a2)
@@ -7877,7 +7872,7 @@ void game_facility_14992c0(unsigned __int8** a1, _QWORD* a2)
   }
 }
 
-_QWORD* game_facility_14994e0(_QWORD* a1, const char** a2, __int64 a3)
+unsigned __int128 game_facility_14994e0(_QWORD* a1, const char** a2, __int64 a3)
 {
   _QWORD* result;
   char v5;
@@ -7895,22 +7890,21 @@ _QWORD* game_facility_14994e0(_QWORD* a1, const char** a2, __int64 a3)
     char v15;
   } v14_;
 
-  v5 = COERCE_AS(__typeof__(v5), (unsigned long long)(a2));
-  game_facility_14995e0((void*)(&v14_.v14), (__int64)a1, a2, a3),
-      v5 = COERCE_AS(__typeof__(v5),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  game_facility_14995e0((void*)(&v14_.v14), (__int64)a1, a2, a3);
   result = ({
     unsigned __int128 r_ = GameRoutine_1498aa0_pair(a1, v14_.v14);
     v5 = COERCE_AS(__typeof__(v5), (unsigned long long)(r_ >> 64));
     (_QWORD*)(unsigned long long)r_;
   });
   if ((v5 & 1) != 0) {
-    return result;
+    return (unsigned __int64)result | (unsigned __int128)(unsigned __int8)v5
+                                          << 64;
   }
   v6 = v14_.v14;
   v14_.v14 = 0;
   if (v6 == 0) {
-    return result;
+    return (unsigned __int64)result | (unsigned __int128)(unsigned __int8)v5
+                                          << 64;
   }
   v7 = result;
   v8 = fw_memory_g_heap_manager_ptr;
@@ -7929,18 +7923,14 @@ _QWORD* game_facility_14994e0(_QWORD* a1, const char** a2, __int64 a3)
             if (*(_QWORD*)(*(_QWORD*)v8 + 200LL) == 0) {
               v12 = 56;
             }
-            nn_mem_StandardAllocator_Free(*(_QWORD*)v8 + v12, v11),
-                v5 = COERCE_AS(__typeof__(v5),
-                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+            nn_mem_StandardAllocator_Free(*(_QWORD*)v8 + v12, v11);
           }
         }
         goto LABEL_14;
       }
       v10 = 40;
     }
-    (*(void (**)(__int64))(*v9 + v10))((__int64)v9),
-        v5 = COERCE_AS(__typeof__(v5),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    (*(void (**)(__int64))(*v9 + v10))((__int64)v9);
     goto LABEL_9;
   }
 LABEL_14:
@@ -7948,10 +7938,8 @@ LABEL_14:
   if (*(_QWORD*)(*(_QWORD*)v8 + 200LL) == 0) {
     v13 = 56;
   }
-  nn_mem_StandardAllocator_Free(*(_QWORD*)v8 + v13, v6),
-      v5 = COERCE_AS(__typeof__(v5),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  return v7;
+  nn_mem_StandardAllocator_Free(*(_QWORD*)v8 + v13, v6);
+  return (unsigned __int64)v7 | (unsigned __int128)(unsigned __int8)v5 << 64;
 }
 
 __int64 game_facility_16d7050(__int64 a1)

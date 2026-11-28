@@ -208,7 +208,9 @@ game_GameConverge_Impl_CommitEndBind_closure_Invoke(__int64 result,
                                                     unsigned __int8* a2);
 __int64* GameRoutine_60eb40(__int64* result, unsigned __int64);
 __int64 std___1___next_prime(_QWORD);
-__int64 GameConverge_8ef040(__int64 a1, unsigned int* a2, int* a3, int* a4);
+// The emplace returns the node in x0 and whether it was inserted in x1.
+unsigned __int128 GameConverge_8ef040(__int64 a1, unsigned int* a2, int* a3,
+                                      int* a4);
 unsigned __int64 GameConverge_8f04a0(unsigned __int64 result, _QWORD* a2);
 __int64* game_9a28e0(int);
 __int64 GameHr_8273e0(__int64, __int64);
@@ -2789,7 +2791,8 @@ LABEL_25:
   return result;
 }
 
-__int64 GameConverge_8ef040(__int64 a1, unsigned int* a2, int* a3, int* a4)
+unsigned __int128 GameConverge_8ef040(__int64 a1, unsigned int* a2, int* a3,
+                                      int* a4)
 {
 
 #pragma clang fp contract(off)
@@ -2843,7 +2846,7 @@ __int64 GameConverge_8ef040(__int64 a1, unsigned int* a2, int* a3, int* a4)
             v14 = *(_QWORD*)(result + 8);
             if (v14 == v5) {
               if (*(_DWORD*)(result + 16) == (_DWORD)v5) {
-                return result;
+                return (unsigned __int64)result;
               }
             }
             else if ((v14 & v10) != v4) {
@@ -2859,7 +2862,7 @@ __int64 GameConverge_8ef040(__int64 a1, unsigned int* a2, int* a3, int* a4)
           v13 = *(_QWORD*)(result + 8);
           if (v13 == v5) {
             if (*(_DWORD*)(result + 16) == (_DWORD)v5) {
-              return result;
+              return (unsigned __int64)result;
             }
           }
           else {
@@ -2975,7 +2978,7 @@ LABEL_23:
     }
   }
   ++*(_QWORD*)(a1 + 24);
-  return result;
+  return (unsigned __int64)result | (unsigned __int128)1 << 64;
 }
 
 __int64 GameConverge_8ef340(__int64 result, __int64 a2, char a3)

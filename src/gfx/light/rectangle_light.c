@@ -2,6 +2,11 @@
 
 #pragma GCC visibility push(hidden)
 
+// The low and high bound come back in v0 and v1.
+typedef struct {
+  float32x4_t min, max;
+} RectangleLight_bounds;
+
 __int64 nn_mem_StandardAllocator_Free(_QWORD);
 extern __int128 GameData_1b80310;
 extern __int64 (*gfx_light_Instance_vtable[])();
@@ -12,8 +17,9 @@ _QWORD*
 RectangleLight_c541a0_alt1(_QWORD* result) __asm__("RectangleLight_c541a0");
 extern __int128 GameData_1b80320;
 long double RectangleLight_c53f10();
+extern __int128 GameData_1a82ea0;
 extern __int128 GameData_1a82f20;
-float32x4_t RectangleLight_c53f20(__int64 a1, float32x4_t* a2);
+RectangleLight_bounds RectangleLight_c53f20(__int64 a1, float32x4_t* a2);
 void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
 void RectangleLight_c541a0(_QWORD* a1);
@@ -42,8 +48,9 @@ long double RectangleLight_c53f00() { return *(long double*)&GameData_1b80310; }
 
 long double RectangleLight_c53f10() { return *(long double*)&GameData_1b80320; }
 
-float32x4_t RectangleLight_c53f20(__int64 a1, float32x4_t* a2)
+RectangleLight_bounds RectangleLight_c53f20(__int64 a1, float32x4_t* a2)
 {
+  RectangleLight_bounds result;
   float32x4_t v2;
   float32x4_t v3;
   float32x4_t v4;
@@ -146,109 +153,85 @@ float32x4_t RectangleLight_c53f20(__int64 a1, float32x4_t* a2)
   v25 = vaddq_f32(v23, v22);
   v26 = vaddq_f32(v23, v19);
   v27 = vaddq_f32(v23, v20);
-  if (a2 == nullptr) {
-    return vminq_f32(
-        vminq_f32(
-            vminq_f32(
-                vminq_f32(
-                    vminq_f32(
-                        vminq_f32(
-                            vminq_f32(
-                                vminq_f32(v21, COERCE_AS(float32x4_t,
-                                                         GameData_1a82f20)),
-                                v22),
-                            v19),
-                        v20),
-                    v24),
-                v25),
-            v26),
-        v27);
-  }
-  v28 = a2[1];
-  v29 = a2[2];
-  v30 = a2[3];
-  return vminq_f32(
-      vminq_f32(
-          vminq_f32(
-              vminq_f32(
-                  vminq_f32(
-                      vminq_f32(
-                          vminq_f32(
-                              vminq_f32(
-                                  vaddq_f32(
-                                      vmlaq_laneq_f32(
-                                          vmlaq_lane_f32(
-                                              vmulq_n_f32(
-                                                  *a2,
-                                                  LANES128(v21).n128_f32[0]),
-                                              v28,
-                                              COERCE_AS(
-                                                  float32x2_t,
-                                                  LANES128(v21).n128_u64[0]),
-                                              1),
-                                          v29, v21, 2),
-                                      v30),
-                                  COERCE_AS(float32x4_t, GameData_1a82f20)),
-                              vaddq_f32(
-                                  vmlaq_laneq_f32(
-                                      vmlaq_lane_f32(
-                                          vmulq_n_f32(
-                                              *a2, LANES128(v22).n128_f32[0]),
-                                          v28,
-                                          COERCE_AS(float32x2_t,
-                                                    LANES128(v22).n128_u64[0]),
-                                          1),
-                                      v29, v22, 2),
-                                  v30)),
-                          vaddq_f32(
-                              vmlaq_laneq_f32(
-                                  vmlaq_lane_f32(
-                                      vmulq_n_f32(*a2,
-                                                  LANES128(v19).n128_f32[0]),
-                                      v28,
-                                      COERCE_AS(float32x2_t,
-                                                LANES128(v19).n128_u64[0]),
-                                      1),
-                                  v29, v19, 2),
-                              v30)),
-                      vaddq_f32(
-                          vmlaq_laneq_f32(
-                              vmlaq_lane_f32(
-                                  vmulq_n_f32(*a2, LANES128(v20).n128_f32[0]),
-                                  v28,
-                                  COERCE_AS(float32x2_t,
-                                            LANES128(v20).n128_u64[0]),
-                                  1),
-                              v29, v20, 2),
-                          v30)),
-                  vaddq_f32(
-                      vmlaq_laneq_f32(
-                          vmlaq_lane_f32(
-                              vmulq_n_f32(*a2, LANES128(v24).n128_f32[0]), v28,
-                              COERCE_AS(float32x2_t, LANES128(v24).n128_u64[0]),
-                              1),
-                          v29, v24, 2),
-                      v30)),
-              vaddq_f32(
-                  vmlaq_laneq_f32(
+  if (a2 != nullptr) {
+    v28 = a2[1];
+    v29 = a2[2];
+    v30 = a2[3];
+    v21 =
+        vaddq_f32(vmlaq_laneq_f32(
+                      vmlaq_lane_f32(
+                          vmulq_n_f32(*a2, LANES128(v21).n128_f32[0]), v28,
+                          COERCE_AS(float32x2_t, LANES128(v21).n128_u64[0]), 1),
+                      v29, v21, 2),
+                  v30);
+    v22 =
+        vaddq_f32(vmlaq_laneq_f32(
+                      vmlaq_lane_f32(
+                          vmulq_n_f32(*a2, LANES128(v22).n128_f32[0]), v28,
+                          COERCE_AS(float32x2_t, LANES128(v22).n128_u64[0]), 1),
+                      v29, v22, 2),
+                  v30);
+    v19 =
+        vaddq_f32(vmlaq_laneq_f32(
+                      vmlaq_lane_f32(
+                          vmulq_n_f32(*a2, LANES128(v19).n128_f32[0]), v28,
+                          COERCE_AS(float32x2_t, LANES128(v19).n128_u64[0]), 1),
+                      v29, v19, 2),
+                  v30);
+    v20 =
+        vaddq_f32(vmlaq_laneq_f32(
+                      vmlaq_lane_f32(
+                          vmulq_n_f32(*a2, LANES128(v20).n128_f32[0]), v28,
+                          COERCE_AS(float32x2_t, LANES128(v20).n128_u64[0]), 1),
+                      v29, v20, 2),
+                  v30);
+    v24 =
+        vaddq_f32(vmlaq_laneq_f32(
+                      vmlaq_lane_f32(
+                          vmulq_n_f32(*a2, LANES128(v24).n128_f32[0]), v28,
+                          COERCE_AS(float32x2_t, LANES128(v24).n128_u64[0]), 1),
+                      v29, v24, 2),
+                  v30);
+    v25 =
+        vaddq_f32(vmlaq_laneq_f32(
                       vmlaq_lane_f32(
                           vmulq_n_f32(*a2, LANES128(v25).n128_f32[0]), v28,
                           COERCE_AS(float32x2_t, LANES128(v25).n128_u64[0]), 1),
                       v29, v25, 2),
-                  v30)),
-          vaddq_f32(
-              vmlaq_laneq_f32(
-                  vmlaq_lane_f32(
-                      vmulq_n_f32(*a2, LANES128(v26).n128_f32[0]), v28,
-                      COERCE_AS(float32x2_t, LANES128(v26).n128_u64[0]), 1),
-                  v29, v26, 2),
-              v30)),
-      vaddq_f32(vmlaq_laneq_f32(
-                    vmlaq_lane_f32(
-                        vmulq_n_f32(*a2, LANES128(v27).n128_f32[0]), v28,
-                        COERCE_AS(float32x2_t, LANES128(v27).n128_u64[0]), 1),
-                    v29, v27, 2),
-                v30));
+                  v30);
+    v26 =
+        vaddq_f32(vmlaq_laneq_f32(
+                      vmlaq_lane_f32(
+                          vmulq_n_f32(*a2, LANES128(v26).n128_f32[0]), v28,
+                          COERCE_AS(float32x2_t, LANES128(v26).n128_u64[0]), 1),
+                      v29, v26, 2),
+                  v30);
+    v27 =
+        vaddq_f32(vmlaq_laneq_f32(
+                      vmlaq_lane_f32(
+                          vmulq_n_f32(*a2, LANES128(v27).n128_f32[0]), v28,
+                          COERCE_AS(float32x2_t, LANES128(v27).n128_u64[0]), 1),
+                      v29, v27, 2),
+                  v30);
+  }
+  // The corners give both the low and the high bound.
+  result.min = vminq_f32(v21, COERCE_AS(float32x4_t, GameData_1a82f20));
+  result.max = vmaxq_f32(v21, COERCE_AS(float32x4_t, GameData_1a82ea0));
+  result.min = vminq_f32(result.min, v22);
+  result.max = vmaxq_f32(result.max, v22);
+  result.min = vminq_f32(result.min, v19);
+  result.max = vmaxq_f32(result.max, v19);
+  result.min = vminq_f32(result.min, v20);
+  result.max = vmaxq_f32(result.max, v20);
+  result.min = vminq_f32(result.min, v24);
+  result.max = vmaxq_f32(result.max, v24);
+  result.min = vminq_f32(result.min, v25);
+  result.max = vmaxq_f32(result.max, v25);
+  result.min = vminq_f32(result.min, v26);
+  result.max = vmaxq_f32(result.max, v26);
+  result.min = vminq_f32(result.min, v27);
+  result.max = vmaxq_f32(result.max, v27);
+  return result;
 }
 
 void RectangleLight_c541a0(_QWORD* a1)

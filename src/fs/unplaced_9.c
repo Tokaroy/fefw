@@ -10,9 +10,10 @@ extern __int64 fw_memory_g_heap_manager_ptr;
 unsigned __int64 strlen(const char*);
 void nn_mem_StandardAllocator_Free(__int64, __int64);
 __int64 fs_609140(__int64 a1, __int64 a2, ...);
-unsigned __int64 fs_631b00(unsigned __int64 a1, unsigned __int64 a2,
-                           unsigned __int64 a3, unsigned __int64 a4,
-                           unsigned __int64* a5);
+// The 128 bit quotient comes back in x0 and x1, the remainder through a5.
+unsigned __int128 fs_631b00(unsigned __int64 a1, unsigned __int64 a2,
+                            unsigned __int64 a3, unsigned __int64 a4,
+                            unsigned __int64* a5);
 
 __int64 fs_609140(__int64 a1, __int64 a2, ...)
 {
@@ -50,9 +51,9 @@ __int64 fs_609140(__int64 a1, __int64 a2, ...)
   return result;
 }
 
-unsigned __int64 fs_631b00(unsigned __int64 a1, unsigned __int64 a2,
-                           unsigned __int64 a3, unsigned __int64 a4,
-                           unsigned __int64* a5)
+unsigned __int128 fs_631b00(unsigned __int64 a1, unsigned __int64 a2,
+                            unsigned __int64 a3, unsigned __int64 a4,
+                            unsigned __int64* a5)
 {
   unsigned __int64 v5;
   unsigned __int64 v7;
@@ -101,6 +102,7 @@ unsigned __int64 fs_631b00(unsigned __int64 a1, unsigned __int64 a2,
   unsigned __int64 v50;
   unsigned __int64 v51;
   __int64 v52;
+  unsigned __int64 v53;
 
   if (__PAIR128__(a2, a1) < __PAIR128__(a4, a3)) {
     v5 = 0;
@@ -112,7 +114,9 @@ unsigned __int64 fs_631b00(unsigned __int64 a1, unsigned __int64 a2,
     return v5;
   }
   if (a4 == 0) {
+    v53 = 0;
     if (a2 >= a3) {
+      v53 = a2 / a3;
       v40 = __clz((unsigned long long)(a3));
       v41 = a3 << v40;
       v42 = (unsigned int)(a3 << v40);
@@ -142,7 +146,7 @@ unsigned __int64 fs_631b00(unsigned __int64 a1, unsigned __int64 a2,
       v38 = v50 + (v47 << 32);
       v39 = ((v44 | (v49 << 32)) - v50 * v41) >> v40;
       if (a5 == nullptr) {
-        return v38;
+        return v38 | (unsigned __int128)v53 << 64;
       }
     }
     else {
@@ -175,12 +179,12 @@ unsigned __int64 fs_631b00(unsigned __int64 a1, unsigned __int64 a2,
       v38 = v36 + (v33 << 32);
       v39 = ((v32 | (v35 << 32)) - v36 * v27) >> v26;
       if (a5 == nullptr) {
-        return v38;
+        return v38 | (unsigned __int128)v53 << 64;
       }
     }
     *a5 = v39;
     a5[1] = 0;
-    return v38;
+    return v38 | (unsigned __int128)v53 << 64;
   }
   v5 = (unsigned int)__clz((unsigned long long)(a4)) -
        (unsigned int)__clz((unsigned long long)(a2));

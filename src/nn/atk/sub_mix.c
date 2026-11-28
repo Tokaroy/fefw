@@ -264,7 +264,7 @@ __int64 SubMix_Unknown9(__int64 a1, int a2)
 
 __int64 SubMix_2b79b0(__int64 a1, int a2)
 {
-  return (unsigned int)(a2 % *(_DWORD*)(a1 + 168));
+  return (unsigned int)(a2 % *(int*)(a1 + 168));
 }
 
 __int64 SubMix_2b79e0(__int64 a1, __int64 a2, int a3, int a4)

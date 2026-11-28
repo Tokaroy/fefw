@@ -9,7 +9,7 @@ __int64 GameRoutine_5c55e0(__int64 result, int);
 extern __int128 GameData_1a82dd0;
 extern __int128 GameData_1a83090;
 extern __int128 GameData_1a83610;
-float nn_5b3210(unsigned __int8*, __int64, __int64);
+bool nn_5b3210(unsigned __int8*, __int64, __int64);
 int* GameRoutine_5c52e0();
 __int64 nn_5b2f80(__int64 a1, __int64 a2, __int64 a3, __int64 a4, int a5,
                   __int64 a6, __int64 a7);
@@ -128,9 +128,7 @@ __int64 nn_5b2f80(__int64 a1, __int64 a2, __int64 a3, __int64 a4, int a5,
       v22 = COERCE_AS(__typeof__(v22),
                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
 LABEL_15:
-  nn_5b3210((unsigned __int8*)a1, a2, a7),
-      v22 = COERCE_AS(__typeof__(v22),
-                      PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v22 = nn_5b3210((unsigned __int8*)a1, a2, a7);
   if ((v22 & 1) != 0) {
     v23 = *(_QWORD*)(a1 + 120);
     *(_DWORD*)(a1 + 92) = 0;

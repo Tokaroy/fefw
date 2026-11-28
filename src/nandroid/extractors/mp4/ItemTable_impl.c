@@ -91,9 +91,9 @@ void nandroid_SortedVector_do_splat_565840(__int64 a1, __int64 a2, __int64 a3,
                                            __int64 a4);
 __int64 ItemTable_565cb0(_QWORD* a1);
 __int64 ItemTable_5660e0(_QWORD* a1);
-__int64 std___1___hash_table___emplace_unique_key_args(float* a1,
-                                                       unsigned int* a2,
-                                                       int* a3);
+unsigned __int128
+std___1___hash_table___emplace_unique_key_args(float* a1, unsigned int* a2,
+                                               int* a3);
 __int64 std___1___hash_table___do_rehash_true(__int64* a1, unsigned __int64 a2);
 __int64 ItemTable_5667b0(_QWORD* a1);
 __int64 ItemTable_566c50(_QWORD* a1);
@@ -1807,9 +1807,9 @@ __int64 ItemTable_5660e0(_QWORD* a1)
   return nn_movie_detail_FreeMemory((__int64)a1, v4);
 }
 
-__int64 std___1___hash_table___emplace_unique_key_args(float* a1,
-                                                       unsigned int* a2,
-                                                       int* a3)
+unsigned __int128
+std___1___hash_table___emplace_unique_key_args(float* a1, unsigned int* a2,
+                                               int* a3)
 {
 
 #pragma clang fp contract(off)
@@ -1871,7 +1871,7 @@ __int64 std___1___hash_table___emplace_unique_key_args(float* a1,
         v12 = *(_QWORD*)(result + 8);
         if (v12 == v3) {
           if (*(_DWORD*)(result + 16) == (_DWORD)v3) {
-            return result;
+            return (unsigned __int64)result;
           }
         }
         else if ((v12 & v7) != v8) {
@@ -1887,7 +1887,7 @@ __int64 std___1___hash_table___emplace_unique_key_args(float* a1,
       v11 = *(_QWORD*)(result + 8);
       if (v11 == v3) {
         if (*(_DWORD*)(result + 16) == (_DWORD)v3) {
-          return result;
+          return (unsigned __int64)result;
         }
       }
       else {
@@ -2021,7 +2021,8 @@ LABEL_27:
   *v17 = result;
 LABEL_64:
   ++*((_QWORD*)a1 + 3);
-  return result;
+  // The node comes back in x0 and the inserted flag in x1.
+  return (unsigned __int64)result | (unsigned __int128)1 << 64;
 }
 
 __int64 std___1___hash_table___do_rehash_true(__int64* a1, unsigned __int64 a2)

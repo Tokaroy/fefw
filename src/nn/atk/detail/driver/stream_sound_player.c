@@ -39,7 +39,7 @@ __int64 GameRoutine_2aa100(_QWORD);
 __int64 GameRoutine_2aa3e0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 SoundThread_2a1fa0(_QWORD, _QWORD);
 __int64 SoundThread_2a1fd0(_QWORD, _QWORD);
-__int64 StreamSoundPlayer_Unknown3(void);
+__int64 StreamSoundPlayer_Unknown3(__int64);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
 __int64 nn_os_FinalizeEvent(_QWORD);
 __int64 nn_os_FinalizeMutex(_QWORD);
@@ -185,7 +185,7 @@ __int64 StreamSoundPlayer_Destructor(_QWORD* a1)
   v2 = GameData_21353d8 + 15;
   *a1 = GameData_21353d8 + 2;
   a1[25] = v2;
-  StreamSoundPlayer_Unknown3();
+  StreamSoundPlayer_Unknown3((__int64)a1);
   nn_os_FinalizeMutex(a1 + 9027);
   *a1 = GameData_2135250 + 2;
   return nn_os_FinalizeEvent(a1 + 1);

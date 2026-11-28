@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 #include <string>
 #include <type_traits>
 #include <utility>
@@ -20,6 +21,9 @@ public:
   Allocator(const Allocator<U>&) {}
 
   T* allocate(size_t count) {
+    if (count > SIZE_MAX / sizeof(T)) {
+      return nullptr;
+    }
     return static_cast<T*>(g_memory->alloc(count * sizeof(T), 32));
   }
 

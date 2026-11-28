@@ -6133,8 +6133,9 @@ unsigned __int128 game_19f3620(__int64 a1, char a2)
     v4 = v2 + 1;
   }
   v5 = *(_QWORD*)(a1 + 8);
-  v6 = (((*(_QWORD*)(a1 + 16) - v5) >> 4) + v4) %
-       (unsigned __int64)((*(_QWORD*)(a1 + 16) - v5) >> 4);
+  // Both spans are signed shifts of the byte span.
+  v6 = (((__int64)(*(_QWORD*)(a1 + 16) - v5) >> 4) + v4) %
+       (unsigned __int64)((__int64)(*(_QWORD*)(a1 + 16) - v5) >> 4);
   *(_DWORD*)(a1 + 104) = v6;
   v7 = (_QWORD*)(v5 + 16LL * (int)v6);
   v8 = v7[1];

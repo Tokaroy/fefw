@@ -214,7 +214,8 @@ __int64 SuperStripeSystem_5ce190(__int64 a1, __int64 a2, float32x4_t* a3)
   v24 = GameRoutine_5ce320(v32, a2, (__int64)a3, (float*)v7,
                            v30 == 0.0f || floorf(v30) > floorf(v31)),
   v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v0", "=w"));
-  v25 = v8 + 80LL * *(_DWORD*)(v6 + 32) * LANES128(a3[7]).n128_u32[3];
+  // The original multiplies the counts in 32 bits and sign extends them.
+  v25 = v8 + 80LL * (int)(*(_DWORD*)(v6 + 32) * LANES128(a3[7]).n128_u32[3]);
   if (*(_DWORD*)(v7 + 40) != 0) {
     SuperStripeSystem_5d0320_alt1(v24, v25, a3, v3, v7, 0.0),
         v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v0", "=w"));

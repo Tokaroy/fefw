@@ -531,7 +531,8 @@ void ShapeAnimObj_Unknown6(__int64 a1, __int64 a2)
   }
   *(_WORD*)(a1 + 96) |= 1u;
   v38 = *(_DWORD*)(a1 + 60);
-  v39 = v38 >= 1 && v38 <= *(_DWORD*)(a1 + 56);
+  // The original compares the count signed.
+  v39 = v38 >= 1 && v38 <= *(int*)(a1 + 56);
   *(_DWORD*)(a1 + 64) = 2139095040;
   if (v39) {
     v40 = 0;

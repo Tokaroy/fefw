@@ -13,6 +13,7 @@ __int64 nn_os_CreateTransferMemory_plt(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 nn_os_DestroyTransferMemory_plt(_QWORD);
 __int64 nn_os_DetachTransferMemory_plt(_QWORD);
 __int64 nn_os_SdkRecursiveMutexType_Lock_plt(void* this_);
+__int64 nn_os_SdkRecursiveMutexType_Unlock_plt(void* this_);
 __int64 nn_os_SleepThread_plt(_QWORD);
 __int64 std___1___throw_system_error_plt(_QWORD, _QWORD);
 extern _UNKNOWN SdkData_ebc100;
@@ -149,7 +150,7 @@ __int64 nn_album_1c3300(__int64* a1)
       nn_os_DestroyTransferMemory_plt(v22);
     }
     if ((unsigned __int8)v23_.v24 == 1) {
-      _runlock_0_0(v23_.v23);
+      nn_os_SdkRecursiveMutexType_Unlock_plt(v23_.v23);
     }
   } while ((v17 & 1) != 0);
   return v1;
@@ -163,7 +164,7 @@ __int64 nn_album_1c35c0(__int64 a1)
     std___1___throw_system_error_plt(1, "unique_lock::unlock: not locked");
     __udf(0);
   }
-  result = _runlock_0_0(*(void**)a1);
+  result = nn_os_SdkRecursiveMutexType_Unlock_plt(*(void**)a1);
   *(_BYTE*)(a1 + 8) = 0;
   return result;
 }

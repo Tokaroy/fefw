@@ -67,7 +67,9 @@ long double std___1___introsort_7c1c00(__int128* a1, __int128* a2,
                                        __int64 a5, char a6);
 unsigned __int8* algorithm_7c28c0(unsigned __int8* a1, unsigned __int8* a2);
 bool algorithm_7c3100(unsigned __int8* a1, unsigned __int8* a2);
-unsigned int* algorithm_7c38c0(unsigned int* a1, char* a2);
+// The partitions return the pivot slot in x0 and in x1 whether the range
+// was already partitioned.
+unsigned __int128 algorithm_7c38c0(unsigned int* a1, char* a2);
 bool algorithm_7c40a0(unsigned int* a1, unsigned int* a2);
 char* algorithm_7c46e0(char* a1, char* a2);
 bool algorithm_7c4f20(char* a1, char* a2);
@@ -75,17 +77,17 @@ __int16* algorithm_7c56e0(__int16* a1, __int16* a2);
 bool algorithm_7c5f40(__int16* a1, __int16* a2);
 unsigned __int16* algorithm_7c65a0(unsigned __int16* a1, unsigned __int16* a2);
 bool algorithm_7c6e00(unsigned __int16* a1, unsigned __int16* a2);
-char* algorithm_7c7460(char* a1, char* a2);
+unsigned __int128 algorithm_7c7460(char* a1, char* a2);
 bool algorithm_7c7c40(int* a1, int* a2);
-char* algorithm_7c8280(char* a1, char* a2);
+unsigned __int128 algorithm_7c8280(char* a1, char* a2);
 bool algorithm_7c8a60(__int64* a1, __int64* a2);
-unsigned __int64* algorithm_7c90a0(unsigned __int64* a1, char* a2);
+unsigned __int128 algorithm_7c90a0(unsigned __int64* a1, char* a2);
 bool algorithm_7c9880(unsigned __int64* a1, unsigned __int64* a2);
-char* algorithm_7c9ec0(char* a1, char* a2);
-unsigned __int64* algorithm_7ca6a0(unsigned __int64* a1, char* a2);
-float* algorithm_7cae80(float* a1, float* a2);
+unsigned __int128 algorithm_7c9ec0(char* a1, char* a2);
+unsigned __int128 algorithm_7ca6a0(unsigned __int64* a1, char* a2);
+unsigned __int128 algorithm_7cae80(float* a1, float* a2);
 bool algorithm_7cb660(float* a1, float* a2);
-double* algorithm_7cbc80(double* a1, double* a2);
+unsigned __int128 algorithm_7cbc80(double* a1, double* a2);
 bool algorithm_7cc460(double* a1, double* a2);
 bool algorithm_7cca80(long double* a1, long double* a2);
 
@@ -1647,11 +1649,13 @@ LABEL_3:
       goto LABEL_116;
     }
   LABEL_94:
-    v55 = algorithm_7c38c0(v8, (char*)a2),
-    v54 = COERCE_AS(__typeof__(v54),
-                    PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-    v56 = COERCE_AS(__typeof__(v56),
-                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v55 = ({
+      unsigned __int128 r_ = algorithm_7c38c0(v8, (char*)a2);
+      v54 = COERCE_AS(__typeof__(v54),
+                      PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+      v56 = COERCE_AS(__typeof__(v56), (unsigned long long)(r_ >> 64));
+      (__typeof__(v55))(unsigned long long)r_;
+    });
     if ((v56 & 1) == 0) {
       goto LABEL_97;
     }
@@ -4716,11 +4720,13 @@ LABEL_3:
       goto LABEL_112;
     }
   LABEL_90:
-    v55 = (int*)algorithm_7c7460((char*)v8, (char*)a2),
-    v54 = COERCE_AS(__typeof__(v54),
-                    PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-    v56 = COERCE_AS(__typeof__(v56),
-                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v55 = ({
+      unsigned __int128 r_ = algorithm_7c7460((char*)v8, (char*)a2);
+      v54 = COERCE_AS(__typeof__(v54),
+                      PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+      v56 = COERCE_AS(__typeof__(v56), (unsigned long long)(r_ >> 64));
+      (__typeof__(v55))(unsigned long long)r_;
+    });
     if ((v56 & 1) == 0) {
       goto LABEL_93;
     }
@@ -5408,11 +5414,13 @@ LABEL_3:
       goto LABEL_111;
     }
   LABEL_89:
-    v54 = (__int64*)algorithm_7c8280((char*)v8, (char*)a2),
-    v53 = COERCE_AS(__typeof__(v53),
-                    PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-    v55 = COERCE_AS(__typeof__(v55),
-                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v54 = ({
+      unsigned __int128 r_ = algorithm_7c8280((char*)v8, (char*)a2);
+      v53 = COERCE_AS(__typeof__(v53),
+                      PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+      v55 = COERCE_AS(__typeof__(v55), (unsigned long long)(r_ >> 64));
+      (__typeof__(v54))(unsigned long long)r_;
+    });
     if ((v55 & 1) == 0) {
       goto LABEL_92;
     }
@@ -6122,11 +6130,13 @@ LABEL_3:
       goto LABEL_112;
     }
   LABEL_90:
-    v53 = algorithm_7cbc80(v8, a2),
-    v52 = COERCE_AS(__typeof__(v52),
-                    PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-    v54 = COERCE_AS(__typeof__(v54),
-                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v53 = ({
+      unsigned __int128 r_ = algorithm_7cbc80(v8, a2);
+      v52 = COERCE_AS(__typeof__(v52),
+                      PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+      v54 = COERCE_AS(__typeof__(v54), (unsigned long long)(r_ >> 64));
+      (__typeof__(v53))(unsigned long long)r_;
+    });
     if ((v54 & 1) == 0) {
       goto LABEL_93;
     }
@@ -7711,7 +7721,7 @@ bool algorithm_7c3100(unsigned __int8* a1, unsigned __int8* a2)
   return true;
 }
 
-unsigned int* algorithm_7c38c0(unsigned int* a1, char* a2)
+unsigned __int128 algorithm_7c38c0(unsigned int* a1, char* a2)
 {
   unsigned int v2;
   unsigned int* v3;
@@ -7792,6 +7802,7 @@ unsigned int* algorithm_7c38c0(unsigned int* a1, char* a2)
   unsigned __int64 v79;
   char* v80;
   unsigned int v81;
+  bool already_partitioned;
 
   v2 = *a1;
   if (*a1 >= *((_DWORD*)a2 - 1)) {
@@ -7818,6 +7829,7 @@ unsigned int* algorithm_7c38c0(unsigned int* a1, char* a2)
     } while (v2 < v6);
   }
   v7 = (char*)v3;
+  already_partitioned = v3 >= (unsigned int*)a2;
   if (v3 < (unsigned int*)a2) {
     v8 = *v3;
     *v3 = *(_DWORD*)a2;
@@ -8112,7 +8124,7 @@ LABEL_86:
     *a1 = *v77;
   }
   *v77 = v2;
-  return v77;
+  return (unsigned __int64)v77 | (unsigned __int128)already_partitioned << 64;
 }
 
 bool algorithm_7c40a0(unsigned int* a1, unsigned int* a2)
@@ -10710,7 +10722,7 @@ bool algorithm_7c6e00(unsigned __int16* a1, unsigned __int16* a2)
   return true;
 }
 
-char* algorithm_7c7460(char* a1, char* a2)
+unsigned __int128 algorithm_7c7460(char* a1, char* a2)
 {
   int v2;
   char* v3;
@@ -10791,6 +10803,7 @@ char* algorithm_7c7460(char* a1, char* a2)
   unsigned __int64 v79;
   char* v80;
   int v81;
+  bool already_partitioned;
 
   v2 = *(_DWORD*)a1;
   if ((signed __int32)*(_DWORD*)a1 >= (signed __int32)*((_DWORD*)a2 - 1)) {
@@ -10817,6 +10830,7 @@ char* algorithm_7c7460(char* a1, char* a2)
     } while (v2 < v6);
   }
   v7 = v3;
+  already_partitioned = v3 >= a2;
   if (v3 < a2) {
     v8 = *(_DWORD*)v3;
     *(_DWORD*)v3 = *(_DWORD*)a2;
@@ -11130,7 +11144,7 @@ LABEL_86:
     *(_DWORD*)a1 = *(_DWORD*)v77;
   }
   *(_DWORD*)v77 = v2;
-  return v77;
+  return (unsigned __int64)v77 | (unsigned __int128)already_partitioned << 64;
 }
 
 bool algorithm_7c7c40(int* a1, int* a2)
@@ -11492,7 +11506,7 @@ bool algorithm_7c7c40(int* a1, int* a2)
   return true;
 }
 
-char* algorithm_7c8280(char* a1, char* a2)
+unsigned __int128 algorithm_7c8280(char* a1, char* a2)
 {
   __int64 v2;
   char* v3;
@@ -11572,6 +11586,7 @@ char* algorithm_7c8280(char* a1, char* a2)
   unsigned __int64 v78;
   char* v79;
   __int64 v80;
+  bool already_partitioned;
 
   v2 = *(_QWORD*)a1;
   if ((signed __int64)*(_QWORD*)a1 >= (signed __int64)*((_QWORD*)a2 - 1)) {
@@ -11598,6 +11613,7 @@ char* algorithm_7c8280(char* a1, char* a2)
     } while (v2 < v6);
   }
   v7 = v3;
+  already_partitioned = v3 >= a2;
   if (v3 < a2) {
     v8 = *(_QWORD*)v3;
     *(_QWORD*)v3 = *(_QWORD*)a2;
@@ -11897,7 +11913,7 @@ LABEL_66:
     *(_QWORD*)a1 = *(_QWORD*)v76;
   }
   *(_QWORD*)v76 = v2;
-  return v76;
+  return (unsigned __int64)v76 | (unsigned __int128)already_partitioned << 64;
 }
 
 bool algorithm_7c8a60(__int64* a1, __int64* a2)
@@ -12259,7 +12275,7 @@ bool algorithm_7c8a60(__int64* a1, __int64* a2)
   return true;
 }
 
-unsigned __int64* algorithm_7c90a0(unsigned __int64* a1, char* a2)
+unsigned __int128 algorithm_7c90a0(unsigned __int64* a1, char* a2)
 {
   unsigned __int64 v2;
   unsigned __int64* v3;
@@ -12339,6 +12355,7 @@ unsigned __int64* algorithm_7c90a0(unsigned __int64* a1, char* a2)
   unsigned __int64 v78;
   char* v79;
   unsigned __int64 v80;
+  bool already_partitioned;
 
   v2 = *a1;
   if (*a1 >= *((_QWORD*)a2 - 1)) {
@@ -12365,6 +12382,7 @@ unsigned __int64* algorithm_7c90a0(unsigned __int64* a1, char* a2)
     } while (v2 < v6);
   }
   v7 = (char*)v3;
+  already_partitioned = v3 >= (unsigned __int64*)a2;
   if (v3 < (unsigned __int64*)a2) {
     v8 = *v3;
     *v3 = *(_QWORD*)a2;
@@ -12644,7 +12662,7 @@ LABEL_66:
     *a1 = *v76;
   }
   *v76 = v2;
-  return v76;
+  return (unsigned __int64)v76 | (unsigned __int128)already_partitioned << 64;
 }
 
 bool algorithm_7c9880(unsigned __int64* a1, unsigned __int64* a2)
@@ -13006,7 +13024,7 @@ bool algorithm_7c9880(unsigned __int64* a1, unsigned __int64* a2)
   return true;
 }
 
-char* algorithm_7c9ec0(char* a1, char* a2)
+unsigned __int128 algorithm_7c9ec0(char* a1, char* a2)
 {
   __int64 v2;
   char* v3;
@@ -13087,6 +13105,7 @@ char* algorithm_7c9ec0(char* a1, char* a2)
   unsigned __int64 v79;
   char* v80;
   __int64 v81;
+  bool already_partitioned;
 
   v2 = *(_QWORD*)a1;
   if ((signed __int64)*(_QWORD*)a1 >= (signed __int64)*((_QWORD*)a2 - 1)) {
@@ -13113,6 +13132,7 @@ char* algorithm_7c9ec0(char* a1, char* a2)
     } while (v2 < v6);
   }
   v7 = v3;
+  already_partitioned = v3 >= a2;
   if (v3 < a2) {
     v8 = *(_QWORD*)v3;
     *(_QWORD*)v3 = *(_QWORD*)a2;
@@ -13426,10 +13446,10 @@ LABEL_86:
     *(_QWORD*)a1 = *(_QWORD*)v77;
   }
   *(_QWORD*)v77 = v2;
-  return v77;
+  return (unsigned __int64)v77 | (unsigned __int128)already_partitioned << 64;
 }
 
-unsigned __int64* algorithm_7ca6a0(unsigned __int64* a1, char* a2)
+unsigned __int128 algorithm_7ca6a0(unsigned __int64* a1, char* a2)
 {
   unsigned __int64 v2;
   unsigned __int64* v3;
@@ -13510,6 +13530,7 @@ unsigned __int64* algorithm_7ca6a0(unsigned __int64* a1, char* a2)
   unsigned __int64 v79;
   char* v80;
   unsigned __int64 v81;
+  bool already_partitioned;
 
   v2 = *a1;
   if (*a1 >= *((_QWORD*)a2 - 1)) {
@@ -13536,6 +13557,7 @@ unsigned __int64* algorithm_7ca6a0(unsigned __int64* a1, char* a2)
     } while (v2 < v6);
   }
   v7 = (char*)v3;
+  already_partitioned = v3 >= (unsigned __int64*)a2;
   if (v3 < (unsigned __int64*)a2) {
     v8 = *v3;
     *v3 = *(_QWORD*)a2;
@@ -13830,10 +13852,10 @@ LABEL_86:
     *a1 = *v77;
   }
   *v77 = v2;
-  return v77;
+  return (unsigned __int64)v77 | (unsigned __int128)already_partitioned << 64;
 }
 
-float* algorithm_7cae80(float* a1, float* a2)
+unsigned __int128 algorithm_7cae80(float* a1, float* a2)
 {
 
 #pragma clang fp contract(off)
@@ -13920,6 +13942,7 @@ float* algorithm_7cae80(float* a1, float* a2)
   unsigned __int64 v83;
   float* v84;
   int v85;
+  bool already_partitioned;
 
   v2 = *a1;
   if (!(*a1 < *(a2 - 1))) {
@@ -13945,6 +13968,7 @@ float* algorithm_7cae80(float* a1, float* a2)
     } while (v2 < v6);
   }
   v7 = v3;
+  already_partitioned = v3 >= a2;
   if (v3 < a2) {
     v8 = *v3;
     *v3 = *a2;
@@ -14234,7 +14258,7 @@ LABEL_83:
     *a1 = *v81;
   }
   *v81 = v2;
-  return v81;
+  return (unsigned __int64)v81 | (unsigned __int128)already_partitioned << 64;
 }
 
 bool algorithm_7cb660(float* a1, float* a2)
@@ -14590,7 +14614,7 @@ bool algorithm_7cb660(float* a1, float* a2)
   return true;
 }
 
-double* algorithm_7cbc80(double* a1, double* a2)
+unsigned __int128 algorithm_7cbc80(double* a1, double* a2)
 {
 
 #pragma clang fp contract(off)
@@ -14677,6 +14701,7 @@ double* algorithm_7cbc80(double* a1, double* a2)
   unsigned __int64 v83;
   double* v84;
   __int64 v85;
+  bool already_partitioned;
 
   v2 = *a1;
   if (!(*a1 < *(a2 - 1))) {
@@ -14702,6 +14727,7 @@ double* algorithm_7cbc80(double* a1, double* a2)
     } while (v2 < v6);
   }
   v7 = v3;
+  already_partitioned = v3 >= a2;
   if (v3 < a2) {
     v8 = *v3;
     *v3 = *a2;
@@ -14991,7 +15017,7 @@ LABEL_83:
     *a1 = *v81;
   }
   *v81 = v2;
-  return v81;
+  return (unsigned __int64)v81 | (unsigned __int128)already_partitioned << 64;
 }
 
 bool algorithm_7cc460(double* a1, double* a2)

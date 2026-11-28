@@ -355,8 +355,8 @@ __int64 cuda_driver_64ba0(__int64 a1);
 __int64 cuda_driver_64d60(__int64 a1);
 __int64 cuda_driver_64e80();
 __int64 cuda_driver_64f00();
-double cuda_driver_64f80(__int64 a1);
-double cuda_driver_65430(__int64 a1);
+int cuda_driver_64f80(__int64 a1);
+int cuda_driver_65430(__int64 a1);
 __int64 cuda_driver_65560(__int64 a1);
 __int64 cuda_driver_68b50(__int64 a1);
 __int64 cuda_driver_69be0(unsigned __int64 a1, _DWORD* a2, _DWORD* a3);
@@ -1784,12 +1784,11 @@ __int64 cuda_driver_64f00()
   return v3;
 }
 
-double cuda_driver_64f80(__int64 a1)
+int cuda_driver_64f80(__int64 a1)
 {
 
 #pragma clang fp contract(off)
   __int64 (*v1)();
-  double result;
   __int64 (*v3)();
   __int64 (*v4)();
   __int64 (*v5)();
@@ -1843,7 +1842,6 @@ double cuda_driver_64f80(__int64 a1)
   __int64 (*v53)();
   __int64 (*v54)();
 
-  result = COERCE_AS(__typeof__(result), PSEUDO_REGISTER(double, "d0", "=w"));
   if (*(_DWORD*)a1 >= 0x360u) {
     v1 = CudaDriverData_1422c98[0];
     v3 = CudaDriverData_1422ca8[0];
@@ -1851,10 +1849,7 @@ double cuda_driver_64f80(__int64 a1)
     v5 = CudaDriverData_1422cb8[0];
     v6 = CudaDriverRoutine_658d0_ptr[0];
     v7 = CudaDriverRoutine_65900_ptr[0];
-    *(__int64 (**)(void))(a1 + 16) = CudaDriverData_1422ca0[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 16) = CudaDriverData_1422ca0[0];
     *(_QWORD*)(a1 + 24) = v1;
     v8 = CudaDriverRoutine_65950_ptr[0];
     *(_QWORD*)(a1 + 32) = v3;
@@ -1873,318 +1868,160 @@ double cuda_driver_64f80(__int64 a1)
     *(_QWORD*)(a1 + 104) = v12;
     v13 = CudaDriverRoutine_66b30_ptr[0];
     v14 = cuda_driver_requests_66b60_ptr[0];
-    *(__int64 (**)(void))(a1 + 112) = cuda_driver_requests_65aa0_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 112) = cuda_driver_requests_65aa0_ptr[0];
     *(_QWORD*)(a1 + 120) = v13;
-    *(__int64 (**)(void))(a1 + 128) = cuda_driver_requests_65a20_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 128) = cuda_driver_requests_65a20_ptr[0];
     *(_QWORD*)(a1 + 136) = v14;
     v15 = CudaDriverRoutine_66b80_ptr[0];
     v16 = CudaDriverRoutine_66bb0_ptr[0];
-    *(__int64 (**)(void))(a1 + 144) = CudaDriverData_1422d20[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 144) = CudaDriverData_1422d20[0];
     *(_QWORD*)(a1 + 152) = v15;
     v17 = CudaDriverRoutine_66c00_ptr[0];
     *(_QWORD*)(a1 + 160) = v16;
     *(_QWORD*)(a1 + 168) = v17;
     v18 = CudaDriverRoutine_68c20_ptr[0];
     v19 = CudaDriverStub_66c50_ptr[0];
-    *(__int64 (**)(void))(a1 + 176) = CudaDriverRoutine_68b00_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 176) = CudaDriverRoutine_68b00_ptr[0];
     *(_QWORD*)(a1 + 184) = v18;
     v20 = CudaDriverRoutine_68cc0_ptr[0];
     *(_QWORD*)(a1 + 192) = v19;
     *(_QWORD*)(a1 + 200) = v20;
     v21 = cuda_driver_requests_66c60_ptr[0];
     v22 = cuda_driver_requests_66cb0_ptr[0];
-    *(__int64 (**)(void))(a1 + 208) = CudaDriverRoutine_68c80_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 208) = CudaDriverRoutine_68c80_ptr[0];
     *(_QWORD*)(a1 + 216) = v21;
     v23 = cuda_driver_requests_66d20_ptr[0];
     *(_QWORD*)(a1 + 224) = v22;
     *(_QWORD*)(a1 + 232) = v23;
     v24 = CudaDriverRoutine_66e10_ptr[0];
     v25 = CudaDriverRoutine_66e60_ptr[0];
-    *(__int64 (**)(void))(a1 + 240) = CudaDriverRoutine_66dc0_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 240) = CudaDriverRoutine_66dc0_ptr[0];
     *(_QWORD*)(a1 + 248) = v24;
     v26 = CudaDriverRoutine_66eb0_ptr[0];
     *(_QWORD*)(a1 + 256) = v25;
     *(_QWORD*)(a1 + 264) = v26;
     v27 = CudaDriverRoutine_66f50_ptr[0];
     v28 = CudaDriverRoutine_66f90_ptr[0];
-    *(__int64 (**)(void))(a1 + 272) = CudaDriverRoutine_66f00_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 272) = CudaDriverRoutine_66f00_ptr[0];
     *(_QWORD*)(a1 + 280) = v27;
     v29 = cuda_driver_requests_66fd0_ptr[0];
     *(_QWORD*)(a1 + 288) = v28;
     *(_QWORD*)(a1 + 296) = v29;
     v30 = cuda_driver_requests_67070_ptr[0];
     v31 = cuda_driver_requests_670f0_ptr[0];
-    *(__int64 (**)(void))(a1 + 304) = CudaDriverRoutine_67040_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 304) = CudaDriverRoutine_67040_ptr[0];
     *(_QWORD*)(a1 + 312) = v30;
-    *(__int64 (**)(void))(a1 + 832) = CudaDriverRoutine_67150_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 832) = CudaDriverRoutine_67150_ptr[0];
     v32 = cuda_driver_requests_671a0_ptr[0];
     *(_QWORD*)(a1 + 320) = v31;
     *(_QWORD*)(a1 + 328) = v32;
     v33 = CudaDriverRoutine_67220_ptr[0];
-    *(__int64 (**)(void))(a1 + 336) = cuda_driver_requests_671e0_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 336) = cuda_driver_requests_671e0_ptr[0];
     *(_QWORD*)(a1 + 344) = v33;
     v34 = cuda_driver_requests_67270_ptr[0];
-    *(__int64 (**)(void))(a1 + 352) = cuda_driver_requests_67250_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 352) = cuda_driver_requests_67250_ptr[0];
     *(_QWORD*)(a1 + 360) = v34;
     v35 = CudaDriverRoutine_673f0_ptr[0];
-    *(__int64 (**)(void))(a1 + 368) = cuda_driver_requests_672e0_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 368) = cuda_driver_requests_672e0_ptr[0];
     *(_QWORD*)(a1 + 376) = v35;
     v36 = CudaDriverRoutine_67460_ptr[0];
-    *(__int64 (**)(void))(a1 + 384) = cuda_driver_requests_67440_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 384) = cuda_driver_requests_67440_ptr[0];
     *(_QWORD*)(a1 + 392) = v36;
     v37 = CudaDriverRoutine_67530_ptr[0];
-    *(__int64 (**)(void))(a1 + 400) = cuda_driver_requests_674c0_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 400) = cuda_driver_requests_674c0_ptr[0];
     *(_QWORD*)(a1 + 408) = v37;
     v38 = CudaDriverRoutine_675d0_ptr[0];
-    *(__int64 (**)(void))(a1 + 416) = CudaDriverRoutine_67570_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 416) = CudaDriverRoutine_67570_ptr[0];
     *(_QWORD*)(a1 + 424) = v38;
     v39 = CudaDriverRoutine_67670_ptr[0];
-    *(__int64 (**)(void))(a1 + 432) = CudaDriverRoutine_67620_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 432) = CudaDriverRoutine_67620_ptr[0];
     *(_QWORD*)(a1 + 440) = v39;
     v40 = CudaDriverRoutine_676e0_ptr[0];
-    *(__int64 (**)(void))(a1 + 448) = CudaDriverRoutine_676a0_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 448) = CudaDriverRoutine_676a0_ptr[0];
     *(_QWORD*)(a1 + 456) = v40;
     v41 = CudaDriverRoutine_67730_ptr[0];
-    *(__int64 (**)(void))(a1 + 464) = cuda_driver_requests_67710_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 464) = cuda_driver_requests_67710_ptr[0];
     *(_QWORD*)(a1 + 472) = v41;
     v42 = CudaDriverRoutine_677a0_ptr[0];
-    *(__int64 (**)(void))(a1 + 480) = CudaDriverRoutine_67760_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 480) = CudaDriverRoutine_67760_ptr[0];
     *(_QWORD*)(a1 + 488) = v42;
     v43 = cuda_driver_requests_67850_ptr[0];
-    *(__int64 (**)(void))(a1 + 496) = cuda_driver_requests_677f0_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 496) = cuda_driver_requests_677f0_ptr[0];
     *(_QWORD*)(a1 + 504) = v43;
-    *(__int64 (**)(void))(a1 + 512) = cuda_driver_requests_678c0_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
-    *(__int64 (**)(void))(a1 + 520) = CudaDriverRoutine_678e0_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 512) = cuda_driver_requests_678c0_ptr[0];
+    *(__int64 (**)(void))(a1 + 520) = CudaDriverRoutine_678e0_ptr[0];
     v44 = CudaDriverRoutine_67930_ptr[0];
-    *(__int64 (**)(void))(a1 + 528) = cuda_driver_requests_67910_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 528) = cuda_driver_requests_67910_ptr[0];
     *(_QWORD*)(a1 + 536) = v44;
-    *(__int64 (**)(void))(a1 + 544) = CudaDriverRoutine_67960_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
-    *(__int64 (**)(void))(a1 + 552) = cuda_driver_requests_679a0_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 544) = CudaDriverRoutine_67960_ptr[0];
+    *(__int64 (**)(void))(a1 + 552) = cuda_driver_requests_679a0_ptr[0];
     v45 = CudaDriverData_1422eb8[0];
-    *(__int64 (**)(void))(a1 + 632) = cuda_driver_requests_67c90_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 632) = cuda_driver_requests_67c90_ptr[0];
     *(_QWORD*)(a1 + 816) = v45;
-    *(__int64 (**)(void))(a1 + 808) = cuda_driver_requests_67ff0_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
-    *(__int64 (**)(void))(a1 + 640) = CudaDriverStub_680c0_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 808) = cuda_driver_requests_67ff0_ptr[0];
+    *(__int64 (**)(void))(a1 + 640) = CudaDriverStub_680c0_ptr[0];
     v46 = CudaDriverRoutine_680e0_ptr[0];
-    *(__int64 (**)(void))(a1 + 648) = CudaDriverStub_680d0_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 648) = CudaDriverStub_680d0_ptr[0];
     *(_QWORD*)(a1 + 656) = v46;
-    *(__int64 (**)(void))(a1 + 560) = cuda_driver_requests_67a90_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
-    *(__int64 (**)(void))(a1 + 568) = cuda_driver_requests_67ab0_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 560) = cuda_driver_requests_67a90_ptr[0];
+    *(__int64 (**)(void))(a1 + 568) = cuda_driver_requests_67ab0_ptr[0];
     v47 = CudaDriverRoutine_67b50_ptr[0];
-    *(__int64 (**)(void))(a1 + 576) = cuda_driver_requests_67b30_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 576) = cuda_driver_requests_67b30_ptr[0];
     *(_QWORD*)(a1 + 584) = v47;
-    *(__int64 (**)(void))(a1 + 592) = CudaDriverRoutine_67b80_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
-    *(__int64 (**)(void))(a1 + 600) = CudaDriverStub_67bb0_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 592) = CudaDriverRoutine_67b80_ptr[0];
+    *(__int64 (**)(void))(a1 + 600) = CudaDriverStub_67bb0_ptr[0];
     v48 = CudaDriverRoutine_67bf0_ptr[0];
-    *(__int64 (**)(void))(a1 + 856) = CudaDriverRoutine_67bc0_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 856) = CudaDriverRoutine_67bc0_ptr[0];
     *(_QWORD*)(a1 + 608) = v48;
-    *(__int64 (**)(void))(a1 + 616) = CudaDriverRoutine_67c30_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
-    *(__int64 (**)(void))(a1 + 624) = CudaDriverRoutine_67c60_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 616) = CudaDriverRoutine_67c30_ptr[0];
+    *(__int64 (**)(void))(a1 + 624) = CudaDriverRoutine_67c60_ptr[0];
     v49 = cuda_driver_requests_68130_ptr[0];
-    *(__int64 (**)(void))(a1 + 664) = cuda_driver_requests_67870_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 664) = cuda_driver_requests_67870_ptr[0];
     *(_QWORD*)(a1 + 672) = v49;
-    *(__int64 (**)(void))(a1 + 680) = cuda_driver_requests_681f0_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
-    *(__int64 (**)(void))(a1 + 688) = cuda_driver_requests_68370_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 680) = cuda_driver_requests_681f0_ptr[0];
+    *(__int64 (**)(void))(a1 + 688) = cuda_driver_requests_68370_ptr[0];
     v50 = cuda_driver_requests_68570_ptr[0];
-    *(__int64 (**)(void))(a1 + 696) = cuda_driver_requests_68470_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 696) = cuda_driver_requests_68470_ptr[0];
     *(_QWORD*)(a1 + 704) = v50;
-    *(__int64 (**)(void))(a1 + 712) = cuda_driver_requests_685c0_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
-    *(__int64 (**)(void))(a1 + 728) = CudaDriverRoutine_68640_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 712) = cuda_driver_requests_685c0_ptr[0];
+    *(__int64 (**)(void))(a1 + 728) = CudaDriverRoutine_68640_ptr[0];
     v51 = cuda_driver_requests_68670_ptr[0];
-    *(__int64 (**)(void))(a1 + 720) = cuda_driver_requests_68620_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 720) = cuda_driver_requests_68620_ptr[0];
     *(_QWORD*)(a1 + 736) = v51;
-    *(__int64 (**)(void))(a1 + 848) = cuda_driver_requests_686f0_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
-    *(__int64 (**)(void))(a1 + 744) = CudaDriverData_1422fa0[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 848) = cuda_driver_requests_686f0_ptr[0];
+    *(__int64 (**)(void))(a1 + 744) = CudaDriverData_1422fa0[0];
     v52 = cuda_driver_requests_68970_ptr[0];
-    *(__int64 (**)(void))(a1 + 752) = CudaDriverRoutine_68920_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 752) = CudaDriverRoutine_68920_ptr[0];
     *(_QWORD*)(a1 + 840) = v52;
-    *(__int64 (**)(void))(a1 + 768) = cuda_driver_requests_689e0_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
-    *(__int64 (**)(void))(a1 + 776) = CudaDriverRoutine_68a20_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 768) = cuda_driver_requests_689e0_ptr[0];
+    *(__int64 (**)(void))(a1 + 776) = CudaDriverRoutine_68a20_ptr[0];
     v53 = CudaDriverRoutine_68990_ptr[0];
-    *(__int64 (**)(void))(a1 + 784) = CudaDriverRoutine_68a50_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 784) = CudaDriverRoutine_68a50_ptr[0];
     *(_QWORD*)(a1 + 760) = v53;
-    *(__int64 (**)(void))(a1 + 792) = CudaDriverRoutine_68a80_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
-    *(__int64 (**)(void))(a1 + 800) = CudaDriverRoutine_68ab0_ptr[0],
-                               result = COERCE_AS(
-                                   __typeof__(result),
-                                   PSEUDO_REGISTER(double, "d0", "=w"));
+    *(__int64 (**)(void))(a1 + 792) = CudaDriverRoutine_68a80_ptr[0];
+    *(__int64 (**)(void))(a1 + 800) = CudaDriverRoutine_68ab0_ptr[0];
     v54 = cuda_driver_requests_68ae0_ptr[0];
     *(_QWORD*)(a1 + 4) = 5;
     *(_QWORD*)(a1 + 824) = v54;
-    *(_QWORD*)&result = 5;
+    return 0;
   }
-  return result;
+  return 2;
 }
 
-double cuda_driver_65430(__int64 a1)
+int cuda_driver_65430(__int64 a1)
 {
 
 #pragma clang fp contract(off)
-  double result;
   __int64 (*v2)();
 
-  result = COERCE_AS(__typeof__(result), PSEUDO_REGISTER(double, "d0", "=w"));
   if (*(_DWORD*)a1 >= 0x20u) {
     *(_QWORD*)(a1 + 4) = 5;
     v2 = CudaDriverData_1422fe8[0];
     *(_QWORD*)(a1 + 16) = CudaDriverData_1422ff0;
     *(_QWORD*)(a1 + 24) = v2;
-    *(_QWORD*)&result = 5;
+    return 0;
   }
-  return result;
+  return 2;
 }
 
 __int64 cuda_driver_65560(__int64 a1)
@@ -3959,7 +3796,9 @@ __int64 cuda_driver_71150(unsigned int a1, unsigned int a2, unsigned int a3,
                     5LL) == 1) {
         v9 = CudaDriverStub_1a0ee0(
             (*(_QWORD*)(*(_QWORD*)CudaDriverData_1423000 + 8LL * a1)),
-            *(__int64*)&a2);
+            *(_QWORD*)((*(_QWORD*)(*(_QWORD*)CudaDriverData_1423000 +
+                                   8LL * a1)) +
+                       91280LL * a2 + 1424LL * a3 + 1248));
         if (v9 != 0) {
           v10 = *(_QWORD*)(v9 + 24);
           v11 = *(_DWORD*)(v9 + 32);

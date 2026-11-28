@@ -61,11 +61,13 @@ void GameRoutine_19083e0(__int64, unsigned __int64, unsigned __int64, __int64);
 
 void nn_mem_StandardAllocator_Free(__int64, __int64);
 
-void ui_text_190a0c0(float* a1, __int64 a2, float* a3, _QWORD* a4, __int64 a5);
+_FLOAT2 ui_text_190a0c0(float* a1, __int64 a2, float* a3, _QWORD* a4,
+                        __int64 a5);
 
 __int64 ui_text_190a640(__int64 a1);
 
-void ui_text_190a0c0(float* a1, __int64 a2, float* a3, _QWORD* a4, __int64 a5)
+_FLOAT2 ui_text_190a0c0(float* a1, __int64 a2, float* a3, _QWORD* a4,
+                        __int64 a5)
 {
 
 #pragma clang fp contract(off)
@@ -148,14 +150,14 @@ void ui_text_190a0c0(float* a1, __int64 a2, float* a3, _QWORD* a4, __int64 a5)
   *(_QWORD*)a1 = 0;
   *(_QWORD*)a2 = 0;
   if (a4 == nullptr) {
-    return;
+    return (_FLOAT2){0};
   }
   if (a5 == 0) {
-    return;
+    return (_FLOAT2){0};
   }
   v6 = a4;
   if (GameRoutine_59d3b0(a4) == 0) {
-    return;
+    return (_FLOAT2){0};
   }
   v10 = *(_QWORD*)((char*)v6 + 201);
   v74 = v6[31];
@@ -296,6 +298,7 @@ LABEL_30:
     nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr + v38,
                                   v70);
   }
+  return COERCE_AS(_FLOAT2, v74);
 }
 
 #pragma GCC visibility pop

@@ -303,7 +303,7 @@ double nn_695b00(__int64 a1, unsigned __int64 a2, unsigned int a3);
 __int64 nn_695c40(__int64 result, int a2, __int64* a3, __int64** a4, __int64 a5,
                   __int64* a6);
 __int64 nn_696650(__int64 result, int a2);
-double nn_697220(__int64 a1, __int64 a2, __int64* a3);
+__int64 nn_697220(__int64 a1, __int64 a2, __int64* a3);
 double nn_697a00(__int64 a1, __int64 a2, __int64* a3, int* a4, _DWORD* a5,
                  char a6);
 double nn_697e10(__int64 a1, __int64 a2, __int64* a3, int* a4, _DWORD* a5,
@@ -13151,7 +13151,7 @@ __int64 nn_696650(__int64 result, int a2)
   return result;
 }
 
-double nn_697220(__int64 a1, __int64 a2, __int64* a3)
+__int64 nn_697220(__int64 a1, __int64 a2, __int64* a3)
 {
 
 #pragma clang fp contract(off)
@@ -13168,7 +13168,6 @@ double nn_697220(__int64 a1, __int64 a2, __int64* a3)
   _BOOL4 v13;
   int v14;
   int v15;
-  double result;
 
   v3 = *a3;
   HIDWORD(v4) = *((_DWORD*)a3 + 19);
@@ -13194,7 +13193,9 @@ double nn_697220(__int64 a1, __int64 a2, __int64* a3)
   *(_DWORD*)a2 = 537395712;
   *(_DWORD*)(a2 + 4) = HIDWORD(v3);
   *(_DWORD*)(a2 + 16) = v10;
-  *(_DWORD*)(a2 + 20) = *((_DWORD*)SdkData_e89ba0 + 12 * *((int*)a3 + 20) + 8);
+  // The original sign extends the index before scaling it.
+  *(_DWORD*)(a2 + 20) =
+      *((_DWORD*)SdkData_e89ba0 + 12LL * *((int*)a3 + 20) + 8);
   *(_DWORD*)(a2 + 24) = *((_BYTE*)a3 + 44) & 0xF |
                         (unsigned __int8)(16 * (a3[6] & 0xF)) |
                         ((*((_DWORD*)a3 + 13) & 0xF) << 8);
@@ -13225,8 +13226,8 @@ double nn_697220(__int64 a1, __int64 a2, __int64* a3)
   }
   *(_DWORD*)(a2 + 48) = v15;
   *(_QWORD*)(a2 + 52) = 0x800003ED801004EBLL;
-  *(_QWORD*)&result = 0x800003ED801004EBLL;
-  return result;
+  // Returns the end of the written words.
+  return a2 + 60;
 }
 
 double nn_697a00(__int64 a1, __int64 a2, __int64* a3, int* a4, _DWORD* a5,

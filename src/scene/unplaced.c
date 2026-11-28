@@ -4,18 +4,26 @@
 
 #pragma GCC visibility push(hidden)
 
+// A chromaticity pair comes back in s0 and s1.
+typedef struct {
+  float x, y;
+} scene_vec2;
+
 __int64 GameRoutine_192f90(__int64);
 __int64 GameRoutine_25ec90(_QWORD, _QWORD);
 __int64 strcpy(__int64, const char*);
 extern __int64 fw_memory_g_heap_manager_ptr;
 void GameRoutine_6563b0(__int64);
 void nn_mem_StandardAllocator_Free(__int64, __int64);
-float scene_652770(float a1, float a2);
+scene_vec2 scene_652770(float a1, float a2);
 __int64 scene_652cd0(__int64 a1, const char* a2, __int64 a3, int a4);
 void scene_652dd0(__int64 a1);
 
-float scene_652770(float a1, float a2)
+scene_vec2 scene_652770(float a1, float a2)
 {
+  scene_vec2 result;
+  float32x2_t v33;
+  float v34;
   double v2;
   float v3;
   double v4;
@@ -84,15 +92,14 @@ float scene_652770(float a1, float a2)
                     vceqz_f32(v29)))
             .n64_u64[0];
     LANES64(v27).n64_f32[0] = vmuls_lane_f32(a2, v32, 1);
-    return (v25 + LANES64(v27).n64_f32[0] * 0x1.999999999999ap-5) *
-           0x1.8000000000000p+1 /
-           (PSEUDO_UNFUSED(
-                (v26 + (float)-(float)(LANES64(v32).n64_f32[0] * a2) *
-                           0x1.999999999999ap-5) *
-                -0x1.0000000000000p+3) +
-            (v25 + LANES64(v27).n64_f32[0] * 0x1.999999999999ap-5) *
-                0x1.0000000000000p+1 +
-            0x1.0000000000000p+2);
+    v12 = v26 +
+          (float)-(float)(LANES64(v32).n64_f32[0] * a2) * 0x1.999999999999ap-5;
+    v13 = v25 + LANES64(v27).n64_f32[0] * 0x1.999999999999ap-5;
+    v15 = PSEUDO_UNFUSED(v12 * -0x1.0000000000000p+3) +
+          v13 * 0x1.0000000000000p+1 + 0x1.0000000000000p+2;
+    result.x = v13 * 0x1.8000000000000p+1 / v15;
+    result.y = (v12 + v12) / v15;
+    return result;
   }
   else {
     v2 = (float)(a1 * 0x1.0024760000000p+0f);
@@ -102,6 +109,12 @@ float scene_652770(float a1, float a2)
           0x1.bd44f765fd8aep+7) *
              (0x1.0000000000000p+0 / v2) +
          0x1.ec5197a24894cp-3;
+    // The locus y is a cubic in the locus x.
+    v34 = (((double)v3 * 0x1.8a770bd017dafp+1 + -0x1.77e5915450ba3p+2) *
+               (double)v3 +
+           0x1.e02506e01904ep+1) *
+              (double)v3 +
+          -0x1.7ae52ae78a3d6p-2;
     v4 = (v2 * 0x1.43359b8a6ac87p-13 + 0x1.b8615aca0c396p-1 +
           PSEUDO_UNFUSED(v2 * v2) * 0x1.144141136be83p-23) /
          (v2 * 0x1.b9abbaded9aedp-11 + 0x1.0000000000000p+0 +
@@ -157,9 +170,10 @@ float scene_652770(float a1, float a2)
     *(float*)&v18 = v21;
     *(float*)&v22 = v22;
     HIDWORD(v18) = LODWORD(v22);
-    return LANES64_OF(vsub_f32(*(float32x2_t*)&v15, *(float32x2_t*)&v18))
-               .n64_f32[0] +
-           v3;
+    v33 = vsub_f32(*(float32x2_t*)&v15, *(float32x2_t*)&v18);
+    result.x = vget_lane_f32(v33, 0) + v3;
+    result.y = vget_lane_f32(v33, 1) + v34;
+    return result;
   }
 }
 

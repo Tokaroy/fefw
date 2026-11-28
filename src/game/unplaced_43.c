@@ -243,9 +243,9 @@ void AIDeploy_1274e10(_QWORD*, __int64, __int64, __int64, __int64, _DWORD*);
 void AIThink_1219100(__int64);
 void AIThink_121d220(__int64, __int64, int);
 void AIThink_1223580(_QWORD*);
-void GameRoutine_121abc0(__int64, __int64, __int64, __int64);
+bool GameRoutine_121abc0(__int64, __int64, __int64, __int64);
 __int64 game_121c350(__int64 a1, __int64 a2, __int64 a3);
-void game_121c520(__int64 a1, unsigned int a2, __int64 a3, __int64 a4);
+bool game_121c520(__int64 a1, unsigned int a2, __int64 a3, __int64 a4);
 __int64 game_121d8a0(__int64* a1, __int64 a2, __int64 a3, __int64 a4,
                      __int64 a5, __int64 a6);
 
@@ -4416,7 +4416,7 @@ __int64 game_121c350(__int64 a1, __int64 a2, __int64 a3)
   return result;
 }
 
-void game_121c520(__int64 a1, unsigned int a2, __int64 a3, __int64 a4)
+bool game_121c520(__int64 a1, unsigned int a2, __int64 a3, __int64 a4)
 {
   __int64 v4;
   __int64 v9;
@@ -4430,9 +4430,10 @@ void game_121c520(__int64 a1, unsigned int a2, __int64 a3, __int64 a4)
     LODWORD(v9) = *(_WORD*)(v9 + 16) & 0xFFF;
   }
   v10 = v9;
-  if ((game_HasSkill((_QWORD*)(v4 + 1744), &v10) & 1) == 0) {
-    GameRoutine_121abc0(a1, a2, a3, a4);
+  if ((game_HasSkill((_QWORD*)(v4 + 1744), &v10) & 1) != 0) {
+    return 0;
   }
+  return GameRoutine_121abc0(a1, a2, a3, a4);
 }
 
 __int64 game_121d8a0(__int64* a1, __int64 a2, __int64 a3, __int64 a4,

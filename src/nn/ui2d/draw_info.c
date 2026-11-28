@@ -420,8 +420,8 @@ __int64 DrawInfo_5fdf40(__int64 a1, __int64 a2, int a3, __int64 a4)
       v5 = 0;
       v6 = v21;
       if ((a3 & 3) == 0) {
-        return (*(__int64 (**)(_QWORD))GameData_2136820[0])(
-            *(_QWORD*)(a1 + 208));
+        return (*(__int64 (**)(_QWORD, _QWORD, _QWORD, _QWORD*))
+                    GameData_2136820[0])(*(_QWORD*)(a1 + 208), a2, a3, v21);
       }
       goto LABEL_8;
     }
@@ -470,7 +470,8 @@ __int64 DrawInfo_5fdf40(__int64 a1, __int64 a2, int a3, __int64 a4)
       } while (v4 != 0);
     }
   }
-  return (*(__int64 (**)(_QWORD))GameData_2136820[0])(*(_QWORD*)(a1 + 208));
+  return (*(__int64 (**)(_QWORD, _QWORD, _QWORD, _QWORD*))GameData_2136820[0])(
+      *(_QWORD*)(a1 + 208), a2, a3, v21);
 }
 
 #pragma GCC visibility pop

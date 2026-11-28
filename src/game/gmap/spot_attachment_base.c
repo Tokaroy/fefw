@@ -221,7 +221,8 @@ __int64 SpotAttachmentBase_14d44d0(__int16* a1)
   else {
     v23 = 0;
   }
-  return (unsigned int)(v23 / v13);
+  // The original sdiv gives 0 for a zero divisor.
+  return (unsigned int)(v13 != 0 ? v23 / v13 : 0);
 }
 
 bool SpotAttachmentBase_14d4740(__int64 a1)

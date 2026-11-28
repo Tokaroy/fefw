@@ -4,7 +4,8 @@
 
 extern __int64 GameData_21a3a10;
 float game_5bbed0();
-float game_5bfea0();
+bool game_5bfea0(float32x4_t* a1, float32x4_t* a2, __int64 a3, int a4,
+                 __int64 a5, __int64 a6);
 
 float game_5bbed0()
 {
@@ -195,20 +196,13 @@ float game_5bbed0()
   return LANES128(v44).n128_f32[0];
 }
 
-float game_5bfea0()
+bool game_5bfea0(float32x4_t* a1, float32x4_t* a2, __int64 a3, int a4,
+                 __int64 a5, __int64 a6)
 {
 
 #pragma clang fp contract(off)
-  float32x4_t* v0;
-  float32x4_t* v1;
-  __int64 v2;
-  int v3;
-  __int64 v4;
   float32x4_t v5;
   __int64 v6;
-  __int64 v7;
-  float32x4_t* v8;
-  float32x4_t* v9;
   __int64 v10;
   int v11;
   unsigned int v12;
@@ -216,100 +210,67 @@ float game_5bfea0()
   __int64 v14;
   float32x4_t v15;
   int v16;
-  __int64 v17;
   __int64 v18;
   __int64 v19;
   float32x4_t v20;
   __int64 v21;
-  float32x4_t v22;
 
-  v0 = COERCE_AS(__typeof__(v0),
-                 PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v1 = COERCE_AS(__typeof__(v1),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v2 = COERCE_AS(__typeof__(v2),
-                 PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v3 = COERCE_AS(__typeof__(v3),
-                 PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
-  v4 = COERCE_AS(__typeof__(v4),
-                 PSEUDO_REGISTER(unsigned long long, "x5", "=r"));
-  v6 = *(_QWORD*)(v2 + 568);
-  v7 = v4;
-  v8 = v1;
-  v9 = v0;
+  v6 = *(_QWORD*)(a3 + 568);
   v10 = *(_QWORD*)(v6 + 128);
   if (v10 != 0) {
     v11 = *(_DWORD*)(*(_QWORD*)(v6 + 16) + 2164LL);
     if (v11 == 2) {
-      v16 = *(_DWORD*)(v2 + 56);
-      v17 = v2;
-      v3 = v16 % (**(int (***)(__int64))v10)(v10),
-      v0 = COERCE_AS(__typeof__(v0),
-                     PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v1 = COERCE_AS(__typeof__(v1),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v2 = COERCE_AS(__typeof__(v2),
-                     PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-      v4 = COERCE_AS(__typeof__(v4),
-                     PSEUDO_REGISTER(unsigned long long, "x5", "=r"));
-      ++*(_DWORD*)(v17 + 56);
+      v16 = *(_DWORD*)(a3 + 56);
+      a4 = v16 % (**(int (***)(__int64))v10)(v10);
+      ++*(_DWORD*)(a3 + 56);
     }
     else if (v11 == 1) {
-      v12 = *(_DWORD*)(v2 + 172);
-      *(_DWORD*)(v2 + 172) = 1103515245 * v12 + 12345;
-      v3 = (int)(float)(vcvts_n_f32_u32(v12, 0x20u) *
-                        (float)(**(int (***)(__int64))v10)(v10)),
-      v0 = COERCE_AS(__typeof__(v0),
-                     PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v1 = COERCE_AS(__typeof__(v1),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v2 = COERCE_AS(__typeof__(v2),
-                     PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-      v4 = COERCE_AS(__typeof__(v4),
-                     PSEUDO_REGISTER(unsigned long long, "x5", "=r"));
+      v12 = *(_DWORD*)(a3 + 172);
+      *(_DWORD*)(a3 + 172) = 1103515245 * v12 + 12345;
+      a4 = (int)(float)(vcvts_n_f32_u32(v12, 0x20u) *
+                        (float)(**(int (***)(__int64))v10)(v10));
     }
-    LANES128(v5).n128_u64[0] = *(_QWORD*)(v7 + 144);
-    LANES128(v5).n128_u32[2] = *(_DWORD*)(v7 + 152);
-    if (v3 <= (signed __int32)*(_DWORD*)(v10 + 16)) {
-      v19 = *(_QWORD*)(v10 + 88) + 16LL * v3;
+    LANES128(v5).n128_u64[0] = *(_QWORD*)(a6 + 144);
+    LANES128(v5).n128_u32[2] = *(_DWORD*)(a6 + 152);
+    if (a4 <= (signed __int32)*(_DWORD*)(v10 + 16)) {
+      v19 = *(_QWORD*)(v10 + 88) + 16LL * a4;
       LANES128(v20).n128_u64[0] = *(_QWORD*)v19;
       LANES128(v20).n128_u64[1] = *(unsigned int*)(v19 + 8);
-      *v9 = vmulq_f32(v5, v20);
+      *a1 = vmulq_f32(v5, v20);
       v18 = *(_QWORD*)(v10 + 96);
       if (v18 != 0) {
         goto LABEL_9;
       }
     }
     else {
-      *v9 = vmulq_f32(v5, *v9);
+      *a1 = vmulq_f32(v5, *a1);
       v18 = *(_QWORD*)(v10 + 96);
       if (v18 != 0) {
       LABEL_9:
-        if (v3 > (signed __int32)*(_DWORD*)(v10 + 16)) {
-          v15 = *v8;
+        if (a4 > (signed __int32)*(_DWORD*)(v10 + 16)) {
+          v15 = *a2;
           goto LABEL_15;
         }
-        v21 = v18 + 16LL * v3;
+        v21 = v18 + 16LL * a4;
         LANES128(v15).n128_u64[0] = *(_QWORD*)v21;
         LANES128(v15).n128_u64[1] = *(unsigned int*)(v21 + 8);
       LABEL_14:
-        *v8 = v15;
+        *a2 = v15;
         goto LABEL_15;
       }
     }
     v15 = (__typeof__(v15)){0};
     goto LABEL_14;
   }
-  LANES128(*(v0)).n128_u64[0] = 0;
-  LANES128(*(v0)).n128_u64[1] = 0;
-  v13 = *(_WORD*)(v2 + 170);
+  LANES128(*(a1)).n128_u64[0] = 0;
+  LANES128(*(a1)).n128_u64[1] = 0;
+  v13 = *(_WORD*)(a3 + 170);
   v14 = GameData_21a3a10;
-  *(_WORD*)(v2 + 170) = v13 + 1;
+  *(_WORD*)(a3 + 170) = v13 + 1;
   v15 = *(float32x4_t*)(v14 + 16LL * (v13 & 0x1FF));
 LABEL_15:
-  v22 = vmulq_n_f32(v15, *(float*)(v7 + 108));
-  *v8 = v22;
-  return LANES128(v22).n128_f32[0];
+  *a2 = vmulq_n_f32(v15, *(float*)(a6 + 108));
+  return 1;
 }
 
 #pragma GCC visibility pop

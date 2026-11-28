@@ -10,8 +10,8 @@ extern _UNKNOWN* CudaDriverData_1422118;
 extern _UNKNOWN CudaDriverData_14347a8;
 extern int CudaDriverData_1434ac0;
 float nvidia_1a3eb0(__int64 a1);
-float nvidia_217850();
-float nvidia_219290();
+int nvidia_217850();
+int nvidia_219290();
 float nvidia_2193a0();
 
 float nvidia_1a3eb0(__int64 a1)
@@ -33,7 +33,7 @@ float nvidia_1a3eb0(__int64 a1)
   return 0x0.0p+0f;
 }
 
-float nvidia_217850()
+int nvidia_217850()
 {
 
 #pragma clang fp contract(off)
@@ -46,13 +46,11 @@ float nvidia_217850()
   __int128 v6;
   __int128 v7;
   __int128 v8;
-  float result;
 
   v0 = COERCE_AS(__typeof__(v0),
                  PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
   v1 = COERCE_AS(__typeof__(v1),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v6 = COERCE_AS(__typeof__(v6), PSEUDO_REGISTER(__n128, "v0", "=w"));
+                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v2 = v0;
   if (v0 != 0 && v1 != 0 && *(_DWORD*)(v0 + 4) == 10) {
     if (*(_QWORD*)(v0 + 1120) != 0) {
@@ -72,16 +70,12 @@ float nvidia_217850()
     *(_OWORD*)(v1 + 80) = v7;
     *(_OWORD*)(v1 + 96) = v8;
     *(_OWORD*)(v1 + 64) = v6;
+    return 0;
   }
-  {
-    __typeof__(result) z_ = (__typeof__(result)){0};
-    LODWORD(z_) = v6;
-    result = z_;
-  }
-  return result;
+  return 1;
 }
 
-float nvidia_219290()
+int nvidia_219290()
 {
 
 #pragma clang fp contract(off)
@@ -98,6 +92,7 @@ float nvidia_219290()
   int v11;
   _QWORD v12[10];
   int v13[148];
+  int v14;
 
   v0 = COERCE_AS(__typeof__(v0),
                  PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
@@ -120,25 +115,28 @@ float nvidia_219290()
       v2 = COERCE_AS(__typeof__(v2),
                      PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
   memset(v12, 0, sizeof(v12));
+  v14 = 101;
   if ((v4 & 0x80000000) == 0) {
     v6 = *(_DWORD*)((char*)((_UNKNOWN*)0x318LL) +
                     (_QWORD)CudaDriverData_1422118);
-    if ((int)v4 < v6 && (v5 & 0x80000000) == 0 && (int)v5 < v6 &&
-        (unsigned int)CudaDriverRoutine_ec740(
-            *((_QWORD*)CudaDriverData_1422118 + v4 + 35),
-            *((_QWORD*)CudaDriverData_1422118 + v5 + 35), (__int64)v13) == 0) {
-      CudaDriverRoutine_2197c0((__int64)v12, v13),
-          v0 = COERCE_AS(__typeof__(v0),
-                         PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-          v1 = COERCE_AS(__typeof__(v1),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-          v2 = COERCE_AS(__typeof__(v2),
-                         PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
-      v12[4] = __PAIR64__(v5, v4);
-      v10 = *(_OWORD*)((char*)&v12[4] + 4);
-      v11 = DWORDn(v12[6], sizeof(v12[6]) / 4 - 1);
-      v8 = *(_OWORD*)((char*)v12 + 4);
-      v9 = *(_OWORD*)((char*)&v12[2] + 4);
+    if ((int)v4 < v6 && (v5 & 0x80000000) == 0 && (int)v5 < v6) {
+      v14 = CudaDriverRoutine_ec740(
+          *((_QWORD*)CudaDriverData_1422118 + v4 + 35),
+          *((_QWORD*)CudaDriverData_1422118 + v5 + 35), (__int64)v13);
+      if (v14 == 0) {
+        CudaDriverRoutine_2197c0((__int64)v12, v13),
+            v0 = COERCE_AS(__typeof__(v0),
+                           PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
+            v1 = COERCE_AS(__typeof__(v1),
+                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+            v2 = COERCE_AS(__typeof__(v2),
+                           PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+        v12[4] = __PAIR64__(v5, v4);
+        v10 = *(_OWORD*)((char*)&v12[4] + 4);
+        v11 = DWORDn(v12[6], sizeof(v12[6]) / 4 - 1);
+        v8 = *(_OWORD*)((char*)v12 + 4);
+        v9 = *(_OWORD*)((char*)&v12[2] + 4);
+      }
     }
   }
   *(_DWORD*)v3 = 80;
@@ -146,7 +144,7 @@ float nvidia_219290()
   *(_OWORD*)(v3 + 20) = v9;
   *(_DWORD*)(v3 + 52) = v11;
   *(_OWORD*)(v3 + 36) = v10;
-  return *(float*)&v10;
+  return v14;
 }
 
 float nvidia_2193a0()

@@ -41,9 +41,9 @@ __int64 nn_audio_server_VoiceContext_GetChannelResource_plt(_QWORD, _QWORD);
 __int64 nn_audio_server_VoiceContext_GetDspSharedState_plt(_QWORD, _QWORD);
 __int64 nn_detail_UnexpectedDefaultImpl_plt_857150(_QWORD);
 float nn_audio_server__23cec0(__int64, __int64, float result);
-float command_generator_23c0e0(__int64 a1, int a2, __int64* a3, __int64* a4,
+void* command_generator_23c0e0(__int64 a1, int a2, __int64* a3, __int64* a4,
                                int* a5, __int16* a6, char* a7);
-float command_generator_23c2b0(__int64 a1, int a2, __int64 a3, __int64* a4,
+void* command_generator_23c2b0(__int64 a1, int a2, __int64 a3, __int64* a4,
                                int* a5, __int16* a6, char* a7);
 float nn_audio_server_CommandGenerator_GenerateBiquadFilterCommandForVoice(
     __int64 a1, __int64 a2, __int64 a3, __int16 a4, char a5, int a6);
@@ -55,7 +55,7 @@ __int64 command_generator_242c00(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
 __int64 command_generator_242e60(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
                                  __int16 a5, __int16 a6);
 
-float command_generator_23c0e0(__int64 a1, int a2, __int64* a3, __int64* a4,
+void* command_generator_23c0e0(__int64 a1, int a2, __int64* a3, __int64* a4,
                                int* a5, __int16* a6, char* a7)
 {
   __int64 v8;
@@ -123,10 +123,10 @@ float command_generator_23c0e0(__int64 a1, int a2, __int64* a3, __int64* a4,
   result = v16 * *(float*)(a1 + 64);
   *(_DWORD*)(v8 + 4) = (unsigned int)result;
   *(_DWORD*)(a1 + 36) += (unsigned int)result;
-  return result;
+  return (void*)v8;
 }
 
-float command_generator_23c2b0(__int64 a1, int a2, __int64 a3, __int64* a4,
+void* command_generator_23c2b0(__int64 a1, int a2, __int64 a3, __int64* a4,
                                int* a5, __int16* a6, char* a7)
 {
   __int64 v8;
@@ -192,7 +192,7 @@ float command_generator_23c2b0(__int64 a1, int a2, __int64 a3, __int64* a4,
   result = v15 * *(float*)(a1 + 64);
   *(_DWORD*)(v8 + 4) = (unsigned int)result;
   *(_DWORD*)(a1 + 36) += (unsigned int)result;
-  return result;
+  return (void*)v8;
 }
 
 float nn_audio_server_CommandGenerator_GenerateBiquadFilterCommandForVoice(

@@ -352,7 +352,7 @@ LABEL_48:
        1) == 0 &&
       (unsigned int)__cxa_guard_acquire(&GameData_21fde98) != 0) {
     Registration_a5aca0((__int64)&GameData_21fdd90);
-    GameRoutine_2b0((__int64)GameData_212e358[0], (__int64)GameData_21fdd90,
+    GameRoutine_2b0((__int64)GameData_212e358[0], (__int64)&GameData_21fdd90,
                     (__int64)&GameData_1f50948);
     __cxa_guard_release(&GameData_21fde98);
   }

@@ -8,9 +8,13 @@ bool algorithm_7cb660(float*, float*);
 extern void (*SdkData_e86b68[37])();
 float* SdkRoutine_7cb940(float*, float*, float*);
 float* algorithm_7cae80(float*, float*);
+unsigned __int128 algorithm_7cae80_pair(float*,
+                                        float*) __asm__("algorithm_7cae80");
 unsigned __int64* SdkRoutine_7c9b60(unsigned __int64*, unsigned __int64*,
                                     unsigned __int64*);
 unsigned __int64* algorithm_7ca6a0(unsigned __int64*, char*);
+unsigned __int128 algorithm_7ca6a0_pair(unsigned __int64*,
+                                        char*) __asm__("algorithm_7ca6a0");
 void abort_plt();
 unsigned __int64* llvm_libcxx_libcxx_src_7c0940(unsigned __int64* result,
                                                 unsigned __int64* a2,
@@ -841,11 +845,13 @@ LABEL_3:
       goto LABEL_115;
     }
   LABEL_93:
-    v54 = algorithm_7ca6a0(v8, (char*)a2),
-    v53 = COERCE_AS(__typeof__(v53),
-                    PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-    v55 = COERCE_AS(__typeof__(v55),
-                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v54 = ({
+      unsigned __int128 r_ = algorithm_7ca6a0_pair(v8, (char*)a2);
+      v53 = COERCE_AS(__typeof__(v53),
+                      PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+      v55 = COERCE_AS(__typeof__(v55), (unsigned long long)(r_ >> 64));
+      (__typeof__(v54))(unsigned long long)r_;
+    });
     if ((v55 & 1) == 0) {
       goto LABEL_96;
     }
@@ -1771,11 +1777,13 @@ LABEL_3:
       goto LABEL_112;
     }
   LABEL_90:
-    v53 = algorithm_7cae80(v8, a2),
-    v52 = COERCE_AS(__typeof__(v52),
-                    PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-    v54 = COERCE_AS(__typeof__(v54),
-                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v53 = ({
+      unsigned __int128 r_ = algorithm_7cae80_pair(v8, a2);
+      v52 = COERCE_AS(__typeof__(v52),
+                      PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+      v54 = COERCE_AS(__typeof__(v54), (unsigned long long)(r_ >> 64));
+      (__typeof__(v53))(unsigned long long)r_;
+    });
     if ((v54 & 1) == 0) {
       goto LABEL_93;
     }

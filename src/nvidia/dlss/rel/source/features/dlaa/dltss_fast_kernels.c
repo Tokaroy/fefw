@@ -2,6 +2,11 @@
 
 #pragma GCC visibility push(hidden)
 
+// CUDA's launch extent. Its three counts come back in x0 and x1.
+typedef struct {
+  unsigned int x, y, z;
+} dim3;
+
 // A libc++ string. The low bit of the first byte marks the long form, the
 // short form keeps its size doubled in that byte and its text right after.
 typedef struct {
@@ -224,801 +229,553 @@ void _Z12NgxStub_7a10v();
 void _Z12NgxStub_7a60v();
 void _Z12NgxStub_7ab0v();
 __int64 NgxRoutine_36f0(_QWORD, _QWORD);
-unsigned __int64
-dltss_fkinterface_nchw8_conv_1x1_064_032_032_fp16_fp16_GetGridDim(int a1,
-                                                                  int a2);
-__int64 dltss_fkinterface_nchw8_conv_1x1_064_032_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_conv_1x1_064_064_032_fp16_fp16_GetGridDim(int a1,
-                                                                  int a2);
-__int64 dltss_fkinterface_nchw8_conv_1x1_064_064_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_conv_1x1_128_064_032_fp16_fp16_GetGridDim(int a1,
-                                                                  int a2);
-__int64 dltss_fkinterface_nchw8_conv_1x1_128_064_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_conv_1x1_128_128_032_fp16_fp16_GetGridDim(int a1,
-                                                                  int a2);
-__int64 dltss_fkinterface_nchw8_conv_1x1_128_128_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_conv_3x3_128_128_008_fp16_fp16_GetGridDim(int a1,
-                                                                  int a2);
-__int64 dltss_fkinterface_nchw8_conv_3x3_128_128_008_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_1x1_064_032_064_fp16_fp16_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_1x1_064_032_064_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_conv_1x1_064_032_032_fp16_fp16_GetGridDim(int a1,
+                                                                       int a2,
+                                                                       int a3);
+dim3 dltss_fkinterface_nchw8_conv_1x1_064_032_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_conv_1x1_064_064_032_fp16_fp16_GetGridDim(int a1,
+                                                                       int a2,
+                                                                       int a3);
+dim3 dltss_fkinterface_nchw8_conv_1x1_064_064_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_conv_1x1_128_064_032_fp16_fp16_GetGridDim(int a1,
+                                                                       int a2,
+                                                                       int a3);
+dim3 dltss_fkinterface_nchw8_conv_1x1_128_064_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_conv_1x1_128_128_032_fp16_fp16_GetGridDim(int a1,
+                                                                       int a2,
+                                                                       int a3);
+dim3 dltss_fkinterface_nchw8_conv_1x1_128_128_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_conv_3x3_128_128_008_fp16_fp16_GetGridDim(int a1,
+                                                                       int a2,
+                                                                       int a3);
+dim3 dltss_fkinterface_nchw8_conv_3x3_128_128_008_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_1x1_064_032_064_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_1x1_064_032_064_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_1x1_064_032_064_fp16_fp16_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_1x1_064_064_032_fp16_fp16_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_1x1_064_064_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_1x1_064_064_032_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_1x1_064_064_032_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_1x1_064_064_032_fp16_fp16_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_1x1_128_128_032_fp16_fp16_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_1x1_128_128_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_1x1_128_128_032_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_1x1_128_128_032_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_1x1_128_128_032_fp16_fp16_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_1x1_064_064_032_fp16_e5m3_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_1x1_064_064_032_fp16_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_1x1_064_064_032_fp16_e5m3_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_1x1_064_064_032_fp16_e5m3_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_1x1_064_064_032_fp16_e5m3_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_1x1_128_128_032_fp16_e5m3_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_1x1_128_128_032_fp16_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_1x1_128_128_032_fp16_e5m3_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_1x1_128_128_032_fp16_e5m3_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_1x1_128_128_032_fp16_e5m3_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_064_032_064_fp16_fp16_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_3x3_064_032_064_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_064_032_064_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_064_032_064_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_3x3_064_032_064_fp16_fp16_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_064_064_032_fp16_fp16_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_3x3_064_064_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_064_064_032_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_064_064_032_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_3x3_064_064_032_fp16_fp16_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_064_064_064_fp16_fp16_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_3x3_064_064_064_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_064_064_064_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_064_064_064_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_3x3_064_064_064_fp16_fp16_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_128_032_032_fp16_fp16_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_3x3_128_032_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_032_032_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_032_032_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_3x3_128_032_032_fp16_fp16_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_128_032_064_fp16_fp16_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_3x3_128_032_064_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_032_064_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_032_064_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_3x3_128_032_064_fp16_fp16_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_128_064_032_fp16_fp16_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_3x3_128_064_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_064_032_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_064_032_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_3x3_128_064_032_fp16_fp16_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_128_064_064_fp16_fp16_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_3x3_128_064_064_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_064_064_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_064_064_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_3x3_128_064_064_fp16_fp16_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_128_128_032_fp16_fp16_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_3x3_128_128_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_128_032_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_128_032_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_3x3_128_128_032_fp16_fp16_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_128_128_064_fp16_fp16_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_3x3_128_128_064_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_128_064_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_128_064_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_3x3_128_128_064_fp16_fp16_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_256_016_032_e5m3_fp16_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_3x3_256_016_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_016_032_e5m3_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_016_032_e5m3_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_3x3_256_016_032_e5m3_fp16_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_256_024_032_e5m3_fp16_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_3x3_256_024_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_024_032_e5m3_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_024_032_e5m3_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_3x3_256_024_032_e5m3_fp16_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_256_024_032_fp16_fp16_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_3x3_256_024_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_024_032_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_024_032_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_3x3_256_024_032_fp16_fp16_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_256_032_032_e5m3_e5m3_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_3x3_256_032_032_e5m3_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_032_032_e5m3_e5m3_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_032_032_e5m3_e5m3_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_3x3_256_032_032_e5m3_e5m3_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_256_032_032_e5m3_fp16_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_3x3_256_032_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_032_032_e5m3_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_032_032_e5m3_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_3x3_256_032_032_e5m3_fp16_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_256_032_032_fp16_fp16_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_3x3_256_032_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_032_032_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_032_032_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_3x3_256_032_032_fp16_fp16_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_256_064_032_fp16_e5m3_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_3x3_256_064_032_fp16_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_064_032_fp16_e5m3_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_064_032_fp16_e5m3_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_3x3_256_064_032_fp16_e5m3_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_256_064_032_fp16_fp16_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_3x3_256_064_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_064_032_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_064_032_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_3x3_256_064_032_fp16_fp16_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_256_128_032_fp16_fp16_GetGridDim(int a1,
-                                                                 int a2);
-__int64 dltss_fkinterface_nhwc_conv_3x3_256_128_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_128_032_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_128_032_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_conv_3x3_256_128_032_fp16_fp16_Launch(__int64 result);
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_128_064_032_fp16_fp16_GetGridDim(
-    int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_128_064_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_128_128_032_fp16_fp16_GetGridDim(
-    int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_128_128_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_128_064_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_128_064_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_128_128_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_128_128_032_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_128_128_032_fp16_fp16_Launch(
     __int64 result);
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_3x3_128_128_008_fp16_fp16_GetGridDim(
-    int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_3x3_128_128_008_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_128_128_032_fp16_fp16_GetGridDim(
-    int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_128_128_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_3x3_128_128_008_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_3x3_128_128_008_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_128_128_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_128_128_032_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_128_128_032_fp16_fp16_Launch(
     __int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_064_032_fp16_fp16_GetGridDim(
-    int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_064_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_064_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_064_032_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_064_032_fp16_fp16_Launch(
     __int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_096_032_fp16_fp16_GetGridDim(
-    int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_096_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_096_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_096_032_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_096_032_fp16_fp16_Launch(
     __int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_128_032_fp16_fp16_GetGridDim(
-    int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_128_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_128_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_128_032_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_128_032_fp16_fp16_Launch(
     __int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_e5m3_e5m3_GetGridDim(
-    int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_e5m3_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_e5m3_e5m3_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_e5m3_e5m3_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_e5m3_e5m3_Launch(
     __int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_e5m3_fp16_GetGridDim(
-    int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_e5m3_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_e5m3_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_e5m3_fp16_Launch(
     __int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_fp16_fp16_GetGridDim(
-    int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_fp16_fp16_Launch(
     __int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_192_064_032_fp16_fp16_GetGridDim(
-    int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_192_064_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_192_064_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_192_064_032_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_192_064_032_fp16_fp16_Launch(
     __int64 result);
-unsigned __int64
-dltss_fkinterface_nchw8_conv_1x1_pool_256_064_032_e5m3_e5m3_GetGridDim(int a1,
-                                                                       int a2,
-                                                                       int a3);
-__int64
-dltss_fkinterface_nchw8_conv_1x1_pool_256_064_032_e5m3_e5m3_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_conv_1x1_pool_256_064_032_fp16_fp16_GetGridDim(int a1,
-                                                                       int a2,
-                                                                       int a3);
-__int64
-dltss_fkinterface_nchw8_conv_1x1_pool_256_064_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_conv_3x3_pool_064_064_008_e5m3_fp16_GetGridDim(int a1,
-                                                                       int a2,
-                                                                       int a3);
-__int64
-dltss_fkinterface_nchw8_conv_3x3_pool_064_064_008_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_conv_3x3_pool_064_064_008_fp16_fp16_GetGridDim(int a1,
-                                                                       int a2,
-                                                                       int a3);
-__int64
-dltss_fkinterface_nchw8_conv_3x3_pool_064_064_008_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_conv_3x3_pool_128_064_008_e5m3_fp16_GetGridDim(int a1,
-                                                                       int a2,
-                                                                       int a3);
-__int64
-dltss_fkinterface_nchw8_conv_3x3_pool_128_064_008_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_conv_3x3_pool_128_064_008_fp16_fp16_GetGridDim(int a1,
-                                                                       int a2,
-                                                                       int a3);
-__int64
-dltss_fkinterface_nchw8_conv_3x3_pool_128_064_008_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_conv_3x3_pool_512_032_008_fp16_e5m3_GetGridDim(int a1,
-                                                                       int a2,
-                                                                       int a3);
-__int64
-dltss_fkinterface_nchw8_conv_3x3_pool_512_032_008_fp16_e5m3_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_conv_3x3_pool_512_032_008_fp16_fp16_GetGridDim(int a1,
-                                                                       int a2,
-                                                                       int a3);
-__int64
-dltss_fkinterface_nchw8_conv_3x3_pool_512_032_008_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_conv_3x3_pool_conv_1x1_pool_512_032_008_fp16_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nchw8_conv_1x1_pool_256_064_032_e5m3_e5m3_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nchw8_conv_1x1_pool_256_064_032_e5m3_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_conv_1x1_pool_256_064_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nchw8_conv_1x1_pool_256_064_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_064_064_008_e5m3_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_064_064_008_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_064_064_008_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_064_064_008_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_128_064_008_e5m3_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_128_064_008_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_128_064_008_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_128_064_008_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_512_032_008_fp16_e5m3_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_512_032_008_fp16_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_512_032_008_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_512_032_008_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_conv_1x1_pool_512_032_008_fp16_e5m3_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_conv_3x3_pool_conv_1x1_pool_512_032_008_fp16_e5m3_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_conv_3x3_pool_conv_1x1_pool_512_032_008_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_conv_1x1_pool_512_032_008_fp16_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_conv_1x1_pool_512_032_008_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_conv_3x3_pool_conv_1x1_pool_512_032_008_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_1x1_pool_256_064_032_e5m3_e5m3_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3);
-__int64
-dltss_fkinterface_nhwc_conv_1x1_pool_256_064_032_e5m3_e5m3_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_1x1_pool_256_064_032_fp16_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3);
-__int64
-dltss_fkinterface_nhwc_conv_1x1_pool_256_064_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_128_096_032_e5m3_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_128_096_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_conv_1x1_pool_512_032_008_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_1x1_pool_256_064_032_e5m3_e5m3_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_conv_1x1_pool_256_064_032_e5m3_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_1x1_pool_256_064_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_conv_1x1_pool_256_064_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_096_032_e5m3_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_096_032_e5m3_fp16_GetBlockDim();
 __int64 dltss_fkinterface_nhwc_conv_3x3_pool_128_096_032_e5m3_fp16_Launch_alt1(
     __int64 a1);
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_128_096_032_fp16_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_128_096_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_128_128_032_e5m3_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_128_128_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_128_128_032_fp16_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_128_128_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_128_064_032_e5m3_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_128_064_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_128_064_032_fp16_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_128_064_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_064_064_032_e5m3_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_064_064_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_064_064_032_fp16_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_064_064_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_256_032_024_fp16_e5m3_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_256_032_024_fp16_e5m3_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_256_032_024_fp16_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_256_032_024_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_128_032_032_fp16_e5m3_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_128_032_032_fp16_e5m3_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_128_032_032_fp16_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_128_032_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_128_032_040_fp16_e5m3_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_128_032_040_fp16_e5m3_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_128_032_040_fp16_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_128_032_040_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_512_032_016_fp16_e5m3_GetGridDim(int a1,
-                                                                      int a2);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_512_032_016_fp16_e5m3_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_512_032_016_fp16_fp16_GetGridDim(int a1,
-                                                                      int a2);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_512_032_016_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_512_032_024_fp16_e5m3_GetGridDim(int a1,
-                                                                      int a2);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_512_032_024_fp16_e5m3_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_512_032_024_fp16_fp16_GetGridDim(int a1,
-                                                                      int a2);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_512_032_024_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_256_064_024_fp16_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_096_032_fp16_fp16_GetGridDim(
     int a1, int a2, int a3);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_256_064_024_fp16_e5m3_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_256_064_024_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_096_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_128_032_e5m3_fp16_GetGridDim(
     int a1, int a2, int a3);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_256_064_024_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_512_064_016_fp16_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_128_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_128_032_fp16_fp16_GetGridDim(
     int a1, int a2, int a3);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_512_064_016_fp16_e5m3_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_512_064_016_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_128_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_064_032_e5m3_fp16_GetGridDim(
     int a1, int a2, int a3);
-__int64
-dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_512_064_016_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_064_064_032_064_e5m3_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_064_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_064_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_064_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_064_064_032_e5m3_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_064_064_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_064_064_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_064_064_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_256_032_024_fp16_e5m3_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_256_032_024_fp16_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_256_032_024_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_256_032_024_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_032_032_fp16_e5m3_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_032_032_fp16_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_032_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_032_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_032_040_fp16_e5m3_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_032_040_fp16_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_032_040_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_032_040_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_512_032_016_fp16_e5m3_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_064_064_032_064_e5m3_e5m3_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_064_064_032_064_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_512_032_016_fp16_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_512_032_016_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_064_064_032_064_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_512_032_016_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_512_032_024_fp16_e5m3_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_e5m3_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_064_128_032_128_064_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_512_032_024_fp16_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_512_032_024_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_064_128_032_128_064_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_512_032_024_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_256_064_024_fp16_e5m3_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_256_064_024_fp16_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_256_064_024_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_256_064_024_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_512_064_016_fp16_e5m3_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_512_064_016_fp16_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_512_064_016_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3);
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_512_064_016_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_064_064_032_064_e5m3_e5m3_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_e5m3_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_064_064_032_064_e5m3_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_064_064_032_064_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_e5m3_e5m3_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_064_064_032_064_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_e5m3_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_064_128_032_128_064_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_064_128_032_128_064_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_032_064_e5m3_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_e5m3_e5m3_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_032_064_e5m3_e5m3_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_032_064_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_e5m3_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_032_064_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_128_032_064_128_fp16_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_128_032_064_128_fp16_e5m3_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_128_032_064_128_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_128_032_064_128_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_032_064_e5m3_e5m3_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_032_064_e5m3_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_032_064_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_256_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_032_064_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_128_032_064_128_fp16_e5m3_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_256_032_032_048_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_256_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_128_032_064_128_fp16_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_128_032_064_128_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_256_032_032_048_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_128_032_064_128_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_256_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_128_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_256_032_032_048_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_256_032_032_048_032_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_128_032_032_048_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_mid_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_256_032_032_048_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_mid_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_256_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_256_032_032_048_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_256_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_256_032_032_048_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_256_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_128_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_256_032_032_048_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_256_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_128_032_032_048_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_mid_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_256_032_032_048_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_mid_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_256_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_256_032_032_048_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_256_032_032_048_032_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_256_032_032_048_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_256_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_e5m3_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_256_032_032_048_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_256_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_128_128_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_256_032_032_048_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_128_128_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_064_128_032_128_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_064_128_032_128_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_016_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_e5m3_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_016_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_016_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_016_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_128_128_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_128_128_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_064_128_032_128_032_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_064_064_fp16_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_064_128_032_128_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_016_032_e5m3_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_064_064_fp16_e5m3_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_064_064_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_016_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_016_032_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_064_064_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_064_032_064_e5m3_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_016_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_064_032_064_e5m3_e5m3_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_064_032_064_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_064_032_064_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_e5m3_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_064_064_fp16_e5m3_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_e5m3_e5m3_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_064_064_fp16_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_064_064_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_512_032_032_032_032_e5m3_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_064_064_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_064_032_064_e5m3_e5m3_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_512_032_032_032_032_e5m3_e5m3_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_512_032_032_032_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_064_032_064_e5m3_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_064_032_064_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_512_032_032_032_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_064_032_064_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_e5m3_e5m3_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_e5m3_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_512_032_032_032_032_e5m3_e5m3_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_512_032_032_032_032_e5m3_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_512_032_032_032_032_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_512_032_032_032_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_128_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_128_032_032_048_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_mid_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_mid_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_refnet_256_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_128_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_refnet_256_032_032_048_032_e5m3_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_refnet_256_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_128_032_032_048_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_mid_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_refnet_256_032_032_048_032_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_e5m3_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_mid_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_e5m3_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_fp16_fp16_GetGridDim(
+    int a1, int a2);
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_refnet_256_032_032_048_032_e5m3_fp16_GetGridDim(
+    int a1, int a2);
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_refnet_256_032_032_048_032_e5m3_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_refnet_256_032_032_048_032_fp16_fp16_GetGridDim(
+    int a1, int a2);
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_refnet_256_032_032_048_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_e5m3_e5m3_GetGridDim(
+    int a1, int a2);
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_e5m3_e5m3_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_e5m3_e5m3_Launch(
     __int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_fp16_fp16_Launch(
     __int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_064_032_032_064_e5m3_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_064_032_032_064_e5m3_e5m3_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_064_032_032_064_e5m3_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_064_032_032_064_e5m3_e5m3_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_064_032_032_064_e5m3_e5m3_Launch(
     __int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_064_032_032_064_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_064_032_032_064_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_064_032_032_064_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_064_032_032_064_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_064_032_032_064_fp16_fp16_Launch(
     __int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_032_032_032_032_e5m3_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_032_032_032_032_e5m3_e5m3_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_032_032_032_032_e5m3_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_032_032_032_032_e5m3_e5m3_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_032_032_032_032_e5m3_e5m3_Launch(
     __int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_032_032_032_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_032_032_032_032_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_032_032_032_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_032_032_032_032_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_032_032_032_032_fp16_fp16_Launch(
     __int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_032_032_032_032_e5m3_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_032_032_032_032_e5m3_e5m3_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_032_032_032_032_e5m3_e5m3_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_032_032_032_032_e5m3_e5m3_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_032_032_032_032_e5m3_e5m3_Launch(
     __int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_032_032_032_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_032_032_032_032_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_032_032_032_032_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_032_032_032_032_fp16_fp16_GetBlockDim();
 __int64
 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_032_032_032_032_fp16_fp16_Launch(
     __int64 result);
-unsigned __int64
-dltss_fkinterface_nhwc_refnet_dense_aniso_3x3_512_016_016_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_refnet_dense_aniso_3x3_512_016_016_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_refnet_dense_aniso_3x3_512_016_016_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_refnet_dense_aniso_5x5_512_016_016_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_refnet_dense_aniso_3x3_512_016_016_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_refnet_dense_aniso_5x5_512_016_016_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_refnet_dense_aniso_5x5_512_016_016_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_refnet_sparse_aniso_3x3_512_016_016_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_refnet_dense_aniso_5x5_512_016_016_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_refnet_sparse_aniso_3x3_512_016_016_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_refnet_sparse_aniso_3x3_512_016_016_fp16_fp16_GetBlockDim();
-unsigned __int64
-dltss_fkinterface_nhwc_refnet_sparse_aniso_5x5_512_016_016_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_refnet_sparse_aniso_3x3_512_016_016_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_refnet_sparse_aniso_5x5_512_016_016_fp16_fp16_GetGridDim(
     int a1, int a2);
-__int64
-dltss_fkinterface_nhwc_refnet_sparse_aniso_5x5_512_016_016_fp16_fp16_GetBlockDim();
+dim3 dltss_fkinterface_nhwc_refnet_sparse_aniso_5x5_512_016_016_fp16_fp16_GetBlockDim();
 _DWORD* NgxRoutine_36f0_alt1(_DWORD* result, unsigned int*, unsigned int);
 _DWORD* dltss_fast_kernels_3d30(__int64 a1, int a2);
 _DWORD* dltss_fast_kernels_45c0(__int64 a1);
@@ -1083,13 +840,13 @@ dltss_fkinterface_AddCallback(__int64 map, const char* name, void (*callback)())
   }
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_conv_1x1_064_032_032_fp16_fp16_GetGridDim(int a1,
-                                                                  int a2)
+dim3 dltss_fkinterface_nchw8_conv_1x1_064_032_032_fp16_fp16_GetGridDim(int a1,
+                                                                       int a2,
+                                                                       int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -1099,13 +856,16 @@ dltss_fkinterface_nchw8_conv_1x1_064_032_032_fp16_fp16_GetGridDim(int a1,
   if (a2 < -7) {
     v3 = a2 + 14;
   }
-  return (unsigned int)(v3 >> 3) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 31;
+  if (a3 < -31) {
+    z = a3 + 62;
+  }
+  return (dim3){v3 >> 3, v2 >> 3, z >> 5};
 }
 
-__int64 dltss_fkinterface_nchw8_conv_1x1_064_032_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_conv_1x1_064_032_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -1140,13 +900,13 @@ dltss_fkinterface_nchw8_conv_1x1_064_032_032_fp16_fp16_Launch(__int64 result)
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_conv_1x1_064_064_032_fp16_fp16_GetGridDim(int a1,
-                                                                  int a2)
+dim3 dltss_fkinterface_nchw8_conv_1x1_064_064_032_fp16_fp16_GetGridDim(int a1,
+                                                                       int a2,
+                                                                       int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -1156,13 +916,16 @@ dltss_fkinterface_nchw8_conv_1x1_064_064_032_fp16_fp16_GetGridDim(int a1,
   if (a2 < -7) {
     v3 = a2 + 14;
   }
-  return (unsigned int)(v3 >> 3) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 63;
+  if (a3 < -63) {
+    z = a3 + 126;
+  }
+  return (dim3){v3 >> 3, v2 >> 3, z >> 6};
 }
 
-__int64 dltss_fkinterface_nchw8_conv_1x1_064_064_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_conv_1x1_064_064_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -1197,13 +960,13 @@ dltss_fkinterface_nchw8_conv_1x1_064_064_032_fp16_fp16_Launch(__int64 result)
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_conv_1x1_128_064_032_fp16_fp16_GetGridDim(int a1,
-                                                                  int a2)
+dim3 dltss_fkinterface_nchw8_conv_1x1_128_064_032_fp16_fp16_GetGridDim(int a1,
+                                                                       int a2,
+                                                                       int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -1213,13 +976,16 @@ dltss_fkinterface_nchw8_conv_1x1_128_064_032_fp16_fp16_GetGridDim(int a1,
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 63;
+  if (a3 < -63) {
+    z = a3 + 126;
+  }
+  return (dim3){v3 >> 4, v2 >> 3, z >> 6};
 }
 
-__int64 dltss_fkinterface_nchw8_conv_1x1_128_064_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_conv_1x1_128_064_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -1254,13 +1020,13 @@ dltss_fkinterface_nchw8_conv_1x1_128_064_032_fp16_fp16_Launch(__int64 result)
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_conv_1x1_128_128_032_fp16_fp16_GetGridDim(int a1,
-                                                                  int a2)
+dim3 dltss_fkinterface_nchw8_conv_1x1_128_128_032_fp16_fp16_GetGridDim(int a1,
+                                                                       int a2,
+                                                                       int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -1270,13 +1036,16 @@ dltss_fkinterface_nchw8_conv_1x1_128_128_032_fp16_fp16_GetGridDim(int a1,
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 127;
+  if (a3 < -127) {
+    z = a3 + 254;
+  }
+  return (dim3){v3 >> 4, v2 >> 3, z >> 7};
 }
 
-__int64 dltss_fkinterface_nchw8_conv_1x1_128_128_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_conv_1x1_128_128_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -1311,13 +1080,13 @@ dltss_fkinterface_nchw8_conv_1x1_128_128_032_fp16_fp16_Launch(__int64 result)
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_conv_3x3_128_128_008_fp16_fp16_GetGridDim(int a1,
-                                                                  int a2)
+dim3 dltss_fkinterface_nchw8_conv_3x3_128_128_008_fp16_fp16_GetGridDim(int a1,
+                                                                       int a2,
+                                                                       int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -1327,13 +1096,16 @@ dltss_fkinterface_nchw8_conv_3x3_128_128_008_fp16_fp16_GetGridDim(int a1,
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 127;
+  if (a3 < -127) {
+    z = a3 + 254;
+  }
+  return (dim3){v3 >> 4, v2 >> 3, z >> 7};
 }
 
-__int64 dltss_fkinterface_nchw8_conv_3x3_128_128_008_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_conv_3x3_128_128_008_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -1368,12 +1140,13 @@ dltss_fkinterface_nchw8_conv_3x3_128_128_008_fp16_fp16_Launch(__int64 result)
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_1x1_064_032_064_fp16_fp16_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_1x1_064_032_064_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 3;
   if (a1 < -3) {
@@ -1383,13 +1156,16 @@ dltss_fkinterface_nhwc_conv_1x1_064_032_064_fp16_fp16_GetGridDim(int a1, int a2)
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 2) << 32);
+  z = a3 + 31;
+  if (a3 < -31) {
+    z = a3 + 62;
+  }
+  return (dim3){v3 >> 4, v2 >> 2, z >> 5};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_1x1_064_032_064_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_1x1_064_032_064_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -1475,12 +1251,13 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_1x1_064_064_032_fp16_fp16_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_1x1_064_064_032_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 3;
   if (a1 < -3) {
@@ -1490,13 +1267,16 @@ dltss_fkinterface_nhwc_conv_1x1_064_064_032_fp16_fp16_GetGridDim(int a1, int a2)
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 2) << 32);
+  z = a3 + 63;
+  if (a3 < -63) {
+    z = a3 + 126;
+  }
+  return (dim3){v3 >> 4, v2 >> 2, z >> 6};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_1x1_064_064_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_1x1_064_064_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -1582,12 +1362,13 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_1x1_128_128_032_fp16_fp16_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_1x1_128_128_032_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -1597,13 +1378,16 @@ dltss_fkinterface_nhwc_conv_1x1_128_128_032_fp16_fp16_GetGridDim(int a1, int a2)
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 127;
+  if (a3 < -127) {
+    z = a3 + 254;
+  }
+  return (dim3){v3 >> 4, v2 >> 3, z >> 7};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_1x1_128_128_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_1x1_128_128_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -1689,12 +1473,13 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_1x1_064_064_032_fp16_e5m3_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_1x1_064_064_032_fp16_e5m3_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 3;
   if (a1 < -3) {
@@ -1704,13 +1489,16 @@ dltss_fkinterface_nhwc_conv_1x1_064_064_032_fp16_e5m3_GetGridDim(int a1, int a2)
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 2) << 32);
+  z = a3 + 63;
+  if (a3 < -63) {
+    z = a3 + 126;
+  }
+  return (dim3){v3 >> 4, v2 >> 2, z >> 6};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_1x1_064_064_032_fp16_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_1x1_064_064_032_fp16_e5m3_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -1796,12 +1584,13 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_1x1_128_128_032_fp16_e5m3_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_1x1_128_128_032_fp16_e5m3_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -1811,13 +1600,16 @@ dltss_fkinterface_nhwc_conv_1x1_128_128_032_fp16_e5m3_GetGridDim(int a1, int a2)
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 127;
+  if (a3 < -127) {
+    z = a3 + 254;
+  }
+  return (dim3){v3 >> 4, v2 >> 3, z >> 7};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_1x1_128_128_032_fp16_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_1x1_128_128_032_fp16_e5m3_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -1903,12 +1695,13 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_064_032_064_fp16_fp16_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_064_032_064_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -1918,13 +1711,16 @@ dltss_fkinterface_nhwc_conv_3x3_064_032_064_fp16_fp16_GetGridDim(int a1, int a2)
   if (a2 < -7) {
     v3 = a2 + 14;
   }
-  return (unsigned int)(v3 >> 3) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 31;
+  if (a3 < -31) {
+    z = a3 + 62;
+  }
+  return (dim3){v3 >> 3, v2 >> 3, z >> 5};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_064_032_064_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_064_032_064_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -2010,12 +1806,13 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_064_064_032_fp16_fp16_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_064_064_032_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -2025,13 +1822,16 @@ dltss_fkinterface_nhwc_conv_3x3_064_064_032_fp16_fp16_GetGridDim(int a1, int a2)
   if (a2 < -7) {
     v3 = a2 + 14;
   }
-  return (unsigned int)(v3 >> 3) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 63;
+  if (a3 < -63) {
+    z = a3 + 126;
+  }
+  return (dim3){v3 >> 3, v2 >> 3, z >> 6};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_064_064_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_064_064_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -2117,12 +1917,13 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_064_064_064_fp16_fp16_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_064_064_064_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -2132,13 +1933,16 @@ dltss_fkinterface_nhwc_conv_3x3_064_064_064_fp16_fp16_GetGridDim(int a1, int a2)
   if (a2 < -7) {
     v3 = a2 + 14;
   }
-  return (unsigned int)(v3 >> 3) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 63;
+  if (a3 < -63) {
+    z = a3 + 126;
+  }
+  return (dim3){v3 >> 3, v2 >> 3, z >> 6};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_064_064_064_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_064_064_064_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -2224,12 +2028,13 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_128_032_032_fp16_fp16_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_032_032_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -2239,13 +2044,16 @@ dltss_fkinterface_nhwc_conv_3x3_128_032_032_fp16_fp16_GetGridDim(int a1, int a2)
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 31;
+  if (a3 < -31) {
+    z = a3 + 62;
+  }
+  return (dim3){v3 >> 4, v2 >> 3, z >> 5};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_128_032_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_032_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000040LL;
+  return (dim3){64, 1, 1};
 }
 
 __int64
@@ -2331,12 +2139,13 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_128_032_064_fp16_fp16_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_032_064_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -2346,13 +2155,16 @@ dltss_fkinterface_nhwc_conv_3x3_128_032_064_fp16_fp16_GetGridDim(int a1, int a2)
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 31;
+  if (a3 < -31) {
+    z = a3 + 62;
+  }
+  return (dim3){v3 >> 4, v2 >> 3, z >> 5};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_128_032_064_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_032_064_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -2438,12 +2250,13 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_128_064_032_fp16_fp16_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_064_032_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -2453,13 +2266,16 @@ dltss_fkinterface_nhwc_conv_3x3_128_064_032_fp16_fp16_GetGridDim(int a1, int a2)
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 63;
+  if (a3 < -63) {
+    z = a3 + 126;
+  }
+  return (dim3){v3 >> 4, v2 >> 3, z >> 6};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_128_064_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_064_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -2545,12 +2361,13 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_128_064_064_fp16_fp16_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_064_064_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -2560,13 +2377,16 @@ dltss_fkinterface_nhwc_conv_3x3_128_064_064_fp16_fp16_GetGridDim(int a1, int a2)
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 63;
+  if (a3 < -63) {
+    z = a3 + 126;
+  }
+  return (dim3){v3 >> 4, v2 >> 3, z >> 6};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_128_064_064_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_064_064_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -2652,12 +2472,13 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_128_128_032_fp16_fp16_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_128_032_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -2667,13 +2488,16 @@ dltss_fkinterface_nhwc_conv_3x3_128_128_032_fp16_fp16_GetGridDim(int a1, int a2)
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 127;
+  if (a3 < -127) {
+    z = a3 + 254;
+  }
+  return (dim3){v3 >> 4, v2 >> 3, z >> 7};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_128_128_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_128_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -2759,12 +2583,13 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_128_128_064_fp16_fp16_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_128_064_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -2774,13 +2599,16 @@ dltss_fkinterface_nhwc_conv_3x3_128_128_064_fp16_fp16_GetGridDim(int a1, int a2)
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 127;
+  if (a3 < -127) {
+    z = a3 + 254;
+  }
+  return (dim3){v3 >> 4, v2 >> 3, z >> 7};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_128_128_064_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_128_128_064_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
 __int64
@@ -2866,12 +2694,13 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_256_016_032_e5m3_fp16_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_016_032_e5m3_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 15;
   if (a1 < -15) {
@@ -2881,13 +2710,16 @@ dltss_fkinterface_nhwc_conv_3x3_256_016_032_e5m3_fp16_GetGridDim(int a1, int a2)
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 4) << 32);
+  z = a3 + 15;
+  if (a3 < -15) {
+    z = a3 + 30;
+  }
+  return (dim3){v3 >> 4, v2 >> 4, z >> 4};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_256_016_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_016_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -2973,9 +2805,9 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_256_024_032_e5m3_fp16_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_024_032_e5m3_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
@@ -2988,13 +2820,12 @@ dltss_fkinterface_nhwc_conv_3x3_256_024_032_e5m3_fp16_GetGridDim(int a1, int a2)
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 4) << 32);
+  return (dim3){v3 >> 4, v2 >> 4, (a3 + 23) / 24};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_256_024_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_024_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -3080,9 +2911,9 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_256_024_032_fp16_fp16_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_024_032_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
@@ -3095,13 +2926,12 @@ dltss_fkinterface_nhwc_conv_3x3_256_024_032_fp16_fp16_GetGridDim(int a1, int a2)
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 4) << 32);
+  return (dim3){v3 >> 4, v2 >> 4, (a3 + 23) / 24};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_256_024_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_024_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -3187,12 +3017,13 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_256_032_032_e5m3_e5m3_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_032_032_e5m3_e5m3_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 15;
   if (a1 < -15) {
@@ -3202,13 +3033,16 @@ dltss_fkinterface_nhwc_conv_3x3_256_032_032_e5m3_e5m3_GetGridDim(int a1, int a2)
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 4) << 32);
+  z = a3 + 31;
+  if (a3 < -31) {
+    z = a3 + 62;
+  }
+  return (dim3){v3 >> 4, v2 >> 4, z >> 5};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_256_032_032_e5m3_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_032_032_e5m3_e5m3_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -3294,12 +3128,13 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_256_032_032_e5m3_fp16_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_032_032_e5m3_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 15;
   if (a1 < -15) {
@@ -3309,13 +3144,16 @@ dltss_fkinterface_nhwc_conv_3x3_256_032_032_e5m3_fp16_GetGridDim(int a1, int a2)
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 4) << 32);
+  z = a3 + 31;
+  if (a3 < -31) {
+    z = a3 + 62;
+  }
+  return (dim3){v3 >> 4, v2 >> 4, z >> 5};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_256_032_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_032_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -3401,12 +3239,13 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_256_032_032_fp16_fp16_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_032_032_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 15;
   if (a1 < -15) {
@@ -3416,13 +3255,16 @@ dltss_fkinterface_nhwc_conv_3x3_256_032_032_fp16_fp16_GetGridDim(int a1, int a2)
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 4) << 32);
+  z = a3 + 31;
+  if (a3 < -31) {
+    z = a3 + 62;
+  }
+  return (dim3){v3 >> 4, v2 >> 4, z >> 5};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_256_032_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_032_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -3508,12 +3350,13 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_256_064_032_fp16_e5m3_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_064_032_fp16_e5m3_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 15;
   if (a1 < -15) {
@@ -3523,13 +3366,16 @@ dltss_fkinterface_nhwc_conv_3x3_256_064_032_fp16_e5m3_GetGridDim(int a1, int a2)
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 4) << 32);
+  z = a3 + 63;
+  if (a3 < -63) {
+    z = a3 + 126;
+  }
+  return (dim3){v3 >> 4, v2 >> 4, z >> 6};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_256_064_032_fp16_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_064_032_fp16_e5m3_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -3615,12 +3461,13 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_256_064_032_fp16_fp16_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_064_032_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 15;
   if (a1 < -15) {
@@ -3630,13 +3477,16 @@ dltss_fkinterface_nhwc_conv_3x3_256_064_032_fp16_fp16_GetGridDim(int a1, int a2)
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 4) << 32);
+  z = a3 + 63;
+  if (a3 < -63) {
+    z = a3 + 126;
+  }
+  return (dim3){v3 >> 4, v2 >> 4, z >> 6};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_256_064_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_064_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -3722,12 +3572,13 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_256_128_032_fp16_fp16_GetGridDim(int a1, int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_128_032_fp16_fp16_GetGridDim(int a1,
+                                                                      int a2,
+                                                                      int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 15;
   if (a1 < -15) {
@@ -3737,13 +3588,16 @@ dltss_fkinterface_nhwc_conv_3x3_256_128_032_fp16_fp16_GetGridDim(int a1, int a2)
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 4) << 32);
+  z = a3 + 127;
+  if (a3 < -127) {
+    z = a3 + 254;
+  }
+  return (dim3){v3 >> 4, v2 >> 4, z >> 7};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_256_128_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_256_128_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
 __int64
@@ -3829,13 +3683,12 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_128_064_032_fp16_fp16_GetGridDim(
-    int a1, int a2)
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_128_064_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -3845,15 +3698,16 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_128_064_032_fp16_fp16_GetGrid
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 63;
+  if (a3 < -63) {
+    z = a3 + 126;
+  }
+  return (dim3){v3 >> 4, v2 >> 3, z >> 6};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_128_064_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_128_064_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -3889,13 +3743,12 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_128_064_032_fp16_fp16_Launch(
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_128_128_032_fp16_fp16_GetGridDim(
-    int a1, int a2)
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_128_128_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -3905,15 +3758,16 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_128_128_032_fp16_fp16_GetGrid
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 127;
+  if (a3 < -127) {
+    z = a3 + 254;
+  }
+  return (dim3){v3 >> 4, v2 >> 3, z >> 7};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_128_128_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_128_128_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -3949,13 +3803,12 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_128_128_032_fp16_fp16_Launch(
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_3x3_128_128_008_fp16_fp16_GetGridDim(
-    int a1, int a2)
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_3x3_128_128_008_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -3965,15 +3818,16 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_3x3_128_128_008_fp16_fp16_GetGrid
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 127;
+  if (a3 < -127) {
+    z = a3 + 254;
+  }
+  return (dim3){v3 >> 4, v2 >> 3, z >> 7};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_3x3_128_128_008_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_3x3_128_128_008_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -4009,13 +3863,12 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_3x3_128_128_008_fp16_fp16_Launch(
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_128_128_032_fp16_fp16_GetGridDim(
-    int a1, int a2)
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_128_128_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -4025,15 +3878,16 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_128_128_032_fp16_fp16_GetGridD
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 127;
+  if (a3 < -127) {
+    z = a3 + 254;
+  }
+  return (dim3){v3 >> 4, v2 >> 3, z >> 7};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_128_128_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_128_128_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -4120,13 +3974,12 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_064_032_fp16_fp16_GetGridDim(
-    int a1, int a2)
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_064_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -4136,15 +3989,16 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_064_032_fp16_fp16_GetGridD
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 63;
+  if (a3 < -63) {
+    z = a3 + 126;
+  }
+  return (dim3){v3 >> 4, v2 >> 3, z >> 6};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_064_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_064_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -4231,10 +4085,8 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_096_032_fp16_fp16_GetGridDim(
-    int a1, int a2)
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_096_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v2;
   int v3;
@@ -4247,15 +4099,12 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_096_032_fp16_fp16_GetGridD
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  return (dim3){v3 >> 4, v2 >> 3, (a3 + 95) / 96};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_096_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_096_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -4342,13 +4191,12 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_128_032_fp16_fp16_GetGridDim(
-    int a1, int a2)
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_128_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 7;
   if (a1 < -7) {
@@ -4358,15 +4206,16 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_128_032_fp16_fp16_GetGridD
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 3) << 32);
+  z = a3 + 127;
+  if (a3 < -127) {
+    z = a3 + 254;
+  }
+  return (dim3){v3 >> 4, v2 >> 3, z >> 7};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_128_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_128_128_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -4453,13 +4302,12 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_e5m3_e5m3_GetGridDim(
-    int a1, int a2)
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_e5m3_e5m3_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 15;
   if (a1 < -15) {
@@ -4469,15 +4317,16 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_e5m3_e5m3_GetGridD
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 4) << 32);
+  z = a3 + 31;
+  if (a3 < -31) {
+    z = a3 + 62;
+  }
+  return (dim3){v3 >> 4, v2 >> 4, z >> 5};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_e5m3_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_e5m3_e5m3_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -4564,13 +4413,12 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_e5m3_fp16_GetGridDim(
-    int a1, int a2)
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_e5m3_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 15;
   if (a1 < -15) {
@@ -4580,15 +4428,16 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_e5m3_fp16_GetGridD
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 4) << 32);
+  z = a3 + 31;
+  if (a3 < -31) {
+    z = a3 + 62;
+  }
+  return (dim3){v3 >> 4, v2 >> 4, z >> 5};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -4675,13 +4524,12 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_fp16_fp16_GetGridDim(
-    int a1, int a2)
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v2;
   int v3;
+  int z;
 
   v2 = a1 + 15;
   if (a1 < -15) {
@@ -4691,15 +4539,16 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_fp16_fp16_GetGridD
   if (a2 < -15) {
     v3 = a2 + 30;
   }
-  return (unsigned int)(v3 >> 4) |
-         ((unsigned __int64)(unsigned int)(v2 >> 4) << 32);
+  z = a3 + 31;
+  if (a3 < -31) {
+    z = a3 + 62;
+  }
+  return (dim3){v3 >> 4, v2 >> 4, z >> 5};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_256_032_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -4786,26 +4635,26 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_192_064_032_fp16_fp16_GetGridDim(
-    int a1, int a2)
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_192_064_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v2;
+  int z;
 
   v2 = a2 + 15;
   if (a2 < -15) {
     v2 = a2 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)((a1 + 11) / 12) << 32);
+  z = a3 + 63;
+  if (a3 < -63) {
+    z = a3 + 126;
+  }
+  return (dim3){v2 >> 4, (a1 + 11) / 12, z >> 6};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_192_064_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_192_064_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -4892,11 +4741,8 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_conv_1x1_pool_256_064_032_e5m3_e5m3_GetGridDim(int a1,
-                                                                       int a2,
-                                                                       int a3)
+dim3 dltss_fkinterface_nchw8_conv_1x1_pool_256_064_032_e5m3_e5m3_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -4918,15 +4764,12 @@ dltss_fkinterface_nchw8_conv_1x1_pool_256_064_032_e5m3_e5m3_GetGridDim(int a1,
   if (a3 < -63) {
     v6 = a3 + 126;
   }
-  return (unsigned int)(v6 >> 6) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 6, v7 * v5, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_conv_1x1_pool_256_064_032_e5m3_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_conv_1x1_pool_256_064_032_e5m3_e5m3_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 _DWORD*
@@ -4993,11 +4836,8 @@ dltss_fkinterface_nchw8_conv_1x1_pool_256_064_032_e5m3_e5m3_Launch(__int64 a1,
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_conv_1x1_pool_256_064_032_fp16_fp16_GetGridDim(int a1,
-                                                                       int a2,
-                                                                       int a3)
+dim3 dltss_fkinterface_nchw8_conv_1x1_pool_256_064_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -5019,15 +4859,12 @@ dltss_fkinterface_nchw8_conv_1x1_pool_256_064_032_fp16_fp16_GetGridDim(int a1,
   if (a3 < -63) {
     v6 = a3 + 126;
   }
-  return (unsigned int)(v6 >> 6) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 6, v7 * v5, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_conv_1x1_pool_256_064_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_conv_1x1_pool_256_064_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 _DWORD*
@@ -5094,11 +4931,8 @@ dltss_fkinterface_nchw8_conv_1x1_pool_256_064_032_fp16_fp16_Launch(__int64 a1,
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_conv_3x3_pool_064_064_008_e5m3_fp16_GetGridDim(int a1,
-                                                                       int a2,
-                                                                       int a3)
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_064_064_008_e5m3_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -5120,15 +4954,12 @@ dltss_fkinterface_nchw8_conv_3x3_pool_064_064_008_e5m3_fp16_GetGridDim(int a1,
   if (a3 < -63) {
     v6 = a3 + 126;
   }
-  return (unsigned int)(v6 >> 6) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 6, v7 * v5, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_conv_3x3_pool_064_064_008_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_064_064_008_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 _DWORD*
@@ -5195,11 +5026,8 @@ dltss_fkinterface_nchw8_conv_3x3_pool_064_064_008_e5m3_fp16_Launch(__int64 a1,
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_conv_3x3_pool_064_064_008_fp16_fp16_GetGridDim(int a1,
-                                                                       int a2,
-                                                                       int a3)
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_064_064_008_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -5221,15 +5049,12 @@ dltss_fkinterface_nchw8_conv_3x3_pool_064_064_008_fp16_fp16_GetGridDim(int a1,
   if (a3 < -63) {
     v6 = a3 + 126;
   }
-  return (unsigned int)(v6 >> 6) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 6, v7 * v5, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_conv_3x3_pool_064_064_008_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_064_064_008_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 _DWORD*
@@ -5296,11 +5121,8 @@ dltss_fkinterface_nchw8_conv_3x3_pool_064_064_008_fp16_fp16_Launch(__int64 a1,
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_conv_3x3_pool_128_064_008_e5m3_fp16_GetGridDim(int a1,
-                                                                       int a2,
-                                                                       int a3)
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_128_064_008_e5m3_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -5322,15 +5144,12 @@ dltss_fkinterface_nchw8_conv_3x3_pool_128_064_008_e5m3_fp16_GetGridDim(int a1,
   if (a3 < -63) {
     v6 = a3 + 126;
   }
-  return (unsigned int)(v6 >> 6) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 6, v7 * v5, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_conv_3x3_pool_128_064_008_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_128_064_008_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 _DWORD*
@@ -5461,11 +5280,8 @@ _DWORD* dltss_fast_kernels_3d30(__int64 a1, int a2)
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_conv_3x3_pool_128_064_008_fp16_fp16_GetGridDim(int a1,
-                                                                       int a2,
-                                                                       int a3)
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_128_064_008_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -5487,15 +5303,12 @@ dltss_fkinterface_nchw8_conv_3x3_pool_128_064_008_fp16_fp16_GetGridDim(int a1,
   if (a3 < -63) {
     v6 = a3 + 126;
   }
-  return (unsigned int)(v6 >> 6) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 6, v7 * v5, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_conv_3x3_pool_128_064_008_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_128_064_008_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 _DWORD*
@@ -5562,11 +5375,8 @@ dltss_fkinterface_nchw8_conv_3x3_pool_128_064_008_fp16_fp16_Launch(__int64 a1,
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_conv_3x3_pool_512_032_008_fp16_e5m3_GetGridDim(int a1,
-                                                                       int a2,
-                                                                       int a3)
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_512_032_008_fp16_e5m3_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -5588,15 +5398,12 @@ dltss_fkinterface_nchw8_conv_3x3_pool_512_032_008_fp16_e5m3_GetGridDim(int a1,
   if (a3 < -31) {
     v6 = a3 + 62;
   }
-  return (unsigned int)(v6 >> 5) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 5, v7 * v5, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_conv_3x3_pool_512_032_008_fp16_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_512_032_008_fp16_e5m3_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
 _DWORD*
@@ -5663,11 +5470,8 @@ dltss_fkinterface_nchw8_conv_3x3_pool_512_032_008_fp16_e5m3_Launch(__int64 a1,
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_conv_3x3_pool_512_032_008_fp16_fp16_GetGridDim(int a1,
-                                                                       int a2,
-                                                                       int a3)
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_512_032_008_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -5689,15 +5493,12 @@ dltss_fkinterface_nchw8_conv_3x3_pool_512_032_008_fp16_fp16_GetGridDim(int a1,
   if (a3 < -31) {
     v6 = a3 + 62;
   }
-  return (unsigned int)(v6 >> 5) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 5, v7 * v5, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_conv_3x3_pool_512_032_008_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_512_032_008_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
 _DWORD*
@@ -5764,9 +5565,7 @@ dltss_fkinterface_nchw8_conv_3x3_pool_512_032_008_fp16_fp16_Launch(__int64 a1,
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_conv_3x3_pool_conv_1x1_pool_512_032_008_fp16_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_conv_1x1_pool_512_032_008_fp16_e5m3_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -5780,14 +5579,12 @@ dltss_fkinterface_nchw8_conv_3x3_pool_conv_1x1_pool_512_032_008_fp16_e5m3_GetGri
   if (a2 < -7) {
     v3 = a2 + 14;
   }
-  return ((unsigned __int64)(unsigned int)((v3 >> 3) * (v2 >> 2)) << 32) | 1;
+  return (dim3){1, (v3 >> 3) * (v2 >> 2), 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_conv_3x3_pool_conv_1x1_pool_512_032_008_fp16_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_conv_1x1_pool_512_032_008_fp16_e5m3_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
 _DWORD*
@@ -5849,9 +5646,7 @@ dltss_fkinterface_nchw8_conv_3x3_pool_conv_1x1_pool_512_032_008_fp16_e5m3_Launch
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_conv_3x3_pool_conv_1x1_pool_512_032_008_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_conv_1x1_pool_512_032_008_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -5865,21 +5660,16 @@ dltss_fkinterface_nchw8_conv_3x3_pool_conv_1x1_pool_512_032_008_fp16_fp16_GetGri
   if (a2 < -7) {
     v3 = a2 + 14;
   }
-  return ((unsigned __int64)(unsigned int)((v3 >> 3) * (v2 >> 2)) << 32) | 1;
+  return (dim3){1, (v3 >> 3) * (v2 >> 2), 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_conv_3x3_pool_conv_1x1_pool_512_032_008_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_conv_3x3_pool_conv_1x1_pool_512_032_008_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_1x1_pool_256_064_032_e5m3_e5m3_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3)
+dim3 dltss_fkinterface_nhwc_conv_1x1_pool_256_064_032_e5m3_e5m3_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -5901,13 +5691,12 @@ dltss_fkinterface_nhwc_conv_1x1_pool_256_064_032_e5m3_e5m3_GetGridDim(int a1,
   if (a3 < -63) {
     v6 = a3 + 126;
   }
-  return (unsigned int)(v6 >> 6) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 6, v7 * v5, 1};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_1x1_pool_256_064_032_e5m3_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_1x1_pool_256_064_032_e5m3_e5m3_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 _DWORD*
@@ -6002,7 +5791,9 @@ dltss_fkinterface_nhwc_conv_1x1_pool_256_064_032_e5m3_e5m3_Launch(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 64 - 2LL * (int)v13 * v14;
+  // The original multiplies in 32 bits and sign extends the product.
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      64 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = v13 + 31;
   v4 = (int)v13 < -31;
   v23 = v13 + 62;
@@ -6015,11 +5806,8 @@ LABEL_14:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_1x1_pool_256_064_032_fp16_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3)
+dim3 dltss_fkinterface_nhwc_conv_1x1_pool_256_064_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -6041,13 +5829,12 @@ dltss_fkinterface_nhwc_conv_1x1_pool_256_064_032_fp16_fp16_GetGridDim(int a1,
   if (a3 < -63) {
     v6 = a3 + 126;
   }
-  return (unsigned int)(v6 >> 6) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 6, v7 * v5, 1};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_1x1_pool_256_064_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_1x1_pool_256_064_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 _DWORD*
@@ -6139,7 +5926,8 @@ dltss_fkinterface_nhwc_conv_1x1_pool_256_064_032_fp16_fp16_Launch(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 64 - 2LL * (int)v13 * v14;
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      64 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = v13 + 31;
   v4 = (int)v13 < -31;
   v23 = v13 + 62;
@@ -6242,7 +6030,8 @@ _DWORD* dltss_fast_kernels_45c0(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 64 - 2LL * (int)v13 * v14;
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      64 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = v13 + 31;
   v4 = (int)v13 < -31;
   v23 = v13 + 62;
@@ -6255,11 +6044,8 @@ LABEL_14:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_128_096_032_e5m3_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3)
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_096_032_e5m3_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -6272,13 +6058,12 @@ dltss_fkinterface_nhwc_conv_3x3_pool_128_096_032_e5m3_fp16_GetGridDim(int a1,
   if (a2 < -7) {
     v4 = a2 + 14;
   }
-  return (unsigned int)((a3 + 95) / 96) |
-         ((unsigned __int64)(unsigned int)((v4 >> 3) * (v3 >> 2)) << 32);
+  return (dim3){(a3 + 95) / 96, (v4 >> 3) * (v3 >> 2), 1};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_pool_128_096_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_096_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 _DWORD*
@@ -6373,7 +6158,8 @@ dltss_fkinterface_nhwc_conv_3x3_pool_128_096_032_e5m3_fp16_Launch(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 64 - 2LL * (int)v13 * v14;
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      64 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = v13 + 31;
   v4 = (int)v13 < -31;
   v23 = v13 + 62;
@@ -6386,11 +6172,8 @@ LABEL_14:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_128_096_032_fp16_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3)
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_096_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -6403,13 +6186,12 @@ dltss_fkinterface_nhwc_conv_3x3_pool_128_096_032_fp16_fp16_GetGridDim(int a1,
   if (a2 < -7) {
     v4 = a2 + 14;
   }
-  return (unsigned int)((a3 + 95) / 96) |
-         ((unsigned __int64)(unsigned int)((v4 >> 3) * (v3 >> 2)) << 32);
+  return (dim3){(a3 + 95) / 96, (v4 >> 3) * (v3 >> 2), 1};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_pool_128_096_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_096_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 _DWORD*
@@ -6501,7 +6283,8 @@ dltss_fkinterface_nhwc_conv_3x3_pool_128_096_032_fp16_fp16_Launch(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 64 - 2LL * (int)v13 * v14;
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      64 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = v13 + 31;
   v4 = (int)v13 < -31;
   v23 = v13 + 62;
@@ -6604,7 +6387,8 @@ _DWORD* dltss_fast_kernels_4900(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 64 - 2LL * (int)v13 * v14;
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      64 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = v13 + 31;
   v4 = (int)v13 < -31;
   v23 = v13 + 62;
@@ -6617,11 +6401,8 @@ LABEL_14:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_128_128_032_e5m3_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3)
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_128_032_e5m3_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -6643,20 +6424,16 @@ dltss_fkinterface_nhwc_conv_3x3_pool_128_128_032_e5m3_fp16_GetGridDim(int a1,
   if (a3 < -127) {
     v6 = a3 + 254;
   }
-  return (unsigned int)(v6 >> 7) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 7, v7 * v5, 1};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_pool_128_128_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_128_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_128_128_032_fp16_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3)
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_128_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -6678,13 +6455,12 @@ dltss_fkinterface_nhwc_conv_3x3_pool_128_128_032_fp16_fp16_GetGridDim(int a1,
   if (a3 < -127) {
     v6 = a3 + 254;
   }
-  return (unsigned int)(v6 >> 7) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 7, v7 * v5, 1};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_pool_128_128_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_128_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 _DWORD*
@@ -6776,7 +6552,8 @@ dltss_fkinterface_nhwc_conv_3x3_pool_128_128_032_fp16_fp16_Launch(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 64 - 2LL * (int)v13 * v14;
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      64 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = v13 + 31;
   v4 = (int)v13 < -31;
   v23 = v13 + 62;
@@ -6879,7 +6656,8 @@ _DWORD* dltss_fast_kernels_4c00(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 64 - 2LL * (int)v13 * v14;
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      64 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = v13 + 31;
   v4 = (int)v13 < -31;
   v23 = v13 + 62;
@@ -6892,11 +6670,8 @@ LABEL_14:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_128_064_032_e5m3_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3)
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_064_032_e5m3_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -6918,13 +6693,12 @@ dltss_fkinterface_nhwc_conv_3x3_pool_128_064_032_e5m3_fp16_GetGridDim(int a1,
   if (a3 < -63) {
     v6 = a3 + 126;
   }
-  return (unsigned int)(v6 >> 6) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 6, v7 * v5, 1};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_pool_128_064_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_064_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 _DWORD*
@@ -7016,7 +6790,8 @@ dltss_fkinterface_nhwc_conv_3x3_pool_128_064_032_e5m3_fp16_Launch(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 64 - 2LL * (int)v13 * v14;
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      64 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = v13 + 31;
   v4 = (int)v13 < -31;
   v23 = v13 + 62;
@@ -7119,7 +6894,8 @@ _DWORD* dltss_fast_kernels_4d80(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 64 - 2LL * (int)v13 * v14;
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      64 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = v13 + 31;
   v4 = (int)v13 < -31;
   v23 = v13 + 62;
@@ -7132,11 +6908,8 @@ LABEL_14:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_128_064_032_fp16_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3)
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_064_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -7158,13 +6931,12 @@ dltss_fkinterface_nhwc_conv_3x3_pool_128_064_032_fp16_fp16_GetGridDim(int a1,
   if (a3 < -63) {
     v6 = a3 + 126;
   }
-  return (unsigned int)(v6 >> 6) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 6, v7 * v5, 1};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_pool_128_064_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_064_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 _DWORD*
@@ -7256,7 +7028,8 @@ dltss_fkinterface_nhwc_conv_3x3_pool_128_064_032_fp16_fp16_Launch(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 64 - 2LL * (int)v13 * v14;
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      64 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = v13 + 31;
   v4 = (int)v13 < -31;
   v23 = v13 + 62;
@@ -7269,11 +7042,8 @@ LABEL_14:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_064_064_032_e5m3_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3)
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_064_064_032_e5m3_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -7295,20 +7065,16 @@ dltss_fkinterface_nhwc_conv_3x3_pool_064_064_032_e5m3_fp16_GetGridDim(int a1,
   if (a3 < -63) {
     v6 = a3 + 126;
   }
-  return (unsigned int)(v6 >> 6) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 6, v7 * v5, 1};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_pool_064_064_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_064_064_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_064_064_032_fp16_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3)
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_064_064_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -7330,13 +7096,12 @@ dltss_fkinterface_nhwc_conv_3x3_pool_064_064_032_fp16_fp16_GetGridDim(int a1,
   if (a3 < -63) {
     v6 = a3 + 126;
   }
-  return (unsigned int)(v6 >> 6) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 6, v7 * v5, 1};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_pool_064_064_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_064_064_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 _DWORD*
@@ -7431,7 +7196,8 @@ dltss_fkinterface_nhwc_conv_3x3_pool_064_064_032_fp16_fp16_Launch(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 64 - 2LL * (int)v13 * v14;
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      64 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = v13 + 31;
   v4 = (int)v13 < -31;
   v23 = v13 + 62;
@@ -7444,11 +7210,8 @@ LABEL_14:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_256_032_024_fp16_e5m3_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3)
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_256_032_024_fp16_e5m3_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -7470,13 +7233,12 @@ dltss_fkinterface_nhwc_conv_3x3_pool_256_032_024_fp16_e5m3_GetGridDim(int a1,
   if (a3 < -31) {
     v6 = a3 + 62;
   }
-  return (unsigned int)(v6 >> 5) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 5, v7 * v5, 1};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_pool_256_032_024_fp16_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_256_032_024_fp16_e5m3_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 _DWORD*
@@ -7568,7 +7330,8 @@ dltss_fkinterface_nhwc_conv_3x3_pool_256_032_024_fp16_e5m3_Launch(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 64 - 2LL * (int)v13 * v14;
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      64 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = v13 + 31;
   v4 = (int)v13 < -31;
   v23 = v13 + 62;
@@ -7671,7 +7434,8 @@ _DWORD* dltss_fast_kernels_5380(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 64 - 2LL * (int)v13 * v14;
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      64 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = v13 + 31;
   v4 = (int)v13 < -31;
   v23 = v13 + 62;
@@ -7684,11 +7448,8 @@ LABEL_14:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_256_032_024_fp16_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3)
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_256_032_024_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -7710,13 +7471,12 @@ dltss_fkinterface_nhwc_conv_3x3_pool_256_032_024_fp16_fp16_GetGridDim(int a1,
   if (a3 < -31) {
     v6 = a3 + 62;
   }
-  return (unsigned int)(v6 >> 5) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 5, v7 * v5, 1};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_pool_256_032_024_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_256_032_024_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 _DWORD*
@@ -7808,7 +7568,8 @@ dltss_fkinterface_nhwc_conv_3x3_pool_256_032_024_fp16_fp16_Launch(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 64 - 2LL * (int)v13 * v14;
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      64 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = v13 + 31;
   v4 = (int)v13 < -31;
   v23 = v13 + 62;
@@ -7911,7 +7672,8 @@ _DWORD* dltss_fast_kernels_5500(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 64 - 2LL * (int)v13 * v14;
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      64 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = v13 + 31;
   v4 = (int)v13 < -31;
   v23 = v13 + 62;
@@ -7924,11 +7686,8 @@ LABEL_14:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_128_032_032_fp16_e5m3_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3)
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_032_032_fp16_e5m3_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -7950,13 +7709,12 @@ dltss_fkinterface_nhwc_conv_3x3_pool_128_032_032_fp16_e5m3_GetGridDim(int a1,
   if (a3 < -31) {
     v6 = a3 + 62;
   }
-  return (unsigned int)(v6 >> 5) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 5, v7 * v5, 1};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_pool_128_032_032_fp16_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_032_032_fp16_e5m3_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 _DWORD*
@@ -8048,7 +7806,8 @@ dltss_fkinterface_nhwc_conv_3x3_pool_128_032_032_fp16_e5m3_Launch(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 64 - 2LL * (int)v13 * v14;
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      64 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = v13 + 31;
   v4 = (int)v13 < -31;
   v23 = v13 + 62;
@@ -8151,7 +7910,8 @@ _DWORD* dltss_fast_kernels_5680(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 64 - 2LL * (int)v13 * v14;
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      64 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = v13 + 31;
   v4 = (int)v13 < -31;
   v23 = v13 + 62;
@@ -8164,11 +7924,8 @@ LABEL_14:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_128_032_032_fp16_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3)
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_032_032_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -8190,13 +7947,12 @@ dltss_fkinterface_nhwc_conv_3x3_pool_128_032_032_fp16_fp16_GetGridDim(int a1,
   if (a3 < -31) {
     v6 = a3 + 62;
   }
-  return (unsigned int)(v6 >> 5) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 5, v7 * v5, 1};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_pool_128_032_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_032_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 _DWORD*
@@ -8291,7 +8047,8 @@ dltss_fkinterface_nhwc_conv_3x3_pool_128_032_032_fp16_fp16_Launch(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 64 - 2LL * (int)v13 * v14;
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      64 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = v13 + 31;
   v4 = (int)v13 < -31;
   v23 = v13 + 62;
@@ -8304,11 +8061,8 @@ LABEL_14:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_128_032_040_fp16_e5m3_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3)
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_032_040_fp16_e5m3_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -8330,13 +8084,12 @@ dltss_fkinterface_nhwc_conv_3x3_pool_128_032_040_fp16_e5m3_GetGridDim(int a1,
   if (a3 < -31) {
     v6 = a3 + 62;
   }
-  return (unsigned int)(v6 >> 5) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 5, v7 * v5, 1};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_pool_128_032_040_fp16_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_032_040_fp16_e5m3_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 _DWORD*
@@ -8426,7 +8179,8 @@ dltss_fkinterface_nhwc_conv_3x3_pool_128_032_040_fp16_e5m3_Launch(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 80 - 2LL * (int)v13 * v14;
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      80 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = ((int)v13 + 39) / 40 - 1;
   *(_DWORD*)(a1 + 352) = v22;
   *(_DWORD*)(a1 + 356) = 40 * v22;
@@ -8521,18 +8275,16 @@ _DWORD* dltss_fast_kernels_5980(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 80 - 2LL * (int)v13 * v14;
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      80 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = ((int)v13 + 39) / 40 - 1;
   *(_DWORD*)(a1 + 352) = v22;
   *(_DWORD*)(a1 + 356) = 40 * v22;
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_128_032_040_fp16_fp16_GetGridDim(int a1,
-                                                                      int a2,
-                                                                      int a3)
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_032_040_fp16_fp16_GetGridDim(
+    int a1, int a2, int a3)
 {
   int v3;
   int v4;
@@ -8554,13 +8306,12 @@ dltss_fkinterface_nhwc_conv_3x3_pool_128_032_040_fp16_fp16_GetGridDim(int a1,
   if (a3 < -31) {
     v6 = a3 + 62;
   }
-  return (unsigned int)(v6 >> 5) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 5, v7 * v5, 1};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_pool_128_032_040_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_128_032_040_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 _DWORD*
@@ -8653,17 +8404,16 @@ dltss_fkinterface_nhwc_conv_3x3_pool_128_032_040_fp16_fp16_Launch(__int64 a1)
     }
   }
 LABEL_14:
-  *(_QWORD*)(a1 + 8LL * v14 + 168) = 80 - 2LL * (int)v13 * v14;
+  *(_QWORD*)(a1 + 8LL * v14 + 168) =
+      80 - 2LL * (int)((unsigned int)v13 * (unsigned int)v14);
   v22 = ((int)v13 + 39) / 40 - 1;
   *(_DWORD*)(a1 + 352) = v22;
   *(_DWORD*)(a1 + 356) = 40 * v22;
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_512_032_016_fp16_e5m3_GetGridDim(int a1,
-                                                                      int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_512_032_016_fp16_e5m3_GetGridDim(
+    int a1, int a2)
 {
   int v2;
 
@@ -8671,13 +8421,12 @@ dltss_fkinterface_nhwc_conv_3x3_pool_512_032_016_fp16_e5m3_GetGridDim(int a1,
   if (a1 < -3) {
     v2 = a1 + 6;
   }
-  return ((unsigned __int64)(unsigned int)((v2 >> 2) * (a2 + 15) / 16) << 32) |
-         1;
+  return (dim3){1, (v2 >> 2) * (a2 + 15) / 16, 1};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_pool_512_032_016_fp16_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_512_032_016_fp16_e5m3_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
 _DWORD*
@@ -8738,10 +8487,8 @@ dltss_fkinterface_nhwc_conv_3x3_pool_512_032_016_fp16_e5m3_Launch(__int64 a1,
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_512_032_016_fp16_fp16_GetGridDim(int a1,
-                                                                      int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_512_032_016_fp16_fp16_GetGridDim(
+    int a1, int a2)
 {
   int v2;
 
@@ -8749,13 +8496,12 @@ dltss_fkinterface_nhwc_conv_3x3_pool_512_032_016_fp16_fp16_GetGridDim(int a1,
   if (a1 < -3) {
     v2 = a1 + 6;
   }
-  return ((unsigned __int64)(unsigned int)((v2 >> 2) * (a2 + 15) / 16) << 32) |
-         1;
+  return (dim3){1, (v2 >> 2) * (a2 + 15) / 16, 1};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_pool_512_032_016_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_512_032_016_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
 _DWORD*
@@ -8816,10 +8562,8 @@ dltss_fkinterface_nhwc_conv_3x3_pool_512_032_016_fp16_fp16_Launch(__int64 a1,
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_512_032_024_fp16_e5m3_GetGridDim(int a1,
-                                                                      int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_512_032_024_fp16_e5m3_GetGridDim(
+    int a1, int a2)
 {
   int v2;
 
@@ -8827,13 +8571,12 @@ dltss_fkinterface_nhwc_conv_3x3_pool_512_032_024_fp16_e5m3_GetGridDim(int a1,
   if (a1 < -3) {
     v2 = a1 + 6;
   }
-  return ((unsigned __int64)(unsigned int)((v2 >> 2) * (a2 + 15) / 16) << 32) |
-         1;
+  return (dim3){1, (v2 >> 2) * (a2 + 15) / 16, 1};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_pool_512_032_024_fp16_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_512_032_024_fp16_e5m3_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
 _DWORD*
@@ -8882,10 +8625,8 @@ dltss_fkinterface_nhwc_conv_3x3_pool_512_032_024_fp16_e5m3_Launch(__int64 a1)
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_512_032_024_fp16_fp16_GetGridDim(int a1,
-                                                                      int a2)
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_512_032_024_fp16_fp16_GetGridDim(
+    int a1, int a2)
 {
   int v2;
 
@@ -8893,13 +8634,12 @@ dltss_fkinterface_nhwc_conv_3x3_pool_512_032_024_fp16_fp16_GetGridDim(int a1,
   if (a1 < -3) {
     v2 = a1 + 6;
   }
-  return ((unsigned __int64)(unsigned int)((v2 >> 2) * (a2 + 15) / 16) << 32) |
-         1;
+  return (dim3){1, (v2 >> 2) * (a2 + 15) / 16, 1};
 }
 
-__int64 dltss_fkinterface_nhwc_conv_3x3_pool_512_032_024_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_512_032_024_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
 _DWORD*
@@ -8948,9 +8688,7 @@ dltss_fkinterface_nhwc_conv_3x3_pool_512_032_024_fp16_fp16_Launch(__int64 a1)
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_256_064_024_fp16_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_256_064_024_fp16_e5m3_GetGridDim(
     int a1, int a2, int a3)
 {
   int v3;
@@ -8973,15 +8711,12 @@ dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_256_064_024_fp16_e5m3_GetGrid
   if (a3 < -31) {
     v6 = a3 + 62;
   }
-  return (unsigned int)(v6 >> 5) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 5, v7 * v5, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_256_064_024_fp16_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_256_064_024_fp16_e5m3_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
 _DWORD*
@@ -9141,7 +8876,8 @@ dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_256_064_024_fp16_e5m3_Launch(
     }
   }
 LABEL_16:
-  *(_QWORD*)(a1 + 8LL * v24 + 240) = 64 - 2LL * (int)v23 * v24;
+  *(_QWORD*)(a1 + 8LL * v24 + 240) =
+      64 - 2LL * (int)((unsigned int)v23 * (unsigned int)v24);
   v32 = v23 + 31;
   v6 = (int)v23 < -31;
   v33 = v23 + 62;
@@ -9152,9 +8888,7 @@ LABEL_16:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_256_064_024_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_256_064_024_fp16_fp16_GetGridDim(
     int a1, int a2, int a3)
 {
   int v3;
@@ -9177,15 +8911,12 @@ dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_256_064_024_fp16_fp16_GetGrid
   if (a3 < -31) {
     v6 = a3 + 62;
   }
-  return (unsigned int)(v6 >> 5) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 5, v7 * v5, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_256_064_024_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_256_064_024_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
 _DWORD*
@@ -9315,7 +9046,8 @@ dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_256_064_024_fp16_fp16_Launch(
     }
   }
 LABEL_16:
-  *(_QWORD*)(a1 + 8LL * v24 + 240) = 64 - 2LL * (int)v23 * v24;
+  *(_QWORD*)(a1 + 8LL * v24 + 240) =
+      64 - 2LL * (int)((unsigned int)v23 * (unsigned int)v24);
   v32 = v23 + 31;
   v6 = (int)v23 < -31;
   v33 = v23 + 62;
@@ -9453,7 +9185,8 @@ _DWORD* dltss_fast_kernels_62e0(__int64 a1)
     }
   }
 LABEL_16:
-  *(_QWORD*)(a1 + 8LL * v24 + 240) = 64 - 2LL * (int)v23 * v24;
+  *(_QWORD*)(a1 + 8LL * v24 + 240) =
+      64 - 2LL * (int)((unsigned int)v23 * (unsigned int)v24);
   v32 = v23 + 31;
   v6 = (int)v23 < -31;
   v33 = v23 + 62;
@@ -9464,9 +9197,7 @@ LABEL_16:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_512_064_016_fp16_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_512_064_016_fp16_e5m3_GetGridDim(
     int a1, int a2, int a3)
 {
   int v3;
@@ -9489,15 +9220,12 @@ dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_512_064_016_fp16_e5m3_GetGrid
   if (a3 < -31) {
     v6 = a3 + 62;
   }
-  return (unsigned int)(v6 >> 5) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 5, v7 * v5, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_512_064_016_fp16_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_512_064_016_fp16_e5m3_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
 _DWORD*
@@ -9638,7 +9366,8 @@ dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_512_064_016_fp16_e5m3_Launch(
     }
   }
 LABEL_19:
-  *(_QWORD*)(a1 + 8LL * v28 + 240) = 64 - 2LL * (int)v27 * v28;
+  *(_QWORD*)(a1 + 8LL * v28 + 240) =
+      64 - 2LL * (int)((unsigned int)v27 * (unsigned int)v28);
   v36 = v27 + 31;
   v10 = (int)v27 < -31;
   v37 = v27 + 62;
@@ -9787,7 +9516,8 @@ _DWORD* dltss_fast_kernels_6520(__int64 a1, int a2)
     }
   }
 LABEL_19:
-  *(_QWORD*)(a1 + 8LL * v28 + 240) = 64 - 2LL * (int)v27 * v28;
+  *(_QWORD*)(a1 + 8LL * v28 + 240) =
+      64 - 2LL * (int)((unsigned int)v27 * (unsigned int)v28);
   v36 = v27 + 31;
   v10 = (int)v27 < -31;
   v37 = v27 + 62;
@@ -9798,9 +9528,7 @@ LABEL_19:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_512_064_016_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_512_064_016_fp16_fp16_GetGridDim(
     int a1, int a2, int a3)
 {
   int v3;
@@ -9823,20 +9551,15 @@ dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_512_064_016_fp16_fp16_GetGrid
   if (a3 < -31) {
     v6 = a3 + 62;
   }
-  return (unsigned int)(v6 >> 5) |
-         ((unsigned __int64)(unsigned int)(v7 * v5) << 32);
+  return (dim3){v6 >> 5, v7 * v5, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_512_064_016_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_conv_3x3_pool_conv_1x1_pool_512_064_016_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_064_064_032_064_e5m3_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_064_064_032_064_e5m3_e5m3_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -9850,20 +9573,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_064_064_032_064_
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_064_064_032_064_e5m3_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_064_064_032_064_e5m3_e5m3_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_064_064_032_064_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_064_064_032_064_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -9877,20 +9595,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_064_064_032_064_
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_064_064_032_064_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_064_064_032_064_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_e5m3_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -9904,20 +9617,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_e5m3_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_064_128_032_128_064_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_064_128_032_128_064_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -9931,20 +9639,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_064_128_032_128_064_
   if (a1 < -3) {
     v3 = a1 + 6;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 2) << 32);
+  return (dim3){v2 >> 4, v3 >> 2, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_064_128_032_128_064_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_064_128_032_128_064_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -9958,20 +9661,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_e5m3_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_e5m3_e5m3_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -9980,20 +9678,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_
   if (a2 < -15) {
     v2 = a2 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)((a1 + 11) / 12) << 32);
+  return (dim3){v2 >> 4, (a1 + 11) / 12, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_e5m3_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_e5m3_e5m3_GetBlockDim()
 {
-  return 0x1000000C0LL;
+  return (dim3){192, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10002,20 +9695,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_
   if (a2 < -15) {
     v2 = a2 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)((a1 + 11) / 12) << 32);
+  return (dim3){v2 >> 4, (a1 + 11) / 12, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_fp16_fp16_GetBlockDim()
 {
-  return 0x1000000C0LL;
+  return (dim3){192, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10029,20 +9717,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10056,20 +9739,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_032_064_e5m3_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_032_064_e5m3_e5m3_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10083,20 +9761,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_032_064_
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 5) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 5, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_032_064_e5m3_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_032_064_e5m3_e5m3_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_032_064_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_032_064_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10110,20 +9783,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_032_064_
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 5) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 5, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_032_064_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_032_064_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_128_032_064_128_fp16_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_128_032_064_128_fp16_e5m3_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10137,20 +9805,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_128_032_064_128_
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 5) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 5, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_128_032_064_128_fp16_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_128_032_064_128_fp16_e5m3_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_128_032_064_128_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_128_032_064_128_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10164,20 +9827,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_128_032_064_128_
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 5) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 5, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_128_032_064_128_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_256_128_032_064_128_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10191,20 +9849,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10218,20 +9871,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_256_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_256_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10245,20 +9893,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_256_032_032_048_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_256_032_032_048_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_256_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_256_032_032_048_032_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10272,20 +9915,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_256_032_032_048_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_256_032_032_048_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10299,20 +9937,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10326,20 +9959,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10353,20 +9981,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_f
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_128_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_128_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10380,20 +10003,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_f
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_128_032_032_048_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_128_032_032_048_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_mid_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_mid_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10407,20 +10025,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_m
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_mid_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_mid_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_256_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_256_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10434,20 +10047,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_256_032_032_048_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_256_032_032_048_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_256_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_256_032_032_048_032_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10461,20 +10069,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_256_032_032_048_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_256_032_032_048_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_256_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_256_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10488,20 +10091,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_f
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_256_032_032_048_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_256_032_032_048_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_256_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_256_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10515,20 +10113,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_f
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_256_032_032_048_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_256_032_032_048_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10542,20 +10135,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10569,20 +10157,15 @@ dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nchw8_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_e5m3_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10596,20 +10179,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_f
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_e5m3_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10623,20 +10201,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_f
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_064_128_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_128_128_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_128_128_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10650,20 +10223,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_128_128_f
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_128_128_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_128_128_032_128_128_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_064_128_032_128_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_064_128_032_128_032_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10677,20 +10245,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_064_128_032_128_032_f
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 3) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 3, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_064_128_032_128_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_064_128_032_128_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_016_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_016_032_e5m3_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10704,20 +10267,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_016_032_e
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_016_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_016_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_016_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_016_032_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10731,20 +10289,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_016_032_f
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_016_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_016_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10758,20 +10311,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_e
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10785,20 +10333,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_f
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_032_032_048_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_064_064_fp16_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_064_064_fp16_e5m3_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10812,20 +10355,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_064_064_f
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_064_064_fp16_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_064_064_fp16_e5m3_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_064_064_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_064_064_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10839,20 +10377,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_064_064_f
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_064_064_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_032_064_064_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_064_032_064_e5m3_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_064_032_064_e5m3_e5m3_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10866,20 +10399,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_064_032_064_e
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_064_032_064_e5m3_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_064_032_064_e5m3_e5m3_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_064_032_064_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_064_032_064_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10893,20 +10421,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_064_032_064_f
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_064_032_064_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_256_064_064_032_064_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_e5m3_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_e5m3_e5m3_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10915,20 +10438,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_e
   if (a2 < -15) {
     v2 = a2 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)((a1 + 11) / 12) << 32);
+  return (dim3){v2 >> 4, (a1 + 11) / 12, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_e5m3_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_e5m3_e5m3_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10937,20 +10455,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_f
   if (a2 < -15) {
     v2 = a2 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)((a1 + 11) / 12) << 32);
+  return (dim3){v2 >> 4, (a1 + 11) / 12, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_192_064_032_032_064_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_512_032_032_032_032_e5m3_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_512_032_032_032_032_e5m3_e5m3_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10964,20 +10477,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_512_032_032_032_032_e
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 5) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 5, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_512_032_032_032_032_e5m3_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_512_032_032_032_032_e5m3_e5m3_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_512_032_032_032_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_512_032_032_032_032_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -10991,20 +10499,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_512_032_032_032_032_f
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 5) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 5, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_512_032_032_032_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_512_032_032_032_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -11018,20 +10521,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -11045,20 +10543,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_3x3_128_032_032_048_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -11072,20 +10565,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -11099,20 +10587,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_5x5_128_032_032_048_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -11126,20 +10609,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fa
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_128_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_128_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -11153,20 +10631,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fa
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_128_032_032_048_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_fastpath_5x5_128_032_032_048_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_mid_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_mid_3x3_128_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -11180,20 +10653,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_mi
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_mid_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_aniso_gaussian_dfn_mid_3x3_128_032_032_048_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -11207,20 +10675,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_0
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -11234,20 +10697,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_0
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_dfn_256_032_032_048_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_refnet_256_032_032_048_032_e5m3_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_refnet_256_032_032_048_032_e5m3_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -11261,20 +10719,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_refnet_256_032_032_04
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_refnet_256_032_032_048_032_e5m3_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_refnet_256_032_032_048_032_e5m3_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_refnet_256_032_032_048_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_refnet_256_032_032_048_032_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -11288,20 +10741,15 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_refnet_256_032_032_04
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_refnet_256_032_032_048_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_1x1_conv_1x1_refnet_256_032_032_048_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_e5m3_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_e5m3_e5m3_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -11315,15 +10763,12 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_e
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_e5m3_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_e5m3_e5m3_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
 __int64
@@ -11389,15 +10834,14 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_e
   }
 LABEL_11:
   *(_QWORD*)(result + 8 * v2 + 128) = 0;
+  // The original doubles the stride in 64 bits.
   *(_QWORD*)(result + 128) =
-      64 - 2 * *(int*)(result + 52) *
+      64 - 2LL * *(int*)(result + 52) *
                (*(int*)(result + 76) * (__int64)*(int*)(result + 72) - 1);
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -11411,15 +10855,12 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_f
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
 __int64
@@ -11486,14 +10927,12 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_064_032_032_064_f
 LABEL_11:
   *(_QWORD*)(result + 8 * v2 + 128) = 0;
   *(_QWORD*)(result + 128) =
-      64 - 2 * *(int*)(result + 52) *
+      64 - 2LL * *(int*)(result + 52) *
                (*(int*)(result + 76) * (__int64)*(int*)(result + 72) - 1);
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_064_032_032_064_e5m3_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_064_032_032_064_e5m3_e5m3_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -11507,15 +10946,12 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_064_032_032_064_e
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_064_032_032_064_e5m3_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_064_032_032_064_e5m3_e5m3_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -11584,9 +11020,7 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_064_032_032_064_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_064_032_032_064_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -11600,15 +11034,12 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_064_032_032_064_f
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_064_032_032_064_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_064_032_032_064_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -11677,9 +11108,7 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_032_032_032_032_e5m3_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_032_032_032_032_e5m3_e5m3_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -11693,15 +11122,12 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_032_032_032_032_e
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_032_032_032_032_e5m3_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_032_032_032_032_e5m3_e5m3_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -11770,9 +11196,7 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_032_032_032_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_032_032_032_032_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -11786,15 +11210,12 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_032_032_032_032_f
   if (a1 < -15) {
     v3 = a1 + 30;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 4) << 32);
+  return (dim3){v2 >> 4, v3 >> 4, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_032_032_032_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_256_032_032_032_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -11863,9 +11284,7 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_032_032_032_032_e5m3_e5m3_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_032_032_032_032_e5m3_e5m3_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -11879,15 +11298,12 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_032_032_032_032_e
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_032_032_032_032_e5m3_e5m3_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_032_032_032_032_e5m3_e5m3_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -11956,9 +11372,7 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_032_032_032_032_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_032_032_032_032_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -11972,15 +11386,12 @@ dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_032_032_032_032_f
   if (a1 < -7) {
     v3 = a1 + 14;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 3) << 32);
+  return (dim3){v2 >> 4, v3 >> 3, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_032_032_032_032_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_bilinear_upsample_conv_3x3_conv_1x1_128_032_032_032_032_fp16_fp16_GetBlockDim()
 {
-  return 0x100000080LL;
+  return (dim3){128, 1, 1};
 }
 
 __int64
@@ -12049,9 +11460,7 @@ LABEL_11:
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_refnet_dense_aniso_3x3_512_016_016_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_refnet_dense_aniso_3x3_512_016_016_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -12065,15 +11474,12 @@ dltss_fkinterface_nhwc_refnet_dense_aniso_3x3_512_016_016_fp16_fp16_GetGridDim(
   if (a1 < -31) {
     v3 = a1 + 62;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 5) << 32);
+  return (dim3){v2 >> 4, v3 >> 5, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_refnet_dense_aniso_3x3_512_016_016_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_refnet_dense_aniso_3x3_512_016_016_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
 __int64
@@ -12108,9 +11514,7 @@ dltss_fkinterface_nhwc_refnet_dense_aniso_3x3_512_016_016_fp16_fp16_Launch(
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_refnet_dense_aniso_5x5_512_016_016_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_refnet_dense_aniso_5x5_512_016_016_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -12124,15 +11528,12 @@ dltss_fkinterface_nhwc_refnet_dense_aniso_5x5_512_016_016_fp16_fp16_GetGridDim(
   if (a1 < -31) {
     v3 = a1 + 62;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 5) << 32);
+  return (dim3){v2 >> 4, v3 >> 5, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_refnet_dense_aniso_5x5_512_016_016_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_refnet_dense_aniso_5x5_512_016_016_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
 __int64
@@ -12167,9 +11568,7 @@ dltss_fkinterface_nhwc_refnet_dense_aniso_5x5_512_016_016_fp16_fp16_Launch(
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_refnet_sparse_aniso_3x3_512_016_016_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_refnet_sparse_aniso_3x3_512_016_016_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -12183,15 +11582,12 @@ dltss_fkinterface_nhwc_refnet_sparse_aniso_3x3_512_016_016_fp16_fp16_GetGridDim(
   if (a1 < -31) {
     v3 = a1 + 62;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 5) << 32);
+  return (dim3){v2 >> 4, v3 >> 5, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_refnet_sparse_aniso_3x3_512_016_016_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_refnet_sparse_aniso_3x3_512_016_016_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
 __int64
@@ -12227,9 +11623,7 @@ dltss_fkinterface_nhwc_refnet_sparse_aniso_3x3_512_016_016_fp16_fp16_Launch(
   return result;
 }
 
-unsigned __int64
-
-dltss_fkinterface_nhwc_refnet_sparse_aniso_5x5_512_016_016_fp16_fp16_GetGridDim(
+dim3 dltss_fkinterface_nhwc_refnet_sparse_aniso_5x5_512_016_016_fp16_fp16_GetGridDim(
     int a1, int a2)
 {
   int v2;
@@ -12243,15 +11637,12 @@ dltss_fkinterface_nhwc_refnet_sparse_aniso_5x5_512_016_016_fp16_fp16_GetGridDim(
   if (a1 < -31) {
     v3 = a1 + 62;
   }
-  return (unsigned int)(v2 >> 4) |
-         ((unsigned __int64)(unsigned int)(v3 >> 5) << 32);
+  return (dim3){v2 >> 4, v3 >> 5, 1};
 }
 
-__int64
-
-dltss_fkinterface_nhwc_refnet_sparse_aniso_5x5_512_016_016_fp16_fp16_GetBlockDim()
+dim3 dltss_fkinterface_nhwc_refnet_sparse_aniso_5x5_512_016_016_fp16_fp16_GetBlockDim()
 {
-  return 0x100000100LL;
+  return (dim3){256, 1, 1};
 }
 
 __int64

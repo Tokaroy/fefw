@@ -24,43 +24,95 @@ extern char* GameData_20ffc80;
 unsigned __int64 GameRoutine_1889360(__int64*, __int64*, const char**);
 void MenuItem_188afa0(_QWORD*, __int64, __int64, __int64);
 void nn_mem_StandardAllocator_Free(__int64, __int64);
-void ui_control_1886790(__int64 a1);
-__int64* ui_control_1888c80(__int64 a1, __int64* a2, __int64* a3);
-__int64* ui_control_1889230(__int64 a1, __int64* a2, const char** a3);
+// Three floats come back in s0 to s2.
+typedef struct {
+  float x, y, z;
+} ui_control_vec3;
+
+ui_control_vec3 ui_control_1886790(__int64 a1);
+// Both inserts return the iterator in x0 and the inserted flag in x1.
+unsigned __int128 ui_control_1888c80(__int64 a1, __int64* a2, __int64* a3);
+unsigned __int128 ui_control_1889230(__int64 a1, __int64* a2, const char** a3);
 void ui_control_188ca50(_QWORD* a1, __int64 a2, __int64 a3, __int64 a4);
 
-void ui_control_1886790(__int64 a1)
+ui_control_vec3 ui_control_1886790(__int64 a1)
 {
 
 #pragma clang fp contract(off)
+  ui_control_vec3 result;
   __int64 v1;
-  float v2;
-  float v3;
-  __int64 v5;
-  int v6;
+  __int64 v2;
+  __int64 v3;
+  float v4;
+  float v5;
+  __int64 v6;
+  float v7;
+  float v8;
+  float v9;
+  float v10;
   struct {
-    float v7;
-    float v8;
-    float v9;
-    float v10;
-  } v7_;
+    float v11;
+    float v12;
+    float v13;
+    float v14;
+  } v11_;
+  struct {
+    float v15;
+    float v16;
+    float v17;
+    float v18;
+  } v15_;
 
-  v1 = *(_QWORD*)(a1 + 200);
-  if (v1 != 0 && (*(_BYTE*)(v1 + 88) & 0x10) == 0 &&
-      *(_QWORD*)(a1 + 192) != 0) {
-    v2 = *(float*)(v1 + 124);
-    v3 = *(float*)(v1 + 140);
-    Pane_58dfa0((void*)(&v7_.v7), v1);
-    v5 = *(_QWORD*)(a1 + 192);
-    v7_.v7 = v2 + v7_.v7;
-    v7_.v8 = v3 + v7_.v8;
-    v7_.v9 = v2 + v7_.v9;
-    v7_.v10 = v3 + v7_.v10;
-    Pane_58dfa0((void*)((float*)&v6), v5);
+  result.x = 0.0f;
+  result.y = 0.0f;
+  result.z = 0.0f;
+  v1 = *(_QWORD*)(a1 + 8);
+  if (v1 != 0 && (v2 = *(_QWORD*)(v1 + 24)) != 0) {
+    result.x = *(float*)(v2 + 124);
+    result.y = *(float*)(v2 + 140);
+    result.z = *(float*)(v2 + 156);
   }
+  v3 = *(_QWORD*)(a1 + 200);
+  if (v3 == 0 || (*(_BYTE*)(v3 + 88) & 0x10) != 0 ||
+      *(_QWORD*)(a1 + 192) == 0) {
+    return result;
+  }
+  v4 = *(float*)(v3 + 124);
+  v5 = *(float*)(v3 + 140);
+  Pane_58dfa0((void*)(&v11_.v11), v3);
+  v11_.v11 = v4 + v11_.v11;
+  v11_.v12 = v5 + v11_.v12;
+  v11_.v13 = v4 + v11_.v13;
+  v11_.v14 = v5 + v11_.v14;
+  v6 = *(_QWORD*)(a1 + 192);
+  v7 = *(float*)(v6 + 140);
+  v8 = *(float*)(v6 + 124);
+  Pane_58dfa0((void*)(&v15_.v15), v6);
+  // The rect is pushed back inside the parent on each axis.
+  v9 = v8 + v15_.v15;
+  v10 = v7 + v15_.v16;
+  if (v11_.v11 > v9) {
+    result.x = result.x - (v9 - v11_.v11);
+  }
+  else {
+    v9 = v8 + v15_.v17;
+    if (v11_.v13 < v9) {
+      result.x = result.x - (v9 - v11_.v13);
+    }
+  }
+  if (v11_.v12 < v10) {
+    result.y = result.y - (v10 - v11_.v12);
+  }
+  else {
+    v10 = v7 + v15_.v18;
+    if (v11_.v14 > v10) {
+      result.y = result.y - (v10 - v11_.v14);
+    }
+  }
+  return result;
 }
 
-__int64* ui_control_1888c80(__int64 a1, __int64* a2, __int64* a3)
+unsigned __int128 ui_control_1888c80(__int64 a1, __int64* a2, __int64* a3)
 {
   __int64 v6;
   __int64 v7;
@@ -71,6 +123,7 @@ __int64* ui_control_1888c80(__int64 a1, __int64* a2, __int64* a3)
   unsigned __int64 v12;
   __int64* result;
   char v14;
+  unsigned __int128 v21;
   __int64* v15;
   __int64 v16;
   __int64 v17;
@@ -78,18 +131,12 @@ __int64* ui_control_1888c80(__int64 a1, __int64* a2, __int64* a3)
   __int64 v19;
   __int64 v20;
 
-  v14 = COERCE_AS(__typeof__(v14),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v6 = fw_memory_g_heap_manager_ptr;
   v7 = fw_memory_HeapManager_Allocate(*(_QWORD*)fw_memory_g_heap_manager_ptr,
-                                      64, 16, 0),
-  v14 = COERCE_AS(__typeof__(v14),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                                      64, 16, 0);
   *(_QWORD*)v7 = 0;
   *(_QWORD*)(v7 + 8) = 0;
-  GameRoutine_1889100((__int64*)(v7 + 16), a2, a3),
-      v14 = COERCE_AS(__typeof__(v14),
-                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  GameRoutine_1889100((__int64*)(v7 + 16), a2, a3);
   v8 = *(unsigned __int8*)(v7 + 16);
   v9 = (v8 & 1) == 0;
   v10 = v8 >> 1;
@@ -105,15 +152,10 @@ __int64* ui_control_1888c80(__int64 a1, __int64* a2, __int64* a3)
   else {
     v12 = *(_QWORD*)(v7 + 24);
   }
-  *(_QWORD*)(v7 +
-             8) = std___1___hash_memory(v11, v12),
-             v14 = COERCE_AS(__typeof__(v14),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  result = ({
-    unsigned __int128 r_ = ui_control_1888dc0_pair(a1, v7);
-    v14 = COERCE_AS(__typeof__(v14), (unsigned long long)(r_ >> 64));
-    (__int64*)(unsigned long long)r_;
-  });
+  *(_QWORD*)(v7 + 8) = std___1___hash_memory(v11, v12);
+  v21 = ui_control_1888dc0_pair(a1, v7);
+  result = (__int64*)(unsigned __int64)v21;
+  v14 = (char)(v21 >> 64);
   if ((v14 & 1) == 0) {
     v15 = result;
     if ((*(_BYTE*)(v7 + 40) & 1) != 0) {
@@ -123,9 +165,7 @@ __int64* ui_control_1888c80(__int64 a1, __int64* a2, __int64* a3)
         if (*(_QWORD*)(*(_QWORD*)v6 + 200LL) == 0) {
           v17 = 56;
         }
-        nn_mem_StandardAllocator_Free(*(_QWORD*)v6 + v17, v16),
-            v14 = COERCE_AS(__typeof__(v14),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+        nn_mem_StandardAllocator_Free(*(_QWORD*)v6 + v17, v16);
       }
     }
     if ((*(_BYTE*)(v7 + 16) & 1) != 0) {
@@ -135,24 +175,22 @@ __int64* ui_control_1888c80(__int64 a1, __int64* a2, __int64* a3)
         if (*(_QWORD*)(*(_QWORD*)v6 + 200LL) == 0) {
           v19 = 56;
         }
-        nn_mem_StandardAllocator_Free(*(_QWORD*)v6 + v19, v18),
-            v14 = COERCE_AS(__typeof__(v14),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+        nn_mem_StandardAllocator_Free(*(_QWORD*)v6 + v19, v18);
       }
     }
     v20 = 128;
     if (*(_QWORD*)(*(_QWORD*)v6 + 200LL) == 0) {
       v20 = 56;
     }
-    nn_mem_StandardAllocator_Free(*(_QWORD*)v6 + v20, v7),
-        v14 = COERCE_AS(__typeof__(v14),
-                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    return v15;
+    nn_mem_StandardAllocator_Free(*(_QWORD*)v6 + v20, v7);
+    return (unsigned __int64)v15 | (unsigned __int128)(unsigned __int8)v14
+                                       << 64;
   }
-  return result;
+  return (unsigned __int64)result | (unsigned __int128)(unsigned __int8)v14
+                                        << 64;
 }
 
-__int64* ui_control_1889230(__int64 a1, __int64* a2, const char** a3)
+unsigned __int128 ui_control_1889230(__int64 a1, __int64* a2, const char** a3)
 {
   __int64 v6;
   __int64 v7;
@@ -163,6 +201,7 @@ __int64* ui_control_1889230(__int64 a1, __int64* a2, const char** a3)
   unsigned __int64 v12;
   __int64* result;
   char v14;
+  unsigned __int128 v21;
   __int64* v15;
   __int64 v16;
   __int64 v17;
@@ -170,18 +209,12 @@ __int64* ui_control_1889230(__int64 a1, __int64* a2, const char** a3)
   __int64 v19;
   __int64 v20;
 
-  v14 = COERCE_AS(__typeof__(v14),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v6 = fw_memory_g_heap_manager_ptr;
   v7 = fw_memory_HeapManager_Allocate(*(_QWORD*)fw_memory_g_heap_manager_ptr,
-                                      64, 16, 0),
-  v14 = COERCE_AS(__typeof__(v14),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                                      64, 16, 0);
   *(_QWORD*)v7 = 0;
   *(_QWORD*)(v7 + 8) = 0;
-  GameRoutine_1889360((__int64*)(v7 + 16), a2, a3),
-      v14 = COERCE_AS(__typeof__(v14),
-                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  GameRoutine_1889360((__int64*)(v7 + 16), a2, a3);
   v8 = *(unsigned __int8*)(v7 + 16);
   v9 = (v8 & 1) == 0;
   v10 = v8 >> 1;
@@ -197,15 +230,10 @@ __int64* ui_control_1889230(__int64 a1, __int64* a2, const char** a3)
   else {
     v12 = *(_QWORD*)(v7 + 24);
   }
-  *(_QWORD*)(v7 +
-             8) = std___1___hash_memory(v11, v12),
-             v14 = COERCE_AS(__typeof__(v14),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  result = ({
-    unsigned __int128 r_ = ui_control_1888dc0_pair(a1, v7);
-    v14 = COERCE_AS(__typeof__(v14), (unsigned long long)(r_ >> 64));
-    (__int64*)(unsigned long long)r_;
-  });
+  *(_QWORD*)(v7 + 8) = std___1___hash_memory(v11, v12);
+  v21 = ui_control_1888dc0_pair(a1, v7);
+  result = (__int64*)(unsigned __int64)v21;
+  v14 = (char)(v21 >> 64);
   if ((v14 & 1) == 0) {
     v15 = result;
     if ((*(_BYTE*)(v7 + 40) & 1) != 0) {
@@ -215,9 +243,7 @@ __int64* ui_control_1889230(__int64 a1, __int64* a2, const char** a3)
         if (*(_QWORD*)(*(_QWORD*)v6 + 200LL) == 0) {
           v17 = 56;
         }
-        nn_mem_StandardAllocator_Free(*(_QWORD*)v6 + v17, v16),
-            v14 = COERCE_AS(__typeof__(v14),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+        nn_mem_StandardAllocator_Free(*(_QWORD*)v6 + v17, v16);
       }
     }
     if ((*(_BYTE*)(v7 + 16) & 1) != 0) {
@@ -227,21 +253,19 @@ __int64* ui_control_1889230(__int64 a1, __int64* a2, const char** a3)
         if (*(_QWORD*)(*(_QWORD*)v6 + 200LL) == 0) {
           v19 = 56;
         }
-        nn_mem_StandardAllocator_Free(*(_QWORD*)v6 + v19, v18),
-            v14 = COERCE_AS(__typeof__(v14),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+        nn_mem_StandardAllocator_Free(*(_QWORD*)v6 + v19, v18);
       }
     }
     v20 = 128;
     if (*(_QWORD*)(*(_QWORD*)v6 + 200LL) == 0) {
       v20 = 56;
     }
-    nn_mem_StandardAllocator_Free(*(_QWORD*)v6 + v20, v7),
-        v14 = COERCE_AS(__typeof__(v14),
-                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    return v15;
+    nn_mem_StandardAllocator_Free(*(_QWORD*)v6 + v20, v7);
+    return (unsigned __int64)v15 | (unsigned __int128)(unsigned __int8)v14
+                                       << 64;
   }
-  return result;
+  return (unsigned __int64)result | (unsigned __int128)(unsigned __int8)v14
+                                        << 64;
 }
 
 void ui_control_188ca50(_QWORD* a1, __int64 a2, __int64 a3, __int64 a4)

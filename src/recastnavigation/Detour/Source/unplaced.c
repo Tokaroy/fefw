@@ -93,12 +93,13 @@ float recastnavigation_Detour_Source_2663e0(__int64 a1, __int64 a2, __int64 a3,
     v16 = *(unsigned __int8*)(v7 + 30);
     v17 = *v14;
     if (v17 >= v16) {
-      v18 = (float*)(v8[6] + 12LL * (*(int*)v9 + v17 - v16));
+      // The original triples the vertex index in 32 bits.
+      v18 = (float*)(v8[6] + 4LL * (unsigned int)(3 * (*(int*)v9 + v17 - v16)));
       v19 = v14[1];
       v20 = v19 - v16;
       if (v19 >= v16) {
       LABEL_8:
-        v21 = (float*)(v8[6] + 12LL * (*(int*)v9 + v20));
+        v21 = (float*)(v8[6] + 4LL * (unsigned int)(3 * (*(int*)v9 + v20)));
         v22 = v14[2];
         v23 = v22 >= v16;
         v24 = v22 - v16;
@@ -111,7 +112,7 @@ float recastnavigation_Detour_Source_2663e0(__int64 a1, __int64 a2, __int64 a3,
           goto LABEL_18;
         }
       LABEL_10:
-        v25 = (float*)(v8[6] + 12LL * (*(int*)v9 + v24));
+        v25 = (float*)(v8[6] + 4LL * (unsigned int)(3 * (*(int*)v9 + v24)));
         if ((v14[3] & 0x10) != 0) {
         LABEL_15:
           v26 = dtDistancePtSegSqr2D(v6, v25, v18, &v49),
@@ -204,7 +205,7 @@ float recastnavigation_Detour_Source_2663e0(__int64 a1, __int64 a2, __int64 a3,
     v32 = *(unsigned __int8*)(v7 + 30);
     v33 = *v31;
     if (v33 >= v32) {
-      v34 = (float*)(v8[6] + 12LL * (*(int*)v9 + v33 - v32));
+      v34 = (float*)(v8[6] + 4LL * (unsigned int)(3 * (*(int*)v9 + v33 - v32)));
       v35 = v31[1];
       v36 = v35 - v32;
       if (v35 < v32) {
@@ -227,7 +228,7 @@ float recastnavigation_Detour_Source_2663e0(__int64 a1, __int64 a2, __int64 a3,
         goto LABEL_29;
       }
     }
-    v37 = (float*)(v8[6] + 12LL * (*(int*)v9 + v36));
+    v37 = (float*)(v8[6] + 4LL * (unsigned int)(3 * (*(int*)v9 + v36)));
     v38 = v31[2];
     v23 = v38 >= v32;
     v39 = v38 - v32;
@@ -241,7 +242,7 @@ float recastnavigation_Detour_Source_2663e0(__int64 a1, __int64 a2, __int64 a3,
       goto LABEL_36;
     }
   LABEL_35:
-    v40 = (float*)(v8[6] + 12LL * (*(int*)v9 + v39));
+    v40 = (float*)(v8[6] + 4LL * (unsigned int)(3 * (*(int*)v9 + v39)));
     v41 = v31[3];
     if ((v41 & 0x10) == 0) {
     LABEL_36:

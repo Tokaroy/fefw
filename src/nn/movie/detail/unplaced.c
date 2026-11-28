@@ -10,7 +10,7 @@ __int64 nandroid_U16_AT_plt(_QWORD);
 __int64 nn_diag_detail_AbortImpl_plt_856170(_QWORD);
 __int64 nn_diag_detail_NotNullImpl_plt(_QWORD);
 __int64 nn_lmem_DestroyExpHeap_plt(void);
-__int64 nn_movie_detail_AllocateMemory(_QWORD);
+__int64 nn_movie_detail_AllocateMemory(__int64, _QWORD**);
 __int64 nn_movie_detail_FreeMemory(_QWORD, _QWORD);
 __int64 nn_movie_detail_MediaExtractorImpl_ExtractorWorker_plt(_QWORD);
 __int64 nn_movie_detail_Message_SetResult_plt(_QWORD, _QWORD);
@@ -244,7 +244,7 @@ __int64* nn_movie_detail_4ca840(__int64* result, __int64* a2, __int64 a3,
     v5 = result;
     v6 = 56 * a3;
     do {
-      result = (__int64*)nn_movie_detail_AllocateMemory(72);
+      result = (__int64*)nn_movie_detail_AllocateMemory(72, (_QWORD**)v5[3]);
       *result = 0;
       result[1] = 0;
       v6 -= 56;

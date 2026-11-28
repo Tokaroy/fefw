@@ -536,8 +536,9 @@ ssize_t NuCachedSource2::readAt(off64_t offset, void *data, size_t size) {
     // Reading backwards keeps more data behind the read position, up to half
     // of the cache.
     if (offset < mLastAccessPos) {
-        size_t distance = mLastAccessPos - offset;
-        if (distance > mKeepBehindBytes) {
+        // The original compares and converts the distance as signed.
+        off64_t distance = mLastAccessPos - offset;
+        if (distance > (off64_t)mKeepBehindBytes) {
             size_t keepBehind = (size_t)(int64_t)((float)distance * 1.1f);
             size_t limit = (mHighwaterThresholdBytes - kReadPadding) / 2;
             if (keepBehind > limit) {

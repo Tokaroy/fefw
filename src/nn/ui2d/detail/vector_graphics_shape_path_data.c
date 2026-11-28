@@ -4,6 +4,11 @@
 
 #pragma GCC visibility push(hidden)
 
+// A pair of floats comes back in s0 and s1.
+typedef struct {
+  float x, y;
+} nn_ui2d_vec2;
+
 __int64 memset(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 float GameRoutine_5a3700(unsigned __int16*, float);
 __int64 VectorGraphicsShapePathData_Unknown2_alt1(
@@ -338,7 +343,10 @@ bool VectorGraphicsShapePathData_Unknown14(__int64 a1)
   return (*(_BYTE*)(*(_QWORD*)(a1 + 32) + 1LL) & 2) != 0;
 }
 
-double VectorGraphicsShapePathData_Unknown6() { return 0.0; }
+nn_ui2d_vec2 VectorGraphicsShapePathData_Unknown6(__int64 a1)
+{
+  return (nn_ui2d_vec2){0};
+}
 
 bool VectorGraphicsShapePathData_5ae140(__int64 a1)
 {

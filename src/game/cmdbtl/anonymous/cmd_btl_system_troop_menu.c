@@ -25,7 +25,7 @@ __int64 CmdBtlSystemTroopMenu_Unknown101(__int64 a1);
 __int64 CmdBtlSystemTroopMenu_Unknown109(__int64 a1);
 __int64 CmdBtlSystemTroopMenu_Unknown112(__int64 a1, __int64 a2);
 __int64 CmdBtlSystemTroopMenu_Unknown128(__int64 result);
-__int64 GameRoutine_1625030(void);
+__int64 GameRoutine_1625030(__int64);
 __int64 GameRoutine_178bfa0(_QWORD, _QWORD, _QWORD);
 __int64 _ZN4game4menu9BasicMenu13Unknown16dea40Ebbb(_QWORD, _QWORD, _QWORD,
                                                     _QWORD);
@@ -1082,7 +1082,7 @@ game_cmdbtl_anonymous_CmdBtlSystemTroopMenu_PlusCall_closure_Invoke(__int64 a1)
 {
   GameRoutine_1900180(*(_QWORD*)(a1 + 8));
   if (GameData_225ca88 != 0) {
-    GameRoutine_1625030();
+    GameRoutine_1625030(GameData_225ca88);
   }
   return 4;
 }

@@ -5,8 +5,8 @@
 extern __int128 SdkData_bb4740;
 extern __int64 SdkData_e89c78;
 float nn_659ce0();
-float nn_66c9e0();
-float nn_69e970();
+int nn_66c9e0(__int64 a1, _OWORD* a2, _DWORD* a3);
+bool nn_69e970(__int64 a1, __int64 a2);
 
 float nn_659ce0()
 {
@@ -52,69 +52,32 @@ float nn_659ce0()
   return result;
 }
 
-float nn_66c9e0()
+int nn_66c9e0(__int64 a1, _OWORD* a2, _DWORD* a3)
 {
-
-#pragma clang fp contract(off)
-  __int64 v0;
-  _OWORD* v1;
-  _DWORD* v2;
-  __int64 v3;
-  _DWORD* v4;
-  _OWORD* v5;
   unsigned int v6;
-  __int128 v7;
   __int64 v8;
-  __int128 v9;
-  float result;
 
-  v0 = COERCE_AS(__typeof__(v0),
-                 PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v1 = COERCE_AS(__typeof__(v1),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v2 = COERCE_AS(__typeof__(v2),
-                 PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v7 = COERCE_AS(__typeof__(v7), PSEUDO_REGISTER(__n128, "v0", "=w"));
-  v3 = v0;
-  v4 = v2;
-  v5 = v1;
-  v6 = (*(__int64 (**)(__int64, __int64))(**(_QWORD**)SdkData_e89c78 + 16LL))(
-      *(_QWORD*)SdkData_e89c78, v0),
-  v0 = COERCE_AS(__typeof__(v0),
-                 PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v1 = COERCE_AS(__typeof__(v1),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v2 = COERCE_AS(__typeof__(v2),
-                 PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v7 = COERCE_AS(__typeof__(v7), PSEUDO_REGISTER(__n128, "v0", "=w"));
+  v6 = (*(unsigned int (**)(__int64, __int64))(
+      **(_QWORD**)SdkData_e89c78 + 16LL))(*(_QWORD*)SdkData_e89c78, a1);
   if (v6 == 2) {
-    *(_BYTE*)(v3 + 64) = 1;
+    *(_BYTE*)(a1 + 64) = 1;
+    return 2;
   }
-  else {
-    *(_BYTE*)(v3 + 64) = 0;
-    if (v6 <= 1) {
-      v8 = v3 + 32LL * *(int*)(v3 + 56);
-      v7 = *(_OWORD*)(v8 + 152);
-      v9 = *(_OWORD*)(v8 + 168);
-      *v5 = v7;
-      v5[1] = v9;
-      *(_DWORD*)v4 = *(_DWORD*)(v3 + 56);
-    }
+  *(_BYTE*)(a1 + 64) = 0;
+  if (v6 > 1) {
+    return 1;
   }
-  {
-    __typeof__(result) z_ = (__typeof__(result)){0};
-    LODWORD(z_) = v7;
-    result = z_;
-  }
-  return result;
+  v8 = a1 + 32LL * *(int*)(a1 + 56);
+  a2[0] = *(_OWORD*)(v8 + 152);
+  a2[1] = *(_OWORD*)(v8 + 168);
+  *a3 = *(_DWORD*)(a1 + 56);
+  return 0;
 }
 
-float nn_69e970()
+bool nn_69e970(__int64 a1, __int64 a2)
 {
 
 #pragma clang fp contract(off)
-  __int64 v0;
-  __int64 v1;
   int v2;
   int v3;
   unsigned int v4;
@@ -142,15 +105,9 @@ float nn_69e970()
   unsigned int v38;
   unsigned int v39;
   int v40;
-  float result;
 
-  result = COERCE_AS(__typeof__(result), PSEUDO_REGISTER(float, "s0", "=w")),
-  v0 = COERCE_AS(__typeof__(v0),
-                 PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v1 = COERCE_AS(__typeof__(v1),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  if (v0 != 0 && v1 != 0) {
-    v2 = *(_DWORD*)(v0 + 356);
+  if (a1 != 0 && a2 != 0) {
+    v2 = *(_DWORD*)(a1 + 356);
     if ((v2 & 4) != 0) {
       v3 = 221;
     }
@@ -286,16 +243,12 @@ float nn_69e970()
       }
       v40 = 112;
     }
-    *(_DWORD*)v1 = v38;
-    *(_DWORD*)(v1 + 4) = v40;
-    *(_OWORD*)(v1 + 8) = SdkData_bb4740;
-    {
-      __typeof__(result) z_ = (__typeof__(result)){0};
-      LODWORD(z_) = 923;
-      result = z_;
-    }
+    *(_DWORD*)a2 = v38;
+    *(_DWORD*)(a2 + 4) = v40;
+    *(_OWORD*)(a2 + 8) = SdkData_bb4740;
+    return 1;
   }
-  return result;
+  return 0;
 }
 
 #pragma GCC visibility pop

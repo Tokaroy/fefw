@@ -4,6 +4,9 @@
 
 #pragma GCC visibility push(hidden)
 
+extern _UNKNOWN* GameData_1f50948;
+extern _UNKNOWN GameData_21fdf18;
+__int64 GameRoutine_a95e90();
 __int64 GameRoutine_1a09ce0(__int64, const char*, unsigned __int64);
 __int64 GameRoutine_1a0a680(__int64, unsigned __int64, const char*,
                             unsigned __int64);
@@ -31,12 +34,14 @@ void llvm_libcxx_21_libcxx_include___memory_1989340(__int64* a1, _QWORD* a2,
 void llvm_libcxx_21_libcxx_include___memory_198ad80(__int64 a1, int a2,
                                                     __int64 a3,
                                                     unsigned __int64 a4);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 llvm_libcxx_21_libcxx_include___memory_a96fe4();
 
 __int64 llvm_libcxx_21_libcxx_include___memory_a96fe4()
 {
-  return GameRoutine_2b0();
+  return GameRoutine_2b0((__int64)GameRoutine_a95e90,
+                         (__int64)&GameData_21fdf18,
+                         (__int64)&GameData_1f50948);
 }
 
 void llvm_libcxx_21_libcxx_include___memory_1989340(__int64* a1, _QWORD* a2,

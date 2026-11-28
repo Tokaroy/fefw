@@ -356,8 +356,9 @@ void CharacterBehaviorStack_df5940(_QWORD* a1, char** a2, char a3, double a4)
     v11 = 0;
     v12 = 0;
     do {
-      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8))(
-          **(_QWORD**)(v4 + v11) + 48LL))((void*)(&v40_.v40));
+      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, _QWORD*))(
+          **(_QWORD**)(v4 + v11) + 48LL))((void*)(&v40_.v40),
+                                          *(_QWORD**)(v4 + v11));
       v13 = v40_.v40;
       ++v12;
       v11 += 16;

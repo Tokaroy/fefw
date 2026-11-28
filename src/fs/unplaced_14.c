@@ -2,6 +2,8 @@
 
 #pragma GCC visibility push(hidden)
 
+extern _UNKNOWN* GameData_1f50948;
+extern __int64 (*GameData_212dd70[1])();
 _QWORD* GameRoutine_633980(_QWORD* result, __int64*);
 __attribute__((swiftcall)) void GameRoutine_632da0(PSEUDO_X8, __int64,
                                                    unsigned int);
@@ -26,7 +28,7 @@ unsigned __int64 GameRoutine_1a09c70(const char*);
 void __attribute__((noreturn)) String_60a1d0();
 __int64 fs_Manager_a51b80(__int64 a1, __int64 a2);
 __int64 GameRoutine_1a09ce0(__int64, const char*, unsigned __int64);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 extern _UNKNOWN GameData_21fdd68;
 extern __int64 GameData_21fdd58;
 extern __int64 GameData_21fdd60;
@@ -55,7 +57,8 @@ char* fs_Manager_a51530(__int64 a1, char* a2)
       v7 = __cxa_guard_acquire((__int64)&GameData_21fdd68);
       result = a2;
       if (v7 != 0) {
-        GameRoutine_2b0();
+        GameRoutine_2b0((__int64)GameData_212dd70[0],
+                        (__int64)&GameData_21fdd50, (__int64)&GameData_1f50948);
         __cxa_guard_release((__int64)&GameData_21fdd68);
         result = a2;
       }

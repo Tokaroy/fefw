@@ -1749,7 +1749,8 @@ LABEL_104:
     v100 = 20;
   }
   v101 = *(_DWORD*)(v99 + v100 + 544);
-  if (v101 > *(_DWORD*)(v99 + 576)) {
+  // The original compares the two fields as signed.
+  if (v101 > *(int*)(v99 + 576)) {
     v101 += 16;
   }
   game_gmap_1540e50(

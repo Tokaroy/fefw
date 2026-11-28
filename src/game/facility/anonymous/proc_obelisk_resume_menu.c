@@ -159,11 +159,12 @@ __int64 ProcObeliskResumeMenu_Unknown2(__int64 a1)
     if ((result & 1) == 0) {
       v3 = *(_QWORD*)(a1 + 1088);
       v4 = *(int*)(a1 + 1076);
-      if (v4 < (*(_QWORD*)(a1 + 1096) - v3) >> 2) {
+      // The original shifts both vector spans with asr.
+      if (v4 < (unsigned __int64)((__int64)(*(_QWORD*)(a1 + 1096) - v3) >> 2)) {
         v4 = *(int*)(v3 + 4 * v4);
       }
       v5 = *(_QWORD*)(a1 + 1216);
-      v6 = 0x6DB6DB6DB6DB6DB7LL * ((*(_QWORD*)(a1 + 1224) - v5) >> 4);
+      v6 = 0x6DB6DB6DB6DB6DB7LL * ((__int64)(*(_QWORD*)(a1 + 1224) - v5) >> 4);
       v7 = (__int16*)(v5 + 112LL * (int)v4);
       if (v6 <= v4) {
         v8 = &GameData_21eea60;

@@ -86,10 +86,10 @@ extern __int128 SdkData_bb4ec0;
 extern __int128 SdkData_bb5080;
 extern __int128 SdkData_bb5090;
 extern __int128 SdkData_bb50a0;
-__int64 graphics_616510(_QWORD* a1, __int64 a2);
+unsigned __int128 graphics_616510(_QWORD* a1, __int64 a2);
 __int64 graphics_68f9e0(__int64 result, double a2, double a3, int32x4_t a4);
 
-__int64 graphics_616510(_QWORD* a1, __int64 a2)
+unsigned __int128 graphics_616510(_QWORD* a1, __int64 a2)
 {
   __int64 result;
   __int64 v5;
@@ -113,9 +113,10 @@ __int64 graphics_616510(_QWORD* a1, __int64 a2)
       v9 = -1;
     }
     *(_QWORD*)(v5 + 8) = v9;
-    return 1;
+    return 1 | (unsigned __int128)result << 64;
   }
-  return result;
+  // Out of memory gives 0 and error 6, else 1 and the block.
+  return (unsigned __int128)6 << 64;
 }
 
 __int64 graphics_68f9e0(__int64 result, double a2, double a3, int32x4_t a4)

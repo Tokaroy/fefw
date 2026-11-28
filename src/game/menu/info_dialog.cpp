@@ -17,12 +17,19 @@ public:
   void Unknown135() override;
 
 private:
+  // The destructor walks the unit list in 40 byte steps with the string at
+  // 0x10 of each entry.
+  struct UnitEntry {
+    uint8_t unknown_0_[0x10];
+    std::string unknown_10_;
+  };
+
   uint8_t unknown_5c8_[0x10];
   std::string unknown_5d8_;
   std::function<void()> unknown_5f0_;
   uint8_t unknown_620_[0x18];
   std::string unknown_638_;
-  std::vector<std::string> unknown_650_;
+  std::vector<UnitEntry> unknown_650_;
 };
 
 InfoDialog::~InfoDialog() = default;

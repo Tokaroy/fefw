@@ -4,6 +4,11 @@
 
 #pragma GCC visibility push(hidden)
 
+// A pair of floats comes back in s0 and s1.
+typedef struct {
+  float x, y;
+} game_zview_vec2;
+
 _QWORD* game_10411d0(_QWORD* result);
 __attribute__((swiftcall)) void
 game_zview_d163f0(PSEUDO_X8, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, float);
@@ -44,7 +49,7 @@ float GameHr_d78cb0(float*, float);
 float GameRoutine_103f060(int32x4_t*);
 float atan2f(float, float);
 float fmodf(float, float);
-float game_d26b60(__int64);
+game_zview_vec2 game_d26b60(__int64);
 float game_d27af0(float, float, float, float, __int64);
 float powf(float, float);
 float32x4_t game_zview_103fb80(__int64);
@@ -56,7 +61,7 @@ void game_1040540(int8x16_t*);
 void game_zview_103e8e0(__int64);
 float game_zview_d21160(__int64 a1);
 void game_zview_d344a0(__int64 a1);
-float game_zview_d4f350(__int64 a1, __int64 a2);
+game_zview_vec2 game_zview_d4f350(__int64 a1, __int64 a2);
 __attribute__((swiftcall)) void game_zview_d33ac0(PSEUDO_X8, _QWORD* result,
                                                   unsigned int, _QWORD*,
                                                   _DWORD*, _BYTE*);
@@ -3091,167 +3096,72 @@ LABEL_94:
   }
 }
 
-float game_zview_d4f350(__int64 a1, __int64 a2)
+game_zview_vec2 game_zview_d4f350(__int64 a1, __int64 a2)
 {
-  float v2;
-  float v3;
+  __int64 v2;
+  game_zview_vec2 result;
   float v4;
-  __int64 v5;
-  __int64 v6;
-  float result;
+  float v5;
+  float v6;
+  float v7;
   float v8;
   float v9;
-  int v10;
-  float v11;
+  float v10;
+  float* v11;
+  float* v12;
 
-  v8 = COERCE_AS(__typeof__(v8), PSEUDO_REGISTER(float, "s1", "=w"));
-  if ((*(_BYTE*)(a2 + 1) & 4) == 0 ||
-      (*(_BYTE*)((v5 = *(_QWORD*)(*(_QWORD*)(a1 + 8) + 24LL)) + 96) & 1) != 0 ||
-      (*(_BYTE*)(v5 + 176) & 1) != 0 ||
-      (v6 = a1, result = game_d26b60(*GameData_212ed08[0]), a1 = v6,
-       (float)((float)(PSEUDO_UNFUSED(v8 * v8)) + (float)(result * result)) <=
-           0x0.0p+0f)) {
-    v2 = *(float*)(*(_QWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 8) + 16LL) + 488LL) +
-                   32LL) +
-         0x0.0p+0f;
-    if ((atomic_load_explicit((atomic_uchar* volatile)&GameData_22110c8,
-                              memory_order_acquire) &
-         1) == 0) {
-      v11 = v2;
-      v10 = __cxa_guard_acquire((__int64)&GameData_22110c8),
-      v8 = COERCE_AS(__typeof__(v8), PSEUDO_REGISTER(float, "s1", "=w"));
-      v2 = v11;
-      if (v10 != 0) {
-        GameData_22110c0 = 0x3F80000000000000LL;
-        __cxa_guard_release((__int64)&GameData_22110c8),
-            v8 = COERCE_AS(__typeof__(v8), PSEUDO_REGISTER(float, "s1", "=w"));
-        v2 = v11;
+  if ((*(_BYTE*)(a2 + 1) & 4) != 0) {
+    v2 = *(_QWORD*)(*(_QWORD*)(a1 + 8) + 24LL);
+    if ((*(_BYTE*)(v2 + 96) & 1) == 0 && (*(_BYTE*)(v2 + 176) & 1) == 0) {
+      result = game_d26b60(*GameData_212ed08[0]);
+      v4 = result.y * result.y;
+      if (result.x * result.x + v4 > 0x0.0p+0f) {
+        return result;
       }
     }
-    v3 = v2 +
-         (float)(roundf(v2 * 0x1.45f3060000000p-3f) * -0x1.921fb60000000p+2f);
-    if (!(v3 > 0x1.921fb60000000p+0f)) {
-      v9 = 0x1.0000000000000p+0f;
-      if (!(v3 < -0x1.921fb60000000p+0f)) {
-        return (float)(PSEUDO_UNFUSED(
-                   (float)(v3 *
-                           (float)((float)((float)-(
-                                               float)(*(float*)((char*)((
-                                                                    __int128*)0x10LL) +
-                                                                (_QWORD)
-                                                                    GameData_212c190) -
-                                                      (float)((float)(*(float*)((char*)((
-                                                                                    _UNKNOWN**)0x8LL) +
-                                                                                (_QWORD)
-                                                                                    GameData_212c190 +
-                                                                                4) +
-                                                                      (float)((float)-(
-                                                                                  float)(*(float*)((char*)((
-                                                                                                       _UNKNOWN**)0x8LL) +
-                                                                                                   (_QWORD)
-                                                                                                       GameData_212c190) -
-                                                                                         (float)((float)(*((float*)
-                                                                                                               GameData_212c190 +
-                                                                                                           1) -
-                                                                                                         (float)(*(float*)
-                                                                                                                     GameData_212c190 *
-                                                                                                                 (float)(v3 *
-                                                                                                                         v3))) *
-                                                                                                 (float)(v3 *
-                                                                                                         v3))) *
-                                                                              (float)(v3 *
-                                                                                      v3))) *
-                                                              (float)(v3 *
-                                                                      v3))) *
-                                           (float)(v3 * v3)) +
-                                   0x1.0000000000000p+0f)) *
-                   *((float*)&GameData_22110c0 + 1))) +
-               (float)(*(float*)&GameData_22110c0 * (float)(v9 *
-                                                            (float)((
-                                                                        float)((
-                                                                                   float)-(float)(*(float*)((char*)((__int128*)0x10LL) + (_QWORD)GameData_212c188) - (float)((float)(*(float*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)GameData_212c188 + 4) + (float)((float)-(float)(*(float*)((char*)((_UNKNOWN**)0x8LL) +
-                                                                                                                                                                                                                                                                                              (_QWORD)
-                                                                                                                                                                                                                                                                                                  GameData_212c188) -
-                                                                                                                                                                                                                                                                                    (float)((float)(*((float*)GameData_212c188 + 1) - (float)(*(float*)GameData_212c188 * (float)(v3 *
-                                                                                                                                                                                                                                                                                                                                                                                  v3))) *
-                                                                                                                                                                                                                                                                                            (float)(v3 *
-                                                                                                                                                                                                                                                                                                    v3))) *
-                                                                                                                                                                                                                                                                    (float)(v3 *
-                                                                                                                                                                                                                                                                            v3))) *
-                                                                                                                                                                             (float)(v3 *
-                                                                                                                                                                                     v3))) *
-                                                                               (float)(v3 *
-                                                                                       v3)) +
-                                                                    0x1.0000000000000p+0f)));
-      }
-      v4 = -0x1.921fb60000000p+1f;
-    }
-    else {
-      v4 = 0x1.921fb60000000p+1f;
-    }
-    v3 = v4 - v3;
-    v9 = -0x1.0000000000000p+0f;
-    return (float)(PSEUDO_UNFUSED(
-               (float)(v3 *
-                       (float)((float)((float)-(
-                                           float)(*(float*)((char*)((
-                                                                __int128*)0x10LL) +
-                                                            (_QWORD)
-                                                                GameData_212c190) -
-                                                  (float)((float)(*(float*)((char*)((
-                                                                                _UNKNOWN**)0x8LL) +
-                                                                            (_QWORD)
-                                                                                GameData_212c190 +
-                                                                            4) +
-                                                                  (float)((float)-(
-                                                                              float)(*(float*)((char*)((
-                                                                                                   _UNKNOWN**)0x8LL) +
-                                                                                               (_QWORD)
-                                                                                                   GameData_212c190) -
-                                                                                     (float)((float)(*((float*)
-                                                                                                           GameData_212c190 +
-                                                                                                       1) -
-                                                                                                     (float)(*(float*)
-                                                                                                                 GameData_212c190 *
-                                                                                                             (float)(v3 *
-                                                                                                                     v3))) *
-                                                                                             (float)(v3 *
-                                                                                                     v3))) *
-                                                                          (float)(v3 *
-                                                                                  v3))) *
-                                                          (float)(v3 * v3))) *
-                                       (float)(v3 * v3)) +
-                               0x1.0000000000000p+0f)) *
-               *((float*)&GameData_22110c0 + 1))) +
-           (float)(*(float*)&GameData_22110c0 *
-                   (float)(v9 *
-                           (float)((
-                                       float)((float)-(
-                                                  float)(*(float*)((char*)((
-                                                                       __int128*)0x10LL) +
-                                                                   (_QWORD)
-                                                                       GameData_212c188) -
-                                                         (float)((
-                                                                     float)(*(float*)((char*)((
-                                                                                          _UNKNOWN**)0x8LL) +
-                                                                                      (_QWORD)GameData_212c188 +
-                                                                                      4) +
-                                                                            (float)((
-                                                                                        float)-(float)(*(float*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)GameData_212c188) - (float)((float)(*((float*)
-                                                                                                                                                                                                GameData_212c188 +
-                                                                                                                                                                                            1) -
-                                                                                                                                                                                          (float)(*(float*)
-                                                                                                                                                                                                      GameData_212c188 *
-                                                                                                                                                                                                  (float)(v3 * v3))) *
-                                                                                                                                                                                  (float)(v3 *
-                                                                                                                                                                                          v3))) *
-                                                                                    (float)(v3 *
-                                                                                            v3))) *
-                                                                 (float)(v3 *
-                                                                         v3))) *
-                                              (float)(v3 * v3)) +
-                                   0x1.0000000000000p+0f)));
   }
+  v5 = *(float*)(*(_QWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 8) + 16LL) + 488LL) +
+                 32LL) +
+       0x0.0p+0f;
+  if ((atomic_load_explicit((atomic_uchar* volatile)&GameData_22110c8,
+                            memory_order_acquire) &
+       1) == 0 &&
+      __cxa_guard_acquire((__int64)&GameData_22110c8) != 0) {
+    GameData_22110c0 = 0x3F80000000000000LL;
+    __cxa_guard_release((__int64)&GameData_22110c8);
+  }
+  v5 = v5 + roundf(v5 * 0x1.45f3060000000p-3f) * -0x1.921fb60000000p+2f;
+  if (v5 > 0x1.921fb60000000p+0f) {
+    v5 = 0x1.921fb60000000p+1f - v5;
+    v6 = -0x1.0000000000000p+0f;
+  }
+  else {
+    v6 = 0x1.0000000000000p+0f;
+    if (v5 < -0x1.921fb60000000p+0f) {
+      v5 = -0x1.921fb60000000p+1f - v5;
+      v6 = -0x1.0000000000000p+0f;
+    }
+  }
+  // Both polynomials run over the square of the wrapped angle.
+  v7 = v5 * v5;
+  v11 = (float*)GameData_212c190;
+  v8 = v11[1] - v11[0] * v7;
+  v8 = v8 * v7 - v11[2];
+  v8 = v8 * v7 + v11[3];
+  v8 = v8 * v7 - v11[4];
+  v8 = v8 * v7 + 0x1.0000000000000p+0f;
+  v8 = v5 * v8;
+  v12 = (float*)GameData_212c188;
+  v9 = v12[1] - v12[0] * v7;
+  v9 = v9 * v7 - v12[2];
+  v9 = v9 * v7 + v12[3];
+  v9 = v9 * v7 - v12[4];
+  v9 = v9 * v7 + 0x1.0000000000000p+0f;
+  v6 = v6 * v9;
+  v10 = v8 * ((float*)&GameData_22110c0)[1];
+  result.x = v10 + ((float*)&GameData_22110c0)[0] * v6;
+  v10 = ((float*)&GameData_22110c0)[1] * v6;
+  result.y = v10 - ((float*)&GameData_22110c0)[0] * v8;
   return result;
 }
 

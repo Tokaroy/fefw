@@ -2,6 +2,24 @@
 
 #pragma GCC visibility push(hidden)
 
+// A string_view comes back as its data in x0 and its size in x1.
+typedef struct {
+  const char* data;
+  unsigned __int64 size;
+} std_string_view;
+
+// A to_chars_result comes back as its end in x0 and its error in x1.
+typedef struct {
+  char* ptr;
+  int ec;
+} std_to_chars_result;
+
+// A pos_type comes back as its conversion state in x0 and its offset in x1.
+typedef struct {
+  __int64 state;
+  __int64 off;
+} std_fpos;
+
 struct PseudoSret {
   _QWORD words[3];
 };
@@ -548,7 +566,8 @@ unsigned __int8* SdkRoutine_827580(unsigned __int8**, unsigned __int8*,
                                    unsigned __int8*, unsigned __int8*, __int64,
                                    _DWORD*, char);
 void SdkRoutine_513100();
-void SdkRoutine_7cdb80();
+// Writes a 32 bit value in decimal and returns the end.
+char* SdkRoutine_7cdb80(char*, unsigned int);
 void SdkRoutine_7e04e0();
 void SdkRoutine_85c8b0(void*, void*);
 void SdkRoutine_85c8b0_alt1(void*) __asm__("SdkRoutine_85c8b0");
@@ -576,14 +595,14 @@ void __attribute__((noreturn)) locale_7d3c64(__int64 a1, __int64 a2, __int64 a3,
                                              __int64 a10, __int64 a11,
                                              __int64 a12);
 __attribute__((swiftcall)) void locale_7d3ca0(PSEUDO_X8 x8_, void* a1);
-__int64 std___1___fs_filesystem_path___root_name(void* this_);
+std_string_view std___1___fs_filesystem_path___root_name(void* this_);
 const char* std___1___fs_filesystem_path___root_directory(void* this_);
 const char* std___1___fs_filesystem_path___root_path_raw(void* this_);
 __int64 std___1___fs_filesystem_path___relative_path_alt1(void* this_);
 __int64 std___1___fs_filesystem_path___parent_path(void* this_);
-char* std___1___fs_filesystem_path___filename(void* this_);
-char* std___1___fs_filesystem_path___stem(void* this_);
-char* std___1___fs_filesystem_path___extension(void* this_);
+std_string_view std___1___fs_filesystem_path___filename(void* this_);
+std_string_view std___1___fs_filesystem_path___stem(void* this_);
+std_string_view std___1___fs_filesystem_path___extension(void* this_);
 void __attribute__((noreturn)) locale_7d4f24(__int64 a1);
 __int64 std___1___fs_filesystem_path___compare(unsigned __int8* a1, __int64 a2,
                                                __int64 a3);
@@ -610,8 +629,8 @@ void __attribute__((noreturn)) locale_7f6090();
 __int64 std___1_basic_filebuf_pbackfail(__int64 a1, unsigned int a2);
 __int64 std___1_basic_filebuf___write_mode(__int64 result);
 __int64 std___1_basic_filebuf_setbuf(__int64 a1, void* a2, __int64 a3);
-__int64 std___1_basic_filebuf_seekoff(_QWORD* a1, __int64 a2, unsigned int a3);
-__int64 std___1_basic_filebuf_seekpos(_QWORD* a1, __int64 a2, __int64 a3);
+std_fpos std___1_basic_filebuf_seekoff(_QWORD* a1, __int64 a2, unsigned int a3);
+std_fpos std___1_basic_filebuf_seekpos(_QWORD* a1, __int64 a2, __int64 a3);
 __int64 std___1_basic_filebuf_sync(__int64 a1);
 void std___1_basic_filebuf_imbue(__int64 a1, __int64 a2);
 __int64 locale_7f69c0(_QWORD* a1);
@@ -1259,10 +1278,11 @@ __int64 locale_8301b0(__int64 a1, __int64 a2, __int64 a3);
 __int64 locale_83027c(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
                       __int64 a5, __int64 a6, __int64 a7, __int64 a8,
                       __int64 a9, char a10);
-char* locale_830290(char* a1, char* a2, unsigned __int64 a3, signed int a4);
-__int64 locale_830500(__int64 a1, __int64 a2, unsigned __int64 a3);
-__int64 locale_8305c0(__int64 a1, __int64 a2, unsigned __int64 a3);
-__int64 locale_8306a0(__int64 a1, __int64 a2, unsigned __int64 a3);
+std_to_chars_result locale_830290(char* a1, char* a2, unsigned __int64 a3,
+                                  signed int a4);
+std_to_chars_result locale_830500(__int64 a1, __int64 a2, unsigned __int64 a3);
+std_to_chars_result locale_8305c0(__int64 a1, __int64 a2, unsigned __int64 a3);
+std_to_chars_result locale_8306a0(__int64 a1, __int64 a2, unsigned __int64 a3);
 __int64 locale_830760(unsigned __int64 a1, unsigned int a2);
 void __attribute__((noreturn)) locale_830958(__int64 a1);
 __int64 locale_83095c(__int64 a1);
@@ -1744,6 +1764,7 @@ void __attribute__((noreturn)) locale_7d3c64(__int64 a1, __int64 a2, __int64 a3,
 __attribute__((swiftcall)) void locale_7d3ca0(PSEUDO_X8 x8_, void* a1)
 {
   __int64* a2 = (__int64*)PSEUDO_X8_VALUE(x8_);
+  std_string_view fn;
   _WORD* result;
   unsigned __int64 v4;
   char* v5;
@@ -1759,11 +1780,9 @@ __attribute__((swiftcall)) void locale_7d3ca0(PSEUDO_X8 x8_, void* a1)
     __int64 v14;
   } v12_;
 
-  v4 = COERCE_AS(__typeof__(v4),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  result = std___1___fs_filesystem_path___filename(a1),
-  v4 = COERCE_AS(__typeof__(v4),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  fn = std___1___fs_filesystem_path___filename(a1);
+  result = (_WORD*)fn.data;
+  v4 = fn.size;
   if (v4 == 0) {
     goto LABEL_11;
   }
@@ -1838,7 +1857,7 @@ LABEL_12:
   }
 }
 
-__int64 std___1___fs_filesystem_path___root_name(void* this_)
+std_string_view std___1___fs_filesystem_path___root_name(void* this_)
 {
   unsigned __int64 v1;
   char* v2;
@@ -1870,10 +1889,10 @@ __int64 std___1___fs_filesystem_path___root_name(void* this_)
   v7_.v10 = 1;
   llvmlibcxx_libcxx_7d58e0((__int64)v7_.v7);
   if (v7_.v10 == 2) {
-    return v7_.v8;
+    return (std_string_view){(const char*)v7_.v8, v7_.v9};
   }
   else {
-    return 0;
+    return (std_string_view){0};
   }
 }
 
@@ -2143,14 +2162,13 @@ __int64 std___1___fs_filesystem_path___parent_path(void* this_)
   }
 }
 
-char* std___1___fs_filesystem_path___filename(void* this_)
+std_string_view std___1___fs_filesystem_path___filename(void* this_)
 {
   unsigned __int64 v1;
   unsigned __int64 v2;
   char* v3;
   char* v5;
   int v6;
-  char* result;
   unsigned __int64 v8;
   char* v9;
   unsigned __int64 v10;
@@ -2170,7 +2188,7 @@ char* std___1___fs_filesystem_path___filename(void* this_)
     v2 = v1 >> 1;
   }
   if (v2 == 0) {
-    return nullptr;
+    return (std_string_view){0};
   }
   v3 = *((char**)this_ + 2);
   v14_.v15 = nullptr;
@@ -2193,7 +2211,7 @@ char* std___1___fs_filesystem_path___filename(void* this_)
     } while (v14_.v17 < 4u);
   }
   if (v6 == 6) {
-    return nullptr;
+    return (std_string_view){0};
   }
   v8 = *(unsigned __int8*)this_;
   v10 = *((_QWORD*)this_ + 1);
@@ -2211,107 +2229,90 @@ char* std___1___fs_filesystem_path___filename(void* this_)
   v14_.v14[1] = v13;
   v14_.v17 = 6;
   llvmlibcxx_libcxx_7d5b60(v14_.v14);
-  result = &SdkData_bbbd5c;
-  if (((1 << v14_.v17) & 0x62) == 0) {
-    if (((1 << v14_.v17) & 0x14) != 0) {
-      return v14_.v15;
-    }
-    else if (*v14_.v15 == 92) {
-      return "\\";
-    }
-    else {
-      return "/";
-    }
+  if (((1 << v14_.v17) & 0x62) != 0) {
+    return (std_string_view){&SdkData_bbbd5c, 0};
   }
-  return result;
+  if (((1 << v14_.v17) & 0x14) != 0) {
+    return (std_string_view){(const char*)v14_.v15, v14_.v16};
+  }
+  return (std_string_view){*v14_.v15 == 92 ? "\\" : "/", 1};
 }
 
-char* std___1___fs_filesystem_path___stem(void* this_)
+std_string_view std___1___fs_filesystem_path___stem(void* this_)
 {
-  char* result;
-  unsigned __int64 v2;
+  std_string_view fn;
   unsigned __int64 v3;
   int v4;
   unsigned __int64 v5;
 
-  v2 = COERCE_AS(__typeof__(v2),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  result = std___1___fs_filesystem_path___filename(this_),
-  v2 = COERCE_AS(__typeof__(v2),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  switch (v2) {
-  case 2uLL:
-    if (*(_WORD*)result == 11822) {
-      return result;
+  fn = std___1___fs_filesystem_path___filename(this_);
+  switch (fn.size) {
+  case 2:
+    if (*(_WORD*)fn.data == 11822) {
+      return fn;
     }
     break;
-  case 1uLL:
-    if (*result == 46) {
-      return result;
+  case 1:
+    if (*fn.data == 46) {
+      return fn;
     }
     break;
-  case 0uLL:
-    return result;
+  case 0:
+    return fn;
   default:
     break;
   }
-  v3 = v2;
+  v3 = fn.size;
   while (v3 != 0) {
-    v4 = (unsigned __int8)result[v3 - 1];
+    v4 = (unsigned __int8)fn.data[v3 - 1];
     v5 = v3--;
     if (v4 == 46) {
-      if (v5 >= 2 && v3 > v2) {
-        locale_7d5830((__int64)"string_view::substr"),
-            v2 = COERCE_AS(__typeof__(v2),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+      if (v5 < 2) {
+        return fn;
       }
-      return result;
+      if (v3 > fn.size) {
+        locale_7d5830((__int64)"string_view::substr");
+      }
+      return (std_string_view){fn.data, v3};
     }
   }
-  return result;
+  return fn;
 }
 
-char* std___1___fs_filesystem_path___extension(void* this_)
+std_string_view std___1___fs_filesystem_path___extension(void* this_)
 {
-  char* v1;
-  unsigned __int64 v2;
-  char* v4;
+  std_string_view fn;
+  const char* v4;
   __int64 v5;
-  char* v6;
+  const char* v6;
 
-  v2 = COERCE_AS(__typeof__(v2),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v1 = std___1___fs_filesystem_path___filename(this_),
-  v2 = COERCE_AS(__typeof__(v2),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  if (v2 == 0) {
-    return &SdkData_bbbd5c;
+  fn = std___1___fs_filesystem_path___filename(this_);
+  if (fn.size == 0) {
+    return (std_string_view){&SdkData_bbbd5c, 0};
   }
-  if (v2 == 2) {
-    if (*(_WORD*)v1 == 11822) {
-      return &SdkData_bbbd5c;
+  if (fn.size == 2) {
+    if (*(_WORD*)fn.data == 11822) {
+      return (std_string_view){&SdkData_bbbd5c, 0};
     }
   }
-  else if (v2 == 1 && *v1 == 46) {
-    return &SdkData_bbbd5c;
+  else if (fn.size == 1 && *fn.data == 46) {
+    return (std_string_view){&SdkData_bbbd5c, 0};
   }
-  v4 = &v1[v2];
+  v4 = &fn.data[fn.size];
   v5 = 0;
   do {
-    if (-(__int64)v2 == v5) {
-      return nullptr;
+    if (-(__int64)fn.size == v5) {
+      return (std_string_view){0};
     }
     v6 = &v4[v5--];
   } while (*(v6 - 1) != 46);
-  if (v2 + v5 + 1 < 2) {
-    return nullptr;
+  if (fn.size + v5 + 1 < 2) {
+    return (std_string_view){0};
   }
-  if (v2 + v5 > v2) {
-    locale_7d5830((__int64)"string_view::substr"),
-        v2 = COERCE_AS(__typeof__(v2),
-                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  if (fn.size + v5 > fn.size) {
+    locale_7d5830((__int64)"string_view::substr");
   }
-  return &v4[v5];
+  return (std_string_view){&v4[v5], (unsigned __int64)-v5};
 }
 
 void __attribute__((noreturn)) locale_7d4f24(__int64 a1)
@@ -3779,14 +3780,14 @@ __int64 std___1_basic_filebuf_setbuf(__int64 a1, void* a2, __int64 a3)
   return a1;
 }
 
-__int64 std___1_basic_filebuf_seekoff(_QWORD* a1, __int64 a2, unsigned int a3)
+std_fpos std___1_basic_filebuf_seekoff(_QWORD* a1, __int64 a2, unsigned int a3)
 {
   __int64 v4;
   int v7;
   int v8;
   int v9;
-  __int64 result;
   __int64 v11;
+  __int64 v12;
 
   v4 = a1[16];
   if (v4 == 0) {
@@ -3794,11 +3795,10 @@ __int64 std___1_basic_filebuf_seekoff(_QWORD* a1, __int64 a2, unsigned int a3)
   }
   v7 = (*(__int64 (**)(__int64))(*(_QWORD*)v4 + 48LL))(v4);
   if (a1[15] == 0 || a2 != 0 && v7 < 1) {
-    return 0;
+    return (std_fpos){0, -1};
   }
   v8 = v7;
   v9 = (*(__int64 (**)(_QWORD*))(*a1 + 48LL))(a1);
-  result = 0;
   if (a3 <= 2 && v9 == 0) {
     if (v8 <= 0) {
       v11 = 0;
@@ -3807,22 +3807,22 @@ __int64 std___1_basic_filebuf_seekoff(_QWORD* a1, __int64 a2, unsigned int a3)
       v11 = a2 * (unsigned int)v8;
     }
     if ((unsigned int)fseeko_plt(a1[15], v11, a3) == 0) {
-      ftello_plt(a1[15]);
-      return a1[17];
+      v12 = ftello_plt(a1[15]);
+      return (std_fpos){a1[17], v12};
     }
-    return 0;
+    return (std_fpos){0, -1};
   }
-  return result;
+  return (std_fpos){0, -1};
 }
 
-__int64 std___1_basic_filebuf_seekpos(_QWORD* a1, __int64 a2, __int64 a3)
+std_fpos std___1_basic_filebuf_seekpos(_QWORD* a1, __int64 a2, __int64 a3)
 {
   if (a1[15] == 0 || (*(unsigned int (**)(_QWORD*))(*a1 + 48LL))(a1) != 0 ||
       (unsigned int)fseeko_plt(a1[15], a3, 0) != 0) {
-    return 0;
+    return (std_fpos){0, -1};
   }
   a1[17] = a2;
-  return a2;
+  return (std_fpos){a2, a3};
 }
 
 __int64 std___1_basic_filebuf_sync(__int64 a1)
@@ -22381,7 +22381,8 @@ __int64 locale_83027c(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   return locale_830290_alt1(v11, v12, v13, v14);
 }
 
-char* locale_830290(char* a1, char* a2, unsigned __int64 a3, signed int a4)
+std_to_chars_result locale_830290(char* a1, char* a2, unsigned __int64 a3,
+                                  signed int a4)
 {
   char* v4;
   int v5;
@@ -22405,10 +22406,10 @@ char* locale_830290(char* a1, char* a2, unsigned __int64 a3, signed int a4)
   v5 = v6 >> 1;
   if (v5 != 4) {
     if (v5 == 0) {
-      return (char*)locale_830500((__int64)a1, (__int64)a2, a3);
+      return locale_830500((__int64)a1, (__int64)a2, a3);
     }
     if (v5 == 3) {
-      return (char*)locale_8305c0((__int64)a1, (__int64)a2, a3);
+      return locale_8305c0((__int64)a1, (__int64)a2, a3);
     }
     if (v5 != 7) {
       v13 = a1;
@@ -22416,7 +22417,7 @@ char* locale_830290(char* a1, char* a2, unsigned __int64 a3, signed int a4)
       v21 = a3;
       v16 = locale_830760(a3, a4);
       if (v14 < v16) {
-        return a2;
+        return (std_to_chars_result){a2, 75};
       }
       v17 = a4;
       v18 = v21;
@@ -22427,9 +22428,9 @@ char* locale_830290(char* a1, char* a2, unsigned __int64 a3, signed int a4)
         v20 = v18 >= v17;
         v18 /= v17;
       } while (v20);
-      return v4;
+      return (std_to_chars_result){v4, 0};
     }
-    return (char*)locale_8306a0((__int64)a1, (__int64)a2, a3);
+    return locale_8306a0((__int64)a1, (__int64)a2, a3);
   }
   if (a2 - a1 > 19 || (v7 = (1233 * (64 - (unsigned int)__clz(a3 | 1))) >> 12,
                        a2 - a1 >= v7 - (a3 < SdkData_cff750[v7]) + 1)) {
@@ -22437,7 +22438,7 @@ char* locale_830290(char* a1, char* a2, unsigned __int64 a3, signed int a4)
       if (a3 > 0x2540BE3FFLL) {
         v8 = a3;
         v9 = a3 / 0x2540BE400LL;
-        a1 = (char*)((__int64 (*)(void))SdkRoutine_7cdb80)();
+        a1 = SdkRoutine_7cdb80(a1, (unsigned int)v9);
         a3 = v8 - 10000000000LL * v9;
       }
       *(_WORD*)a1 = *(_WORD*)&SdkData_cdee2d[2 * (a3 / 0x5F5E100)];
@@ -22450,16 +22451,16 @@ char* locale_830290(char* a1, char* a2, unsigned __int64 a3, signed int a4)
           *(_WORD*)&SdkData_cdee2d[2 * ((unsigned __int16)v10 / 0x64u)];
       *((_WORD*)a1 + 4) =
           *(_WORD*)&SdkData_cdee2d[2 * ((unsigned __int16)v10 % 0x64u)];
-      return a1 + 10;
+      return (std_to_chars_result){a1 + 10, 0};
     }
     else {
-      return (char*)((__int64 (*)(void))SdkRoutine_7cdb80)();
+      return (std_to_chars_result){SdkRoutine_7cdb80(a1, (unsigned int)a3), 0};
     }
   }
-  return v4;
+  return (std_to_chars_result){v4, 75};
 }
 
-__int64 locale_830500(__int64 a1, __int64 a2, unsigned __int64 a3)
+std_to_chars_result locale_830500(__int64 a1, __int64 a2, unsigned __int64 a3)
 {
   signed __int64 v3;
   __int64 v5;
@@ -22470,7 +22471,7 @@ __int64 locale_830500(__int64 a1, __int64 a2, unsigned __int64 a3)
 
   v3 = 64 - __clz(a3 | 1);
   if (a2 - a1 < v3) {
-    return a2;
+    return (std_to_chars_result){(char*)a2, 75};
   }
   v5 = a1 + v3;
   if (a3 < 0x11) {
@@ -22493,10 +22494,10 @@ __int64 locale_830500(__int64 a1, __int64 a2, unsigned __int64 a3)
     v8 = v7 > 1;
     v7 >>= 1;
   } while (v8);
-  return v5;
+  return (std_to_chars_result){(char*)v5, 0};
 }
 
-__int64 locale_8305c0(__int64 a1, __int64 a2, unsigned __int64 a3)
+std_to_chars_result locale_8305c0(__int64 a1, __int64 a2, unsigned __int64 a3)
 {
   __int64 v3;
   __int64 v5;
@@ -22508,7 +22509,7 @@ __int64 locale_8305c0(__int64 a1, __int64 a2, unsigned __int64 a3)
 
   v3 = (86 * (66 - (unsigned int)__clz(a3 | 1))) >> 8;
   if (a2 - a1 < v3) {
-    return a2;
+    return (std_to_chars_result){(char*)a2, 75};
   }
   v5 = a1 + v3;
   if (a3 < 0x41) {
@@ -22531,10 +22532,10 @@ __int64 locale_8305c0(__int64 a1, __int64 a2, unsigned __int64 a3)
     v10 = v7 > 7;
     v7 >>= 3;
   } while (v10);
-  return v5;
+  return (std_to_chars_result){(char*)v5, 0};
 }
 
-__int64 locale_8306a0(__int64 a1, __int64 a2, unsigned __int64 a3)
+std_to_chars_result locale_8306a0(__int64 a1, __int64 a2, unsigned __int64 a3)
 {
   signed __int64 v3;
   __int64 v5;
@@ -22546,7 +22547,7 @@ __int64 locale_8306a0(__int64 a1, __int64 a2, unsigned __int64 a3)
 
   v3 = (67 - __clz(a3 | 1)) >> 2;
   if (a2 - a1 < v3) {
-    return a2;
+    return (std_to_chars_result){(char*)a2, 75};
   }
   v5 = a1 + v3;
   if (a3 < 0x101) {
@@ -22569,7 +22570,7 @@ __int64 locale_8306a0(__int64 a1, __int64 a2, unsigned __int64 a3)
     v10 = v7 > 0xF;
     v7 >>= 4;
   } while (v10);
-  return v5;
+  return (std_to_chars_result){(char*)v5, 0};
 }
 
 __int64 locale_830760(unsigned __int64 a1, unsigned int a2)

@@ -83,9 +83,7 @@ __int64 nn_movie_MediaProperty_ContainsKey_plt(_QWORD, _QWORD);
 __int64 nn_movie_MediaProperty_GetString_plt(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 nn_movie_MediaProperty_SetInt32_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_movie_MediaProperty_SetSize_plt(_QWORD, _QWORD, _QWORD);
-__int64 nn_movie_detail_AllocateMemory(_QWORD);
-__int64 nn_movie_detail_AllocateMemory_alt1(__int64, _QWORD**) __asm__(
-    "nn_movie_detail_AllocateMemory");
+__int64 nn_movie_detail_AllocateMemory(__int64, _QWORD**);
 __int64 nn_movie_detail_BaseMediaExtractor_AdvanceTrack_plt(_QWORD, _QWORD);
 __int64
     nn_movie_detail_BaseMediaExtractor_Destroy_BaseMediaExtractor_plt(_QWORD);
@@ -374,7 +372,7 @@ __int64 nn_movie_detail_BaseMediaExtractor_Initialize_4cdda0(__int64 a1,
     v7 = *(_QWORD*)(a1 + 1464);
     *(_QWORD*)(a1 + 1328) = a3;
     if (v7 != 0) {
-      v8 = (_QWORD*)nn_movie_detail_AllocateMemory(32);
+      v8 = (_QWORD*)nn_movie_detail_AllocateMemory(32, (_QWORD**)v7);
       result = 259840;
       if (v8 != nullptr) {
         v9 = *(_QWORD*)(a1 + 1464);
@@ -411,7 +409,7 @@ __int64 nn_movie_detail_BaseMediaExtractor_Initialize_4cde70(__int64 a1,
     v7 = *(_QWORD*)(a1 + 1456);
     *(_QWORD*)(a1 + 1320) = a3;
     if (v7 != 0) {
-      v8 = (_QWORD*)nn_movie_detail_AllocateMemory(32);
+      v8 = (_QWORD*)nn_movie_detail_AllocateMemory(32, (_QWORD**)v7);
       result = 259840;
       if (v8 != nullptr) {
         v9 = *(_QWORD*)(a1 + 1456);
@@ -1103,7 +1101,7 @@ __int64 nn_movie_detail_BaseMediaExtractor_SetUpMediaSourceMode(void* this_)
     __cxa_guard_release_plt(SdkData_e88330);
   }
   v6 = (_QWORD**)nn_os_GetTlsValue_plt(*(unsigned int*)v5);
-  v7 = (_QWORD*)nn_movie_detail_AllocateMemory_alt1(32, v6);
+  v7 = (_QWORD*)nn_movie_detail_AllocateMemory(32, v6);
   v8 = *((_QWORD*)this_ + 183);
   *v7 = 0;
   v7[1] = 0;
@@ -1416,8 +1414,7 @@ __int64 nn_movie_detail_BaseMediaExtractor_SelectTrack(void* this_, int a2)
         if (v7 != 0) {
           v8 = *((__int64**)this_ + 167);
           v9 = v7;
-          v10 =
-              (_QWORD*)nn_movie_detail_AllocateMemory_alt1(64, (_QWORD**)v8[3]);
+          v10 = (_QWORD*)nn_movie_detail_AllocateMemory(64, (_QWORD**)v8[3]);
           *v10 = 0;
           v10[1] = 0;
           nn_movie_detail_BaseMediaExtractor_TrackInfo_TrackInfo_plt(v10 + 2);
@@ -2089,7 +2086,7 @@ __int64 nn_movie_detail_BaseMediaExtractor_GetTrackConfigurationSize(
   v35_.v35 = 0;
   nandroid_AString_AString_plt_86db80(&v35_.v35, v42[3] + v42[5], v42[6]);
   v17 = 2LL * v42[6];
-  v18 = nn_movie_detail_AllocateMemory_alt1(v17, *((_QWORD***)this_ + 183));
+  v18 = nn_movie_detail_AllocateMemory(v17, *((_QWORD***)this_ + 183));
   if (v18 == 0) {
     nandroid_AString_Destroy_AString_plt(&v35_.v35);
     v27 = 0;
@@ -2325,8 +2322,7 @@ __int64 nn_movie_detail_BaseMediaExtractor_GetTrackConfiguration(
             v50 = v49;
           }
           v71 = 3 * v50;
-          v51 =
-              nn_movie_detail_AllocateMemory_alt1(24 * v50, (_QWORD**)v92_.v95);
+          v51 = nn_movie_detail_AllocateMemory(24 * v50, (_QWORD**)v92_.v95);
           v52 = v51 + v48;
           v69 = v51;
           nandroid_AString_AString_plt_86dba0(v51 + v48, &v79_.v79);
@@ -2414,8 +2410,7 @@ __int64 nn_movie_detail_BaseMediaExtractor_GetTrackConfiguration(
             v36 = v35;
           }
           v37 = 3 * v36;
-          v38 =
-              nn_movie_detail_AllocateMemory_alt1(24 * v36, (_QWORD**)v92_.v95);
+          v38 = nn_movie_detail_AllocateMemory(24 * v36, (_QWORD**)v92_.v95);
           v39 = v38 + v34;
           v73 = v38;
           nandroid_AString_AString_plt_86dba0(v38 + v34, &v84_.v84);
@@ -2470,7 +2465,7 @@ __int64 nn_movie_detail_BaseMediaExtractor_GetTrackConfiguration(
       v84_.v84 = 0;
       nandroid_AString_AString_plt_86db80(&v84_.v84, v91[3] + v91[5], v91[6]);
       v26 = 2LL * v91[6];
-      v27 = nn_movie_detail_AllocateMemory_alt1(v26, *((_QWORD***)this_ + 183));
+      v27 = nn_movie_detail_AllocateMemory(v26, *((_QWORD***)this_ + 183));
       if (v27 != 0) {
         v28 = v27;
         v83 = 0;

@@ -7,7 +7,7 @@ __int64 std___1___shared_weak_count_lock(_QWORD);
 extern _UNKNOWN* GameData_212c2a0;
 extern _UNKNOWN GameData_2203570;
 float gfx_light_c53be0(__int64 a1);
-long double gfx_light_c54410(__int64 a1);
+float32x4x4_t gfx_light_c54410(__int64 a1);
 
 float gfx_light_c53be0(__int64 a1)
 {
@@ -55,27 +55,39 @@ float gfx_light_c53be0(__int64 a1)
          (float)(*(float*)(a1 + 68) + 0x1.0000000000000p+0f);
 }
 
-long double gfx_light_c54410(__int64 a1)
+// The four matrix rows come back in v0 to v3, the last one taken from the
+// parent once it is still alive.
+float32x4x4_t gfx_light_c54410(__int64 a1)
 {
-
-#pragma clang fp contract(off)
+  float32x4x4_t result;
   __int64 v1;
-  void* v2;
-  __int64 v3;
+  float32x4_t* v2;
+  float32x4_t* v3;
   __int64 v4;
+  __int64 v5;
 
   v1 = *(_QWORD*)(a1 + 16);
-  v2 = GameData_212c2a0;
+  v2 = (float32x4_t*)GameData_212c2a0;
+  v3 = v2 + 3;
   if (v1 != 0) {
-    v3 = std___1___shared_weak_count_lock(v1);
-    if (v3 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v3 + 8),
-                                    0xFFFFFFFFFFFFFFFFLL) == 0) {
-      v4 = v3;
-      (*(void (**)(__int64))(*(_QWORD*)v3 + 16LL))(v3);
-      std___1___shared_weak_count___release_weak(v4);
+    v4 = std___1___shared_weak_count_lock(v1);
+    if (v4 != 0) {
+      v5 = *(_QWORD*)(a1 + 8);
+      if (atomic_fetch_add((atomic_ullong* volatile)(v4 + 8),
+                           0xFFFFFFFFFFFFFFFFLL) == 0) {
+        (*(void (**)(__int64))(*(_QWORD*)v4 + 16LL))(v4);
+        std___1___shared_weak_count___release_weak(v4);
+      }
+      if (v5 != 0) {
+        v3 = (float32x4_t*)(*(_QWORD*)(a1 + 32) + 16LL);
+      }
     }
   }
-  return *(long double*)v2;
+  result.val[0] = v2[0];
+  result.val[1] = v2[1];
+  result.val[2] = v2[2];
+  result.val[3] = *v3;
+  return result;
 }
 
 #pragma GCC visibility pop

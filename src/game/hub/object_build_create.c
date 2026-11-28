@@ -122,7 +122,7 @@ void ObjectBuildCreate_Destructor(__int64 a1)
        1) == 0 &&
       __cxa_guard_acquire_alt1((__int64)&GameData_21fde98) != 0) {
     GameHr_a5aca0((__int64)&GameData_21fdd90);
-    GameRoutine_2b0((__int64)GameData_212e358[0], (__int64)GameData_21fdd90,
+    GameRoutine_2b0((__int64)GameData_212e358[0], (__int64)&GameData_21fdd90,
                     (__int64)&GameData_1f50948);
     __cxa_guard_release_alt1((__int64)&GameData_21fde98);
   }

@@ -4,7 +4,7 @@
 
 __int64 GameRoutine_58dbb0(__int64 result, _QWORD*);
 float TextBox_59d550(__int64, __int64);
-float ui_text_190a0c0(float*, __int64, float*, _QWORD*, __int64);
+_FLOAT2 ui_text_190a0c0(float*, __int64, float*, _QWORD*, __int64);
 void memory_1909fd0(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5);
 
 void memory_1909fd0(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
@@ -16,6 +16,7 @@ void memory_1909fd0(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
   float v8;
   float v9;
   float v10;
+  _FLOAT2 size;
   float v12;
   float v13;
   __int16 v14;
@@ -37,8 +38,10 @@ void memory_1909fd0(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
           vcvts_n_u64_f32(*(float*)(a5 + 248), 6u) & 0x7FFF |
           ((vcvts_n_u64_f32(*(float*)(a5 + 252), 6u) & 0x7FFF) << 15);
     GameRoutine_58dbb0(a5, &v19);
-    v6 = ui_text_190a0c0(&v18, (__int64)v17, &v16, (_QWORD*)a5,
-                         *(_QWORD*)(a5 + 216));
+    size = ui_text_190a0c0(&v18, (__int64)v17, &v16, (_QWORD*)a5,
+                           *(_QWORD*)(a5 + 216));
+    v6 = size.f[0];
+    v9 = size.f[1];
     v7 = *(float*)(a5 + 248);
     v8 = *(float*)(a5 + 252);
     v19 = __PAIR64__(LODWORD(v9), LODWORD(v6));

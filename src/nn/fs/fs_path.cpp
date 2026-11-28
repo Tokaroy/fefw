@@ -410,9 +410,11 @@ Result Path::RemoveChild() {
   }
 
   char* buffer = m_WriteBuffer.get();
-  int length = static_cast<int>(strlen(buffer));
-  NN_FS_RESULT_THROW_UNLESS(length != 1 ||
+  // The original tests the full strlen result before narrowing it.
+  const size_t bufferLength = strlen(buffer);
+  NN_FS_RESULT_THROW_UNLESS(bufferLength != 1 ||
     (buffer[0] != '/' && buffer[0] != '.'), ResultNotImplemented());
+  int length = static_cast<int>(bufferLength);
 
   if (length > 0 &&
     (buffer[length - 1] == '\\' || buffer[length - 1] == '/')) {

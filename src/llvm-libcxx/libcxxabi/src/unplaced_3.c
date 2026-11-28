@@ -23,6 +23,7 @@ __int64 SdkRoutine_8387c0(_QWORD*);
 __int64 SdkRoutine_8393e0(__int64);
 
 __int64 _Unwind_Resume_plt(_QWORD);
+char* __dynamic_cast(_QWORD*, _QWORD*, _QWORD*, __int64);
 
 __int64 __cxxabiv1_(__int64 result);
 
@@ -3547,8 +3548,8 @@ char* llvm_libcxx_libcxxabi_src_84cce0(__int64 a1, __int64 a2)
   }
   v4 = a1;
   v5 = a2;
-  result = _dynamic_cast((_QWORD*)a2, (_QWORD*)SdkData_e89848,
-                         (_QWORD*)SdkData_e89858, 0);
+  result = __dynamic_cast((_QWORD*)a2, (_QWORD*)SdkData_e89848,
+                          (_QWORD*)SdkData_e89858, 0);
   if (result != nullptr) {
     v6 = result[16];
     a2 = v5;

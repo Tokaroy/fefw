@@ -89,8 +89,9 @@ __int64* nvidia_dlss_rel_source_frameworks_cubin_a7100(__int64** a1,
                                                        __int64* a3,
                                                        __int64* a4);
 _QWORD* nvidia_dlss_rel_source_frameworks_cubin_a7260(_QWORD* a1, __int64* a2);
-_QWORD* nvidia_dlss_rel_source_frameworks_cubin_a73c0(__int64 a1, __int64* a2,
-                                                      __int64* a3);
+unsigned __int128 nvidia_dlss_rel_source_frameworks_cubin_a73c0(__int64 a1,
+                                                                __int64* a2,
+                                                                __int64* a3);
 __int64 nvidia_dlss_rel_source_frameworks_cubin_a7720(_QWORD* a1,
                                                       unsigned __int64* a2);
 _QWORD* nvidia_dlss_rel_source_frameworks_cubin_a7910();
@@ -1393,8 +1394,9 @@ _QWORD* nvidia_dlss_rel_source_frameworks_cubin_a7260(_QWORD* a1, __int64* a2)
   }
 }
 
-_QWORD* nvidia_dlss_rel_source_frameworks_cubin_a73c0(__int64 a1, __int64* a2,
-                                                      __int64* a3)
+unsigned __int128 nvidia_dlss_rel_source_frameworks_cubin_a73c0(__int64 a1,
+                                                                __int64* a2,
+                                                                __int64* a3)
 {
 
 #pragma clang fp contract(off)
@@ -1465,7 +1467,7 @@ _QWORD* nvidia_dlss_rel_source_frameworks_cubin_a73c0(__int64 a1, __int64* a2,
         v17 = result[1];
         if (v17 == v10) {
           if (result[2] == v4 && result[3] == v14) {
-            return result;
+            return (unsigned __int64)result;
           }
         }
         else if ((v17 & v11) != v3) {
@@ -1481,7 +1483,7 @@ _QWORD* nvidia_dlss_rel_source_frameworks_cubin_a73c0(__int64 a1, __int64* a2,
       v15 = result[1];
       if (v15 == v10) {
         if (result[2] == v4 && result[3] == v14) {
-          return result;
+          return (unsigned __int64)result;
         }
       }
       else {
@@ -1619,7 +1621,7 @@ LABEL_35:
   *v24 = result;
 LABEL_36:
   ++*(_QWORD*)(a1 + 24);
-  return result;
+  return (unsigned __int64)result | (unsigned __int128)1 << 64;
 }
 
 __int64 nvidia_dlss_rel_source_frameworks_cubin_a7720(_QWORD* a1,

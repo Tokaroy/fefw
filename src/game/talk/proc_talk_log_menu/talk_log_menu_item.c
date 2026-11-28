@@ -2,7 +2,12 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 BasicMenuItem_16e5720(_QWORD, _QWORD);
+// The cursor position comes back in s0 to s2.
+typedef struct {
+  float x, y, z;
+} TalkLogMenuItem_vec3;
+
+TalkLogMenuItem_vec3 BasicMenuItem_16e5720(_QWORD, _QWORD);
 __int64 GameRoutine_1562680(_QWORD, _QWORD, float);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_menu_BasicMenuItem_Update(__int64);
@@ -24,7 +29,7 @@ __int64 TalkLogMenuItem_PlayIdleAnimation(__int64 a1);
 __int64 TalkLogMenuItem_OnSelect(__int64 a1);
 __int64 TalkLogMenuItem_OnDeselect(__int64 a1);
 __int64 TalkLogMenuItem_Update(__int64 result);
-__int64 TalkLogMenuItem_Unknown9(__int64 result, __int64 a2);
+TalkLogMenuItem_vec3 TalkLogMenuItem_Unknown9(__int64 a1, __int64 a2);
 
 __int64 TalkLogMenuItem_Destructor(__int64 a1)
 {
@@ -331,12 +336,12 @@ __int64 TalkLogMenuItem_Update(__int64 result)
   return result;
 }
 
-__int64 TalkLogMenuItem_Unknown9(__int64 result, __int64 a2)
+TalkLogMenuItem_vec3 TalkLogMenuItem_Unknown9(__int64 a1, __int64 a2)
 {
-  if ((*(_BYTE*)(result + 93) & 1) != 0 || (*(_BYTE*)(result + 94) & 1) == 0) {
-    return BasicMenuItem_16e5720(result, a2);
+  if ((*(_BYTE*)(a1 + 93) & 1) != 0 || (*(_BYTE*)(a1 + 94) & 1) == 0) {
+    return BasicMenuItem_16e5720(a1, a2);
   }
-  return result;
+  return (TalkLogMenuItem_vec3){-340.0f, -190.0f, 0.0f};
 }
 
 #pragma GCC visibility pop

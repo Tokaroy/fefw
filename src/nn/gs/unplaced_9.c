@@ -613,11 +613,13 @@ LABEL_17:
   do {
     if (v25 != v26) {
       while (1) {
-        v27 = (_QWORD*)(v25 + 8);
-        __atomic_exchange_n((unsigned int*)(v25 + 8), (unsigned int)v24, 5);
-        __atomic_exchange_n((unsigned int*)v25, v25 + 8, 5);
-        *v24 = v25 + 8;
-        *(_QWORD*)(v25 + 16) = v24;
+        // Two swp xzr unlink the node, they return its prev and next links.
+        v24 = (_QWORD*)atomic_exchange_explicit(
+            (atomic_ullong* volatile)(v25 + 8), 0, memory_order_relaxed);
+        v27 = (_QWORD*)atomic_exchange_explicit((atomic_ullong* volatile)v25, 0,
+                                                memory_order_relaxed);
+        *v24 = (_QWORD)v27;
+        v27[1] = (_QWORD)v24;
         v31 = atomic_load_explicit((atomic_ullong* volatile)(v25 + 24),
                                    memory_order_acquire);
         v32 = v31 & 0xFFFFFFFFFFFFFFFELL;
@@ -625,12 +627,12 @@ LABEL_17:
           break;
         }
       LABEL_26:
-        v24 = *(_QWORD**)(v25 + 16);
+        v24 = (_QWORD*)v27[1];
         *v24 = v25;
-        *(_QWORD*)(v25 + 16) = v25;
+        v27[1] = v25;
         *(_QWORD*)(v25 + 8) = v24;
         *(_QWORD*)v25 = v27;
-        v25 += 8;
+        v25 = (__int64)v27;
         if ((_QWORD*)v26 == v27) {
           goto LABEL_20;
         }
@@ -682,7 +684,7 @@ LABEL_17:
   if (atomic_load_explicit(*v9, memory_order_acquire) != 1) {
     return 0;
   }
-  v43 = atomic_load_explicit((atomic_uint* volatile)((char*)v42 + 40),
+  v43 = atomic_load_explicit((atomic_ullong* volatile)((char*)v42 + 40),
                              memory_order_acquire);
   v44 = *((__int64 (**)(unsigned __int64, __int64, __int64))v42 + 1);
   v45 = *((_QWORD*)v42 + 4);
@@ -926,11 +928,13 @@ LABEL_17:
   do {
     if (v25 != v26) {
       while (1) {
-        v27 = (_QWORD*)(v25 + 8);
-        __atomic_exchange_n((unsigned int*)(v25 + 8), (unsigned int)v24, 5);
-        __atomic_exchange_n((unsigned int*)v25, v25 + 8, 5);
-        *v24 = v25 + 8;
-        *(_QWORD*)(v25 + 16) = v24;
+        // Two swp xzr unlink the node, they return its prev and next links.
+        v24 = (_QWORD*)atomic_exchange_explicit(
+            (atomic_ullong* volatile)(v25 + 8), 0, memory_order_relaxed);
+        v27 = (_QWORD*)atomic_exchange_explicit((atomic_ullong* volatile)v25, 0,
+                                                memory_order_relaxed);
+        *v24 = (_QWORD)v27;
+        v27[1] = (_QWORD)v24;
         v31 = atomic_load_explicit((atomic_ullong* volatile)(v25 + 24),
                                    memory_order_acquire);
         v32 = v31 & 0xFFFFFFFFFFFFFFFELL;
@@ -938,12 +942,12 @@ LABEL_17:
           break;
         }
       LABEL_26:
-        v24 = *(_QWORD**)(v25 + 16);
+        v24 = (_QWORD*)v27[1];
         *v24 = v25;
-        *(_QWORD*)(v25 + 16) = v25;
+        v27[1] = v25;
         *(_QWORD*)(v25 + 8) = v24;
         *(_QWORD*)v25 = v27;
-        v25 += 8;
+        v25 = (__int64)v27;
         if ((_QWORD*)v26 == v27) {
           goto LABEL_20;
         }
@@ -995,7 +999,7 @@ LABEL_17:
   if (atomic_load_explicit(*v9, memory_order_acquire) != 1) {
     return 0;
   }
-  v43 = atomic_load_explicit((atomic_uint* volatile)((char*)v42 + 40),
+  v43 = atomic_load_explicit((atomic_ullong* volatile)((char*)v42 + 40),
                              memory_order_acquire);
   v44 = *((__int64 (**)(unsigned __int64, __int64, __int64))v42 + 1);
   v45 = *((_QWORD*)v42 + 4);
@@ -1239,11 +1243,13 @@ LABEL_17:
   do {
     if (v25 != v26) {
       while (1) {
-        v27 = (_QWORD*)(v25 + 8);
-        __atomic_exchange_n((unsigned int*)(v25 + 8), (unsigned int)v24, 5);
-        __atomic_exchange_n((unsigned int*)v25, v25 + 8, 5);
-        *v24 = v25 + 8;
-        *(_QWORD*)(v25 + 16) = v24;
+        // Two swp xzr unlink the node, they return its prev and next links.
+        v24 = (_QWORD*)atomic_exchange_explicit(
+            (atomic_ullong* volatile)(v25 + 8), 0, memory_order_relaxed);
+        v27 = (_QWORD*)atomic_exchange_explicit((atomic_ullong* volatile)v25, 0,
+                                                memory_order_relaxed);
+        *v24 = (_QWORD)v27;
+        v27[1] = (_QWORD)v24;
         v31 = atomic_load_explicit((atomic_ullong* volatile)(v25 + 24),
                                    memory_order_acquire);
         v32 = v31 & 0xFFFFFFFFFFFFFFFELL;
@@ -1251,12 +1257,12 @@ LABEL_17:
           break;
         }
       LABEL_26:
-        v24 = *(_QWORD**)(v25 + 16);
+        v24 = (_QWORD*)v27[1];
         *v24 = v25;
-        *(_QWORD*)(v25 + 16) = v25;
+        v27[1] = v25;
         *(_QWORD*)(v25 + 8) = v24;
         *(_QWORD*)v25 = v27;
-        v25 += 8;
+        v25 = (__int64)v27;
         if ((_QWORD*)v26 == v27) {
           goto LABEL_20;
         }
@@ -1308,7 +1314,7 @@ LABEL_17:
   if (atomic_load_explicit(*v9, memory_order_acquire) != 1) {
     return 0;
   }
-  v43 = atomic_load_explicit((atomic_uint* volatile)((char*)v42 + 40),
+  v43 = atomic_load_explicit((atomic_ullong* volatile)((char*)v42 + 40),
                              memory_order_acquire);
   v44 = *((__int64 (**)(unsigned __int64, __int64, __int64))v42 + 1);
   v45 = *((_QWORD*)v42 + 4);
@@ -1552,11 +1558,13 @@ LABEL_17:
   do {
     if (v25 != v26) {
       while (1) {
-        v27 = (_QWORD*)(v25 + 8);
-        __atomic_exchange_n((unsigned int*)(v25 + 8), (unsigned int)v24, 5);
-        __atomic_exchange_n((unsigned int*)v25, v25 + 8, 5);
-        *v24 = v25 + 8;
-        *(_QWORD*)(v25 + 16) = v24;
+        // Two swp xzr unlink the node, they return its prev and next links.
+        v24 = (_QWORD*)atomic_exchange_explicit(
+            (atomic_ullong* volatile)(v25 + 8), 0, memory_order_relaxed);
+        v27 = (_QWORD*)atomic_exchange_explicit((atomic_ullong* volatile)v25, 0,
+                                                memory_order_relaxed);
+        *v24 = (_QWORD)v27;
+        v27[1] = (_QWORD)v24;
         v31 = atomic_load_explicit((atomic_ullong* volatile)(v25 + 24),
                                    memory_order_acquire);
         v32 = v31 & 0xFFFFFFFFFFFFFFFELL;
@@ -1564,12 +1572,12 @@ LABEL_17:
           break;
         }
       LABEL_26:
-        v24 = *(_QWORD**)(v25 + 16);
+        v24 = (_QWORD*)v27[1];
         *v24 = v25;
-        *(_QWORD*)(v25 + 16) = v25;
+        v27[1] = v25;
         *(_QWORD*)(v25 + 8) = v24;
         *(_QWORD*)v25 = v27;
-        v25 += 8;
+        v25 = (__int64)v27;
         if ((_QWORD*)v26 == v27) {
           goto LABEL_20;
         }
@@ -1621,7 +1629,7 @@ LABEL_17:
   if (atomic_load_explicit(*v9, memory_order_acquire) != 1) {
     return 0;
   }
-  v43 = atomic_load_explicit((atomic_uint* volatile)((char*)v42 + 40),
+  v43 = atomic_load_explicit((atomic_ullong* volatile)((char*)v42 + 40),
                              memory_order_acquire);
   v44 = *((__int64 (**)(unsigned __int64, __int64, __int64))v42 + 1);
   v45 = *((_QWORD*)v42 + 4);

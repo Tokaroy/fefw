@@ -1442,8 +1442,8 @@ __int64 LODModule_a98ee0(_QWORD* a1, unsigned int a2)
   unsigned __int8* v25;
   unsigned int v26;
   bool v27;
-  _DWORD v28[9];
-  unsigned int v29;
+  // The last digit sits at v28[9], right after the nine others.
+  unsigned int v28[10];
 
   v2 = (_BYTE*)(a1[3] + 8LL * a2);
   if (v2[4] == 1) {
@@ -1526,11 +1526,12 @@ __int64 LODModule_a98ee0(_QWORD* a1, unsigned int a2)
             v21 = v22;
             v23 = *v19++;
             v18 += v23 * v21;
-          } while (v20 < (int*)&v29);
+          } while (v20 < (int*)&v28[9]);
         }
-        v24 = v29 * (unsigned __int64)*(
-                        unsigned int*)((char*)GameData_212c3d0 +
-                                       ((0x900000000LL - (v13 << 32)) >> 30));
+        v24 =
+            v28[9] * (unsigned __int64)*(
+                         unsigned int*)((char*)GameData_212c3d0 +
+                                        ((0x900000000LL - (v13 << 32)) >> 30));
         v25 = &v11[-((v24 & 0xFFFFFFFF00000000LL) != 0)];
         if (v25 == (unsigned __int8*)v10) {
           result = 0xFFFFFFFFLL;

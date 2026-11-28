@@ -14356,12 +14356,12 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 421940,512,verified,src/nn/fontll/itype/unplaced.c,nn_fontll_itype_421940
 421b40,284,verified,src/nn/fontll/itype/unplaced.c,nn_fontll_itype_421b40
 421c60,548,verified,src/nn/fontll/itype/unplaced.c,nn_fontll_itype_421c60
-421e90,416,disputed,src/nn/unnamed/t000_0.c,SdkHr_421e90
+421e90,416,verified,src/nn/unnamed/t000_0.c,SdkHr_421e90
 422040,1164,verified,src/nn/fontll/itype/unplaced.c,nn_fontll_itype_422040
 4225a0,736,verified,src/nn/fontll/itype/unplaced.c,map_font
 4228c0,828,verified,src/nn/fontll/itype/unplaced.c,map_char
-422c20,500,verified,src/nn/fontll/itype/unplaced_12.c,nn_fontll_itype_422c20
-423c00,1396,disputed,src/nn/fontll/itype/unplaced_12.c,nn_fontll_itype_423c00
+422c20,800,verified,src/nn/fontll/itype/unplaced_12.c,nn_fontll_itype_422c20
+423c00,1396,verified,src/nn/fontll/itype/unplaced_12.c,nn_fontll_itype_423c00
 4241c0,112,verified,src/nn/fontll/itype/unplaced.c,engrave_graymap
 424820,200,verified,src/nn/fontll/itype/unplaced.c,emboss_graymap
 424e80,7624,verified,src/nn/fontll/itype/unplaced.c,outline_graymap
@@ -14514,12 +14514,12 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 4337a0,88,verified,src/nn/fontll/itype/unplaced_2.c,nn_fontll_itype_4337a0
 433800,88,verified,src/nn/fontll/itype/unplaced_2.c,nn_fontll_itype_433800
 433860,256,verified,src/nn/fontll/itype/unplaced_2.c,nn_fontll_itype_433860
-433960,13360,verified,src/nn/fontll/itype/unplaced_2.c,nn_fontll_itype_433960
+433960,13300,verified,src/nn/fontll/itype/unplaced_2.c,nn_fontll_itype_433960
 437950,128,verified,src/nn/fontll/itype/unplaced_2.c,nn_fontll_itype_437950
 4379e0,352,verified,src/nn/fontll/itype/unplaced_2.c,nn_fontll_itype_4379e0
 437b60,540,verified,src/nn/fontll/itype/unplaced_2.c,nn_fontll_itype_437b60
 437da0,724,verified,src/nn/fontll/itype/unplaced_2.c,nn_fontll_itype_437da0
-4380a0,488,disputed,src/nn/fontll/itype/unplaced_2.c,nn_fontll_itype_4380a0
+4380a0,488,verified,src/nn/fontll/itype/unplaced_2.c,nn_fontll_itype_4380a0
 438290,112,verified,src/nn/fontll/itype/fsglue.c,ScaleFuncCall
 438300,140,verified,src/nn/fontll/itype/fsglue.c,get_glyph_parms
 438390,236,verified,src/nn/fontll/itype/fsglue.c,fs_NewSfnt
@@ -14558,13 +14558,13 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 43d540,76,verified,src/nn/fontll/itype/fsglue.c,delete_key
 43d590,116,verified,src/nn/fontll/itype/fsglue.c,get_dropout_control
 43d610,368,verified,src/nn/fontll/itype/unplaced_2.c,fsg_ReduceMatrix
-43d780,2916,verified,src/nn/fontll/itype/unplaced_3.c,make_graymap
+43d780,3452,verified,src/nn/fontll/itype/unplaced_3.c,make_graymap
 43e6c0,2612,verified,src/nn/fontll/itype/unplaced_3.c,nn_fontll_itype_43e6c0
 43f120,2500,verified,src/nn/fontll/itype/unplaced_3.c,trim_convert
 43fb70,80,verified,src/nn/fontll/itype/fs_font.c,copy_graymap
 43fbc0,724,verified,src/nn/fontll/itype/unplaced_3.c,get_graymap
 43fec0,1156,verified,src/nn/fontll/itype/unplaced_3.c,get_phased_graymap
-440360,164,verified,src/nn/fontll/itype/unplaced_3.c,nn_fontll_itype_440360
+440360,164,disputed,src/nn/fontll/itype/unplaced_3.c,nn_fontll_itype_440360
 440420,348,verified,src/nn/fontll/itype/fs_kern.c,load_kerning
 4405a0,64,verified,src/nn/fontll/itype/fs_kern.c,delete_kern
 4405e0,540,verified,src/nn/fontll/itype/fs_kern.c,FSS_get_kerning
@@ -14618,7 +14618,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 44e2c0,668,disputed,src/nn/fontll/itype/unplaced_3.c,nn_fontll_itype_44e2c0
 44e9e0,292,disputed,src/nn/fontll/itype/unplaced_3.c,nn_fontll_itype_44e9e0
 44eb20,300,verified,src/nn/unnamed/h000_0.c,SdkHr_44eb20
-44ec60,52,disputed,src/nn/unnamed/h000_0.c,SdkHr_44ec60
+44ec60,52,verified,src/nn/unnamed/h000_0.c,SdkHr_44ec60
 44eca0,540,verified,src/nn/fontll/itype/unplaced_3.c,get_EBLC_partial
 44eee0,532,verified,src/nn/fontll/itype/unplaced_3.c,nn_fontll_itype_44eee0
 44fa00,864,verified,src/nn/fontll/itype/unplaced_3.c,nn_fontll_itype_44fa00
@@ -15242,7 +15242,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 473900,356,verified,src/nn/gpu/gpu_sdk_util_buffer_impl.c,gpu_sdk_util_buffer_473900
 473a80,1000,verified,src/nn/gpu/gpu_sdk_util_buffer.cpp,_ZN2nn3gpu3sdk4util6detail11WaitForJobsEPNS3_15ObjectAllocatorEPNS3_10MappingMapEPNS_6syncpt3sdk18SyncPointEventTypeE
 473eb0,200,verified,src/nn/gpu/gpu_sdk_util_buffer.cpp,_ZN2nn3gpu3sdk4util6detail18WaitSyncPointEventEPNS_6syncpt3sdk18SyncPointEventTypeERKNS5_15SyncPointHandleENS_8TimeSpanE
-473f80,600,disputed,src/nn/gpu/gpu_sdk_util_buffer.cpp,_ZN2nn3gpu3sdk4util6detail11PollForJobsEPNS3_15ObjectAllocatorEPNS3_10MappingMapE
+473f80,1052,verified,src/nn/gpu/gpu_sdk_util_buffer.cpp,_ZN2nn3gpu3sdk4util6detail11PollForJobsEPNS3_15ObjectAllocatorEPNS3_10MappingMapE
 4743e0,288,verified,src/nn/gpu/gpu_sdk_util_buffer.cpp,_ZN2nn3gpu3sdk4util6detail10MappingMap6InsertINS3_13SparseMappingEEEvPPNS3_12MappingEntryES8_PNS2_18VirtualMachineTypeE
 474520,288,verified,src/nn/gpu/gpu_sdk_util_buffer_impl.c,gpu_sdk_util_buffer_474520
 474660,316,verified,src/nn/gpu/gpu_sdk_util_buffer.cpp,_ZN2nn3gpu3sdk4util6detail17UnmapSparseBufferEPNS2_18VirtualMachineTypeEPK26nvgpu_as_unmap_buffer_args
@@ -15368,10 +15368,10 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 483ed0,352,disputed,src/nn/gs/unplaced.c,nn_gs_483ed0
 484750,492,disputed,src/nn/gs/unplaced.c,nn_gs_484750
 484fc0,720,verified,src/nn/gs/unplaced_9.c,nn_gs_484fc0
-4860f0,688,disputed,src/nn/gs/unplaced_9.c,nn_gs_4860f0
-486e10,664,disputed,src/nn/gs/unplaced_9.c,nn_gs_486e10
-487270,696,disputed,src/nn/gs/unplaced_9.c,nn_gs_487270
-4876d0,516,disputed,src/nn/gs/unplaced_9.c,nn_gs_4876d0
+4860f0,800,verified,src/nn/gs/unplaced_9.c,nn_gs_4860f0
+486e10,800,verified,src/nn/gs/unplaced_9.c,nn_gs_486e10
+487270,800,verified,src/nn/gs/unplaced_9.c,nn_gs_487270
+4876d0,788,verified,src/nn/gs/unplaced_9.c,nn_gs_4876d0
 487f90,288,verified,src/nn/unnamed/s001_1.c,SdkHr_487f90
 4880b0,288,verified,src/nn/gs/unplaced_2.c,nn_gs_4880b0
 4881d0,264,verified,src/nn/gs/unplaced.c,nn_gs_4881d0
@@ -23371,7 +23371,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 5e76e0,8,verified,src/nn/sdk_trivial.cpp,_Z14SdkStub_5e76e0m
 5e76f0,220,verified,src/nn/vi2/vi2_frontend_impl2.c,vi2_frontend_5e76f0
 5e77d0,40,verified,src/nn/vi2/vi2_frontend_impl2.c,vi2_frontend_5e77d0
-5e7800,88,verified,src/nn/vi2/vi2_frontend_impl2.c,vi2_frontend_5e7800
+5e7800,88,disputed,src/nn/vi2/vi2_frontend_impl2.c,vi2_frontend_5e7800
 5e7860,36,verified,src/nn/vi2/vi2_frontend_impl2.c,vi2_frontend_5e7860
 5e7890,48,verified,src/nn/vi2/vi2_frontend_impl2.c,vi2_frontend_5e7890
 5e78c0,44,verified,src/nn/vi2/vi2_frontend_impl2.c,vi2_frontend_5e78c0
@@ -23404,7 +23404,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 5e9020,20,verified,src/nn/vi2/vi2_frontend_impl.cpp,_ZZN2nn3vi26detail13SetUpFrontendEPNS1_8FrontendEEN3$_88__invokeEPvPKNS0_9LayerTypeEj
 5e9040,140,verified,src/nn/vi2/vi2_frontend_impl.cpp,_ZZN2nn3vi26detail13SetUpFrontendEPNS1_8FrontendEEN3$_98__invokeEPvPNS0_9LayerTypeEjPKNS0_14BufferPoolTypeEm
 5e90d0,44,verified,src/nn/vi2/vi2_frontend_impl.cpp,_ZZN2nn3vi26detail13SetUpFrontendEPNS1_8FrontendEEN3$_38__invokeEPvPNS0_9LayerTypeEjj
-5e9100,248,verified,src/nn/vi2/vi2_frontend_impl2.c,vi2_frontend_5e9100
+5e9100,248,disputed,src/nn/vi2/vi2_frontend_impl2.c,vi2_frontend_5e9100
 5e9200,16,verified,src/nn/vi2/vi2_frontend_impl.cpp,_ZZN2nn3vi26detail13SetUpFrontendEPNS1_8FrontendEEN3$_48__invokeEPvPNS0_9LayerTypeEjRKNS_2gs16NativeSyncHandleE
 5e9210,60,verified,src/nn/vi2/vi2_frontend_impl.cpp,_ZZN2nn3vi26detail13SetUpFrontendEPNS1_8FrontendEEN4$_108__invokeEPvPNS0_9LayerTypeEjPKNS0_14BufferPoolTypeEj
 5e9250,52,verified,src/nn/vi2/vi2_frontend_impl.cpp,_ZZN2nn3vi26detail13SetUpFrontendEPNS1_8FrontendEEN4$_118__invokeEPvPNS0_9LayerTypeEi
@@ -24277,7 +24277,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 6185c0,508,verified,src/nvidia/unplaced_2.c,nvidia_6185c0
 6187e0,624,verified,src/nvidia/unplaced_2.c,nvidia_6187e0
 618a60,216,verified,src/nvidia/unplaced_2.c,nvidia_618a60
-618b40,392,verified,src/nvidia/unplaced_2.c,nvidia_618b40
+618b40,412,verified,src/nvidia/unplaced_2.c,nvidia_618b40
 618d00,428,verified,src/nvidia/unplaced_2.c,nvidia_618d00
 6190f0,40,verified,src/nvidia/unplaced_2.c,nvidia_6190f0
 619120,228,verified,src/nvidia/unplaced_2.c,nvidia_619120
@@ -24324,7 +24324,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 61ec10,16,verified,src/nvidia/unplaced_3.c,nvidia_61ec10
 61ec20,24,verified,src/nvidia/unplaced_3.c,nvidia_61ec20
 61ec40,572,verified,src/nvidia/unplaced_3.c,nvidia_61ec40
-61ee80,960,verified,src/nvidia/unplaced_3.c,nvidia_61ee80
+61ee80,1060,verified,src/nvidia/unplaced_3.c,nvidia_61ee80
 61f2b0,88,verified,src/nvidia/unplaced_3.c,nvidia_61f2b0
 61f3b0,2968,verified,src/nvidia/unplaced_3.c,nvidia_61f3b0
 620430,636,verified,src/nvidia/unplaced_3.c,nvidia_620430
@@ -24335,7 +24335,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 620d60,260,verified,src/nvidia/unplaced_3.c,nvidia_620d60
 620e80,136,verified,src/nvidia/unplaced_3.c,nvidia_620e80
 621720,696,verified,src/nvidia/unplaced_3.c,nvidia_621720
-621a20,2348,verified,src/nvidia/unplaced_3.c,nvidia_621a20
+621a20,2348,disputed,src/nvidia/unplaced_3.c,nvidia_621a20
 622350,604,verified,src/nvidia/unplaced_3.c,nvidia_622350
 6225f0,3672,verified,src/nvidia/unplaced_25.c,nvidia_6225f0
 623710,824,verified,src/nvidia/unplaced_3.c,nvidia_623710
@@ -24677,6 +24677,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 633af0,64,verified,src/nvidia/unplaced_6.c,nvidia_633af0
 633b30,760,verified,src/nvidia/unplaced_6.c,nvidia_633b30
 633e30,24,verified,src/nvidia/unplaced_6.c,nvidia_633e30
+633e50,408,verified,src/nvidia/unplaced_6.c,nvidia_633e50
 633ff0,120,verified,src/nvidia/nvstl/impl/nvstl_mutex_impl_nvos_inline.c,nvstl_mutex_impl_nvos_633ff0
 634080,128,verified,src/nvidia/nvstl/impl/nvstl_mutex_impl_nvos_inline.c,nvstl_mutex_impl_nvos_634080
 634110,8,verified,src/nn/sdk_trivial.cpp,_Z14SdkStub_634110m
@@ -26139,6 +26140,8 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 657d30,484,verified,src/nn/unplaced_8.c,nn_657d30
 657f20,112,verified,src/nn/unnamed/s003_3.c,SdkHr_657f20
 657f90,52,verified,src/nn/unnamed/s003_2.c,SdkHr_657f90
+657fd0,468,verified,src/nn/unnamed/s003_2.c,SdkHr_657fd0
+6581b0,372,verified,src/nn/unnamed/s003_2.c,SdkHr_6581b0
 658330,64,verified,src/nn/unnamed/s003_3.c,SdkHr_658330
 658370,12,verified,src/nn/unplaced_9.c,nn_658370
 658380,16,verified,src/nn/unnamed/u000_1.c,SdkHr_658380
@@ -26348,7 +26351,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 65eaa0,92,verified,src/nn/unnamed/s003_2.c,SdkHr_65eaa0
 65eb00,36,verified,src/nn/unnamed/s003_2.c,SdkHr_65eb00
 65eb30,116,verified,src/nn/unnamed/s003_2.c,SdkHr_65eb30
-65ebb0,212,verified,src/nn/unnamed/s003_3.c,SdkHr_65ebb0
+65ebb0,212,disputed,src/nn/unnamed/s003_3.c,SdkHr_65ebb0
 65ec90,60,verified,src/nn/unplaced_3.c,nn_65ec90
 65ecd0,48,verified,src/nn/unnamed/s003_2.c,SdkHr_65ecd0
 65ed00,96,verified,src/nn/unnamed/s003_2.c,SdkHr_65ed00
@@ -26522,7 +26525,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 6634e0,16,verified,src/nn/unnamed/u000_1.c,SdkHr_6634e0
 6634f0,16,verified,src/nn/unnamed/u000_1.c,SdkHr_6634f0
 663500,12,verified,src/nn/unnamed/u000_1.c,SdkHr_663500
-663510,520,verified,src/nn/unnamed/s003_3.c,SdkHr_663510
+663510,512,verified,src/nn/unnamed/s003_3.c,SdkHr_663510
 663720,144,verified,src/nn/unnamed/s003_3.c,SdkHr_663720
 6637b0,8,verified,src/nn/sdk_trivial.cpp,_Z14SdkStub_6637b0m
 6637c0,8,verified,src/nn/sdk_trivial.cpp,_Z14SdkStub_6637c0m
@@ -26925,8 +26928,11 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 670690,96,verified,src/nn/unnamed/s004_0.c,SdkHr_670690
 670700,1676,verified,src/nn/unplaced_4.c,nn_670700
 670df0,76,verified,src/nn/unnamed/s004_0.c,SdkHr_670df0
+670e40,492,verified,src/nn/unnamed/s004_0.c,SdkHr_670e40
 671030,76,verified,src/nn/unnamed/s004_0.c,SdkHr_671030
+671080,492,verified,src/nn/unnamed/s004_0.c,SdkHr_671080
 671270,64,verified,src/nn/unnamed/s004_0.c,SdkHr_671270
+6712b0,492,verified,src/nn/unnamed/s004_0.c,SdkHr_6712b0
 6714a0,76,verified,src/nn/unnamed/s004_0.c,SdkHr_6714a0
 6714f0,268,verified,src/nn/unnamed/s004_0.c,SdkHr_6714f0
 671600,288,verified,src/nn/unnamed/s004_0.c,SdkHr_671600
@@ -26935,6 +26941,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 671840,172,verified,src/nn/unnamed/s004_0.c,SdkHr_671840
 6718f0,800,verified,src/nn/unplaced_4.c,nn_6718f0
 671c20,968,verified,src/nn/unnamed/s004_0.c,SdkHr_671c20
+672000,248,verified,src/nn/unnamed/s004_0.c,SdkHr_672000
 672100,144,verified,src/nn/unnamed/s004_0.c,SdkHr_672100
 672190,1780,verified,src/nn/unplaced_4.c,nn_672190
 6728a0,228,verified,src/nn/unnamed/s004_1.c,SdkHr_6728a0
@@ -26971,6 +26978,8 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 673630,20,verified,src/nn/unnamed/u000_2.c,SdkHr_673630
 673660,316,verified,src/nn/unnamed/s004_0.c,SdkHr_673660
 673810,116,verified,src/nn/unnamed/s004_0.c,SdkHr_673810
+6738a0,336,verified,src/nn/unnamed/s004_0.c,SdkHr_6738a0
+673a60,324,verified,src/nn/unnamed/s004_0.c,SdkHr_673a60
 673cc0,116,verified,src/nn/unnamed/s004_0.c,SdkHr_673cc0
 673d40,284,verified,src/nn/unnamed/s004_0.c,SdkHr_673d40
 673e60,356,verified,src/nn/unplaced_4.c,nn_673e60
@@ -27001,6 +27010,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 67a700,644,verified,src/nn/unnamed/t001_0.c,SdkHr_67a700
 67a990,148,verified,src/nn/unnamed/s004_0.c,SdkHr_67a990
 67aa40,536,verified,src/nn/unnamed/a001_0.c,SdkHr_67aa40
+67ac60,392,verified,src/nn/unnamed/s004_0.c,SdkHr_67ac60
 67b360,116,verified,src/nn/unnamed/s004_0.c,SdkHr_67b360
 67b920,376,verified,src/nn/unnamed/s004_0.c,SdkHr_67b920
 67baa0,108,verified,src/nn/unnamed/s004_0.c,SdkHr_67baa0
@@ -27033,6 +27043,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 67f7c0,212,verified,src/nn/unnamed/s004_0.c,SdkHr_67f7c0
 67f8a0,516,verified,src/nn/unplaced_4.c,nn_67f8a0
 67fab0,556,verified,src/nn/unplaced_4.c,nn_67fab0
+67fce0,268,verified,src/nn/unnamed/s004_0.c,SdkHr_67fce0
 67fe00,1116,verified,src/nn/unplaced_4.c,nn_67fe00
 680270,368,verified,src/nn/unnamed/s004_1.c,SdkHr_680270
 6803e0,112,verified,src/nn/unnamed/s004_0.c,SdkHr_6803e0
@@ -27051,8 +27062,12 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 680fe0,128,verified,src/nn/unnamed/s004_0.c,SdkHr_680fe0
 681060,120,verified,src/nn/unnamed/s004_0.c,SdkHr_681060
 6810e0,108,verified,src/nn/unnamed/s004_0.c,SdkHr_6810e0
+681150,152,verified,src/nn/unnamed/s004_0.c,SdkHr_681150
 6811f0,108,verified,src/nn/unnamed/s004_0.c,SdkHr_6811f0
 681260,108,verified,src/nn/unnamed/a001_2.c,SdkHr_681260
+6812d0,348,verified,src/nn/unnamed/s004_0.c,SdkHr_6812d0
+681430,348,verified,src/nn/unnamed/s004_0.c,SdkHr_681430
+681590,348,verified,src/nn/unnamed/s004_0.c,SdkHr_681590
 6816f0,564,verified,src/nn/unnamed/s004_0.c,SdkHr_6816f0
 681930,108,verified,src/nn/unnamed/s004_0.c,SdkHr_681930
 6819a0,348,verified,src/nn/unnamed/a001_2.c,SdkHr_6819a0
@@ -27784,7 +27799,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 6b5870,168,verified,src/nn/chat/chat_virtual_camera_service.cpp,_ZN2nn4chat6detail30InitializeVirtualCameraServiceENS_2sf13SharedPointerINS0_12IUserServiceEEE
 6b5930,60,verified,src/nn/chat/chat_virtual_camera_service.cpp,_ZN2nn4chat6detail28FinalizeVirtualCameraServiceEv
 6b5970,28,verified,src/nn/sdk_trivial_wrappers.cpp,_Z14SdkStub_6b5970m
-6b5990,116,verified,src/nn/chat/unplaced.c,nn_chat_6b5990
+6b5990,92,verified,src/nn/chat/unplaced.c,nn_chat_6b5990
 6b5a10,76,verified,src/nn/chat/chat_gsv.cpp,_ZN2nn4chat3gsv10InitializeEv
 6b5a60,196,verified,src/nn/chat/chat_gsv_impl.c,chat_gsv_6b5a60
 6b5b30,4,verified,src/nn/chat/chat_gsv.cpp,_ZN2nn4chat3gsv8FinalizeEv
@@ -30299,8 +30314,8 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 723a10,2012,verified,src/math/indexed_matrix.cpp,_ZN4nerd14linear_algebramlIffLl3ELl9ELl9ENS0_11LMatrixType5DenseILb1EEENS2_4ViewIRNS0_7LVectorImLl9ELb0ENS0_11LVectorType5DenseEEESA_EEEEDaRKNS0_7LMatrixIT_XT1_EXT2_ET4_EERKNSC_IT0_XT2_EXT3_ET5_EE
 7241f0,656,verified,src/math/unplaced_4.c,math_7241f0
 724480,528,verified,src/math/unplaced_4.c,math_724480
-724690,468,verified,src/math/unplaced_4.c,nerd_linear_algebra_sinc
-724870,1000,verified,src/math/unplaced_4.c,math_724870
+724690,468,disputed,src/math/unplaced_4.c,nerd_linear_algebra_sinc
+724870,1000,disputed,src/math/unplaced_4.c,math_724870
 724c60,84,verified,src/math/unplaced_4.c,linear_algebra_724c60
 724f80,692,verified,src/math/matrix_product.cpp,_ZN4nerd14linear_algebramlIffLl6ELl9ELl6ENS0_11LMatrixType5DenseILb1EEENS2_14TransposedViewILb1ES4_EEEEDaRKNS0_7LMatrixIT_XT1_EXT2_ET4_EERKNS7_IT0_XT2_EXT3_ET5_EE
 725240,1368,verified,src/math/indexed_matrix.cpp,_ZN4nerd14linear_algebramlIffLl6ELl9ELl9ENS0_11LMatrixType5DenseILb1EEENS2_4ViewIRNS0_7LVectorImLl9ELb0ENS0_11LVectorType5DenseEEESA_EEEEDaRKNS0_7LMatrixIT_XT1_EXT2_ET4_EERKNSC_IT0_XT2_EXT3_ET5_EE
@@ -30310,7 +30325,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 7264c0,544,verified,src/math/unplaced_14.c,math_7264c0
 726720,1044,verified,src/math/unplaced_4.c,math_726720
 726b80,296,verified,src/math/unplaced_4.c,math_726b80
-727520,588,disputed,src/math/unplaced_4.c,math_727520
+727520,920,disputed,src/math/unplaced_4.c,math_727520
 728260,344,verified,src/math/matrix.cpp,_ZN4nerd14linear_algebraplIffLl21ELl21ENS0_11LMatrixType5DenseILb1EEES4_EEDaRKNS0_7LMatrixIT_XT1_EXT2_ET3_EERKNS5_IT0_XT1_EXT2_ET4_EE
 7283c0,868,verified,src/nn/unnamed/s004_2.c,SdkHr_7283c0
 728730,800,verified,src/math/unplaced_10.c,math_728730
@@ -34333,7 +34348,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 8382a0,956,verified,src/nn/unnamed/s006_3.c,SdkHr_8382a0
 838670,308,verified,src/llvm-libcxx/libcxxabi/src/cxa_demangle_impl.c,anonymous_itanium_demangle_AbstractManglingParser_parseDecltype
 8387c0,736,verified,src/nn/unnamed/s900_1.c,SdkHr_8387c0
-838aa0,1364,verified,src/llvm-libcxx/libcxxabi/src/unplaced_3.c,llvm_libcxx_libcxxabi_src_838aa0
+838aa0,1364,disputed,src/llvm-libcxx/libcxxabi/src/unplaced_3.c,llvm_libcxx_libcxxabi_src_838aa0
 839020,204,verified,src/nn/unnamed/s006_0.c,SdkHr_839020
 8390f0,140,verified,src/llvm-libcxx/libcxxabi/src/cxa_demangle_impl.c,anonymous_itanium_demangle_ForwardTemplateReference_hasRHSComponentSlow
 839190,140,verified,src/llvm-libcxx/libcxxabi/src/cxa_demangle_impl.c,anonymous_itanium_demangle_ForwardTemplateReference_hasArraySlow
@@ -34602,7 +34617,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 84c990,124,verified,src/llvm-libcxx/libcxxabi/src/private_typeinfo.cpp,_ZNK10__cxxabiv117__class_type_info27has_unambiguous_public_baseEPNS_19__dynamic_cast_infoEPvi
 84ca20,144,verified,src/llvm-libcxx/libcxxabi/src/private_typeinfo.cpp,_ZNK10__cxxabiv120__si_class_type_info27has_unambiguous_public_baseEPNS_19__dynamic_cast_infoEPvi
 84cac0,452,verified,src/llvm-libcxx/libcxxabi/src/private_typeinfo.cpp,_ZNK10__cxxabiv121__vmi_class_type_info27has_unambiguous_public_baseEPNS_19__dynamic_cast_infoEPvi
-84cce0,184,disputed,src/llvm-libcxx/libcxxabi/src/unplaced_3.c,llvm_libcxx_libcxxabi_src_84cce0
+84cce0,184,verified,src/llvm-libcxx/libcxxabi/src/unplaced_3.c,llvm_libcxx_libcxxabi_src_84cce0
 84d260,400,verified,src/llvm-libcxx/libcxxabi/src/unplaced_4.c,llvm_libcxx_libcxxabi_src_84d260
 84d400,820,verified,src/llvm-libcxx/libcxxabi/src/private_typeinfo.cpp,_ZNK10__cxxabiv121__vmi_class_type_info16search_below_dstEPNS_19__dynamic_cast_infoEPKvib
 84d7d0,464,verified,src/llvm-libcxx/libcxxabi/src/private_typeinfo.cpp,_ZNK10__cxxabiv120__si_class_type_info16search_below_dstEPNS_19__dynamic_cast_infoEPKvib

@@ -1048,8 +1048,9 @@ __int64 TextTagProcessor_19094a0(_QWORD* a1, __int64 a2, int a3, __int64 a4)
   int v58;
   int v59;
   float v60;
-  char* v61;
   struct {
+    char* v61;
+    unsigned __int64 v61_len;
     __int64 v62;
     __int64 v63;
     __int64 v64;
@@ -1069,7 +1070,7 @@ __int64 TextTagProcessor_19094a0(_QWORD* a1, __int64 a2, int a3, __int64 a4)
     v62_.v63 = 0;
     v62_.v64 = 0;
     v62_.v62 = 0;
-    v8 = &TextSelector_1905ba0(&v61, (char*)(v5 - 1))[v5 - 1];
+    v8 = &TextSelector_1905ba0(&v62_.v61, (char*)(v5 - 1))[v5 - 1];
     v9 = v62_.v62;
     v10 = v62_.v63;
     *(_QWORD*)(a2 + 8) = v8;

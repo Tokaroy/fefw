@@ -5,6 +5,7 @@
 __int64 nn_os_CreateSystemEvent_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_os_DestroySystemEvent_plt(_QWORD);
 __int64 nn_os_SdkRecursiveMutexType_Lock_plt(void* this_);
+__int64 nn_os_SdkRecursiveMutexType_Unlock_plt(void* this_);
 __int64 nn_movie_detail_SystemEventManager_ReleaseSystemEvent(__int64 a1,
                                                               __int64 a2);
 __int64 nn_movie_detail_SystemEventManager_AcquireSystemEvent(__int64 a1,
@@ -282,7 +283,7 @@ __int64 nn_movie_detail_SystemEventManager_ReleaseSystemEvent(__int64 a1,
   }
   v4 = 258304;
 LABEL_131:
-  _runlock_0_0((void*)a1);
+  nn_os_SdkRecursiveMutexType_Unlock_plt((void*)a1);
   return v4;
 }
 
@@ -730,7 +731,7 @@ __int64 nn_movie_detail_SystemEventManager_AcquireSystemEvent(__int64 a1,
     ++*(_DWORD*)(a1 + 520);
   }
 LABEL_132:
-  _runlock_0_0((void*)a1);
+  nn_os_SdkRecursiveMutexType_Unlock_plt((void*)a1);
   return v4;
 }
 

@@ -17,8 +17,10 @@ Result RomFsFile::DoRead(size_t* outSize, int64_t offset, void* buffer,
   int64_t fileSize = 0;
   NN_FS_RESULT_DO(DoGetSize(&fileSize));
   NN_FS_RESULT_THROW_UNLESS(offset <= fileSize, ResultOutOfRange());
-  const size_t readSize = size < static_cast<size_t>(fileSize - offset)
-    ? size : static_cast<size_t>(fileSize - offset);
+  // The original clamps the size with a signed compare.
+  const int64_t restSize = fileSize - offset;
+  const size_t readSize = static_cast<int64_t>(size) < restSize
+    ? size : static_cast<size_t>(restSize);
   if (readSize == 0) {
     *outSize = 0;
     return ResultSuccess();

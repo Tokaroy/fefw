@@ -67,9 +67,11 @@ __int64 memcmp_plt(_QWORD, _QWORD, _QWORD);
 __int64 nandroid_extractors_mp4_4f61b0_alt1(_QWORD, _QWORD, _QWORD) __asm__(
     "nandroid_extractors_mp4_4f61b0");
 __int64 nn_fs_dc120(_QWORD, _QWORD);
-__int64 nn_movie_detail_AllocateMemory(_QWORD);
-_QWORD* std___1___tree___emplace_hint_unique_key_args(__int64** a1, __int64 a2,
-                                                      __int64 a3, __int64 a4);
+__int64 nn_movie_detail_AllocateMemory(_QWORD, _QWORD);
+unsigned __int128 std___1___tree___emplace_hint_unique_key_args(__int64** a1,
+                                                                __int64 a2,
+                                                                __int64 a3,
+                                                                __int64 a4);
 __int64* std___1___tree___find_equal(_QWORD* a1, __int64* a2, __int64** a3,
                                      __int64** a4, unsigned int* a5);
 __int64* std___1___tree___emplace_unique_key_args_4f6260(__int64** a1,
@@ -479,8 +481,10 @@ void nandroid_extractors_mp4_4f5e80(__int64 a1, _QWORD* a2)
   *a2 = nn_os_detail_RemoveNativeWaitHolder_ptr;
 }
 
-_QWORD* std___1___tree___emplace_hint_unique_key_args(__int64** a1, __int64 a2,
-                                                      __int64 a3, __int64 a4)
+unsigned __int128 std___1___tree___emplace_hint_unique_key_args(__int64** a1,
+                                                                __int64 a2,
+                                                                __int64 a3,
+                                                                __int64 a4)
 {
   _QWORD** v6;
   _QWORD* v7;
@@ -504,11 +508,12 @@ _QWORD* std___1___tree___emplace_hint_unique_key_args(__int64** a1, __int64 a2,
   v23 = 0;
   v6 = (_QWORD**)SdkRoutine_86efe0(a1, a2, &v23, &v22, a3);
   v7 = *v6;
+  // Returns the node in x0 and in x1 whether it was inserted.
   if (*v6 != nullptr) {
-    return v7;
+    return (unsigned __int64)v7;
   }
   v8 = v6;
-  v9 = nn_movie_detail_AllocateMemory(112);
+  v9 = nn_movie_detail_AllocateMemory(112, (__int64)a1[2]);
   v7 = (_QWORD*)v9;
   *(_DWORD*)(v9 + 32) = *(_DWORD*)a4;
   v11 = *(_QWORD*)(a4 + 8);
@@ -558,7 +563,7 @@ LABEL_7:
   }
   nn_fs_dc120(a1[1], v19);
   a1[3] = (__int64*)((char*)a1[3] + 1);
-  return v7;
+  return (unsigned __int64)v7 | (unsigned __int128)1 << 64;
 }
 
 __int64* std___1___tree___find_equal(_QWORD* a1, __int64* a2, __int64** a3,
@@ -836,7 +841,7 @@ __int64* std___1___tree___emplace_unique_key_args_4f6260(__int64** a1,
         if (v4 == nullptr) {
           v5 = v14 + 1;
         LABEL_28:
-          v23 = (_QWORD*)nn_movie_detail_AllocateMemory(80);
+          v23 = (_QWORD*)nn_movie_detail_AllocateMemory(80, (__int64)a1[2]);
           if ((*(_BYTE*)a3 & 1) != 0) {
             goto LABEL_32;
           }
@@ -861,7 +866,7 @@ __int64* std___1___tree___emplace_unique_key_args_4f6260(__int64** a1,
     }
   }
   v14 = (__int64*)(a1 + 1);
-  v23 = (_QWORD*)nn_movie_detail_AllocateMemory(80);
+  v23 = (_QWORD*)nn_movie_detail_AllocateMemory(80, (__int64)a1[2]);
   if ((*(_BYTE*)a3 & 1) == 0) {
     goto LABEL_29;
   }

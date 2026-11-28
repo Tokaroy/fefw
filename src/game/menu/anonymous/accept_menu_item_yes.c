@@ -268,32 +268,36 @@ game_menu_anonymous_AcceptMenuItem_Yes_ACall_closure1_Invoke(__int64 a1,
   __int64 v2;
   __int64 result;
   __int64 v4;
-  __int64 v5;
-  __int64 v6;
-  __int64* v7;
   const char* v8;
+  // The key slot is reused for a std::function, self pointer at +0x20.
+  struct {
+    __int64 v5;
+    __int64 v6;
+    char gap10_[16];
+    __int64* v7;
+  } v5_;
 
   v2 = *a2;
   v8 = "LGV_XXX_Notice_Unlock_Quest_001";
-  v6 = *(_QWORD*)(GameRoutine_821090(37) + 8);
-  v5 = game_HashString(v6);
-  result = GameRoutine_717fc0(&v5, 1);
+  v5_.v6 = *(_QWORD*)(GameRoutine_821090(37) + 8);
+  v5_.v5 = game_HashString(v5_.v6);
+  result = GameRoutine_717fc0(&v5_.v5, 1);
   if ((result & 1) != 0) {
     result = game_menu_Dialog__CreateBind_game_menu_Dialog(v2, &v8);
     if (result != 0) {
-      v7 = nullptr;
-      GameRoutine_6680e0(&v5, result + 1248);
-      result = (__int64)v7;
-      if (v7 == &v5) {
+      v5_.v7 = nullptr;
+      GameRoutine_6680e0(&v5_.v5, result + 1248);
+      result = (__int64)v5_.v7;
+      if (v5_.v7 == &v5_.v5) {
         v4 = 32;
       }
       else {
-        if (v7 == nullptr) {
+        if (v5_.v7 == nullptr) {
           return result;
         }
         v4 = 40;
       }
-      return (*(__int64 (**)(void*))(*v7 + v4))(v7);
+      return (*(__int64 (**)(void*))(*v5_.v7 + v4))(v5_.v7);
     }
   }
   return result;

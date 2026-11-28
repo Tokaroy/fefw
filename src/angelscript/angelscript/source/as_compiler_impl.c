@@ -63,7 +63,9 @@ __int64 asCArray_SetLength(__int64 a1)
   v5 = *(_DWORD**)(a1 + 168);
   v6 = *(_QWORD*)(a1 + 424 + 8LL * *(int*)(a1 + 448));
   v7 = *(_DWORD*)(v6 + 8);
-  if (*v5 < v7 || (v8 = (int)v5[1], *(_DWORD*)(v6 + 12) + v7 < (int)v8 + *v5) ||
+  // The original compares the wrapped words as signed.
+  if ((int)*v5 < v7 ||
+      (v8 = (int)v5[1], (int)(*(_DWORD*)(v6 + 12) + v7) < (int)(v8 + *v5)) ||
       *(_BYTE*)(v6 + 40) != 1) {
     v11 = *(_QWORD*)(v6 + 32);
     *(_DWORD*)(v6 + 24) = 0;
@@ -76,12 +78,12 @@ __int64 asCArray_SetLength(__int64 a1)
     v13 = *(_QWORD*)(a1 + 424 + 8 * v12);
     v14 = *(_DWORD**)(a1 + 168);
     v15 = *(_DWORD*)(v13 + 8);
-    if (*v14 >= v15) {
+    if ((int)*v14 >= v15) {
       v8 = (int)v14[1];
-      if (*(_DWORD*)(v13 + 12) + v15 >= (int)v8 + *v14 &&
+      if ((int)(*(_DWORD*)(v13 + 12) + v15) >= (int)(v8 + *v14) &&
           *(_BYTE*)(v13 + 40) == 1) {
         v9 = v14 + 3;
-        v10 = *(_QWORD*)(v13 + 32) + *v14 - v15;
+        v10 = *(_QWORD*)(v13 + 32) + (int)(*v14 - v15);
         goto LABEL_10;
       }
     }
@@ -93,7 +95,7 @@ __int64 asCArray_SetLength(__int64 a1)
     goto LABEL_14;
   }
   v9 = v5 + 3;
-  v10 = *(_QWORD*)(v6 + 32) + *v5 - v7;
+  v10 = *(_QWORD*)(v6 + 32) + (int)(*v5 - v7);
 LABEL_10:
   memcpy(v9, v10, v8);
   v16 = 1;

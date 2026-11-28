@@ -19,9 +19,9 @@ __int64 nn_audio_server_MemoryPoolInfo_Translate_plt(__int64, unsigned __int64,
 __int64 nn_audio_server_MixContext_GetCount_plt(__int64);
 __int64 nn_audio_server_MixContext_GetInfo_plt(__int64, int);
 __int64 nn_audio_server_SplitterContext_GetDestinationData_plt(_QWORD);
-float command_generator_23c0e0(__int64, int, unsigned __int64*,
+void* command_generator_23c0e0(__int64, int, unsigned __int64*,
                                unsigned __int64*, int*, __int16*, char*);
-float command_generator_23c2b0(__int64, int, unsigned __int64,
+void* command_generator_23c2b0(__int64, int, unsigned __int64,
                                unsigned __int64*, int*, __int16*, char*);
 void nn_detail_UnexpectedDefaultImpl_plt_857150();
 float nn_audio_server_23bac0();
@@ -137,18 +137,18 @@ float nn_audio_server_23bac0()
       v35 = *(_DWORD*)(v5 + 12);
       v36 = v10[1];
       LOBYTE(v69_.v69) = (*(_BYTE*)(v5 + 36) & 4) != 0;
-      *(float*)&v4 =
-          command_generator_23c2b0(v36, v35, v9 + 144, v34, (int*)&v71,
-                                   (__int16*)&v69_.v70, (char*)&v69_.v69),
-      v0 = COERCE_AS(__typeof__(v0),
-                     PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-      v1 = COERCE_AS(__typeof__(v1),
-                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-      v2 = COERCE_AS(__typeof__(v2),
-                     PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-      v3 = COERCE_AS(__typeof__(v3),
-                     PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
-      v4 = COERCE_AS(__typeof__(v4), PSEUDO_REGISTER(__n128, "v0", "=w"));
+      command_generator_23c2b0(v36, v35, v9 + 144, v34, (int*)&v71,
+                               (__int16*)&v69_.v70, (char*)&v69_.v69),
+          v4 = COERCE_AS(__typeof__(v4), PSEUDO_REGISTER(__n128, "v0", "=w")),
+          v0 = COERCE_AS(__typeof__(v0),
+                         PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
+          v1 = COERCE_AS(__typeof__(v1),
+                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+          v2 = COERCE_AS(__typeof__(v2),
+                         PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
+          v3 = COERCE_AS(__typeof__(v3),
+                         PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
+          v4 = COERCE_AS(__typeof__(v4), PSEUDO_REGISTER(__n128, "v0", "=w"));
     }
     else {
       v12 = 0;
@@ -289,17 +289,20 @@ float nn_audio_server_23bac0()
             v17 = *(_DWORD*)(v5 + 12);
             v69_.v69 = *(_DWORD*)(v23 + 2364);
             v68[0] = (*(_BYTE*)(v5 + 36) & 4) != 0;
-            *(float*)&v4 = command_generator_23c0e0(
-                v15, v17, &v71, v16, &v69_.v70, (__int16*)&v69_.v69, v68),
-            v0 = COERCE_AS(__typeof__(v0),
-                           PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-            v1 = COERCE_AS(__typeof__(v1),
-                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v2 = COERCE_AS(__typeof__(v2),
-                           PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-            v3 = COERCE_AS(__typeof__(v3),
-                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
-            v4 = COERCE_AS(__typeof__(v4), PSEUDO_REGISTER(__n128, "v0", "=w"));
+            command_generator_23c0e0(v15, v17, &v71, v16, &v69_.v70,
+                                     (__int16*)&v69_.v69, v68),
+                v4 = COERCE_AS(__typeof__(v4),
+                               PSEUDO_REGISTER(__n128, "v0", "=w")),
+                v0 = COERCE_AS(__typeof__(v0),
+                               PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
+                v1 = COERCE_AS(__typeof__(v1),
+                               PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+                v2 = COERCE_AS(__typeof__(v2),
+                               PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
+                v3 = COERCE_AS(__typeof__(v3),
+                               PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
+                v4 = COERCE_AS(__typeof__(v4),
+                               PSEUDO_REGISTER(__n128, "v0", "=w"));
           }
         }
         ++v12;

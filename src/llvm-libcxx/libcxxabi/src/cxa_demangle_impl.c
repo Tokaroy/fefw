@@ -2,6 +2,12 @@
 
 #pragma GCC visibility push(hidden)
 
+// A string_view comes back as its data in x0 and its size in x1.
+typedef struct {
+  const char* data;
+  unsigned __int64 size;
+} std_string_view;
+
 __int64 SdkRoutine_8365b0(_QWORD);
 __int64 SdkRoutine_837c80(unsigned __int8**, char, __int64, __int64, __int64,
                           __int64, __int64, __int64);
@@ -270,10 +276,10 @@ __int64 anonymous_itanium_demangle_QualifiedName_getBaseName(__int64 a1);
 __int64 anonymous_itanium_demangle_GlobalQualifiedName_getBaseName(__int64 a1);
 char* anonymous_itanium_demangle_AbstractManglingParser_parseAbiTags(__int64 a1,
                                                                      char* a2);
-const char*
+std_string_view
 anonymous_itanium_demangle_SpecialSubstitution_getBaseName(__int64 a1);
-char* anonymous_itanium_demangle_ExpandedSpecialSubstitution_getBaseName(
-    __int64 a1);
+std_string_view
+anonymous_itanium_demangle_ExpandedSpecialSubstitution_getBaseName(__int64 a1);
 __int64 anonymous_itanium_demangle_ExpandedSpecialSubstitution_printLeft_845670(
     _DWORD* a1, _QWORD* a2);
 char* anonymous_itanium_demangle_AbstractManglingParser_make_845b20(__int64 a1,
@@ -4804,8 +4810,7 @@ char* anonymous_itanium_demangle_AbstractManglingParser_parseAbiTags(__int64 a1,
   return a2;
 }
 
-const char*
-
+std_string_view
 anonymous_itanium_demangle_SpecialSubstitution_getBaseName(__int64 a1)
 {
   int v1;
@@ -4829,24 +4834,31 @@ anonymous_itanium_demangle_SpecialSubstitution_getBaseName(__int64 a1)
     goto LABEL_13;
   }
   if ((unsigned int)(v1 - 1) >= 2) {
-    return "allocator";
+    return (std_string_view){"allocator", 9};
   }
   result = "basic_string";
-  if ((unsigned int)v1 >= 2) {
-    v3 = 6;
-  LABEL_13:
-    if (*(_DWORD*)result != 1769169250 || *((_WORD*)result + 2) != 24419) {
-      SdkRoutine_84c1f0("libc++abi: ", v3);
-    }
-    result += 6;
+  if ((unsigned int)v1 < 2) {
+    return (std_string_view){result, 12};
   }
-  return result;
+  v3 = 6;
+LABEL_13:
+  // The instantiations drop the basic_ prefix.
+  if (*(_DWORD*)result != 1769169250 || *((_WORD*)result + 2) != 24419) {
+    SdkRoutine_84c1f0("libc++abi: ", v3);
+  }
+  return (std_string_view){result + 6, v3};
 }
 
-char* anonymous_itanium_demangle_ExpandedSpecialSubstitution_getBaseName(
-    __int64 a1)
+std_string_view
+anonymous_itanium_demangle_ExpandedSpecialSubstitution_getBaseName(__int64 a1)
 {
-  return (char*)SdkData_d02ac0 + SdkData_d02ac0[*(unsigned int*)(a1 + 12)];
+  unsigned int v1;
+
+  // The size table sits right before the table of name offsets.
+  v1 = *(unsigned int*)(a1 + 12);
+  return (std_string_view){
+      (const char*)SdkData_d02ac0 + SdkData_d02ac0[v1],
+      ((unsigned __int64*)((char*)SdkData_d02ac0 - 48))[v1]};
 }
 
 __int64 anonymous_itanium_demangle_ExpandedSpecialSubstitution_printLeft_845670(
@@ -4886,6 +4898,7 @@ __int64 anonymous_itanium_demangle_ExpandedSpecialSubstitution_printLeft_845670(
   unsigned __int64 v35;
   unsigned __int64 v36;
   unsigned __int64 v37;
+  std_string_view name;
 
   v12 = COERCE_AS(__typeof__(v12), (unsigned long long)(a2));
   v2 = a2[2];
@@ -4917,9 +4930,9 @@ __int64 anonymous_itanium_demangle_ExpandedSpecialSubstitution_printLeft_845670(
   *(_BYTE*)(v11 + 4) = 58;
   *(_DWORD*)v11 = 979661939;
   a2[2] += 5LL;
-  result = (*(__int64 (**)(_DWORD*))(*(_QWORD*)a1 + 40LL))(a1),
-  v12 = COERCE_AS(__typeof__(v12),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  name = (*(std_string_view(**)(_DWORD*))(*(_QWORD*)a1 + 40LL))(a1);
+  result = (__int64)name.data;
+  v12 = COERCE_AS(__typeof__(v12), name.size);
   if (v12 != 0) {
     v13 = a2[2];
     v14 = a2[3];

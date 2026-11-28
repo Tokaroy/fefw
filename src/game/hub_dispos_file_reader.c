@@ -1020,29 +1020,7 @@ __int64 game_HubDisposFileReader_CalcGroupNames(__int64 a1, __int64 a2,
   __int64 v401;
   __int64 (*v402)();
   _QWORD* v403;
-  struct {
-    __int64 v404;
-    _QWORD* v405;
-    char* v406;
-  } v404_;
-  __int64* v407;
   _QWORD v408[3];
-  struct {
-    __int64 v410;
-    _QWORD* v411;
-    char* v412;
-  } v410_;
-  __int64* v413;
-  struct {
-    __int64 (**v414)();
-    __int64 (**v415)();
-    __int64 (***v416)();
-  } v414_;
-  struct {
-    _QWORD v417[2];
-    __int64 v418;
-  } v417_;
-  _QWORD* v419;
   struct {
     __int64 v420;
     unsigned __int64 v421;
@@ -1062,6 +1040,36 @@ __int64 game_HubDisposFileReader_CalcGroupNames(__int64 a1, __int64 a2,
   __int64 v434;
   __int64 v435;
   __int64 v436;
+  // A std::function buffer, self pointer at +0x20.
+  struct {
+    __int64 v404;
+    _QWORD* v405;
+    char* v406;
+    char gap18_[8];
+    __int64* v407;
+  } v404_;
+  // A std::function buffer, self pointer at +0x20.
+  struct {
+    __int64 v410;
+    _QWORD* v411;
+    char* v412;
+    char gap18_[8];
+    __int64* v413;
+  } v410_;
+  // A std::function buffer, self pointer at +0x20.
+  struct {
+    __int64 (**v414)();
+    __int64 (**v415)();
+    char gap10_[16];
+    __int64 (***v416)();
+  } v414_;
+  // A std::function buffer, self pointer at +0x20.
+  struct {
+    _QWORD v417[2];
+    __int64 v418;
+    char gap18_[8];
+    _QWORD* v419;
+  } v417_;
 
   v4 = (_QWORD*)(a1 + 144);
   if ((__int64*)(a1 + 144) != a3) {
@@ -2269,16 +2277,16 @@ LABEL_121:
                   if (v25 == 0) {
                   LABEL_521:
                     v276[v275] = 0;
-                    v413 = &v410_.v410;
+                    v410_.v413 = &v410_.v410;
                     v410_.v410 = (__int64)GameData_1fd3d28;
                     v410_.v411 = v403;
                     GameRoutine_c9b1a0(&v420_.v420, &v404_.v404, &v410_.v410);
-                    if (v413 == &v410_.v410) {
+                    if (v410_.v413 == &v410_.v410) {
                       v278 = 32;
                     LABEL_525:
-                      (*(void (**)(void*))(*v413 + v278))(v413);
+                      (*(void (**)(void*))(*v410_.v413 + v278))(v410_.v413);
                     }
-                    else if (v413 != nullptr) {
+                    else if (v410_.v413 != nullptr) {
                       v278 = 40;
                       goto LABEL_525;
                     }
@@ -2473,16 +2481,16 @@ LABEL_121:
                 if (v25 == 0) {
                 LABEL_585:
                   v308[v307] = 0;
-                  v407 = &v404_.v404;
+                  v404_.v407 = &v404_.v404;
                   v404_.v404 = (__int64)GameData_1fd3d28;
                   v404_.v405 = v403;
                   GameRoutine_c9b1a0(&v420_.v420, v408, &v404_.v404);
-                  if (v407 == &v404_.v404) {
+                  if (v404_.v407 == &v404_.v404) {
                     v310 = 32;
                   LABEL_589:
-                    (*(void (**)(void*))(*v407 + v310))(v407);
+                    (*(void (**)(void*))(*v404_.v407 + v310))(v404_.v407);
                   }
-                  else if (v407 != nullptr) {
+                  else if (v404_.v407 != nullptr) {
                     v310 = 40;
                     goto LABEL_589;
                   }
@@ -2650,17 +2658,17 @@ LABEL_121:
           v166[v165] = 0;
           v417_.v417[0] = GameData_1fd3d28;
           v417_.v417[1] = v158;
-          v419 = v417_.v417;
+          v417_.v419 = v417_.v417;
           GameRoutine_c9b1a0(&v420_.v420, &v410_.v410, v417_.v417);
-          v91 = (__int64)v419;
-          if (v419 == v417_.v417) {
+          v91 = (__int64)v417_.v419;
+          if (v417_.v419 == v417_.v417) {
             v170 = 32;
             goto LABEL_337;
           }
-          if (v419 != nullptr) {
+          if (v417_.v419 != nullptr) {
             v170 = 40;
           LABEL_337:
-            v91 = (*(__int64 (**)(void*))(*v419 + v170))(v419);
+            v91 = (*(__int64 (**)(void*))(*v417_.v419 + v170))(v417_.v419);
           }
           if ((v410_.v410 & 1) != 0 && v410_.v412 != nullptr) {
             if (*(_QWORD*)(*v160 + 200LL) != 0) {

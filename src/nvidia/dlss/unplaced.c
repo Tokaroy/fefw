@@ -81,7 +81,8 @@ extern int NgxData_9379b0[];
 unsigned __int64 NgxRoutine_e2400(unsigned __int64);
 void __attribute__((noreturn)) NgxRoutine_27cb0();
 __int64 nvidia_dlss_a8840(__int64 a1);
-_QWORD* nvidia_dlss_a89c0(__int64 a1, __int64* a2, __int64 a3, _QWORD** a4);
+unsigned __int128 nvidia_dlss_a89c0(__int64 a1, __int64* a2, __int64 a3,
+                                    _QWORD** a4);
 __int64 nvidia_dlss_a8d00(__int64* a1, __int64* a2);
 __int64 nvidia_dlss_a8e60(__int64 a1, __int64 a2, __int64 a3);
 __int64 nvidia_dlss_a9180(__int64 result, __int64 a2);
@@ -121,8 +122,8 @@ __int64 nvidia_dlss_abf80(__int64 a1, __int64 a2, _DWORD* a3);
 __int64 nvidia_dlss_ac080(__int64 a1, __int64 a2, _QWORD* a3);
 __int64 nvidia_dlss_ac180();
 __int64 nvidia_dlss_ac1a0(__int64 a1);
-__int64 nvidia_dlss_acc20(__int64 a1, unsigned int* a2, __int64 a3,
-                          _DWORD** a4);
+unsigned __int128 nvidia_dlss_acc20(__int64 a1, unsigned int* a2, __int64 a3,
+                                    _DWORD** a4);
 unsigned __int64 nvidia_dlss_acf70(__int64 a1, _DWORD* a2, __int64 a3);
 __int64 nvidia_dlss_ad020(__int64* a1);
 const char* InvalidParam(int a1);
@@ -239,7 +240,8 @@ __int64 nvidia_dlss_a8840(__int64 a1)
   return result;
 }
 
-_QWORD* nvidia_dlss_a89c0(__int64 a1, __int64* a2, __int64 a3, _QWORD** a4)
+unsigned __int128 nvidia_dlss_a89c0(__int64 a1, __int64* a2, __int64 a3,
+                                    _QWORD** a4)
 {
 
 #pragma clang fp contract(off)
@@ -307,7 +309,7 @@ _QWORD* nvidia_dlss_a89c0(__int64 a1, __int64* a2, __int64 a3, _QWORD** a4)
         v15 = result[1];
         if (v15 == v10) {
           if (result[2] == v5) {
-            return result;
+            return (unsigned __int64)result;
           }
         }
         else if ((v15 & v11) != v4) {
@@ -323,7 +325,7 @@ _QWORD* nvidia_dlss_a89c0(__int64 a1, __int64* a2, __int64 a3, _QWORD** a4)
       v14 = result[1];
       if (v14 == v10) {
         if (result[2] == v5) {
-          return result;
+          return (unsigned __int64)result;
         }
       }
       else {
@@ -459,7 +461,7 @@ LABEL_27:
   *v20 = result;
 LABEL_28:
   ++*(_QWORD*)(a1 + 24);
-  return result;
+  return (unsigned __int64)result | (unsigned __int128)1 << 64;
 }
 
 __int64 nvidia_dlss_a8d00(__int64* a1, __int64* a2)
@@ -2101,7 +2103,8 @@ LABEL_48:
   return result;
 }
 
-__int64 nvidia_dlss_acc20(__int64 a1, unsigned int* a2, __int64 a3, _DWORD** a4)
+unsigned __int128 nvidia_dlss_acc20(__int64 a1, unsigned int* a2, __int64 a3,
+                                    _DWORD** a4)
 {
 
 #pragma clang fp contract(off)
@@ -2163,7 +2166,7 @@ __int64 nvidia_dlss_acc20(__int64 a1, unsigned int* a2, __int64 a3, _DWORD** a4)
         v13 = *(_QWORD*)(result + 8);
         if (v13 == v5) {
           if (*(_DWORD*)(result + 16) == (_DWORD)v5) {
-            return result;
+            return (unsigned __int64)result;
           }
         }
         else if ((v13 & v9) != v4) {
@@ -2179,7 +2182,7 @@ __int64 nvidia_dlss_acc20(__int64 a1, unsigned int* a2, __int64 a3, _DWORD** a4)
       v12 = *(_QWORD*)(result + 8);
       if (v12 == v5) {
         if (*(_DWORD*)(result + 16) == (_DWORD)v5) {
-          return result;
+          return (unsigned __int64)result;
         }
       }
       else {
@@ -2315,7 +2318,7 @@ LABEL_27:
   *v18 = result;
 LABEL_28:
   ++*(_QWORD*)(a1 + 24);
-  return result;
+  return (unsigned __int64)result | (unsigned __int128)1 << 64;
 }
 
 unsigned __int64 nvidia_dlss_acf70(__int64 a1, _DWORD* a2, __int64 a3)

@@ -125,7 +125,7 @@ __int64 nvidia_ed630(__int64, __int64, const char*, ...);
 unsigned __int8 CudaDriverRoutine_12b530();
 unsigned __int8 CudaDriverRoutine_1b76a0(__int64, __int64);
 unsigned __int8 CudaDriverRoutine_86fe0(__int64);
-unsigned __int8 CudaDriverRoutine_98110(_BOOL8 result);
+__int64 CudaDriverRoutine_98110(__int64);
 unsigned __int8 CudaDriverRoutine_bbdf0(__int64);
 unsigned __int8 CudaDriverRoutine_d47e0(__int64);
 unsigned __int8 CudaDriverStub_b9300(__int64);
@@ -903,7 +903,7 @@ __int64 nvidia_376b0(_QWORD* a1, __int64 a2, unsigned int a3)
 
 __int64 nvidia_59820(__int64 a1, _QWORD* a2, unsigned int a3)
 {
-  _BOOL8 v6;
+  __int64 v6;
   __int64 v10;
   int v12;
   int v13;
@@ -912,7 +912,8 @@ __int64 nvidia_59820(__int64 a1, _QWORD* a2, unsigned int a3)
   _BYTE v16[4];
 
   v6 = CudaDriverRoutine_98110(*(_QWORD*)(*(_QWORD*)a1 + 8LL));
-  if ((a3 & 0x20) == 0 && v6) {
+  if ((a3 & 0x20) == 0 && (unsigned __int8)v6 != 0) {
+    // The original passes the whole x0 the call above returned.
     CudaDriverStub_57450(v6);
   }
   v10 = a1;

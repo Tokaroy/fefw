@@ -42,7 +42,6 @@ __int64 MapObjectModule_a7d640(__int64 a1, __int64 a2, __int64 a3, char a4);
 __attribute__((swiftcall)) void
 GameRoutine_a5cb20_alt2(PSEUDO_X8, __int64, __int64,
                         unsigned __int64) __asm__("GameRoutine_a5cb20");
-__int64 GameRoutine_2b0_alt1() __asm__("GameRoutine_2b0");
 __int64 GameRoutine_2b0_alt2(__int64, __int64,
                              __int64) __asm__("GameRoutine_2b0");
 __int64 fw_memory_HeapManager_Allocate_alt1(
@@ -622,7 +621,7 @@ void MapObjectModule_a7d780(__int64 a1)
         __cxa_guard_acquire_alt1((__int64)&GameData_21fde98) != 0) {
       GameHr_a5aca0((__int64)GameData_21fdd90_alt1);
       GameRoutine_2b0_alt2((__int64)GameData_212e358[0],
-                           (__int64)GameData_21fdd90,
+                           (__int64)&GameData_21fdd90,
                            (__int64)&GameData_1f50948);
       __cxa_guard_release_alt1((__int64)&GameData_21fde98);
     }
@@ -934,7 +933,8 @@ __int64* MapObjectModule_a7dcc0(__int64 a1)
       if ((atomic_load_explicit(v5, memory_order_acquire) & 1) == 0 &&
           __cxa_guard_acquire_alt1((__int64)v5) != 0) {
         GameHr_a5aca0((__int64)v6);
-        GameRoutine_2b0_alt1();
+        GameRoutine_2b0_alt2((__int64)GameData_212e358[0], (__int64)v6,
+                             (__int64)&GameData_1f50948);
         __cxa_guard_release_alt1((__int64)v5);
       }
       v7 = *v4;
@@ -1044,7 +1044,7 @@ __int64* MapObjectModule_a7dcc0(__int64 a1)
           __cxa_guard_acquire_alt1((__int64)&GameData_21fde98) != 0) {
         GameHr_a5aca0((__int64)&GameData_21fdd90);
         GameRoutine_2b0_alt2((__int64)GameData_212e358[0],
-                             (__int64)GameData_21fdd90,
+                             (__int64)&GameData_21fdd90,
                              (__int64)&GameData_1f50948);
         __cxa_guard_release_alt1((__int64)&GameData_21fde98);
       }

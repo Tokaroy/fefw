@@ -154,7 +154,9 @@ __int64 NoticeInfoDialog_Unknown135(__int64 a1, __int64 a2)
   }
   v14 = *(_DWORD*)(a1 + 1060);
   v15 = *(_QWORD*)(a1 + 1072);
-  if (v14 < (unsigned __int64)((*(_QWORD*)(a1 + 1080) - v15) >> 2)) {
+  // The original shifts the byte span with asr.
+  if ((unsigned __int64)v14 <
+      (unsigned __int64)((__int64)(*(_QWORD*)(a1 + 1080) - v15) >> 2)) {
     v14 = *(_DWORD*)(v15 + 4LL * v14);
   }
   NoticeInfoDialog_1904750(a1, v14);

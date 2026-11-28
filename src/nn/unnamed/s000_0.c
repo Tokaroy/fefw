@@ -759,7 +759,7 @@ __int64 SdkHr_b82e0(__int64 a1)
   return result;
 }
 
-__int64 SdkHr_b8cb0(__int64 a1, char a2)
+unsigned __int128 SdkHr_b8cb0(__int64 a1, char a2, unsigned __int16 a3)
 {
   __int64 v3;
   int v4;
@@ -771,6 +771,9 @@ __int64 SdkHr_b8cb0(__int64 a1, char a2)
   __int64 v10;
   __int64 v11;
   __int64 v12;
+  unsigned int v13;
+  unsigned int v14;
+  unsigned int v15;
 
   if ((*(_WORD*)(a1 + 8) & 3LL) != 0) {
     return 0;
@@ -830,7 +833,21 @@ __int64 SdkHr_b8cb0(__int64 a1, char a2)
   else {
     v12 = 0;
   }
-  return v12 | v8;
+  // The second word holds the offset of the field at 10 and the total size.
+  v13 = (unsigned int)v10 + (*(unsigned __int16*)(a1 + 8) >> 2);
+  if (a3 != 0) {
+    v14 = a3;
+  }
+  else {
+    v14 = v13;
+  }
+  v15 = 0;
+  if (*(_BYTE*)(a1 + 10) != 0) {
+    v15 = (unsigned __int8)v14;
+    v13 = v14 + 2 * *(unsigned __int8*)(a1 + 10);
+  }
+  return (unsigned __int64)(v12 | v8) | (unsigned __int128)(v15 | v13 << 16)
+                                            << 64;
 }
 
 __int64 SdkHr_bd950(_QWORD* a1, __int64 a2)

@@ -360,7 +360,7 @@ void* nn_65cc90(__int64 a1, __int64 a2);
 __int64 nn_65cd30();
 __int64 nn_65cdb0(__int64 a1);
 __int64 nn_65ce80(unsigned int a1);
-float nn_65ce90(float result);
+unsigned __int8 nn_65ce90(float a1);
 bool nn_65d850(__int64 a1, __int64 a2);
 _QWORD* nn_65e620(__int64 a1, _QWORD* a2, _QWORD* a3);
 __int64 nn_65ec90(__int64 a1, __int64 a2, __int64 a3);
@@ -4015,23 +4015,29 @@ __int64 unplaced_3_65cdf0(__int64 result, unsigned int* a2)
 
 __int64 nn_65ce80(unsigned int a1) { return __clz(a1) ^ 0x1F; }
 
-float nn_65ce90(float result)
+unsigned __int8 nn_65ce90(float a1)
 {
   float v1;
   long double v2;
 
-  if (result <= 0x1.0000000000000p+0f && result > 0x0.0p+0f) {
-    if (result >= 0x1.9a5c380000000p-9f) {
-      v2 = powf_plt(result, 0x1.aaa8ec0000000p-2f);
-      v1 = (float)(*(float*)&v2 * 0x1.0e147a0000000p+0f) +
-           -0x1.c28f5c0000000p-5f;
-    }
-    else {
-      v1 = result * 0x1.9d70a40000000p+3f;
-    }
-    return (float)(v1 * 0x1.fe00000000000p+7f) + 0x1.8000000000000p+23f;
+  // Converts a linear channel to an sRGB byte.
+  if (a1 > 0x1.0000000000000p+0f) {
+    return 255;
   }
-  return result;
+  if (!(a1 > 0x0.0p+0f)) {
+    return 0;
+  }
+  if (a1 >= 0x1.9a5c380000000p-9f) {
+    v2 = powf_plt(a1, 0x1.aaa8ec0000000p-2f);
+    v1 = (float)(*(float*)&v2 * 0x1.0e147a0000000p+0f) + -0x1.c28f5c0000000p-5f;
+  }
+  else {
+    v1 = a1 * 0x1.9d70a40000000p+3f;
+  }
+  // The 1.5 * 2^23 bias leaves the rounded byte in the low mantissa bits.
+  return (unsigned __int8)COERCE_AS(unsigned int,
+                                    (float)(v1 * 0x1.fe00000000000p+7f) +
+                                        0x1.8000000000000p+23f);
 }
 
 bool nn_65d850(__int64 a1, __int64 a2)

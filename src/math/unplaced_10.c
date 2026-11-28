@@ -31,8 +31,12 @@ __attribute__((swiftcall)) void math_702080(PSEUDO_X8 x8_, __int64 a1,
                                             unsigned __int64 a4);
 __int64 math_711380_alt1(__int64* a1, __int64 a2, __int64 a3,
                          unsigned __int64 a4);
-float math_712760(float* a1, float* a2, long double a3, double a4, double a5,
-                  long double a6);
+// A quaternion comes back in s0 to s3.
+typedef struct {
+  float x, y, z, w;
+} nerd_LQuaternion;
+
+nerd_LQuaternion math_712760(float* a1, float* a2);
 _QWORD* math_717820(unsigned __int64* a1, __int64* a2);
 __attribute__((swiftcall)) void math_71d560(PSEUDO_X8 x8_, _QWORD* a1,
                                             unsigned __int64* a2);
@@ -247,26 +251,24 @@ LABEL_24:
   }
 }
 
-float math_712760(float* a1, float* a2, long double a3, double a4, double a5,
-                  long double a6)
+// The shortest arc rotation that takes a1 onto a2.
+nerd_LQuaternion math_712760(float* a1, float* a2)
 {
+  nerd_LQuaternion result;
   float v6;
   float v7;
   float v8;
   float v9;
   float v10;
   float v11;
-  float v12;
-  float v13;
   float v14;
   float v15;
   float v16;
-  int8x16_t v17;
   float v18;
+  float v19;
 
   v7 = a2[1];
   v6 = a2[2];
-  DWORD1(a3) = 0;
   v9 = a1[1];
   v8 = a1[2];
   v10 = (float)((float)((float)(*a1 * *a2) + 0x0.0p+0f) + (float)(v9 * v7)) +
@@ -277,56 +279,52 @@ float math_712760(float* a1, float* a2, long double a3, double a4, double a5,
               (float)((float)(PSEUDO_UNFUSED(v8 * v8)) +
                       (float)((float)(PSEUDO_UNFUSED(v9 * v9)) +
                               (float)(PSEUDO_UNFUSED(*a1 * *a1)))));
-  *(float*)&a3 = (float)(v9 * v6) - (float)(PSEUDO_UNFUSED(v7 * v8));
-  v12 = (float)(v8 * *a2) - (float)(PSEUDO_UNFUSED(v6 * *a1));
-  v13 = (float)(*a1 * v7) - (float)(PSEUDO_UNFUSED(*a2 * v9));
+  result.x = (float)(v9 * v6) - (float)(PSEUDO_UNFUSED(v7 * v8));
+  result.y = (float)(v8 * *a2) - (float)(PSEUDO_UNFUSED(v6 * *a1));
+  result.z = (float)(*a1 * v7) - (float)(PSEUDO_UNFUSED(*a2 * v9));
   if (v10 <= 0x0.0p+0f) {
-    *(float*)&a6 =
-        (float)(PSEUDO_UNFUSED(v13 * v13)) +
-        (float)((float)(PSEUDO_UNFUSED(*(float*)&a3 * *(float*)&a3)) +
-                (float)(PSEUDO_UNFUSED(v12 * v12)));
-    if (*(float*)&a6 == 0x0.0p+0f) {
+    result.w = (float)(PSEUDO_UNFUSED(result.z * result.z)) +
+               (float)((float)(PSEUDO_UNFUSED(result.x * result.x)) +
+                       (float)(PSEUDO_UNFUSED(result.y * result.y)));
+    if (result.w == 0x0.0p+0f) {
+      // Opposite vectors, so any axis perpendicular to a1 does.
       v16 = a1[1];
       v15 = a1[2];
       if (v16 == 0x0.0p+0f) {
-        LANES128(v17).n128_u64[0] = 0x7FFFFFFF7FFFFFFFLL;
-        LANES128(v17).n128_u64[1] = 0x7FFFFFFF7FFFFFFFLL;
-        *(float*)&a3 = -v16;
-        *(_QWORD*)&a6 = 0;
-        *(float*)&a3 =
-            LANES128_OF(vbslq_s8(v17, *(int8x16_t*)&a6, *(int8x16_t*)&a3))
-                .n128_f32[0] +
-            v15;
-        v13 = -(float)(*a1 - (float)(v16 * 0x0.0p+0f));
-        v12 = (float)(PSEUDO_UNFUSED(v15 * -0x0.0p+0f)) +
-              (float)(*a1 * 0x0.0p+0f);
+        result.x = copysignf(0x0.0p+0f, -v16) + v15;
+        result.z = -(float)(*a1 - (float)(v16 * 0x0.0p+0f));
+        result.y = (float)(PSEUDO_UNFUSED(v15 * -0x0.0p+0f)) +
+                   (float)(*a1 * 0x0.0p+0f);
       }
       else {
-        LODWORD(a6) = 0;
-        *(float*)&a3 = (float)(PSEUDO_UNFUSED(v16 * -0x0.0p+0f)) +
-                       (float)(v15 * 0x0.0p+0f);
-        v12 = -(float)(v15 - (float)(*a1 * 0x0.0p+0f));
-        v13 = v16 + (float)(PSEUDO_UNFUSED(*a1 * -0x0.0p+0f));
+        result.x = (float)(PSEUDO_UNFUSED(v16 * -0x0.0p+0f)) +
+                   (float)(v15 * 0x0.0p+0f);
+        result.y = -(float)(v15 - (float)(*a1 * 0x0.0p+0f));
+        result.z = v16 + (float)(PSEUDO_UNFUSED(*a1 * -0x0.0p+0f));
       }
     }
     else {
       v14 = v11 - v10;
-      *(float*)&a3 = *(float*)&a3 * v14;
-      v12 = v12 * v14;
-      v13 = v13 * v14;
+      result.x = result.x * v14;
+      result.y = result.y * v14;
+      result.z = result.z * v14;
     }
   }
   else {
-    *(float*)&a6 = v11 + v10;
+    result.w = v11 + v10;
   }
-  v18 = (float)(PSEUDO_UNFUSED(*(float*)&a6 * *(float*)&a6)) +
-        (float)((float)(PSEUDO_UNFUSED(v13 * v13)) +
-                (float)((float)(PSEUDO_UNFUSED(v12 * v12)) +
-                        (float)(PSEUDO_UNFUSED(*(float*)&a3 * *(float*)&a3))));
+  v18 = (float)(PSEUDO_UNFUSED(result.w * result.w)) +
+        (float)((float)(PSEUDO_UNFUSED(result.z * result.z)) +
+                (float)((float)(PSEUDO_UNFUSED(result.y * result.y)) +
+                        (float)(PSEUDO_UNFUSED(result.x * result.x))));
   if (v18 != 0x0.0p+0f) {
-    *(float*)&a3 = *(float*)&a3 * (float)(0x1.0000000000000p+0f / sqrtf(v18));
+    v19 = 0x1.0000000000000p+0f / sqrtf(v18);
+    result.x = result.x * v19;
+    result.y = result.y * v19;
+    result.z = result.z * v19;
+    result.w = result.w * v19;
   }
-  return *(float*)&a3;
+  return result;
 }
 
 _QWORD* math_717820(unsigned __int64* a1, __int64* a2)

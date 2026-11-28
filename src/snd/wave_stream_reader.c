@@ -1002,7 +1002,7 @@ __int64 WaveStreamReader_GetInterfaceCount(__int64 a1)
     v6 = *(_DWORD**)(a1 + 168);
     v7 = *(_DWORD*)(v5 + 20);
     v8 = v6[2];
-    if (v7 <= v8 && *(_DWORD*)(v5 + 24) >= v8) {
+    if (v7 <= v8 && *(int*)(v5 + 24) >= v8) {
       v18 = v6 + 3;
       v19 = (int)v6[1];
       v20 = *(_QWORD*)(v5 + 32) +
@@ -1026,7 +1026,7 @@ __int64 WaveStreamReader_GetInterfaceCount(__int64 a1)
       v12 = *(_DWORD**)(a1 + 168);
       v13 = *(_DWORD*)(v11 + 20);
       v14 = v12[2];
-      if (v13 > v14 || *(_DWORD*)(v11 + 24) < v14) {
+      if (v13 > v14 || *(int*)(v11 + 24) < v14) {
         goto LABEL_8;
       }
       v18 = v12 + 3;

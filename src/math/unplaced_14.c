@@ -16,12 +16,12 @@ bool math_727520(_QWORD*, __int64, int);
 float atan2f_plt(float, float);
 unsigned __int64 SdkRoutine_87a1f0(unsigned __int64, __int64, __int64,
                                    unsigned __int64, __int64, __int64, __int64);
-float math_7035b0(__int64 a1, __int64 a2);
+unsigned int math_7035b0(__int64 a1, __int64 a2);
 __int64 math_7264c0(__int64 a1, __int64 a2);
 __attribute__((swiftcall)) void math_732db0(PSEUDO_X8 x8_, __int64 a1,
                                             __int64 a2);
 
-float math_7035b0(__int64 a1, __int64 a2)
+unsigned int math_7035b0(__int64 a1, __int64 a2)
 {
   float v4;
   float v5;
@@ -729,11 +729,12 @@ float math_7035b0(__int64 a1, __int64 a2)
   SdkRoutine_879f00((__int64)v193);
   memcpy_plt((__int64)v248_.v248, (__int64)v193, 0xB64u);
   SdkRoutine_879f10();
-  return (
-             float)(v116 +
-                    (float)((
-                                float)((
-                                           float)((float)((float)((float)((float)((
+  // The result comes back as its float bits in w0.
+  return COERCE_AS(unsigned int, (
+                                     float)(v116 +
+                                            (float)((
+                                                        float)((
+                                                                   float)((float)((
                                                                                       float)((
                                                                                                  float)((
                                                                                                             float)((
@@ -743,84 +744,98 @@ float math_7035b0(__int64 a1, __int64 a2)
                                                                                                                                                         float)((
                                                                                                                                                                    float)((
                                                                                                                                                                               float)((
-                                                                                                                                                                                         float)((float)((float)((float)((float)((float)((
-                                                                                                                                                                                                                                            float)((
-                                                                                                                                                                                                                                                       float)((
-                                                                                                                                                                                                                                                                  float)((
-                                                                                                                                                                                                                                                                             float)((float)((float)(v193[732] * *(float*)&v194_
-                                                                                                                                                                                                                                                                                                                     .v194) +
-                                                                                                                                                                                                                                                                                            0x0.0p+0f) +
-                                                                                                                                                                                                                                                                                    (float)(v193[733] * *(
-                                                                                                                                                                                                                                                                                                            (float*)&v194_
-                                                                                                                                                                                                                                                                                                                .v194 +
-                                                                                                                                                                                                                                                                                                            1))) +
-                                                                                                                                                                                                                                                                         (float)(v193[734] *
-                                                                                                                                                                                                                                                                                 v194_
-                                                                                                                                                                                                                                                                                     .v195)) +
-                                                                                                                                                                                                                                                              (float)(v193[735] * v194_
-                                                                                                                                                                                                                                                                                      .v196)) +
-                                                                                                                                                                                                                                                   (float)(v193[736] *
-                                                                                                                                                                                                                                                           v194_
-                                                                                                                                                                                                                                                               .v197)) +
-                                                                                                                                                                                                                                        (float)(v193[737] * v194_
-                                                                                                                                                                                                                                                                .v198)) +
-                                                                                                                                                                                                                                (float)(v193[738] * v194_
-                                                                                                                                                                                                                                                        .v199)) +
-                                                                                                                                                                                                                        (float)(v193[739] *
-                                                                                                                                                                                                                                v194_
-                                                                                                                                                                                                                                    .v200)) +
-                                                                                                                                                                                                                (float)(v193[740] *
-                                                                                                                                                                                                                        v194_
-                                                                                                                                                                                                                            .v201)) +
-                                                                                                                                                                                                        (float)(v193[741] *
-                                                                                                                                                                                                                v194_
-                                                                                                                                                                                                                    .v202)) +
-                                                                                                                                                                                                (float)(v193[742] *
+                                                                                                                                                                                         float)((
+                                                                                                                                                                                                    float)((
+                                                                                                                                                                                                               float)((
+                                                                                                                                                                                                                          float)((
+                                                                                                                                                                                                                                     float)((
+                                                                                                                                                                                                                                                float)((
+                                                                                                                                                                                                                                                           float)((
+                                                                                                                                                                                                                                                                      float)((
+                                                                                                                                                                                                                                                                                 float)((
+                                                                                                                                                                                                                                                                                            float)((
+                                                                                                                                                                                                                                                                                                       float)((
+                                                                                                                                                                                                                                                                                                                  float)((
+                                                                                                                                                                                                                                                                                                                             float)((
+                                                                                                                                                                                                                                                                                                                                        float)((
+                                                                                                                                                                                                                                                                                                                                                   float)(v193[732] * *(float*)&v194_
+                                                                                                                                                                                                                                                                                                                                                                           .v194) +
+                                                                                                                                                                                                                                                                                                                                               0x0.0p+0f) +
+                                                                                                                                                                                                                                                                                                                                    (float)(v193[733] * *(
+                                                                                                                                                                                                                                                                                                                                                            (float*)&v194_
+                                                                                                                                                                                                                                                                                                                                                                .v194 +
+                                                                                                                                                                                                                                                                                                                                                            1))) +
+                                                                                                                                                                                                                                                                                                                         (float)(v193[734] * v194_
+                                                                                                                                                                                                                                                                                                                                                 .v195)) +
+                                                                                                                                                                                                                                                                                                              (float)(v193[735] * v194_
+                                                                                                                                                                                                                                                                                                                                      .v196)) +
+                                                                                                                                                                                                                                                                                                   (float)(v193[736] *
+                                                                                                                                                                                                                                                                                                           v194_
+                                                                                                                                                                                                                                                                                                               .v197)) +
+                                                                                                                                                                                                                                                                                        (float)(v193[737] *
+                                                                                                                                                                                                                                                                                                v194_
+                                                                                                                                                                                                                                                                                                    .v198)) +
+                                                                                                                                                                                                                                                                             (float)(v193[738] *
+                                                                                                                                                                                                                                                                                     v194_
+                                                                                                                                                                                                                                                                                         .v199)) +
+                                                                                                                                                                                                                                                                  (float)(v193[739] *
+                                                                                                                                                                                                                                                                          v194_
+                                                                                                                                                                                                                                                                              .v200)) +
+                                                                                                                                                                                                                                                       (float)(v193[740] * v194_
+                                                                                                                                                                                                                                                                               .v201)) +
+                                                                                                                                                                                                                                            (float)(v193[741] *
+                                                                                                                                                                                                                                                    v194_
+                                                                                                                                                                                                                                                        .v202)) +
+                                                                                                                                                                                                                                 (float)(v193[742] *
+                                                                                                                                                                                                                                         v194_
+                                                                                                                                                                                                                                             .v203)) +
+                                                                                                                                                                                                                      (float)(v193[743] *
+                                                                                                                                                                                                                              v194_
+                                                                                                                                                                                                                                  .v204)) +
+                                                                                                                                                                                                           (float)(v193[744] *
+                                                                                                                                                                                                                   v194_
+                                                                                                                                                                                                                       .v205)) +
+                                                                                                                                                                                                (float)(v193[745] *
                                                                                                                                                                                                         v194_
-                                                                                                                                                                                                            .v203)) +
-                                                                                                                                                                                     (float)(v193[743] *
+                                                                                                                                                                                                            .v206)) +
+                                                                                                                                                                                     (float)(v193[746] *
                                                                                                                                                                                              v194_
-                                                                                                                                                                                                 .v204)) +
-                                                                                                                                                                          (float)(v193[744] *
+                                                                                                                                                                                                 .v207)) +
+                                                                                                                                                                          (float)(v193[747] *
                                                                                                                                                                                   v194_
-                                                                                                                                                                                      .v205)) +
-                                                                                                                                                               (float)(v193[745] *
+                                                                                                                                                                                      .v208)) +
+                                                                                                                                                               (float)(v193[748] *
                                                                                                                                                                        v194_
-                                                                                                                                                                           .v206)) +
-                                                                                                                                                    (float)(v193[746] *
-                                                                                                                                                            v194_
-                                                                                                                                                                .v207)) +
-                                                                                                                                         (float)(v193[747] *
+                                                                                                                                                                           .v209)) +
+                                                                                                                                                    (float)(v193[749] * v194_
+                                                                                                                                                                            .v210)) +
+                                                                                                                                         (float)(v193[750] *
                                                                                                                                                  v194_
-                                                                                                                                                     .v208)) +
-                                                                                                                              (float)(v193[748] *
+                                                                                                                                                     .v211)) +
+                                                                                                                              (float)(v193[751] *
                                                                                                                                       v194_
-                                                                                                                                          .v209)) +
-                                                                                                                   (float)(v193[749] *
+                                                                                                                                          .v212)) +
+                                                                                                                   (float)(v193[752] *
                                                                                                                            v194_
-                                                                                                                               .v210)) +
-                                                                                                        (float)(v193[750] *
+                                                                                                                               .v213)) +
+                                                                                                        (float)(v193[753] *
                                                                                                                 v194_
-                                                                                                                    .v211)) +
-                                                                                             (float)(v193[751] *
+                                                                                                                    .v214)) +
+                                                                                             (float)(v193[754] *
                                                                                                      v194_
-                                                                                                         .v212)) +
-                                                                                  (float)(v193[752] *
+                                                                                                         .v215)) +
+                                                                                  (float)(v193[755] *
                                                                                           v194_
-                                                                                              .v213)) +
-                                                                          (float)(v193[753] *
+                                                                                              .v216)) +
+                                                                          (float)(v193[756] *
                                                                                   v194_
-                                                                                      .v214)) +
-                                                                  (float)(v193[754] *
-                                                                          v194_
-                                                                              .v215)) +
-                                                          (float)(v193[755] *
-                                                                  v194_.v216)) +
-                                                  (float)(v193[756] *
-                                                          v194_.v217)) +
-                                       (float)(v193[757] * v194_.v218)) +
-                            (float)(v193[758] * v194_.v219))) *
-         0x1.0000000000000p-1f;
+                                                                                      .v217)) +
+                                                               (float)(v193[757] *
+                                                                       v194_
+                                                                           .v218)) +
+                                                    (float)(v193[758] *
+                                                            v194_.v219))) *
+                                     0x1.0000000000000p-1f);
 }
 
 __int64 math_7264c0(__int64 a1, __int64 a2)

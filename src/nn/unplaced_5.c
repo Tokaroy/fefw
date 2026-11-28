@@ -98,7 +98,7 @@ __int64 nn_6a4680(_QWORD* a1);
 __int64 nn_6a4dd0(__int64 a1);
 __int64 nn_6a4e70(__int64 a1, unsigned int a2, unsigned int a3);
 __int64 nn_6a4ff0(__int64 result, __int64 a2, __int64 a3, unsigned __int64 a4);
-__int64 nn_6a6d80(__int64 a1, unsigned int a2);
+unsigned __int128 nn_6a6d80(__int64 a1, unsigned int a2);
 bool nn_6a6f80(__int64 a1);
 __int64 nn_6a7630(__int64 a1, __int64* a2);
 __int64 nn_6a97c0(unsigned int* a1, __int64 a2, __int64 a3,
@@ -1037,7 +1037,7 @@ __int64 nn_6a4ff0(__int64 result, __int64 a2, __int64 a3, unsigned __int64 a4)
   return result;
 }
 
-__int64 nn_6a6d80(__int64 a1, unsigned int a2)
+unsigned __int128 nn_6a6d80(__int64 a1, unsigned int a2)
 {
   __int64 v2;
   __int64 v3;
@@ -1106,7 +1106,9 @@ __int64 nn_6a6d80(__int64 a1, unsigned int a2)
   else {
     v8 = 0;
   }
-  return *(_QWORD*)(v3 + 16 * v8);
+  // Each entry is a word and a 32 bit value, both returned.
+  return *(unsigned __int64*)(v3 + 16 * v8) |
+         (unsigned __int128)*(unsigned int*)(v3 + 16 * v8 + 8) << 64;
 }
 
 bool nn_6a6f80(__int64 a1)
