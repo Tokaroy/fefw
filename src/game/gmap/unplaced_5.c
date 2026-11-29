@@ -1125,6 +1125,7 @@ void game_gmap_133fb00(__int64* a1, __int64 a2)
   struct {
     _QWORD* v31;
     _QWORD* v32;
+    char gap16_[8];
   } v31_;
   __int64 v33;
 

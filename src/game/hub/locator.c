@@ -247,6 +247,7 @@ void Locator_df7860(_QWORD* a1, unsigned __int8* a2, __int64* a3)
   struct {
     __int64 v52;
     unsigned int v53;
+    char gap12_[12];
   } v52_;
   struct {
     __int64 v54;

@@ -135,9 +135,12 @@ game_facility_anonymous_ProcOpeningCameraWork_SetConversationCamera_closure_Invo
   __int64 v3;
   __int64 v4;
   __int64 v5;
-  char v6;
-  unsigned __int64 v7;
-  _BYTE v8[15];
+  // A libc++ string, the short form keeps its bytes from offset 1.
+  struct __attribute__((packed, aligned(8))) {
+    char v6;
+    unsigned __int64 v7;
+    _BYTE v8[15];
+  } v6_;
   struct {
     _QWORD v9[2];
     __int64 v10;
@@ -147,7 +150,7 @@ game_facility_anonymous_ProcOpeningCameraWork_SetConversationCamera_closure_Invo
   v3 = fw_memory_HeapManager_Allocate_alt1(
       *(_QWORD*)fw_memory_g_heap_manager_ptr, 40, 16, 0);
   *(_BYTE*)(v3 + 38) = 0;
-  v8[13] = 0;
+  v6_.v8[13] = 0;
   v9_.v9[0] = 41;
   v9_.v9[1] = 38;
   v9_.v10 = v3;
@@ -156,17 +159,18 @@ game_facility_anonymous_ProcOpeningCameraWork_SetConversationCamera_closure_Invo
   *(_QWORD*)(v3 + 30) = 0xADB8E4B1A9E89ABCLL;
   *(_QWORD*)v3 = 0x83E3B182E3AD83E3LL;
   *(_QWORD*)(v3 + 8) = 0xE3AB82E3BF82E3BCLL;
-  v6 = 42;
-  v7 = 0xE35F82A0E59FA3E9LL;
-  *(_QWORD*)v8 = 0x9683E3BC83E38683LL;
-  *(_QWORD*)&v8[5] = 0x305FAB83E39683E3LL;
-  GameRoutine_1450260_alt1((void*)(a1), (__int64)v9_.v9, (__int64)&v6);
-  if ((v6 & 1) != 0 && *(_QWORD*)&v8[7] != 0) {
+  v6_.v6 = 42;
+  v6_.v7 = 0xE35F82A0E59FA3E9LL;
+  *(_QWORD*)v6_.v8 = 0x9683E3BC83E38683LL;
+  *(_QWORD*)&v6_.v8[5] = 0x305FAB83E39683E3LL;
+  GameRoutine_1450260_alt1((void*)(a1), (__int64)v9_.v9, (__int64)&v6_.v6);
+  if ((v6_.v6 & 1) != 0 && *(_QWORD*)&v6_.v8[7] != 0) {
     v4 = 128;
     if (*(_QWORD*)(*(_QWORD*)v2 + 200LL) == 0) {
       v4 = 56;
     }
-    nn_mem_StandardAllocator_Free_alt1(*(_QWORD*)v2 + v4, *(__int64*)&v8[7]);
+    nn_mem_StandardAllocator_Free_alt1(*(_QWORD*)v2 + v4,
+                                       *(__int64*)&v6_.v8[7]);
   }
   if ((v9_.v9[0] & 1) != 0 && v9_.v10 != 0) {
     v5 = 128;

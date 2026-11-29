@@ -2249,6 +2249,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 106980,324,verified,src/game/unnamed/b000_0.c,GameHr_106980
 106ae0,436,verified,src/game/unnamed/r000_0.c,GameHr_106ae0
 106cc0,560,verified,src/snd/unplaced_7.c,snd_106cc0
+106f10,4,verified,src/snd/manager.cpp,_ZN3snd9DataCache12unloadUnusedEv
 106f20,400,verified,src/game/unnamed/b000_1.c,GameHr_106f20
 1070e0,408,verified,src/game/unnamed/r000_0.c,GameHr_1070e0
 1072a0,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
@@ -18556,7 +18557,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 66ad10,216,verified,src/game/unnamed/b004_2.c,GameHr_66ad10
 66ae00,480,verified,src/game/unnamed/b004_3.c,GameHr_66ae00
 66b000,328,verified,src/game/templates/vector.cpp,_ZNSt3__16vectorINS_8weak_ptrIN4game11UnrecoveredILj2EEEEENS_9allocatorIS5_EEE12emplace_backIJRKS5_EEERS5_DpOT_
-66b160,444,verified,src/game/unnamed/b004_3.c,GameHr_66b160
+66b160,480,verified,src/game/unnamed/b004_3.c,GameHr_66b160
 66b360,144,verified,src/game/proc_inst.c,ProcInst_Destructor
 66b3f0,128,verified,src/game/proc_inst.c,ProcInst_DeletingDestructor
 66b470,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
@@ -19033,7 +19034,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 6c45c0,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x6c45c0
 6c4610,196,verified,src/game/unit/unit_job.cpp,_ZN4game4Unit13Unknown6c4610Ev
 6c46e0,200,verified,src/game/unit/unit_job.cpp,_ZNK4game4Unit13Unknown6c46e0ERKh
-6c47b0,1436,verified,src/game/unnamed/b004_3.c,GameHr_6c47b0
+6c47b0,1428,verified,src/game/unnamed/b004_3.c,GameHr_6c47b0
 6c4d60,948,verified,src/game/unplaced.c,game_6c4d60
 6c51e0,3632,verified,src/game/unplaced.c,game_6c51e0
 6c6da0,268,verified,src/game/unnamed/b004_2.c,GameHr_6c6da0
@@ -40990,8 +40991,8 @@ d82700,200,verified,src/game/unnamed/b011_1.c,GameHr_d82700
 d827e0,436,verified,src/game/unnamed/b011_1.c,GameHr_d827e0
 d82a40,836,verified,src/game/hub/event_dispos.c,EventDispos_d82a40
 d82e50,456,verified,src/game/unnamed/b011_1.c,GameHr_d82e50
-d83020,2032,verified,src/game/hub/event_dispos.c,game_hub_EventDispos_Rebuild
-d838e0,1404,verified,src/game/hub/event_dispos.c,EventDispos_d838e0
+d83020,2020,verified,src/game/hub/event_dispos.c,game_hub_EventDispos_Rebuild
+d838e0,1464,verified,src/game/hub/event_dispos.c,EventDispos_d838e0
 d83f20,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
 d83f40,164,verified,src/game/hub/event_dispos.c,EventDispos_d83f40
 d83ff0,4,verified,src/game/game_trivial.cpp,_Z15GameStub_d83ff0v
@@ -41264,7 +41265,7 @@ d97ff0,936,verified,src/game/unnamed/b011_2.c,GameHr_d97ff0
 d983a0,976,verified,src/game/hub/hub_script.c,HubScript_Destructor
 d987d0,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xd987d0
 d98820,300,verified,src/game/hub/unplaced_4.c,game_hub_d98820
-d98960,684,verified,src/game/hub/hub_script.c,HubScript_d98960
+d98960,664,verified,src/game/hub/hub_script.c,HubScript_d98960
 d98e20,1252,verified,src/game/unnamed/b011_4.c,GameHr_d98e20
 d99480,1100,verified,src/game/hub/unplaced_17.c,game_hub_d99480
 d99940,940,verified,src/game/hub/hub_script.c,HubScript_d99940
@@ -42145,7 +42146,7 @@ df7350,24,verified,src/game/unnamed/b012_0.c,GameHr_df7350
 df7380,500,verified,src/game/hub/unplaced_11.c,game_hub_df7380
 df75a0,620,verified,src/game/hub/locator.c,Locator_Destructor
 df7810,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xdf7810
-df7860,916,verified,src/game/hub/locator.c,Locator_df7860
+df7860,968,verified,src/game/hub/locator.c,Locator_df7860
 df7d00,76,verified,src/game/hub/locator.c,Locator_df7d00
 df7d60,484,verified,src/game/hub/locator.c,game_hub_Locator_GetRegisterPos
 df7f60,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::hub::Locator::GetRegisterPos(math::Vec3&, float&) const::$_0, void (std::__1::shared_ptr<game::hub::AreaEvent> const&)>::deleting destructor"
@@ -61903,13 +61904,13 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 13df060,220,verified,src/game/facility/anonymous/proc_theater_scene_act.c,game_facility_anonymous_ProcTheaterSceneAct_ShowAudience
 13df160,568,verified,src/game/facility/anonymous/proc_theater_scene_act.c,ProcTheaterSceneAct_13df160
 13df3b0,44,verified,src/game/facility/anonymous/proc_theater_scene_act.c,ProcTheaterSceneAct_13df3b0
-13df3e0,332,verified,src/game/facility/anonymous/proc_theater_scene_act.c,ProcTheaterSceneAct_13df3e0
+13df3e0,308,verified,src/game/facility/anonymous/proc_theater_scene_act.c,ProcTheaterSceneAct_13df3e0
 13df530,264,verified,src/game/facility/anonymous/proc_theater_scene_act.c,game_facility_anonymous_ProcTheaterSceneAct_SetResultCamera
 13df650,8,verified,src/game/facility/anonymous/unplaced_16.c,game_facility_anonymous_13df650
 13df660,24,verified,src/game/facility/anonymous/proc_theater_scene_act.c,ProcTheaterSceneAct_13df660
 13df680,872,verified,src/game/facility/anonymous/proc_theater_scene_act.c,ProcTheaterSceneAct_13df680
 13df9f0,1528,verified,src/game/facility/anonymous/proc_theater_scene_act.c,ProcTheaterSceneAct_13df9f0
-13e0100,484,verified,src/game/facility/anonymous/proc_theater_scene_act.c,ProcTheaterSceneAct_13e0100
+13e0100,464,verified,src/game/facility/anonymous/proc_theater_scene_act.c,ProcTheaterSceneAct_13e0100
 13e02f0,256,verified,src/game/facility/anonymous/proc_theater_scene_act.c,ProcTheaterSceneAct_13e02f0
 13e03f0,256,verified,src/game/facility/anonymous/proc_theater_scene_act.c,ProcTheaterSceneAct_13e03f0
 13e04f0,312,verified,src/game/facility/anonymous/proc_theater_scene_act.c,ProcTheaterSceneAct_13e04f0
@@ -62030,7 +62031,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 13e23f0,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::facility::(anonymous namespace)::ProcTheaterSceneAct::SetResultCamera()::'lambda'(), std::__1::shared_ptr<wld::Camera> ()>::target(std::type_info const&)"
 13e2410,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::facility::(anonymous namespace)::ProcTheaterSceneAct::SetResultCamera()::'lambda'(), std::__1::shared_ptr<wld::Camera> ()>::target_type()"
 13e2420,288,verified,src/game/facility/anonymous/proc_theater_scene_act.c,ProcTheaterSceneAct_13e2420
-13e2550,724,verified,src/game/facility/anonymous/proc_theater_scene_act.c,ProcTheaterSceneAct_Destructor
+13e2550,700,verified,src/game/facility/anonymous/proc_theater_scene_act.c,ProcTheaterSceneAct_Destructor
 13e2830,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x13e2830
 13e2880,104,verified,src/game/facility/anonymous/proc_theater_scene_act.c,ProcTheaterSceneAct_StartFade
 13e28f0,136,verified,src/game/game_trivial_named_calls.cpp,_Z16GameStub_13e28f0v

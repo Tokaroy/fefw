@@ -76,7 +76,7 @@ __int64 TrickEntity_7d1480(__int64 result);
 __int64 WaitRelease_cfa2a0(__int64 result);
 __int64 __cxa_guard_acquire(_QWORD);
 __int64 __cxa_guard_release(_QWORD);
-__int64 __cxa_guard_release_alt1(_QWORD, float) __asm__("__cxa_guard_release");
+__int64 __cxa_guard_release_alt1(_QWORD) __asm__("__cxa_guard_release");
 __int64 fmodf(float, float);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 __int64 fw_memory_HeapManager_Allocate_alt1(
@@ -11018,7 +11018,10 @@ void game_zview_d56e60(__int64 a1, char a2, unsigned __int8* a3)
   char* v8;
   __int64 v9;
   __int64 v10;
-  __int64 v11;
+  struct {
+    __int64 v11;
+    char gap8_[4];
+  } v11_;
   struct {
     char v12;
     char v13[7];
@@ -11062,7 +11065,7 @@ void game_zview_d56e60(__int64 a1, char a2, unsigned __int8* a3)
     else {
       v8 = v13_.v13;
     }
-    game_zview_d56ba0((void*)((__int64)&v11), a1, (__int64)v8,
+    game_zview_d56ba0((void*)((__int64)&v11_.v11), a1, (__int64)v8,
                       0x1.0000000000000p+0f);
     if ((v13_.v12 & 1) != 0 && v13_.v14 != nullptr) {
       v9 = 128;

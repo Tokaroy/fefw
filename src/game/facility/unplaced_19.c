@@ -49,7 +49,7 @@ __int64 game_facility_16d8030(__int64 a1)
   __int64 v24;
   _QWORD* v25;
   __int64 v26;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     _BYTE v27[20];
     char gap20_[4];
     __int64 v28;
@@ -326,7 +326,7 @@ __int64 game_facility_16da080(__int64 a1)
   __int64 v16;
   _QWORD* v17;
   __int64 v18;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     _BYTE v19[20];
     char gap20_[4];
     __int64 v20;

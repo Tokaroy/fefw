@@ -48,8 +48,9 @@ __int64 LayoutAccessor_155d940(_QWORD);
 __int64 ProcTheaterUI_1113db0(_QWORD);
 __int64 SceneCharacter_14009a0(_QWORD, _QWORD);
 __int64 SceneCharacter_1401180(_QWORD, double);
-__int64 SceneCharacter_1401300(_QWORD, float);
-__int64 SceneManager_138e5e0(__int64);
+__int64 SceneCharacter_1401300(__int64, __int64, float);
+__int64 SceneManager_138e5e0(__int64, int);
+__int64 SceneManager_138e5e0_alt2(__int64, int) __asm__("SceneManager_138e5e0");
 __int64 __cxa_guard_acquire(_QWORD);
 __int64 __cxa_guard_release(_QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -137,7 +138,10 @@ __int64 GameRoutine_1795980(__int64, int, __int64);
 __int64 GameRoutine_1952d00_alt1(__int64, __int64,
                                  __int64) __asm__("GameRoutine_1952d00");
 __int64 GameRoutine_1a09ce0(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_2b0();
+extern _UNKNOWN GameData_1f50948;
+extern _UNKNOWN GameData_224adf0;
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
+void GameRoutine_1488900(__int64);
 __int64 LayoutAccessor_155e830(_QWORD, _QWORD);
 __int64 LayoutAccessor_155ea30(_QWORD);
 __int64 ProcInst_657850(__int64, __int64, __int64, char, __int64);
@@ -149,7 +153,7 @@ __int64 SceneManager_138e5e0_alt1(_QWORD,
 __int64 fw_memory_HeapManager_Allocate_alt1(
     __int64, __int64, __int64,
     unsigned int) __asm__("fw_memory_HeapManager_Allocate");
-__int64 game_13e5040(_QWORD, _QWORD);
+__int64 game_13e5040(_QWORD, _QWORD, unsigned __int8, int);
 __int64 game_13e5ba0(_QWORD, _QWORD, _QWORD);
 __int64 game_GameVariableTable_Find(_QWORD*, unsigned __int64*);
 __int64 game_HashString_alt1(__int64 result) __asm__("game_HashString");
@@ -594,7 +598,7 @@ void ProcTheaterSceneAct_13dc340(__int64 a1)
   } v64_;
 
   v64_.v72 = v64_.v64;
-  v2 = SceneManager_138e5e0(GameData_21f4000);
+  v2 = SceneManager_138e5e0_alt2(GameData_21f4000, 0);
   if (v2 != 0) {
     v3 = v2;
     v4 = fw_memory_HeapManager_Allocate_alt1(fw_memory_g_heap_manager, 40, 16,
@@ -724,7 +728,7 @@ void ProcTheaterSceneAct_13dc340(__int64 a1)
 LABEL_42:
   v22 = 1;
   do {
-    v24 = SceneManager_138e5e0(*(_QWORD*)GameData_212dce8);
+    v24 = SceneManager_138e5e0(*(_QWORD*)GameData_212dce8, v22);
     if (v24 == 0) {
       goto LABEL_43;
     }
@@ -1081,46 +1085,48 @@ _QWORD* game_facility_anonymous_ProcTheaterSceneAct_HideAudience(__int64 a1,
   __int64 v7;
   __int64 v8;
   __int64 v9;
-  _QWORD v10[4];
-  _QWORD* v11;
+  struct {
+    _QWORD v10[4];
+    _QWORD* v11;
+  } v10_;
 
   v2 = *(_QWORD*)(a1 + 208);
-  result = v10;
-  v10[0] = GameData_2035fb0;
-  v11 = v10;
+  result = v10_.v10;
+  v10_.v10[0] = GameData_2035fb0;
+  v10_.v11 = v10_.v10;
   if (*(_WORD*)(v2 + 160) == 0) {
     goto LABEL_6;
   }
   v4 = 8LL * *(unsigned __int16*)(v2 + 160);
   v5 = 0;
   do {
-    v6 = v11;
-    if (v11 == nullptr) {
+    v6 = v10_.v11;
+    if (v10_.v11 == nullptr) {
     LABEL_17:
       GameRoutine_60a310(v6, a2);
     }
-    (*(void (**)(_QWORD*, __int64))(*v11 + 48LL))(v11,
-                                                  *(_QWORD*)(v2 + 168) + v5);
+    (*(void (**)(_QWORD*, __int64))(*v10_.v11 + 48LL))(
+        v10_.v11, *(_QWORD*)(v2 + 168) + v5);
     v5 += 8;
   } while (v4 != v5);
-  result = v11;
-  if (v11 != nullptr) {
+  result = v10_.v11;
+  if (v10_.v11 != nullptr) {
   LABEL_6:
     if (*(_WORD*)(v2 + 176) != 0) {
       v7 = 8LL * *(unsigned __int16*)(v2 + 176);
       v8 = 0;
       do {
-        v6 = v11;
-        if (v11 == nullptr) {
+        v6 = v10_.v11;
+        if (v10_.v11 == nullptr) {
           goto LABEL_17;
         }
-        (*(void (**)(_QWORD*, __int64))(*v11 + 48LL))(
-            v11, *(_QWORD*)(v2 + 184) + v8);
+        (*(void (**)(_QWORD*, __int64))(*v10_.v11 + 48LL))(
+            v10_.v11, *(_QWORD*)(v2 + 184) + v8);
         v8 += 8;
       } while (v7 != v8);
-      result = v11;
+      result = v10_.v11;
     }
-    if (result == v10) {
+    if (result == v10_.v10) {
       v9 = 32;
     }
     else {
@@ -1320,7 +1326,7 @@ __int64 ProcTheaterSceneAct_13dcea0(__int64 a1)
   v9 = 0;
   v10 = 1;
 LABEL_7:
-  v11 = SceneManager_138e5e0(GameData_21f4000);
+  v11 = SceneManager_138e5e0_alt2(GameData_21f4000, v4);
   if (v11 != 0) {
     v12 = *(_QWORD*)(v11 + 96);
     if (*(_BYTE*)(v12 + 2136) != 0) {
@@ -1627,7 +1633,8 @@ __int64 ProcTheaterSceneAct_13dd3a0(__int64 result)
           while ((*(_BYTE*)(v10 + 300) & 0xFD) != 1) {
             v10 = *(_QWORD*)(v10 + 736);
             if (v10 == 0) {
-              result = SceneCharacter_1401300(v9, 1.0);
+              result =
+                  SceneCharacter_1401300(v9, *(_QWORD*)(v7 + 8LL * v8), 1.0);
               goto LABEL_17;
             }
             if (*(_BYTE*)(v10 + 289) != 1 || *(_BYTE*)(v10 + 288) != 1) {
@@ -2189,8 +2196,11 @@ __int64 ProcTheaterSceneAct_13de2a0(__int64 a1)
   __int64 v24;
   char v25;
   __int64 result;
-  __int64 v27;
-  char v28;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v27;
+    char v28;
+  } v27_;
   __int64 v29;
 
   v1 = *(_QWORD*)(a1 + 352);
@@ -2307,9 +2317,9 @@ LABEL_9:
     v24 = *(_QWORD*)(v24 + 392);
   }
   v29 = v24;
-  v27 = game_13e5040(v23, &v29);
-  v28 = v25;
-  result = GameRoutine_13da230(a1 + 216, &v27);
+  v27_.v27 = game_13e5040(v23, &v29, v8, v21);
+  v27_.v28 = v25;
+  result = GameRoutine_13da230(a1 + 216, &v27_.v27);
   if (GameData_2236778 != 0) {
     return LayoutAccessor_155cda0(GameData_2236778 + 272, "StoryOut", 0);
   }
@@ -2703,7 +2713,8 @@ __int64 ProcTheaterSceneAct_13deea0()
       v11 = v10;
       result = v9;
       if (v11 != 0) {
-        GameRoutine_2b0();
+        GameRoutine_2b0((__int64)GameRoutine_1488900,
+                        (__int64)&GameData_224adf0, (__int64)&GameData_1f50948);
         __cxa_guard_release_alt1((__int64)&GameData_224ae08);
         v4 = 0x1.0000000000000p-1f;
         result = v9;
@@ -2818,46 +2829,48 @@ _QWORD* game_facility_anonymous_ProcTheaterSceneAct_ShowAudience(__int64 a1,
   __int64 v7;
   __int64 v8;
   __int64 v9;
-  _QWORD v10[4];
-  _QWORD* v11;
+  struct {
+    _QWORD v10[4];
+    _QWORD* v11;
+  } v10_;
 
   v2 = *(_QWORD*)(a1 + 208);
-  result = v10;
-  v10[0] = GameData_20363b0;
-  v11 = v10;
+  result = v10_.v10;
+  v10_.v10[0] = GameData_20363b0;
+  v10_.v11 = v10_.v10;
   if (*(_WORD*)(v2 + 160) == 0) {
     goto LABEL_6;
   }
   v4 = 8LL * *(unsigned __int16*)(v2 + 160);
   v5 = 0;
   do {
-    v6 = v11;
-    if (v11 == nullptr) {
+    v6 = v10_.v11;
+    if (v10_.v11 == nullptr) {
     LABEL_17:
       GameRoutine_60a310(v6, a2);
     }
-    (*(void (**)(_QWORD*, __int64))(*v11 + 48LL))(v11,
-                                                  *(_QWORD*)(v2 + 168) + v5);
+    (*(void (**)(_QWORD*, __int64))(*v10_.v11 + 48LL))(
+        v10_.v11, *(_QWORD*)(v2 + 168) + v5);
     v5 += 8;
   } while (v4 != v5);
-  result = v11;
-  if (v11 != nullptr) {
+  result = v10_.v11;
+  if (v10_.v11 != nullptr) {
   LABEL_6:
     if (*(_WORD*)(v2 + 176) != 0) {
       v7 = 8LL * *(unsigned __int16*)(v2 + 176);
       v8 = 0;
       do {
-        v6 = v11;
-        if (v11 == nullptr) {
+        v6 = v10_.v11;
+        if (v10_.v11 == nullptr) {
           goto LABEL_17;
         }
-        (*(void (**)(_QWORD*, __int64))(*v11 + 48LL))(
-            v11, *(_QWORD*)(v2 + 184) + v8);
+        (*(void (**)(_QWORD*, __int64))(*v10_.v11 + 48LL))(
+            v10_.v11, *(_QWORD*)(v2 + 184) + v8);
         v8 += 8;
       } while (v7 != v8);
-      result = v11;
+      result = v10_.v11;
     }
-    if (result == v10) {
+    if (result == v10_.v10) {
       v9 = 32;
     }
     else {
@@ -3214,11 +3227,11 @@ void ProcTheaterSceneAct_13df680(__int64 a1)
     char v30;
     char gap113_[15];
     __int64 v31;
+    char gap112_[4];
   } v23_;
 
   v2 = *(_QWORD*)GameData_212dce8;
-  GameRoutine_13da8a0((_QWORD*)(a1 + 184));
-  v3 = SceneManager_138e5e0(v2);
+  v3 = SceneManager_138e5e0(v2, GameRoutine_13da8a0((_QWORD*)(a1 + 184)));
   if (v3 == 0) {
     v6 = 0;
     LOWORD(v21_.v21[0]) = 0;
@@ -3728,6 +3741,7 @@ void ProcTheaterSceneAct_13e0100(__int64 a1, unsigned __int8* a2)
   struct {
     __int64 v23[2];
     __int64 v24;
+    char gap24_[32];
   } v23_;
 
   ProcTheaterSceneAct_13e04f0((void*)(v23_.v23), a1);
@@ -4107,7 +4121,8 @@ game_facility_anonymous_ProcTheaterSceneAct_StartOpeningCameraWork_closure0_Invo
       v11 = v10;
       result = v9;
       if (v11 != 0) {
-        GameRoutine_2b0();
+        GameRoutine_2b0((__int64)GameRoutine_1488900,
+                        (__int64)&GameData_224adf0, (__int64)&GameData_1f50948);
         __cxa_guard_release_alt1((__int64)&GameData_224ae08);
         v4 = 0x1.0000000000000p-1f;
         result = v9;
@@ -4402,7 +4417,7 @@ __int64 ProcTheaterSceneAct_13e0e80(__int64 a1, unsigned int a2, int a3)
           *(_BYTE*)(a1 + 330) == 0) {
         v18 = *(_QWORD*)v10;
         *(_BYTE*)(a1 + 330) = 1;
-        v19 = SceneManager_138e5e0(v18);
+        v19 = SceneManager_138e5e0_alt2(v18, v9);
         if (v19 != 0) {
           v25 = v8;
           v20 = *(unsigned __int8*)(a1 + 328);

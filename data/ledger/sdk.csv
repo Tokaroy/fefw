@@ -34763,7 +34763,10 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 8554b0,124,verified,src/compiler-rt-18.1.8/lib/builtins/trunctfdf2.c,__trunctfdf2
 855690,396,verified,src/compiler-rt-18.1.8/lib/builtins/trunctfsf2.c,__trunctfsf2
 855840,928,verified,src/compiler-rt-18.1.8/lib/builtins/unplaced_6.c,compiler_rt_18_1_8_lib_builtins_855840
-855db0,204,verified,src/compiler-rt-18.1.8/lib/builtins/unplaced_2.c,compiler_rt_18_1_8_lib_builtins_855db0
+855db0,204,verified,src/compiler-rt-18.1.8/lib/builtins/muldc3.c,__muldc3
+855f40,176,verified,src/compiler-rt-18.1.8/lib/builtins/mulsc3.c,__mulsc3
+856090,24,verified,src/compiler-rt-18.1.8/lib/builtins/aarch64/fp_mode.c,__fe_getround
+8560b0,20,verified,src/compiler-rt-18.1.8/lib/builtins/aarch64/fp_mode.c,__fe_raise_inexact
 8560f0,16,verified,src/linker/sdk/plt_00.c,plt___nnmusl_init_dso
 856100,16,verified,src/linker/sdk/plt_00.c,plt__ZN2nn2ro12ProtectRelroEPKvS2_S2_S2_S2_
 856110,16,verified,src/linker/sdk/plt_00.c,plt___nnDetailNintendoSdkRuntimeObjectFile

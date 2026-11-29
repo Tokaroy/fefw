@@ -943,6 +943,7 @@ bool DungeonController_f5f760()
   struct {
     _QWORD* v18;
     _QWORD* v19;
+    char gap16_[8];
   } v18_;
   int v20;
 

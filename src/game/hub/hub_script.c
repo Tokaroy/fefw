@@ -314,10 +314,12 @@ void HubScript_d98960(_QWORD* a1, __int64 a2)
   struct {
     unsigned __int8* v41;
     unsigned __int8* v42;
+    char gap16_[8];
   } v41_;
   struct {
     __int64 v43;
     __int64 v44;
+    char gap16_[8];
   } v43_;
 
   v2 = a1[4];

@@ -210,6 +210,7 @@ void ProcHubSeqFieldKill_da3200(_QWORD* a1)
     int v58;
     char gap68_[4];
     __int64 v59;
+    char gap16_[32];
   } v58_;
   struct {
     __int64 v60;
@@ -774,12 +775,10 @@ void ProcHubSeqFieldKill_da4660(__int64 a1)
   struct {
     _QWORD v17[2];
     __int64 v18;
-  } v17_;
-  struct {
     __int128 v19;
     int8x16_t v20;
     char v21;
-  } v19_;
+  } v17_;
   __int128 v22;
   float32x4_t v23;
   int8x16_t v24[2];
@@ -792,16 +791,16 @@ void ProcHubSeqFieldKill_da4660(__int64 a1)
     v4 = game_map_MapRandom_instance__ptr[0];
     v5 = GameData_212eec0[0];
     do {
-      LANES128(v19_.v20).n128_u8[0] = 0;
-      v19_.v19 = (__typeof__(v19_.v19)){0};
+      LANES128(v17_.v20).n128_u8[0] = 0;
+      v17_.v19 = (__typeof__(v17_.v19)){0};
       v17_.v17[1] = 0;
       v17_.v18 = 0;
       v6 = *(_OWORD*)(a1 + 176);
       v17_.v17[0] = 0;
-      v19_.v21 = 0;
+      v17_.v21 = 0;
       *(_QWORD*)&v7 = v6;
       *((_QWORD*)&v7 + 1) = DWORD2(v6);
-      v19_.v19 = v7;
+      v17_.v19 = v7;
       nn_os_LockMutex_alt1((__int64)&game_g_random_mutex),
           v12 = COERCE_AS(__typeof__(v12),
                           PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
@@ -827,18 +826,18 @@ void ProcHubSeqFieldKill_da4660(__int64 a1)
       math_Quat_Rotate((void*)(&v23), v24, (int8x16_t*)&v22),
           v12 = COERCE_AS(__typeof__(v12),
                           PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
-      GameRoutine_e00100((void*)(&v22), v12, &v19_.v19, &v23,
+      GameRoutine_e00100((void*)(&v22), v12, &v17_.v19, &v23,
                          fminf(vcvts_n_f32_u32(v3, 3u), 0x1.0000000000000p+0f)),
           v12 = COERCE_AS(__typeof__(v12),
                           PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
-      if (v19_.v21 == 1) {
+      if (v17_.v21 == 1) {
         LANES128(v13).n128_u64[0] = v22;
         LANES128(v13).n128_u64[1] = DWORD2(v22);
-        v19_.v20 = v13;
+        v17_.v20 = v13;
       }
       else {
-        v19_.v21 = 1;
-        v19_.v20 = COERCE_AS(int8x16_t, v22);
+        v17_.v21 = 1;
+        v17_.v20 = COERCE_AS(int8x16_t, v22);
       }
       GameRoutine_60a020_alt1(
           (__int64)v17_.v17,

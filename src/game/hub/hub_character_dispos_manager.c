@@ -96,6 +96,7 @@ void HubCharacterDisposManager_d5cfd0()
     char v27;
     char gap33_[15];
     __int64 v28;
+    char gap40_[8];
   } v25_;
   struct {
     int32x2_t v29[2];

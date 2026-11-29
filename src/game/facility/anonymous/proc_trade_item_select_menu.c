@@ -1,4 +1,5 @@
 #include "decomp/pseudo_helpers.h"
+#include "msg/tag_selector.h"
 
 #pragma GCC visibility push(hidden)
 
@@ -25,7 +26,7 @@ __int64 ProcTradeItemSelectMenu_Unknown148_alt1(
     _QWORD* a1, __int64 a2,
     char a3) __asm__("ProcTradeItemSelectMenu_Unknown148");
 _QWORD* BasicMenuCursor_16e0c00(_QWORD* result, __int64);
-__int64 GameRoutine_1842ee0(_QWORD);
+__int64 GameRoutine_1842ee0(_QWORD, unsigned __int8);
 __int64 GameRoutine_1843070(_QWORD, _QWORD);
 __int64 GameRoutine_1866680(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_19ef8e0(_QWORD, _QWORD);
@@ -115,8 +116,8 @@ __int64 game_menu_PageTab_Move_alt1(int*, int,
 __int64 ui_LayoutAccessor_FindTextBox_alt1(__int64*, __int64) __asm__(
     "ui_LayoutAccessor_FindTextBox");
 bool GameRoutine_19ef8e0_alt1(_QWORD*, _QWORD*) __asm__("GameRoutine_19ef8e0");
-char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 void GameRoutine_156c5d0_alt1(__int64, __int64,
                               char) __asm__("GameRoutine_156c5d0");
 void __attribute__((noreturn))
@@ -171,7 +172,9 @@ void ProcTradeItemSelectMenu_Unknown85(__int64 a1)
   char* v8;
   __int64 v9;
   __int64 v10;
+  msg_TagSelector tag_;
 
+  msg_TagSelector_Construct(&tag_, GameData_212e348 + 2);
   v1 = *(_DWORD*)(a1 + 660);
   v2 = *(_QWORD*)(a1 + 672);
   if (v1 < (unsigned __int64)((*(_QWORD*)(a1 + 680) - v2) >> 2)) {
@@ -203,7 +206,8 @@ void ProcTradeItemSelectMenu_Unknown85(__int64 a1)
   }
   v7 = "MID_Menu_All";
 LABEL_13:
-  v8 = GameRoutine_a4dbe0_alt1(*msg_MessageManager_instance__ptr[0], v7, 0);
+  v8 = GameRoutine_a4dbe0_alt1(*msg_MessageManager_instance__ptr[0], v7, 0,
+                               &tag_);
   if (v8 != nullptr) {
     v9 = (__int64)v8;
     v10 = ui_LayoutAccessor_FindTextBox_alt1((__int64*)(a1 + 848),
@@ -700,7 +704,11 @@ __int64 ProcTradeItemSelectMenu_Unknown135(__int64 a1, __int64* a2)
   __int64 v30;
   unsigned __int64 v31;
   __int64 v32;
-  __int64 v33;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    __int64 v33;
+    char gap8_[8];
+  } v33_;
   _QWORD v34[26];
 
   if (*(_BYTE*)(a1 + 1152) != 1) {
@@ -805,12 +813,12 @@ __int64 ProcTradeItemSelectMenu_Unknown135(__int64 a1, __int64* a2)
         a2[1] = v24;
         a2[2] = v31;
         if (v25 != 0) {
-          v33 = 128;
+          v33_.v33 = 128;
           if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
-            v33 = 56;
+            v33_.v33 = 56;
           }
           nn_mem_StandardAllocator_Free_alt1(
-              *(_QWORD*)fw_memory_g_heap_manager_ptr + v33, v25);
+              *(_QWORD*)fw_memory_g_heap_manager_ptr + v33_.v33, v25);
         }
         goto LABEL_41;
       }
@@ -977,7 +985,7 @@ __int64 game_facility_anonymous_ProcTradeItemSelectMenu_OnInit_closure_Invoke(
   else {
     v6 = *(_DWORD*)(v5 + 4LL * *a3);
     if (v6 <= 7) {
-      return GameRoutine_1842ee0(v4);
+      return GameRoutine_1842ee0(v4, v6);
     }
     v8 = (unsigned int)(v6 - 8);
   }

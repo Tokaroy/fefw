@@ -509,6 +509,8 @@ __int64 game_hub_EventDispos_Rebuild(__int64 result, _DWORD* a2)
   struct {
     __int64 v95;
     __int64 v96;
+    char gap16_[8];
+    char gap24_[1174];
   } v95_;
 
   v2 = (__int64*)result;
@@ -1038,12 +1040,10 @@ __int64 EventDispos_d838e0(__int64 result, unsigned __int8* a2, __int64 a3,
   struct {
     __int64 v81[2];
     __int64 v82;
-  } v81_;
-  struct {
     __int64 v83;
     __int64 v84;
     __int64 v85;
-  } v83_;
+  } v81_;
   struct {
     __int128 v86;
     char* v87;
@@ -1256,11 +1256,11 @@ __int64 EventDispos_d838e0(__int64 result, unsigned __int8* a2, __int64 a3,
             v56 = COERCE_AS(__typeof__(v56),
                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
         LOBYTE(v81_.v81[0]) = 18;
-        v83_.v84 = 0;
-        v83_.v85 = 0;
-        v83_.v83 = 0;
+        v81_.v84 = 0;
+        v81_.v85 = 0;
+        v81_.v83 = 0;
         strcpy((char*)v81_.v81 + 1, "WarpWorld");
-        GameRoutine_6b7aa0((__int64)&v83_.v83, v51, v51 + 6, 2u),
+        GameRoutine_6b7aa0((__int64)&v81_.v83, v51, v51 + 6, 2u),
             v56 = COERCE_AS(__typeof__(v56),
                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
         HandlePtr_d5bf40((__int64*)&v86_.v86, v56, v81_.v81),
@@ -1308,13 +1308,13 @@ __int64 EventDispos_d838e0(__int64 result, unsigned __int8* a2, __int64 a3,
               v56 = COERCE_AS(__typeof__(v56),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
         }
-        v61 = v83_.v83;
-        if (v83_.v83 != 0) {
-          v62 = v83_.v84;
-          if (v83_.v83 == v83_.v84) {
+        v61 = v81_.v83;
+        if (v81_.v83 != 0) {
+          v62 = v81_.v84;
+          if (v81_.v83 == v81_.v84) {
             goto LABEL_89;
           }
-          v63 = v83_.v84;
+          v63 = v81_.v84;
           do {
             v64 = *(_BYTE*)(v63 - 24);
             v63 -= 24;
@@ -1333,9 +1333,9 @@ __int64 EventDispos_d838e0(__int64 result, unsigned __int8* a2, __int64 a3,
             }
             v62 = v63;
           } while (v63 != v61);
-          v83_.v84 = v61;
-          v61 = v83_.v83;
-          if (v83_.v83 != 0) {
+          v81_.v84 = v61;
+          v61 = v81_.v83;
+          if (v81_.v83 != 0) {
           LABEL_89:
             v67 = 56;
             if (*(_QWORD*)(*(_QWORD*)v11 + 200LL) != 0) {

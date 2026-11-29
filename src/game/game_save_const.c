@@ -77,9 +77,13 @@ __int64 game_GameSaveConst_Header_Commit(__int64 a1)
     __int64 v35[4];
     __int64* v36;
   } v35_;
-  unsigned __int16 v37;
-  unsigned __int8 v38;
-  unsigned int v39;
+  // An nn::time::CalendarTime, read back as 16, 8 and 32 bits.
+  struct __attribute__((packed, aligned(2))) {
+    unsigned __int16 v37;
+    unsigned __int8 v38;
+    unsigned int v39;
+    char gap7_[1];
+  } v37_;
   int v40;
 
   *(_QWORD*)(a1 + 14) = 0;
@@ -139,11 +143,12 @@ __int64 game_GameSaveConst_Header_Commit(__int64 a1)
   *(_DWORD*)(a1 + 56) = *v8;
   *(_DWORD*)(a1 + 60) = v9;
   if ((unsigned int)nn_time_StandardUserSystemClock_GetCurrentTime(&v40) != 0 ||
-      (unsigned int)nn_time_ToCalendarTime(&v37, v35_.v35, &v40) != 0) {
+      (unsigned int)nn_time_ToCalendarTime(&v37_.v37, v35_.v35, &v40) != 0) {
     v10 = 0;
   }
   else {
-    v10 = v37 | ((unsigned __int64)v38 << 16) | ((unsigned __int64)v39 << 24);
+    v10 = v37_.v37 | ((unsigned __int64)v37_.v38 << 16) |
+          ((unsigned __int64)v37_.v39 << 24);
   }
   *(_DWORD*)(a1 + 64) = v10;
   v11 = HIWORD(v10);
