@@ -433,6 +433,7 @@ void game_hub_cb12a0(_QWORD* a1, unsigned __int8* a2, __int64* a3)
   struct {
     __int64 v56;
     unsigned int v57;
+    char gap12_[12];
   } v56_;
   struct {
     __int64 v58;

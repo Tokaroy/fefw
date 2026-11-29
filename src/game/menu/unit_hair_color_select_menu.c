@@ -72,12 +72,14 @@ void UnitHairColorSelectMenu_Unknown84(__int64 a1)
     __int64 v23;
   } v22_;
   _BYTE v24[480];
-  __int64* v25;
-  __int64 v26;
-  __int64 v27;
-  __int64 v28;
-  char v29;
-  int v30;
+  struct __attribute__((packed)) {
+    __int64* v25;
+    __int64 v26;
+    __int64 v27;
+    __int64 v28;
+    char v29;
+    int v30;
+  } v25_;
 
   LayoutAccessor_1562cf0_alt1(a1 + 952, (unsigned int*)"2LineColor");
   if (*GameData_2131a88[0] != 0) {
@@ -87,14 +89,14 @@ void UnitHairColorSelectMenu_Unknown84(__int64 a1)
     v5 = *(float*)GameData_212ea38;
     v6 = GameData_212dea8 + 2;
     do {
-      v25 = v6;
-      v30 = 0;
-      v26 = 0;
-      v27 = 0;
-      v28 = 0;
-      v29 = v2;
-      HIBYTE(v30) = v3;
-      GameHr_179c320((__int64)v24, (__int64)&v25);
+      v25_.v25 = v6;
+      v25_.v30 = 0;
+      v25_.v26 = 0;
+      v25_.v27 = 0;
+      v25_.v28 = 0;
+      v25_.v29 = v2;
+      HIBYTE(v25_.v30) = v3;
+      GameHr_179c320((__int64)v24, (__int64)&v25_.v25);
       v7 = game_util_Format_alt1("L_MenuItem%02d", v3);
       LayoutAccessor_1560070_alt1((void*)(&v22_.v22), (__int64*)(a1 + 952), v7);
       if (v22_.v23 != 0) {
@@ -155,14 +157,14 @@ void UnitHairColorSelectMenu_Unknown84(__int64 a1)
       }
     LABEL_22:
       TrickEntity_7d1480_alt1((__int64)v24);
-      v25 = v4 + 2;
-      if ((v26 & 1) != 0 && v28 != 0) {
+      v25_.v25 = v4 + 2;
+      if ((v25_.v26 & 1) != 0 && v25_.v28 != 0) {
         v21 = 128;
         if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
           v21 = 56;
         }
         nn_mem_StandardAllocator_Free_alt1(
-            *(_QWORD*)fw_memory_g_heap_manager_ptr + v21, v28);
+            *(_QWORD*)fw_memory_g_heap_manager_ptr + v21, v25_.v28);
       }
       ++v3;
     } while (v3 != 24);

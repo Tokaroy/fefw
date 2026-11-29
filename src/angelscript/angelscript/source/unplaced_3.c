@@ -154,16 +154,19 @@ __int64 angelscript_angelscript_source_1bc0e0(__int64 a1, __int64 a2, int* a3,
   int v103;
   int v104;
   int v105;
-  _DWORD v106[4];
-  unsigned int v107[80];
+  // One record in the original frame. v106 indices run on into v107, and
+  // the callees read v107 up to v113.
   struct __attribute__((packed)) {
+    _DWORD v106[4];
+    unsigned int v107[80];
+    char gap150_[240];
     int v108;
     int v109;
     int v110;
     int v111;
     __int64 v112[42];
     int v113[237];
-  } g_;
+  } v106_;
 
   v81 = COERCE_AS(__typeof__(v81),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
@@ -191,10 +194,10 @@ __int64 angelscript_angelscript_source_1bc0e0(__int64 a1, __int64 a2, int* a3,
   v91 = a7;
   v96 = v10 & 0xFFFFFFFC;
   if ((v10 & 0xFFFFFFFC) == 0x14) {
-    v107[0] = a7;
-    v107[1] = a7;
+    v106_.v107[0] = a7;
+    v106_.v107[1] = a7;
     v103 = 2;
-    g_.v113[0] = 2;
+    v106_.v113[0] = 2;
     v101 = 6;
     v105 = 1;
     v97 = v10;
@@ -218,16 +221,16 @@ __int64 angelscript_angelscript_source_1bc0e0(__int64 a1, __int64 a2, int* a3,
           if (asCDataType_IsFloatType((_DWORD*)(v18 + v14)) &&
               (*(_BYTE*)(v18 + v14 + 16) & 1) == 0) {
             if (v100 > 179) {
-              v17 = &v106[v104];
+              v17 = &v106_.v106[v104];
               *(_DWORD*)v17 = *(_DWORD*)(a4 + 4LL * v16);
               v17[1] = 1;
               v102 += 2;
-              g_.v113[v105] = 1;
+              v106_.v113[v105] = 1;
               v104 += 2;
               ++v105;
             }
             else {
-              v37 = &v106[v100];
+              v37 = &v106_.v106[v100];
               if (v100 == v13) {
                 v13 += 4;
               }
@@ -248,11 +251,11 @@ __int64 angelscript_angelscript_source_1bc0e0(__int64 a1, __int64 a2, int* a3,
               v16 += 2;
               v46 = *v45;
               LODWORD(v45) = v45[1];
-              v47 = &v106[v104];
+              v47 = &v106_.v106[v104];
               *(_DWORD*)v47 = v46;
               v47[1] = (_DWORD)v45;
               v102 += 2;
-              g_.v113[v105] = 2;
+              v106_.v113[v105] = 2;
               v104 += 2;
               ++v105;
             }
@@ -266,7 +269,7 @@ __int64 angelscript_angelscript_source_1bc0e0(__int64 a1, __int64 a2, int* a3,
               v100 = v38;
               v40 = *v39;
               LODWORD(v39) = v39[1];
-              v41 = &v106[v13];
+              v41 = &v106_.v106[v13];
               v13 += 4;
               *(_DWORD*)v41 = v40;
               v41[1] = (_DWORD)v39;
@@ -281,7 +284,7 @@ __int64 angelscript_angelscript_source_1bc0e0(__int64 a1, __int64 a2, int* a3,
             v9 = v19;
             if (v26 == 2) {
               v42 = (int*)(a4 + 4LL * v16);
-              v43 = &v106[v101];
+              v43 = &v106_.v106[v101];
               v16 += 2;
               v44 = *v42;
               LODWORD(v42) = v42[1];
@@ -289,42 +292,42 @@ __int64 angelscript_angelscript_source_1bc0e0(__int64 a1, __int64 a2, int* a3,
               *(_DWORD*)v43 = v44;
               v43[1] = (_DWORD)v42;
               v103 += 2;
-              g_.v113[v105++] = 2;
+              v106_.v113[v105++] = 2;
             }
             else if (v26 == 3) {
               v27 = (int*)(a4 + 4LL * v16);
-              v28 = &v106[v101];
+              v28 = &v106_.v106[v101];
               v29 = v16 + 2LL;
               v30 = *v27;
               LODWORD(v27) = v27[1];
               *(_DWORD*)v28 = v30;
               v28[1] = (_DWORD)v27;
-              g_.v113[v105] = 2;
+              v106_.v113[v105] = 2;
               v31 = v105 + 1LL;
               v16 += 3;
               if (v103 > 13) {
                 v101 += 2;
                 v103 += 2;
-                v106[v104] = *(_DWORD*)(a4 + 4LL * (int)v29);
+                v106_.v106[v104] = *(_DWORD*)(a4 + 4LL * (int)v29);
                 v104 += 2;
                 v105 += 2;
                 v102 += 2;
-                g_.v113[(int)v31] = 1;
+                v106_.v113[(int)v31] = 1;
               }
               else {
                 v103 += 4;
                 v105 += 2;
-                v106[v101 + 2] = *(_DWORD*)(a4 + 4 * v29);
+                v106_.v106[v101 + 2] = *(_DWORD*)(a4 + 4 * v29);
                 v101 += 4;
-                g_.v113[v31] = 1;
+                v106_.v113[v31] = 1;
               }
             }
             else {
               v48 = *(_DWORD*)(a4 + 4LL * v16++);
-              v106[v101] = v48;
+              v106_.v106[v101] = v48;
               v101 += 2;
               v103 += 2;
-              g_.v113[v105++] = 1;
+              v106_.v113[v105++] = 1;
             }
             goto LABEL_10;
           }
@@ -350,7 +353,7 @@ __int64 angelscript_angelscript_source_1bc0e0(__int64 a1, __int64 a2, int* a3,
             }
             if (v54 <= 180 - v56) {
               v57 = *(_QWORD*)(a4 + 4LL * v16);
-              GameRoutine_1a0b950((__int64)&v106[v56], v57, v55),
+              GameRoutine_1a0b950((__int64)&v106_.v106[v56], v57, v55),
                   v81 = COERCE_AS(
                       __typeof__(v81),
                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
@@ -363,7 +366,7 @@ __int64 angelscript_angelscript_source_1bc0e0(__int64 a1, __int64 a2, int* a3,
               v81 = COERCE_AS(__typeof__(v81),
                               PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
               v57 = *(_QWORD*)(a4 + 4LL * v16);
-              GameRoutine_1a0b950((__int64)&v106[v104], v57, v86),
+              GameRoutine_1a0b950((__int64)&v106_.v106[v104], v57, v86),
                   v81 = COERCE_AS(
                       __typeof__(v81),
                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
@@ -414,7 +417,7 @@ __int64 angelscript_angelscript_source_1bc0e0(__int64 a1, __int64 a2, int* a3,
             }
             if (v49 <= 180 - v59) {
               v60 = *(_QWORD*)(a4 + 4LL * v16);
-              GameRoutine_1a0b950((__int64)&v106[v59], v60, v58),
+              GameRoutine_1a0b950((__int64)&v106_.v106[v59], v60, v58),
                   v81 = COERCE_AS(
                       __typeof__(v81),
                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
@@ -427,7 +430,7 @@ __int64 angelscript_angelscript_source_1bc0e0(__int64 a1, __int64 a2, int* a3,
               v81 = COERCE_AS(__typeof__(v81),
                               PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
               v60 = *(_QWORD*)(a4 + 4LL * v16);
-              GameRoutine_1a0b950((__int64)&v106[v104], v60, v87),
+              GameRoutine_1a0b950((__int64)&v106_.v106[v104], v60, v87),
                   v81 = COERCE_AS(
                       __typeof__(v81),
                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
@@ -443,7 +446,7 @@ __int64 angelscript_angelscript_source_1bc0e0(__int64 a1, __int64 a2, int* a3,
             v81 = COERCE_AS(__typeof__(v81),
                             PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
             v51 = *(_QWORD*)(a4 + 4LL * v16);
-            GameRoutine_1a0b950((__int64)&v106[v101], v51, v50),
+            GameRoutine_1a0b950((__int64)&v106_.v106[v101], v51, v50),
                 v81 =
                     COERCE_AS(__typeof__(v81),
                               PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
@@ -459,23 +462,23 @@ __int64 angelscript_angelscript_source_1bc0e0(__int64 a1, __int64 a2, int* a3,
             if (v49 == 2) {
               ++v105;
               v9 = v19;
-              g_.v113[v52] = 2;
+              v106_.v113[v52] = 2;
             }
             else {
               v9 = v19;
               if (v49 == 3) {
-                g_.v113[v105] = 2;
+                v106_.v113[v105] = 2;
                 v105 += 2;
-                g_.v113[(int)v53] = 1;
+                v106_.v113[(int)v53] = 1;
               }
               else if (v49 == 4) {
-                g_.v113[v105] = 2;
-                g_.v113[v53] = 2;
+                v106_.v113[v105] = 2;
+                v106_.v113[v53] = 2;
                 v105 += 2;
               }
               else {
                 ++v105;
-                g_.v113[v52] = 1;
+                v106_.v113[v52] = 1;
               }
             }
             goto LABEL_10;
@@ -489,7 +492,7 @@ __int64 angelscript_angelscript_source_1bc0e0(__int64 a1, __int64 a2, int* a3,
             if (v65 > 1) {
             LABEL_66:
               v66 = (int*)(a4 + 4LL * v16);
-              v67 = &v106[v23];
+              v67 = &v106_.v106[v23];
               v16 += 2;
               v68 = *v66;
               LODWORD(v66) = v66[1];
@@ -500,11 +503,11 @@ __int64 angelscript_angelscript_source_1bc0e0(__int64 a1, __int64 a2, int* a3,
             }
           LABEL_18:
             v24 = *(_DWORD*)(a4 + 4LL * v16++);
-            v106[v23] = v24;
+            v106_.v106[v23] = v24;
             v25 = 1;
           LABEL_67:
             v62 = v105;
-            g_.v113[v105] = v25;
+            v106_.v113[v105] = v25;
             v103 += 2;
             v101 += 2;
             goto LABEL_61;
@@ -514,13 +517,13 @@ __int64 angelscript_angelscript_source_1bc0e0(__int64 a1, __int64 a2, int* a3,
           if (v65 <= 1) {
           LABEL_59:
             v61 = *(_DWORD*)(a4 + 4LL * v16++);
-            v106[v32] = v61;
+            v106_.v106[v32] = v61;
             v36 = 1;
             goto LABEL_60;
           }
         }
         v33 = (int*)(a4 + 4LL * v16);
-        v34 = &v106[v32];
+        v34 = &v106_.v106[v32];
         v16 += 2;
         v35 = *v33;
         LODWORD(v33) = v33[1];
@@ -529,7 +532,7 @@ __int64 angelscript_angelscript_source_1bc0e0(__int64 a1, __int64 a2, int* a3,
         v36 = 2;
       LABEL_60:
         v62 = v105;
-        g_.v113[v105] = v36;
+        v106_.v113[v105] = v36;
         v104 += 2;
         v102 += 2;
       LABEL_61:
@@ -561,24 +564,24 @@ LABEL_78:
     v71 = v97;
     if (v103 > 15) {
       v69 = v102 + 2;
-      v72 = &v106[v104];
+      v72 = &v106_.v106[v104];
       v104 += 2;
     }
     else {
       v70 = v103 + 2;
-      v72 = &v106[v101];
+      v72 = &v106_.v106[v101];
       v101 += 2;
     }
     *v72 = v91;
     v72[1] = v91;
-    g_.v113[v105] = 2;
+    v106_.v113[v105] = 2;
     v73 = v105 + 1;
     if (v69 >= 1) {
     LABEL_85:
       if ((v69 & 3) != 0) {
         v69 += 2;
-        *(_QWORD*)&v106[v104] = 0x100000001LL;
-        g_.v113[v73++] = 2;
+        *(_QWORD*)&v106_.v106[v104] = 0x100000001LL;
+        v106_.v113[v73++] = 2;
       }
     }
   }
@@ -591,15 +594,15 @@ LABEL_78:
       goto LABEL_85;
     }
   }
-  g_.v109 = 0;
-  g_.v111 = 0;
-  g_.v113[v73] = 0;
-  g_.v108 = v101 >> 1;
-  g_.v110 = 4 * v69;
+  v106_.v109 = 0;
+  v106_.v111 = 0;
+  v106_.v113[v73] = 0;
+  v106_.v108 = v101 >> 1;
+  v106_.v110 = 4 * v69;
   switch (v71) {
   case 2:
   case 4:
-    nn_atk_2639a0(v107, g_.v113, 4 * v70, v94, a6),
+    nn_atk_2639a0(v106_.v107, v106_.v113, 4 * v70, v94, a6),
         v81 = COERCE_AS(__typeof__(v81),
                         PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
     v82 = v98;
@@ -609,7 +612,7 @@ LABEL_78:
     goto LABEL_97;
   case 3:
   case 5:
-    angelscript_angelscript_source_264300(v107, g_.v113, 4 * v70, v94,
+    angelscript_angelscript_source_264300(v106_.v107, v106_.v113, 4 * v70, v94,
                                           (__int64)a5, a6),
         v81 = COERCE_AS(__typeof__(v81),
                         PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
@@ -655,7 +658,7 @@ LABEL_78:
     v81 = COERCE_AS(__typeof__(v81),
                     PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   LABEL_96:
-    nn_atk_2640d0(v107, g_.v113, v76, v74, v75, a6),
+    nn_atk_2640d0(v106_.v107, v106_.v113, v76, v74, v75, a6),
         v81 = COERCE_AS(__typeof__(v81),
                         PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
     v82 = v98;
@@ -676,7 +679,7 @@ LABEL_78:
     v81 = COERCE_AS(__typeof__(v81),
                     PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   LABEL_91:
-    nn_atk_264560(v107, g_.v113, v80, v77, v79, v78, a6),
+    nn_atk_264560(v106_.v107, v106_.v113, v80, v77, v79, v78, a6),
         v81 = COERCE_AS(__typeof__(v81),
                         PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
     v82 = v98;
@@ -685,7 +688,7 @@ LABEL_78:
     }
     goto LABEL_97;
   case 10:
-    nn_atk_263bf0(v107, g_.v113, (int*)(4 * v70),
+    nn_atk_263bf0(v106_.v107, v106_.v113, (int*)(4 * v70),
                   (long double (*)(int*, int*, int*, long double, long double,
                                    long double, long double, long double,
                                    long double, long double, long double))v94,
@@ -698,7 +701,8 @@ LABEL_78:
     }
     goto LABEL_97;
   case 11:
-    nn_atk_263e70(v107, g_.v113, (int*)(4 * v70), (int*)v94, a5, a3, a6),
+    nn_atk_263e70(v106_.v107, v106_.v113, (int*)(4 * v70), (int*)v94, a5, a3,
+                  a6),
         v81 = COERCE_AS(__typeof__(v81),
                         PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
     v82 = v98;
@@ -716,10 +720,10 @@ LABEL_78:
     if (*(_BYTE*)(v98 + 17) == 1) {
     LABEL_92:
       if (*(int*)(v82 + 20) <= 1) {
-        return LODWORD(g_.v112[0]);
+        return LODWORD(v106_.v112[0]);
       }
       else {
-        return g_.v112[0];
+        return v106_.v112[0];
       }
     }
     else {
@@ -734,7 +738,7 @@ LABEL_78:
         v85 = asCDataType_GetSizeInMemoryBytes((unsigned int*)(v9 + 96)),
         v81 = COERCE_AS(__typeof__(v81),
                         PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
-        GameRoutine_1a0b950((__int64)a5, (__int64)g_.v112, v85),
+        GameRoutine_1a0b950((__int64)a5, (__int64)v106_.v112, v85),
             v81 = COERCE_AS(__typeof__(v81),
                             PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
         return v84;

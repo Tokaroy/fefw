@@ -10,7 +10,7 @@ __int64 GameRoutine_16eb610(_QWORD*, unsigned int, _BYTE*, __int64, __int64,
                             unsigned int, int);
 __int64 GameRoutine_1704ae0(_QWORD, _QWORD);
 __int64 GameRoutine_1704d80(_QWORD);
-__int64 GameRoutine_1873150(void);
+__int64 GameRoutine_1873150(_QWORD*);
 __int64 GameRoutine_1a06060(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_6e3b50(_QWORD, _QWORD);
 __int64 GameRoutine_89b900(_QWORD, _QWORD);
@@ -234,7 +234,7 @@ __int64 ShopMenuItem_Sell_Unknown55(_QWORD* a1)
   __int64 v28;
   __int64 v29;
 
-  GameRoutine_1873150();
+  GameRoutine_1873150(a1);
   v2 = a1[7];
   if (v2 == 0) {
     goto LABEL_5;
@@ -478,8 +478,10 @@ __int64 ShopMenuItem_Sell_Unknown80(__int64 result, __int64 a2)
     int v38;
     int v39;
   } v28_;
-  _QWORD v40[4];
-  _QWORD* v41;
+  struct {
+    _QWORD v40[4];
+    _QWORD* v41;
+  } v40_;
   __int64 v42;
 
   v2 = *(_QWORD*)(result + 8);
@@ -489,9 +491,9 @@ __int64 ShopMenuItem_Sell_Unknown80(__int64 result, __int64 a2)
     return result;
   }
   v3 = (_DWORD*)result;
-  v40[0] = GameData_20a73c0;
-  v40[1] = &v42;
-  v41 = v40;
+  v40_.v40[0] = GameData_20a73c0;
+  v40_.v40[1] = &v42;
+  v40_.v41 = v40_.v40;
   v28_.v30 = v28_.v28;
   *(_QWORD*)v28_.v28 = GameData_20a73c0;
   *(_QWORD*)&v28_.v28[8] = &v42;
@@ -508,14 +510,14 @@ __int64 ShopMenuItem_Sell_Unknown80(__int64 result, __int64 a2)
   (*(void (**)(void*))(*(_QWORD*)v28_.v30 + v4))((void*)v28_.v30);
 
 LABEL_8:
-  if (v41 == v40) {
+  if (v40_.v41 == v40_.v40) {
     v5 = 32;
     goto LABEL_12;
   }
-  if (v41 != nullptr) {
+  if (v40_.v41 != nullptr) {
     v5 = 40;
   LABEL_12:
-    (*(void (**)(void*))(*v41 + v5))(v41);
+    (*(void (**)(void*))(*v40_.v41 + v5))(v40_.v41);
   }
   v6 = *(char**)(v2 + 1104);
   v7 = *(char**)(v2 + 1096);
@@ -715,15 +717,16 @@ void game_facility_ShopMenuItem_Sell_OnOpenDialog_lambda0_Invoke(__int64 a1,
   __int64 v5;
   _QWORD* v6;
   __int64 v7;
-  int v8;
-  __int64 v9;
-  __int64 v10;
-  struct {
+  // One record in the original frame.
+  struct __attribute__((packed)) {
+    int v8;
+    __int64 v9;
+    __int64 v10;
+    char gap20_[4];
     __int64 v11;
     int v12;
-  } v11_;
-  _QWORD** v13;
-  struct {
+    char gap36_[4];
+    _QWORD** v13;
     _QWORD* v14;
     __int64 v15;
     __int64 v16;
@@ -732,61 +735,61 @@ void game_facility_ShopMenuItem_Sell_OnOpenDialog_lambda0_Invoke(__int64 a1,
     int v19;
     int v20;
     int v21;
-  } v14_;
+  } v8_;
 
   v3 = *a3;
   v4 = **(_QWORD**)(a1 + 8);
-  v8 = 8;
-  v9 = *a2;
+  v8_.v8 = 8;
+  v8_.v9 = *a2;
   if ((_BYTE)GameData_21caa2c != 0) {
     v5 = GameData_21caa2c;
   }
   else {
     v5 = 0;
   }
-  v10 = v5;
-  WORD1(v11_.v11) = 0;
-  HIDWORD(v11_.v11) = 0;
-  v14_.v15 = 0;
-  v14_.v16 = 0;
-  v14_.v17 = 0;
-  v14_.v18 = nullptr;
-  v13 = &v14_.v14;
-  v14_.v14 = nullptr;
-  GameRoutine_930b90_alt1((__int64)&v11_.v11, (__int64)GameData_212c8b0[0]);
-  v14_.v19 = 0;
-  v14_.v20 = v3;
-  v14_.v21 = -1;
-  ObeliskDestinyMenuItem_1a06060_alt1((_QWORD*)(v4 + 1520), &v8, 0);
-  v11_.v12 = 0;
-  v11_.v11 = 0;
-  if ((v14_.v16 & 1) != 0) {
-    *v14_.v18 = 0;
-    v14_.v17 = 0;
+  v8_.v10 = v5;
+  WORD1(v8_.v11) = 0;
+  HIDWORD(v8_.v11) = 0;
+  v8_.v15 = 0;
+  v8_.v16 = 0;
+  v8_.v17 = 0;
+  v8_.v18 = nullptr;
+  v8_.v13 = &v8_.v14;
+  v8_.v14 = nullptr;
+  GameRoutine_930b90_alt1((__int64)&v8_.v11, (__int64)GameData_212c8b0[0]);
+  v8_.v19 = 0;
+  v8_.v20 = v3;
+  v8_.v21 = -1;
+  ObeliskDestinyMenuItem_1a06060_alt1((_QWORD*)(v4 + 1520), &v8_.v8, 0);
+  v8_.v12 = 0;
+  v8_.v11 = 0;
+  if ((v8_.v16 & 1) != 0) {
+    *v8_.v18 = 0;
+    v8_.v17 = 0;
   }
   else {
-    LOWORD(v14_.v16) = 0;
+    LOWORD(v8_.v16) = 0;
   }
-  GameRoutine_6e3b50_alt1((__int64)&v13, v14_.v14);
-  v14_.v14 = nullptr;
-  v14_.v15 = 0;
-  v13 = &v14_.v14;
-  if ((v14_.v16 & 1) != 0) {
-    v6 = v14_.v18;
-    if (v14_.v18 != nullptr) {
+  GameRoutine_6e3b50_alt1((__int64)&v8_.v13, v8_.v14);
+  v8_.v14 = nullptr;
+  v8_.v15 = 0;
+  v8_.v13 = &v8_.v14;
+  if ((v8_.v16 & 1) != 0) {
+    v6 = v8_.v18;
+    if (v8_.v18 != nullptr) {
       v7 = 128;
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
         v7 = 56;
       }
       nn_mem_StandardAllocator_Free_alt1(
-          *(_QWORD*)fw_memory_g_heap_manager_ptr + v7, (__int64)v14_.v18);
-      v6 = v14_.v14;
+          *(_QWORD*)fw_memory_g_heap_manager_ptr + v7, (__int64)v8_.v18);
+      v6 = v8_.v14;
     }
   }
   else {
     v6 = nullptr;
   }
-  GameRoutine_6e3b50_alt1((__int64)&v13, v6);
+  GameRoutine_6e3b50_alt1((__int64)&v8_.v13, v6);
 }
 
 #pragma GCC visibility pop

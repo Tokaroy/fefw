@@ -549,46 +549,12 @@ void game_cutscene_180db80(__int64* a1, __int64 a2, unsigned __int8* a3)
     char gap280_[8];
     __int64* v436;
   } v433_;
-  __int64 v447;
-  __int64 v448;
-  __int64 v449;
-  _QWORD* v450;
-  _QWORD* v451;
-  unsigned __int64 v452;
-  __int64 v453;
-  __int64 v454;
-  __int64 v455;
-  __int64 v456;
-  __int64 v457;
-  __int64 v458;
-  __int64 v459;
-  __int64 v460;
-  __int64 v461;
-  __int64 v462;
-  __int64 v463;
-  __int64 v464;
-  __int64 v465;
-  __int64 v466;
-  __int64 v467;
-  __int64 v468;
-  __int64 v469;
-  __int64 v470;
-  int v471;
-  __int64 v472;
-  __int64 v473;
-  __int64 v474;
-  __int64 v475;
-  __int64 v476;
-  __int64 v477;
-  __int64 v478;
-  __int64 v479;
-  __int64 v480;
   struct {
     _QWORD* v481;
     char* v482;
   } v481_;
   // One object in the original frame, reused as a std::function.
-  struct {
+  struct __attribute__((packed)) {
     __int64 v437;
     unsigned __int64 v438;
     char* v439;
@@ -599,6 +565,47 @@ void game_cutscene_180db80(__int64* a1, __int64 a2, unsigned __int8* a3)
     __int64 v444;
     __int64 v445;
     __int64 v446;
+    __int64 v447;
+    __int64 v448;
+    __int64 v449;
+    _QWORD* v450;
+    _QWORD* v451;
+    unsigned __int64 v452;
+    __int64 v453;
+    __int64 v454;
+    __int64 v455;
+    __int64 v456;
+    __int64 v457;
+    __int64 v458;
+    __int64 v459;
+    __int64 v460;
+    char gap192_[8];
+    __int64 v461;
+    char gap208_[8];
+    __int64 v462;
+    char gap224_[4];
+    __int64 v463;
+    char gap236_[84];
+    __int64 v464;
+    __int64 v465;
+    char gap336_[8];
+    __int64 v466;
+    __int64 v467;
+    __int64 v468;
+    __int64 v469;
+    __int64 v470;
+    int v471;
+    char gap388_[4];
+    __int64 v472;
+    __int64 v473;
+    __int64 v474;
+    __int64 v475;
+    __int64 v476;
+    __int64 v477;
+    __int64 v478;
+    __int64 v479;
+    __int64 v480;
+    char gap464_[16];
   } v437_;
 
   v5 = (__int64*)fw_memory_g_heap_manager_ptr;
@@ -881,8 +888,8 @@ LABEL_17:
           *(_QWORD*)(v31 + 40) = 0;
           v34 = (__int64*)(v31 + 40);
         }
-        v461 = 0;
-        v462 = 0;
+        v437_.v461 = 0;
+        v437_.v462 = 0;
         v437_.v437 = 0;
         v437_.v438 = 0;
         v437_.v439 = nullptr;
@@ -893,39 +900,39 @@ LABEL_17:
         v437_.v444 = 0;
         v437_.v445 = 0;
         v437_.v446 = 0;
-        v471 = 1065353216;
+        v437_.v471 = 1065353216;
         v35 = (int*)GameData_21d9d18;
         v36 = GameData_21d9d20;
-        v447 = 0;
-        v448 = 0;
-        v449 = 0;
-        v450 = nullptr;
-        v451 = nullptr;
-        v452 = 0;
-        v453 = 0;
-        v454 = 0;
-        v455 = 0;
-        v456 = 0;
-        v457 = 0;
-        v458 = 0;
-        v459 = 0;
-        v460 = 0;
-        v464 = 0;
-        v465 = 0;
-        v466 = 0;
-        v467 = 0;
-        v468 = 0;
-        v469 = 0;
-        v470 = 0;
-        v472 = 0;
-        v473 = 0;
-        v474 = 0;
-        v475 = 0;
-        v476 = 0;
-        v477 = 0;
-        v478 = 0;
-        v479 = 0;
-        v480 = 0;
+        v437_.v447 = 0;
+        v437_.v448 = 0;
+        v437_.v449 = 0;
+        v437_.v450 = nullptr;
+        v437_.v451 = nullptr;
+        v437_.v452 = 0;
+        v437_.v453 = 0;
+        v437_.v454 = 0;
+        v437_.v455 = 0;
+        v437_.v456 = 0;
+        v437_.v457 = 0;
+        v437_.v458 = 0;
+        v437_.v459 = 0;
+        v437_.v460 = 0;
+        v437_.v464 = 0;
+        v437_.v465 = 0;
+        v437_.v466 = 0;
+        v437_.v467 = 0;
+        v437_.v468 = 0;
+        v437_.v469 = 0;
+        v437_.v470 = 0;
+        v437_.v472 = 0;
+        v437_.v473 = 0;
+        v437_.v474 = 0;
+        v437_.v475 = 0;
+        v437_.v476 = 0;
+        v437_.v477 = 0;
+        v437_.v478 = 0;
+        v437_.v479 = 0;
+        v437_.v480 = 0;
         if (GameData_21d9d18 != GameData_21d9d20) {
           do {
             {
@@ -1235,23 +1242,23 @@ LABEL_17:
           AssetTableFile_7e7b20((__int64)&v437_.v437,
                                 (unsigned __int64*)&v433_.v433);
           GameHr_7e8000((__int64)&v437_.v437);
-          v118 = (unsigned __int64)v450;
-          v465 = 0;
-          v453 = 0;
-          v463 = 0x3F8000003F800000LL;
+          v118 = (unsigned __int64)v437_.v450;
+          v437_.v465 = 0;
+          v437_.v453 = 0;
+          v437_.v463 = 0x3F8000003F800000LL;
           v119 = 1;
-          v451 = v450;
+          v437_.v451 = v437_.v450;
           v106 = (__int64*)fw_memory_g_heap_manager_ptr;
         LABEL_417:
-          v236 = v451;
+          v236 = v437_.v451;
           *(_BYTE*)(v31 + 364) = v119;
           if ((_QWORD*)v118 == v236) {
-            if (v118 >= v452) {
-              v238 = (__int64)(v452 - v118) >> 2;
+            if (v118 >= v437_.v452) {
+              v238 = (__int64)(v437_.v452 - v118) >> 2;
               if (v238 <= 1) {
                 v238 = 1;
               }
-              if (v452 - v118 >= 0x7FFFFFFFFFFFFFF8LL) {
+              if (v437_.v452 - v118 >= 0x7FFFFFFFFFFFFFF8LL) {
                 v239 = 0x1FFFFFFFFFFFFFFFLL;
               }
               else {
@@ -1268,9 +1275,9 @@ LABEL_17:
               }
               *v240 = "AE_984M";
               v237 = v240 + 1;
-              v452 = (unsigned __int64)v241;
-              v450 = v240;
-              v451 = v240 + 1;
+              v437_.v452 = (unsigned __int64)v241;
+              v437_.v450 = v240;
+              v437_.v451 = v240 + 1;
               if (v118 != 0) {
                 v242 = 128;
                 if (*(_QWORD*)(*v106 + 200) == 0) {
@@ -1283,7 +1290,7 @@ LABEL_17:
               *v236 = "AE_984M";
               v237 = v236 + 1;
             }
-            v451 = v237;
+            v437_.v451 = v237;
           }
           v243 = (char*)fw_memory_HeapManager_Allocate(*v106, 11832, 16, 0);
           v244 = (__int64)(v243 + 24);
@@ -1546,7 +1553,7 @@ LABEL_17:
           std___1___shared_weak_count___release_weak(v62);
           if ((v105 & 1) != 0) {
           LABEL_195:
-            v118 = (unsigned __int64)v450;
+            v118 = (unsigned __int64)v437_.v450;
             v119 = 0;
             goto LABEL_417;
           }

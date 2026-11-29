@@ -359,6 +359,7 @@ __int64 SkillUnitMenu_Unknown128(__int64 a1)
   struct {
     __int64 v73;
     __int64 v74;
+    char gap16_[8];
   } v73_;
   struct {
     __int64 v75[4];
@@ -729,8 +730,10 @@ __int64 SkillUnitMenu_15ba470(__int64 a1, __int64 a2, __int64 a3,
   char v19;
   __int64 v20;
   __int64 v21;
-  __int64 v23;
-  __int64 v24;
+  struct {
+    __int64 v23;
+    __int64 v24;
+  } v23_;
   _QWORD v25[3];
 
   v8 = game_util_Format("L_SubInfo%02d", a4);
@@ -766,17 +769,18 @@ __int64 SkillUnitMenu_15ba470(__int64 a1, __int64 a2, __int64 a3,
   else {
     v13 = (char*)v25 + 1;
   }
-  LayoutAccessor_1560070((void*)(&v23), (__int64*)(a1 + 952), (__int64)v13);
-  if (v24 != 0) {
-    v14 = std___1___shared_weak_count_lock(v24);
+  LayoutAccessor_1560070((void*)(&v23_.v23), (__int64*)(a1 + 952),
+                         (__int64)v13);
+  if (v23_.v24 != 0) {
+    v14 = std___1___shared_weak_count_lock(v23_.v24);
     if (v14 != 0) {
-      v15 = v23;
+      v15 = v23_.v23;
     }
     else {
       v15 = 0;
     }
-    if (v24 != 0) {
-      std___1___shared_weak_count___release_weak(v24);
+    if (v23_.v24 != 0) {
+      std___1___shared_weak_count___release_weak(v23_.v24);
     }
   }
   else {

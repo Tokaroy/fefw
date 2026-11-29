@@ -71,15 +71,20 @@ void TheaterWatchMenuItem_Unknown73(__int64 a1)
   bool v15;
   __int64 v16;
   int v17;
-  _QWORD v18[11];
-  int v19;
-  int v20;
-  bool v21;
-  int v22;
-  int v23;
-  __int64 v24;
-  bool v25;
-  char v26;
+  struct __attribute__((packed)) {
+    _QWORD v18[11];
+    char gap88_[4];
+    int v19;
+    int v20;
+    bool v21;
+    char gap101_[47];
+    int v22;
+    int v23;
+    __int64 v24;
+    bool v25;
+    char v26;
+    char gap166_[1];
+  } v18_;
   struct {
     const char* v27;
     const char* v28;
@@ -101,7 +106,7 @@ void TheaterWatchMenuItem_Unknown73(__int64 a1)
   else {
     v4 = v1 + 848;
   }
-  GameHr_16ee370((__int64)v18, v4, "MID_TheaterMenu_Watch_Help");
+  GameHr_16ee370((__int64)v18_.v18, v4, "MID_TheaterMenu_Watch_Help");
   v5 = *(unsigned int*)(*GameData_212dcd0 + 8);
   if ((v5 & 0x80000000) == 0) {
     v6 = *(_QWORD*)(*(_QWORD*)(*GameData_212cc40[0] + 64) + 8 * v5);
@@ -132,11 +137,11 @@ void TheaterWatchMenuItem_Unknown73(__int64 a1)
     v11 = 0;
   }
   v12 = GameRoutine_9db9e0(0x14u, v11);
-  v19 = 0;
-  v20 = v12;
+  v18_.v19 = 0;
+  v18_.v20 = v12;
   v27_.v33 = nullptr;
-  v21 = (v9 & 0x10) != 0;
-  game_facility_15e7650(v18, v9, (__int64)&v27_.v27);
+  v18_.v21 = (v9 & 0x10) != 0;
+  game_facility_15e7650(v18_.v18, v9, (__int64)&v27_.v27);
   v34 = 0;
   v13 = *(_QWORD*)(game_UnitListSet_instance_ + 32);
   v27_.v33 = (unsigned __int64*)&v27_.v27;
@@ -155,14 +160,14 @@ void TheaterWatchMenuItem_Unknown73(__int64 a1)
   (*(void (**)(__int64))(*v27_.v33 + v14))((__int64)v27_.v33);
 LABEL_20:
   if ((v9 & 0x40) != 0) {
-    v22 = v34;
-    v23 = 2;
+    v18_.v22 = v34;
+    v18_.v23 = 2;
   }
   v15 = (*(_BYTE*)(a1 + 84) & 2) != 0;
   v16 = GameRoutine_143dc40((__int64)&GameData_1aa8535);
-  v25 = v15;
-  v26 = 0;
-  v24 = v16;
+  v18_.v25 = v15;
+  v18_.v26 = 0;
+  v18_.v24 = v16;
   v17 = (*(__int64 (**)(_QWORD))(**(_QWORD**)(a1 + 8) + 192LL))(
       *(_QWORD*)(a1 + 8));
   v27_.v32 = 0;
@@ -172,8 +177,8 @@ LABEL_20:
   v27_.v29 = 1;
   v27_.v30 = 10;
   v27_.v31 = v17;
-  GameRoutine_16ef210_alt1(v18, &v27_.v27);
-  GameRoutine_16ee520_alt1((__int64)v18);
+  GameRoutine_16ef210_alt1(v18_.v18, &v27_.v27);
+  GameRoutine_16ee520_alt1((__int64)v18_.v18);
 }
 
 #pragma GCC visibility pop

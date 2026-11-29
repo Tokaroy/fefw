@@ -130,6 +130,7 @@ __int64 Cursor_f566c0(__int64 a1, __int64 a2, __int64 a3)
   struct {
     __int64 v24;
     __int64 v25;
+    char gap16_[8];
   } v24_;
   struct {
     __int64 v26;

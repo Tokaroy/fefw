@@ -12,6 +12,7 @@ void __attribute__((noreturn)) GameRoutine_60a210(_QWORD);
 void __attribute__((noreturn)) GameRoutine_98f290(void);
 _QWORD* Object_Destructor_a8a960(_QWORD* result);
 __int64 Object_a8ade0(__int64 result);
+void GameHr_a878a0(__int64 result, __int64 a2);
 __int64 Components_a87260(__int64 result, __int64, int);
 __int64 nn_os_LockMutex(_QWORD);
 __int64 nn_os_UnlockMutex(_QWORD);
@@ -1448,6 +1449,100 @@ __int64* Object_a8d360(__int64* result, __int64* a2, __int64* a3, __int64 a4,
     }
   }
   return result;
+}
+
+void Object_a8ac00(__int64 a1)
+{
+  int v1;
+  int v2;
+  int v4;
+  __int64* v6;
+  __int64* v7;
+  __int64 v8;
+  __int64 v9;
+  int v10;
+  __int64 v11;
+  __int64 v12;
+  __int64 v13;
+  _QWORD* v14;
+  _QWORD* v15;
+  __int64 v16;
+
+  v1 = *(unsigned __int8*)(a1 + 300);
+  v2 = *(unsigned __int8*)(a1 + 301);
+  v4 = v1;
+  if (v1 == v2) {
+    goto LABEL_21;
+  }
+  v4 = *(unsigned __int8*)(a1 + 301);
+  if ((v1 & 0xFE) != 2 | (v2 & 0xFE) != 2) {
+    *(_BYTE*)(a1 + 290) = 1;
+  }
+  *(_BYTE*)(a1 + 300) = v2;
+  if (v2 != 3) {
+  LABEL_21:
+    if ((*(_BYTE*)(a1 + 290) & 1) != 0) {
+      goto LABEL_22;
+    }
+    if ((*(_BYTE*)(a1 + 291) & 1) == 0) {
+      if (*(_BYTE*)(a1 + 288) != 1) {
+        return;
+      }
+      v16 = a1;
+      while (1) {
+        v16 = *(_QWORD*)(v16 + 736);
+        if (v16 == 0) {
+          break;
+        }
+        if ((*(_BYTE*)(v16 + 288) & 1) == 0) {
+          return;
+        }
+      }
+    }
+    if (v4 != 2) {
+      goto LABEL_22;
+    }
+    v10 = 0;
+    if (*(_BYTE*)(a1 + 289) == 1 && (*(_BYTE*)(a1 + 288) & 1) != 0) {
+      v11 = a1;
+      do {
+        v11 = *(_QWORD*)(v11 + 736);
+        v10 = v11 == 0;
+      } while (v11 != 0 && *(_BYTE*)(v11 + 289) == 1 &&
+               *(_BYTE*)(v11 + 288) == 1 && (*(_BYTE*)(v11 + 300) & 0xFD) != 1);
+    }
+    if (*(unsigned __int8*)(a1 + 292) != v10) {
+    LABEL_22:
+      Object_a8ade0(a1);
+      v12 = 584;
+      if (*(_BYTE*)(a1 + 632) != 0) {
+        v12 = 608;
+      }
+      v13 = a1 + v12;
+      v14 = *(_QWORD**)v13;
+      v15 = *(_QWORD**)(v13 + 8);
+      while (v14 != v15) {
+        if (*(_BYTE*)(*v14 + 17LL) == 0) {
+          (*(void (**)(_QWORD))(*(_QWORD*)*v14 + 32LL))(*v14);
+        }
+        ++v14;
+      }
+    }
+  }
+  else {
+    Object_a8ade0(a1);
+    v6 = *(__int64**)(a1 + 584);
+    v7 = *(__int64**)(a1 + 592);
+    while (v6 != v7) {
+      v8 = *v6++;
+      (*(void (**)(__int64))(*(_QWORD*)v8 + 72LL))(v8);
+    }
+    v9 = *(_QWORD*)(a1 + 8);
+    nn_os_LockMutex_alt1((__int64)&GameData_2167560);
+    GameHr_a878a0(v9, a1);
+    *(_BYTE*)(v9 + 80) = 1;
+    nn_os_UnlockMutex_alt1((__int64)&GameData_2167560);
+  }
 }
 
 #pragma GCC visibility pop

@@ -234,9 +234,12 @@ void game_gameui_157cff0(__int64* a1, const char* a2, int a3, char a4)
     __int64 v15[2];
     const char* v16;
   } v15_;
-  char v17;
-  __int64 v18;
-  char v19;
+  struct __attribute__((packed)) {
+    char v17;
+    char gap1_[3];
+    __int64 v18;
+    char v19;
+  } v17_;
   __int64 (**v20)();
   unsigned __int64 v21;
   unsigned __int64 v22;
@@ -260,11 +263,11 @@ void game_gameui_157cff0(__int64* a1, const char* a2, int a3, char a4)
   msg_TagSelector tag_;
 
   msg_TagSelector_Construct(&tag_, GameData_210fe18);
-  v19 = 0;
+  v17_.v19 = 0;
   v39 = GameData_21759e0;
-  v18 = 0x200000000LL;
-  v17 = 3;
-  GameRoutine_17d8560((void*)(v15_.v15), a3, (__int64)&v39, &v17);
+  v17_.v18 = 0x200000000LL;
+  v17_.v17 = 3;
+  GameRoutine_17d8560((void*)(v15_.v15), a3, (__int64)&v39, &v17_.v17);
   if ((a4 & 1) != 0 && a3 >= 1) {
     if ((v15_.v15[0] & 1) != 0) {
       v8 = v15_.v16;
@@ -328,16 +331,19 @@ void game_gameui_157d1a0(__int64* a1, const char* a2, int a3)
     __int64 v9[2];
     char* v10;
   } v9_;
-  char v11;
-  __int64 v12;
-  char v13;
+  struct __attribute__((packed)) {
+    char v11;
+    char gap1_[3];
+    __int64 v12;
+    char v13;
+  } v11_;
   __int64 v14;
 
-  v13 = 0;
+  v11_.v13 = 0;
   v14 = GameData_21759e0;
-  v12 = 0x200000000LL;
-  v11 = 2;
-  GameRoutine_17d8560((void*)(v9_.v9), a3, (__int64)&v14, &v11);
+  v11_.v12 = 0x200000000LL;
+  v11_.v11 = 2;
+  GameRoutine_17d8560((void*)(v9_.v9), a3, (__int64)&v14, &v11_.v11);
   v5 = a2;
   if ((v9_.v9[0] & 1) != 0) {
     v6 = v9_.v10;

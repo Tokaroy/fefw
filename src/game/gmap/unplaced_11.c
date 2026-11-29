@@ -701,13 +701,15 @@ _QWORD* game_gmap_167b0c0(__int64 a1, __int64 a2, char a3)
   __int64 v6;
   _QWORD* result;
   __int64* v8;
-  __int64 v9;
-  __int64 v10;
+  struct {
+    __int64 v9;
+    __int64 v10;
+  } v9_;
 
-  v9 = 0;
-  v10 = 0;
-  game_menu_16dcd30(a1, "GmapSpotList", &v9, 0);
-  v6 = v10;
+  v9_.v9 = 0;
+  v9_.v10 = 0;
+  game_menu_16dcd30(a1, "GmapSpotList", &v9_.v9, 0);
+  v6 = v9_.v10;
   *(_QWORD*)a1 = game_menu_GameMenu_vtable;
   *(_QWORD*)(a1 + 176) = game_menu_MenuInput_InputUnknown00_ptr_209dd28;
   *(_QWORD*)(a1 + 1056) = game_menu_GameMenuImpl_ImplUnknown00_ptr_209ddf8;

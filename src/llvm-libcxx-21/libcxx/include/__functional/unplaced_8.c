@@ -74,7 +74,7 @@ __int64 llvm_libcxx_21_libcxx_include___functional_ba71f0(__int64 a1,
   _QWORD* v19;
   __int64* v20;
   __int64 result;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     _QWORD v22[3];
     char v23;
     char gap25_[3];

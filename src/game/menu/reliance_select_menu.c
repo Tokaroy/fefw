@@ -794,11 +794,15 @@ __int64 RelianceSelectMenu_Unknown84(__int64 a1)
   __int64* v12;
   __int64 v13;
   __int64 v14;
-  _QWORD v15[2];
-  char v16;
-  __int64 v17;
-  char v18;
-  __int64 v19;
+  struct __attribute__((packed)) {
+    _QWORD v15[2];
+    char v16;
+    char gap17_[3];
+    __int64 v17;
+    char v18;
+    char gap29_[3];
+    __int64 v19;
+  } v15_;
   struct {
     _BYTE v20[32];
     __int64 v21;
@@ -831,21 +835,21 @@ __int64 RelianceSelectMenu_Unknown84(__int64 a1)
     }
   }
   v6 = LayoutAccessor_155fbe0((__int64*)(a1 + 848), "L_KeyHelp00");
-  v18 = 0;
-  v19 = 0;
-  v15[0] = &GameData_1a9f09e;
-  v15[1] = "MID_KeyHelp_Watch";
-  v16 = 1;
-  v17 = 0x200000000LL;
-  game_gameui_1593d90(v6, (__int64)v15);
+  v15_.v18 = 0;
+  v15_.v19 = 0;
+  v15_.v15[0] = &GameData_1a9f09e;
+  v15_.v15[1] = "MID_KeyHelp_Watch";
+  v15_.v16 = 1;
+  v15_.v17 = 0x200000000LL;
+  game_gameui_1593d90(v6, (__int64)v15_.v15);
   v7 = LayoutAccessor_155fbe0((__int64*)(a1 + 848), "L_KeyHelp01");
-  v16 = 1;
-  v18 = 0;
-  v19 = 0;
-  v15[0] = &GameData_1a9f09e;
-  v15[1] = "MID_KeyHelp_Read";
-  v17 = 0x20000000BLL;
-  game_gameui_1593d90(v7, (__int64)v15);
+  v15_.v16 = 1;
+  v15_.v18 = 0;
+  v15_.v19 = 0;
+  v15_.v15[0] = &GameData_1a9f09e;
+  v15_.v15[1] = "MID_KeyHelp_Read";
+  v15_.v17 = 0x20000000BLL;
+  game_gameui_1593d90(v7, (__int64)v15_.v15);
   GameHr_1562680(a1 + 848, "Help_Off", 0x1.0000000000000p+0f);
   v8 = LayoutAccessor_15638b0((__int64*)(a1 + 848), "Help_Off", 0);
   LayoutAccessor_1562f00(a1 + 848, (__int64)"Help_Off", v8);
@@ -1029,23 +1033,25 @@ __int64 RelianceSelectMenu_Unknown103(__int64 a1)
   __int64 v1;
   __int64 v3;
   __int64 v4;
-  _BYTE v6[32];
-  _BYTE* v7;
+  struct {
+    _BYTE v6[32];
+    _BYTE* v7;
+  } v6_;
 
   v1 = *(_QWORD*)(a1 + 1072);
-  v7 = nullptr;
-  v3 = GameRoutine_15dff80(v1, 0, v6, 0);
+  v6_.v7 = nullptr;
+  v3 = GameRoutine_15dff80(v1, 0, v6_.v6, 0);
   *(_QWORD*)(a1 + 1072) = v3;
-  if (v7 == v6) {
+  if (v6_.v7 == v6_.v6) {
     v4 = 32;
   }
   else {
-    if (v7 == nullptr) {
+    if (v6_.v7 == nullptr) {
       goto LABEL_6;
     }
     v4 = 40;
   }
-  (*(void (**)(void*))(*(_QWORD*)v7 + v4))((void*)v7);
+  (*(void (**)(void*))(*(_QWORD*)v6_.v7 + v4))((void*)v6_.v7);
   v3 = *(_QWORD*)(a1 + 1072);
 
 LABEL_6:
@@ -1062,23 +1068,25 @@ __int64 RelianceSelectMenu_Unknown105(__int64 a1)
   __int64 v1;
   __int64 v3;
   __int64 v4;
-  _BYTE v6[32];
-  _BYTE* v7;
+  struct {
+    _BYTE v6[32];
+    _BYTE* v7;
+  } v6_;
 
   v1 = *(_QWORD*)(a1 + 1072);
-  v7 = nullptr;
-  v3 = GameRoutine_15dfde0(v1, 0, v6, 0);
+  v6_.v7 = nullptr;
+  v3 = GameRoutine_15dfde0(v1, 0, v6_.v6, 0);
   *(_QWORD*)(a1 + 1072) = v3;
-  if (v7 == v6) {
+  if (v6_.v7 == v6_.v6) {
     v4 = 32;
   }
   else {
-    if (v7 == nullptr) {
+    if (v6_.v7 == nullptr) {
       goto LABEL_6;
     }
     v4 = 40;
   }
-  (*(void (**)(void*))(*(_QWORD*)v7 + v4))((void*)v7);
+  (*(void (**)(void*))(*(_QWORD*)v6_.v7 + v4))((void*)v6_.v7);
   v3 = *(_QWORD*)(a1 + 1072);
 
 LABEL_6:

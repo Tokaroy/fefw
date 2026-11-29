@@ -273,11 +273,10 @@ void game_gmap_SpotAttachmentFort_OnStartPhase(__int64 a1, double a2,
     __int64* v28;
     __int64 v29;
   } v27_;
-  struct {
+  struct __attribute__((packed)) {
     _QWORD v30[2];
     int v31;
-  } v30_;
-  struct {
+    char gap20_[4];
     _QWORD v32[3];
     int v33;
     char gap124_[4];
@@ -286,18 +285,20 @@ void game_gmap_SpotAttachmentFort_OnStartPhase(__int64 a1, double a2,
     __int128 v36;
     __int64 v37;
     __int64 v38;
-  } v32_;
+    char gap80_[120];
+  } v30_;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
 
   v22 = COERCE_AS(__typeof__(v22),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v3 = *(_QWORD*)(a1 + 32);
-  v4 = v32_.v32;
+  v4 = v30_.v32;
   v27_.v28 = nullptr;
   v27_.v29 = 0;
   v27_.v27 = nullptr;
-  v32_.v32[0] = GameData_2049f30;
-  v32_.v32[1] = &v27_.v27;
-  v32_.v34 = v32_.v32;
+  v30_.v32[0] = GameData_2049f30;
+  v30_.v32[1] = &v27_.v27;
+  v30_.v34 = v30_.v32;
   if (v3 == 0) {
     goto LABEL_11;
   }
@@ -305,7 +306,7 @@ void game_gmap_SpotAttachmentFort_OnStartPhase(__int64 a1, double a2,
   v6 = *(_QWORD**)(v5 + 8);
   v7 = *(_QWORD**)(v5 + 16);
   if (v6 == v7) {
-    v4 = v32_.v32;
+    v4 = v30_.v32;
   LABEL_11:
     v8 = 32;
     goto LABEL_12;
@@ -313,22 +314,22 @@ void game_gmap_SpotAttachmentFort_OnStartPhase(__int64 a1, double a2,
   do {
     if (*(_QWORD*)*v6 == v3) {
       v30_.v30[0] = *v6;
-      if (v32_.v34 == nullptr) {
+      if (v30_.v34 == nullptr) {
         GameRoutine_60a310_alt1(),
             v22 = COERCE_AS(__typeof__(v22),
                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
       }
-      (*(void (**)(_QWORD*, _QWORD*))(*v32_.v34 + 48LL))(v32_.v34, v30_.v30),
+      (*(void (**)(_QWORD*, _QWORD*))(*v30_.v34 + 48LL))(v30_.v34, v30_.v30),
           v22 = COERCE_AS(__typeof__(v22),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     }
     ++v6;
   } while (v6 != v7);
-  v4 = v32_.v34;
-  if (v32_.v34 == v32_.v32) {
+  v4 = v30_.v34;
+  if (v30_.v34 == v30_.v32) {
     goto LABEL_11;
   }
-  if (v32_.v34 != nullptr) {
+  if (v30_.v34 != nullptr) {
     v8 = 40;
   LABEL_12:
     (*(void (**)(__int64))(*v4 + v8))((__int64)v4),
@@ -342,16 +343,16 @@ void game_gmap_SpotAttachmentFort_OnStartPhase(__int64 a1, double a2,
     v30_.v30[1] = *(_QWORD*)(*v27_.v27 + 48);
     v30_.v31 = DWORD2(v11);
     v30_.v30[0] = GameData_212d1e0[0] + 2;
-    snd_Fade_Fade_10c830_alt1((__int64)v32_.v32, 0x0.0p+0f),
+    snd_Fade_Fade_10c830_alt1((__int64)v30_.v32, 0x0.0p+0f),
         v22 = COERCE_AS(__typeof__(v22),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     snd_playAt_ff5f0_alt1((void*)(handle), (__int64)"SE_SYS_GMAP_Dead_Unit",
                           (__int64)"SE_SYS_GMAP_Dead_Unit", (__int64)v30_.v30,
-                          (__int64)v32_.v32, 0, 0x10001u, 0, 0x0.0p+0f,
+                          (__int64)v30_.v32, 0, 0x10001u, 0, 0x0.0p+0f,
                           0x1.0000000000000p+0f),
         v22 = COERCE_AS(__typeof__(v22),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    snd_Fade_Destroy_Fade_alt1(v32_.v32),
+    snd_Fade_Destroy_Fade_alt1(v30_.v32),
         v22 = COERCE_AS(__typeof__(v22),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     v9 = v27_.v27;
@@ -369,20 +370,20 @@ void game_gmap_SpotAttachmentFort_OnStartPhase(__int64 a1, double a2,
       v16 = *(_QWORD**)(v15 + 48);
       v17 = *(_QWORD*)(v15 + 56);
       v18 = (_QWORD*)*v13;
-      v32_.v32[0] = 0;
-      v32_.v32[1] = 0;
-      v32_.v33 = 5;
-      v32_.v32[2] = "Btl_Hit_Damage";
-      v32_.v34 = v16;
-      v32_.v35 = v17;
+      v30_.v32[0] = 0;
+      v30_.v32[1] = 0;
+      v30_.v33 = 5;
+      v30_.v32[2] = "Btl_Hit_Damage";
+      v30_.v34 = v16;
+      v30_.v35 = v17;
       v19 = *v14;
       v20 = v14[1];
-      v32_.v36 = GameData_1a83910;
-      v32_.v37 = v19;
-      v32_.v38 = v20;
+      v30_.v36 = GameData_1a83910;
+      v30_.v37 = v19;
+      v30_.v38 = v20;
       v21 = ({
         unsigned __int128 r_ =
-            Manager_bc6460_alt1_pair(v18, (__int64)v32_.v32, 1);
+            Manager_bc6460_alt1_pair(v18, (__int64)v30_.v32, 1);
         v22 = COERCE_AS(__typeof__(v22), (unsigned long long)(r_ >> 64));
         (__int64*)(unsigned long long)r_;
       });
@@ -425,15 +426,17 @@ _QWORD* SpotAttachmentFort_Unknown16(__int64 a1, __int64 a2)
   _QWORD* v5;
   _QWORD* v6;
   __int64 v7;
-  _QWORD v8[4];
-  _QWORD* v9;
+  struct {
+    _QWORD v8[4];
+    _QWORD* v9;
+  } v8_;
   _QWORD* v10;
 
   v2 = *(_QWORD*)(a1 + 32);
-  v8[0] = GameData_2049fb0;
-  v8[1] = a1;
-  result = v8;
-  v9 = v8;
+  v8_.v8[0] = GameData_2049fb0;
+  v8_.v8[1] = a1;
+  result = v8_.v8;
+  v8_.v9 = v8_.v8;
   if (v2 == 0) {
     goto LABEL_11;
   }
@@ -441,7 +444,7 @@ _QWORD* SpotAttachmentFort_Unknown16(__int64 a1, __int64 a2)
   v5 = *(_QWORD**)(v4 + 8);
   v6 = *(_QWORD**)(v4 + 16);
   if (v5 == v6) {
-    result = v8;
+    result = v8_.v8;
   LABEL_11:
     v7 = 32;
     return (_QWORD*)(*(__int64 (**)(_QWORD*, __int64))(*result + v7))(result,
@@ -450,18 +453,18 @@ _QWORD* SpotAttachmentFort_Unknown16(__int64 a1, __int64 a2)
   do {
     if (*(_QWORD*)*v5 == v2) {
       v10 = (_QWORD*)*v5;
-      if (v9 == nullptr) {
+      if (v8_.v9 == nullptr) {
         GameRoutine_60a310(0, a2);
       }
-      (*(void (**)(_QWORD*, _QWORD**))(*v9 + 48LL))(v9, &v10);
+      (*(void (**)(_QWORD*, _QWORD**))(*v8_.v9 + 48LL))(v8_.v9, &v10);
     }
     ++v5;
   } while (v5 != v6);
-  result = v9;
-  if (v9 == v8) {
+  result = v8_.v9;
+  if (v8_.v9 == v8_.v8) {
     goto LABEL_11;
   }
-  if (v9 == nullptr) {
+  if (v8_.v9 == nullptr) {
     return result;
   }
   v7 = 40;

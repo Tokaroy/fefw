@@ -1815,9 +1815,13 @@ __attribute__((swiftcall)) void task_17d8b50(PSEUDO_X8 x8_, int a1, __int64 a2)
   __int64 v11;
   __int64 v12;
   __int64 v13;
-  char v14;
-  __int64 v15;
-  char v16;
+  // Two 32-bit fields at 4 and 8, stored as one unaligned 64-bit word.
+  struct __attribute__((packed, aligned(4))) {
+    char v14;
+    char gap1_[3];
+    __int64 v15;
+    char v16;
+  } v14_;
 
   if (a1 <= 1) {
     v4 = 1;
@@ -1831,10 +1835,10 @@ __attribute__((swiftcall)) void task_17d8b50(PSEUDO_X8 x8_, int a1, __int64 a2)
   else {
     v5 = v4;
   }
-  v14 = 1;
-  v15 = 2;
-  v16 = 1;
-  task_17d8560((void*)(a3), v5, a2, &v14);
+  v14_.v14 = 1;
+  v14_.v15 = 2;
+  v14_.v16 = 1;
+  task_17d8560((void*)(a3), v5, a2, &v14_.v14);
   if (GameData_2265aa0 != 0) {
     v6 = (__int64*)(GameData_2265aa0 + 24LL * (unsigned int)(v5 - 1));
     v7 = *(unsigned __int8*)v6;
@@ -1881,9 +1885,13 @@ __attribute__((swiftcall)) void task_17d8c30(PSEUDO_X8 x8_, int a1, __int64 a2)
   __int64 v13;
   __int64 v14;
   __int64 v15;
-  char v16;
-  __int64 v17;
-  char v18;
+  // Two 32-bit fields at 4 and 8, stored as one unaligned 64-bit word.
+  struct __attribute__((packed, aligned(4))) {
+    char v16;
+    char gap1_[3];
+    __int64 v17;
+    char v18;
+  } v16_;
 
   if (a1 <= 1) {
     v4 = 1;
@@ -1897,10 +1905,10 @@ __attribute__((swiftcall)) void task_17d8c30(PSEUDO_X8 x8_, int a1, __int64 a2)
   else {
     v5 = v4;
   }
-  v16 = 1;
-  v17 = 2;
-  v18 = 1;
-  task_17d8560((void*)(a3), v5, a2, &v16);
+  v16_.v16 = 1;
+  v16_.v17 = 2;
+  v16_.v18 = 1;
+  task_17d8560((void*)(a3), v5, a2, &v16_.v16);
   if (GameData_2265aa0 != 0) {
     v6 = GameData_2265aa0 + 24LL * (unsigned int)(v5 - 1);
     v7 = *(unsigned __int8*)(v6 + 288);
@@ -1948,9 +1956,13 @@ __attribute__((swiftcall)) void task_17d8d20(PSEUDO_X8 x8_, int a1, __int64 a2)
   __int64 v12;
   __int64 v13;
   __int64 v14;
-  char v15;
-  __int64 v16;
-  char v17;
+  // Two 32-bit fields at 4 and 8, stored as one unaligned 64-bit word.
+  struct __attribute__((packed, aligned(4))) {
+    char v15;
+    char gap1_[3];
+    __int64 v16;
+    char v17;
+  } v15_;
 
   if ((a1 & ~(a1 >> 31)) >= 23) {
     v4 = 23;
@@ -1958,10 +1970,10 @@ __attribute__((swiftcall)) void task_17d8d20(PSEUDO_X8 x8_, int a1, __int64 a2)
   else {
     v4 = a1 & ~(a1 >> 31);
   }
-  v15 = 1;
-  v16 = 2;
-  v17 = 1;
-  task_17d8560((void*)(a3), v4, a2, &v15);
+  v15_.v15 = 1;
+  v15_.v16 = 2;
+  v15_.v17 = 1;
+  task_17d8560((void*)(a3), v4, a2, &v15_.v15);
   if (GameData_2265aa0 != 0) {
     v5 = GameData_2265aa0 + 24LL * v4;
     v6 = *(unsigned __int8*)(v5 + 1032);

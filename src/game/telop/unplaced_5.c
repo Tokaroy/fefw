@@ -21,7 +21,8 @@ __int64 GameHr_717fc0(unsigned __int64*, int);
 __int64 GameRoutine_60a020(__int64, const char*);
 __int64 GameRoutine_932360(unsigned __int8*, __int64*);
 __int64 Manager_136a920(__int64, __int64, int, unsigned int, _BYTE*);
-__int64 StatusClass_189dc40(__int64 result, float, __int64, int, unsigned int);
+__int64 StatusClass_189dc40(__int64 result, _QWORD* a2, int a3, unsigned int a4,
+                            char a5, float a6);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 __int64 game_17356e0(__int64*, const char*);
@@ -31,7 +32,7 @@ __int64 game_HashString(__int64 result);
 __int64 game_ProcInst_Register(__int64);
 __int64 game_VariableManager_SetFlag(__int64 result, int);
 __int64 game_gameui_anonymous_15d2000(__int64, __int64, __int64);
-__int64 game_telop_175ca40(__int64);
+__int64 game_telop_175ca40(__int64, __int64);
 __int64 memmove(__int64, __int64, unsigned __int64);
 __int64 memset(__int64, int, unsigned __int64);
 __int64 nn_os_LockMutex(__int64);
@@ -47,7 +48,7 @@ __int64 ui_LayoutAccessor_FindPane(__int64*, __int64);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
 bool game_97e570(unsigned __int8*, __int64*, const char*, const char*);
 char* GameHr_67ed20(_QWORD*);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* game_util_Format(const char*, ...);
 const char* game_HashString32(const char* result);
 extern _QWORD game_g_shared_system_skills_ptr;
@@ -861,9 +862,11 @@ __int64 game_telop_1758970(__int64 a1, int a2)
   __int64 v10;
   __int64* v11;
   _QWORD v12[2];
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v13;
     __int64 v14;
+    char gap16_[184];
   } v13_;
 
   GameHr_174dbb0(a1 + 224, a2);
@@ -913,8 +916,8 @@ LABEL_6:
   }
   if (v9 != 0 && v10 != 0) {
     result =
-        StatusClass_189dc40(v10, *(float*)(a1 + 256), **(_QWORD**)(a1 + 408),
-                            *(_DWORD*)(a1 + 236), *(_DWORD*)(a1 + 352));
+        StatusClass_189dc40(v10, **(_QWORD***)(a1 + 408), *(_DWORD*)(a1 + 236),
+                            *(_DWORD*)(a1 + 352), 0, *(float*)(a1 + 256));
   }
   else if (v9 == 0) {
     return result;
@@ -1013,7 +1016,7 @@ void game_telop_175c870(__int64 a1, __int64 a2, int a3)
     v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(float, "s2", "=w"));
     if (v13 != 0) {
       v14 = v13;
-      game_telop_175ca40(v3),
+      game_telop_175ca40(v3, a2 + 32),
           v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(float, "s0", "=w")),
           v17 = COERCE_AS(__typeof__(v17), PSEUDO_REGISTER(float, "s1", "=w")),
           v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(float, "s2", "=w"));
@@ -1612,6 +1615,7 @@ __int64 game_telop_175ef80(__int64 a1, __int16* a2)
     __int64 v21;
     unsigned __int64 v22;
     char* v23;
+    char gap24_[1];
   } v21_;
 
   v2 = a1 != 0 && GameData_2263c28 == 0;
@@ -1975,7 +1979,7 @@ __int64 game_telop_17644e0(__int64* a1, __int64 a2, __int64 a3, __int64 a4)
         v60_.v79 = 0;
         v60_.v64 = -65529;
         v60_.v65 = -65528;
-        v22 = GameRoutine_a4dbe0(v21, v18, 0);
+        v22 = GameRoutine_a4dbe0(v21, v18, 0, &v60_.v60);
       }
       else {
         v22 = (char*)*v13;
@@ -3615,6 +3619,7 @@ __int64 game_telop_176b120(__int64 a1, __int64 a2)
   struct {
     __int64 v23;
     __int64 v24;
+    char gap16_[8];
   } v23_;
 
   if (a1 != 0 && a2 != 0) {
@@ -5312,7 +5317,7 @@ __int64 game_telop_176d060(__int64 a1, _BYTE* a2, const char* a3,
   v29_.v47 = 8;
   v29_.v33 = -65529;
   v29_.v34 = -65528;
-  v27 = GameRoutine_a4dbe0(v26, a3, 0);
+  v27 = GameRoutine_a4dbe0(v26, a3, 0, &v29_.v29);
   GameRoutine_60a020(v9 + 1176, v27);
   Se_80e330(v9, "SE_SYS_Telop_NoticeNewAction");
   return v9;

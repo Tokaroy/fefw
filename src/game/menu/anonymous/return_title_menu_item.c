@@ -155,13 +155,16 @@ game_menu_anonymous_ReturnTitleMenuItem_ACall_closure_Invoke(__int64 a1,
   __int64 v3;
   __int64 v4;
   __int64 v5;
-  __int64 v7;
+  struct {
+    __int64 v7;
+    char gap8_[4];
+  } v7_;
   _BYTE v8[200];
 
   v2 = *a2;
   snd_Fade_Fade_10c830(v8, 0.0f);
-  snd_play_ff2d0((void*)(&v7), "SE_SYS_Decide_H_Light", "SE_SYS_Decide_H_Light",
-                 v8, 0, 65537, 0, 0.0f, 1.0f);
+  snd_play_ff2d0((void*)(&v7_.v7), "SE_SYS_Decide_H_Light",
+                 "SE_SYS_Decide_H_Light", v8, 0, 65537, 0, 0.0f, 1.0f);
   v3 = snd_Fade_Destroy_Fade(v8);
   game_80cdc0(v3);
   v4 = *(_QWORD*)(v2 + 8);

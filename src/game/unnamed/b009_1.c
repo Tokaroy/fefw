@@ -121,7 +121,7 @@ __int64 GameRoutine_1a0a690(_QWORD, _QWORD);
 __int64 GameRoutine_1a0ab60(__int64, unsigned int, unsigned __int64);
 __int64 GameRoutine_1a0b940(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1a0b950(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_1a0ba50(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
+__int64 GameRoutine_1a0ba50(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_2b0(_QWORD, _QWORD, _QWORD);
 __attribute__((swiftcall)) void GameRoutine_53bd0(PSEUDO_X8, _QWORD);
 __attribute__((swiftcall)) void GameRoutine_53c20(PSEUDO_X8, _QWORD);
@@ -134,7 +134,7 @@ __int64 GameRoutine_5fba80(_QWORD, _QWORD);
 void __attribute__((noreturn)) GameRoutine_60a1d0(_QWORD, _QWORD, _QWORD);
 void __attribute__((noreturn)) GameRoutine_60a210(_QWORD);
 void __attribute__((noreturn)) GameRoutine_60a230(void);
-void __attribute__((noreturn)) GameRoutine_60a310(_QWORD, _QWORD);
+void __attribute__((noreturn)) GameRoutine_60a310(void);
 __int64 GameRoutine_60abc0(_QWORD, _QWORD);
 __int64 GameRoutine_634d80(_QWORD, _QWORD);
 __int64 GameRoutine_64a850(_QWORD, _QWORD);
@@ -3455,7 +3455,7 @@ __int64 GameHr_adbc40(__int64 a1, __int64 a2)
 
   v3 = *(_QWORD*)(a1 + 64);
   if (v3 == 0) {
-    GameRoutine_60a310((unsigned __int8)v3, a2);
+    GameRoutine_60a310();
   }
   return (*(__int64 (**)(__int64, _QWORD))(*(_QWORD*)v3 + 48LL))(
       v3, *(_QWORD*)(a1 + 16));
@@ -3467,7 +3467,7 @@ __int64 GameHr_adbef0(__int64 a1, __int64 a2)
 
   v3 = *(_QWORD*)(a1 + 64);
   if (v3 == 0) {
-    GameRoutine_60a310((unsigned __int8)v3, a2);
+    GameRoutine_60a310();
   }
   return (*(__int64 (**)(__int64, _QWORD))(*(_QWORD*)v3 + 48LL))(
       v3, *(_QWORD*)(a1 + 16));
@@ -3479,7 +3479,7 @@ __int64 GameHr_adc1a0(__int64 a1, __int64 a2)
 
   v3 = *(_QWORD*)(a1 + 64);
   if (v3 == 0) {
-    GameRoutine_60a310((unsigned __int8)v3, a2);
+    GameRoutine_60a310();
   }
   return (*(__int64 (**)(__int64, _QWORD))(*(_QWORD*)v3 + 48LL))(
       v3, *(_QWORD*)(a1 + 16));
@@ -6001,7 +6001,7 @@ __int64 GameHr_ae4560(__int64 result, __int64 a2)
         v5 = *(_QWORD*)(v4 + 32);
         v15 = v6;
         if (v5 == 0) {
-          GameRoutine_60a310(0, a2);
+          GameRoutine_60a310();
         }
         result =
             (*(__int64 (**)(__int64, __int64*))(*(_QWORD*)v5 + 48LL))(v5, &v15);
@@ -9989,7 +9989,7 @@ LABEL_22:
     v10 = *(_QWORD*)(v24 + 80);
     if (v10 == 0) {
     LABEL_41:
-      GameRoutine_60a310(v10, a2);
+      GameRoutine_60a310();
     }
     result =
         (*(__int64 (**)(__int64, __int64*))(*(_QWORD*)v10 + 48LL))(v10, &v31);

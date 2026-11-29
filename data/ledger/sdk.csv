@@ -8748,7 +8748,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 1e7cc0,164,verified,src/nn/audio/audio_out_impl.c,nn_audio_ListAudioOuts
 1e7d70,236,verified,src/nn/audio/audio_out_impl.c,audio_out_1e7d70
 1e7e60,16,verified,src/nn/sdk_trivial_wrappers.cpp,_Z14SdkStub_1e7e60mm
-1e7e80,632,verified,src/nn/unplaced_8.c,nn_1e7e80
+1e7e80,652,verified,src/nn/unplaced_8.c,nn_1e7e80
 1e81a0,280,verified,src/nn/audio/audio_out.cpp,_ZN2nn5audio19OpenDefaultAudioOutEPNS0_8AudioOutEPNS_2os11SystemEventERKNS0_17AudioOutParameterE
 1e82c0,280,verified,src/nn/audio/audio_out.cpp,_ZN2nn5audio12OpenAudioOutEPNS0_8AudioOutEPNS_2os11SystemEventEPKcRKNS0_17AudioOutParameterE
 1e83e0,176,verified,src/nn/audio/audio_out.cpp,_ZN2nn5audio13CloseAudioOutEPNS0_8AudioOutE
@@ -9737,7 +9737,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 22f670,4,verified,src/nn/sdk_trivial.cpp,_Z14SdkStub_22f670v
 22f680,276,verified,src/nn/unplaced_8.c,nn_22f680
 22f7a0,216,verified,src/nn/audio/unplaced.c,nn_audio_GetAudioRendererWorkBufferSize
-22f880,680,disputed,src/nn/audio/unplaced.c,nn_audio_OpenAudioRenderer_22f880
+22f880,864,verified,src/nn/audio/unplaced.c,nn_audio_OpenAudioRenderer_22f880
 22fbf0,204,verified,src/nn/audio/unplaced.c,nn_audio_OpenAudioRenderer_22fbf0
 22fcf0,92,verified,src/nn/audio/audio_renderer.cpp,_ZN2nn5audio18CloseAudioRendererENS0_19AudioRendererHandleE
 22fd50,64,verified,src/nn/audio/audio_renderer.cpp,_ZN2nn5audio18StartAudioRendererENS0_19AudioRendererHandleE
@@ -27226,7 +27226,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 697a00,812,verified,src/nn/unplaced_4.c,nn_697a00
 697e10,808,verified,src/nn/unplaced_4.c,nn_697e10
 698210,808,verified,src/nn/unplaced_4.c,nn_698210
-698610,1032,disputed,src/nn/unplaced_8.c,nn_698610
+698610,1000,disputed,src/nn/unplaced_8.c,nn_698610
 698a50,208,verified,src/nn/unnamed/s004_1.c,SdkHr_698a50
 698b20,196,verified,src/nn/unnamed/s004_1.c,SdkHr_698b20
 698bf0,504,verified,src/nn/unnamed/s004_1.c,SdkHr_698bf0

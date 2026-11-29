@@ -149,20 +149,19 @@ __int64 MapUnitCommandSkillMenu_Unknown84(__int64 a1)
   __int64 v8;
   __int64 v9;
   __int64 result;
-  struct {
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
     __int64 v11;
     __int64 v12;
     __int64 v13;
-  } v11_;
-  __int64* v14;
-  __int64 v15[2];
-  struct {
+    __int64* v14;
+    __int64 v15[2];
     __int64 v16[4];
     int v17;
-    char gap92_[4];
+    char gap54_[4];
     __int64 v18;
     __int64 v19;
-  } v16_;
+  } v11_;
   struct {
     _QWORD v20[4];
     _QWORD* v21;
@@ -190,18 +189,18 @@ __int64 MapUnitCommandSkillMenu_Unknown84(__int64 a1)
   }
   v5 = ui_LayoutAccessor_FindPartsLayout_alt1((__int64*)(a1 + 952),
                                               "L_MenuItem_InfoHeader");
-  v15[0] = 0;
-  v15[1] = 0;
+  v11_.v15[0] = 0;
+  v11_.v15[1] = 0;
   v11_.v11 = 0;
   v11_.v12 = 0;
-  memset(v16_.v16, 0, sizeof(v16_.v16));
-  v16_.v18 = 0;
-  v16_.v19 = 0;
+  memset(v11_.v16, 0, sizeof(v11_.v16));
+  v11_.v18 = 0;
+  v11_.v19 = 0;
   v22_.v22[0] = v4;
   v22_.v22[1] = v3;
   v11_.v13 = 0;
-  v14 = v15;
-  v16_.v17 = 1065353216;
+  v11_.v14 = v11_.v15;
+  v11_.v17 = 1065353216;
   if (v3 == 0) {
     ui_LayoutAccessor_Setup_155dea0_alt1(&v11_.v11, v22_.v22, v5);
     goto LABEL_13;
@@ -253,14 +252,14 @@ LABEL_18:
     (*(void (**)(__int64))(*v22_.v23 + v8))((__int64)v22_.v23);
   }
   LayoutAccessor_155e140_alt1(&v11_.v11);
-  v9 = v16_.v19;
-  if (v16_.v19 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v16_.v19 + 8),
+  v9 = v11_.v19;
+  if (v11_.v19 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v11_.v19 + 8),
                                         0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v9 + 16LL))(v9);
     std___1___shared_weak_count___release_weak_alt2(v9);
   }
-  GameRoutine_1564060_alt2(v16_.v16);
-  GameRoutine_1563f90_alt2((__int64)&v14, v15[0]);
+  GameRoutine_1564060_alt2(v11_.v16);
+  GameRoutine_1563f90_alt2((__int64)&v11_.v14, v11_.v15[0]);
   result = v11_.v12;
   if (v11_.v12 != 0) {
     return std___1___shared_weak_count___release_weak_alt2(v11_.v12);
@@ -762,8 +761,10 @@ _QWORD* MapUnitCommandSkillMenu_15be5e0(__int64 a1, char a2)
   __int64 v28;
   __int64 v29;
   int v30;
-  _QWORD v32[4];
-  _QWORD* v33;
+  struct {
+    _QWORD v32[4];
+    _QWORD* v33;
+  } v32_;
   __int16 v34;
   _QWORD* v35;
   int v36;
@@ -827,22 +828,22 @@ LABEL_9:
   v35 = (_QWORD*)v17;
   v36 = 0;
   v34 = 1 << a2;
-  v33 = v32;
-  v32[0] = GameData_20534a8;
-  v32[1] = &v37;
-  v32[2] = &v36;
-  v32[3] = &v35;
-  GameRoutine_84f8a0(v18 + 1456, &v34, v32);
-  if (v33 == v32) {
+  v32_.v33 = v32_.v32;
+  v32_.v32[0] = GameData_20534a8;
+  v32_.v32[1] = &v37;
+  v32_.v32[2] = &v36;
+  v32_.v32[3] = &v35;
+  GameRoutine_84f8a0(v18 + 1456, &v34, v32_.v32);
+  if (v32_.v33 == v32_.v32) {
     v19 = 32;
   }
   else {
-    if (v33 == nullptr) {
+    if (v32_.v33 == nullptr) {
       goto LABEL_22;
     }
     v19 = 40;
   }
-  (*(void (**)(void*))(*v33 + v19))(v33);
+  (*(void (**)(void*))(*v32_.v33 + v19))(v32_.v33);
 
 LABEL_22:
   if (GameData_221a540 == 0 ||
@@ -1018,7 +1019,7 @@ game_map_MapUnitCommandSkillMenu_CreateBindSpecial_lambda0_Invoke(__int64 a1,
   unsigned int v9;
   __int64 v10;
   __int64 v11;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     char gap0_[8];
     __int64* v13;
     char v14;

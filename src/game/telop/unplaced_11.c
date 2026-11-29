@@ -194,7 +194,7 @@ void game_telop_1742640(__int64 a1)
   char** v143;
   int v144;
   unsigned int v145;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     char gap0_[8];
     __int64 v146;
     __int64 v147;

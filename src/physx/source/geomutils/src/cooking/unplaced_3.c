@@ -108,7 +108,7 @@ __int64 physx_source_geomutils_src_cooking_538140(_QWORD* a1)
   __int64 v83;
   unsigned int v84;
   __int64 v85;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     int v86;
     float v87;
     __int64 v88;

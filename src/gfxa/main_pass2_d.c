@@ -1105,8 +1105,10 @@ void gfxa_MainPass2D_SetupFinalPass_lambda0_Invoke(__int64 a1, __int64** a2,
     unsigned __int64 v89;
     const char* v90;
   } v88_;
-  char v91;
-  _BYTE v92[23];
+  struct {
+    char v91;
+    _BYTE v92[23];
+  } v91_;
   struct {
     __int64 v93;
     __int64 v94;
@@ -1146,7 +1148,7 @@ void gfxa_MainPass2D_SetupFinalPass_lambda0_Invoke(__int64 a1, __int64** a2,
   if (v8 >= 0) {
     v13 = v6 >> 1;
   }
-  v92[15] = 0;
+  v91_.v92[15] = 0;
   v12 = (v6 >> 1) + ((unsigned int)v6 >> 31);
   v14 = v12 >> 1;
   if (v8 >= 0) {
@@ -1175,8 +1177,8 @@ void gfxa_MainPass2D_SetupFinalPass_lambda0_Invoke(__int64 a1, __int64** a2,
   }
   v83 = v18;
   v84 = v13;
-  v91 = 30;
-  qmemcpy(v92, "RTTempDownscale", 15);
+  v91_.v91 = 30;
+  qmemcpy(v91_.v92, "RTTempDownscale", 15);
   std___1_to_string_1a0a790((void*)(&v88_.v88), 0);
   if ((v88_.v88 & 1) != 0) {
     v19 = v88_.v90;
@@ -1190,7 +1192,7 @@ void gfxa_MainPass2D_SetupFinalPass_lambda0_Invoke(__int64 a1, __int64** a2,
   else {
     v20 = (unsigned __int64)(unsigned __int8)v88_.v88 >> 1;
   }
-  v21 = (__int64*)GameRoutine_1a09ce0_alt1((__int64)&v91, v19, v20);
+  v21 = (__int64*)GameRoutine_1a09ce0_alt1((__int64)&v91_.v91, v19, v20);
   v23 = v21[1];
   v22 = v21[2];
   v93_.v93 = *v21;
@@ -1217,18 +1219,18 @@ void gfxa_MainPass2D_SetupFinalPass_lambda0_Invoke(__int64 a1, __int64** a2,
     nn_mem_StandardAllocator_Free_alt1(
         *(_QWORD*)fw_memory_g_heap_manager_ptr + v25, (__int64)v88_.v90);
   }
-  if ((v91 & 1) != 0 && *(_QWORD*)&v92[15] != 0) {
+  if ((v91_.v91 & 1) != 0 && *(_QWORD*)&v91_.v92[15] != 0) {
     v26 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v26 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v26, *(__int64*)&v92[15]);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v26, *(__int64*)&v91_.v92[15]);
   }
   v96_.v97 = v15 >> 2;
   v96_.v98 = v16 >> 2;
-  strcpy(v92, "RTTempDownscale");
-  v91 = 30;
+  strcpy(v91_.v92, "RTTempDownscale");
+  v91_.v91 = 30;
   std___1_to_string_1a0a790((void*)(&v88_.v88), 1);
   if ((v88_.v88 & 1) != 0) {
     v27 = v88_.v90;
@@ -1242,7 +1244,7 @@ void gfxa_MainPass2D_SetupFinalPass_lambda0_Invoke(__int64 a1, __int64** a2,
   else {
     v28 = (unsigned __int64)(unsigned __int8)v88_.v88 >> 1;
   }
-  v29 = (__int64*)GameRoutine_1a09ce0_alt1((__int64)&v91, v27, v28);
+  v29 = (__int64*)GameRoutine_1a09ce0_alt1((__int64)&v91_.v91, v27, v28);
   v31 = v29[1];
   v30 = v29[2];
   v93_.v93 = *v29;
@@ -1269,18 +1271,18 @@ void gfxa_MainPass2D_SetupFinalPass_lambda0_Invoke(__int64 a1, __int64** a2,
     nn_mem_StandardAllocator_Free_alt1(
         *(_QWORD*)fw_memory_g_heap_manager_ptr + v33, (__int64)v88_.v90);
   }
-  if ((v91 & 1) != 0 && *(_QWORD*)&v92[15] != 0) {
+  if ((v91_.v91 & 1) != 0 && *(_QWORD*)&v91_.v92[15] != 0) {
     v34 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v34 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v34, *(__int64*)&v92[15]);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v34, *(__int64*)&v91_.v92[15]);
   }
   v96_.v97 = v87 >> 3;
   v96_.v98 = v86 >> 3;
-  strcpy(v92, "RTTempDownscale");
-  v91 = 30;
+  strcpy(v91_.v92, "RTTempDownscale");
+  v91_.v91 = 30;
   std___1_to_string_1a0a790((void*)(&v88_.v88), 2);
   if ((v88_.v88 & 1) != 0) {
     v35 = v88_.v90;
@@ -1294,7 +1296,7 @@ void gfxa_MainPass2D_SetupFinalPass_lambda0_Invoke(__int64 a1, __int64** a2,
   else {
     v36 = (unsigned __int64)(unsigned __int8)v88_.v88 >> 1;
   }
-  v37 = (__int64*)GameRoutine_1a09ce0_alt1((__int64)&v91, v35, v36);
+  v37 = (__int64*)GameRoutine_1a09ce0_alt1((__int64)&v91_.v91, v35, v36);
   v39 = v37[1];
   v38 = v37[2];
   v93_.v93 = *v37;
@@ -1321,18 +1323,18 @@ void gfxa_MainPass2D_SetupFinalPass_lambda0_Invoke(__int64 a1, __int64** a2,
     nn_mem_StandardAllocator_Free_alt1(
         *(_QWORD*)fw_memory_g_heap_manager_ptr + v41, (__int64)v88_.v90);
   }
-  if ((v91 & 1) != 0 && *(_QWORD*)&v92[15] != 0) {
+  if ((v91_.v91 & 1) != 0 && *(_QWORD*)&v91_.v92[15] != 0) {
     v42 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v42 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v42, *(__int64*)&v92[15]);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v42, *(__int64*)&v91_.v92[15]);
   }
   v96_.v97 = v84 >> 4;
   v96_.v98 = v83 >> 4;
-  strcpy(v92, "RTTempDownscale");
-  v91 = 30;
+  strcpy(v91_.v92, "RTTempDownscale");
+  v91_.v91 = 30;
   std___1_to_string_1a0a790((void*)(&v88_.v88), 3);
   if ((v88_.v88 & 1) != 0) {
     v43 = v88_.v90;
@@ -1346,7 +1348,7 @@ void gfxa_MainPass2D_SetupFinalPass_lambda0_Invoke(__int64 a1, __int64** a2,
   else {
     v44 = (unsigned __int64)(unsigned __int8)v88_.v88 >> 1;
   }
-  v45 = (__int64*)GameRoutine_1a09ce0_alt1((__int64)&v91, v43, v44);
+  v45 = (__int64*)GameRoutine_1a09ce0_alt1((__int64)&v91_.v91, v43, v44);
   v47 = v45[1];
   v46 = v45[2];
   v93_.v93 = *v45;
@@ -1373,18 +1375,18 @@ void gfxa_MainPass2D_SetupFinalPass_lambda0_Invoke(__int64 a1, __int64** a2,
     nn_mem_StandardAllocator_Free_alt1(
         *(_QWORD*)fw_memory_g_heap_manager_ptr + v49, (__int64)v88_.v90);
   }
-  if ((v91 & 1) != 0 && *(_QWORD*)&v92[15] != 0) {
+  if ((v91_.v91 & 1) != 0 && *(_QWORD*)&v91_.v92[15] != 0) {
     v50 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v50 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v50, *(__int64*)&v92[15]);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v50, *(__int64*)&v91_.v92[15]);
   }
   v96_.v97 = v85;
   v96_.v98 = (int)(v9 + ((unsigned int)v7 >> 31)) >> 1;
-  v91 = 20;
-  strcpy(v92, "RTTempBlur");
+  v91_.v91 = 20;
+  strcpy(v91_.v92, "RTTempBlur");
   std___1_to_string_1a0a790((void*)(&v88_.v88), 0);
   if ((v88_.v88 & 1) != 0) {
     v51 = v88_.v90;
@@ -1398,7 +1400,7 @@ void gfxa_MainPass2D_SetupFinalPass_lambda0_Invoke(__int64 a1, __int64** a2,
   else {
     v52 = (unsigned __int64)(unsigned __int8)v88_.v88 >> 1;
   }
-  v53 = (__int64*)GameRoutine_1a09ce0_alt1((__int64)&v91, v51, v52);
+  v53 = (__int64*)GameRoutine_1a09ce0_alt1((__int64)&v91_.v91, v51, v52);
   v55 = v53[1];
   v54 = v53[2];
   v93_.v93 = *v53;
@@ -1425,19 +1427,19 @@ void gfxa_MainPass2D_SetupFinalPass_lambda0_Invoke(__int64 a1, __int64** a2,
     nn_mem_StandardAllocator_Free_alt1(
         *(_QWORD*)fw_memory_g_heap_manager_ptr + v57, (__int64)v88_.v90);
   }
-  if ((v91 & 1) != 0 && *(_QWORD*)&v92[15] != 0) {
+  if ((v91_.v91 & 1) != 0 && *(_QWORD*)&v91_.v92[15] != 0) {
     v58 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v58 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v58, *(__int64*)&v92[15]);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v58, *(__int64*)&v91_.v92[15]);
   }
   v96_.v97 = v15 >> 2;
   v96_.v98 = v16 >> 2;
-  *(_QWORD*)v92 = *(_QWORD*)"RTTempBlur";
-  v91 = 20;
-  strcpy(&v92[8], "ur");
+  *(_QWORD*)v91_.v92 = *(_QWORD*)"RTTempBlur";
+  v91_.v91 = 20;
+  strcpy(&v91_.v92[8], "ur");
   std___1_to_string_1a0a790((void*)(&v88_.v88), 1);
   if ((v88_.v88 & 1) != 0) {
     v59 = v88_.v90;
@@ -1451,7 +1453,7 @@ void gfxa_MainPass2D_SetupFinalPass_lambda0_Invoke(__int64 a1, __int64** a2,
   else {
     v60 = (unsigned __int64)(unsigned __int8)v88_.v88 >> 1;
   }
-  v61 = (__int64*)GameRoutine_1a09ce0_alt1((__int64)&v91, v59, v60);
+  v61 = (__int64*)GameRoutine_1a09ce0_alt1((__int64)&v91_.v91, v59, v60);
   v63 = v61[1];
   v62 = v61[2];
   v93_.v93 = *v61;
@@ -1478,19 +1480,19 @@ void gfxa_MainPass2D_SetupFinalPass_lambda0_Invoke(__int64 a1, __int64** a2,
     nn_mem_StandardAllocator_Free_alt1(
         *(_QWORD*)fw_memory_g_heap_manager_ptr + v65, (__int64)v88_.v90);
   }
-  if ((v91 & 1) != 0 && *(_QWORD*)&v92[15] != 0) {
+  if ((v91_.v91 & 1) != 0 && *(_QWORD*)&v91_.v92[15] != 0) {
     v66 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v66 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v66, *(__int64*)&v92[15]);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v66, *(__int64*)&v91_.v92[15]);
   }
-  *(_QWORD*)v92 = *(_QWORD*)"RTTempBlur";
+  *(_QWORD*)v91_.v92 = *(_QWORD*)"RTTempBlur";
   v96_.v97 = v87 >> 3;
   v96_.v98 = v86 >> 3;
-  v91 = 20;
-  strcpy(&v92[8], "ur");
+  v91_.v91 = 20;
+  strcpy(&v91_.v92[8], "ur");
   std___1_to_string_1a0a790((void*)(&v88_.v88), 2);
   if ((v88_.v88 & 1) != 0) {
     v67 = v88_.v90;
@@ -1504,7 +1506,7 @@ void gfxa_MainPass2D_SetupFinalPass_lambda0_Invoke(__int64 a1, __int64** a2,
   else {
     v68 = (unsigned __int64)(unsigned __int8)v88_.v88 >> 1;
   }
-  v69 = (__int64*)GameRoutine_1a09ce0_alt1((__int64)&v91, v67, v68);
+  v69 = (__int64*)GameRoutine_1a09ce0_alt1((__int64)&v91_.v91, v67, v68);
   v71 = v69[1];
   v70 = v69[2];
   v93_.v93 = *v69;
@@ -1531,19 +1533,19 @@ void gfxa_MainPass2D_SetupFinalPass_lambda0_Invoke(__int64 a1, __int64** a2,
     nn_mem_StandardAllocator_Free_alt1(
         *(_QWORD*)fw_memory_g_heap_manager_ptr + v73, (__int64)v88_.v90);
   }
-  if ((v91 & 1) != 0 && *(_QWORD*)&v92[15] != 0) {
+  if ((v91_.v91 & 1) != 0 && *(_QWORD*)&v91_.v92[15] != 0) {
     v74 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v74 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v74, *(__int64*)&v92[15]);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v74, *(__int64*)&v91_.v92[15]);
   }
   v96_.v97 = v84 >> 4;
   v96_.v98 = v83 >> 4;
-  *(_QWORD*)v92 = *(_QWORD*)"RTTempBlur";
-  v91 = 20;
-  strcpy(&v92[8], "ur");
+  *(_QWORD*)v91_.v92 = *(_QWORD*)"RTTempBlur";
+  v91_.v91 = 20;
+  strcpy(&v91_.v92[8], "ur");
   std___1_to_string_1a0a790((void*)(&v88_.v88), 3);
   if ((v88_.v88 & 1) != 0) {
     v75 = v88_.v90;
@@ -1557,7 +1559,7 @@ void gfxa_MainPass2D_SetupFinalPass_lambda0_Invoke(__int64 a1, __int64** a2,
   else {
     v76 = (unsigned __int64)(unsigned __int8)v88_.v88 >> 1;
   }
-  v77 = (__int64*)GameRoutine_1a09ce0_alt1((__int64)&v91, v75, v76);
+  v77 = (__int64*)GameRoutine_1a09ce0_alt1((__int64)&v91_.v91, v75, v76);
   v79 = v77[1];
   v78 = v77[2];
   v93_.v93 = *v77;
@@ -1584,13 +1586,13 @@ void gfxa_MainPass2D_SetupFinalPass_lambda0_Invoke(__int64 a1, __int64** a2,
     nn_mem_StandardAllocator_Free_alt1(
         *(_QWORD*)fw_memory_g_heap_manager_ptr + v81, (__int64)v88_.v90);
   }
-  if ((v91 & 1) != 0 && *(_QWORD*)&v92[15] != 0) {
+  if ((v91_.v91 & 1) != 0 && *(_QWORD*)&v91_.v92[15] != 0) {
     v82 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v82 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v82, *(__int64*)&v92[15]);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v82, *(__int64*)&v91_.v92[15]);
   }
 }
 

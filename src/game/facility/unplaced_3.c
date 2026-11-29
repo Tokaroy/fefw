@@ -420,17 +420,23 @@ __int64 game_facility_16b3920(__int64 a1, char a2)
   bool v13;
   __int64 v14;
   int v15;
-  _QWORD v17[11];
-  int v18;
-  int v19;
-  bool v20;
-  __int64 v21;
-  char v22;
-  int v23;
-  int v24;
-  __int64 v25;
-  bool v26;
-  char v27;
+  struct __attribute__((packed)) {
+    _QWORD v17[11];
+    char gap88_[4];
+    int v18;
+    int v19;
+    bool v20;
+    char gap101_[3];
+    __int64 v21;
+    char v22;
+    char gap113_[35];
+    int v23;
+    int v24;
+    __int64 v25;
+    bool v26;
+    char v27;
+    char gap166_[1];
+  } v17_;
   struct {
     _QWORD v28[2];
     char v29;
@@ -451,11 +457,11 @@ __int64 game_facility_16b3920(__int64 a1, char a2)
   else {
     v6 = v2 + 848;
   }
-  GameRoutine_16ee370((__int64)v17, v6, "MID_ArenaMenu_Training_Help");
+  GameRoutine_16ee370((__int64)v17_.v17, v6, "MID_ArenaMenu_Training_Help");
   v7 = FacilityUtil_948340();
   v8 = v7;
   v28_.v33 = nullptr;
-  game_facility_15e7650(v17, v7, (__int64)v28_.v28);
+  game_facility_15e7650(v17_.v17, v7, (__int64)v28_.v28);
   v34 = 0;
   v9 = *(_QWORD*)(game_UnitListSet_instance_ + 24);
   v28_.v33 = v28_.v28;
@@ -474,8 +480,8 @@ __int64 game_facility_16b3920(__int64 a1, char a2)
   (*(void (**)(__int64))(*v28_.v33 + v10))((__int64)v28_.v33);
 LABEL_10:
   if ((v8 & 0x40) != 0) {
-    v23 = v34;
-    v24 = 2;
+    v17_.v23 = v34;
+    v17_.v24 = 2;
   }
   if ((a2 & 1) != 0) {
     v11 = GameRoutine_942180();
@@ -483,17 +489,17 @@ LABEL_10:
     if (game_GameModeData_instance_ != 0) {
       v12 = *(_DWORD*)(game_GameModeData_instance_ + 72);
     }
-    v18 = 0;
-    v19 = v11;
-    v20 = v12 < v11;
+    v17_.v18 = 0;
+    v17_.v19 = v11;
+    v17_.v20 = v12 < v11;
   }
-  v22 = 0;
-  v21 = 0x100000006LL;
+  v17_.v22 = 0;
+  v17_.v21 = 0x100000006LL;
   v13 = (FacilityUtil_948340() & 2) != 0;
   v14 = GameRoutine_143de80(1);
-  v26 = v13;
-  v27 = 0;
-  v25 = v14;
+  v17_.v26 = v13;
+  v17_.v27 = 0;
+  v17_.v25 = v14;
   v15 = (*(__int64 (**)(_QWORD))(**(_QWORD**)(a1 + 8) + 192LL))(
       *(_QWORD*)(a1 + 8));
   v28_.v29 = 1;
@@ -503,8 +509,8 @@ LABEL_10:
   v28_.v28[1] = "MID_KeyHelp_Tutorial";
   v28_.v30 = 10;
   v28_.v31 = v15;
-  GameRoutine_16ef210(v17, v28_.v28);
-  return GameRoutine_16ee520((__int64)v17);
+  GameRoutine_16ef210(v17_.v17, v28_.v28);
+  return GameRoutine_16ee520((__int64)v17_.v17);
 }
 
 #pragma GCC visibility pop

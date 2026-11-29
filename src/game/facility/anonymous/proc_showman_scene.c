@@ -367,33 +367,36 @@ void ProcShowmanScene_StartFade()
 {
   __int64 v0;
   __int64 v1;
-  _BYTE v2[16];
-  char v3;
-  unsigned __int64 v4;
-  _BYTE v5[15];
+  // One record in the original frame.
+  struct __attribute__((packed)) {
+    _BYTE v2[16];
+    char v3;
+    unsigned __int64 v4;
+    _BYTE v5[15];
+  } v2_;
 
-  ShowmanSceneDiff_147baa0((void*)((__int64*)&v3), GameData_224ada0);
-  GameRoutine_1487cc0_alt1((__int64)&v3, 0x13F000000LL);
-  if ((v3 & 1) != 0 && *(_QWORD*)&v5[7] != 0) {
+  ShowmanSceneDiff_147baa0((void*)((__int64*)&v2_.v3), GameData_224ada0);
+  GameRoutine_1487cc0_alt1((__int64)&v2_.v3, 0x13F000000LL);
+  if ((v2_.v3 & 1) != 0 && *(_QWORD*)&v2_.v5[7] != 0) {
     v0 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v0 = 56;
     }
     nn_mem_StandardAllocator_Free_alt2(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v0, *(__int64*)&v5[7]);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v0, *(__int64*)&v2_.v5[7]);
   }
-  v5[8] = 0;
-  v3 = 32;
-  *(_QWORD*)v5 = 0xA483E3AC82E35FB4LL;
-  v4 = 0xA0E59285E95F4553LL;
-  ForceContinueBGMBinder_1487fc0((void*)((__int64)v2), (__int64)&v3, 0);
-  if ((v3 & 1) != 0 && *(_QWORD*)&v5[7] != 0) {
+  v2_.v5[8] = 0;
+  v2_.v3 = 32;
+  *(_QWORD*)v2_.v5 = 0xA483E3AC82E35FB4LL;
+  v2_.v4 = 0xA0E59285E95F4553LL;
+  ForceContinueBGMBinder_1487fc0((void*)((__int64)v2_.v2), (__int64)&v2_.v3, 0);
+  if ((v2_.v3 & 1) != 0 && *(_QWORD*)&v2_.v5[7] != 0) {
     v1 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v1 = 56;
     }
     nn_mem_StandardAllocator_Free_alt2(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v1, *(__int64*)&v5[7]);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v1, *(__int64*)&v2_.v5[7]);
   }
 }
 

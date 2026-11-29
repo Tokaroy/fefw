@@ -173,6 +173,7 @@ __int64 game_map_18357c0(__int64 a1, char a2, char a3)
     char gap24_[8];
     __int64 v30;
     __int64 (***v31)(_QWORD);
+    char gap40_[720];
   } v28_;
 
   switch (a2) {

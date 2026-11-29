@@ -34,7 +34,10 @@ bool AreaNameTelop_1782140(__int64 a1)
   __int64 v1;
   __int64 v2;
   long double v3;
-  __int64 v5;
+  struct {
+    __int64 v5;
+    char gap8_[4];
+  } v5_;
   _BYTE v6[200];
 
   v1 = GameData_2263c30;
@@ -52,7 +55,7 @@ bool AreaNameTelop_1782140(__int64 a1)
     LODWORD(v3) = COERCE_UNSIGNED_INT((float)(1.0));
     LayoutAccessor_1562680(v1 + 168, "In", v3);
     snd_Fade_Fade_10c830(v6, 0.0);
-    snd_play_ff2d0((void*)(&v5), "SE_SYS_Telop_AreaTelop",
+    snd_play_ff2d0((void*)(&v5_.v5), "SE_SYS_Telop_AreaTelop",
                    "SE_SYS_Telop_AreaTelop", v6, 0, 65537, 0, 0.0, 1.0);
     snd_Fade_Destroy_Fade(v6);
   }

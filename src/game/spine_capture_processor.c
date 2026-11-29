@@ -417,12 +417,13 @@ void SpineCaptureProcessor_1920da0(__int64 a1)
     __int64 v97;
   } v96_;
   // The shared pointer, its object then its control block.
-  struct __attribute__((packed, aligned(16))) {
+  struct __attribute__((packed)) {
     __int64 v98;
     unsigned __int64 v99;
+    __int16 v100;
+    char v101;
+    char gap19_[13];
   } v98_;
-  __int16 v100;
-  char v101;
   __int16 v102;
   __int16 v103;
   __int16 v104;
@@ -775,8 +776,8 @@ void SpineCaptureProcessor_1920da0(__int64 a1)
             v63[12] = 0;
             v63[13] = 0;
             v63[14] = 0;
-            v100 = 0;
-            v101 = 1;
+            v98_.v100 = 0;
+            v98_.v101 = 1;
             v63[3] = v95;
             v66 = v63 + 3;
             v67 = *(unsigned int*)(v25 + 152) |

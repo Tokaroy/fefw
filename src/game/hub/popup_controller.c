@@ -3145,8 +3145,8 @@ void PopupController_d7e220(__int64 a1)
     __int64 v72;
     unsigned __int64 v73;
     char* v74;
+    unsigned __int64 v75;
   } v72_;
-  unsigned __int64 v75;
 
   v1 = a1;
   if ((*(_BYTE*)(a1 + 256) & 1) != 0) {
@@ -3270,9 +3270,9 @@ void PopupController_d7e220(__int64 a1)
               *(_DWORD*)(v39 + 24) = -1;
               v40 = *(_DWORD*)(v23 + v38 + 24);
               if (v40 != -1) {
-                v75 = v36 + v38;
+                v72_.v75 = v36 + v38;
                 ((void (*)(unsigned __int64*))
-                     GameData_1fdd958[(unsigned int)v40])(&v75);
+                     GameData_1fdd958[(unsigned int)v40])(&v72_.v75);
                 *(_DWORD*)(v39 + 24) = v40;
               }
               v38 += 32;
@@ -3283,7 +3283,7 @@ void PopupController_d7e220(__int64 a1)
               v42 = *(unsigned int*)(v41 + 24);
               if ((_DWORD)v42 != -1) {
                 ((void (*)(unsigned __int64*, __int64))GameData_1fdd920[v42])(
-                    &v75, v41);
+                    &v72_.v75, v41);
               }
               *(_DWORD*)(v41 + 24) = -1;
               v41 += 32;
@@ -3306,16 +3306,16 @@ void PopupController_d7e220(__int64 a1)
           *(_DWORD*)(v25 + 24) = -1;
           v28 = v65_.v68;
           if (v65_.v68 != -1) {
-            v75 = v25;
+            v72_.v75 = v25;
             ((void (*)(unsigned __int64*, __int64*))GameData_1fdd958[v65_.v68])(
-                &v75, &v65_.v65);
+                &v72_.v75, &v65_.v65);
             *(_DWORD*)(v25 + 24) = v28;
           }
           v25 += 32LL;
         }
         if (v65_.v68 != -1) {
           ((void (*)(unsigned __int64*, __int64*))GameData_1fdd920[v65_.v68])(
-              &v75, &v65_.v65);
+              &v72_.v75, &v65_.v65);
         }
         v22 += 3;
       } while (v22 != v21);

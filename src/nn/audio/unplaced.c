@@ -20,7 +20,7 @@ __int64 SdkRoutine_857220(_QWORD, _QWORD);
 __int64 SdkRoutine_b8c00(__int64, unsigned int*);
 __int64 __cxa_guard_acquire_plt(_QWORD);
 __int64 __cxa_guard_release_plt(_QWORD);
-__int64 cos_plt(void* this_, double);
+__int64 cos_plt(double);
 __int64 fw_rtld_RegisterCrtDestructor(void (*)(void*), void*, void*);
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 memset_plt(void* this_, void*, int);
@@ -95,7 +95,7 @@ __int64 nn_sf_hipc_detail_HandleHipcErrorOnClient_plt(_QWORD);
 __int64 nn_sf_hipc_detail_SetBuffers(_QWORD*, int, __int64, __int64,
                                      unsigned __int64, __int64);
 __int64 nn_sf_impl_detail_ServiceObjectImplBase2_ReleaseImpl_plt(_QWORD);
-__int64 sin_plt(void* this_, double);
+__int64 sin_plt(double);
 extern _QWORD SdkData_f28470_alt1 __asm__("SdkData_f28470");
 extern _UNKNOWN SdkData_f05dd4;
 extern _UNKNOWN SdkData_f09e78;
@@ -308,8 +308,10 @@ __int64 nn_audio_OpenAudioIn_1e6d20(__int64 a1, __int64 a2, __int64* a3)
   __int64 v33;
   _QWORD v34[2];
   _QWORD v35[32];
-  _QWORD v36[2];
-  __int64 v37;
+  struct {
+    _QWORD v36[2];
+    __int64 v37;
+  } v36_;
   __int128 v38;
   __int64* v39;
 
@@ -338,9 +340,9 @@ __int64 nn_audio_OpenAudioIn_1e6d20(__int64 a1, __int64 a2, __int64* a3)
   }
 LABEL_8:
   v38 = (__typeof__(v38)){0};
-  v36[0] = a2;
-  v36[1] = 256;
-  v37 = 0;
+  v36_.v36[0] = a2;
+  v36_.v36[1] = 256;
+  v36_.v37 = 0;
   memset(v35, 0, sizeof(v35));
   v34[0] = v35;
   v34[1] = 256;
@@ -356,15 +358,16 @@ LABEL_8:
   v31_.v31 = v11;
   v31_.v32 = 0;
   v14 = *a3;
-  v39 = &v37;
+  v39 = &v36_.v37;
   v15 = (*(__int64 (**)(__int64, __int64, __int64**, _QWORD*, __int64,
                         unsigned int*, __int128*, _QWORD*, __int64))(
-      *(_QWORD*)v33 + 72LL))(v33, 1, &v39, v36, v14, &v31_.v31, &v38, v34, v12);
+      *(_QWORD*)v33 + 72LL))(v33, 1, &v39, v36_.v36, v14, &v31_.v31, &v38, v34,
+                             v12);
   if (v31_.v32 == 1) {
     nn_os_CloseNativeHandle_plt(v31_.v31);
   }
-  v16 = v37;
-  v37 = 0;
+  v16 = v36_.v37;
+  v36_.v37 = 0;
   if (v15 != 0) {
     if (v16 != 0) {
       *(_DWORD*)(a1 + 12) = 1;
@@ -470,8 +473,8 @@ LABEL_8:
     }
   }
 LABEL_36:
-  if (v37 != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)v37 + 8LL))(v37);
+  if (v36_.v37 != 0) {
+    (*(void (**)(__int64))(*(_QWORD*)v36_.v37 + 8LL))(v36_.v37);
   }
   return v27;
 }
@@ -1315,9 +1318,8 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
         v103 = &v101[16 * v12 + 16];
         do {
           v104 = (double)v87;
-          v105 = (void*)cos_plt((void*)result, (double)v87 *
-                                                   -0x1.0000000000000p+1 *
-                                                   0x1.921fb54442d18p+1 / v74),
+          v105 = (void*)cos_plt((double)v87 * -0x1.0000000000000p+1 *
+                                0x1.921fb54442d18p+1 / v74),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -1402,8 +1404,8 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(double, "d0", "=w")),
           v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
           *(v102 - 3) = v106;
-          v107 = (void*)sin_plt(v105, (double)v87 * -0x1.0000000000000p+1 *
-                                          0x1.921fb54442d18p+1 / v74),
+          v107 = (void*)sin_plt((double)v87 * -0x1.0000000000000p+1 *
+                                0x1.921fb54442d18p+1 / v74),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -1488,8 +1490,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(double, "d0", "=w")),
           v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
           *(v102 - 2) = v108;
-          v109 =
-              (void*)cos_plt(v107, (v104 + v104) * 0x1.921fb54442d18p+1 / v74),
+          v109 = (void*)cos_plt((v104 + v104) * 0x1.921fb54442d18p+1 / v74),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -1574,8 +1575,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(double, "d0", "=w")),
           v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
           *((_QWORD*)v103 - 2) = v110;
-          v111 =
-              (void*)sin_plt(v109, (v104 + v104) * 0x1.921fb54442d18p+1 / v74),
+          v111 = (void*)sin_plt((v104 + v104) * 0x1.921fb54442d18p+1 / v74),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -1661,8 +1661,8 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
           *((_QWORD*)v103 - 1) = v112;
           v113 = (double)(v87 + 1);
-          v114 = (void*)cos_plt(v111, v113 * -0x1.0000000000000p+1 *
-                                          0x1.921fb54442d18p+1 / v74),
+          v114 = (void*)cos_plt(v113 * -0x1.0000000000000p+1 *
+                                0x1.921fb54442d18p+1 / v74),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -1747,8 +1747,8 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(double, "d0", "=w")),
           v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
           *(v102 - 1) = v115;
-          v116 = (void*)sin_plt(v114, v113 * -0x1.0000000000000p+1 *
-                                          0x1.921fb54442d18p+1 / v74),
+          v116 = (void*)sin_plt(v113 * -0x1.0000000000000p+1 *
+                                0x1.921fb54442d18p+1 / v74),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -1834,8 +1834,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
           *v102 = v117;
           v102 += 4;
-          v118 =
-              (void*)cos_plt(v116, (v113 + v113) * 0x1.921fb54442d18p+1 / v74),
+          v118 = (void*)cos_plt((v113 + v113) * 0x1.921fb54442d18p+1 / v74),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -1920,7 +1919,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(double, "d0", "=w")),
           v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
           *(_QWORD*)v103 = v119;
-          result = sin_plt(v118, (v113 + v113) * 0x1.921fb54442d18p+1 / v74),
+          result = sin_plt((v113 + v113) * 0x1.921fb54442d18p+1 / v74),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -2011,9 +2010,8 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
       }
       if ((v12 & 1) != 0) {
         v121 = (double)v87;
-        v122 =
-            (void*)cos_plt((void*)result, (double)v87 * -0x1.0000000000000p+1 *
-                                              0x1.921fb54442d18p+1 / v74),
+        v122 = (void*)cos_plt((double)v87 * -0x1.0000000000000p+1 *
+                              0x1.921fb54442d18p+1 / v74),
         v100 = COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
         v106 = COERCE_AS(__typeof__(v106), PSEUDO_REGISTER(double, "d0", "=w")),
         v108 = COERCE_AS(__typeof__(v108), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -2061,8 +2059,8 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
         v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
         v123 = &v75[16 * v87];
         *(_QWORD*)v123 = v124;
-        v125 = (void*)sin_plt(v122, (double)v87 * -0x1.0000000000000p+1 *
-                                        0x1.921fb54442d18p+1 / v74),
+        v125 = (void*)sin_plt((double)v87 * -0x1.0000000000000p+1 *
+                              0x1.921fb54442d18p+1 / v74),
         v100 = COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
         v106 = COERCE_AS(__typeof__(v106), PSEUDO_REGISTER(double, "d0", "=w")),
         v108 = COERCE_AS(__typeof__(v108), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -2110,7 +2108,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
         v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
         v126 = &v75[16 * v87 + 8];
         *(_QWORD*)v126 = v127;
-        v128 = (void*)cos_plt(v125, (v121 + v121) * 0x1.921fb54442d18p+1 / v74),
+        v128 = (void*)cos_plt((v121 + v121) * 0x1.921fb54442d18p+1 / v74),
         v100 = COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
         v106 = COERCE_AS(__typeof__(v106), PSEUDO_REGISTER(double, "d0", "=w")),
         v108 = COERCE_AS(__typeof__(v108), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -2157,7 +2155,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
         v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(double, "d0", "=w")),
         v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
         *(_QWORD*)&v123[16 * v12] = v129;
-        result = sin_plt(v128, (v121 + v121) * 0x1.921fb54442d18p+1 / v74),
+        result = sin_plt((v121 + v121) * 0x1.921fb54442d18p+1 / v74),
         v100 = COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
         v106 = COERCE_AS(__typeof__(v106), PSEUDO_REGISTER(double, "d0", "=w")),
         v108 = COERCE_AS(__typeof__(v108), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -2219,9 +2217,8 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v133 = &v131[8 * v12 + 8];
           do {
             v134 = (double)v88;
-            v135 = (void*)cos_plt((void*)result,
-                                  (double)v88 * -0x1.0000000000000p+1 *
-                                      0x1.921fb54442d18p+1 / v74),
+            v135 = (void*)cos_plt((double)v88 * -0x1.0000000000000p+1 *
+                                  0x1.921fb54442d18p+1 / v74),
             v100 = COERCE_AS(__typeof__(v100),
                              PSEUDO_REGISTER(double, "d0", "=w")),
             v106 = COERCE_AS(__typeof__(v106),
@@ -2314,8 +2311,8 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
                 COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
             *(float*)&v136 = v136;
             *(v132 - 3) = LODWORD(v136);
-            v137 = (void*)sin_plt(v135, (double)v88 * -0x1.0000000000000p+1 *
-                                            0x1.921fb54442d18p+1 / v74),
+            v137 = (void*)sin_plt((double)v88 * -0x1.0000000000000p+1 *
+                                  0x1.921fb54442d18p+1 / v74),
             v100 = COERCE_AS(__typeof__(v100),
                              PSEUDO_REGISTER(double, "d0", "=w")),
             v106 = COERCE_AS(__typeof__(v106),
@@ -2408,8 +2405,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
                 COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
             *(float*)&v138 = v138;
             *(v132 - 2) = LODWORD(v138);
-            v139 = (void*)cos_plt(v137,
-                                  (v134 + v134) * 0x1.921fb54442d18p+1 / v74),
+            v139 = (void*)cos_plt((v134 + v134) * 0x1.921fb54442d18p+1 / v74),
             v100 = COERCE_AS(__typeof__(v100),
                              PSEUDO_REGISTER(double, "d0", "=w")),
             v106 = COERCE_AS(__typeof__(v106),
@@ -2502,8 +2498,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
                 COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
             *(float*)&v140 = v140;
             *((_DWORD*)v133 - 2) = LODWORD(v140);
-            v141 = (void*)sin_plt(v139,
-                                  (v134 + v134) * 0x1.921fb54442d18p+1 / v74),
+            v141 = (void*)sin_plt((v134 + v134) * 0x1.921fb54442d18p+1 / v74),
             v100 = COERCE_AS(__typeof__(v100),
                              PSEUDO_REGISTER(double, "d0", "=w")),
             v106 = COERCE_AS(__typeof__(v106),
@@ -2597,8 +2592,8 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
             *(float*)&v142 = v142;
             v143 = (double)(v88 + 1);
             *((_DWORD*)v133 - 1) = LODWORD(v142);
-            v144 = (void*)cos_plt(v141, v143 * -0x1.0000000000000p+1 *
-                                            0x1.921fb54442d18p+1 / v74),
+            v144 = (void*)cos_plt(v143 * -0x1.0000000000000p+1 *
+                                  0x1.921fb54442d18p+1 / v74),
             v100 = COERCE_AS(__typeof__(v100),
                              PSEUDO_REGISTER(double, "d0", "=w")),
             v106 = COERCE_AS(__typeof__(v106),
@@ -2691,8 +2686,8 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
                 COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
             *(float*)&v145 = v145;
             *(v132 - 1) = LODWORD(v145);
-            v146 = (void*)sin_plt(v144, v143 * -0x1.0000000000000p+1 *
-                                            0x1.921fb54442d18p+1 / v74),
+            v146 = (void*)sin_plt(v143 * -0x1.0000000000000p+1 *
+                                  0x1.921fb54442d18p+1 / v74),
             v100 = COERCE_AS(__typeof__(v100),
                              PSEUDO_REGISTER(double, "d0", "=w")),
             v106 = COERCE_AS(__typeof__(v106),
@@ -2786,8 +2781,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
             *(float*)&v147 = v147;
             *v132 = LODWORD(v147);
             v132 += 4;
-            v148 = (void*)cos_plt(v146,
-                                  (v143 + v143) * 0x1.921fb54442d18p+1 / v74),
+            v148 = (void*)cos_plt((v143 + v143) * 0x1.921fb54442d18p+1 / v74),
             v100 = COERCE_AS(__typeof__(v100),
                              PSEUDO_REGISTER(double, "d0", "=w")),
             v106 = COERCE_AS(__typeof__(v106),
@@ -2880,7 +2874,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
                 COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
             *(float*)&v149 = v149;
             *(_DWORD*)v133 = LODWORD(v149);
-            result = sin_plt(v148, (v143 + v143) * 0x1.921fb54442d18p+1 / v74),
+            result = sin_plt((v143 + v143) * 0x1.921fb54442d18p+1 / v74),
             v100 = COERCE_AS(__typeof__(v100),
                              PSEUDO_REGISTER(double, "d0", "=w")),
             v106 = COERCE_AS(__typeof__(v106),
@@ -2979,9 +2973,8 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
         }
         if ((v12 & 1) != 0) {
           v151 = (double)v88;
-          v152 = (void*)cos_plt((void*)result, (double)v88 *
-                                                   -0x1.0000000000000p+1 *
-                                                   0x1.921fb54442d18p+1 / v74),
+          v152 = (void*)cos_plt((double)v88 * -0x1.0000000000000p+1 *
+                                0x1.921fb54442d18p+1 / v74),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -3068,8 +3061,8 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           *(float*)&v153 = v153;
           v154 = &v75[8 * v88];
           *(_DWORD*)v154 = LODWORD(v153);
-          v155 = (void*)sin_plt(v152, (double)v88 * -0x1.0000000000000p+1 *
-                                          0x1.921fb54442d18p+1 / v74),
+          v155 = (void*)sin_plt((double)v88 * -0x1.0000000000000p+1 *
+                                0x1.921fb54442d18p+1 / v74),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -3156,8 +3149,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           *(float*)&v156 = v156;
           v157 = &v76[2 * v88];
           *v157 = LODWORD(v156);
-          v158 =
-              (void*)cos_plt(v155, (v151 + v151) * 0x1.921fb54442d18p+1 / v74),
+          v158 = (void*)cos_plt((v151 + v151) * 0x1.921fb54442d18p+1 / v74),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -3243,7 +3235,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
           *(float*)&v159 = v159;
           *(_DWORD*)&v154[8 * v12] = LODWORD(v159);
-          result = sin_plt(v158, (v151 + v151) * 0x1.921fb54442d18p+1 / v74),
+          result = sin_plt((v151 + v151) * 0x1.921fb54442d18p+1 / v74),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -3336,9 +3328,8 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
         v78 = (unsigned int*)((char*)&v197[2 * v12 + 1] + v73);
         do {
           v79 = (double)v77;
-          v80 = (void*)cos_plt((void*)result, (double)v77 *
-                                                  -0x1.0000000000000p+1 *
-                                                  0x1.921fb54442d18p+1 / v74),
+          v80 = (void*)cos_plt((double)v77 * -0x1.0000000000000p+1 *
+                               0x1.921fb54442d18p+1 / v74),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -3424,8 +3415,8 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
           *(v76 - 1) = vcvtmd_s32_f64(v81 * 0x1.fffffffc00000p+30 +
                                       0x1.0000000000000p-1);
-          v82 = (void*)sin_plt(v80, (double)v77 * -0x1.0000000000000p+1 *
-                                        0x1.921fb54442d18p+1 / v74),
+          v82 = (void*)sin_plt((double)v77 * -0x1.0000000000000p+1 *
+                               0x1.921fb54442d18p+1 / v74),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -3512,7 +3503,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           *v76 = vcvtmd_s32_f64(v83 * 0x1.fffffffc00000p+30 +
                                 0x1.0000000000000p-1);
           v76 += 2;
-          v84 = (void*)cos_plt(v82, (v79 + v79) * 0x1.921fb54442d18p+1 / v74),
+          v84 = (void*)cos_plt((v79 + v79) * 0x1.921fb54442d18p+1 / v74),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -3598,7 +3589,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
           *(v78 - 1) = vcvtmd_s32_f64(v85 * 0x1.fffffffc00000p+30 +
                                       0x1.0000000000000p-1);
-          result = sin_plt(v84, (v79 + v79) * 0x1.921fb54442d18p+1 / v74),
+          result = sin_plt((v79 + v79) * 0x1.921fb54442d18p+1 / v74),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -3693,9 +3684,8 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
         v90 = 2 * v12;
         for (i = 0; i != v12; ++i) {
           v92 = (double)i;
-          v93 =
-              (void*)cos_plt((void*)result, (double)i * -0x1.0000000000000p+1 *
-                                                0x1.921fb54442d18p+1 / v74),
+          v93 = (void*)cos_plt((double)i * -0x1.0000000000000p+1 *
+                               0x1.921fb54442d18p+1 / v74),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -3781,8 +3771,8 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
           *(v89 - 1) = vcvtmd_s32_f64(v94 * 0x1.fffc000000000p+14 +
                                       0x1.0000000000000p-1);
-          v95 = (void*)sin_plt(v93, (double)i * -0x1.0000000000000p+1 *
-                                        0x1.921fb54442d18p+1 / v74),
+          v95 = (void*)sin_plt((double)i * -0x1.0000000000000p+1 *
+                               0x1.921fb54442d18p+1 / v74),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -3868,7 +3858,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
           *v89 = vcvtmd_s32_f64(v96 * 0x1.fffc000000000p+14 +
                                 0x1.0000000000000p-1);
-          v97 = (void*)cos_plt(v95, (v92 + v92) * 0x1.921fb54442d18p+1 / v74),
+          v97 = (void*)cos_plt((v92 + v92) * 0x1.921fb54442d18p+1 / v74),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -3955,7 +3945,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v99 = &v89[v90];
           v89[v90 - 1] = vcvtmd_s32_f64(v98 * 0x1.fffc000000000p+14 +
                                         0x1.0000000000000p-1);
-          result = sin_plt(v97, (v92 + v92) * 0x1.921fb54442d18p+1 / v74),
+          result = sin_plt((v92 + v92) * 0x1.921fb54442d18p+1 / v74),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -4057,7 +4047,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
       v169 = v195 >> 2;
       do {
         v175 = (double)v165 / (double)v194 + 0x1.0000000000000p-1;
-        v176 = (void*)cos_plt((void*)result, v175 * -0x1.921fb54442d18p+1),
+        v176 = (void*)cos_plt(v175 * -0x1.921fb54442d18p+1),
         v100 = COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
         v106 = COERCE_AS(__typeof__(v106), PSEUDO_REGISTER(double, "d0", "=w")),
         v108 = COERCE_AS(__typeof__(v108), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -4107,7 +4097,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
         case 3:
           *(unsigned int*)((char*)v161 + v162) = vcvtmd_s32_f64(
               v177 * 0x1.fffffffc00000p+30 + 0x1.0000000000000p-1);
-          v170 = (void*)sin_plt(v176, v175 * -0x1.921fb54442d18p+1),
+          v170 = (void*)sin_plt(v175 * -0x1.921fb54442d18p+1),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -4193,7 +4183,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
           *(unsigned int*)((char*)v161 + v162 + 4) = vcvtmd_s32_f64(
               v171 * 0x1.fffffffc00000p+30 + 0x1.0000000000000p-1);
-          v172 = (void*)cos_plt(v170, v175 * 0x1.921fb54442d18p+1),
+          v172 = (void*)cos_plt(v175 * 0x1.921fb54442d18p+1),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -4279,7 +4269,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
           *(unsigned int*)((char*)v168 + v162) = vcvtmd_s32_f64(
               v173 * 0x1.fffffffc00000p+30 + 0x1.0000000000000p-1);
-          result = sin_plt(v172, v175 * 0x1.921fb54442d18p+1),
+          result = sin_plt(v175 * 0x1.921fb54442d18p+1),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -4369,7 +4359,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
         case 2:
           v183 = v177;
           *(float*)((char*)v161 + v162) = v183;
-          v184 = (void*)sin_plt(v176, v175 * -0x1.921fb54442d18p+1),
+          v184 = (void*)sin_plt(v175 * -0x1.921fb54442d18p+1),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -4455,7 +4445,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
           *(float*)&v185 = v185;
           *(unsigned int*)((char*)v161 + v162 + 4) = LODWORD(v185);
-          v186 = (void*)cos_plt(v184, v175 * 0x1.921fb54442d18p+1),
+          v186 = (void*)cos_plt(v175 * 0x1.921fb54442d18p+1),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -4541,7 +4531,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
           *(float*)&v187 = v187;
           *(unsigned int*)((char*)v168 + v162) = LODWORD(v187);
-          result = sin_plt(v186, v175 * 0x1.921fb54442d18p+1),
+          result = sin_plt(v175 * 0x1.921fb54442d18p+1),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -4630,7 +4620,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           break;
         case 1:
           *(double*)((char*)v163 + v162 - 8) = v177;
-          v178 = (void*)sin_plt(v176, v175 * -0x1.921fb54442d18p+1),
+          v178 = (void*)sin_plt(v175 * -0x1.921fb54442d18p+1),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -4715,7 +4705,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(double, "d0", "=w")),
           v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
           *(_QWORD*)((char*)v163 + v162) = v179;
-          v180 = (void*)cos_plt(v178, v175 * 0x1.921fb54442d18p+1),
+          v180 = (void*)cos_plt(v175 * 0x1.921fb54442d18p+1),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -4800,7 +4790,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(double, "d0", "=w")),
           v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
           *(_QWORD*)(v167 + v162 - 8) = v181;
-          result = sin_plt(v180, v175 * 0x1.921fb54442d18p+1),
+          result = sin_plt(v175 * 0x1.921fb54442d18p+1),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -4889,7 +4879,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
         default:
           *(_WORD*)((char*)v166 + v162) = vcvtmd_s32_f64(
               v177 * 0x1.fffc000000000p+14 + 0x1.0000000000000p-1);
-          v189 = (void*)sin_plt(v176, v175 * -0x1.921fb54442d18p+1),
+          v189 = (void*)sin_plt(v175 * -0x1.921fb54442d18p+1),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -4975,7 +4965,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
           *(_WORD*)((char*)v166 + v162 + 2) = vcvtmd_s32_f64(
               v190 * 0x1.fffc000000000p+14 + 0x1.0000000000000p-1);
-          v191 = (void*)cos_plt(v189, v175 * 0x1.921fb54442d18p+1),
+          v191 = (void*)cos_plt(v175 * 0x1.921fb54442d18p+1),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =
@@ -5061,7 +5051,7 @@ __int64 nn_audio_detail_InitializeFftWorkBufferCommon(__int64 result)
           v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(double, "d0", "=w"));
           *(_WORD*)&v164[v162] = vcvtmd_s32_f64(v192 * 0x1.fffc000000000p+14 +
                                                 0x1.0000000000000p-1);
-          result = sin_plt(v191, v175 * 0x1.921fb54442d18p+1),
+          result = sin_plt(v175 * 0x1.921fb54442d18p+1),
           v100 =
               COERCE_AS(__typeof__(v100), PSEUDO_REGISTER(double, "d0", "=w")),
           v106 =

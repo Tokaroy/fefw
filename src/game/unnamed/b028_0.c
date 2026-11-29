@@ -3,6 +3,8 @@
 #include "decomp/pseudo_float.h"
 
 #pragma GCC visibility push(hidden)
+__int64* GameRoutine_a3a260(__int64*, __int64, unsigned __int64);
+_QWORD* GameRoutine_a3a3a0(_QWORD*, __int64, unsigned __int64);
 
 extern char GameData_1a9f09e;
 extern __int64 (*GameData_1f8fd68[])();
@@ -22063,12 +22065,10 @@ bool GameHr_be7140(_QWORD* a1, __int64* a2, __int64 a3, char a4)
     char* v464;
     __int64 v465;
     char v466;
-  } v462_;
-  struct {
     __int64 v467;
     __int64 v468;
     __int64 v469;
-  } v467_;
+  } v462_;
 
   v4 = *a2;
   a1[23] = *a2;
@@ -22779,9 +22779,9 @@ bool GameHr_be7140(_QWORD* a1, __int64* a2, __int64 a3, char a4)
       while (1) {
         v462_.v462 = 0;
         v462_.v465 = 0;
-        v467_.v467 = 0;
-        v467_.v468 = 0;
-        v467_.v469 = 0;
+        v462_.v467 = 0;
+        v462_.v468 = 0;
+        v462_.v469 = 0;
         v462_.v466 = 1;
         GameRoutine_60a020_alt1((__int64)&v462_.v462, (const char*)v169);
         v171 = *(_DWORD*)(v169 + 32);
@@ -22792,19 +22792,19 @@ bool GameHr_be7140(_QWORD* a1, __int64* a2, __int64 a3, char a4)
         HIDWORD(v462_.v465) = v171;
         v174 = v172 - v173;
         v175 = 0xAAAAAAAAAAAAAAABLL * (v174 >> 4);
-        v176 = v467_.v468;
-        v177 = 0xAAAAAAAAAAAAAAABLL * ((v467_.v468 - v467_.v467) >> 4);
+        v176 = v462_.v468;
+        v177 = 0xAAAAAAAAAAAAAAABLL * ((v462_.v468 - v462_.v467) >> 4);
         if (v175 > v177) {
-          GameRoutine_bea560_alt1(&v467_.v467, v175 - v177);
-          v176 = v467_.v468;
+          GameRoutine_bea560_alt1(&v462_.v467, v175 - v177);
+          v176 = v462_.v468;
           goto LABEL_230;
         }
         if (v175 < v177) {
           break;
         }
       LABEL_230:
-        v197 = v467_.v467;
-        if (v176 != v467_.v467) {
+        v197 = v462_.v467;
+        if (v176 != v462_.v467) {
           v198 = 0;
           v199 = 0;
           do {
@@ -22845,19 +22845,19 @@ bool GameHr_be7140(_QWORD* a1, __int64* a2, __int64 a3, char a4)
                 *v207 = v210;
               }
             }
-            v197 = v467_.v467;
+            v197 = v462_.v467;
             ++v199;
             v198 += 48;
           } while (v199 <
-                   0xAAAAAAAAAAAAAAABLL * ((v467_.v468 - v467_.v467) >> 4));
+                   0xAAAAAAAAAAAAAAABLL * ((v462_.v468 - v462_.v467) >> 4));
         }
         v213 = *(_QWORD*)(v169 + 48);
         v437 = *(_QWORD*)(v169 + 56);
         if (v213 != v437) {
           while (1) {
-            v219 = v467_.v467;
-            v218 = v467_.v468;
-            if (v467_.v467 != v467_.v468) {
+            v219 = v462_.v467;
+            v218 = v462_.v468;
+            if (v462_.v467 != v462_.v468) {
               v220 = strlen((const char*)v213);
               while (1) {
                 v221 = *(_BYTE*)v219 >> 1;
@@ -23734,10 +23734,10 @@ bool GameHr_be7140(_QWORD* a1, __int64* a2, __int64 a3, char a4)
         }
         GameRoutine_be9640_alt1((__int64)a1, (__int64)v214, v215,
                                 (unsigned __int8*)&v462_.v462);
-        v216 = v467_.v467;
-        if (v467_.v467 != 0) {
-          v217 = v467_.v468;
-          if (v467_.v467 == v467_.v468) {
+        v216 = v462_.v467;
+        if (v462_.v467 != 0) {
+          v217 = v462_.v468;
+          if (v462_.v467 == v462_.v468) {
             goto LABEL_550;
           }
           do {
@@ -23820,9 +23820,9 @@ bool GameHr_be7140(_QWORD* a1, __int64* a2, __int64 a3, char a4)
             }
           } while (v216 != v217);
           v168 = a1;
-          v467_.v468 = v216;
-          v216 = v467_.v467;
-          if (v467_.v467 != 0) {
+          v462_.v468 = v216;
+          v216 = v462_.v467;
+          if (v462_.v467 != 0) {
           LABEL_550:
             v418 = 56;
             if (*(_QWORD*)(*v170 + 200) != 0) {
@@ -23843,11 +23843,11 @@ bool GameHr_be7140(_QWORD* a1, __int64* a2, __int64 a3, char a4)
           goto LABEL_558;
         }
       }
-      v178 = v467_.v467 + v174;
+      v178 = v462_.v467 + v174;
       while (1) {
         if (v178 == v176) {
           v169 = v435;
-          v467_.v468 = v178;
+          v462_.v468 = v178;
           v176 = v178;
           goto LABEL_230;
         }
@@ -55373,6 +55373,1557 @@ LABEL_2:
       }
       v91 = v9 + 1;
     } while (v9 + 1 != a2);
+  }
+  return result;
+}
+
+__int64* GameHr_f1b80(__int64* result, __int64* a2)
+{
+#pragma clang fp contract(off)
+  __int64* v3;
+  unsigned __int64 v4;
+  __int64 v5;
+  __int64 v6;
+  int v7;
+  bool v8;
+  unsigned __int64 v9;
+  __int64 v10;
+  unsigned __int64 v11;
+  int v12;
+  int v13;
+  int v14;
+  int v15;
+  float v16;
+  int v17;
+  int v18;
+  float v19;
+  float v20;
+  float v21;
+  float v22;
+  float v23;
+  float v24;
+  float v25;
+  int v26;
+  unsigned __int64 v27;
+  __int64 v28;
+  __int64 v29;
+  int v30;
+  bool v31;
+  unsigned __int64 v32;
+  __int64 v33;
+  unsigned __int64 v34;
+  int v35;
+  int v36;
+  float v37;
+  int v38;
+  float v39;
+  float v40;
+  float v41;
+  int v42;
+  float v43;
+  float v44;
+  float v45;
+  float v46;
+  float v47;
+  float v48;
+  float v49;
+  float v50;
+  float v51;
+  float v52;
+  float v53;
+  float v54;
+  float v55;
+  float v56;
+  float v57;
+  float v58;
+  float v59;
+  float v60;
+  float v61;
+  float v62;
+  float v63;
+  float v64;
+  float v65;
+  float v66;
+  float v67;
+  float v68;
+  float v69;
+  float v70;
+  float v71;
+  float v72;
+  float v73;
+  float v74;
+  float v75;
+  float v76;
+  float v77;
+  float v78;
+  int v79;
+  float v80;
+  float v81;
+  float v82;
+  float v83;
+  float v84;
+  float v85;
+  float v86;
+  int v87;
+  int v88;
+  int v89;
+  int v90;
+  int v91;
+  int v92;
+  float v93;
+  int v94;
+  float v95;
+  float v96;
+  unsigned __int8 v97;
+  unsigned __int64 v98;
+  unsigned __int64 v99;
+  unsigned __int8 v100;
+  unsigned __int64 v101;
+  unsigned __int64 v102;
+  unsigned __int8 v103;
+  unsigned __int64 v104;
+  unsigned __int64 v105;
+  __int64 v106;
+  __int64 v107;
+  __int64 v108;
+  __int64 v109;
+  __int64 v110;
+  __int64 v111;
+  __int64 v112;
+  __int64 v113;
+  int v114;
+  __int64 v115;
+  int v116;
+  int v117;
+  int v118;
+  int v119;
+  int v120;
+  int v121;
+  int v122;
+  int v123;
+  int v124;
+  int v125;
+  int v126;
+  int v127;
+  int v128;
+  int v129;
+  int v130;
+  int v131;
+  int v132;
+  int v133;
+  int v134;
+  int v135;
+  int v136;
+  int v137;
+  int v138;
+  int v139;
+  int v140;
+  int v141;
+  int v142;
+  int v143;
+  int v144;
+  int v145;
+
+  v3 = result;
+  if (result == a2) {
+    goto LABEL_13;
+  }
+  v4 = *(unsigned __int8*)a2;
+  if ((*(_BYTE*)result & 1) != 0) {
+    v8 = (v4 & 1) == 0;
+    v9 = v4 >> 1;
+    if (v8) {
+      v10 = (__int64)a2 + 1;
+    }
+    else {
+      v10 = a2[2];
+    }
+    if (v8) {
+      v11 = v9;
+    }
+    else {
+      v11 = a2[1];
+    }
+    result = GameRoutine_a3a260(result, v10, v11);
+  LABEL_13:
+    *((_DWORD*)v3 + 6) = *((_DWORD*)a2 + 6);
+    *((_DWORD*)v3 + 7) = *((_DWORD*)a2 + 7);
+    v7 = *((_DWORD*)a2 + 16);
+    if (v7 == 0) {
+      goto LABEL_15;
+    }
+    goto LABEL_14;
+  }
+  if ((v4 & 1) == 0) {
+    v5 = *a2;
+    v6 = a2[2];
+    result[1] = a2[1];
+    result[2] = v6;
+    *result = v5;
+    *((_DWORD*)result + 6) = *((_DWORD*)a2 + 6);
+    *((_DWORD*)result + 7) = *((_DWORD*)a2 + 7);
+    v7 = *((_DWORD*)a2 + 16);
+    if (v7 == 0) {
+      goto LABEL_15;
+    }
+  LABEL_14:
+    *((_DWORD*)v3 + 16) = v7;
+    goto LABEL_15;
+  }
+  result = GameRoutine_a3a3a0(result, a2[2], a2[1]);
+  *((_DWORD*)v3 + 6) = *((_DWORD*)a2 + 6);
+  *((_DWORD*)v3 + 7) = *((_DWORD*)a2 + 7);
+  v7 = *((_DWORD*)a2 + 16);
+  if (v7 != 0) {
+    goto LABEL_14;
+  }
+LABEL_15:
+  v12 = *((_DWORD*)a2 + 17);
+  if (v12 != 0) {
+    *((_DWORD*)v3 + 17) = v12;
+  }
+  v13 = *((_DWORD*)a2 + 18);
+  if (v13 != 0) {
+    *((_DWORD*)v3 + 18) = v13;
+  }
+  v14 = *((_DWORD*)a2 + 19);
+  if (v14 != 0) {
+    *((_DWORD*)v3 + 19) = v14;
+  }
+  v15 = *((_DWORD*)a2 + 28);
+  if (v15 >= -9999) {
+    *((_DWORD*)v3 + 28) = v15;
+    v16 = *((float*)a2 + 29);
+    if (!(v16 > -0x1.3880000000000p+13f)) {
+    LABEL_23:
+      v17 = *((_DWORD*)a2 + 30);
+      if (v17 < -9999) {
+        goto LABEL_24;
+      }
+      goto LABEL_37;
+    }
+  }
+  else {
+    v16 = *((float*)a2 + 29);
+    if (!(v16 > -0x1.3880000000000p+13f)) {
+      goto LABEL_23;
+    }
+  }
+  *((float*)v3 + 29) = v16;
+  v17 = *((_DWORD*)a2 + 30);
+  if (v17 < -9999) {
+  LABEL_24:
+    v18 = *((_DWORD*)a2 + 31);
+    if (v18 < -9999) {
+      goto LABEL_25;
+    }
+    goto LABEL_38;
+  }
+LABEL_37:
+  *((_DWORD*)v3 + 30) = v17;
+  v18 = *((_DWORD*)a2 + 31);
+  if (v18 < -9999) {
+  LABEL_25:
+    v19 = *((float*)a2 + 32);
+    if (!(v19 > -0x1.3880000000000p+13f)) {
+      goto LABEL_26;
+    }
+    goto LABEL_39;
+  }
+LABEL_38:
+  *((_DWORD*)v3 + 31) = v18;
+  v19 = *((float*)a2 + 32);
+  if (!(v19 > -0x1.3880000000000p+13f)) {
+  LABEL_26:
+    v20 = *((float*)a2 + 33);
+    if (!(v20 > -0x1.3880000000000p+13f)) {
+      goto LABEL_27;
+    }
+    goto LABEL_40;
+  }
+LABEL_39:
+  *((float*)v3 + 32) = v19;
+  v20 = *((float*)a2 + 33);
+  if (!(v20 > -0x1.3880000000000p+13f)) {
+  LABEL_27:
+    v21 = *((float*)a2 + 34);
+    if (!(v21 > -0x1.3880000000000p+13f)) {
+      goto LABEL_28;
+    }
+    goto LABEL_41;
+  }
+LABEL_40:
+  *((float*)v3 + 33) = v20;
+  v21 = *((float*)a2 + 34);
+  if (!(v21 > -0x1.3880000000000p+13f)) {
+  LABEL_28:
+    v22 = *((float*)a2 + 35);
+    if (!(v22 > -0x1.3880000000000p+13f)) {
+      goto LABEL_29;
+    }
+    goto LABEL_42;
+  }
+LABEL_41:
+  *((float*)v3 + 34) = v21;
+  v22 = *((float*)a2 + 35);
+  if (!(v22 > -0x1.3880000000000p+13f)) {
+  LABEL_29:
+    v23 = *((float*)a2 + 36);
+    if (!(v23 > -0x1.3880000000000p+13f)) {
+      goto LABEL_30;
+    }
+    goto LABEL_43;
+  }
+LABEL_42:
+  *((float*)v3 + 35) = v22;
+  v23 = *((float*)a2 + 36);
+  if (!(v23 > -0x1.3880000000000p+13f)) {
+  LABEL_30:
+    v24 = *((float*)a2 + 37);
+    if (!(v24 > -0x1.3880000000000p+13f)) {
+      goto LABEL_31;
+    }
+    goto LABEL_44;
+  }
+LABEL_43:
+  *((float*)v3 + 36) = v23;
+  v24 = *((float*)a2 + 37);
+  if (!(v24 > -0x1.3880000000000p+13f)) {
+  LABEL_31:
+    v25 = *((float*)a2 + 38);
+    if (!(v25 > -0x1.3880000000000p+13f)) {
+      goto LABEL_32;
+    }
+    goto LABEL_45;
+  }
+LABEL_44:
+  *((float*)v3 + 37) = v24;
+  v25 = *((float*)a2 + 38);
+  if (!(v25 > -0x1.3880000000000p+13f)) {
+  LABEL_32:
+    v26 = *((_DWORD*)a2 + 39);
+    if (v26 < -9999) {
+      goto LABEL_33;
+    }
+  LABEL_46:
+    *((_DWORD*)v3 + 39) = v26;
+    if (v3 == a2) {
+      goto LABEL_58;
+    }
+    goto LABEL_47;
+  }
+LABEL_45:
+  *((float*)v3 + 38) = v25;
+  v26 = *((_DWORD*)a2 + 39);
+  if (v26 >= -9999) {
+    goto LABEL_46;
+  }
+LABEL_33:
+  if (v3 == a2) {
+    goto LABEL_58;
+  }
+LABEL_47:
+  v27 = *((unsigned __int8*)a2 + 160);
+  if ((v3[20] & 1) != 0) {
+    v31 = (v27 & 1) == 0;
+    v32 = v27 >> 1;
+    if (v31) {
+      v33 = (__int64)a2 + 161;
+    }
+    else {
+      v33 = a2[22];
+    }
+    if (v31) {
+      v34 = v32;
+    }
+    else {
+      v34 = a2[21];
+    }
+    result = GameRoutine_a3a260(v3 + 20, v33, v34);
+  LABEL_58:
+    *((_DWORD*)v3 + 46) = *((_DWORD*)a2 + 46);
+    v30 = *((_DWORD*)a2 + 47);
+    if (v30 < -9999) {
+      goto LABEL_59;
+    }
+    goto LABEL_134;
+  }
+  if ((v27 & 1) != 0) {
+    result = GameRoutine_a3a3a0(v3 + 20, a2[22], a2[21]);
+    *((_DWORD*)v3 + 46) = *((_DWORD*)a2 + 46);
+    v30 = *((_DWORD*)a2 + 47);
+    if (v30 < -9999) {
+    LABEL_59:
+      v35 = *((_DWORD*)a2 + 48);
+      if (v35 < -9999) {
+        goto LABEL_60;
+      }
+      goto LABEL_135;
+    }
+  }
+  else {
+    v28 = a2[20];
+    v29 = a2[22];
+    v3[21] = a2[21];
+    v3[22] = v29;
+    v3[20] = v28;
+    *((_DWORD*)v3 + 46) = *((_DWORD*)a2 + 46);
+    v30 = *((_DWORD*)a2 + 47);
+    if (v30 < -9999) {
+      goto LABEL_59;
+    }
+  }
+LABEL_134:
+  *((_DWORD*)v3 + 47) = v30;
+  v35 = *((_DWORD*)a2 + 48);
+  if (v35 < -9999) {
+  LABEL_60:
+    v36 = *((_DWORD*)a2 + 49);
+    if (v36 < -9999) {
+      goto LABEL_61;
+    }
+    goto LABEL_136;
+  }
+LABEL_135:
+  *((_DWORD*)v3 + 48) = v35;
+  v36 = *((_DWORD*)a2 + 49);
+  if (v36 < -9999) {
+  LABEL_61:
+    v37 = *((float*)a2 + 50);
+    if (!(v37 > -0x1.3880000000000p+13f)) {
+      goto LABEL_62;
+    }
+    goto LABEL_137;
+  }
+LABEL_136:
+  *((_DWORD*)v3 + 49) = v36;
+  v37 = *((float*)a2 + 50);
+  if (!(v37 > -0x1.3880000000000p+13f)) {
+  LABEL_62:
+    v38 = *((_DWORD*)a2 + 51);
+    if (v38 < -9999) {
+      goto LABEL_63;
+    }
+    goto LABEL_138;
+  }
+LABEL_137:
+  *((float*)v3 + 50) = v37;
+  v38 = *((_DWORD*)a2 + 51);
+  if (v38 < -9999) {
+  LABEL_63:
+    v39 = *((float*)a2 + 52);
+    if (!(v39 > -0x1.3880000000000p+13f)) {
+      goto LABEL_64;
+    }
+    goto LABEL_139;
+  }
+LABEL_138:
+  *((_DWORD*)v3 + 51) = v38;
+  v39 = *((float*)a2 + 52);
+  if (!(v39 > -0x1.3880000000000p+13f)) {
+  LABEL_64:
+    v40 = *((float*)a2 + 53);
+    if (!(v40 > -0x1.3880000000000p+13f)) {
+      goto LABEL_65;
+    }
+    goto LABEL_140;
+  }
+LABEL_139:
+  *((float*)v3 + 52) = v39;
+  v40 = *((float*)a2 + 53);
+  if (!(v40 > -0x1.3880000000000p+13f)) {
+  LABEL_65:
+    v41 = *((float*)a2 + 54);
+    if (!(v41 > -0x1.3880000000000p+13f)) {
+      goto LABEL_66;
+    }
+    goto LABEL_141;
+  }
+LABEL_140:
+  *((float*)v3 + 53) = v40;
+  v41 = *((float*)a2 + 54);
+  if (!(v41 > -0x1.3880000000000p+13f)) {
+  LABEL_66:
+    v42 = *((_DWORD*)a2 + 56);
+    if (v42 < -9999) {
+      goto LABEL_67;
+    }
+    goto LABEL_142;
+  }
+LABEL_141:
+  *((float*)v3 + 54) = v41;
+  v42 = *((_DWORD*)a2 + 56);
+  if (v42 < -9999) {
+  LABEL_67:
+    v43 = *((float*)a2 + 57);
+    if (!(v43 > -0x1.3880000000000p+13f)) {
+      goto LABEL_68;
+    }
+    goto LABEL_143;
+  }
+LABEL_142:
+  *((_DWORD*)v3 + 56) = v42;
+  v43 = *((float*)a2 + 57);
+  if (!(v43 > -0x1.3880000000000p+13f)) {
+  LABEL_68:
+    v44 = *((float*)a2 + 58);
+    if (!(v44 > -0x1.3880000000000p+13f)) {
+      goto LABEL_69;
+    }
+    goto LABEL_144;
+  }
+LABEL_143:
+  *((float*)v3 + 57) = v43;
+  v44 = *((float*)a2 + 58);
+  if (!(v44 > -0x1.3880000000000p+13f)) {
+  LABEL_69:
+    v45 = *((float*)a2 + 59);
+    if (!(v45 > -0x1.3880000000000p+13f)) {
+      goto LABEL_70;
+    }
+    goto LABEL_145;
+  }
+LABEL_144:
+  *((float*)v3 + 58) = v44;
+  v45 = *((float*)a2 + 59);
+  if (!(v45 > -0x1.3880000000000p+13f)) {
+  LABEL_70:
+    v46 = *((float*)a2 + 60);
+    if (!(v46 > -0x1.3880000000000p+13f)) {
+      goto LABEL_71;
+    }
+    goto LABEL_146;
+  }
+LABEL_145:
+  *((float*)v3 + 59) = v45;
+  v46 = *((float*)a2 + 60);
+  if (!(v46 > -0x1.3880000000000p+13f)) {
+  LABEL_71:
+    v47 = *((float*)a2 + 61);
+    if (!(v47 > -0x1.3880000000000p+13f)) {
+      goto LABEL_72;
+    }
+    goto LABEL_147;
+  }
+LABEL_146:
+  *((float*)v3 + 60) = v46;
+  v47 = *((float*)a2 + 61);
+  if (!(v47 > -0x1.3880000000000p+13f)) {
+  LABEL_72:
+    v48 = *((float*)a2 + 62);
+    if (!(v48 > -0x1.3880000000000p+13f)) {
+      goto LABEL_73;
+    }
+    goto LABEL_148;
+  }
+LABEL_147:
+  *((float*)v3 + 61) = v47;
+  v48 = *((float*)a2 + 62);
+  if (!(v48 > -0x1.3880000000000p+13f)) {
+  LABEL_73:
+    v49 = *((float*)a2 + 63);
+    if (!(v49 > -0x1.3880000000000p+13f)) {
+      goto LABEL_74;
+    }
+    goto LABEL_149;
+  }
+LABEL_148:
+  *((float*)v3 + 62) = v48;
+  v49 = *((float*)a2 + 63);
+  if (!(v49 > -0x1.3880000000000p+13f)) {
+  LABEL_74:
+    v50 = *((float*)a2 + 64);
+    if (!(v50 > -0x1.3880000000000p+13f)) {
+      goto LABEL_75;
+    }
+    goto LABEL_150;
+  }
+LABEL_149:
+  *((float*)v3 + 63) = v49;
+  v50 = *((float*)a2 + 64);
+  if (!(v50 > -0x1.3880000000000p+13f)) {
+  LABEL_75:
+    v51 = *((float*)a2 + 65);
+    if (!(v51 > -0x1.3880000000000p+13f)) {
+      goto LABEL_76;
+    }
+    goto LABEL_151;
+  }
+LABEL_150:
+  *((float*)v3 + 64) = v50;
+  v51 = *((float*)a2 + 65);
+  if (!(v51 > -0x1.3880000000000p+13f)) {
+  LABEL_76:
+    v52 = *((float*)a2 + 66);
+    if (!(v52 > -0x1.3880000000000p+13f)) {
+      goto LABEL_77;
+    }
+    goto LABEL_152;
+  }
+LABEL_151:
+  *((float*)v3 + 65) = v51;
+  v52 = *((float*)a2 + 66);
+  if (!(v52 > -0x1.3880000000000p+13f)) {
+  LABEL_77:
+    v53 = *((float*)a2 + 67);
+    if (!(v53 > -0x1.3880000000000p+13f)) {
+      goto LABEL_78;
+    }
+    goto LABEL_153;
+  }
+LABEL_152:
+  *((float*)v3 + 66) = v52;
+  v53 = *((float*)a2 + 67);
+  if (!(v53 > -0x1.3880000000000p+13f)) {
+  LABEL_78:
+    v54 = *((float*)a2 + 68);
+    if (!(v54 > -0x1.3880000000000p+13f)) {
+      goto LABEL_79;
+    }
+    goto LABEL_154;
+  }
+LABEL_153:
+  *((float*)v3 + 67) = v53;
+  v54 = *((float*)a2 + 68);
+  if (!(v54 > -0x1.3880000000000p+13f)) {
+  LABEL_79:
+    v55 = *((float*)a2 + 69);
+    if (!(v55 > -0x1.3880000000000p+13f)) {
+      goto LABEL_80;
+    }
+    goto LABEL_155;
+  }
+LABEL_154:
+  *((float*)v3 + 68) = v54;
+  v55 = *((float*)a2 + 69);
+  if (!(v55 > -0x1.3880000000000p+13f)) {
+  LABEL_80:
+    v56 = *((float*)a2 + 70);
+    if (!(v56 > -0x1.3880000000000p+13f)) {
+      goto LABEL_81;
+    }
+    goto LABEL_156;
+  }
+LABEL_155:
+  *((float*)v3 + 69) = v55;
+  v56 = *((float*)a2 + 70);
+  if (!(v56 > -0x1.3880000000000p+13f)) {
+  LABEL_81:
+    v57 = *((float*)a2 + 71);
+    if (!(v57 > -0x1.3880000000000p+13f)) {
+      goto LABEL_82;
+    }
+    goto LABEL_157;
+  }
+LABEL_156:
+  *((float*)v3 + 70) = v56;
+  v57 = *((float*)a2 + 71);
+  if (!(v57 > -0x1.3880000000000p+13f)) {
+  LABEL_82:
+    v58 = *((float*)a2 + 72);
+    if (!(v58 > -0x1.3880000000000p+13f)) {
+      goto LABEL_83;
+    }
+    goto LABEL_158;
+  }
+LABEL_157:
+  *((float*)v3 + 71) = v57;
+  v58 = *((float*)a2 + 72);
+  if (!(v58 > -0x1.3880000000000p+13f)) {
+  LABEL_83:
+    v59 = *((float*)a2 + 73);
+    if (!(v59 > -0x1.3880000000000p+13f)) {
+      goto LABEL_84;
+    }
+    goto LABEL_159;
+  }
+LABEL_158:
+  *((float*)v3 + 72) = v58;
+  v59 = *((float*)a2 + 73);
+  if (!(v59 > -0x1.3880000000000p+13f)) {
+  LABEL_84:
+    v60 = *((float*)a2 + 74);
+    if (!(v60 > -0x1.3880000000000p+13f)) {
+      goto LABEL_85;
+    }
+    goto LABEL_160;
+  }
+LABEL_159:
+  *((float*)v3 + 73) = v59;
+  v60 = *((float*)a2 + 74);
+  if (!(v60 > -0x1.3880000000000p+13f)) {
+  LABEL_85:
+    v61 = *((float*)a2 + 75);
+    if (!(v61 > -0x1.3880000000000p+13f)) {
+      goto LABEL_86;
+    }
+    goto LABEL_161;
+  }
+LABEL_160:
+  *((float*)v3 + 74) = v60;
+  v61 = *((float*)a2 + 75);
+  if (!(v61 > -0x1.3880000000000p+13f)) {
+  LABEL_86:
+    v62 = *((float*)a2 + 76);
+    if (!(v62 > -0x1.3880000000000p+13f)) {
+      goto LABEL_87;
+    }
+    goto LABEL_162;
+  }
+LABEL_161:
+  *((float*)v3 + 75) = v61;
+  v62 = *((float*)a2 + 76);
+  if (!(v62 > -0x1.3880000000000p+13f)) {
+  LABEL_87:
+    v63 = *((float*)a2 + 77);
+    if (!(v63 > -0x1.3880000000000p+13f)) {
+      goto LABEL_88;
+    }
+    goto LABEL_163;
+  }
+LABEL_162:
+  *((float*)v3 + 76) = v62;
+  v63 = *((float*)a2 + 77);
+  if (!(v63 > -0x1.3880000000000p+13f)) {
+  LABEL_88:
+    v64 = *((float*)a2 + 78);
+    if (!(v64 > -0x1.3880000000000p+13f)) {
+      goto LABEL_89;
+    }
+    goto LABEL_164;
+  }
+LABEL_163:
+  *((float*)v3 + 77) = v63;
+  v64 = *((float*)a2 + 78);
+  if (!(v64 > -0x1.3880000000000p+13f)) {
+  LABEL_89:
+    v65 = *((float*)a2 + 79);
+    if (!(v65 > -0x1.3880000000000p+13f)) {
+      goto LABEL_90;
+    }
+    goto LABEL_165;
+  }
+LABEL_164:
+  *((float*)v3 + 78) = v64;
+  v65 = *((float*)a2 + 79);
+  if (!(v65 > -0x1.3880000000000p+13f)) {
+  LABEL_90:
+    v66 = *((float*)a2 + 80);
+    if (!(v66 > -0x1.3880000000000p+13f)) {
+      goto LABEL_91;
+    }
+    goto LABEL_166;
+  }
+LABEL_165:
+  *((float*)v3 + 79) = v65;
+  v66 = *((float*)a2 + 80);
+  if (!(v66 > -0x1.3880000000000p+13f)) {
+  LABEL_91:
+    v67 = *((float*)a2 + 81);
+    if (!(v67 > -0x1.3880000000000p+13f)) {
+      goto LABEL_92;
+    }
+    goto LABEL_167;
+  }
+LABEL_166:
+  *((float*)v3 + 80) = v66;
+  v67 = *((float*)a2 + 81);
+  if (!(v67 > -0x1.3880000000000p+13f)) {
+  LABEL_92:
+    v68 = *((float*)a2 + 82);
+    if (!(v68 > -0x1.3880000000000p+13f)) {
+      goto LABEL_93;
+    }
+    goto LABEL_168;
+  }
+LABEL_167:
+  *((float*)v3 + 81) = v67;
+  v68 = *((float*)a2 + 82);
+  if (!(v68 > -0x1.3880000000000p+13f)) {
+  LABEL_93:
+    v69 = *((float*)a2 + 83);
+    if (!(v69 > -0x1.3880000000000p+13f)) {
+      goto LABEL_94;
+    }
+    goto LABEL_169;
+  }
+LABEL_168:
+  *((float*)v3 + 82) = v68;
+  v69 = *((float*)a2 + 83);
+  if (!(v69 > -0x1.3880000000000p+13f)) {
+  LABEL_94:
+    v70 = *((float*)a2 + 84);
+    if (!(v70 > -0x1.3880000000000p+13f)) {
+      goto LABEL_95;
+    }
+    goto LABEL_170;
+  }
+LABEL_169:
+  *((float*)v3 + 83) = v69;
+  v70 = *((float*)a2 + 84);
+  if (!(v70 > -0x1.3880000000000p+13f)) {
+  LABEL_95:
+    v71 = *((float*)a2 + 85);
+    if (!(v71 > -0x1.3880000000000p+13f)) {
+      goto LABEL_96;
+    }
+    goto LABEL_171;
+  }
+LABEL_170:
+  *((float*)v3 + 84) = v70;
+  v71 = *((float*)a2 + 85);
+  if (!(v71 > -0x1.3880000000000p+13f)) {
+  LABEL_96:
+    v72 = *((float*)a2 + 86);
+    if (!(v72 > -0x1.3880000000000p+13f)) {
+      goto LABEL_97;
+    }
+    goto LABEL_172;
+  }
+LABEL_171:
+  *((float*)v3 + 85) = v71;
+  v72 = *((float*)a2 + 86);
+  if (!(v72 > -0x1.3880000000000p+13f)) {
+  LABEL_97:
+    v73 = *((float*)a2 + 87);
+    if (!(v73 > -0x1.3880000000000p+13f)) {
+      goto LABEL_98;
+    }
+    goto LABEL_173;
+  }
+LABEL_172:
+  *((float*)v3 + 86) = v72;
+  v73 = *((float*)a2 + 87);
+  if (!(v73 > -0x1.3880000000000p+13f)) {
+  LABEL_98:
+    v74 = *((float*)a2 + 88);
+    if (!(v74 > -0x1.3880000000000p+13f)) {
+      goto LABEL_99;
+    }
+    goto LABEL_174;
+  }
+LABEL_173:
+  *((float*)v3 + 87) = v73;
+  v74 = *((float*)a2 + 88);
+  if (!(v74 > -0x1.3880000000000p+13f)) {
+  LABEL_99:
+    v75 = *((float*)a2 + 89);
+    if (!(v75 > -0x1.3880000000000p+13f)) {
+      goto LABEL_100;
+    }
+    goto LABEL_175;
+  }
+LABEL_174:
+  *((float*)v3 + 88) = v74;
+  v75 = *((float*)a2 + 89);
+  if (!(v75 > -0x1.3880000000000p+13f)) {
+  LABEL_100:
+    v76 = *((float*)a2 + 90);
+    if (!(v76 > -0x1.3880000000000p+13f)) {
+      goto LABEL_101;
+    }
+    goto LABEL_176;
+  }
+LABEL_175:
+  *((float*)v3 + 89) = v75;
+  v76 = *((float*)a2 + 90);
+  if (!(v76 > -0x1.3880000000000p+13f)) {
+  LABEL_101:
+    v77 = *((float*)a2 + 91);
+    if (!(v77 > -0x1.3880000000000p+13f)) {
+      goto LABEL_102;
+    }
+    goto LABEL_177;
+  }
+LABEL_176:
+  *((float*)v3 + 90) = v76;
+  v77 = *((float*)a2 + 91);
+  if (!(v77 > -0x1.3880000000000p+13f)) {
+  LABEL_102:
+    v78 = *((float*)a2 + 92);
+    if (!(v78 > -0x1.3880000000000p+13f)) {
+      goto LABEL_103;
+    }
+    goto LABEL_178;
+  }
+LABEL_177:
+  *((float*)v3 + 91) = v77;
+  v78 = *((float*)a2 + 92);
+  if (!(v78 > -0x1.3880000000000p+13f)) {
+  LABEL_103:
+    v79 = *((_DWORD*)a2 + 93);
+    if (v79 < -9999) {
+      goto LABEL_104;
+    }
+    goto LABEL_179;
+  }
+LABEL_178:
+  *((float*)v3 + 92) = v78;
+  v79 = *((_DWORD*)a2 + 93);
+  if (v79 < -9999) {
+  LABEL_104:
+    v80 = *((float*)a2 + 94);
+    if (!(v80 > -0x1.3880000000000p+13f)) {
+      goto LABEL_105;
+    }
+    goto LABEL_180;
+  }
+LABEL_179:
+  *((_DWORD*)v3 + 93) = v79;
+  v80 = *((float*)a2 + 94);
+  if (!(v80 > -0x1.3880000000000p+13f)) {
+  LABEL_105:
+    v81 = *((float*)a2 + 95);
+    if (!(v81 > -0x1.3880000000000p+13f)) {
+      goto LABEL_106;
+    }
+    goto LABEL_181;
+  }
+LABEL_180:
+  *((float*)v3 + 94) = v80;
+  v81 = *((float*)a2 + 95);
+  if (!(v81 > -0x1.3880000000000p+13f)) {
+  LABEL_106:
+    v82 = *((float*)a2 + 96);
+    if (!(v82 > -0x1.3880000000000p+13f)) {
+      goto LABEL_107;
+    }
+    goto LABEL_182;
+  }
+LABEL_181:
+  *((float*)v3 + 95) = v81;
+  v82 = *((float*)a2 + 96);
+  if (!(v82 > -0x1.3880000000000p+13f)) {
+  LABEL_107:
+    v83 = *((float*)a2 + 97);
+    if (!(v83 > -0x1.3880000000000p+13f)) {
+      goto LABEL_108;
+    }
+    goto LABEL_183;
+  }
+LABEL_182:
+  *((float*)v3 + 96) = v82;
+  v83 = *((float*)a2 + 97);
+  if (!(v83 > -0x1.3880000000000p+13f)) {
+  LABEL_108:
+    v84 = *((float*)a2 + 98);
+    if (!(v84 > -0x1.3880000000000p+13f)) {
+      goto LABEL_109;
+    }
+    goto LABEL_184;
+  }
+LABEL_183:
+  *((float*)v3 + 97) = v83;
+  v84 = *((float*)a2 + 98);
+  if (!(v84 > -0x1.3880000000000p+13f)) {
+  LABEL_109:
+    v85 = *((float*)a2 + 99);
+    if (!(v85 > -0x1.3880000000000p+13f)) {
+      goto LABEL_110;
+    }
+    goto LABEL_185;
+  }
+LABEL_184:
+  *((float*)v3 + 98) = v84;
+  v85 = *((float*)a2 + 99);
+  if (!(v85 > -0x1.3880000000000p+13f)) {
+  LABEL_110:
+    v86 = *((float*)a2 + 100);
+    if (!(v86 > -0x1.3880000000000p+13f)) {
+      goto LABEL_111;
+    }
+    goto LABEL_186;
+  }
+LABEL_185:
+  *((float*)v3 + 99) = v85;
+  v86 = *((float*)a2 + 100);
+  if (!(v86 > -0x1.3880000000000p+13f)) {
+  LABEL_111:
+    v87 = *((_DWORD*)a2 + 101);
+    if (v87 < -9999) {
+      goto LABEL_112;
+    }
+    goto LABEL_187;
+  }
+LABEL_186:
+  *((float*)v3 + 100) = v86;
+  v87 = *((_DWORD*)a2 + 101);
+  if (v87 < -9999) {
+  LABEL_112:
+    v88 = *((_DWORD*)a2 + 102);
+    if (v88 < -9999) {
+      goto LABEL_113;
+    }
+    goto LABEL_188;
+  }
+LABEL_187:
+  *((_DWORD*)v3 + 101) = v87;
+  v88 = *((_DWORD*)a2 + 102);
+  if (v88 < -9999) {
+  LABEL_113:
+    v89 = *((_DWORD*)a2 + 103);
+    if (v89 < -9999) {
+      goto LABEL_114;
+    }
+    goto LABEL_189;
+  }
+LABEL_188:
+  *((_DWORD*)v3 + 102) = v88;
+  v89 = *((_DWORD*)a2 + 103);
+  if (v89 < -9999) {
+  LABEL_114:
+    v90 = *((_DWORD*)a2 + 104);
+    if (v90 < -9999) {
+      goto LABEL_115;
+    }
+    goto LABEL_190;
+  }
+LABEL_189:
+  *((_DWORD*)v3 + 103) = v89;
+  v90 = *((_DWORD*)a2 + 104);
+  if (v90 < -9999) {
+  LABEL_115:
+    v91 = *((_DWORD*)a2 + 105);
+    if (v91 < -9999) {
+      goto LABEL_116;
+    }
+    goto LABEL_191;
+  }
+LABEL_190:
+  *((_DWORD*)v3 + 104) = v90;
+  v91 = *((_DWORD*)a2 + 105);
+  if (v91 < -9999) {
+  LABEL_116:
+    v92 = *((_DWORD*)a2 + 106);
+    if (v92 < -9999) {
+      goto LABEL_117;
+    }
+    goto LABEL_192;
+  }
+LABEL_191:
+  *((_DWORD*)v3 + 105) = v91;
+  v92 = *((_DWORD*)a2 + 106);
+  if (v92 < -9999) {
+  LABEL_117:
+    v93 = *((float*)a2 + 107);
+    if (!(v93 > -0x1.3880000000000p+13f)) {
+      goto LABEL_118;
+    }
+    goto LABEL_193;
+  }
+LABEL_192:
+  *((_DWORD*)v3 + 106) = v92;
+  v93 = *((float*)a2 + 107);
+  if (!(v93 > -0x1.3880000000000p+13f)) {
+  LABEL_118:
+    v94 = *((_DWORD*)a2 + 108);
+    if (v94 < -9999) {
+      goto LABEL_119;
+    }
+    goto LABEL_194;
+  }
+LABEL_193:
+  *((float*)v3 + 107) = v93;
+  v94 = *((_DWORD*)a2 + 108);
+  if (v94 < -9999) {
+  LABEL_119:
+    v95 = *((float*)a2 + 109);
+    if (!(v95 > -0x1.3880000000000p+13f)) {
+      goto LABEL_120;
+    }
+    goto LABEL_195;
+  }
+LABEL_194:
+  *((_DWORD*)v3 + 108) = v94;
+  v95 = *((float*)a2 + 109);
+  if (!(v95 > -0x1.3880000000000p+13f)) {
+  LABEL_120:
+    v96 = *((float*)a2 + 110);
+    if (!(v96 > -0x1.3880000000000p+13f)) {
+      goto LABEL_121;
+    }
+    goto LABEL_196;
+  }
+LABEL_195:
+  *((float*)v3 + 109) = v95;
+  v96 = *((float*)a2 + 110);
+  if (!(v96 > -0x1.3880000000000p+13f)) {
+  LABEL_121:
+    v97 = *((_BYTE*)a2 + 448);
+    v98 = a2[57];
+    v99 = v97 >> 1;
+    if ((v97 & 1) != 0) {
+      v99 = a2[57];
+    }
+    if (v99 == 0) {
+      goto LABEL_124;
+    }
+    goto LABEL_199;
+  }
+LABEL_196:
+  *((float*)v3 + 110) = v96;
+  v97 = *((_BYTE*)a2 + 448);
+  v98 = a2[57];
+  v99 = v97 >> 1;
+  if ((v97 & 1) != 0) {
+    v99 = a2[57];
+  }
+  if (v99 == 0) {
+  LABEL_124:
+    v100 = *((_BYTE*)a2 + 480);
+    v101 = a2[61];
+    v102 = v100 >> 1;
+    if ((v100 & 1) != 0) {
+      v102 = a2[61];
+    }
+    if (v102 == 0) {
+      goto LABEL_127;
+    }
+    goto LABEL_211;
+  }
+LABEL_199:
+  if (v3 != a2) {
+    if ((v3[56] & 1) != 0) {
+      if ((v97 & 1) != 0) {
+        v108 = a2[58];
+      }
+      else {
+        v108 = (__int64)a2 + 449;
+      }
+      result = GameRoutine_a3a260(v3 + 56, v108, v99);
+    }
+    else if ((v97 & 1) != 0) {
+      result = GameRoutine_a3a3a0(v3 + 56, a2[58], v98);
+    }
+    else {
+      v106 = a2[56];
+      v107 = a2[58];
+      v3[57] = a2[57];
+      v3[58] = v107;
+      v3[56] = v106;
+    }
+  }
+  *((_DWORD*)v3 + 118) = *((_DWORD*)a2 + 118);
+  v100 = *((_BYTE*)a2 + 480);
+  v101 = a2[61];
+  v102 = v100 >> 1;
+  if ((v100 & 1) != 0) {
+    v102 = a2[61];
+  }
+  if (v102 == 0) {
+  LABEL_127:
+    v103 = *((_BYTE*)a2 + 512);
+    v104 = a2[65];
+    v105 = v103 >> 1;
+    if ((v103 & 1) != 0) {
+      v105 = a2[65];
+    }
+    if (v105 == 0) {
+      goto LABEL_232;
+    }
+    goto LABEL_223;
+  }
+LABEL_211:
+  if (v3 != a2) {
+    if ((v3[60] & 1) != 0) {
+      if ((v100 & 1) != 0) {
+        v111 = a2[62];
+      }
+      else {
+        v111 = (__int64)a2 + 481;
+      }
+      result = GameRoutine_a3a260(v3 + 60, v111, v102);
+    }
+    else if ((v100 & 1) != 0) {
+      result = GameRoutine_a3a3a0(v3 + 60, a2[62], v101);
+    }
+    else {
+      v109 = a2[60];
+      v110 = a2[62];
+      v3[61] = a2[61];
+      v3[62] = v110;
+      v3[60] = v109;
+    }
+  }
+  *((_DWORD*)v3 + 126) = *((_DWORD*)a2 + 126);
+  v103 = *((_BYTE*)a2 + 512);
+  v104 = a2[65];
+  v105 = v103 >> 1;
+  if ((v103 & 1) != 0) {
+    v105 = a2[65];
+  }
+  if (v105 == 0) {
+  LABEL_232:
+    v114 = *((_DWORD*)a2 + 134);
+    if (v114 < -9999) {
+      goto LABEL_233;
+    }
+    goto LABEL_265;
+  }
+LABEL_223:
+  if (v3 == a2) {
+    goto LABEL_232;
+  }
+  result = v3 + 64;
+  if ((v3[64] & 1) != 0) {
+    if ((v103 & 1) != 0) {
+      v115 = a2[66];
+    }
+    else {
+      v115 = (__int64)a2 + 513;
+    }
+    result = GameRoutine_a3a260(result, v115, v105);
+    goto LABEL_232;
+  }
+  if ((v103 & 1) != 0) {
+    result = GameRoutine_a3a3a0(result, a2[66], v104);
+    v114 = *((_DWORD*)a2 + 134);
+    if (v114 < -9999) {
+    LABEL_233:
+      v116 = *((_DWORD*)a2 + 135);
+      if (v116 < -9999) {
+        goto LABEL_234;
+      }
+      goto LABEL_266;
+    }
+  }
+  else {
+    v112 = a2[64];
+    v113 = a2[66];
+    v3[65] = a2[65];
+    v3[66] = v113;
+    *result = v112;
+    v114 = *((_DWORD*)a2 + 134);
+    if (v114 < -9999) {
+      goto LABEL_233;
+    }
+  }
+LABEL_265:
+  *((_DWORD*)v3 + 134) = v114;
+  v116 = *((_DWORD*)a2 + 135);
+  if (v116 < -9999) {
+  LABEL_234:
+    v117 = *((_DWORD*)a2 + 136);
+    if (v117 < -9999) {
+      goto LABEL_235;
+    }
+    goto LABEL_267;
+  }
+LABEL_266:
+  *((_DWORD*)v3 + 135) = v116;
+  v117 = *((_DWORD*)a2 + 136);
+  if (v117 < -9999) {
+  LABEL_235:
+    v118 = *((_DWORD*)a2 + 137);
+    if (v118 < -9999) {
+      goto LABEL_236;
+    }
+    goto LABEL_268;
+  }
+LABEL_267:
+  *((_DWORD*)v3 + 136) = v117;
+  v118 = *((_DWORD*)a2 + 137);
+  if (v118 < -9999) {
+  LABEL_236:
+    v119 = *((_DWORD*)a2 + 138);
+    if (v119 < -9999) {
+      goto LABEL_237;
+    }
+    goto LABEL_269;
+  }
+LABEL_268:
+  *((_DWORD*)v3 + 137) = v118;
+  v119 = *((_DWORD*)a2 + 138);
+  if (v119 < -9999) {
+  LABEL_237:
+    v120 = *((_DWORD*)a2 + 139);
+    if (v120 < -9999) {
+      goto LABEL_238;
+    }
+    goto LABEL_270;
+  }
+LABEL_269:
+  *((_DWORD*)v3 + 138) = v119;
+  v120 = *((_DWORD*)a2 + 139);
+  if (v120 < -9999) {
+  LABEL_238:
+    v121 = *((_DWORD*)a2 + 140);
+    if (v121 < -9999) {
+      goto LABEL_239;
+    }
+    goto LABEL_271;
+  }
+LABEL_270:
+  *((_DWORD*)v3 + 139) = v120;
+  v121 = *((_DWORD*)a2 + 140);
+  if (v121 < -9999) {
+  LABEL_239:
+    v122 = *((_DWORD*)a2 + 141);
+    if (v122 < -9999) {
+      goto LABEL_240;
+    }
+    goto LABEL_272;
+  }
+LABEL_271:
+  *((_DWORD*)v3 + 140) = v121;
+  v122 = *((_DWORD*)a2 + 141);
+  if (v122 < -9999) {
+  LABEL_240:
+    v123 = *((_DWORD*)a2 + 142);
+    if (v123 < -9999) {
+      goto LABEL_241;
+    }
+    goto LABEL_273;
+  }
+LABEL_272:
+  *((_DWORD*)v3 + 141) = v122;
+  v123 = *((_DWORD*)a2 + 142);
+  if (v123 < -9999) {
+  LABEL_241:
+    v124 = *((_DWORD*)a2 + 143);
+    if (v124 < -9999) {
+      goto LABEL_242;
+    }
+    goto LABEL_274;
+  }
+LABEL_273:
+  *((_DWORD*)v3 + 142) = v123;
+  v124 = *((_DWORD*)a2 + 143);
+  if (v124 < -9999) {
+  LABEL_242:
+    v125 = *((_DWORD*)a2 + 144);
+    if (v125 < -9999) {
+      goto LABEL_243;
+    }
+    goto LABEL_275;
+  }
+LABEL_274:
+  *((_DWORD*)v3 + 143) = v124;
+  v125 = *((_DWORD*)a2 + 144);
+  if (v125 < -9999) {
+  LABEL_243:
+    v126 = *((_DWORD*)a2 + 145);
+    if (v126 < -9999) {
+      goto LABEL_244;
+    }
+    goto LABEL_276;
+  }
+LABEL_275:
+  *((_DWORD*)v3 + 144) = v125;
+  v126 = *((_DWORD*)a2 + 145);
+  if (v126 < -9999) {
+  LABEL_244:
+    v127 = *((_DWORD*)a2 + 146);
+    if (v127 < -9999) {
+      goto LABEL_245;
+    }
+    goto LABEL_277;
+  }
+LABEL_276:
+  *((_DWORD*)v3 + 145) = v126;
+  v127 = *((_DWORD*)a2 + 146);
+  if (v127 < -9999) {
+  LABEL_245:
+    v128 = *((_DWORD*)a2 + 147);
+    if (v128 < -9999) {
+      goto LABEL_246;
+    }
+    goto LABEL_278;
+  }
+LABEL_277:
+  *((_DWORD*)v3 + 146) = v127;
+  v128 = *((_DWORD*)a2 + 147);
+  if (v128 < -9999) {
+  LABEL_246:
+    v129 = *((_DWORD*)a2 + 148);
+    if (v129 < -9999) {
+      goto LABEL_247;
+    }
+    goto LABEL_279;
+  }
+LABEL_278:
+  *((_DWORD*)v3 + 147) = v128;
+  v129 = *((_DWORD*)a2 + 148);
+  if (v129 < -9999) {
+  LABEL_247:
+    v130 = *((_DWORD*)a2 + 149);
+    if (v130 < -9999) {
+      goto LABEL_248;
+    }
+    goto LABEL_280;
+  }
+LABEL_279:
+  *((_DWORD*)v3 + 148) = v129;
+  v130 = *((_DWORD*)a2 + 149);
+  if (v130 < -9999) {
+  LABEL_248:
+    v131 = *((_DWORD*)a2 + 150);
+    if (v131 < -9999) {
+      goto LABEL_249;
+    }
+    goto LABEL_281;
+  }
+LABEL_280:
+  *((_DWORD*)v3 + 149) = v130;
+  v131 = *((_DWORD*)a2 + 150);
+  if (v131 < -9999) {
+  LABEL_249:
+    v132 = *((_DWORD*)a2 + 151);
+    if (v132 < -9999) {
+      goto LABEL_250;
+    }
+    goto LABEL_282;
+  }
+LABEL_281:
+  *((_DWORD*)v3 + 150) = v131;
+  v132 = *((_DWORD*)a2 + 151);
+  if (v132 < -9999) {
+  LABEL_250:
+    v133 = *((_DWORD*)a2 + 152);
+    if (v133 < -9999) {
+      goto LABEL_251;
+    }
+    goto LABEL_283;
+  }
+LABEL_282:
+  *((_DWORD*)v3 + 151) = v132;
+  v133 = *((_DWORD*)a2 + 152);
+  if (v133 < -9999) {
+  LABEL_251:
+    v134 = *((_DWORD*)a2 + 153);
+    if (v134 < -9999) {
+      goto LABEL_252;
+    }
+    goto LABEL_284;
+  }
+LABEL_283:
+  *((_DWORD*)v3 + 152) = v133;
+  v134 = *((_DWORD*)a2 + 153);
+  if (v134 < -9999) {
+  LABEL_252:
+    v135 = *((_DWORD*)a2 + 154);
+    if (v135 < -9999) {
+      goto LABEL_253;
+    }
+    goto LABEL_285;
+  }
+LABEL_284:
+  *((_DWORD*)v3 + 153) = v134;
+  v135 = *((_DWORD*)a2 + 154);
+  if (v135 < -9999) {
+  LABEL_253:
+    v136 = *((_DWORD*)a2 + 155);
+    if (v136 < -9999) {
+      goto LABEL_254;
+    }
+    goto LABEL_286;
+  }
+LABEL_285:
+  *((_DWORD*)v3 + 154) = v135;
+  v136 = *((_DWORD*)a2 + 155);
+  if (v136 < -9999) {
+  LABEL_254:
+    v137 = *((_DWORD*)a2 + 156);
+    if (v137 < -9999) {
+      goto LABEL_255;
+    }
+    goto LABEL_287;
+  }
+LABEL_286:
+  *((_DWORD*)v3 + 155) = v136;
+  v137 = *((_DWORD*)a2 + 156);
+  if (v137 < -9999) {
+  LABEL_255:
+    v138 = *((_DWORD*)a2 + 157);
+    if (v138 < -9999) {
+      goto LABEL_256;
+    }
+    goto LABEL_288;
+  }
+LABEL_287:
+  *((_DWORD*)v3 + 156) = v137;
+  v138 = *((_DWORD*)a2 + 157);
+  if (v138 < -9999) {
+  LABEL_256:
+    v139 = *((_DWORD*)a2 + 158);
+    if (v139 < -9999) {
+      goto LABEL_257;
+    }
+    goto LABEL_289;
+  }
+LABEL_288:
+  *((_DWORD*)v3 + 157) = v138;
+  v139 = *((_DWORD*)a2 + 158);
+  if (v139 < -9999) {
+  LABEL_257:
+    v140 = *((_DWORD*)a2 + 159);
+    if (v140 < -9999) {
+      goto LABEL_258;
+    }
+    goto LABEL_290;
+  }
+LABEL_289:
+  *((_DWORD*)v3 + 158) = v139;
+  v140 = *((_DWORD*)a2 + 159);
+  if (v140 < -9999) {
+  LABEL_258:
+    v141 = *((_DWORD*)a2 + 160);
+    if (v141 < -9999) {
+      goto LABEL_259;
+    }
+    goto LABEL_291;
+  }
+LABEL_290:
+  *((_DWORD*)v3 + 159) = v140;
+  v141 = *((_DWORD*)a2 + 160);
+  if (v141 < -9999) {
+  LABEL_259:
+    v142 = *((_DWORD*)a2 + 161);
+    if (v142 < -9999) {
+      goto LABEL_260;
+    }
+    goto LABEL_292;
+  }
+LABEL_291:
+  *((_DWORD*)v3 + 160) = v141;
+  v142 = *((_DWORD*)a2 + 161);
+  if (v142 < -9999) {
+  LABEL_260:
+    v143 = *((_DWORD*)a2 + 162);
+    if (v143 < -9999) {
+      goto LABEL_261;
+    }
+    goto LABEL_293;
+  }
+LABEL_292:
+  *((_DWORD*)v3 + 161) = v142;
+  v143 = *((_DWORD*)a2 + 162);
+  if (v143 < -9999) {
+  LABEL_261:
+    v144 = *((_DWORD*)a2 + 163);
+    if (v144 < -9999) {
+      goto LABEL_262;
+    }
+    goto LABEL_294;
+  }
+LABEL_293:
+  *((_DWORD*)v3 + 162) = v143;
+  v144 = *((_DWORD*)a2 + 163);
+  if (v144 < -9999) {
+  LABEL_262:
+    v145 = *((_DWORD*)a2 + 164);
+    if (v145 < -9999) {
+      return result;
+    }
+  LABEL_295:
+    *((_DWORD*)v3 + 164) = v145;
+    return result;
+  }
+LABEL_294:
+  *((_DWORD*)v3 + 163) = v144;
+  v145 = *((_DWORD*)a2 + 164);
+  if (v145 >= -9999) {
+    goto LABEL_295;
   }
   return result;
 }

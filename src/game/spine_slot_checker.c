@@ -1186,6 +1186,7 @@ void SpineSlotChecker_1923e00(__int64* a1, __int64* a2, __int64 a3)
     __int64 v99;
     __int64 v100;
     __int64 v101;
+    char gap464_[16];
   } v58_;
 
   *a1 = 0;
@@ -1580,15 +1581,17 @@ __int64 SpineSlotChecker_19244a0(__int64 a1, unsigned __int8 a2)
   const char* v15;
   unsigned __int64 v16;
   __int64 v17;
-  unsigned __int8 v19;
-  _BYTE v20[23];
+  struct {
+    unsigned __int8 v19;
+    _BYTE v20[23];
+  } v19_;
 
-  v20[22] = 0;
-  v19 = 44;
-  *(_QWORD*)&v20[8] = 0x9E83E3A583E3B782LL;
-  *(_QWORD*)&v20[14] = 0xAB83E3BC83E39E83LL;
+  v19_.v20[22] = 0;
+  v19_.v19 = 44;
+  *(_QWORD*)&v19_.v20[8] = 0x9E83E3A583E3B782LL;
+  *(_QWORD*)&v19_.v20[14] = 0xAB83E3BC83E39E83LL;
   v4 = *(unsigned __int8*)(a1 + 32);
-  *(_QWORD*)v20 = 0xE3A482E35F444946LL;
+  *(_QWORD*)v19_.v20 = 0xE3A482E35F444946LL;
   if (v4 == 1) {
     v5 = (const char*)&GameData_1ae9560;
   }
@@ -1598,13 +1601,13 @@ __int64 SpineSlotChecker_19244a0(__int64 a1, unsigned __int8 a2)
     }
     v5 = (const char*)&GameData_1acaad4;
   }
-  GameRoutine_1a09ce0_alt1((__int64)&v19, v5, 3u);
+  GameRoutine_1a09ce0_alt1((__int64)&v19_.v19, v5, 3u);
 LABEL_6:
   v6 = *(unsigned __int8*)(a1 + 34);
   if (v6 <= 3) {
-    GameRoutine_1a09ce0_alt1((__int64)&v19, (&GameData_2110bc0)[v6], 1u);
+    GameRoutine_1a09ce0_alt1((__int64)&v19_.v19, (&GameData_2110bc0)[v6], 1u);
   }
-  v7 = v19;
+  v7 = v19_.v19;
   v8 = *(__int64**)(GameData_21c9f60 + 64);
   v9 = *(__int64**)(GameData_21c9f60 + 72);
   if (v8 == v9) {
@@ -1616,17 +1619,17 @@ LABEL_6:
     goto LABEL_25;
   }
   v10 = a2;
-  if ((v19 & 1) != 0) {
-    v11 = *(_BYTE**)&v20[15];
+  if ((v19_.v19 & 1) != 0) {
+    v11 = *(_BYTE**)&v19_.v20[15];
   }
   else {
-    v11 = v20;
+    v11 = v19_.v20;
   }
-  if ((v19 & 1) != 0) {
-    v12 = *(_QWORD*)&v20[7];
+  if ((v19_.v19 & 1) != 0) {
+    v12 = *(_QWORD*)&v19_.v20[7];
   }
   else {
-    v12 = v19 >> 1;
+    v12 = v19_.v19 >> 1;
   }
   while (1) {
     v13 = *v8;
@@ -1649,13 +1652,14 @@ LABEL_6:
   }
   if ((v7 & 1) != 0) {
   LABEL_25:
-    if (*(_QWORD*)&v20[15] != 0) {
+    if (*(_QWORD*)&v19_.v20[15] != 0) {
       v17 = 128;
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
         v17 = 56;
       }
       nn_mem_StandardAllocator_Free_alt1(
-          *(_QWORD*)fw_memory_g_heap_manager_ptr + v17, *(__int64*)&v20[15]);
+          *(_QWORD*)fw_memory_g_heap_manager_ptr + v17,
+          *(__int64*)&v19_.v20[15]);
     }
   }
   return v13;

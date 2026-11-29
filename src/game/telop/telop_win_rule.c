@@ -74,11 +74,12 @@ void game_telop_TelopWinRule_OnBuild(__int64 a1)
     char v24[15];
     __int64 v25;
   } v24_;
-  struct __attribute__((packed, aligned(8))) {
+  struct __attribute__((packed)) {
     char v26;
     int v27;
+    char gap5_[11];
+    __int64 v28;
   } v26_;
-  __int64 v28;
   struct {
     _QWORD v29[2];
     int* v30;
@@ -196,13 +197,13 @@ LABEL_30:
   v26_.v26 = 6;
   v26_.v27 = 7235927;
   GameRoutine_137ab20_alt1(a1, (__int64)&v26_.v26, v33_.v33);
-  if ((v26_.v26 & 1) != 0 && v28 != 0) {
+  if ((v26_.v26 & 1) != 0 && v26_.v28 != 0) {
     v21 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v21 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v21, v28);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v21, v26_.v28);
   }
   v24_.v23 = 8;
   strcpy(v24_.v24, "Lose");

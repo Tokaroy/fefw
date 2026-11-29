@@ -42,7 +42,7 @@ __int64 GameRoutine_140f750(_QWORD, _QWORD);
 __int64 GameRoutine_1412540(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1462640(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_146df70(__int64 result, __int64);
-__int64 GameRoutine_148cdb0(_QWORD);
+__int64 GameRoutine_148cdb0(_QWORD, __int64, __int64);
 __int64 GameRoutine_7a88a0(_QWORD);
 __int64 ProcClassTrialSeq_8b8140(void);
 __int64 SceneCharacter_14020c0(_QWORD);
@@ -529,14 +529,14 @@ void ProcClassExaminerScene_146c9b0()
     char* v19;
   } v18_;
   _BYTE v20[24];
-  _BYTE v21[25];
-  struct {
-    char gap72_[1];
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    _BYTE v21[25];
     char v22[151];
     char v23;
-    char gap225_[47];
+    char gapb1_[47];
     __int64 v24;
-  } v22_;
+  } v21_;
   __int64 v25;
 
   v0 = GameData_21f3ff8;
@@ -547,13 +547,13 @@ void ProcClassExaminerScene_146c9b0()
   else {
     v2 = *v1;
   }
-  v22_.v22[23] = 0;
-  v22_.v22[135] = 0;
-  v22_.v23 = 0;
-  v22_.v24 = 0;
-  v21[16] = 20;
-  strcpy(v22_.v22, "_D");
-  *(_QWORD*)&v21[17] = 0x335FAC9CE6BA9FE5LL;
+  v21_.v22[23] = 0;
+  v21_.v22[135] = 0;
+  v21_.v23 = 0;
+  v21_.v24 = 0;
+  v21_.v21[16] = 20;
+  strcpy(v21_.v22, "_D");
+  *(_QWORD*)&v21_.v21[17] = 0x335FAC9CE6BA9FE5LL;
   if (v2 != 0) {
     v3 = *(_QWORD*)(v2 + 392);
   }
@@ -576,10 +576,10 @@ void ProcClassExaminerScene_146c9b0()
   }
   v25 = v0;
   SceneCharacterAppearance_140f8e0_alt1((void*)(v20), v18_.v18, &v25);
-  *(_QWORD*)v21 = *(_QWORD*)v20;
-  *(_QWORD*)&v21[8] = *(_QWORD*)&v20[8];
-  GameRoutine_60a020_alt1((__int64)&v21[16], GameData_1af6b35_alt1);
-  v22_.v23 |= 6u;
+  *(_QWORD*)v21_.v21 = *(_QWORD*)v20;
+  *(_QWORD*)&v21_.v21[8] = *(_QWORD*)&v20[8];
+  GameRoutine_60a020_alt1((__int64)&v21_.v21[16], GameData_1af6b35_alt1);
+  v21_.v23 |= 6u;
   v6 = (_QWORD**)GameData_212dce8;
   v20[0] = 38;
   v20[20] = 0;
@@ -617,7 +617,7 @@ void ProcClassExaminerScene_146c9b0()
   memmove_alt1((__int64)v12, (__int64)v9, v11);
 LABEL_22:
   v12[v11] = 0;
-  SceneManager_138c360(v7, (__int64*)v20, v18_.v18, (__int64*)v21);
+  SceneManager_138c360(v7, (__int64*)v20, v18_.v18, (__int64*)v21_.v21);
   if ((v18_.v18[0] & 1) != 0 && v18_.v19 != nullptr) {
     v14 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
@@ -634,21 +634,21 @@ LABEL_22:
     nn_mem_StandardAllocator_Free_alt3(
         *(_QWORD*)fw_memory_g_heap_manager_ptr + v15, *(__int64*)&v20[16]);
   }
-  GameRoutine_a0d9a0_alt1((__int64)v21);
+  GameRoutine_a0d9a0_alt1((__int64)v21_.v21);
   v16 = *v6;
-  v21[23] = 0;
-  v21[0] = 44;
-  *(_QWORD*)&v21[1] = 0x83E39683E3A283E3LL;
-  *(_QWORD*)&v21[9] = 0x5F8883E3B982E3AALL;
-  *(_QWORD*)&v21[15] = 0x93A8E9A6A9E85F88LL;
-  GameHr_138cae0(v16, (__int64)v21);
-  if ((v21[0] & 1) != 0 && *(_QWORD*)&v21[16] != 0) {
+  v21_.v21[23] = 0;
+  v21_.v21[0] = 44;
+  *(_QWORD*)&v21_.v21[1] = 0x83E39683E3A283E3LL;
+  *(_QWORD*)&v21_.v21[9] = 0x5F8883E3B982E3AALL;
+  *(_QWORD*)&v21_.v21[15] = 0x93A8E9A6A9E85F88LL;
+  GameHr_138cae0(v16, (__int64)v21_.v21);
+  if ((v21_.v21[0] & 1) != 0 && *(_QWORD*)&v21_.v21[16] != 0) {
     v17 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v17 = 56;
     }
     nn_mem_StandardAllocator_Free_alt3(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v17, *(__int64*)&v21[16]);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v17, *(__int64*)&v21_.v21[16]);
   }
 }
 
@@ -868,6 +868,7 @@ void ProcClassExaminerScene_146d7c0(__int64 a1)
     __int64 v43;
     __int64 v44;
     __int64 v45;
+    char gap256_[64];
   } v41_;
   float32x4_t v46;
 
@@ -1098,24 +1099,27 @@ void ProcClassExaminerScene_146dd50()
 {
   _QWORD* v0;
   __int64 v1;
-  unsigned __int8 v2;
-  unsigned __int64 v3;
-  _BYTE v4[15];
+  // One record in the original frame.
+  struct __attribute__((packed)) {
+    unsigned __int8 v2;
+    unsigned __int64 v3;
+    _BYTE v4[15];
+  } v2_;
 
-  v2 = 38;
-  v4[11] = 0;
-  *(_DWORD*)&v4[7] = -2004622461;
+  v2_.v2 = 38;
+  v2_.v4[11] = 0;
+  *(_DWORD*)&v2_.v4[7] = -2004622461;
   v0 = *(_QWORD**)GameData_212dce8;
-  v3 = 0xE35F93A8E9A6A9E8LL;
-  *(_QWORD*)v4 = 0x8383E38B83E3A683LL;
-  SceneManager_138c7e0_alt1(v0, &v2);
-  if ((v2 & 1) != 0 && *(_QWORD*)&v4[7] != 0) {
+  v2_.v3 = 0xE35F93A8E9A6A9E8LL;
+  *(_QWORD*)v2_.v4 = 0x8383E38B83E3A683LL;
+  SceneManager_138c7e0_alt1(v0, &v2_.v2);
+  if ((v2_.v2 & 1) != 0 && *(_QWORD*)&v2_.v4[7] != 0) {
     v1 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v1 = 56;
     }
     nn_mem_StandardAllocator_Free_alt3(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v1, *(__int64*)&v4[7]);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v1, *(__int64*)&v2_.v4[7]);
   }
 }
 
@@ -2015,13 +2019,14 @@ void game_facility_anonymous_ProcClassExaminerScene_OnBeginTrialScene_closure0_I
   __int64 v6;
   __int64 v7;
   __int64 v8;
-  char v9;
-  __int64 v10;
-  _BYTE v11[15];
-  struct {
+  // One record in the original frame.
+  struct __attribute__((packed)) {
+    char v9;
+    __int64 v10;
+    _BYTE v11[15];
     __int64 v12;
     __int64 v13;
-  } v12_;
+  } v9_;
 
   if (*GameData_212dcd0 != 0) {
     if ((*(_DWORD*)(*GameData_212dcd0 + 28) &
@@ -2036,41 +2041,41 @@ void game_facility_anonymous_ProcClassExaminerScene_OnBeginTrialScene_closure0_I
   else {
     v2 = 0;
   }
-  v9 = 40;
+  v9_.v9 = 40;
   if (v2 >= (int)ProcOpening_142ea60((__int64)&GameData_1ae755f)) {
-    *(_DWORD*)&v11[8] = -1733564065;
+    *(_DWORD*)&v9_.v11[8] = -1733564065;
     v3 = &GameData_1a8af13;
   }
   else {
-    *(_DWORD*)&v11[8] = -1900157857;
+    *(_DWORD*)&v9_.v11[8] = -1900157857;
     v3 = &GameData_1ac48cb;
   }
   v5 = *v3;
   v4 = v3[1];
   v6 = *(_QWORD*)(a1 + 8);
-  v11[12] = 0;
-  *(_QWORD*)v11 = v4;
-  v10 = v5;
-  SceneEffectManager_1950850((void*)(&v12_.v12), (__int64)&v9, v6, 1u);
-  v7 = v12_.v13;
-  if (v12_.v13 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v12_.v13 + 8),
-                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
+  v9_.v11[12] = 0;
+  *(_QWORD*)v9_.v11 = v4;
+  v9_.v10 = v5;
+  SceneEffectManager_1950850((void*)(&v9_.v12), (__int64)&v9_.v9, v6, 1u);
+  v7 = v9_.v13;
+  if (v9_.v13 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v9_.v13 + 8),
+                                       0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v7 + 16LL))(v7);
     std___1___shared_weak_count___release_weak_alt3(v7);
-    if ((v9 & 1) == 0) {
+    if ((v9_.v9 & 1) == 0) {
       return;
     }
   }
-  else if ((v9 & 1) == 0) {
+  else if ((v9_.v9 & 1) == 0) {
     return;
   }
-  if (*(_QWORD*)&v11[7] != 0) {
+  if (*(_QWORD*)&v9_.v11[7] != 0) {
     v8 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v8 = 56;
     }
     nn_mem_StandardAllocator_Free_alt3(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v8, *(__int64*)&v11[7]);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v8, *(__int64*)&v9_.v11[7]);
   }
 }
 
@@ -2460,15 +2465,12 @@ void game_facility_anonymous_ProcClassExaminerScene_ChangeJobSelectCharacterAppe
   __int64 v61;
   __int64 v62;
   __int64 v63;
-  struct {
+  // One record in the original frame.
+  struct __attribute__((packed)) {
     _QWORD v64[2];
     char* v65;
-  } v64_;
-  struct {
     __int64 (**v66)();
     __int64 v67;
-  } v66_;
-  struct {
     __int64 v68[2];
     __int64 (***v69)();
     char gap88_[8];
@@ -2477,8 +2479,9 @@ void game_facility_anonymous_ProcClassExaminerScene_ChangeJobSelectCharacterAppe
     char v71;
     char gap209_[15];
     char v72;
-  } v68_;
-  _QWORD v73[6];
+    char gap201_[15];
+    _QWORD v73[6];
+  } v64_;
   struct {
     __int64 (**v74)();
     __int64 v75;
@@ -2550,9 +2553,9 @@ void game_facility_anonymous_ProcClassExaminerScene_ChangeJobSelectCharacterAppe
         v23 = *v3;
         v24 = fw_memory_HeapManager_Allocate_alt1(
             *(_QWORD*)fw_memory_g_heap_manager_ptr, 32, 16, 0);
-        v66_.v66 = (__int64 (**)(void))(((char*)0x20LL) + 1);
-        v66_.v67 = 25;
-        v68_.v68[0] = v24;
+        v64_.v66 = (__int64 (**)(void))(((char*)0x20LL) + 1);
+        v64_.v67 = 25;
+        v64_.v68[0] = v24;
         *(_WORD*)(v24 + 24) = 136;
         *(_QWORD*)v24 = 0x81E9AEA8E7B585E5LL;
         *(_QWORD*)(v24 + 8) = 0xA683E35F9E8AE6B8LL;
@@ -2571,13 +2574,13 @@ void game_facility_anonymous_ProcClassExaminerScene_ChangeJobSelectCharacterAppe
             v29 = *(_QWORD*)(v28 + 40);
             v30 = v28 + 25;
             v31 = (*(_BYTE*)(v28 + 24) & 1) != 0 ? v29 : v30;
-            v32 = (__int64 (**)(void))v68_.v68[0];
-            v33 = (unsigned __int64)(unsigned __int8)v66_.v66 >> 1;
-            if (((unsigned __int8)v66_.v66 & 1) != 0) {
-              v33 = v66_.v67;
+            v32 = (__int64 (**)(void))v64_.v68[0];
+            v33 = (unsigned __int64)(unsigned __int8)v64_.v66 >> 1;
+            if (((unsigned __int8)v64_.v66 & 1) != 0) {
+              v33 = v64_.v67;
             }
             else {
-              v32 = (__int64 (**)(void))((char*)&v66_.v66 + 1);
+              v32 = (__int64 (**)(void))((char*)&v64_.v66 + 1);
             }
             v76_.v76 = v32;
             v76_.v77 = v33;
@@ -2592,7 +2595,7 @@ void game_facility_anonymous_ProcClassExaminerScene_ChangeJobSelectCharacterAppe
           }
           v35 = (__int64*)fw_memory_g_heap_manager_ptr;
           a1 = v63;
-          if (((unsigned __int8)v66_.v66 & 1) == 0) {
+          if (((unsigned __int8)v64_.v66 & 1) == 0) {
           LABEL_59:
             if (v27 == 0) {
               goto LABEL_104;
@@ -2624,17 +2627,17 @@ void game_facility_anonymous_ProcClassExaminerScene_ChangeJobSelectCharacterAppe
                     (atomic_ullong* volatile)(v74_.v75 + 8), 1u,
                     memory_order_relaxed);
               }
-              v68_.v68[0] = v39;
-              v66_.v66 = GameData_2041530;
-              v66_.v67 = v27;
-              v68_.v69 = &v66_.v66;
+              v64_.v68[0] = v39;
+              v64_.v66 = GameData_2041530;
+              v64_.v67 = v27;
+              v64_.v69 = &v64_.v66;
               GameRoutine_1400c40_alt1(v27, (__int64*)&v76_.v76, 1,
-                                       (__int64)&v66_.v66);
-              if (v68_.v69 == &v66_.v66) {
+                                       (__int64)&v64_.v66);
+              if (v64_.v69 == &v64_.v66) {
                 v61 = 4;
               }
               else {
-                if (v68_.v69 == nullptr) {
+                if (v64_.v69 == nullptr) {
                 LABEL_116:
                   v62 = v76_.v77;
                   a1 = v63;
@@ -2659,7 +2662,7 @@ void game_facility_anonymous_ProcClassExaminerScene_ChangeJobSelectCharacterAppe
                 }
                 v61 = 5;
               }
-              ((__int64 (*)(__int64))(*v68_.v69)[v61])((__int64)v68_.v69);
+              ((__int64 (*)(__int64))(*v64_.v69)[v61])((__int64)v64_.v69);
               goto LABEL_116;
             }
             v42 = *v3;
@@ -2667,35 +2670,35 @@ void game_facility_anonymous_ProcClassExaminerScene_ChangeJobSelectCharacterAppe
             *(_QWORD*)v43 = 0x81E9AEA8E7B585E5LL;
             *(_QWORD*)(v43 + 8) = 0xA683E35F9E8AE6B8LL;
             *(_QWORD*)(v43 + 16) = 0x83E38383E38B83E3LL;
-            v66_.v66 = (__int64 (**)(void))(((char*)0x20LL) + 1);
-            v66_.v67 = 25;
-            v68_.v68[0] = v43;
+            v64_.v66 = (__int64 (**)(void))(((char*)0x20LL) + 1);
+            v64_.v67 = 25;
+            v64_.v68[0] = v43;
             *(_WORD*)(v43 + 24) = 136;
-            SceneManager_138c7e0_alt1(v42, (unsigned __int8*)&v66_.v66);
-            if (((unsigned __int8)v66_.v66 & 1) != 0 && v68_.v68[0] != 0) {
+            SceneManager_138c7e0_alt1(v42, (unsigned __int8*)&v64_.v66);
+            if (((unsigned __int8)v64_.v66 & 1) != 0 && v64_.v68[0] != 0) {
               v44 = 128;
               if (*(_QWORD*)(*v35 + 200) == 0) {
                 v44 = 56;
               }
-              nn_mem_StandardAllocator_Free_alt3(*v35 + v44, v68_.v68[0]);
+              nn_mem_StandardAllocator_Free_alt3(*v35 + v44, v64_.v68[0]);
             }
-            v68_.v70 = 0;
-            v68_.v71 = 0;
-            v68_.v72 = 0;
-            v73[4] = 0;
-            LOBYTE(v68_.v68[0]) = 20;
-            strcpy((char*)&v68_.v68[1] + 1, "_D");
-            *(__int64*)((char*)v68_.v68 + 1) = 0x335FAC9CE6BA9FE5LL;
+            v64_.v70 = 0;
+            v64_.v71 = 0;
+            v64_.v72 = 0;
+            v64_.v73[4] = 0;
+            LOBYTE(v64_.v68[0]) = 20;
+            strcpy((char*)&v64_.v68[1] + 1, "_D");
+            *(__int64*)((char*)v64_.v68 + 1) = 0x335FAC9CE6BA9FE5LL;
             v46 = v74_.v74;
             v45 = v74_.v75;
             if (v74_.v75 != 0) {
               atomic_fetch_add_explicit((atomic_ullong* volatile)(v74_.v75 + 8),
                                         1u, memory_order_relaxed);
             }
-            v66_.v66 = v46;
-            v66_.v67 = v45;
-            GameRoutine_60a020_alt1((__int64)v68_.v68, GameData_1adf9ca_alt1);
-            v68_.v72 |= 3u;
+            v64_.v66 = v46;
+            v64_.v67 = v45;
+            GameRoutine_60a020_alt1((__int64)v64_.v68, GameData_1adf9ca_alt1);
+            v64_.v72 |= 3u;
             v47 = *v6;
             if (*v6 != 0) {
               v48 = *(unsigned int*)(v47 + 20);
@@ -2715,7 +2718,7 @@ void game_facility_anonymous_ProcClassExaminerScene_ChangeJobSelectCharacterAppe
             v76_.v76 = GameData_20415b0;
             v76_.v77 = v47;
             v76_.v79 = (__int64*)&v76_.v76;
-            GameRoutine_138ff80(&v76_.v76, v73);
+            GameRoutine_138ff80(&v76_.v76, v64_.v73);
             if (v76_.v79 == (__int64*)&v76_.v76) {
               v50 = 32;
             }
@@ -2763,7 +2766,7 @@ void game_facility_anonymous_ProcClassExaminerScene_ChangeJobSelectCharacterAppe
                 v56[v55] = 0;
                 SceneManager_138c360_alt1(v51, (unsigned __int8*)&v76_.v76,
                                           (__int64)v64_.v64,
-                                          (__int64)&v66_.v66);
+                                          (__int64)&v64_.v66);
                 if ((v64_.v64[0] & 1) != 0 && v64_.v65 != nullptr) {
                   v58 = 128;
                   if (*(_QWORD*)(*v35 + 200) == 0) {
@@ -2779,7 +2782,7 @@ void game_facility_anonymous_ProcClassExaminerScene_ChangeJobSelectCharacterAppe
                   }
                   nn_mem_StandardAllocator_Free_alt3(*v35 + v59, v76_.v78);
                 }
-                GameRoutine_a0d9a0_alt1((__int64)&v66_.v66);
+                GameRoutine_a0d9a0_alt1((__int64)&v64_.v66);
                 goto LABEL_103;
               }
             }
@@ -2787,12 +2790,12 @@ void game_facility_anonymous_ProcClassExaminerScene_ChangeJobSelectCharacterAppe
             goto LABEL_92;
           }
         }
-        if (v68_.v68[0] != 0) {
+        if (v64_.v68[0] != 0) {
           v36 = 128;
           if (*(_QWORD*)(*v35 + 200) == 0) {
             v36 = 56;
           }
-          nn_mem_StandardAllocator_Free_alt3(*v35 + v36, v68_.v68[0]);
+          nn_mem_StandardAllocator_Free_alt3(*v35 + v36, v64_.v68[0]);
           a1 = v63;
         }
         goto LABEL_59;
@@ -2919,24 +2922,28 @@ void ProcClassExaminerScene_146ff00(__int64 a1)
 void ProcClassExaminerScene_Unknown18()
 {
   __int64 v0;
-  char v1;
-  unsigned __int64 v2;
-  __int16 v3;
-  char v4;
-  __int64 v5;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    char v1;
+    unsigned __int64 v2;
+    __int16 v3;
+    char v4;
+    char gapc_[4];
+    __int64 v5;
+  } v1_;
 
-  v4 = 0;
-  v1 = 20;
-  v3 = -27736;
-  v2 = 0xE9A6A9E85F4D4742LL;
-  GameRoutine_1487cc0_alt1((__int64)&v1, 0x13F000000LL);
-  if ((v1 & 1) != 0 && v5 != 0) {
+  v1_.v4 = 0;
+  v1_.v1 = 20;
+  v1_.v3 = -27736;
+  v1_.v2 = 0xE9A6A9E85F4D4742LL;
+  GameRoutine_1487cc0_alt1((__int64)&v1_.v1, 0x13F000000LL);
+  if ((v1_.v1 & 1) != 0 && v1_.v5 != 0) {
     v0 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v0 = 56;
     }
     nn_mem_StandardAllocator_Free_alt3(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v0, v5);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v0, v1_.v5);
   }
 }
 
@@ -3059,13 +3066,15 @@ __int64 game_facility_anonymous_ProcClassExaminerScene_LoadJobSelectCharacter()
     __int64 v27[2];
     char* v28;
   } v27_;
-  __int64 v29[2];
-  _BYTE v30[9];
-  struct {
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v29[2];
+    _BYTE v30[9];
     char v31[151];
     char v32;
-  } v31_;
-  _QWORD v33[6];
+    char gapb1_[15];
+    _QWORD v33[6];
+  } v29_;
   struct {
     __int64 v34;
     __int64 v35;
@@ -3093,36 +3102,36 @@ __int64 game_facility_anonymous_ProcClassExaminerScene_LoadJobSelectCharacter()
   GameRoutine_1389160((__int64)v23_.v23, (__int64)v2, v3);
   v4 = (_QWORD**)GameData_212dce8;
   GameHr_138a920(*(_QWORD*)GameData_212dce8, (__int64)v23_.v23);
-  HIBYTE(v29[0]) = 0;
-  LOBYTE(v29[0]) = 12;
-  *(_DWORD*)((char*)v29 + 1) = -374953496;
-  *(_WORD*)((char*)v29 + 5) = -27736;
-  GameHr_19513c0((unsigned __int8*)v29);
-  if ((v29[0] & 1) != 0 && *(_QWORD*)v30 != 0) {
+  HIBYTE(v29_.v29[0]) = 0;
+  LOBYTE(v29_.v29[0]) = 12;
+  *(_DWORD*)((char*)v29_.v29 + 1) = -374953496;
+  *(_WORD*)((char*)v29_.v29 + 5) = -27736;
+  GameHr_19513c0((unsigned __int8*)v29_.v29);
+  if ((v29_.v29[0] & 1) != 0 && *(_QWORD*)v29_.v30 != 0) {
     v5 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v5 = 56;
     }
     nn_mem_StandardAllocator_Free_alt3(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v5, *(__int64*)v30);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v5, *(__int64*)v29_.v30);
   }
   if (GameData_21f3ff8 != 0) {
     v6 = *(_QWORD***)(GameData_21f3ff8 + 48);
     if (*(_QWORD***)(GameData_21f3ff8 + 56) != v6) {
       v7 = *v6;
       if (*v6 != nullptr) {
-        v31_.v31[23] = 0;
-        v31_.v31[135] = 0;
-        v31_.v32 = 0;
-        v33[4] = 0;
-        v30[0] = 20;
-        strcpy(v31_.v31, "_D");
-        *(_QWORD*)&v30[1] = 0x335FAC9CE6BA9FE5LL;
+        v29_.v31[23] = 0;
+        v29_.v31[135] = 0;
+        v29_.v32 = 0;
+        v29_.v33[4] = 0;
+        v29_.v30[0] = 20;
+        strcpy(v29_.v31, "_D");
+        *(_QWORD*)&v29_.v30[1] = 0x335FAC9CE6BA9FE5LL;
         ProcClassExaminerScene_146f010_alt1(&v34_.v34, v7);
-        v29[0] = v34_.v34;
-        v29[1] = v34_.v35;
-        GameRoutine_60a020_alt1((__int64)v30, GameData_1adf9ca_alt1);
-        v31_.v32 |= 2u;
+        v29_.v29[0] = v34_.v34;
+        v29_.v29[1] = v34_.v35;
+        GameRoutine_60a020_alt1((__int64)v29_.v30, GameData_1adf9ca_alt1);
+        v29_.v32 |= 2u;
         v8 = GameData_21f3ff8;
         if (GameData_21f3ff8 != 0) {
           v9 = *(unsigned int*)(GameData_21f3ff8 + 20);
@@ -3141,7 +3150,7 @@ __int64 game_facility_anonymous_ProcClassExaminerScene_LoadJobSelectCharacter()
         v34_.v37 = &v34_.v34;
         v34_.v34 = (__int64)GameData_2041630;
         v34_.v35 = v8;
-        GameRoutine_138ff80(&v34_.v34, v33);
+        GameRoutine_138ff80(&v34_.v34, v29_.v33);
         if (v34_.v37 == &v34_.v34) {
           v11 = 32;
         }
@@ -3188,7 +3197,7 @@ __int64 game_facility_anonymous_ProcClassExaminerScene_LoadJobSelectCharacter()
           if (v16 == 0) {
           LABEL_30:
             v18[v17] = 0;
-            SceneManager_138c360(v12, &v34_.v34, v27_.v27, v29);
+            SceneManager_138c360(v12, &v34_.v34, v27_.v27, v29_.v29);
             if ((v27_.v27[0] & 1) != 0 && v27_.v28 != nullptr) {
               v20 = 128;
               if (*(_QWORD*)(*v13 + 200) == 0) {
@@ -3203,7 +3212,7 @@ __int64 game_facility_anonymous_ProcClassExaminerScene_LoadJobSelectCharacter()
               }
               nn_mem_StandardAllocator_Free_alt3(*v13 + v21, v34_.v36);
             }
-            GameRoutine_a0d9a0_alt1((__int64)v29);
+            GameRoutine_a0d9a0_alt1((__int64)v29_.v29);
             goto LABEL_41;
           }
         }
@@ -3230,24 +3239,28 @@ LABEL_41:
 void ProcClassExaminerScene_Unknown2()
 {
   __int64 v0;
-  char v1;
-  unsigned __int64 v2;
-  __int16 v3;
-  char v4;
-  __int64 v5;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    char v1;
+    unsigned __int64 v2;
+    __int16 v3;
+    char v4;
+    char gapc_[4];
+    __int64 v5;
+  } v1_;
 
-  v4 = 0;
-  v1 = 20;
-  v3 = -27736;
-  v2 = 0xE9A6A9E85F4D4742LL;
-  GameRoutine_1487cc0_alt1((__int64)&v1, 0x13F000000LL);
-  if ((v1 & 1) != 0 && v5 != 0) {
+  v1_.v4 = 0;
+  v1_.v1 = 20;
+  v1_.v3 = -27736;
+  v1_.v2 = 0xE9A6A9E85F4D4742LL;
+  GameRoutine_1487cc0_alt1((__int64)&v1_.v1, 0x13F000000LL);
+  if ((v1_.v1 & 1) != 0 && v1_.v5 != 0) {
     v0 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v0 = 56;
     }
     nn_mem_StandardAllocator_Free_alt3(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v0, v5);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v0, v1_.v5);
   }
 }
 
@@ -4002,7 +4015,8 @@ game_facility_anonymous_ProcClassExaminerScene_SetJobSelectCharacterCameraMotion
           return result;
         }
       }
-      return GameRoutine_148cdb0(*(_QWORD*)(*(_QWORD*)(result + 8) + 296LL));
+      return GameRoutine_148cdb0(*(_QWORD*)(*(_QWORD*)(result + 8) + 296LL), v1,
+                                 (__int64)&GameData_1adf9ca);
     }
   }
   return result;

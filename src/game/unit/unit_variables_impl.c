@@ -437,6 +437,7 @@ __int64 UnitVariables_931520(__int64 result, __int64* a2, int a3)
   struct {
     char* v85;
     char* v86;
+    char gap16_[8];
   } v85_;
 
   if (*(_BYTE*)result == 0) {

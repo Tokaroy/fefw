@@ -4222,13 +4222,15 @@ __int64 game_map_DeployData_TargetEnumerate_lambda1_Invoke(__int64 a1, int* a2,
   _QWORD* v14;
   __int64* v15;
   __int64 v16;
-  char v17;
-  char v18;
-  char v19;
-  __int16 v20;
-  char v21;
-  __int16 v22;
-  int v23;
+  struct __attribute__((packed)) {
+    char v17;
+    char v18;
+    char v19;
+    __int16 v20;
+    char v21;
+    __int16 v22;
+    int v23;
+  } v17_;
 
   {
     v3 = *(__int64***)(a1 + 8);
@@ -4246,18 +4248,18 @@ __int64 game_map_DeployData_TargetEnumerate_lambda1_Invoke(__int64 a1, int* a2,
     v6 = **(_QWORD**)(a1 + 16);
     __asm__ volatile("" ::"r"(v6));
   }
-  v17 = 0;
-  v23 = 0;
-  v21 = 0;
-  v22 = -1;
-  v20 = 9;
+  v17_.v17 = 0;
+  v17_.v23 = 0;
+  v17_.v21 = 0;
+  v17_.v22 = -1;
+  v17_.v20 = 9;
   if (v6 != 0) {
-    v22 = (*(__int64 (**)(__int64))(*(_QWORD*)v6 + 32LL))(v6);
+    v17_.v22 = (*(__int64 (**)(__int64))(*(_QWORD*)v6 + 32LL))(v6);
     (*(void (**)(__int64))(*(_QWORD*)v6 + 56LL))(v6);
     (*(void (**)(__int64))(*(_QWORD*)v6 + 64LL))(v6);
   }
-  v18 = v4;
-  v19 = v5;
+  v17_.v18 = v4;
+  v17_.v19 = v5;
   if (**v3 == 0) {
     v12 = (_QWORD*)fw_memory_HeapManager_Allocate_alt1(
         *(_QWORD*)fw_memory_g_heap_manager_ptr, 12368, 16, 0);
@@ -4283,15 +4285,15 @@ __int64 game_map_DeployData_TargetEnumerate_lambda1_Invoke(__int64 a1, int* a2,
       std___1___shared_weak_count___release_weak_alt1(v16);
     }
   }
-  v7 = v18;
-  v8 = v19;
+  v7 = v17_.v18;
+  v8 = v17_.v19;
   {
     v9 = **v3;
     __asm__ volatile("" ::"r"(v9));
   }
-  *(_DWORD*)(v9 + 12336) |= v23;
+  *(_DWORD*)(v9 + 12336) |= v17_.v23;
   v10 = GameRoutine_8450e0_alt2(v9, v7, v8);
-  return GameRoutine_844950_alt1((__int64)v10, (__int64)&v17);
+  return GameRoutine_844950_alt1((__int64)v10, (__int64)&v17_.v17);
 }
 
 __int64 game_map_DeployData_TargetEnumerate_lambda2_Invoke(__int64 result,

@@ -1312,52 +1312,57 @@ void SceneCameraWorkUpdater_14531a0(__int64 a1, __int64 a2)
   float v55;
   float32x4_t v56;
   float32x4_t v57;
-  float32x4_t v58;
+  struct __attribute__((packed)) {
+    float32x4_t v58;
+    char gap16_[8];
+    float32x4_t v60;
+    __int128 v61;
+    __int128 v62;
+    __int64 v63;
+    __int64 v64;
+    __int64 v65;
+    __int64 v66;
+    __int64 v67;
+    int v68;
+    __int64 v69;
+    char v70;
+    char v71;
+    char gap126_[2];
+    __int64 v72;
+    int v73;
+    char gap140_[12];
+    __int64 v74;
+    __int64 v75;
+    __int64 v76;
+    __int64 v77;
+    __int64 v78;
+    __int64 v79;
+    __int64 v80;
+    __int64 v81;
+    __int64 v82;
+    __int64 v83;
+    __int64 v84;
+    __int64 v85;
+    __int64 v87;
+    __int64 v88;
+    __int64 v89;
+    __int64 v90;
+    __int64 v91;
+    __int64 v92;
+    __int64 v93;
+    __int64 v94;
+    __int64 v95;
+    __int64 v96;
+    __int64 v97;
+    __int64 v98;
+    __int64 v99;
+    __int64 v100;
+    __int64 v101;
+    __int64 v102;
+    __int64 v103;
+  } v58_;
   __int128 v59;
-  float32x4_t v60;
-  __int128 v61;
-  __int128 v62;
-  __int64 v63;
-  __int64 v64;
-  __int64 v65;
-  __int64 v66;
-  __int64 v67;
-  int v68;
-  __int64 v69;
-  char v70;
-  char v71;
-  __int64 v72;
-  int v73;
-  __int64 v74;
-  __int64 v75;
-  __int64 v76;
-  __int64 v77;
-  __int64 v78;
-  __int64 v79;
-  __int64 v80;
-  __int64 v81;
-  __int64 v82;
-  __int64 v83;
-  __int64 v84;
-  __int64 v85;
   __int64 v86;
-  __int64 v87;
-  __int64 v88;
-  __int64 v89;
-  __int64 v90;
-  __int64 v91;
-  __int64 v92;
-  __int64 v93;
-  __int64 v94;
-  __int64 v95;
-  __int64 v96;
-  __int64 v97;
-  __int64 v98;
-  __int64 v99;
-  __int64 v100;
-  __int64 v101;
-  __int64 v102;
-  __int64 v103;
 
   v3 = (__int64*)(a1 + 192);
   v2 = *(_QWORD*)(a1 + 192);
@@ -1402,10 +1407,10 @@ void SceneCameraWorkUpdater_14531a0(__int64 a1, __int64 a2)
   v16 = *(_QWORD*)((char*)((__int128*)0x10LL) + (_QWORD)v14);
   v17 = *(_QWORD*)((char*)((__int128*)0x10LL) + (_QWORD)v14 + 8);
   *(_QWORD*)(a1 + 420) = 0;
-  v63 = 1065353216;
-  v64 = 0x100000000LL;
-  v65 = 0x4248000041D80000LL;
-  v66 = 0x41C0000042100000LL;
+  v58_.v63 = 1065353216;
+  v58_.v64 = 0x100000000LL;
+  v58_.v65 = 0x4248000041D80000LL;
+  v58_.v66 = 0x41C0000042100000LL;
   *(float*)(a1 + 236) = v13;
   v18 = *(_QWORD*)((char*)((char*)0x20LL) + (_QWORD)v14);
   v19 = *(_QWORD*)((char*)((char*)0x20LL) + (_QWORD)v14 + 8);
@@ -1415,72 +1420,72 @@ void SceneCameraWorkUpdater_14531a0(__int64 a1, __int64 a2)
   *(float*)(a1 + 428) = v13;
   *(_DWORD*)(a1 + 336) = 0;
   *(_DWORD*)(a1 + 432) = 0;
-  v68 = 0;
-  v73 = 0;
-  v67 = 0x4110000041800000LL;
-  v72 = 1092616192;
+  v58_.v68 = 0;
+  v58_.v73 = 0;
+  v58_.v67 = 0x4110000041800000LL;
+  v58_.v72 = 1092616192;
   v20 = *v14;
   v21 = v14[1];
   v23 = *(__int64*)((char*)&(*(__int64 (*)[2])0x28LL)[1] + (_QWORD)v14);
   v22 = *(__int64*)((char*)&(*(__int64 (*)[2])0x28LL)[2] + (_QWORD)v14);
-  v76 = v16;
-  v77 = v17;
-  v78 = v18;
-  v79 = v19;
+  v58_.v76 = v16;
+  v58_.v77 = v17;
+  v58_.v78 = v18;
+  v58_.v79 = v19;
   v25 = *(__int64*)((char*)&(*(__int64 (*)[2])0x28LL)[1] + (_QWORD)v15);
   v24 = *(__int64*)((char*)&(*(__int64 (*)[2])0x28LL)[2] + (_QWORD)v15);
   v26 = *v15;
-  v74 = v20;
-  v75 = v21;
-  v80 = v23;
-  v81 = v22;
+  v58_.v74 = v20;
+  v58_.v75 = v21;
+  v58_.v80 = v23;
+  v58_.v81 = v22;
   v27 = *(__int64*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)v15);
   v29 = *(_QWORD*)((char*)((__int128*)0x10LL) + (_QWORD)v15);
   v28 = *(_QWORD*)((char*)((__int128*)0x10LL) + (_QWORD)v15 + 8);
-  v84 = *(__int64*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)v15 + 8);
-  v85 = v28;
+  v58_.v84 = *(__int64*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)v15 + 8);
+  v58_.v85 = v28;
   v30 = *v15;
   v31 = v15[1];
   v33 = *(_QWORD*)((char*)((char*)0x20LL) + (_QWORD)v15);
   v32 = *(_QWORD*)((char*)((char*)0x20LL) + (_QWORD)v15 + 8);
-  v90 = v26;
-  v91 = v27;
-  v82 = v30;
-  v83 = v31;
+  v58_.v90 = v26;
+  v58_.v91 = v27;
+  v58_.v82 = v30;
+  v58_.v83 = v31;
   v34 = *(__int64*)((char*)(*(__int64 (*)[2])0x28LL) + (_QWORD)v15);
-  v88 = *(__int64*)((char*)&(*(__int64 (*)[2])0x28LL)[1] + (_QWORD)v15);
-  v89 = v24;
+  v58_.v88 = *(__int64*)((char*)&(*(__int64 (*)[2])0x28LL)[1] + (_QWORD)v15);
+  v58_.v89 = v24;
   v36 = *(_QWORD*)((char*)((__int128*)0x10LL) + (_QWORD)v15 + 8);
   v35 = *(_QWORD*)((char*)((__int128*)0x10LL) + (_QWORD)v15 + 16);
   v37 = *(__int64*)((char*)((_UNKNOWN**)0x38LL) + (_QWORD)v15);
-  v94 = v33;
-  v95 = v34;
+  v58_.v94 = v33;
+  v58_.v95 = v34;
   v86 = v35;
-  v87 = v32;
-  v92 = v29;
-  v93 = v36;
-  v96 = v25;
-  v97 = v37;
-  v70 = 1;
+  v58_.v87 = v32;
+  v58_.v92 = v29;
+  v58_.v93 = v36;
+  v58_.v96 = v25;
+  v58_.v97 = v37;
+  v58_.v70 = 1;
   v59 = GameData_1a83090;
-  v60 = (__typeof__(v60)){0};
-  v61 = GameData_1a83610;
-  v62 = (__typeof__(v62)){0};
-  v101 = 0;
-  v102 = 0;
-  v98 = 0;
-  v69 = 0x469C40003DCCCCCDLL;
-  v71 = 1;
-  v103 = 1023;
-  v99 = 1023;
-  v100 = 0;
-  v58 = COERCE_AS(float32x4_t, (unsigned __int64)(GameData_212e438 + 16));
+  v58_.v60 = (__typeof__(v58_.v60)){0};
+  v58_.v61 = GameData_1a83610;
+  v58_.v62 = (__typeof__(v58_.v62)){0};
+  v58_.v101 = 0;
+  v58_.v102 = 0;
+  v58_.v98 = 0;
+  v58_.v69 = 0x469C40003DCCCCCDLL;
+  v58_.v71 = 1;
+  v58_.v103 = 1023;
+  v58_.v99 = 1023;
+  v58_.v100 = 0;
+  v58_.v58 = COERCE_AS(float32x4_t, (unsigned __int64)(GameData_212e438 + 16));
   v38 = *(_QWORD*)(a2 + 40);
   if (v38 != 0) {
     SceneCameraWorkUpdater_1453690(&v57, *(const char**)(v38 + 8),
                                    (const char**)(a2 + 48),
                                    (const char**)(a2 + 56));
-    wld_a7fda0_alt1((__int64)&v58, LANES128(v57).n128_u64[0]);
+    wld_a7fda0_alt1((__int64)&v58_.v58, LANES128(v57).n128_u64[0]);
     v39 = LANES128(v57).n128_u64[1];
     if (LANES128(v57).n128_u64[1] == 0) {
       goto LABEL_16;
@@ -1507,7 +1512,7 @@ void SceneCameraWorkUpdater_14531a0(__int64 a1, __int64 a2)
       if (v45 != 0) {
         atomic_fetch_add_explicit((atomic_ullong* volatile)(v45 + 8), 1u,
                                   memory_order_relaxed);
-        wld_a7fda0_alt1((__int64)&v58, v44);
+        wld_a7fda0_alt1((__int64)&v58_.v58, v44);
         if (atomic_fetch_add((atomic_ullong* volatile)(v45 + 8),
                              0xFFFFFFFFFFFFFFFFLL) == 0) {
           (*(void (**)(__int64))(*(_QWORD*)v45 + 16LL))(v45);
@@ -1515,14 +1520,14 @@ void SceneCameraWorkUpdater_14531a0(__int64 a1, __int64 a2)
         }
       }
       else {
-        wld_a7fda0_alt1((__int64)&v58, v44);
+        wld_a7fda0_alt1((__int64)&v58_.v58, v44);
       }
-      v56 = v60;
+      v56 = v58_.v60;
       game_13f9460_alt1((void*)(&v57), &v56);
       v55 = *(float*)(*(_QWORD*)v40 + 128LL);
-      v60 = v57;
-      *((float*)&v63 + 1) = *((float*)&v63 + 1) - v55;
-      gfx_render_b3aee0(&v58);
+      v58_.v60 = v57;
+      *((float*)&v58_.v63 + 1) = *((float*)&v58_.v63 + 1) - v55;
+      gfx_render_b3aee0(&v58_.v58);
     }
   }
   if (atomic_fetch_add((atomic_ullong* volatile)(v39 + 8),
@@ -1534,17 +1539,17 @@ LABEL_16:
   v57 = COERCE_AS(float32x4_t, v59);
   StateMoveTo_d42860_alt1(v3, (__int64*)&v57);
   SceneCameraWorkUpdater_1456360_alt1(v6);
-  v57 = v60;
+  v57 = v58_.v60;
   StateMoveTo_d42860_alt1(v8, (__int64*)&v57);
   SceneCameraWorkUpdater_1456360_alt1(v3 + 11);
-  LANES128(v57).n128_u32[0] = v65;
+  LANES128(v57).n128_u32[0] = v58_.v65;
   AnimCtrlModule_a78450_alt1(v11, &v57);
   SceneCameraWorkUpdater_14567a0_alt1(v3 + 23);
-  v46 = v100;
-  LANES128(v58).n128_u64[0] = (unsigned __int64)(GameData_212e740[0] + 2);
-  if (v100 != 0) {
-    v47 = v101;
-    if (v100 == v101) {
+  v46 = v58_.v100;
+  LANES128(v58_.v58).n128_u64[0] = (unsigned __int64)(GameData_212e740[0] + 2);
+  if (v58_.v100 != 0) {
+    v47 = v58_.v101;
+    if (v58_.v100 == v58_.v101) {
       goto LABEL_23;
     }
     do {
@@ -1555,9 +1560,9 @@ LABEL_16:
       }
       v47 -= 24;
     } while (v47 != v46);
-    v101 = v46;
-    v46 = v100;
-    if (v100 != 0) {
+    v58_.v101 = v46;
+    v46 = v58_.v100;
+    if (v58_.v100 != 0) {
     LABEL_23:
       v49 = 128;
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
@@ -1570,9 +1575,9 @@ LABEL_16:
   v50 = *(_QWORD*)(a2 + 24);
   v51 = *(const char****)(v50 + 8);
   for (i = *(const char****)(v50 + 16); v51 != i; v51 += 3) {
-    SceneCameraWorkUpdater_1453690(&v58, (*v51)[1], v51[1], v51[2]);
-    v53 = (float32x4_t*)LANES128(v58).n128_u64[0];
-    v57 = *(float32x4_t*)(LANES128(v58).n128_u64[0] + 16);
+    SceneCameraWorkUpdater_1453690(&v58_.v58, (*v51)[1], v51[1], v51[2]);
+    v53 = (float32x4_t*)LANES128(v58_.v58).n128_u64[0];
+    v57 = *(float32x4_t*)(LANES128(v58_.v58).n128_u64[0] + 16);
     StateMoveTo_d42860_alt1(v3, (__int64*)&v57);
     SceneCameraWorkUpdater_1456360_alt1(v6);
     v57 = v53[2];
@@ -1581,10 +1586,10 @@ LABEL_16:
     LANES128(v57).n128_u32[0] = LANES128(v53[6]).n128_u32[0];
     AnimCtrlModule_a78450_alt1(v11, &v57);
     SceneCameraWorkUpdater_14567a0_alt1(v3 + 23);
-    v54 = LANES128(v58).n128_i64[1];
-    if (LANES128(v58).n128_u64[1] != 0 &&
+    v54 = LANES128(v58_.v58).n128_i64[1];
+    if (LANES128(v58_.v58).n128_u64[1] != 0 &&
         atomic_fetch_add(
-            (atomic_ullong* volatile)(LANES128(v58).n128_u64[1] + 8),
+            (atomic_ullong* volatile)(LANES128(v58_.v58).n128_u64[1] + 8),
             0xFFFFFFFFFFFFFFFFLL) == 0) {
       (*(void (**)(__int64))(*(_QWORD*)v54 + 16LL))(v54);
       std___1___shared_weak_count___release_weak_alt1(v54);

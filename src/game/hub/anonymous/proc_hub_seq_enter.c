@@ -1498,16 +1498,20 @@ __int64 ProcHubSeqEnter_916950(__int64 result)
     __int64 v24;
   } v23_;
   // One record in the original frame.
-  struct __attribute__((packed, aligned(16))) {
+  struct __attribute__((packed)) {
     float v25;
     char v26;
+    char gap5_[11];
+    char v29;
+    char gap17_[3];
+    char v30;
+    char gap21_[3];
+    char v31;
+    char gap25_[3];
+    int v32;
   } v25_;
   char v27;
   char v28;
-  char v29;
-  char v30;
-  char v31;
-  int v32;
 
   v1 = *(_QWORD*)(*GameData_212d458[0] + 80);
   if (v1 != 0) {
@@ -1581,11 +1585,11 @@ __int64 ProcHubSeqEnter_916950(__int64 result)
       }
       v27 = 0;
       v28 = 0;
-      v29 = 0;
-      v30 = 0;
-      v31 = 0;
+      v25_.v29 = 0;
+      v25_.v30 = 0;
+      v25_.v31 = 0;
       v25_.v25 = v21;
-      v32 = 1065353216;
+      v25_.v32 = 1065353216;
       v25_.v26 = 1;
       result = GameRoutine_d20140(v19, &v25_.v25);
       if (atomic_fetch_add(v12, 0xFFFFFFFFFFFFFFFFLL) == 0) {

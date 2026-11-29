@@ -55,18 +55,19 @@ __int64 NamingRideMenuItem_Unknown25(__int64 a1)
     unsigned __int64 v25;
     char* v26;
   } v24_;
-  struct {
+  struct __attribute__((packed)) {
     _QWORD v27[2];
     __int64 v28;
+    __int64 v29;
+    __int64 v30;
+    __int64 v31;
+    __int64 v32;
+    __int64 v33;
+    char v34;
+    char gap65_[3];
+    __int64 v35;
+    char v36;
   } v27_;
-  __int64 v29;
-  __int64 v30;
-  __int64 v31;
-  __int64 v32;
-  __int64 v33;
-  char v34;
-  __int64 v35;
-  char v36;
   // One record in the original frame.
   struct __attribute__((packed, aligned(8))) {
     _QWORD v37[2];
@@ -90,15 +91,15 @@ __int64 NamingRideMenuItem_Unknown25(__int64 a1)
   } v37_;
 
   (*(void (**)(__int64, __int64))(*(_QWORD*)a1 + 328LL))(a1, 2);
-  v34 = 0;
-  v32 = 0;
-  v33 = 0;
-  v30 = 0;
-  v31 = 0;
-  v35 = 0;
+  v27_.v34 = 0;
+  v27_.v32 = 0;
+  v27_.v33 = 0;
+  v27_.v30 = 0;
+  v27_.v31 = 0;
+  v27_.v35 = 0;
   v2 = *(_QWORD**)game_g_game_setting_ptr;
-  v36 = 0;
-  HIDWORD(v35) = 8;
+  v27_.v36 = 0;
+  HIDWORD(v27_.v35) = 8;
   v3 = *msg_MessageManager_instance__ptr[0];
   v37_.v41 = -1;
   v37_.v42 = -1;
@@ -120,7 +121,7 @@ __int64 NamingRideMenuItem_Unknown25(__int64 a1)
   v37_.v40 = 0xFFFF0008FFFF0007LL;
   v27_.v28 =
       GameRoutine_a4dbe0(v3, "MID_CharaMaking_Swkbd_Header", 0, v37_.v37);
-  v29 = strlen(v27_.v28);
+  v27_.v29 = strlen(v27_.v28);
   v4 = GameData_212cf88[0];
   v27_.v27[0] = GameRoutine_9312c0(
       *(_QWORD*)(*(_QWORD*)(*(_QWORD*)GameData_212cf88[0] + 8LL) + 120LL) +

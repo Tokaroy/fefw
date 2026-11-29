@@ -279,6 +279,7 @@ bool ReplacementFile_a11400(__int64 a1, const char* a2, __int64 a3, int a4)
   struct {
     __int64 v233;
     __int64 v234;
+    char gap16_[8];
   } v233_;
   int v235;
   __int64 v236;
@@ -292,12 +293,10 @@ bool ReplacementFile_a11400(__int64 a1, const char* a2, __int64 a3, int a4)
   struct {
     __int64 v242;
     unsigned __int64 v243;
-  } v242_;
-  struct {
     _QWORD* v244;
     __int64 v245;
     int v246;
-  } v244_;
+  } v242_;
   // The emplace returns its node in x0 and the inserted flag in x1.
   unsigned __int128 v247;
 
@@ -1014,15 +1013,15 @@ bool ReplacementFile_a11400(__int64 a1, const char* a2, __int64 a3, int a4)
         if ((a4 & 1) != 0) {
           v139 = *(unsigned __int64***)(a1 + 56);
           v140 = *(unsigned __int64***)(a1 + 64);
-          v244_.v244 = nullptr;
-          v244_.v245 = 0;
+          v242_.v244 = nullptr;
+          v242_.v245 = 0;
           v242_.v242 = 0;
           v242_.v243 = 0;
-          v244_.v246 = 1065353216;
+          v242_.v246 = 1065353216;
           if (v139 != v140) {
             do {
               v145 = *v139;
-              if (v242_.v243 != 0 && v244_.v245 != 0) {
+              if (v242_.v243 != 0 && v242_.v245 != 0) {
                 v147 = *v145;
                 v148 = v242_.v243 - 1;
                 if ((v242_.v243 & (v242_.v243 - 1)) != 0) {
@@ -1111,10 +1110,10 @@ bool ReplacementFile_a11400(__int64 a1, const char* a2, __int64 a3, int a4)
                   *v157 = v142;
                 }
                 else {
-                  v158 = v244_.v244;
-                  v244_.v244 = (_QWORD*)v142;
+                  v158 = v242_.v244;
+                  v242_.v244 = (_QWORD*)v142;
                   *(_QWORD*)v142 = v158;
-                  *(_QWORD*)(v156 + 8 * v143) = &v244_.v244;
+                  *(_QWORD*)(v156 + 8 * v143) = &v242_.v244;
                   if (*(_QWORD*)v142 != 0) {
                     v159 = *(_QWORD*)(*(_QWORD*)v142 + 8LL);
                     if ((v150 & v151) != 0) {
@@ -1128,7 +1127,7 @@ bool ReplacementFile_a11400(__int64 a1, const char* a2, __int64 a3, int a4)
                     *(_QWORD*)(v242_.v242 + 8 * v159) = v142;
                   }
                 }
-                ++v244_.v245;
+                ++v242_.v245;
               }
             LABEL_220:
               ++v139;
@@ -1322,8 +1321,8 @@ bool ReplacementFile_a11400(__int64 a1, const char* a2, __int64 a3, int a4)
             }
             nn_mem_StandardAllocator_Free_alt1(*v10 + v203, v165);
           }
-          v204 = v244_.v244;
-          if (v244_.v244 != nullptr) {
+          v204 = v242_.v244;
+          if (v242_.v244 != nullptr) {
             do {
               v205 = (_QWORD*)*v204;
               if (*(_QWORD*)(*v10 + 200) != 0) {

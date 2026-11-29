@@ -121,7 +121,8 @@ _QWORD* game_menu_ExchangeNumDialog_CreateBindExchange(
     if (v20 != 0) {
       if (v20 == a7) {
         *(_QWORD*)(v19 + 272) = v19 + 240;
-        (*(void (**)(__int64))(*(_QWORD*)v20 + 24LL))(v20);
+        (*(void (**)(_QWORD*, __int64))(*(_QWORD*)v20 + 24LL))(
+            v20, (__int64)(v19 + 240));
       }
       else {
         *(_QWORD*)(v19 + 272) =
@@ -729,12 +730,15 @@ game_menu_ExchangeNumDialog_CreateBindExchange_lambda0_Invoke(__int64 a1)
   __int64 v9;
   __int64 v10;
   int v11;
-  __int64 v13;
+  struct {
+    __int64 v13;
+    char gap8_[4];
+  } v13_;
   _BYTE v14[200];
 
   snd_Fade_Fade_10c830(v14, 0.0f);
-  snd_play_ff2d0((void*)(&v13), "SE_SYS_Decide_L_Next", "SE_SYS_Decide_L_Next",
-                 v14, 0, 65537, 0, 0.0f, 1.0f);
+  snd_play_ff2d0((void*)(&v13_.v13), "SE_SYS_Decide_L_Next",
+                 "SE_SYS_Decide_L_Next", v14, 0, 65537, 0, 0.0f, 1.0f);
   snd_Fade_Destroy_Fade(v14);
   v2 = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 8) + 232LL) + 8LL);
   v3 = (*(__int64 (**)(__int64))(*(_QWORD*)v2 + 40LL))(v2);

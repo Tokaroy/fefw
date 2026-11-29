@@ -33,7 +33,7 @@ __int64 strstr(const char*, const char*);
 __int64 ui_LayoutAccessor_FindPane(__int64*, __int64);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
 __int64 ui_LayoutAccessor_SetPaneVisible(__int64 result, __int64, char);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* game_util_Format(const char*, ...);
 extern _UNKNOWN* GameData_212c188;
 extern _UNKNOWN* GameData_212c190;
@@ -53,7 +53,7 @@ extern char* GameData_204d200[10];
 float ui_LayoutAccessor_SetPaneTranslate(__int64*, __int64, __int64);
 int __cxa_guard_acquire(__int64);
 int memcmp(__int64, __int64, unsigned __int64);
-unsigned __int64 Registration_18d7920(__int64);
+unsigned __int64 Registration_18d7920(__int64, __int64, unsigned __int64);
 unsigned __int64 strlen(const char*);
 unsigned int* game_gmap_SpotMgr_FindSpot(unsigned int* result);
 void* game_97b2f0(__int64);
@@ -71,7 +71,7 @@ __int64 game_templates_a54440(__int64 a1, __int64 a2, __int64 a3,
                               unsigned __int64 a4, _QWORD* a5);
 float game_templates_a56600(float32x2_t* a1, float* a2, float32x4_t* a3,
                             float32x4_t a4, float a5, float a6);
-__int64* game_templates_14a5400(__int64 a1, __int64 a2);
+unsigned __int128 game_templates_14a5400(__int64 a1, __int64 a2);
 __int64 game_templates_15704e0(__int64 a1, int* a2, __int64 a3, _DWORD** a4);
 __int64 game_templates_1570b30(__int64* a1, __int64 a2);
 void game_templates_167fe20(__int64 a1, __int64 a2);
@@ -1438,7 +1438,7 @@ LABEL_21:
   return result;
 }
 
-__int64* game_templates_14a5400(__int64 a1, __int64 a2)
+unsigned __int128 game_templates_14a5400(__int64 a1, __int64 a2)
 {
 
 #pragma clang fp contract(off)
@@ -1545,7 +1545,7 @@ __int64* game_templates_14a5400(__int64 a1, __int64 a2)
               if (v22 == v8) {
                 v23 = (v21 & 1) != 0 ? v15[4] : (__int64)v15 + 17;
                 if (memcmp(v23, v7, v8) == 0) {
-                  return v15;
+                  return (unsigned __int64)v15;
                 }
               }
             }
@@ -1569,7 +1569,7 @@ __int64* game_templates_14a5400(__int64 a1, __int64 a2)
             if (v18 == v8) {
               v19 = (v17 & 1) != 0 ? v15[4] : (__int64)v15 + 17;
               if (memcmp(v19, v7, v8) == 0) {
-                return v15;
+                return (unsigned __int64)v15;
               }
             }
           }
@@ -1788,7 +1788,7 @@ LABEL_42:
     }
   }
   ++*(_QWORD*)(a1 + 24);
-  return v3;
+  return (unsigned __int64)v3 | (unsigned __int128)1 << 64;
 }
 
 __int64 game_templates_15704e0(__int64 a1, int* a2, __int64 a3, _DWORD** a4)
@@ -2586,7 +2586,7 @@ __int64 game_templates_1570b30(__int64* a1, __int64 a2)
   v65_.v83 = 8;
   v65_.v69 = -65529;
   v65_.v70 = -65528;
-  v5 = GameRoutine_a4dbe0(v4, "MID_BtlMenu_Transport", 0);
+  v5 = GameRoutine_a4dbe0(v4, "MID_BtlMenu_Transport", 0, &v65_.v65);
   if (v5 != nullptr) {
     v6 = (__int64)v5;
     v7 = ui_LayoutAccessor_FindTextBox(a1, (__int64)"T_Txt");
@@ -2662,6 +2662,7 @@ void game_templates_167fe20(__int64 a1, __int64 a2)
   struct {
     __int64* v53;
     __int64 v54;
+    char gap16_[8];
   } v53_;
   __int64 v55;
 
@@ -2966,7 +2967,7 @@ __attribute__((swiftcall)) void game_templates_18d7c60(PSEUDO_X8 x8_,
   }
   v11 = a3 - v10;
   v12 = a2 + v10;
-  v13 = Registration_18d7920(a1);
+  v13 = Registration_18d7920(a1, v12, v11);
   if ((v13 & 1) == 0) {
     if (a3 >= 0xFFFFFFFFFFFFFFF7LL) {
       goto LABEL_75;
@@ -3010,7 +3011,7 @@ __attribute__((swiftcall)) void game_templates_18d7c60(PSEUDO_X8 x8_,
     v51_.v51[0] = v55_.v55;
     v51_.v51[1] = 256;
     v63_.v63[0] = "{}{}";
-    v63_.v63[1] = "";
+    v63_.v63[1] = (__typeof__(v63_.v63[1]))((const char*)v63_.v63[0] + 4);
     v55_.v56 = v55_.v55;
     v61_.v61[0] = 0;
     v61_.v62 = 0;
@@ -3123,7 +3124,7 @@ LABEL_46:
   v51_.v51[1] = 256;
   v37 = v33 >> 1;
   v63_.v63[0] = "{}:/{}";
-  v63_.v63[1] = "";
+  v63_.v63[1] = (__typeof__(v63_.v63[1]))((const char*)v63_.v63[0] + 6);
   v55_.v56 = v55_.v55;
   v61_.v61[0] = 0;
   v61_.v62 = 0;

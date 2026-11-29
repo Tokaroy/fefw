@@ -185,7 +185,7 @@ void gfxa_1993840(__int64 a1)
   __int64 v160;
   __int64 v161;
   __int64 v162;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     __int64 v163;
     _QWORD v164[5];
     __int128 v165;
@@ -854,7 +854,7 @@ __int64 gfxa_1994460(__int64 result)
   unsigned __int64 v119;
   __int64 v120;
   unsigned __int64 v121;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     __int64 v122;
     _QWORD v123[5];
     __int128 v124;

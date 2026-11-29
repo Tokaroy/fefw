@@ -3289,8 +3289,10 @@ _DWORD* game_map_1a01b50(float a1, float a2, __int64 a3, __int64 a4, __int64 a5,
   float v23;
   float v24;
   int v25;
-  __int64 v26;
-  _DWORD* v27;
+  struct {
+    __int64 v26;
+    _DWORD* v27;
+  } v26_;
 
   result = *(_DWORD**)(a4 + 8);
   if (result != nullptr) {
@@ -3299,15 +3301,15 @@ _DWORD* game_map_1a01b50(float a1, float a2, __int64 a3, __int64 a4, __int64 a5,
       v14 = result;
       result = *(_DWORD**)a4;
       if (*(_QWORD*)a4 != 0) {
-        LayoutAccessor_1560070((void*)(&v26), result, a5);
-        result = v27;
-        if (v27 != nullptr) {
-          v15 = std___1___shared_weak_count_lock(v27);
-          v16 = v26;
-          result = v27;
-          if (v27 != nullptr) {
-            result =
-                (_DWORD*)std___1___shared_weak_count___release_weak_alt1(v27);
+        LayoutAccessor_1560070((void*)(&v26_.v26), result, a5);
+        result = v26_.v27;
+        if (v26_.v27 != nullptr) {
+          v15 = std___1___shared_weak_count_lock(v26_.v27);
+          v16 = v26_.v26;
+          result = v26_.v27;
+          if (v26_.v27 != nullptr) {
+            result = (_DWORD*)std___1___shared_weak_count___release_weak_alt1(
+                v26_.v27);
           }
           if (v15 != 0 && v16 != 0) {
             result = (_DWORD*)ui_LayoutAccessor_FindPane(v16, "MapChip_Unit");
@@ -3328,8 +3330,8 @@ _DWORD* game_map_1a01b50(float a1, float a2, __int64 a3, __int64 a4, __int64 a5,
                   result = X8CALL_X0(
                       _QWORD*, (*(__attribute__((swiftcall)) void (**)(
                                    PSEUDO_X8, void*))(*(_QWORD*)result + 32LL))(
-                                   (void*)&v26, (void*)result));
-                  LOWORD(v21) = v26;
+                                   (void*)&v26_.v26, (void*)result));
+                  LOWORD(v21) = v26_.v26;
                   v22 = *((float*)v17 + 20);
                   v23 = (float)v21;
                   *((_BYTE*)v17 + 88) |= 0x10u;

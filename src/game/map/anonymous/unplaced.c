@@ -482,15 +482,20 @@ void game_map_anonymous_73e2a0(__int64* a1, __int64* a2, unsigned __int16 a3,
     _QWORD* v201;
   } v199_;
   __int128 v202;
-  _QWORD v203[17];
-  int v204;
-  char v205;
-  int v206;
-  __int128 v207;
-  __int64 v208;
-  int v209;
-  char v210;
-  __int64 v211;
+  // One record in the original frame, a std::function self pointer at +0x20.
+  struct __attribute__((packed)) {
+    _QWORD v203[17];
+    int v204;
+    char v205;
+    char gap141_[3];
+    int v206;
+    __int128 v207;
+    __int64 v208;
+    int v209;
+    char v210;
+    char gap177_[7];
+    __int64 v211;
+  } v203_;
   unsigned __int16 v212;
   int v219;
   struct {
@@ -499,7 +504,6 @@ void game_map_anonymous_73e2a0(__int64* a1, __int64* a2, unsigned __int16 a3,
     int v221;
     int v222;
   } v220_;
-  // One record in the original frame, a std::function self pointer at +0x20.
   struct {
     __int128 v213;
     __int64 v214;
@@ -522,18 +526,18 @@ void game_map_anonymous_73e2a0(__int64* a1, __int64* a2, unsigned __int16 a3,
     while (1) {
       v14 = *v11;
       v199_.v200 = 0;
-      v211 = 0;
+      v203_.v211 = 0;
       v212 = v6;
-      v209 = 0;
-      v210 = 0;
-      v204 = 0;
-      v203[0] = game_map_TRoute_vtable;
+      v203_.v209 = 0;
+      v203_.v210 = 0;
+      v203_.v204 = 0;
+      v203_.v203[0] = game_map_TRoute_vtable;
       v199_.v201 = nullptr;
       v202 = (__typeof__(v202)){0};
-      v206 = 1;
+      v203_.v206 = 1;
       v199_.v199[0] = v14;
       v199_.v199[1] = 0;
-      v205 = 9;
+      v203_.v205 = 9;
       if (v14 == 0) {
         v17 = v6;
         goto LABEL_20;
@@ -591,11 +595,11 @@ void game_map_anonymous_73e2a0(__int64* a1, __int64* a2, unsigned __int16 a3,
       }
     LABEL_20:
       v18 = *(_BYTE*)(v14 + 48);
-      v209 = 0;
-      v210 = 0;
-      v204 = 0;
-      v206 = 1;
-      v205 = v18;
+      v203_.v209 = 0;
+      v203_.v210 = 0;
+      v203_.v204 = 0;
+      v203_.v206 = 1;
+      v203_.v205 = v18;
       if (v220_.v221 != 0) {
         *(_QWORD*)&v202 = __PAIR64__(v8, v9);
         v19 = v9;
@@ -898,27 +902,27 @@ void game_map_anonymous_73e2a0(__int64* a1, __int64* a2, unsigned __int16 a3,
               v194[1344] = v61 - 8;
             }
           }
-          v210 = 0;
-          v204 = 0;
-          v209 = 0;
-          *(_QWORD*)&v207 = v202;
-          v208 = v202;
-          *((_QWORD*)&v207 + 1) = v202;
-          IRoute_750a00_alt1((__int64)v203, DWORD2(v202), DWORD3(v202));
-          if (v204 < 1) {
+          v203_.v210 = 0;
+          v203_.v204 = 0;
+          v203_.v209 = 0;
+          *(_QWORD*)&v203_.v207 = v202;
+          v203_.v208 = v202;
+          *((_QWORD*)&v203_.v207 + 1) = v202;
+          IRoute_750a00_alt1((__int64)v203_.v203, DWORD2(v202), DWORD3(v202));
+          if (v203_.v204 < 1) {
             v73 = 0;
           }
           else {
-            v70 = DWORD1(v207);
-            v71 = v207;
+            v70 = DWORD1(v203_.v207);
+            v71 = v203_.v207;
             v72 = 0;
             v73 = 0;
             do {
-              v75 = *((unsigned __int8*)&v203[1] + v72);
-              v76 = v211;
-              if (v211 == 0) {
+              v75 = *((unsigned __int8*)&v203_.v203[1] + v72);
+              v76 = v203_.v211;
+              if (v203_.v211 == 0) {
                 v76 = *GameData_212ce88[0];
-                v211 = *GameData_212ce88[0];
+                v203_.v211 = *GameData_212ce88[0];
               }
               v74 = (char*)GameData_212cf50 + v75;
               v71 += *v74;
@@ -929,9 +933,9 @@ void game_map_anonymous_73e2a0(__int64* a1, __int64* a2, unsigned __int16 a3,
                    1) != 0) {
                 v73 = v72;
               }
-            } while (v72 < v204);
+            } while (v72 < v203_.v204);
           }
-          GameRoutine_74f280_alt1((__int64)v203, v73);
+          GameRoutine_74f280_alt1((__int64)v203_.v203, v73);
           v8 = a5;
           v11 = v191;
           v78 = v194[1347];
@@ -965,8 +969,8 @@ void game_map_anonymous_73e2a0(__int64* a1, __int64* a2, unsigned __int16 a3,
             v194[1344] = v81 - 8;
           }
         }
-        if (v204 >= 1) {
-          v202 = v207;
+        if (v203_.v204 >= 1) {
+          v202 = v203_.v207;
           goto LABEL_131;
         }
       }

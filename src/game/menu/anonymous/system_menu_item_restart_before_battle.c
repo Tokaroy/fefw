@@ -103,7 +103,10 @@ game_menu_anonymous_SystemMenuItem_RestartBeforeBattle_ACall_closure_Invoke(
   __int64 v1;
   __int64 v2;
   __int64 v3;
-  __int64 v5;
+  struct {
+    __int64 v5;
+    char gap8_[4];
+  } v5_;
   _BYTE v6[200];
 
   if (*(_DWORD*)(game_GameRestartData_unknown_ + 1756) == 0) {
@@ -126,8 +129,8 @@ game_menu_anonymous_SystemMenuItem_RestartBeforeBattle_ACall_closure_Invoke(
     }
   }
   snd_Fade_Fade_10c830(v6, 0.0f);
-  snd_play_ff2d0((void*)(&v5), "SE_SYS_Decide_H_Light", "SE_SYS_Decide_H_Light",
-                 v6, 0, 65537, 0, 0.0f, 1.0f);
+  snd_play_ff2d0((void*)(&v5_.v5), "SE_SYS_Decide_H_Light",
+                 "SE_SYS_Decide_H_Light", v6, 0, 65537, 0, 0.0f, 1.0f);
   snd_Fade_Destroy_Fade(v6);
   return 13;
 }

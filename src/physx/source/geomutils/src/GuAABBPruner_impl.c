@@ -55,12 +55,12 @@ __int64 physx_Gu_AABBPruner_commit(__int64 result)
   __int64 v35;
   unsigned int v36;
   __int64 v37;
-  unsigned __int64 v38;
-  __int64 v39;
-  __int64 v40;
-  int v41;
-  __int64 v42;
-  __int64 v43;
+  struct {
+    unsigned __int64 v38;
+    __int64 v39;
+    __int64 v40;
+    int v41;
+  } v38_;
 
   v1 = *(_DWORD*)(result + 280);
   v2 = result;
@@ -183,7 +183,6 @@ __int64 physx_Gu_AABBPruner_commit(__int64 result)
         "static actor was added, removed or moved, and P"
         "xSceneQueryDesc::staticStructure is set to eSTATIC_AABB_TREE.");
   }
-  v43 = v42;
   v25 = *(_QWORD*)(v2 + 40);
   if (v25 != 0) {
     physx_Gu_AABBTree_Destroy_AABBTree(*(_QWORD*)(v2 + 40));
@@ -193,8 +192,8 @@ __int64 physx_Gu_AABBPruner_commit(__int64 result)
   }
   v27 = *(_DWORD*)(v2 + 304);
   if (v27 != 0) {
-    v28 = PxGetBroadcastAllocator(&v38);
-    if ((_BYTE)v38 != 0) {
+    v28 = PxGetBroadcastAllocator(&v38_.v38);
+    if ((_BYTE)v38_.v38 != 0) {
       v29 = "static const char "
             "*physx::PxReflectionAllocator<physx::Gu::AABBTree>::getName(bool) "
             "[T = physx::Gu::AABBTree]";
@@ -209,16 +208,16 @@ __int64 physx_Gu_AABBPruner_commit(__int64 result)
     physx_Gu_AABBTree_AABBTree();
     v31 = *(_DWORD*)(v2 + 296);
     *(_QWORD*)(v2 + 40) = v30;
-    v39 = v2 + 312;
-    v40 = 0;
-    v38 = __PAIR64__(v27, v31);
-    v41 = *(_DWORD*)(v2 + 300);
-    v32 = physx_Gu_AABBTree_build(v30, &v38, v2 + 8);
-    v33 = v40;
+    v38_.v39 = v2 + 312;
+    v38_.v40 = 0;
+    v38_.v38 = __PAIR64__(v27, v31);
+    v38_.v41 = *(_DWORD*)(v2 + 300);
+    v32 = physx_Gu_AABBTree_build(v30, &v38_.v38, v2 + 8);
+    v33 = v38_.v40;
     v34 = v32;
-    v38 = 0;
-    v39 = 0;
-    if (v40 != 0) {
+    v38_.v38 = 0;
+    v38_.v39 = 0;
+    if (v38_.v40 != 0) {
       v35 = PxGetBroadcastAllocator(0);
       (*(void (**)(__int64, __int64))(*(_QWORD*)v35 + 24LL))(v35, v33);
     }

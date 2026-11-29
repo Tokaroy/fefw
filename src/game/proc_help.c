@@ -146,7 +146,10 @@ __int64 ProcHelp_18b0790(__int64 a1)
   __int64 v6;
   unsigned int v7;
   __int64 result;
-  __int64 v9;
+  struct {
+    __int64 v9;
+    char gap8_[4];
+  } v9_;
   _BYTE v10[200];
 
   v2 = *(_QWORD*)(a1 + 168);
@@ -185,8 +188,8 @@ __int64 ProcHelp_18b0790(__int64 a1)
     }
   }
   snd_Fade_Fade_10c830(v10, 0.0f);
-  snd_play_ff2d0((void*)(&v9), "SE_SYS_Help_Open", "SE_SYS_Help_Open", v10, 0,
-                 65537, 0, 0.0f, 1.0f);
+  snd_play_ff2d0((void*)(&v9_.v9), "SE_SYS_Help_Open", "SE_SYS_Help_Open", v10,
+                 0, 65537, 0, 0.0f, 1.0f);
   result = snd_Fade_Destroy_Fade(v10);
   if ((*(_BYTE*)(a1 + 196) & 1) == 0) {
     result = GameRoutine_1553130(10);
@@ -203,7 +206,10 @@ __int64 ProcHelp_18b0bd0(__int64 a1)
   _BYTE* v4;
   __int64 v5;
   __int64 result;
-  __int64 v7;
+  struct {
+    __int64 v7;
+    char gap8_[4];
+  } v7_;
   _BYTE v8[200];
 
   v2 = *(_QWORD*)(a1 + 168);
@@ -231,8 +237,8 @@ __int64 ProcHelp_18b0bd0(__int64 a1)
     }
   }
   snd_Fade_Fade_10c830(v8, 0.0f);
-  snd_play_ff2d0((void*)(&v7), "SE_SYS_Help_Close", "SE_SYS_Help_Close", v8, 0,
-                 65537, 0, 0.0f, 1.0f);
+  snd_play_ff2d0((void*)(&v7_.v7), "SE_SYS_Help_Close", "SE_SYS_Help_Close", v8,
+                 0, 65537, 0, 0.0f, 1.0f);
   result = snd_Fade_Destroy_Fade(v8);
   if (*(_BYTE*)(a1 + 196) == 1) {
     result = GameRoutine_1553220(*(unsigned int*)(a1 + 192));

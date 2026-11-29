@@ -87,7 +87,7 @@ __int64 updateMassAndInertia(__int64 a1, float* a2, unsigned int a3, int* a4,
   __int64 v22;
   __int64 v23;
   void (*v24)(__int64, __int64, float);
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     int v26;
     __int64 v27;
     int v28;

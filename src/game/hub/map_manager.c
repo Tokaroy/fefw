@@ -208,7 +208,7 @@ void game_hub_MapManager_Load(__int64 a1, int a2, __int64 a3)
   __int64 v81;
   __int64 v82;
   __int64 v83;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     char gap0_[16];
     _BYTE v84[18];
     char gap34_[14];

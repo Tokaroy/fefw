@@ -437,11 +437,14 @@ __int64 ReportDialog_16a93e0(__int64 a1)
 
 __int64 ReportDialog_16a9540(__int64 a1)
 {
-  __int64 v3;
+  struct {
+    __int64 v3;
+    char gap8_[4];
+  } v3_;
   _BYTE v4[200];
 
   snd_Fade_Fade_10c830(v4, 0.0f);
-  snd_play_ff2d0((void*)(&v3), "SE_SYS_Decide_M", "SE_SYS_Decide_M", v4, 0,
+  snd_play_ff2d0((void*)(&v3_.v3), "SE_SYS_Decide_M", "SE_SYS_Decide_M", v4, 0,
                  65537, 0, 0.0f, 1.0f);
   snd_Fade_Destroy_Fade(v4);
   GameRoutine_65a020(*(_QWORD*)(a1 + 8));
@@ -461,12 +464,15 @@ __int64 game_menu_ReportDialog_CreateBindSuspend_lambda1_Invoke()
 
 __int64 game_menu_ReportDialog_CreateBindContinue_lambda0_Invoke(__int64 a1)
 {
-  __int64 v3;
+  struct {
+    __int64 v3;
+    char gap8_[4];
+  } v3_;
   _BYTE v4[200];
 
   snd_Fade_Fade_10c830(v4, 0.0f);
-  snd_play_ff2d0((void*)(&v3), "SE_SYS_Decide_H_Load", "SE_SYS_Decide_H_Load",
-                 v4, 0, 65537, 0, 0.0f, 1.0f);
+  snd_play_ff2d0((void*)(&v3_.v3), "SE_SYS_Decide_H_Load",
+                 "SE_SYS_Decide_H_Load", v4, 0, 65537, 0, 0.0f, 1.0f);
   snd_Fade_Destroy_Fade(v4);
   if (GameData_2260e80 != 0) {
     BasicInfo_15e5fa0((_QWORD*)GameData_2260e80);

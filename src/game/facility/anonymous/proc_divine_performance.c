@@ -670,22 +670,27 @@ void game_facility_anonymous_ProcDivinePerformance_StartPerformance_closure_Invo
     char gap15_[1];
     __int64 v5;
   } v2_;
-  char v6;
-  unsigned __int64 v7;
+  // One record in the original frame.
+  struct __attribute__((packed)) {
+    char v6;
+    unsigned __int64 v7;
+    char gap9_[11];
+    char v9;
+    char gap21_[3];
+  } v6_;
   _BYTE v8[11];
-  char v9;
   __int64 v10_[2];
 
-  v9 = 0;
+  v6_.v9 = 0;
   v2_.v4 = 0;
-  v6 = 38;
+  v6_.v6 = 38;
   *(_DWORD*)&v8[7] = -1699813958;
   *(_QWORD*)v8 = 0xBAA2E79C9EE690B5LL;
-  v7 = 0xE75F8481E3A08DE5LL;
+  v6_.v7 = 0xE75F8481E3A08DE5LL;
   v2_.v2 = 26;
   *(_QWORD*)v2_.v3 = 0xE75F8481E3A08DE5LL;
   *(_QWORD*)&v2_.v3[5] = 0x8AB8E4A49BE75F84LL;
-  GameRoutine_1950740((void*)(v10_), (_QWORD*)&v6, (__int64)&v2_.v2, 1u);
+  GameRoutine_1950740((void*)(v10_), (_QWORD*)&v6_.v6, (__int64)&v2_.v2, 1u);
   v0 = v10_[1];
   if (v10_[1] != 0 && atomic_fetch_add((atomic_ullong* volatile)(v10_[1] + 8),
                                    0xFFFFFFFFFFFFFFFFLL) == 0) {

@@ -164,7 +164,10 @@ void llvm_libcxx_21_libcxx_include___functional_10cea20(__int64 a1, _QWORD* a2)
   int v15;
   char* v17;
   long double v18;
-  __int64 v19;
+  struct {
+    __int64 v19;
+    char gap8_[4];
+  } v19_;
   char v20[256];
 
   v2 = *(_QWORD*)(a1 + 8);
@@ -260,7 +263,7 @@ LABEL_36:
       LODWORD(z_) = v3[10];
       v18 = z_;
     }
-    CharacterSound_1095750((void*)((__int64)&v19), v7, v20, v18);
+    CharacterSound_1095750((void*)((__int64)&v19_.v19), v7, v20, v18);
   }
 }
 

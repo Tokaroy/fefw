@@ -890,9 +890,11 @@ unsigned __int64 Dir_70eb90(__int16* a1)
   int v4;
   unsigned int v5;
   unsigned __int64 result;
-  __int16 v7[3];
-  int v8;
-  __int16 v9;
+  struct __attribute__((packed)) {
+    __int16 v7[3];
+    int v8;
+    __int16 v9;
+  } v7_;
 
   v1 = *a1;
   v2 = a1[1];
@@ -900,11 +902,11 @@ unsigned __int64 Dir_70eb90(__int16* a1)
   if (v2 * v1 * v3 == 0) {
     return 0;
   }
-  v8 = 0;
-  v9 = 0;
-  v7[0] = v1;
-  v7[2] = v3;
-  v7[1] = v2;
+  v7_.v8 = 0;
+  v7_.v9 = 0;
+  v7_.v7[0] = v1;
+  v7_.v7[2] = v3;
+  v7_.v7[1] = v2;
   if (((__int64)SWORD1(GameData_21ca9f0) << 24) +
           ((__int64)(__int16)GameData_21ca9f0 << 32) +
           ((__int64)SWORD2(GameData_21ca9f0) << 18) +
@@ -913,7 +915,7 @@ unsigned __int64 Dir_70eb90(__int16* a1)
           SHIWORD(GameData_21ca9f8) <=
       (unsigned __int64)(((__int64)v2 << 24) + ((__int64)v1 << 32) +
                          ((__int64)v3 << 18))) {
-    result = Dir_70df40((__int16*)&GameData_21ca9f0, v7);
+    result = Dir_70df40((__int16*)&GameData_21ca9f0, v7_.v7);
     if ((_DWORD)result != 0) {
       if ((int)result < 1) {
         return 0xFFFFFFFFLL;
@@ -927,7 +929,7 @@ unsigned __int64 Dir_70eb90(__int16* a1)
     }
   }
   else {
-    v4 = Dir_70df40(v7, (__int16*)&GameData_21ca9f0);
+    v4 = Dir_70df40(v7_.v7, (__int16*)&GameData_21ca9f0);
     if (v4 != 0) {
       if (v4 < 1) {
         v5 = -1;

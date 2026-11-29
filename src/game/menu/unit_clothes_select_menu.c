@@ -38,7 +38,10 @@ __int64 UnitClothesSelectMenu_Unknown112()
   int v3;
   __int64 v4;
   int v6;
-  __int64 v7;
+  struct {
+    __int64 v7;
+    char gap8_[4];
+  } v7_;
   _BYTE v8[200];
 
   v0 = (unsigned __int8*)GameData_225d4e8;
@@ -46,7 +49,7 @@ __int64 UnitClothesSelectMenu_Unknown112()
     return 0;
   }
   snd_Fade_Fade_10c830(v8, 0.0f);
-  snd_play_ff2d0((void*)(&v7), "SE_SYS_ClothChange_CharaMake",
+  snd_play_ff2d0((void*)(&v7_.v7), "SE_SYS_ClothChange_CharaMake",
                  "SE_SYS_ClothChange_CharaMake", v8, 0, 65537, 0, 0.0f, 1.0f);
   snd_Fade_Destroy_Fade(v8);
   v1 = v0[276];

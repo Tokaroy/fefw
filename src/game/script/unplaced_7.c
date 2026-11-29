@@ -36,7 +36,7 @@ void game_script_e73e20(__int64 a1)
   unsigned int v16;
   unsigned int v17;
   int v18;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     char gap0_[8];
     __int128 v19;
     __int64 v20;

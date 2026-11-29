@@ -9706,15 +9706,13 @@ __int64 TroopMgr_1355080(__int64 result, __int64** a2, __n128 a3,
   bool v83;
   unsigned __int64 v84;
   // One record in the original frame.
-  struct __attribute__((packed, aligned(16))) {
+  struct __attribute__((packed)) {
     __int64 v85;
     unsigned __int64 v86;
-  } v85_;
-  struct {
     _QWORD* v87;
     unsigned __int64 v88;
-  } v87_;
-  float v89;
+    float v89;
+  } v85_;
   _QWORD* v90;
 
   v6 = result;
@@ -9831,11 +9829,11 @@ __int64 TroopMgr_1355080(__int64 result, __int64** a2, __n128 a3,
   }
   v7 = *a2;
   v8 = a2[1];
-  v87_.v87 = nullptr;
-  v87_.v88 = 0;
+  v85_.v87 = nullptr;
+  v85_.v88 = 0;
   v85_.v85 = 0;
   v85_.v86 = 0;
-  v89 = 0x1.0000000000000p+0;
+  v85_.v89 = 0x1.0000000000000p+0;
   if (v7 == v8) {
     goto LABEL_45;
   }
@@ -9857,7 +9855,7 @@ __int64 TroopMgr_1355080(__int64 result, __int64** a2, __n128 a3,
     v14 = v85_.v86;
     v4 = *v10;
     v84 = *v10;
-    if (v85_.v86 == 0 || v87_.v88 == 0) {
+    if (v85_.v86 == 0 || v85_.v88 == 0) {
       goto LABEL_42;
     }
     v90 = (_QWORD*)v4;
@@ -10013,8 +10011,8 @@ LABEL_45:
     LABEL_80:
       v39 = (_QWORD*)fw_memory_HeapManager_Allocate(fw_memory_g_heap_manager,
                                                     32, 16, 0);
-      v40 = v87_.v88;
-      *(float*)&v31 = v89;
+      v40 = v85_.v88;
+      *(float*)&v31 = v85_.v89;
       v36 = v39;
       *v39 = 0;
       v39[1] = v33;
@@ -10045,8 +10043,8 @@ LABEL_45:
           goto LABEL_93;
         }
         if (v44 < v32) {
-          *(float*)&v31 = v89;
-          LANES128(v30).n128_f32[0] = (float)v87_.v88 / v89;
+          *(float*)&v31 = v85_.v89;
+          LANES128(v30).n128_f32[0] = (float)v85_.v88 / v85_.v89;
           v46 = vcvtps_u64_f32(LANES128(v30).n128_f32[0]);
           if (v32 < 3 || (v32 & (v32 - 1)) != 0) {
             v46 = std___1___next_prime(v46);
@@ -10085,10 +10083,10 @@ LABEL_45:
         *v49 = v36;
       }
       else {
-        v50 = v87_.v87;
-        v87_.v87 = v36;
+        v50 = v85_.v87;
+        v85_.v87 = v36;
         *v36 = v50;
-        *(_QWORD*)(v48 + 8 * v4) = &v87_.v87;
+        *(_QWORD*)(v48 + 8 * v4) = &v85_.v87;
         if (*v36 != 0) {
           v51 = *(_QWORD*)(*v36 + 8LL);
           if ((v32 & (v32 - 1)) != 0) {
@@ -10102,7 +10100,7 @@ LABEL_45:
           *(_QWORD*)(v85_.v85 + 8 * v51) = v36;
         }
       }
-      ++v87_.v88;
+      ++v85_.v88;
     LABEL_118:
       if (v36[3] == v23) {
         result = game_gmap_13402f0(v23, 4, 1, v30, v31);
@@ -10123,8 +10121,8 @@ LABEL_45:
       continue;
     }
   }
-  v65 = v87_.v87;
-  if (v87_.v87 != nullptr) {
+  v65 = v85_.v87;
+  if (v85_.v87 != nullptr) {
     do {
       v66 = (_QWORD*)*v65;
       if (*(_QWORD*)(fw_memory_g_heap_manager + 200) != 0) {

@@ -136,7 +136,10 @@ __int64 RelianceMenuItem_PlayDecideSe(__int64 result)
   __int64 v3;
   __int64 v4;
   __int64 v5;
-  __int64 v6;
+  struct {
+    __int64 v6;
+    char gap8_[4];
+  } v6_;
   _QWORD v7[25];
 
   if (*(_QWORD*)(result + 88) != 0) {
@@ -172,7 +175,7 @@ __int64 RelianceMenuItem_PlayDecideSe(__int64 result)
                       (v7[0] = result,
                        ((result = GameRoutine_1789b00(v7)) & 1) != 0)) {
                 snd_Fade_Fade_10c830(v7, 0.0f);
-                snd_play_ff2d0((void*)(&v6), "SE_SYS_Decide_H_Light",
+                snd_play_ff2d0((void*)(&v6_.v6), "SE_SYS_Decide_H_Light",
                                "SE_SYS_Decide_H_Light", v7, 0, 65537, 0, 0.0f,
                                1.0f);
                 return snd_Fade_Destroy_Fade(v7);

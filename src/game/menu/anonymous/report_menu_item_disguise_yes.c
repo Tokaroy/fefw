@@ -121,14 +121,17 @@ __int64 ReportMenuItem_DisguiseYes_Unknown25(__int64 a1)
   __int64 v3;
   int v4;
   __int64 v5;
-  __int64 v7;
+  struct {
+    __int64 v7;
+    char gap8_[4];
+  } v7_;
   _BYTE v8[200];
 
   v1 = 1;
   if (*(_BYTE*)(*(_QWORD*)(a1 + 88) + 9LL) == 3) {
     snd_Fade_Fade_10c830(v8, 0.0f);
-    snd_play_ff2d0((void*)(&v7), "SE_SYS_Decide_M", "SE_SYS_Decide_M", v8, 0,
-                   65537, 0, 0.0f, 1.0f);
+    snd_play_ff2d0((void*)(&v7_.v7), "SE_SYS_Decide_M", "SE_SYS_Decide_M", v8,
+                   0, 65537, 0, 0.0f, 1.0f);
     snd_Fade_Destroy_Fade(v8);
     (*(void (**)(__int64, __int64))(*(_QWORD*)a1 + 56LL))(a1, 1);
     *(_DWORD*)(*(_QWORD*)(a1 + 8) + 356LL) |= 4u;

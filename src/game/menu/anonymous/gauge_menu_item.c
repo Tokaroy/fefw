@@ -82,7 +82,10 @@ __int64 GaugeMenuItem_1674090(char* a1, char a2)
   __int64 v6;
   __int64 v7;
   __int64 v8;
-  __int64 v10;
+  struct {
+    __int64 v10;
+    char gap8_[4];
+  } v10_;
   _BYTE v11[200];
 
   if (((*(__int64 (**)(char*))(*(_QWORD*)a1 + 464LL))(a1) & 1) == 0) {
@@ -91,8 +94,8 @@ __int64 GaugeMenuItem_1674090(char* a1, char a2)
   if ((GameRoutine_181bec0(a1 + 140) & 1) != 0) {
     if ((a2 & 1) != 0) {
       snd_Fade_Fade_10c830(v11, 0.0f);
-      snd_play_ff2d0((void*)(&v10), "SE_SYS_Gauge_Stop", "SE_SYS_Gauge_Stop",
-                     v11, 0, 65537, 0, 0.0f, 1.0f);
+      snd_play_ff2d0((void*)(&v10_.v10), "SE_SYS_Gauge_Stop",
+                     "SE_SYS_Gauge_Stop", v11, 0, 65537, 0, 0.0f, 1.0f);
       snd_Fade_Destroy_Fade(v11);
     }
     return 0;
@@ -132,7 +135,10 @@ __int64 GaugeMenuItem_16741d0(char* a1, char a2)
   __int64 v6;
   __int64 v7;
   __int64 v8;
-  __int64 v10;
+  struct {
+    __int64 v10;
+    char gap8_[4];
+  } v10_;
   _BYTE v11[200];
 
   if (((*(__int64 (**)(char*))(*(_QWORD*)a1 + 464LL))(a1) & 1) == 0) {
@@ -141,8 +147,8 @@ __int64 GaugeMenuItem_16741d0(char* a1, char a2)
   if ((GameRoutine_181c160(a1 + 140) & 1) != 0) {
     if ((a2 & 1) != 0) {
       snd_Fade_Fade_10c830(v11, 0.0f);
-      snd_play_ff2d0((void*)(&v10), "SE_SYS_Gauge_Stop", "SE_SYS_Gauge_Stop",
-                     v11, 0, 65537, 0, 0.0f, 1.0f);
+      snd_play_ff2d0((void*)(&v10_.v10), "SE_SYS_Gauge_Stop",
+                     "SE_SYS_Gauge_Stop", v11, 0, 65537, 0, 0.0f, 1.0f);
       snd_Fade_Destroy_Fade(v11);
     }
     return 0;

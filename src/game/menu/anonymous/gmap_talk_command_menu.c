@@ -869,7 +869,10 @@ __int64 GmapTalkCommandMenu_Unknown144(__int64 a1)
 __int64 GmapTalkCommandMenu_Unknown145(__int64 a1)
 {
   const char* v1;
-  __int64 v3;
+  struct {
+    __int64 v3;
+    char gap8_[4];
+  } v3_;
   _BYTE v4[200];
 
   if (*(_BYTE*)(a1 + 1312) == 1) {
@@ -880,7 +883,7 @@ __int64 GmapTalkCommandMenu_Unknown145(__int64 a1)
     snd_Fade_Fade_10c830(v4, 0.0f);
     v1 = "SE_SYS_Cursor_Stop";
   }
-  snd_play_ff2d0((void*)(&v3), v1, v1, v4, 0, 65537, 0, 0.0f, 1.0f);
+  snd_play_ff2d0((void*)(&v3_.v3), v1, v1, v4, 0, 65537, 0, 0.0f, 1.0f);
   return snd_Fade_Destroy_Fade(v4);
 }
 
@@ -923,7 +926,10 @@ __int64 GmapTalkCommandMenu_Unknown18(__int64 a1)
 __int64 GmapTalkCommandMenu_Unknown23(__int64 a1)
 {
   const char* v1;
-  __int64 v3;
+  struct {
+    __int64 v3;
+    char gap8_[4];
+  } v3_;
   _BYTE v4[200];
 
   if (*(_BYTE*)(a1 + 1136) == 1) {
@@ -934,7 +940,7 @@ __int64 GmapTalkCommandMenu_Unknown23(__int64 a1)
     snd_Fade_Fade_10c830(v4, 0.0f);
     v1 = "SE_SYS_Cursor_Stop";
   }
-  snd_play_ff2d0((void*)(&v3), v1, v1, v4, 0, 65537, 0, 0.0f, 1.0f);
+  snd_play_ff2d0((void*)(&v3_.v3), v1, v1, v4, 0, 65537, 0, 0.0f, 1.0f);
   return snd_Fade_Destroy_Fade(v4);
 }
 

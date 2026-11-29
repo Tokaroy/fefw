@@ -13,7 +13,7 @@ __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 __n128 GameRoutine_a0eb00(__int64);
 __n128 memset(_QWORD, _QWORD, _QWORD);
 __n128 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
-__n128 std___1___shared_weak_count___release_weak();
+__n128 std___1___shared_weak_count___release_weak(_QWORD);
 extern __int64* GameData_212c880[5];
 extern __int64* GameData_212d1e8;
 extern __int64* GameData_2131560[2];
@@ -78,9 +78,12 @@ __n128 ProcEducateCombat_Unknown23(__int64 a1, __int64 a2, __int64 a3,
   __int64 v51;
   unsigned __int64 v52;
   unsigned __int64 v56;
-  char v58;
-  unsigned __int64 v59;
-  _BYTE v60[15];
+  // One record in the original frame.
+  struct __attribute__((packed)) {
+    char v58;
+    unsigned __int64 v59;
+    _BYTE v60[15];
+  } v58_;
   struct {
     __int128 v61;
     __int64 v62;
@@ -118,8 +121,6 @@ __n128 ProcEducateCombat_Unknown23(__int64 a1, __int64 a2, __int64 a3,
     __int64 v88;
     __int64 v89;
     __int64 v90;
-  } v69_;
-  struct {
     __int64 v91;
     unsigned __int64 v92;
     unsigned __int64 v93;
@@ -140,7 +141,7 @@ __n128 ProcEducateCombat_Unknown23(__int64 a1, __int64 a2, __int64 a3,
     char gap460_[4];
     const char* v108;
     int v109;
-  } v91_;
+  } v69_;
 
   v12 = COERCE_AS(__typeof__(v12),
                   PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
@@ -191,25 +192,25 @@ __n128 ProcEducateCombat_Unknown23(__int64 a1, __int64 a2, __int64 a3,
   v69_.v84 = 0;
   v69_.v85 = 0;
   v69_.v86 = 0;
-  v91_.v108 = nullptr;
-  v91_.v109 = 0;
+  v69_.v108 = nullptr;
+  v69_.v109 = 0;
   v69_.v89 = 0;
   v69_.v90 = 0;
-  v91_.v91 = 0;
-  v91_.v92 = 0;
-  v91_.v93 = 0;
-  v91_.v94 = 0;
-  v91_.v95 = 0;
-  v91_.v96 = 0;
-  v91_.v97 = 0;
-  v91_.v98 = 0;
-  v91_.v99 = 0;
-  v91_.v100 = 0;
-  v91_.v101 = 0;
-  v91_.v102 = 0;
-  v91_.v103 = 0;
-  v91_.v104 = 0;
-  v91_.v105 = 0;
+  v69_.v91 = 0;
+  v69_.v92 = 0;
+  v69_.v93 = 0;
+  v69_.v94 = 0;
+  v69_.v95 = 0;
+  v69_.v96 = 0;
+  v69_.v97 = 0;
+  v69_.v98 = 0;
+  v69_.v99 = 0;
+  v69_.v100 = 0;
+  v69_.v101 = 0;
+  v69_.v102 = 0;
+  v69_.v103 = 0;
+  v69_.v104 = 0;
+  v69_.v105 = 0;
   v69_.v69[2] = 0x800000014LL;
   v69_.v70 = 0;
   v69_.v75 = 0x800000014LL;
@@ -220,8 +221,8 @@ __n128 ProcEducateCombat_Unknown23(__int64 a1, __int64 a2, __int64 a3,
   v69_.v88 = 0;
   v9 = (__int64*)GameData_212dce8;
   v10 = *(_QWORD*)GameData_212dce8;
-  v91_.v106 = 0;
-  v91_.v107 = 0;
+  v69_.v106 = 0;
+  v69_.v107 = 0;
   v11 = *(_QWORD*)(SceneManager_138e5e0(v10, 0, a3, a4, a5, a6, a7, a8) + 8),
   v12 = COERCE_AS(__typeof__(v12),
                   PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
@@ -259,13 +260,13 @@ __n128 ProcEducateCombat_Unknown23(__int64 a1, __int64 a2, __int64 a3,
                   PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
   v39 = COERCE_AS(__typeof__(v39),
                   PSEUDO_REGISTER(unsigned long long, "x7", "=r"));
-  v60[13] = 0;
+  v58_.v60[13] = 0;
   v69_.v69[1] = v11;
-  v58 = 42;
-  *(_QWORD*)v60 = 0x8383E38B83E3A683LL;
-  *(_QWORD*)&v60[5] = 0x305F8883E38383E3LL;
-  v59 = 0xE35F888EE69DBCE4LL;
-  game_facility_140d160((void*)(&v61_.v61), (__int64)&v58),
+  v58_.v58 = 42;
+  *(_QWORD*)v58_.v60 = 0x8383E38B83E3A683LL;
+  *(_QWORD*)&v58_.v60[5] = 0x305F8883E38383E3LL;
+  v58_.v59 = 0xE35F888EE69DBCE4LL;
+  game_facility_140d160((void*)(&v61_.v61), (__int64)&v58_.v58),
       v12 = COERCE_AS(__typeof__(v12),
                       PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
       v13 = COERCE_AS(__typeof__(v13),
@@ -384,12 +385,12 @@ __n128 ProcEducateCombat_Unknown23(__int64 a1, __int64 a2, __int64 a3,
         v39 = COERCE_AS(__typeof__(v39),
                         PSEUDO_REGISTER(unsigned long long, "x7", "=r"));
   }
-  if ((v58 & 1) != 0 && *(_QWORD*)&v60[7] != 0) {
+  if ((v58_.v58 & 1) != 0 && *(_QWORD*)&v58_.v60[7] != 0) {
     v20 = 128;
     if (*(_QWORD*)(*v18 + 200) == 0) {
       v20 = 56;
     }
-    nn_mem_StandardAllocator_Free(*v18 + v20, (_QWORD)(*(_QWORD*)&v60[7])),
+    nn_mem_StandardAllocator_Free(*v18 + v20, (_QWORD)(*(_QWORD*)&v58_.v60[7])),
         v12 = COERCE_AS(__typeof__(v12),
                         PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
         v13 = COERCE_AS(__typeof__(v13),
@@ -522,13 +523,13 @@ __n128 ProcEducateCombat_Unknown23(__int64 a1, __int64 a2, __int64 a3,
                   PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
   v39 = COERCE_AS(__typeof__(v39),
                   PSEUDO_REGISTER(unsigned long long, "x7", "=r"));
-  v60[13] = 0;
+  v58_.v60[13] = 0;
   v69_.v74 = v23;
-  v58 = 42;
-  *(_QWORD*)v60 = 0x8383E38B83E3A683LL;
-  *(_QWORD*)&v60[5] = 0x315F8883E38383E3LL;
-  v59 = 0xE35F888EE69DBCE4LL;
-  game_facility_140d160((void*)(&v61_.v61), (__int64)&v58),
+  v58_.v58 = 42;
+  *(_QWORD*)v58_.v60 = 0x8383E38B83E3A683LL;
+  *(_QWORD*)&v58_.v60[5] = 0x315F8883E38383E3LL;
+  v58_.v59 = 0xE35F888EE69DBCE4LL;
+  game_facility_140d160((void*)(&v61_.v61), (__int64)&v58_.v58),
       v12 = COERCE_AS(__typeof__(v12),
                       PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
       v13 = COERCE_AS(__typeof__(v13),
@@ -645,12 +646,12 @@ __n128 ProcEducateCombat_Unknown23(__int64 a1, __int64 a2, __int64 a3,
         v39 = COERCE_AS(__typeof__(v39),
                         PSEUDO_REGISTER(unsigned long long, "x7", "=r"));
   }
-  if ((v58 & 1) != 0 && *(_QWORD*)&v60[7] != 0) {
+  if ((v58_.v58 & 1) != 0 && *(_QWORD*)&v58_.v60[7] != 0) {
     v31 = 128;
     if (*(_QWORD*)(*v18 + 200) == 0) {
       v31 = 56;
     }
-    nn_mem_StandardAllocator_Free(*v18 + v31, (_QWORD)(*(_QWORD*)&v60[7])),
+    nn_mem_StandardAllocator_Free(*v18 + v31, (_QWORD)(*(_QWORD*)&v58_.v60[7])),
         v12 = COERCE_AS(__typeof__(v12),
                         PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
         v13 = COERCE_AS(__typeof__(v13),
@@ -780,7 +781,7 @@ __n128 ProcEducateCombat_Unknown23(__int64 a1, __int64 a2, __int64 a3,
     LANES128(v65_.v65).n128_u32[0] = 1525034596;
     LODWORD(v61_.v61) = -1193575789;
   LABEL_53:
-    v48 = GameRoutine_10d6d40(&v91_.v91, (int*)&v65_.v65, (int*)&v61_.v61),
+    v48 = GameRoutine_10d6d40(&v69_.v91, (int*)&v65_.v65, (int*)&v61_.v61),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
     v13 = COERCE_AS(__typeof__(v13),
@@ -1101,7 +1102,7 @@ __n128 ProcEducateCombat_Unknown23(__int64 a1, __int64 a2, __int64 a3,
                         PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
         v39 = COERCE_AS(__typeof__(v39),
                         PSEUDO_REGISTER(unsigned long long, "x7", "=r"));
-    std___1___shared_weak_count___release_weak(),
+    std___1___shared_weak_count___release_weak(v44),
         v12 = COERCE_AS(__typeof__(v12),
                         PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
         v13 = COERCE_AS(__typeof__(v13),
@@ -1229,23 +1230,23 @@ LABEL_46:
         v39 = COERCE_AS(__typeof__(v39),
                         PSEUDO_REGISTER(unsigned long long, "x7", "=r"));
   }
-  v47 = v91_.v92;
+  v47 = v69_.v92;
   LANES128(v65_.v65).n128_u32[0] = 1525034596;
   LODWORD(v61_.v61) = -1193575789;
-  if (v91_.v92 >= v91_.v93) {
+  if (v69_.v92 >= v69_.v93) {
     goto LABEL_53;
   }
-  v48 = v91_.v92 + 32;
-  *(_QWORD*)(v91_.v92 + 16) = 0;
+  v48 = v69_.v92 + 32;
+  *(_QWORD*)(v69_.v92 + 16) = 0;
   *(_QWORD*)(v47 + 24) = 0;
   *(_QWORD*)(v47 + 8) = 0;
   *(_DWORD*)v47 = 1525034596;
   *(_DWORD*)(v47 + 4) = -1193575789;
 LABEL_54:
-  v91_.v92 = v48;
+  v69_.v92 = v48;
   v49 = *v18;
-  LODWORD(v91_.v94) = v91_.v94 | 0x8004820;
-  v91_.v108 = "Side";
+  LODWORD(v69_.v94) = v69_.v94 | 0x8004820;
+  v69_.v108 = "Side";
   v50 = (_QWORD*)fw_memory_HeapManager_Allocate(v49, 792, 16, 0),
   v12 = COERCE_AS(__typeof__(v12),
                   PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
@@ -1555,7 +1556,7 @@ LABEL_54:
                         PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
         v39 = COERCE_AS(__typeof__(v39),
                         PSEUDO_REGISTER(unsigned long long, "x7", "=r"));
-    std___1___shared_weak_count___release_weak(),
+    std___1___shared_weak_count___release_weak(v56),
         v12 = COERCE_AS(__typeof__(v12),
                         PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
         v13 = COERCE_AS(__typeof__(v13),

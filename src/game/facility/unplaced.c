@@ -1521,6 +1521,7 @@ __int64 game_facility_9c0c20(_DWORD* a1)
   struct {
     _BYTE v10[4];
     int v11;
+    char gap8_[84];
   } v10_;
 
   v2 = *(
@@ -2750,21 +2751,22 @@ __int64 game_facility_14187c0(__int64 result)
 void game_facility_141ff70()
 {
   __int64 v0;
-  _BYTE v1[16];
   // One record in the original frame.
-  struct __attribute__((packed, aligned(16))) {
+  struct __attribute__((packed)) {
+    _BYTE v1[16];
     char v2;
     unsigned __int64 v3;
-  } v2_;
+  } v1_;
   _BYTE v4[15];
 
   v4[11] = 0;
-  v2_.v2 = 38;
+  v1_.v2 = 38;
   *(_DWORD*)&v4[7] = -1967921473;
   *(_QWORD*)v4 = 0xBFAEE55FAB83E3B0LL;
-  v2_.v3 = 0x82E3B383E3B882E3LL;
-  ForceContinueBGMBinder_1487fc0((void*)((__int64)v1), (__int64)&v2_.v2, 1u);
-  if ((v2_.v2 & 1) != 0 && *(_QWORD*)&v4[7] != 0) {
+  v1_.v3 = 0x82E3B383E3B882E3LL;
+  ForceContinueBGMBinder_1487fc0((void*)((__int64)v1_.v1), (__int64)&v1_.v2,
+                                 1u);
+  if ((v1_.v2 & 1) != 0 && *(_QWORD*)&v4[7] != 0) {
     v0 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v0 = 56;
@@ -6581,8 +6583,10 @@ __int64 game_facility_148d310(__int64 result, _QWORD* a2, __int64 a3)
   float v28;
   float v29;
   _QWORD v30[2];
-  __int64* v31;
-  __int64 v32;
+  struct {
+    __int64* v31;
+    __int64 v32;
+  } v31_;
   __int64 v33;
 
   if (a2 == nullptr) {
@@ -6598,9 +6602,9 @@ __int64 game_facility_148d310(__int64 result, _QWORD* a2, __int64 a3)
   v9 = *(__int64**)(v3 + 16);
   v8 = *(_QWORD*)(v3 + 24);
   v10 = *(float*)&a3;
-  v31 = v9;
-  v32 = v8;
-  game_13f9200_alt1((void*)(v30), &v31);
+  v31_.v31 = v9;
+  v31_.v32 = v8;
+  game_13f9200_alt1((void*)(v30), &v31_.v31);
   v11 = a2[1];
   v12 = a2[24];
   v13 = a2[25];
@@ -6624,8 +6628,8 @@ __int64 game_facility_148d310(__int64 result, _QWORD* a2, __int64 a3)
   if (v19 == nullptr) {
   LABEL_16:
     v21 = 0;
-    v31 = v19;
-    v32 = 0;
+    v31_.v31 = v19;
+    v31_.v32 = 0;
     v22 = 1;
     v23 = a2[18];
     v24 = a2[19];
@@ -6635,7 +6639,8 @@ __int64 game_facility_148d310(__int64 result, _QWORD* a2, __int64 a3)
   LABEL_17:
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v24 + 8), 1u,
                               memory_order_relaxed);
-    game_1016400(v7, 1, v30, v11 + 336, &v31, *(_QWORD*)(v23 + 112), 1, v10);
+    game_1016400(v7, 1, v30, v11 + 336, &v31_.v31, *(_QWORD*)(v23 + 112), 1,
+                 v10);
     if (atomic_fetch_add((atomic_ullong* volatile)(v24 + 8),
                          0xFFFFFFFFFFFFFFFFLL) == 0) {
       (*(void (**)(__int64))(*(_QWORD*)v24 + 16LL))(v24);
@@ -6645,8 +6650,8 @@ __int64 game_facility_148d310(__int64 result, _QWORD* a2, __int64 a3)
   }
   v20 = v19[1];
   v33 = 0;
-  v31 = &v33;
-  GameRoutine_1469c40(&v31, &v31, v20);
+  v31_.v31 = &v33;
+  GameRoutine_1469c40(&v31_.v31, &v31_.v31, v20);
   if (v33 == 0) {
     v19 = nullptr;
     goto LABEL_16;
@@ -6659,8 +6664,8 @@ __int64 game_facility_148d310(__int64 result, _QWORD* a2, __int64 a3)
   v22 = 0;
   atomic_fetch_add_explicit((atomic_ullong* volatile)(v21 + 8), 1u,
                             memory_order_relaxed);
-  v31 = v19;
-  v32 = v21;
+  v31_.v31 = v19;
+  v31_.v32 = v21;
   atomic_fetch_add_explicit((atomic_ullong* volatile)(v21 + 16), 1u,
                             memory_order_relaxed);
   v23 = a2[18];
@@ -6669,10 +6674,10 @@ __int64 game_facility_148d310(__int64 result, _QWORD* a2, __int64 a3)
     goto LABEL_17;
   }
 LABEL_14:
-  game_1016400(v7, 1, v30, v11 + 336, &v31, *(_QWORD*)(v23 + 112), 1, v10);
+  game_1016400(v7, 1, v30, v11 + 336, &v31_.v31, *(_QWORD*)(v23 + 112), 1, v10);
 LABEL_19:
-  if (v32 != 0) {
-    std___1___shared_weak_count___release_weak(v32);
+  if (v31_.v32 != 0) {
+    std___1___shared_weak_count___release_weak(v31_.v32);
   }
   if ((v22 & 1) == 0 && atomic_fetch_add((atomic_ullong* volatile)(v21 + 8),
                                          0xFFFFFFFFFFFFFFFFLL) == 0) {

@@ -64,13 +64,17 @@ void TheaterActMenuItem_Unknown73(__int64 a1)
   bool v13;
   __int64 v14;
   int v15;
-  _QWORD v16[14];
-  char v17;
-  int v18;
-  int v19;
-  __int64 v20;
-  bool v21;
-  char v22;
+  struct __attribute__((packed)) {
+    _QWORD v16[14];
+    char v17;
+    char gap113_[35];
+    int v18;
+    int v19;
+    __int64 v20;
+    bool v21;
+    char v22;
+    char gap166_[1];
+  } v16_;
   struct {
     _QWORD v23[2];
     char v24;
@@ -91,7 +95,7 @@ void TheaterActMenuItem_Unknown73(__int64 a1)
   else {
     v4 = v1 + 848;
   }
-  GameHr_16ee370((__int64)v16, v4, "MID_TheaterMenu_Act_Help");
+  GameHr_16ee370((__int64)v16_.v16, v4, "MID_TheaterMenu_Act_Help");
   v5 = *(unsigned int*)(*GameData_212dcd0 + 8);
   if ((v5 & 0x80000000) == 0) {
     v6 = *(_QWORD*)(*(_QWORD*)(*GameData_212cc40[0] + 64) + 8 * v5);
@@ -109,7 +113,7 @@ void TheaterActMenuItem_Unknown73(__int64 a1)
                              (__int64)"T_Genre", v8);
       v9 = *(_DWORD*)(a1 + 84);
       v23_.v28 = nullptr;
-      game_facility_15e7650(v16, v9, (__int64)v23_.v23);
+      game_facility_15e7650(v16_.v16, v9, (__int64)v23_.v23);
       v29 = 0;
       v10 = *(_QWORD*)(game_UnitListSet_instance_ + 24);
       v23_.v28 = v23_.v23;
@@ -134,18 +138,18 @@ void TheaterActMenuItem_Unknown73(__int64 a1)
         else {
           v12 = 3;
         }
-        v18 = v29;
-        v19 = v12;
+        v16_.v18 = v29;
+        v16_.v19 = v12;
       }
     }
   }
-  v17 = 0;
-  v16[13] = 0x100000006LL;
+  v16_.v17 = 0;
+  v16_.v16[13] = 0x100000006LL;
   v13 = (*(_BYTE*)(a1 + 84) & 2) != 0;
   v14 = GameRoutine_143dc40((__int64)&GameData_1ab3bd2);
-  v21 = v13;
-  v22 = 0;
-  v20 = v14;
+  v16_.v21 = v13;
+  v16_.v22 = 0;
+  v16_.v20 = v14;
   v15 = (*(__int64 (**)(_QWORD))(**(_QWORD**)(a1 + 8) + 192LL))(
       *(_QWORD*)(a1 + 8));
   v23_.v27 = 0;
@@ -155,8 +159,8 @@ void TheaterActMenuItem_Unknown73(__int64 a1)
   v23_.v24 = 1;
   v23_.v25 = 10;
   v23_.v26 = v15;
-  GameRoutine_16ef210_alt1(v16, v23_.v23);
-  GameRoutine_16ee520_alt1((__int64)v16);
+  GameRoutine_16ef210_alt1(v16_.v16, v23_.v23);
+  GameRoutine_16ee520_alt1((__int64)v16_.v16);
 }
 
 #pragma GCC visibility pop

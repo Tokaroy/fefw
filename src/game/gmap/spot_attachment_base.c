@@ -117,11 +117,13 @@ __int64 SpotAttachmentBase_14d44d0(__int16* a1)
   __int16 v20;
   int v22;
   signed int v23;
-  __int16 v24;
-  __int16 v25;
-  __int16 v26;
-  __int16 v27;
-  int v28;
+  struct {
+    __int16 v24;
+    __int16 v25;
+    __int16 v26;
+    __int16 v27;
+    int v28;
+  } v24_;
   __int16 v29[6];
 
   v1 = game_gmap_GmapClock_instance_;
@@ -167,24 +169,25 @@ __int64 SpotAttachmentBase_14d44d0(__int16* a1)
     v13 = 0;
   }
   if ((_DWORD)v5 * (_DWORD)v6 * (_DWORD)v7 != 0) {
-    v28 = 0;
-    v24 = v6;
+    v24_.v28 = 0;
+    v24_.v24 = v6;
     if (v1 != 0) {
       v14 = (_WORD*)(v1 + 20);
     }
     else {
       v14 = v2;
     }
-    v25 = v5;
-    v26 = v7;
-    v27 = 6 * game_script_hub_schedule_kHourCycles[(__int16)v8 % 24] % 0x18u;
-    Dir_70dd80(&v24, v14);
-    v15 = v24;
-    v16 = v25;
-    v17 = v26;
-    v18 = v27;
-    v19 = v28;
-    v20 = HIWORD(v28);
+    v24_.v25 = v5;
+    v24_.v26 = v7;
+    v24_.v27 =
+        6 * game_script_hub_schedule_kHourCycles[(__int16)v8 % 24] % 0x18u;
+    Dir_70dd80(&v24_.v24, v14);
+    v15 = v24_.v24;
+    v16 = v24_.v25;
+    v17 = v24_.v26;
+    v18 = v24_.v27;
+    v19 = v24_.v28;
+    v20 = HIWORD(v24_.v28);
   }
   else {
     v15 = *v2;
@@ -194,18 +197,18 @@ __int64 SpotAttachmentBase_14d44d0(__int16* a1)
     v19 = *(_WORD*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)v2);
     v20 = *(_WORD*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)v2 + 2);
   }
-  v24 = v15;
-  v25 = v16;
-  v26 = v17;
-  v27 = v18;
-  LOWORD(v28) = v19;
-  HIWORD(v28) = v20;
-  v29[0] = v24;
-  v29[1] = v25;
-  v29[2] = v26;
-  v29[3] = v27;
-  v29[4] = LOWORD(v28);
-  v29[5] = HIWORD(v28);
+  v24_.v24 = v15;
+  v24_.v25 = v16;
+  v24_.v26 = v17;
+  v24_.v27 = v18;
+  LOWORD(v24_.v28) = v19;
+  HIWORD(v24_.v28) = v20;
+  v29[0] = v24_.v24;
+  v29[1] = v24_.v25;
+  v29[2] = v24_.v26;
+  v29[3] = v24_.v27;
+  v29[4] = LOWORD(v24_.v28);
+  v29[5] = HIWORD(v24_.v28);
   v22 = Dir_70df40(v3, v29);
   if (v22 != 0) {
     if (v22 < 1) {
@@ -533,34 +536,38 @@ void* SpotAttachmentBase_14d4e10(__int64 a1)
   __int16 v15;
   __int16 v16;
   __int16 v17;
-  __int16 v18;
-  int v19;
-  __int16 v20;
-  int v21;
-  __int16 v22;
-  int v23;
-  __int16 v24;
-  int v25;
+  struct __attribute__((packed)) {
+    __int16 v18;
+    int v19;
+    __int16 v20;
+    int v21;
+  } v18_;
+  struct __attribute__((packed)) {
+    __int16 v22;
+    int v23;
+    __int16 v24;
+    int v25;
+  } v22_;
 
   v2 = (__int16*)(a1 + 20);
   v1 = *(_WORD*)(a1 + 20);
-  v21 = 0;
-  v18 = v1;
-  v19 = *(_DWORD*)(a1 + 22);
-  v20 = *(_WORD*)(a1 + 26) - 6;
-  Dir_70d7a0_alt1((unsigned __int16*)&v18);
-  if ((__int16)v19 * v18 * SHIWORD(v19) != 0) {
-    v25 = 0;
-    v23 = v19;
-    v22 = v18;
-    v24 = 6 * game_script_hub_schedule_kHourCycles[v20 % 24] % 0x18u;
-    Dir_70dd80_alt1(&v22, v2);
-    v4 = v22;
-    v5 = v23;
-    v6 = HIWORD(v23);
-    v7 = v24;
-    v8 = v25;
-    v9 = HIWORD(v25);
+  v18_.v21 = 0;
+  v18_.v18 = v1;
+  v18_.v19 = *(_DWORD*)(a1 + 22);
+  v18_.v20 = *(_WORD*)(a1 + 26) - 6;
+  Dir_70d7a0_alt1((unsigned __int16*)&v18_.v18);
+  if ((__int16)v18_.v19 * v18_.v18 * SHIWORD(v18_.v19) != 0) {
+    v22_.v25 = 0;
+    v22_.v23 = v18_.v19;
+    v22_.v22 = v18_.v18;
+    v22_.v24 = 6 * game_script_hub_schedule_kHourCycles[v18_.v20 % 24] % 0x18u;
+    Dir_70dd80_alt1(&v22_.v22, v2);
+    v4 = v22_.v22;
+    v5 = v22_.v23;
+    v6 = HIWORD(v22_.v23);
+    v7 = v22_.v24;
+    v8 = v22_.v25;
+    v9 = HIWORD(v22_.v25);
   }
   else {
     v4 = game_gmap_GmapClock_kDefaultTime;
@@ -577,23 +584,23 @@ void* SpotAttachmentBase_14d4e10(__int64 a1)
   *(_WORD*)(a1 + 26) = v7;
   *(_WORD*)(a1 + 28) = v8;
   *(_WORD*)(a1 + 30) = v9;
-  v21 = 0;
-  v18 = v10;
-  v19 = *(_DWORD*)(a1 + 10);
-  v20 = *(_WORD*)(a1 + 14) - 6;
-  result = Dir_70d7a0_alt1((unsigned __int16*)&v18);
-  if ((__int16)v19 * v18 * SHIWORD(v19) != 0) {
-    v25 = 0;
-    v23 = v19;
-    v22 = v18;
-    v24 = 6 * game_script_hub_schedule_kHourCycles[v20 % 24] % 0x18u;
-    result = Dir_70dd80_alt1(&v22, (__int16*)(a1 + 8));
-    v12 = v22;
-    v13 = v23;
-    v14 = HIWORD(v23);
-    v15 = v24;
-    v16 = v25;
-    v17 = HIWORD(v25);
+  v18_.v21 = 0;
+  v18_.v18 = v10;
+  v18_.v19 = *(_DWORD*)(a1 + 10);
+  v18_.v20 = *(_WORD*)(a1 + 14) - 6;
+  result = Dir_70d7a0_alt1((unsigned __int16*)&v18_.v18);
+  if ((__int16)v18_.v19 * v18_.v18 * SHIWORD(v18_.v19) != 0) {
+    v22_.v25 = 0;
+    v22_.v23 = v18_.v19;
+    v22_.v22 = v18_.v18;
+    v22_.v24 = 6 * game_script_hub_schedule_kHourCycles[v18_.v20 % 24] % 0x18u;
+    result = Dir_70dd80_alt1(&v22_.v22, (__int16*)(a1 + 8));
+    v12 = v22_.v22;
+    v13 = v22_.v23;
+    v14 = HIWORD(v22_.v23);
+    v15 = v22_.v24;
+    v16 = v22_.v25;
+    v17 = HIWORD(v22_.v25);
   }
   else {
     v12 = game_gmap_GmapClock_kDefaultTime;

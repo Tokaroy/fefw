@@ -618,4 +618,68 @@ __int64 wld_a8b5a0(__int64 result)
   return result;
 }
 
+_BYTE* wld_a8bd00(_BYTE* result)
+{
+  int v1;
+  _BYTE* v2;
+  _BYTE* v3;
+  __int64 v4;
+  __int64* v5;
+  __int64 v6;
+  __int64 v7;
+  _BYTE* v8;
+
+  if ((result[290] & 1) != 0) {
+    goto LABEL_12;
+  }
+  if ((result[291] & 1) == 0) {
+    if (result[288] != 1) {
+      return result;
+    }
+    v8 = result;
+    while (1) {
+      v8 = *((_BYTE**)v8 + 92);
+      if (v8 == nullptr) {
+        break;
+      }
+      if ((v8[288] & 1) == 0) {
+        return result;
+      }
+    }
+  }
+  if (result[300] != 2) {
+    goto LABEL_12;
+  }
+  v1 = 0;
+  if (result[289] == 1 && (result[288] & 1) != 0) {
+    v2 = result;
+    do {
+      v2 = *((_BYTE**)v2 + 92);
+      v1 = v2 == nullptr;
+    } while (v2 != nullptr && v2[289] == 1 && v2[288] == 1 &&
+             (v2[300] & 0xFD) != 1);
+  }
+  if ((unsigned __int8)result[292] != v1) {
+  LABEL_12:
+    v3 = result;
+    result = (_BYTE*)wld_a8b5a0((__int64)result);
+    v4 = 584;
+    if (v3[696] != 0) {
+      v4 = 672;
+    }
+    v5 = (__int64*)&v3[v4];
+    v6 = *v5;
+    v7 = v5[1];
+    while (v6 != v7) {
+      result = *(_BYTE**)v6;
+      if (*(_BYTE*)(*(_QWORD*)v6 + 19LL) == 0) {
+        result =
+            (_BYTE*)(*(__int64 (**)(_BYTE*))(*(_QWORD*)result + 48LL))(result);
+      }
+      v6 += 8;
+    }
+  }
+  return result;
+}
+
 #pragma GCC visibility pop

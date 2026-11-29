@@ -100,7 +100,10 @@ __int64 VolumeSeMenuItem_PlayCursorSe(__int64 a1)
   __int64 v2;
   __int64 result;
   char v4;
-  __int64 v5;
+  struct {
+    __int64 v5;
+    char gap8_[4];
+  } v5_;
   _BYTE v6[200];
 
   game_sound_PlayGaugeLeftSe();
@@ -117,8 +120,8 @@ __int64 VolumeSeMenuItem_PlayCursorSe(__int64 a1)
   }
   else {
     snd_Fade_Fade_10c830(v6, 0.0f);
-    snd_play_ff2d0((void*)(&v5), "SE_SYS_VolCheck_SE", "SE_SYS_VolCheck_SE", v6,
-                   0, 65537, 0, 0.0f, 1.0f);
+    snd_play_ff2d0((void*)(&v5_.v5), "SE_SYS_VolCheck_SE", "SE_SYS_VolCheck_SE",
+                   v6, 0, 65537, 0, 0.0f, 1.0f);
     result = snd_Fade_Destroy_Fade(v6);
     v4 = 0;
     *(_BYTE*)(a1 + 145) = 0;
@@ -131,7 +134,10 @@ __int64 VolumeSeMenuItem_PlayPageSe(__int64 a1)
 {
   __int64 result;
   char v3;
-  __int64 v4;
+  struct {
+    __int64 v4;
+    char gap8_[4];
+  } v4_;
   _BYTE v5[200];
 
   game_sound_PlayGaugeRightSe();
@@ -146,8 +152,8 @@ __int64 VolumeSeMenuItem_PlayPageSe(__int64 a1)
   if ((_DWORD)result != 0 &&
       (int)(result = GameRoutine_181b920(result, 0)) >= 10) {
     snd_Fade_Fade_10c830(v5, 0.0f);
-    snd_play_ff2d0((void*)(&v4), "SE_SYS_VolCheck_SE", "SE_SYS_VolCheck_SE", v5,
-                   0, 65537, 0, 0.0f, 1.0f);
+    snd_play_ff2d0((void*)(&v4_.v4), "SE_SYS_VolCheck_SE", "SE_SYS_VolCheck_SE",
+                   v5, 0, 65537, 0, 0.0f, 1.0f);
     result = snd_Fade_Destroy_Fade(v5);
     v3 = 0;
     *(_BYTE*)(a1 + 144) = 0;

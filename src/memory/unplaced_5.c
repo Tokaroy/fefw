@@ -1172,53 +1172,62 @@ __int64 memory_a19f00(__int64 result, __int64 a2)
     __int64 v152[2];
     __int64 v153;
   } v152_;
-  __int64 v154;
-  unsigned __int64 v155;
-  __int64 v156;
-  int v157;
-  char v158;
-  char v159;
-  __int16 v160;
-  char v161;
-  __int64 v162;
-  char v163;
-  char v164;
-  __int16 v165;
-  char v166;
-  int v167;
-  __int16 v168;
-  __int16 v169;
-  char v170;
-  char v171;
-  __int16 v172;
-  char v173;
-  __int64 v174;
-  char v175;
-  char v176;
-  __int16 v177;
-  char v178;
-  __int64 v179;
-  char v180;
-  char v181;
-  __int16 v182;
-  char v183;
-  int v184;
-  __int16 v185;
-  __int16 v186;
-  char v187;
-  char v188;
-  __int16 v189;
-  char v190;
-  __int64 v191;
-  char v192;
-  char v193;
-  __int16 v194;
-  char v195;
-  int v196;
-  __int16 v197;
-  __int64 v198;
-  int v199;
-  __int64 v200;
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v154;
+    unsigned __int64 v155;
+    __int64 v156;
+    int v157;
+    char v158;
+    char gap29_[1];
+    char v159;
+    __int16 v160;
+    char v161;
+    __int64 v162;
+    char v163;
+    char gap43_[1];
+    char v164;
+    __int16 v165;
+    char v166;
+    int v167;
+    __int16 v168;
+    __int16 v169;
+    char v170;
+    char gap57_[1];
+    char v171;
+    __int16 v172;
+    char v173;
+    __int64 v174;
+    char v175;
+    char gap71_[1];
+    char v176;
+    __int16 v177;
+    char v178;
+    __int64 v179;
+    char v180;
+    char gap85_[1];
+    char v181;
+    __int16 v182;
+    char v183;
+    int v184;
+    __int16 v185;
+    __int16 v186;
+    char v187;
+    char gap99_[1];
+    char v188;
+    __int16 v189;
+    char v190;
+    __int64 v191;
+    char v192;
+    char gap113_[1];
+    char v193;
+    __int16 v194;
+    char v195;
+    int v196;
+    __int16 v197;
+    __int64 v198;
+    int v199;
+    __int64 v200;
+  } v154_;
   struct {
     __int64 v201;
     unsigned __int64 v202;
@@ -1550,29 +1559,29 @@ LABEL_19:
               }
               v54 = (char*)fw_memory_HeapManager_Allocate_alt2(
                   *(_QWORD*)fw_memory_g_heap_manager_ptr, v55, 16, 0);
-              v155 = v53;
-              v156 = (__int64)v54;
-              v154 = v55 | 1;
+              v154_.v155 = v53;
+              v154_.v156 = (__int64)v54;
+              v154_.v154 = v55 | 1;
             }
             else {
-              LOBYTE(v154) = 2 * v53;
-              v54 = (char*)&v154 + 1;
+              LOBYTE(v154_.v154) = 2 * v53;
+              v54 = (char*)&v154_.v154 + 1;
               if (v53 == 0) {
               LABEL_107:
                 v54[v53] = 0;
-                v56 = v154;
-                v57 = v156;
-                if ((v154 & 1) != 0) {
-                  v58 = (char*)v156;
+                v56 = v154_.v154;
+                v57 = v154_.v156;
+                if ((v154_.v154 & 1) != 0) {
+                  v58 = (char*)v154_.v156;
                 }
                 else {
-                  v58 = (char*)&v154 + 1;
+                  v58 = (char*)&v154_.v154 + 1;
                 }
-                if ((v154 & 1) != 0) {
-                  v59 = v155;
+                if ((v154_.v154 & 1) != 0) {
+                  v59 = v154_.v155;
                 }
                 else {
-                  v59 = (unsigned __int64)(unsigned __int8)v154 >> 1;
+                  v59 = (unsigned __int64)(unsigned __int8)v154_.v154 >> 1;
                 }
                 v60 = v59 + 24;
                 if (v59 + 24 >= 0xFFFFFFFFFFFFFFF7LL) {
@@ -1889,58 +1898,58 @@ LABEL_25:
     else {
       v28 = GameRoutine_27a290(v27 + 2392);
     }
-    WORD2(v155) = 0;
-    BYTE6(v155) = 0;
-    v156 = 0x400000007FLL;
-    v158 = 0;
-    v154 = 0x3F80000000000000LL;
-    v157 = 0xFFFF;
-    v168 = -1;
-    v185 = -1;
-    v197 = -1;
-    LOBYTE(v155) = 127;
-    v159 = 127;
-    v161 = 0;
-    v160 = 0;
-    v163 = 0;
-    v164 = 127;
-    v167 = 64;
-    v166 = 0;
-    v165 = 0;
-    v169 = 0;
-    v170 = 0;
-    v171 = 127;
-    v162 = 0xFFFF00000040LL;
-    v174 = 0xFFFF00000040LL;
-    v173 = 0;
-    v172 = 0;
-    v175 = 0;
-    v176 = 127;
-    v179 = 0xFFFF00000040LL;
-    v178 = 0;
-    v177 = 0;
-    v180 = 0;
-    v181 = 127;
-    v184 = 64;
-    v183 = 0;
-    v182 = 0;
-    v186 = 0;
-    v187 = 0;
-    v188 = 127;
-    v191 = 0xFFFF00000040LL;
-    v190 = 0;
-    v189 = 0;
-    v192 = 0;
-    v193 = 127;
-    v196 = 64;
-    v195 = 0;
-    v194 = 0;
-    v198 = 0;
-    v199 = -1;
-    v200 = 0;
-    BYTE3(v155) = 0;
-    *(_WORD*)((char*)&v155 + 1) = 0;
-    result = BaseNx_278a40(v28, (__int64)&v154, v26);
+    WORD2(v154_.v155) = 0;
+    BYTE6(v154_.v155) = 0;
+    v154_.v156 = 0x400000007FLL;
+    v154_.v158 = 0;
+    v154_.v154 = 0x3F80000000000000LL;
+    v154_.v157 = 0xFFFF;
+    v154_.v168 = -1;
+    v154_.v185 = -1;
+    v154_.v197 = -1;
+    LOBYTE(v154_.v155) = 127;
+    v154_.v159 = 127;
+    v154_.v161 = 0;
+    v154_.v160 = 0;
+    v154_.v163 = 0;
+    v154_.v164 = 127;
+    v154_.v167 = 64;
+    v154_.v166 = 0;
+    v154_.v165 = 0;
+    v154_.v169 = 0;
+    v154_.v170 = 0;
+    v154_.v171 = 127;
+    v154_.v162 = 0xFFFF00000040LL;
+    v154_.v174 = 0xFFFF00000040LL;
+    v154_.v173 = 0;
+    v154_.v172 = 0;
+    v154_.v175 = 0;
+    v154_.v176 = 127;
+    v154_.v179 = 0xFFFF00000040LL;
+    v154_.v178 = 0;
+    v154_.v177 = 0;
+    v154_.v180 = 0;
+    v154_.v181 = 127;
+    v154_.v184 = 64;
+    v154_.v183 = 0;
+    v154_.v182 = 0;
+    v154_.v186 = 0;
+    v154_.v187 = 0;
+    v154_.v188 = 127;
+    v154_.v191 = 0xFFFF00000040LL;
+    v154_.v190 = 0;
+    v154_.v189 = 0;
+    v154_.v192 = 0;
+    v154_.v193 = 127;
+    v154_.v196 = 64;
+    v154_.v195 = 0;
+    v154_.v194 = 0;
+    v154_.v198 = 0;
+    v154_.v199 = -1;
+    v154_.v200 = 0;
+    BYTE3(v154_.v155) = 0;
+    *(_WORD*)((char*)&v154_.v155 + 1) = 0;
+    result = BaseNx_278a40(v28, (__int64)&v154_.v154, v26);
     if ((result & 1) != 0) {
       result =
           SoundArchivePlayer_279410(v28, (const char*)&v201_.v201, 0x301u, v26);

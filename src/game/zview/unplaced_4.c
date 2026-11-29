@@ -751,6 +751,7 @@ void game_zview_d1a690(__int64 a1, unsigned int a2, __int64 a3, __int64 a4,
     unsigned int* v39;
     char gap160_[24];
     __int64 v40;
+    char gap48_[49];
   } v38_;
 
   v5 = *(_QWORD*)(a1 + 8);
