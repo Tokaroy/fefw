@@ -1912,9 +1912,11 @@ _QWORD* gfx_render_Scene_BuildRenderer_lambda0_Invoke(_QWORD* result,
   int v41;
   unsigned int* v42;
   _QWORD v43[2];
-  _QWORD* v44;
-  unsigned int v45;
-  __int64 v46;
+  struct __attribute__((packed, aligned(8))) {
+    _QWORD* v44;
+    unsigned int v45;
+    __int64 v46;
+  } v44_;
   _QWORD v47[2];
 
   v2 = *a2;
@@ -1934,11 +1936,11 @@ _QWORD* gfx_render_Scene_BuildRenderer_lambda0_Invoke(_QWORD* result,
     v40 = *(_QWORD*)(v8 + 16);
     v10 = *((unsigned __int8*)v7 + 4);
     v11 = *((_QWORD*)v7 + 1);
-    v45 = add;
-    v46 = 0;
+    v44_.v45 = add;
+    v44_.v46 = 0;
     v47[0] = v11;
     v47[1] = 0;
-    v44 = (_QWORD*)result[3];
+    v44_.v44 = (_QWORD*)result[3];
     v12 = (v3[12] - v3[11]) >> 4;
     v13 = (int)v12 / v41 / 8 <= 1 ? 1 : (int)v12 / v41 / 8;
     v14 = atomic_fetch_add(v2, v13);
@@ -1967,22 +1969,23 @@ _QWORD* gfx_render_Scene_BuildRenderer_lambda0_Invoke(_QWORD* result,
               v24 = v3[11];
               result = *(_QWORD**)(v24 + v21);
               if (result != nullptr && (*v23 | v15) == 0xFFFFFFFF) {
-                if ((v45 & 0x80000000) == 0) {
-                  LODWORD(v46) = v14;
-                  HIDWORD(v46) = *(_DWORD*)(*v44 + 32LL * v45 + 28);
+                if ((v44_.v45 & 0x80000000) == 0) {
+                  LODWORD(v44_.v46) = v14;
+                  HIDWORD(v44_.v46) =
+                      *(_DWORD*)(*v44_.v44 + 32LL * v44_.v45 + 28);
                   result = *(_QWORD**)(v24 + v21);
                 }
                 v43[0] = v23;
                 v43[1] = v22;
                 result = (_QWORD*)(*(__int64 (**)(_QWORD*, _QWORD**, _QWORD*,
                                                   _QWORD*))(*result + 32LL))(
-                    result, &v44, v47, v43);
-                if ((v45 & 0x80000000) == 0) {
-                  v25 = HIDWORD(v46);
-                  v26 = *(_DWORD*)(*v44 + 32LL * v45 + 28);
-                  if (SHIDWORD(v46) < v26) {
-                    v27 = (unsigned int*)(v44[17] + 12LL * (int)v46);
-                    *v27 = v45;
+                    result, &v44_.v44, v47, v43);
+                if ((v44_.v45 & 0x80000000) == 0) {
+                  v25 = HIDWORD(v44_.v46);
+                  v26 = *(_DWORD*)(*v44_.v44 + 32LL * v44_.v45 + 28);
+                  if (SHIDWORD(v44_.v46) < v26) {
+                    v27 = (unsigned int*)(v44_.v44[17] + 12LL * (int)v44_.v46);
+                    *v27 = v44_.v45;
                     v27[1] = v25;
                     v27[2] = v26;
                   }
@@ -2039,22 +2042,23 @@ _QWORD* gfx_render_Scene_BuildRenderer_lambda0_Invoke(_QWORD* result,
                                   &GameData_1f50948);
                   __cxa_guard_release(&GameData_226b918);
                 }
-                if ((v45 & 0x80000000) == 0) {
-                  LODWORD(v46) = v14;
-                  HIDWORD(v46) = *(_DWORD*)(*v44 + 32LL * v45 + 28);
+                if ((v44_.v45 & 0x80000000) == 0) {
+                  LODWORD(v44_.v46) = v14;
+                  HIDWORD(v44_.v46) =
+                      *(_DWORD*)(*v44_.v44 + 32LL * v44_.v45 + 28);
                 }
                 v35 = *(_QWORD*)(v34 + v32);
                 v43[0] = v33;
                 v43[1] = &GameData_226b8f8;
                 result = (_QWORD*)(*(
                     __int64 (**)(__int64, _QWORD**, _QWORD*, _QWORD*))(
-                    *(_QWORD*)v35 + 32LL))(v35, &v44, v47, v43);
-                if ((v45 & 0x80000000) == 0) {
-                  v36 = HIDWORD(v46);
-                  v37 = *(_DWORD*)(*v44 + 32LL * v45 + 28);
-                  if (SHIDWORD(v46) < v37) {
-                    v38 = (unsigned int*)(v44[17] + 12LL * (int)v46);
-                    *v38 = v45;
+                    *(_QWORD*)v35 + 32LL))(v35, &v44_.v44, v47, v43);
+                if ((v44_.v45 & 0x80000000) == 0) {
+                  v36 = HIDWORD(v44_.v46);
+                  v37 = *(_DWORD*)(*v44_.v44 + 32LL * v44_.v45 + 28);
+                  if (SHIDWORD(v44_.v46) < v37) {
+                    v38 = (unsigned int*)(v44_.v44[17] + 12LL * (int)v44_.v46);
+                    *v38 = v44_.v45;
                     v38[1] = v36;
                     v38[2] = v37;
                   }

@@ -2376,7 +2376,8 @@ void Alignment_56d3e0(float32x4_t* a1, float* a2, float* a3, float32x4_t* a4)
         else {
           v54 = *(float*)&v47;
         }
-        (*(void (**)(float32x4_t*))(LANES128(*(a1)).n128_u64[0] + 360))(a1),
+        (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, float32x4_t*))(
+            LANES128(*(a1)).n128_u64[0] + 360))(v160, a1),
             v120 = COERCE_AS(__typeof__(v120),
                              PSEUDO_REGISTER(__n128, "v1", "=w")),
             v121 = COERCE_AS(__typeof__(v121),

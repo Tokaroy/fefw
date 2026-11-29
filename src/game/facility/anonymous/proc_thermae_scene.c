@@ -202,8 +202,6 @@ void game_facility_anonymous_ProcThermaeScene_InitialLoadImpl(__int64 a1)
   struct {
     __int64 v60;
     __int64 v61;
-  } v60_;
-  struct {
     __int128 v62;
     __int64 v63;
     __int64 v64;
@@ -224,15 +222,16 @@ void game_facility_anonymous_ProcThermaeScene_InitialLoadImpl(__int64 a1)
     char v78;
     char gap321_[15];
     char v79;
-  } v62_;
-  _QWORD v80[8];
+    char gap177_[15];
+    _QWORD v80[8];
+  } v60_;
 
-  v62_.v65 = nullptr;
-  v62_.v66 = 0;
-  v62_.v63 = 0;
-  v62_.v64 = 0;
-  v62_.v62 = (__typeof__(v62_.v62)){0};
-  *(_QWORD*)&v62_.v67 = 0;
+  v60_.v65 = nullptr;
+  v60_.v66 = 0;
+  v60_.v63 = 0;
+  v60_.v64 = 0;
+  v60_.v62 = (__typeof__(v60_.v62)){0};
+  *(_QWORD*)&v60_.v67 = 0;
   v60_.v60 = (__int64)game_facility_SceneManager_FacilityMapArgs_vtable;
   v60_.v61 = 0;
   v2 = game_util_Format_alt1(
@@ -242,14 +241,14 @@ void game_facility_anonymous_ProcThermaeScene_InitialLoadImpl(__int64 a1)
   GameRoutine_1389160((__int64)&v60_.v60, (__int64)v2, v3);
   SceneManager_138a920_alt1(*(_QWORD*)GameData_212dce8, (__int64)&v60_.v60);
   v60_.v60 = GameData_212e1c0 + 16;
-  if (v62_.v65 == &v62_.v62) {
+  if (v60_.v65 == &v60_.v62) {
     v4 = 32;
     goto LABEL_5;
   }
-  if (v62_.v65 != nullptr) {
+  if (v60_.v65 != nullptr) {
     v4 = 40;
   LABEL_5:
-    (*(void (**)(__int64))(*(_QWORD*)v62_.v65 + v4))((__int64)v62_.v65);
+    (*(void (**)(__int64))(*(_QWORD*)v60_.v65 + v4))((__int64)v60_.v65);
   }
   v5 = 0;
   v6 = 1;
@@ -261,13 +260,13 @@ void game_facility_anonymous_ProcThermaeScene_InitialLoadImpl(__int64 a1)
     }
     v60_.v60 = 0;
     v60_.v61 = 0;
-    LOBYTE(v62_.v65) = 0;
-    v62_.v78 = 0;
-    v62_.v79 = 0;
-    v80[4] = 0;
-    LOBYTE(v62_.v62) = 20;
-    strcpy((char*)&v62_.v62 + 9, "_D");
-    *(_QWORD*)((char*)&v62_.v62 + 1) = 0x335FAC9CE6BA9FE5LL;
+    LOBYTE(v60_.v65) = 0;
+    v60_.v78 = 0;
+    v60_.v79 = 0;
+    v60_.v80[4] = 0;
+    LOBYTE(v60_.v62) = 20;
+    strcpy((char*)&v60_.v62 + 9, "_D");
+    *(_QWORD*)((char*)&v60_.v62 + 1) = 0x335FAC9CE6BA9FE5LL;
     v45_.v45[0] = *(_QWORD*)(v8 + 392);
     SceneCharacterAppearance_140f320((void*)(&v47_.v47), (__int64)v45_.v45,
                                      (__int64)&GameData_1af6a12);
@@ -329,38 +328,38 @@ void game_facility_anonymous_ProcThermaeScene_InitialLoadImpl(__int64 a1)
   LABEL_25:
     v16[v15] = 0;
     GameRoutine_195ab40((__int64)&v47_.v47, (__int64)v45_.v45);
-    LODWORD(v62_.v65) = v47_.v47;
-    if (v62_.v78 != 1) {
+    LODWORD(v60_.v65) = v47_.v47;
+    if (v60_.v78 != 1) {
       v23 = v47_.v51;
       v24 = v47_.v52;
       v47_.v51 = 0;
       v47_.v52 = 0;
-      v62_.v69 = v23;
-      v62_.v70 = v24;
+      v60_.v69 = v23;
+      v60_.v70 = v24;
       v25 = v47_.v55;
       v26 = v47_.v56;
-      v62_.v67 = v47_.v49;
+      v60_.v67 = v47_.v49;
       v47_.v55 = 0;
       v47_.v56 = 0;
-      v62_.v68 = (int)v47_.v50;
-      v62_.v73 = v25;
-      v62_.v74 = v26;
+      v60_.v68 = (int)v47_.v50;
+      v60_.v73 = v25;
+      v60_.v74 = v26;
       v27 = v47_.v53;
       v28 = v47_.v54;
       v47_.v53 = 0;
       v47_.v54 = 0;
-      v62_.v71 = v27;
-      v62_.v72 = v28;
+      v60_.v71 = v27;
+      v60_.v72 = v28;
       v30 = v47_.v58;
       v29 = v47_.v59;
       v47_.v58 = 0;
       v47_.v59 = 0;
-      v62_.v76 = v30;
-      v62_.v77 = v29;
+      v60_.v76 = v30;
+      v60_.v77 = v29;
       v31 = v47_.v57;
       v47_.v57 = 0;
-      v62_.v75 = v31;
-      v62_.v78 = 1;
+      v60_.v75 = v31;
+      v60_.v78 = 1;
     LABEL_47:
       if ((v47_.v51 & 1) == 0) {
         goto LABEL_54;
@@ -378,37 +377,37 @@ void game_facility_anonymous_ProcThermaeScene_InitialLoadImpl(__int64 a1)
     }
     *(_QWORD*)&v18 = v47_.v49;
     *((_QWORD*)&v18 + 1) = DWORD2(v47_.v49);
-    v62_.v68 = (int)v47_.v50;
-    v62_.v67 = v18;
-    if ((v62_.v69 & 1) != 0 && v62_.v71 != 0) {
+    v60_.v68 = (int)v47_.v50;
+    v60_.v67 = v18;
+    if ((v60_.v69 & 1) != 0 && v60_.v71 != 0) {
       v19 = 128;
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
         v19 = 56;
       }
       nn_mem_StandardAllocator_Free_alt1(
-          *(_QWORD*)fw_memory_g_heap_manager_ptr + v19, v62_.v71);
+          *(_QWORD*)fw_memory_g_heap_manager_ptr + v19, v60_.v71);
     }
-    v62_.v69 = v47_.v51;
-    v62_.v70 = v47_.v52;
+    v60_.v69 = v47_.v51;
+    v60_.v70 = v47_.v52;
     LOWORD(v47_.v51) = 0;
-    v62_.v71 = v47_.v53;
-    if ((v62_.v72 & 1) != 0 && v62_.v74 != 0) {
+    v60_.v71 = v47_.v53;
+    if ((v60_.v72 & 1) != 0 && v60_.v74 != 0) {
       v20 = 128;
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
         v20 = 56;
       }
       nn_mem_StandardAllocator_Free_alt1(
-          *(_QWORD*)fw_memory_g_heap_manager_ptr + v20, v62_.v74);
+          *(_QWORD*)fw_memory_g_heap_manager_ptr + v20, v60_.v74);
     }
-    v62_.v72 = v47_.v54;
-    v62_.v73 = v47_.v55;
+    v60_.v72 = v47_.v54;
+    v60_.v73 = v47_.v55;
     LOWORD(v47_.v54) = 0;
-    v62_.v74 = v47_.v56;
-    if ((v62_.v75 & 1) == 0 || v62_.v77 == 0) {
-      v62_.v75 = v47_.v57;
-      v62_.v76 = v47_.v58;
+    v60_.v74 = v47_.v56;
+    if ((v60_.v75 & 1) == 0 || v60_.v77 == 0) {
+      v60_.v75 = v47_.v57;
+      v60_.v76 = v47_.v58;
       LOWORD(v47_.v57) = 0;
-      v62_.v77 = v47_.v59;
+      v60_.v77 = v47_.v59;
       if ((v47_.v51 & 1) == 0) {
         goto LABEL_54;
       }
@@ -419,11 +418,11 @@ void game_facility_anonymous_ProcThermaeScene_InitialLoadImpl(__int64 a1)
       v21 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v21, v62_.v77);
-    v62_.v75 = v47_.v57;
-    v62_.v76 = v47_.v58;
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v21, v60_.v77);
+    v60_.v75 = v47_.v57;
+    v60_.v76 = v47_.v58;
     LOWORD(v47_.v57) = 0;
-    v62_.v77 = v47_.v59;
+    v60_.v77 = v47_.v59;
     if ((v47_.v54 & 1) == 0 || v47_.v56 == 0) {
       goto LABEL_47;
     }
@@ -447,7 +446,7 @@ void game_facility_anonymous_ProcThermaeScene_InitialLoadImpl(__int64 a1)
     }
     v47_.v50 = &v47_.v47;
     v47_.v47 = (__int64)GameData_2039088;
-    GameRoutine_138ff80(&v47_.v47, v80);
+    GameRoutine_138ff80(&v47_.v47, v60_.v80);
     if (v47_.v50 == &v47_.v47) {
       v34 = 32;
     }
@@ -511,19 +510,19 @@ void game_facility_anonymous_ProcThermaeScene_InitialLoadImpl(__int64 a1)
   *(_BYTE*)(v43 + 28) = 0;
   v60_.v60 = 33;
   v60_.v61 = 28;
-  *(_QWORD*)&v62_.v62 = v43;
+  *(_QWORD*)&v60_.v62 = v43;
   *(_DWORD*)(v43 + 24) = -1467817058;
   *(_QWORD*)v43 = 0x83E39683E3A283E3LL;
   *(_QWORD*)(v43 + 8) = 0x5F8883E3B982E3AALL;
   *(_QWORD*)(v43 + 16) = 0x83E3AB83E38683E3LL;
   game_facility_SceneManager_CreateMob(v42, (__int64)&v60_.v60);
-  if ((v60_.v60 & 1) != 0 && (_QWORD)v62_.v62 != 0) {
+  if ((v60_.v60 & 1) != 0 && (_QWORD)v60_.v62 != 0) {
     v44 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v44 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v44, v62_.v62);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v44, v60_.v62);
   }
 }
 

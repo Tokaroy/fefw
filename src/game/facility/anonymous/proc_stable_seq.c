@@ -224,22 +224,22 @@ __int64 ProcStableSeq_Unknown18()
     _QWORD v6[4];
     _QWORD* v7;
   } v6_;
-  char v8[16];
   struct {
+    char v8[16];
     _QWORD v9[4];
     _QWORD* v10;
-  } v9_;
+  } v8_;
 
   v0 = *(__int64**)(game_UnitListSet_instance_ + 24);
   v6_.v7 = v6_.v6;
   v6_.v6[0] = GameData_203f930;
-  v9_.v9[0] = GameData_203f930;
-  v9_.v10 = v9_.v9;
-  v8[0] = 1;
-  FacilityUnitList_145d160(v0, (__int64)v8);
-  v1 = v9_.v10;
-  v9_.v10 = nullptr;
-  if (v1 == v9_.v9) {
+  v8_.v9[0] = GameData_203f930;
+  v8_.v10 = v8_.v9;
+  v8_.v8[0] = 1;
+  FacilityUnitList_145d160(v0, (__int64)v8_.v8);
+  v1 = v8_.v10;
+  v8_.v10 = nullptr;
+  if (v1 == v8_.v9) {
     v2 = 32;
   }
   else {
@@ -249,16 +249,16 @@ __int64 ProcStableSeq_Unknown18()
     v2 = 40;
   }
   (*(void (**)(__int64))(*v1 + v2))((__int64)v1);
-  if (v9_.v10 == v9_.v9) {
+  if (v8_.v10 == v8_.v9) {
     v3 = 32;
   }
   else {
-    if (v9_.v10 == nullptr) {
+    if (v8_.v10 == nullptr) {
       goto LABEL_10;
     }
     v3 = 40;
   }
-  (*(void (**)(__int64))(*v9_.v10 + v3))((__int64)v9_.v10);
+  (*(void (**)(__int64))(*v8_.v10 + v3))((__int64)v8_.v10);
 LABEL_10:
   result = (__int64)v6_.v7;
   if (v6_.v7 == v6_.v6) {
@@ -285,22 +285,22 @@ __int64 ProcStableSeq_Destructor()
     _QWORD v6[4];
     _QWORD* v7;
   } v6_;
-  char v8[16];
   struct {
+    char v8[16];
     _QWORD v9[4];
     _QWORD* v10;
-  } v9_;
+  } v8_;
 
   v0 = *(__int64**)(game_UnitListSet_instance_ + 24);
   v6_.v7 = v6_.v6;
   v6_.v6[0] = GameData_203f930;
-  v9_.v9[0] = GameData_203f930;
-  v9_.v10 = v9_.v9;
-  v8[0] = 1;
-  FacilityUnitList_145d160(v0, (__int64)v8);
-  v1 = v9_.v10;
-  v9_.v10 = nullptr;
-  if (v1 == v9_.v9) {
+  v8_.v9[0] = GameData_203f930;
+  v8_.v10 = v8_.v9;
+  v8_.v8[0] = 1;
+  FacilityUnitList_145d160(v0, (__int64)v8_.v8);
+  v1 = v8_.v10;
+  v8_.v10 = nullptr;
+  if (v1 == v8_.v9) {
     v2 = 32;
   }
   else {
@@ -310,16 +310,16 @@ __int64 ProcStableSeq_Destructor()
     v2 = 40;
   }
   (*(void (**)(__int64))(*v1 + v2))((__int64)v1);
-  if (v9_.v10 == v9_.v9) {
+  if (v8_.v10 == v8_.v9) {
     v3 = 32;
   }
   else {
-    if (v9_.v10 == nullptr) {
+    if (v8_.v10 == nullptr) {
       goto LABEL_10;
     }
     v3 = 40;
   }
-  (*(void (**)(__int64))(*v9_.v10 + v3))((__int64)v9_.v10);
+  (*(void (**)(__int64))(*v8_.v10 + v3))((__int64)v8_.v10);
 LABEL_10:
   result = (__int64)v6_.v7;
   if (v6_.v7 == v6_.v6) {

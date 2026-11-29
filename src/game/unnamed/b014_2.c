@@ -214,7 +214,7 @@ __int64 GameRoutine_13300a0(long double);
 __int64 GameRoutine_155e830(_QWORD, _QWORD);
 __int64 GameRoutine_16247c0(__int64, int, char);
 __int64 GameRoutine_1626290(_QWORD, _QWORD);
-__int64 GameRoutine_1789cf0(_QWORD, _QWORD);
+__int64 GameRoutine_1789cf0(_QWORD);
 __int64 GameRoutine_17cbd60(_QWORD);
 __int64 GameRoutine_17cd840(_QWORD, _QWORD, long double);
 __int64 GameRoutine_17cdaa0(_QWORD, _QWORD, long double);
@@ -282,7 +282,7 @@ __int64 GameRoutine_f7cc80(__int64 result, __int64);
 __int64 GameRoutine_f7cdc0(__int64 result, __int64*);
 __int64 GameRoutine_f83060();
 __int64 GameRoutine_f96ec0(__int64, _QWORD*, __int64, __int64, bool*);
-__int64 GameRoutine_f97ba0(__int64, __int64, __int64);
+__int64 GameRoutine_f97ba0(__int64, __int64);
 __int64 GameRoutine_fac260();
 __int64 GameRoutine_fac2d0();
 __int64 GameRoutine_fac350();
@@ -1531,7 +1531,7 @@ _QWORD* GameHr_fb33c0(__int64 a1, __int64 a2)
   __int64 v14;
 
   v4 = (_QWORD*)GameRoutine_651b90(*(_QWORD*)GameData_212bf68, 1184, 16, 0);
-  GameRoutine_1789cf0(v4, "ObeliskClearMergeMenu");
+  GameRoutine_1789cf0(v4);
   *v4 = GameData_1ffbbc8;
   v4[22] = GameData_1ffc098;
   v4[132] = GameData_1ffc168;
@@ -2940,8 +2940,7 @@ __int64 GameHr_ffd760(int a1, __int64 a2, __int64 a3, char a4)
           goto LABEL_105;
         }
         if ((GameData_21f3ce0 == 0 ||
-             (GameRoutine_f97ba0(GameData_21f3ce0, (__int64)&GameData_1a8d218,
-                                 10) &
+             (GameRoutine_f97ba0(GameData_21f3ce0, (__int64)&GameData_1a8d218) &
               1) == 0) &&
             (a4 & 1) != 0 && (game_hub_g_no_map & 1) == 0) {
           goto LABEL_105;

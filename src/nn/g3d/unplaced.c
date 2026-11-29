@@ -749,8 +749,8 @@ bool nn_g3d_5eb5c0(__int64 a1, float32x4_t* a2)
                              COERCE_AS(float32x2_t, LANES128(v8).n128_u64[0])))
                 .n64_f32[0] +
             v9);
-    result = LANES128(v8).n128_f32[0] <= v3;
-  } while (LANES128(v8).n128_f32[0] <= v3 && v7);
+    result = !(LANES128(v8).n128_f32[0] > v3);
+  } while (!(LANES128(v8).n128_f32[0] > v3) && v7);
   return result;
 }
 
@@ -3432,9 +3432,11 @@ __int64 nn_g3d_5f6180(__int64 result, unsigned __int16* a2, __int64 a3,
     __int128 v56;
     __int64 v57;
   } v56_;
-  __int64 v58;
-  __int64 v59;
-  __int64 v60;
+  struct {
+    __int64 v58;
+    __int64 v59;
+    __int64 v60;
+  } v58_;
   _DWORD v61[12];
   struct {
     _DWORD v62[3];
@@ -3498,10 +3500,10 @@ __int64 nn_g3d_5f6180(__int64 result, unsigned __int16* a2, __int64 a3,
                 v33 = *((_DWORD*)v23 + 3);
                 v34 = v23[3];
                 v35 = *(_QWORD*)(v32 + 16);
-                v59 = 0;
-                v60 = 0;
+                v58_.v59 = 0;
+                v58_.v60 = 0;
                 v56_.v57 = 0;
-                v58 = 0;
+                v58_.v58 = 0;
                 v36 = v35 + 96LL * (unsigned int)v28;
                 v37 = *(_DWORD*)(v36 + 52);
                 if ((v37 & 0x7000) != 0) {
@@ -3512,13 +3514,13 @@ __int64 nn_g3d_5f6180(__int64 result, unsigned __int16* a2, __int64 a3,
                 }
                 LODWORD(v56_.v56) = v38;
                 v39 = *(_QWORD*)(v36 + 76);
-                v59 = *(_QWORD*)(v36 + 68);
-                v60 = v39;
+                v58_.v59 = *(_QWORD*)(v36 + 68);
+                v58_.v60 = v39;
                 v40 = *(_QWORD*)(v36 + 56);
                 DWORD3(v56_.v56) = *(_DWORD*)(v36 + 64);
                 *(_QWORD*)((char*)&v56_.v56 + 4) = v40;
                 v41 = *(_QWORD*)(v36 + 84);
-                LODWORD(v58) = *(_DWORD*)(v36 + 92);
+                LODWORD(v58_.v58) = *(_DWORD*)(v36 + 92);
                 v56_.v57 = v41;
                 *((_DWORD*)v23 + 3) = v33 & 0xFFFFFFFB;
                 if (v34 != 0) {
@@ -3621,7 +3623,7 @@ __int64 nn_g3d_5f66c0(__int64 result)
       v4 = LANES128(v2[4]).n128_f32[1];
       if (!(fabsf(v4) < 0x1.0624de0000000p-10f)) {
         if ((*(_BYTE*)(result + 12) & 1) == 0 &&
-            fabsf(v4 + -0x1.0000000000000p+0f) >= 0x1.0624de0000000p-10f) {
+            !(fabsf(v4 + -0x1.0000000000000p+0f) < 0x1.0624de0000000p-10f)) {
           v5 = 0x1.0000000000000p+0f / v4;
           v6 = vmulq_n_f32(*v2, v5);
           v7 = vmulq_n_f32(v2[1], v5);

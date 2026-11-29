@@ -284,10 +284,16 @@ __int64 ProcPerchFoodMenu_Unknown143(__int64 a1, __int64 a2, __int64 a3)
   __int64 v3;
   __int64 v4;
   __int64 v5;
-  _QWORD v7[3];
-  char v8;
-  _QWORD v9[3];
-  char v10;
+  struct {
+    _QWORD v7[3];
+    char v8;
+    char gap25_[7];
+  } v7_;
+  struct {
+    _QWORD v9[3];
+    char v10;
+    char gap25_[7];
+  } v9_;
 
   v3 = a3;
   if (a2 == 0) {
@@ -305,15 +311,15 @@ __int64 ProcPerchFoodMenu_Unknown143(__int64 a1, __int64 a2, __int64 a3)
 
 LABEL_4:
   v5 = (*(__int64 (**)(__int64))(*(_QWORD*)v4 + 560LL))(v4);
-  v7[0] = (*(__int64 (**)(__int64))(*(_QWORD*)v3 + 560LL))(v3);
-  v7[1] = 0;
-  v9[0] = v5;
-  v9[1] = 0;
-  v9[2] = 0;
-  v10 = 0;
-  v7[2] = 0;
-  v8 = 0;
-  return GameRoutine_19ef8e0(v9, v7) & 1;
+  v7_.v7[0] = (*(__int64 (**)(__int64))(*(_QWORD*)v3 + 560LL))(v3);
+  v7_.v7[1] = 0;
+  v9_.v9[0] = v5;
+  v9_.v9[1] = 0;
+  v9_.v9[2] = 0;
+  v9_.v10 = 0;
+  v7_.v7[2] = 0;
+  v7_.v8 = 0;
+  return GameRoutine_19ef8e0(v9_.v9, v7_.v7) & 1;
 }
 
 __int64

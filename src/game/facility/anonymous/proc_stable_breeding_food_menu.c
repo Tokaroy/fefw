@@ -206,15 +206,13 @@ void game_facility_anonymous_ProcStableBreedingFoodMenu_AddItemList(_QWORD* a1)
   struct {
     __int64 v25;
     int v26;
-  } v25_;
-  _QWORD** v27;
-  struct {
+    _QWORD** v27;
     _QWORD* v28;
     __int64 v29;
     __int64 v30;
     __int64 v31;
     _BYTE* v32;
-  } v28_;
+  } v25_;
   char v33;
   int v34;
 
@@ -222,12 +220,12 @@ void game_facility_anonymous_ProcStableBreedingFoodMenu_AddItemList(_QWORD* a1)
   WORD1(v25_.v25) = 0;
   HIDWORD(v25_.v25) = 0;
   v3 = *(_QWORD*)(*(_QWORD*)GameData_212cf88[0] + 8LL);
-  v27 = &v28_.v28;
-  v28_.v28 = nullptr;
-  v28_.v29 = 0;
-  v28_.v30 = 0;
-  v28_.v31 = 0;
-  v28_.v32 = nullptr;
+  v25_.v27 = &v25_.v28;
+  v25_.v28 = nullptr;
+  v25_.v29 = 0;
+  v25_.v30 = 0;
+  v25_.v31 = 0;
+  v25_.v32 = nullptr;
   GameRoutine_930b90((__int64)&v25_.v25, *(_QWORD*)(v3 + 120) + (v2 << 6));
   v4 = (__int64*)fw_memory_g_heap_manager_ptr;
   v5 = fw_memory_HeapManager_Allocate_alt1(
@@ -326,32 +324,32 @@ LABEL_11:
 LABEL_17:
   v25_.v25 = 0;
   v25_.v26 = 0;
-  if ((v28_.v30 & 1) != 0) {
-    *v28_.v32 = 0;
-    v28_.v31 = 0;
+  if ((v25_.v30 & 1) != 0) {
+    *v25_.v32 = 0;
+    v25_.v31 = 0;
   }
   else {
-    LOWORD(v28_.v30) = 0;
+    LOWORD(v25_.v30) = 0;
   }
-  GameRoutine_6e3b50_alt1((__int64)&v27, v28_.v28);
-  v28_.v28 = nullptr;
-  v28_.v29 = 0;
-  v27 = &v28_.v28;
-  if ((v28_.v30 & 1) != 0) {
-    v21 = v28_.v32;
-    if (v28_.v32 != nullptr) {
+  GameRoutine_6e3b50_alt1((__int64)&v25_.v27, v25_.v28);
+  v25_.v28 = nullptr;
+  v25_.v29 = 0;
+  v25_.v27 = &v25_.v28;
+  if ((v25_.v30 & 1) != 0) {
+    v21 = v25_.v32;
+    if (v25_.v32 != nullptr) {
       v22 = 128;
       if (*(_QWORD*)(*v4 + 200) == 0) {
         v22 = 56;
       }
-      nn_mem_StandardAllocator_Free_alt1(*v4 + v22, (__int64)v28_.v32);
-      v21 = v28_.v28;
+      nn_mem_StandardAllocator_Free_alt1(*v4 + v22, (__int64)v25_.v32);
+      v21 = v25_.v28;
     }
   }
   else {
     v21 = nullptr;
   }
-  GameRoutine_6e3b50_alt1((__int64)&v27, v21);
+  GameRoutine_6e3b50_alt1((__int64)&v25_.v27, v21);
 }
 
 __int64

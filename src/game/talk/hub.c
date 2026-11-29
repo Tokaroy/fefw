@@ -87,8 +87,8 @@ __int64 GameRoutine_efb5b0(_QWORD, _QWORD, _QWORD, long double);
 __int64 Hub_1199d20(_QWORD, _QWORD);
 __int64 Hub_119b730_alt1(_QWORD, _QWORD, _QWORD, _QWORD,
                          _QWORD) __asm__("Hub_119b730");
-__int64 game_809ba0(float);
-__int64 game_809dc0(_QWORD, _QWORD, long double);
+__int64 game_809ba0(__int64, float);
+__int64 game_809dc0(_QWORD, _QWORD, float);
 __int64 game_talk_Hub_PlayMotionImpl_alt1(
     _QWORD, _QWORD, _QWORD, _QWORD,
     long double) __asm__("game_talk_Hub_PlayMotionImpl");
@@ -1371,7 +1371,8 @@ __int64 game_talk_Hub_ChangeCamera(_QWORD* a1, __int64* a2)
       if (v69_.v71 != nullptr) {
         if (v69_.v71 == &v69_.v69) {
           v76_.v77 = v76_.v76;
-          ((__int64 (*)(__int64))(*v69_.v71)[3])((__int64)v69_.v71);
+          ((void (*)(__int64, __int64))(*v69_.v71)[3])((__int64)v69_.v71,
+                                                       (__int64)v76_.v76);
         }
         else {
           v76_.v77 = (_QWORD*)((__int64 (*)(__int64))(*v69_.v71)[2])(
@@ -1486,8 +1487,11 @@ __int64 Hub_1199260(__int64 a1, __int64* a2)
   __int64 v18;
   __int64 v19;
   __int64 v20;
-  _BYTE* v22;
-  int v23;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    _BYTE* v22;
+    int v23;
+  } v22_;
 
   v2 = *a2;
   v4 = *(unsigned __int8*)(*a2 + 24);
@@ -1498,19 +1502,19 @@ __int64 Hub_1199260(__int64 a1, __int64* a2)
   if (v5 != 0) {
     v6 = *(_QWORD*)(v2 + 40);
     v7 = v2 + 25;
-    v22 = nullptr;
+    v22_.v22 = nullptr;
     if ((v4 & 1) != 0) {
       v8 = v6;
     }
     else {
       v8 = v7;
     }
-    v9 = strtof(v8, &v22);
-    if (*v22 == 0) {
+    v9 = strtof(v8, &v22_.v22);
+    if (*v22_.v22 == 0) {
       goto LABEL_13;
     }
-    if (*v22 == 102) {
-      if (*((_BYTE*)((_UNKNOWN*)0x0LL) + (_QWORD)v22) != 0) {
+    if (*v22_.v22 == 102) {
+      if (*((_BYTE*)((_UNKNOWN*)0x0LL) + (_QWORD)v22_.v22) != 0) {
         v9 = 0.0f;
       }
     LABEL_13:
@@ -1575,11 +1579,11 @@ __int64 Hub_1199260(__int64 a1, __int64* a2)
         *(_BYTE*)(GameData_21f3d08 + 136) = 0;
         GameRoutine_d8cf60(GameData_21f3cb8);
       }
-      *(float*)&v22 = v9;
+      *(float*)&v22_.v22 = v9;
       v20 = *(_QWORD*)GameData_212dc60[0];
-      v23 = 1065353216;
-      WORD2(v22) = 257;
-      GameRoutine_cdeee0(v20, &v22);
+      v22_.v23 = 1065353216;
+      WORD2(v22_.v22) = 257;
+      GameRoutine_cdeee0(v20, &v22_.v22);
       return 1;
     }
   }
@@ -1791,11 +1795,11 @@ bool Hub_1199760(long double a1, __int64 a2, __int64* a3, char a4)
           *(_QWORD*)&a1 = 0;
           v14 = (long double*)GameData_212c960;
         }
-        game_809dc0(v11, v14, a1);
+        game_809dc0(v11, v14, *(float*)&a1);
         if (game_ProcFadeView_instance_ == 0) {
           return true;
         }
-        game_809ba0(v10);
+        game_809ba0(game_ProcFadeView_instance_, v10);
         goto LABEL_24;
       }
     }
@@ -1854,7 +1858,7 @@ bool Hub_11998d0(long double a1, __int64 a2, __int64* a3, char a4)
           return true;
         }
       LABEL_15:
-        game_809dc0(v10, GameData_212c960, a1);
+        game_809dc0(v10, GameData_212c960, *(float*)&a1);
         goto LABEL_16;
       }
       if (*v13 == 102) {
@@ -3199,11 +3203,15 @@ __int64 game_talk_Hub_PlayMotionImpl(__int64 result, __int64* a2, _BYTE* a3,
   __int64 v18;
   __int64 v19;
   __int64 v20;
-  _QWORD v21[4];
-  _QWORD* v22;
+  struct {
+    _QWORD v21[4];
+    _QWORD* v22;
+  } v21_;
   _QWORD v23[2];
-  _QWORD v24[4];
-  _QWORD* v25;
+  struct {
+    _QWORD v24[4];
+    _QWORD* v25;
+  } v24_;
   _QWORD v26[2];
   _QWORD v27[2];
 
@@ -3258,11 +3266,11 @@ __int64 game_talk_Hub_PlayMotionImpl(__int64 result, __int64* a2, _BYTE* a3,
               atomic_fetch_add_explicit((atomic_ullong* volatile)(v19 + 16), 1u,
                                         memory_order_relaxed);
             }
-            v24[0] = GameData_2015210;
-            v25 = v24;
-            GameRoutine_119b4e0(v9, 0, v26, v24);
-            result = (__int64)v25;
-            if (v25 != v24) {
+            v24_.v24[0] = GameData_2015210;
+            v24_.v25 = v24_.v24;
+            GameRoutine_119b4e0(v9, 0, v26, v24_.v24);
+            result = (__int64)v24_.v25;
+            if (v24_.v25 != v24_.v24) {
             LABEL_17:
               if (result != 0) {
                 v20 = 40;
@@ -3286,11 +3294,11 @@ __int64 game_talk_Hub_PlayMotionImpl(__int64 result, __int64* a2, _BYTE* a3,
               atomic_fetch_add_explicit((atomic_ullong* volatile)(v19 + 16), 1u,
                                         memory_order_relaxed);
             }
-            v21[0] = GameData_2015290;
-            v22 = v21;
-            GameRoutine_119b4e0(v9, 0, v23, v21);
-            result = (__int64)v22;
-            if (v22 != v21) {
+            v21_.v21[0] = GameData_2015290;
+            v21_.v22 = v21_.v21;
+            GameRoutine_119b4e0(v9, 0, v23, v21_.v21);
+            result = (__int64)v21_.v22;
+            if (v21_.v22 != v21_.v21) {
               goto LABEL_17;
             }
           }
@@ -3701,7 +3709,8 @@ __int64 Hub_119b730(__int64 a1, __int64 a2, int a3, __int64* a4, __int64 a5)
     v13 = *(_QWORD**)(a1 + 64);
     if (v20_.v21 == v20_.v20) {
       if (v13 == (_QWORD*)v11) {
-        (*(void (**)(__int64))(*(_QWORD*)v20_.v21 + 24LL))((__int64)v20_.v21);
+        (*(void (**)(__int64, _QWORD*))(*(_QWORD*)v20_.v21 + 24LL))(
+            (__int64)v20_.v21, v22);
         (*(void (**)(_BYTE*))(*(_QWORD*)v20_.v21 + 32LL))(v20_.v21);
         v16 = *(_QWORD*)(a1 + 64);
         v20_.v21 = nullptr;
@@ -3716,7 +3725,8 @@ __int64 Hub_119b730(__int64 a1, __int64 a2, int a3, __int64* a4, __int64 a5)
         *(_QWORD*)(a1 + 64) = v11;
       }
       else {
-        (*(void (**)(__int64))(*(_QWORD*)v20_.v21 + 24LL))((__int64)v20_.v21);
+        (*(void (**)(__int64, _BYTE*))(*(_QWORD*)v20_.v21 + 24LL))(
+            (__int64)v20_.v21, v11);
         (*(void (**)(_BYTE*))(*(_QWORD*)v20_.v21 + 32LL))(v20_.v21);
         v14 = *(_BYTE**)(a1 + 64);
         *(_QWORD*)(a1 + 64) = v11;

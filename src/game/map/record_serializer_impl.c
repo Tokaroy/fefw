@@ -93,7 +93,7 @@ __int64 RecordSerializer_123cfa0(__int64 a1, __int64 a2)
   v13 = *(int*)(a1 + 20);
   *(_DWORD*)(a1 + 20) = v13 + 1;
   *(_BYTE*)(*(_QWORD*)(a1 + 8) + v13) = v11;
-  GameRoutine_6e0f00(a2, a1, 0);
+  GameRoutine_6e0f00(a2, a1, v11);
   return (*(__int64 (**)(__int64, _QWORD))(*(_QWORD*)a1 + 8LL))(a1, 0);
 }
 

@@ -1907,26 +1907,32 @@ __int64 game_facility_140ab80(unsigned __int8* a1, char a2)
   struct {
     unsigned __int8 v37[16];
     __int64 v38;
+    char gap24_[1];
   } v37_;
   struct {
     unsigned __int8 v39[16];
     __int64 v40;
+    char gap24_[1];
   } v39_;
   struct {
     unsigned __int8 v41[16];
     __int64 v42;
+    char gap24_[1];
   } v41_;
   struct {
     unsigned __int8 v43[16];
     __int64 v44;
+    char gap24_[1];
   } v43_;
   struct {
     unsigned __int8 v45[16];
     __int64 v46;
+    char gap24_[1];
   } v45_;
   struct {
     unsigned __int8 v47[16];
     __int64 v48;
+    char gap24_[1];
   } v47_;
   char v49[4];
   char v50[4];
@@ -7710,6 +7716,7 @@ void game_facility_1498790(unsigned __int8** a1, __int64 a2)
   struct {
     unsigned __int8 v6[16];
     __int64 v7;
+    char gap24_[22];
   } v6_;
 
   if (a2 == 0 || GameData_21f4000 == 0) {

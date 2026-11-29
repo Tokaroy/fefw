@@ -2774,7 +2774,7 @@ __attribute__((swiftcall)) void game_109da60(PSEUDO_X8 x8_, float32x4_t* a1,
     v6 = -0x1.0000000000000p+0f;
   }
   v7 = sqrtf(0x1.0000000000000p+0f - (float)(v6 * v6));
-  if (!(v6 < 0x0.0p+0f)) {
+  if (!(!(v6 >= 0x0.0p+0f))) {
     {
       v12 = *(float*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)GameData_212c2f0);
       __asm__ volatile("" ::"w"(v12));

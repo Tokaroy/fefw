@@ -365,7 +365,10 @@ __int64 SortiePlanBottomUpArgs_1427cd0(__int64 a1)
 __int64 SortiePlanBottomUpArgs_Unknown5_1427d10()
 {
   __int16* v0;
-  _WORD v2[6];
+  struct {
+    _WORD v2[6];
+    char gap12_[20];
+  } v2_;
 
   if (game_gmap_GmapClock_instance_ != 0) {
     v0 = (__int16*)(game_gmap_GmapClock_instance_ + 8);
@@ -373,16 +376,20 @@ __int64 SortiePlanBottomUpArgs_Unknown5_1427d10()
   else {
     v0 = (__int16*)game_gmap_GmapClock_kDefaultTime_ptr;
   }
-  game_12dd620((void*)((__int64)v2), *(unsigned __int16**)GameData_212c6c0[0],
-               *v0, v0[1], v0[2]);
+  game_12dd620((void*)((__int64)v2_.v2),
+               *(unsigned __int16**)GameData_212c6c0[0], *v0, v0[1], v0[2]);
   return game_VariableManager_SetFlag((__int64)&GameData_22492a8,
-                                      10000 * v2[0] + 100 * v2[1] + v2[2]);
+                                      10000 * v2_.v2[0] + 100 * v2_.v2[1] +
+                                          v2_.v2[2]);
 }
 
 __int64 SortiePlanBottomUpArgs_Unknown4_1427da0()
 {
   __int16* v0;
-  _WORD v2[6];
+  struct {
+    _WORD v2[6];
+    char gap12_[20];
+  } v2_;
 
   if (game_gmap_GmapClock_instance_ != 0) {
     v0 = (__int16*)(game_gmap_GmapClock_instance_ + 8);
@@ -390,10 +397,11 @@ __int64 SortiePlanBottomUpArgs_Unknown4_1427da0()
   else {
     v0 = (__int16*)game_gmap_GmapClock_kDefaultTime_ptr;
   }
-  game_12dd620((void*)((__int64)v2), *(unsigned __int16**)GameData_212c6c0[0],
-               *v0, v0[1], v0[2]);
+  game_12dd620((void*)((__int64)v2_.v2),
+               *(unsigned __int16**)GameData_212c6c0[0], *v0, v0[1], v0[2]);
   return game_VariableManager_SetFlag((__int64)&GameData_22492a8,
-                                      10000 * v2[0] + 100 * v2[1] + v2[2]);
+                                      10000 * v2_.v2[0] + 100 * v2_.v2[1] +
+                                          v2_.v2[2]);
 }
 
 __int64 SortiePlanBottomUpArgs_Unknown6(__int64 result, __int64 a2, __int64 a3)

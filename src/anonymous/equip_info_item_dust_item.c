@@ -7,7 +7,8 @@ __int64 EquipInfoItem_DustItem_Unknown16(__int64 a1);
 __int64 GameRoutine_18a73c0(void);
 __int64 LayoutEx_579180(_QWORD);
 __int64 LayoutEx_5791a0(_QWORD);
-__int64 LayoutEx_57b150(void);
+__int64 LayoutEx_57b150(_QWORD* a1, __int64 a2, _QWORD* a3, __int64 a4,
+                        __int64 a5);
 __int64 LayoutEx_57cf40(_QWORD, _QWORD);
 __int64 LayoutEx_58d200(_QWORD, _QWORD);
 __int64 Layout_13639a0(_QWORD, _QWORD, long double);
@@ -410,7 +411,7 @@ LABEL_24:
   v27[1] = v27 + 1;
   v27[9] = v27 + 9;
   v27[10] = v27 + 9;
-  LayoutEx_57b150();
+  LayoutEx_57b150(v27, *game_g_frame_clock_ptr[0] + 568, (_QWORD*)v15, v26, 0);
   v30 = v28[3];
   LayoutEx_58d200(v30, *a3);
   Pane_58dee0(a4, v30);

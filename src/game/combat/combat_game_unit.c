@@ -67,48 +67,53 @@ __int64 game_combat_CombatGameUnit_CreateInvisibleMan(__int64 result)
   _QWORD* v12;
   __int64 v13;
   _QWORD* v14;
-  _QWORD v15[4];
-  _QWORD* v16;
+  struct {
+    _QWORD v15[4];
+    _QWORD* v16;
+  } v15_;
   unsigned __int64 v17;
   _QWORD* v18;
-  char* v19[48];
-  int v20;
-  __int64 v21;
-  __int64 v22;
-  __int64 v23;
-  __int64 v24;
-  __int64 v25;
-  __int64 v26;
-  __int64 v27;
-  __int64 v28;
-  __int64 v29;
-  __int64 v30;
-  __int64 v31;
+  struct {
+    char* v19[48];
+    int v20;
+    __int64 v21;
+    __int64 v22;
+    __int64 v23;
+    __int64 v24;
+    __int64 v25;
+    __int64 v26;
+    __int64 v27;
+    __int64 v28;
+    __int64 v29;
+    char gap464_[16];
+    __int64 v30;
+    __int64 v31;
+  } v19_;
 
   if (*(_QWORD*)(result + 24) != 0) {
     return result;
   }
-  v30 = v1;
-  v31 = v2;
+  v19_.v30 = v1;
+  v19_.v31 = v2;
   v3 = result;
-  v19[25] = nullptr;
-  v19[27] = nullptr;
-  memset(&v19[2], 0, 176);
-  v20 = 1065353216;
+  v19_.v19[25] = nullptr;
+  v19_.v19[27] = nullptr;
+  memset(&v19_.v19[2], 0, 176);
+  v19_.v20 = 1065353216;
   v4 = (int*)GameData_21d9d18;
   v5 = GameData_21d9d20;
-  v19[40] = nullptr;
-  v19[41] = nullptr;
-  memset(&v19[43], 0, 40);
-  v21 = 0;
-  v22 = 0;
-  v23 = 0;
-  v24 = 0;
-  v25 = 0;
-  v26 = 0;
-  v27 = 0;
-  v28 = 0;
-  v29 = 0;
+  v19_.v19[40] = nullptr;
+  v19_.v19[41] = nullptr;
+  memset(&v19_.v19[43], 0, 40);
+  v19_.v21 = 0;
+  v19_.v22 = 0;
+  v19_.v23 = 0;
+  v19_.v24 = 0;
+  v19_.v25 = 0;
+  v19_.v26 = 0;
+  v19_.v27 = 0;
+  v19_.v28 = 0;
+  v19_.v29 = 0;
   if (GameData_21d9d18 != GameData_21d9d20) {
     do {
       v6 = *v4++;
@@ -125,10 +130,10 @@ __int64 game_combat_CombatGameUnit_CreateInvisibleMan(__int64 result)
   GameData_21d9cf0 = GameData_21d9ce8;
   GameData_21d9d50 = GameData_21d9d48;
   GameData_21d9d78 = 8;
-  v19[0] = "CD_Invisible";
-  v19[1] = nullptr;
-  v19[28] = (char*)0x3F80000040000000LL;
-  v19[29] = (char*)0x3F8000003F800000LL;
+  v19_.v19[0] = "CD_Invisible";
+  v19_.v19[1] = nullptr;
+  v19_.v19[28] = (char*)0x3F80000040000000LL;
+  v19_.v19[29] = (char*)0x3F8000003F800000LL;
   v7 = (_QWORD*)fw_memory_HeapManager_Allocate(fw_memory_g_heap_manager, 11832,
                                                16, 0);
   v7[2] = 0;
@@ -139,14 +144,14 @@ __int64 game_combat_CombatGameUnit_CreateInvisibleMan(__int64 result)
   CharacterAppearance_10735d0(v7 + 3);
   v17 = v8;
   v18 = v9;
-  GameRoutine_1072580(v8, v19);
-  v15[0] = GameData_2007a08;
-  v15[1] = v3;
-  v16 = v15;
-  v10 = GameRoutine_10784f0((__int64)&v17, 512, (__int64)v15);
-  v12 = v16;
+  GameRoutine_1072580(v8, v19_.v19);
+  v15_.v15[0] = GameData_2007a08;
+  v15_.v15[1] = v3;
+  v15_.v16 = v15_.v15;
+  v10 = GameRoutine_10784f0((__int64)&v17, 512, (__int64)v15_.v15);
+  v12 = v15_.v16;
   *(_QWORD*)(v3 + 24) = v10;
-  if (v12 == v15) {
+  if (v12 == v15_.v15) {
     v13 = 32;
     goto LABEL_9;
   }
@@ -169,7 +174,7 @@ __int64 game_combat_CombatGameUnit_CreateInvisibleMan(__int64 result)
     (*(void (**)(_QWORD*))(*v14 + 16LL))(v14);
     *(__n128*)&v11 = std___1___shared_weak_count___release_weak(v14);
   }
-  return TrickEntity_7d1480(v19, v11);
+  return TrickEntity_7d1480(v19_.v19, v11);
 }
 
 __int64 game_combat_CombatGameUnit_CreateIshPhantom(__int64 a1)
@@ -189,21 +194,25 @@ __int64 game_combat_CombatGameUnit_CreateIshPhantom(__int64 a1)
   _QWORD* v14;
   __int64 v15;
   _QWORD* v16;
-  _QWORD v18[4];
-  _QWORD* v19;
+  struct {
+    _QWORD v18[4];
+    _QWORD* v19;
+  } v18_;
   unsigned __int64 v20;
   _QWORD* v21;
-  char* v22[48];
-  int v23;
-  __int64 v24;
-  __int64 v25;
-  __int64 v26;
-  __int64 v27;
-  __int64 v28;
-  __int64 v29;
-  __int64 v30;
-  __int64 v31;
-  __int64 v32;
+  struct {
+    char* v22[48];
+    int v23;
+    __int64 v24;
+    __int64 v25;
+    __int64 v26;
+    __int64 v27;
+    __int64 v28;
+    __int64 v29;
+    __int64 v30;
+    __int64 v31;
+    __int64 v32;
+  } v22_;
 
   v2 = game_GetHero(9);
   if (v2 == 0) {
@@ -219,9 +228,9 @@ __int64 game_combat_CombatGameUnit_CreateIshPhantom(__int64 a1)
   if (v5 == nullptr) {
     v5 = (char*)v2;
   }
-  v22[0] = v5;
-  LODWORD(v18[0]) = 241;
-  v6 = game_UnitPool_Find_6ead60(v22, v18);
+  v22_.v22[0] = v5;
+  LODWORD(v18_.v18[0]) = 241;
+  v6 = game_UnitPool_Find_6ead60(v22_.v22, v18_.v18);
   if (v6 != 0) {
     v7 = (__int64*)(v6 + 2104);
     goto LABEL_12;
@@ -235,24 +244,24 @@ __int64 game_combat_CombatGameUnit_CreateIshPhantom(__int64 a1)
     v7 = &GameData_21f49b8;
   }
 LABEL_12:
-  v22[25] = nullptr;
-  v22[27] = nullptr;
-  memset(v22, 0, 192);
-  v18[0] = &GameData_1aa170f;
-  v22[40] = nullptr;
-  v22[41] = nullptr;
-  memset(&v22[43], 0, 40);
-  v23 = 1065353216;
-  v24 = 0;
-  v25 = 0;
-  v26 = 0;
-  v27 = 0;
-  v28 = 0;
-  v29 = 0;
-  v30 = 0;
-  v31 = 0;
-  v32 = 0;
-  AssetTableFile_7e9d00(v22, v7, v18);
+  v22_.v22[25] = nullptr;
+  v22_.v22[27] = nullptr;
+  memset(v22_.v22, 0, 192);
+  v18_.v18[0] = &GameData_1aa170f;
+  v22_.v22[40] = nullptr;
+  v22_.v22[41] = nullptr;
+  memset(&v22_.v22[43], 0, 40);
+  v22_.v23 = 1065353216;
+  v22_.v24 = 0;
+  v22_.v25 = 0;
+  v22_.v26 = 0;
+  v22_.v27 = 0;
+  v22_.v28 = 0;
+  v22_.v29 = 0;
+  v22_.v30 = 0;
+  v22_.v31 = 0;
+  v22_.v32 = 0;
+  AssetTableFile_7e9d00(v22_.v22, v7, v18_.v18);
   v9 = (_QWORD*)fw_memory_HeapManager_Allocate(
       *(_QWORD*)fw_memory_g_heap_manager_ptr, 11832, 16, 0);
   v9[2] = 0;
@@ -263,14 +272,14 @@ LABEL_12:
   CharacterAppearance_10735d0(v9 + 3);
   v20 = v10;
   v21 = v11;
-  GameRoutine_1072580(v10, v22);
-  v19 = v18;
-  v18[0] = GameData_2007a88;
-  v18[1] = a1;
-  v12 = GameRoutine_10784f0((__int64)&v20, 2048, (__int64)v18);
-  v14 = v19;
+  GameRoutine_1072580(v10, v22_.v22);
+  v18_.v19 = v18_.v18;
+  v18_.v18[0] = GameData_2007a88;
+  v18_.v18[1] = a1;
+  v12 = GameRoutine_10784f0((__int64)&v20, 2048, (__int64)v18_.v18);
+  v14 = v18_.v19;
   *(_QWORD*)(a1 + 24) = v12;
-  if (v14 == v18) {
+  if (v14 == v18_.v18) {
     v15 = 32;
     goto LABEL_16;
   }
@@ -289,7 +298,7 @@ LABEL_12:
     (*(void (**)(_QWORD*))(*v16 + 16LL))(v16);
     *(__n128*)&v13 = std___1___shared_weak_count___release_weak(v16);
   }
-  return TrickEntity_7d1480(v22, v13);
+  return TrickEntity_7d1480(v22_.v22, v13);
 }
 
 __int64 game_combat_CombatGameUnit_CreateInvisibleMan_lambda0_Invoke(__int64 a1,

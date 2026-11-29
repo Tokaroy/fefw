@@ -9,7 +9,7 @@ __int64 BasicSound_282400(__int64 result, char, float);
 __int64 BasicSound_282460(__int64 result, int, float);
 __int64 BasicSound_282520(__int64, unsigned int, _DWORD*);
 __int64 GameRoutine_2823e0(float);
-__int64 GameRoutine_2823f0(__n128);
+__int64 GameRoutine_2823f0(float);
 __int64 GameRoutine_282420(_QWORD, _QWORD);
 __int64 GameRoutine_282430(float);
 __int64 GameRoutine_282440(float);
@@ -508,7 +508,7 @@ LABEL_21:
     else if (v49 != 0) {
       *(float*)&v47 = -v37;
     LABEL_85:
-      GameRoutine_2823f0(v47),
+      GameRoutine_2823f0(*(float*)&v47),
           v46 = COERCE_AS(__typeof__(v46),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w"));

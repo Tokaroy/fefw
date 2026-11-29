@@ -214,16 +214,16 @@ bool GameHr_27e5d0(__int64 a1, int a2, _BYTE* a3, __int64 a4)
   struct {
     unsigned __int64 v19;
     int v20;
+    __int64 v21;
+    __int64 v22;
   } v19_;
-  __int64 v21;
-  __int64 v22;
   unsigned __int128 r_;
 
   if ((*a3 & 0x3F) != 0) {
     return false;
   }
-  v21 = v4;
-  v22 = v5;
+  v19_.v21 = v4;
+  v19_.v22 = v5;
   r_ = GameRoutine_27dc10();
   v19_.v19 = (unsigned __int64)r_;
   v19_.v20 = (int)(r_ >> 64);
@@ -2481,12 +2481,16 @@ __int64 GameHr_29c080(__int64 a1, __int64 a2)
     __int64 v42;
     __int64 v43;
   } v42_;
-  int v44;
-  __int16 v45;
-  __int64 v46;
-  __int64 v47;
-  __int64 v48;
-  _QWORD v49[2];
+  struct {
+    int v44;
+    __int16 v45;
+  } v44_;
+  struct {
+    __int64 v46;
+    __int64 v47;
+    __int64 v48;
+    _QWORD v49[2];
+  } v46_;
 
   v42_.v42 = 0;
   v42_.v43 = 0;
@@ -2542,26 +2546,26 @@ __int64 GameHr_29c080(__int64 a1, __int64 a2)
             v16 = 0;
             v17 = a1 + 10304;
             do {
-              v48 = 0;
-              __builtin_memset(v49, 0, 14);
-              v46 = 0;
-              v47 = 0;
-              v45 = 0;
-              v44 = 0;
-              if (!GameRoutine_2971f0((__int64)&v42_.v42, &v46, (__int64)&v44,
-                                      v16)) {
+              v46_.v48 = 0;
+              __builtin_memset(v46_.v49, 0, 14);
+              v46_.v46 = 0;
+              v46_.v47 = 0;
+              v44_.v45 = 0;
+              v44_.v44 = 0;
+              if (!GameRoutine_2971f0((__int64)&v42_.v42, &v46_.v46,
+                                      (__int64)&v44_.v44, v16)) {
                 return 0;
               }
-              v18 = v47;
-              *(_QWORD*)v17 = v46;
+              v18 = v46_.v47;
+              *(_QWORD*)v17 = v46_.v46;
               *(_QWORD*)(v17 + 8) = v18;
-              v19 = v49[0];
-              *(_QWORD*)(v17 + 16) = v48;
+              v19 = v46_.v49[0];
+              *(_QWORD*)(v17 + 16) = v46_.v48;
               *(_QWORD*)(v17 + 24) = v19;
-              *(_WORD*)(v17 + 64) = v49[1];
-              *(_DWORD*)(v17 + 66) = *(_DWORD*)((char*)&v49[1] + 2);
-              *(_DWORD*)(v17 + 128) = v44;
-              *(_WORD*)(v17 + 132) = v45;
+              *(_WORD*)(v17 + 64) = v46_.v49[1];
+              *(_DWORD*)(v17 + 66) = *(_DWORD*)((char*)&v46_.v49[1] + 2);
+              *(_DWORD*)(v17 + 128) = v44_.v44;
+              *(_WORD*)(v17 + 132) = v44_.v45;
               *(_QWORD*)(v15 + 8 * v16++) = v17;
               v17 += 192;
             } while (v4 != v16);
@@ -3059,18 +3063,18 @@ bool GameHr_29e040(__int64 a1, unsigned int a2, _QWORD* a3, __int64 a4)
   struct {
     __int64 v46;
     __int64 v47;
+    __int64 v48;
+    __int64 v49;
+    __int64 v50;
+    __int64 v51;
+    __int64 v52;
+    __int64 v53;
+    __int64 v54;
+    __int64 v55;
+    __int64 v56;
+    __int64 v57;
+    __int64 v58;
   } v46_;
-  __int64 v48;
-  __int64 v49;
-  __int64 v50;
-  __int64 v51;
-  __int64 v52;
-  __int64 v53;
-  __int64 v54;
-  __int64 v55;
-  __int64 v56;
-  __int64 v57;
-  __int64 v58;
   __int64 v59;
   __int64 v60;
   __int64 v61;
@@ -3082,107 +3086,110 @@ bool GameHr_29e040(__int64 a1, unsigned int a2, _QWORD* a3, __int64 a4)
   __int64 v67;
   __int64 v68;
   __int64 v69;
-  __int64 v70;
-  __int64 v71;
-  __int64 v72;
-  __int64 v73;
-  __int64 v74;
-  __int64 v75;
-  __int64 v76;
-  __int64 v77;
-  _QWORD v78[9];
-  int v79;
-  int v80;
-  _QWORD* v81;
+  struct {
+    __int64 v70;
+    __int64 v71;
+    __int64 v72;
+    __int64 v73;
+    __int64 v74;
+    __int64 v75;
+    __int64 v76;
+    __int64 v77;
+    _QWORD v78[9];
+    int v79;
+    int v80;
+    _QWORD* v81;
+  } v70_;
 
   v4 = *(_DWORD*)(a4 + 216);
   v5 = *(_QWORD*)(a1 + 32);
-  v80 = 0;
-  __builtin_memset(&v78[1], 0, 64);
-  v78[0] = a2;
-  v81 = a3;
-  v79 = v4;
+  v70_.v80 = 0;
+  __builtin_memset(&v70_.v78[1], 0, 64);
+  v70_.v78[0] = a2;
+  v70_.v81 = a3;
+  v70_.v79 = v4;
   if (v5 != 0) {
     v9 = 0;
     while (1) {
       v10 = (_BYTE*)(v5 + v9);
       if (*(_BYTE*)(v5 + v9) == 0) {
       LABEL_13:
-        *((_BYTE*)v78 + v9 + 4) = 0;
+        *((_BYTE*)v70_.v78 + v9 + 4) = 0;
         goto LABEL_15;
       }
-      *((_BYTE*)v78 + v9 + 4) = *(_BYTE*)(v5 + v9);
+      *((_BYTE*)v70_.v78 + v9 + 4) = *(_BYTE*)(v5 + v9);
       if (v10[1] == 0) {
-        *((_BYTE*)v78 + v9 + 5) = 0;
+        *((_BYTE*)v70_.v78 + v9 + 5) = 0;
         goto LABEL_15;
       }
-      *((_BYTE*)v78 + v9 + 5) = v10[1];
+      *((_BYTE*)v70_.v78 + v9 + 5) = v10[1];
       if (v10[2] == 0) {
-        *((_BYTE*)v78 + v9 + 6) = 0;
+        *((_BYTE*)v70_.v78 + v9 + 6) = 0;
         goto LABEL_15;
       }
-      *((_BYTE*)v78 + v9 + 6) = v10[2];
+      *((_BYTE*)v70_.v78 + v9 + 6) = v10[2];
       if (v10[3] == 0) {
-        *((_BYTE*)v78 + v9 + 7) = 0;
+        *((_BYTE*)v70_.v78 + v9 + 7) = 0;
         goto LABEL_15;
       }
-      *((_BYTE*)v78 + v9 + 7) = v10[3];
+      *((_BYTE*)v70_.v78 + v9 + 7) = v10[3];
       if (v10[4] == 0) {
-        *((_BYTE*)&v78[1] + v9) = 0;
+        *((_BYTE*)&v70_.v78[1] + v9) = 0;
         goto LABEL_15;
       }
-      *((_BYTE*)&v78[1] + v9) = v10[4];
+      *((_BYTE*)&v70_.v78[1] + v9) = v10[4];
       if (v10[5] == 0) {
-        *((_BYTE*)&v78[1] + v9 + 1) = 0;
+        *((_BYTE*)&v70_.v78[1] + v9 + 1) = 0;
         goto LABEL_15;
       }
-      *((_BYTE*)&v78[1] + v9 + 1) = v10[5];
+      *((_BYTE*)&v70_.v78[1] + v9 + 1) = v10[5];
       if (v10[6] == 0) {
-        *((_BYTE*)&v78[1] + v9 + 2) = 0;
+        *((_BYTE*)&v70_.v78[1] + v9 + 2) = 0;
         goto LABEL_15;
       }
-      *((_BYTE*)&v78[1] + v9 + 2) = v10[6];
+      *((_BYTE*)&v70_.v78[1] + v9 + 2) = v10[6];
       if (v10[7] == 0) {
-        *((_BYTE*)&v78[1] + v9 + 3) = 0;
+        *((_BYTE*)&v70_.v78[1] + v9 + 3) = 0;
         goto LABEL_15;
       }
-      *((_BYTE*)&v78[1] + v9 + 3) = v10[7];
+      *((_BYTE*)&v70_.v78[1] + v9 + 3) = v10[7];
       v11 = (unsigned __int8)v10[8];
       if (v11 == 0) {
         break;
       }
-      v12 = (char*)v78 + v9;
+      v12 = (char*)v70_.v78 + v9;
       v9 += 9;
       v12[12] = v11;
       if ((_DWORD)v9 == 63) {
         goto LABEL_13;
       }
     }
-    *((_BYTE*)&v78[1] + v9 + 4) = 0;
+    *((_BYTE*)&v70_.v78[1] + v9 + 4) = 0;
   }
   else {
-    *(_QWORD*)((char*)&v78[7] + 4) = 0;
-    *(_OWORD*)((char*)&v78[5] + 4) = 0u;
-    *(_OWORD*)((char*)&v78[3] + 4) = 0u;
-    *(_QWORD*)((char*)v78 + 4) = 0;
-    *(_OWORD*)((char*)&v78[1] + 4) = 0u;
+    *(_QWORD*)((char*)&v70_.v78[7] + 4) = 0;
+    *(_OWORD*)((char*)&v70_.v78[5] + 4) = 0u;
+    *(_OWORD*)((char*)&v70_.v78[3] + 4) = 0u;
+    *(_QWORD*)((char*)v70_.v78 + 4) = 0;
+    *(_OWORD*)((char*)&v70_.v78[1] + 4) = 0u;
   }
 LABEL_15:
-  BYTE4(v78[8]) = *(_BYTE*)(a1 + 3);
-  v13 = (*(__int64 (**)(_QWORD*, _QWORD))(a1 + 8))(v78, *(_QWORD*)(a1 + 16));
+  BYTE4(v70_.v78[8]) = *(_BYTE*)(a1 + 3);
+  v13 =
+      (*(__int64 (**)(_QWORD*, _QWORD))(a1 + 8))(v70_.v78, *(_QWORD*)(a1 + 16));
   if (v13 != 0) {
-    if (BYTE4(v78[8]) == 1 && *(int*)(a4 + 216) >= 1) {
+    if (BYTE4(v70_.v78[8]) == 1 && *(int*)(a4 + 216) >= 1) {
       v14 = 0;
       while (1) {
         v15 = *a3;
-        v76 = 0;
-        v77 = 0;
-        v74 = 0;
-        v75 = 0;
-        v72 = 0;
-        v73 = 0;
-        v70 = 0;
-        v71 = 0;
+        v70_.v76 = 0;
+        v70_.v77 = 0;
+        v70_.v74 = 0;
+        v70_.v75 = 0;
+        v70_.v72 = 0;
+        v70_.v73 = 0;
+        v70_.v70 = 0;
+        v70_.v71 = 0;
         v68 = 0;
         v69 = 0;
         v66 = 0;
@@ -3193,27 +3200,27 @@ LABEL_15:
         v63 = 0;
         v60 = 0;
         v61 = 0;
-        v58 = 0;
+        v46_.v58 = 0;
         v59 = 0;
-        v56 = 0;
-        v57 = 0;
-        v54 = 0;
-        v55 = 0;
-        v52 = 0;
-        v53 = 0;
-        v50 = 0;
-        v51 = 0;
-        v48 = 0;
-        v49 = 0;
+        v46_.v56 = 0;
+        v46_.v57 = 0;
+        v46_.v54 = 0;
+        v46_.v55 = 0;
+        v46_.v52 = 0;
+        v46_.v53 = 0;
+        v46_.v50 = 0;
+        v46_.v51 = 0;
+        v46_.v48 = 0;
+        v46_.v49 = 0;
         v16 = *(void (**)(_QWORD*, __int64*, _QWORD))(v15 + 16);
         v46_.v46 = 0;
         v46_.v47 = 0;
         v16(a3, &v46_.v46, v14);
         v17 = 0;
         do {
-          v18 = *((unsigned __int8*)v78 + v17 + 4);
-          v19 = *((unsigned __int8*)&v70 + v17);
-          v20 = *((_BYTE*)&v70 + v17) != 0 && v19 == v18;
+          v18 = *((unsigned __int8*)v70_.v78 + v17 + 4);
+          v19 = *((unsigned __int8*)&v70_.v70 + v17);
+          v20 = *((_BYTE*)&v70_.v70 + v17) != 0 && v19 == v18;
           if (!v20) {
             break;
           }
@@ -3229,14 +3236,14 @@ LABEL_15:
       v33 = 0;
       *(_DWORD*)(a1 + 24) = v14;
       while (1) {
-        v34 = (unsigned __int8*)v78 + v33 + 4;
+        v34 = (unsigned __int8*)v70_.v78 + v33 + 4;
         v35 = a1 + v33;
-        if (*((_BYTE*)v78 + v33 + 4) == 0) {
+        if (*((_BYTE*)v70_.v78 + v33 + 4) == 0) {
           v45 = (_BYTE*)(v35 + 1152);
           goto LABEL_67;
         }
         v36 = v34[1];
-        *(_BYTE*)(v35 + 1152) = *((_BYTE*)v78 + v33 + 4);
+        *(_BYTE*)(v35 + 1152) = *((_BYTE*)v70_.v78 + v33 + 4);
         if (v36 == 0) {
           v45 = (_BYTE*)(a1 + v33 + 1153);
           goto LABEL_67;
@@ -3293,26 +3300,26 @@ LABEL_15:
       v45 = (_BYTE*)(v44 + 1160);
     LABEL_67:
       *(_QWORD*)(a1 + 32) = a1 + 1152;
-      v22 = BYTE4(v78[8]);
+      v22 = BYTE4(v70_.v78[8]);
       *v45 = 0;
     }
     else {
     LABEL_29:
-      v21 = v78[0];
+      v21 = v70_.v78[0];
       v22 = 0;
       *(_QWORD*)(a1 + 32) = 0;
       *(_DWORD*)(a1 + 24) = v21;
     }
     *(_BYTE*)(a1 + 3) = v22;
-    v76 = 0;
-    v77 = 0;
+    v70_.v76 = 0;
+    v70_.v77 = 0;
     v23 = *a3;
-    v74 = 0;
-    v75 = 0;
-    v72 = 0;
-    v73 = 0;
-    v70 = 0;
-    v71 = 0;
+    v70_.v74 = 0;
+    v70_.v75 = 0;
+    v70_.v72 = 0;
+    v70_.v73 = 0;
+    v70_.v70 = 0;
+    v70_.v71 = 0;
     v68 = 0;
     v69 = 0;
     v66 = 0;
@@ -3323,18 +3330,18 @@ LABEL_15:
     v63 = 0;
     v60 = 0;
     v61 = 0;
-    v58 = 0;
+    v46_.v58 = 0;
     v59 = 0;
-    v56 = 0;
-    v57 = 0;
-    v54 = 0;
-    v55 = 0;
-    v52 = 0;
-    v53 = 0;
-    v50 = 0;
-    v51 = 0;
-    v48 = 0;
-    v49 = 0;
+    v46_.v56 = 0;
+    v46_.v57 = 0;
+    v46_.v54 = 0;
+    v46_.v55 = 0;
+    v46_.v52 = 0;
+    v46_.v53 = 0;
+    v46_.v50 = 0;
+    v46_.v51 = 0;
+    v46_.v48 = 0;
+    v46_.v49 = 0;
     v24 = *(__int64 (**)(_QWORD*, __int64*))(v23 + 16);
     v46_.v46 = 0;
     v46_.v47 = 0;

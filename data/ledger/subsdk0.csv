@@ -1220,7 +1220,7 @@ b8450,228,verified,src/nvidia/dlss/rel/source/frameworks/cubin/ngx_cubin_vulkan.
 b8540,132,verified,src/nvidia/dlss/rel/source/frameworks/cubin/ngx_cubin_vulkan.c,ngx_cubin_vulkan_b8540
 b85d0,324,verified,src/nvidia/dlss/rel/source/frameworks/cubin/ngx_cubin_vulkan.c,ngx_cubin_vulkan_b85d0
 b8720,152,verified,src/nvidia/dlss/rel/source/frameworks/cubin/ngx_cubin_vulkan.c,ngx_cubin_vulkan_b8720
-b87c0,584,verified,src/nvidia/dlss/rel/source/frameworks/cubin/ngx_cubin_vulkan.c,CreateTexture2DResourceSharedImpl
+b87c0,492,verified,src/nvidia/dlss/rel/source/frameworks/cubin/ngx_cubin_vulkan.c,CreateTexture2DResourceSharedImpl
 b8ba0,640,verified,src/nvidia/dlss/rel/source/frameworks/cubin/ngx_cubin_vulkan.c,ngx_cubin_vulkan_b8ba0
 b8e40,384,verified,src/nvidia/dlss/rel/source/frameworks/cubin/ngx_cubin_vulkan.c,ngx_cubin_vulkan_b8e40
 b90a0,368,verified,src/nvidia/dlss/rel/source/frameworks/cubin/unplaced_2.c,nvidia_dlss_rel_source_frameworks_cubin_b90a0

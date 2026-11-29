@@ -2058,6 +2058,7 @@ void LocatorDispos_db3c00(unsigned __int8* a1, __int64** a2, __int64 a3,
   struct {
     __int64 v56;
     __int64 v57;
+    char gap16_[8];
   } v56_;
   __int64 v58;
 

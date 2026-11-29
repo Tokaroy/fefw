@@ -21,7 +21,10 @@ unsigned __int16* SortiePlanVolunteerArgs_Unknown4(_BYTE* a1)
 {
   __int16* v2;
   unsigned __int16* result;
-  _WORD v4[6];
+  struct {
+    _WORD v4[6];
+    char gap12_[20];
+  } v4_;
 
   (*(void (**)(_BYTE*))(*(_QWORD*)a1 + 88LL))(a1);
   if (GameData_2246cb0 != 0) {
@@ -36,13 +39,13 @@ unsigned __int16* SortiePlanVolunteerArgs_Unknown4(_BYTE* a1)
     v2 = (__int16*)game_gmap_GmapClock_kDefaultTime_ptr;
   }
   result = X8CALL_X0(unsigned __int16*,
-                     game_12dd620((void*)((__int64)v4),
+                     game_12dd620((void*)((__int64)v4_.v4),
                                   *(unsigned __int16**)GameData_212c6c0[0], *v2,
                                   v2[1], v2[2]));
   if (game_GameModeData_instance_ != 0) {
     return (unsigned __int16*)GameVariable_828800(
         game_GameModeData_instance_ + 40, (unsigned __int64*)&GameData_22492a8,
-        100 * v4[1] + 10000 * v4[0] + v4[2]);
+        100 * v4_.v4[1] + 10000 * v4_.v4[0] + v4_.v4[2]);
   }
   return result;
 }

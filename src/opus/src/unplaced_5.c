@@ -270,8 +270,8 @@ __int64 opus_src_30f260(int* a1, unsigned __int8* a2, signed int a3,
             }
             v139_.v143 = v7 >> 2;
             v41 = 2LL * v40 * (v7 >> 2);
-            v42 = (__int16*)((char*)&v139_.v139 -
-                             ((v41 + 15) & 0xFFFFFFFFFFFFFFF0LL));
+            v42 = (__int16*)((char*)__builtin_alloca((v41 + 15) &
+                                                     0xFFFFFFFFFFFFFFF0LL));
             memset_plt((__int64)v42, 0, v41);
             if (v139_.v143 >= v21) {
               v43 = v21;
@@ -368,8 +368,8 @@ __int64 opus_src_30f260(int* a1, unsigned __int8* a2, signed int a3,
         }
       }
       v47 = v139_.v151;
-      v48 =
-          (__int16*)((char*)&v139_.v139 - ((v45 + 15) & 0xFFFFFFFFFFFFFFF0LL));
+      v48 = (__int16*)((char*)__builtin_alloca((v45 + 15) &
+                                               0xFFFFFFFFFFFFFFF0LL));
       memset_plt((__int64)v48, 0, v45);
       v139_.v142 = v48;
       if (v47) {
@@ -552,8 +552,8 @@ __int64 opus_src_30f260(int* a1, unsigned __int8* a2, signed int a3,
           else {
             v70 = v139_.v148;
           }
-          v71 = (__int16*)((char*)&v139_.v139 - v69);
-          memset_plt((__int64)&v139_.v139 - v69, 0, v68);
+          v71 = (__int16*)__builtin_alloca(v69);
+          memset_plt((__int64)v71, 0, v68);
           *(_DWORD*)&v139_.v150[4] = v70;
           if ((v70 & v139_.v151) == 1) {
             if (v14 >= v21) {
@@ -577,8 +577,8 @@ __int64 opus_src_30f260(int* a1, unsigned __int8* a2, signed int a3,
                     v74 = 2LL * a1[2] * v14;
                     __asm__ volatile("" ::"r"(v74));
                   }
-                  v75 = (__int16*)((char*)&v139_.v139 -
-                                   ((v74 + 15) & 0xFFFFFFFFFFFFFFF0LL));
+                  v75 = (__int16*)((char*)__builtin_alloca(
+                      (v74 + 15) & 0xFFFFFFFFFFFFFFF0LL));
                   memset_plt((__int64)v75, 0, v74);
                   if (*(_DWORD*)v139_.v150 != 0) {
                     if ((unsigned int)opus_custom_decoder_ctl(

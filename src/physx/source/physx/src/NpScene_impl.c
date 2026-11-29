@@ -489,7 +489,7 @@ __int64 physx_NpScene_resetFiltering_2dd1c0(__int64 a1, __int64 a2)
     v17 = 8 * v14;
     LOBYTE(v38[1]) = (unsigned int)v17 > 0x1000;
     if ((unsigned int)v17 <= 0x1000) {
-      v18 = (__int64*)((char*)&v35 - ((v17 + 15) & 0x1FFFFFFF0LL));
+      v18 = (__int64*)__builtin_alloca((v17 + 15) & 0x1FFFFFFF0LL);
       v38[0] = v18;
     }
     else {

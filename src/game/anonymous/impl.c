@@ -6619,7 +6619,7 @@ __int64 game_anonymous_Impl_Impl_closure_Invoke(__int64 result, __int64 a2,
         v22 = 1.0f;
       }
       v23 = -0x1.921fb60000000p+1f - v21;
-      if (v21 >= -0x1.921fb60000000p+0f) {
+      if (!(v21 < -0x1.921fb60000000p+0f)) {
         v23 = v21;
       }
       if (v21 > 0x1.921fb60000000p+0f) {
@@ -6632,7 +6632,7 @@ __int64 game_anonymous_Impl_Impl_closure_Invoke(__int64 result, __int64 a2,
         v23 = 0x1.921fb60000000p+1f - v21;
       }
       v25 = v23 * v23;
-      if (v21 <= 0x1.921fb60000000p+0f) {
+      if (!(v21 > 0x1.921fb60000000p+0f)) {
         if (v21 >= -0x1.921fb60000000p+0f) {
         LABEL_59:
           v27 =
@@ -7082,7 +7082,7 @@ __int64 game_anonymous_Impl_Impl_closure_Invoke(__int64 result, __int64 a2,
                       *(_DWORD*)(v6 + 512) = result;
                       if (v93) {
                         v102 = *v89;
-                        if (*v89 >= 10.0f) {
+                        if (!(*v89 < 10.0f)) {
                           v103 = v89[5];
                           if (v103 >= 4.0f) {
                             *(_DWORD*)(v6 + 504) = v96 | v91;
@@ -7194,7 +7194,7 @@ __int64 game_anonymous_Impl_Impl_closure_Invoke(__int64 result, __int64 a2,
                 v68 = 0x1.eb851e0000000p-6f;
                 if (v53 < 0x1.eb851e0000000p-6f) {
                   v68 = v53;
-                  if (v53 <= 0.0f) {
+                  if (!(v53 > 0.0f)) {
                     goto LABEL_190;
                   }
                 }
@@ -7204,13 +7204,13 @@ __int64 game_anonymous_Impl_Impl_closure_Invoke(__int64 result, __int64 a2,
                   v69 = 2;
                 }
                 else {
-                  if (v67 > (float)-v68) {
+                  if (!(v67 <= (float)-v68)) {
                     goto LABEL_190;
                   }
                   v69 = 1;
                 }
               }
-              else if (v66 >= v68) {
+              else if (!(v66 < v68)) {
                 v69 = 4;
               }
               else {

@@ -949,7 +949,7 @@ __int64 game_hub_ObjectControllerDropItem_PlayGetItem(__int64 a1)
             v15 = z_;
           }
           *((float*)&v15 + 1) = v14 * 0x1.4000000000000p+0f;
-          v16 = vaddq_f32(vmlaq_n_f32(v129, vsubq_f32(v127, v129), v132),
+          v16 = vaddq_f32(vfmaq_n_f32(v129, vsubq_f32(v127, v129), v132),
                           COERCE_AS(float32x4_t, v15));
         }
         v17 = *(float32x4_t**)(a1 + 8);

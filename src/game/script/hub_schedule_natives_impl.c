@@ -433,10 +433,10 @@ bool HubScheduleNatives_db06b0(__int64 a1)
   int v13;
   int v14;
   __int16 v15;
-  char v16;
+  unsigned __int8 v16;
   __int64 v17;
-  __int16 v20;
-  char v21;
+  unsigned __int16 v20;
+  unsigned __int8 v21;
 
   v2 = *as_g_script_manager_ptr;
   v3 = *(

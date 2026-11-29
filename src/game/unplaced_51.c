@@ -1372,7 +1372,7 @@ LABEL_6:
           .n64_u64[0];
   *(int8x8_t*)&LANES128(v41).n128_i8[8] =
       vqtbl1_s8(v42, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
-  v46 = vmlsq_f32(vmulq_f32(v43, v44), v41, v45);
+  v46 = vfmsq_f32(vmulq_f32(v43, v44), v45, v41);
   v47 = vmulq_f32(v46, v46);
   LANES128(v47).n128_u64[0] =
       LANES64_OF(
@@ -1476,7 +1476,7 @@ LABEL_6:
     *(int8x8_t*)&LANES128(v28).n128_i8[8] = v30;
     *(int8x8_t*)&LANES128(v66).n128_i8[8] = v63;
     *(int8x8_t*)&LANES128(v21).n128_i8[8] = v62;
-    v70 = vmlsq_f32(vmulq_f32(v28, v66), v34, v21);
+    v70 = vfmsq_f32(vmulq_f32(v28, v66), v21, v34);
     v71 = vmulq_f32(v70, v70);
     LANES128(v71).n128_u64[0] =
         LANES64_OF(
@@ -2903,7 +2903,7 @@ LABEL_2:
         v50 += 8;
       } while (v53 < v52);
       {
-        v54 = &v11[v51 / 0xFFFFFFFFFFFFFFF8LL];
+        v54 = &v11[(__int64)v51 / -8];
         __asm__ volatile("" ::"r"(v54));
       }
       if (v51 == -8) {

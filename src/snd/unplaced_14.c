@@ -85,7 +85,7 @@ __int64 (***snd_a203a0(__int64 (***result)()))()
   char* v8;
   __int64 v9;
   __int64 v10;
-  char v16;
+  unsigned __int8 v16;
   __int64 v17;
   __int64* v18;
   _QWORD* v19;
@@ -102,7 +102,7 @@ __int64 (***snd_a203a0(__int64 (***result)()))()
   char v31;
   __int64 v32;
   __int64 v33;
-  char v34;
+  unsigned __int8 v34;
   bool v35;
   __int64 (**v36)();
   char v37;

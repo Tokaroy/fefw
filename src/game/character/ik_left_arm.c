@@ -1,4 +1,5 @@
 #include "decomp/pseudo_helpers.h"
+#include "decomp/pseudo_float.h"
 
 #pragma GCC visibility push(hidden)
 
@@ -242,7 +243,7 @@ LABEL_17:
           return;
         }
         v34_.v34[0] = (__int64)GameData_200c5a8[0];
-        v34_.v34[1] = (__int64)GameData_200c5b0[0];
+        v34_.v34[1] = (__int64)GameData_200c5b0;
         v34_.v34[2] = (__int64)GameData_200c5b8;
         game_10d9020((_QWORD*)(a1 + 80), v26, v34_.v34);
         if (*(_QWORD*)(a1 + 80) == 0 ||
@@ -368,21 +369,21 @@ void IKLeftArm_Unknown4(__int64 a1)
     v8 = vaddq_f32(v7, v1[3]);
     if (v4 != v5) {
       LANES128(v7).n128_u32[0] = *(_DWORD*)(a1 + 184);
-      if (LANES128(v7).n128_f32[0] > 0.0) {
+      if (!(LANES128(v7).n128_f32[0] <= 0.0)) {
         if (LANES128(v7).n128_f32[0] >= 1.0) {
           v4 = *(float*)(a1 + 180);
         }
         else {
           v9 = *(float*)(a1 + 32);
-          if (v9 > 0.0) {
+          if (!(v9 <= 0.0)) {
             v46 = v8;
             v47 =
                 *(float32x4_t*)(*(_QWORD*)(*(_QWORD*)(a1 + 96) - 24LL) + 48LL);
             v10 = a1;
             LANES128(v7).n128_f32[0] = 1.0 - LANES128(v7).n128_f32[0];
             v11 = 1.0 - powf(*(long double*)&v7, v9 * 0x1.df851e0000000p+4);
-            if (v11 > 0.0) {
-              v12 = v11 < 1.0;
+            if (!(v11 <= 0.0)) {
+              v12 = !(v11 >= 1.0);
               v13 = v4 + (float)((float)(v5 - v4) * v11);
               if (v12) {
                 v4 = v13;
@@ -406,7 +407,8 @@ void IKLeftArm_Unknown4(__int64 a1)
     v15 = *(_QWORD*)(a1 + 96);
     v16 = (_QWORD*)a1;
     v17 = vaddq_f32(
-        v6, vmulq_n_f32(vsubq_f32(v8, v6), COERCE_FLOAT(*(_QWORD*)(a1 + 176))));
+        v6, PSEUDO_ROUNDED(vmulq_n_f32(vsubq_f32(v8, v6),
+                                       COERCE_FLOAT(*(_QWORD*)(a1 + 176)))));
     *(_QWORD*)(v15 - 16) = LANES128(v17).n128_u64[0];
     v18 = *(_OWORD*)(v15 - 16);
     *((_QWORD*)&v18 + 1) = LANES128(v17).n128_u32[2];
@@ -456,24 +458,24 @@ void IKLeftArm_Unknown4(__int64 a1)
           v28[3] = v41;
           v44 = v32[2];
           v45 = v32[3];
-          *v28 = vmlaq_laneq_f32(
-              vmlaq_lane_f32(vmulq_n_f32(v42, LANES128(v38).n128_f32[0]), v43,
+          *v28 = vfmaq_laneq_f32(
+              vfmaq_lane_f32(vmulq_n_f32(v42, LANES128(v38).n128_f32[0]), v43,
                              COERCE_AS(float32x2_t, LANES128(v38).n128_u64[0]),
                              1),
               v44, v38, 2);
-          v28[1] = vmlaq_laneq_f32(
-              vmlaq_lane_f32(vmulq_n_f32(v42, LANES128(v39).n128_f32[0]), v43,
+          v28[1] = vfmaq_laneq_f32(
+              vfmaq_lane_f32(vmulq_n_f32(v42, LANES128(v39).n128_f32[0]), v43,
                              COERCE_AS(float32x2_t, LANES128(v39).n128_u64[0]),
                              1),
               v44, v39, 2);
-          v28[2] = vmlaq_laneq_f32(
-              vmlaq_lane_f32(vmulq_n_f32(v42, LANES128(v40).n128_f32[0]), v43,
+          v28[2] = vfmaq_laneq_f32(
+              vfmaq_lane_f32(vmulq_n_f32(v42, LANES128(v40).n128_f32[0]), v43,
                              COERCE_AS(float32x2_t, LANES128(v40).n128_u64[0]),
                              1),
               v44, v40, 2);
           v28[3] = vaddq_f32(
-              vmlaq_laneq_f32(
-                  vmlaq_lane_f32(
+              vfmaq_laneq_f32(
+                  vfmaq_lane_f32(
                       vmulq_n_f32(v42, LANES128(v41).n128_f32[0]), v43,
                       COERCE_AS(float32x2_t, LANES128(v41).n128_u64[0]), 1),
                   v44, v41, 2),

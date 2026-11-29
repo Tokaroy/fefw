@@ -23,7 +23,6 @@ __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 __int64 strlen(_QWORD);
 extern __int64 (*GameData_20e41b0[])();
-extern __int64 (*game_gameui_Help_SideStoryInfo_GetIcon_ptr[])();
 extern __int64 (*game_menu_anonymous_BaseQuestMenuItem_vtable)();
 extern __int64 (*game_menu_anonymous_EmptyMenuItem_vtable[])();
 extern __int64 (*game_menu_anonymous_MainquestMenuItem_vtable[])();
@@ -1002,7 +1001,9 @@ LABEL_30:
       game_gameui_Help_SideStoryInfo_SideStoryInfo(v42 + 144, v41);
       *(_DWORD*)(v42 + 40) = 2;
       *(_QWORD*)v42 = game_menu_anonymous_SideStoryMenuItem_vtable;
-      *(_QWORD*)(v42 + 144) = game_gameui_Help_SideStoryInfo_GetIcon_ptr;
+      // The SideStoryInfo base of the item has its own vtable 0x258 bytes in.
+      *(_QWORD*)(v42 + 144) =
+          (_QWORD)(game_menu_anonymous_SideStoryMenuItem_vtable + 75);
       v26 = (_QWORD*)fw_memory_g_heap_manager_ptr;
       if (*(_QWORD*)GameData_212efa8[0] != 0) {
         GameRoutine_1030ce0((void*)&v65_.v65, *(_QWORD*)GameData_212efa8[0],

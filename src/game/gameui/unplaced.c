@@ -3054,10 +3054,10 @@ __int64 game_gameui_158d440(__int64 result, __int64* a2, __int64 a3, char a4)
     __int64 v66;
     __int64 v67;
     __int64 v68;
+    __int64 v69;
+    _QWORD* v70;
+    char v71;
   } v66_;
-  __int64 v69;
-  _QWORD* v70;
-  char v71;
   __int64* v72;
   __int64 v73;
   __int64 v74;
@@ -3076,9 +3076,9 @@ __int64 game_gameui_158d440(__int64 result, __int64* a2, __int64 a3, char a4)
   if (a2 == nullptr || a3 == 0) {
     return result;
   }
-  v71 = 0;
-  v69 = 0;
-  v70 = nullptr;
+  v66_.v71 = 0;
+  v66_.v69 = 0;
+  v66_.v70 = nullptr;
   v5 = *(unsigned __int16*)a2;
   v66_.v67 = 0;
   v66_.v68 = 0;
@@ -3115,9 +3115,9 @@ __int64 game_gameui_158d440(__int64 result, __int64* a2, __int64 a3, char a4)
   }
   GameRoutine_15a4580(&v76_.v76, v12, v13, v14);
   v66_.v68 = v76_.v78;
-  v69 = v76_.v79;
-  v70 = v76_.v80;
-  v71 = v76_.v81;
+  v66_.v69 = v76_.v79;
+  v66_.v70 = v76_.v80;
+  v66_.v71 = v76_.v81;
   v66_.v66 = v76_.v76;
   v66_.v67 = v76_.v77;
   v15 =

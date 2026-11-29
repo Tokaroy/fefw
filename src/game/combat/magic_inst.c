@@ -2337,7 +2337,7 @@ __attribute__((swiftcall)) void MagicInst_10a43c0(PSEUDO_X8 x8_, int a1,
     LANES128(v26).n128_u64[1] = 0x3F0000003F000000LL;
     v27 = a7 * 0x1.0000000000000p-1f;
     v28 = vaddq_f32(v7, vmulq_f32(vsubq_f32(v8, v7), v26));
-    if (a6 >= v27) {
+    if (!(a6 < v27)) {
       v64 = v27 - (float)(a6 - v27);
       if (a4 < 2) {
         v23 = v64;
@@ -2449,7 +2449,7 @@ __attribute__((swiftcall)) void MagicInst_10a43c0(PSEUDO_X8 x8_, int a1,
     LANES128(v11).n128_u64[1] = 0x3F0000003F000000LL;
     v12 = a7 * 0x1.0000000000000p-1f;
     v13 = vaddq_f32(v7, vmulq_f32(vsubq_f32(v8, v7), v11));
-    if (a6 >= v12) {
+    if (!(a6 < v12)) {
       v57 = a6 - v12;
       if (a4 < 2) {
         v59 = v57;

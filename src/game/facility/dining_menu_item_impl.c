@@ -65,8 +65,10 @@ _QWORD* DiningMenuItem_13fb2e0(__int64 a1)
   __int64* v15;
   _BOOL4 v16;
   __int64 v17;
-  _QWORD v18[4];
-  _QWORD* v19;
+  struct {
+    _QWORD v18[4];
+    _QWORD* v19;
+  } v18_;
   __int64 v20;
   __int64 v21;
 
@@ -94,11 +96,11 @@ _QWORD* DiningMenuItem_13fb2e0(__int64 a1)
   *(_DWORD*)(*GameData_212dcd0 + 8) = -1;
   GameRoutine_657850(v2, GameData_212c730, "ProcDiningUnitMenu", 1, a1);
   v20 = v2;
-  result = v18;
-  v18[0] = GameData_2038448;
-  v18[1] = &v20;
+  result = v18_.v18;
+  v18_.v18[0] = GameData_2038448;
+  v18_.v18[1] = &v20;
   v11 = *(__int64****)(game_UnitListSet_instance_ + 24);
-  v19 = v18;
+  v18_.v19 = v18_.v18;
   v12 = *v11;
   v13 = v11[1];
   if (*v11 == v13) {
@@ -136,17 +138,17 @@ _QWORD* DiningMenuItem_13fb2e0(__int64 a1)
     if (v16) {
     LABEL_14:
       v21 = **v12;
-      if (v19 == nullptr) {
+      if (v18_.v19 == nullptr) {
         GameRoutine_60a310(0, v9);
       }
-      (*(void (**)(_QWORD*, __int64*))(*v19 + 48LL))(v19, &v21);
+      (*(void (**)(_QWORD*, __int64*))(*v18_.v19 + 48LL))(v18_.v19, &v21);
     }
   LABEL_5:
     v12 += 2;
   } while (v12 != v13);
-  result = v19;
-  if (v19 != v18) {
-    if (v19 != nullptr) {
+  result = v18_.v19;
+  if (v18_.v19 != v18_.v18) {
+    if (v18_.v19 != nullptr) {
       v17 = 40;
       return (_QWORD*)(*(__int64 (**)(_QWORD*, __int64))(*result + v17))(result,
                                                                          v9);
@@ -233,6 +235,8 @@ void DiningMenuItem_15f4c60(_QWORD* a1)
     int v17;
     bool v18;
     char v19;
+    char gap5A_[54];
+    char gap144_[23];
   } v15_;
 
   v1 = a1[1];

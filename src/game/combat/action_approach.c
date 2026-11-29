@@ -633,7 +633,7 @@ void ActionApproach_Unknown6(__int64 a1)
   v8 = v3 - *(float*)(v6 + 40);
   v9 = (float)(PSEUDO_UNFUSED(v7 * v7)) + (float)(v8 * v8);
   v10 = 0x1.0000000000000p+0f;
-  if (v9 >= 0x1.0000000000000p-23f) {
+  if (!(v9 < 0x1.0000000000000p-23f)) {
     v11 = 0x1.0000000000000p+0f / sqrtf(v9);
     v2 = v8 * v11;
     v10 = v7 * v11;

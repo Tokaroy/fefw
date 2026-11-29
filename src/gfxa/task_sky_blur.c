@@ -1618,22 +1618,22 @@ __int64 TaskSkyBlur_b75c60(_DWORD* a1, __int64 a2, __int64 a3)
   *((float*)&v46 + 1) =
       (float)(*(float*)(a3 + 28) * -0x1.0000000000000p+1f) / (float)v45;
   v47 = vsubq_f32(v34, COERCE_AS(float32x4_t, v46));
-  v79.val[0] = vmlaq_laneq_f32(
-      vmlaq_lane_f32(vmulq_n_f32(v32, LANES128(v75).n128_f32[0]), v33,
+  v79.val[0] = vfmaq_laneq_f32(
+      vfmaq_lane_f32(vmulq_n_f32(v32, LANES128(v75).n128_f32[0]), v33,
                      COERCE_AS(float32x2_t, LANES128(v75).n128_u64[0]), 1),
       v47, v75, 2);
-  v79.val[1] = vmlaq_laneq_f32(
-      vmlaq_lane_f32(vmulq_n_f32(v32, LANES128(v76).n128_f32[0]), v33,
+  v79.val[1] = vfmaq_laneq_f32(
+      vfmaq_lane_f32(vmulq_n_f32(v32, LANES128(v76).n128_f32[0]), v33,
                      COERCE_AS(float32x2_t, LANES128(v76).n128_u64[0]), 1),
       v47, v76, 2);
-  v79.val[2] = vmlaq_laneq_f32(
-      vmlaq_lane_f32(vmulq_n_f32(v32, LANES128(v77).n128_f32[0]), v33,
+  v79.val[2] = vfmaq_laneq_f32(
+      vfmaq_lane_f32(vmulq_n_f32(v32, LANES128(v77).n128_f32[0]), v33,
                      COERCE_AS(float32x2_t, LANES128(v77).n128_u64[0]), 1),
       v47, v77, 2);
   v79.val[3] = vaddq_f32(
       v35,
-      vmlaq_laneq_f32(
-          vmlaq_lane_f32(vmulq_n_f32(v32, LANES128(v78).n128_f32[0]), v33,
+      vfmaq_laneq_f32(
+          vfmaq_lane_f32(vmulq_n_f32(v32, LANES128(v78).n128_f32[0]), v33,
                          COERCE_AS(float32x2_t, LANES128(v78).n128_u64[0]), 1),
           v47, v78, 2));
   vst4q_f32((float*)v29, v79);

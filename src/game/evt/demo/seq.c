@@ -7,7 +7,7 @@
 _QWORD* GameRoutine_1147f80(__int64);
 __int64 GameRoutine_114f000(__int64);
 __int64 GameRoutine_1152360(_QWORD, _QWORD);
-__int64 GameRoutine_1155100(long double);
+__int64 GameRoutine_1155100(__int64, float32x4_t);
 __int64 GameRoutine_11c6f00(__int64);
 __int64 GameRoutine_14a10d0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_14a1390(_QWORD, _QWORD, long double);

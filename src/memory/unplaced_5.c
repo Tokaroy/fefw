@@ -3132,11 +3132,11 @@ LABEL_30:
       vqtbl1_s8(v30, COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
   *(int8x8_t*)&LANES128(v16).n128_i8[8] =
       vqtbl1_s8(v32, COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
-  v37 = vmulq_f32(v26, vmlsq_f32(vmulq_f32(v33, v15), v34, v31));
-  v38 = vmulq_f32(v26, vmlsq_f32(vmulq_f32(v34, v16), v35, v15));
-  v39 = vmulq_f32(v26, vmlsq_f32(vmulq_f32(v31, v35), v33, v16));
-  v41 = vmlsq_laneq_f32(
-      vmlsq_lane_f32(vmulq_n_f32(vnegq_f32(v37), LANES128(v40).n128_f32[0]),
+  v37 = vmulq_f32(v26, vfmsq_f32(vmulq_f32(v33, v15), v34, v31));
+  v38 = vmulq_f32(v26, vfmsq_f32(vmulq_f32(v34, v16), v35, v15));
+  v39 = vmulq_f32(v26, vfmsq_f32(vmulq_f32(v31, v35), v33, v16));
+  v41 = vfmsq_laneq_f32(
+      vfmsq_lane_f32(vmulq_n_f32(vnegq_f32(v37), LANES128(v40).n128_f32[0]),
                      v38, COERCE_AS(float32x2_t, LANES128(v40).n128_u64[0]), 1),
       v39, v40, 2);
   v42 = vceqzq_f32(v23);

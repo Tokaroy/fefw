@@ -14,7 +14,7 @@ __int64 ProcMapSeqTargetSelect_78f500(__int64);
 __int64 Situation_7653d0();
 __int64 UnitActor_81ab40(__int64, float, float);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
-__int64 game_809dc0(__int64, _QWORD*, __n128);
+__int64 game_809dc0(__int64, _QWORD*, float);
 __int64 game_gameui_FloatingHelp_CheckNeedUpdateTargetElement(__int64 result,
                                                               __int64);
 __int64 game_map_7d1920(__int64, char**);
@@ -111,12 +111,12 @@ __int64 game_map_726d70()
         v6 = v5;
         PSEUDO_LOW_LANE128(v5, n128_u32,
                            COERCE_UNSIGNED_INT((float)(0x1.0000000000000p-2f)));
-        return game_809dc0(v2, &v6, v5);
+        return game_809dc0(v2, &v6, *(float*)&v5);
       }
       else {
         LANES128(v1).n128_u32[0] =
             COERCE_UNSIGNED_INT((float)(0x1.0000000000000p-2f));
-        return game_809dc0(v2, GameData_212c960, v1);
+        return game_809dc0(v2, GameData_212c960, *(float*)&v1);
       }
     }
   }
@@ -1243,33 +1243,38 @@ __int64 game_map_7c91c0(__int64 a1, int a2, int a3, __int64 a4, __int64 a5)
   __int64 v28;
   unsigned __int64 v30;
   unsigned __int64 v31;
-  char* v32;
-  char* v33;
-  __int64 v34;
-  int v35;
-  int v36;
-  __int64 v37;
-  __int64 v38;
-  char v39;
-  __int64 v40;
-  __int64 v41;
-  __int64 v42;
-  __int16 v43;
-  __int64 v44;
-  int v45;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    char* v32;
+    char* v33;
+    __int64 v34;
+    int v35;
+    int v36;
+    __int64 v37;
+    __int64 v38;
+    char v39;
+    char gap97_[7];
+    __int64 v40;
+    __int64 v41;
+    __int64 v42;
+    __int16 v43;
+    char gap130_[2];
+    __int64 v44;
+    int v45;
+  } v32_;
   float32x4_t v46;
   __int128 v47;
 
   v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w"));
-  v44 = 0;
-  v45 = 0;
-  v40 = 0;
-  v41 = 0;
-  v42 = 0;
-  v39 = 9;
-  v35 = a2;
-  v36 = a3;
-  v37 = 0x100000001LL;
+  v32_.v44 = 0;
+  v32_.v45 = 0;
+  v32_.v40 = 0;
+  v32_.v41 = 0;
+  v32_.v42 = 0;
+  v32_.v39 = 9;
+  v32_.v35 = a2;
+  v32_.v36 = a3;
+  v32_.v37 = 0x100000001LL;
   v10 = (__int64*)fw_memory_g_heap_manager_ptr;
   v11 = fw_memory_HeapManager_Allocate(*(_QWORD*)fw_memory_g_heap_manager_ptr,
                                        4, 16, 0),
@@ -1277,10 +1282,10 @@ __int64 game_map_7c91c0(__int64 a1, int a2, int a3, __int64 a4, __int64 a5)
   *(_BYTE*)v11 = a2;
   *(_BYTE*)(v11 + 1) = a3;
   *(_WORD*)(v11 + 2) = 0;
-  v38 = a4;
-  v32 = (char*)v11;
-  v33 = (char*)(v11 + 4);
-  v34 = v11 + 4;
+  v32_.v38 = a4;
+  v32_.v32 = (char*)v11;
+  v32_.v33 = (char*)(v11 + 4);
+  v32_.v34 = v11 + 4;
   if (a4 != 0) {
     {
       v12 = *(_QWORD*)(a4 + 440);
@@ -1293,17 +1298,17 @@ __int64 game_map_7c91c0(__int64 a1, int a2, int a3, __int64 a4, __int64 a5)
     else {
       v13 = 9;
     }
-    v39 = v13;
+    v32_.v39 = v13;
     {
       v15 = *(unsigned __int8*)(a4 + 1944);
       __asm__ volatile("" ::"r"(v15));
     }
-    v40 = a5;
+    v32_.v40 = a5;
     if (v15 != 0) {
       v15 = *(_QWORD*)(*(_QWORD*)(GameData_21ca060 + 64) + 8 * v15);
       __asm__ volatile("" ::"r"(v15));
     }
-    v42 = v15;
+    v32_.v42 = v15;
     if (LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, 1065353216LL),
                              COERCE_AS(float32x2_t, 1065353216LL)))
                 .n64_f32[0] <= 0x0.0p+0f ||
@@ -1409,25 +1414,25 @@ __int64 game_map_7c91c0(__int64 a1, int a2, int a3, __int64 a4, __int64 a5)
       v14 = 9;
     }
     v25 = 0;
-    v39 = v14;
-    v40 = a5;
-    v42 = 0;
+    v32_.v39 = v14;
+    v32_.v40 = a5;
+    v32_.v42 = 0;
   }
-  v45 = v25;
-  v43 = 128;
-  v26 = game_map_7d1920(a1, &v32),
+  v32_.v45 = v25;
+  v32_.v43 = 128;
+  v26 = game_map_7d1920(a1, &v32_.v32),
   v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w"));
-  if (v32 != nullptr) {
+  if (v32_.v32 != nullptr) {
     {
       v27 = *v10;
       __asm__ volatile("" ::"r"(v27));
     }
-    v33 = v32;
+    v32_.v33 = v32_.v32;
     v28 = 128;
     if (*(_QWORD*)(v27 + 200) == 0) {
       v28 = 56;
     }
-    nn_mem_StandardAllocator_Free(v27 + v28, (__int64)v32),
+    nn_mem_StandardAllocator_Free(v27 + v28, (__int64)v32_.v32),
         v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w"));
   }
   return v26 & 1;

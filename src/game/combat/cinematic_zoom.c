@@ -22,9 +22,6 @@ __int64 game_combat_CinematicZoom_CinematicZoom(__int64 a1);
 __int64 CinematicZoom_10e0a60(__int64 result);
 _QWORD* CinematicZoom_Destructor_alt1(_QWORD* result) __asm__(
     "CinematicZoom_Destructor");
-void CinematicZoom_10e0dc0_alt1(
-    __int64 a1, long double a2, long double a3, long double a4,
-    long double a5) __asm__("CinematicZoom_10e0dc0");
 __int64 CinematicZoom_10e0fc0(__int64 result);
 float GameRoutine_618640_alt1(int, float result, float, float,
                               float) __asm__("GameRoutine_618640");
@@ -41,8 +38,7 @@ void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
 void CinematicZoom_Destructor(_QWORD* a1);
 float task_618640(int, float result, float, float, float);
-void CinematicZoom_10e0dc0(__int64 a1, float a2, long double a3, long double a4,
-                           long double a5);
+void CinematicZoom_10e0dc0(__int64 a1, float a2);
 
 __int64 game_combat_CinematicZoom_CinematicZoom(__int64 a1)
 {
@@ -321,8 +317,7 @@ LABEL_14:
   }
 }
 
-void CinematicZoom_10e0dc0(__int64 a1, float a2, long double a3, long double a4,
-                           long double a5)
+void CinematicZoom_10e0dc0(__int64 a1, float a2)
 {
 
 #pragma clang fp contract(off)
@@ -356,11 +351,11 @@ void CinematicZoom_10e0dc0(__int64 a1, float a2, long double a3, long double a4,
   *(_DWORD*)(a1 + 992) = v6;
   do {
     v12 = *(float*)(v7 + 20);
-    if (v12 >= 0x0.0p+0f) {
+    if (!(v12 < 0x0.0p+0f)) {
       v13 = *(float*)(v7 + 4);
       if (*(_BYTE*)(v7 + 16) == 1) {
         v14 = v13 - a2;
-        if (v13 != 0x0.0p+0f && (v13 >= (float)(a2 + v12) || v12 > v13)) {
+        if (v13 != 0x0.0p+0f && !(v13 < (float)(a2 + v12) && v12 <= v13)) {
           v14 = *(float*)(v7 + 20);
         }
       }
@@ -396,7 +391,7 @@ void CinematicZoom_10e0dc0(__int64 a1, float a2, long double a3, long double a4,
     }
     else {
       v21 = v20 + fmaxf(*(float*)(v7 + 8), 0x0.0p+0f);
-      if (v21 >= v12) {
+      if (!(v21 < v12)) {
         goto LABEL_22;
       }
       v23 = *(float*)(v7 - 12);
@@ -408,7 +403,7 @@ void CinematicZoom_10e0dc0(__int64 a1, float a2, long double a3, long double a4,
     v19 = task_618640(v24, v22, v23, v12, v20);
   LABEL_28:
     v25 = v18 * v19;
-    if (v25 >= *(float*)(a1 + 984)) {
+    if (!(v25 < *(float*)(a1 + 984))) {
       v25 = *(float*)(a1 + 984);
     }
     *(float*)(a1 + 984) = v25;
@@ -430,7 +425,7 @@ void CinematicZoom_10e0dc0(__int64 a1, float a2, long double a3, long double a4,
     }
     else {
       v29 = v28 + fmaxf(*(float*)(v7 + 8), 0x0.0p+0f);
-      if (v29 >= v26) {
+      if (!(v29 < v26)) {
         goto LABEL_33;
       }
       v10 = task_618640(*(_DWORD*)v7, *(float*)(v7 - 8), *(float*)(v7 - 12),
@@ -439,7 +434,7 @@ void CinematicZoom_10e0dc0(__int64 a1, float a2, long double a3, long double a4,
   LABEL_3:
     v11 = v27 * v10;
     v7 += 64;
-    if (*(float*)(a1 + 988) >= v11) {
+    if (!(*(float*)(a1 + 988) < v11)) {
       v11 = *(float*)(a1 + 988);
     }
     v8 -= 64;

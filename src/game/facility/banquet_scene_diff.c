@@ -1158,6 +1158,7 @@ void game_facility_BanquetSceneDiff_Initialize_lambda2_Invoke(__int64 a1)
   struct {
     __int64 v30[2];
     __int64 v31;
+    char gap24_[22];
   } v30_;
 
   v1 = *(_QWORD*)(a1 + 8);

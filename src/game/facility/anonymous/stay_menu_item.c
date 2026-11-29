@@ -21,7 +21,7 @@ __int64 CorpsManager_971ee0(__int64);
 __int64 Dialog_1649e50(__int64 result, const char*, char, char);
 __int64 GameRoutine_17b9400(__int64 result, __int64);
 __int64 GameRoutine_60a020(__int64, const char*);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 extern __int64 (*GameData_2061c18[])();
 extern __int64 (*GameData_2061c98[])();
 extern __int64 (*game_sound_PlayDecideLightSe_ptr[6])();
@@ -265,7 +265,7 @@ LABEL_18:
               v43_.v60 = 8;
               v43_.v47 = (__int64**)0xFFFF0008FFFF0007LL;
               v29 = GameRoutine_a4dbe0(
-                  v28, "MID_HotelMenu_Stay_Part3_Annotation", 0);
+                  v28, "MID_HotelMenu_Stay_Part3_Annotation", 0, &v43_.v43);
               v30 = 1;
               v31 = v29;
               v32 = (__int64)v7;
@@ -370,6 +370,8 @@ __int64 game_facility_anonymous_StayMenuItem_UpdateHelp(__int64 a1)
     int v17;
     int v18;
     bool v19;
+    char gap65_[35];
+    char gap136_[31];
   } v12_;
 
   v1 = *(_QWORD*)(a1 + 8);

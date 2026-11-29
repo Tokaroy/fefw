@@ -41,8 +41,10 @@ _QWORD* LoadStateInitialize_Unknown2(__int64 a1, __int64 a2)
   _QWORD* v5;
   __int64 v6;
   __int64 v7;
-  _BYTE v8[32];
-  _BYTE* v9;
+  struct {
+    _BYTE v8[32];
+    _BYTE* v9;
+  } v8_;
 
   v2 = *(unsigned __int8*)(a1 + 8);
   result = (_QWORD*)fw_memory_HeapManager_Allocate(
@@ -50,18 +52,19 @@ _QWORD* LoadStateInitialize_Unknown2(__int64 a1, __int64 a2)
   v5 = result;
   if (v2 == 1) {
     v6 = *(_QWORD*)(a2 + 24);
-    v9 = nullptr;
+    v8_.v9 = nullptr;
     *v5 = game_facility_SceneCharacterBuilder_LoadStateHide_vtable;
-    GameRoutine_1952d00(v6, 0, v8);
-    result = v9;
-    if (v9 == v8) {
+    GameRoutine_1952d00(v6, 0, v8_.v8);
+    result = v8_.v9;
+    if (v8_.v9 == v8_.v8) {
       v7 = 32;
       goto LABEL_7;
     }
-    if (v9 != nullptr) {
+    if (v8_.v9 != nullptr) {
       v7 = 40;
     LABEL_7:
-      result = (_QWORD*)(*(__int64 (**)(void*))(*(_QWORD*)v9 + v7))((void*)v9);
+      result = (_QWORD*)(*(__int64 (**)(void*))(*(_QWORD*)v8_.v9 + v7))(
+          (void*)v8_.v9);
     }
   }
   else {

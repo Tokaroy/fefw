@@ -3342,7 +3342,7 @@ bool Env_e2b90(__int64 a1, float* a2, float* a3, float* a4)
     else {
       v17 = v12;
     }
-    if (v9 <= v12) {
+    if (!(v9 > v12)) {
       v18 = v12;
     }
     else {
@@ -3356,7 +3356,7 @@ bool Env_e2b90(__int64 a1, float* a2, float* a3, float* a4)
   }
   else {
     v19 = snd_fnd_calcDistance_fec30(v13, a3[3], v6, a2[4], a2[5], a2[6]);
-    if (v19 >= snd_fnd_calcDistance_fec30(a3[2], a3[3], a3[4], v11, v9, v5)) {
+    if (!(v19 < snd_fnd_calcDistance_fec30(a3[2], a3[3], a3[4], v11, v9, v5))) {
       a4[2] = v11;
       a4[4] = v5;
       v16 = a3[3];
@@ -3435,25 +3435,25 @@ bool Env_e2d10(__int64 a1, float* a2, float* a3, float* a4)
   v13 = snd_fnd_calcDistance_fec10(v4, v6, v9, v11);
   v14 = a3[2];
   v15 = v13;
-  if (v12 >= v13) {
+  if (!(v12 < v13)) {
     v19 = snd_fnd_calcAngle_fecf0(v4, v6, v14, a3[4]);
     a4[2] = v4;
     a4[4] = v6;
     snd_fnd_moveByAngle(a4 + 2, a4 + 4, v15, v19);
     v16 = a3[3];
-    if (v5 <= v10) {
+    if (!(v5 > v10)) {
       v17 = v5;
     }
     else {
       v17 = v10;
     }
-    if (v5 <= v10) {
+    if (!(v5 > v10)) {
       v18 = v10;
     }
     else {
       v18 = v5;
     }
-    if (v17 <= v16) {
+    if (!(v17 > v16)) {
       goto LABEL_9;
     }
   LABEL_18:
@@ -3463,13 +3463,13 @@ bool Env_e2d10(__int64 a1, float* a2, float* a3, float* a4)
   a4[2] = v14;
   a4[4] = a3[4];
   v16 = a3[3];
-  if (v5 <= v10) {
+  if (!(v5 > v10)) {
     v17 = v5;
   }
   else {
     v17 = v10;
   }
-  if (v5 <= v10) {
+  if (!(v5 > v10)) {
     v18 = v10;
   }
   else {
@@ -3479,7 +3479,7 @@ bool Env_e2d10(__int64 a1, float* a2, float* a3, float* a4)
     goto LABEL_18;
   }
 LABEL_9:
-  if (v18 >= v16) {
+  if (!(v18 < v16)) {
     a4[3] = v16;
   }
   else {

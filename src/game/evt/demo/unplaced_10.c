@@ -6,7 +6,7 @@ _BYTE* ProcInst_657a50(__int64, char);
 __int64 GameRoutine_62c840(__int64 result, char);
 __int64 GameRoutine_e8160(__int64 result, __int64);
 __int64 Seq_114f000(__int64 result);
-__int64 game_809dc0(__int64, _QWORD*, __n128);
+__int64 game_809dc0(__int64, _QWORD*, float);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
 double snd_Fade_Fade_10c830(__int64, float);
 extern _UNKNOWN* GameData_212c960;
@@ -59,7 +59,7 @@ __int64 game_evt_demo_11500e0(__int64 a1, __n128 a2)
       LANES128(a2).n128_u64[0] = 0;
       v7 = GameData_212c960;
     }
-    game_809dc0(v4, v7, a2);
+    game_809dc0(v4, v7, *(float*)&a2);
   }
   Seq_114f000(a1);
   v8 = game_sound_g_game_sound;

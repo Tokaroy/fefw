@@ -428,7 +428,7 @@ void game_character_IKFoot_IKFoot(__int64 a1, _QWORD* a2, __int64 a3)
           }
           v36 = *v9;
           v125_.v125[0] = GameData_200c210[0];
-          v125_.v125[1] = GameData_200c218[0];
+          v125_.v125[1] = (_QWORD)GameData_200c218;
           v125_.v126 = GameData_200c220[0];
           v125_.v127 = GameData_200c228[0];
           game_character_10b4f00(v36, v22, (__int64)v125_.v125);
@@ -459,7 +459,7 @@ void game_character_IKFoot_IKFoot(__int64 a1, _QWORD* a2, __int64 a3)
           IKFoot_10e4480_alt1((__int64*)(a1 + 80), 2u);
           v61 = *v9;
           v125_.v125[0] = GameData_200c350[0];
-          v125_.v125[1] = GameData_200c358[0];
+          v125_.v125[1] = (_QWORD)GameData_200c358;
           v125_.v126 = GameData_200c360[0];
           v125_.v127 = GameData_200c368[0];
           game_character_10b4f00(v61, v22, (__int64)v125_.v125);
@@ -471,49 +471,49 @@ void game_character_IKFoot_IKFoot(__int64 a1, _QWORD* a2, __int64 a3)
           IKFoot_10e4480_alt1((__int64*)(a1 + 80), 8u);
           v48 = *(_QWORD*)(a1 + 80);
           v125_.v125[0] = GameData_200c390[0];
-          v125_.v125[1] = GameData_200c398[0];
+          v125_.v125[1] = (_QWORD)GameData_200c398;
           v125_.v126 = GameData_200c3a0[0];
           v125_.v127 = GameData_200c3a8[0];
           game_character_10b4f00(v48, v22, (__int64)v125_.v125);
           v49 = *(_QWORD*)(a1 + 80) + 192LL;
           v125_.v125[0] = GameData_200c3b0[0];
-          v125_.v125[1] = GameData_200c3b8[0];
+          v125_.v125[1] = (_QWORD)GameData_200c3b8;
           v125_.v126 = GameData_200c3c0[0];
           v125_.v127 = GameData_200c3c8[0];
           game_character_10b4f00(v49, v22, (__int64)v125_.v125);
           v50 = *(_QWORD*)(a1 + 80) + 384LL;
           v125_.v125[0] = GameData_200c3d0[0];
-          v125_.v125[1] = GameData_200c3d8[0];
+          v125_.v125[1] = (_QWORD)GameData_200c3d8;
           v125_.v126 = GameData_200c3e0[0];
           v125_.v127 = GameData_200c3e8[0];
           game_character_10b4f00(v50, v22, (__int64)v125_.v125);
           v51 = *(_QWORD*)(a1 + 80) + 576LL;
           v125_.v125[0] = GameData_200c3f0[0];
-          v125_.v125[1] = GameData_200c3f8[0];
+          v125_.v125[1] = (_QWORD)GameData_200c3f8;
           v125_.v126 = GameData_200c400[0];
           v125_.v127 = GameData_200c408[0];
           game_character_10b4f00(v51, v22, (__int64)v125_.v125);
           v52 = *(_QWORD*)(a1 + 80) + 768LL;
           v125_.v125[0] = GameData_200c410[0];
-          v125_.v125[1] = GameData_200c418[0];
+          v125_.v125[1] = (_QWORD)GameData_200c418;
           v125_.v126 = GameData_200c420[0];
           v125_.v127 = GameData_200c428[0];
           game_character_10b4f00(v52, v22, (__int64)v125_.v125);
           v53 = *(_QWORD*)(a1 + 80) + 960LL;
           v125_.v125[0] = GameData_200c430[0];
-          v125_.v125[1] = GameData_200c438[0];
+          v125_.v125[1] = (_QWORD)GameData_200c438;
           v125_.v126 = GameData_200c440[0];
           v125_.v127 = GameData_200c448[0];
           game_character_10b4f00(v53, v22, (__int64)v125_.v125);
           v54 = *(_QWORD*)(a1 + 80) + 1152LL;
           v125_.v125[0] = GameData_200c450[0];
-          v125_.v125[1] = GameData_200c458[0];
+          v125_.v125[1] = (_QWORD)GameData_200c458;
           v125_.v126 = GameData_200c460[0];
           v125_.v127 = GameData_200c468[0];
           game_character_10b4f00(v54, v22, (__int64)v125_.v125);
           v44 = GameData_200c470;
           v45 = GameData_200c470[0];
-          v46 = GameData_200c478[0];
+          v46 = (char*)GameData_200c478;
           v47 = *(_QWORD*)(a1 + 80) + 1344LL;
           break;
         case 21LL:
@@ -524,7 +524,7 @@ void game_character_IKFoot_IKFoot(__int64 a1, _QWORD* a2, __int64 a3)
           if (v58 != 0) {
           LABEL_73:
             v125_.v125[0] = GameData_200c290[0];
-            v125_.v125[1] = GameData_200c298[0];
+            v125_.v125[1] = (_QWORD)GameData_200c298;
             v125_.v126 = GameData_200c2a0[0];
             v125_.v127 = GameData_200c2a8[0];
             game_character_10b4f00(v59, v22, (__int64)v125_.v125);
@@ -533,7 +533,7 @@ void game_character_IKFoot_IKFoot(__int64 a1, _QWORD* a2, __int64 a3)
           }
           else {
             v125_.v125[0] = GameData_200c1d0[0];
-            v125_.v125[1] = GameData_200c1d8[0];
+            v125_.v125[1] = (_QWORD)GameData_200c1d8;
             v125_.v126 = GameData_200c1e0[0];
             v125_.v127 = GameData_200c1e8[0];
             game_character_10b4f00(v59, v22, (__int64)v125_.v125);
@@ -545,7 +545,7 @@ void game_character_IKFoot_IKFoot(__int64 a1, _QWORD* a2, __int64 a3)
           IKFoot_10e4480_alt1((__int64*)(a1 + 80), 4u);
           v63 = *v9;
           v125_.v125[0] = GameData_200c250[0];
-          v125_.v125[1] = GameData_200c258[0];
+          v125_.v125[1] = (_QWORD)GameData_200c258;
           v125_.v126 = GameData_200c260[0];
           v125_.v127 = GameData_200c268[0];
           game_character_10b4f00(v63, v22, (__int64)v125_.v125);
@@ -562,7 +562,7 @@ void game_character_IKFoot_IKFoot(__int64 a1, _QWORD* a2, __int64 a3)
           game_character_10b4f00(v37 + 192, v22, (__int64)v125_.v125);
           v42 = *v9 + 384;
           v125_.v125[0] = GameData_200c290[0];
-          v125_.v125[1] = GameData_200c298[0];
+          v125_.v125[1] = (_QWORD)GameData_200c298;
           v125_.v126 = GameData_200c2a0[0];
           v125_.v127 = GameData_200c2a8[0];
           game_character_10b4f00(v42, v22, (__int64)v125_.v125);
@@ -574,7 +574,7 @@ void game_character_IKFoot_IKFoot(__int64 a1, _QWORD* a2, __int64 a3)
           IKFoot_10e4480_alt1((__int64*)(a1 + 80), 2u);
           v62 = *(_QWORD*)(a1 + 80);
           v125_.v125[0] = GameData_200c190[0];
-          v125_.v125[1] = GameData_200c198[0];
+          v125_.v125[1] = (_QWORD)GameData_200c198;
           v125_.v126 = GameData_200c1a0[0];
           v125_.v127 = GameData_200c1a8[0];
           game_character_10b4f00(v62, v22, (__int64)v125_.v125);
@@ -590,19 +590,19 @@ void game_character_IKFoot_IKFoot(__int64 a1, _QWORD* a2, __int64 a3)
           IKFoot_10e4480_alt1((__int64*)(a1 + 80), 4u);
           v55 = *(_QWORD*)(a1 + 80);
           v125_.v125[0] = GameData_200c2d0[0];
-          v125_.v125[1] = GameData_200c2d8[0];
+          v125_.v125[1] = (_QWORD)GameData_200c2d8;
           v125_.v126 = GameData_200c2e0[0];
           v125_.v127 = GameData_200c2e8[0];
           game_character_10b4f00(v55, v22, (__int64)v125_.v125);
           v56 = *(_QWORD*)(a1 + 80) + 192LL;
           v125_.v125[0] = GameData_200c2f0[0];
-          v125_.v125[1] = GameData_200c2f8[0];
+          v125_.v125[1] = (_QWORD)GameData_200c2f8;
           v125_.v126 = GameData_200c300[0];
           v125_.v127 = GameData_200c308[0];
           game_character_10b4f00(v56, v22, (__int64)v125_.v125);
           v57 = *(_QWORD*)(a1 + 80) + 384LL;
           v125_.v125[0] = GameData_200c310[0];
-          v125_.v125[1] = GameData_200c318[0];
+          v125_.v125[1] = (_QWORD)GameData_200c318;
           v125_.v126 = GameData_200c320[0];
           v125_.v127 = GameData_200c328[0];
           game_character_10b4f00(v57, v22, (__int64)v125_.v125);
@@ -815,7 +815,8 @@ void game_character_IKFoot_IKFoot(__int64 a1, _QWORD* a2, __int64 a3)
                 if (v125_.v128 != nullptr) {
                   if (v125_.v128 == v125_.v125) {
                     *(_QWORD*)(v83 + 64) = v83 + 32;
-                    (*(void (**)(_QWORD*))(*v96 + 24LL))(v96);
+                    (*(void (**)(_QWORD*, __int64))(*v96 + 24LL))(
+                        v96, (__int64)(v83 + 32));
                   }
                   else {
                     *(_QWORD*)(v83 + 64) = (*(__int64 (**)(__int64))(
@@ -869,7 +870,8 @@ void game_character_IKFoot_IKFoot(__int64 a1, _QWORD* a2, __int64 a3)
               if (v125_.v128 != nullptr) {
                 if (v125_.v128 == v125_.v125) {
                   *(_QWORD*)(v101 + 64) = v101 + 32;
-                  (*(void (**)(_QWORD*))(*v109 + 24LL))(v109);
+                  (*(void (**)(_QWORD*, __int64))(*v109 + 24LL))(
+                      v109, (__int64)(v101 + 32));
                 }
                 else {
                   *(_QWORD*)(v101 + 64) = (*(__int64 (**)(__int64))(
@@ -913,8 +915,9 @@ void game_character_IKFoot_IKFoot(__int64 a1, _QWORD* a2, __int64 a3)
                 if (v117 != 0) {
                   if (v115 + 32 == v117) {
                     *(_QWORD*)(v116 + 64) = v116 + 32;
-                    (*(void (**)(_QWORD))(**(_QWORD**)(v115 + 64) + 24LL))(
-                        *(_QWORD*)(v115 + 64));
+                    (*(void (**)(_QWORD, __int64))(**(_QWORD**)(v115 + 64) +
+                                                   24LL))(*(_QWORD*)(v115 + 64),
+                                                          v116 + 32);
                   }
                   else {
                     *(_QWORD*)(v116 + 64) = v117;
@@ -1320,7 +1323,7 @@ void IKFoot_Unknown4(__int64 a1)
   else {
     v29 = fabsf(v27);
     v30 = -v29;
-    if (v29 >= (float)(v20 - v3)) {
+    if (!(v29 < (float)(v20 - v3))) {
       v29 = v20 - v3;
     }
     if ((float)(v20 - v3) < v30) {
@@ -1333,7 +1336,7 @@ void IKFoot_Unknown4(__int64 a1)
   v32 = *(float*)(a1 + 32);
   if (v31 != v28) {
     v33 = *(float*)(a1 + 112);
-    if (v33 > 0x0.0p+0f) {
+    if (!(v33 <= 0x0.0p+0f)) {
       if (v33 >= 0x1.0000000000000p+0f) {
         goto LABEL_39;
       }

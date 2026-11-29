@@ -402,10 +402,12 @@ __int64 ngx_cubin_vulkan_b7160(__int64 a1, _QWORD* a2)
   __int64 v78;
   __int64 v79;
   __int64 v80;
-  __int64 v81;
-  unsigned __int64 v82;
-  _QWORD* v83;
-  __int64 v84;
+  struct {
+    __int64 v81;
+    unsigned __int64 v82;
+    _QWORD* v83;
+    __int64 v84;
+  } v81_;
   int v85;
   _DWORD v86[3];
 
@@ -421,10 +423,10 @@ __int64 ngx_cubin_vulkan_b7160(__int64 a1, _QWORD* a2)
   vkEnumerateDeviceExtensionProperties_plt(v5, 0, v86, 0);
   v46 = NgxRoutine_420(260LL * v86[0]);
   vkEnumerateDeviceExtensionProperties_plt(*(_QWORD*)(a1 + 848), 0, v86, v46);
-  v81 = 0;
-  v82 = 0;
-  v83 = nullptr;
-  v84 = 0;
+  v81_.v81 = 0;
+  v81_.v82 = 0;
+  v81_.v83 = nullptr;
+  v81_.v84 = 0;
   v85 = 1065353216;
   if (v86[0] != 0) {
     v6 = 0;
@@ -460,7 +462,7 @@ __int64 ngx_cubin_vulkan_b7160(__int64 a1, _QWORD* a2)
       v11[v10] = 0;
       v13 = *(_DWORD*)(v8 + 256);
       v72_.v72 = (__int64)&v47_.v47;
-      v14 = NgxRoutine_ba400(&v81, &v47_.v47, v7, &v72_.v72, v71);
+      v14 = NgxRoutine_ba400(&v81_.v81, &v47_.v47, v7, &v72_.v72, v71);
       v15 = v47_.v47;
       *(_DWORD*)(v14 + 40) = v13;
       if ((v15 & 1) != 0) {
@@ -497,8 +499,8 @@ __int64 ngx_cubin_vulkan_b7160(__int64 a1, _QWORD* a2)
   v18[v17] = 0;
   v72_.v72 = (__int64)&v47_.v47;
   v21 = false;
-  if (*(_DWORD*)(NgxRoutine_ba840(&v81, &v47_.v47, NgxData_952228, &v72_.v72,
-                                  v71) +
+  if (*(_DWORD*)(NgxRoutine_ba840(&v81_.v81, &v47_.v47, NgxData_952228,
+                                  &v72_.v72, v71) +
                  40) <= 1u) {
     goto LABEL_38;
   }
@@ -529,7 +531,8 @@ __int64 ngx_cubin_vulkan_b7160(__int64 a1, _QWORD* a2)
   }
   v24[v23] = 0;
   v71[0] = &v72_.v72;
-  v21 = *(_DWORD*)(NgxRoutine_ba840(&v81, &v72_.v72, NgxData_952228, v71, v61) +
+  v21 = *(_DWORD*)(NgxRoutine_ba840(&v81_.v81, &v72_.v72, NgxData_952228, v71,
+                                    v61) +
                    40) > 2u;
   if ((v72_.v72 & 1) != 0) {
     NgxRoutine_430(v72_.v74, v72_.v72 & 0xFFFFFFFFFFFFFFFELL);
@@ -544,12 +547,12 @@ LABEL_38:
           (__int64)"C:/dvs/git/dirty/git-master_hos/gpu/drv_secured_g/drivers/"
                    "nvn2/dlss/rel/source/frameworks/cubin/ngx_cubin_vulkan.cpp",
           191, (__int64)"Init", "Enabling texmode_raw");
-      if (v84 == 0) {
+      if (v81_.v84 == 0) {
         goto LABEL_58;
       }
     LABEL_44:
-      v26 = v83;
-      if (v83 != nullptr) {
+      v26 = v81_.v83;
+      if (v81_.v83 != nullptr) {
         do {
           v30 = (_QWORD*)*v26;
           if ((v26[2] & 1) != 0) {
@@ -559,16 +562,16 @@ LABEL_38:
           v26 = v30;
         } while (v30 != nullptr);
       }
-      v83 = nullptr;
-      if (v82 == 0) {
+      v81_.v83 = nullptr;
+      if (v81_.v82 == 0) {
         goto LABEL_57;
       }
-      v27 = v81;
-      v28 = v82 & 7;
-      if (v82 >= 8) {
-        v31 = (_QWORD*)(v81 + 32);
+      v27 = v81_.v81;
+      v28 = v81_.v82 & 7;
+      if (v81_.v82 >= 8) {
+        v31 = (_QWORD*)(v81_.v81 + 32);
         v32 = 0;
-        v33 = -(__int64)(v82 & 0xFFFFFFFFFFFFFFF8LL);
+        v33 = -(__int64)(v81_.v82 & 0xFFFFFFFFFFFFFFF8LL);
         do {
           *(v31 - 4) = 0;
           *(v31 - 3) = 0;
@@ -588,9 +591,9 @@ LABEL_38:
       }
       else {
         v29 = 0;
-        if ((v82 & 7) == 0) {
+        if ((v81_.v82 & 7) == 0) {
         LABEL_57:
-          v84 = 0;
+          v81_.v84 = 0;
           goto LABEL_58;
         }
       }
@@ -605,7 +608,7 @@ LABEL_38:
   else if (v21) {
     goto LABEL_40;
   }
-  if (v84 != 0) {
+  if (v81_.v84 != 0) {
     goto LABEL_44;
   }
 LABEL_58:
@@ -680,8 +683,8 @@ LABEL_58:
           ngx_cubin_kernel_map_a7830(a1 + 120, 1);
           genericPostInit(a1);
           v42 = 0;
-          v43 = v83;
-          if (v83 == nullptr) {
+          v43 = v81_.v83;
+          if (v81_.v83 == nullptr) {
             goto LABEL_63;
           }
           do {
@@ -699,15 +702,15 @@ LABEL_58:
     }
   }
   v42 = -1;
-  v43 = v83;
-  if (v83 != nullptr) {
+  v43 = v81_.v83;
+  if (v81_.v83 != nullptr) {
     goto LABEL_69;
   }
 LABEL_63:
-  v44 = v81;
-  v81 = 0;
+  v44 = v81_.v81;
+  v81_.v81 = 0;
   if (v44 != 0) {
-    NgxRoutine_430(v44, 8 * v82);
+    NgxRoutine_430(v44, 8 * v81_.v82);
   }
   return v42;
 }
@@ -1075,8 +1078,10 @@ __int64 ngx_cubin_vulkan_b7ef0(__int64 a1, unsigned int a2, __int64* a3,
   unsigned int v19;
   __int64 v20;
   unsigned int v21;
-  _QWORD v22[2];
-  __int64 v23;
+  struct {
+    _QWORD v22[2];
+    __int64 v23;
+  } v22_;
   __int64 v24;
   __int64 v25;
 
@@ -1089,14 +1094,14 @@ __int64 ngx_cubin_vulkan_b7ef0(__int64 a1, unsigned int a2, __int64* a3,
   }
   if (a3 != nullptr) {
     v6 = *((_DWORD*)a3 + 12);
-    v23 = 0;
+    v22_.v23 = 0;
     v24 = 0;
-    v22[1] = 0;
-    v22[0] = 1000030000;
+    v22_.v22[1] = 0;
+    v22_.v22[0] = 1000030000;
     if (v6 != 0) {
       return 4294967291LL;
     }
-    v23 = *a3;
+    v22_.v23 = *a3;
     v25 = *(_QWORD*)(a1 + 8LL * a5 + 960);
     LODWORD(v24) = 1;
     if (*(_BYTE*)(a1 + 1628) == 1) {
@@ -1104,7 +1109,7 @@ __int64 ngx_cubin_vulkan_b7ef0(__int64 a1, unsigned int a2, __int64* a3,
       if (v14 != nullptr) {
         v15 = a2;
         v16 = a4;
-        v17 = v14(*(_QWORD*)(a1 + 840), v22);
+        v17 = v14(*(_QWORD*)(a1 + 840), v22_.v22);
         a4 = v16;
         a2 = v15;
         v8 = v17;
@@ -1122,7 +1127,7 @@ __int64 ngx_cubin_vulkan_b7ef0(__int64 a1, unsigned int a2, __int64* a3,
       if (v18 != nullptr) {
         v19 = a2;
         v20 = a4;
-        v21 = v18(*(_QWORD*)(a1 + 840), v22);
+        v21 = v18(*(_QWORD*)(a1 + 840), v22_.v22);
         a4 = v20;
         a2 = v19;
         v8 = v21;
@@ -1160,8 +1165,10 @@ __int64 ngx_cubin_vulkan_b8080(__int64 a1, __int64* a2, __int64* a3,
   __int64 (*v7)(_QWORD, _QWORD*);
   __int64* v8;
   unsigned int (*v9)(_QWORD, _QWORD*);
-  _QWORD v10[2];
-  __int64 v11;
+  struct {
+    _QWORD v10[2];
+    __int64 v11;
+  } v10_;
   __int64 v12;
   __int64 v13;
 
@@ -1172,21 +1179,21 @@ __int64 ngx_cubin_vulkan_b8080(__int64 a1, __int64* a2, __int64* a3,
     return 0;
   }
   v4 = *((_DWORD*)a2 + 12);
-  v11 = 0;
+  v10_.v11 = 0;
   v12 = 0;
-  v10[1] = 0;
-  v10[0] = 1000030000;
+  v10_.v10[1] = 0;
+  v10_.v10[0] = 1000030000;
   if (v4 != 0) {
     return 4294967291LL;
   }
-  v11 = *a2;
+  v10_.v11 = *a2;
   v13 = *(_QWORD*)(a1 + 8LL * a4 + 960);
   LODWORD(v12) = 1;
   if (*(_BYTE*)(a1 + 1628) == 1) {
     v7 = *(__int64 (**)(_QWORD, _QWORD*))(a1 + 936);
     if (v7 != nullptr) {
       v8 = a3;
-      v6 = v7(*(_QWORD*)(a1 + 840), v10);
+      v6 = v7(*(_QWORD*)(a1 + 840), v10_.v10);
     LABEL_10:
       a3 = v8;
       goto LABEL_11;
@@ -1202,7 +1209,7 @@ __int64 ngx_cubin_vulkan_b8080(__int64 a1, __int64* a2, __int64* a3,
     v9 = *(unsigned int (**)(_QWORD, _QWORD*))(a1 + 928);
     if (v9 != nullptr) {
       v8 = a3;
-      v6 = v9(*(_QWORD*)(a1 + 840), v10);
+      v6 = v9(*(_QWORD*)(a1 + 840), v10_.v10);
       goto LABEL_10;
     }
     NgxRoutine_b4b90(
@@ -1235,8 +1242,10 @@ __int64 ngx_cubin_vulkan_b81b0(__int64 a1, unsigned int a2, __int64* a3,
   unsigned int v18;
   __int64 v19;
   unsigned int v20;
-  _QWORD v21[2];
-  __int64 v22;
+  struct {
+    _QWORD v21[2];
+    __int64 v22;
+  } v21_;
   __int64 v23;
   __int64 v24;
 
@@ -1251,20 +1260,20 @@ __int64 ngx_cubin_vulkan_b81b0(__int64 a1, unsigned int a2, __int64* a3,
     v5 = *((_DWORD*)a3 + 12);
     v23 = 0;
     v24 = 0;
-    v21[1] = 0;
-    v22 = 0;
-    v21[0] = 1000030000;
+    v21_.v21[1] = 0;
+    v21_.v22 = 0;
+    v21_.v21[0] = 1000030000;
     if (v5 != 0) {
       return 4294967291LL;
     }
-    v22 = *a3;
+    v21_.v22 = *a3;
     LODWORD(v23) = 3;
     if (*(_BYTE*)(a1 + 1628) == 1) {
       v13 = *(__int64 (**)(_QWORD, _QWORD*))(a1 + 936);
       if (v13 != nullptr) {
         v14 = a2;
         v15 = a4;
-        v16 = v13(*(_QWORD*)(a1 + 840), v21);
+        v16 = v13(*(_QWORD*)(a1 + 840), v21_.v21);
         a4 = v15;
         a2 = v14;
         v7 = v16;
@@ -1282,7 +1291,7 @@ __int64 ngx_cubin_vulkan_b81b0(__int64 a1, unsigned int a2, __int64* a3,
       if (v17 != nullptr) {
         v18 = a2;
         v19 = a4;
-        v20 = v17(*(_QWORD*)(a1 + 840), v21);
+        v20 = v17(*(_QWORD*)(a1 + 840), v21_.v21);
         a4 = v19;
         a2 = v18;
         v7 = v20;
@@ -1319,8 +1328,10 @@ __int64 ngx_cubin_vulkan_b8330(__int64 a1, __int64* a2, __int64* a3)
   __int64 (*v6)(_QWORD, _QWORD*);
   __int64* v7;
   unsigned int (*v8)(_QWORD, _QWORD*);
-  _QWORD v9[2];
-  __int64 v10;
+  struct {
+    _QWORD v9[2];
+    __int64 v10;
+  } v9_;
   __int64 v11;
   __int64 v12;
 
@@ -1333,19 +1344,19 @@ __int64 ngx_cubin_vulkan_b8330(__int64 a1, __int64* a2, __int64* a3)
   v3 = *((_DWORD*)a2 + 12);
   v11 = 0;
   v12 = 0;
-  v9[1] = 0;
-  v10 = 0;
-  v9[0] = 1000030000;
+  v9_.v9[1] = 0;
+  v9_.v10 = 0;
+  v9_.v9[0] = 1000030000;
   if (v3 != 0) {
     return 4294967291LL;
   }
-  v10 = *a2;
+  v9_.v10 = *a2;
   LODWORD(v11) = 3;
   if (*(_BYTE*)(a1 + 1628) == 1) {
     v6 = *(__int64 (**)(_QWORD, _QWORD*))(a1 + 936);
     if (v6 != nullptr) {
       v7 = a3;
-      v5 = v6(*(_QWORD*)(a1 + 840), v9);
+      v5 = v6(*(_QWORD*)(a1 + 840), v9_.v9);
     LABEL_10:
       a3 = v7;
       goto LABEL_11;
@@ -1361,7 +1372,7 @@ __int64 ngx_cubin_vulkan_b8330(__int64 a1, __int64* a2, __int64* a3)
     v8 = *(unsigned int (**)(_QWORD, _QWORD*))(a1 + 928);
     if (v8 != nullptr) {
       v7 = a3;
-      v5 = v8(*(_QWORD*)(a1 + 840), v9);
+      v5 = v8(*(_QWORD*)(a1 + 840), v9_.v9);
       goto LABEL_10;
     }
     NgxRoutine_b4b90(
@@ -1468,8 +1479,10 @@ __int64 ngx_cubin_vulkan_b85d0(__int64 a1, __int64* a2, __int64 a3,
   __int64 v19;
   __int64 v20;
   void (*v21)(__int64, _QWORD*);
-  _QWORD v22[2];
-  __int64 v23;
+  struct {
+    _QWORD v22[2];
+    __int64 v23;
+  } v22_;
   unsigned __int64 v24;
   unsigned __int64 v25;
   unsigned __int64 v26;
@@ -1495,17 +1508,17 @@ __int64 ngx_cubin_vulkan_b85d0(__int64 a1, __int64* a2, __int64 a3,
         v16 = *(_QWORD*)(a1 + 280);
         v26 = 0;
         v27 = 0;
-        v22[0] = 0;
+        v22_.v22[0] = 0;
         v24 = 0;
         v25 = 0;
         v17 = *(_DWORD*)(v16 + 24);
         v18 = *(_DWORD*)(v16 + 28);
         v32[1] = v15;
         v32[2] = 2;
-        LODWORD(v22[0]) = 1000029002;
+        LODWORD(v22_.v22[0]) = 1000029002;
         v19 = *(_QWORD*)(v16 + 40);
-        v22[1] = 0;
-        v23 = 0;
+        v22_.v22[1] = 0;
+        v22_.v23 = 0;
         v32[3] = &v33;
         v32[4] = 0;
         v20 = *(_QWORD*)(v16 + 16);
@@ -1516,11 +1529,11 @@ __int64 ngx_cubin_vulkan_b85d0(__int64 a1, __int64* a2, __int64 a3,
         LODWORD(v27) = v19;
         v21 = *(void (**)(__int64, _QWORD*))(a1 + 912);
         v26 = __PAIR64__(v16, v18);
-        v23 = v20;
+        v22_.v23 = v20;
         v25 = __PAIR64__(v17, a6);
         v30 = 1;
         v31 = v32;
-        v21(a3, v22);
+        v21(a3, v22_.v22);
       }
       return 0;
     }
@@ -1540,8 +1553,10 @@ __int64 ngx_cubin_vulkan_b8720(__int64 a1, __int64* a2, _QWORD* a3, _QWORD* a4)
   __int64 v8;
   __int64 v9;
   __int64 v12;
-  _QWORD v13[2];
-  __int64 v14;
+  struct {
+    _QWORD v13[2];
+    __int64 v14;
+  } v13_;
   __int64 v15;
   __int64 v16;
   __int64 v17;
@@ -1557,16 +1572,16 @@ __int64 ngx_cubin_vulkan_b8720(__int64 a1, __int64* a2, _QWORD* a3, _QWORD* a4)
   v17 = v5;
   v8 = *(_QWORD*)(a1 + 840);
   v9 = *a2;
-  v13[0] = 1000030001;
-  v13[1] = 0;
-  v14 = 0;
+  v13_.v13[0] = 1000030001;
+  v13_.v13[1] = 0;
+  v13_.v14 = 0;
   v15 = 0;
-  result = v6(v8, v9, v13);
+  result = v6(v8, v9, v13_.v13);
   if ((_DWORD)result != 0) {
     return 0xFFFFFFFFLL;
   }
   v12 = v15;
-  *a3 = v14;
+  *a3 = v13_.v14;
   *a4 = v12;
   return result;
 }
@@ -1598,8 +1613,10 @@ __int64 CreateTexture2DResourceSharedImpl(__int64 a1, unsigned int* a2,
   int v29;
   __int64 v30;
   __int64 v31;
-  _QWORD v32[2];
-  __int64 v33;
+  struct {
+    _QWORD v32[2];
+    __int64 v33;
+  } v32_;
   __int64 v34;
   __int64 v35;
   __int64 v36;
@@ -1608,9 +1625,11 @@ __int64 CreateTexture2DResourceSharedImpl(__int64 a1, unsigned int* a2,
   __int64 v39;
   __int64 v40;
   __int64 v41;
-  __int64 v42;
-  __int64 v43;
-  __int64 v44;
+  struct {
+    __int64 v42;
+    __int64 v43;
+    __int64 v44;
+  } v42_;
   __int64 v45;
   int v46;
   _QWORD* v47;
@@ -1689,7 +1708,7 @@ __int64 CreateTexture2DResourceSharedImpl(__int64 a1, unsigned int* a2,
     v26 = *(_QWORD*)(a1 + 848);
     v35 = 0;
     v36 = 0;
-    v33 = 0;
+    v32_.v33 = 0;
     v34 = 0;
     v47 = v51;
     *(_QWORD*)&v48[4] = 1;
@@ -1697,15 +1716,15 @@ __int64 CreateTexture2DResourceSharedImpl(__int64 a1, unsigned int* a2,
     v51[0] = 1000071000;
     v51[1] = 0;
     v52 = 1;
-    v42 = 1000071001;
-    v43 = 0;
-    v44 = 0;
+    v42_.v42 = 1000071001;
+    v42_.v43 = 0;
+    v42_.v44 = 0;
     v45 = 0;
-    v32[1] = &v42;
-    v32[0] = 1000059003;
-    if ((unsigned int)vkGetPhysicalDeviceImageFormatProperties2_plt(v26, &v46,
-                                                                    v32) != 0 ||
-        (v44 & 2) == 0) {
+    v32_.v32[1] = &v42_.v42;
+    v32_.v32[0] = 1000059003;
+    if ((unsigned int)vkGetPhysicalDeviceImageFormatProperties2_plt(
+            v26, &v46, v32_.v32) != 0 ||
+        (v42_.v44 & 2) == 0) {
       NgxRoutine_b4b90(
           (__int64)"C:/dvs/git/dirty/git-master_hos/gpu/drv_secured_g/drivers/"
                    "nvn2/dlss/rel/source/frameworks/cubin/ngx_cubin_vulkan.cpp",
@@ -1724,17 +1743,18 @@ __int64 CreateTexture2DResourceSharedImpl(__int64 a1, unsigned int* a2,
     return 0xFFFFFFFFLL;
   }
   v16 = *(_QWORD*)(a1 + 840);
-  v43 = 0;
-  v44 = 0;
-  v42 = 0;
-  vkGetImageMemoryRequirements_plt(v16, v64, &v42);
+  v42_.v43 = 0;
+  v42_.v44 = 0;
+  v42_.v42 = 0;
+  vkGetImageMemoryRequirements_plt(v16, v64, &v42_.v42);
   v17 = *(unsigned int*)(a1 + 1104);
   if ((_DWORD)v17 == 0) {
     goto LABEL_24;
   }
   v18 = (_DWORD*)(a1 + 1108);
   v19 = 0;
-  while ((((unsigned int)v44 >> v19) & 1) == 0 || (*v18 | v11) != 0xFFFFFFFF) {
+  while ((((unsigned int)v42_.v44 >> v19) & 1) == 0 ||
+         (*v18 | v11) != 0xFFFFFFFF) {
     ++v19;
     v18 += 2;
     if (v17 == v19) {
@@ -1744,7 +1764,7 @@ __int64 CreateTexture2DResourceSharedImpl(__int64 a1, unsigned int* a2,
   *(_DWORD*)&v48[8] = v19;
   v46 = 5;
   v47 = nullptr;
-  *(_QWORD*)v48 = v42;
+  *(_QWORD*)v48 = v42_.v42;
   v52 = 1;
   v20 = *((_BYTE*)a2 + 20);
   v51[0] = 1000072002;
@@ -1759,15 +1779,15 @@ __int64 CreateTexture2DResourceSharedImpl(__int64 a1, unsigned int* a2,
     goto LABEL_25;
   }
   if ((unsigned int)vkBindImageMemory_plt(v22, v64, v41, 0) == 0) {
-    v32[1] = 0;
+    v32_.v32[1] = 0;
     v36 = 0;
     v24 = 1;
     v39 = 0;
     v40 = 0;
     v37 = 0;
     v38 = 0;
-    v32[0] = 15;
-    v33 = 0;
+    v32_.v32[0] = 15;
+    v32_.v33 = 0;
     v34 = v64;
     LODWORD(v35) = 1;
     HIDWORD(v35) = v57;
@@ -1778,7 +1798,7 @@ __int64 CreateTexture2DResourceSharedImpl(__int64 a1, unsigned int* a2,
     LODWORD(v38) = v24;
     LODWORD(v39) = 1;
     LODWORD(v40) = 1;
-    if ((unsigned int)vkCreateImageView_plt(v25, v32, 0, &v65) == 0) {
+    if ((unsigned int)vkCreateImageView_plt(v25, v32_.v32, 0, &v65) == 0) {
       ngx_cubin_vulkan_b8ba0_alt1(a1 + 1048, &v64, &v41);
       v28 = NgxRoutine_420(56);
       memset_plt(v28, 0, 56);
@@ -1950,8 +1970,10 @@ __int64 ngx_cubin_vulkan_b8e40(__int64 a1, unsigned int* a2, __int64* a3)
   int v26;
   int v27;
   __int64 v28;
-  _QWORD v29[2];
-  __int64 v30;
+  struct {
+    _QWORD v29[2];
+    __int64 v30;
+  } v29_;
   _QWORD v31[4];
   __int64 v32;
   __int64 v33;
@@ -2018,17 +2040,18 @@ __int64 ngx_cubin_vulkan_b8e40(__int64 a1, unsigned int* a2, __int64* a3)
   }
 LABEL_17:
   v12 = *(_QWORD*)(a1 + 840);
-  v29[1] = 0;
-  v30 = 0;
-  v29[0] = 0;
-  vkGetBufferMemoryRequirements_plt(v12, v35, v29);
+  v29_.v29[1] = 0;
+  v29_.v30 = 0;
+  v29_.v29[0] = 0;
+  vkGetBufferMemoryRequirements_plt(v12, v35, v29_.v29);
   v13 = *(unsigned int*)(a1 + 1104);
   if ((_DWORD)v13 == 0) {
     goto LABEL_25;
   }
   v14 = (_DWORD*)(a1 + 1108);
   v15 = 0;
-  while ((((unsigned int)v30 >> v15) & 1) == 0 || (*v14 | v8) != 0xFFFFFFFF) {
+  while ((((unsigned int)v29_.v30 >> v15) & 1) == 0 ||
+         (*v14 | v8) != 0xFFFFFFFF) {
     ++v15;
     v14 += 2;
     if (v13 == v15) {
@@ -2043,7 +2066,7 @@ LABEL_17:
   v24 = 1000060000;
   v20 = 5;
   v21 = v10;
-  v22 = v29[0];
+  v22 = v29_.v29[0];
   if ((unsigned int)vkAllocateMemory_plt(v16, &v20, 0, &v28) != 0) {
     goto LABEL_25;
   }
@@ -2299,8 +2322,10 @@ __int64 ngx_cubin_vulkan_b9640(__int64 a1, __int64* a2, __int64 a3)
   __int64 v9;
   bool v10;
   char v11;
-  _QWORD v12[2];
-  __int64 v13;
+  struct {
+    _QWORD v12[2];
+    __int64 v13;
+  } v12_;
   __int64 v14;
   __int64 v15;
 
@@ -2323,11 +2348,11 @@ __int64 ngx_cubin_vulkan_b9640(__int64 a1, __int64* a2, __int64 a3)
         v4 = 2;
       }
       *(_DWORD*)(a3 + 48) = v4;
-      v12[0] = 1000244001;
-      v12[1] = 0;
-      v13 = *a2;
+      v12_.v12[0] = 1000244001;
+      v12_.v12[1] = 0;
+      v12_.v13 = *a2;
       *(_QWORD*)(a3 + 40) = (*(__int64 (**)(_QWORD, _QWORD*))(a1 + 864))(
-          *(_QWORD*)(a1 + 840), v12);
+          *(_QWORD*)(a1 + 840), v12_.v12);
       return 0;
     }
     return 0;
@@ -2344,15 +2369,15 @@ __int64 ngx_cubin_vulkan_b9640(__int64 a1, __int64* a2, __int64 a3)
   if (v6 == nullptr) {
     return 0;
   }
-  v12[1] = 0;
-  v12[0] = 1000030000;
-  v13 = *a2;
+  v12_.v12[1] = 0;
+  v12_.v12[0] = 1000030000;
+  v12_.v13 = *a2;
   v14 = 0;
   v8 = *(_QWORD*)(a1 + 960);
   v9 = *(_QWORD*)(a1 + 840);
   v15 = v8;
   LODWORD(v14) = 2;
-  v10 = v6(v9, v12) == 0;
+  v10 = v6(v9, v12_.v12) == 0;
   result = 0;
   v11 = !v10;
   *(_BYTE*)(a3 + 52) = v11;

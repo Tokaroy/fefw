@@ -115,25 +115,28 @@ __int64 VolunteerMenuItem_Unknown25_9bbfc0(__int64 a1)
   int v22;
   __int64 v26;
   __int64 v27;
-  __int64 v28;
-  int v29;
-  __int64 v30;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v28;
+    int v29;
+    __int64 v30;
+  } v28_;
 
   v3 = *(_DWORD*)(a1 + 84);
   result = 1;
   if (v3 == 0) {
     v6 = *(_QWORD*)(a1 + 8);
-    v28 = a1;
-    v29 = 1;
+    v28_.v28 = a1;
+    v28_.v29 = 1;
     v7 = *(_QWORD*)(v6 + 152);
-    v30 = 0;
+    v28_.v30 = 0;
     if (v7 != 0) {
       v8 = v7;
     }
     else {
       v8 = v6;
     }
-    v9 = GameRoutine_16eb960_alt1(v8, &v28);
+    v9 = GameRoutine_16eb960_alt1(v8, &v28_.v28);
     v10 = (__int64*)GameData_21f4340;
     v11 = GameData_21f4348;
     if (GameData_21f4340 != GameData_21f4348) {
@@ -317,8 +320,8 @@ void VolunteerMenuItem_Unknown73(__int64 a1)
   __int64 v20;
   __int64 v21;
   int v22;
-  _QWORD v23[4];
   struct {
+    _QWORD v23[4];
     _QWORD v24[10];
     char v25;
     char gap121_[35];
@@ -326,7 +329,7 @@ void VolunteerMenuItem_Unknown73(__int64 a1)
     int v27;
     char gap164_[10];
     bool v28;
-  } v24_;
+  } v23_;
   struct {
     __int64 v29;
     __int64 v30;
@@ -396,10 +399,10 @@ void VolunteerMenuItem_Unknown73(__int64 a1)
 LABEL_18:
   v13 = nullptr;
 LABEL_19:
-  GameHr_16ee370((__int64)v23, v9, v13);
+  GameHr_16ee370((__int64)v23_.v23, v9, v13);
   v14 = *(_DWORD*)(a1 + 84);
   v31_.v36 = nullptr;
-  game_facility_15e7650(v23, v14, (__int64)&v31_.v31);
+  game_facility_15e7650(v23_.v23, v14, (__int64)&v31_.v31);
   v37 = 0;
   v15 = *(_DWORD*)(a1 + 84);
   v16 = *(_QWORD*)(game_UnitListSet_instance_ + 24);
@@ -419,8 +422,8 @@ LABEL_19:
   (*(void (**)(__int64))(*v31_.v36 + v17))((__int64)v31_.v36);
 LABEL_24:
   if ((v15 & 0x40) != 0) {
-    v24_.v26 = v37;
-    v24_.v27 = 2;
+    v23_.v26 = v37;
+    v23_.v27 = 2;
   }
   game_9591b0((void*)(&v31_.v31), *(_QWORD*)(a1 + 88));
   v18 = (*(_DWORD*)(a1 + 84) & 0x70000) != 0;
@@ -430,8 +433,8 @@ LABEL_24:
   else {
     v19 = (char*)&v31_.v31 + 1;
   }
-  GameRoutine_60a020_alt2((__int64)v24_.v24, v19);
-  v24_.v28 = v18;
+  GameRoutine_60a020_alt2((__int64)v23_.v24, v19);
+  v23_.v28 = v18;
   if ((v31_.v31 & 1) != 0 && v31_.v33 != nullptr) {
     v20 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
@@ -441,8 +444,8 @@ LABEL_24:
         *(_QWORD*)fw_memory_g_heap_manager_ptr + v20, (__int64)v31_.v33);
   }
   v21 = *(_QWORD*)(a1 + 8);
-  v24_.v25 = 0;
-  v24_.v24[9] = 0x100000006LL;
+  v23_.v25 = 0;
+  v23_.v24[9] = 0x100000006LL;
   v22 = (*(__int64 (**)(__int64))(*(_QWORD*)v21 + 192LL))(v21);
   v31_.v35 = 0;
   v31_.v36 = nullptr;
@@ -451,8 +454,8 @@ LABEL_24:
   LOBYTE(v31_.v33) = 1;
   HIDWORD(v31_.v33) = 10;
   v31_.v34 = v22;
-  GameRoutine_16ef210_alt1(v23, &v31_.v31);
-  GameRoutine_16ee520_alt1((__int64)v23);
+  GameRoutine_16ef210_alt1(v23_.v23, &v31_.v31);
+  GameRoutine_16ee520_alt1((__int64)v23_.v23);
 }
 
 #pragma GCC visibility pop

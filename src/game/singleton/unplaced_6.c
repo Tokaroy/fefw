@@ -389,7 +389,8 @@ LABEL_36:
       goto LABEL_57;
     }
     v36 = LANES128(v26).n128_f32[0] + v35;
-    if ((float)(LANES128(v26).n128_f32[0] + v35) <= LANES128(v11).n128_f32[0]) {
+    if (!((float)(LANES128(v26).n128_f32[0] + v35) >
+          LANES128(v11).n128_f32[0])) {
       goto LABEL_57;
     }
   LABEL_55:
@@ -405,7 +406,7 @@ LABEL_57:
   v47 = fabsf(v29 * fabsf(LANES128(v34).n128_f32[1]));
   if (v33 > LANES128(v11).n128_f32[1]) {
     v33 = v33 - v47;
-    if (v33 >= LANES128(v11).n128_f32[1]) {
+    if (!(v33 < LANES128(v11).n128_f32[1])) {
       goto LABEL_63;
     }
   LABEL_62:
@@ -422,7 +423,8 @@ LABEL_63:
   v48 = fabsf(v29 * fabsf(LANES128(v34).n128_f32[2]));
   if (LANES128(v26).n128_f32[2] > LANES128(v11).n128_f32[2]) {
     LANES128(v26).n128_f32[0] = LANES128(v26).n128_f32[2] - v48;
-    if ((float)(LANES128(v26).n128_f32[2] - v48) >= LANES128(v11).n128_f32[2]) {
+    if (!((float)(LANES128(v26).n128_f32[2] - v48) <
+          LANES128(v11).n128_f32[2])) {
       goto LABEL_69;
     }
   LABEL_68:
@@ -465,7 +467,7 @@ LABEL_69:
   v58 = LANES128(v50).n128_f32[1];
   if ((LANES64_OF(vmovn_s32(vcgtq_f32(v50, v11))).n64_u8[0] & 1) != 0) {
     LANES128(v50).n128_f32[0] = LANES128(v50).n128_f32[0] - v57;
-    if (LANES128(v50).n128_f32[0] >= LANES128(v11).n128_f32[0]) {
+    if (!(LANES128(v50).n128_f32[0] < LANES128(v11).n128_f32[0])) {
       goto LABEL_75;
     }
   LABEL_74:
@@ -482,7 +484,8 @@ LABEL_75:
   v59 = fabsf(v49 * fabsf(LANES128(v56).n128_f32[1]));
   if (LANES128(v50).n128_f32[1] > LANES128(v11).n128_f32[1]) {
     v58 = LANES128(v50).n128_f32[1] - v59;
-    if ((float)(LANES128(v50).n128_f32[1] - v59) >= LANES128(v11).n128_f32[1]) {
+    if (!((float)(LANES128(v50).n128_f32[1] - v59) <
+          LANES128(v11).n128_f32[1])) {
       goto LABEL_81;
     }
   LABEL_80:
@@ -499,13 +502,13 @@ LABEL_81:
   v60 = fabsf(v49 * fabsf(LANES128(v56).n128_f32[2]));
   if (LANES128(v26).n128_f32[0] > LANES128(v11).n128_f32[2]) {
     LANES128(v26).n128_f32[0] = LANES128(v26).n128_f32[0] - v60;
-    if (LANES128(v26).n128_f32[0] >= LANES128(v11).n128_f32[2]) {
+    if (!(LANES128(v26).n128_f32[0] < LANES128(v11).n128_f32[2])) {
       goto LABEL_87;
     }
   }
-  else if (LANES128(v26).n128_f32[0] >= LANES128(v11).n128_f32[2] ||
+  else if (!(LANES128(v26).n128_f32[0] < LANES128(v11).n128_f32[2]) ||
            (LANES128(v26).n128_f32[0] = LANES128(v26).n128_f32[0] + v60,
-            LANES128(v26).n128_f32[0] <= LANES128(v11).n128_f32[2])) {
+            !(LANES128(v26).n128_f32[0] > LANES128(v11).n128_f32[2]))) {
   LABEL_87:
     LANES128(a1[27]).n128_u32[0] = LANES128(v50).n128_u32[0];
     LANES128(a1[27]).n128_f32[1] = v58;

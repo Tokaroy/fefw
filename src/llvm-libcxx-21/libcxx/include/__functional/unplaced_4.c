@@ -13,13 +13,6 @@ __attribute__((swiftcall)) void math_622ac0(PSEUDO_X8, float32x2_t*);
 __int64 ElfFile_631220(__int64*, const char*);
 __int64 GameHr_fcacb0(__int64, __int64, __int64, __int64, __int64, __int16,
                       __int64);
-__int64 GameRoutine_10e65a0(__int64 result, int8x16_t**, unsigned int, __int64,
-                            __int64, __int64, __int64, __int64, __int128,
-                            float32x4_t, float32x4_t, float32x4_t, float32x4_t,
-                            __int64, __int64, __int64, float32x4_t, int8x16_t,
-                            __int128, __int64, __int64, __int64, __int64,
-                            __int64, __int64, __int64, __int64, __int64,
-                            __int64);
 __int64 GameRoutine_1a09ce0(__int64, const char*, unsigned __int64);
 __int64 MapDrawConst_fcbcc0(long double, __int64, int, unsigned __int8,
                             unsigned __int8, __int64, char);
@@ -86,13 +79,6 @@ long double llvm_libcxx_21_libcxx_include___functional_a79e70(__int64 a1,
                                                               float32x4_t** a3);
 void llvm_libcxx_21_libcxx_include___functional_c0e160(__int64 a1, __int64 a2);
 void llvm_libcxx_21_libcxx_include___functional_f19a80(__int64 a1, __int64* a2);
-__int64 llvm_libcxx_21_libcxx_include___functional_10e7a70(
-    __int64 a1, float32x4_t a2, float32x4_t a3, float32x4_t a4, float32x4_t a5,
-    float32x4_t a6, int8x16_t a7, __int64 a8, int8x16_t** a9, __int64 a10,
-    __int64 a11, __int64 a12, __int64 a13, __int64 a14, __int128 a15,
-    __int64 a16, __int64 a17, __int64 a18, __int128 a19, __int64 a20,
-    __int64 a21, __int64 a22, __int64 a23, __int64 a24, __int64 a25,
-    __int64 a26, __int64 a27, __int64 a28, __int64 a29);
 __int64 BasicMenuCursor_16de1f0(__int64*, int, int);
 __int64 GameConst_7f97f0(__int64);
 __int64 GameRoutine_1a0b940(__int64, __int64, unsigned __int64);
@@ -3076,19 +3062,6 @@ LABEL_74:
         v28 = COERCE_AS(__typeof__(v28), PSEUDO_REGISTER(__n128, "v0", "=w")),
         v55 = COERCE_AS(__typeof__(v55), PSEUDO_REGISTER(__n128, "v0", "=w"));
   }
-}
-
-__int64 llvm_libcxx_21_libcxx_include___functional_10e7a70(
-    __int64 a1, float32x4_t a2, float32x4_t a3, float32x4_t a4, float32x4_t a5,
-    float32x4_t a6, int8x16_t a7, __int64 a8, int8x16_t** a9, __int64 a10,
-    __int64 a11, __int64 a12, __int64 a13, __int64 a14, __int128 a15,
-    __int64 a16, __int64 a17, __int64 a18, __int128 a19, __int64 a20,
-    __int64 a21, __int64 a22, __int64 a23, __int64 a24, __int64 a25,
-    __int64 a26, __int64 a27, __int64 a28, __int64 a29)
-{
-  return GameRoutine_10e65a0(*(_QWORD*)(a1 + 8), a9, 0, a10, a11, a12, a13, a14,
-                             a15, a2, a3, a4, a5, a16, a17, a18, a6, a7, a19,
-                             a20, a21, a22, a23, a24, a25, a26, a27, a28, a29);
 }
 
 void llvm_libcxx_21_libcxx_include___functional_1665330(__int64 a1, __int64* a2)

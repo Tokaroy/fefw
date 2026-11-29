@@ -6022,7 +6022,11 @@ __int64 GameSubquestData_125dca0(__int64 result, unsigned __int16* a2)
           v23[v7 + 16] = 0;
         }
       LABEL_28:
-        result = GameSubquestData_125b8e0(v4, (__int64)v23, 0);
+        result = GameSubquestData_125b8e0(
+            v4, (__int64)v23,
+            game_GameModeData_instance_ != 0
+                ? *(unsigned __int8*)(game_GameModeData_instance_ + 15)
+                : 0);
         if (result != 0) {
           result = GameSubquestData_125dfc0_alt1(result, result);
         }

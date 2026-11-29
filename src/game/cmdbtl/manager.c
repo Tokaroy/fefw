@@ -1235,8 +1235,10 @@ __n128 Manager_e9b1b0(_QWORD* a1)
   __int64 v30;
   __int64 v31;
   __int64 v32;
-  __int64 v33;
-  __int64 v34;
+  struct {
+    __int64 v33;
+    __int64 v34;
+  } v33_;
   struct {
     __int64 v35;
     __int64 v36;
@@ -1381,13 +1383,13 @@ LABEL_48:
       if (v29 != 0) {
         v30 = v29;
         if (a1[156] != 0) {
-          v33 = a1[156];
-          v34 = v29;
+          v33_.v33 = a1[156];
+          v33_.v34 = v29;
           atomic_fetch_add_explicit((atomic_ullong* volatile)(v29 + 16), 1u,
                                     memory_order_relaxed);
-          CmdbtlPartyNatives_e73070(v8, &v33);
-          if (v34 != 0) {
-            result = std___1___shared_weak_count___release_weak_alt1(v34);
+          CmdbtlPartyNatives_e73070(v8, &v33_.v33);
+          if (v33_.v34 != 0) {
+            result = std___1___shared_weak_count___release_weak_alt1(v33_.v34);
           }
         }
         if (atomic_fetch_add((atomic_ullong* volatile)(v30 + 8),
@@ -1621,8 +1623,10 @@ void Manager_e9b830(__int64 a1, int a2)
   char* v16;
   unsigned int v17;
   __int64 v18;
-  __int64 v19;
-  void* v20;
+  struct {
+    __int64 v19;
+    void* v20;
+  } v19_;
 
   v2 = GameData_2203490;
   v3 = *(_QWORD*)(**(_QWORD**)(GameData_2203490 + 712) + 16LL);
@@ -1645,11 +1649,12 @@ void Manager_e9b830(__int64 a1, int a2)
       }
       else {
         v14 = v7;
-        v20 = &GameData_1af5ec9;
-        v19 = game_HashString(&GameData_1af5ec9);
+        v19_.v20 = &GameData_1af5ec9;
+        v19_.v19 = game_HashString(&GameData_1af5ec9);
         if (game_GameModeData_instance_ != 0 &&
             (v15 = game_GameVariableTable_Find(
-                 *(_QWORD*)(game_GameModeData_instance_ + 48), &v19)) != 0) {
+                 *(_QWORD*)(game_GameModeData_instance_ + 48), &v19_.v19)) !=
+                0) {
           v8 = *(unsigned int*)(v15 + 32);
         }
         else {
@@ -1663,11 +1668,12 @@ void Manager_e9b830(__int64 a1, int a2)
       if ((*(_BYTE*)(GameData_21f4cc0 + 12) & 1) == 0) {
         v16 = v7;
         v17 = v8;
-        v20 = &GameData_1ad7123;
-        v19 = game_HashString(&GameData_1ad7123);
+        v19_.v20 = &GameData_1ad7123;
+        v19_.v19 = game_HashString(&GameData_1ad7123);
         if (game_GameModeData_instance_ != 0 &&
             (v18 = game_GameVariableTable_Find(
-                 *(_QWORD*)(game_GameModeData_instance_ + 48), &v19)) != 0) {
+                 *(_QWORD*)(game_GameModeData_instance_ + 48), &v19_.v19)) !=
+                0) {
           v9 = *(unsigned int*)(v18 + 32);
         }
         else {
@@ -2988,6 +2994,8 @@ unsigned __int64 game_cmdbtl_Manager_GetTalkActiveCharacter_lambda0_Invoke(
   else {
     v9 = 0;
   }
+  // The original keeps the null path, clang takes the argument as nonnull.
+  __asm__("" : "+r"(v9));
   result = strcmp(v7, v9);
   if ((_DWORD)result == 0) {
     *v4 = *(_QWORD*)(*(_QWORD*)(v3 + 208) + 8LL);

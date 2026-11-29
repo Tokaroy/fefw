@@ -450,8 +450,6 @@ void game_facility_StableSceneDiff_Initialize_lambda0_Invoke(__int64 a1)
   struct {
     __int64 v30;
     __int64 v31;
-  } v30_;
-  struct {
     __int128 v32;
     __int64 v33;
     __int64 v34;
@@ -464,7 +462,7 @@ void game_facility_StableSceneDiff_Initialize_lambda0_Invoke(__int64 a1)
     char v39;
     char gap177_[47];
     __int64 v40;
-  } v32_;
+  } v30_;
   struct {
     __int64 v41;
     unsigned __int64 v42;
@@ -473,13 +471,13 @@ void game_facility_StableSceneDiff_Initialize_lambda0_Invoke(__int64 a1)
 
   v6 = COERCE_AS(__typeof__(v6),
                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v32_.v35 = nullptr;
-  v32_.v36 = 0;
-  v32_.v33 = 0;
-  v32_.v34 = 0;
+  v30_.v35 = nullptr;
+  v30_.v36 = 0;
+  v30_.v33 = 0;
+  v30_.v34 = 0;
   v1 = *(_QWORD*)(a1 + 8);
-  v32_.v32 = (__typeof__(v32_.v32)){0};
-  v32_.v37 = 0;
+  v30_.v32 = (__typeof__(v30_.v32)){0};
+  v30_.v37 = 0;
   v30_.v30 = GameData_2131338[0] + 16;
   v30_.v31 = 0;
   ProcStableScene_1955550((void*)(&v41_.v41), v1),
@@ -515,14 +513,14 @@ void game_facility_StableSceneDiff_Initialize_lambda0_Invoke(__int64 a1)
       v6 = COERCE_AS(__typeof__(v6),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v30_.v30 = GameData_212e1c0 + 16;
-  if (v32_.v35 == &v32_.v32) {
+  if (v30_.v35 == &v30_.v32) {
     v7 = 32;
     goto LABEL_16;
   }
-  if (v32_.v35 != nullptr) {
+  if (v30_.v35 != nullptr) {
     v7 = 40;
   LABEL_16:
-    (*(void (**)(__int128*, __int64))(*(_QWORD*)v32_.v35 + v7))(v32_.v35, v6),
+    (*(void (**)(__int128*, __int64))(*(_QWORD*)v30_.v35 + v7))(v30_.v35, v6),
         v6 = COERCE_AS(__typeof__(v6),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   }
@@ -530,26 +528,26 @@ void game_facility_StableSceneDiff_Initialize_lambda0_Invoke(__int64 a1)
   GameRoutine_19513c0_alt1((unsigned __int8*)&v30_.v30),
       v6 = COERCE_AS(__typeof__(v6),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  if ((v30_.v30 & 1) != 0 && (_QWORD)v32_.v32 != 0) {
+  if ((v30_.v30 & 1) != 0 && (_QWORD)v30_.v32 != 0) {
     v8 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v8 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v8, v32_.v32),
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v8, v30_.v32),
         v6 = COERCE_AS(__typeof__(v6),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   }
-  v32_.v38 = 0;
-  v32_.v39 = 0;
-  v32_.v40 = 0;
+  v30_.v38 = 0;
+  v30_.v39 = 0;
+  v30_.v40 = 0;
   v30_.v30 = 0;
   v30_.v31 = 0;
-  LOBYTE(v32_.v35) = 0;
-  LOBYTE(v32_.v32) = 20;
-  strcpy((char*)&v32_.v32 + 9, "_D");
+  LOBYTE(v30_.v35) = 0;
+  LOBYTE(v30_.v32) = 20;
+  strcpy((char*)&v30_.v32 + 9, "_D");
   v9 = *(_QWORD*)(v1 + 96);
-  *(_QWORD*)((char*)&v32_.v32 + 1) = 0x335FAC9CE6BA9FE5LL;
+  *(_QWORD*)((char*)&v30_.v32 + 1) = 0x335FAC9CE6BA9FE5LL;
   v10 = GameData_212c8a0;
   v11 = game_util_Format_alt1(
       GameData_1aff162,
@@ -559,7 +557,7 @@ void game_facility_StableSceneDiff_Initialize_lambda0_Invoke(__int64 a1)
                             32LL)]),
   v6 = COERCE_AS(__typeof__(v6),
                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  GameRoutine_60a020_alt1((__int64)&v32_.v32, v11),
+  GameRoutine_60a020_alt1((__int64)&v30_.v32, v11),
       v6 = COERCE_AS(__typeof__(v6),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v12 = *v5;
@@ -621,16 +619,16 @@ LABEL_31:
   GameRoutine_a0d9a0_alt1((__int64)&v30_.v30),
       v6 = COERCE_AS(__typeof__(v6),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v32_.v38 = 0;
-  v32_.v39 = 0;
+  v30_.v38 = 0;
+  v30_.v39 = 0;
   v19 = *v10;
-  v32_.v40 = 0;
+  v30_.v40 = 0;
   v20 = *(_QWORD*)(v19 + 64);
-  LOBYTE(v32_.v32) = 20;
-  strcpy((char*)&v32_.v32 + 9, "_D");
+  LOBYTE(v30_.v32) = 20;
+  strcpy((char*)&v30_.v32 + 9, "_D");
   v21 = *(_QWORD*)(v1 + 96);
-  *(_QWORD*)((char*)&v32_.v32 + 1) = 0x335FAC9CE6BA9FE5LL;
-  LOBYTE(v32_.v35) = 0;
+  *(_QWORD*)((char*)&v30_.v32 + 1) = 0x335FAC9CE6BA9FE5LL;
+  LOBYTE(v30_.v35) = 0;
   v30_.v30 = 0;
   v30_.v31 = 0;
   v22 = game_util_Format_alt1(
@@ -641,7 +639,7 @@ LABEL_31:
                             32LL)]),
   v6 = COERCE_AS(__typeof__(v6),
                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  GameRoutine_60a020_alt1((__int64)&v32_.v32, v22),
+  GameRoutine_60a020_alt1((__int64)&v30_.v32, v22),
       v6 = COERCE_AS(__typeof__(v6),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v23 = *v5;

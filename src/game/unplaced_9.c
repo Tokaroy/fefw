@@ -6522,7 +6522,7 @@ LABEL_21:
   v49 = 0x0.0p+0f;
   v50 = 0x1.0000000000000p+0f - (float)(v46 * v46);
   v51 = 0x0.0p+0f;
-  if (v50 > 0x0.0p+0f) {
+  if (!(v50 <= 0x0.0p+0f)) {
     v49 = sqrtf(v50);
     v41 = *(_DWORD*)(a3 + 172);
   }
@@ -6530,7 +6530,7 @@ LABEL_21:
   v53 = v22 * v47;
   v54 = v25 * v48;
   *(_DWORD*)(a3 + 172) = 1103515245 * v41 + 12345;
-  if (v52 > 0x0.0p+0f) {
+  if (!(v52 <= 0x0.0p+0f)) {
     v51 = sqrtf(v52);
   }
   LANES128(v58).n128_f32[0] = v53 * v49;
@@ -6681,8 +6681,8 @@ LABEL_21:
       *(int8x8_t*)&LANES128(v83.val[0]).n128_i8[8] =
           vqtbl2_s8(v82, COERCE_AS(int8x8_t, 0xF0E0D0C0B0A0908LL));
       v59 = vaddq_f32(
-          vmlaq_laneq_f32(
-              vmlaq_lane_f32(vmulq_n_f32(v84.val[0], LANES128(v58).n128_f32[0]),
+          vfmaq_laneq_f32(
+              vfmaq_lane_f32(vmulq_n_f32(v84.val[0], LANES128(v58).n128_f32[0]),
                              v84.val[1],
                              COERCE_AS(float32x2_t, LANES128(v58).n128_u64[0]),
                              1),
@@ -8039,25 +8039,24 @@ __int64 game_5c0ec0(__int64 result, float32x2_t* a2, __int64 a3, __int64 a4,
   struct {
     __int64 v39;
     int v40;
-  } v39_;
-  struct {
     __int64 v41;
     int v42;
-  } v41_;
+    char gap28_[492];
+  } v39_;
 
   v6 = *(_QWORD*)(a3 + 568);
   v7 = *(float*)(a3 + 76);
-  v41_.v42 = 0;
-  v41_.v41 = 0;
+  v39_.v42 = 0;
+  v39_.v41 = 0;
   v12 = *(_QWORD*)(v6 + 608);
   v13 = *(float*)(*(_QWORD*)(a4 + 24) + 16LL * a5 + 12);
   if (*(_DWORD*)(v12 + 12) != 0) {
-    result = game_5c07e0_alt1(a6, result, (__int64)&v41_.v41, a3, v12 + 12, a5);
-    v14 = *(float*)&v41_.v41 * 0x1.1df46a0000000p-6f;
+    result = game_5c07e0_alt1(a6, result, (__int64)&v39_.v41, a3, v12 + 12, a5);
+    v14 = *(float*)&v39_.v41 * 0x1.1df46a0000000p-6f;
     v15 = *(_QWORD*)(*(_QWORD*)(a3 + 568) + 608LL);
     v17 = *(_DWORD*)(v15 + 160);
     v16 = v15 + 160;
-    *(float*)&v41_.v41 = *(float*)&v41_.v41 * 0x1.1df46a0000000p-6f;
+    *(float*)&v39_.v41 = *(float*)&v39_.v41 * 0x1.1df46a0000000p-6f;
     v39_.v40 = 0;
     v39_.v39 = 0;
     if (v17 != 0) {
@@ -8070,7 +8069,7 @@ __int64 game_5c0ec0(__int64 result, float32x2_t* a2, __int64 a3, __int64 a4,
     v14 = *(float*)v12;
     v16 = v12 + 160;
     v18 = *(_DWORD*)(v12 + 160);
-    LODWORD(v41_.v41) = *(_DWORD*)v12;
+    LODWORD(v39_.v41) = *(_DWORD*)v12;
     v39_.v40 = 0;
     v39_.v39 = 0;
     if (v18 != 0) {
@@ -8931,10 +8930,10 @@ LABEL_15:
   v49 = vzip1q_s32(v33, COERCE_AS(int32x4_t, 0));
   a15 = vzip1q_s32(v46, v49);
   a13 = COERCE_LONG_DOUBLE(vzip2q_s32(v46, v49));
-  v50 = vmlaq_n_f32(vmulq_n_f32(a15, v30), *(float32x4_t*)&a13, v31);
+  v50 = vfmaq_n_f32(vmulq_n_f32(a15, v30), *(float32x4_t*)&a13, v31);
   a10 = *a3;
   v25 = vmulq_n_f32(
-      vmlaq_n_f32(v50,
+      vfmaq_n_f32(v50,
                   vzip1q_s32(*(int32x4_t*)&a14,
                              vzip2q_s32(v33, COERCE_AS(int32x4_t, 0))),
                   v32),
@@ -8953,8 +8952,9 @@ LABEL_16:
   }
 LABEL_17:
   if (*(_QWORD*)(v28 + 616) != 0) {
-    game_5c11f0(a9, a1, a2, (float32x2_t*)a3, a5, (int32x4_t*)a6,
-                (_QWORD*)(a6 + 464), a7, v23 + 32 * v27);
+    // 5c11f0 never reads x0, the original leaves an earlier value there.
+    game_5c11f0(a9, PSEUDO_REGISTER(__int64, "x0", "=r"), a2, (float32x2_t*)a3,
+                a5, (int32x4_t*)a6, (_QWORD*)(a6 + 464), a7, v23 + 32 * v27);
     v28 = *(_QWORD*)(a6 + 568);
   }
   v51 = *(_QWORD*)(v28 + 584);
@@ -9323,7 +9323,7 @@ void game_5c26c0(long double a1, float a2, long double a3, __int64 a4,
         LABEL_26:
           v45 = *(float*)&a3 / a2;
           v46 = &v36[2 * v34];
-          if (LANES64(v46[1]).n64_f32[1] <= v45) {
+          if (!(LANES64(v46[1]).n64_f32[1] > v45)) {
             goto LABEL_23;
           }
         LABEL_27:
@@ -9415,12 +9415,12 @@ void game_5c26c0(long double a1, float a2, long double a3, __int64 a4,
       LABEL_13:
         v29 = *(float*)&a3 / a2;
         v30 = &v19[2 * v17];
-        if (LANES64(v30[1]).n64_f32[1] <= (float)(*(float*)&a3 / a2)) {
+        if (!(LANES64(v30[1]).n64_f32[1] > (float)(*(float*)&a3 / a2))) {
           goto LABEL_10;
         }
       LABEL_14:
         v32 = LANES64(v12[111]).n64_f32[1];
-        if (!(v29 < v32)) {
+        if (!(!(v29 >= v32))) {
           v72 = v16 + 1;
           while (--v72 != 0) {
             v73 = v32;
@@ -11550,7 +11550,7 @@ int* game_5de570(int* result)
     }
     v4 = result + 14;
     v5 = result;
-    v6 = (__int64)&result[108 * (int)v1 + 14];
+    v6 = (__int64)&result[108 * v1 + 14];
     GameRoutine_5fcb80(v6, 0, *(_QWORD*)(v6 + 72));
     GameRoutine_5fcb70(v6);
     if (v5[1] == 3) {
@@ -11560,7 +11560,7 @@ int* game_5de570(int* result)
       v7 = 2;
     }
     v8 = (*v5 + 1) % v7;
-    v9 = (__int64)&v4[108 * v8];
+    v9 = (__int64)&v4[108LL * v8];
     *v5 = v8;
     *(_QWORD*)(v9 + 416) = 0;
     result = (int*)GameRoutine_5fcb50(v9);

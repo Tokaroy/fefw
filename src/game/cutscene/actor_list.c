@@ -234,151 +234,151 @@ void game_cutscene_ActorList_SetupSorted(__int64 a1, __int64 a2, __int64 a3)
   _QWORD* v50;
   __int64 v51;
   __int64 v52;
-  int v54[4];
   struct {
+    int v54[4];
     _QWORD v55[4];
     _QWORD* v56;
-  } v55_;
-  int v57[4];
+  } v54_;
   struct {
+    int v57[4];
     _QWORD v58[4];
     _QWORD* v59;
-  } v58_;
-  int v60[4];
+  } v57_;
   struct {
+    int v60[4];
     _QWORD v61[4];
     _QWORD* v62;
-  } v61_;
-  int v63[4];
+  } v60_;
   struct {
+    int v63[4];
     _QWORD v64[4];
     _QWORD* v65;
-  } v64_;
-  int v66[4];
+  } v63_;
   struct {
+    int v66[4];
     _QWORD v67[4];
     _QWORD* v68;
-  } v67_;
-  int v69[4];
+  } v66_;
   struct {
+    int v69[4];
     _QWORD v70[4];
     _QWORD* v71;
-  } v70_;
-  int v72[4];
+  } v69_;
   struct {
+    int v72[4];
     _QWORD v73[4];
     _QWORD* v74;
-  } v73_;
-  int v75[4];
+  } v72_;
   struct {
+    int v75[4];
     _QWORD v76[4];
     _QWORD* v77;
-  } v76_;
-  int v78[4];
+  } v75_;
   struct {
+    int v78[4];
     _QWORD v79[4];
     _QWORD* v80;
-  } v79_;
-  int v81[4];
+  } v78_;
   struct {
+    int v81[4];
     _QWORD v82[4];
     _QWORD* v83;
-  } v82_;
-  int v84[4];
+  } v81_;
   struct {
+    int v84[4];
     _QWORD v85[4];
     _QWORD* v86;
-  } v85_;
-  int v87[4];
+  } v84_;
   struct {
+    int v87[4];
     _QWORD v88[4];
     _QWORD* v89;
-  } v88_;
-  int v90[4];
+  } v87_;
   struct {
+    int v90[4];
     _QWORD v91[4];
     _QWORD* v92;
-  } v91_;
-  int v93[4];
+  } v90_;
   struct {
+    int v93[4];
     _QWORD v94[4];
     _QWORD* v95;
-  } v94_;
-  int v96[4];
+  } v93_;
   struct {
+    int v96[4];
     _QWORD v97[4];
     _QWORD* v98;
-  } v97_;
-  int v99[4];
+  } v96_;
   struct {
+    int v99[4];
     _QWORD v100[4];
     _QWORD* v101;
-  } v100_;
-  int v102[4];
+  } v99_;
   struct {
+    int v102[4];
     _QWORD v103[4];
     _QWORD* v104;
-  } v103_;
-  int v105[4];
+  } v102_;
   struct {
+    int v105[4];
     _QWORD v106[4];
     _QWORD* v107;
-  } v106_;
-  int v108[4];
+  } v105_;
   struct {
+    int v108[4];
     _QWORD v109[4];
     _QWORD* v110;
-  } v109_;
-  int v111[4];
+  } v108_;
   struct {
+    int v111[4];
     _QWORD v112[4];
     _QWORD* v113;
-  } v112_;
-  int v114[4];
+  } v111_;
   struct {
+    int v114[4];
     _QWORD v115[4];
     _QWORD* v116;
-  } v115_;
-  int v117[4];
+  } v114_;
   struct {
+    int v117[4];
     _QWORD v118[4];
     _QWORD* v119;
-  } v118_;
-  int v120[4];
+  } v117_;
   struct {
+    int v120[4];
     _QWORD v121[4];
     _QWORD* v122;
-  } v121_;
-  int v123[4];
+  } v120_;
   struct {
+    int v123[4];
     _QWORD v124[4];
     _QWORD* v125;
-  } v124_;
-  int v126[4];
+  } v123_;
   struct {
+    int v126[4];
     _QWORD v127[4];
     _QWORD* v128;
-  } v127_;
-  int v129[4];
+  } v126_;
   struct {
+    int v129[4];
     _QWORD v130[4];
     _QWORD* v131;
-  } v130_;
-  int v132[4];
+  } v129_;
   struct {
+    int v132[4];
     _QWORD v133[4];
     _QWORD* v134;
-  } v133_;
-  int v135[4];
+  } v132_;
   struct {
+    int v135[4];
     _QWORD v136[4];
     _QWORD* v137;
-  } v136_;
-  int v138[4];
+  } v135_;
   struct {
+    int v138[4];
     _QWORD v139[4];
     _QWORD* v140;
-  } v139_;
+  } v138_;
   struct {
     __int64 v141;
     unsigned __int64 v142;
@@ -387,475 +387,488 @@ void game_cutscene_ActorList_SetupSorted(__int64 a1, __int64 a2, __int64 a3)
     int v145;
   } v141_;
 
-  v54[0] = wld_Crc32(0, "Signal_Camera", 0xDu);
-  v55_.v55[2] = a3;
-  v55_.v55[0] = GameData_20de270;
-  v55_.v55[1] = a1;
-  v55_.v56 = v55_.v55;
-  v57[0] = wld_Crc32(0, "Signal_Clock", 0xCu);
-  v58_.v58[0] = GameData_20de300;
-  v58_.v58[1] = a1;
-  v58_.v59 = v58_.v58;
-  v60[0] = wld_Crc32(0, "Signal_Env", 0xAu);
-  v61_.v61[0] = GameData_20de380;
-  v61_.v61[1] = a1;
-  v61_.v62 = v61_.v61;
-  v63[0] = wld_Crc32(0, "Signal_SlowBegin", 0x10u);
-  v64_.v64[0] = GameData_20de400;
-  v64_.v64[1] = a1;
-  v64_.v65 = v64_.v64;
-  v66[0] = wld_Crc32(0, "Signal_SlowEnd", 0xEu);
-  v67_.v67[0] = GameData_20de480;
-  v67_.v67[1] = a1;
-  v67_.v68 = v67_.v67;
-  v69[0] = wld_Crc32(0, "Signal_FadeIn", 0xDu);
-  v70_.v70[1] = a1;
-  v70_.v70[0] = GameData_20de500;
-  v70_.v71 = v70_.v70;
-  v72[0] = wld_Crc32(0, "Signal_FadeOut", 0xEu);
-  v73_.v73[1] = a1;
-  v73_.v73[0] = GameData_20de580;
-  v73_.v74 = v73_.v73;
-  v75[0] = wld_Crc32(0, "Signal_GlobalWind", 0x11u);
-  v76_.v76[1] = a1;
-  v76_.v76[0] = GameData_20de600;
-  v76_.v77 = v76_.v76;
-  v78[0] = wld_Crc32(0, "Signal_PlayCharaAnim", 0x14u);
-  v79_.v79[1] = a1;
-  v79_.v79[2] = a3;
-  v79_.v79[0] = GameData_20de680;
-  v79_.v80 = v79_.v79;
-  v81[0] = wld_Crc32(0, "Signal_ShowChara", 0x10u);
-  v82_.v82[1] = a1;
-  v82_.v82[0] = GameData_20de700;
-  v82_.v83 = v82_.v82;
-  v84[0] = wld_Crc32(0, "Signal_CharaCloth", 0x11u);
-  v85_.v85[1] = a1;
-  v85_.v85[0] = GameData_20de780;
-  v85_.v86 = v85_.v85;
-  v87[0] = wld_Crc32(0, "Signal_CharaWind", 0x10u);
-  v88_.v88[1] = a1;
-  v88_.v88[0] = GameData_20de800;
-  v88_.v89 = v88_.v88;
-  v90[0] = wld_Crc32(0, "Signal_Dissolve", 0xFu);
-  v91_.v91[1] = a1;
-  v91_.v91[0] = GameData_20de880;
-  v91_.v92 = v91_.v91;
-  v93[0] = wld_Crc32(0, "Signal_PlayPropAnim", 0x13u);
-  v94_.v94[1] = a1;
-  v94_.v94[2] = a3;
-  v94_.v94[0] = GameData_20de900;
-  v94_.v95 = v94_.v94;
-  v96[0] = wld_Crc32(0, "Signal_ShowProp", 0xFu);
-  v97_.v97[1] = a1;
-  v97_.v97[0] = GameData_20de980;
-  v97_.v98 = v97_.v97;
-  v99[0] = wld_Crc32(0, "Signal_DOF2", 0xBu);
-  v100_.v100[1] = a1;
-  v100_.v100[0] = GameData_20dea00;
-  v100_.v101 = v100_.v100;
-  v102[0] = wld_Crc32(0, "Signal_RadialBlur", 0x11u);
-  v103_.v103[1] = a1;
-  v103_.v103[0] = GameData_20dea80;
-  v103_.v104 = v103_.v103;
-  v105[0] = wld_Crc32(0, "Signal_ColorGrading", 0x13u);
-  v106_.v106[1] = a1;
-  v106_.v106[0] = GameData_20deb00;
-  v106_.v107 = v106_.v106;
-  v108[0] = wld_Crc32(0, "Signal_CustomGrad", 0x11u);
-  v109_.v109[1] = a1;
-  v109_.v109[0] = GameData_20deb80;
-  v109_.v110 = v109_.v109;
-  v111[0] = wld_Crc32(0, "Signal_Fog", 0xAu);
-  v112_.v112[1] = a1;
-  v112_.v112[0] = GameData_20dec00;
-  v112_.v113 = v112_.v112;
-  v114[0] = wld_Crc32(0, "Signal_Exposure", 0xFu);
-  v115_.v115[1] = a1;
-  v115_.v115[0] = GameData_20dec80;
-  v115_.v116 = v115_.v115;
-  v117[0] = wld_Crc32(0, "Signal_Vignette", 0xFu);
-  v118_.v118[1] = a1;
-  v118_.v118[0] = GameData_20ded00;
-  v118_.v119 = v118_.v118;
-  v120[0] = wld_Crc32(0, "Signal_Bloom", 0xCu);
-  v121_.v121[1] = a1;
-  v121_.v121[0] = GameData_20ded80;
-  v121_.v122 = v121_.v121;
-  v123[0] = wld_Crc32(0, "Signal_NegaPosi", 0xFu);
-  v124_.v124[1] = a1;
-  v124_.v124[0] = GameData_20dee00;
-  v124_.v125 = v124_.v124;
-  v126[0] = wld_Crc32(0, "Signal_MotionBlur", 0x11u);
-  v127_.v127[1] = a1;
-  v127_.v127[0] = GameData_20dee80;
-  v127_.v128 = v127_.v127;
-  v129[0] = wld_Crc32(0, "Signal_OtherSetting", 0x13u);
-  v130_.v130[1] = a1;
-  v130_.v130[0] = GameData_20def00;
-  v130_.v131 = v130_.v130;
-  v132[0] = wld_Crc32(0, "Signal_LightMove", 0x10u);
-  v133_.v133[1] = a1;
-  v133_.v133[0] = GameData_20def80;
-  v133_.v134 = v133_.v133;
-  v135[0] = wld_Crc32(0, "Signal_LightRange", 0x11u);
-  v136_.v136[1] = a1;
-  v136_.v136[0] = GameData_20df000;
-  v136_.v137 = v136_.v136;
-  v138[0] = wld_Crc32(0, "Signal_LightShow", 0x10u);
-  v139_.v139[1] = a1;
+  v54_.v54[0] = wld_Crc32(0, "Signal_Camera", 0xDu);
+  v54_.v55[2] = a3;
+  v54_.v55[0] = GameData_20de270;
+  v54_.v55[1] = a1;
+  v54_.v56 = v54_.v55;
+  v57_.v57[0] = wld_Crc32(0, "Signal_Clock", 0xCu);
+  v57_.v58[0] = GameData_20de300;
+  v57_.v58[1] = a1;
+  v57_.v59 = v57_.v58;
+  v60_.v60[0] = wld_Crc32(0, "Signal_Env", 0xAu);
+  v60_.v61[0] = GameData_20de380;
+  v60_.v61[1] = a1;
+  v60_.v62 = v60_.v61;
+  v63_.v63[0] = wld_Crc32(0, "Signal_SlowBegin", 0x10u);
+  v63_.v64[0] = GameData_20de400;
+  v63_.v64[1] = a1;
+  v63_.v65 = v63_.v64;
+  v66_.v66[0] = wld_Crc32(0, "Signal_SlowEnd", 0xEu);
+  v66_.v67[0] = GameData_20de480;
+  v66_.v67[1] = a1;
+  v66_.v68 = v66_.v67;
+  v69_.v69[0] = wld_Crc32(0, "Signal_FadeIn", 0xDu);
+  v69_.v70[1] = a1;
+  v69_.v70[0] = GameData_20de500;
+  v69_.v71 = v69_.v70;
+  v72_.v72[0] = wld_Crc32(0, "Signal_FadeOut", 0xEu);
+  v72_.v73[1] = a1;
+  v72_.v73[0] = GameData_20de580;
+  v72_.v74 = v72_.v73;
+  v75_.v75[0] = wld_Crc32(0, "Signal_GlobalWind", 0x11u);
+  v75_.v76[1] = a1;
+  v75_.v76[0] = GameData_20de600;
+  v75_.v77 = v75_.v76;
+  v78_.v78[0] = wld_Crc32(0, "Signal_PlayCharaAnim", 0x14u);
+  v78_.v79[1] = a1;
+  v78_.v79[2] = a3;
+  v78_.v79[0] = GameData_20de680;
+  v78_.v80 = v78_.v79;
+  v81_.v81[0] = wld_Crc32(0, "Signal_ShowChara", 0x10u);
+  v81_.v82[1] = a1;
+  v81_.v82[0] = GameData_20de700;
+  v81_.v83 = v81_.v82;
+  v84_.v84[0] = wld_Crc32(0, "Signal_CharaCloth", 0x11u);
+  v84_.v85[1] = a1;
+  v84_.v85[0] = GameData_20de780;
+  v84_.v86 = v84_.v85;
+  v87_.v87[0] = wld_Crc32(0, "Signal_CharaWind", 0x10u);
+  v87_.v88[1] = a1;
+  v87_.v88[0] = GameData_20de800;
+  v87_.v89 = v87_.v88;
+  v90_.v90[0] = wld_Crc32(0, "Signal_Dissolve", 0xFu);
+  v90_.v91[1] = a1;
+  v90_.v91[0] = GameData_20de880;
+  v90_.v92 = v90_.v91;
+  v93_.v93[0] = wld_Crc32(0, "Signal_PlayPropAnim", 0x13u);
+  v93_.v94[1] = a1;
+  v93_.v94[2] = a3;
+  v93_.v94[0] = GameData_20de900;
+  v93_.v95 = v93_.v94;
+  v96_.v96[0] = wld_Crc32(0, "Signal_ShowProp", 0xFu);
+  v96_.v97[1] = a1;
+  v96_.v97[0] = GameData_20de980;
+  v96_.v98 = v96_.v97;
+  v99_.v99[0] = wld_Crc32(0, "Signal_DOF2", 0xBu);
+  v99_.v100[1] = a1;
+  v99_.v100[0] = GameData_20dea00;
+  v99_.v101 = v99_.v100;
+  v102_.v102[0] = wld_Crc32(0, "Signal_RadialBlur", 0x11u);
+  v102_.v103[1] = a1;
+  v102_.v103[0] = GameData_20dea80;
+  v102_.v104 = v102_.v103;
+  v105_.v105[0] = wld_Crc32(0, "Signal_ColorGrading", 0x13u);
+  v105_.v106[1] = a1;
+  v105_.v106[0] = GameData_20deb00;
+  v105_.v107 = v105_.v106;
+  v108_.v108[0] = wld_Crc32(0, "Signal_CustomGrad", 0x11u);
+  v108_.v109[1] = a1;
+  v108_.v109[0] = GameData_20deb80;
+  v108_.v110 = v108_.v109;
+  v111_.v111[0] = wld_Crc32(0, "Signal_Fog", 0xAu);
+  v111_.v112[1] = a1;
+  v111_.v112[0] = GameData_20dec00;
+  v111_.v113 = v111_.v112;
+  v114_.v114[0] = wld_Crc32(0, "Signal_Exposure", 0xFu);
+  v114_.v115[1] = a1;
+  v114_.v115[0] = GameData_20dec80;
+  v114_.v116 = v114_.v115;
+  v117_.v117[0] = wld_Crc32(0, "Signal_Vignette", 0xFu);
+  v117_.v118[1] = a1;
+  v117_.v118[0] = GameData_20ded00;
+  v117_.v119 = v117_.v118;
+  v120_.v120[0] = wld_Crc32(0, "Signal_Bloom", 0xCu);
+  v120_.v121[1] = a1;
+  v120_.v121[0] = GameData_20ded80;
+  v120_.v122 = v120_.v121;
+  v123_.v123[0] = wld_Crc32(0, "Signal_NegaPosi", 0xFu);
+  v123_.v124[1] = a1;
+  v123_.v124[0] = GameData_20dee00;
+  v123_.v125 = v123_.v124;
+  v126_.v126[0] = wld_Crc32(0, "Signal_MotionBlur", 0x11u);
+  v126_.v127[1] = a1;
+  v126_.v127[0] = GameData_20dee80;
+  v126_.v128 = v126_.v127;
+  v129_.v129[0] = wld_Crc32(0, "Signal_OtherSetting", 0x13u);
+  v129_.v130[1] = a1;
+  v129_.v130[0] = GameData_20def00;
+  v129_.v131 = v129_.v130;
+  v132_.v132[0] = wld_Crc32(0, "Signal_LightMove", 0x10u);
+  v132_.v133[1] = a1;
+  v132_.v133[0] = GameData_20def80;
+  v132_.v134 = v132_.v133;
+  v135_.v135[0] = wld_Crc32(0, "Signal_LightRange", 0x11u);
+  v135_.v136[1] = a1;
+  v135_.v136[0] = GameData_20df000;
+  v135_.v137 = v135_.v136;
+  v138_.v138[0] = wld_Crc32(0, "Signal_LightShow", 0x10u);
+  v138_.v139[1] = a1;
   v141_.v141 = 0;
   v141_.v142 = 0;
   v141_.v143 = nullptr;
   v141_.v144 = 0;
-  v139_.v139[0] = GameData_20df080;
-  v139_.v140 = v139_.v139;
+  v138_.v139[0] = GameData_20df080;
+  v138_.v140 = v138_.v139;
   v141_.v145 = 1065353216;
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v54, v54);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v57, v57);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v60, v60);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v63, v63);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v66, v66);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v69, v69);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v72, v72);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v75, v75);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v78, v78);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v81, v81);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v84, v84);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v87, v87);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v90, v90);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v93, v93);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v96, v96);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v99, v99);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v102, v102);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v105, v105);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v108, v108);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v111, v111);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v114, v114);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v117, v117);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v120, v120);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v123, v123);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v126, v126);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v129, v129);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v132, v132);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v135, v135);
-  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v138, v138);
-  if (v139_.v140 == v139_.v139) {
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v54_.v54, v54_.v54);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v57_.v57, v57_.v57);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v60_.v60, v60_.v60);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v63_.v63, v63_.v63);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v66_.v66, v66_.v66);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v69_.v69, v69_.v69);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v72_.v72, v72_.v72);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v75_.v75, v75_.v75);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v78_.v78, v78_.v78);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v81_.v81, v81_.v81);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v84_.v84, v84_.v84);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v87_.v87, v87_.v87);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v90_.v90, v90_.v90);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v93_.v93, v93_.v93);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v96_.v96, v96_.v96);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v99_.v99, v99_.v99);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v102_.v102,
+                      v102_.v102);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v105_.v105,
+                      v105_.v105);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v108_.v108,
+                      v108_.v108);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v111_.v111,
+                      v111_.v111);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v114_.v114,
+                      v114_.v114);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v117_.v117,
+                      v117_.v117);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v120_.v120,
+                      v120_.v120);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v123_.v123,
+                      v123_.v123);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v126_.v126,
+                      v126_.v126);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v129_.v129,
+                      v129_.v129);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v132_.v132,
+                      v132_.v132);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v135_.v135,
+                      v135_.v135);
+  GameRoutine_18190a0((__int64)&v141_.v141, (unsigned int*)v138_.v138,
+                      v138_.v138);
+  if (v138_.v140 == v138_.v139) {
     v5 = 32;
   }
   else {
-    if (v139_.v140 == nullptr) {
+    if (v138_.v140 == nullptr) {
       goto LABEL_6;
     }
     v5 = 40;
   }
-  (*(void (**)(__int64))(*v139_.v140 + v5))((__int64)v139_.v140);
+  (*(void (**)(__int64))(*v138_.v140 + v5))((__int64)v138_.v140);
 LABEL_6:
-  if (v136_.v137 == v136_.v136) {
+  if (v135_.v137 == v135_.v136) {
     v6 = 32;
   }
   else {
-    if (v136_.v137 == nullptr) {
+    if (v135_.v137 == nullptr) {
       goto LABEL_11;
     }
     v6 = 40;
   }
-  (*(void (**)(__int64))(*v136_.v137 + v6))((__int64)v136_.v137);
+  (*(void (**)(__int64))(*v135_.v137 + v6))((__int64)v135_.v137);
 LABEL_11:
-  if (v133_.v134 == v133_.v133) {
+  if (v132_.v134 == v132_.v133) {
     v7 = 32;
   }
   else {
-    if (v133_.v134 == nullptr) {
+    if (v132_.v134 == nullptr) {
       goto LABEL_16;
     }
     v7 = 40;
   }
-  (*(void (**)(__int64))(*v133_.v134 + v7))((__int64)v133_.v134);
+  (*(void (**)(__int64))(*v132_.v134 + v7))((__int64)v132_.v134);
 LABEL_16:
-  if (v130_.v131 == v130_.v130) {
+  if (v129_.v131 == v129_.v130) {
     v8 = 32;
   }
   else {
-    if (v130_.v131 == nullptr) {
+    if (v129_.v131 == nullptr) {
       goto LABEL_21;
     }
     v8 = 40;
   }
-  (*(void (**)(__int64))(*v130_.v131 + v8))((__int64)v130_.v131);
+  (*(void (**)(__int64))(*v129_.v131 + v8))((__int64)v129_.v131);
 LABEL_21:
-  if (v127_.v128 == v127_.v127) {
+  if (v126_.v128 == v126_.v127) {
     v9 = 32;
   }
   else {
-    if (v127_.v128 == nullptr) {
+    if (v126_.v128 == nullptr) {
       goto LABEL_26;
     }
     v9 = 40;
   }
-  (*(void (**)(__int64))(*v127_.v128 + v9))((__int64)v127_.v128);
+  (*(void (**)(__int64))(*v126_.v128 + v9))((__int64)v126_.v128);
 LABEL_26:
-  if (v124_.v125 == v124_.v124) {
+  if (v123_.v125 == v123_.v124) {
     v10 = 32;
   }
   else {
-    if (v124_.v125 == nullptr) {
+    if (v123_.v125 == nullptr) {
       goto LABEL_31;
     }
     v10 = 40;
   }
-  (*(void (**)(__int64))(*v124_.v125 + v10))((__int64)v124_.v125);
+  (*(void (**)(__int64))(*v123_.v125 + v10))((__int64)v123_.v125);
 LABEL_31:
-  if (v121_.v122 == v121_.v121) {
+  if (v120_.v122 == v120_.v121) {
     v11 = 32;
   }
   else {
-    if (v121_.v122 == nullptr) {
+    if (v120_.v122 == nullptr) {
       goto LABEL_36;
     }
     v11 = 40;
   }
-  (*(void (**)(__int64))(*v121_.v122 + v11))((__int64)v121_.v122);
+  (*(void (**)(__int64))(*v120_.v122 + v11))((__int64)v120_.v122);
 LABEL_36:
-  if (v118_.v119 == v118_.v118) {
+  if (v117_.v119 == v117_.v118) {
     v12 = 32;
   }
   else {
-    if (v118_.v119 == nullptr) {
+    if (v117_.v119 == nullptr) {
       goto LABEL_41;
     }
     v12 = 40;
   }
-  (*(void (**)(__int64))(*v118_.v119 + v12))((__int64)v118_.v119);
+  (*(void (**)(__int64))(*v117_.v119 + v12))((__int64)v117_.v119);
 LABEL_41:
-  if (v115_.v116 == v115_.v115) {
+  if (v114_.v116 == v114_.v115) {
     v13 = 32;
   }
   else {
-    if (v115_.v116 == nullptr) {
+    if (v114_.v116 == nullptr) {
       goto LABEL_46;
     }
     v13 = 40;
   }
-  (*(void (**)(__int64))(*v115_.v116 + v13))((__int64)v115_.v116);
+  (*(void (**)(__int64))(*v114_.v116 + v13))((__int64)v114_.v116);
 LABEL_46:
-  if (v112_.v113 == v112_.v112) {
+  if (v111_.v113 == v111_.v112) {
     v14 = 32;
   }
   else {
-    if (v112_.v113 == nullptr) {
+    if (v111_.v113 == nullptr) {
       goto LABEL_51;
     }
     v14 = 40;
   }
-  (*(void (**)(__int64))(*v112_.v113 + v14))((__int64)v112_.v113);
+  (*(void (**)(__int64))(*v111_.v113 + v14))((__int64)v111_.v113);
 LABEL_51:
-  if (v109_.v110 == v109_.v109) {
+  if (v108_.v110 == v108_.v109) {
     v15 = 32;
   }
   else {
-    if (v109_.v110 == nullptr) {
+    if (v108_.v110 == nullptr) {
       goto LABEL_56;
     }
     v15 = 40;
   }
-  (*(void (**)(__int64))(*v109_.v110 + v15))((__int64)v109_.v110);
+  (*(void (**)(__int64))(*v108_.v110 + v15))((__int64)v108_.v110);
 LABEL_56:
-  if (v106_.v107 == v106_.v106) {
+  if (v105_.v107 == v105_.v106) {
     v16 = 32;
   }
   else {
-    if (v106_.v107 == nullptr) {
+    if (v105_.v107 == nullptr) {
       goto LABEL_61;
     }
     v16 = 40;
   }
-  (*(void (**)(__int64))(*v106_.v107 + v16))((__int64)v106_.v107);
+  (*(void (**)(__int64))(*v105_.v107 + v16))((__int64)v105_.v107);
 LABEL_61:
-  if (v103_.v104 == v103_.v103) {
+  if (v102_.v104 == v102_.v103) {
     v17 = 32;
   }
   else {
-    if (v103_.v104 == nullptr) {
+    if (v102_.v104 == nullptr) {
       goto LABEL_66;
     }
     v17 = 40;
   }
-  (*(void (**)(__int64))(*v103_.v104 + v17))((__int64)v103_.v104);
+  (*(void (**)(__int64))(*v102_.v104 + v17))((__int64)v102_.v104);
 LABEL_66:
-  if (v100_.v101 == v100_.v100) {
+  if (v99_.v101 == v99_.v100) {
     v18 = 32;
   }
   else {
-    if (v100_.v101 == nullptr) {
+    if (v99_.v101 == nullptr) {
       goto LABEL_71;
     }
     v18 = 40;
   }
-  (*(void (**)(__int64))(*v100_.v101 + v18))((__int64)v100_.v101);
+  (*(void (**)(__int64))(*v99_.v101 + v18))((__int64)v99_.v101);
 LABEL_71:
-  if (v97_.v98 == v97_.v97) {
+  if (v96_.v98 == v96_.v97) {
     v19 = 32;
   }
   else {
-    if (v97_.v98 == nullptr) {
+    if (v96_.v98 == nullptr) {
       goto LABEL_76;
     }
     v19 = 40;
   }
-  (*(void (**)(__int64))(*v97_.v98 + v19))((__int64)v97_.v98);
+  (*(void (**)(__int64))(*v96_.v98 + v19))((__int64)v96_.v98);
 LABEL_76:
-  if (v94_.v95 == v94_.v94) {
+  if (v93_.v95 == v93_.v94) {
     v20 = 32;
   }
   else {
-    if (v94_.v95 == nullptr) {
+    if (v93_.v95 == nullptr) {
       goto LABEL_81;
     }
     v20 = 40;
   }
-  (*(void (**)(__int64))(*v94_.v95 + v20))((__int64)v94_.v95);
+  (*(void (**)(__int64))(*v93_.v95 + v20))((__int64)v93_.v95);
 LABEL_81:
-  if (v91_.v92 == v91_.v91) {
+  if (v90_.v92 == v90_.v91) {
     v21 = 32;
   }
   else {
-    if (v91_.v92 == nullptr) {
+    if (v90_.v92 == nullptr) {
       goto LABEL_86;
     }
     v21 = 40;
   }
-  (*(void (**)(__int64))(*v91_.v92 + v21))((__int64)v91_.v92);
+  (*(void (**)(__int64))(*v90_.v92 + v21))((__int64)v90_.v92);
 LABEL_86:
-  if (v88_.v89 == v88_.v88) {
+  if (v87_.v89 == v87_.v88) {
     v22 = 32;
   }
   else {
-    if (v88_.v89 == nullptr) {
+    if (v87_.v89 == nullptr) {
       goto LABEL_91;
     }
     v22 = 40;
   }
-  (*(void (**)(__int64))(*v88_.v89 + v22))((__int64)v88_.v89);
+  (*(void (**)(__int64))(*v87_.v89 + v22))((__int64)v87_.v89);
 LABEL_91:
-  if (v85_.v86 == v85_.v85) {
+  if (v84_.v86 == v84_.v85) {
     v23 = 32;
   }
   else {
-    if (v85_.v86 == nullptr) {
+    if (v84_.v86 == nullptr) {
       goto LABEL_96;
     }
     v23 = 40;
   }
-  (*(void (**)(__int64))(*v85_.v86 + v23))((__int64)v85_.v86);
+  (*(void (**)(__int64))(*v84_.v86 + v23))((__int64)v84_.v86);
 LABEL_96:
-  if (v82_.v83 == v82_.v82) {
+  if (v81_.v83 == v81_.v82) {
     v24 = 32;
   }
   else {
-    if (v82_.v83 == nullptr) {
+    if (v81_.v83 == nullptr) {
       goto LABEL_101;
     }
     v24 = 40;
   }
-  (*(void (**)(__int64))(*v82_.v83 + v24))((__int64)v82_.v83);
+  (*(void (**)(__int64))(*v81_.v83 + v24))((__int64)v81_.v83);
 LABEL_101:
-  if (v79_.v80 == v79_.v79) {
+  if (v78_.v80 == v78_.v79) {
     v25 = 32;
   }
   else {
-    if (v79_.v80 == nullptr) {
+    if (v78_.v80 == nullptr) {
       goto LABEL_106;
     }
     v25 = 40;
   }
-  (*(void (**)(__int64))(*v79_.v80 + v25))((__int64)v79_.v80);
+  (*(void (**)(__int64))(*v78_.v80 + v25))((__int64)v78_.v80);
 LABEL_106:
-  if (v76_.v77 == v76_.v76) {
+  if (v75_.v77 == v75_.v76) {
     v26 = 32;
   }
   else {
-    if (v76_.v77 == nullptr) {
+    if (v75_.v77 == nullptr) {
       goto LABEL_111;
     }
     v26 = 40;
   }
-  (*(void (**)(__int64))(*v76_.v77 + v26))((__int64)v76_.v77);
+  (*(void (**)(__int64))(*v75_.v77 + v26))((__int64)v75_.v77);
 LABEL_111:
-  if (v73_.v74 == v73_.v73) {
+  if (v72_.v74 == v72_.v73) {
     v27 = 32;
   }
   else {
-    if (v73_.v74 == nullptr) {
+    if (v72_.v74 == nullptr) {
       goto LABEL_116;
     }
     v27 = 40;
   }
-  (*(void (**)(__int64))(*v73_.v74 + v27))((__int64)v73_.v74);
+  (*(void (**)(__int64))(*v72_.v74 + v27))((__int64)v72_.v74);
 LABEL_116:
-  if (v70_.v71 == v70_.v70) {
+  if (v69_.v71 == v69_.v70) {
     v28 = 32;
   }
   else {
-    if (v70_.v71 == nullptr) {
+    if (v69_.v71 == nullptr) {
       goto LABEL_121;
     }
     v28 = 40;
   }
-  (*(void (**)(__int64))(*v70_.v71 + v28))((__int64)v70_.v71);
+  (*(void (**)(__int64))(*v69_.v71 + v28))((__int64)v69_.v71);
 LABEL_121:
-  if (v67_.v68 == v67_.v67) {
+  if (v66_.v68 == v66_.v67) {
     v29 = 32;
   }
   else {
-    if (v67_.v68 == nullptr) {
+    if (v66_.v68 == nullptr) {
       goto LABEL_126;
     }
     v29 = 40;
   }
-  (*(void (**)(__int64))(*v67_.v68 + v29))((__int64)v67_.v68);
+  (*(void (**)(__int64))(*v66_.v68 + v29))((__int64)v66_.v68);
 LABEL_126:
-  if (v64_.v65 == v64_.v64) {
+  if (v63_.v65 == v63_.v64) {
     v30 = 32;
   }
   else {
-    if (v64_.v65 == nullptr) {
+    if (v63_.v65 == nullptr) {
       goto LABEL_131;
     }
     v30 = 40;
   }
-  (*(void (**)(__int64))(*v64_.v65 + v30))((__int64)v64_.v65);
+  (*(void (**)(__int64))(*v63_.v65 + v30))((__int64)v63_.v65);
 LABEL_131:
-  if (v61_.v62 == v61_.v61) {
+  if (v60_.v62 == v60_.v61) {
     v31 = 32;
   }
   else {
-    if (v61_.v62 == nullptr) {
+    if (v60_.v62 == nullptr) {
       goto LABEL_136;
     }
     v31 = 40;
   }
-  (*(void (**)(__int64))(*v61_.v62 + v31))((__int64)v61_.v62);
+  (*(void (**)(__int64))(*v60_.v62 + v31))((__int64)v60_.v62);
 LABEL_136:
-  if (v58_.v59 == v58_.v58) {
+  if (v57_.v59 == v57_.v58) {
     v32 = 32;
   }
   else {
-    if (v58_.v59 == nullptr) {
+    if (v57_.v59 == nullptr) {
       goto LABEL_141;
     }
     v32 = 40;
   }
-  (*(void (**)(__int64))(*v58_.v59 + v32))((__int64)v58_.v59);
+  (*(void (**)(__int64))(*v57_.v59 + v32))((__int64)v57_.v59);
 LABEL_141:
-  if (v55_.v56 == v55_.v55) {
+  if (v54_.v56 == v54_.v55) {
     v33 = 32;
     goto LABEL_145;
   }
-  if (v55_.v56 != nullptr) {
+  if (v54_.v56 != nullptr) {
     v33 = 40;
   LABEL_145:
-    (*(void (**)(__int64))(*v55_.v56 + v33))((__int64)v55_.v56);
+    (*(void (**)(__int64))(*v54_.v56 + v33))((__int64)v54_.v56);
   }
   v35 = *(_QWORD**)(a2 + 80);
   v34 = *(_QWORD**)(a2 + 88);

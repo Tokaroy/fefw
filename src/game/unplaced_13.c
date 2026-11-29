@@ -13030,7 +13030,7 @@ bool game_11fdbc0(__int64 a1, __int64 a2)
     int v51;
   } v41_;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(16))) {
     _QWORD v52[2];
     _BYTE v53[2224];
     _QWORD v54[279];
@@ -13560,9 +13560,11 @@ __int64 game_1282980(__int64 a1)
     char gap3_[29];
     _BYTE* v59;
   } v58_;
-  int v60;
-  __int64 v61;
-  __int64 v62;
+  struct __attribute__((packed, aligned(16))) {
+    int v60;
+    __int64 v61;
+    __int64 v62;
+  } v60_;
   struct {
     _DWORD v63[3074];
     __int64 v64;
@@ -13584,7 +13586,7 @@ __int64 game_1282980(__int64 a1)
     _QWORD* v74;
   } v73_;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(16))) {
     __int64 v75;
     int v76;
     char gap12_[8];
@@ -13732,9 +13734,9 @@ __int64 game_1282980(__int64 a1)
   v73_.v73[0] = GameData_201ffd8;
   v73_.v74 = v73_.v73;
   GameRoutine_844ee0((__int64)v63_.v63);
-  v60 = 0;
-  v61 = -1;
-  v62 = -1;
+  v60_.v60 = 0;
+  v60_.v61 = -1;
+  v60_.v62 = -1;
   v63_.v63[3073] = 0;
   if (v63_.v67 != 0) {
     v23 = v63_.v66;
@@ -13790,7 +13792,7 @@ __int64 game_1282980(__int64 a1)
   v69_.v69[0] = v31;
   v69_.v70 = v85;
   v33 = (_QWORD*)fw_memory_HeapManager_Allocate(v32, 40, 16, 0);
-  v33[2] = &v60;
+  v33[2] = &v60_.v60;
   v33[3] = a1;
   v58_.v59 = v33;
   v88 = v31;

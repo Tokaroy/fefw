@@ -138,7 +138,7 @@ __int64 opus_src_6c400(int* a1, __int64 a2, int a3, int a4, _BYTE* a5, int a6,
   }
   v17 = v16 + 1LL;
   v18 = (int)v17 * a3;
-  v19 = (char*)&v40_.v40 - ((v18 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+  v19 = (char*)__builtin_alloca((v18 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt((__int64)v19, 0, v18);
   memset_plt((__int64)v39, 0, 0x1F0u);
   opus_repacketizer_init_plt(v39);

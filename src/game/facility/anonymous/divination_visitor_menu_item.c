@@ -135,10 +135,13 @@ __int64 DivinationVisitorMenuItem_Unknown73(__int64 a1)
   char v7;
   int v8;
   _QWORD v10[7];
-  _BYTE v11[92];
-  int v12;
-  int v13;
-  bool v14;
+  struct {
+    _BYTE v11[92];
+    int v12;
+    int v13;
+    bool v14;
+    char gap101_[66];
+  } v11_;
 
   v1 = *(_QWORD*)(a1 + 8);
   if (v1 != 0 && (v3 = __dynamic_cast(*(_QWORD*)(a1 + 8), GameData_212e030[0],
@@ -148,17 +151,17 @@ __int64 DivinationVisitorMenuItem_Unknown73(__int64 a1)
   else {
     v4 = v1 + 848;
   }
-  v5 =
-      GameRoutine_16ee370(v11, v4, "MID_DivinationMenu_DivinationVisiter_Help");
+  v5 = GameRoutine_16ee370(v11_.v11, v4,
+                           "MID_DivinationMenu_DivinationVisiter_Help");
   v6 = GameRoutine_94bdc0(v5);
   v7 = v6;
   v10[4] = 0;
-  GameRoutine_15e7650(v11, v6, v10);
+  GameRoutine_15e7650(v11_.v11, v6, v10);
   v8 = *(_DWORD*)(a1 + 84);
-  v14 = (v7 & 0x10) != 0;
-  v12 = 0;
-  v13 = v8;
-  return GameRoutine_16ee520(v11);
+  v11_.v14 = (v7 & 0x10) != 0;
+  v11_.v12 = 0;
+  v11_.v13 = v8;
+  return GameRoutine_16ee520(v11_.v11);
 }
 
 __int64 game_facility_anonymous_DivinationVisitorMenuItem_ACall_closure_Invoke()

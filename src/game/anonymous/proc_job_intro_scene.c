@@ -39,7 +39,7 @@ __int64 ProcJobIntroScene_Unknown2_alt1(__int64 a1) __asm__(
 _BYTE* ProcInst_657a50(__int64, char);
 __int16* GameRoutine_1958ed0_alt1(__int16* result,
                                   __int64) __asm__("GameRoutine_1958ed0");
-__int64 game_809dc0(__int64, _QWORD*, __n128);
+__int64 game_809dc0(__int64, _QWORD*, float);
 __int64 game_facility_SceneManager_CreateMap(__int64, __int64);
 extern _UNKNOWN* GameData_212c960;
 extern __int64 (*game_facility_SceneManager_BattleFieldArgs_vtable[])();
@@ -194,7 +194,7 @@ _BYTE* ProcJobIntroScene_a0ef30(__int64 a1)
         LANES128(v3).n128_u64[0] = 0;
         v7 = (__n128*)GameData_212c960;
       }
-      result = (_BYTE*)game_809dc0(v4, v7, v3),
+      result = (_BYTE*)game_809dc0(v4, v7, *(float*)&v3),
       v3 = COERCE_AS(__typeof__(v3), PSEUDO_REGISTER(__n128, "v0", "=w"));
     }
   }

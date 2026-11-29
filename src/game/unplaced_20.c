@@ -2922,6 +2922,9 @@ LABEL_102:
                   else {
                     v70 = nullptr;
                   }
+                  // The original keeps the null path, clang takes the argument
+                  // as nonnull.
+                  __asm__("" : "+r"(v70));
                   v71 = strlen(v70);
                   if (v71 >= 0xFFFFFFFFFFFFFFF7LL) {
                     goto LABEL_258;

@@ -349,7 +349,7 @@ LABEL_47:
     if (v104_.v105 != nullptr) {
       if (v104_.v105 == v104_.v104) {
         *(_QWORD*)(v14 + 64) = v14 + 32;
-        (*(void (**)(_QWORD*))(*v27 + 24LL))(v27);
+        (*(void (**)(_QWORD*, __int64))(*v27 + 24LL))(v27, (__int64)(v14 + 32));
       }
       else {
         *(_QWORD*)(v14 + 64) =
@@ -404,7 +404,7 @@ LABEL_47:
   if (v104_.v105 != nullptr) {
     if (v104_.v105 == v104_.v104) {
       *(_QWORD*)(v32 + 64) = v32 + 32;
-      (*(void (**)(_QWORD*))(*v40 + 24LL))(v40);
+      (*(void (**)(_QWORD*, __int64))(*v40 + 24LL))(v40, (__int64)(v32 + 32));
     }
     else {
       *(_QWORD*)(v32 + 64) =
@@ -435,8 +435,8 @@ LABEL_47:
     if (v48 != 0) {
       if (v46 + 32 == v48) {
         *(_QWORD*)(v47 + 64) = v47 + 32;
-        (*(void (**)(_QWORD))(**(_QWORD**)(v46 + 64) + 24LL))(
-            *(_QWORD*)(v46 + 64));
+        (*(void (**)(_QWORD, __int64))(**(_QWORD**)(v46 + 64) + 24LL))(
+            *(_QWORD*)(v46 + 64), v47 + 32);
       }
       else {
         *(_QWORD*)(v47 + 64) = v48;
@@ -645,7 +645,7 @@ LABEL_147:
     if (v104_.v105 != nullptr) {
       if (v104_.v105 == v104_.v104) {
         *(_QWORD*)(v62 + 64) = v62 + 32;
-        (*(void (**)(_QWORD*))(*v74 + 24LL))(v74);
+        (*(void (**)(_QWORD*, __int64))(*v74 + 24LL))(v74, (__int64)(v62 + 32));
       }
       else {
         *(_QWORD*)(v62 + 64) =
@@ -702,7 +702,7 @@ LABEL_171:
   if (v104_.v105 != nullptr) {
     if (v104_.v105 == v104_.v104) {
       *(_QWORD*)(v79 + 64) = v79 + 32;
-      (*(void (**)(_QWORD*))(*v88 + 24LL))(v88);
+      (*(void (**)(_QWORD*, __int64))(*v88 + 24LL))(v88, (__int64)(v79 + 32));
     }
     else {
       *(_QWORD*)(v79 + 64) =
@@ -733,8 +733,8 @@ LABEL_171:
     if (v96 != 0) {
       if (v94 + 32 == v96) {
         *(_QWORD*)(v95 + 64) = v95 + 32;
-        (*(void (**)(_QWORD))(**(_QWORD**)(v94 + 64) + 24LL))(
-            *(_QWORD*)(v94 + 64));
+        (*(void (**)(_QWORD, __int64))(**(_QWORD**)(v94 + 64) + 24LL))(
+            *(_QWORD*)(v94 + 64), v95 + 32);
       }
       else {
         *(_QWORD*)(v95 + 64) = v96;

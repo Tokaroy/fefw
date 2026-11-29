@@ -512,18 +512,18 @@ __n128 game_character_ChariotCrew_ChariotCrew_closure0_Invoke(__int64 a1,
           .n64_u64[0];
   v43.val[1] = v4[2];
   LANES128(result).n128_u64[1] = LANES128(v42.val[1]).n128_u64[0];
-  v42.val[1] = vmlaq_laneq_f32(
-      vmlaq_lane_f32(vmulq_n_f32(v44.val[0], COERCE_FLOAT(*(_OWORD*)&v4[1])),
+  v42.val[1] = vfmaq_laneq_f32(
+      vfmaq_lane_f32(vmulq_n_f32(v44.val[0], COERCE_FLOAT(*(_OWORD*)&v4[1])),
                      v44.val[1],
                      COERCE_AS(float32x2_t, LANES128(v4[1]).n128_u64[0]), 1),
       result, v4[1], 2);
-  *v4 = vmlaq_laneq_f32(
-      vmlaq_lane_f32(vmulq_n_f32(v44.val[0], COERCE_FLOAT(*v4)), v44.val[1],
+  *v4 = vfmaq_laneq_f32(
+      vfmaq_lane_f32(vmulq_n_f32(v44.val[0], COERCE_FLOAT(*v4)), v44.val[1],
                      COERCE_AS(float32x2_t, LANES128(*(v4)).n128_u64[0]), 1),
       result, *v4, 2);
   v4[1] = v42.val[1];
-  v4[2] = vmlaq_laneq_f32(
-      vmlaq_lane_f32(
+  v4[2] = vfmaq_laneq_f32(
+      vfmaq_lane_f32(
           vmulq_n_f32(v44.val[0], LANES128(v43.val[1]).n128_f32[0]), v44.val[1],
           COERCE_AS(float32x2_t, LANES128(v43.val[1]).n128_u64[0]), 1),
       result, v43.val[1], 2);

@@ -8,27 +8,13 @@ __int64 __assert_fail(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 spine_Attachment_dereference(__int64 result);
 __int64 spine_Attachment_getRefCount(_QWORD);
 __int64 spine_SpineObject_Destroy_SpineObject_4e8a0(_QWORD*);
-extern _UNKNOWN GameData_2177378;
-extern _UNKNOWN GameData_2177398;
-extern _UNKNOWN GameData_21773c8;
-extern _UNKNOWN GameData_21774a0;
 extern __int64* GameData_21322b8[2];
 extern __int64* GameData_21328f0;
 extern __int64* GameData_2132b18[11];
 extern __int64* GameData_2132b20[10];
 extern __int64* GameData_2132b30[8];
 extern __int64* GameData_2132b38[7];
-void* spine_cpp_src_spine_35e80();
-void* spine_cpp_src_spine_36c70();
-void* spine_cpp_src_spine_37550();
 __int64 spine_cpp_src_spine_4d280(__int64 a1);
-void* spine_cpp_src_spine_50900();
-void* spine_cpp_src_spine_35e80() { return &GameData_2177378; }
-
-void* spine_cpp_src_spine_36c70() { return &GameData_2177398; }
-
-void* spine_cpp_src_spine_37550() { return &GameData_21773c8; }
-
 __int64 spine_cpp_src_spine_4d280(__int64 a1)
 {
   unsigned __int64 v2;
@@ -200,7 +186,5 @@ LABEL_22:
   spine_SpineObject_Destroy_SpineObject_4e8a0((_QWORD*)(a1 + 8));
   return spine_SpineObject_Destroy_SpineObject_4e8a0((_QWORD*)a1);
 }
-
-void* spine_cpp_src_spine_50900() { return &GameData_21774a0; }
 
 #pragma GCC visibility pop

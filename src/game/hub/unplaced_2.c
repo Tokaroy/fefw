@@ -1879,7 +1879,6 @@ void game_hub_f71a70(__int64 a1)
     void* v27;
     int* v28;
     _QWORD v29[3];
-    char gap72_[60];
   } v24_;
 
   *(_DWORD*)(a1 + 32) = 0;
@@ -7222,9 +7221,12 @@ __int64 game_hub_f89710(__int64 a1, _DWORD* a2, __int64 a3)
   __int64 v7;
   __int64 v9;
   __int128* v10;
-  char v11;
-  __int64 v12;
-  bool v13;
+  struct __attribute__((packed, aligned(8))) {
+    char v11;
+    char gap1_[3];
+    __int64 v12;
+    bool v13;
+  } v11_;
   // One record in the original frame.
   struct __attribute__((packed, aligned(16))) {
     __int128 v14;
@@ -7232,20 +7234,20 @@ __int64 game_hub_f89710(__int64 a1, _DWORD* a2, __int64 a3)
   } v14_;
 
   if (a3 == 4 && *a2 == -1467750094) {
-    v13 = false;
-    v11 = 0;
+    v11_.v13 = false;
+    v11_.v11 = 0;
     *((_QWORD*)&v14_.v14 + 1) = &GameData_1a95d15;
-    v12 = 0x800000002LL;
+    v11_.v12 = 0x800000002LL;
     *(_QWORD*)&v14_.v14 = game_HashString((__int64)&GameData_1a95d15);
     if (game_GameModeData_instance_ != 0) {
       v9 = game_GameVariableTable_Find(
           *(_QWORD**)(game_GameModeData_instance_ + 48),
           (unsigned __int64*)&v14_.v14);
       if (v9 != 0) {
-        v13 = (signed __int32)*(_DWORD*)(v9 + 32) >= 1;
+        v11_.v13 = (signed __int32)*(_DWORD*)(v9 + 32) >= 1;
       }
     }
-    v10 = (__int128*)&v11;
+    v10 = (__int128*)&v11_.v11;
     return GameRoutine_f8a200(a1, v10);
   }
   v4 = GameRoutine_db0fa0((__int64)a2, a3);
@@ -10255,6 +10257,8 @@ __attribute__((swiftcall)) void game_hub_faac90(PSEUDO_X8 x8_)
   else {
     v3 = (&GameData_1ffb600)[2 * v2];
   }
+  // The original keeps the null path, clang takes the argument as nonnull.
+  __asm__("" : "+r"(v3));
   result = strlen(v3);
   if (result >= 0xFFFFFFFFFFFFFFF7LL) {
     String_60a1d0_alt2(result);

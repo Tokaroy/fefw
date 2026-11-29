@@ -122,25 +122,25 @@ float game_zview_ceb570(__int64 a1, float result)
     v13 = fabsf(v11);
     *(float*)(v10 + 352) = v12;
     v14 = *(float*)(v10 + 384);
-    if (v14 <= 0x0.0p+0f) {
+    if (!(v14 > 0x0.0p+0f)) {
       if (v14 >= 0x0.0p+0f || (v14 = v13 + v14) <= 0x0.0p+0f) {
       LABEL_12:
         v15 = *(_QWORD*)(v10 + 8);
         *(float*)(v10 + 384) = v14;
         v16 = *(float*)(v10 + 388);
         v17 = fabsf(*(float*)(*(_QWORD*)(v15 + 8) + 228LL));
-        if (v16 <= 0x0.0p+0f) {
+        if (!(v16 > 0x0.0p+0f)) {
           if (v16 >= 0x0.0p+0f) {
             goto LABEL_18;
           }
           v16 = v16 + v17;
-          if (v16 <= 0x0.0p+0f) {
+          if (!(v16 > 0x0.0p+0f)) {
             goto LABEL_18;
           }
         }
         else {
           v16 = v16 - v17;
-          if (v16 >= 0x0.0p+0f) {
+          if (!(v16 < 0x0.0p+0f)) {
             goto LABEL_18;
           }
         }
@@ -152,7 +152,7 @@ float game_zview_ceb570(__int64 a1, float result)
     }
     else {
       v14 = v14 - v13;
-      if (v14 >= 0x0.0p+0f) {
+      if (!(v14 < 0x0.0p+0f)) {
         goto LABEL_12;
       }
     }
@@ -184,8 +184,9 @@ LABEL_19:
     }
   LABEL_25:
     v23 = *(_QWORD*)(v21 + 16);
-    if (*(float*)(*(_QWORD*)(*(_QWORD*)(v23 + 8) + 8LL) + 228LL) > 0x0.0p+0f &&
-        *(float*)(v23 + 820) <= 0x0.0p+0f &&
+    if (!(*(float*)(*(_QWORD*)(*(_QWORD*)(v23 + 8) + 8LL) + 228LL) <=
+          0x0.0p+0f) &&
+        !(*(float*)(v23 + 820) > 0x0.0p+0f) &&
         *(float*)(v21 + 384) <= 0x0.0p+0f) {
       if (*(_BYTE*)(v21 + 112) == 1) {
         *(_BYTE*)(v21 + 112) = 0;
@@ -262,9 +263,8 @@ LABEL_32:
         vdup_lane_s32(COERCE_AS(int32x2_t, LANES128(v36).n128_u64[0]), 1);
     *(int8x8_t*)&LANES128(v39).n128_i8[8] =
         vqtbl1_s8(v36, COERCE_AS(int8x8_t, 0x30201000F0E0D0CLL));
-    v42 =
-        vmlaq_f32(vmulq_f32(v36, v38), COERCE_AS(float32x4_t, GameData_1a83800),
-                  vmulq_f32(v37, v39));
+    v42 = vfmaq_f32(vmulq_f32(v36, v38), vmulq_f32(v37, v39),
+                    COERCE_AS(float32x4_t, GameData_1a83800));
     LANES128(v37).n128_u64[0] =
         LANES64_OF(vqtbl1_s8(v35, COERCE_AS(int8x8_t, 0xB0A090807060504LL)))
             .n64_u64[0];

@@ -552,8 +552,8 @@ LABEL_37:
           if (v47 != 0) {
             if (v45 + 32 == v47) {
               *(_QWORD*)(v46 + 64) = v46 + 32;
-              (*(void (**)(_QWORD))(**(_QWORD**)(v45 + 64) + 24LL))(
-                  *(_QWORD*)(v45 + 64));
+              (*(void (**)(_QWORD, __int64))(**(_QWORD**)(v45 + 64) + 24LL))(
+                  *(_QWORD*)(v45 + 64), v46 + 32);
             }
             else {
               *(_QWORD*)(v46 + 64) = v47;
@@ -871,8 +871,8 @@ LABEL_139:
     if (v94 != 0) {
       if (v92 + 32 == v94) {
         *(_QWORD*)(v93 + 64) = v93 + 32;
-        (*(void (**)(_QWORD))(**(_QWORD**)(v92 + 64) + 24LL))(
-            *(_QWORD*)(v92 + 64));
+        (*(void (**)(_QWORD, __int64))(**(_QWORD**)(v92 + 64) + 24LL))(
+            *(_QWORD*)(v92 + 64), v93 + 32);
       }
       else {
         *(_QWORD*)(v93 + 64) = v94;

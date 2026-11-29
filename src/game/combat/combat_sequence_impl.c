@@ -5,7 +5,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 ActionWaitAttack_10d49d0(void);
-__int64 ActionWaitAttack_10d6f00(void);
+__int64 ActionWaitAttack_10d6f00(__int64 a1);
 __int64 CharacterModel_106cdd0(_QWORD*);
 __int64 GameRoutine_1069b50(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_106d080(_QWORD);
@@ -148,7 +148,7 @@ __int64 CombatSequenceImpl_10d4560(__int64 result, int* a2, float a3,
   float v10;
 
   v4 = *a2;
-  if (a3 > 0x0.0p+0f & (*a2 & 0x201) == 0) {
+  if (!(a3 <= 0x0.0p+0f) & (*a2 & 0x201) == 0) {
     v6 = GameData_21d8778;
     if ((v4 & 8) != 0) {
       v10 = (float)*(int*)(GameData_21d8778 + 88) * 0x1.1111120000000p-6f;
@@ -172,7 +172,7 @@ __int64 CombatSequenceImpl_10d4560(__int64 result, int* a2, float a3,
                                              0x1.1111120000000p-6f))) *
                                  v9));
     }
-    if (v10 > 0x0.0p+0f) {
+    if (!(v10 <= 0x0.0p+0f)) {
       *(_DWORD*)(result + 24) = 0;
       *(float*)(result + 28) = v10;
       *(_DWORD*)(result + 32) = 0;
@@ -434,7 +434,7 @@ void CombatSequenceImpl_10d5690(__int64 a1)
         v13 = 3;
       }
       if ((v13 & v12) == 0) {
-        ActionWaitAttack_10d6f00();
+        ActionWaitAttack_10d6f00(v11);
       }
     }
   }

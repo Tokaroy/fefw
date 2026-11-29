@@ -90,7 +90,7 @@ unsigned __int8 game_menu_179b0a0_alt1(__int64 result);
 __int64 game_menu_17e5d20(__int64 a1, int a2);
 __int64 game_menu_187eb30(__int64 a1);
 _QWORD* GameRoutine_654050(_QWORD* result, _QWORD*);
-_QWORD* game_menu_1789cf0(__int64, __int64);
+_QWORD* game_menu_1789cf0(__int64);
 __attribute__((swiftcall)) void GameRoutine_878ea0(PSEUDO_X8, const char**);
 __attribute__((swiftcall)) void snd_play_ff2d0_alt1(PSEUDO_X8, _QWORD, _QWORD,
                                                     _QWORD, _QWORD, _QWORD,
@@ -4520,7 +4520,7 @@ __int64 game_menu_184e6b0(__int64 a1, unsigned int a2)
   } v9_;
   __int64 v11;
 
-  game_menu_1789cf0(a1, (__int64)"RelianceUnitSelectMenu");
+  game_menu_1789cf0(a1);
   *(_DWORD*)(a1 + 1184) = a2;
   *(_BYTE*)(a1 + 1188) = 0;
   *(_QWORD*)a1 = game_menu_RelianceUnitSelectMenu_vtable;

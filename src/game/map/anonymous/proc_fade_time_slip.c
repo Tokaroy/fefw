@@ -44,7 +44,7 @@ float ProcFadeTimeSlip_Unknown2(__int64 a1, float result)
       v3 = *game_g_frame_clock_ptr[0];
       v12 = 0x1.e000000000000p+5f /
             (float)*(int*)(*game_g_frame_clock_ptr[0] + 476);
-      if (v12 <= 0x0.0p+0f) {
+      if (!(v12 > 0x0.0p+0f)) {
         v12 = 0x1.0000000000000p+0f;
       }
       result = *(float*)(a1 + 156) + (float)(v12 * 0x1.0000000000000p-1f);
@@ -59,7 +59,7 @@ float ProcFadeTimeSlip_Unknown2(__int64 a1, float result)
       v3 = *game_g_frame_clock_ptr[0];
       v4 = 0x1.e000000000000p+5f /
            (float)*(int*)(*game_g_frame_clock_ptr[0] + 476);
-      if (v4 <= 0x0.0p+0f) {
+      if (!(v4 > 0x0.0p+0f)) {
         v4 = 0x1.0000000000000p+0f;
       }
       result = *(float*)(a1 + 156) + (float)(v4 * 0x1.0000000000000p-1f);

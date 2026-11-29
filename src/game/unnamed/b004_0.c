@@ -237,7 +237,7 @@ __int64 GameRoutine_6036d0(_QWORD);
 __int64 GameRoutine_603750(_QWORD, _QWORD);
 __int64 GameRoutine_6037e0(__int64, __int64);
 __int64 GameRoutine_603cb0(_QWORD);
-__int64 GameRoutine_603cd0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
+__int64 GameRoutine_603cd0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_603fb0(_QWORD, _QWORD);
 __int64 GameRoutine_604000(_QWORD, _QWORD);
 __int64 GameRoutine_604e40(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -2247,7 +2247,7 @@ __int64 GameHr_5fbb80(__int64 result, __int64 a2, __int64 a3)
     v30 = *(_QWORD*)(result + 16);
     if (*(_WORD*)(v30 + 232) != 0) {
       FirstBlockEv = GameRoutine_1a0cef0(*(_QWORD*)(v30 + 168));
-      GameRoutine_603cd0(FirstBlockEv, a2, 0, 0, 0);
+      GameRoutine_603cd0(FirstBlockEv, a2, 0, 0);
       v32 = GameRoutine_5fb140(*(_QWORD*)(v30 + 136), a2);
       GameRoutine_603fb0(FirstBlockEv, a2);
       if ((v32 & 1) != 0) {
@@ -2265,7 +2265,7 @@ __int64 GameHr_5fbb80(__int64 result, __int64 a2, __int64 a3)
       v12 = *(_QWORD*)(v6 + 16) + (v10 << 8);
       GameRoutine_1a0a040(v11, 0, 0);
       v13 = GameRoutine_1a0cef0(*(_QWORD*)(v12 + 168));
-      result = GameRoutine_603cd0(v13, a2, 0, 0, 0);
+      result = GameRoutine_603cd0(v13, a2, 0, 0);
       v14 = *(unsigned __int16*)(v12 + 232);
       if (*(_WORD*)(v12 + 232) != 0) {
         if (v14 >= 8) {
@@ -2308,7 +2308,7 @@ __int64 GameHr_5fbb80(__int64 result, __int64 a2, __int64 a3)
     do {
       v21 = *(_QWORD*)(v6 + 16) + (v20 << 8);
       v22 = GameRoutine_1a0cef0(*(_QWORD*)(v21 + 168));
-      result = GameRoutine_603cd0(v22, a2, 0, 0, 0);
+      result = GameRoutine_603cd0(v22, a2, 0, 0);
       v23 = *(unsigned __int16*)(v21 + 232);
       if (*(_WORD*)(v21 + 232) != 0) {
         if (v23 >= 8) {
@@ -5415,8 +5415,7 @@ __int64 GameHr_608480(__int64 result)
 
   v1 = result;
   if ((*(_BYTE*)(result + 104) & 1) != 0) {
-    result =
-        GameRoutine_25ec90(*(_QWORD*)(result + 120),
+    result = GameRoutine_25ec90(*(_QWORD*)(result + 120),
                            *(_QWORD*)(result + 104) & 0xFFFFFFFFFFFFFFFELL);
     if ((*(_BYTE*)(v1 + 80) & 1) == 0) {
     LABEL_3:

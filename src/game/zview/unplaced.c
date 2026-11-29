@@ -13980,7 +13980,7 @@ __n128 game_zview_103ee50(__int64 a1)
           goto LABEL_19;
         }
       }
-      else if (v7 >= 0x0.0p+0f || (v7 = v7 + v8) <= 0x0.0p+0f) {
+      else if (!(v7 < 0x0.0p+0f) || !((v7 = v7 + v8) > 0x0.0p+0f)) {
       LABEL_19:
         *(float*)(a1 + 88) = v7;
         v9 = powf(v7, 0x1.0000000000000p-1f);
@@ -13996,7 +13996,7 @@ __n128 game_zview_103ee50(__int64 a1)
                             0x1.fae1480000000p-1f) +
                     0x1.47ae140000000p-7f));
         if (!(v10 > v2)) {
-          if (v10 >= v2 || (v10 = v10 + v12) <= v2) {
+          if (!(v10 < v2) || !((v10 = v10 + v12) > v2)) {
           LABEL_27:
             v2 = v10;
             *(float*)(a1 + 76) = v10;

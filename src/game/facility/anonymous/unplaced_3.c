@@ -1288,9 +1288,11 @@ void game_facility_anonymous_19688e0()
     __int64 v60;
     __int64 v61;
   } v48_;
-  _QWORD v62[2];
-  char v63;
-  __int64 v64;
+  struct __attribute__((packed, aligned(16))) {
+    _QWORD v62[2];
+    char v63;
+    __int64 v64;
+  } v62_;
   struct {
     char gap168_[1];
     char v65[23];
@@ -1337,13 +1339,13 @@ void game_facility_anonymous_19688e0()
   v6 = *(_QWORD*)(v2 + 8);
   if (v6 == 0) {
   LABEL_9:
-    v62[0] = 0;
-    v62[1] = 0;
+    v62_.v62[0] = 0;
+    v62_.v62[1] = 0;
     v65_.v80 = 0;
     v65_.v81 = 0;
-    v63 = 20;
+    v62_.v63 = 20;
     strcpy(v65_.v65, "_D");
-    v64 = 0x335FAC9CE6BA9FE5LL;
+    v62_.v64 = 0x335FAC9CE6BA9FE5LL;
     v7 = (__int64*)fw_memory_g_heap_manager_ptr;
     v8 = fw_memory_HeapManager_Allocate(*(_QWORD*)fw_memory_g_heap_manager_ptr,
                                         40, 16, 0);
@@ -1419,7 +1421,7 @@ void game_facility_anonymous_19688e0()
         LABEL_23:
           v23[v22] = 0;
           SceneManager_138c000(v19, (unsigned __int8*)&v48_.v48, v5,
-                               (__int64)v62);
+                               (__int64)v62_.v62);
           if ((v48_.v48 & 1) == 0) {
             goto LABEL_52;
           }
@@ -1454,13 +1456,13 @@ void game_facility_anonymous_19688e0()
     }
   }
 LABEL_27:
-  v62[0] = 0;
-  v62[1] = 0;
+  v62_.v62[0] = 0;
+  v62_.v62[1] = 0;
   v65_.v80 = 0;
   v65_.v81 = 0;
-  v63 = 20;
+  v62_.v63 = 20;
   strcpy(v65_.v65, "_D");
-  v64 = 0x335FAC9CE6BA9FE5LL;
+  v62_.v64 = 0x335FAC9CE6BA9FE5LL;
   v27 = (__int64*)fw_memory_g_heap_manager_ptr;
   v28 = fw_memory_HeapManager_Allocate(*(_QWORD*)fw_memory_g_heap_manager_ptr,
                                        40, 16, 0);
@@ -1547,7 +1549,7 @@ LABEL_41:
   *(_QWORD*)&v47[9] = 0xAA83E38883E38A83LL;
   *(_DWORD*)&v47[16] = -1568480342;
   SceneManager_138c360(v39, (unsigned __int8*)&v48_.v48, (__int64)v47,
-                       (__int64)v62);
+                       (__int64)v62_.v62);
   if ((v47[0] & 1) != 0 && *(_QWORD*)&v47[16] != 0) {
     v45 = 128;
     if (*(_QWORD*)(*v27 + 200) == 0) {
@@ -1568,7 +1570,7 @@ LABEL_41:
     }
   }
 LABEL_52:
-  GameRoutine_a0d9a0((__int64)v62);
+  GameRoutine_a0d9a0((__int64)v62_.v62);
 }
 
 void game_facility_anonymous_196b7d0()

@@ -1,4 +1,5 @@
 #include "decomp/pseudo_helpers.h"
+#include "msg/tag_selector.h"
 
 #pragma GCC visibility push(hidden)
 
@@ -13,13 +14,13 @@ __int64 GameRoutine_1862240(_QWORD, _QWORD);
 __int64 GameRoutine_1a06b90(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_93cc20(_QWORD, _QWORD);
 __int64 GameRoutine_9d0620(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_9d0bc0(void);
+__int64 GameRoutine_9d0bc0(__int64);
 __int64 GameRoutine_a4dbe0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_menu_AnimalPoolMenu_Unknown148(_QWORD, _QWORD);
 __int64 game_menu_BasicMenu_Unknown16dd9a0(_QWORD);
-__int64 game_menu_BasicMenu_Unknown16defa0(void);
+__int64 game_menu_BasicMenu_Unknown16defa0(__int64);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD);
 __int64 ui_LayoutAccessor_FindTextBox(_QWORD, _QWORD);
@@ -83,8 +84,8 @@ __int64 GameRoutine_1862240_alt1(__int64,
                                  __int64) __asm__("GameRoutine_1862240");
 __int64 ui_LayoutAccessor_FindTextBox_alt1(__int64*, __int64) __asm__(
     "ui_LayoutAccessor_FindTextBox");
-char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 void GameRoutine_156c5d0_alt1(__int64, __int64,
                               char) __asm__("GameRoutine_156c5d0");
 void LayoutAccessor_1562060(__int64*, __int64, _BYTE*);
@@ -122,7 +123,9 @@ void ProcObeliskDepositoryRideMenu_Unknown85(__int64 a1)
   char* v5;
   __int64 v6;
   __int64 v7;
+  msg_TagSelector tag_;
 
+  msg_TagSelector_Construct(&tag_, GameData_212e348 + 2);
   v1 = *(_DWORD*)(a1 + 660);
   v2 = *(_QWORD*)(a1 + 672);
   if (v1 < (unsigned __int64)((*(_QWORD*)(a1 + 680) - v2) >> 2)) {
@@ -138,7 +141,7 @@ void ProcObeliskDepositoryRideMenu_Unknown85(__int64 a1)
   GameRoutine_1862240_alt1(a1, *(_QWORD*)(a1 + 1064));
   (*(void (**)(__int64))(*(_QWORD*)a1 + 1216LL))(a1);
   v5 = GameRoutine_a4dbe0_alt1(*msg_MessageManager_instance__ptr[0],
-                               "MID_Sys_Fragment", 0);
+                               "MID_Sys_Fragment", 0, &tag_);
   if (v5 != nullptr) {
     v6 = (__int64)v5;
     v7 = ui_LayoutAccessor_FindTextBox_alt1((__int64*)(a1 + 952),
@@ -160,12 +163,18 @@ __int64 ProcObeliskDepositoryRideMenu_Unknown109(__int64 a1)
   __int64 v9;
   __int64 v10;
   __int64 v11;
-  _QWORD v12[4];
-  _QWORD* v13;
-  _QWORD v14[4];
-  _QWORD* v15;
-  _QWORD v16[4];
-  _QWORD* v17;
+  struct {
+    _QWORD v12[4];
+    _QWORD* v13;
+  } v12_;
+  struct {
+    _QWORD v14[4];
+    _QWORD* v15;
+  } v14_;
+  struct {
+    _QWORD v16[4];
+    _QWORD* v17;
+  } v16_;
   const char* v18;
 
   v2 = *(_QWORD*)(a1 + 336);
@@ -181,48 +190,48 @@ __int64 ProcObeliskDepositoryRideMenu_Unknown109(__int64 a1)
   if (((*(__int64 (**)(__int64))(*(_QWORD*)v4 + 480LL))(v4) & 1) != 0) {
     return 1;
   }
-  v16[2] = v5;
+  v16_.v16[2] = v5;
   v18 = "MID_ReleaselMenu_Confirm";
-  v15 = v14;
-  v13 = v12;
-  v16[0] = GameData_1fb7800;
-  v16[1] = v3;
-  v17 = v16;
-  v14[0] = GameData_1fb7880;
-  v12[0] = GameData_1fb7880;
-  v7 = GameRoutine_9d0620(v3, &v18, v16, v14, v12);
-  if (v13 == v12) {
+  v14_.v15 = v14_.v14;
+  v12_.v13 = v12_.v12;
+  v16_.v16[0] = GameData_1fb7800;
+  v16_.v16[1] = v3;
+  v16_.v17 = v16_.v16;
+  v14_.v14[0] = GameData_1fb7880;
+  v12_.v12[0] = GameData_1fb7880;
+  v7 = GameRoutine_9d0620(v3, &v18, v16_.v16, v14_.v14, v12_.v12);
+  if (v12_.v13 == v12_.v12) {
     v8 = 32;
   }
   else {
-    if (v13 == nullptr) {
+    if (v12_.v13 == nullptr) {
       goto LABEL_11;
     }
     v8 = 40;
   }
-  (*(void (**)(__int64))(*v13 + v8))((__int64)v13);
+  (*(void (**)(__int64))(*v12_.v13 + v8))((__int64)v12_.v13);
 
 LABEL_11:
-  if (v15 == v14) {
+  if (v14_.v15 == v14_.v14) {
     v9 = 32;
   }
   else {
-    if (v15 == nullptr) {
+    if (v14_.v15 == nullptr) {
       goto LABEL_16;
     }
     v9 = 40;
   }
-  (*(void (**)(__int64))(*v15 + v9))((__int64)v15);
+  (*(void (**)(__int64))(*v14_.v15 + v9))((__int64)v14_.v15);
 
 LABEL_16:
-  if (v17 == v16) {
+  if (v16_.v17 == v16_.v16) {
     v10 = 32;
     goto LABEL_20;
   }
-  if (v17 != nullptr) {
+  if (v16_.v17 != nullptr) {
     v10 = 40;
   LABEL_20:
-    (*(void (**)(__int64))(*v17 + v10))((__int64)v17);
+    (*(void (**)(__int64))(*v16_.v17 + v10))((__int64)v16_.v17);
   }
   v11 = (*(__int64 (**)(__int64))(*(_QWORD*)v5 + 560LL))(v5);
   GameRoutine_1a06b90(v7 + 1496, v11, 1);
@@ -245,7 +254,7 @@ __int64 ProcObeliskDepositoryRideMenu_Unknown139(_QWORD* a1)
   _BOOL8 v14;
   __int64 v16;
 
-  game_menu_BasicMenu_Unknown16defa0();
+  game_menu_BasicMenu_Unknown16defa0((__int64)a1);
   game_menu_BasicMenu_Unknown16dd9a0(a1);
   (*(void (**)(_QWORD*))(*a1 + 704LL))(a1);
   v2 = a1[29];
@@ -439,7 +448,7 @@ __int64 ProcObeliskDepositoryRideMenu_Unknown149(__int64 a1, __int64 a2,
   *(_BYTE*)(v10 + 82) = 1;
   *(_QWORD*)v10 = game_facility_anonymous_ObeliskDepositoryRideMenuItem_vtable;
   *(_QWORD*)(v10 + 8) = 0;
-  GameRoutine_9d0bc0();
+  GameRoutine_9d0bc0(v10);
   return v10;
 }
 
@@ -471,6 +480,7 @@ bool ProcObeliskDepositoryRideMenu_Unknown150(__int64 a1, _DWORD* a2,
     int v30;
     int v31;
     char v32;
+    char gap1D_[3];
   } v28_;
   struct {
     _QWORD v33[2];
@@ -478,52 +488,51 @@ bool ProcObeliskDepositoryRideMenu_Unknown150(__int64 a1, _DWORD* a2,
     int v35;
     int v36;
     char v37;
+    char gap1D_[3];
   } v33_;
-  struct {
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
     __int64 v38;
     int v39;
-  } v38_;
-  _QWORD** v40;
-  struct {
+    char gapc_[4];
+    _QWORD** v40;
     _QWORD* v41;
     __int64 v42;
     __int64 v43;
     __int64 v44;
     _BYTE* v45;
-  } v41_;
+  } v38_;
   struct {
     __int64 v46;
     int v47;
-  } v46_;
-  _QWORD** v48;
-  struct {
+    _QWORD** v48;
     _QWORD* v49;
     __int64 v50;
     __int64 v51;
     __int64 v52;
     _BYTE* v53;
-  } v49_;
+  } v46_;
 
   v3 = *(unsigned __int8*)(a1 + 200);
   v7 = (*(__int64 (**)(_DWORD*))(*(_QWORD*)a2 + 560LL))(a2);
   WORD1(v46_.v46) = 0;
   HIDWORD(v46_.v46) = 0;
-  v49_.v50 = 0;
-  v49_.v51 = 0;
-  v49_.v52 = 0;
-  v49_.v53 = nullptr;
-  v48 = &v49_.v49;
-  v49_.v49 = nullptr;
+  v46_.v50 = 0;
+  v46_.v51 = 0;
+  v46_.v52 = 0;
+  v46_.v53 = nullptr;
+  v46_.v48 = &v46_.v49;
+  v46_.v49 = nullptr;
   GameRoutine_930b90((__int64)&v46_.v46, v7);
   v8 = (*(__int64 (**)(_DWORD*))(*(_QWORD*)a3 + 560LL))(a3);
   WORD1(v38_.v38) = 0;
   HIDWORD(v38_.v38) = 0;
-  v41_.v42 = 0;
-  v41_.v43 = 0;
-  v41_.v44 = 0;
-  v41_.v45 = nullptr;
-  v40 = &v41_.v41;
-  v41_.v41 = nullptr;
+  v38_.v42 = 0;
+  v38_.v43 = 0;
+  v38_.v44 = 0;
+  v38_.v45 = nullptr;
+  v38_.v40 = &v38_.v41;
+  v38_.v41 = nullptr;
   GameRoutine_930b90((__int64)&v38_.v38, v8);
   if (BYTE3(v46_.v46) != 0) {
     v10 = game_UnitPool_Get_alt1((_BYTE*)&v46_.v46 + 3);
@@ -590,62 +599,62 @@ LABEL_6:
   v22 = GameHr_19efcc0(v33_.v33, v28_.v28);
   v38_.v38 = 0;
   v38_.v39 = 0;
-  if ((v41_.v43 & 1) != 0) {
-    *v41_.v45 = 0;
-    v41_.v44 = 0;
+  if ((v38_.v43 & 1) != 0) {
+    *v38_.v45 = 0;
+    v38_.v44 = 0;
   }
   else {
-    LOWORD(v41_.v43) = 0;
+    LOWORD(v38_.v43) = 0;
   }
-  GameRoutine_6e3b50_alt1((__int64)&v40, v41_.v41);
-  v41_.v41 = nullptr;
-  v41_.v42 = 0;
-  v40 = &v41_.v41;
-  if ((v41_.v43 & 1) != 0) {
-    v23 = v41_.v45;
-    if (v41_.v45 != nullptr) {
+  GameRoutine_6e3b50_alt1((__int64)&v38_.v40, v38_.v41);
+  v38_.v41 = nullptr;
+  v38_.v42 = 0;
+  v38_.v40 = &v38_.v41;
+  if ((v38_.v43 & 1) != 0) {
+    v23 = v38_.v45;
+    if (v38_.v45 != nullptr) {
       v24 = 128;
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
         v24 = 56;
       }
       nn_mem_StandardAllocator_Free_alt1(
-          *(_QWORD*)fw_memory_g_heap_manager_ptr + v24, (__int64)v41_.v45);
-      v23 = v41_.v41;
+          *(_QWORD*)fw_memory_g_heap_manager_ptr + v24, (__int64)v38_.v45);
+      v23 = v38_.v41;
     }
   }
   else {
     v23 = nullptr;
   }
-  GameRoutine_6e3b50_alt1((__int64)&v40, v23);
+  GameRoutine_6e3b50_alt1((__int64)&v38_.v40, v23);
   v46_.v46 = 0;
   v46_.v47 = 0;
-  if ((v49_.v51 & 1) != 0) {
-    *v49_.v53 = 0;
-    v49_.v52 = 0;
+  if ((v46_.v51 & 1) != 0) {
+    *v46_.v53 = 0;
+    v46_.v52 = 0;
   }
   else {
-    LOWORD(v49_.v51) = 0;
+    LOWORD(v46_.v51) = 0;
   }
-  GameRoutine_6e3b50_alt1((__int64)&v48, v49_.v49);
-  v49_.v49 = nullptr;
-  v49_.v50 = 0;
-  v48 = &v49_.v49;
-  if ((v49_.v51 & 1) != 0) {
-    v25 = v49_.v53;
-    if (v49_.v53 != nullptr) {
+  GameRoutine_6e3b50_alt1((__int64)&v46_.v48, v46_.v49);
+  v46_.v49 = nullptr;
+  v46_.v50 = 0;
+  v46_.v48 = &v46_.v49;
+  if ((v46_.v51 & 1) != 0) {
+    v25 = v46_.v53;
+    if (v46_.v53 != nullptr) {
       v26 = 128;
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
         v26 = 56;
       }
       nn_mem_StandardAllocator_Free_alt1(
-          *(_QWORD*)fw_memory_g_heap_manager_ptr + v26, (__int64)v49_.v53);
-      v25 = v49_.v49;
+          *(_QWORD*)fw_memory_g_heap_manager_ptr + v26, (__int64)v46_.v53);
+      v25 = v46_.v49;
     }
   }
   else {
     v25 = nullptr;
   }
-  GameRoutine_6e3b50_alt1((__int64)&v48, v25);
+  GameRoutine_6e3b50_alt1((__int64)&v46_.v48, v25);
   return v22;
 }
 
@@ -653,27 +662,29 @@ __int64 ProcObeliskDepositoryRideMenu_Unknown151(__int64 a1)
 {
   __int64 result;
   __int64 v2;
-  _QWORD v3[4];
-  _QWORD* v4;
+  struct {
+    _QWORD v3[4];
+    _QWORD* v4;
+  } v3_;
   int v5;
 
   v5 = 0;
-  v3[0] = GameData_1fb7ce8;
-  v3[1] = a1;
-  v4 = v3;
-  v3[2] = &v5;
-  GameRoutine_93cc20(*(_QWORD*)(GameData_21f42d0 + 8), v3);
-  result = (__int64)v4;
-  if (v4 == v3) {
+  v3_.v3[0] = GameData_1fb7ce8;
+  v3_.v3[1] = a1;
+  v3_.v4 = v3_.v3;
+  v3_.v3[2] = &v5;
+  GameRoutine_93cc20(*(_QWORD*)(GameData_21f42d0 + 8), v3_.v3);
+  result = (__int64)v3_.v4;
+  if (v3_.v4 == v3_.v3) {
     v2 = 32;
   }
   else {
-    if (v4 == nullptr) {
+    if (v3_.v4 == nullptr) {
       return result;
     }
     v2 = 40;
   }
-  return (*(__int64 (**)(__int64))(*v4 + v2))((__int64)v4);
+  return (*(__int64 (**)(__int64))(*v3_.v4 + v2))((__int64)v3_.v4);
 }
 
 __int64 ProcObeliskDepositoryRideMenu_Unknown152(__int64 a1)

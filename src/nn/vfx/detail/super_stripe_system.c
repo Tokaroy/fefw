@@ -706,7 +706,7 @@ LABEL_44:
       ++v99;
       v102 = v109 - (float)v110;
       v103 = v98 - 20;
-      v104 = vmlaq_n_f32(
+      v104 = vfmaq_n_f32(
           v101[4],
           vsubq_f32(*(float32x4_t*)(LANES128(v101[5]).n128_u64[1] + 64),
                     v101[4]),

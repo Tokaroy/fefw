@@ -52,7 +52,7 @@ __int64 GameRoutine_fdc080(__int64, __int64*);
 __int64 GameRoutine_fdc660(__int64, __int64*);
 __int64 GameRoutine_fe1260();
 __attribute__((swiftcall)) void GameSituation_906320(PSEUDO_X8, __int64,
-                                                     __int64*, __int64);
+                                                     __int64*);
 __int64 ProcInst_657850(__int64, __int64, const char*, char, __int64);
 __int64 SpecialSeqProcs_fdb330(__int64, __int64*);
 __int64 SpecialSeqProcs_fdba50(__int64, __int64*);
@@ -2236,10 +2236,9 @@ __int64 game_fd9d20(__int64 a1, __int64* a2, __int64 a3)
   v5 = *a2;
   v18_.v18[0] = 0;
   v18_.v18[1] = v5;
-  result =
-      X8CALL_X0(__int64, GameSituation_906320((void*)v18_.gap16_,
-                                              game_GameModeData_instance_ + 136,
-                                              v18_.v18, a3));
+  result = X8CALL_X0(__int64, GameSituation_906320(
+                                  (void*)v18_.gap16_,
+                                  game_GameModeData_instance_ + 136, v18_.v18));
   if (*(_WORD*)(v18_.v19 + 104) != 0) {
     v7 = **(const char***)(v18_.v19 + 112);
     if (GameRoutine_1a09d30(v7, "Sim") != 0) {

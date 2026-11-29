@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_15e6c00(_QWORD);
-__int64 GameRoutine_16ed000(void);
+__int64 GameRoutine_16ed000(_QWORD*);
 __int64 GameRoutine_16ed430(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_94efe0(_QWORD, _QWORD);
 extern __int64 (*GameData_1faf7f8[])();
@@ -117,14 +117,16 @@ __int64 ThermaeThermaeMenuItem_Unknown55(__int64 a1)
   int v9;
   __int64 v10;
   char v11;
-  _QWORD v13[4];
-  _QWORD* v14;
+  struct {
+    _QWORD v13[4];
+    _QWORD* v14;
+  } v13_;
   __int64 v15;
 
-  GameRoutine_16ed000();
-  v2 = v13;
-  v13[0] = GameData_1faf7f8;
-  v14 = v13;
+  GameRoutine_16ed000(a1);
+  v2 = v13_.v13;
+  v13_.v13[0] = GameData_1faf7f8;
+  v13_.v14 = v13_.v13;
   v3 = *(_QWORD*)GameData_212c6c0[0];
   if (*(_QWORD*)GameData_212c6c0[0] == 0) {
     v11 = 0;
@@ -150,25 +152,25 @@ __int64 ThermaeThermaeMenuItem_Unknown55(__int64 a1)
       v5 += 368;
       if (v5 == v6) {
         v11 = 0;
-        v2 = v13;
+        v2 = v13_.v13;
         goto LABEL_18;
       }
     }
   }
-  v2 = v13;
+  v2 = v13_.v13;
   v10 = 32;
   v11 = 0;
   if (v5 == v6 || v5 == 0) {
     goto LABEL_18;
   }
   v15 = v5;
-  v11 = GameRoutine_94efe0(v13, &v15);
-  v2 = v14;
-  if (v14 == v13) {
+  v11 = GameRoutine_94efe0(v13_.v13, &v15);
+  v2 = v13_.v14;
+  if (v13_.v14 == v13_.v13) {
     v10 = 32;
     goto LABEL_18;
   }
-  if (v14 != nullptr) {
+  if (v13_.v14 != nullptr) {
     v10 = 40;
   LABEL_18:
     (*(void (**)(_QWORD*))(*v2 + v10))(v2);
@@ -195,21 +197,27 @@ __int64 ThermaeThermaeMenuItem_15e69c0(__int64 a1)
   bool v16;
   __int64 v17;
   int v18;
-  _BYTE v20[92];
-  int v21;
-  int v22;
-  bool v23;
-  int v24;
-  int v25;
-  __int64 v26;
-  bool v27;
-  char v28;
-  _QWORD v29[2];
-  char v30;
-  int v31;
-  int v32;
-  char v33;
-  _QWORD* v34;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    _BYTE v20[92];
+    int v21;
+    int v22;
+    bool v23;
+    char gap65_[47];
+    int v24;
+    int v25;
+    __int64 v26;
+    bool v27;
+    char v28;
+  } v20_;
+  struct {
+    _QWORD v29[2];
+    char v30;
+    int v31;
+    int v32;
+    char v33;
+    _QWORD* v34;
+  } v29_;
   int v35;
 
   v1 = *(_QWORD*)(a1 + 8);
@@ -226,7 +234,7 @@ __int64 ThermaeThermaeMenuItem_15e69c0(__int64 a1)
     v5 = "MID_ThermaeMenu_Thermae_Part3_Help";
   }
   v6 = 999999;
-  v7 = GameRoutine_16ee370(v20, v4, v5);
+  v7 = GameRoutine_16ee370(v20_.v20, v4, v5);
   v8 = *(__int64**)(*GameData_212cc58[0] + 64);
   v9 = *(__int64**)(*GameData_212cc58[0] + 72);
   while (v8 != v9) {
@@ -242,51 +250,51 @@ __int64 ThermaeThermaeMenuItem_15e69c0(__int64 a1)
   if (game_GameModeData_instance_ != 0) {
     v11 = *(_DWORD*)(game_GameModeData_instance_ + 72);
   }
-  v21 = 0;
-  v22 = v6;
-  v23 = v11 < v6;
+  v20_.v21 = 0;
+  v20_.v22 = v6;
+  v20_.v23 = v11 < v6;
   v12 = (unsigned int)GameRoutine_94af40(v7);
-  v34 = nullptr;
-  GameRoutine_15e7650(v20, v12, v29);
+  v29_.v34 = nullptr;
+  GameRoutine_15e7650(v20_.v20, v12, v29_.v29);
   v35 = 0;
   v13 = *(_QWORD*)(game_UnitListSet_instance_ + 24);
-  v34 = v29;
-  v29[0] = GameData_212ddf8[0] + 16;
-  v29[1] = &v35;
-  GameRoutine_145e440(v13, v29, 2);
-  v14 = (__int64)v34;
-  if (v34 == v29) {
+  v29_.v34 = v29_.v29;
+  v29_.v29[0] = GameData_212ddf8[0] + 16;
+  v29_.v29[1] = &v35;
+  GameRoutine_145e440(v13, v29_.v29, 2);
+  v14 = (__int64)v29_.v34;
+  if (v29_.v34 == v29_.v29) {
     v15 = 32;
   }
   else {
-    if (v34 == nullptr) {
+    if (v29_.v34 == nullptr) {
       goto LABEL_20;
     }
     v15 = 40;
   }
-  v14 = (*(__int64 (**)(void*))(*v34 + v15))(v34);
+  v14 = (*(__int64 (**)(void*))(*v29_.v34 + v15))(v29_.v34);
 
 LABEL_20:
   if ((v12 & 0x40) != 0) {
-    v24 = v35;
-    v25 = 2;
+    v20_.v24 = v35;
+    v20_.v25 = 2;
   }
   v16 = (GameRoutine_94af40(v14) & 2) != 0;
   v17 = GameRoutine_143de80(7);
-  v27 = v16;
-  v28 = 0;
-  v26 = v17;
+  v20_.v27 = v16;
+  v20_.v28 = 0;
+  v20_.v26 = v17;
   v18 = (*(__int64 (**)(_QWORD))(**(_QWORD**)(a1 + 8) + 192LL))(
       *(_QWORD*)(a1 + 8));
-  v33 = 0;
-  v34 = nullptr;
-  v29[0] = "Tutorial";
-  v29[1] = "MID_KeyHelp_Tutorial";
-  v30 = 1;
-  v31 = 10;
-  v32 = v18;
-  GameRoutine_16ef210(v20, v29);
-  return GameRoutine_16ee520(v20);
+  v29_.v33 = 0;
+  v29_.v34 = nullptr;
+  v29_.v29[0] = "Tutorial";
+  v29_.v29[1] = "MID_KeyHelp_Tutorial";
+  v29_.v30 = 1;
+  v29_.v31 = 10;
+  v29_.v32 = v18;
+  GameRoutine_16ef210(v20_.v20, v29_.v29);
+  return GameRoutine_16ee520(v20_.v20);
 }
 
 _QWORD* ThermaeThermaeMenuItem_15e6c00(__int64 a1)

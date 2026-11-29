@@ -168,8 +168,7 @@ void __attribute__((noreturn)) GameRoutine_cf38d0(void);
 __int64 GameRoutine_cf5c00(_QWORD);
 void __attribute__((noreturn)) GameRoutine_cfa280(void);
 __int64 GameRoutine_cfa2a0(_QWORD);
-__int64 GameRoutine_cfa2a0_alt1(__int64,
-                                long double) __asm__("GameRoutine_cfa2a0");
+__int64 GameRoutine_cfa2a0_alt1(__int64, float) __asm__("GameRoutine_cfa2a0");
 __int64 GameRoutine_d0e440(_QWORD, _QWORD);
 void __attribute__((noreturn)) GameRoutine_d13cc0(void);
 __int64 GameRoutine_d14340(_QWORD, _QWORD);
@@ -358,7 +357,7 @@ __int64 GameHr_ce68a0(__int64 result)
             v4 = *(float*)(v3 + 104) - v5;
           }
           else {
-            if (v4 >= 0.0) {
+            if (!(v4 < 0.0)) {
               goto LABEL_15;
             }
             GameRoutine_ce69c0(v3, v2, 0x0.0p+0f);
@@ -7968,7 +7967,6 @@ __int64 GameHr_d242c0(__int64* a1, __int64 a2, __int64 a3, __int64 a4,
   __int64 v19;
   __int64 v20;
   __int64 v21;
-  char v22;
 
   v5 = *(_DWORD*)(a2 + 376);
   if (v5 == 0 || v5 == 5) {
@@ -8024,12 +8022,13 @@ __int64 GameHr_d242c0(__int64* a1, __int64 a2, __int64 a3, __int64 a4,
         v19 = a2;
         v20 = a3;
         v21 = a4;
-        v22 = GameRoutine_d24440(1.0, result, a2, (float32x4_t*)a3,
-                                 (float32x4_t*)a4, v17);
+        // x0 is not read, it carries the previous result into the next call.
+        result = GameRoutine_d24440(1.0, result, a2, (float32x4_t*)a3,
+                                    (float32x4_t*)a4, v17);
         a2 = v19;
         a3 = v20;
         a4 = v21;
-        if ((v22 & 1) != 0) {
+        if ((result & 1) != 0) {
           return 1;
         }
       }
@@ -12115,9 +12114,11 @@ __int64 GameHr_d35d20(__int64 a1, __int64* a2)
   }
   else {
     if ((*(_BYTE*)a1 & 1) != 0) {
-      GameRoutine_64dde0((__int64*)a1,
-                         (*((_QWORD*)((unsigned __int8*)(a2)) + 2)),
-                         (*((_QWORD*)((unsigned __int8*)(a2)) + 1)));
+      // assign(data(), size()) of a string that may be short.
+      GameRoutine_64dde0(
+          (__int64*)a1, (*(_BYTE*)a2 & 1) != 0 ? a2[2] : (__int64)a2 + 1,
+          (*(_BYTE*)a2 & 1) != 0 ? a2[1]
+                                 : (__int64)(*(unsigned __int8*)a2 >> 1));
     }
     else if ((*(_BYTE*)a2 & 1) != 0) {
       GameRoutine_64df20(a1, a2[2], a2[1]);
@@ -12133,8 +12134,10 @@ __int64 GameHr_d35d20(__int64 a1, __int64* a2)
     v7 = *(_BYTE*)(a1 + 32);
     *(_DWORD*)(a1 + 24) = *((_DWORD*)a2 + 6);
     if ((v7 & 1) != 0) {
-      GameRoutine_64dde0(v6, (*((_QWORD*)((unsigned __int8*)(a2)) + 6)),
-                         (*((_QWORD*)((unsigned __int8*)(a2)) + 5)));
+      GameRoutine_64dde0(v6, (a2[4] & 1) != 0 ? a2[6] : (__int64)a2 + 33,
+                         (a2[4] & 1) != 0
+                             ? a2[5]
+                             : (__int64)(*(unsigned __int8*)(a2 + 4) >> 1));
     }
     else if ((a2[4] & 1) != 0) {
       GameRoutine_64df20(v6, a2[6], a2[5]);
@@ -13542,7 +13545,7 @@ __int64 GameHr_d3d630(_QWORD* a1, __int64* a2, __int64 a3, int a4)
   }
   if (0xCCCCCCCCCCCCCCCDLL * ((__int64)(a1[1] - *a1) >> 4) >= 0x40) {
     v7 = a4;
-    v8 = GameRoutine_d3d960((*a1), v12);
+    v8 = GameRoutine_d3d960(*a1, a1[1]);
     GameRoutine_d3d7a0(a1, v8, a1[1]);
     a4 = v7;
   }

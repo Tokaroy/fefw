@@ -10,7 +10,7 @@ __int64* SpineModel_64dde0(__int64*, __int64, unsigned __int64);
 __int64 Components_a870e0(__int64*, char);
 __int64 GameRoutine_a83fa0(_QWORD*, __int64, unsigned __int64);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
-__int64 game_809dc0(__int64, _QWORD*, __n128);
+__int64 game_809dc0(__int64, _QWORD*, float);
 __int64 game_GameView_Update();
 __int64 game_GetHero(unsigned __int8);
 __int64 memcpy(__int64, __int64, unsigned __int64);
@@ -367,7 +367,7 @@ LABEL_31:
   *(_BYTE*)(a1 + 42) = v35;
   if (v35 == 1 && game_ProcFadeView_instance_ != 0) {
     PSEUDO_LOW_LANE128(v18, n128_u64, 0);
-    game_809dc0(game_ProcFadeView_instance_, GameData_212c960, v18),
+    game_809dc0(game_ProcFadeView_instance_, GameData_212c960, *(float*)&v18),
         v24 = COERCE_AS(__typeof__(v24),
                         PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
   }

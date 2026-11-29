@@ -322,13 +322,13 @@ void Popup2D_Unknown2(__int64 a1)
           goto LABEL_12;
         }
         v11 = v11 + v19;
-        if (v11 <= 0x0.0p+0f) {
+        if (!(v11 > 0x0.0p+0f)) {
           goto LABEL_12;
         }
       }
       else {
         v11 = v11 - v19;
-        if (v11 >= 0x0.0p+0f) {
+        if (!(v11 < 0x0.0p+0f)) {
           goto LABEL_12;
         }
       }
@@ -350,7 +350,7 @@ LABEL_12:
   if (v12 != 0) {
     *(_DWORD*)(a1 + 56) = v12;
   }
-  if (*(float*)(a1 + 12) <= 0x0.0p+0f) {
+  if (!(*(float*)(a1 + 12) > 0x0.0p+0f)) {
     *(_DWORD*)(a1 + 56) = 0;
     return;
   }

@@ -55,6 +55,8 @@ __int64 fw_text_String_CopyTerminated(__int64*, __int64, unsigned __int64);
 __int64 fw_text_String_CopyTerminated_alt1(_QWORD, _QWORD, _QWORD) __asm__(
     "fw_text_String_CopyTerminated");
 __int64 game_809dc0(_QWORD, _QWORD, long double);
+void game_809dc0_alt1(__int64, float32x4_t*, float) __asm__("game_809dc0");
+void game_809ba0(__int64, float);
 __int64 game_810d20(__int64, float);
 __int64 game_HashString(__int64 result);
 __int64 game_HashString32(_QWORD);
@@ -166,6 +168,7 @@ __int64 game_evt_demo_1153ca0_alt1(__int64 a1,
 __int64 game_evt_demo_11542a0(__int64 a1);
 __int64 game_evt_demo_1154340(__int64 a1);
 __int64 game_evt_demo_11545e0(__int64 a1);
+__int64 game_evt_demo_1155100(__int64 a1, float32x4_t a2);
 __int64 game_evt_demo_1155290(__int64 a1, long double a2);
 __int64 game_evt_demo_11553e0(__int64 a1, long double a2);
 __int64 game_evt_demo_1155700(__int64 a1);
@@ -2671,6 +2674,76 @@ LABEL_174:
         *(_QWORD*)fw_memory_g_heap_manager_ptr + v70, (_QWORD)(v78_.v80));
   }
   return (unsigned int)v5;
+}
+
+// Fades to the color in a2. The time comes from the string at a1 + 120 and
+// defaults to half a second.
+__int64 game_evt_demo_1155100(__int64 a1, float32x4_t a2)
+{
+  int v2;
+  unsigned __int8* v3;
+  unsigned __int64 v4;
+  char* v5;
+  float v6;
+  unsigned __int64 v7;
+  float32x4_t v8;
+  __int64 v9;
+
+  if ((*GameData_212d460[0] == 0 ||
+       (*(_BYTE*)(*GameData_212d460[0] + 206) & 1) == 0) &&
+      game_ProcGameSkipView_instance_ != 0 &&
+      *(_BYTE*)(game_ProcGameSkipView_instance_ + 152) == 3) {
+    v2 = *(_DWORD*)(game_ProcGameSkipView_instance_ + 156);
+    if ((((v2 & 8) != 0 ? 2 : 3) & v2) == 0) {
+      return 0;
+    }
+  }
+  v3 = *(unsigned __int8**)(a1 + 120);
+  v4 = (*v3 & 1) != 0 ? *((_QWORD*)v3 + 1) : *v3 >> 1;
+  if (v4 != 0) {
+    v5 = nullptr;
+    v6 = strtof_alt3((*v3 & 1) != 0 ? *((const char**)v3 + 2)
+                                    : (const char*)v3 + 1,
+                     (__int64)&v5);
+    if (*v5 != 0 && (*v5 != 'f' || v5[1] != 0)) {
+      v6 = 0.5f;
+    }
+  }
+  else {
+    v6 = 0.5f;
+  }
+  v8 = a2;
+  if (*(_DWORD*)(a1 + 144) != 0) {
+    if (game_ProcFadeView_instance_ != 0) {
+      v7 = game_ProcFadeView_instance_ +
+           ((unsigned __int64)*(unsigned __int8*)(game_ProcFadeView_instance_ +
+                                                  480)
+            << 6);
+      if (*(float*)(v7 + 172) != *(float*)(v7 + 168)) {
+        return 3;
+      }
+    }
+    v9 = GameData_22336e0;
+    if (v9 == 0) {
+      return 0;
+    }
+    if (*(_BYTE*)(v9 + 552) == 1) {
+      *(_BYTE*)(v9 + 552) = 0;
+      game_evt_demo_114e4a0(v9);
+    }
+    return 0;
+  }
+  if (game_ProcFadeView_instance_ != 0) {
+    game_809dc0_alt1(game_ProcFadeView_instance_, &v8, 0.0f);
+    if (game_ProcFadeView_instance_ != 0) {
+      game_809ba0(game_ProcFadeView_instance_, v6);
+    }
+  }
+  v9 = GameData_22336e0;
+  if (v9 != 0) {
+    game_evt_demo_114e840(v9);
+  }
+  return 3;
 }
 
 __int64 game_evt_demo_1155290(__int64 a1, long double a2)

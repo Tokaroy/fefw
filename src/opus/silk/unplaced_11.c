@@ -155,23 +155,26 @@ __int64 opus_silk_46a80(char* a1, __int16* a2, __int16* a3, __int64 a4, int a5,
   opus_silk_47020(a2, v9, v10);
   v13 = *a3;
   v14 = 4LL * *a3;
-  v15 = (char*)&v108_.v108 - ((v14 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+  v15 = (char*)__builtin_alloca((v14 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt((__int64)v15, 0, v14);
   v16 = *((_QWORD*)a3 + 1);
   v17 = *((_QWORD*)a3 + 2);
   v18 = a3[1];
   v108_.v115 = a2;
   opus_silk_45cc0((__int64)v15, (__int64)a2, v16, v17, v13, v18);
-  v19 = (_DWORD*)((char*)&v108_.v108 -
-                  ((4LL * (int)v12 + 15) & 0xFFFFFFFFFFFFFFF0LL));
+  v19 = (_DWORD*)((char*)__builtin_alloca((4LL * (int)v12 + 15) &
+                                          0xFFFFFFFFFFFFFFF0LL));
   memset_plt((__int64)v19, 0, 4LL * (int)v12);
   v20 = *a3;
   v108_.v120 = v19;
   opus_silk_586e0((__int64)v15, v19, v20, v12);
+  // A third buffer the size of the second, Hex-Rays merged the two.
+  v19 = (_DWORD*)((char*)__builtin_alloca((4LL * (int)v12 + 15) &
+                                          0xFFFFFFFFFFFFFFF0LL));
   memset_plt((__int64)v19, 0, 4LL * (int)v12);
   v21 = 16 * (int)v12;
-  v22 = &(&v108_.v108)[v21 / 0xFFFFFFFFFFFFFFF8LL];
-  memset_plt((__int64)&(&v108_.v108)[v21 / 0xFFFFFFFFFFFFFFF8LL], 0, v21);
+  v22 = (char**)__builtin_alloca(v21);
+  memset_plt((__int64)v22, 0, v21);
   v108_.v109 = v12;
   if ((int)v12 >= 1) {
     v23 = 0;
@@ -377,6 +380,8 @@ __int64 opus_silk_46a80(char* a1, __int16* a2, __int16* a3, __int64 a4, int a5,
   *v108_.v108 = v108_.v120[v124_.v125[0]];
   memcpy_plt((__int64)(v105 + 1), v106, a3[1]);
   silk_NLSF_decode(v108_.v115, v104, (__int64)a3);
+  // With a zero count every buffer is empty and the original reads what sits
+  // at sp, so fuzzed runs with one compare frame garbage.
   return (unsigned int)*v19;
 }
 

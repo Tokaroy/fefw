@@ -35,7 +35,7 @@ __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate_alt1(__int64, __int64, __int64,
                                             unsigned int);
 
-__int64 game_809dc0(__int64, _QWORD*, __n128);
+__int64 game_809dc0(__int64, _QWORD*, float);
 
 __int64 game_GameVariableTable_Find(_QWORD, _QWORD);
 
@@ -435,7 +435,7 @@ void game_proc_104cf00(__int64 a1, __n128 a2)
       LANES128(a2).n128_u64[0] = 0;
       v7 = GameData_212c960;
     }
-    game_809dc0(v4, v7, a2);
+    game_809dc0(v4, v7, *(float*)&a2);
   }
   CmdBtlSkipInput_1006910(v3);
   v26_.v26 = 0;
@@ -571,20 +571,22 @@ __int64 game_proc_14c46a0(__int64 result, char a2)
   __int64* v29;
   _QWORD* v30;
   __int64 v31;
-  __int64 v32;
-  void* v33;
+  struct {
+    __int64 v32;
+    void* v33;
+  } v32_;
 
   v3 = result;
   if (game_GameModeData_instance_ != 0 &&
       *(_DWORD*)(game_GameModeData_instance_ + 60) == 3) {
     return result;
   }
-  v33 = &GameData_1ab570b;
+  v32_.v33 = &GameData_1ab570b;
   result = game_HashString(&GameData_1ab570b);
-  v32 = result;
+  v32_.v32 = result;
   if (game_GameModeData_instance_ != 0) {
     result = game_GameVariableTable_Find(
-        *(_QWORD*)(game_GameModeData_instance_ + 48), &v32);
+        *(_QWORD*)(game_GameModeData_instance_ + 48), &v32_.v32);
     if (result != 0 && *(_DWORD*)(result + 32) != 0) {
       return result;
     }
@@ -791,14 +793,14 @@ LABEL_13:
     *(_QWORD*)(v19 + 152) = 0;
     *(_QWORD*)(v19 + 192) = 0;
     GameData_224ecd0 = v19;
-    v33 = &GameData_1acc6e7;
+    v32_.v33 = &GameData_1acc6e7;
     *(_QWORD*)v19 = game_gmap_anonymous_ProcGmapGateSeq_vtable;
     v22 = game_HashString(&GameData_1acc6e7);
     v23 = game_GameModeData_instance_;
-    v32 = v22;
+    v32_.v32 = v22;
     if (game_GameModeData_instance_ != 0) {
       v24 = game_GameVariableTable_Find(
-          *(_QWORD*)(game_GameModeData_instance_ + 48), &v32);
+          *(_QWORD*)(game_GameModeData_instance_ + 48), &v32_.v32);
       if (v24 != 0) {
         v23 = *(_DWORD*)(v24 + 32);
       }

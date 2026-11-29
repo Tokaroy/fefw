@@ -3596,11 +3596,13 @@ __int64 TaskPassNodes_b954b0(__int64 result, __int64* a2, __int64 a3,
   __int64 v23;
   __int64 v24;
   __int64 v25;
-  _QWORD v26[2];
-  __int64 v27;
+  struct {
+    _QWORD v26[2];
+    __int64 v27;
+  } v26_;
 
   v4 = *(unsigned __int8*)(a4 + 117);
-  v27 = a3;
+  v26_.v27 = a3;
   if (v4 == 1) {
     v6 = *a2;
     v5 = a2[1];
@@ -3627,7 +3629,7 @@ __int64 TaskPassNodes_b954b0(__int64 result, __int64* a2, __int64 a3,
     *(_QWORD*)(v11 + 160) = v11 + 128;
     strcpy((char*)(v11 + 9), "DepthPass");
     *(_QWORD*)(v11 + 128) = GameData_1fca438;
-    *(_QWORD*)(v11 + 136) = &v27;
+    *(_QWORD*)(v11 + 136) = &v26_.v27;
     *(_QWORD*)(v11 + 176) = GameData_1fca4c8;
     v13 = (__int64*)a2[1];
     v12 = a2[2];
@@ -3682,11 +3684,11 @@ __int64 TaskPassNodes_b954b0(__int64 result, __int64* a2, __int64 a3,
     }
     a2[1] = v14;
     v25 = *(_QWORD*)(v14 - 8);
-    v26[0] = a2;
-    v26[1] = v25;
-    result =
-        (*(__int64 (**)(__int64, _QWORD*))(*(_QWORD*)v25 + 16LL))(v25, v26);
-    *(_QWORD*)(v27 + 8) =
+    v26_.v26[0] = a2;
+    v26_.v26[1] = v25;
+    result = (*(__int64 (**)(__int64, _QWORD*))(*(_QWORD*)v25 + 16LL))(
+        v25, v26_.v26);
+    *(_QWORD*)(v26_.v27 + 8) =
         *(_QWORD*)(*(_QWORD*)(*a2 + ((v5 - v6) & 0x7FFFFFFF8LL)) + 112LL);
   }
   return result;
@@ -7263,23 +7265,24 @@ _QWORD* TaskPassNodes_ba3910(__int64 a1, __int64 a2)
   struct __attribute__((packed, aligned(16))) {
     _QWORD v15[2];
     int v16;
+    int v17;
+    char v18;
+    __int16 v19;
+    char gap27_[5];
+    __int64 v20;
+    __int64 v21;
   } v15_;
-  int v17;
-  char v18;
-  __int16 v19;
-  __int64 v20;
-  __int64 v21;
 
   v2 = *(_QWORD*)(a1 + 240);
-  v19 = 0;
+  v15_.v19 = 0;
   v15_.v15[0] = a2;
   v15_.v15[1] = 0x100000001LL;
   v15_.v16 = 0;
-  v18 = 1;
-  v17 = 10;
+  v15_.v18 = 1;
+  v15_.v17 = 10;
   v4 = *(_QWORD*)(*(_QWORD*)v2 + 552LL);
-  v20 = *(_QWORD*)(*(_QWORD*)v2 + 360LL);
-  v21 = *(_QWORD*)(v4 + 16);
+  v15_.v20 = *(_QWORD*)(*(_QWORD*)v2 + 360LL);
+  v15_.v21 = *(_QWORD*)(v4 + 16);
   GameRoutine_53c20_alt1((void*)((__int64*)&v14), (__int64)v15_.v15);
   v5 = (__int64)v14;
   result = *(_QWORD**)(v2 + 8);
@@ -10348,10 +10351,12 @@ __int64 TaskPassNodes_bb0230(__int64 a1, __int64* a2, __int64 a3)
   __int64 v19;
   __int64 v20;
   __int64 v21;
-  _QWORD v23[2];
-  __int64 v24;
+  struct {
+    _QWORD v23[2];
+    __int64 v24;
+  } v23_;
 
-  v24 = a3;
+  v23_.v24 = a3;
   v3 = *((_DWORD*)a2 + 24);
   v6 = (_QWORD*)fw_memory_g_heap_manager_ptr;
   v7 = fw_memory_HeapManager_Allocate(*(_QWORD*)fw_memory_g_heap_manager_ptr,
@@ -10371,7 +10376,7 @@ __int64 TaskPassNodes_bb0230(__int64 a1, __int64* a2, __int64 a3)
   *(_QWORD*)(v7 + 144) = GameData_1fce590;
   *(_QWORD*)(v7 + 152) = a1;
   strcpy((char*)(v7 + 9), "LocalShadowPass");
-  *(_QWORD*)(v7 + 104) = &v24;
+  *(_QWORD*)(v7 + 104) = &v23_.v24;
   v9 = (__int64*)a2[1];
   v8 = a2[2];
   *(_QWORD*)(v7 + 176) = v7 + 144;
@@ -10425,9 +10430,10 @@ __int64 TaskPassNodes_bb0230(__int64 a1, __int64* a2, __int64 a3)
   }
   a2[1] = v10;
   v21 = *(_QWORD*)(v10 - 8);
-  v23[0] = a2;
-  v23[1] = v21;
-  return (*(__int64 (**)(__int64, _QWORD*))(*(_QWORD*)v21 + 16LL))(v21, v23);
+  v23_.v23[0] = a2;
+  v23_.v23[1] = v21;
+  return (*(__int64 (**)(__int64, _QWORD*))(*(_QWORD*)v21 + 16LL))(v21,
+                                                                   v23_.v23);
 }
 
 __int64 TaskPassNodes_bb0980(__int64 a1, __int64** a2, __int64 a3)
@@ -12214,8 +12220,9 @@ __int64 TaskPassNodes_bbec30(__int64 a1, _QWORD** a2, _QWORD* a3)
   v19_.v22 = v14;
   *(float*)(*(__int64 (**)(__int64))(*(_QWORD*)v15 + 56LL))(v15) = v14;
   (*(void (**)(__int64))(*(_QWORD*)v15 + 64LL))(v15);
-  // The third argument is whatever x2 holds here, b49250 never reads it.
-  return ResourceBuilder_b49250(v8, v9, 0, a3, (__int64)&v19_);
+  // b49250 never reads x2, the original leaves the slot call's x2 there.
+  return ResourceBuilder_b49250(v8, v9, PSEUDO_REGISTER(__int64, "x2", "=r"),
+                                a3, (__int64)&v19_);
 }
 
 __int64 TaskPassNodes_bbef70(__int64 result, __int64 a2, __int64 a3)
@@ -12758,20 +12765,23 @@ __int64 TaskPassNodes_bc1d20(__int64 a1, _QWORD** a2, _QWORD* a3)
   int32x4_t v15;
   int32x4_t v16;
   int32x4_t v17;
-  _QWORD v19[2];
-  char v20;
-  unsigned int v21;
-  char v22;
+  struct {
+    _QWORD v19[2];
+    char v20;
+    unsigned int v21;
+    char v22;
+    char gap25_[3];
+  } v19_;
 
   v3 = *(_QWORD*)(a1 + 8);
   v4 = *a2;
   v5 = a2[1];
-  v19[0] = 0x43800000780LL;
-  v21 = 0x80000000;
+  v19_.v19[0] = 0x43800000780LL;
+  v19_.v21 = 0x80000000;
   v7 = *(_QWORD*)(v3 + 16);
-  v19[1] = 0x40000;
-  v20 = 1;
-  v22 = 1;
+  v19_.v19[1] = 0x40000;
+  v19_.v20 = 1;
+  v19_.v22 = 1;
   LODWORD(v3) = *(_DWORD*)(v7 + 56);
   v8 = (int)v3 < -1;
   v9 = ((_BYTE)v3 + 1) & 1;
@@ -12791,7 +12801,7 @@ __int64 TaskPassNodes_bc1d20(__int64 a1, _QWORD** a2, _QWORD* a3)
   v11[1] = vzip2q_s32(v15, v17);
   v11[2] = vzip1q_s32(v16, vzip2q_s32(v12, v14));
   (*(void (**)(__int64))(*(_QWORD*)v10 + 64LL))(v10);
-  return gfxa_b60140(v7, v4, v5, a3, (__int64)v19);
+  return gfxa_b60140(v7, v4, v5, a3, (__int64)v19_.v19);
 }
 
 __int64 TaskPassNodes_bc1f10(__int64 a1, _QWORD** a2, __int64 a3)
@@ -12820,20 +12830,25 @@ __int64 TaskPassNodes_bc2070(__int64 a1, _QWORD** a2, _QWORD* a3)
   int32x4_t v15;
   int32x4_t v16;
   int32x4_t v17;
-  _QWORD v19[2];
-  char v20;
-  char v21;
-  char v22;
+  struct {
+    _QWORD v19[2];
+    char v20;
+    char gap17_[3];
+    char v21;
+    char gap21_[3];
+    char v22;
+    char gap25_[3];
+  } v19_;
 
   v3 = *(_QWORD*)(a1 + 8);
   v4 = *a2;
   v5 = a2[1];
-  v21 = 0;
-  v22 = 0;
-  v19[0] = 0x43800000780LL;
+  v19_.v21 = 0;
+  v19_.v22 = 0;
+  v19_.v19[0] = 0x43800000780LL;
   v7 = *(_QWORD*)(v3 + 16);
-  v19[1] = 0x10000;
-  v20 = 1;
+  v19_.v19[1] = 0x10000;
+  v19_.v20 = 1;
   LODWORD(v3) = *(_DWORD*)(v7 + 56);
   v8 = (int)v3 < -1;
   v9 = ((_BYTE)v3 + 1) & 1;
@@ -12853,7 +12868,7 @@ __int64 TaskPassNodes_bc2070(__int64 a1, _QWORD** a2, _QWORD* a3)
   v11[1] = vzip2q_s32(v15, v17);
   v11[2] = vzip1q_s32(v16, vzip2q_s32(v12, v14));
   (*(void (**)(__int64))(*(_QWORD*)v10 + 64LL))(v10);
-  return gfxa_b60140(v7, v4, v5, a3, (__int64)v19);
+  return gfxa_b60140(v7, v4, v5, a3, (__int64)v19_.v19);
 }
 
 __int64 TaskPassNodes_bc2360(__int64 a1, __int64 a2, _QWORD* a3, __int64 a4)

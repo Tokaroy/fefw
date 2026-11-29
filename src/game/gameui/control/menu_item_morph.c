@@ -16,7 +16,7 @@ __int64 GameRoutine_18bc9c0(__int64, _DWORD*);
 __int64 GameRoutine_6ed030(_QWORD);
 __int64 LayoutAccessor_1562cf0(_QWORD, _QWORD);
 __int64 game_Unit_GetJob(_QWORD);
-__int64 game_gameui_Util_GetMorphRage(void);
+__int64 game_gameui_Util_GetMorphRage(_QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 __int64 std___1___shared_weak_count_lock(_QWORD);
@@ -515,7 +515,7 @@ LABEL_36:
   else {
     v31 = 0;
   }
-  v10 = (_DWORD*)game_gameui_Util_GetMorphRage();
+  v10 = (_DWORD*)game_gameui_Util_GetMorphRage(v2, v30);
   *(_DWORD*)(*(_QWORD*)(a1 + 1080) + 48LL) = *(_DWORD*)(a1 + 1112);
   *(_DWORD*)(*(_QWORD*)(a1 + 1080) + 24LL) = *v20;
   *(_QWORD*)(*(_QWORD*)(a1 + 1080) + 32LL) = v30;

@@ -537,6 +537,9 @@ void GameHr_c06d00(__int64 a1, __int64 a2, __int64 a3, int a4)
         else {
           v38 = nullptr;
         }
+        // The original keeps the null path, clang takes the argument as
+        // nonnull.
+        __asm__("" : "+r"(v38));
         v39 = strlen(v38);
         if (v39 >= 0xFFFFFFFFFFFFFFF7LL) {
         LABEL_228:
@@ -713,6 +716,9 @@ void GameHr_c06d00(__int64 a1, __int64 a2, __int64 a3, int a4)
         else {
           v73 = nullptr;
         }
+        // The original keeps the null path, clang takes the argument as
+        // nonnull.
+        __asm__("" : "+r"(v73));
         v74 = strlen(v73);
         if (v74 >= 0xFFFFFFFFFFFFFFF7LL) {
           goto LABEL_228;

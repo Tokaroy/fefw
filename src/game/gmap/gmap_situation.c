@@ -8,7 +8,7 @@ __int64 GameRoutine_1544c00(_QWORD, _QWORD);
 __int64 GameRoutine_827070(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_82e5c0(unsigned __int8);
 __int64 GameRoutine_9724a0(void);
-__int64 GameRoutine_ae3e80(_QWORD, _QWORD);
+__int64 GameRoutine_ae3e80(_QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_GameVariableTable_Find(_QWORD, _QWORD);
 __int64 game_GetHero(_QWORD);
@@ -5027,7 +5027,7 @@ bool GmapSituation_14dbd80(__int64 a1, __int64 a2)
   __int64 v9;
   _QWORD v11[2];
 
-  v2 = GameRoutine_ae3e80(a1, a2);
+  v2 = GameRoutine_ae3e80(a1);
   v3 = v2;
   if (v2 != 0) {
     GameRoutine_1544c00(*(_QWORD*)(*(_QWORD*)GameData_212d740[0] + 8LL), v2);

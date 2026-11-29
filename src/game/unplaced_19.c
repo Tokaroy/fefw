@@ -2918,7 +2918,7 @@ __int64 game_10d4680(__int64 a1)
   v8 = v5 * v7;
   *(float*)(*(_QWORD*)v4 + 156LL) = v8;
   v9 = *(float*)(a1 + 40);
-  if (v9 >= 0x0.0p+0f) {
+  if (!(v9 < 0x0.0p+0f)) {
     v10 = (float)(*(float*)(v6 + 160) * 0x1.0aef000000000p+4f) /
           0x1.f400000000000p+9f;
     v11 = *(float*)(a1 + 24);
@@ -2956,7 +2956,7 @@ __int64 game_10d4680(__int64 a1)
   }
   else {
     v20 = v19 + fmaxf(*(float*)(a1 + 28), 0x0.0p+0f);
-    if (v20 >= v17) {
+    if (!(v20 < v17)) {
     LABEL_20:
       v18 = *(float*)(a1 + 12);
       goto LABEL_26;

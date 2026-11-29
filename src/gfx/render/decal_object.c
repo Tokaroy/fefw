@@ -425,16 +425,16 @@ __int64 DecalObject_Unknown2(__int64 a1)
       vqtbl1_s8(v27, COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
   *(int8x8_t*)&LANES128(v26).n128_i8[8] =
       vqtbl1_s8(v25, COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
-  v34 = vmulq_f32(v21, vmlsq_f32(vmulq_f32(v28, v32), v26, v30));
-  v35 = vmulq_f32(v21, vmlsq_f32(vmulq_f32(v30, v33), v32, v31));
-  v36 = vmulq_f32(v21, vmlsq_f32(vmulq_f32(v26, v31), v33, v28));
+  v34 = vmulq_f32(v21, vfmsq_f32(vmulq_f32(v28, v32), v30, v26));
+  v35 = vmulq_f32(v21, vfmsq_f32(vmulq_f32(v30, v33), v31, v32));
+  v36 = vmulq_f32(v21, vfmsq_f32(vmulq_f32(v26, v31), v28, v33));
   v37 = vbicq_s8(v34, v20);
   v38 = vbicq_s8(v35, v20);
   v39 =
-      vmlsq_lane_f32(vmulq_n_f32(vnegq_f32(v34), LANES128(v9).n128_f32[0]), v35,
+      vfmsq_lane_f32(vmulq_n_f32(vnegq_f32(v34), LANES128(v9).n128_f32[0]), v35,
                      COERCE_AS(float32x2_t, LANES128(v9).n128_u64[0]), 1);
   v40 = vbicq_s8(v36, v20);
-  v41 = vbicq_s8(vmlsq_laneq_f32(v39, v36, v9, 2), v20);
+  v41 = vbicq_s8(vfmsq_laneq_f32(v39, v36, v9, 2), v20);
   v42 = vzip1q_s32(v37, v40);
   v43 = vzip1q_s32(v38, COERCE_AS(int32x4_t, 0));
   v44 = vzip2q_s32(v37, v40);
@@ -515,8 +515,12 @@ __int64 gfx_render_DecalObject_CollectElements(__int64 a1, __int64 a2)
     __int64 v11[2];
     __int64 v12;
   } v11_;
-  __int64 v13;
-  int v14;
+  struct {
+    __int64 v13;
+    char gap8_[4];
+    int v14;
+    char gap16_[4];
+  } v13_;
   int v15;
   int v16;
   struct {
@@ -526,11 +530,11 @@ __int64 gfx_render_DecalObject_CollectElements(__int64 a1, __int64 a2)
 
   v2 = *(_DWORD*)(a1 + 424);
   v16 = 0;
-  v14 = 0;
+  v13_.v14 = 0;
   v17_.v17[0] = GameData_1fc0ef8;
   v17_.v17[1] = a1;
   v17_.v18 = v17_.v17;
-  LODWORD(v13) = *(_DWORD*)(a1 + 36);
+  LODWORD(v13_.v13) = *(_DWORD*)(a1 + 36);
   if ((*(_BYTE*)(a1 + 8) & 1) != 0) {
     fw_text_String_CopyTerminated(v11_.v11, *(_QWORD*)(a1 + 24),
                                   *(_QWORD*)(a1 + 16));
@@ -547,8 +551,8 @@ __int64 gfx_render_DecalObject_CollectElements(__int64 a1, __int64 a2)
   if (v2 == 0) {
     v7 = 0x1.0000000000000p+0f;
   }
-  *((float*)&v13 + 1) = v7;
-  ElementRenderer_a74470(a2, (__int64)v17_.v17, &v13);
+  *((float*)&v13_.v13 + 1) = v7;
+  ElementRenderer_a74470(a2, (__int64)v17_.v17, &v13_.v13);
   if ((v11_.v11[0] & 1) != 0 && v11_.v12 != 0) {
     v8 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {

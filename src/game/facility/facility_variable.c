@@ -448,7 +448,10 @@ __int64* FacilityVariable_1472720(__int64 a1)
   __int64* v6;
   int v7;
   __int64 v8;
-  _WORD v9[6];
+  struct {
+    _WORD v9[6];
+    char gap12_[20];
+  } v9_;
 
   if (game_gmap_GmapClock_instance_ != 0) {
     v2 = (__int16*)(game_gmap_GmapClock_instance_ + 8);
@@ -456,10 +459,11 @@ __int64* FacilityVariable_1472720(__int64 a1)
   else {
     v2 = (__int16*)game_gmap_GmapClock_kDefaultTime_ptr;
   }
-  game_12dd620((void*)((__int64)v9), *(unsigned __int16**)GameData_212c6c0[0],
-               *v2, v2[1], v2[2]);
+  game_12dd620((void*)((__int64)v9_.v9),
+               *(unsigned __int16**)GameData_212c6c0[0], *v2, v2[1], v2[2]);
   game_VariableManager_SetFlag_alt1((__int64)&GameData_2249258,
-                                    10000 * v9[0] + 100 * v9[1] + v9[2]);
+                                    10000 * v9_.v9[0] + 100 * v9_.v9[1] +
+                                        v9_.v9[2]);
   result = FacilityVariable_1472240();
   if (*(_QWORD*)a1 != 0) {
     v4 = *(unsigned __int8*)(*(_QWORD*)a1 + 48LL);

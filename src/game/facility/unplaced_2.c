@@ -303,8 +303,10 @@ __int64 game_facility_195a410(void (***a1)(_QWORD))
   __int64 v9;
   __int64 result;
   __int64 v11;
-  _BYTE v12[48];
-  __int64 v13;
+  struct {
+    _BYTE v12[48];
+    __int64 v13;
+  } v12_;
 
   v2 = GameData_212dcd0;
   v3 = *GameData_212dcd0;
@@ -349,13 +351,14 @@ __int64 game_facility_195a410(void (***a1)(_QWORD))
   *(_QWORD*)(v3 + 36) = -1;
   GameRoutine_1464a50(
       *(_QWORD*)((char*)((__int128*)0x10LL) + (_QWORD)GameData_212c628));
-  v13 = 0;
+  v12_.v13 = 0;
   v9 = *(_QWORD*)game_UnitListSet_instance_;
-  v12[0] = 1;
-  FacilityUnitList_145d160(v9, v12);
-  v13 = 0;
-  v12[0] = 0;
-  FacilityUnitList_145d420(*(_QWORD*)(game_UnitListSet_instance_ + 8), v12);
+  v12_.v12[0] = 1;
+  FacilityUnitList_145d160(v9, v12_.v12);
+  v12_.v13 = 0;
+  v12_.v12[0] = 0;
+  FacilityUnitList_145d420(*(_QWORD*)(game_UnitListSet_instance_ + 8),
+                           v12_.v12);
   (**a1)(a1);
   result = fw_memory_HeapManager_Allocate(*v4, 24, 16, 0);
   *(_DWORD*)(result + 16) = 0;

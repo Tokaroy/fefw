@@ -34,6 +34,9 @@ Sound3DManager_278080_alt1(__int64 result) __asm__("Sound3DManager_278080");
 __int64
 SoundActor_Unknown7_alt1(__int64, __int64, __int64, __int64, __int64, __int64,
                          unsigned __int8*) __asm__("SoundActor_Unknown7");
+__int64 Sound3DActor_276fe0(__int64 a1, __int64* a2, unsigned int a3,
+                            __int64 a4, __int64 a5, unsigned __int8* a6);
+__int64 SoundArchivePlayer_27a2a0(__int64 a1, __int64 a2);
 __int64 Sound3DActor_Unknown5(__int64 a1, __int64* a2, unsigned int a3,
                               __int64 a4, unsigned __int8* a5);
 
@@ -206,8 +209,8 @@ __int64 Sound3DActor_276ce0(_QWORD* a1, __int64 a2, char a3)
   return a2;
 }
 
-__int64 Sound3DActor_Unknown5(__int64 a1, __int64* a2, unsigned int a3,
-                              __int64 a4, unsigned __int8* a5)
+__int64 Sound3DActor_276fe0(__int64 a1, __int64* a2, unsigned int a3,
+                            __int64 a4, __int64 a5, unsigned __int8* a6)
 {
   __int64 v10;
   __int64 v11;
@@ -257,7 +260,12 @@ __int64 Sound3DActor_Unknown5(__int64 a1, __int64* a2, unsigned int a3,
   v25_.v27 = v12;
   HIDWORD(v25_.v28) = *(_DWORD*)(a1 + 232);
   if (v11 != 0) {
-    v14 = GameRoutine_27a290(v11);
+    if (a4 != 0) {
+      v14 = SoundArchivePlayer_27a2a0(v11, a4);
+    }
+    else {
+      v14 = GameRoutine_27a290(v11);
+    }
     v15 = v14;
     LODWORD(v20_.v21) = 0;
     v20_.v20 = 0;
@@ -274,8 +282,8 @@ __int64 Sound3DActor_Unknown5(__int64 a1, __int64* a2, unsigned int a3,
       LOBYTE(v25_.v30) = v16;
     }
     LODWORD(v25_.v29) = BaseNx_278790(v15, a3);
-    if (a4 != 0 && (*(_BYTE*)(a4 + 2) & 8) != 0) {
-      HIDWORD(v25_.v30) = *(_DWORD*)(a4 + 364);
+    if (a5 != 0 && (*(_BYTE*)(a5 + 2) & 8) != 0) {
+      HIDWORD(v25_.v30) = *(_DWORD*)(a5 + 364);
     }
   }
   v20_.v20 = *(_QWORD*)(a1 + 216);
@@ -289,8 +297,8 @@ __int64 Sound3DActor_Unknown5(__int64 a1, __int64* a2, unsigned int a3,
   v20_.v22 = v17;
   v20_.v23 = v25_.v25;
   v20_.v24 = 64;
-  result = SoundActor_Unknown7_alt1(a1, (__int64)a2, a3, 0, a4,
-                                    (__int64)&v20_.v20, a5);
+  result = SoundActor_Unknown7_alt1(a1, (__int64)a2, a3, a4, a5,
+                                    (__int64)&v20_.v20, a6);
   v18 = *a2;
   if (*a2 != 0) {
     v19 = result;
@@ -298,6 +306,12 @@ __int64 Sound3DActor_Unknown5(__int64 a1, __int64* a2, unsigned int a3,
     return v19;
   }
   return result;
+}
+
+__int64 Sound3DActor_Unknown5(__int64 a1, __int64* a2, unsigned int a3,
+                              __int64 a4, unsigned __int8* a5)
+{
+  return Sound3DActor_276fe0(a1, a2, a3, 0, a4, a5);
 }
 
 float32x4_t* Sound3DActor_277160(float32x4_t* result, float32x4_t* a2)

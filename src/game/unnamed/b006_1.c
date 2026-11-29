@@ -621,7 +621,7 @@ __int64 UnitActor_81bdc0(__int64 result);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 __int64 game_120f710(__int64*);
 __int64 game_7c6330();
-__int64 game_809dc0(__int64, _QWORD*, __n128);
+__int64 game_809dc0(__int64, _QWORD*, float);
 __int64 game_GameVariableTable_Find(_QWORD*, unsigned __int64*);
 __int64 game_HashString(__int64 result);
 __int64 game_ProcInst_Register(__int64);
@@ -1912,6 +1912,7 @@ __int64 GameHr_7e74e0(__int64 a1)
     __int64 v14;
     __int64 v15;
     __int64 v16;
+    char gap464_[16];
   } v6_;
 
   if (a1 == 0) {
@@ -4066,10 +4067,10 @@ __int64 GameHr_809ce0(long double a1)
         v5 = *(long double*)(v3 + 48);
       }
       v7 = v5;
-      return game_809dc0(v1, &v7, *(__n128*)&a1);
+      return game_809dc0(v1, &v7, *(float*)&a1);
     }
     else {
-      return game_809dc0(v1, GameData_212c960, *(__n128*)&a1);
+      return game_809dc0(v1, GameData_212c960, *(float*)&a1);
     }
   }
   return result;

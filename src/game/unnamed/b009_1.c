@@ -219,7 +219,7 @@ __int64 GameRoutine_b4f220(_QWORD, _QWORD);
 __int64 GameRoutine_b5a4b0(__int64, __int64);
 __int64 GameRoutine_b78dc0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_b86660(_QWORD);
-__int64 GameRoutine_bc56a0(_QWORD, _QWORD, _QWORD, _QWORD);
+__int64 GameRoutine_bc56a0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_bc5980(__int64);
 __int64 GameRoutine_bcb9e0(_QWORD);
 __int64 GameRoutine_c20010(_QWORD);
@@ -746,7 +746,7 @@ __int64 GameHr_a82380(__int64* a1)
         v127[1] = v47;
         atomic_fetch_add_explicit((atomic_ullong* volatile)(v47 + 16), 1u,
                                   memory_order_relaxed);
-        GameRoutine_bc56a0(v48, 0, v127, 1);
+        GameRoutine_bc56a0(v48, 0, v127);
         GameRoutine_1a09c50(v47);
         v49 = *v44;
         v128 = 0;
@@ -773,7 +773,7 @@ __int64 GameHr_a82380(__int64* a1)
         v127[1] = v47;
         atomic_fetch_add_explicit((atomic_ullong* volatile)(v47 + 16), 1u,
                                   memory_order_relaxed);
-        GameRoutine_bc56a0(v49, 1, v127, 1);
+        GameRoutine_bc56a0(v49, 1, v127);
         GameRoutine_1a09c50(v47);
         v56 = *v44;
         v128 = 0;
@@ -800,7 +800,7 @@ __int64 GameHr_a82380(__int64* a1)
         v127[1] = v47;
         atomic_fetch_add_explicit((atomic_ullong* volatile)(v47 + 16), 1u,
                                   memory_order_relaxed);
-        GameRoutine_bc56a0(v56, 2, v127, 1);
+        GameRoutine_bc56a0(v56, 2, v127);
         GameRoutine_1a09c50(v47);
         v63 = *v44;
         v128 = 0;
@@ -827,7 +827,7 @@ __int64 GameHr_a82380(__int64* a1)
         v127[1] = v47;
         atomic_fetch_add_explicit((atomic_ullong* volatile)(v47 + 16), 1u,
                                   memory_order_relaxed);
-        GameRoutine_bc56a0(v63, 3, v127, 1);
+        GameRoutine_bc56a0(v63, 3, v127);
         GameRoutine_1a09c50(v47);
         v70 = *v44;
         v128 = 0;
@@ -854,7 +854,7 @@ __int64 GameHr_a82380(__int64* a1)
         v127[1] = v47;
         atomic_fetch_add_explicit((atomic_ullong* volatile)(v47 + 16), 1u,
                                   memory_order_relaxed);
-        GameRoutine_bc56a0(v70, 4, v127, 1);
+        GameRoutine_bc56a0(v70, 4, v127);
         GameRoutine_1a09c50(v47);
         v77 = *v44;
         v128 = 0;
@@ -881,7 +881,7 @@ __int64 GameHr_a82380(__int64* a1)
         v127[1] = v47;
         atomic_fetch_add_explicit((atomic_ullong* volatile)(v47 + 16), 1u,
                                   memory_order_relaxed);
-        GameRoutine_bc56a0(v77, 5, v127, 1);
+        GameRoutine_bc56a0(v77, 5, v127);
         GameRoutine_1a09c50(v47);
         v84 = *v44;
         v128 = 0;
@@ -908,7 +908,7 @@ __int64 GameHr_a82380(__int64* a1)
         v127[1] = v47;
         atomic_fetch_add_explicit((atomic_ullong* volatile)(v47 + 16), 1u,
                                   memory_order_relaxed);
-        GameRoutine_bc56a0(v84, 6, v127, 1);
+        GameRoutine_bc56a0(v84, 6, v127);
         GameRoutine_1a09c50(v47);
         v91 = *v44;
         v128 = 0;
@@ -935,7 +935,7 @@ __int64 GameHr_a82380(__int64* a1)
         v127[1] = v47;
         atomic_fetch_add_explicit((atomic_ullong* volatile)(v47 + 16), 1u,
                                   memory_order_relaxed);
-        GameRoutine_bc56a0(v91, 7, v127, 1);
+        GameRoutine_bc56a0(v91, 7, v127);
         GameRoutine_1a09c50(v47);
         v98 = *v44;
         v128 = 0;
@@ -962,7 +962,7 @@ __int64 GameHr_a82380(__int64* a1)
         v127[1] = v47;
         atomic_fetch_add_explicit((atomic_ullong* volatile)(v47 + 16), 1u,
                                   memory_order_relaxed);
-        GameRoutine_bc56a0(v98, 8, v127, 1);
+        GameRoutine_bc56a0(v98, 8, v127);
         GameRoutine_1a09c50(v47);
         v105 = *v44;
         v128 = 0;
@@ -989,7 +989,7 @@ __int64 GameHr_a82380(__int64* a1)
         v127[1] = v47;
         atomic_fetch_add_explicit((atomic_ullong* volatile)(v47 + 16), 1u,
                                   memory_order_relaxed);
-        GameRoutine_bc56a0(v105, 9, v127, 1);
+        GameRoutine_bc56a0(v105, 9, v127);
         GameRoutine_1a09c50(v47);
         v112 = *v44;
         v128 = 0;

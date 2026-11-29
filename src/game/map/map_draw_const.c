@@ -1203,7 +1203,8 @@ __int64 MapDrawConst_fcc820(__int64 a1, float32x4_t* a2, float32x4_t* a3,
   v54 = v26;
 LABEL_13:
   v29 = vabds_f32(v9, v8);
-  if (fabsf(v10) <= 0x1.0000000000000p-23f && v29 <= 0x1.0000000000000p-23f) {
+  if (!(fabsf(v10) > 0x1.0000000000000p-23f) &&
+      !(v29 > 0x1.0000000000000p-23f)) {
     return 0;
   }
   v31 = *((_QWORD*)GameData_212c958 + 1);
