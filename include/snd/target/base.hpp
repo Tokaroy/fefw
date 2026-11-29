@@ -135,7 +135,7 @@ public:
   virtual bool updateVoice(SoundVoice* voice);
   virtual bool stopVoice(SoundVoice* voice);
   virtual bool startVoice(SoundVoice* voice, void* data);
-  virtual void updateVoices();
+  virtual void updateVoices(VoiceBase* voice, SoundHandle* handle, bool flag);
   virtual void updateVoiceParam(SoundVoice* voice);
 
   virtual FxBase* createFxReverb(void* bus, uint32_t index,
