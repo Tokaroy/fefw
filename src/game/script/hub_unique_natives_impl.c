@@ -747,8 +747,10 @@ void hub_unique_WaitTimeProgressionEnd()
   _QWORD* v11;
   __int64 v12;
   __int64 v13;
-  char v14;
-  _BYTE v15[23];
+  struct {
+    char v14;
+    _BYTE v15[23];
+  } v14_;
 
   v0 = as_g_script_manager_ptr;
   v1 = *as_g_script_manager_ptr;
@@ -778,9 +780,9 @@ void hub_unique_WaitTimeProgressionEnd()
   }
   (*(void (**)(__int64))(*v4 + v5))((__int64)v4);
 LABEL_9:
-  v14 = 30;
-  strcpy(v15, "TimeProgression");
-  v6 = GameRoutine_d859a0((__int64)&v14);
+  v14_.v14 = 30;
+  strcpy(v14_.v15, "TimeProgression");
+  v6 = GameRoutine_d859a0((__int64)&v14_.v14);
   v7 = *v0;
   v8 = *(
       _QWORD*)(v7 +
@@ -812,14 +814,14 @@ LABEL_9:
   }
   ((void (*)(__int64, __int64))v10)(*(_QWORD*)(v9 + 24), 0);
 LABEL_19:
-  if ((v14 & 1) != 0 && *(_QWORD*)&v15[15] != 0) {
+  if ((v14_.v14 & 1) != 0 && *(_QWORD*)&v14_.v15[15] != 0) {
     v13 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v13 = 56;
     }
     nn_mem_StandardAllocator_Free_alt2(*(_QWORD*)fw_memory_g_heap_manager_ptr +
                                            v13,
-                                       (_QWORD)(*(_QWORD*)&v15[15]));
+                                       (_QWORD)(*(_QWORD*)&v14_.v15[15]));
   }
   if ((v6 & 1) == 0 &&
       *(_QWORD*)game_hub_ProgressEventView_instance__ptr[0] != 0) {
@@ -1266,9 +1268,11 @@ __int64 HubUniqueNatives_ec8b20()
   __int64 v14;
   __int64 v15;
   __int64 v16;
-  __int64 v17;
-  __int64 v18;
-  __int64 v19;
+  struct {
+    __int64 v17;
+    __int64 v18;
+    __int64 v19;
+  } v17_;
 
   v0 = as_g_script_manager;
   v1 = *(
@@ -1320,20 +1324,20 @@ LABEL_9:
       return 3;
     }
   }
-  v18 = 0;
-  v19 = 0;
-  v17 = 0;
-  GameSubquestData_125b0c0(GameData_21c9718, &v17);
-  v14 = v17;
-  v15 = v18;
-  if (v17 != 0) {
-    v18 = v17;
+  v17_.v18 = 0;
+  v17_.v19 = 0;
+  v17_.v17 = 0;
+  GameSubquestData_125b0c0(GameData_21c9718, &v17_.v17);
+  v14 = v17_.v17;
+  v15 = v17_.v18;
+  if (v17_.v17 != 0) {
+    v17_.v18 = v17_.v17;
     v16 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v16 = 56;
     }
     nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr + v16,
-                                  v17);
+                                  v17_.v17);
   }
   if (v15 == v14) {
     return 2;

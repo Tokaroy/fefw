@@ -173,26 +173,36 @@ __int64 fs_save_data_transfer_127670(__int64 a1, _QWORD** a2,
   _DWORD* v29;
   unsigned int v30;
   unsigned int v31;
-  int v32;
-  __int64 v33;
+  struct __attribute__((packed, aligned(4))) {
+    int v32;
+    __int64 v33;
+  } v32_;
   _QWORD* v34;
-  __int64 v35;
-  __int64 v36;
+  struct {
+    __int64 v35;
+    __int64 v36;
+  } v35_;
   _QWORD* v37;
   __int64 v38;
   __int64 v39;
-  int v40;
-  __int64 v41;
+  struct __attribute__((packed, aligned(4))) {
+    int v40;
+    __int64 v41;
+  } v40_;
   _QWORD* v42;
-  _QWORD v43[2];
-  __int64 v44;
+  struct {
+    _QWORD v43[2];
+    __int64 v44;
+  } v43_;
   __int64 v45;
   __int64 v46;
   __int64 v47;
   __int64 v48;
   _QWORD v49[3];
-  int v50;
-  __int64 v51;
+  struct __attribute__((packed, aligned(4))) {
+    int v50;
+    __int64 v51;
+  } v50_;
   _QWORD** v52;
   __int64 v53;
   __int64 v54;
@@ -249,7 +259,7 @@ __int64 fs_save_data_transfer_127670(__int64 a1, _QWORD** a2,
   v49[0] = &v54;
   v49[1] = v11;
   v49[2] = v5;
-  v51 = v5;
+  v50_.v51 = v5;
   v52 = a2;
   v12 = *(_QWORD*)(v10 + 8);
   v47 = 0;
@@ -257,69 +267,69 @@ __int64 fs_save_data_transfer_127670(__int64 a1, _QWORD** a2,
   v45 = 0;
   v46 = 0;
   v14 = v13;
-  v50 = 0;
-  v43[0] = &v44;
-  v43[1] = 32;
-  v44 = 0;
+  v50_.v50 = 0;
+  v43_.v43[0] = &v43_.v44;
+  v43_.v43[1] = 32;
+  v43_.v44 = 0;
   v15 = (*(unsigned int (**)(__int64, _QWORD*, int*))(*(_QWORD*)v12 + 104LL))(
-      v12, v43, &v50);
+      v12, v43_.v43, &v50_.v50);
   if ((nn_fs_detail_IsAbortNeeded_plt(v15) & 1) == 0) {
     if ((_DWORD)v15 != 0) {
       return (unsigned int)v15;
     }
   LABEL_15:
-    v16 = v50;
+    v16 = v50_.v50;
     v17 = v47;
     LODWORD(v15) = 0;
-    v48 = v50;
+    v48 = v50_.v50;
     v14[2] = v46;
     v14[3] = v17;
     v14[4] = v16;
     v18 = v45;
-    *v14 = v44;
+    *v14 = v43_.v44;
     v14[1] = v18;
     return (unsigned int)v15;
   }
   nn_fs_detail_LogResultErrorMessage_plt(v15, "GetKeySeed");
-  LODWORD(v43[0]) = v15;
+  LODWORD(v43_.v43[0]) = v15;
   if ((_DWORD)v15 == 0) {
     goto LABEL_15;
   }
-  v19 = nn_diag_detail_AbortImpl_plt_858db0(v43);
+  v19 = nn_diag_detail_AbortImpl_plt_858db0(v43_.v43);
   v37 = v49;
   v38 = v20;
   v39 = v15;
-  v41 = v15;
+  v40_.v41 = v15;
   v42 = v14;
   v21 = *(_QWORD*)(v19 + 8);
-  v35 = 0;
-  v36 = 0;
+  v35_.v35 = 0;
+  v35_.v36 = 0;
   v23 = v22;
-  v24 = (*(unsigned int (**)(__int64, __int64*))(*(_QWORD*)v21 + 80LL))(v21,
-                                                                        &v35);
+  v24 = (*(unsigned int (**)(__int64, __int64*))(*(_QWORD*)v21 + 80LL))(
+      v21, &v35_.v35);
   if ((nn_fs_detail_IsAbortNeeded_plt(v24) & 1) == 0) {
     if ((_DWORD)v24 != 0) {
       return (unsigned int)v24;
     }
   LABEL_20:
-    v25 = v36;
+    v25 = v35_.v36;
     LODWORD(v24) = 0;
-    *v23 = v35;
+    *v23 = v35_.v35;
     v23[1] = v25;
     return (unsigned int)v24;
   }
   nn_fs_detail_LogResultErrorMessage_plt(v24, "GetInitialDataMac");
-  v40 = v24;
+  v40_.v40 = v24;
   if ((_DWORD)v24 == 0) {
     goto LABEL_20;
   }
-  v26 = nn_diag_detail_AbortImpl_plt_858db0(&v40);
-  v33 = v24;
+  v26 = nn_diag_detail_AbortImpl_plt_858db0(&v40_.v40);
+  v32_.v33 = v24;
   v34 = v23;
   v27 = *(_QWORD*)(v26 + 8);
   v29 = v28;
-  v32 = 0;
-  v30 = (*(__int64 (**)(__int64, int*))(*(_QWORD*)v27 + 96LL))(v27, &v32);
+  v32_.v32 = 0;
+  v30 = (*(__int64 (**)(__int64, int*))(*(_QWORD*)v27 + 96LL))(v27, &v32_.v32);
   if ((nn_fs_detail_IsAbortNeeded_plt(v30) & 1) != 0) {
     nn_fs_detail_LogResultErrorMessage_plt(v30,
                                            "GetInitialDataMacKeyGeneration");
@@ -332,7 +342,7 @@ __int64 fs_save_data_transfer_127670(__int64 a1, _QWORD** a2,
   else if (v30 != 0) {
     return v30;
   }
-  *v29 = v32;
+  *v29 = v32_.v32;
   return 0;
 }
 
@@ -432,18 +442,20 @@ __int64 fs_save_data_transfer_127bf0(__int64 a1, _QWORD* a2)
   unsigned int v4;
   __int64 v5;
   __int64 v6;
-  __int64 v8;
-  __int64 v9;
-  __int64 v10;
-  __int64 v11;
+  struct {
+    __int64 v8;
+    __int64 v9;
+    __int64 v10;
+    __int64 v11;
+  } v8_;
   unsigned int v12;
 
   v2 = *(_QWORD*)(a1 + 8);
-  v10 = 0;
-  v11 = 0;
-  v8 = 0;
-  v9 = 0;
-  v4 = (*(__int64 (**)(__int64, __int64*))(*(_QWORD*)v2 + 120LL))(v2, &v8);
+  v8_.v10 = 0;
+  v8_.v11 = 0;
+  v8_.v8 = 0;
+  v8_.v9 = 0;
+  v4 = (*(__int64 (**)(__int64, __int64*))(*(_QWORD*)v2 + 120LL))(v2, &v8_.v8);
   if ((nn_fs_detail_IsAbortNeeded_plt(v4) & 1) != 0) {
     nn_fs_detail_LogResultErrorMessage_plt(v4, "GetImportInitialDataAad");
     v12 = v4;
@@ -455,12 +467,12 @@ __int64 fs_save_data_transfer_127bf0(__int64 a1, _QWORD* a2)
   else if (v4 != 0) {
     return v4;
   }
-  v5 = v9;
+  v5 = v8_.v9;
   v4 = 0;
-  *a2 = v8;
+  *a2 = v8_.v8;
   a2[1] = v5;
-  v6 = v11;
-  a2[2] = v10;
+  v6 = v8_.v11;
+  a2[2] = v8_.v10;
   a2[3] = v6;
   return v4;
 }
@@ -609,20 +621,22 @@ __int64 fs_save_data_transfer_1281a0(__int64 a1, _QWORD* a2, __int64 a3,
 {
   __int64 v4;
   unsigned int v6;
-  _QWORD v8[2];
-  __int64 v9;
+  struct {
+    _QWORD v8[2];
+    __int64 v9;
+  } v8_;
 
   v4 = *(_QWORD*)(a1 + 8);
-  v9 = 0;
-  v8[0] = a3;
-  v8[1] = a4;
+  v8_.v9 = 0;
+  v8_.v8[0] = a3;
+  v8_.v8[1] = a4;
   v6 = (*(__int64 (**)(__int64, __int64*, _QWORD*))(*(_QWORD*)v4 + 32LL))(
-      v4, &v9, v8);
+      v4, &v8_.v9, v8_.v8);
   if ((nn_fs_detail_IsAbortNeeded_plt(v6) & 1) != 0) {
     nn_fs_detail_LogResultErrorMessage_plt(v6, "Pull");
-    LODWORD(v8[0]) = v6;
+    LODWORD(v8_.v8[0]) = v6;
     if (v6 != 0) {
-      nn_diag_detail_AbortImpl_plt_858db0(v8);
+      nn_diag_detail_AbortImpl_plt_858db0(v8_.v8);
       __udf(0);
     }
   }
@@ -630,7 +644,7 @@ __int64 fs_save_data_transfer_1281a0(__int64 a1, _QWORD* a2, __int64 a3,
     return v6;
   }
   v6 = 0;
-  *a2 = v9;
+  *a2 = v8_.v9;
   return v6;
 }
 
@@ -869,15 +883,19 @@ __int64 OpenSaveDataChunkImporter(__int64 a1, _QWORD** a2, unsigned __int16 a3)
   unsigned int v15;
   __int64 v16;
   __int64 v17;
-  __int64 v18;
-  __int64 v19;
-  __int64 v20;
-  __int64 v21;
+  struct {
+    __int64 v18;
+    __int64 v19;
+    __int64 v20;
+    __int64 v21;
+  } v18_;
   __int64* v22;
   __int64 v23;
   __int64 v24;
-  unsigned int v25;
-  __int64 v26;
+  struct __attribute__((packed, aligned(4))) {
+    unsigned int v25;
+    __int64 v26;
+  } v25_;
   _QWORD** v27;
   __int64 v28;
   __int64 v29;
@@ -934,32 +952,33 @@ __int64 OpenSaveDataChunkImporter(__int64 a1, _QWORD** a2, unsigned __int16 a3)
   v22 = &v29;
   v23 = v11;
   v24 = v5;
-  v26 = v5;
+  v25_.v26 = v5;
   v27 = a2;
   v12 = *(_QWORD*)(v10 + 8);
-  v20 = 0;
-  v21 = 0;
-  v18 = 0;
-  v19 = 0;
+  v18_.v20 = 0;
+  v18_.v21 = 0;
+  v18_.v18 = 0;
+  v18_.v19 = 0;
   v14 = v13;
-  v15 = (*(__int64 (**)(__int64, __int64*))(*(_QWORD*)v12 + 104LL))(v12, &v18);
+  v15 = (*(__int64 (**)(__int64, __int64*))(*(_QWORD*)v12 + 104LL))(v12,
+                                                                    &v18_.v18);
   if ((nn_fs_detail_IsAbortNeeded_plt(v15) & 1) != 0) {
     nn_fs_detail_LogResultErrorMessage_plt(v15, "GetImportInitialDataAad");
-    v25 = v15;
+    v25_.v25 = v15;
     if (v15 != 0) {
-      nn_diag_detail_AbortImpl_plt_858db0(&v25);
+      nn_diag_detail_AbortImpl_plt_858db0(&v25_.v25);
       __udf(0);
     }
   }
   else if (v15 != 0) {
     return v15;
   }
-  v16 = v19;
+  v16 = v18_.v19;
   v15 = 0;
-  *v14 = v18;
+  *v14 = v18_.v18;
   v14[1] = v16;
-  v17 = v21;
-  v14[2] = v20;
+  v17 = v18_.v21;
+  v14[2] = v18_.v20;
   v14[3] = v17;
   return v15;
 }

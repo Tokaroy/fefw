@@ -94,8 +94,10 @@ __int64 nn_ro_174660(__int64* a1, _DWORD* a2, __int64 a3, __int64 a4, char a5,
   int v68;
   __int64 (*v69)(__int64);
   __int64 v70;
-  _QWORD v71[2];
-  unsigned __int64 v72;
+  struct {
+    _QWORD v71[2];
+    unsigned __int64 v72;
+  } v71_;
 
   v24 = COERCE_AS(__typeof__(v24),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
@@ -110,13 +112,13 @@ __int64 nn_ro_174660(__int64* a1, _DWORD* a2, __int64 a3, __int64 a4, char a5,
     v7 = (unsigned int)a2[14];
     __asm__ volatile("" ::"r"(v7));
   }
-  v72 = 0;
+  v71_.v72 = 0;
   SdkRoutine_1a5500(2147483651LL),
       v24 = COERCE_AS(__typeof__(v24),
                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   v14 = (*(__int64 (**)(__int64, unsigned __int64*, _QWORD, _DWORD*, __int64,
                         __int64, __int64))(*(_QWORD*)SdkData_eb8098 + 32LL))(
-      SdkData_eb8098, &v72, 0, a2, v6, a3, a4),
+      SdkData_eb8098, &v71_.v72, 0, a2, v6, a3, a4),
   v24 = COERCE_AS(__typeof__(v24),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   SdkRoutine_1a5500(2147483652LL),
@@ -124,20 +126,21 @@ __int64 nn_ro_174660(__int64* a1, _DWORD* a2, __int64 a3, __int64 a4, char a5,
                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   result = v14;
   if ((v14 & 0x1FF) != 0x16 || ((v14 >> 9) & 0x1FFF) - 1 >= 0x3FF) {
-    LODWORD(v71[0]) = v14;
+    LODWORD(v71_.v71[0]) = v14;
     if (v14 != 0) {
       goto LABEL_79;
     }
-    v16 = v72;
-    if (v72 == -1) {
+    v16 = v71_.v72;
+    if (v71_.v72 == -1) {
       nn_diag_detail_AbortImpl_plt_856170(),
           v24 = COERCE_AS(__typeof__(v24),
                           PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
     }
-    v71[0] = 0;
-    v71[1] = 0;
+    v71_.v71[0] = 0;
+    v71_.v71[1] = 0;
     v70 = 0;
-    if ((SdkRoutine_85e090((__int64)&v70, (__int64)v71, v72) & 1) == 0) {
+    if ((SdkRoutine_85e090((__int64)&v70, (__int64)v71_.v71, v71_.v72) & 1) ==
+        0) {
       nn_diag_detail_AbortImpl_plt_856170(),
           v24 = COERCE_AS(__typeof__(v24),
                           PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
@@ -240,7 +243,7 @@ __int64 nn_ro_174660(__int64* a1, _DWORD* a2, __int64 a3, __int64 a4, char a5,
               v24 = COERCE_AS(__typeof__(v24),
                               PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
         LABEL_79:
-          nn_diag_detail_AbortImpl_plt_858db0((__int64)v71),
+          nn_diag_detail_AbortImpl_plt_858db0((__int64)v71_.v71),
               v24 = COERCE_AS(__typeof__(v24),
                               PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
         }

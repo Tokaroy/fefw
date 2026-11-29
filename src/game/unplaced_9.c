@@ -15176,8 +15176,10 @@ _QWORD* game_66f7e0(_QWORD* result, int a2, unsigned __int64 a3)
   __int64 v11;
   unsigned int v12;
   unsigned int v13;
-  _QWORD v14[2];
-  __int64 v15;
+  struct {
+    _QWORD v14[2];
+    __int64 v15;
+  } v14_;
 
   *(_QWORD*)(result[12] + 40LL * a2 + 24) = a3;
   v3 = result[20];
@@ -15211,14 +15213,16 @@ _QWORD* game_66f7e0(_QWORD* result, int a2, unsigned __int64 a3)
                                                                        0);
         v11 = *(_QWORD*)(v3 + 16);
         v12 = (*(__int64 (**)(__int64))(*(_QWORD*)v11 + 208LL))(v11);
-        v15 = 0;
+        v14_.v15 = 0;
         v13 = v12;
         (*(void (**)(__int64, __int64*, _QWORD, _QWORD))(
-            *(_QWORD*)v11 + 216LL))(v11, &v15, v12, 0);
-        v14[0] = __PAIR64__(v5, v6);
-        for (v14[1] = 0; v13 != 0; --v13) {
-          (*(void (**)(__int64, _QWORD*))(*(_QWORD*)v15 + 112LL))(v15, v14);
-          (*(void (**)(__int64, _QWORD*))(*(_QWORD*)v15 + 128LL))(v15, v14);
+            *(_QWORD*)v11 + 216LL))(v11, &v14_.v15, v12, 0);
+        v14_.v14[0] = __PAIR64__(v5, v6);
+        for (v14_.v14[1] = 0; v13 != 0; --v13) {
+          (*(void (**)(__int64, _QWORD*))(*(_QWORD*)v14_.v15 + 112LL))(
+              v14_.v15, v14_.v14);
+          (*(void (**)(__int64, _QWORD*))(*(_QWORD*)v14_.v15 + 128LL))(
+              v14_.v15, v14_.v14);
         }
         result =
             (_QWORD*)(*(__int64 (**)(_QWORD))(*(_QWORD*)*v10 + 960LL))(*v10);

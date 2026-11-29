@@ -18,11 +18,14 @@ __int64 NvOsFstat_plt(_QWORD, _QWORD);
 
 __int64 NvRmMemRead_plt(_QWORD, _QWORD);
 
-__int64 NvRmMultiplanarSurfaceSetup_plt(void);
+__int64 NvRmMultiplanarSurfaceSetup_plt(_QWORD, unsigned int, unsigned int,
+                                        unsigned int, unsigned int, _QWORD,
+                                        _QWORD);
 
 __int64 NvRmSurfaceGetAlignment_plt(__int64, __int64);
 
-__int64 NvRmSurfaceSetup_plt(__int64, __int64, __int64, __int64, __int64);
+__int64 NvRmSurfaceSetup_plt(__int64, unsigned int, unsigned int, __int64,
+                             __int64);
 
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 
@@ -31,8 +34,7 @@ __int64 memcpy_plt_alt1(__int64, __int64,
 
 __int64 memset_plt(void* this_, void*, int);
 
-__int64 memset_plt_alt1(void* this_, void*, int,
-                        unsigned __int64) __asm__("memset_plt");
+__int64 memset_plt_alt1(void* this_, void*, int) __asm__("memset_plt");
 
 __int64 nn_diag_detail_AbortImpl_plt_856170(_QWORD);
 
@@ -75,7 +77,7 @@ __int64 nvidia_644cf0(__int64, __int64, _QWORD*, __int64, __int64*,
 
 __int64 nvrm_surface_query_603d30(__int64);
 
-__int64 strcmp_plt(void* this_, const char*, const char*);
+__int64 strcmp_plt(void* this_, const char*);
 
 __int64 strncpy_plt(_QWORD, _QWORD, _QWORD);
 
@@ -134,16 +136,15 @@ void nvidia_627100(__int64, __int64*, _DWORD*);
 
 __int64 nvidia_5ef040(char* a1, __int64 a2, const char* a3);
 
-void __attribute__((noreturn)) nvidia_5f7750(__int64 a1, __int64 a2);
+__int64 nvidia_5f7750(__int64 a1, __int64 a2);
 
-void __attribute__((noreturn)) nvidia_5f7770(__int64 a1);
+__int64 nvidia_5f7770(__int64 a1);
 
-void __attribute__((noreturn)) nvidia_5f7790(__int64 a1, __int64 a2);
+__int64 nvidia_5f7790(__int64 a1, __int64 a2);
 
-void __attribute__((noreturn)) nvidia_5f77b0(__int64 a1);
+__int64 nvidia_5f77b0(__int64 a1);
 
-void __attribute__((noreturn)) nvidia_5f7940(unsigned __int64 a1, __int64 a2,
-                                             __int64 a3);
+__int64 nvidia_5f7940(unsigned __int64 a1, unsigned __int64 a2);
 
 __attribute__((swiftcall)) void nvidia_5f9020(PSEUDO_X8 x8_, int* a1);
 
@@ -735,7 +736,8 @@ LABEL_32:
       v21 = 2;
     LABEL_69:
       v19 = a7;
-      v20 = NvRmMultiplanarSurfaceSetup_plt();
+      v20 = NvRmMultiplanarSurfaceSetup_plt(
+          (_QWORD)a1, v21, a3, a4, (unsigned int)a6, (_QWORD)a5, (_QWORD)v19);
       if (v20 == 0) {
         v22 = a1;
         if (v19 == nullptr) {

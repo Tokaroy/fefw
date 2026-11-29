@@ -404,7 +404,7 @@ __int64 cuda_driver_194c50(int* a1, int* a2, char a3);
 unsigned __int64 cuda_driver_195f00(__int64* a1, __int64 a2);
 __int64 cuda_driver_1964d0(__int64* a1);
 __int64 cuda_driver_1966b0(__int64 a1, char a2);
-bool cuda_driver_1968d0(__int64 a1, int a2, int a3, char a4);
+unsigned __int8 cuda_driver_1968d0(__int64 a1, int a2, int a3, char a4);
 long double cuda_driver_196b50(__int64 a1);
 __int64 cuda_driver_196ed0(__int64 result, int a2, bool* a3);
 __int64 cuda_driver_198430();
@@ -438,7 +438,7 @@ __int64 cuda_driver_1ad640(__int64* a1, __int64 a2, __int64 a3, __int64 a4,
 __int64 cuda_driver_1adec0(__int64 result, __int64 a2, __int64 a3,
                            unsigned __int8 a4, char a5, char a6);
 __int64 cuda_driver_1ae070(__int64 result, __int64 a2, __int64 a3, char a4);
-bool cuda_driver_1ae1f0(__int64 a1, __int64 a2, __int64 a3);
+unsigned __int8 cuda_driver_1ae1f0(__int64 a1, __int64 a2, __int64 a3);
 __int64 cuda_driver_1ae770(__int64* a1, __int64 a2, __int64 a3, char a4);
 _DWORD* cuda_driver_1aed40(_DWORD* a1, __int64 a2, __int64 a3, __int64 a4,
                            unsigned __int64 a5, __int64 a6, unsigned int a7);
@@ -1959,7 +1959,8 @@ __int64 cuda_driver_127770(__int64 result)
 
 __int64 cuda_driver_128950(__int64 a1)
 {
-  return (*(__int64 (**)(void*))(*(_QWORD*)(a1 + 64) + 21152LL))((void*)a1);
+  return (*(__int64 (**)(void*, int))(*(_QWORD*)(a1 + 64) + 21152LL))((void*)a1,
+                                                                      0);
 }
 
 __int64 cuda_driver_128f20(unsigned __int64 a1, __int64 a2, __int64 a3,
@@ -3689,13 +3690,13 @@ __int64 cuda_driver_1966b0(__int64 a1, char a2)
   }
 }
 
-bool cuda_driver_1968d0(__int64 a1, int a2, int a3, char a4)
+unsigned __int8 cuda_driver_1968d0(__int64 a1, int a2, int a3, char a4)
 {
   __int64 v4;
   __int64 v5;
   __int64 v6;
   unsigned int v7;
-  _BOOL8 result;
+  unsigned __int8 result;
 
   v4 = *(_QWORD*)(a1 + 48);
   v5 = *(_QWORD*)(v4 + 64) + 56LL * *(unsigned int*)(v4 + 72);
@@ -4989,7 +4990,7 @@ cuda_driver_1a5840(__int64 a1, __int64* a2, __int64 a3)
   __int64 (*v33)(__int64, __int64, __int64, __int64, __int64, __int64);
   __int64 v34;
   _DWORD* v35;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     char gap0_[8];
     unsigned int v36;
     __int128 v37;
@@ -8397,9 +8398,9 @@ __int64 cuda_driver_1ae070(__int64 result, __int64 a2, __int64 a3, char a4)
   return result;
 }
 
-bool cuda_driver_1ae1f0(__int64 a1, __int64 a2, __int64 a3)
+unsigned __int8 cuda_driver_1ae1f0(__int64 a1, __int64 a2, __int64 a3)
 {
-  _BOOL8 result;
+  unsigned __int8 result;
   _DWORD* v7;
   int v8;
   void* v9;

@@ -9,7 +9,7 @@ typedef struct {
   float x, y;
 } nn_ui2d_vec2;
 
-__int64 memset(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
+__int64 memset(_QWORD, _QWORD, _QWORD);
 float GameRoutine_5a3700(unsigned __int16*, float);
 __int64 VectorGraphicsShapePathData_Unknown2_alt1(
     __int64 result, __int64 a2, __int64 a3, __int64 a4, __int64 a5,

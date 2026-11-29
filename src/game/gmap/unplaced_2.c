@@ -97,8 +97,8 @@ extern _UNKNOWN GameData_1aeefcb;
 extern _UNKNOWN GameData_1af2c37;
 extern _UNKNOWN GameData_1af6cc1;
 extern _UNKNOWN GameData_216de68;
-extern _UNKNOWN GameData_21ca3e8;
-extern _UNKNOWN GameData_21ca3ec;
+extern unsigned int GameData_21ca3e8;
+extern unsigned int GameData_21ca3ec;
 extern _UNKNOWN GameData_2255da0;
 extern _UNKNOWN game_g_random_mutex;
 extern __int128 GameData_1a83390;
@@ -770,6 +770,7 @@ void game_gmap_152cc00(__int64 a1)
   struct {
     __int64* v74;
     __int64* v75;
+    char gap16_[8];
   } v74_;
 
   v1 = *(__int64**)(GameData_21c9ef0 + 64);
@@ -2076,6 +2077,7 @@ _QWORD* game_gmap_1541de0(__int64* a1)
     _QWORD v30[2];
     int v31;
   } v30_;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     float32x4_t v32;
     const char* v33;
@@ -2085,6 +2087,7 @@ _QWORD* game_gmap_1541de0(__int64* a1)
     __int128 v36;
     __int64 v37;
     __int64 v38;
+    char gap80_[120];
   } v32_;
 
   v26 = COERCE_AS(__typeof__(v26),
@@ -2640,6 +2643,7 @@ __int64 game_gmap_1550220(__int64 result)
     _QWORD v34[2];
     int v35;
   } v34_;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     _QWORD v36[2];
     const char* v37;
@@ -2650,6 +2654,7 @@ __int64 game_gmap_1550220(__int64 result)
     __int128 v41;
     __int64 v42;
     __int64 v43;
+    char gap80_[120];
   } v36_;
 
   v15 = COERCE_AS(__typeof__(v15),
@@ -3411,6 +3416,7 @@ __int64 game_gmap_1656640(__int64 result, float a2)
   struct {
     _QWORD v44[12];
     int v45;
+    char gap64_[4];
   } v44_;
 
   v3 = *(_QWORD*)(result + 8);

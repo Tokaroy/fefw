@@ -52,8 +52,10 @@ __attribute__((swiftcall)) void collision_f643c0(PSEUDO_X8 x8_, __int64 a1,
   __int64 v24;
   __int128 v26;
   int8x16_t v27;
-  unsigned __int64 v28;
-  unsigned __int64 v29;
+  struct {
+    unsigned __int64 v28;
+    unsigned __int64 v29;
+  } v28_;
   __int64 v30;
   int v31;
   _QWORD v32[2];
@@ -90,10 +92,10 @@ __attribute__((swiftcall)) void collision_f643c0(PSEUDO_X8 x8_, __int64 a1,
     __cxa_guard_release((__int64)GameData_212c840);
   }
   v17 = *v16;
-  v29 = __PAIR64__(a6, a5);
+  v28_.v29 = __PAIR64__(a6, a5);
   *(float*)&v30 = a7;
   v18 = *(_QWORD*)(v17 + 24);
-  LODWORD(v28) = 3;
+  LODWORD(v28_.v28) = 3;
   if ((atomic_load_explicit(v14, memory_order_acquire) & 1) == 0 &&
       __cxa_guard_acquire((__int64)GameData_212c840) != 0) {
     *(_QWORD*)((char*)((__int128*)0x10LL) + (_QWORD)v16) = 0;
@@ -114,8 +116,8 @@ __attribute__((swiftcall)) void collision_f643c0(PSEUDO_X8 x8_, __int64 a1,
   v32[0] = *(_QWORD*)((char*)((char*)0x20LL) + (_QWORD)v16);
   LANES128(v27).n128_u8[0] = 11;
   v19 = (*(__int64 (**)(__int64, unsigned __int64*, _QWORD*, __int64, _QWORD,
-                        int8x16_t*))(*(_QWORD*)v18 + 248LL))(v18, &v28, v32, 1,
-                                                             0, &v27);
+                        int8x16_t*))(*(_QWORD*)v18 + 248LL))(v18, &v28_.v28,
+                                                             v32, 1, 0, &v27);
   v32[1] = 0;
   v20 = (_QWORD*)v19;
   v32[0] = a2;
@@ -123,11 +125,11 @@ __attribute__((swiftcall)) void collision_f643c0(PSEUDO_X8 x8_, __int64 a1,
   (*(void (**)(_QWORD*, _QWORD*))(*v20 + 128LL))(v20, v32);
   v26 = *(_OWORD*)(a1 + 48);
   Quat_624bc0((void*)(&v27), a1);
-  v28 = LANES128(v27).n128_u64[0];
+  v28_.v28 = LANES128(v27).n128_u64[0];
   v30 = v26;
   v31 = DWORD2(v26);
-  v29 = LANES128_OF(vextq_s8(v27, v27, 8u)).n128_u64[0];
-  v21 = physx_PxCreateStatic(v18, (__int64)&v28, (__int64)v20);
+  v28_.v29 = LANES128_OF(vextq_s8(v27, v27, 8u)).n128_u64[0];
+  v21 = physx_PxCreateStatic(v18, (__int64)&v28_.v28, (__int64)v20);
   v22 = *(_QWORD**)(v17 + 32);
   v23 = v21;
   (*(void (**)(_QWORD, _QWORD, _QWORD))(*(_QWORD*)*v22 + 952LL))(*v22, 0, 0);

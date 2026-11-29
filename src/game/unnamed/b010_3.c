@@ -25,7 +25,7 @@ extern __int64 GameData_21f3c98;
 extern __int64 GameData_21f3d10;
 extern __int64 GameData_220b6f8;
 extern __int64 GameData_2265ee0;
-__int64 GameRoutine_10c8e20(void);
+__int64 GameRoutine_10c8e20(__int64 result);
 __int64 GameRoutine_16dcd30(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1a09c50(_QWORD);
 __int64 GameRoutine_1a0a0c0(_QWORD);
@@ -35,7 +35,7 @@ __int64 GameRoutine_1a0b940(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1a0b950(_QWORD, _QWORD, _QWORD);
 void __attribute__((noreturn)) GameRoutine_60a1d0(_QWORD);
 __int64 GameRoutine_60a270(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_634d80(_QWORD);
+__int64 GameRoutine_634d80(_QWORD, _QWORD);
 __int64 GameRoutine_64df20(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_651b90(_QWORD, _QWORD, _QWORD, _QWORD);
 void __attribute__((noreturn)) GameRoutine_688200(_QWORD);
@@ -1280,7 +1280,7 @@ __int64 GameHr_cb9240(_QWORD* a1)
     GameRoutine_1a09c50(v1);
     if (v5 != 0) {
       if (v3 != 0 && *(_DWORD*)(v3 + 1112) == 3 && *(_QWORD*)(v3 + 56) != 0) {
-        GameRoutine_10c8e20();
+        GameRoutine_10c8e20(*(_QWORD*)(v3 + 56));
       }
       if (atomic_fetch_add((atomic_ullong* volatile)(v5 + 8),
                            0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -1860,13 +1860,15 @@ __int64 GameHr_ce02d0(__int64 a1, int* a2)
   __int64 v9;
   __int64 v10;
   __int64 v11;
-  __int64 v12;
-  __int64 v13;
+  struct {
+    __int64 v12;
+    __int64 v13;
+  } v12_;
 
-  v12 = 0;
-  v13 = 0;
-  result = GameRoutine_16dcd30(a1, "DungeonSystemMenu", &v12, 0);
-  v5 = v13;
+  v12_.v12 = 0;
+  v12_.v13 = 0;
+  result = GameRoutine_16dcd30(a1, "DungeonSystemMenu", &v12_.v12, 0);
+  v5 = v12_.v13;
   *(_QWORD*)a1 = GameData_209d8c0;
   *(_QWORD*)(a1 + 176) = GameData_209dd28;
   *(_QWORD*)(a1 + 1056) = GameData_209ddf8;

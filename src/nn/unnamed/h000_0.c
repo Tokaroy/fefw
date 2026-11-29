@@ -237,8 +237,10 @@ unsigned __int64 SdkHr_65d550(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   __int64 v68;
   bool v69;
   int v70;
-  __int64 v71;
-  int v72;
+  struct {
+    __int64 v71;
+    int v72;
+  } v71_;
   int v73;
   int v74;
   __int64 v75;
@@ -378,8 +380,8 @@ unsigned __int64 SdkHr_65d550(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   }
   v37 = v18;
   v38 = v19;
-  v72 = 0;
-  v71 = 0;
+  v71_.v72 = 0;
+  v71_.v71 = 0;
   if ((v33 & 2) != 0) {
     v40 = 2;
   }
@@ -401,7 +403,7 @@ unsigned __int64 SdkHr_65d550(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   v76 = 6656;
   v83 = *(_QWORD*)(a2 + 16);
   v41 = NvRmMemHandleAllocAttr_plt(*(_QWORD*)(*(_QWORD*)(a1 + 8) + 2544LL),
-                                   &v71, a1 + 88);
+                                   &v71_.v71, a1 + 88);
   result = 0;
   if (v41 == 0) {
     *(_BYTE*)(a1 + 120) = 1;

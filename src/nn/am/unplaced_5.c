@@ -13,7 +13,7 @@ __int64 memset_plt(__int64, int, unsigned __int64);
 __int64 nn_am_1c6580(__int64);
 __int64 nn_diag_detail_AbortImpl_plt_858db0(__int64);
 __int64 nn_os_CloseNativeHandle_plt(unsigned int);
-__int64 nn_os_GetCurrentProcessHandle_plt(__int64);
+__int64 nn_os_GetCurrentProcessHandle_plt(void);
 __int64 nn_os_SdkMutexType_Lock_plt(__int64);
 __int64 nn_os_SdkMutexType_Unlock_plt(__int64);
 __int64 nn_os_SleepThread_plt(_QWORD);
@@ -235,7 +235,7 @@ __int64 nn_am_1c8ec4(void* this_)
     v20 = 0;
     while (1) {
       v11 = SdkData_efeea0;
-      LODWORD(v21) = nn_os_GetCurrentProcessHandle_plt(v10);
+      LODWORD(v21) = nn_os_GetCurrentProcessHandle_plt();
       BYTE4(v21) = 0;
       v22 = &v20;
       v12 = (*(__int64 (**)(__int64, __int64**, _QWORD, __int64*))(

@@ -206,8 +206,10 @@ __int64 Sound3DEngine_277550(__int64* a1, __int64 a2, __int64 a3,
 {
   char v4;
   __int64 v5;
-  _QWORD v7[2];
-  __int64 v8;
+  struct {
+    _QWORD v7[2];
+    __int64 v8;
+  } v7_;
   unsigned __int64 v9;
   int v10;
   __int64 v11;
@@ -218,17 +220,17 @@ __int64 Sound3DEngine_277550(__int64* a1, __int64 a2, __int64 a3,
   v4 = *(_DWORD*)(a3 + 32);
   v14 = 0;
   v11 = 0;
-  v7[0] = 0x3F8000003F800000LL;
-  v7[1] = 0;
-  v8 = 0xFFFFFFFFLL;
+  v7_.v7[0] = 0x3F8000003F800000LL;
+  v7_.v7[1] = 0;
+  v7_.v8 = 0xFFFFFFFFLL;
   v9 = 0xFFFFFFFF00000000LL;
   v10 = 1065353216;
   v5 = *a1;
   v12 = 0;
   v13 = 0;
   (*(void (**)(__int64*, _QWORD*, __int64, __int64, _QWORD, _QWORD))(v5 + 32))(
-      a1, v7, a2, a3, a4, v4 & 2 | 0x1000000u);
-  return HIDWORD(v8);
+      a1, v7_.v7, a2, a3, a4, v4 & 2 | 0x1000000u);
+  return HIDWORD(v7_.v8);
 }
 
 float Sound3DEngine_2776b0(float* a1, float* a2, __int64 a3, float32x4_t* a4,

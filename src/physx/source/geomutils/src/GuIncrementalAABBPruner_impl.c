@@ -28,9 +28,11 @@ __int64 physx_Gu_IncrementalAABBPruner_fullRebuildAABBTree(__int64 result)
   __int64 v9;
   __int64 v10;
   __int64 v11;
-  __int64 v12;
-  __int64 v13;
-  __int64 v14;
+  struct {
+    __int64 v12;
+    __int64 v13;
+    __int64 v14;
+  } v12_;
   int v15;
   __int64 v16;
   __int64 v17;
@@ -46,8 +48,8 @@ __int64 physx_Gu_IncrementalAABBPruner_fullRebuildAABBTree(__int64 result)
       if ((v6 | HIWORD(v6)) + 1 > *(_DWORD*)(result + 104)) {
         GameRoutine_308180(result + 96, ((v6 | HIWORD(v6)) + 1));
       }
-      v7 = PxGetBroadcastAllocator(&v12);
-      if ((_BYTE)v12 != 0) {
+      v7 = PxGetBroadcastAllocator(&v12_.v12);
+      if ((_BYTE)v12_.v12 != 0) {
         v8 = "static const char "
              "*physx::PxReflectionAllocator<physx::Gu::IncrementalAABBTree>::"
              "getName(bool) [T = physx::"
@@ -65,15 +67,15 @@ __int64 physx_Gu_IncrementalAABBPruner_fullRebuildAABBTree(__int64 result)
       physx_Gu_IncrementalAABBTree_IncrementalAABBTree();
       *(_QWORD*)(v4 + 8) = v9;
       v15 = 0;
-      LODWORD(v12) = 4;
-      HIDWORD(v12) = v3;
-      v13 = v4 + 24;
-      v14 = 0;
-      result = physx_Gu_IncrementalAABBTree_build(v9, &v12, v4 + 96);
-      v10 = v14;
-      v12 = 0;
-      v13 = 0;
-      if (v14 != 0) {
+      LODWORD(v12_.v12) = 4;
+      HIDWORD(v12_.v12) = v3;
+      v12_.v13 = v4 + 24;
+      v12_.v14 = 0;
+      result = physx_Gu_IncrementalAABBTree_build(v9, &v12_.v12, v4 + 96);
+      v10 = v12_.v14;
+      v12_.v12 = 0;
+      v12_.v13 = 0;
+      if (v12_.v14 != 0) {
         v11 = PxGetBroadcastAllocator(0);
         return (*(__int64 (**)(__int64, __int64))(*(_QWORD*)v11 + 24LL))(v11,
                                                                          v10);

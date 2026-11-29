@@ -830,7 +830,7 @@ LABEL_3:
   while (1) {
     v10 = v9;
     v7 = v8;
-    v11 = a2 - v8;
+    v11 = ((char*)a2 - (char*)v8) >> 3;
     if (v11 > 2) {
       switch (v11) {
       case 3LL:

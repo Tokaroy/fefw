@@ -7,7 +7,7 @@ __attribute__((swiftcall)) void nvidia_be650(PSEUDO_X8, __int64);
 __int64* NgxRoutine_daf50();
 __int64* NgxRoutine_db210(__int64* result, __int64*);
 __int64* nvidia_28900(__int64*, __int64, __int64);
-__int64* nvidia_bd030(__int64*);
+__int64* nvidia_bd030(__int64*, __int64);
 __int64 NgxRoutine_420(_QWORD);
 __int64 NgxRoutine_430(_QWORD, _QWORD);
 __int64 NgxRoutine_baf00(_QWORD, _QWORD);
@@ -121,7 +121,7 @@ __int64* nvidia_dlss_rel_source_common_b52a0(__int64* a1, __int64 a2)
     NgxRoutine_db240(&v30_.v44);
   }
   NgxRoutine_db240(&v29);
-  nvidia_bd030((__int64*)&v30_.v30);
+  nvidia_bd030((__int64*)&v30_.v30, a2);
   if ((v30_.v42 & 0x10) != 0) {
     v17 = v30_.v41;
     v18 = &v30_.v35;

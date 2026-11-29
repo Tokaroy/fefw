@@ -28,7 +28,7 @@ __int64 game_UnitPool_GetFirst(_QWORD);
 __int64 game_VariableManager_SetFlag(_QWORD, _QWORD);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
-__int64 std___1___shared_weak_count___release_weak();
+__int64 std___1___shared_weak_count___release_weak(_QWORD);
 __int64 std___1___shared_weak_count_lock(_QWORD);
 extern _QWORD GameData_1b91af0[3];
 extern _QWORD GameData_1b94450[3];
@@ -468,12 +468,16 @@ __int64 CmdbtlPartyNatives_e738c0(__int64 a1, unsigned int a2)
   unsigned int v30;
   __int64 v31[2];
   __int64 v32[2];
-  __int64 v33;
-  __int64 v34;
+  struct {
+    __int64 v33;
+    __int64 v34;
+  } v33_;
   __int64 v35[2];
   _QWORD v36[2];
-  _QWORD v37[4];
-  _QWORD* v38;
+  struct {
+    _QWORD v37[4];
+    _QWORD* v38;
+  } v37_;
   __int64 v39;
 
   v2 = *(__int64**)(a1 + 40);
@@ -550,44 +554,44 @@ __int64 CmdbtlPartyNatives_e738c0(__int64 a1, unsigned int a2)
   }
   if (*(_QWORD*)(GameData_22190c8 + 8LL * *(int*)(a1 + 8) + 192) != 0) {
     v39 = *(_QWORD*)(GameData_22190c8 + 8LL * *(int*)(a1 + 8) + 192);
-    v33 = 0;
-    v34 = 0;
-    v38 = v37;
+    v33_.v33 = 0;
+    v33_.v34 = 0;
+    v37_.v38 = v37_.v37;
     v17 = *GameData_212ea58;
-    v37[0] = GameData_1fec818;
-    v37[1] = &v39;
-    v37[2] = &v33;
-    CmdbtlPartyNatives_e9a800(v17, v37);
-    result = (__int64)v38;
-    if (v38 == v37) {
+    v37_.v37[0] = GameData_1fec818;
+    v37_.v37[1] = &v39;
+    v37_.v37[2] = &v33_.v33;
+    CmdbtlPartyNatives_e9a800(v17, v37_.v37);
+    result = (__int64)v37_.v38;
+    if (v37_.v38 == v37_.v37) {
       v18 = 32;
     }
     else {
-      if (v38 == nullptr) {
+      if (v37_.v38 == nullptr) {
         goto LABEL_28;
       }
       v18 = 40;
     }
-    result = (*(__int64 (**)(void*))(*v38 + v18))(v38);
+    result = (*(__int64 (**)(void*))(*v37_.v38 + v18))(v37_.v38);
   LABEL_28:
-    if (v33 != 0) {
-      v32[0] = v33;
-      v32[1] = v34;
-      if (v34 == 0) {
+    if (v33_.v33 != 0) {
+      v32[0] = v33_.v33;
+      v32[1] = v33_.v34;
+      if (v33_.v34 == 0) {
         result = CmdbtlPartyNatives_e73070((_QWORD*)a1, v32);
-        v19 = v34;
-        if (v34 == 0) {
+        v19 = v33_.v34;
+        if (v33_.v34 == 0) {
           goto LABEL_35;
         }
         goto LABEL_32;
       }
-      atomic_fetch_add_explicit((atomic_ullong* volatile)(v34 + 16), 1u,
+      atomic_fetch_add_explicit((atomic_ullong* volatile)(v33_.v34 + 16), 1u,
                                 memory_order_relaxed);
       CmdbtlPartyNatives_e73070((_QWORD*)a1, v32);
-      result = std___1___shared_weak_count___release_weak_alt3(v34);
+      result = std___1___shared_weak_count___release_weak_alt3(v33_.v34);
     }
-    v19 = v34;
-    if (v34 == 0) {
+    v19 = v33_.v34;
+    if (v33_.v34 == 0) {
       goto LABEL_35;
     }
   LABEL_32:
@@ -752,7 +756,7 @@ __int64 CmdbtlPartyNatives_e749a0(__int64 result, _QWORD* a2)
         if (v10 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v10 + 8),
                                          0xFFFFFFFFFFFFFFFFLL) == 0) {
           (*(void (**)(__int64))(*(_QWORD*)v10 + 16LL))(v10);
-          result = std___1___shared_weak_count___release_weak();
+          result = std___1___shared_weak_count___release_weak(v10);
         }
         v2 += 2;
       }
@@ -766,7 +770,7 @@ __int64 CmdbtlPartyNatives_e749a0(__int64 result, _QWORD* a2)
       if (v11 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v11 + 8),
                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
         (*(void (**)(__int64))(*(_QWORD*)v11 + 16LL))(v11);
-        result = std___1___shared_weak_count___release_weak();
+        result = std___1___shared_weak_count___release_weak(v11);
       }
       v3 -= 2;
     } while (v3 != v2);
@@ -3357,10 +3361,14 @@ __int64 cmdbtl_party_PlayMotionDetail(int a1, __int64 a2, float a3, float a4,
   int v23;
   int v24;
   int v25;
-  __int64 v26;
-  __int64 v27;
-  _QWORD v28[4];
-  _QWORD* v29;
+  struct {
+    __int64 v26;
+    __int64 v27;
+  } v26_;
+  struct {
+    _QWORD v28[4];
+    _QWORD* v29;
+  } v28_;
   int v30;
 
   v10 = *as_g_script_manager_ptr;
@@ -3391,34 +3399,34 @@ __int64 cmdbtl_party_PlayMotionDetail(int a1, __int64 a2, float a3, float a4,
   (*(void (**)(void*))(*v13 + v14))(v13);
 LABEL_9:
   v30 = a1;
-  v26 = 0;
-  v27 = 0;
-  v29 = v28;
+  v26_.v26 = 0;
+  v26_.v27 = 0;
+  v28_.v29 = v28_.v28;
   v15 = *GameData_212ea58;
-  v28[0] = GameData_1fed038;
-  v28[1] = &v26;
-  v28[2] = &v30;
-  CmdbtlPartyNatives_e9a800_alt1(v15, v28);
-  if (v29 == v28) {
+  v28_.v28[0] = GameData_1fed038;
+  v28_.v28[1] = &v26_.v26;
+  v28_.v28[2] = &v30;
+  CmdbtlPartyNatives_e9a800_alt1(v15, v28_.v28);
+  if (v28_.v29 == v28_.v28) {
     v16 = 32;
   }
   else {
-    if (v29 == nullptr) {
+    if (v28_.v29 == nullptr) {
       goto LABEL_14;
     }
     v16 = 40;
   }
-  (*(void (**)(void*))(*v29 + v16))(v29);
+  (*(void (**)(void*))(*v28_.v29 + v16))(v28_.v29);
 LABEL_14:
-  result = v27;
-  if (v27 == 0) {
+  result = v26_.v27;
+  if (v26_.v27 == 0) {
     return result;
   }
-  v18 = std___1___shared_weak_count_lock(v27);
-  v19 = v26;
-  result = v27;
-  if (v27 != 0) {
-    result = std___1___shared_weak_count___release_weak_alt1(v27);
+  v18 = std___1___shared_weak_count_lock(v26_.v27);
+  v19 = v26_.v26;
+  result = v26_.v27;
+  if (v26_.v27 != 0) {
+    result = std___1___shared_weak_count___release_weak_alt1(v26_.v27);
   }
   if (v18 != 0 && v19 != 0) {
     if ((*(_BYTE*)a2 & 1) != 0) {
@@ -4888,19 +4896,24 @@ unsigned __int64 CmdbtlPartyNatives_eb4500(__int64 a1)
   __int64 v13;
   __int64 v14;
   __int64 v15;
-  __int64 v16;
-  __int64 v17;
-  __int64 v18;
-  __int64 v19;
-  __int64 v20;
-  __int64 v21;
-  __int64 v22;
-  char v23;
-  char v24;
-  __int64 v25;
-  int v26;
-  int v27;
-  int v28;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    __int64 v16;
+    __int64 v17;
+    __int64 v18;
+    __int64 v19;
+    __int64 v20;
+    __int64 v21;
+    __int64 v22;
+    char v23;
+    char gap39_[3];
+    char v24;
+    char gap3d_[3];
+    __int64 v25;
+    int v26;
+    int v27;
+    int v28;
+  } v16_;
 
   if ((*(_BYTE*)a1 & 1) != 0) {
     v1 = *(_QWORD*)(a1 + 16);
@@ -4949,41 +4962,42 @@ unsigned __int64 CmdbtlPartyNatives_eb4500(__int64 a1)
               if (v8[2] == result) {
               LABEL_29:
                 if (v8[3] != 0) {
-                  v16 = v8[3];
-                  v17 = 0;
-                  v24 = 0;
-                  v18 = 0;
-                  v19 = 0;
-                  v20 = 0;
-                  v21 = 0;
-                  v22 = 0;
-                  v23 = 0;
-                  v25 = 3;
-                  v26 = 0;
-                  v27 = 2;
-                  v28 = 0;
+                  v16_.v16 = v8[3];
+                  v16_.v17 = 0;
+                  v16_.v24 = 0;
+                  v16_.v18 = 0;
+                  v16_.v19 = 0;
+                  v16_.v20 = 0;
+                  v16_.v21 = 0;
+                  v16_.v22 = 0;
+                  v16_.v23 = 0;
+                  v16_.v25 = 3;
+                  v16_.v26 = 0;
+                  v16_.v27 = 2;
+                  v16_.v28 = 0;
                   if ((GameData_2216858 & 1) == 0) {
                     GameRoutine_8123d0();
                   }
-                  result = CmdbtlPartyNatives_eb8a30(&GameData_2216780, &v16);
+                  result =
+                      CmdbtlPartyNatives_eb8a30(&GameData_2216780, &v16_.v16);
                   v11 = (__int64*)fw_memory_g_heap_manager_ptr;
-                  if (v20 != 0) {
+                  if (v16_.v20 != 0) {
                     v12 = *(_QWORD*)fw_memory_g_heap_manager_ptr;
-                    v21 = v20;
+                    v16_.v21 = v16_.v20;
                     v13 = 128;
                     if (*(_QWORD*)(v12 + 200) == 0) {
                       v13 = 56;
                     }
-                    result = nn_mem_StandardAllocator_Free(v12 + v13, v20);
+                    result = nn_mem_StandardAllocator_Free(v12 + v13, v16_.v20);
                   }
-                  if (v17 != 0) {
+                  if (v16_.v17 != 0) {
                     v14 = *v11;
-                    v18 = v17;
+                    v16_.v18 = v16_.v17;
                     v15 = 128;
                     if (*(_QWORD*)(v14 + 200) == 0) {
                       v15 = 56;
                     }
-                    return nn_mem_StandardAllocator_Free(v14 + v15, v17);
+                    return nn_mem_StandardAllocator_Free(v14 + v15, v16_.v17);
                   }
                 }
                 return result;

@@ -18,8 +18,10 @@ _QWORD* GimmickMenuItem_Unknown70(_BYTE* a1, __int64 a2)
   __int64 v9;
   __int64 v10;
   __int64 v11;
-  _QWORD v12[2];
-  unsigned __int64 v13;
+  struct {
+    _QWORD v12[2];
+    unsigned __int64 v13;
+  } v12_;
   unsigned __int64 v14;
   int v15;
   int v16;
@@ -59,14 +61,14 @@ _QWORD* GimmickMenuItem_Unknown70(_BYTE* a1, __int64 a2)
         v26 = -1;
         v27 = -1;
         v28 = -1;
-        v12[0] = GameData_212e348 + 2;
-        v12[1] = 0xFFFF0001FFFF0000LL;
-        v13 = 0xFFFF0004FFFF0002LL;
+        v12_.v12[0] = GameData_212e348 + 2;
+        v12_.v12[1] = 0xFFFF0001FFFF0000LL;
+        v12_.v13 = 0xFFFF0004FFFF0002LL;
         v14 = 0xFFFF0006FFFF0005LL;
         v29 = 8;
         v15 = -65529;
         v16 = -65528;
-        result = (_QWORD*)GameRoutine_a4dbe0(v9, v5, 0, v12);
+        result = (_QWORD*)GameRoutine_a4dbe0(v9, v5, 0, v12_.v12);
         if (result != nullptr) {
           result = (_QWORD*)GameRoutine_60a020(a2 + 8, result);
           *(_BYTE*)(a2 + 76) = 1;
@@ -87,14 +89,14 @@ _QWORD* GimmickMenuItem_Unknown70(_BYTE* a1, __int64 a2)
         v26 = -1;
         v27 = -1;
         v28 = -1;
-        v12[0] = v8 + 2;
-        v12[1] = 0xFFFF0001FFFF0000LL;
-        v13 = 0xFFFF0004FFFF0002LL;
+        v12_.v12[0] = v8 + 2;
+        v12_.v12[1] = 0xFFFF0001FFFF0000LL;
+        v12_.v13 = 0xFFFF0004FFFF0002LL;
         v14 = 0xFFFF0006FFFF0005LL;
         v29 = 8;
         v15 = -65529;
         v16 = -65528;
-        result = (_QWORD*)GameRoutine_a4dbe0(v11, v10, 0, v12);
+        result = (_QWORD*)GameRoutine_a4dbe0(v11, v10, 0, v12_.v12);
         if (result != nullptr && (a1[96] & 1) == 0) {
           result = (_QWORD*)GameRoutine_60a020(a2 + 8, result);
           *(_BYTE*)(a2 + 76) = 1;

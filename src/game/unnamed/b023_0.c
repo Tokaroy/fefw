@@ -824,15 +824,17 @@ __int64 GameHr_171c0a0(__int64 a1)
   _QWORD* v6;
   _QWORD* v7;
   __int64 v8;
-  __int64 v10;
-  __int64 v11;
+  struct {
+    __int64 v10;
+    __int64 v11;
+  } v10_;
 
   v2 = GameRoutine_651b90(*(_QWORD*)GameData_212bf68, 1088, 16, 0);
-  v10 = 0;
-  v11 = 0;
-  GameRoutine_16dcd30(v2, "DeployPoolMenu", &v10, 0);
+  v10_.v10 = 0;
+  v10_.v11 = 0;
+  GameRoutine_16dcd30(v2, "DeployPoolMenu", &v10_.v10, 0);
   v3 = GameData_212d6a8;
-  v4 = v11;
+  v4 = v10_.v11;
   *(_QWORD*)v2 = GameData_212d6a8 + 2;
   *(_QWORD*)(v2 + 176) = v3 + 143;
   *(_QWORD*)(v2 + 1056) = v3 + 169;

@@ -142,10 +142,12 @@ __int64 CudaDriverHr_104d90(__int64 a1, __int64 a2, int a3, __int64 a4,
                             __int64 a5)
 {
   __int64 result;
-  __int64 v11;
-  int v12;
-  int v13;
-  __int64 v14;
+  struct {
+    __int64 v11;
+    int v12;
+    int v13;
+    __int64 v14;
+  } v11_;
   int64x2_t v15;
   int v16;
   __int64 v17[6];
@@ -155,15 +157,15 @@ __int64 CudaDriverHr_104d90(__int64 a1, __int64 a2, int a3, __int64 a4,
     return 0;
   }
   if (CudaDriverRoutine_1db9f0(*(_QWORD*)(a1 + 80), a2, 4 * a4, 0) != 0) {
-    v11 = a2;
-    v14 = a4;
-    v12 = a3;
-    v13 = 4;
+    v11_.v11 = a2;
+    v11_.v14 = a4;
+    v11_.v12 = a3;
+    v11_.v13 = 4;
     v16 = 1;
     v15 = vdupq_n_s64(1u);
-    result = CudaDriverRoutine_103e40(a1, 0, &v11, a5, 2, v17);
+    result = CudaDriverRoutine_103e40(a1, 0, &v11_.v11, a5, 2, v17);
     if (v18 == 0 && (_DWORD)result == 0) {
-      return CudaDriverRoutine_104720(a1, &v11, a5, 2, v17, 0);
+      return CudaDriverRoutine_104720(a1, &v11_.v11, a5, 2, v17, 0);
     }
   }
   else {

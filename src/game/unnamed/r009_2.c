@@ -177,51 +177,53 @@ unsigned __int64 GameHr_1761b30(__int64 a1, int a2, char a3, _QWORD* a4,
   } v28_;
   __int128 v31;
   __int64 v32;
-  _QWORD v33[2];
-  __int64 v34;
+  struct {
+    _QWORD v33[2];
+    __int64 v34;
+  } v33_;
 
-  v33[1] = 0;
-  v34 = 0;
-  v33[0] = 0;
+  v33_.v33[1] = 0;
+  v33_.v34 = 0;
+  v33_.v33[0] = 0;
   if ((a3 & 1) != 0) {
-    qmemcpy((char*)v33 + 1, "Pos_TalkOff", 11);
+    qmemcpy((char*)v33_.v33 + 1, "Pos_TalkOff", 11);
     v13 = 22;
   }
   else {
-    qmemcpy((char*)v33 + 1, "Pos_TalkOn", 10);
+    qmemcpy((char*)v33_.v33 + 1, "Pos_TalkOn", 10);
     v13 = 20;
   }
-  LOBYTE(v33[0]) = v13;
-  GameRoutine_1562cf0(a1 + 168, (char*)v33 + 1);
+  LOBYTE(v33_.v33[0]) = v13;
+  GameRoutine_1562cf0(a1 + 168, (char*)v33_.v33 + 1);
   if (a4[1] == 0) {
     return GameRoutine_1562cf0(a1 + 168, "Type_TitleOff");
   }
   GameRoutine_1562cf0(a1 + 168, "Type_TitleOn");
   GameRoutine_60a060(a1 + 960, *a6, a6[1]);
-  v33[1] = 0;
-  v34 = 0;
-  v33[0] = 0;
+  v33_.v33[1] = 0;
+  v33_.v34 = 0;
+  v33_.v33[0] = 0;
   v32 = 0;
   v31 = 0u;
   if (a2 != 0) {
-    strcpy((char*)v33 + 1, "Title_Ank");
+    strcpy((char*)v33_.v33 + 1, "Title_Ank");
     DWORD2(v31) = 1802387807;
     *(_QWORD*)((char*)&v31 + 1) = *(_QWORD*)"T_Title_Ank";
     v14 = 22;
     v15 = 18;
   }
   else {
-    strcpy((char*)v33 + 1, "Title_System");
+    strcpy((char*)v33_.v33 + 1, "Title_System");
     *(_DWORD*)((char*)&v31 + 1) = 1767137108;
     DWORD1(v31) = 1701606505;
     v14 = 14;
     v15 = 24;
   }
-  LOBYTE(v33[0]) = v15;
+  LOBYTE(v33_.v33[0]) = v15;
   LOBYTE(v31) = v14;
   v17 = GameRoutine_155fbe0(a1 + 168, "L_Title");
   GameRoutine_1562060(v17, (char*)&v31 + 1, *a4);
-  GameRoutine_1562cf0(v17, (char*)v33 + 1);
+  GameRoutine_1562cf0(v17, (char*)v33_.v33 + 1);
   GameRoutine_1562cf0(v17, *a7);
   if (*(_QWORD*)(a5 + 8) != 0) {
     v18 = *(const char**)a5;
@@ -287,12 +289,13 @@ LABEL_21:
     result =
         GameRoutine_1a0a4e0(*(_QWORD*)GameData_212bf68 + v26, (_QWORD)(v32));
   }
-  if ((v33[0] & 1) != 0 && v34 != 0) {
+  if ((v33_.v33[0] & 1) != 0 && v33_.v34 != 0) {
     v27 = 128;
     if (*(_QWORD*)(*(_QWORD*)GameData_212bf68 + 200LL) == 0) {
       v27 = 56;
     }
-    return GameRoutine_1a0a4e0(*(_QWORD*)GameData_212bf68 + v27, (_QWORD)(v34));
+    return GameRoutine_1a0a4e0(*(_QWORD*)GameData_212bf68 + v27,
+                               (_QWORD)(v33_.v34));
   }
   return result;
 }

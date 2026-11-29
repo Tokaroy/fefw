@@ -8,7 +8,7 @@ __int64 GameRoutine_118a5a0(_QWORD);
 __int64 GameRoutine_11e7860(_QWORD, _QWORD);
 __int64 GameRoutine_11e9bc0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_120f020(_QWORD, _QWORD);
-__int64 GameRoutine_12272a0(void);
+__int64 GameRoutine_12272a0(__int64 a1, __int64 a2);
 __int64 GameRoutine_122f360(_QWORD);
 __int64 GameRoutine_657850(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_657c40(_QWORD);
@@ -160,7 +160,7 @@ __int64 GameRoutine_747df0_alt1(_QWORD, _QWORD, _QWORD,
                                 _QWORD) __asm__("GameRoutine_747df0");
 __int64 GameRoutine_748f80_alt1(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                                 _QWORD) __asm__("GameRoutine_748f80");
-__int64 nn_mem_StandardAllocator_Free_alt1(_QWORD, _QWORD, _QWORD) __asm__(
+__int64 nn_mem_StandardAllocator_Free_alt1(_QWORD, _QWORD) __asm__(
     "nn_mem_StandardAllocator_Free");
 __int64 unit_GetMoveToPos_117fa70_alt1(
     int a1, unsigned int a2,
@@ -769,8 +769,10 @@ __int64 UnitNatives_754f50(__int64 a1, __int64 a2)
   __int64 v30;
   __int64 v31;
   __int64 v32;
-  _QWORD v34[4];
-  _QWORD* v35;
+  struct {
+    _QWORD v34[4];
+    _QWORD* v35;
+  } v34_;
   char v36;
 
   v2 = 0;
@@ -820,24 +822,24 @@ __int64 UnitNatives_754f50(__int64 a1, __int64 a2)
   *(_QWORD*)(*(_QWORD*)(v10 + 8 * (v13 >> 9)) + 8 * (v13 & 0x1FF)) = v8[1];
   v8[1] = v11;
   v15 = v8[1347];
-  LODWORD(v34[0]) = 1048578;
+  LODWORD(v34_.v34[0]) = 1048578;
   v8[1347] = v15 + 1;
   GameRoutine_748f80(*v7, a1, *(char*)(a1 + 584), *(char*)(a1 + 585), -1,
-                     (unsigned int*)v34);
+                     (unsigned int*)v34_.v34);
   v16 = (unsigned int)*(char*)(a2 + 584);
   v17 = (unsigned int)*(char*)(a2 + 585);
-  v35 = v34;
-  v34[0] = GameData_1f957d8;
-  v34[1] = &v36;
-  GameRoutine_6c8a80(a2, v16, v17, v34);
-  if (v35 == v34) {
+  v34_.v35 = v34_.v34;
+  v34_.v34[0] = GameData_1f957d8;
+  v34_.v34[1] = &v36;
+  GameRoutine_6c8a80(a2, v16, v17, v34_.v34);
+  if (v34_.v35 == v34_.v34) {
     v18 = 32;
     goto LABEL_20;
   }
-  if (v35 != nullptr) {
+  if (v34_.v35 != nullptr) {
     v18 = 40;
   LABEL_20:
-    (*(void (**)(void*))(*v35 + v18))(v35);
+    (*(void (**)(void*))(*v34_.v35 + v18))(v34_.v35);
   }
   v19 = (_QWORD*)*v7;
   v20 = v19[1347];
@@ -907,8 +909,10 @@ __int64 UnitNatives_7551a0(__int64 a1, unsigned __int8 a2)
   __int64 v32;
   __int64 v33;
   __int64 v34;
-  _QWORD v36[4];
-  _QWORD* v37;
+  struct {
+    _QWORD v36[4];
+    _QWORD* v37;
+  } v36_;
   char v38;
 
   v38 = 0;
@@ -944,8 +948,8 @@ __int64 UnitNatives_7551a0(__int64 a1, unsigned __int8 a2)
         v13 = *v4;
         v14 = *(char*)(a1 + 584);
         v15 = *(char*)(a1 + 585);
-        LODWORD(v36[0]) = 1048578;
-        GameRoutine_748f80(v13, a1, v14, v15, -1, (unsigned int*)v36);
+        LODWORD(v36_.v36[0]) = 1048578;
+        GameRoutine_748f80(v13, a1, v14, v15, -1, (unsigned int*)v36_.v36);
         v16 =
             *(_QWORD*)(*(_QWORD*)(GameData_21ca310 + 56) + 24LL * v2 + 556000);
         while (v16 != 0) {
@@ -953,20 +957,20 @@ __int64 UnitNatives_7551a0(__int64 a1, unsigned __int8 a2)
           v19 = (unsigned int)*(char*)(v16 + 584);
           v20 = (unsigned int)*(char*)(v16 + 585);
           v16 = *(_QWORD*)(v16 + 432);
-          v36[0] = GameData_1f95858;
-          v36[1] = &v38;
-          v37 = v36;
-          GameRoutine_6c8a80(v18, v19, v20, v36);
-          if (v37 == v36) {
+          v36_.v36[0] = GameData_1f95858;
+          v36_.v36[1] = &v38;
+          v36_.v37 = v36_.v36;
+          GameRoutine_6c8a80(v18, v19, v20, v36_.v36);
+          if (v36_.v37 == v36_.v36) {
             v17 = 32;
           }
           else {
-            if (v37 == nullptr) {
+            if (v36_.v37 == nullptr) {
               continue;
             }
             v17 = 40;
           }
-          (*(void (**)(void*))(*v37 + v17))(v37);
+          (*(void (**)(void*))(*v36_.v37 + v17))(v36_.v37);
         }
       }
     }
@@ -2218,7 +2222,7 @@ LABEL_47:
       LABEL_61:
         result = GameData_22400f8;
         if (GameData_22400f8 != 0) {
-          return GameRoutine_12272a0();
+          return GameRoutine_12272a0(result, v4);
         }
         return result;
       }

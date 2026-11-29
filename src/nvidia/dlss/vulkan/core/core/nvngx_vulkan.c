@@ -189,14 +189,16 @@ __int64 nvngx_vulkan_af1d0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   unsigned int v6;
   __int64 v7;
   __int64 v8;
-  int v10;
-  __int64 v11;
+  struct {
+    int v10;
+    __int64 v11;
+  } v10_;
 
-  v11 = a1;
-  v10 = 0;
+  v10_.v11 = a1;
+  v10_.v10 = 0;
   v6 = ((__int64 (*)(int*, __int64, __int64, __int64, __int64, _QWORD, _QWORD,
-                     _QWORD, _QWORD))nvngx_vulkan_af240_alt1)(&v10, a2, a3, a4,
-                                                              a5, 0, 0, a6, 0);
+                     _QWORD, _QWORD))nvngx_vulkan_af240_alt1)(
+      &v10_.v10, a2, a3, a4, a5, 0, 0, a6, 0);
   NgxRoutine_430(0, v7);
   NgxRoutine_430(0, v8);
   return v6;
@@ -832,12 +834,14 @@ __int64 nvngx_vulkan_af900(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   unsigned int v7;
   __int64 v8;
   __int64 v9;
-  int v11;
-  __int64 v12;
+  struct {
+    int v11;
+    __int64 v12;
+  } v11_;
 
-  v12 = a1;
-  v11 = 0;
-  v7 = nvngx_vulkan_af240((__int64)&v11, a2, a3, a4, a5, 0, 0, a6, a7);
+  v11_.v12 = a1;
+  v11_.v11 = 0;
+  v7 = nvngx_vulkan_af240((__int64)&v11_.v11, a2, a3, a4, a5, 0, 0, a6, a7);
   NgxRoutine_430(0, v8);
   NgxRoutine_430(0, v9);
   return v7;
@@ -850,12 +854,14 @@ __int64 nvngx_vulkan_af960(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   unsigned int v9;
   __int64 v10;
   __int64 v11;
-  int v13;
-  __int64 v14;
+  struct {
+    int v13;
+    __int64 v14;
+  } v13_;
 
-  v14 = a1;
-  v13 = 0;
-  v9 = nvngx_vulkan_af240((__int64)&v13, a2, a3, a4, a5, a6, a7, a8, a9);
+  v13_.v14 = a1;
+  v13_.v13 = 0;
+  v9 = nvngx_vulkan_af240((__int64)&v13_.v13, a2, a3, a4, a5, a6, a7, a8, a9);
   NgxRoutine_430(0, v10);
   NgxRoutine_430(0, v11);
   return v9;
@@ -868,16 +874,18 @@ __int64 nvngx_vulkan_af9c0(__int64 a1, int a2, __int64 a3, __int64 a4,
   unsigned int v9;
   __int64 v10;
   __int64 v11;
-  int v13;
-  __int64 v14;
-  int v15;
-  __int64 v16;
+  struct {
+    int v13;
+    __int64 v14;
+    int v15;
+    __int64 v16;
+  } v13_;
 
-  v14 = a1;
-  v15 = a2;
-  v16 = a3;
-  v13 = 1;
-  v9 = nvngx_vulkan_af240((__int64)&v13, a4, a5, a6, a7, 0, 0, a8, a9);
+  v13_.v14 = a1;
+  v13_.v15 = a2;
+  v13_.v16 = a3;
+  v13_.v13 = 1;
+  v9 = nvngx_vulkan_af240((__int64)&v13_.v13, a4, a5, a6, a7, 0, 0, a8, a9);
   NgxRoutine_430(0, v10);
   NgxRoutine_430(0, v11);
   return v9;
@@ -890,16 +898,19 @@ __int64 nvngx_vulkan_afa40(__int64 a1, int a2, __int64 a3, __int64 a4,
   unsigned int v11;
   __int64 v12;
   __int64 v13;
-  int v15;
-  __int64 v16;
-  int v17;
-  __int64 v18;
+  struct {
+    int v15;
+    __int64 v16;
+    int v17;
+    __int64 v18;
+  } v15_;
 
-  v16 = a1;
-  v17 = a2;
-  v18 = a3;
-  v15 = 1;
-  v11 = nvngx_vulkan_af240((__int64)&v15, a4, a5, a6, a7, a8, a9, a10, a11);
+  v15_.v16 = a1;
+  v15_.v17 = a2;
+  v15_.v18 = a3;
+  v15_.v15 = 1;
+  v11 =
+      nvngx_vulkan_af240((__int64)&v15_.v15, a4, a5, a6, a7, a8, a9, a10, a11);
   NgxRoutine_430(0, v12);
   NgxRoutine_430(0, v13);
   return v11;

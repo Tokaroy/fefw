@@ -351,7 +351,10 @@ void ProcPerchSceneGaze_1437ac0()
   __int64 v2;
   __int64 v3;
   __int64 v4;
-  __int64 v5;
+  struct {
+    __int64 v5;
+    char gap8_[4];
+  } v5_;
   struct {
     _QWORD v6[2];
     __int64 v7;
@@ -369,7 +372,7 @@ void ProcPerchSceneGaze_1437ac0()
   *(_QWORD*)(v1 + 32) = 0x83E3B383E39E83E3LL;
   *(_QWORD*)v1 = 0x81E3A2ADE65F4553LL;
   *(_QWORD*)(v1 + 8) = 0x5FA89CE68A82E3BELL;
-  ForceContinueBGMBinder_1487fc0((void*)((__int64)&v5), (__int64)v6_.v6, 0);
+  ForceContinueBGMBinder_1487fc0((void*)((__int64)&v5_.v5), (__int64)v6_.v6, 0);
   if ((v6_.v6[0] & 1) != 0 && v6_.v7 != 0) {
     v2 = 128;
     if (*(_QWORD*)(*(_QWORD*)v0 + 200LL) == 0) {
@@ -1017,6 +1020,7 @@ _QWORD* ProcPerchSceneGaze_CameraStateFront_Unknown3()
     __int64 v44;
     char gap88_[8];
     _QWORD* v45;
+    char gap40_[6];
   } v43_;
 
   ProcPerchSceneGaze_1439890(&v40_.v40, GameData_1ad438b_alt1);
@@ -1289,10 +1293,14 @@ __int64 ProcPerchSceneGaze_14393f0()
   __int64 v14;
   __int64 v15;
   __int64 v16;
-  _QWORD v17[2];
-  __int64 v18;
-  _QWORD v19[2];
-  char* v20;
+  struct {
+    _QWORD v17[2];
+    __int64 v18;
+  } v17_;
+  struct {
+    _QWORD v19[2];
+    char* v20;
+  } v19_;
   _QWORD v21[3];
 
   v0 = (__int64)*GameData_21313e0[0];
@@ -1338,13 +1346,13 @@ __int64 ProcPerchSceneGaze_14393f0()
       v10 = (v7 | 7) + 1;
     }
     v9 = (char*)fw_memory_HeapManager_Allocate(*v3, v10, 16, 0);
-    v19[1] = v8;
-    v20 = v9;
-    v19[0] = v10 | 1;
+    v19_.v19[1] = v8;
+    v19_.v20 = v9;
+    v19_.v19[0] = v10 | 1;
   }
   else {
-    LOBYTE(v19[0]) = 2 * v7;
-    v9 = (char*)v19 + 1;
+    LOBYTE(v19_.v19[0]) = 2 * v7;
+    v9 = (char*)v19_.v19 + 1;
     if (v7 == 0) {
       goto LABEL_19;
     }
@@ -1354,27 +1362,27 @@ LABEL_19:
   v11 = *v3;
   v9[v8] = 0;
   v12 = fw_memory_HeapManager_Allocate(v11, 32, 16, 0);
-  v17[0] = 33;
-  v17[1] = 25;
-  v18 = v12;
+  v17_.v17[0] = 33;
+  v17_.v17[1] = 25;
+  v17_.v18 = v12;
   *(_WORD*)(v12 + 24) = 136;
   *(_QWORD*)v12 = 0x82E3BE81E3A2ADE6LL;
   *(_QWORD*)(v12 + 8) = 0xA683E35FA89CE68ALL;
   *(_QWORD*)(v12 + 16) = 0x83E38383E38B83E3LL;
-  result = GameRoutine_1451020(v21, v19, v17);
-  if ((v17[0] & 1) != 0 && v18 != 0) {
+  result = GameRoutine_1451020(v21, v19_.v19, v17_.v17);
+  if ((v17_.v17[0] & 1) != 0 && v17_.v18 != 0) {
     v14 = 128;
     if (*(_QWORD*)(*v3 + 200LL) == 0) {
       v14 = 56;
     }
-    result = nn_mem_StandardAllocator_Free(*v3 + v14, v18);
+    result = nn_mem_StandardAllocator_Free(*v3 + v14, v17_.v18);
   }
-  if ((v19[0] & 1) != 0 && v20 != nullptr) {
+  if ((v19_.v19[0] & 1) != 0 && v19_.v20 != nullptr) {
     v15 = 128;
     if (*(_QWORD*)(*v3 + 200LL) == 0) {
       v15 = 56;
     }
-    result = nn_mem_StandardAllocator_Free(*v3 + v15, v20);
+    result = nn_mem_StandardAllocator_Free(*v3 + v15, v19_.v20);
   }
   if ((v21[0] & 1) != 0 && ((char*)v21[2]) != nullptr) {
     v16 = 128;
@@ -1627,10 +1635,14 @@ __int64 ProcPerchSceneGaze_1439bb0()
   __int64 v14;
   __int64 v15;
   __int64 v16;
-  _QWORD v17[2];
-  __int64 v18;
-  _QWORD v19[2];
-  char* v20;
+  struct {
+    _QWORD v17[2];
+    __int64 v18;
+  } v17_;
+  struct {
+    _QWORD v19[2];
+    char* v20;
+  } v19_;
   _QWORD v21[3];
 
   v0 = (__int64)*GameData_21313e8[0];
@@ -1676,13 +1688,13 @@ __int64 ProcPerchSceneGaze_1439bb0()
       v10 = (v7 | 7) + 1;
     }
     v9 = (char*)fw_memory_HeapManager_Allocate(*v3, v10, 16, 0);
-    v19[1] = v8;
-    v20 = v9;
-    v19[0] = v10 | 1;
+    v19_.v19[1] = v8;
+    v19_.v20 = v9;
+    v19_.v19[0] = v10 | 1;
   }
   else {
-    LOBYTE(v19[0]) = 2 * v7;
-    v9 = (char*)v19 + 1;
+    LOBYTE(v19_.v19[0]) = 2 * v7;
+    v9 = (char*)v19_.v19 + 1;
     if (v7 == 0) {
       goto LABEL_19;
     }
@@ -1692,27 +1704,27 @@ LABEL_19:
   v11 = *v3;
   v9[v8] = 0;
   v12 = fw_memory_HeapManager_Allocate(v11, 32, 16, 0);
-  v17[0] = 33;
-  v17[1] = 25;
-  v18 = v12;
+  v17_.v17[0] = 33;
+  v17_.v17[1] = 25;
+  v17_.v18 = v12;
   *(_WORD*)(v12 + 24) = 136;
   *(_QWORD*)v12 = 0x82E3BE81E3A2ADE6LL;
   *(_QWORD*)(v12 + 8) = 0xA683E35FA89CE68ALL;
   *(_QWORD*)(v12 + 16) = 0x83E38383E38B83E3LL;
-  result = GameRoutine_1451020(v21, v19, v17);
-  if ((v17[0] & 1) != 0 && v18 != 0) {
+  result = GameRoutine_1451020(v21, v19_.v19, v17_.v17);
+  if ((v17_.v17[0] & 1) != 0 && v17_.v18 != 0) {
     v14 = 128;
     if (*(_QWORD*)(*v3 + 200LL) == 0) {
       v14 = 56;
     }
-    result = nn_mem_StandardAllocator_Free(*v3 + v14, v18);
+    result = nn_mem_StandardAllocator_Free(*v3 + v14, v17_.v18);
   }
-  if ((v19[0] & 1) != 0 && v20 != nullptr) {
+  if ((v19_.v19[0] & 1) != 0 && v19_.v20 != nullptr) {
     v15 = 128;
     if (*(_QWORD*)(*v3 + 200LL) == 0) {
       v15 = 56;
     }
-    result = nn_mem_StandardAllocator_Free(*v3 + v15, v20);
+    result = nn_mem_StandardAllocator_Free(*v3 + v15, v19_.v20);
   }
   if ((v21[0] & 1) != 0 && ((char*)v21[2]) != nullptr) {
     v16 = 128;
@@ -1777,29 +1789,29 @@ void game_facility_anonymous_ProcPerchSceneGaze_CameraStateBase_AddGazeCameraWor
   __int64 v0;
   __int64 v1;
   __int64 v2;
-  _BYTE v3[16];
   struct {
+    _BYTE v3[16];
     _QWORD v4[2];
     __int64 v5;
-  } v4_;
+  } v3_;
 
   v0 = fw_memory_g_heap_manager_ptr;
   v1 = fw_memory_HeapManager_Allocate_alt1(
       *(_QWORD*)fw_memory_g_heap_manager_ptr, 32, 16, 0);
-  v4_.v4[0] = 33;
-  v4_.v4[1] = 29;
-  v4_.v5 = v1;
+  v3_.v4[0] = 33;
+  v3_.v4[1] = 29;
+  v3_.v5 = v1;
   *(_QWORD*)v1 = 0x81E3A2ADE65F4553LL;
   *(_QWORD*)(v1 + 8) = 0x5FA89CE68A82E3BELL;
   *(_QWORD*)(v1 + 16) = 0xE75F9EB3E8B3A6E8LL;
   strcpy((char*)(v1 + 21), "\x9E_着地");
-  ForceContinueBGMBinder_1487fc0((void*)((__int64)v3), (__int64)v4_.v4, 0);
-  if ((v4_.v4[0] & 1) != 0 && v4_.v5 != 0) {
+  ForceContinueBGMBinder_1487fc0((void*)((__int64)v3_.v3), (__int64)v3_.v4, 0);
+  if ((v3_.v4[0] & 1) != 0 && v3_.v5 != 0) {
     v2 = 128;
     if (*(_QWORD*)(*(_QWORD*)v0 + 200LL) == 0) {
       v2 = 56;
     }
-    nn_mem_StandardAllocator_Free_alt2(*(_QWORD*)v0 + v2, v4_.v5);
+    nn_mem_StandardAllocator_Free_alt2(*(_QWORD*)v0 + v2, v3_.v5);
   }
 }
 
@@ -1808,30 +1820,30 @@ void game_facility_anonymous_ProcPerchSceneGaze_CameraStateBase_AddGazeCameraWor
   __int64 v0;
   __int64 v1;
   __int64 v2;
-  _BYTE v3[16];
   struct {
+    _BYTE v3[16];
     _QWORD v4[2];
     __int64 v5;
-  } v4_;
+  } v3_;
 
   v0 = fw_memory_g_heap_manager_ptr;
   v1 = fw_memory_HeapManager_Allocate_alt1(
       *(_QWORD*)fw_memory_g_heap_manager_ptr, 32, 16, 0);
   *(_BYTE*)(v1 + 29) = 0;
-  v4_.v4[0] = 33;
-  v4_.v4[1] = 29;
-  v4_.v5 = v1;
+  v3_.v4[0] = 33;
+  v3_.v4[1] = 29;
+  v3_.v5 = v1;
   *(_QWORD*)v1 = 0x81E3A2ADE65F4553LL;
   *(_QWORD*)(v1 + 8) = 0x5FA89CE68A82E3BELL;
   *(_QWORD*)(v1 + 16) = 0xE95F9EB3E8B3A6E8LL;
   *(_QWORD*)(v1 + 21) = 0xB381E39BA3E95F9ELL;
-  ForceContinueBGMBinder_1487fc0((void*)((__int64)v3), (__int64)v4_.v4, 0);
-  if ((v4_.v4[0] & 1) != 0 && v4_.v5 != 0) {
+  ForceContinueBGMBinder_1487fc0((void*)((__int64)v3_.v3), (__int64)v3_.v4, 0);
+  if ((v3_.v4[0] & 1) != 0 && v3_.v5 != 0) {
     v2 = 128;
     if (*(_QWORD*)(*(_QWORD*)v0 + 200LL) == 0) {
       v2 = 56;
     }
-    nn_mem_StandardAllocator_Free_alt2(*(_QWORD*)v0 + v2, v4_.v5);
+    nn_mem_StandardAllocator_Free_alt2(*(_QWORD*)v0 + v2, v3_.v5);
   }
 }
 
@@ -1840,30 +1852,30 @@ void game_facility_anonymous_ProcPerchSceneGaze_CameraStateBase_AddGazeCameraWor
   __int64 v0;
   __int64 v1;
   __int64 v2;
-  _BYTE v3[16];
   struct {
+    _BYTE v3[16];
     _QWORD v4[2];
     __int64 v5;
-  } v4_;
+  } v3_;
 
   v0 = fw_memory_g_heap_manager_ptr;
   v1 = fw_memory_HeapManager_Allocate_alt1(
       *(_QWORD*)fw_memory_g_heap_manager_ptr, 40, 16, 0);
   *(_BYTE*)(v1 + 32) = 0;
-  v4_.v4[0] = 41;
-  v4_.v4[1] = 32;
-  v4_.v5 = v1;
+  v3_.v4[0] = 41;
+  v3_.v4[1] = 32;
+  v3_.v5 = v1;
   *(_QWORD*)v1 = 0x81E3A2ADE65F4553LL;
   *(_QWORD*)(v1 + 8) = 0x5FA89CE68A82E3BELL;
   *(_QWORD*)(v1 + 16) = 0xE75F9EB3E8B3A6E8LL;
   *(_QWORD*)(v1 + 24) = 0xB381E39BA3E9AD9FLL;
-  ForceContinueBGMBinder_1487fc0((void*)((__int64)v3), (__int64)v4_.v4, 0);
-  if ((v4_.v4[0] & 1) != 0 && v4_.v5 != 0) {
+  ForceContinueBGMBinder_1487fc0((void*)((__int64)v3_.v3), (__int64)v3_.v4, 0);
+  if ((v3_.v4[0] & 1) != 0 && v3_.v5 != 0) {
     v2 = 128;
     if (*(_QWORD*)(*(_QWORD*)v0 + 200LL) == 0) {
       v2 = 56;
     }
-    nn_mem_StandardAllocator_Free_alt2(*(_QWORD*)v0 + v2, v4_.v5);
+    nn_mem_StandardAllocator_Free_alt2(*(_QWORD*)v0 + v2, v3_.v5);
   }
 }
 
@@ -2244,6 +2256,7 @@ _QWORD* ProcPerchSceneGaze_CameraStateArm_Unknown4()
     __int64 v42;
     char gap88_[8];
     __int64* v43;
+    char gap40_[6];
   } v41_;
 
   ProcPerchSceneGaze_1439890(&v38_.v38, GameData_1ac4892_alt2);
@@ -2514,10 +2527,14 @@ __int64 ProcPerchSceneGaze_143c080()
   __int64 v14;
   __int64 v15;
   __int64 v16;
-  _QWORD v17[2];
-  __int64 v18;
-  _QWORD v19[2];
-  char* v20;
+  struct {
+    _QWORD v17[2];
+    __int64 v18;
+  } v17_;
+  struct {
+    _QWORD v19[2];
+    char* v20;
+  } v19_;
   _QWORD v21[3];
 
   v0 = (__int64)*GameData_21313f0;
@@ -2563,13 +2580,13 @@ __int64 ProcPerchSceneGaze_143c080()
       v10 = (v7 | 7) + 1;
     }
     v9 = (char*)fw_memory_HeapManager_Allocate(*v3, v10, 16, 0);
-    v19[1] = v8;
-    v20 = v9;
-    v19[0] = v10 | 1;
+    v19_.v19[1] = v8;
+    v19_.v20 = v9;
+    v19_.v19[0] = v10 | 1;
   }
   else {
-    LOBYTE(v19[0]) = 2 * v7;
-    v9 = (char*)v19 + 1;
+    LOBYTE(v19_.v19[0]) = 2 * v7;
+    v9 = (char*)v19_.v19 + 1;
     if (v7 == 0) {
       goto LABEL_19;
     }
@@ -2579,27 +2596,27 @@ LABEL_19:
   v11 = *v3;
   v9[v8] = 0;
   v12 = fw_memory_HeapManager_Allocate(v11, 32, 16, 0);
-  v17[0] = 33;
-  v17[1] = 25;
-  v18 = v12;
+  v17_.v17[0] = 33;
+  v17_.v17[1] = 25;
+  v17_.v18 = v12;
   *(_WORD*)(v12 + 24) = 136;
   *(_QWORD*)v12 = 0x82E3BE81E3A2ADE6LL;
   *(_QWORD*)(v12 + 8) = 0xA683E35FA89CE68ALL;
   *(_QWORD*)(v12 + 16) = 0x83E38383E38B83E3LL;
-  result = GameRoutine_1451020(v21, v19, v17);
-  if ((v17[0] & 1) != 0 && v18 != 0) {
+  result = GameRoutine_1451020(v21, v19_.v19, v17_.v17);
+  if ((v17_.v17[0] & 1) != 0 && v17_.v18 != 0) {
     v14 = 128;
     if (*(_QWORD*)(*v3 + 200LL) == 0) {
       v14 = 56;
     }
-    result = nn_mem_StandardAllocator_Free(*v3 + v14, v18);
+    result = nn_mem_StandardAllocator_Free(*v3 + v14, v17_.v18);
   }
-  if ((v19[0] & 1) != 0 && v20 != nullptr) {
+  if ((v19_.v19[0] & 1) != 0 && v19_.v20 != nullptr) {
     v15 = 128;
     if (*(_QWORD*)(*v3 + 200LL) == 0) {
       v15 = 56;
     }
-    result = nn_mem_StandardAllocator_Free(*v3 + v15, v20);
+    result = nn_mem_StandardAllocator_Free(*v3 + v15, v19_.v20);
   }
   if ((v21[0] & 1) != 0 && ((char*)v21[2]) != nullptr) {
     v16 = 128;

@@ -7,14 +7,14 @@
 __attribute__((swiftcall)) void SdkRoutine_87a2e0(PSEUDO_X8, _QWORD, _QWORD);
 __attribute__((swiftcall)) void SdkRoutine_87a2f0(PSEUDO_X8, _QWORD, _QWORD);
 __int64 SdkRoutine_87a2d0(_QWORD);
-__int64 exp_plt(void* this_, double);
+__int64 exp_plt(double);
 __int64 exp_plt_alt1(double) __asm__("exp_plt");
 __int64 log1p_plt(_QWORD, double);
-__int64 log_plt(void* this_, double);
+__int64 log_plt(double);
 __int64 math_731120(__int64 result, __int64, __int64, unsigned __int64);
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 memmove_plt(_QWORD, _QWORD, _QWORD);
-__int64 memset_plt(void* this_, void*, int, unsigned __int64);
+__int64 memset_plt(void* this_, void*, int);
 double lgamma_plt(_QWORD, double);
 double log1p_plt_alt1(_QWORD, double) __asm__("log1p_plt");
 float SdkRoutine_87a330(_QWORD);
@@ -2040,7 +2040,7 @@ __attribute__((swiftcall)) void math_71be60(PSEUDO_X8 x8_, __int64 a1,
 
   v203_.v203 = *(_QWORD*)(a3 + 192);
   v5 = v203_.v203;
-  memset_plt((void*)&v203_.v204, nullptr, 864, a4);
+  memset_plt((void*)&v203_.v204, nullptr, 864);
   if (v203_.v203 == 0) {
     memcpy_plt(a5, &v203_.v203, 872);
     return;
@@ -2696,7 +2696,7 @@ __attribute__((swiftcall)) void math_71d560(PSEUDO_X8 x8_, _QWORD* a1,
   v106_.v108 = v102;
   v106_.v109 = v103;
   if (v10 != 0) {
-    memset_plt((void*)&v112_.v112, nullptr, v10, v8),
+    memset_plt((void*)&v112_.v112, nullptr, v10),
         v32 = COERCE_AS(__typeof__(v32),
                         PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
         v58 = COERCE_AS(__typeof__(v58),
@@ -2721,7 +2721,7 @@ __attribute__((swiftcall)) void math_71d560(PSEUDO_X8 x8_, _QWORD* a1,
   *((_BYTE*)&v112_.v112 + v16) = 1;
   v98_.v99 = v10 - 6;
   if (v10 != 6) {
-    memset_plt((void*)&v96, nullptr, 8 * (v10 - 6), v8),
+    memset_plt((void*)&v96, nullptr, 8 * (v10 - 6)),
         v32 = COERCE_AS(__typeof__(v32),
                         PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
         v58 = COERCE_AS(__typeof__(v58),
@@ -2850,7 +2850,7 @@ LABEL_32:
   v112_.v115[363] = 0;
   v112_.v112 = v98_.v99;
   v112_.v113 = v98_.v99;
-  memset_plt((void*)&v112_.v114, nullptr, 2916, v32),
+  memset_plt((void*)&v112_.v114, nullptr, 2916),
       v32 = COERCE_AS(__typeof__(v32),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
       v58 = COERCE_AS(__typeof__(v58),
@@ -2952,7 +2952,7 @@ LABEL_44:
                      PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
   v57 = v98_.v99;
   v112_.v116 = v98_.v99;
-  memset_plt((void*)v112_.v117, nullptr, 648, v58),
+  memset_plt((void*)v112_.v117, nullptr, 648),
       v32 = COERCE_AS(__typeof__(v32),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
       v58 = COERCE_AS(__typeof__(v58),
@@ -3205,7 +3205,7 @@ __attribute__((swiftcall)) void math_71ec60(PSEUDO_X8 x8_, __int64 a1,
 
   v139_.v139 = *(_QWORD*)(a3 + 216);
   v5 = v139_.v139;
-  memset_plt((void*)&v139_.v140, nullptr, 648, a4);
+  memset_plt((void*)&v139_.v140, nullptr, 648);
   if (v139_.v139 == 0) {
     memcpy_plt(a5, &v139_.v139, 656);
     return;
@@ -3581,7 +3581,7 @@ __attribute__((swiftcall)) void linear_algebra_720ce0(PSEUDO_X8 x8_, __int64 a1,
   v63 = a2[4];
   v64 = *(_QWORD*)(v63 + 240);
   v6 = v64;
-  memset_plt((void*)v65, nullptr, 360, a3);
+  memset_plt((void*)v65, nullptr, 360);
   if (v64 != 0) {
     v8 = a2[2];
     v7 = (_QWORD*)a2[3];
@@ -4059,7 +4059,7 @@ __int64 math_722a20(void* a1, double a2, double a3)
       v13 = v13 * -(v17 * v11);
       v12 = v15 + v13;
     } while (v15 + v13 != v15);
-    v20 = (void*)log_plt(a1, v15 + v13),
+    v20 = (void*)log_plt(v15 + v13),
     v21 = COERCE_AS(__typeof__(v21), PSEUDO_REGISTER(double, "d0", "=w")),
     v24 = COERCE_AS(__typeof__(v24), PSEUDO_REGISTER(double, "d0", "=w")),
     v4 = COERCE_AS(__typeof__(v4),
@@ -4069,7 +4069,7 @@ __int64 math_722a20(void* a1, double a2, double a3)
                    PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
     v8 = COERCE_AS(__typeof__(v8), PSEUDO_REGISTER(double, "d0", "=w"));
     v22 = v21 - a3;
-    v23 = log_plt(v20, a3),
+    v23 = log_plt(a3),
     v21 = COERCE_AS(__typeof__(v21), PSEUDO_REGISTER(double, "d0", "=w")),
     v24 = COERCE_AS(__typeof__(v24), PSEUDO_REGISTER(double, "d0", "=w")),
     v4 = COERCE_AS(__typeof__(v4),
@@ -4097,7 +4097,7 @@ __int64 math_722a20(void* a1, double a2, double a3)
     v7 = COERCE_AS(__typeof__(v7),
                    PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
     v8 = COERCE_AS(__typeof__(v8), PSEUDO_REGISTER(double, "d0", "=w"));
-    v5 = exp_plt(v4, v3),
+    v5 = exp_plt(v3),
     v21 = COERCE_AS(__typeof__(v21), PSEUDO_REGISTER(double, "d0", "=w")),
     v24 = COERCE_AS(__typeof__(v24), PSEUDO_REGISTER(double, "d0", "=w")),
     v4 = COERCE_AS(__typeof__(v4),
@@ -4114,7 +4114,7 @@ __int64 math_722a20(void* a1, double a2, double a3)
     v6 = COERCE_AS(__typeof__(v6), PSEUDO_REGISTER(double, "d0", "=w")),
     v8 = COERCE_AS(__typeof__(v8), PSEUDO_REGISTER(double, "d0", "=w"));
   }
-  return exp_plt(v7, v8);
+  return exp_plt(v8);
 }
 
 double math_722b40(void* a1, double a2, double a3)
@@ -4159,13 +4159,13 @@ double math_722b40(void* a1, double a2, double a3)
       v12 = v12 * -(v16 * v10);
       v11 = v14 + v12;
     } while (v14 + v12 != v14);
-    v19 = (void*)log_plt(a1, v14 + v12),
+    v19 = (void*)log_plt(v14 + v12),
     result = COERCE_AS(__typeof__(result), PSEUDO_REGISTER(double, "d0", "=w")),
     v20 = COERCE_AS(__typeof__(v20), PSEUDO_REGISTER(double, "d0", "=w")),
     v23 = COERCE_AS(__typeof__(v23), PSEUDO_REGISTER(double, "d0", "=w")),
     v6 = COERCE_AS(__typeof__(v6), PSEUDO_REGISTER(double, "d0", "=w"));
     v21 = v20 - a3;
-    v22 = log_plt(v19, a3),
+    v22 = log_plt(a3),
     result = COERCE_AS(__typeof__(result), PSEUDO_REGISTER(double, "d0", "=w")),
     v20 = COERCE_AS(__typeof__(v20), PSEUDO_REGISTER(double, "d0", "=w")),
     v23 = COERCE_AS(__typeof__(v23), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -4222,12 +4222,12 @@ double math_722c60(void* a1, double a2, double a3)
       v10 = v10 * (a3 / (a2 + v12));
       v9 = v11 + v10;
     } while (v11 != v11 + v10);
-    v15 = (void*)log_plt(a1, v11 + v10),
+    v15 = (void*)log_plt(v11 + v10),
     v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(double, "d0", "=w")),
     v19 = COERCE_AS(__typeof__(v19), PSEUDO_REGISTER(double, "d0", "=w")),
     v6 = COERCE_AS(__typeof__(v6), PSEUDO_REGISTER(double, "d0", "=w"));
     v17 = v16 - a3;
-    v18 = log_plt(v15, a3),
+    v18 = log_plt(a3),
     v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(double, "d0", "=w")),
     v19 = COERCE_AS(__typeof__(v19), PSEUDO_REGISTER(double, "d0", "=w")),
     v6 = COERCE_AS(__typeof__(v6), PSEUDO_REGISTER(double, "d0", "=w"));
@@ -4772,7 +4772,7 @@ __attribute__((swiftcall)) void linear_algebra_724c60(PSEUDO_X8 x8_, __int64 a1,
   v4 = a2[4];
   v71 = *(_QWORD*)(v4 + 216);
   v8 = v71;
-  memset_plt((void*)v72, nullptr, 648, a3);
+  memset_plt((void*)v72, nullptr, 648);
   if (v71 != 0) {
     v10 = a2[2];
     v9 = (_QWORD*)a2[3];
@@ -5090,7 +5090,7 @@ __attribute__((swiftcall)) void math_726720(PSEUDO_X8 x8_, __int64 a1,
     v76_.v77 = 0;
     v76_.v78 = 0;
     v76_.v76 = 0;
-    memset_plt((void*)&v76_.v76, nullptr, 4 * v9, a2),
+    memset_plt((void*)&v76_.v76, nullptr, 4 * v9),
         v32 = COERCE_AS(__typeof__(v32),
                         PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
     v11 = *(_QWORD*)(a1 + 568);
@@ -5194,7 +5194,7 @@ __attribute__((swiftcall)) void math_726720(PSEUDO_X8 x8_, __int64 a1,
   if ((v29 | v30) == 0) {
     goto LABEL_35;
   }
-  memset_plt((void*)&v76_.v76, nullptr, 4 * (v29 | v30), a2),
+  memset_plt((void*)&v76_.v76, nullptr, 4 * (v29 | v30)),
       v32 = COERCE_AS(__typeof__(v32),
                       PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
   if (v30 != 0 && v29 != 0) {
@@ -5535,7 +5535,7 @@ bool math_726b80(float* a1, __int64 a2, __int64 a3, unsigned __int64 a4)
   v78 = COERCE_AS(__typeof__(v78),
                   PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
   v5 = a1 + 76;
-  memset_plt((void*)v143, nullptr, 272, a4),
+  memset_plt((void*)v143, nullptr, 272),
       v32 = COERCE_AS(__typeof__(v32),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
       v33 = COERCE_AS(__typeof__(v33),
@@ -5579,7 +5579,7 @@ bool math_726b80(float* a1, __int64 a2, __int64 a3, unsigned __int64 a4)
       v99_.v100 = 0;
       v101 = 0;
       v99_.v99 = 0;
-      memset_plt((void*)&v99_.v99, nullptr, 4 * v9, v7),
+      memset_plt((void*)&v99_.v99, nullptr, 4 * v9),
           v32 = COERCE_AS(__typeof__(v32),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
           v33 = COERCE_AS(__typeof__(v33),
@@ -5650,7 +5650,7 @@ bool math_726b80(float* a1, __int64 a2, __int64 a3, unsigned __int64 a4)
             v99_.v100 = 0;
             v101 = 0;
             v99_.v99 = 0;
-            memset_plt((void*)&v99_.v99, nullptr, 4 * v141_.v142, v7),
+            memset_plt((void*)&v99_.v99, nullptr, 4 * v141_.v142),
                 v32 =
                     COERCE_AS(__typeof__(v32),
                               PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -5783,7 +5783,7 @@ bool math_726b80(float* a1, __int64 a2, __int64 a3, unsigned __int64 a4)
       goto LABEL_52;
     }
   LABEL_29:
-    memset_plt((void*)&v99_.v99, nullptr, 264, v7),
+    memset_plt((void*)&v99_.v99, nullptr, 264),
         v32 = COERCE_AS(__typeof__(v32),
                         PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
         v33 = COERCE_AS(__typeof__(v33),
@@ -5796,7 +5796,7 @@ bool math_726b80(float* a1, __int64 a2, __int64 a3, unsigned __int64 a4)
                        PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
         v78 = COERCE_AS(__typeof__(v78),
                         PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-    memset_plt((void*)&v99_.v99, nullptr, 8 * v9, v32),
+    memset_plt((void*)&v99_.v99, nullptr, 8 * v9),
         v32 = COERCE_AS(__typeof__(v32),
                         PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
         v33 = COERCE_AS(__typeof__(v33),
@@ -5858,7 +5858,7 @@ bool math_726b80(float* a1, __int64 a2, __int64 a3, unsigned __int64 a4)
     v102_.v102 = 0;
     v102_.v103 = 0;
     v102_.v104 = v9;
-    memset_plt((void*)&v99_.v99, nullptr, v9, v33),
+    memset_plt((void*)&v99_.v99, nullptr, v9),
         v32 = COERCE_AS(__typeof__(v32),
                         PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
         v33 = COERCE_AS(__typeof__(v33),
@@ -5932,7 +5932,7 @@ bool math_726b80(float* a1, __int64 a2, __int64 a3, unsigned __int64 a4)
     v102_.v114 = 0;
     v102_.v115 = 0;
     v102_.v116 = v9;
-    memset_plt((void*)&v99_.v99, nullptr, 4 * v9, v36),
+    memset_plt((void*)&v99_.v99, nullptr, 4 * v9),
         v32 = COERCE_AS(__typeof__(v32),
                         PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
         v33 = COERCE_AS(__typeof__(v33),
@@ -5984,7 +5984,7 @@ bool math_726b80(float* a1, __int64 a2, __int64 a3, unsigned __int64 a4)
         *((_QWORD*)a1 + 95) = v41;
         v99_.v99 = v9;
         v99_.v100 = v9;
-        memset_plt((void*)&v101, nullptr, 4356, v40),
+        memset_plt((void*)&v101, nullptr, 4356),
             v32 = COERCE_AS(__typeof__(v32),
                             PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
             v33 = COERCE_AS(__typeof__(v33),
@@ -6004,7 +6004,7 @@ bool math_726b80(float* a1, __int64 a2, __int64 a3, unsigned __int64 a4)
     *((_QWORD*)a1 + 95) = 0;
     v99_.v99 = v9;
     v99_.v100 = v9;
-    memset_plt((void*)&v101, nullptr, 4356, v7),
+    memset_plt((void*)&v101, nullptr, 4356),
         v32 = COERCE_AS(__typeof__(v32),
                         PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
         v33 = COERCE_AS(__typeof__(v33),
@@ -6163,7 +6163,7 @@ bool math_726b80(float* a1, __int64 a2, __int64 a3, unsigned __int64 a4)
   LABEL_74:
     v102_.v116 = v9;
     if (v9 != 0 &&
-        (memset_plt((void*)&v99_.v99, nullptr, 4 * v9, v78), v102_.v116 != 0)) {
+        (memset_plt((void*)&v99_.v99, nullptr, 4 * v9), v102_.v116 != 0)) {
       v95 = 0;
       v96 = a1 + 1286;
       do {
@@ -6488,7 +6488,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
     v186_.v187 = 0;
     v188_.v188 = 0;
     v186_.v186 = 0;
-    memset_plt((void*)&v186_.v186, nullptr, 4 * v4, a4),
+    memset_plt((void*)&v186_.v186, nullptr, 4 * v4),
         v75 = COERCE_AS(__typeof__(v75),
                         PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
         v76 = COERCE_AS(__typeof__(v76),
@@ -6577,7 +6577,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
       v186_.v187 = 0;
       v188_.v188 = 0;
       v186_.v186 = 0;
-      memset_plt((void*)&v186_.v186, nullptr, 4 * v11, a4),
+      memset_plt((void*)&v186_.v186, nullptr, 4 * v11),
           v75 = COERCE_AS(__typeof__(v75),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
           v76 = COERCE_AS(__typeof__(v76),
@@ -6774,7 +6774,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
                 v172 = 33 * v11;
                 v74 = (__int64)v173 + 132 * v11 + 148;
                 do {
-                  memset_plt((void*)(v74 - 132), nullptr, v51, a4),
+                  memset_plt((void*)(v74 - 132), nullptr, v51),
                       v75 = COERCE_AS(
                           __typeof__(v75),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -6817,7 +6817,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
                       v94 = COERCE_AS(
                           __typeof__(v94),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-                  memset_plt((void*)v74, nullptr, v51, v75),
+                  memset_plt((void*)v74, nullptr, v51),
                       v75 = COERCE_AS(
                           __typeof__(v75),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -6860,7 +6860,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
                       v94 = COERCE_AS(
                           __typeof__(v94),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-                  memset_plt((void*)(v74 + 132), nullptr, v51, v76),
+                  memset_plt((void*)(v74 + 132), nullptr, v51),
                       v75 = COERCE_AS(
                           __typeof__(v75),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -6903,7 +6903,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
                       v94 = COERCE_AS(
                           __typeof__(v94),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-                  memset_plt((void*)(v74 + 264), nullptr, v51, v77),
+                  memset_plt((void*)(v74 + 264), nullptr, v51),
                       v75 = COERCE_AS(
                           __typeof__(v75),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -6946,7 +6946,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
                       v94 = COERCE_AS(
                           __typeof__(v94),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-                  memset_plt((void*)(v74 + 396), nullptr, v51, v78),
+                  memset_plt((void*)(v74 + 396), nullptr, v51),
                       v75 = COERCE_AS(
                           __typeof__(v75),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -6989,7 +6989,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
                       v94 = COERCE_AS(
                           __typeof__(v94),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-                  memset_plt((void*)(v74 + 528), nullptr, v51, v79),
+                  memset_plt((void*)(v74 + 528), nullptr, v51),
                       v75 = COERCE_AS(
                           __typeof__(v75),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -7032,7 +7032,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
                       v94 = COERCE_AS(
                           __typeof__(v94),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-                  memset_plt((void*)(v74 + 660), nullptr, v51, v80),
+                  memset_plt((void*)(v74 + 660), nullptr, v51),
                       v75 = COERCE_AS(
                           __typeof__(v75),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -7075,7 +7075,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
                       v94 = COERCE_AS(
                           __typeof__(v94),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-                  memset_plt((void*)(v74 + 792), nullptr, v51, v81),
+                  memset_plt((void*)(v74 + 792), nullptr, v51),
                       v75 = COERCE_AS(
                           __typeof__(v75),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -7132,7 +7132,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
               if (v50 != 0) {
                 v82 = (void*)((char*)a1 + 132 * v52 + 4 * v49 + 784);
                 do {
-                  memset_plt(v82, nullptr, v51, a4),
+                  memset_plt(v82, nullptr, v51),
                       v75 = COERCE_AS(
                           __typeof__(v75),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -7190,7 +7190,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
                 v7 = 0;
                 v87 = (__int64)v173 + 4 * v176 + 148;
                 do {
-                  memset_plt((void*)(v87 - 132), nullptr, v84, a4),
+                  memset_plt((void*)(v87 - 132), nullptr, v84),
                       v75 = COERCE_AS(
                           __typeof__(v75),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -7233,7 +7233,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
                       v94 = COERCE_AS(
                           __typeof__(v94),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-                  memset_plt((void*)v87, nullptr, v84, v88),
+                  memset_plt((void*)v87, nullptr, v84),
                       v75 = COERCE_AS(
                           __typeof__(v75),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -7276,7 +7276,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
                       v94 = COERCE_AS(
                           __typeof__(v94),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-                  memset_plt((void*)(v87 + 132), nullptr, v84, v89),
+                  memset_plt((void*)(v87 + 132), nullptr, v84),
                       v75 = COERCE_AS(
                           __typeof__(v75),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -7319,7 +7319,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
                       v94 = COERCE_AS(
                           __typeof__(v94),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-                  memset_plt((void*)(v87 + 264), nullptr, v84, v90),
+                  memset_plt((void*)(v87 + 264), nullptr, v84),
                       v75 = COERCE_AS(
                           __typeof__(v75),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -7362,7 +7362,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
                       v94 = COERCE_AS(
                           __typeof__(v94),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-                  memset_plt((void*)(v87 + 396), nullptr, v84, v91),
+                  memset_plt((void*)(v87 + 396), nullptr, v84),
                       v75 = COERCE_AS(
                           __typeof__(v75),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -7405,7 +7405,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
                       v94 = COERCE_AS(
                           __typeof__(v94),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-                  memset_plt((void*)(v87 + 528), nullptr, v84, v92),
+                  memset_plt((void*)(v87 + 528), nullptr, v84),
                       v75 = COERCE_AS(
                           __typeof__(v75),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -7448,7 +7448,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
                       v94 = COERCE_AS(
                           __typeof__(v94),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-                  memset_plt((void*)(v87 + 660), nullptr, v84, v93),
+                  memset_plt((void*)(v87 + 660), nullptr, v84),
                       v75 = COERCE_AS(
                           __typeof__(v75),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -7491,7 +7491,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
                       v94 = COERCE_AS(
                           __typeof__(v94),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-                  memset_plt((void*)(v87 + 792), nullptr, v84, v94),
+                  memset_plt((void*)(v87 + 792), nullptr, v84),
                       v75 = COERCE_AS(
                           __typeof__(v75),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -7547,7 +7547,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
               if ((v40 & 7) != 0) {
                 v95 = (void*)((char*)a1 + 132 * v86 + 4 * v83 + 784);
                 do {
-                  memset_plt(v95, nullptr, v84, a4),
+                  memset_plt(v95, nullptr, v84),
                       v75 = COERCE_AS(
                           __typeof__(v75),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -7601,7 +7601,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
             *(_QWORD*)&v188_.v204[4220] = 0;
             v186_.v186 = v4 + 1;
             v186_.v187 = v4 + 1;
-            memset_plt((void*)&v188_.v188, nullptr, 4356, a4),
+            memset_plt((void*)&v188_.v188, nullptr, 4356),
                 v75 =
                     COERCE_AS(__typeof__(v75),
                               PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -8154,7 +8154,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
           v186_.v187 = 0;
           v188_.v188 = 0;
           v186_.v186 = 0;
-          memset_plt((void*)&v186_.v186, nullptr, 4 * v32, a4),
+          memset_plt((void*)&v186_.v186, nullptr, 4 * v32),
               v75 = COERCE_AS(__typeof__(v75),
                               PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
               v76 = COERCE_AS(__typeof__(v76),
@@ -8445,7 +8445,7 @@ math_727520(_QWORD* a1, __int64 a2, int a3, unsigned __int64 a4)
             goto LABEL_116;
           }
         LABEL_127:
-          memset_plt((void*)v153, nullptr, 4 * v32, a4),
+          memset_plt((void*)v153, nullptr, 4 * v32),
               v75 = COERCE_AS(__typeof__(v75),
                               PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
               v76 = COERCE_AS(__typeof__(v76),
@@ -8658,7 +8658,7 @@ __attribute__((swiftcall)) void math_730ca0(PSEUDO_X8 x8_, __int64 a1,
   } v66_;
 
   v6 = a1 + 16;
-  memset_plt((void*)v66_.v66, nullptr, 2916, a4);
+  memset_plt((void*)v66_.v66, nullptr, 2916);
   v8 = a3[1];
   v9 = a3[2];
   v10 = a3[3];

@@ -90,8 +90,8 @@ __int64 snd_Fade_Destroy_Fade_alt1(_QWORD*) __asm__("snd_Fade_Destroy_Fade");
 __attribute__((swiftcall)) void
 snd_play_ff2d0_alt1(PSEUDO_X8, __int64, __int64, __int64, unsigned int,
                     unsigned int, int, float, float) __asm__("snd_play_ff2d0");
-char* GameRoutine_a4dbe0_alt1(__int64, const char*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, const char*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 char* game_util_Format_alt1(const char*, ...) __asm__("game_util_Format");
 unsigned __int64 strlen_alt1(const char*) __asm__("strlen");
 void __attribute__((noreturn)) String_60a1d0_alt1() __asm__("String_60a1d0");
@@ -114,8 +114,8 @@ __int64 std___1___shared_weak_count___release_weak_alt1(__int64) __asm__(
     "std___1___shared_weak_count___release_weak");
 __int64 std___1___shared_weak_count_lock(__int64);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
-char* GameRoutine_a4dbe0_alt2(__int64, _BYTE*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt2(__int64, _BYTE*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 extern _UNKNOWN* GameData_1f9caf8;
 extern _UNKNOWN GameData_1aabf2c;
 extern _UNKNOWN GameData_1abf85f;
@@ -1444,7 +1444,8 @@ LABEL_15:
       v128_.v129 = 256;
       v133_.v134 = v133_.v133;
       v141_.v141[0] = "Layout/Textures/Thumb_Movie/{}F.bntx";
-      v141_.v141[1] = "";
+      v141_.v141[1] =
+          (__typeof__(v141_.v141[1]))((const char*)v141_.v141[0] + 36);
       v141_.v143 = 0;
       v141_.v144 = 1;
       v135_.v137 = (const char*)v126_.v126;
@@ -1542,7 +1543,8 @@ LABEL_15:
           v128_.v129 = 256;
           v133_.v134 = v133_.v133;
           v141_.v141[0] = "Layout/Textures/Thumb_Movie/{}.bntx";
-          v141_.v141[1] = "";
+          v141_.v141[1] =
+              (__typeof__(v141_.v141[1]))((const char*)v141_.v141[0] + 35);
           v141_.v143 = 0;
           v141_.v144 = 1;
           v135_.v137 = (const char*)v126_.v126;
@@ -2717,7 +2719,7 @@ LABEL_38:
     v67_.v85 = 8;
     v67_.v71 = -65529;
     v67_.v72 = -65528;
-    v29 = GameRoutine_a4dbe0_alt1(v28, v20, 0);
+    v29 = GameRoutine_a4dbe0_alt1(v28, v20, 0, &v67_.v67);
   }
   else {
     v29 = *msg_MessageManager_empty_text__ptr;
@@ -2779,7 +2781,7 @@ LABEL_51:
     v67_.v85 = 8;
     v67_.v71 = -65529;
     v67_.v72 = -65528;
-    v35 = GameRoutine_a4dbe0_alt1(v34, v23, 0);
+    v35 = GameRoutine_a4dbe0_alt1(v34, v23, 0, &v67_.v67);
     goto LABEL_54;
   }
 LABEL_53:
@@ -2859,7 +2861,7 @@ LABEL_54:
   v67_.v85 = 8;
   v67_.v71 = -65529;
   v67_.v72 = -65528;
-  v47 = GameRoutine_a4dbe0_alt1(v46, "MID_Chapter_PartChapter", 0);
+  v47 = GameRoutine_a4dbe0_alt1(v46, "MID_Chapter_PartChapter", 0, &v67_.v67);
   v48 = strlen_alt1(v47);
   if (v48 >= 0xFFFFFFFFFFFFFFF7LL) {
     goto LABEL_115;
@@ -3061,9 +3063,9 @@ void EventMemoryMenu_19e6970(__int64 a1)
             v22_.v40 = 8;
             v22_.v26 = -65529;
             v22_.v27 = -65528;
-            if (GameRoutine_a4dbe0_alt2(v14, v13, 0) == nullptr) {
+            if (GameRoutine_a4dbe0_alt2(v14, v13, 0, &v22_.v22) == nullptr) {
             LABEL_25:
-              v19 = "p";
+              v19 = "MID_Sys_Unknown";
               goto LABEL_26;
             }
           }
@@ -3097,7 +3099,7 @@ void EventMemoryMenu_19e6970(__int64 a1)
               v22_.v40 = 8;
               v22_.v26 = -65529;
               v22_.v27 = -65528;
-              v19 = GameRoutine_a4dbe0_alt2(v18, v17, 0);
+              v19 = GameRoutine_a4dbe0_alt2(v18, v17, 0, &v22_.v22);
             }
             else {
               v21 = *(_QWORD*)(*(_QWORD*)(v16 + 24) + 8LL);
@@ -3150,8 +3152,10 @@ void game_facility_anonymous_EventMemoryMenu_ACall_closure0_Invoke()
   __int64 v1;
   __int64 v2;
   _QWORD v3[2];
-  _QWORD v4[2];
-  __int64 v5;
+  struct {
+    _QWORD v4[2];
+    __int64 v5;
+  } v4_;
   __int64 v6;
 
   v0 = GameData_2260e70;
@@ -3162,17 +3166,18 @@ void game_facility_anonymous_EventMemoryMenu_ACall_closure0_Invoke()
     }
     else {
       v2 = *(_QWORD*)(GameData_2260e70 + 160);
-      v5 = *(_QWORD*)(GameData_2260e70 + 152);
+      v4_.v5 = *(_QWORD*)(GameData_2260e70 + 152);
       v6 = v2;
       if (v2 != 0) {
         atomic_fetch_add_explicit((atomic_ullong* volatile)(v2 + 16), 1u,
                                   memory_order_relaxed);
       }
-      v4[0] = "In";
-      v4[1] = 2;
+      v4_.v4[0] = "In";
+      v4_.v4[1] = 2;
       v3[0] = "Out";
       v3[1] = 3;
-      *(_QWORD*)(v0 + 168) = GameRoutine_173f310(v0, &v5, 1, v4, v3, -1.0);
+      *(_QWORD*)(v0 + 168) =
+          GameRoutine_173f310(v0, &v4_.v5, 1, v4_.v4, v3, -1.0);
       if (v6 != 0) {
         std___1___shared_weak_count___release_weak(v6);
       }
@@ -3182,12 +3187,16 @@ void game_facility_anonymous_EventMemoryMenu_ACall_closure0_Invoke()
 
 __int64 game_facility_anonymous_EventMemoryMenu_ACall_closure_Invoke_19e6f40()
 {
-  __int64 v1;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    __int64 v1;
+    char gap8_[8];
+  } v1_;
   _BYTE v2[200];
 
   snd_Fade_Fade_10c830(v2, 0.0f);
-  snd_play_ff2d0((void*)(&v1), "SE_SYS_Decide_H_Light", "SE_SYS_Decide_H_Light",
-                 v2, 0, 65537, 0, 0.0f, 1.0f);
+  snd_play_ff2d0((void*)(&v1_.v1), "SE_SYS_Decide_H_Light",
+                 "SE_SYS_Decide_H_Light", v2, 0, 65537, 0, 0.0f, 1.0f);
   return snd_Fade_Destroy_Fade(v2);
 }
 

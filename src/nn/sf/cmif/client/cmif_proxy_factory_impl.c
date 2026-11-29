@@ -41,29 +41,31 @@ __int64 cmif_proxy_factory_1d719c(__int64 a1, __int64* a2)
   __int64 v11;
   __int64 v12;
   __int64* v13;
-  __int64 v14;
-  __int64 v15;
-  __int64 v16;
+  struct {
+    __int64 v14;
+    __int64 v15;
+    __int64 v16;
+  } v14_;
 
   v5 = a1 + 8;
   v6 = *(_QWORD*)(a1 + 48);
-  v15 = v2;
-  v16 = v3;
+  v14_.v15 = v2;
+  v14_.v16 = v3;
   v7 = a2;
   v8 = v5;
-  v14 = 0;
+  v14_.v14 = 0;
   v12 = v6;
-  v13 = &v14;
+  v13 = &v14_.v14;
   SdkRoutine_1d7368(&v12, 0);
   if (v13 != nullptr) {
     v11 = *v7;
-    v9 = SdkRoutine_e3b70(v8, &v11, 2, &v14);
+    v9 = SdkRoutine_e3b70(v8, &v11, 2, &v14_.v14);
   }
   else {
     v9 = 5642;
   }
-  if (v14 != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)v14 + 8LL))(v14);
+  if (v14_.v14 != 0) {
+    (*(void (**)(__int64))(*(_QWORD*)v14_.v14 + 8LL))(v14_.v14);
   }
   return v9;
 }

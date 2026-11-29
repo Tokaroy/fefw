@@ -334,8 +334,10 @@ __int64 nn_ec_detail_ShowShopMembershipServiceInformationImpl(
   int v17;
   unsigned int v18;
   __int64 v19;
-  __int64 v21;
-  char v22;
+  struct {
+    __int64 v21;
+    char v22;
+  } v21_;
   struct {
     _QWORD v23[2];
     char v24;
@@ -352,54 +354,54 @@ __int64 nn_ec_detail_ShowShopMembershipServiceInformationImpl(
     nn_ec_detail_AppIdToString_plt(v23_.v23, 17, *((_QWORD*)a3 + 1));
   }
   v11 = *a4;
-  v22 = 0;
-  v21 = 0;
+  v21_.v22 = 0;
+  v21_.v21 = 0;
   if (v11 == 1) {
-    v12 = &v21;
+    v12 = &v21_.v21;
     if (a4[1] != 0) {
-      LOBYTE(v21) = a4[1];
+      LOBYTE(v21_.v21) = a4[1];
       if (a4[2] != 0) {
-        BYTE1(v21) = a4[2];
+        BYTE1(v21_.v21) = a4[2];
         if (a4[3] != 0) {
-          BYTE2(v21) = a4[3];
+          BYTE2(v21_.v21) = a4[3];
           if (a4[4] != 0) {
-            BYTE3(v21) = a4[4];
+            BYTE3(v21_.v21) = a4[4];
             if (a4[5] != 0) {
-              BYTE4(v21) = a4[5];
+              BYTE4(v21_.v21) = a4[5];
               if (a4[6] != 0) {
-                BYTE5(v21) = a4[6];
+                BYTE5(v21_.v21) = a4[6];
                 if (a4[7] != 0) {
-                  BYTE6(v21) = a4[7];
+                  BYTE6(v21_.v21) = a4[7];
                   if (a4[8] != 0) {
-                    v12 = (__int64*)&v22;
-                    HIBYTE(v21) = a4[8];
+                    v12 = (__int64*)&v21_.v22;
+                    HIBYTE(v21_.v21) = a4[8];
                   }
                   else {
-                    v12 = (__int64*)((char*)&v21 + 7);
+                    v12 = (__int64*)((char*)&v21_.v21 + 7);
                   }
                 }
                 else {
-                  v12 = (__int64*)((char*)&v21 + 6);
+                  v12 = (__int64*)((char*)&v21_.v21 + 6);
                 }
               }
               else {
-                v12 = (__int64*)((char*)&v21 + 5);
+                v12 = (__int64*)((char*)&v21_.v21 + 5);
               }
             }
             else {
-              v12 = (__int64*)((char*)&v21 + 4);
+              v12 = (__int64*)((char*)&v21_.v21 + 4);
             }
           }
           else {
-            v12 = (__int64*)((char*)&v21 + 3);
+            v12 = (__int64*)((char*)&v21_.v21 + 3);
           }
         }
         else {
-          v12 = (__int64*)((char*)&v21 + 2);
+          v12 = (__int64*)((char*)&v21_.v21 + 2);
         }
       }
       else {
-        v12 = (__int64*)((char*)&v21 + 1);
+        v12 = (__int64*)((char*)&v21_.v21 + 1);
       }
     }
     *(_BYTE*)v12 = 0;

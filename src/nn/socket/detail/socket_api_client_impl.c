@@ -58,14 +58,18 @@ __int64 nn_socket_detail_Ioctl(unsigned int a1, unsigned int a2, __int64 a3,
   _QWORD v43[2];
   _QWORD v44[2];
   _QWORD v45[2];
-  __int64 v46;
-  __int64 v47;
-  __int64 v48;
-  __int64 v49;
-  __int64 v50;
-  __int64 v51;
-  __int64 v52;
-  __int64 v53;
+  struct {
+    __int64 v46;
+    __int64 v47;
+    __int64 v48;
+    __int64 v49;
+  } v46_;
+  struct {
+    __int64 v50;
+    __int64 v51;
+    __int64 v52;
+    __int64 v53;
+  } v50_;
   __int64 v54;
   unsigned int v55;
 
@@ -76,12 +80,12 @@ __int64 nn_socket_detail_Ioctl(unsigned int a1, unsigned int a2, __int64 a3,
     goto LABEL_42;
   }
   v54 = 0;
-  v52 = 0;
-  v53 = 0;
-  v51 = 0;
-  v48 = 0;
-  v49 = 0;
-  v47 = 0;
+  v50_.v52 = 0;
+  v50_.v53 = 0;
+  v50_.v51 = 0;
+  v46_.v48 = 0;
+  v46_.v49 = 0;
+  v46_.v47 = 0;
   if (a3 != 0) {
     if (HIDWORD(a4) != 0) {
       nn_os_LockMutex_plt(&SdkData_eb86d8);
@@ -96,29 +100,29 @@ __int64 nn_socket_detail_Ioctl(unsigned int a1, unsigned int a2, __int64 a3,
       }
       return 0xFFFFFFFFLL;
     }
-    v15 = nn_socket_detail__18f1a0(a2, a3, a4, &v50, &v46);
+    v15 = nn_socket_detail__18f1a0(a2, a3, a4, &v50_.v50, &v46_.v46);
     if (v15 - 5 > 0xFFFFFFFB) {
-      v20 = v50;
-      v21 = v51;
-      v22 = v46;
-      v23 = v47;
+      v20 = v50_.v50;
+      v21 = v50_.v51;
+      v22 = v46_.v46;
+      v23 = v46_.v47;
       v24 = v15;
-      v45[0] = v50;
-      v45[1] = v46;
-      v44[0] = v51;
-      v44[1] = v47;
-      v43[0] = v52;
-      v43[1] = v48;
-      v42[0] = v53;
-      v42[1] = v49;
-      v41[0] = v50;
-      v41[1] = v46;
-      v40[0] = v51;
-      v40[1] = v47;
-      v39[0] = v52;
-      v39[1] = v48;
-      v38[0] = v53;
-      v38[1] = v49;
+      v45[0] = v50_.v50;
+      v45[1] = v46_.v46;
+      v44[0] = v50_.v51;
+      v44[1] = v46_.v47;
+      v43[0] = v50_.v52;
+      v43[1] = v46_.v48;
+      v42[0] = v50_.v53;
+      v42[1] = v46_.v49;
+      v41[0] = v50_.v50;
+      v41[1] = v46_.v46;
+      v40[0] = v50_.v51;
+      v40[1] = v46_.v47;
+      v39[0] = v50_.v52;
+      v39[1] = v46_.v48;
+      v38[0] = v50_.v53;
+      v38[1] = v46_.v49;
       nn_os_AcquireReadLock_plt(&SdkData_eb86a8);
       v25 = __nnmusl_fd_lookup(a1);
       if ((_WORD)v25 == 0) {

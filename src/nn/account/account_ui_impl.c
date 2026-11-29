@@ -99,21 +99,23 @@ __int64 nn_account_ShowLicenseRequirementsForNetworkServiceWithUserContextImpl(
     __int64* a1, __int64 a2, __int64 a3)
 {
   __int64 v3;
-  __int64 v5;
-  __int64 v6;
-  __int64 v7;
+  struct {
+    __int64 v5;
+    __int64 v6;
+    __int64 v7;
+  } v5_;
   __int64 v8;
   _QWORD v9[16];
 
-  v6 = 0;
+  v5_.v6 = 0;
   memset(v9, 0, sizeof(v9));
-  v5 = 11;
+  v5_.v5 = 11;
   v3 = a1[1];
-  v6 = *a1;
-  v7 = v3;
+  v5_.v6 = *a1;
+  v5_.v7 = v3;
   v8 = 0;
   memcpy_plt(v9, a2, a3);
-  return nn_account_detail_StartPselApplet_plt(&v5, 0);
+  return nn_account_detail_StartPselApplet_plt(&v5_.v5, 0);
 }
 
 bool nn_account_TrySelectUserImplicitly_1a81a0(_OWORD* a1, unsigned __int8* a2)

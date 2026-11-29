@@ -50,7 +50,7 @@ __int64 nn_os_SignalEvent_plt(_QWORD);
 __int64 nn_syncpt_sdk_CreateSyncPointEvent_plt(_QWORD);
 __int64 nn_syncpt_sdk_DestroySyncPointEvent_plt(_QWORD);
 __int64 nn_util_IntrusiveRbTreeImpl_Remove(__int64*, __int64);
-__int64 nn_util_IntrusiveRbTreeImpl_RemoveColor(_QWORD);
+__int64 nn_util_IntrusiveRbTreeImpl_RemoveColor(_QWORD, _QWORD, _QWORD);
 __int64 nn_util_IntrusiveRbTreeImpl_Remove_alt1(_QWORD, _QWORD) __asm__(
     "nn_util_IntrusiveRbTreeImpl_Remove");
 __int64 nn_util_SNPrintf_plt(_QWORD, _QWORD, const char*, ...);
@@ -2175,8 +2175,10 @@ __int64 nn_gpu_475a40(__int64 result)
   __int64* v42;
   __int64 v43;
   unsigned __int64 v44;
-  _QWORD v45[2];
-  __int64 v46;
+  struct {
+    _QWORD v45[2];
+    __int64 v46;
+  } v45_;
   __int64 v47;
   __int64 v48;
   __int64 v49;
@@ -2195,10 +2197,10 @@ __int64 nn_gpu_475a40(__int64 result)
           *((_QWORD*)&v8 + 1) = 1;
           *(_QWORD*)&v8 = v7;
           v9 = nullptr;
-          v46 = 0;
+          v45_.v46 = 0;
           v47 = 0;
-          v45[0] = 0;
-          v45[1] = 0;
+          v45_.v45[0] = 0;
+          v45_.v45[1] = 0;
           v10 = v5;
           v44 = v8 >> 12;
           v11 = v44;
@@ -2329,6 +2331,8 @@ __int64 nn_gpu_475a40(__int64 result)
           if (v32 != 0) {
             *(_QWORD*)(v32 + 16) = v23;
           }
+          v27 = v25 == v22 ? v23 : v25;
+          v21 = (_QWORD*)v24;
           goto LABEL_52;
         }
         v27 = (_QWORD*)v13[3];
@@ -2353,7 +2357,8 @@ __int64 nn_gpu_475a40(__int64 result)
           }
         LABEL_52:
           if (v26 == 0) {
-            nn_util_IntrusiveRbTreeImpl_RemoveColor(v3 + 8);
+            nn_util_IntrusiveRbTreeImpl_RemoveColor((_QWORD)(v3 + 8),
+                                                    (_QWORD)v27, (_QWORD)v21);
           }
           v33 = *v6;
           if (*v6 != nullptr) {
@@ -2384,9 +2389,9 @@ __int64 nn_gpu_475a40(__int64 result)
           v37 = (void (*)(_QWORD*, _QWORD*))v13[9];
           v38 = v13[10];
           v44 = (unsigned __int64)v37;
-          v45[0] = v38;
+          v45_.v45[0] = v38;
           if (v37 != nullptr) {
-            v37(v45, v13);
+            v37(v45_.v45, v13);
           }
           if (v34 != nullptr) {
             do {
@@ -2407,17 +2412,17 @@ __int64 nn_gpu_475a40(__int64 result)
     nn_os_SdkMutexType_Unlock_plt(v3 + 6);
     v48 = 0;
     v49 = 0;
-    v46 = 0;
+    v45_.v46 = 0;
     v47 = 0;
-    v45[0] = 0;
-    v45[1] = 0;
+    v45_.v45[0] = 0;
+    v45_.v45[1] = 0;
     v44 = 0;
-    nn_os_InitializeEvent_plt(v45, 1, 0);
+    nn_os_InitializeEvent_plt(v45_.v45, 1, 0);
     nn_gpu_sdk_util_detail_InvalidateMappings_alt1(
         (__int64)(v3 + 2), (__int64)(v3 + 6), 1u, v1, v2, 0, (__int64)&v44);
     nn_gpu_sdk_util_detail_InvalidateMappings_alt1(
         (__int64)(v3 + 2), (__int64)(v3 + 6), 2u, v1, v2, 0, (__int64)&v44);
-    result = nn_os_FinalizeEvent_plt(v45);
+    result = nn_os_FinalizeEvent_plt(v45_.v45);
     v1 = v3[11];
     v2 = v3[12];
   }

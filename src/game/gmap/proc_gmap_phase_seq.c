@@ -7,7 +7,7 @@ __int64 GameRoutine_12ddb80(_QWORD, _QWORD);
 __int64 GameRoutine_131b660(_QWORD);
 __int64 GameRoutine_1328d60(_QWORD);
 __int64 GameRoutine_1341d60(_QWORD, _QWORD);
-__int64 GameRoutine_1341ed0(void);
+__int64 GameRoutine_1341ed0(__int64);
 __int64 GameRoutine_1349320(_QWORD);
 __int64 GameRoutine_134d2e0(_QWORD);
 __int64 GameRoutine_14a73e0(__int64);
@@ -372,8 +372,10 @@ void game_gmap_ProcGmapPhaseSeq_CheckAttachmentMiasma(__int64 a1, __int64 a2,
   __int64 v7;
   __int64 v8;
   __int64 v9;
-  _QWORD v10[4];
-  _QWORD* v11;
+  struct {
+    _QWORD v10[4];
+    _QWORD* v11;
+  } v10_;
   char v12;
   char v13;
   __int64 v14;
@@ -382,13 +384,13 @@ void game_gmap_ProcGmapPhaseSeq_CheckAttachmentMiasma(__int64 a1, __int64 a2,
       *(_DWORD*)(game_GameModeData_instance_ + 60) != 3) {
     return;
   }
-  v3 = v10;
+  v3 = v10_.v10;
   v13 = 0;
   v12 = 0;
-  v10[0] = GameData_2045b00;
-  v10[1] = &v13;
-  v11 = v10;
-  v10[2] = &v12;
+  v10_.v10[0] = GameData_2045b00;
+  v10_.v10[1] = &v13;
+  v10_.v11 = v10_.v10;
+  v10_.v10[2] = &v12;
   v4 = *(_QWORD*)(GameData_21c9700 + 8);
   v5 = *(__int64**)(v4 + 48);
   v6 = *(__int64**)(v4 + 56);
@@ -405,20 +407,20 @@ void game_gmap_ProcGmapPhaseSeq_CheckAttachmentMiasma(__int64 a1, __int64 a2,
           1) == 0) &&
         *(_QWORD*)(v7 + 280) != 0) {
       v14 = v7;
-      if (v11 == nullptr) {
+      if (v10_.v11 == nullptr) {
         GameRoutine_60a310(0);
       }
-      (*(void (**)(_QWORD*, __int64*))(*v11 + 48LL))(v11, &v14);
+      (*(void (**)(_QWORD*, __int64*))(*v10_.v11 + 48LL))(v10_.v11, &v14);
     }
     ++v5;
   } while (v5 != v6);
-  v3 = v11;
-  if (v11 == v10) {
+  v3 = v10_.v11;
+  if (v10_.v11 == v10_.v10) {
   LABEL_15:
     v9 = 32;
   }
   else {
-    if (v11 == nullptr) {
+    if (v10_.v11 == nullptr) {
       goto LABEL_17;
     }
     v9 = 40;
@@ -647,9 +649,11 @@ __int64 ProcGmapPhaseSeq_14c7300(__int64 result)
   __int64 v17;
   char v18;
   bool v19;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v20;
     void* v21;
+    char gap16_[184];
   } v20_;
 
   if (game_GameModeData_instance_ != 0 &&
@@ -890,7 +894,10 @@ __int64 ProcGmapPhaseSeq_14c7b50(__int64 result)
   unsigned int v6;
   bool v7;
   int v8;
-  char v10;
+  struct {
+    char v10;
+    char gap1_[7];
+  } v10_;
 
   v1 = result;
   if (game_GameModeData_instance_ == 0 ||
@@ -907,16 +914,16 @@ __int64 ProcGmapPhaseSeq_14c7b50(__int64 result)
     v4 = 8;
     goto LABEL_18;
   }
-  GameRoutine_887920(&v10, &GameData_1aeef0e);
-  result = GameRoutine_162aea0(v1, &v10);
+  GameRoutine_887920(&v10_.v10, &GameData_1aeef0e);
+  result = GameRoutine_162aea0(v1, &v10_.v10);
   if (result == 0) {
     if (game_gmap_GmapClock_instance_ == 0 ||
         *(__int16*)(game_gmap_GmapClock_instance_ + 22) *
                 *(__int16*)(game_gmap_GmapClock_instance_ + 20) *
                 *(__int16*)(game_gmap_GmapClock_instance_ + 24) ==
             0 ||
-        (GameRoutine_887920(&v10, &GameData_1af6c5c),
-         (result = GameRoutine_162aea0(v1, &v10)) == 0)) {
+        (GameRoutine_887920(&v10_.v10, &GameData_1af6c5c),
+         (result = GameRoutine_162aea0(v1, &v10_.v10)) == 0)) {
       v2 = *(_BYTE**)(v1 + 16);
       if (v2 != nullptr) {
         v3 = *v2 - 9;
@@ -949,8 +956,10 @@ _QWORD* game_gmap_ProcGmapPhaseSeq_CheckSpotAttachmentAuto(_QWORD* result,
   unsigned __int8* v15;
   unsigned int v16;
   int v17;
-  _QWORD v19[4];
-  _QWORD* v20;
+  struct {
+    _QWORD v19[4];
+    _QWORD* v20;
+  } v19_;
   char v21;
   __int64 v22;
 
@@ -961,11 +970,11 @@ _QWORD* game_gmap_ProcGmapPhaseSeq_CheckSpotAttachmentAuto(_QWORD* result,
           0) {
     v3 = result;
     v21 = 0;
-    v19[0] = GameData_2045d00;
-    v19[1] = result;
-    result = v19;
-    v19[2] = &v21;
-    v20 = v19;
+    v19_.v19[0] = GameData_2045d00;
+    v19_.v19[1] = result;
+    result = v19_.v19;
+    v19_.v19[2] = &v21;
+    v19_.v20 = v19_.v19;
     v4 = *(_QWORD*)(GameData_21c9700 + 8);
     v5 = *(__int64**)(v4 + 48);
     v6 = *(__int64**)(v4 + 56);
@@ -982,20 +991,20 @@ _QWORD* game_gmap_ProcGmapPhaseSeq_CheckSpotAttachmentAuto(_QWORD* result,
             1) == 0) &&
           *(_QWORD*)(v7 + 280) != 0) {
         v22 = v7;
-        if (v20 == nullptr) {
+        if (v19_.v20 == nullptr) {
           GameRoutine_60a310(0);
         }
-        (*(void (**)(_QWORD*, __int64*))(*v20 + 48LL))(v20, &v22);
+        (*(void (**)(_QWORD*, __int64*))(*v19_.v20 + 48LL))(v19_.v20, &v22);
       }
       ++v5;
     } while (v5 != v6);
-    result = v20;
-    if (v20 == v19) {
+    result = v19_.v20;
+    if (v19_.v20 == v19_.v19) {
     LABEL_22:
       v14 = 32;
     }
     else {
-      if (v20 == nullptr) {
+      if (v19_.v20 == nullptr) {
         goto LABEL_24;
       }
       v14 = 40;
@@ -1685,10 +1694,16 @@ __int64 ProcGmapPhaseSeq_14c8ba0(__int64 result)
   __int64 v39;
   unsigned __int8* v40;
   unsigned int v41;
-  __int64 v42;
-  char* v43;
-  __int64 v44;
-  void* v45;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v42;
+    char* v43;
+  } v42_;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v44;
+    void* v45;
+  } v44_;
 
   v1 = result;
   if (game_gmap_GmapClock_instance_ == 0 ||
@@ -1767,8 +1782,8 @@ LABEL_17:
         v21 = (*v4)[12];
         if (v21 != 0 && *(_BYTE*)(v21 + 32) == 2) {
           if (*(_QWORD*)(v21 + 80) != 0) {
-            GameRoutine_887920(&v44, &GameData_1abfa08);
-            result = GameRoutine_162aea0(v1, &v44);
+            GameRoutine_887920(&v44_.v44, &GameData_1abfa08);
+            result = GameRoutine_162aea0(v1, &v44_.v44);
             if (result != 0) {
               return result;
             }
@@ -1833,14 +1848,14 @@ LABEL_17:
         if (*(_BYTE*)(game_GameModeData_instance_ + 15) != 1) {
           goto LABEL_84;
         }
-        v45 = &GameData_1a8ad12;
+        v44_.v45 = &GameData_1a8ad12;
         result = game_HashString(&GameData_1a8ad12);
-        v44 = result;
+        v44_.v44 = result;
         if (game_GameModeData_instance_ == 0) {
           goto LABEL_90;
         }
         result = game_GameVariableTable_Find(
-            *(_QWORD*)(game_GameModeData_instance_ + 48), &v44);
+            *(_QWORD*)(game_GameModeData_instance_ + 48), &v44_.v44);
         if (result == 0 || *(_DWORD*)(result + 32) == 0) {
           goto LABEL_90;
         }
@@ -1860,33 +1875,33 @@ LABEL_17:
       }
       v22 = &GameData_1aadb5b;
     }
-    GameRoutine_887920(&v44, v22);
-    result = GameRoutine_162aea0(v1, &v44);
+    GameRoutine_887920(&v44_.v44, v22);
+    result = GameRoutine_162aea0(v1, &v44_.v44);
     if (result != 0) {
       return result;
     }
   LABEL_90:
     if (*(_BYTE*)(v16 + 116) == 1) {
-      GameRoutine_887920(&v44, &GameData_1abd4a3);
-      result = GameRoutine_162aea0(v1, &v44);
+      GameRoutine_887920(&v44_.v44, &GameData_1abd4a3);
+      result = GameRoutine_162aea0(v1, &v44_.v44);
       if (result != 0) {
         return result;
       }
     }
     goto LABEL_92;
   }
-  v43 = &GameData_1a9f09e;
+  v42_.v43 = &GameData_1a9f09e;
   v17 = game_HashString(&GameData_1a9f09e);
   v18 = *(_BYTE*)(v16 + 178);
-  v42 = v17;
+  v42_.v42 = v17;
   if ((v18 & 4) != 0 && game_GameModeData_instance_ != 0 &&
       *(_DWORD*)(game_GameModeData_instance_ + 60) == 3) {
     v19 = (char*)game_util_Format(GameData_1adf7db);
     v20 = v19;
   LABEL_52:
     v30 = game_HashString(v19);
-    v42 = v30;
-    v43 = v20;
+    v42_.v42 = v30;
+    v42_.v43 = v20;
     goto LABEL_53;
   }
   if ((*(_BYTE*)v16 & 1) != 0) {
@@ -1903,10 +1918,10 @@ LABEL_17:
   }
 LABEL_53:
   if (game_GameModeData_instance_ != 0) {
-    v30 =
-        GameRoutine_65c660(*(_QWORD*)(game_GameModeData_instance_ + 48), &v42);
+    v30 = GameRoutine_65c660(*(_QWORD*)(game_GameModeData_instance_ + 48),
+                             &v42_.v42);
     if ((v30 & 1) != 0) {
-      v30 = game_VariableManager_SetFlag(&v42, 1);
+      v30 = game_VariableManager_SetFlag(&v42_.v42, 1);
     }
   }
   result = GameRoutine_ae3e80(v30, v31);
@@ -1942,9 +1957,9 @@ LABEL_53:
     else {
       v38 = v37;
     }
-    v45 = v38;
-    v44 = game_HashString(v38);
-    game_VariableManager_SetFlag(&v44, 1);
+    v44_.v45 = v38;
+    v44_.v44 = game_HashString(v38);
+    game_VariableManager_SetFlag(&v44_.v44, 1);
   }
   return GameRoutine_15255d0(v1);
 }
@@ -1967,9 +1982,16 @@ __int64 game_gmap_ProcGmapPhaseSeq_CalcBeforeSpotMenu()
   int v13;
   __int64 result;
   __int64 v15;
-  __int64 v16;
-  _QWORD v17[4];
-  _QWORD* v18;
+  struct {
+    __int64 v16;
+    char gap8_[4];
+  } v16_;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
+  struct {
+    _QWORD v17[4];
+    _QWORD* v18;
+    char gap40_[160];
+  } v17_;
 
   if ((game_gmap_1536e70(5) & 1) == 0) {
     goto LABEL_19;
@@ -2015,26 +2037,26 @@ LABEL_9:
 LABEL_19:
   v12 = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(GameData_21f1650 + 8) + 8LL) + 8LL);
   (*(void (**)(__int64))(*(_QWORD*)v12 + 40LL))(v12);
-  v17[0] = GameData_2045e80;
-  v18 = v17;
-  v13 = game_gmap_TroopMgr_CountTroop_1349680(v17);
-  result = (__int64)v18;
-  if (v18 == v17) {
+  v17_.v17[0] = GameData_2045e80;
+  v17_.v18 = v17_.v17;
+  v13 = game_gmap_TroopMgr_CountTroop_1349680(v17_.v17);
+  result = (__int64)v17_.v18;
+  if (v17_.v18 == v17_.v17) {
     v15 = 32;
   }
   else {
-    if (v18 == nullptr) {
+    if (v17_.v18 == nullptr) {
       goto LABEL_24;
     }
     v15 = 40;
   }
-  result = (*(__int64 (**)(__int64))(*v18 + v15))((__int64)v18);
+  result = (*(__int64 (**)(__int64))(*v17_.v18 + v15))((__int64)v17_.v18);
 LABEL_24:
   if (v13 >= 1) {
-    snd_Fade_Fade_10c830(v17, 0.0f);
-    snd_play_ff2d0((void*)(&v16), "VIB_GMAP_Danger", "VIB_GMAP_Danger", v17, 0,
-                   65537, 0, 0.0f, 1.0f);
-    return snd_Fade_Destroy_Fade(v17);
+    snd_Fade_Fade_10c830(v17_.v17, 0.0f);
+    snd_play_ff2d0((void*)(&v16_.v16), "VIB_GMAP_Danger", "VIB_GMAP_Danger",
+                   v17_.v17, 0, 65537, 0, 0.0f, 1.0f);
+    return snd_Fade_Destroy_Fade(v17_.v17);
   }
   return result;
 }
@@ -2083,6 +2105,7 @@ __int64 ProcGmapPhaseSeq_14c92a0(__int64 a1)
   __int64 v27;
   int v28;
   int v29;
+  __int64 v30;
 
   v2 = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(*GameData_212d700[0] + 8) + 8LL) + 8LL);
   (*(void (**)(__int64))(*(_QWORD*)v2 + 48LL))(v2);
@@ -2161,17 +2184,20 @@ __int64 ProcGmapPhaseSeq_14c92a0(__int64 a1)
         while (*(_QWORD*)(*v24 + 96) != 0 || *(_QWORD*)(*v24 + 552) != 0) {
           ++v24;
         }
+        v30 = *v24;
       }
       else {
         v26 = *v24;
         v25 = v24 + 1;
+        v30 = v26;
         if (*(_DWORD*)(v26 + 84) != v23) {
           do {
             v27 = *v25++;
+            v30 = v27;
           } while (*(_DWORD*)(v27 + 84) != v23);
         }
       }
-      result = GameRoutine_1341ed0();
+      result = GameRoutine_1341ed0(v30);
     }
     v28 = 16;
     goto LABEL_43;
@@ -2422,8 +2448,10 @@ __int64 ProcGmapPhaseSeq_14c9820(__int64 result)
   int v22;
   int v23;
   __int64 v24;
-  _QWORD v25[4];
-  _QWORD* v26;
+  struct {
+    _QWORD v25[4];
+    _QWORD* v26;
+  } v25_;
 
   v1 = result;
   v2 = GameData_212d728[0];
@@ -2499,19 +2527,19 @@ LABEL_18:
     v19 = 8;
     goto LABEL_22;
   }
-  v25[0] = GameData_202dac8;
-  v26 = v25;
-  v20 = game_gmap_TroopMgr_CountPlayerTroop_134e7b0(v25);
-  if (v26 == v25) {
+  v25_.v25[0] = GameData_202dac8;
+  v25_.v26 = v25_.v25;
+  v20 = game_gmap_TroopMgr_CountPlayerTroop_134e7b0(v25_.v25);
+  if (v25_.v26 == v25_.v25) {
     v21 = 32;
   }
   else {
-    if (v26 == nullptr) {
+    if (v25_.v26 == nullptr) {
       goto LABEL_31;
     }
     v21 = 40;
   }
-  (*(void (**)(void*))(*v26 + v21))(v26);
+  (*(void (**)(void*))(*v25_.v26 + v21))(v25_.v26);
 LABEL_31:
   if (v20 > 0) {
   LABEL_32:
@@ -2519,19 +2547,19 @@ LABEL_31:
     v22 = 2;
     goto LABEL_33;
   }
-  v25[0] = GameData_202da48;
-  v26 = v25;
-  v23 = game_gmap_TroopMgr_CountPlayerTroop_134e7b0(v25);
-  if (v26 == v25) {
+  v25_.v25[0] = GameData_202da48;
+  v25_.v26 = v25_.v25;
+  v23 = game_gmap_TroopMgr_CountPlayerTroop_134e7b0(v25_.v25);
+  if (v25_.v26 == v25_.v25) {
     v24 = 32;
   }
   else {
-    if (v26 == nullptr) {
+    if (v25_.v26 == nullptr) {
       goto LABEL_40;
     }
     v24 = 40;
   }
-  (*(void (**)(void*))(*v26 + v24))(v26);
+  (*(void (**)(void*))(*v25_.v26 + v24))(v25_.v26);
 LABEL_40:
   if (v23 <= 0) {
     goto LABEL_32;
@@ -2726,12 +2754,16 @@ __int64 ProcGmapPhaseSeq_14c9ed0(__int64 a1)
 {
   __int64 v2;
   __int64 v3;
-  __int64 v5;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    __int64 v5;
+    char gap8_[8];
+  } v5_;
   _BYTE v6[200];
 
   snd_Fade_Fade_10c830(v6, 0.0f);
-  snd_play_ff2d0((void*)(&v5), "SE_SYS_GMAP_Menu_Open", "SE_SYS_GMAP_Menu_Open",
-                 v6, 0, 65537, 0, 0.0f, 1.0f);
+  snd_play_ff2d0((void*)(&v5_.v5), "SE_SYS_GMAP_Menu_Open",
+                 "SE_SYS_GMAP_Menu_Open", v6, 0, 65537, 0, 0.0f, 1.0f);
   snd_Fade_Destroy_Fade(v6);
   v2 = *(_QWORD*)(GameData_21f1658 + 16);
   if (*(_BYTE*)(v2 + 169) == 1) {
@@ -2822,7 +2854,11 @@ __int64 ProcGmapPhaseSeq_14ca180(__int64 result)
   __int64 v2;
   __int64 v3;
   __int64 v4;
-  __int64 v5;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    __int64 v5;
+    char gap8_[8];
+  } v5_;
   _BYTE v6[200];
 
   v1 = result;
@@ -2835,7 +2871,7 @@ __int64 ProcGmapPhaseSeq_14ca180(__int64 result)
     }
     *(_BYTE*)(v2 + 169) = 0;
     snd_Fade_Fade_10c830(v6, 0.0f);
-    snd_play_ff2d0((void*)(&v5), "SE_SYS_GMAP_ShopGuideMenu_Open",
+    snd_play_ff2d0((void*)(&v5_.v5), "SE_SYS_GMAP_ShopGuideMenu_Open",
                    "SE_SYS_GMAP_ShopGuideMenu_Open", v6, 0, 65537, 0, 0.0f,
                    1.0f);
     snd_Fade_Destroy_Fade(v6);
@@ -2850,12 +2886,16 @@ __int64 ProcGmapPhaseSeq_14ca250(__int64 a1)
   __int64 v2;
   __int64 v3;
   __int64 v4;
-  __int64 v6;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    __int64 v6;
+    char gap8_[8];
+  } v6_;
   _BYTE v7[200];
 
   snd_Fade_Fade_10c830(v7, 0.0f);
-  snd_play_ff2d0((void*)(&v6), "SE_SYS_GMAP_Menu_Open", "SE_SYS_GMAP_Menu_Open",
-                 v7, 0, 65537, 0, 0.0f, 1.0f);
+  snd_play_ff2d0((void*)(&v6_.v6), "SE_SYS_GMAP_Menu_Open",
+                 "SE_SYS_GMAP_Menu_Open", v7, 0, 65537, 0, 0.0f, 1.0f);
   snd_Fade_Destroy_Fade(v7);
   v2 = GameData_21f1658;
   v3 = *(_QWORD*)(GameData_21f1658 + 16);
@@ -2937,11 +2977,13 @@ void game_gmap_ProcGmapPhaseSeq_EndOtherPhase(__int64 a1)
   __int64 v11;
   int v12;
   __int64 v13;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 (**v14)();
     __int64 (**v15)();
     char gap32_[16];
     __int64 (***v16)();
+    char gap40_[160];
   } v14_;
 
   if (!GmapSituation_14db2f0()) {

@@ -10,9 +10,11 @@ __int64 CudaDriverHr_1e1920(_QWORD* a1, int a2)
   __int64* v2;
   __int64 v3;
   __int64 result;
-  int v5;
-  __int64 v6;
-  int v7;
+  struct __attribute__((packed, aligned(4))) {
+    int v5;
+    __int64 v6;
+    int v7;
+  } v5_;
 
   v2 = *(__int64**)(a1[25] + 88LL);
   if (*((_BYTE*)v2 + 16) == 0) {
@@ -24,11 +26,11 @@ __int64 CudaDriverHr_1e1920(_QWORD* a1, int a2)
                 265LL) == 0) {
     return 0;
   }
-  v5 = 16;
+  v5_.v5 = 16;
   v3 = *v2;
-  v7 = a2;
-  v6 = v3;
-  result = CudaDriverData_1440848(&v5);
+  v5_.v7 = a2;
+  v5_.v6 = v3;
+  result = CudaDriverData_1440848(&v5_.v5);
   if ((_DWORD)result != 0) {
     return CudaDriverRoutine_1e9390(result);
   }

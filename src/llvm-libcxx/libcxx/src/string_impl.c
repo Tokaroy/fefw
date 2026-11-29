@@ -690,13 +690,15 @@ __int64 std___1_stol_7e0c20(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
 __int64 std___1_stol_7e0c50(char* a1, _QWORD* a2, unsigned int a3)
 {
   __int64 v3;
-  unsigned __int8 v5;
-  char v6[23];
+  struct {
+    unsigned __int8 v5;
+    char v6[23];
+  } v5_;
 
-  v5 = 8;
-  strcpy(v6, "stol");
-  v3 = std___1_anonymous_as_integer_helper(&v5, a1, a2, a3);
-  SdkRoutine_87cba0(&v5);
+  v5_.v5 = 8;
+  strcpy(v5_.v6, "stol");
+  v3 = std___1_anonymous_as_integer_helper(&v5_.v5, a1, a2, a3);
+  SdkRoutine_87cba0(&v5_.v5);
   return v3;
 }
 
@@ -1211,8 +1213,10 @@ __int64 std___1_to_wstring_7e3d24(__int64 a1, __int64 a2, __int64 a3,
   __int64 v25;
   __int64 v26;
   _QWORD* v27;
-  __int64 v29;
-  __int64 v30;
+  struct {
+    __int64 v29;
+    __int64 v30;
+  } v29_;
   __int64* v31;
   __int64 v32;
   __int64 v33;
@@ -1243,43 +1247,43 @@ __int64 std___1_to_wstring_7e3d24(__int64 a1, __int64 a2, __int64 a3,
   *(_QWORD*)(v20 + 64) = 0;
   *(_QWORD*)(v20 + 72) = 0;
   *(_DWORD*)(v20 + 80) = 0;
-  v29 = 23;
-  v30 = 20;
+  v29_.v29 = 23;
+  v29_.v30 = 20;
   v31 = (__int64*)v20;
-  SdkRoutine_87cb80(&v29, 21, 0);
-  v21 = v29;
-  if ((v29 & 1) != 0) {
-    v22 = v30;
+  SdkRoutine_87cb80(&v29_.v29, 21, 0);
+  v21 = v29_.v29;
+  if ((v29_.v29 & 1) != 0) {
+    v22 = v29_.v30;
   }
   else {
-    v22 = (unsigned __int64)(unsigned __int8)v29 >> 1;
+    v22 = (unsigned __int64)(unsigned __int8)v29_.v29 >> 1;
   }
   while (1) {
-    v23 = (v21 & 1) != 0 ? v31 : (__int64*)((char*)&v29 + 4);
+    v23 = (v21 & 1) != 0 ? v31 : (__int64*)((char*)&v29_.v29 + 4);
     v24 = swprintf_plt(v23, v22 + 1, &SdkData_bd123c, v17);
     if ((v24 & 0x80000000) == 0) {
       break;
     }
     v22 = (2 * v22) | 1;
   LABEL_11:
-    SdkRoutine_87cb80(&v29, v22, 0);
-    v21 = v29;
+    SdkRoutine_87cb80(&v29_.v29, v22, 0);
+    v21 = v29_.v29;
   }
   if (v22 < v24) {
     v22 = v24;
     goto LABEL_11;
   }
-  SdkRoutine_87cb80(&v29, v24, 0);
-  v25 = v29;
-  v26 = v30;
-  v29 = 0;
-  v30 = 0;
+  SdkRoutine_87cb80(&v29_.v29, v24, 0);
+  v25 = v29_.v29;
+  v26 = v29_.v30;
+  v29_.v29 = 0;
+  v29_.v30 = 0;
   *v19 = v25;
   v19[1] = v26;
   v27 = v31;
   v31 = nullptr;
   v19[2] = (__int64)v27;
-  return SdkRoutine_87cbb0(&v29);
+  return SdkRoutine_87cbb0(&v29_.v29);
 }
 
 __int64 std___1_to_wstring_7e3ea4(__int64 a1, __int64 a2, __int64 a3,
@@ -1304,8 +1308,10 @@ __int64 std___1_to_wstring_7e3ea4(__int64 a1, __int64 a2, __int64 a3,
   __int64 v26;
   _QWORD* v27;
   double v29;
-  __int64 v30;
-  __int64 v31;
+  struct {
+    __int64 v30;
+    __int64 v31;
+  } v30_;
   __int64* v32;
   __int64 v33;
   __int64 v34;
@@ -1336,43 +1342,43 @@ __int64 std___1_to_wstring_7e3ea4(__int64 a1, __int64 a2, __int64 a3,
   *(_QWORD*)(v20 + 64) = 0;
   *(_QWORD*)(v20 + 72) = 0;
   *(_DWORD*)(v20 + 80) = 0;
-  v30 = 23;
-  v31 = 20;
+  v30_.v30 = 23;
+  v30_.v31 = 20;
   v32 = (__int64*)v20;
-  SdkRoutine_87cb80(&v30, 21, 0);
-  v21 = v30;
-  if ((v30 & 1) != 0) {
-    v22 = v31;
+  SdkRoutine_87cb80(&v30_.v30, 21, 0);
+  v21 = v30_.v30;
+  if ((v30_.v30 & 1) != 0) {
+    v22 = v30_.v31;
   }
   else {
-    v22 = (unsigned __int64)(unsigned __int8)v30 >> 1;
+    v22 = (unsigned __int64)(unsigned __int8)v30_.v30 >> 1;
   }
   while (1) {
-    v23 = (v21 & 1) != 0 ? v32 : (__int64*)((char*)&v30 + 4);
+    v23 = (v21 & 1) != 0 ? v32 : (__int64*)((char*)&v30_.v30 + 4);
     v24 = swprintf_plt(v23, v22 + 1, &SdkData_bd12a8, v29);
     if ((v24 & 0x80000000) == 0) {
       break;
     }
     v22 = (2 * v22) | 1;
   LABEL_11:
-    SdkRoutine_87cb80(&v30, v22, 0);
-    v21 = v30;
+    SdkRoutine_87cb80(&v30_.v30, v22, 0);
+    v21 = v30_.v30;
   }
   if (v22 < v24) {
     v22 = v24;
     goto LABEL_11;
   }
-  SdkRoutine_87cb80(&v30, v24, 0);
-  v25 = v30;
-  v26 = v31;
-  v30 = 0;
-  v31 = 0;
+  SdkRoutine_87cb80(&v30_.v30, v24, 0);
+  v25 = v30_.v30;
+  v26 = v30_.v31;
+  v30_.v30 = 0;
+  v30_.v31 = 0;
   *v19 = v25;
   v19[1] = v26;
   v27 = v32;
   v32 = nullptr;
   v19[2] = (__int64)v27;
-  return SdkRoutine_87cbb0(&v30);
+  return SdkRoutine_87cbb0(&v30_.v30);
 }
 
 void __attribute__((noreturn)) string_7e4000(__int64 a1, __int64 a2, __int64 a3,

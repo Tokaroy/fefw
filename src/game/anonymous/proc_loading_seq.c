@@ -39,7 +39,7 @@ __int64* GameRoutine_112cc60(__int64* result, unsigned __int8*,
 __int64* SpineModel_64dde0(__int64*, __int64, unsigned __int64);
 __int64 EmbeddedImage_1889d00(__int64, __int64);
 __int64 GameRoutine_1841930(__int64, __int64, __int64);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 GameRoutine_60a020(__int64, __int64);
 __int64 GameRoutine_9b80e0(__int64 result);
 __int64 Manager_136a920(__int64, __int64, int, unsigned int, _BYTE*);
@@ -201,6 +201,9 @@ void ProcLoadingSeq_9b84e0();
 void game_anonymous_ProcLoadingSeq_UpdateByCurrentTips(_QWORD* a1);
 void ProcLoadingSeq_Destructor(__int64 a1);
 void ProcLoadingSeq_DeletingDestructor(__int64 a1);
+extern _UNKNOWN* GameData_1f50948;
+__int64 GameRoutine_9b8480();
+extern __int64 (*GameData_212d888)();
 
 __int64 ProcLoadingSeq_9b80e0(__int64 result)
 {
@@ -235,24 +238,28 @@ __int64 ProcLoadingSeq_9b80e0(__int64 result)
   int v29;
   __int64 v31;
   _QWORD v32[5];
-  _QWORD v33[2];
-  unsigned __int64 v34;
-  __int64 (*v35)();
-  __int64 v36;
-  _BYTE v37[256];
-  _BYTE* v38;
+  struct {
+    _QWORD v33[2];
+    unsigned __int64 v34;
+    __int64 (*v35)();
+    __int64 v36;
+    _BYTE v37[256];
+    _BYTE* v38;
+  } v33_;
   struct {
     __int64 v39;
     __int64 v40;
     char* v41;
+    __int64 v42;
+    _BYTE v43[8];
+    char v44;
   } v39_;
-  __int64 v42;
-  _BYTE v43[8];
-  char v44;
-  _QWORD v45[2];
-  int v46;
-  __int64 v47;
-  __int64 v48;
+  struct {
+    _QWORD v45[2];
+    int v46;
+    __int64 v47;
+    __int64 v48;
+  } v45_;
 
   v1 = result;
   if (game_hub_ProcHubSeqView_instance_ != 0 &&
@@ -276,41 +283,41 @@ __int64 ProcLoadingSeq_9b80e0(__int64 result)
   *(_DWORD*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)v2 + 4) = v6;
   v7 = v6 & 0x7FFFFFFF;
   *(__n128*)&v8 = nn_os_UnlockMutex(&game_g_random_mutex);
-  v36 = 0;
-  v46 = 0;
-  v47 = 0;
-  v48 = 1;
-  v43[0] = 0;
-  v39_.v39 = (__int64)v33;
+  v33_.v36 = 0;
+  v45_.v46 = 0;
+  v45_.v47 = 0;
+  v45_.v48 = 1;
+  v39_.v43[0] = 0;
+  v39_.v39 = (__int64)v33_.v33;
   v39_.v40 = 1;
-  v33[0] = v37;
-  v33[1] = 256;
-  v38 = v37;
-  v34 = 0;
-  v35 = GameRoutine_64be60;
+  v33_.v33[0] = v33_.v37;
+  v33_.v33[1] = 256;
+  v33_.v38 = v33_.v37;
+  v33_.v34 = 0;
+  v33_.v35 = GameRoutine_64be60;
   v32[1] = 0;
   v32[2] = 3;
-  v44 = 0;
+  v39_.v44 = 0;
   v32[0] = v7 % 9;
-  v45[0] = "Wait{:02}";
-  v45[1] = "";
+  v45_.v45[0] = "Wait{:02}";
+  v45_.v45[1] = (__typeof__(v45_.v45[1]))((const char*)v45_.v45[0] + 9);
   v39_.v41 = (char*)v32;
-  v42 = 3;
-  v9 = GameRoutine_6380e0(v45, &v39_.v39, v8);
-  if (v44 == 1) {
-    v9 = std___1_locale_Destroy_locale(v43);
+  v39_.v42 = 3;
+  v9 = GameRoutine_6380e0(v45_.v45, &v39_.v39, v8);
+  if (v39_.v44 == 1) {
+    v9 = std___1_locale_Destroy_locale(v39_.v43);
   }
-  v10 = v34;
-  if (v34 >= 0xFFFFFFFFFFFFFFF7LL) {
+  v10 = v33_.v34;
+  if (v33_.v34 >= 0xFFFFFFFFFFFFFFF7LL) {
     String_60a1d0_alt1(v9);
   }
-  v11 = v38;
-  if (v34 >= 0x17) {
-    if ((v34 | 7) == 0x17) {
+  v11 = v33_.v38;
+  if (v33_.v34 >= 0x17) {
+    if ((v33_.v34 | 7) == 0x17) {
       v13 = 26;
     }
     else {
-      v13 = (v34 | 7) + 1;
+      v13 = (v33_.v34 | 7) + 1;
     }
     v12 = (char*)fw_memory_HeapManager_Allocate_alt1(fw_memory_g_heap_manager,
                                                      v13, 16, 0);
@@ -319,15 +326,15 @@ __int64 ProcLoadingSeq_9b80e0(__int64 result)
     v39_.v39 = v13 | 1;
     goto LABEL_13;
   }
-  LOBYTE(v39_.v39) = 2 * v34;
+  LOBYTE(v39_.v39) = 2 * v33_.v34;
   v12 = (char*)&v39_.v39 + 1;
-  if (v34 != 0) {
+  if (v33_.v34 != 0) {
   LABEL_13:
     memmove(v12, v11, v10);
   }
-  v14 = v38;
+  v14 = v33_.v38;
   v12[v10] = 0;
-  if (v14 != v37 && v14 != nullptr) {
+  if (v14 != v33_.v37 && v14 != nullptr) {
     v15 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v15 = 56;
@@ -1310,7 +1317,8 @@ __int64 ProcLoadingSeq_9b9b60()
   GameData_21f7f70 = 0;
   GameData_21f7f78 = 0;
   GameData_21f7f68 = 0;
-  GameRoutine_2b0();
+  GameRoutine_2b0((__int64)GameRoutine_9b8480, (__int64)&GameData_21f7fa0,
+                  (__int64)&GameData_1f50948);
   GameData_21f7fd0 = 0;
   GameData_21f7fb0 = 0;
   GameData_21f7fb8 = 0;
@@ -1324,7 +1332,8 @@ __int64 ProcLoadingSeq_9b9b60()
   GameData_21f8000 = 1065353216;
   GameData_21f8008 = 0;
   GameData_21f8010 = 0;
-  return GameRoutine_2b0();
+  return GameRoutine_2b0((__int64)GameData_212d888, (__int64)&GameData_21f7fb0,
+                         (__int64)&GameData_1f50948);
 }
 
 #pragma GCC visibility pop

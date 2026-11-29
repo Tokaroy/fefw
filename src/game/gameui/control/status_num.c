@@ -87,8 +87,8 @@ __int64 fw_memory_HeapManager_Allocate_alt1(
     __int64, __int64, __int64,
     unsigned int) __asm__("fw_memory_HeapManager_Allocate");
 __int64 ui_control_1888c80(__int64, __int64, __int64);
-char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 extern __int64 (*GameData_2100aa8[])();
 unsigned __int64 strlen_alt1(const char*) __asm__("strlen");
 void GameRoutine_156c5d0_alt1(__int64, __int64,
@@ -405,7 +405,7 @@ _QWORD* StatusNum_1890080(__int64 a1)
       v8_.v23 = 8;
       v8_.v9 = -65529;
       v8_.v10 = -65528;
-      v6 = GameRoutine_a4dbe0_alt1(v5, "MID_Sys_ValueEmpty", 0);
+      v6 = GameRoutine_a4dbe0_alt1(v5, "MID_Sys_ValueEmpty", 0, v8_.v8);
       GameRoutine_156c5d0_alt1((__int64)v2, (__int64)v6, 0);
     }
   }
@@ -772,8 +772,10 @@ __int64 StatusNum_1890ba0(__int64 a1, int* a2, char a3, char a4, char a5)
   int v29;
   unsigned __int8 v30;
   const char* v31;
-  _QWORD v32[2];
-  unsigned __int64 v33;
+  struct {
+    _QWORD v32[2];
+    unsigned __int64 v33;
+  } v32_;
   unsigned __int64 v34;
   int v35;
   int v36;
@@ -795,9 +797,9 @@ __int64 StatusNum_1890ba0(__int64 a1, int* a2, char a3, char a4, char a5)
     return StatusNum_1890080_alt1(a1);
   }
   (*(void (**)(__int64, __int64))(*(_QWORD*)a1 + 40LL))(a1, 1);
-  v32[0] = "Text";
-  v32[1] = 4;
-  v10 = Element_1886290_alt1(a1, v32);
+  v32_.v32[0] = "Text";
+  v32_.v32[1] = 4;
+  v10 = Element_1886290_alt1(a1, v32_.v32);
   if ((atomic_load_explicit((atomic_uchar* volatile)GameData_2130ea8,
                             memory_order_acquire) &
        1) == 0 &&
@@ -838,14 +840,14 @@ __int64 StatusNum_1890ba0(__int64 a1, int* a2, char a3, char a4, char a5)
       v46 = -1;
       v47 = -1;
       v48 = -1;
-      v32[0] = GameData_212e348 + 2;
-      v32[1] = 0xFFFF0001FFFF0000LL;
-      v33 = 0xFFFF0004FFFF0002LL;
+      v32_.v32[0] = GameData_212e348 + 2;
+      v32_.v32[1] = 0xFFFF0001FFFF0000LL;
+      v32_.v33 = 0xFFFF0004FFFF0002LL;
       v34 = 0xFFFF0006FFFF0005LL;
       v49 = 8;
       v35 = -65529;
       v36 = -65528;
-      v22 = GameRoutine_a4dbe0(v21, "MID_Sys_Plus", 0, v32);
+      v22 = GameRoutine_a4dbe0(v21, "MID_Sys_Plus", 0, v32_.v32);
       GameRoutine_156c910(v10, "%s%d", (_BYTE*)((_UNKNOWN*)0x0LL) + 2, v22);
       goto LABEL_25;
     }
@@ -902,14 +904,14 @@ __int64 StatusNum_1890ba0(__int64 a1, int* a2, char a3, char a4, char a5)
   v46 = -1;
   v47 = -1;
   v48 = -1;
-  v32[0] = GameData_212e348 + 2;
-  v32[1] = 0xFFFF0001FFFF0000LL;
-  v33 = 0xFFFF0004FFFF0002LL;
+  v32_.v32[0] = GameData_212e348 + 2;
+  v32_.v32[1] = 0xFFFF0001FFFF0000LL;
+  v32_.v33 = 0xFFFF0004FFFF0002LL;
   v34 = 0xFFFF0006FFFF0005LL;
   v49 = 8;
   v35 = -65529;
   v36 = -65528;
-  GameRoutine_a4dbe0(v20, "MID_Sys_Percent", 0, v32);
+  GameRoutine_a4dbe0(v20, "MID_Sys_Percent", 0, v32_.v32);
   GameRoutine_156c910(v10, "%d%s", 2, (const char*)v19);
 LABEL_25:
   v23 = a2[4];

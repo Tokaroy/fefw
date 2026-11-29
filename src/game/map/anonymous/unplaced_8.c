@@ -57,7 +57,8 @@ __int64 game_map_anonymous_7807a0(__int64 a1, _WORD* a2, int a3, int a4,
   _BYTE* v40;
   int v41;
   __int64 v42;
-  struct {
+  __int64* unit;
+  struct __attribute__((packed, aligned(16))) {
     __int64 v43;
     char gap8_[12];
     char v44;
@@ -165,10 +166,12 @@ LABEL_10:
               LABEL_47:
                 v41 = *(unsigned __int8*)(a1 + 8);
                 v40 = (_BYTE*)(a1 + 8);
+                unit = nullptr;
                 if (v41 != 0) {
-                  game_UnitPool_Get(v40);
+                  unit = game_UnitPool_Get(v40);
                 }
-                if (((*(__int64 (**)(__int64))(*(_QWORD*)v37 + 280LL))(v37) &
+                if (((*(__int64 (**)(__int64, __int64*))(*(_QWORD*)v37 +
+                                                         280LL))(v37, unit) &
                      1) != 0 &&
                         GameRoutine_6fc380(
                             *(_QWORD*)(*(_QWORD*)(*v11 + 64) +

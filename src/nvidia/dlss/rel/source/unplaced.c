@@ -1176,11 +1176,11 @@ __int64 unplaced_31920(__int64 a1)
     unsigned __int64 v174;
     char* v175;
   } v173_;
-  __int64 v176;
   struct {
+    __int64 v176;
     unsigned __int64 v177;
     char* v178;
-  } v177_;
+  } v176_;
   struct {
     __int64 v179;
     unsigned __int64 v180;
@@ -1313,11 +1313,11 @@ LABEL_29:
       v30 = strlen_plt_alt1("Unknown layout type");
       v31 = NgxRoutine_28900((_QWORD*)NgxData_951178[0],
                              (__int64)"Unknown layout type", v30);
-      NgxRoutine_be650((void*)((__int64)&v176),
+      NgxRoutine_be650((void*)((__int64)&v176_.v176),
                        (__int64)v31 + *(_QWORD*)(*v31 - 24LL));
-      v32 = NgxRoutine_db310(&v176, (__int64)NgxData_9511b8);
+      v32 = NgxRoutine_db310(&v176_.v176, (__int64)NgxData_9511b8);
       v33 = (*(__int64 (**)(__int64, __int64))(*(_QWORD*)v32 + 56LL))(v32, 10);
-      NgxRoutine_db240(&v176);
+      NgxRoutine_db240(&v176_.v176);
       NgxRoutine_bd1d0(v31, v33);
       result = (__int64)NgxRoutine_bcd70(v31);
       *(_DWORD*)(a1 + 84) = 2;
@@ -1366,25 +1366,25 @@ LABEL_29:
       v45 = (v43 | 7) + 1;
     }
     v44 = (char*)NgxRoutine_420_alt1(v45);
-    v177_.v177 = v43;
-    v177_.v178 = v44;
-    v176 = v45 | 1;
+    v176_.v177 = v43;
+    v176_.v178 = v44;
+    v176_.v176 = v45 | 1;
     goto LABEL_65;
   }
-  LOBYTE(v176) = 2 * v43;
-  v44 = (char*)&v176 + 1;
+  LOBYTE(v176_.v176) = 2 * v43;
+  v44 = (char*)&v176_.v176 + 1;
   if (v41 != v42) {
   LABEL_65:
     memmove_plt_alt1((__int64)v44, v4 + v42, v43);
   }
   v44[v43] = 0;
-  v46 = (unsigned __int8)v176;
-  v47 = v177_.v177;
-  if ((v176 & 1) != 0) {
-    v48 = v177_.v178;
+  v46 = (unsigned __int8)v176_.v176;
+  v47 = v176_.v177;
+  if ((v176_.v176 & 1) != 0) {
+    v48 = v176_.v178;
   }
   else {
-    v48 = (char*)&v176 + 1;
+    v48 = (char*)&v176_.v176 + 1;
   }
   v49 = strlen_plt_alt1("_");
   if (v49 != 0) {
@@ -1424,13 +1424,13 @@ LABEL_29:
   else {
     v56 = 0;
   }
-  v57 = v177_.v177;
-  if ((v176 & 1) != 0) {
-    v58 = v177_.v178;
+  v57 = v176_.v177;
+  if ((v176_.v176 & 1) != 0) {
+    v58 = v176_.v178;
   }
   else {
-    v57 = (unsigned __int64)(unsigned __int8)v176 >> 1;
-    v58 = (char*)&v176 + 1;
+    v57 = (unsigned __int64)(unsigned __int8)v176_.v176 >> 1;
+    v58 = (char*)&v176_.v176 + 1;
   }
   if (v57 >= v56) {
     v59 = v56;
@@ -1505,20 +1505,20 @@ LABEL_29:
     *(_DWORD*)(a1 + 84) = 2;
     goto LABEL_109;
   }
-  v74 = v177_.v177;
-  if ((v176 & 1) == 0) {
-    v74 = (unsigned __int64)(unsigned __int8)v176 >> 1;
+  v74 = v176_.v177;
+  if ((v176_.v176 & 1) == 0) {
+    v74 = (unsigned __int64)(unsigned __int8)v176_.v176 >> 1;
   }
   if (v56 >= v74) {
     goto LABEL_319;
   }
   v75 = v56 + 1;
   v76 = v74 - (v56 + 1);
-  if ((v176 & 1) != 0) {
-    v77 = v177_.v178;
+  if ((v176_.v176 & 1) != 0) {
+    v77 = v176_.v178;
   }
   else {
-    v77 = (char*)&v176 + 1;
+    v77 = (char*)&v176_.v176 + 1;
   }
   if (v76 >= 0xFFFFFFFFFFFFFFF7LL) {
     goto LABEL_318;
@@ -1542,21 +1542,21 @@ LABEL_29:
   LABEL_129:
     memmove_plt_alt1((__int64)v78, (__int64)&v77[v75], v76);
   }
-  v80 = v176;
+  v80 = v176_.v176;
   v78[v76] = 0;
   if ((v80 & 1) != 0) {
-    NgxRoutine_430(v177_.v178, v176 & 0xFFFFFFFFFFFFFFFELL);
+    NgxRoutine_430(v176_.v178, v176_.v176 & 0xFFFFFFFFFFFFFFFELL);
   }
   v82 = v173_.v173;
   v81 = v173_.v174;
-  v176 = v173_.v173;
-  v177_.v177 = v173_.v174;
-  v177_.v178 = v173_.v175;
+  v176_.v176 = v173_.v173;
+  v176_.v177 = v173_.v174;
+  v176_.v178 = v173_.v175;
   if ((v173_.v173 & 1) != 0) {
     v83 = v173_.v175;
   }
   else {
-    v83 = (char*)&v176 + 1;
+    v83 = (char*)&v176_.v176 + 1;
   }
   v84 = strlen_plt_alt1("_");
   if (v84 != 0) {
@@ -1598,13 +1598,13 @@ LABEL_29:
   else {
     v91 = 0;
   }
-  v92 = v177_.v177;
-  if ((v176 & 1) != 0) {
-    v93 = v177_.v178;
+  v92 = v176_.v177;
+  if ((v176_.v176 & 1) != 0) {
+    v93 = v176_.v178;
   }
   else {
-    v92 = (unsigned __int64)(unsigned __int8)v176 >> 1;
-    v93 = (char*)&v176 + 1;
+    v92 = (unsigned __int64)(unsigned __int8)v176_.v176 >> 1;
+    v93 = (char*)&v176_.v176 + 1;
   }
   if (v92 >= v91) {
     v94 = v91;
@@ -1667,20 +1667,20 @@ LABEL_29:
     v69 = "No upsample in layer name";
     goto LABEL_107;
   }
-  v104 = v177_.v177;
-  if ((v176 & 1) == 0) {
-    v104 = (unsigned __int64)(unsigned __int8)v176 >> 1;
+  v104 = v176_.v177;
+  if ((v176_.v176 & 1) == 0) {
+    v104 = (unsigned __int64)(unsigned __int8)v176_.v176 >> 1;
   }
   if (v91 >= v104) {
     goto LABEL_319;
   }
   v105 = v91 + 1;
   v106 = v104 - (v91 + 1);
-  if ((v176 & 1) != 0) {
-    v107 = v177_.v178;
+  if ((v176_.v176 & 1) != 0) {
+    v107 = v176_.v178;
   }
   else {
-    v107 = (char*)&v176 + 1;
+    v107 = (char*)&v176_.v176 + 1;
   }
   if (v106 >= 0xFFFFFFFFFFFFFFF7LL) {
   LABEL_318:
@@ -1705,21 +1705,21 @@ LABEL_29:
   LABEL_191:
     memmove_plt_alt1((__int64)v108, (__int64)&v107[v105], v106);
   }
-  v110 = v176;
+  v110 = v176_.v176;
   v108[v106] = 0;
   if ((v110 & 1) != 0) {
-    NgxRoutine_430(v177_.v178, v176 & 0xFFFFFFFFFFFFFFFELL);
+    NgxRoutine_430(v176_.v178, v176_.v176 & 0xFFFFFFFFFFFFFFFELL);
   }
   v112 = v173_.v173;
   v111 = v173_.v174;
-  v176 = v173_.v173;
-  v177_.v177 = v173_.v174;
-  v177_.v178 = v173_.v175;
+  v176_.v176 = v173_.v173;
+  v176_.v177 = v173_.v174;
+  v176_.v178 = v173_.v175;
   if ((v173_.v173 & 1) != 0) {
     v113 = v173_.v175;
   }
   else {
-    v113 = (char*)&v176 + 1;
+    v113 = (char*)&v176_.v176 + 1;
   }
   v114 = strlen_plt_alt1("_");
   if (v114 != 0) {
@@ -1761,13 +1761,13 @@ LABEL_29:
   else {
     v121 = 0;
   }
-  v122 = v177_.v177;
-  if ((v176 & 1) != 0) {
-    v123 = v177_.v178;
+  v122 = v176_.v177;
+  if ((v176_.v176 & 1) != 0) {
+    v123 = v176_.v178;
   }
   else {
-    v122 = (unsigned __int64)(unsigned __int8)v176 >> 1;
-    v123 = (char*)&v176 + 1;
+    v122 = (unsigned __int64)(unsigned __int8)v176_.v176 >> 1;
+    v123 = (char*)&v176_.v176 + 1;
   }
   if (v122 >= v121) {
     v124 = v121;
@@ -1830,9 +1830,9 @@ LABEL_29:
     v69 = "No conv in layer name";
     goto LABEL_107;
   }
-  v134 = v177_.v177;
-  if ((v176 & 1) == 0) {
-    v134 = (unsigned __int64)(unsigned __int8)v176 >> 1;
+  v134 = v176_.v177;
+  if ((v176_.v176 & 1) == 0) {
+    v134 = (unsigned __int64)(unsigned __int8)v176_.v176 >> 1;
   }
   if (v121 >= v134) {
   LABEL_319:
@@ -1840,11 +1840,11 @@ LABEL_29:
   }
   v135 = v121 + 1;
   v136 = v134 - (v121 + 1);
-  if ((v176 & 1) != 0) {
-    v137 = v177_.v178;
+  if ((v176_.v176 & 1) != 0) {
+    v137 = v176_.v178;
   }
   else {
-    v137 = (char*)&v176 + 1;
+    v137 = (char*)&v176_.v176 + 1;
   }
   if (v136 >= 0xFFFFFFFFFFFFFFF7LL) {
     goto LABEL_318;
@@ -1870,21 +1870,21 @@ LABEL_29:
   }
   memmove_plt_alt1((__int64)v138, (__int64)&v137[v135], v136);
 LABEL_254:
-  v140 = v176;
+  v140 = v176_.v176;
   v138[v136] = 0;
   if ((v140 & 1) != 0) {
-    NgxRoutine_430(v177_.v178, v176 & 0xFFFFFFFFFFFFFFFELL);
+    NgxRoutine_430(v176_.v178, v176_.v176 & 0xFFFFFFFFFFFFFFFELL);
   }
   v142 = v173_.v173;
   v141 = v173_.v174;
-  v176 = v173_.v173;
-  v177_.v177 = v173_.v174;
-  v177_.v178 = v173_.v175;
+  v176_.v176 = v173_.v173;
+  v176_.v177 = v173_.v174;
+  v176_.v178 = v173_.v175;
   if ((v173_.v173 & 1) != 0) {
     v143 = v173_.v175;
   }
   else {
-    v143 = (char*)&v176 + 1;
+    v143 = (char*)&v176_.v176 + 1;
   }
   v144 = strlen_plt_alt1("_");
   if (v144 != 0) {
@@ -1916,11 +1916,11 @@ LABEL_254:
       goto LABEL_107;
     }
   }
-  if ((v176 & 1) != 0) {
-    v151 = (unsigned __int8*)v177_.v178;
+  if ((v176_.v176 & 1) != 0) {
+    v151 = (unsigned __int8*)v176_.v178;
   }
   else {
-    v151 = (unsigned __int8*)&v176 + 1;
+    v151 = (unsigned __int8*)&v176_.v176 + 1;
   }
   v152 = *v151;
   if ((unsigned int)isdigit_plt(*v151) == 0) {
@@ -1931,12 +1931,12 @@ LABEL_254:
     result = (__int64)NgxRoutine_29e50(v172);
     goto LABEL_108;
   }
-  v154 = v177_.v177;
-  v153 = v177_.v178;
+  v154 = v176_.v177;
+  v153 = v176_.v178;
   *(_DWORD*)(a1 + 1924) = v152 - 48;
   *(_DWORD*)(a1 + 1928) = v152 - 48;
-  v155 = (unsigned __int64)(unsigned __int8)v176 >> 1;
-  if ((v176 & 1) != 0) {
+  v155 = (unsigned __int64)(unsigned __int8)v176_.v176 >> 1;
+  if ((v176_.v176 & 1) != 0) {
     v155 = v154;
   }
   if (v155 >= 3) {
@@ -1947,11 +1947,11 @@ LABEL_254:
   }
   LOBYTE(v173_.v173) = 2 * v156;
   if (v155 != 0) {
-    if ((v176 & 1) != 0) {
+    if ((v176_.v176 & 1) != 0) {
       v157 = v153;
     }
     else {
-      v157 = (char*)&v176 + 1;
+      v157 = (char*)&v176_.v176 + 1;
     }
     memmove_plt_alt1((__int64)&v173_.v173 + 1, (__int64)v157, v156);
   }
@@ -1962,9 +1962,9 @@ LABEL_254:
   if ((v159 & 1) != 0) {
     NgxRoutine_430(v173_.v175, v173_.v173 & 0xFFFFFFFFFFFFFFFELL);
   }
-  v160 = (unsigned __int64)(unsigned __int8)v176 >> 1;
-  if ((v176 & 1) != 0) {
-    v160 = v177_.v177;
+  v160 = (unsigned __int64)(unsigned __int8)v176_.v176 >> 1;
+  if ((v176_.v176 & 1) != 0) {
+    v160 = v176_.v177;
   }
   if (v160 <= 3) {
     goto LABEL_319;
@@ -1978,11 +1978,11 @@ LABEL_254:
   }
   LOBYTE(v173_.v173) = 2 * v162;
   if (v161 != 0) {
-    if ((v176 & 1) != 0) {
-      v163 = v177_.v178 + 4;
+    if ((v176_.v176 & 1) != 0) {
+      v163 = v176_.v178 + 4;
     }
     else {
-      v163 = (char*)&v176 + 5;
+      v163 = (char*)&v176_.v176 + 5;
     }
     memmove_plt_alt1((__int64)&v173_.v173 + 1, (__int64)v163, v162);
   }
@@ -1993,9 +1993,9 @@ LABEL_254:
   if ((v165 & 1) != 0) {
     NgxRoutine_430(v173_.v175, v173_.v173 & 0xFFFFFFFFFFFFFFFELL);
   }
-  v166 = (unsigned __int64)(unsigned __int8)v176 >> 1;
-  if ((v176 & 1) != 0) {
-    v166 = v177_.v177;
+  v166 = (unsigned __int64)(unsigned __int8)v176_.v176 >> 1;
+  if ((v176_.v176 & 1) != 0) {
+    v166 = v176_.v177;
   }
   if (v166 <= 7) {
     goto LABEL_319;
@@ -2009,11 +2009,11 @@ LABEL_254:
   }
   LOBYTE(v173_.v173) = 2 * v168;
   if (v167 != 0) {
-    if ((v176 & 1) != 0) {
-      v169 = v177_.v178 + 8;
+    if ((v176_.v176 & 1) != 0) {
+      v169 = v176_.v178 + 8;
     }
     else {
-      v169 = (char*)&v177_.v177 + 1;
+      v169 = (char*)&v176_.v177 + 1;
     }
     memmove_plt_alt1((__int64)&v173_.v173 + 1, (__int64)v169, v168);
   }
@@ -2025,13 +2025,13 @@ LABEL_254:
     result = NgxRoutine_430(v173_.v175, v173_.v173 & 0xFFFFFFFFFFFFFFFELL);
   }
 LABEL_109:
-  if ((v176 & 1) == 0) {
+  if ((v176_.v176 & 1) == 0) {
     if ((v179_.v179 & 1) == 0) {
       return result;
     }
     return NgxRoutine_430(v179_.v181, v179_.v179 & 0xFFFFFFFFFFFFFFFELL);
   }
-  result = NgxRoutine_430(v177_.v178, v176 & 0xFFFFFFFFFFFFFFFELL);
+  result = NgxRoutine_430(v176_.v178, v176_.v176 & 0xFFFFFFFFFFFFFFFELL);
   if ((v179_.v179 & 1) != 0) {
     return NgxRoutine_430(v179_.v181, v179_.v179 & 0xFFFFFFFFFFFFFFFELL);
   }
@@ -5080,8 +5080,10 @@ __int64 nvidia_dlss_rel_source_a2740(__int64* a1, _QWORD* a2, __int64 a3,
     unsigned __int64 v87;
     char* v88;
   } v86_;
-  __int64 v89;
-  __int64 v90;
+  struct {
+    __int64 v89;
+    __int64 v90;
+  } v89_;
   char* v91;
   struct {
     __int64 v92;
@@ -5351,8 +5353,8 @@ __int64 nvidia_dlss_rel_source_a2740(__int64* a1, _QWORD* a2, __int64 a3,
       }
       v56 = *a1;
       v57 = (unsigned __int64)v35 - v32;
-      v89 = 0;
-      v90 = 0;
+      v89_.v89 = 0;
+      v89_.v90 = 0;
       v91 = nullptr;
       v58 = v32;
       v59 = *(void (**)(_QWORD*, __int64*, __int64*, __int64*))(v56 + 16 * v12 +
@@ -5364,15 +5366,15 @@ __int64 nvidia_dlss_rel_source_a2740(__int64* a1, _QWORD* a2, __int64 a3,
         }
         v60 = NgxRoutine_420_alt2((char*)v35 - v32);
         v61 = (char*)(v60 + v57);
-        v89 = v60;
+        v89_.v89 = v60;
         v91 = (char*)(v60 + v57);
         memcpy_plt(v60, v58, v57);
-        v90 = (__int64)v61;
+        v89_.v90 = (__int64)v61;
       }
-      v59(v15, &v89, &v99, &v96);
-      if (v89 != 0) {
-        v90 = v89;
-        NgxRoutine_430(v89, &v91[-v89]);
+      v59(v15, &v89_.v89, &v99, &v96);
+      if (v89_.v89 != 0) {
+        v89_.v90 = v89_.v89;
+        NgxRoutine_430(v89_.v89, &v91[-v89_.v89]);
       }
       v62 = *(_QWORD*)(*a1 + v13);
       v63 = strlen_plt(v62);

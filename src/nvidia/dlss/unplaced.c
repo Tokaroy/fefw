@@ -769,12 +769,14 @@ __int64 nvidia_dlss_a9670(__int64 a1, __int64* a2, unsigned int a3,
   __int64 v19;
   __int64 v20;
   __int64 v21;
-  unsigned __int64 v24;
-  int v25;
-  int v26;
-  __int64 v27;
-  int v28;
-  int v29;
+  struct {
+    unsigned __int64 v24;
+    int v25;
+    int v26;
+    __int64 v27;
+    int v28;
+    int v29;
+  } v24_;
   int v30;
   __int64 v31;
 
@@ -800,13 +802,13 @@ __int64 nvidia_dlss_a9670(__int64 a1, __int64* a2, unsigned int a3,
   *(_DWORD*)(a1 + 48) = a6;
   *(_DWORD*)(a1 + 52) = a7;
   v18 = *(_QWORD*)(a1 + 16);
-  v24 = __PAIR64__(a4, a3);
+  v24_.v24 = __PAIR64__(a4, a3);
   v30 = a7;
-  v25 = -1;
-  v26 = a5;
-  v27 = 1;
-  v28 = 1;
-  v29 = a6;
+  v24_.v25 = -1;
+  v24_.v26 = a5;
+  v24_.v27 = 1;
+  v24_.v28 = 1;
+  v24_.v29 = a6;
   if ((*(_BYTE*)a1 & 1) != 0) {
     v19 = v18;
   }
@@ -814,7 +816,8 @@ __int64 nvidia_dlss_a9670(__int64 a1, __int64* a2, unsigned int a3,
     v19 = a1 + 1;
   }
   if ((*(unsigned int (**)(__int64*, unsigned __int64*, __int64*, __int64,
-                           _QWORD))(*a2 + 144))(a2, &v24, &v31, v19, a8) == 0) {
+                           _QWORD))(*a2 + 144))(a2, &v24_.v24, &v31, v19, a8) ==
+      0) {
     v20 = v31;
     v21 = *a2;
     *(_QWORD*)(a1 + 24) = 0;
@@ -887,7 +890,11 @@ __int64 nvidia_dlss_a97c0(__int64 a1, __int64 a2)
     v12 = *(_DWORD*)(a1 + 52);
     v16_.v24 = *(_DWORD*)(a1 + 48);
     v16_.v25 = v12;
-    result = (*(__int64 (**)(__int64))(*(_QWORD*)a2 + 136LL))((__int64)a2);
+    result = (*(__int64 (**)(__int64, int*, __int64*, const char*, int))(
+        *(_QWORD*)a2 + 136LL))((__int64)a2, &v16_.v20, &v28,
+                               (*(_BYTE*)a1 & 1) != 0 ? *(const char**)(a1 + 16)
+                                                      : (const char*)(a1 + 1),
+                               -1);
     if ((_DWORD)result == 0) {
       *(_QWORD*)(a1 + 64) = v28;
       if (*(_DWORD*)(a1 + 72) != 0) {

@@ -915,11 +915,13 @@ __int64 collision_672de0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   __int128 v27;
   int v29;
   float v30[4];
-  int v31;
-  __int64 v32;
-  __int64 v33;
-  int v34;
-  int v35;
+  struct __attribute__((packed, aligned(4))) {
+    int v31;
+    __int64 v32;
+    __int64 v33;
+    int v34;
+    int v35;
+  } v31_;
   struct {
     char gap48_[4];
     int v36;
@@ -971,14 +973,14 @@ __int64 collision_672de0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   v23 = *(_DWORD*)(a4 + 20);
   v24 = *(_DWORD*)(a4 + 24);
   v36_.v36 = v20;
-  v32 = v21;
-  v33 = v22;
+  v31_.v32 = v21;
+  v31_.v33 = v22;
   v41 = 1;
-  v34 = v23;
-  v35 = v24;
-  v31 = *(_DWORD*)a4;
+  v31_.v34 = v23;
+  v31_.v35 = v24;
+  v31_.v31 = *(_DWORD*)a4;
   v26 = physx_PxGeometryQuery_computePenetration(v30, a6, v15, &v36_.v36, v16,
-                                                 &v31, (__int64)&v41);
+                                                 &v31_.v31, (__int64)&v41);
   *a5 = *(_QWORD*)v30;
   v27 = *(_OWORD*)a5;
   *((_QWORD*)&v27 + 1) = LODWORD(v30[2]);

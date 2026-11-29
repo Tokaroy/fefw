@@ -13,7 +13,8 @@ extern __int64* GameData_212c878[6];
 void __attribute__((noreturn)) GameRoutine_1620920(void);
 void __attribute__((noreturn)) GameRoutine_60a210(_QWORD);
 __int64
-game_map_CommandAttackMenu_Base_CreateBindAttackMenu_lambda0_Invoke(__int64 a1);
+game_map_CommandAttackMenu_Base_CreateBindAttackMenu_lambda0_Invoke(__int64 a1,
+                                                                    int* a2);
 __int64 game_map_CommandAttackMenu_Base_CreateBindAttackMenu_lambda1_Invoke(
     __int64 result, _DWORD* a2);
 _QWORD*
@@ -132,7 +133,8 @@ LABEL_11:
 
 __int64
 
-game_map_CommandAttackMenu_Base_CreateBindAttackMenu_lambda0_Invoke(__int64 a1)
+game_map_CommandAttackMenu_Base_CreateBindAttackMenu_lambda0_Invoke(__int64 a1,
+                                                                    int* a2)
 {
   _QWORD* v1;
   __int64 v3;
@@ -153,9 +155,18 @@ game_map_CommandAttackMenu_Base_CreateBindAttackMenu_lambda0_Invoke(__int64 a1)
   unsigned __int64 v18;
   __int64 v19;
   __int64 v20;
+  __int64 v21;
+  __int64 v22;
 
   v1 = *(_QWORD**)(a1 + 16);
-  v3 = (*(__int64 (**)(_QWORD*))(*v1 + 1168LL))(v1);
+  v21 = **(_QWORD**)(a1 + 8);
+  v22 = v21 + 8LL * *a2;
+  v3 = (*(__int64 (**)(_QWORD*, __int64, __int64, bool))(*v1 + 1168LL))(
+      v1, v21, *a2,
+      (*(_DWORD*)(v22 + 832) & 0xF) != 0 &&
+          *(_BYTE*)(*(_QWORD*)(*(_QWORD*)(*GameData_212c878[0] + 64) +
+                               8LL * *(unsigned __int16*)(v22 + 828)) +
+                    87) != 0);
   v4 = (*(__int64 (**)(__int64))(*(_QWORD*)v3 + 48LL))(v3);
   v5 = *(_QWORD*)v3;
   if ((v4 & 1) == 0) {

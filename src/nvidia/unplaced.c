@@ -4,7 +4,7 @@
 
 __int64 NvOsAllocAlign_plt(_QWORD, _QWORD);
 __int64 NvOsAlloc_plt(_QWORD);
-__int64 NvOsDrvQueryEvent_plt(_QWORD, _QWORD);
+__int64 NvOsDrvQueryEvent_plt(_QWORD, _QWORD, _QWORD);
 __int64 NvOsFree_plt(_QWORD);
 __int64 NvOsThreadCreateWithAttr_plt(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 NvOsThreadJoin_plt(_QWORD);
@@ -40,7 +40,7 @@ __int64 nn_fs_GetFileSize_plt(_QWORD, _QWORD);
 __int64 nn_fs_MountHostRoot_plt(_QWORD);
 __int64 nn_fs_MountHost_plt(_QWORD, _QWORD);
 __int64 nn_fs_ReadFile_plt_85a950(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 nn_fs_SetFileSize_plt(_QWORD);
+__int64 nn_fs_SetFileSize_plt(_QWORD, _QWORD);
 __int64 nn_fs_UnmountHostRoot_plt(_QWORD);
 __int64 nn_fs_Unmount_plt(_QWORD);
 __int64 nn_fs_WriteFile_plt(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
@@ -52,7 +52,8 @@ __int64 nn_gpu_sdk_GetGpuAddressSpaceHandle_plt(void);
 __int64 nn_gpu_sdk_GetGpuAddressSpaceHandle_plt_alt1(_QWORD) __asm__(
     "nn_gpu_sdk_GetGpuAddressSpaceHandle_plt");
 __int64 nn_gpu_sdk_MapComptagBackingStore_plt(_QWORD, _QWORD, _QWORD);
-__int64 nn_gpu_sdk_QueryPageTableEntryList_plt(_QWORD, _QWORD);
+__int64 nn_gpu_sdk_QueryPageTableEntryList_plt(_QWORD, _QWORD, _QWORD, _QWORD,
+                                               _QWORD, _QWORD);
 __int64 nn_gpu_sdk_UnmapComptagBackingStore_plt(_QWORD, _QWORD);
 __int64 nn_gpu_sdk_util_CancelJobTracking_plt(_QWORD);
 __int64 nn_gpu_sdk_util_ExecuteVirtualMachineAllocSpace_plt(_QWORD, _QWORD);
@@ -63,14 +64,14 @@ __int64 nn_gpu_sdk_util_ExecuteVirtualMachineRemap_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_gpu_sdk_util_ExecuteVirtualMachineUnmapBuffer_plt(_QWORD, _QWORD);
 __int64 nn_gpu_sdk_util_FinalizeJobManager_plt(_QWORD);
 __int64 nn_gpu_sdk_util_FinalizeVirtualMachine_plt(_QWORD);
-__int64 nn_gpu_sdk_util_InitializeJobManager_plt(void);
+__int64 nn_gpu_sdk_util_InitializeJobManager_plt(_QWORD);
 __int64 nn_gpu_sdk_util_InitializeVirtualMachine_plt(_QWORD, _QWORD, _QWORD,
                                                      _QWORD, _QWORD, _QWORD,
                                                      _QWORD);
 __int64 nn_gpu_sdk_util_PrepareJobTracking_plt(_QWORD);
 __int64 nn_gpu_sdk_util_ProcessJobTracking_plt(_QWORD);
 __int64 nn_gpu_sdk_util_StartJobTracking_plt(_QWORD, _QWORD, _QWORD);
-__int64 nn_nvsrv_GetUserNvDrvStatus_plt(void);
+__int64 nn_nvsrv_GetUserNvDrvStatus_plt(_QWORD);
 __int64 nn_os_CreateSystemEvent_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_os_DestroySystemEvent_plt(_QWORD);
 __int64 nn_os_FinalizeMultiWaitHolder_plt(_QWORD);
@@ -171,17 +172,17 @@ __int64 nvidia_5f72e0(__int64 a1, _QWORD* a2);
 __int64 nvidia_5f72f0(__int64* a1, __int64 a2);
 __int64 nvidia_5f7360(__int64 a1);
 __int64 nvidia_5f73a0(__int64 a1);
-__int64 NvOsFtruncate_0(__int64 a1);
+__int64 NvOsFtruncate_0(__int64 a1, __int64 a2);
 void __attribute__((noreturn)) NvOsBreakPoint(__int64 a1);
-void __attribute__((noreturn)) NvOsAllocAlign_0(__int64 a1, __int64 a2);
-void __attribute__((noreturn)) NvOsAlloc_0(__int64 a1);
-void __attribute__((noreturn)) NvOsRealloc_0(__int64 a1, __int64 a2);
-void __attribute__((noreturn)) NvOsFree_0(__int64 a1);
+__int64 NvOsAllocAlign_0(__int64 a1, __int64 a2);
+__int64 NvOsAlloc_0(__int64 a1);
+__int64 NvOsRealloc_0(__int64 a1, __int64 a2);
+__int64 NvOsFree_0(__int64 a1);
 __int64 nvidia_5f8f70(__int64 a1);
 __int64 nvidia_5f8f80(__int64 a1);
 __int64 nvidia_5f8f90(__int64 a1);
 __int64 nvidia_5f8fa0(__int64 a1);
-__int64 nvidia_5fb070();
+__int64 nvidia_5fb070(__int64 a1);
 __int64 _ZN2nv22DumpGraphicsMemoryInfoEv_0();
 __int64 nvidia_5fb220(__int64 a1, _QWORD* a2);
 __int64 nvidia_5fb4f0(_DWORD* a1, int a2);
@@ -656,17 +657,20 @@ __int64 nvidia_5f71a0(__int64* a1, __int64 a2, __int64 a3, _QWORD* a4)
   __int64 v7;
   __int64 v8;
   __int64 v11;
-  __int64 v12;
+  struct {
+    __int64 v12;
+    char gap8_[240];
+  } v12_;
 
   v7 = *a1;
   v8 = a1[1];
-  v12 = 0;
-  if ((unsigned int)nn_fs_ReadFile_plt_85a950(&v12, v7, v8, a2, a3) != 0) {
+  v12_.v12 = 0;
+  if ((unsigned int)nn_fs_ReadFile_plt_85a950(&v12_.v12, v7, v8, a2, a3) != 0) {
     return 196609;
   }
-  v11 = v12;
+  v11 = v12_.v12;
   if (a4 != nullptr) {
-    *a4 = v12;
+    *a4 = v12_.v12;
   }
   if (v11 == 0) {
     return 196610;
@@ -839,12 +843,12 @@ LABEL_16:
   return v2;
 }
 
-__int64 NvOsFtruncate_0(__int64 a1)
+__int64 NvOsFtruncate_0(__int64 a1, __int64 a2)
 {
   if ((*(_BYTE*)(a1 + 16) & 2) == 0) {
     return 196611;
   }
-  if ((unsigned int)nn_fs_SetFileSize_plt(*(_QWORD*)a1) != 0) {
+  if ((unsigned int)nn_fs_SetFileSize_plt(*(_QWORD*)a1, a2) != 0) {
     return 15;
   }
   return 0;
@@ -860,24 +864,26 @@ void __attribute__((noreturn)) NvOsBreakPoint(__int64 a1)
   __udf(0x8002u);
 }
 
-void __attribute__((noreturn)) NvOsAllocAlign_0(__int64 a1, __int64 a2)
+__int64 NvOsAllocAlign_0(__int64 a1, __int64 a2)
 {
-  SdkData_ea42c0(&SdkData_ea42b8, a1, a2);
+  return ((__int64 (*)(_QWORD, __int64, __int64))SdkData_ea42c0)(
+      &SdkData_ea42b8, a1, a2);
 }
 
-void __attribute__((noreturn)) NvOsAlloc_0(__int64 a1)
+__int64 NvOsAlloc_0(__int64 a1)
 {
-  SdkData_ea42b8_alt1(&SdkData_ea42b8_alt1, a1, SdkData_ea42b8_alt1);
+  return ((__int64 (*)(_QWORD, __int64))SdkData_ea42b8)(&SdkData_ea42b8, a1);
 }
 
-void __attribute__((noreturn)) NvOsRealloc_0(__int64 a1, __int64 a2)
+__int64 NvOsRealloc_0(__int64 a1, __int64 a2)
 {
-  SdkData_ea42c8(&SdkData_ea42b8, a1, a2);
+  return ((__int64 (*)(_QWORD, __int64, __int64))SdkData_ea42c8)(
+      &SdkData_ea42b8, a1, a2);
 }
 
-void __attribute__((noreturn)) NvOsFree_0(__int64 a1)
+__int64 NvOsFree_0(__int64 a1)
 {
-  SdkData_ea42d0(&SdkData_ea42b8, a1, SdkData_ea42d0);
+  return ((__int64 (*)(_QWORD, __int64))SdkData_ea42d0)(&SdkData_ea42b8, a1);
 }
 
 __int64 nvidia_5f8f70(__int64 a1)
@@ -909,12 +915,12 @@ __int64 nvidia_5f8fa0(__int64 a1)
   return nn_diag_detail_AbortImpl_plt_856170(a1);
 }
 
-__int64 nvidia_5fb070()
+__int64 nvidia_5fb070(__int64 a1)
 {
   __int64 result;
   __int64 v1;
 
-  result = nn_nvsrv_GetUserNvDrvStatus_plt();
+  result = nn_nvsrv_GetUserNvDrvStatus_plt(a1);
   if ((_DWORD)result == 4096) {
     v1 = nn_os_GetHostArgc_plt(result);
     if ((int)v1 >= 1) {
@@ -1151,7 +1157,8 @@ bool hosSetupSystemEvents(int* a1, __int64 a2, __int64 a3, int a4)
     v7 = 0;
     do {
       NvOsDrvQueryEvent_plt((unsigned int)a1[1],
-                            *(unsigned int*)(*((_QWORD*)a1 + 25) + v6 + 112));
+                            *(unsigned int*)(*((_QWORD*)a1 + 25) + v6 + 112),
+                            *((_QWORD*)a1 + 25) + v6);
       v8 = *((_QWORD*)a1 + 25) + v6;
       nn_os_InitializeMultiWaitHolder_plt_8591f0(v8 + 48, v8);
       nn_os_SetMultiWaitHolderUserData_plt(v8 + 48, v8);
@@ -1267,7 +1274,7 @@ __int64 nvidia_5fb9d0(void** a1)
   *v5 = 0;
   v5[1] = 0;
   *((_QWORD*)v4 + 44) = v5;
-  nn_gpu_sdk_util_InitializeJobManager_plt();
+  nn_gpu_sdk_util_InitializeJobManager_plt((_QWORD)v5);
   if ((unsigned int)nn_gpu_sdk_CreateGpuAddressSpace_plt(v4, &SdkData_103f160,
                                                          0) != 0) {
     nn_gpu_sdk_util_FinalizeJobManager_plt(*((_QWORD*)v4 + 44));
@@ -1721,7 +1728,9 @@ __int64 nvidia_5fc380(__int64 a1, __int64 a2, int a3, __int64 a4, __int64 a5,
     goto LABEL_9;
   }
   v17 = nn_gpu_sdk_GetGpuAddressSpaceHandle_plt_alt1(v31);
-  if ((unsigned int)nn_gpu_sdk_QueryPageTableEntryList_plt(&v30, v17) != 0) {
+  if ((unsigned int)nn_gpu_sdk_QueryPageTableEntryList_plt(
+          (_QWORD)&v30, v17, *(_QWORD*)(a4 + 8),
+          *(_QWORD*)(a4 + 8) + *(_QWORD*)(a4 + 16) - 1, a6, v9) != 0) {
     return 327680;
   }
   v18 = v30;
@@ -1917,18 +1926,20 @@ __int64 nvidia_5fcb90(unsigned int* a1, __int64 a2, int a3, __int64 a4,
   unsigned int v13;
   unsigned int v14;
   unsigned int v15;
-  unsigned int v16;
-  __int64 v17;
-  __int64 v18;
+  struct __attribute__((packed, aligned(4))) {
+    unsigned int v16;
+    __int64 v17;
+    __int64 v18;
+  } v16_;
 
   *a6 = 1;
   if (a3 != -1070575612) {
     return 0;
   }
-  v17 = v6;
-  v18 = v7;
+  v16_.v17 = v6;
+  v16_.v18 = v7;
   v8 = *a1;
-  v16 = 0;
+  v16_.v16 = 0;
   v15 = 0;
   if (v8 != 0) {
     return 13;
@@ -1936,13 +1947,13 @@ __int64 nvidia_5fcb90(unsigned int* a1, __int64 a2, int a3, __int64 a4,
   if (a1[1] != 0) {
     return 13;
   }
-  result = NvRmMemHandleFromFd_plt(*(unsigned int*)(a4 + 24), &v16);
+  result = NvRmMemHandleFromFd_plt(*(unsigned int*)(a4 + 24), &v16_.v16);
   if ((_DWORD)result != 0 ||
       (_DWORD)(result = NvRmMemHandleFromFd_plt(*(unsigned int*)(a4 + 28),
                                                 &v15)) != 0) {
-    if (v16 != 0) {
+    if (v16_.v16 != 0) {
       v12 = result;
-      NvRmMemHandleFree_plt(v16);
+      NvRmMemHandleFree_plt(v16_.v16);
       result = v12;
     }
     if (v15 != 0) {
@@ -1952,10 +1963,10 @@ __int64 nvidia_5fcb90(unsigned int* a1, __int64 a2, int a3, __int64 a4,
     }
   }
   else {
-    *(_DWORD*)(a4 + 24) = NvRmMemGetGpukMemoryHandle_plt(v16);
+    *(_DWORD*)(a4 + 24) = NvRmMemGetGpukMemoryHandle_plt(v16_.v16);
     *(_DWORD*)(a4 + 28) = NvRmMemGetGpukMemoryHandle_plt(v15);
     v14 = v15;
-    *a1 = v16;
+    *a1 = v16_.v16;
     a1[1] = v14;
     return 0;
   }

@@ -12108,10 +12108,14 @@ unsigned __int64 GameHr_ad8640(unsigned __int64 result)
   __int64 v39;
   __int64 v40;
   __int64 v41;
-  __int64 v42;
-  unsigned __int64 v43;
-  __int128 v44;
-  int v45;
+  struct {
+    __int64 v42;
+    unsigned __int64 v43;
+  } v42_;
+  struct {
+    __int128 v44;
+    int v45;
+  } v44_;
 
   v1 = *(_QWORD**)(result + 48);
   if (v1 != nullptr) {
@@ -12192,20 +12196,20 @@ unsigned __int64 GameHr_ad8640(unsigned __int64 result)
           v24 = (unsigned int)v5[12];
           v25 = *(_QWORD*)(*GameData_212c010[0] + 13424);
           v26 = *(_QWORD*)(v2 + 104);
-          v42 = *(_QWORD*)(v2 + 96);
-          v43 = v26;
+          v42_.v42 = *(_QWORD*)(v2 + 96);
+          v42_.v43 = v26;
           if (v26 != 0) {
             atomic_fetch_add_explicit((atomic_ullong* volatile)(v26 + 16), 1u,
                                       memory_order_relaxed);
           }
-          GameRoutine_b35d00((void*)&v44, v25, v5 + 13, v21, v5 + 1, v22,
-                             v24 | (v23 << 32), &v42);
-          v27 = v45;
-          *(_OWORD*)(v8 - 24) = v44;
+          GameRoutine_b35d00((void*)&v44_.v44, v25, v5 + 13, v21, v5 + 1, v22,
+                             v24 | (v23 << 32), &v42_.v42);
+          v27 = v44_.v45;
+          *(_OWORD*)(v8 - 24) = v44_.v44;
           *(_DWORD*)(v8 - 8) = v27;
-          result = v43;
-          if (v43 != 0) {
-            result = GameRoutine_1a09c50(v43);
+          result = v42_.v43;
+          if (v42_.v43 != 0) {
+            result = GameRoutine_1a09c50(v42_.v43);
           }
         }
         else if (result != 0) {

@@ -452,8 +452,10 @@ __int64 RelianceUnitSelectMenu_184fb20(__int64 a1)
   __int64 result;
   __int64 v3;
   __int64 v4;
-  __int64 v5;
-  __int64 v6;
+  struct {
+    __int64 v5;
+    __int64 v6;
+  } v5_;
   __int64 v7;
   __int64 v8;
   __int64 v9;
@@ -464,14 +466,14 @@ __int64 RelianceUnitSelectMenu_184fb20(__int64 a1)
     result = __dynamic_cast(result, GameData_212e008[0], &GameData_20e8388, 0);
     if (result != 0) {
       v7 = result;
-      GameRoutine_1560070((void*)&v5, a1 + 848, "L_UnitInfoDetail");
-      result = v6;
-      if (v6 != 0) {
-        v3 = std___1___shared_weak_count_lock(v6);
-        v4 = v5;
-        result = v6;
-        if (v6 != 0) {
-          result = std___1___shared_weak_count___release_weak(v6);
+      GameRoutine_1560070((void*)&v5_.v5, a1 + 848, "L_UnitInfoDetail");
+      result = v5_.v6;
+      if (v5_.v6 != 0) {
+        v3 = std___1___shared_weak_count_lock(v5_.v6);
+        v4 = v5_.v5;
+        result = v5_.v6;
+        if (v5_.v6 != 0) {
+          result = std___1___shared_weak_count___release_weak(v5_.v6);
         }
         if (v3 != 0 && v4 != 0) {
           v8 = *(_QWORD*)(v7 + 88);

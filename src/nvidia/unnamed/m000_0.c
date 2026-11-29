@@ -398,11 +398,15 @@ __int64 NgxHr_d1d00(_QWORD* a1, _QWORD* a2, char a3, __int64 a4, __int16 a5,
     unsigned __int64 v215;
     char* v216;
   } v214_;
-  __int64 v217;
-  unsigned __int64 v218;
+  struct {
+    __int64 v217;
+    unsigned __int64 v218;
+  } v217_;
   unsigned __int8* v219;
-  __int64 v220;
-  unsigned __int64 v221;
+  struct {
+    __int64 v220;
+    unsigned __int64 v221;
+  } v220_;
   unsigned __int8* v222;
   struct {
     __int64 v223;
@@ -472,17 +476,17 @@ LABEL_13:
   v226_.v226 = 0;
   v223_.v223 = 0;
   v223_.v224 = 0;
-  v221 = 0;
+  v220_.v221 = 0;
   v222 = nullptr;
   v219 = nullptr;
-  v220 = 0;
-  v217 = 0;
-  v218 = 0;
+  v220_.v220 = 0;
+  v217_.v217 = 0;
+  v217_.v218 = 0;
   v214_.v215 = 0;
   v214_.v216 = nullptr;
   v214_.v214 = 0;
   NgxRoutine_d3a70(a3 & 1, a4, v231, v230, v229, &v226_.v226, &v223_.v223,
-                   &v220, &v217, &v213);
+                   &v220_.v220, &v217_.v217, &v213);
   v18 = v232;
   v19 = 0;
   v20 = nullptr;
@@ -1090,34 +1094,34 @@ LABEL_13:
     if (v26 != 3) {
       break;
     }
-    v58 = (unsigned __int8)v220;
-    v59 = v221;
-    v60 = v220 & 1;
+    v58 = (unsigned __int8)v220_.v220;
+    v59 = v220_.v221;
+    v60 = v220_.v220 & 1;
     if (v60 == 0) {
-      v59 = (unsigned __int64)(unsigned __int8)v220 >> 1;
+      v59 = (unsigned __int64)(unsigned __int8)v220_.v220 >> 1;
     }
     if (v59 != 0) {
       v61 = *(unsigned __int8**)(*a1 + 24LL);
       if (v61 == *(unsigned __int8**)(*a1 + 32LL)) {
         v90 = (*(__int64 (**)(_QWORD))(*(_QWORD*)*a1 + 72LL))(*a1);
-        v58 = (unsigned __int8)v220;
+        v58 = (unsigned __int8)v220_.v220;
         v62 = v90;
-        v60 = v220 & 1;
+        v60 = v220_.v220 & 1;
       }
       else {
         v62 = *v61;
       }
       v91 = v222;
       if (v60 == 0) {
-        v91 = (unsigned __int8*)&v220 + 1;
+        v91 = (unsigned __int8*)&v220_.v220 + 1;
       }
       if (v62 == *v91) {
         v92 = (_QWORD*)*a1;
         v93 = *(_QWORD*)(*a1 + 24LL);
         if (v93 == *(_QWORD*)(*a1 + 32LL)) {
           (*(void (**)(_QWORD*))(*v92 + 80LL))(v92);
-          v58 = (unsigned __int8)v220;
-          v60 = v220 & 1;
+          v58 = (unsigned __int8)v220_.v220;
+          v60 = v220_.v220 & 1;
         }
         else {
           v92[3] = v93 + 1;
@@ -1125,67 +1129,67 @@ LABEL_13:
         v106 = v58 >> 1;
         *a7 = false;
         if (v60 != 0) {
-          v106 = v221;
+          v106 = v220_.v221;
         }
         if (v106 > 1) {
-          v20 = &v220;
+          v20 = &v220_.v220;
         }
         goto LABEL_19;
       }
     }
-    v94 = (unsigned __int8)v217;
-    v95 = v218;
-    v96 = v217 & 1;
+    v94 = (unsigned __int8)v217_.v217;
+    v95 = v217_.v218;
+    v96 = v217_.v217 & 1;
     if (v96 == 0) {
-      v95 = (unsigned __int64)(unsigned __int8)v217 >> 1;
+      v95 = (unsigned __int64)(unsigned __int8)v217_.v217 >> 1;
     }
     if (v95 != 0) {
       v97 = *(unsigned __int8**)(*a1 + 24LL);
       if (v97 == *(unsigned __int8**)(*a1 + 32LL)) {
         v100 = (*(__int64 (**)(_QWORD))(*(_QWORD*)*a1 + 72LL))(*a1);
-        v94 = (unsigned __int8)v217;
+        v94 = (unsigned __int8)v217_.v217;
         v98 = v100;
-        v96 = v217 & 1;
+        v96 = v217_.v217 & 1;
       }
       else {
         v98 = *v97;
       }
       v101 = v219;
       if (v96 == 0) {
-        v101 = (unsigned __int8*)&v217 + 1;
+        v101 = (unsigned __int8*)&v217_.v217 + 1;
       }
       if (v98 == *v101) {
         v102 = (_QWORD*)*a1;
         v103 = *(_QWORD*)(*a1 + 24LL);
         if (v103 == *(_QWORD*)(*a1 + 32LL)) {
           (*(void (**)(_QWORD*))(*v102 + 80LL))(v102);
-          v94 = (unsigned __int8)v217;
-          v96 = v217 & 1;
+          v94 = (unsigned __int8)v217_.v217;
+          v96 = v217_.v217 & 1;
         }
         else {
           v102[3] = v103 + 1;
         }
         v124 = v94 >> 1;
         *a7 = true;
-        v125 = v218;
+        v125 = v217_.v218;
         if (v96 == 0) {
           v125 = v124;
         }
         if (v125 > 1) {
-          v20 = &v217;
+          v20 = &v217_.v217;
         }
         goto LABEL_19;
       }
-      v58 = (unsigned __int8)v220;
+      v58 = (unsigned __int8)v220_.v220;
     }
     if ((v58 & 1) != 0) {
-      v104 = v221;
+      v104 = v220_.v221;
     }
     else {
       v104 = v58 >> 1;
     }
     if ((v94 & 1) != 0) {
-      v105 = v218;
+      v105 = v217_.v218;
     }
     else {
       v105 = v94 >> 1;
@@ -1668,12 +1672,12 @@ LABEL_444:
   *v200 |= 4u;
 LABEL_445:
   if ((v214_.v214 & 1) == 0) {
-    if ((v217 & 1) == 0) {
+    if ((v217_.v217 & 1) == 0) {
       goto LABEL_447;
     }
   LABEL_453:
-    NgxRoutine_430(v219, v217 & 0xFFFFFFFFFFFFFFFELL);
-    if ((v220 & 1) != 0) {
+    NgxRoutine_430(v219, v217_.v217 & 0xFFFFFFFFFFFFFFFELL);
+    if ((v220_.v220 & 1) != 0) {
       goto LABEL_454;
     }
   LABEL_448:
@@ -1694,15 +1698,15 @@ LABEL_445:
     return v22;
   }
   NgxRoutine_430(v214_.v216, v214_.v214 & 0xFFFFFFFFFFFFFFFELL);
-  if ((v217 & 1) != 0) {
+  if ((v217_.v217 & 1) != 0) {
     goto LABEL_453;
   }
 LABEL_447:
-  if ((v220 & 1) == 0) {
+  if ((v220_.v220 & 1) == 0) {
     goto LABEL_448;
   }
 LABEL_454:
-  NgxRoutine_430(v222, v220 & 0xFFFFFFFFFFFFFFFELL);
+  NgxRoutine_430(v222, v220_.v220 & 0xFFFFFFFFFFFFFFFELL);
   if ((v223_.v223 & 1) != 0) {
     goto LABEL_455;
   }

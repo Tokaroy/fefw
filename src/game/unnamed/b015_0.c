@@ -1395,7 +1395,7 @@ float* GameHr_104b900(float* result, char a2)
         if (v27 != nullptr) {
           *(_QWORD*)&v30 = v2;
           *(float*)&v32 = v26;
-          (*(__attribute__((swiftcall)) void (**)(
+          v26 = (*(__attribute__((swiftcall)) float (**)(
               PSEUDO_X8, float*, long double*, float**))(*(_QWORD*)v27 + 48LL))(
               (void*)v27, v27, &v30, &v32);
         }

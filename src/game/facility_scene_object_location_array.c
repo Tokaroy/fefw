@@ -74,11 +74,10 @@ void game_FacilitySceneObjectLocationArray_Locate(__int64 a1)
   struct {
     __int128 v38;
     char* v39;
-  } v38_;
-  struct {
+    char gap24_[8];
     _QWORD v40[4];
     __int128* v41;
-  } v40_;
+  } v38_;
   struct {
     __int128 v42;
     char* v43;
@@ -151,7 +150,7 @@ void game_FacilitySceneObjectLocationArray_Locate(__int64 a1)
             return;
           }
         }
-        v40_.v41 = nullptr;
+        v38_.v41 = nullptr;
         BYTE11(v38_.v38) = 0;
         LOBYTE(v38_.v38) = 20;
         *(_WORD*)((char*)&v38_.v38 + 9) = 17503;
@@ -203,29 +202,29 @@ void game_FacilitySceneObjectLocationArray_Locate(__int64 a1)
         v38_.v38 = v42_.v42;
         v38_.v39 = v42_.v43;
         if (*(_WORD*)(v14 + 56) != 0) {
-          v22 = v40_.v41;
+          v22 = v38_.v41;
           *(_QWORD*)&v42_.v42 = GameData_20357b8;
           *((_QWORD*)&v42_.v42 + 1) = v14;
-          if (v40_.v41 == (__int128*)v40_.v40) {
+          if (v38_.v41 == (__int128*)v38_.v40) {
             v45_.v45 = (__int64)GameData_20357b8;
             v45_.v46 = v14;
             v42_.v44 = nullptr;
-            (*(void (**)(__int128*, __int128*))(*(_QWORD*)v40_.v41 + 24LL))(
-                v40_.v41, &v42_.v42);
-            (*(void (**)(__int128*))(*(_QWORD*)v40_.v41 + 32LL))(v40_.v41);
-            v40_.v41 = nullptr;
+            (*(void (**)(__int128*, __int128*))(*(_QWORD*)v38_.v41 + 24LL))(
+                v38_.v41, &v42_.v42);
+            (*(void (**)(__int128*))(*(_QWORD*)v38_.v41 + 32LL))(v38_.v41);
+            v38_.v41 = nullptr;
             v42_.v44 = &v42_.v42;
             (*(void (**)(__int64*, _QWORD*))(v45_.v45 + 24))(&v45_.v45,
-                                                             v40_.v40);
+                                                             v38_.v40);
             (*(void (**)(__int64*))(v45_.v45 + 32))(&v45_.v45);
             v22 = v42_.v44;
           }
           else {
-            v40_.v40[0] = GameData_20357b8;
-            v40_.v40[1] = v14;
-            v42_.v44 = v40_.v41;
+            v38_.v40[0] = GameData_20357b8;
+            v38_.v40[1] = v14;
+            v42_.v44 = v38_.v41;
           }
-          v40_.v41 = (__int128*)v40_.v40;
+          v38_.v41 = (__int128*)v38_.v40;
           if (v22 == &v42_.v42) {
             v23 = 32;
           }
@@ -298,16 +297,16 @@ void game_FacilitySceneObjectLocationArray_Locate(__int64 a1)
           nn_mem_StandardAllocator_Free_alt1(
               *(_QWORD*)fw_memory_g_heap_manager_ptr + v35, (__int64)v42_.v43);
         }
-        if (v40_.v41 == (__int128*)v40_.v40) {
+        if (v38_.v41 == (__int128*)v38_.v40) {
           v36 = 32;
         }
         else {
-          if (v40_.v41 == nullptr) {
+          if (v38_.v41 == nullptr) {
             goto LABEL_76;
           }
           v36 = 40;
         }
-        (*(void (**)(__int64))(*(_QWORD*)v40_.v41 + v36))((__int64)v40_.v41);
+        (*(void (**)(__int64))(*(_QWORD*)v38_.v41 + v36))((__int64)v38_.v41);
       LABEL_76:
         if ((v38_.v38 & 1) != 0 && v38_.v39 != nullptr) {
           v37 = 128;
@@ -344,23 +343,21 @@ void game_FacilitySceneObjectLocationArray_Locate_lambda0_Invoke(__int64 a1,
   struct {
     _QWORD v15[2];
     char* v16;
-  } v15_;
-  struct {
     __int64 v17;
     __int64 v18;
-  } v17_;
-  struct {
     __int64 v19;
     __int64 v20;
-  } v19_;
+    char gap16_[8];
+    char gap64_[80];
+  } v15_;
 
   v2 = *a2;
-  game_13d2c60((void*)(&v19_.v19),
+  game_13d2c60((void*)(&v15_.v19),
                (unsigned __int16*)(*(_QWORD*)(a1 + 8) + 56LL));
-  v3 = v19_.v19;
-  v4 = v19_.v20;
+  v3 = v15_.v19;
+  v4 = v15_.v20;
   v5 = (__int64*)fw_memory_g_heap_manager_ptr;
-  if (v19_.v19 != v19_.v20) {
+  if (v15_.v19 != v15_.v20) {
     while (1) {
       v6 = *(const char**)(*(_QWORD*)v3 + 8LL);
       v7 = strlen_alt1(v6);
@@ -390,10 +387,10 @@ void game_FacilitySceneObjectLocationArray_Locate_lambda0_Invoke(__int64 a1,
       memmove_alt1((__int64)v9, (__int64)v6, v8);
     LABEL_13:
       v9[v8] = 0;
-      SceneEffectManager_1950ce0((void*)(&v17_.v17), (__int64)v15_.v15, v2, 2u);
-      v11 = v17_.v18;
-      if (v17_.v18 != 0 &&
-          atomic_fetch_add((atomic_ullong* volatile)(v17_.v18 + 8),
+      SceneEffectManager_1950ce0((void*)(&v15_.v17), (__int64)v15_.v15, v2, 2u);
+      v11 = v15_.v18;
+      if (v15_.v18 != 0 &&
+          atomic_fetch_add((atomic_ullong* volatile)(v15_.v18 + 8),
                            0xFFFFFFFFFFFFFFFFLL) == 0) {
         (*(void (**)(__int64))(*(_QWORD*)v11 + 16LL))(v11);
         std___1___shared_weak_count___release_weak_alt1(v11);
@@ -413,14 +410,14 @@ void game_FacilitySceneObjectLocationArray_Locate_lambda0_Invoke(__int64 a1,
       }
       v3 += 8;
       if (v3 == v4) {
-        v3 = v19_.v19;
+        v3 = v15_.v19;
         break;
       }
     }
   }
   if (v3 != 0) {
     v13 = *v5;
-    v19_.v20 = v3;
+    v15_.v20 = v3;
     v14 = 128;
     if (*(_QWORD*)(v13 + 200) == 0) {
       v14 = 56;

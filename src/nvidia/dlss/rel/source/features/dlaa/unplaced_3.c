@@ -431,10 +431,12 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   _QWORD* v367;
   __int64 v368;
   _QWORD* v369;
-  __int64* v370;
-  __int64* v371;
-  __int64 v372;
-  char v373;
+  struct {
+    __int64* v370;
+    __int64* v371;
+    __int64 v372;
+    char v373;
+  } v370_;
   __int64 v374;
   __int64 v375;
   __int64 v376;
@@ -755,25 +757,25 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   v11 = (_QWORD*)NgxRoutine_420(24);
   *v11 = v7;
   v11[1] = v8;
-  v370 = nullptr;
-  v371 = nullptr;
-  v372 = 0;
-  v373 = 0;
+  v370_.v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v373 = 0;
   v11[2] = 16;
-  nvidia_dlss_rel_source_features_dlaa_76570(&v370, (__int64)v11,
+  nvidia_dlss_rel_source_features_dlaa_76570(&v370_.v370, (__int64)v11,
                                              (__int64)v11 + 24, 3);
-  v12 = v370;
-  v13 = v371;
-  if (v370 == v371) {
+  v12 = v370_.v370;
+  v13 = v370_.v371;
+  if (v370_.v370 == v370_.v371) {
     v17 = 2;
   }
   else {
     v14 = 1;
-    v15 = v370;
+    v15 = v370_.v370;
     do {
       v16 = *v15++;
       v14 *= v16;
-    } while (v15 != v371);
+    } while (v15 != v370_.v371);
     v17 = 2 * v14;
   }
   *(_QWORD*)(a1 + 48) = v17;
@@ -791,23 +793,23 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
     v19 = *(_QWORD*)(a1 + 72);
     *(_QWORD*)(a1 + 64) = v18;
     NgxRoutine_430(v18, v19 - v18);
-    v12 = v370;
-    v13 = v371;
+    v12 = v370_.v370;
+    v13 = v370_.v371;
   }
   *(_QWORD*)(a1 + 56) = v12;
   *(_QWORD*)(a1 + 64) = v13;
-  v20 = v372;
+  v20 = v370_.v372;
   v21 = *(__int64**)(a1 + 88);
-  v371 = nullptr;
-  v372 = 0;
-  v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v370 = nullptr;
   *(_QWORD*)(a1 + 72) = v20;
-  *(_BYTE*)(a1 + 80) = v373;
+  *(_BYTE*)(a1 + 80) = v370_.v373;
   if (v21 != nullptr) {
     v22 = *(_QWORD*)(a1 + 104);
     *(_QWORD*)(a1 + 96) = v21;
     NgxRoutine_430(v21, v22 - (_QWORD)v21);
-    v21 = v370;
+    v21 = v370_.v370;
   }
   v23 = v374;
   v24 = v375;
@@ -819,32 +821,32 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   v376 = 0;
   *(_QWORD*)(a1 + 104) = v25;
   if (v21 != nullptr) {
-    v371 = v21;
-    NgxRoutine_430(v21, v372 - (_QWORD)v21);
+    v370_.v371 = v21;
+    NgxRoutine_430(v21, v370_.v372 - (_QWORD)v21);
   }
   NgxRoutine_430(v11, 24);
   v26 = (_QWORD*)NgxRoutine_420(24);
   *v26 = v7;
   v26[1] = v8;
-  v370 = nullptr;
-  v371 = nullptr;
-  v372 = 0;
-  v373 = 0;
+  v370_.v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v373 = 0;
   v26[2] = 32;
-  nvidia_dlss_rel_source_features_dlaa_76570(&v370, (__int64)v26,
+  nvidia_dlss_rel_source_features_dlaa_76570(&v370_.v370, (__int64)v26,
                                              (__int64)v26 + 24, 3);
-  v27 = v370;
-  v28 = v371;
-  if (v370 == v371) {
+  v27 = v370_.v370;
+  v28 = v370_.v371;
+  if (v370_.v370 == v370_.v371) {
     v32 = 2;
   }
   else {
     v29 = 1;
-    v30 = v370;
+    v30 = v370_.v370;
     do {
       v31 = *v30++;
       v29 *= v31;
-    } while (v30 != v371);
+    } while (v30 != v370_.v371);
     v32 = 2 * v29;
   }
   v9[6] = v32;
@@ -862,23 +864,23 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
     v34 = *(_QWORD*)(a1 + 184);
     *(_QWORD*)(a1 + 176) = v33;
     NgxRoutine_430(v33, v34 - v33);
-    v27 = v370;
-    v28 = v371;
+    v27 = v370_.v370;
+    v28 = v370_.v371;
   }
   *(_QWORD*)(a1 + 168) = v27;
   *(_QWORD*)(a1 + 176) = v28;
-  v35 = v372;
+  v35 = v370_.v372;
   v36 = *(__int64**)(a1 + 200);
-  v371 = nullptr;
-  v372 = 0;
-  v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v370 = nullptr;
   *(_QWORD*)(a1 + 184) = v35;
-  *(_BYTE*)(a1 + 192) = v373;
+  *(_BYTE*)(a1 + 192) = v370_.v373;
   if (v36 != nullptr) {
     v37 = *(_QWORD*)(a1 + 216);
     *(_QWORD*)(a1 + 208) = v36;
     NgxRoutine_430(v36, v37 - (_QWORD)v36);
-    v36 = v370;
+    v36 = v370_.v370;
   }
   v38 = v374;
   v39 = v375;
@@ -890,8 +892,8 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   v376 = 0;
   *(_QWORD*)(a1 + 216) = v40;
   if (v36 != nullptr) {
-    v371 = v36;
-    NgxRoutine_430(v36, v372 - (_QWORD)v36);
+    v370_.v371 = v36;
+    NgxRoutine_430(v36, v370_.v372 - (_QWORD)v36);
   }
   NgxRoutine_430(v26, 24);
   v41 = a3 >> 1;
@@ -899,25 +901,25 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   *v42 = v41;
   v42[1] = a2 >> 1;
   v368 = a2 >> 1;
-  v370 = nullptr;
-  v371 = nullptr;
-  v372 = 0;
+  v370_.v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
   v42[2] = 64;
-  v373 = 0;
-  nvidia_dlss_rel_source_features_dlaa_76570(&v370, (__int64)v42,
+  v370_.v373 = 0;
+  nvidia_dlss_rel_source_features_dlaa_76570(&v370_.v370, (__int64)v42,
                                              (__int64)v42 + 24, 3);
-  v43 = v370;
-  v44 = v371;
-  if (v370 == v371) {
+  v43 = v370_.v370;
+  v44 = v370_.v371;
+  if (v370_.v370 == v370_.v371) {
     v48 = 2;
   }
   else {
     v45 = 1;
-    v46 = v370;
+    v46 = v370_.v370;
     do {
       v47 = *v46++;
       v45 *= v47;
-    } while (v46 != v371);
+    } while (v46 != v370_.v371);
     v48 = 2 * v45;
   }
   v10[6] = v48;
@@ -935,23 +937,23 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
     v50 = *(_QWORD*)(a1 + 296);
     *(_QWORD*)(a1 + 288) = v49;
     NgxRoutine_430(v49, v50 - v49);
-    v43 = v370;
-    v44 = v371;
+    v43 = v370_.v370;
+    v44 = v370_.v371;
   }
   *(_QWORD*)(a1 + 280) = v43;
   *(_QWORD*)(a1 + 288) = v44;
-  v51 = v372;
+  v51 = v370_.v372;
   v52 = *(__int64**)(a1 + 312);
-  v371 = nullptr;
-  v372 = 0;
-  v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v370 = nullptr;
   *(_QWORD*)(a1 + 296) = v51;
-  *(_BYTE*)(a1 + 304) = v373;
+  *(_BYTE*)(a1 + 304) = v370_.v373;
   if (v52 != nullptr) {
     v53 = *(_QWORD*)(a1 + 328);
     *(_QWORD*)(a1 + 320) = v52;
     NgxRoutine_430(v52, v53 - (_QWORD)v52);
-    v52 = v370;
+    v52 = v370_.v370;
   }
   v54 = v374;
   v55 = v375;
@@ -963,32 +965,32 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   v376 = 0;
   *(_QWORD*)(a1 + 328) = v56;
   if (v52 != nullptr) {
-    v371 = v52;
-    NgxRoutine_430(v52, v372 - (_QWORD)v52);
+    v370_.v371 = v52;
+    NgxRoutine_430(v52, v370_.v372 - (_QWORD)v52);
   }
   NgxRoutine_430(v42, 24);
   v57 = (_QWORD*)NgxRoutine_420(24);
-  v370 = nullptr;
-  v371 = nullptr;
-  v372 = 0;
-  v373 = 0;
+  v370_.v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v373 = 0;
   v57[2] = 64;
   *v57 = v41;
   v57[1] = v368;
-  nvidia_dlss_rel_source_features_dlaa_76570(&v370, (__int64)v57,
+  nvidia_dlss_rel_source_features_dlaa_76570(&v370_.v370, (__int64)v57,
                                              (__int64)v57 + 24, 3);
-  v58 = v370;
-  v59 = v371;
-  if (v370 == v371) {
+  v58 = v370_.v370;
+  v59 = v370_.v371;
+  if (v370_.v370 == v370_.v371) {
     v63 = 2;
   }
   else {
     v60 = 1;
-    v61 = v370;
+    v61 = v370_.v370;
     do {
       v62 = *v61++;
       v60 *= v62;
-    } while (v61 != v371);
+    } while (v61 != v370_.v371);
     v63 = 2 * v60;
   }
   *(_QWORD*)(a1 + 384) = v63;
@@ -1006,26 +1008,26 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
     v65 = *(_QWORD*)(a1 + 408);
     *(_QWORD*)(a1 + 400) = v64;
     NgxRoutine_430(v64, v65 - v64);
-    v58 = v370;
-    v59 = v371;
+    v58 = v370_.v370;
+    v59 = v370_.v371;
   }
   *(_QWORD*)(a1 + 392) = v58;
   *(_QWORD*)(a1 + 400) = v59;
-  v66 = v372;
+  v66 = v370_.v372;
   v67 = *(__int64**)(a1 + 424);
   v360 = v9;
-  v371 = nullptr;
-  v372 = 0;
-  v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v370 = nullptr;
   v354 = a3 >> 1;
   *(_QWORD*)(a1 + 408) = v66;
-  *(_BYTE*)(a1 + 416) = v373;
+  *(_BYTE*)(a1 + 416) = v370_.v373;
   if (v67 != nullptr) {
     v68 = *(_QWORD*)(a1 + 440);
     v69 = a1 + 336;
     *(_QWORD*)(a1 + 432) = v67;
     NgxRoutine_430(v67, v68 - (_QWORD)v67);
-    v67 = v370;
+    v67 = v370_.v370;
   }
   else {
     v69 = a1 + 336;
@@ -1040,8 +1042,8 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   v376 = 0;
   *(_QWORD*)(a1 + 440) = v72;
   if (v67 != nullptr) {
-    v371 = v67;
-    NgxRoutine_430(v67, v372 - (_QWORD)v67);
+    v370_.v371 = v67;
+    NgxRoutine_430(v67, v370_.v372 - (_QWORD)v67);
   }
   NgxRoutine_430(v57, 24);
   v73 = (_QWORD*)NgxRoutine_420(24);
@@ -1049,25 +1051,25 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   v73[1] = a2 >> 2;
   v361 = a2 >> 2;
   v362 = a3 >> 2;
-  v370 = nullptr;
-  v371 = nullptr;
-  v372 = 0;
+  v370_.v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
   v73[2] = 64;
-  v373 = 0;
-  nvidia_dlss_rel_source_features_dlaa_76570(&v370, (__int64)v73,
+  v370_.v373 = 0;
+  nvidia_dlss_rel_source_features_dlaa_76570(&v370_.v370, (__int64)v73,
                                              (__int64)v73 + 24, 3);
-  v74 = v370;
-  v75 = v371;
-  if (v370 == v371) {
+  v74 = v370_.v370;
+  v75 = v370_.v371;
+  if (v370_.v370 == v370_.v371) {
     v79 = 2;
   }
   else {
     v76 = 1;
-    v77 = v370;
+    v77 = v370_.v370;
     do {
       v78 = *v77++;
       v76 *= v78;
-    } while (v77 != v371);
+    } while (v77 != v370_.v371);
     v79 = 2 * v76;
   }
   v80 = v69;
@@ -1086,24 +1088,24 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
     v82 = *(_QWORD*)(a1 + 520);
     *(_QWORD*)(a1 + 512) = v81;
     NgxRoutine_430(v81, v82 - v81);
-    v74 = v370;
-    v75 = v371;
+    v74 = v370_.v370;
+    v75 = v370_.v371;
   }
   *(_QWORD*)(a1 + 504) = v74;
   *(_QWORD*)(a1 + 512) = v75;
-  v83 = v372;
+  v83 = v370_.v372;
   v84 = *(__int64**)(a1 + 536);
-  v371 = nullptr;
-  v372 = 0;
-  v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v370 = nullptr;
   v355 = a1 + 448;
   *(_QWORD*)(a1 + 520) = v83;
-  *(_BYTE*)(a1 + 528) = v373;
+  *(_BYTE*)(a1 + 528) = v370_.v373;
   if (v84 != nullptr) {
     v85 = *(_QWORD*)(a1 + 552);
     *(_QWORD*)(a1 + 544) = v84;
     NgxRoutine_430(v84, v85 - (_QWORD)v84);
-    v84 = v370;
+    v84 = v370_.v370;
   }
   v86 = v374;
   v87 = v375;
@@ -1115,32 +1117,32 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   v376 = 0;
   *(_QWORD*)(a1 + 552) = v88;
   if (v84 != nullptr) {
-    v371 = v84;
-    NgxRoutine_430(v84, v372 - (_QWORD)v84);
+    v370_.v371 = v84;
+    NgxRoutine_430(v84, v370_.v372 - (_QWORD)v84);
   }
   NgxRoutine_430(v73, 24);
   v89 = (_QWORD*)NgxRoutine_420(24);
-  v370 = nullptr;
-  v371 = nullptr;
-  v372 = 0;
+  v370_.v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
   v89[2] = 64;
-  v373 = 0;
+  v370_.v373 = 0;
   *v89 = v362;
   v89[1] = v361;
-  nvidia_dlss_rel_source_features_dlaa_76570(&v370, (__int64)v89,
+  nvidia_dlss_rel_source_features_dlaa_76570(&v370_.v370, (__int64)v89,
                                              (__int64)v89 + 24, 3);
-  v90 = v370;
-  v91 = v371;
-  if (v370 == v371) {
+  v90 = v370_.v370;
+  v91 = v370_.v371;
+  if (v370_.v370 == v370_.v371) {
     v95 = 2;
   }
   else {
     v92 = 1;
-    v93 = v370;
+    v93 = v370_.v370;
     do {
       v94 = *v93++;
       v92 *= v94;
-    } while (v93 != v371);
+    } while (v93 != v370_.v371);
     v95 = 2 * v92;
   }
   *(_QWORD*)(a1 + 608) = v95;
@@ -1158,23 +1160,23 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
     v97 = *(_QWORD*)(a1 + 632);
     *(_QWORD*)(a1 + 624) = v96;
     NgxRoutine_430(v96, v97 - v96);
-    v90 = v370;
-    v91 = v371;
+    v90 = v370_.v370;
+    v91 = v370_.v371;
   }
   *(_QWORD*)(a1 + 616) = v90;
-  v98 = v372;
+  v98 = v370_.v372;
   v99 = *(__int64**)(a1 + 648);
   *(_QWORD*)(a1 + 624) = v91;
-  v371 = nullptr;
-  v372 = 0;
-  v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v370 = nullptr;
   *(_QWORD*)(a1 + 632) = v98;
-  *(_BYTE*)(a1 + 640) = v373;
+  *(_BYTE*)(a1 + 640) = v370_.v373;
   if (v99 != nullptr) {
     v100 = *(_QWORD*)(a1 + 664);
     *(_QWORD*)(a1 + 656) = v99;
     NgxRoutine_430(v99, v100 - (_QWORD)v99);
-    v99 = v370;
+    v99 = v370_.v370;
   }
   v101 = v374;
   v102 = v375;
@@ -1188,8 +1190,8 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   *(_QWORD*)(a1 + 664) = v103;
   v369 = (_QWORD*)(a1 + 672);
   if (v99 != nullptr) {
-    v371 = v99;
-    NgxRoutine_430(v99, v372 - (_QWORD)v99);
+    v370_.v371 = v99;
+    NgxRoutine_430(v99, v370_.v372 - (_QWORD)v99);
   }
   NgxRoutine_430(v89, 24);
   v104 = a3 >> 3;
@@ -1197,25 +1199,25 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   v106 = (_QWORD*)NgxRoutine_420(24);
   *v106 = v104;
   v106[1] = v105;
-  v370 = nullptr;
-  v371 = nullptr;
-  v372 = 0;
-  v373 = 0;
+  v370_.v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v373 = 0;
   v106[2] = 96;
-  nvidia_dlss_rel_source_features_dlaa_76570(&v370, (__int64)v106,
+  nvidia_dlss_rel_source_features_dlaa_76570(&v370_.v370, (__int64)v106,
                                              (__int64)v106 + 24, 3);
-  v107 = v370;
-  v108 = v371;
-  if (v370 == v371) {
+  v107 = v370_.v370;
+  v108 = v370_.v371;
+  if (v370_.v370 == v370_.v371) {
     v112 = 2;
   }
   else {
     v109 = 1;
-    v110 = v370;
+    v110 = v370_.v370;
     do {
       v111 = *v110++;
       v109 *= v111;
-    } while (v110 != v371);
+    } while (v110 != v370_.v371);
     v112 = 2 * v109;
   }
   v113 = *(_QWORD*)(a1 + 728);
@@ -1233,23 +1235,23 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
     v114 = *(_QWORD*)(a1 + 744);
     *(_QWORD*)(a1 + 736) = v113;
     NgxRoutine_430(v113, v114 - v113);
-    v107 = v370;
-    v108 = v371;
+    v107 = v370_.v370;
+    v108 = v370_.v371;
   }
   *(_QWORD*)(a1 + 728) = v107;
-  v115 = v372;
+  v115 = v370_.v372;
   v116 = *(__int64**)(a1 + 760);
   *(_QWORD*)(a1 + 736) = v108;
-  v371 = nullptr;
-  v372 = 0;
-  v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v370 = nullptr;
   *(_QWORD*)(a1 + 744) = v115;
-  *(_BYTE*)(a1 + 752) = v373;
+  *(_BYTE*)(a1 + 752) = v370_.v373;
   if (v116 != nullptr) {
     v117 = *(_QWORD*)(a1 + 776);
     *(_QWORD*)(a1 + 768) = v116;
     NgxRoutine_430(v116, v117 - (_QWORD)v116);
-    v116 = v370;
+    v116 = v370_.v370;
   }
   v118 = v374;
   v119 = v375;
@@ -1262,32 +1264,32 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   *(_QWORD*)(a1 + 776) = v120;
   v367 = (_QWORD*)(a1 + 784);
   if (v116 != nullptr) {
-    v371 = v116;
-    NgxRoutine_430(v116, v372 - (_QWORD)v116);
+    v370_.v371 = v116;
+    NgxRoutine_430(v116, v370_.v372 - (_QWORD)v116);
   }
   NgxRoutine_430(v106, 24);
   v121 = (_QWORD*)NgxRoutine_420(24);
   *v121 = v104;
   v121[1] = v105;
-  v370 = nullptr;
-  v371 = nullptr;
-  v372 = 0;
-  v373 = 0;
+  v370_.v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v373 = 0;
   v121[2] = 96;
-  nvidia_dlss_rel_source_features_dlaa_76570(&v370, (__int64)v121,
+  nvidia_dlss_rel_source_features_dlaa_76570(&v370_.v370, (__int64)v121,
                                              (__int64)v121 + 24, 3);
-  v122 = v370;
-  v123 = v371;
-  if (v370 == v371) {
+  v122 = v370_.v370;
+  v123 = v370_.v371;
+  if (v370_.v370 == v370_.v371) {
     v127 = 2;
   }
   else {
     v124 = 1;
-    v125 = v370;
+    v125 = v370_.v370;
     do {
       v126 = *v125++;
       v124 *= v126;
-    } while (v125 != v371);
+    } while (v125 != v370_.v371);
     v127 = 2 * v124;
   }
   v128 = *(_QWORD*)(a1 + 840);
@@ -1305,23 +1307,23 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
     v129 = *(_QWORD*)(a1 + 856);
     *(_QWORD*)(a1 + 848) = v128;
     NgxRoutine_430(v128, v129 - v128);
-    v122 = v370;
-    v123 = v371;
+    v122 = v370_.v370;
+    v123 = v370_.v371;
   }
   *(_QWORD*)(a1 + 840) = v122;
-  v130 = v372;
+  v130 = v370_.v372;
   v131 = *(__int64**)(a1 + 872);
   *(_QWORD*)(a1 + 848) = v123;
-  v371 = nullptr;
-  v372 = 0;
-  v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v370 = nullptr;
   *(_QWORD*)(a1 + 856) = v130;
-  *(_BYTE*)(a1 + 864) = v373;
+  *(_BYTE*)(a1 + 864) = v370_.v373;
   if (v131 != nullptr) {
     v132 = *(_QWORD*)(a1 + 888);
     *(_QWORD*)(a1 + 880) = v131;
     NgxRoutine_430(v131, v132 - (_QWORD)v131);
-    v131 = v370;
+    v131 = v370_.v370;
   }
   v133 = v374;
   v134 = v375;
@@ -1336,8 +1338,8 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   *(_QWORD*)(a1 + 888) = v135;
   v365 = (_QWORD*)(a1 + 896);
   if (v131 != nullptr) {
-    v371 = v131;
-    NgxRoutine_430(v131, v372 - (_QWORD)v131);
+    v370_.v371 = v131;
+    NgxRoutine_430(v131, v370_.v372 - (_QWORD)v131);
   }
   NgxRoutine_430(v121, 24);
   v136 = a3 >> 4;
@@ -1345,25 +1347,25 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   v138 = (_QWORD*)NgxRoutine_420(24);
   *v138 = v136;
   v138[1] = v137;
-  v370 = nullptr;
-  v371 = nullptr;
-  v372 = 0;
-  v373 = 0;
+  v370_.v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v373 = 0;
   v138[2] = 128;
-  nvidia_dlss_rel_source_features_dlaa_76570(&v370, (__int64)v138,
+  nvidia_dlss_rel_source_features_dlaa_76570(&v370_.v370, (__int64)v138,
                                              (__int64)v138 + 24, 3);
-  v139 = v370;
-  v140 = v371;
-  if (v370 == v371) {
+  v139 = v370_.v370;
+  v140 = v370_.v371;
+  if (v370_.v370 == v370_.v371) {
     v144 = 2;
   }
   else {
     v141 = 1;
-    v142 = v370;
+    v142 = v370_.v370;
     do {
       v143 = *v142++;
       v141 *= v143;
-    } while (v142 != v371);
+    } while (v142 != v370_.v371);
     v144 = 2 * v141;
   }
   v145 = *(_QWORD*)(a1 + 952);
@@ -1381,23 +1383,23 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
     v146 = *(_QWORD*)(a1 + 968);
     *(_QWORD*)(a1 + 960) = v145;
     NgxRoutine_430(v145, v146 - v145);
-    v139 = v370;
-    v140 = v371;
+    v139 = v370_.v370;
+    v140 = v370_.v371;
   }
   *(_QWORD*)(a1 + 952) = v139;
-  v147 = v372;
+  v147 = v370_.v372;
   v148 = *(__int64**)(a1 + 984);
   *(_QWORD*)(a1 + 960) = v140;
-  v371 = nullptr;
-  v372 = 0;
-  v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v370 = nullptr;
   *(_QWORD*)(a1 + 968) = v147;
-  *(_BYTE*)(a1 + 976) = v373;
+  *(_BYTE*)(a1 + 976) = v370_.v373;
   if (v148 != nullptr) {
     v149 = *(_QWORD*)(a1 + 1000);
     *(_QWORD*)(a1 + 992) = v148;
     NgxRoutine_430(v148, v149 - (_QWORD)v148);
-    v148 = v370;
+    v148 = v370_.v370;
   }
   v150 = v374;
   v151 = v375;
@@ -1410,32 +1412,32 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   *(_QWORD*)(a1 + 1000) = v152;
   v366 = (_QWORD*)(a1 + 1008);
   if (v148 != nullptr) {
-    v371 = v148;
-    NgxRoutine_430(v148, v372 - (_QWORD)v148);
+    v370_.v371 = v148;
+    NgxRoutine_430(v148, v370_.v372 - (_QWORD)v148);
   }
   NgxRoutine_430(v138, 24);
   v153 = (_QWORD*)NgxRoutine_420(24);
   *v153 = v136;
   v153[1] = v137;
-  v370 = nullptr;
-  v371 = nullptr;
-  v372 = 0;
-  v373 = 0;
+  v370_.v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v373 = 0;
   v153[2] = 128;
-  nvidia_dlss_rel_source_features_dlaa_76570(&v370, (__int64)v153,
+  nvidia_dlss_rel_source_features_dlaa_76570(&v370_.v370, (__int64)v153,
                                              (__int64)v153 + 24, 3);
-  v154 = v370;
-  v155 = v371;
-  if (v370 == v371) {
+  v154 = v370_.v370;
+  v155 = v370_.v371;
+  if (v370_.v370 == v370_.v371) {
     v159 = 2;
   }
   else {
     v156 = 1;
-    v157 = v370;
+    v157 = v370_.v370;
     do {
       v158 = *v157++;
       v156 *= v158;
-    } while (v157 != v371);
+    } while (v157 != v370_.v371);
     v159 = 2 * v156;
   }
   v160 = *(_QWORD*)(a1 + 1064);
@@ -1453,23 +1455,23 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
     v161 = *(_QWORD*)(a1 + 1080);
     *(_QWORD*)(a1 + 1072) = v160;
     NgxRoutine_430(v160, v161 - v160);
-    v154 = v370;
-    v155 = v371;
+    v154 = v370_.v370;
+    v155 = v370_.v371;
   }
   *(_QWORD*)(a1 + 1064) = v154;
-  v162 = v372;
+  v162 = v370_.v372;
   v163 = *(__int64**)(a1 + 1096);
   *(_QWORD*)(a1 + 1072) = v155;
-  v371 = nullptr;
-  v372 = 0;
-  v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v370 = nullptr;
   *(_QWORD*)(a1 + 1080) = v162;
-  *(_BYTE*)(a1 + 1088) = v373;
+  *(_BYTE*)(a1 + 1088) = v370_.v373;
   if (v163 != nullptr) {
     v164 = *(_QWORD*)(a1 + 1112);
     *(_QWORD*)(a1 + 1104) = v163;
     NgxRoutine_430(v163, v164 - (_QWORD)v163);
-    v163 = v370;
+    v163 = v370_.v370;
   }
   v165 = v374;
   v166 = v375;
@@ -1482,8 +1484,8 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   *(_QWORD*)(a1 + 1112) = v167;
   v363 = (_QWORD*)(a1 + 1120);
   if (v163 != nullptr) {
-    v371 = v163;
-    NgxRoutine_430(v163, v372 - (_QWORD)v163);
+    v370_.v371 = v163;
+    NgxRoutine_430(v163, v370_.v372 - (_QWORD)v163);
   }
   NgxRoutine_430(v153, 24);
   v168 = a3 >> 5;
@@ -1491,25 +1493,25 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   v170 = (_QWORD*)NgxRoutine_420(24);
   *v170 = v168;
   v170[1] = v169;
-  v370 = nullptr;
-  v371 = nullptr;
-  v372 = 0;
-  v373 = 0;
+  v370_.v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v373 = 0;
   v170[2] = 160;
-  nvidia_dlss_rel_source_features_dlaa_76570(&v370, (__int64)v170,
+  nvidia_dlss_rel_source_features_dlaa_76570(&v370_.v370, (__int64)v170,
                                              (__int64)v170 + 24, 3);
-  v171 = v370;
-  v172 = v371;
-  if (v370 == v371) {
+  v171 = v370_.v370;
+  v172 = v370_.v371;
+  if (v370_.v370 == v370_.v371) {
     v176 = 2;
   }
   else {
     v173 = 1;
-    v174 = v370;
+    v174 = v370_.v370;
     do {
       v175 = *v174++;
       v173 *= v175;
-    } while (v174 != v371);
+    } while (v174 != v370_.v371);
     v176 = 2 * v173;
   }
   v177 = *(_QWORD*)(a1 + 1176);
@@ -1527,23 +1529,23 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
     v178 = *(_QWORD*)(a1 + 1192);
     *(_QWORD*)(a1 + 1184) = v177;
     NgxRoutine_430(v177, v178 - v177);
-    v171 = v370;
-    v172 = v371;
+    v171 = v370_.v370;
+    v172 = v370_.v371;
   }
   *(_QWORD*)(a1 + 1176) = v171;
-  v179 = v372;
+  v179 = v370_.v372;
   v180 = *(__int64**)(a1 + 1208);
   *(_QWORD*)(a1 + 1184) = v172;
-  v371 = nullptr;
-  v372 = 0;
-  v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v370 = nullptr;
   *(_QWORD*)(a1 + 1192) = v179;
-  *(_BYTE*)(a1 + 1200) = v373;
+  *(_BYTE*)(a1 + 1200) = v370_.v373;
   if (v180 != nullptr) {
     v181 = *(_QWORD*)(a1 + 1224);
     *(_QWORD*)(a1 + 1216) = v180;
     NgxRoutine_430(v180, v181 - (_QWORD)v180);
-    v180 = v370;
+    v180 = v370_.v370;
   }
   v182 = v374;
   v183 = v375;
@@ -1556,32 +1558,32 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   *(_QWORD*)(a1 + 1224) = v184;
   v364 = (_QWORD*)(a1 + 1232);
   if (v180 != nullptr) {
-    v371 = v180;
-    NgxRoutine_430(v180, v372 - (_QWORD)v180);
+    v370_.v371 = v180;
+    NgxRoutine_430(v180, v370_.v372 - (_QWORD)v180);
   }
   NgxRoutine_430(v170, 24);
   v185 = (_QWORD*)NgxRoutine_420(24);
   *v185 = v168;
   v185[1] = v169;
-  v370 = nullptr;
-  v371 = nullptr;
-  v372 = 0;
-  v373 = 0;
+  v370_.v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v373 = 0;
   v185[2] = 160;
-  nvidia_dlss_rel_source_features_dlaa_76570(&v370, (__int64)v185,
+  nvidia_dlss_rel_source_features_dlaa_76570(&v370_.v370, (__int64)v185,
                                              (__int64)v185 + 24, 3);
-  v186 = v370;
-  v187 = v371;
-  if (v370 == v371) {
+  v186 = v370_.v370;
+  v187 = v370_.v371;
+  if (v370_.v370 == v370_.v371) {
     v191 = 2;
   }
   else {
     v188 = 1;
-    v189 = v370;
+    v189 = v370_.v370;
     do {
       v190 = *v189++;
       v188 *= v190;
-    } while (v189 != v371);
+    } while (v189 != v370_.v371);
     v191 = 2 * v188;
   }
   v192 = *(_QWORD*)(a1 + 1288);
@@ -1599,23 +1601,23 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
     v193 = *(_QWORD*)(a1 + 1304);
     *(_QWORD*)(a1 + 1296) = v192;
     NgxRoutine_430(v192, v193 - v192);
-    v186 = v370;
-    v187 = v371;
+    v186 = v370_.v370;
+    v187 = v370_.v371;
   }
   *(_QWORD*)(a1 + 1288) = v186;
-  v194 = v372;
+  v194 = v370_.v372;
   v195 = *(__int64**)(a1 + 1320);
   *(_QWORD*)(a1 + 1296) = v187;
-  v371 = nullptr;
-  v372 = 0;
-  v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v370 = nullptr;
   *(_QWORD*)(a1 + 1304) = v194;
-  *(_BYTE*)(a1 + 1312) = v373;
+  *(_BYTE*)(a1 + 1312) = v370_.v373;
   if (v195 != nullptr) {
     v196 = *(_QWORD*)(a1 + 1336);
     *(_QWORD*)(a1 + 1328) = v195;
     NgxRoutine_430(v195, v196 - (_QWORD)v195);
-    v195 = v370;
+    v195 = v370_.v370;
   }
   v197 = v374;
   v198 = v375;
@@ -1627,32 +1629,32 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   v376 = 0;
   *(_QWORD*)(a1 + 1336) = v199;
   if (v195 != nullptr) {
-    v371 = v195;
-    NgxRoutine_430(v195, v372 - (_QWORD)v195);
+    v370_.v371 = v195;
+    NgxRoutine_430(v195, v370_.v372 - (_QWORD)v195);
   }
   NgxRoutine_430(v185, 24);
   v200 = (_QWORD*)NgxRoutine_420(24);
   *v200 = v136;
   v200[1] = v137;
-  v370 = nullptr;
-  v371 = nullptr;
-  v372 = 0;
-  v373 = 0;
+  v370_.v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v373 = 0;
   v200[2] = 128;
-  nvidia_dlss_rel_source_features_dlaa_76570(&v370, (__int64)v200,
+  nvidia_dlss_rel_source_features_dlaa_76570(&v370_.v370, (__int64)v200,
                                              (__int64)v200 + 24, 3);
-  v201 = v370;
-  v202 = v371;
-  if (v370 == v371) {
+  v201 = v370_.v370;
+  v202 = v370_.v371;
+  if (v370_.v370 == v370_.v371) {
     v206 = 2;
   }
   else {
     v203 = 1;
-    v204 = v370;
+    v204 = v370_.v370;
     do {
       v205 = *v204++;
       v203 *= v205;
-    } while (v204 != v371);
+    } while (v204 != v370_.v371);
     v206 = 2 * v203;
   }
   *(_QWORD*)(a1 + 1392) = v206;
@@ -1670,24 +1672,24 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
     v208 = *(_QWORD*)(a1 + 1416);
     *(_QWORD*)(a1 + 1408) = v207;
     NgxRoutine_430(v207, v208 - v207);
-    v201 = v370;
-    v202 = v371;
+    v201 = v370_.v370;
+    v202 = v370_.v371;
   }
   *(_QWORD*)(a1 + 1400) = v201;
-  v209 = v372;
+  v209 = v370_.v372;
   v210 = *(__int64**)(a1 + 1432);
   *(_QWORD*)(a1 + 1408) = v202;
-  v371 = nullptr;
-  v372 = 0;
-  v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v370 = nullptr;
   v352 = a1 + 1344;
   *(_QWORD*)(a1 + 1416) = v209;
-  *(_BYTE*)(a1 + 1424) = v373;
+  *(_BYTE*)(a1 + 1424) = v370_.v373;
   if (v210 != nullptr) {
     v211 = *(_QWORD*)(a1 + 1448);
     *(_QWORD*)(a1 + 1440) = v210;
     NgxRoutine_430(v210, v211 - (_QWORD)v210);
-    v210 = v370;
+    v210 = v370_.v370;
   }
   v212 = v374;
   v213 = v375;
@@ -1699,32 +1701,32 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   v376 = 0;
   *(_QWORD*)(a1 + 1448) = v214;
   if (v210 != nullptr) {
-    v371 = v210;
-    NgxRoutine_430(v210, v372 - (_QWORD)v210);
+    v370_.v371 = v210;
+    NgxRoutine_430(v210, v370_.v372 - (_QWORD)v210);
   }
   NgxRoutine_430(v200, 24);
   v215 = (_QWORD*)NgxRoutine_420(24);
   *v215 = v104;
   v215[1] = v105;
-  v370 = nullptr;
-  v371 = nullptr;
-  v372 = 0;
-  v373 = 0;
+  v370_.v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v373 = 0;
   v215[2] = 96;
-  nvidia_dlss_rel_source_features_dlaa_76570(&v370, (__int64)v215,
+  nvidia_dlss_rel_source_features_dlaa_76570(&v370_.v370, (__int64)v215,
                                              (__int64)v215 + 24, 3);
-  v216 = v370;
-  v217 = v371;
-  if (v370 == v371) {
+  v216 = v370_.v370;
+  v217 = v370_.v371;
+  if (v370_.v370 == v370_.v371) {
     v221 = 2;
   }
   else {
     v218 = 1;
-    v219 = v370;
+    v219 = v370_.v370;
     do {
       v220 = *v219++;
       v218 *= v220;
-    } while (v219 != v371);
+    } while (v219 != v370_.v371);
     v221 = 2 * v218;
   }
   *(_QWORD*)(a1 + 1504) = v221;
@@ -1742,23 +1744,23 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
     v223 = *(_QWORD*)(a1 + 1528);
     *(_QWORD*)(a1 + 1520) = v222;
     NgxRoutine_430(v222, v223 - v222);
-    v216 = v370;
-    v217 = v371;
+    v216 = v370_.v370;
+    v217 = v370_.v371;
   }
   *(_QWORD*)(a1 + 1512) = v216;
-  v224 = v372;
+  v224 = v370_.v372;
   v225 = *(__int64**)(a1 + 1544);
   *(_QWORD*)(a1 + 1520) = v217;
-  v371 = nullptr;
-  v372 = 0;
-  v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v370 = nullptr;
   *(_QWORD*)(a1 + 1528) = v224;
-  *(_BYTE*)(a1 + 1536) = v373;
+  *(_BYTE*)(a1 + 1536) = v370_.v373;
   if (v225 != nullptr) {
     v226 = *(_QWORD*)(a1 + 1560);
     *(_QWORD*)(a1 + 1552) = v225;
     NgxRoutine_430(v225, v226 - (_QWORD)v225);
-    v225 = v370;
+    v225 = v370_.v370;
   }
   v227 = v374;
   v228 = v375;
@@ -1771,32 +1773,32 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   v376 = 0;
   *(_QWORD*)(a1 + 1560) = v230;
   if (v225 != nullptr) {
-    v371 = v225;
-    NgxRoutine_430(v225, v372 - (_QWORD)v225);
+    v370_.v371 = v225;
+    NgxRoutine_430(v225, v370_.v372 - (_QWORD)v225);
   }
   NgxRoutine_430(v215, 24);
   v231 = (_QWORD*)NgxRoutine_420(24);
-  v370 = nullptr;
-  v371 = nullptr;
-  v372 = 0;
+  v370_.v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
   v231[2] = 64;
-  v373 = 0;
+  v370_.v373 = 0;
   *v231 = v362;
   v231[1] = v361;
-  nvidia_dlss_rel_source_features_dlaa_76570(&v370, (__int64)v231,
+  nvidia_dlss_rel_source_features_dlaa_76570(&v370_.v370, (__int64)v231,
                                              (__int64)v231 + 24, 3);
-  v232 = v370;
-  v233 = v371;
-  if (v370 == v371) {
+  v232 = v370_.v370;
+  v233 = v370_.v371;
+  if (v370_.v370 == v370_.v371) {
     v237 = 2;
   }
   else {
     v234 = 1;
-    v235 = v370;
+    v235 = v370_.v370;
     do {
       v236 = *v235++;
       v234 *= v236;
-    } while (v235 != v371);
+    } while (v235 != v370_.v371);
     v237 = 2 * v234;
   }
   *(_QWORD*)(a1 + 1616) = v237;
@@ -1814,23 +1816,23 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
     v239 = *(_QWORD*)(a1 + 1640);
     *(_QWORD*)(a1 + 1632) = v238;
     NgxRoutine_430(v238, v239 - v238);
-    v232 = v370;
-    v233 = v371;
+    v232 = v370_.v370;
+    v233 = v370_.v371;
   }
   *(_QWORD*)(a1 + 1624) = v232;
-  v240 = v372;
+  v240 = v370_.v372;
   v241 = *(__int64**)(a1 + 1656);
   *(_QWORD*)(a1 + 1632) = v233;
-  v371 = nullptr;
-  v372 = 0;
-  v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v370 = nullptr;
   *(_QWORD*)(a1 + 1640) = v240;
-  *(_BYTE*)(a1 + 1648) = v373;
+  *(_BYTE*)(a1 + 1648) = v370_.v373;
   if (v241 != nullptr) {
     v242 = *(_QWORD*)(a1 + 1672);
     *(_QWORD*)(a1 + 1664) = v241;
     NgxRoutine_430(v241, v242 - (_QWORD)v241);
-    v241 = v370;
+    v241 = v370_.v370;
   }
   v243 = v374;
   v244 = v375;
@@ -1843,32 +1845,32 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   v376 = 0;
   *(_QWORD*)(a1 + 1672) = v246;
   if (v241 != nullptr) {
-    v371 = v241;
-    NgxRoutine_430(v241, v372 - (_QWORD)v241);
+    v370_.v371 = v241;
+    NgxRoutine_430(v241, v370_.v372 - (_QWORD)v241);
   }
   NgxRoutine_430(v231, 24);
   v247 = (_QWORD*)NgxRoutine_420(24);
-  v370 = nullptr;
-  v371 = nullptr;
-  v372 = 0;
+  v370_.v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
   v247[2] = 64;
-  v373 = 0;
+  v370_.v373 = 0;
   *v247 = v354;
   v247[1] = v368;
-  nvidia_dlss_rel_source_features_dlaa_76570(&v370, (__int64)v247,
+  nvidia_dlss_rel_source_features_dlaa_76570(&v370_.v370, (__int64)v247,
                                              (__int64)v247 + 24, 3);
-  v248 = v370;
-  v249 = v371;
-  if (v370 == v371) {
+  v248 = v370_.v370;
+  v249 = v370_.v371;
+  if (v370_.v370 == v370_.v371) {
     v253 = 2;
   }
   else {
     v250 = 1;
-    v251 = v370;
+    v251 = v370_.v370;
     do {
       v252 = *v251++;
       v250 *= v252;
-    } while (v251 != v371);
+    } while (v251 != v370_.v371);
     v253 = 2 * v250;
   }
   *(_QWORD*)(a1 + 1728) = v253;
@@ -1886,24 +1888,24 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
     v255 = *(_QWORD*)(a1 + 1752);
     *(_QWORD*)(a1 + 1744) = v254;
     NgxRoutine_430(v254, v255 - v254);
-    v248 = v370;
-    v249 = v371;
+    v248 = v370_.v370;
+    v249 = v370_.v371;
   }
   *(_QWORD*)(a1 + 1736) = v248;
-  v256 = v372;
+  v256 = v370_.v372;
   v257 = *(__int64**)(a1 + 1768);
   *(_QWORD*)(a1 + 1744) = v249;
-  v371 = nullptr;
-  v372 = 0;
-  v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v370 = nullptr;
   v353 = a1 + 1456;
   *(_QWORD*)(a1 + 1752) = v256;
-  *(_BYTE*)(a1 + 1760) = v373;
+  *(_BYTE*)(a1 + 1760) = v370_.v373;
   if (v257 != nullptr) {
     v258 = *(_QWORD*)(a1 + 1784);
     *(_QWORD*)(a1 + 1776) = v257;
     NgxRoutine_430(v257, v258 - (_QWORD)v257);
-    v257 = v370;
+    v257 = v370_.v370;
   }
   v259 = v374;
   v260 = v375;
@@ -1916,32 +1918,32 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   v376 = 0;
   *(_QWORD*)(a1 + 1784) = v262;
   if (v257 != nullptr) {
-    v371 = v257;
-    NgxRoutine_430(v257, v372 - (_QWORD)v257);
+    v370_.v371 = v257;
+    NgxRoutine_430(v257, v370_.v372 - (_QWORD)v257);
   }
   NgxRoutine_430(v247, 24);
   v263 = (_QWORD*)NgxRoutine_420(24);
   *v263 = v7;
   v263[1] = v8;
-  v370 = nullptr;
-  v371 = nullptr;
-  v372 = 0;
-  v373 = 0;
+  v370_.v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v373 = 0;
   v263[2] = 32;
-  nvidia_dlss_rel_source_features_dlaa_76570(&v370, (__int64)v263,
+  nvidia_dlss_rel_source_features_dlaa_76570(&v370_.v370, (__int64)v263,
                                              (__int64)v263 + 24, 3);
-  v264 = v370;
-  v265 = v371;
-  if (v370 == v371) {
+  v264 = v370_.v370;
+  v265 = v370_.v371;
+  if (v370_.v370 == v370_.v371) {
     v269 = 2;
   }
   else {
     v266 = 1;
-    v267 = v370;
+    v267 = v370_.v370;
     do {
       v268 = *v267++;
       v266 *= v268;
-    } while (v267 != v371);
+    } while (v267 != v370_.v371);
     v269 = 2 * v266;
   }
   *(_QWORD*)(a1 + 1840) = v269;
@@ -1959,24 +1961,24 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
     v271 = *(_QWORD*)(a1 + 1864);
     *(_QWORD*)(a1 + 1856) = v270;
     NgxRoutine_430(v270, v271 - v270);
-    v264 = v370;
-    v265 = v371;
+    v264 = v370_.v370;
+    v265 = v370_.v371;
   }
   *(_QWORD*)(a1 + 1848) = v264;
-  v272 = v372;
+  v272 = v370_.v372;
   v273 = *(__int64**)(a1 + 1880);
   *(_QWORD*)(a1 + 1856) = v265;
-  v371 = nullptr;
-  v372 = 0;
-  v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v370 = nullptr;
   *(_QWORD*)(a1 + 1864) = v272;
-  *(_BYTE*)(a1 + 1872) = v373;
+  *(_BYTE*)(a1 + 1872) = v370_.v373;
   if (v273 != nullptr) {
     v274 = *(_QWORD*)(a1 + 1896);
     v275 = v8;
     *(_QWORD*)(a1 + 1888) = v273;
     NgxRoutine_430(v273, v274 - (_QWORD)v273);
-    v273 = v370;
+    v273 = v370_.v370;
   }
   else {
     v275 = v8;
@@ -1992,32 +1994,32 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   v376 = 0;
   *(_QWORD*)(a1 + 1896) = v279;
   if (v273 != nullptr) {
-    v371 = v273;
-    NgxRoutine_430(v273, v372 - (_QWORD)v273);
+    v370_.v371 = v273;
+    NgxRoutine_430(v273, v370_.v372 - (_QWORD)v273);
   }
   NgxRoutine_430(v263, 24);
   v280 = (_QWORD*)NgxRoutine_420(24);
   *v280 = v7;
   v280[1] = v275;
-  v370 = nullptr;
-  v371 = nullptr;
-  v372 = 0;
-  v373 = 0;
+  v370_.v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v373 = 0;
   v280[2] = 40;
-  nvidia_dlss_rel_source_features_dlaa_76570(&v370, (__int64)v280,
+  nvidia_dlss_rel_source_features_dlaa_76570(&v370_.v370, (__int64)v280,
                                              (__int64)v280 + 24, 3);
-  v281 = v370;
-  v282 = v371;
-  if (v370 == v371) {
+  v281 = v370_.v370;
+  v282 = v370_.v371;
+  if (v370_.v370 == v370_.v371) {
     v286 = 2;
   }
   else {
     v283 = 1;
-    v284 = v370;
+    v284 = v370_.v370;
     do {
       v285 = *v284++;
       v283 *= v285;
-    } while (v284 != v371);
+    } while (v284 != v370_.v371);
     v286 = 2 * v283;
   }
   *(_QWORD*)(a1 + 1952) = v286;
@@ -2035,23 +2037,23 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
     v288 = *(_QWORD*)(a1 + 1976);
     *(_QWORD*)(a1 + 1968) = v287;
     NgxRoutine_430(v287, v288 - v287);
-    v281 = v370;
-    v282 = v371;
+    v281 = v370_.v370;
+    v282 = v370_.v371;
   }
   *(_QWORD*)(a1 + 1960) = v281;
-  v289 = v372;
+  v289 = v370_.v372;
   v290 = *(__int64**)(a1 + 1992);
   *(_QWORD*)(a1 + 1968) = v282;
-  v371 = nullptr;
-  v372 = 0;
-  v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v370 = nullptr;
   *(_QWORD*)(a1 + 1976) = v289;
-  *(_BYTE*)(a1 + 1984) = v373;
+  *(_BYTE*)(a1 + 1984) = v370_.v373;
   if (v290 != nullptr) {
     v291 = *(_QWORD*)(a1 + 2008);
     *(_QWORD*)(a1 + 2000) = v290;
     NgxRoutine_430(v290, v291 - (_QWORD)v290);
-    v290 = v370;
+    v290 = v370_.v370;
   }
   v292 = v374;
   v293 = v375;
@@ -2063,8 +2065,8 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   v376 = 0;
   *(_QWORD*)(a1 + 2008) = v294;
   if (v290 != nullptr) {
-    v371 = v290;
-    NgxRoutine_430(v290, v372 - (_QWORD)v290);
+    v370_.v371 = v290;
+    NgxRoutine_430(v290, v370_.v372 - (_QWORD)v290);
   }
   v295 = (_QWORD*)(a1 + 2016);
   NgxRoutine_430(v280, 24);
@@ -2072,24 +2074,24 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   *v296 = 0;
   v296[1] = 0;
   v296[2] = 0;
-  v370 = nullptr;
-  v371 = nullptr;
-  v372 = 0;
-  v373 = 0;
-  nvidia_dlss_rel_source_features_dlaa_76570(&v370, (__int64)v296,
+  v370_.v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v373 = 0;
+  nvidia_dlss_rel_source_features_dlaa_76570(&v370_.v370, (__int64)v296,
                                              (__int64)v296 + 24, 3);
-  v297 = v370;
-  v298 = v371;
-  if (v370 == v371) {
+  v297 = v370_.v370;
+  v298 = v370_.v371;
+  if (v370_.v370 == v370_.v371) {
     v302 = 2;
   }
   else {
     v299 = 1;
-    v300 = v370;
+    v300 = v370_.v370;
     do {
       v301 = *v300++;
       v299 *= v301;
-    } while (v300 != v371);
+    } while (v300 != v370_.v371);
     v302 = 2 * v299;
   }
   *(_QWORD*)(a1 + 2064) = v302;
@@ -2107,23 +2109,23 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
     v304 = *(_QWORD*)(a1 + 2088);
     *(_QWORD*)(a1 + 2080) = v303;
     NgxRoutine_430(v303, v304 - v303);
-    v297 = v370;
-    v298 = v371;
+    v297 = v370_.v370;
+    v298 = v370_.v371;
   }
   *(_QWORD*)(a1 + 2072) = v297;
-  v305 = v372;
+  v305 = v370_.v372;
   v306 = *(__int64**)(a1 + 2104);
   *(_QWORD*)(a1 + 2080) = v298;
-  v371 = nullptr;
-  v372 = 0;
-  v370 = nullptr;
+  v370_.v371 = nullptr;
+  v370_.v372 = 0;
+  v370_.v370 = nullptr;
   *(_QWORD*)(a1 + 2088) = v305;
-  *(_BYTE*)(a1 + 2096) = v373;
+  *(_BYTE*)(a1 + 2096) = v370_.v373;
   if (v306 != nullptr) {
     v307 = *(_QWORD*)(a1 + 2120);
     *(_QWORD*)(a1 + 2112) = v306;
     NgxRoutine_430(v306, v307 - (_QWORD)v306);
-    v306 = v370;
+    v306 = v370_.v370;
   }
   v308 = v374;
   v309 = v375;
@@ -2135,8 +2137,8 @@ __int64 nvidia_dlss_rel_source_features_dlaa_72b20(__int64 a1, unsigned int a2,
   v376 = 0;
   *(_QWORD*)(a1 + 2120) = v310;
   if (v306 != nullptr) {
-    v371 = v306;
-    NgxRoutine_430(v306, v372 - (_QWORD)v306);
+    v370_.v371 = v306;
+    NgxRoutine_430(v306, v370_.v372 - (_QWORD)v306);
   }
   NgxRoutine_430(v296, 24);
   v311 = *(_QWORD*)(a1 + 2056);

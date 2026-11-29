@@ -263,8 +263,10 @@ __int64 game_map_anonymous_TrickEntity_TryRepair(__int64 a1, __int64 a2,
   unsigned int v8;
   __int64 v9;
   __int64 v10;
-  _QWORD v11[4];
-  _QWORD* v12;
+  struct {
+    _QWORD v11[4];
+    _QWORD* v12;
+  } v11_;
 
   if (a3 == nullptr) {
     return 0;
@@ -277,21 +279,21 @@ __int64 game_map_anonymous_TrickEntity_TryRepair(__int64 a1, __int64 a2,
   v8 = (*(__int64 (**)(_WORD*))(*(_QWORD*)a3 + 160LL))(a3);
   (*(void (**)(_WORD*, _QWORD))(*(_QWORD*)a3 + 312LL))(a3, v8);
   (*(void (**)(_WORD*))(*(_QWORD*)a3 + 408LL))(a3);
-  v11[0] = GameData_1f9b498;
-  v11[1] = a2;
+  v11_.v11[0] = GameData_1f9b498;
+  v11_.v11[1] = a2;
   v9 = *(_QWORD*)a3;
-  v12 = v11;
-  (*(void (**)(_WORD*, _QWORD*))(v9 + 672))(a3, v11);
-  if (v12 == v11) {
+  v11_.v12 = v11_.v11;
+  (*(void (**)(_WORD*, _QWORD*))(v9 + 672))(a3, v11_.v11);
+  if (v11_.v12 == v11_.v11) {
     v10 = 32;
   }
   else {
-    if (v12 == nullptr) {
+    if (v11_.v12 == nullptr) {
       goto LABEL_10;
     }
     v10 = 40;
   }
-  (*(void (**)(__int64))(*v12 + v10))((__int64)v12);
+  (*(void (**)(__int64))(*v11_.v12 + v10))((__int64)v11_.v12);
 LABEL_10:
   if (GameData_21d9958 == 0) {
     GameRoutine_7d5160(*(_QWORD*)(*GameData_212cfb8[0] + 16), 1);
@@ -2936,6 +2938,7 @@ __int64 TrickEntity_7d1340(__int64 a1, __int64 a2)
   struct {
     unsigned __int64 v12[31];
     int v13;
+    char gapFC_[212];
   } v12_;
   const char* v14;
 

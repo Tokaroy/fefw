@@ -113,17 +113,19 @@ _QWORD* snd_se_GetPos(__int64 a1, _QWORD* a2)
   __int64 v6;
   _QWORD* result;
   __int64 v8;
-  __int64 v9;
-  __int64 v10;
-  unsigned int v11;
+  struct {
+    __int64 v9;
+    __int64 v10;
+    unsigned int v11;
+  } v9_;
 
-  v11 = 0;
-  v9 = GameData_212e2d8 + 16;
-  v10 = 0;
-  snd_getPosition(a1, &v9);
-  *a2 = v10;
+  v9_.v11 = 0;
+  v9_.v9 = GameData_212e2d8 + 16;
+  v9_.v10 = 0;
+  snd_getPosition(a1, &v9_.v9);
+  *a2 = v9_.v10;
   v3 = *(_OWORD*)a2;
-  *((_QWORD*)&v3 + 1) = v11;
+  *((_QWORD*)&v3 + 1) = v9_.v11;
   *(_OWORD*)a2 = v3;
   v4 = *as_g_script_manager_ptr;
   v5 = *(

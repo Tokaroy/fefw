@@ -1053,7 +1053,7 @@ _QWORD* game_facility_SceneObject_LoadAssetImpl_lambda0_Clone(__int64 a1)
 LABEL_3:
   if (v8 == a1 + 64) {
     v3[12] = v3 + 8;
-    (*(void (**)(__int64))(*(_QWORD*)v8 + 24LL))(v8);
+    (*(void (**)(__int64, _QWORD))(*(_QWORD*)v8 + 24LL))(v8, (_QWORD)(v3 + 8));
   }
   else {
     v3[12] = (*(__int64 (**)(__int64))(*(_QWORD*)v8 + 16LL))(v8);
@@ -1207,20 +1207,18 @@ __int64 game_facility_SceneObject_LoadAssetImpl_lambda0_Invoke(_QWORD* a1)
   struct {
     _QWORD v72[2];
     char* v73;
-  } v72_;
-  struct {
     __int64 v74;
     __int64 v75;
-  } v74_;
-  struct {
     __int64 v76;
     __int64 v77;
-  } v76_;
+    char gap16_[8];
+    char gap64_[80];
+  } v72_;
 
   v1 = a1[2];
-  LODWORD(v76_.v76) = 0;
+  LODWORD(v72_.v76) = 0;
   v3 = CharacterTrailModule_d3d1c0_alt1(*(_QWORD*)(v1 + 8), v1 + 136,
-                                        (unsigned int*)&v76_.v76);
+                                        (unsigned int*)&v72_.v76);
   v4 = *(_QWORD*)(v1 + 8);
   nn_os_LockMutex_alt1((__int64)GameData_212df28);
   v5 = fw_memory_HeapManager_Allocate_alt1(
@@ -1280,8 +1278,8 @@ __int64 game_facility_SceneObject_LoadAssetImpl_lambda0_Invoke(_QWORD* a1)
   v13 = *(_QWORD*)(v4 + 504);
   v12 = *(_QWORD*)(v4 + 512);
   v14 = v12;
-  LODWORD(v76_.v76) = v11;
-  v76_.v77 = v6;
+  LODWORD(v72_.v76) = v11;
+  v72_.v77 = v6;
   while (v14 != v13) {
     v15 = *(_DWORD*)(v14 - 16);
     v14 -= 16;
@@ -1307,7 +1305,7 @@ __int64 game_facility_SceneObject_LoadAssetImpl_lambda0_Invoke(_QWORD* a1)
           *(_QWORD*)fw_memory_g_heap_manager_ptr + v17, v13);
     }
   }
-  GameRoutine_98f140_alt1((__int64*)(v4 + 504), &v76_.v76);
+  GameRoutine_98f140_alt1((__int64*)(v4 + 504), &v72_.v76);
   if ((*(_BYTE*)(v6 + 16) & 1) == 0) {
   LABEL_16:
     *(_BYTE*)(v6 + 16) = 1;
@@ -1480,10 +1478,10 @@ LABEL_54:
   v60 = *(unsigned __int16*)(v58 + 56);
   v59 = (unsigned __int16*)(v58 + 56);
   if (v60 != 0) {
-    game_13d2c60((void*)(&v76_.v76), v59);
-    v61 = v76_.v76;
-    v62 = v76_.v77;
-    if (v76_.v76 != v76_.v77) {
+    game_13d2c60((void*)(&v72_.v76), v59);
+    v61 = v72_.v76;
+    v62 = v72_.v77;
+    if (v72_.v76 != v72_.v77) {
       while (1) {
         v63 = *(const char**)(*(_QWORD*)v61 + 8LL);
         v64 = strlen_alt1(v63);
@@ -1514,11 +1512,11 @@ LABEL_54:
         memmove_alt1((__int64)v66, (__int64)v63, v65);
       LABEL_78:
         v66[v65] = 0;
-        SceneEffectManager_1950ce0_alt1((void*)(&v74_.v74), (__int64)v72_.v72,
+        SceneEffectManager_1950ce0_alt1((void*)(&v72_.v74), (__int64)v72_.v72,
                                         v1, 2u);
-        v68 = v74_.v75;
-        if (v74_.v75 != 0 &&
-            atomic_fetch_add((atomic_ullong* volatile)(v74_.v75 + 8),
+        v68 = v72_.v75;
+        if (v72_.v75 != 0 &&
+            atomic_fetch_add((atomic_ullong* volatile)(v72_.v75 + 8),
                              0xFFFFFFFFFFFFFFFFLL) == 0) {
           (*(void (**)(__int64))(*(_QWORD*)v68 + 16LL))(v68);
           std___1___shared_weak_count___release_weak_alt1(v68);
@@ -1541,13 +1539,13 @@ LABEL_54:
         }
         v61 += 8;
         if (v61 == v62) {
-          v61 = v76_.v76;
+          v61 = v72_.v76;
           break;
         }
       }
     }
     if (v61 != 0) {
-      v76_.v77 = v61;
+      v72_.v77 = v61;
       v70 = 128;
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
         v70 = 56;
@@ -1558,9 +1556,9 @@ LABEL_54:
   }
   result = a1[12];
   if (result != 0) {
-    v76_.v76 = v1;
+    v72_.v76 = v1;
     return (*(__int64 (**)(__int64, __int64*))(*(_QWORD*)result + 48LL))(
-        result, &v76_.v76);
+        result, &v72_.v76);
   }
   return result;
 }

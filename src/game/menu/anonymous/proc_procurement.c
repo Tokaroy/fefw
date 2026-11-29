@@ -17,6 +17,11 @@ __int64 ProcProcurement_Unknown128(__int64 a1);
 
 __int64 ProcProcurement_Unknown128(__int64 a1)
 {
+  struct {
+    __int64* v13;
+    __int64* v14;
+    __int64 v15;
+  } v13_;
   _QWORD* v2;
   __int64 v3;
   __int64 v4;
@@ -28,9 +33,6 @@ __int64 ProcProcurement_Unknown128(__int64 a1)
   __int64 v10;
   __int64 v11;
   __int64 v12;
-  __int64* v13;
-  __int64* v14;
-  __int64 v15;
 
   v2 = (_QWORD*)fw_memory_g_heap_manager_ptr;
   v3 = fw_memory_HeapManager_Allocate(*(_QWORD*)fw_memory_g_heap_manager_ptr,
@@ -55,14 +57,15 @@ __int64 ProcProcurement_Unknown128(__int64 a1)
   }
   *(_QWORD*)(v3 + 8) = a1;
   *(_QWORD*)(a1 + 344) = v3;
-  v14 = nullptr;
-  v15 = 0;
-  v13 = nullptr;
+  v13_.v14 = nullptr;
+  v13_.v15 = 0;
+  v13_.v13 = nullptr;
   v5 = (_QWORD*)GameData_212c7b0[0];
-  result = GameSubquestData_125abc0(*(_QWORD*)GameData_212c7b0[0], &v13, 1);
-  v7 = v13;
-  v8 = v14;
-  if (v13 != v14) {
+  result =
+      GameSubquestData_125abc0(*(_QWORD*)GameData_212c7b0[0], &v13_.v13, 1);
+  v7 = v13_.v13;
+  v8 = v13_.v14;
+  if (v13_.v13 != v13_.v14) {
     do {
       v9 = *v7++;
       GameSubquestData_125c0c0(*v5, v9);
@@ -73,11 +76,11 @@ __int64 ProcProcurement_Unknown128(__int64 a1)
       *(_QWORD*)(v10 + 144) = GameData_20e5c58;
       result = GameRoutine_16e0c00(a1, v10);
     } while (v7 != v8);
-    v7 = v13;
+    v7 = v13_.v13;
   }
   if (v7 != nullptr) {
     v11 = *v2;
-    v14 = v7;
+    v13_.v14 = v7;
     v12 = 128;
     if (*(_QWORD*)(v11 + 200) == 0) {
       v12 = 56;

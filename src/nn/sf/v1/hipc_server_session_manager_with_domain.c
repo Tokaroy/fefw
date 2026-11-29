@@ -87,28 +87,30 @@ nn_sf_hipc_server_v1_HipcServerSessionManagerWithDomain_HipcManagerImpl_CloneCur
   int v13;
   __int64 result;
   int v15;
-  _QWORD v16[2];
-  __int64 v17;
+  struct {
+    _QWORD v16[2];
+    __int64 v17;
+  } v16_;
 
   v3 = *(_QWORD*)(a1 + 8);
   v5 = *(void (****)(_QWORD))(v3 + 112);
-  v16[0] = v5;
+  v16_.v16[0] = v5;
   if (v5 == nullptr) {
     return 251915;
   }
   (**v5)(v5);
   v8 = *(_QWORD*)(v3 + 120);
-  v17 = 0;
-  v16[1] = v8;
-  v15 = nn_sf_hipc_CreateSession_plt((char*)&v17 + 4, &v17);
+  v16_.v17 = 0;
+  v16_.v16[1] = v8;
+  v15 = nn_sf_hipc_CreateSession_plt((char*)&v16_.v17 + 4, &v16_.v17);
   if (v15 != 0) {
   LABEL_11:
     nn_diag_detail_AbortImpl_plt_858db0(&v15);
     __udf(0);
   }
-  v9 = HIDWORD(v17);
+  v9 = HIDWORD(v16_.v17);
   v10 = (*(__int64 (**)(__int64, _QWORD*, __int64))(*(_QWORD*)a3 + 8LL))(
-      a3, v16, *(_QWORD*)(a1 + 8) + 128LL);
+      a3, v16_.v16, *(_QWORD*)(a1 + 8) + 128LL);
   if (v10 == 0) {
     v15 = 52235;
     nn_diag_detail_AbortImpl_plt_858db0(&v15);
@@ -122,15 +124,15 @@ nn_sf_hipc_server_v1_HipcServerSessionManagerWithDomain_HipcManagerImpl_CloneCur
   nn_sf_hipc_server_v1_detail_HipcAllInOneServerManagerBase_DoRegisterServerSessionToWait_plt(
       a3, v11);
   v12 = *a2;
-  *a2 = v17;
+  *a2 = v16_.v17;
   v13 = *((unsigned __int8*)a2 + 4);
   *((_BYTE*)a2 + 4) = 1;
   if (v13 == 1) {
     nn_os_CloseNativeHandle_plt(v12);
   }
-  result = v16[0];
-  if (v16[0] != 0) {
-    (*(void (**)(_QWORD))(*(_QWORD*)v16[0] + 8LL))(v16[0]);
+  result = v16_.v16[0];
+  if (v16_.v16[0] != 0) {
+    (*(void (**)(_QWORD))(*(_QWORD*)v16_.v16[0] + 8LL))(v16_.v16[0]);
     return 0;
   }
   return result;
@@ -207,8 +209,10 @@ nn_sf_hipc_server_v1_HipcServerSessionManagerWithDomain_HipcManagerImpl_CopyFrom
   __int64 v13;
   int v14;
   int v16;
-  _QWORD v17[2];
-  __int64 v18;
+  struct {
+    _QWORD v17[2];
+    __int64 v18;
+  } v17_;
 
   v3 = a1[1];
   v5 = 251403;
@@ -217,21 +221,21 @@ nn_sf_hipc_server_v1_HipcServerSessionManagerWithDomain_HipcManagerImpl_CopyFrom
     return v5;
   }
   (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64, _QWORD))(
-      *(_QWORD*)(v6 + 8) + 32LL))((void*)v17, v6 + 8, a3);
-  if (v17[0] == 0) {
+      *(_QWORD*)(v6 + 8) + 32LL))((void*)v17_.v17, v6 + 8, a3);
+  if (v17_.v17[0] == 0) {
     return 251915;
   }
-  v18 = 0;
-  v16 = nn_sf_hipc_CreateSession_plt((char*)&v18 + 4, &v18);
+  v17_.v18 = 0;
+  v16 = nn_sf_hipc_CreateSession_plt((char*)&v17_.v18 + 4, &v17_.v18);
   if (v16 != 0) {
   LABEL_16:
     nn_diag_detail_AbortImpl_plt_858db0(&v16);
     __udf(0);
   }
   v9 = *a1;
-  v10 = HIDWORD(v18);
+  v10 = HIDWORD(v17_.v18);
   v11 = (*(__int64 (**)(_QWORD, _QWORD*, __int64))(*(_QWORD*)*a1 + 8LL))(
-      *a1, v17, a1[1] + 128LL);
+      *a1, v17_.v17, a1[1] + 128LL);
   if (v11 == 0) {
     v16 = 52235;
     nn_diag_detail_AbortImpl_plt_858db0(&v16);
@@ -245,14 +249,14 @@ nn_sf_hipc_server_v1_HipcServerSessionManagerWithDomain_HipcManagerImpl_CopyFrom
   nn_sf_hipc_server_v1_detail_HipcAllInOneServerManagerBase_DoRegisterServerSessionToWait_plt(
       v9, v12);
   v13 = *a2;
-  *a2 = v18;
+  *a2 = v17_.v18;
   v14 = *((unsigned __int8*)a2 + 4);
   *((_BYTE*)a2 + 4) = 1;
   if (v14 == 1) {
     nn_os_CloseNativeHandle_plt(v13);
   }
-  if (v17[0] != 0) {
-    (*(void (**)(_QWORD))(*(_QWORD*)v17[0] + 8LL))(v17[0]);
+  if (v17_.v17[0] != 0) {
+    (*(void (**)(_QWORD))(*(_QWORD*)v17_.v17[0] + 8LL))(v17_.v17[0]);
   }
   return 0;
 }

@@ -85,8 +85,10 @@ FacilityDialogueFile_196e2b0(PSEUDO_X8 x8_, __int64 a1, __int64 a2, __int64 a3)
   int v35;
   unsigned int v36;
   _QWORD v37[3];
-  _QWORD v38[2];
-  __int64 v39;
+  struct {
+    _QWORD v38[2];
+    __int64 v39;
+  } v38_;
 
   result = 0;
   if (a2 != 0 && a3 != 0) {
@@ -135,17 +137,17 @@ FacilityDialogueFile_196e2b0(PSEUDO_X8 x8_, __int64 a1, __int64 a2, __int64 a3)
   LABEL_5:
     v11 = *(_QWORD*)(a2 + 24);
     v12 = *(_QWORD*)(a3 + 24);
-    v38[0] = 0;
-    v38[1] = a2;
+    v38_.v38[0] = 0;
+    v38_.v38[1] = a2;
     v37[0] = 0;
     v37[1] = a3;
     v13 = *(_QWORD*)(*(_QWORD*)(v12 + 1784) + 272LL);
-    v39 = *(_QWORD*)(*(_QWORD*)(v11 + 1784) + 272LL);
+    v38_.v39 = *(_QWORD*)(*(_QWORD*)(v11 + 1784) + 272LL);
     v37[2] = v13;
-    v14 = v39 == 0 || v13 == 0;
+    v14 = v38_.v39 == 0 || v13 == 0;
     if (v14 ||
         (v15 = *(_QWORD*)(game_GameModeData_instance_ + 128),
-         ((v16 = GameReliance_8e17a0(v15, v38, v37)) & 0x80000000) != 0)) {
+         ((v16 = GameReliance_8e17a0(v15, v38_.v38, v37)) & 0x80000000) != 0)) {
       v17 = &game_GameReliance_Impl_Data_vtable_ptr;
       if (GameData_2166cf2 == 0) {
       LABEL_11:

@@ -243,7 +243,8 @@ __int64 cuda_driver_db0e0_alt1(int*, _QWORD*,
                                __int64) __asm__("cuda_driver_db0e0");
 __int64 cuda_driver_ef110_alt1(__int64,
                                unsigned int) __asm__("cuda_driver_ef110");
-__int64 cuda_driver_helpers_1b7b30(__int64, __int64, __int64);
+__int64 cuda_driver_helpers_1b7b30(__int64, __int64, __int64, __int64,
+                                   unsigned int);
 __int64 cuda_driver_helpers_1db770(__int64 result, _QWORD*);
 __int64 cuda_driver_helpers_1db780(__int64 result, _QWORD*);
 __int64 cuda_driver_helpers_1db7c0(__int64);
@@ -953,8 +954,8 @@ __int64 cuda_driver_da010(__int64 a1, __int128* a2, __int64 a3)
   if (*(_DWORD*)(a1 + 4) == 0) {
     *(_WORD*)((char*)&v16_.v17 + 5) = 257;
     v12 = CudaDriverRoutine_98340(a3);
-    if ((unsigned int)cuda_driver_helpers_1b7b30(v12, (__int64)v16_.v16, 0) !=
-        0) {
+    if ((unsigned int)cuda_driver_helpers_1b7b30(v12, (__int64)v16_.v16, 0,
+                                                 v16_.v16[7], 5) != 0) {
       return 1;
     }
     if (*((_QWORD*)&v16_.v17 + 1) != *(_QWORD*)(*(_QWORD*)(a1 + 800) + 16LL)) {
@@ -6537,17 +6538,19 @@ __int64 cuda_driver_e9340(__int64 a1, __int64 a2, __int64 a3)
 __int64 cuda_driver_ea5c0(__int64 result)
 {
   __int128 v1;
-  int v2;
-  __int64 v3;
+  struct {
+    int v2;
+    __int64 v3;
+  } v2_;
   __int128 v4;
 
   if (*(_DWORD*)((char*)((_UNKNOWN*)0x108LL) +
                  (_QWORD)CudaDriverData_1432140) != 0) {
     v1 = *(_OWORD*)(result + 4464);
-    v3 = result;
-    v2 = 40;
+    v2_.v3 = result;
+    v2_.v2 = 40;
     v4 = v1;
-    return cuda_driver_20b420(2u, 0x42u, (__int64)&v2);
+    return cuda_driver_20b420(2u, 0x42u, (__int64)&v2_.v2);
   }
   return result;
 }

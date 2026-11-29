@@ -79,8 +79,10 @@ __int64 game_zview_CharacterLoadCostCalculator_collectCharaPolygon(
   __int64 v49;
   float32x4_t v50;
   int v51;
-  _QWORD v52[2];
-  __int64 v53;
+  struct {
+    _QWORD v52[2];
+    __int64 v53;
+  } v52_;
   _QWORD* v54;
 
   *(_QWORD*)&a3 = 0;
@@ -262,25 +264,25 @@ LABEL_16:
         v37 = 3;
       LABEL_43:
         v51 = 0;
-        v52[0] = GameData_20ab5c0;
-        v52[1] = &v51;
-        v54 = v52;
-        v53 = v37 | 0x100000000LL;
-        CharacterBuilder_1083e90(v36, v52, a3);
-        if (v54 == v52) {
+        v52_.v52[0] = GameData_20ab5c0;
+        v52_.v52[1] = &v51;
+        v54 = v52_.v52;
+        v52_.v53 = v37 | 0x100000000LL;
+        CharacterBuilder_1083e90(v36, v52_.v52, a3);
+        if (v54 == v52_.v52) {
           v39 = 32;
         }
         else {
           if (v54 == nullptr) {
           LABEL_52:
             v51 = 0;
-            v52[0] = GameData_20ab5c0;
-            v52[1] = &v51;
-            v54 = v52;
-            v53 = (v37 + 1) | 0x100000000LL;
-            CharacterBuilder_1083e90(v36, v52, v38);
+            v52_.v52[0] = GameData_20ab5c0;
+            v52_.v52[1] = &v51;
+            v54 = v52_.v52;
+            v52_.v53 = (v37 + 1) | 0x100000000LL;
+            CharacterBuilder_1083e90(v36, v52_.v52, v38);
             result = (__int64)v54;
-            if (v54 == v52) {
+            if (v54 == v52_.v52) {
               v41 = 32;
             }
             else {
@@ -300,13 +302,13 @@ LABEL_16:
   }
 LABEL_47:
   v51 = 0;
-  v53 = v33;
-  v52[0] = GameData_20ab5c0;
-  v52[1] = &v51;
-  v54 = v52;
-  CharacterBuilder_1083e90(a2, v52, a3);
+  v52_.v53 = v33;
+  v52_.v52[0] = GameData_20ab5c0;
+  v52_.v52[1] = &v51;
+  v54 = v52_.v52;
+  CharacterBuilder_1083e90(a2, v52_.v52, a3);
   result = (__int64)v54;
-  if (v54 == v52) {
+  if (v54 == v52_.v52) {
     v40 = 32;
   }
   else {

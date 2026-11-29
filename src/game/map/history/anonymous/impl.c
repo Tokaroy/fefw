@@ -117,8 +117,10 @@ __int64 game_map_history_anonymous_Impl_RegisterAll(_QWORD* a1, __int64 a2)
   __int64 v7;
   __int64 v8;
   __int64 v9;
-  _QWORD v10[4];
-  _QWORD* v11;
+  struct {
+    _QWORD v10[4];
+    _QWORD* v11;
+  } v10_;
 
   v2 = a1;
   if (*((_BYTE*)a1 + 8) == 0) {
@@ -133,29 +135,29 @@ __int64 game_map_history_anonymous_Impl_RegisterAll(_QWORD* a1, __int64 a2)
       *((_BYTE*)v2 + 8) = 1;
       goto LABEL_14;
     }
-    a1 = v10;
-    v10[0] = GameData_2021b68;
-    v10[1] = game_script_map_obj_g_object_records;
-    v11 = v10;
+    a1 = v10_.v10;
+    v10_.v10[0] = GameData_2021b68;
+    v10_.v10[1] = game_script_map_obj_g_object_records;
+    v10_.v11 = v10_.v10;
     v5 = *(_QWORD*)GameData_21ec7c8;
     v6 = *(_QWORD*)(GameData_21ec7c8 + 8);
     if (*(_QWORD*)GameData_21ec7c8 == v6) {
       goto LABEL_10;
     }
     do {
-      if (v11 == nullptr) {
+      if (v10_.v11 == nullptr) {
         GameRoutine_60a310(0, a2);
       }
-      (*(void (**)(_QWORD*, __int64))(*v11 + 48LL))(v11, v5);
+      (*(void (**)(_QWORD*, __int64))(*v10_.v11 + 48LL))(v10_.v11, v5);
       v5 += 176;
     } while (v5 != v6);
-    a1 = v11;
-    if (v11 == v10) {
+    a1 = v10_.v11;
+    if (v10_.v11 == v10_.v10) {
     LABEL_10:
       v7 = 32;
     }
     else {
-      if (v11 == nullptr) {
+      if (v10_.v11 == nullptr) {
       LABEL_12:
         *(_DWORD*)(v4 + 112) = (*(_QWORD*)(v4 + 16) - *(_QWORD*)(v4 + 8)) >> 5;
         goto LABEL_13;
@@ -328,8 +330,10 @@ void Impl_12439e0(__int64 a1, __int64 a2, unsigned int a3)
   unsigned __int64 v57;
   __int64 v58;
   __int64 v59;
-  unsigned __int64 v60[2];
-  __int64 v61;
+  struct {
+    unsigned __int64 v60[2];
+    __int64 v61;
+  } v60_;
 
   if (a3 < 2) {
     v6 = 0;
@@ -357,8 +361,8 @@ void Impl_12439e0(__int64 a1, __int64 a2, unsigned int a3)
     for (i = 0; i != v14; ++i) {
       v17 = *(int*)(a2 + 20);
       v18 = *(_QWORD*)(a2 + 8);
-      v60[0] = 0;
-      v60[1] = (unsigned __int64)&GameData_1a9f09e;
+      v60_.v60[0] = 0;
+      v60_.v60[1] = (unsigned __int64)&GameData_1a9f09e;
       v19 = v17 + 11;
       *(_DWORD*)(a2 + 20) = v17 + 1;
       v20 = *(unsigned __int8*)(v18 + v17);
@@ -376,7 +380,7 @@ void Impl_12439e0(__int64 a1, __int64 a2, unsigned int a3)
       v26 = v25 | ((unsigned __int64)*(unsigned __int8*)(v18 + v17 + 6) << 48);
       *(_DWORD*)(a2 + 20) = v17 + 8;
       v27 = v26 | ((unsigned __int64)*(unsigned __int8*)(v18 + v17 + 7) << 56);
-      v60[0] = v27;
+      v60_.v60[0] = v27;
       *(_DWORD*)(a2 + 20) = v17 + 9;
       v28 = *(unsigned __int8*)(v18 + v17 + 8);
       *(_DWORD*)(a2 + 20) = v17 + 10;
@@ -427,7 +431,7 @@ void Impl_12439e0(__int64 a1, __int64 a2, unsigned int a3)
                   LABEL_31:
                     v40 = v37;
                     v41 = game_GameVariableTable_Find_alt1(*(_QWORD**)(v7 + 48),
-                                                           v60);
+                                                           v60_.v60);
                     if (v41 != 0) {
                       v42 = v40;
                       v43 = v41;
@@ -441,13 +445,13 @@ void Impl_12439e0(__int64 a1, __int64 a2, unsigned int a3)
                         }
                         v46 = *(_QWORD*)(v43 + 88);
                         for (j = *(_QWORD*)(v43 + 96); v46 != j; v46 += 48) {
-                          v61 = v43;
+                          v60_.v61 = v43;
                           v47 = *(_QWORD*)(v46 + 32);
                           if (v47 == 0) {
                             GameRoutine_60a310_alt1();
                           }
-                          (*(void (**)(__int64, __int64*))(*(_QWORD*)v47 +
-                                                           48LL))(v47, &v61);
+                          (*(void (**)(__int64, __int64*))(
+                              *(_QWORD*)v47 + 48LL))(v47, &v60_.v61);
                         }
                       }
                     }
@@ -472,7 +476,7 @@ void Impl_12439e0(__int64 a1, __int64 a2, unsigned int a3)
       v49 = *(_QWORD**)(a1 + 16);
       v48 = *(_QWORD*)(a1 + 24);
       if ((unsigned __int64)v49 < v48) {
-        *v49 = v60[0];
+        *v49 = v60_.v60[0];
         v16 = (__int64)(v49 + 1);
       }
       else {
@@ -505,7 +509,7 @@ void Impl_12439e0(__int64 a1, __int64 a2, unsigned int a3)
         }
         v57 = v56 + 8 * v55;
         v58 = v56 + v51 - 8 * v52;
-        *(_QWORD*)(v56 + v51) = v60[0];
+        *(_QWORD*)(v56 + v51) = v60_.v60[0];
         v16 = v56 + v51 + 8;
         memcpy_alt1(v58, v50, v51);
         *(_QWORD*)(a1 + 8) = v58;

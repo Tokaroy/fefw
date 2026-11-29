@@ -3244,10 +3244,12 @@ void game_evt_demo_11ca3a0(__int64 a1)
                             LANES128_OF(vextq_s8(v35, v35, 8u)).n128_u64[0]),
                   COERCE_AS(float32x2_t, LANES128(v35).n128_u64[0])))
               .n64_u64[0];
-      if (LANES64_OF(
-              vpadd_f32(COERCE_AS(float32x2_t, LANES128(v35).n128_u64[0]),
-                        COERCE_AS(float32x2_t, LANES128(v35).n128_u64[0])))
-              .n64_f32[0] != 0.0) {
+      if (__builtin_islessgreater(
+              LANES64_OF(
+                  vpadd_f32(COERCE_AS(float32x2_t, LANES128(v35).n128_u64[0]),
+                            COERCE_AS(float32x2_t, LANES128(v35).n128_u64[0])))
+                  .n64_f32[0],
+              0.0)) {
         LANES128(v33[19]).n128_u32[0] = LANES128(v29).n128_u32[0];
         LANES128(v33[19]).n128_u32[1] = v30;
         v36 = v33[19];
@@ -3269,7 +3271,7 @@ void game_evt_demo_11ca3a0(__int64 a1)
               vpadd_f32(COERCE_AS(float32x2_t, LANES128(v38).n128_u64[0]),
                         COERCE_AS(float32x2_t, LANES128(v38).n128_u64[0])))
               .n64_u64[0];
-      if (LANES64(v39).n64_f32[0] != 0.0) {
+      if (__builtin_islessgreater(LANES64(v39).n64_f32[0], 0.0)) {
         LANES128(v33[20]).n128_u32[0] = 0;
         LANES128(v33[20]).n128_u32[1] = v54;
         v33[20] = COERCE_AS(float32x4_t, LANES128(v33[20]).n128_u64[0]);
@@ -3309,10 +3311,12 @@ void game_evt_demo_11ca3a0(__int64 a1)
                             LANES128_OF(vextq_s8(v52, v52, 8u)).n128_u64[0]),
                   COERCE_AS(float32x2_t, LANES128(v52).n128_u64[0])))
               .n64_u64[0];
-      if (LANES64_OF(
-              vpadd_f32(COERCE_AS(float32x2_t, LANES128(v52).n128_u64[0]),
-                        COERCE_AS(float32x2_t, LANES128(v52).n128_u64[0])))
-              .n64_f32[0] != 0.0) {
+      if (__builtin_islessgreater(
+              LANES64_OF(
+                  vpadd_f32(COERCE_AS(float32x2_t, LANES128(v52).n128_u64[0]),
+                            COERCE_AS(float32x2_t, LANES128(v52).n128_u64[0])))
+                  .n64_f32[0],
+              0.0)) {
         LANES128(v33[22]).n128_u32[0] = LANES64(v39).n64_u32[0];
         LANES128(v33[22]).n128_u32[1] = LANES64(v39).n64_u32[0];
         v53 = v33[22];

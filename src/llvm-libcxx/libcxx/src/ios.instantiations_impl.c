@@ -395,8 +395,10 @@ _QWORD* std___1_basic_ostream_seekp_7ee168(__int64 a1, __int64 a2, __int64 a3,
   __int64 v19;
   char* v20;
   __int64 v21;
-  _BYTE v23[16];
-  __int64 v24;
+  struct {
+    _BYTE v23[16];
+    __int64 v24;
+  } v23_;
   __int64 v25;
   __int64 v26;
 
@@ -405,13 +407,13 @@ _QWORD* std___1_basic_ostream_seekp_7ee168(__int64 a1, __int64 a2, __int64 a3,
   v12 = v11;
   SdkRoutine_87ce80(&a9);
   _Unwind_Resume_plt_alt1(v12);
-  v24 = v9;
+  v23_.v24 = v9;
   v25 = v13;
   v26 = v12;
   v15 = v14;
   v17 = v16;
   v19 = v18;
-  SdkRoutine_87ce70(v23, v14);
+  SdkRoutine_87ce70(v23_.v23, v14);
   v20 = (char*)v15 + *(_QWORD*)(*v15 - 24LL);
   if ((v20[32] & 5) == 0) {
     (*(void (**)(_QWORD, __int64, _QWORD, __int64))(
@@ -420,7 +422,7 @@ _QWORD* std___1_basic_ostream_seekp_7ee168(__int64 a1, __int64 a2, __int64 a3,
       std___1_ios_base_clear_plt();
     }
   }
-  SdkRoutine_87ce80(v23);
+  SdkRoutine_87ce80(v23_.v23);
   return v15;
 }
 
@@ -767,16 +769,18 @@ __int64 ios_instantiations_7f3b6c(__int64 a1, __int64 a2, __int64 a3,
   __int64 v43;
   __int64 v44;
   char v45[8];
-  __int64 v46;
-  __int64 v47;
-  __int64 v48;
-  __int64 v49;
+  struct {
+    __int64 v46;
+    __int64 v47;
+    __int64 v48;
+    __int64 v49;
+  } v46_;
 
   std___1_locale_Destroy_locale_plt(&a11);
   v13 = _Unwind_Resume_plt(a1);
-  v47 = v11;
-  v48 = v15;
-  v49 = a1;
+  v46_.v47 = v11;
+  v46_.v48 = v15;
+  v46_.v49 = a1;
   v16 = (__int64*)(v14 + 64);
   v17 = v14;
   v18 = v13;
@@ -888,9 +892,9 @@ LABEL_9:
   *(_QWORD*)(v17 + 88) = v41;
   std___1_locale_locale_plt_87cd70(v45, v17 + 8);
   (*(void (**)(__int64, char*))(*(_QWORD*)v18 + 16LL))(v18, v45);
-  std___1_locale_locale_plt_87cd70(&v46, v18 + 8);
+  std___1_locale_locale_plt_87cd70(&v46_.v46, v18 + 8);
   SdkRoutine_87cd80(v18 + 8, v45);
-  std___1_locale_Destroy_locale_plt(&v46);
+  std___1_locale_Destroy_locale_plt(&v46_.v46);
   std___1_locale_Destroy_locale_plt(v45);
   return v18;
 }

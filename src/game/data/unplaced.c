@@ -52,16 +52,18 @@ __int64 game_data_9cf4a0(__int64 a1)
   _QWORD* v15;
   _QWORD* v16;
   __int64 v17;
-  __int64 v19;
-  __int64 v20;
+  struct {
+    __int64 v19;
+    __int64 v20;
+  } v19_;
 
   v2 = fw_memory_HeapManager_Allocate(*(_QWORD*)fw_memory_g_heap_manager_ptr,
                                       1088, 16, 0);
-  v19 = 0;
-  v20 = 0;
-  game_menu_16dcd30(v2, "DeployPoolMenu", &v19, 0);
+  v19_.v19 = 0;
+  v19_.v20 = 0;
+  game_menu_16dcd30(v2, "DeployPoolMenu", &v19_.v19, 0);
   v3 = GameData_212d6a8;
-  v4 = v20;
+  v4 = v19_.v20;
   *(_QWORD*)v2 = GameData_212d6a8 + 2;
   *(_QWORD*)(v2 + 176) = v3 + 143;
   *(_QWORD*)(v2 + 1056) = v3 + 169;
@@ -268,8 +270,10 @@ __int64 game_data_19e13c0(__int64 a1)
   _QWORD* v18;
   _QWORD* v19;
   __int64 v20;
-  __int64 v22;
-  __int64 v23;
+  struct {
+    __int64 v22;
+    __int64 v23;
+  } v22_;
 
   v2 = *(_QWORD*)(*GameData_212c790 + 8);
   v3 = *(_DWORD*)(v2 + 56);
@@ -317,11 +321,11 @@ LABEL_8:
   }
   v15 = fw_memory_HeapManager_Allocate(*(_QWORD*)fw_memory_g_heap_manager_ptr,
                                        1200, 16, 0);
-  v22 = 0;
-  v23 = 0;
-  game_menu_16dcd30(v15, "BelongingMenu", &v22, 0);
+  v22_.v22 = 0;
+  v22_.v23 = 0;
+  game_menu_16dcd30(v15, "BelongingMenu", &v22_.v22, 0);
   v16 = GameData_212d6a8;
-  v17 = v23;
+  v17 = v22_.v23;
   *(_QWORD*)v15 = GameData_212d6a8 + 2;
   *(_QWORD*)(v15 + 176) = v16 + 143;
   *(_QWORD*)(v15 + 1056) = v16 + 169;

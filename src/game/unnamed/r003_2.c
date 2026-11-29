@@ -88,10 +88,14 @@ __int64 GameHr_aa1b50(__int64 a1, unsigned __int64 a2)
     unsigned __int64 v28;
     char* v29;
   } v27_;
-  _QWORD v30[2];
-  char* v31;
-  _QWORD v32[2];
-  __int64 v33;
+  struct {
+    _QWORD v30[2];
+    char* v31;
+  } v30_;
+  struct {
+    _QWORD v32[2];
+    __int64 v33;
+  } v32_;
   struct {
     __int64 v34;
     unsigned __int64 v35;
@@ -100,9 +104,9 @@ __int64 GameHr_aa1b50(__int64 a1, unsigned __int64 a2)
 
   v4 = (_QWORD*)GameData_212bf68;
   v5 = (char*)GameRoutine_651b90(*(_QWORD*)GameData_212bf68, 32, 16, 0);
-  v30[0] = 33;
-  v30[1] = 28;
-  v31 = v5;
+  v30_.v30[0] = 33;
+  v30_.v30[1] = 28;
+  v30_.v31 = v5;
   strcpy(v5, "Contents:/Graphics/Settings/");
   if (a2 >= 0xFFFFFFFFFFFFFFF7LL) {
     GameRoutine_60a1d0(v5);
@@ -139,16 +143,16 @@ __int64 GameHr_aa1b50(__int64 a1, unsigned __int64 a2)
   else {
     v9 = (unsigned __int64)(unsigned __int8)v27_.v27 >> 1;
   }
-  v10 = (_QWORD*)GameRoutine_1a09ce0(v30, v8, v9);
+  v10 = (_QWORD*)GameRoutine_1a09ce0(v30_.v30, v8, v9);
   v12 = v10[1];
   v11 = v10[2];
-  v32[0] = *v10;
-  v32[1] = v12;
-  v33 = v11;
+  v32_.v32[0] = *v10;
+  v32_.v32[1] = v12;
+  v32_.v33 = v11;
   v10[1] = 0;
   v10[2] = 0;
   *v10 = 0;
-  v13 = (__int64*)GameRoutine_1a09ce0(v32, ".set", 4);
+  v13 = (__int64*)GameRoutine_1a09ce0(v32_.v32, ".set", 4);
   v16 = v13[1];
   v15 = (char*)v13[2];
   v34_.v34 = *v13;
@@ -157,12 +161,12 @@ __int64 GameHr_aa1b50(__int64 a1, unsigned __int64 a2)
   v13[1] = 0;
   v13[2] = 0;
   *v13 = 0;
-  if ((v32[0] & 1) != 0 && v33 != 0) {
+  if ((v32_.v32[0] & 1) != 0 && v32_.v33 != 0) {
     v17 = 128;
     if (*(_QWORD*)(*v4 + 200LL) == 0) {
       v17 = 56;
     }
-    GameRoutine_1a0a4e0(*v4 + v17, v33);
+    GameRoutine_1a0a4e0(*v4 + v17, v32_.v33);
   }
   if ((v27_.v27 & 1) != 0 && v27_.v29 != nullptr) {
     v18 = 128;
@@ -171,12 +175,12 @@ __int64 GameHr_aa1b50(__int64 a1, unsigned __int64 a2)
     }
     GameRoutine_1a0a4e0(*v4 + v18, v27_.v29);
   }
-  if ((v30[0] & 1) != 0 && v31 != nullptr) {
+  if ((v30_.v30[0] & 1) != 0 && v30_.v31 != nullptr) {
     v19 = 128;
     if (*(_QWORD*)(*v4 + 200LL) == 0) {
       v19 = 56;
     }
-    GameRoutine_1a0a4e0(*v4 + v19, v31);
+    GameRoutine_1a0a4e0(*v4 + v19, v30_.v31);
   }
   if ((v34_.v34 & 1) != 0) {
     v20 = v34_.v35;

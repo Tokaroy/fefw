@@ -1199,8 +1199,10 @@ void game_facility_IndividualMenu_Run_lambda1_Invoke(__int64 a1, __int64 a2,
     __int64 v12;
     int v13;
   } v12_;
-  __int64 v14;
-  int v15;
+  struct {
+    __int64 v14;
+    int v15;
+  } v14_;
 
   v3 = *a3;
   v4 = game_gmap_GmapClock_instance_ + 8;
@@ -1217,10 +1219,10 @@ void game_facility_IndividualMenu_Run_lambda1_Invoke(__int64 a1, __int64 a2,
   v12_.v13 = v7;
   if (v3 >= 1) {
     do {
-      Dir_70ea50((void*)((__int64)&v14), (__int16*)&v12_.v12, v5);
+      Dir_70ea50((void*)((__int64)&v14_.v14), (__int16*)&v12_.v12, v5);
       --v3;
-      v12_.v12 = v14;
-      v12_.v13 = v15;
+      v12_.v12 = v14_.v14;
+      v12_.v13 = v14_.v15;
     } while (v3 != 0);
   }
   v8 = *(_QWORD*)game_hub_ProgressEventView_instance__ptr[0];

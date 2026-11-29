@@ -181,8 +181,10 @@ __attribute__((swiftcall)) void HPStock_18a1e80(PSEUDO_X8 x8_, __int64 a1,
   __int64 v18;
   __int64 v19;
   __int64 result;
-  __int64 v21;
-  __int64 v22;
+  struct {
+    __int64 v21;
+    __int64 v22;
+  } v21_;
 
   v6 = (_QWORD*)LayoutEx_579160(200, 8);
   v6[1] = 0;
@@ -218,18 +220,18 @@ __attribute__((swiftcall)) void HPStock_18a1e80(PSEUDO_X8 x8_, __int64 a1,
   v7[21] = 0;
   v7[23] = 0;
   v7[24] = 0;
-  v21 = 0;
-  v22 = 0;
+  v21_.v21 = 0;
+  v21_.v22 = 0;
   *v8 = game_gameui_control_HPStock_vtable;
   v7[16] = 0;
   v7[15] = v7 + 16;
   *((_DWORD*)v7 + 44) = 1065353216;
   v13 = *(_QWORD*)(a1 + 80);
   if (v13 != 0 &&
-      (v14 = std___1___shared_weak_count_lock(v13), v22 = v14, v14 != 0)) {
+      (v14 = std___1___shared_weak_count_lock(v13), v21_.v22 = v14, v14 != 0)) {
     v15 = v14;
-    v21 = *(_QWORD*)(a1 + 72);
-    ui_LayoutAccessor_Setup_155dea0(v7 + 12, &v21, a2);
+    v21_.v21 = *(_QWORD*)(a1 + 72);
+    ui_LayoutAccessor_Setup_155dea0(v7 + 12, &v21_.v21, a2);
     if (atomic_fetch_add((atomic_ullong* volatile)(v15 + 8),
                          0xFFFFFFFFFFFFFFFFLL) == 0) {
       (*(void (**)(__int64))(*(_QWORD*)v15 + 16LL))(v15);
@@ -237,7 +239,7 @@ __attribute__((swiftcall)) void HPStock_18a1e80(PSEUDO_X8 x8_, __int64 a1,
     }
   }
   else {
-    ui_LayoutAccessor_Setup_155dea0(v7 + 12, &v21, a2);
+    ui_LayoutAccessor_Setup_155dea0(v7 + 12, &v21_.v21, a2);
   }
   v16 = game_util_Format("Stock%02d", 2);
   LayoutAccessor_1562cf0(v7 + 12, v16);

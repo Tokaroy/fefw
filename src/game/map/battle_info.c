@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 BattleSide_Destructor(_QWORD);
-__int64 GameRoutine_1211e40(void);
+__int64 GameRoutine_1211e40(__int64);
 __int64 GameRoutine_795d20(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_7960a0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_796720(__int64);
@@ -564,20 +564,23 @@ __int64 BattleInfo_790970(__int64 a1, __int64 a2, int a3, int a4)
 __int64 BattleInfo_790a40(__int64 a1, char a2, char a3)
 {
   __int64 v3;
-  _BYTE v6[3];
-  __int16 v7;
-  char v8;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(4))) {
+    _BYTE v6[3];
+    __int16 v7;
+    char v8;
+  } v6_;
   __int16 v9;
   int v10;
 
   v3 = a1 + 0x2000;
-  v6[0] = 0;
+  v6_.v6[0] = 0;
   v10 = 0;
-  v8 = 0;
-  v6[1] = a2;
-  v6[2] = a3;
+  v6_.v8 = 0;
+  v6_.v6[1] = a2;
+  v6_.v6[2] = a3;
   v9 = -1;
-  v7 = 9;
+  v6_.v7 = 9;
   if (*(_BYTE*)(a1 + 11273) != 0) {
     GameRoutine_7992e0_alt1(a1 + 16);
     GameRoutine_7992e0_alt1(a1 + 776);
@@ -589,8 +592,8 @@ __int64 BattleInfo_790a40(__int64 a1, char a2, char a3)
     *(_QWORD*)(a1 + 11282) = 0;
     BattleArea_8b9d00(a1 + 11296);
   }
-  BattleInfo_799880(a1 + 776, (__int64)v6);
-  if ((v7 & 0x100) != 0) {
+  BattleInfo_799880(a1 + 776, (__int64)v6_.v6);
+  if ((v6_.v7 & 0x100) != 0) {
     *(_DWORD*)(a1 + 11276) |= 0x1000u;
   }
   return a1;
@@ -773,8 +776,10 @@ _QWORD* BattleInfo_795b40(_QWORD* result, __int64 a2, _WORD* a3, __int64 a4)
   __int64 v20;
   __int64 i;
   __int64 v22;
-  _QWORD v23[4];
-  _QWORD* v24;
+  struct {
+    _QWORD v23[4];
+    _QWORD* v24;
+  } v23_;
 
   if (*a3 != 0) {
     v5 = result;
@@ -786,17 +791,17 @@ _QWORD* BattleInfo_795b40(_QWORD* result, __int64 a2, _WORD* a3, __int64 a4)
       if (v8 == 0) {
         return result;
       }
-      result = v23;
-      v23[2] = a2;
-      v23[0] = GameData_1f98580;
-      v23[1] = v5;
+      result = v23_.v23;
+      v23_.v23[2] = a2;
+      v23_.v23[0] = GameData_1f98580;
+      v23_.v23[1] = v5;
       v9 = *(_BYTE*)(v8 + 1440);
-      v24 = v23;
+      v23_.v24 = v23_.v23;
       if (v9 < 0) {
         v10 = *(_QWORD*)(v8 + 1400);
         v11 = *(_QWORD*)(v8 + 1392);
         if ((int)((unsigned __int64)(v10 - v11) >> 2) < 1) {
-          result = v23;
+          result = v23_.v23;
         }
         else {
           v12 = 0;
@@ -807,10 +812,11 @@ _QWORD* BattleInfo_795b40(_QWORD* result, __int64 a2, _WORD* a3, __int64 a4)
             if (*(_BYTE*)(*(_QWORD*)(*(_QWORD*)(v15 + 64) +
                                      8LL * (*(_DWORD*)(v11 + v12) & 0xFFF)) +
                           104LL) == 7) {
-              if (v24 == nullptr) {
+              if (v23_.v24 == nullptr) {
                 GameRoutine_60a310(0, a2, a3, a4);
               }
-              (*(void (**)(_QWORD*, __int64))(*v24 + 48LL))(v24, v11 + v12);
+              (*(void (**)(_QWORD*, __int64))(*v23_.v24 + 48LL))(v23_.v24,
+                                                                 v11 + v12);
               v15 = *v14;
               v10 = *(_QWORD*)(v8 + 1400);
               v11 = *(_QWORD*)(v8 + 1392);
@@ -818,9 +824,9 @@ _QWORD* BattleInfo_795b40(_QWORD* result, __int64 a2, _WORD* a3, __int64 a4)
             ++v13;
             v12 += 4;
           } while (v13 < (int)((unsigned __int64)(v10 - v11) >> 2));
-          result = v24;
-          if (v24 != v23) {
-            if (v24 == nullptr) {
+          result = v23_.v24;
+          if (v23_.v24 != v23_.v23) {
+            if (v23_.v24 == nullptr) {
               return result;
             }
             v22 = 40;
@@ -1546,7 +1552,7 @@ __int64 BattleInfo_796a00(__int64 a1)
           result = *(_QWORD*)(v1 + 24);
           if (result != 0) {
             v7 = *(unsigned __int16*)(v4 + 2096);
-            result = GameRoutine_1211e40();
+            result = GameRoutine_1211e40(result);
             v8 = (result + v7) & ~(((int)result + v7) >> 31);
             if (v8 >= 10000) {
               LOWORD(v8) = 10000;
@@ -2548,8 +2554,10 @@ __int64 BattleInfo_797c80(__int64 a1)
   char v13;
   __int64 v14;
   _QWORD v15[2];
-  _QWORD v16[2];
-  __int64 v17;
+  struct {
+    _QWORD v16[2];
+    __int64 v17;
+  } v16_;
 
   if ((*(_BYTE*)(*(_QWORD*)(a1 + 24) + 11276LL) & 1) != 0 ||
       (*(_BYTE*)(a1 + 140) & 1) == 0) {
@@ -2603,20 +2611,20 @@ __int64 BattleInfo_797c80(__int64 a1)
   }
   if ((GameRoutine_ec0f80(v2) & 1) == 0) {
     v11 = *(_QWORD*)(v2 + 392);
-    v16[1] = 0;
-    v17 = 0;
+    v16_.v16[1] = 0;
+    v16_.v17 = 0;
     v15[0] = v2;
     v15[1] = v11;
-    v16[0] = 0;
-    v12 = GameRoutine_97e390(v16, v15);
-    if ((v16[0] & 1) != 0 && v17 != 0) {
+    v16_.v16[0] = 0;
+    v12 = GameRoutine_97e390(v16_.v16, v15);
+    if ((v16_.v16[0] & 1) != 0 && v16_.v17 != 0) {
       v13 = v12;
       v14 = 128;
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
         v14 = 56;
       }
       nn_mem_StandardAllocator_Free(
-          *(_QWORD*)fw_memory_g_heap_manager_ptr + v14, v17);
+          *(_QWORD*)fw_memory_g_heap_manager_ptr + v14, v16_.v17);
       v12 = v13;
     }
     if ((v12 & 1) == 0) {

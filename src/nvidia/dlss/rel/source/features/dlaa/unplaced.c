@@ -3013,10 +3013,12 @@ __int64 nvidia_dlss_rel_source_features_dlaa_76c60(__int64 a1, __int64* a2,
   __int64 v92;
   __int64 v93;
   __int64 result;
-  __int64* v96;
-  __int64* v97;
-  __int64 v98;
-  char v99;
+  struct {
+    __int64* v96;
+    __int64* v97;
+    __int64 v98;
+    char v99;
+  } v96_;
 
   *(_QWORD*)a1 = NgxData_952ae0[0] + 2;
   v16 = *a2;
@@ -3231,24 +3233,24 @@ __int64 nvidia_dlss_rel_source_features_dlaa_76c60(__int64 a1, __int64* a2,
   *(_DWORD*)(a1 + 828) = v83;
   v84 = (_QWORD*)NgxRoutine_420(8);
   *v84 = 0;
-  v96 = nullptr;
-  v97 = nullptr;
-  v98 = 0;
-  v99 = 0;
-  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96, (__int64)v84,
+  v96_.v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v99 = 0;
+  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96_.v96, (__int64)v84,
                                              (__int64)(v84 + 1), 1u);
-  v85 = (__int64)v96;
-  v86 = v97;
-  if (v96 == v97) {
+  v85 = (__int64)v96_.v96;
+  v86 = v96_.v97;
+  if (v96_.v96 == v96_.v97) {
     v90 = 2;
   }
   else {
     v87 = 1;
-    v88 = v96;
+    v88 = v96_.v96;
     do {
       v89 = *v88++;
       v87 *= v89;
-    } while (v88 != v97);
+    } while (v88 != v96_.v97);
     v90 = 2 * v87;
   }
   *(_QWORD*)(a1 + 592) = v90;
@@ -3263,17 +3265,17 @@ __int64 nvidia_dlss_rel_source_features_dlaa_76c60(__int64 a1, __int64* a2,
     v92 = *(_QWORD*)(a1 + 616);
     *(_QWORD*)(a1 + 608) = v91;
     NgxRoutine_430(v91, v92 - v91);
-    v85 = (__int64)v96;
-    v86 = v97;
+    v85 = (__int64)v96_.v96;
+    v86 = v96_.v97;
   }
   *(_QWORD*)(a1 + 600) = v85;
-  v93 = v98;
+  v93 = v96_.v98;
   *(_QWORD*)(a1 + 608) = v86;
-  v97 = nullptr;
-  v98 = 0;
-  v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v96 = nullptr;
   *(_QWORD*)(a1 + 616) = v93;
-  *(_BYTE*)(a1 + 624) = v99;
+  *(_BYTE*)(a1 + 624) = v96_.v99;
   result = NgxRoutine_430(v84, 8);
   *(_QWORD*)(a1 + 584) = a9;
   *(_QWORD*)(a1 + 544) = a8;
@@ -3846,10 +3848,12 @@ __int64 nvidia_dlss_rel_source_features_dlaa_77680(__int64 a1, __int64* a2,
   __int64 v92;
   __int64 v93;
   __int64 result;
-  __int64* v96;
-  __int64* v97;
-  __int64 v98;
-  char v99;
+  struct {
+    __int64* v96;
+    __int64* v97;
+    __int64 v98;
+    char v99;
+  } v96_;
 
   *(_QWORD*)a1 = NgxData_952af0[0] + 2;
   v16 = *a2;
@@ -4064,24 +4068,24 @@ __int64 nvidia_dlss_rel_source_features_dlaa_77680(__int64 a1, __int64* a2,
   *(_DWORD*)(a1 + 828) = v83;
   v84 = (_QWORD*)NgxRoutine_420(8);
   *v84 = 0;
-  v96 = nullptr;
-  v97 = nullptr;
-  v98 = 0;
-  v99 = 0;
-  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96, (__int64)v84,
+  v96_.v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v99 = 0;
+  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96_.v96, (__int64)v84,
                                              (__int64)(v84 + 1), 1u);
-  v85 = (__int64)v96;
-  v86 = v97;
-  if (v96 == v97) {
+  v85 = (__int64)v96_.v96;
+  v86 = v96_.v97;
+  if (v96_.v96 == v96_.v97) {
     v90 = 2;
   }
   else {
     v87 = 1;
-    v88 = v96;
+    v88 = v96_.v96;
     do {
       v89 = *v88++;
       v87 *= v89;
-    } while (v88 != v97);
+    } while (v88 != v96_.v97);
     v90 = 2 * v87;
   }
   *(_QWORD*)(a1 + 592) = v90;
@@ -4096,17 +4100,17 @@ __int64 nvidia_dlss_rel_source_features_dlaa_77680(__int64 a1, __int64* a2,
     v92 = *(_QWORD*)(a1 + 616);
     *(_QWORD*)(a1 + 608) = v91;
     NgxRoutine_430(v91, v92 - v91);
-    v85 = (__int64)v96;
-    v86 = v97;
+    v85 = (__int64)v96_.v96;
+    v86 = v96_.v97;
   }
   *(_QWORD*)(a1 + 600) = v85;
-  v93 = v98;
+  v93 = v96_.v98;
   *(_QWORD*)(a1 + 608) = v86;
-  v97 = nullptr;
-  v98 = 0;
-  v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v96 = nullptr;
   *(_QWORD*)(a1 + 616) = v93;
-  *(_BYTE*)(a1 + 624) = v99;
+  *(_BYTE*)(a1 + 624) = v96_.v99;
   result = NgxRoutine_430(v84, 8);
   *(_QWORD*)(a1 + 584) = a9;
   *(_QWORD*)(a1 + 544) = a8;
@@ -4499,10 +4503,12 @@ __int64 nvidia_dlss_rel_source_features_dlaa_77e80(__int64 a1, __int64* a2,
   __int64 v92;
   __int64 v93;
   __int64 result;
-  __int64* v96;
-  __int64* v97;
-  __int64 v98;
-  char v99;
+  struct {
+    __int64* v96;
+    __int64* v97;
+    __int64 v98;
+    char v99;
+  } v96_;
 
   *(_QWORD*)a1 = NgxData_952af8[0] + 2;
   v16 = *a2;
@@ -4717,24 +4723,24 @@ __int64 nvidia_dlss_rel_source_features_dlaa_77e80(__int64 a1, __int64* a2,
   *(_DWORD*)(a1 + 828) = v83;
   v84 = (_QWORD*)NgxRoutine_420(8);
   *v84 = 0;
-  v96 = nullptr;
-  v97 = nullptr;
-  v98 = 0;
-  v99 = 0;
-  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96, (__int64)v84,
+  v96_.v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v99 = 0;
+  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96_.v96, (__int64)v84,
                                              (__int64)(v84 + 1), 1u);
-  v85 = (__int64)v96;
-  v86 = v97;
-  if (v96 == v97) {
+  v85 = (__int64)v96_.v96;
+  v86 = v96_.v97;
+  if (v96_.v96 == v96_.v97) {
     v90 = 2;
   }
   else {
     v87 = 1;
-    v88 = v96;
+    v88 = v96_.v96;
     do {
       v89 = *v88++;
       v87 *= v89;
-    } while (v88 != v97);
+    } while (v88 != v96_.v97);
     v90 = 2 * v87;
   }
   *(_QWORD*)(a1 + 592) = v90;
@@ -4749,17 +4755,17 @@ __int64 nvidia_dlss_rel_source_features_dlaa_77e80(__int64 a1, __int64* a2,
     v92 = *(_QWORD*)(a1 + 616);
     *(_QWORD*)(a1 + 608) = v91;
     NgxRoutine_430(v91, v92 - v91);
-    v85 = (__int64)v96;
-    v86 = v97;
+    v85 = (__int64)v96_.v96;
+    v86 = v96_.v97;
   }
   *(_QWORD*)(a1 + 600) = v85;
-  v93 = v98;
+  v93 = v96_.v98;
   *(_QWORD*)(a1 + 608) = v86;
-  v97 = nullptr;
-  v98 = 0;
-  v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v96 = nullptr;
   *(_QWORD*)(a1 + 616) = v93;
-  *(_BYTE*)(a1 + 624) = v99;
+  *(_BYTE*)(a1 + 624) = v96_.v99;
   result = NgxRoutine_430(v84, 8);
   *(_QWORD*)(a1 + 584) = a9;
   *(_QWORD*)(a1 + 544) = a8;
@@ -5152,10 +5158,12 @@ __int64 nvidia_dlss_rel_source_features_dlaa_78680(__int64 a1, __int64* a2,
   __int64 v92;
   __int64 v93;
   __int64 result;
-  __int64* v96;
-  __int64* v97;
-  __int64 v98;
-  char v99;
+  struct {
+    __int64* v96;
+    __int64* v97;
+    __int64 v98;
+    char v99;
+  } v96_;
 
   *(_QWORD*)a1 = NgxData_952b00[0] + 2;
   v16 = *a2;
@@ -5370,24 +5378,24 @@ __int64 nvidia_dlss_rel_source_features_dlaa_78680(__int64 a1, __int64* a2,
   *(_DWORD*)(a1 + 828) = v83;
   v84 = (_QWORD*)NgxRoutine_420(8);
   *v84 = 0;
-  v96 = nullptr;
-  v97 = nullptr;
-  v98 = 0;
-  v99 = 0;
-  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96, (__int64)v84,
+  v96_.v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v99 = 0;
+  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96_.v96, (__int64)v84,
                                              (__int64)(v84 + 1), 1u);
-  v85 = (__int64)v96;
-  v86 = v97;
-  if (v96 == v97) {
+  v85 = (__int64)v96_.v96;
+  v86 = v96_.v97;
+  if (v96_.v96 == v96_.v97) {
     v90 = 2;
   }
   else {
     v87 = 1;
-    v88 = v96;
+    v88 = v96_.v96;
     do {
       v89 = *v88++;
       v87 *= v89;
-    } while (v88 != v97);
+    } while (v88 != v96_.v97);
     v90 = 2 * v87;
   }
   *(_QWORD*)(a1 + 592) = v90;
@@ -5402,17 +5410,17 @@ __int64 nvidia_dlss_rel_source_features_dlaa_78680(__int64 a1, __int64* a2,
     v92 = *(_QWORD*)(a1 + 616);
     *(_QWORD*)(a1 + 608) = v91;
     NgxRoutine_430(v91, v92 - v91);
-    v85 = (__int64)v96;
-    v86 = v97;
+    v85 = (__int64)v96_.v96;
+    v86 = v96_.v97;
   }
   *(_QWORD*)(a1 + 600) = v85;
-  v93 = v98;
+  v93 = v96_.v98;
   *(_QWORD*)(a1 + 608) = v86;
-  v97 = nullptr;
-  v98 = 0;
-  v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v96 = nullptr;
   *(_QWORD*)(a1 + 616) = v93;
-  *(_BYTE*)(a1 + 624) = v99;
+  *(_BYTE*)(a1 + 624) = v96_.v99;
   result = NgxRoutine_430(v84, 8);
   *(_QWORD*)(a1 + 584) = a9;
   *(_QWORD*)(a1 + 544) = a8;
@@ -5805,10 +5813,12 @@ __int64 nvidia_dlss_rel_source_features_dlaa_78e80(__int64 a1, __int64* a2,
   __int64 v92;
   __int64 v93;
   __int64 result;
-  __int64* v96;
-  __int64* v97;
-  __int64 v98;
-  char v99;
+  struct {
+    __int64* v96;
+    __int64* v97;
+    __int64 v98;
+    char v99;
+  } v96_;
 
   *(_QWORD*)a1 = NgxData_952b08[0] + 2;
   v16 = *a2;
@@ -6023,24 +6033,24 @@ __int64 nvidia_dlss_rel_source_features_dlaa_78e80(__int64 a1, __int64* a2,
   *(_DWORD*)(a1 + 828) = v83;
   v84 = (_QWORD*)NgxRoutine_420(8);
   *v84 = 0;
-  v96 = nullptr;
-  v97 = nullptr;
-  v98 = 0;
-  v99 = 0;
-  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96, (__int64)v84,
+  v96_.v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v99 = 0;
+  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96_.v96, (__int64)v84,
                                              (__int64)(v84 + 1), 1u);
-  v85 = (__int64)v96;
-  v86 = v97;
-  if (v96 == v97) {
+  v85 = (__int64)v96_.v96;
+  v86 = v96_.v97;
+  if (v96_.v96 == v96_.v97) {
     v90 = 2;
   }
   else {
     v87 = 1;
-    v88 = v96;
+    v88 = v96_.v96;
     do {
       v89 = *v88++;
       v87 *= v89;
-    } while (v88 != v97);
+    } while (v88 != v96_.v97);
     v90 = 2 * v87;
   }
   *(_QWORD*)(a1 + 592) = v90;
@@ -6055,17 +6065,17 @@ __int64 nvidia_dlss_rel_source_features_dlaa_78e80(__int64 a1, __int64* a2,
     v92 = *(_QWORD*)(a1 + 616);
     *(_QWORD*)(a1 + 608) = v91;
     NgxRoutine_430(v91, v92 - v91);
-    v85 = (__int64)v96;
-    v86 = v97;
+    v85 = (__int64)v96_.v96;
+    v86 = v96_.v97;
   }
   *(_QWORD*)(a1 + 600) = v85;
-  v93 = v98;
+  v93 = v96_.v98;
   *(_QWORD*)(a1 + 608) = v86;
-  v97 = nullptr;
-  v98 = 0;
-  v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v96 = nullptr;
   *(_QWORD*)(a1 + 616) = v93;
-  *(_BYTE*)(a1 + 624) = v99;
+  *(_BYTE*)(a1 + 624) = v96_.v99;
   result = NgxRoutine_430(v84, 8);
   *(_QWORD*)(a1 + 584) = a9;
   *(_QWORD*)(a1 + 544) = a8;
@@ -6458,10 +6468,12 @@ __int64 nvidia_dlss_rel_source_features_dlaa_79680(__int64 a1, __int64* a2,
   __int64 v92;
   __int64 v93;
   __int64 result;
-  __int64* v96;
-  __int64* v97;
-  __int64 v98;
-  char v99;
+  struct {
+    __int64* v96;
+    __int64* v97;
+    __int64 v98;
+    char v99;
+  } v96_;
 
   *(_QWORD*)a1 = NgxData_952b10[0] + 2;
   v16 = *a2;
@@ -6676,24 +6688,24 @@ __int64 nvidia_dlss_rel_source_features_dlaa_79680(__int64 a1, __int64* a2,
   *(_DWORD*)(a1 + 828) = v83;
   v84 = (_QWORD*)NgxRoutine_420(8);
   *v84 = 0;
-  v96 = nullptr;
-  v97 = nullptr;
-  v98 = 0;
-  v99 = 0;
-  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96, (__int64)v84,
+  v96_.v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v99 = 0;
+  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96_.v96, (__int64)v84,
                                              (__int64)(v84 + 1), 1u);
-  v85 = (__int64)v96;
-  v86 = v97;
-  if (v96 == v97) {
+  v85 = (__int64)v96_.v96;
+  v86 = v96_.v97;
+  if (v96_.v96 == v96_.v97) {
     v90 = 2;
   }
   else {
     v87 = 1;
-    v88 = v96;
+    v88 = v96_.v96;
     do {
       v89 = *v88++;
       v87 *= v89;
-    } while (v88 != v97);
+    } while (v88 != v96_.v97);
     v90 = 2 * v87;
   }
   *(_QWORD*)(a1 + 592) = v90;
@@ -6708,17 +6720,17 @@ __int64 nvidia_dlss_rel_source_features_dlaa_79680(__int64 a1, __int64* a2,
     v92 = *(_QWORD*)(a1 + 616);
     *(_QWORD*)(a1 + 608) = v91;
     NgxRoutine_430(v91, v92 - v91);
-    v85 = (__int64)v96;
-    v86 = v97;
+    v85 = (__int64)v96_.v96;
+    v86 = v96_.v97;
   }
   *(_QWORD*)(a1 + 600) = v85;
-  v93 = v98;
+  v93 = v96_.v98;
   *(_QWORD*)(a1 + 608) = v86;
-  v97 = nullptr;
-  v98 = 0;
-  v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v96 = nullptr;
   *(_QWORD*)(a1 + 616) = v93;
-  *(_BYTE*)(a1 + 624) = v99;
+  *(_BYTE*)(a1 + 624) = v96_.v99;
   result = NgxRoutine_430(v84, 8);
   *(_QWORD*)(a1 + 584) = a9;
   *(_QWORD*)(a1 + 544) = a8;
@@ -7111,10 +7123,12 @@ __int64 nvidia_dlss_rel_source_features_dlaa_79e80(__int64 a1, __int64* a2,
   __int64 v92;
   __int64 v93;
   __int64 result;
-  __int64* v96;
-  __int64* v97;
-  __int64 v98;
-  char v99;
+  struct {
+    __int64* v96;
+    __int64* v97;
+    __int64 v98;
+    char v99;
+  } v96_;
 
   *(_QWORD*)a1 = NgxData_952b18[0] + 2;
   v16 = *a2;
@@ -7329,24 +7343,24 @@ __int64 nvidia_dlss_rel_source_features_dlaa_79e80(__int64 a1, __int64* a2,
   *(_DWORD*)(a1 + 828) = v83;
   v84 = (_QWORD*)NgxRoutine_420(8);
   *v84 = 0;
-  v96 = nullptr;
-  v97 = nullptr;
-  v98 = 0;
-  v99 = 0;
-  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96, (__int64)v84,
+  v96_.v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v99 = 0;
+  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96_.v96, (__int64)v84,
                                              (__int64)(v84 + 1), 1u);
-  v85 = (__int64)v96;
-  v86 = v97;
-  if (v96 == v97) {
+  v85 = (__int64)v96_.v96;
+  v86 = v96_.v97;
+  if (v96_.v96 == v96_.v97) {
     v90 = 2;
   }
   else {
     v87 = 1;
-    v88 = v96;
+    v88 = v96_.v96;
     do {
       v89 = *v88++;
       v87 *= v89;
-    } while (v88 != v97);
+    } while (v88 != v96_.v97);
     v90 = 2 * v87;
   }
   *(_QWORD*)(a1 + 592) = v90;
@@ -7361,17 +7375,17 @@ __int64 nvidia_dlss_rel_source_features_dlaa_79e80(__int64 a1, __int64* a2,
     v92 = *(_QWORD*)(a1 + 616);
     *(_QWORD*)(a1 + 608) = v91;
     NgxRoutine_430(v91, v92 - v91);
-    v85 = (__int64)v96;
-    v86 = v97;
+    v85 = (__int64)v96_.v96;
+    v86 = v96_.v97;
   }
   *(_QWORD*)(a1 + 600) = v85;
-  v93 = v98;
+  v93 = v96_.v98;
   *(_QWORD*)(a1 + 608) = v86;
-  v97 = nullptr;
-  v98 = 0;
-  v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v96 = nullptr;
   *(_QWORD*)(a1 + 616) = v93;
-  *(_BYTE*)(a1 + 624) = v99;
+  *(_BYTE*)(a1 + 624) = v96_.v99;
   result = NgxRoutine_430(v84, 8);
   *(_QWORD*)(a1 + 584) = a9;
   *(_QWORD*)(a1 + 544) = a8;
@@ -7764,10 +7778,12 @@ __int64 nvidia_dlss_rel_source_features_dlaa_7a680(__int64 a1, __int64* a2,
   __int64 v92;
   __int64 v93;
   __int64 result;
-  __int64* v96;
-  __int64* v97;
-  __int64 v98;
-  char v99;
+  struct {
+    __int64* v96;
+    __int64* v97;
+    __int64 v98;
+    char v99;
+  } v96_;
 
   *(_QWORD*)a1 = NgxData_952b20[0] + 2;
   v16 = *a2;
@@ -7982,24 +7998,24 @@ __int64 nvidia_dlss_rel_source_features_dlaa_7a680(__int64 a1, __int64* a2,
   *(_DWORD*)(a1 + 828) = v83;
   v84 = (_QWORD*)NgxRoutine_420(8);
   *v84 = 0;
-  v96 = nullptr;
-  v97 = nullptr;
-  v98 = 0;
-  v99 = 0;
-  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96, (__int64)v84,
+  v96_.v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v99 = 0;
+  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96_.v96, (__int64)v84,
                                              (__int64)(v84 + 1), 1u);
-  v85 = (__int64)v96;
-  v86 = v97;
-  if (v96 == v97) {
+  v85 = (__int64)v96_.v96;
+  v86 = v96_.v97;
+  if (v96_.v96 == v96_.v97) {
     v90 = 2;
   }
   else {
     v87 = 1;
-    v88 = v96;
+    v88 = v96_.v96;
     do {
       v89 = *v88++;
       v87 *= v89;
-    } while (v88 != v97);
+    } while (v88 != v96_.v97);
     v90 = 2 * v87;
   }
   *(_QWORD*)(a1 + 592) = v90;
@@ -8014,17 +8030,17 @@ __int64 nvidia_dlss_rel_source_features_dlaa_7a680(__int64 a1, __int64* a2,
     v92 = *(_QWORD*)(a1 + 616);
     *(_QWORD*)(a1 + 608) = v91;
     NgxRoutine_430(v91, v92 - v91);
-    v85 = (__int64)v96;
-    v86 = v97;
+    v85 = (__int64)v96_.v96;
+    v86 = v96_.v97;
   }
   *(_QWORD*)(a1 + 600) = v85;
-  v93 = v98;
+  v93 = v96_.v98;
   *(_QWORD*)(a1 + 608) = v86;
-  v97 = nullptr;
-  v98 = 0;
-  v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v96 = nullptr;
   *(_QWORD*)(a1 + 616) = v93;
-  *(_BYTE*)(a1 + 624) = v99;
+  *(_BYTE*)(a1 + 624) = v96_.v99;
   result = NgxRoutine_430(v84, 8);
   *(_QWORD*)(a1 + 584) = a9;
   *(_QWORD*)(a1 + 544) = a8;
@@ -8417,10 +8433,12 @@ __int64 nvidia_dlss_rel_source_features_dlaa_7ae80(__int64 a1, __int64* a2,
   __int64 v92;
   __int64 v93;
   __int64 result;
-  __int64* v96;
-  __int64* v97;
-  __int64 v98;
-  char v99;
+  struct {
+    __int64* v96;
+    __int64* v97;
+    __int64 v98;
+    char v99;
+  } v96_;
 
   *(_QWORD*)a1 = NgxData_952b28[0] + 2;
   v16 = *a2;
@@ -8635,24 +8653,24 @@ __int64 nvidia_dlss_rel_source_features_dlaa_7ae80(__int64 a1, __int64* a2,
   *(_DWORD*)(a1 + 828) = v83;
   v84 = (_QWORD*)NgxRoutine_420(8);
   *v84 = 0;
-  v96 = nullptr;
-  v97 = nullptr;
-  v98 = 0;
-  v99 = 0;
-  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96, (__int64)v84,
+  v96_.v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v99 = 0;
+  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96_.v96, (__int64)v84,
                                              (__int64)(v84 + 1), 1u);
-  v85 = (__int64)v96;
-  v86 = v97;
-  if (v96 == v97) {
+  v85 = (__int64)v96_.v96;
+  v86 = v96_.v97;
+  if (v96_.v96 == v96_.v97) {
     v90 = 2;
   }
   else {
     v87 = 1;
-    v88 = v96;
+    v88 = v96_.v96;
     do {
       v89 = *v88++;
       v87 *= v89;
-    } while (v88 != v97);
+    } while (v88 != v96_.v97);
     v90 = 2 * v87;
   }
   *(_QWORD*)(a1 + 592) = v90;
@@ -8667,17 +8685,17 @@ __int64 nvidia_dlss_rel_source_features_dlaa_7ae80(__int64 a1, __int64* a2,
     v92 = *(_QWORD*)(a1 + 616);
     *(_QWORD*)(a1 + 608) = v91;
     NgxRoutine_430(v91, v92 - v91);
-    v85 = (__int64)v96;
-    v86 = v97;
+    v85 = (__int64)v96_.v96;
+    v86 = v96_.v97;
   }
   *(_QWORD*)(a1 + 600) = v85;
-  v93 = v98;
+  v93 = v96_.v98;
   *(_QWORD*)(a1 + 608) = v86;
-  v97 = nullptr;
-  v98 = 0;
-  v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v96 = nullptr;
   *(_QWORD*)(a1 + 616) = v93;
-  *(_BYTE*)(a1 + 624) = v99;
+  *(_BYTE*)(a1 + 624) = v96_.v99;
   result = NgxRoutine_430(v84, 8);
   *(_QWORD*)(a1 + 584) = a9;
   *(_QWORD*)(a1 + 544) = a8;
@@ -9070,10 +9088,12 @@ __int64 nvidia_dlss_rel_source_features_dlaa_7b680(__int64 a1, __int64* a2,
   __int64 v92;
   __int64 v93;
   __int64 result;
-  __int64* v96;
-  __int64* v97;
-  __int64 v98;
-  char v99;
+  struct {
+    __int64* v96;
+    __int64* v97;
+    __int64 v98;
+    char v99;
+  } v96_;
 
   *(_QWORD*)a1 = NgxData_952b30[0] + 2;
   v16 = *a2;
@@ -9288,24 +9308,24 @@ __int64 nvidia_dlss_rel_source_features_dlaa_7b680(__int64 a1, __int64* a2,
   *(_DWORD*)(a1 + 828) = v83;
   v84 = (_QWORD*)NgxRoutine_420(8);
   *v84 = 0;
-  v96 = nullptr;
-  v97 = nullptr;
-  v98 = 0;
-  v99 = 0;
-  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96, (__int64)v84,
+  v96_.v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v99 = 0;
+  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96_.v96, (__int64)v84,
                                              (__int64)(v84 + 1), 1u);
-  v85 = (__int64)v96;
-  v86 = v97;
-  if (v96 == v97) {
+  v85 = (__int64)v96_.v96;
+  v86 = v96_.v97;
+  if (v96_.v96 == v96_.v97) {
     v90 = 2;
   }
   else {
     v87 = 1;
-    v88 = v96;
+    v88 = v96_.v96;
     do {
       v89 = *v88++;
       v87 *= v89;
-    } while (v88 != v97);
+    } while (v88 != v96_.v97);
     v90 = 2 * v87;
   }
   *(_QWORD*)(a1 + 592) = v90;
@@ -9320,17 +9340,17 @@ __int64 nvidia_dlss_rel_source_features_dlaa_7b680(__int64 a1, __int64* a2,
     v92 = *(_QWORD*)(a1 + 616);
     *(_QWORD*)(a1 + 608) = v91;
     NgxRoutine_430(v91, v92 - v91);
-    v85 = (__int64)v96;
-    v86 = v97;
+    v85 = (__int64)v96_.v96;
+    v86 = v96_.v97;
   }
   *(_QWORD*)(a1 + 600) = v85;
-  v93 = v98;
+  v93 = v96_.v98;
   *(_QWORD*)(a1 + 608) = v86;
-  v97 = nullptr;
-  v98 = 0;
-  v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v96 = nullptr;
   *(_QWORD*)(a1 + 616) = v93;
-  *(_BYTE*)(a1 + 624) = v99;
+  *(_BYTE*)(a1 + 624) = v96_.v99;
   result = NgxRoutine_430(v84, 8);
   *(_QWORD*)(a1 + 584) = a9;
   *(_QWORD*)(a1 + 544) = a8;
@@ -9723,10 +9743,12 @@ __int64 nvidia_dlss_rel_source_features_dlaa_7be80(__int64 a1, __int64* a2,
   __int64 v92;
   __int64 v93;
   __int64 result;
-  __int64* v96;
-  __int64* v97;
-  __int64 v98;
-  char v99;
+  struct {
+    __int64* v96;
+    __int64* v97;
+    __int64 v98;
+    char v99;
+  } v96_;
 
   *(_QWORD*)a1 = NgxData_952b38[0] + 2;
   v16 = *a2;
@@ -9941,24 +9963,24 @@ __int64 nvidia_dlss_rel_source_features_dlaa_7be80(__int64 a1, __int64* a2,
   *(_DWORD*)(a1 + 828) = v83;
   v84 = (_QWORD*)NgxRoutine_420(8);
   *v84 = 0;
-  v96 = nullptr;
-  v97 = nullptr;
-  v98 = 0;
-  v99 = 0;
-  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96, (__int64)v84,
+  v96_.v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v99 = 0;
+  nvidia_dlss_rel_source_features_dlaa_76570((__int64*)&v96_.v96, (__int64)v84,
                                              (__int64)(v84 + 1), 1u);
-  v85 = (__int64)v96;
-  v86 = v97;
-  if (v96 == v97) {
+  v85 = (__int64)v96_.v96;
+  v86 = v96_.v97;
+  if (v96_.v96 == v96_.v97) {
     v90 = 2;
   }
   else {
     v87 = 1;
-    v88 = v96;
+    v88 = v96_.v96;
     do {
       v89 = *v88++;
       v87 *= v89;
-    } while (v88 != v97);
+    } while (v88 != v96_.v97);
     v90 = 2 * v87;
   }
   *(_QWORD*)(a1 + 592) = v90;
@@ -9973,17 +9995,17 @@ __int64 nvidia_dlss_rel_source_features_dlaa_7be80(__int64 a1, __int64* a2,
     v92 = *(_QWORD*)(a1 + 616);
     *(_QWORD*)(a1 + 608) = v91;
     NgxRoutine_430(v91, v92 - v91);
-    v85 = (__int64)v96;
-    v86 = v97;
+    v85 = (__int64)v96_.v96;
+    v86 = v96_.v97;
   }
   *(_QWORD*)(a1 + 600) = v85;
-  v93 = v98;
+  v93 = v96_.v98;
   *(_QWORD*)(a1 + 608) = v86;
-  v97 = nullptr;
-  v98 = 0;
-  v96 = nullptr;
+  v96_.v97 = nullptr;
+  v96_.v98 = 0;
+  v96_.v96 = nullptr;
   *(_QWORD*)(a1 + 616) = v93;
-  *(_BYTE*)(a1 + 624) = v99;
+  *(_BYTE*)(a1 + 624) = v96_.v99;
   result = NgxRoutine_430(v84, 8);
   *(_QWORD*)(a1 + 584) = a9;
   *(_QWORD*)(a1 + 544) = a8;

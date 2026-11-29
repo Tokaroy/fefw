@@ -37,7 +37,10 @@ __int64 EquipMenuItem_LegionPool_Unknown41(__int64 a1)
   int v5;
   __int64 v6;
   const char* v7;
-  __int64 v9;
+  struct {
+    __int64 v9;
+    char gap8_[4];
+  } v9_;
   _BYTE v10[200];
 
   v2 = *(unsigned int*)(a1 + 40);
@@ -62,7 +65,7 @@ __int64 EquipMenuItem_LegionPool_Unknown41(__int64 a1)
     v7 = "SE_SYS_Equip";
   }
   snd_Fade_Fade_10c830(v10, 0.0f);
-  snd_play_ff2d0((void*)(&v9), v7, v7, v10, 0, 65537, 0, 0.0f, 1.0f);
+  snd_play_ff2d0((void*)(&v9_.v9), v7, v7, v10, 0, 65537, 0, 0.0f, 1.0f);
   return snd_Fade_Destroy_Fade(v10);
 }
 

@@ -1533,6 +1533,7 @@ __int64 nn_gs_47c140(__int64 result, __int64 a2, unsigned __int64 a3,
   unsigned __int64 v59;
   __int64 v60;
   __int64 v61;
+  __int64 v62;
 
   v4 = (_QWORD*)*a4;
   v5 = a3 & 0xFFFFFFFFFFFFF000LL;
@@ -1582,10 +1583,12 @@ __int64 nn_gs_47c140(__int64 result, __int64 a2, unsigned __int64 a3,
       goto LABEL_23;
     }
   }
-  __atomic_exchange_n((unsigned int*)(v9 + 8), v9 + 8, 5);
-  __atomic_exchange_n((unsigned int*)v9, (unsigned int)v13, 5);
-  *(_QWORD*)(v9 + 8) = v13;
-  v13[1] = v9 + 8;
+  v62 = (__typeof__(v62))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v9 + 8), 0, memory_order_relaxed);
+  v13 = (__typeof__(v13))atomic_exchange_explicit((atomic_ullong* volatile)(v9),
+                                                  0, memory_order_relaxed);
+  *(_QWORD*)(v62) = (__int64)(v13);
+  *(_QWORD*)((__int64)(v13) + 8) = (__int64)(v62);
   result = nn_os_SdkMutexType_Unlock_plt_alt1(a2);
   if (v4 == nullptr) {
     v18 = 1;
@@ -1884,6 +1887,7 @@ __int64 nn_gs_47c6a0(__int64 result, __int64 a2, unsigned __int64 a3,
   __int64 v41;
   __int64 v42;
   __int64 v43;
+  __int64 v44;
 
   v4 = (_QWORD*)a4[1];
   v5 = a3 & 0xFFFFFFFFFFFFFC00LL;
@@ -1942,10 +1946,12 @@ __int64 nn_gs_47c6a0(__int64 result, __int64 a2, unsigned __int64 a3,
       goto LABEL_24;
     }
   }
-  __atomic_exchange_n((unsigned int*)(v12 + 8), v12 + 8, 5);
-  __atomic_exchange_n((unsigned int*)v12, (unsigned int)v15, 5);
-  *(_QWORD*)(v12 + 8) = v15;
-  v15[1] = v12 + 8;
+  v44 = (__typeof__(v44))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v12 + 8), 0, memory_order_relaxed);
+  v15 = (__typeof__(v15))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v12), 0, memory_order_relaxed);
+  *(_QWORD*)(v44) = (__int64)(v15);
+  *(_QWORD*)((__int64)(v15) + 8) = (__int64)(v44);
   result = nn_os_SdkMutexType_Unlock_plt_alt1(a2);
   if (v4 == nullptr) {
     goto LABEL_22;
@@ -2156,6 +2162,7 @@ __int64 nn_gs_47ca40(__int64 result, __int64 a2, unsigned __int64 a3,
   __int64 v41;
   __int64 v42;
   __int64 v43;
+  __int64 v44;
 
   v4 = (_QWORD*)a4[2];
   v5 = a3 & 0xFFFFFFFFFFFFFC00LL;
@@ -2214,10 +2221,12 @@ __int64 nn_gs_47ca40(__int64 result, __int64 a2, unsigned __int64 a3,
       goto LABEL_24;
     }
   }
-  __atomic_exchange_n((unsigned int*)(v12 + 8), v12 + 8, 5);
-  __atomic_exchange_n((unsigned int*)v12, (unsigned int)v15, 5);
-  *(_QWORD*)(v12 + 8) = v15;
-  v15[1] = v12 + 8;
+  v44 = (__typeof__(v44))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v12 + 8), 0, memory_order_relaxed);
+  v15 = (__typeof__(v15))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v12), 0, memory_order_relaxed);
+  *(_QWORD*)(v44) = (__int64)(v15);
+  *(_QWORD*)((__int64)(v15) + 8) = (__int64)(v44);
   result = nn_os_SdkMutexType_Unlock_plt_alt1(a2);
   if (v4 == nullptr) {
     goto LABEL_22;
@@ -2429,6 +2438,7 @@ __int64 nn_gs_47cde0(__int64 result, __int64 a2, __int64 a3,
   __int64 v41;
   __int64 v42;
   __int64 v43;
+  __int64 v44;
 
   v4 = (_QWORD*)a4[3];
   v5 = a3 & 0xFFFFFFFFFFFFFC00LL;
@@ -2488,10 +2498,12 @@ __int64 nn_gs_47cde0(__int64 result, __int64 a2, __int64 a3,
       goto LABEL_24;
     }
   }
-  __atomic_exchange_n((unsigned int*)(v12 + 8), v12 + 8, 5);
-  __atomic_exchange_n((unsigned int*)v12, (unsigned int)v15, 5);
-  *(_QWORD*)(v12 + 8) = v15;
-  v15[1] = v12 + 8;
+  v44 = (__typeof__(v44))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v12 + 8), 0, memory_order_relaxed);
+  v15 = (__typeof__(v15))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v12), 0, memory_order_relaxed);
+  *(_QWORD*)(v44) = (__int64)(v15);
+  *(_QWORD*)((__int64)(v15) + 8) = (__int64)(v44);
   result = nn_os_SdkMutexType_Unlock_plt_alt1(a2);
   if (v4 == nullptr) {
     goto LABEL_22;
@@ -2705,6 +2717,7 @@ __int64 nn_gs_47d1a0(__int64 result, __int64 a2, unsigned __int64 a3,
   __int64 v41;
   __int64 v42;
   __int64 v43;
+  __int64 v44;
 
   v4 = (_QWORD*)a4[4];
   v5 = a3 & 0xFFFFFFFFFFFFFC00LL;
@@ -2763,10 +2776,12 @@ __int64 nn_gs_47d1a0(__int64 result, __int64 a2, unsigned __int64 a3,
       goto LABEL_24;
     }
   }
-  __atomic_exchange_n((unsigned int*)(v12 + 8), v12 + 8, 5);
-  __atomic_exchange_n((unsigned int*)v12, (unsigned int)v15, 5);
-  *(_QWORD*)(v12 + 8) = v15;
-  v15[1] = v12 + 8;
+  v44 = (__typeof__(v44))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v12 + 8), 0, memory_order_relaxed);
+  v15 = (__typeof__(v15))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v12), 0, memory_order_relaxed);
+  *(_QWORD*)(v44) = (__int64)(v15);
+  *(_QWORD*)((__int64)(v15) + 8) = (__int64)(v44);
   result = nn_os_SdkMutexType_Unlock_plt_alt1(a2);
   if (v4 == nullptr) {
     goto LABEL_22;
@@ -2978,6 +2993,7 @@ __int64 nn_gs_47d540(__int64 result, __int64 a2, __int64 a3,
   __int64 v41;
   __int64 v42;
   __int64 v43;
+  __int64 v44;
 
   v4 = (_QWORD*)a4[5];
   v5 = a3 & 0xFFFFFFFFFFFFFC00LL;
@@ -3037,10 +3053,12 @@ __int64 nn_gs_47d540(__int64 result, __int64 a2, __int64 a3,
       goto LABEL_24;
     }
   }
-  __atomic_exchange_n((unsigned int*)(v12 + 8), v12 + 8, 5);
-  __atomic_exchange_n((unsigned int*)v12, (unsigned int)v15, 5);
-  *(_QWORD*)(v12 + 8) = v15;
-  v15[1] = v12 + 8;
+  v44 = (__typeof__(v44))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v12 + 8), 0, memory_order_relaxed);
+  v15 = (__typeof__(v15))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v12), 0, memory_order_relaxed);
+  *(_QWORD*)(v44) = (__int64)(v15);
+  *(_QWORD*)((__int64)(v15) + 8) = (__int64)(v44);
   result = nn_os_SdkMutexType_Unlock_plt_alt1(a2);
   if (v4 == nullptr) {
     goto LABEL_22;
@@ -3255,6 +3273,7 @@ __int64 nn_gs_47d900(__int64 result, __int64 a2, __int64 a3,
   __int64 v41;
   __int64 v42;
   __int64 v43;
+  __int64 v44;
 
   v4 = (_QWORD*)a4[6];
   v5 = a3 & 0xFFFFFFFFFFFFFC00LL;
@@ -3314,10 +3333,12 @@ __int64 nn_gs_47d900(__int64 result, __int64 a2, __int64 a3,
       goto LABEL_24;
     }
   }
-  __atomic_exchange_n((unsigned int*)(v12 + 8), v12 + 8, 5);
-  __atomic_exchange_n((unsigned int*)v12, (unsigned int)v15, 5);
-  *(_QWORD*)(v12 + 8) = v15;
-  v15[1] = v12 + 8;
+  v44 = (__typeof__(v44))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v12 + 8), 0, memory_order_relaxed);
+  v15 = (__typeof__(v15))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v12), 0, memory_order_relaxed);
+  *(_QWORD*)(v44) = (__int64)(v15);
+  *(_QWORD*)((__int64)(v15) + 8) = (__int64)(v44);
   result = nn_os_SdkMutexType_Unlock_plt_alt1(a2);
   if (v4 == nullptr) {
     goto LABEL_22;
@@ -3528,6 +3549,7 @@ __int64 nn_gs_47dcc0(__int64 result, __int64 a2, __int64 a3,
   __int64 v37;
   __int64 v38;
   __int64 v39;
+  __int64 v40;
 
   v4 = (_QWORD*)a4[7];
   v5 = a3 & 0xFFFFFFFFFFFFFC00LL;
@@ -3583,10 +3605,12 @@ __int64 nn_gs_47dcc0(__int64 result, __int64 a2, __int64 a3,
       goto LABEL_23;
     }
   }
-  __atomic_exchange_n((unsigned int*)(v11 + 8), v11 + 8, 5);
-  __atomic_exchange_n((unsigned int*)v11, (unsigned int)v13, 5);
-  *(_QWORD*)(v11 + 8) = v13;
-  v13[1] = v11 + 8;
+  v40 = (__typeof__(v40))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v11 + 8), 0, memory_order_relaxed);
+  v13 = (__typeof__(v13))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v11), 0, memory_order_relaxed);
+  *(_QWORD*)(v40) = (__int64)(v13);
+  *(_QWORD*)((__int64)(v13) + 8) = (__int64)(v40);
   result = nn_os_SdkMutexType_Unlock_plt_alt1(a2);
   if (v4 == nullptr) {
     goto LABEL_21;
@@ -3787,6 +3811,7 @@ __int64 nn_gs_47e3a0(__int64 result, __int64 a2, __int64 a3,
   __int64 v37;
   __int64 v38;
   __int64 v39;
+  __int64 v40;
 
   v4 = (_QWORD*)a4[9];
   v5 = a3 & 0xFFFFFFFFFFFFFC00LL;
@@ -3841,10 +3866,12 @@ __int64 nn_gs_47e3a0(__int64 result, __int64 a2, __int64 a3,
       goto LABEL_23;
     }
   }
-  __atomic_exchange_n((unsigned int*)(v11 + 8), v11 + 8, 5);
-  __atomic_exchange_n((unsigned int*)v11, (unsigned int)v13, 5);
-  *(_QWORD*)(v11 + 8) = v13;
-  v13[1] = v11 + 8;
+  v40 = (__typeof__(v40))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v11 + 8), 0, memory_order_relaxed);
+  v13 = (__typeof__(v13))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v11), 0, memory_order_relaxed);
+  *(_QWORD*)(v40) = (__int64)(v13);
+  *(_QWORD*)((__int64)(v13) + 8) = (__int64)(v40);
   result = nn_os_SdkMutexType_Unlock_plt_alt1(a2);
   if (v4 == nullptr) {
     goto LABEL_21;
@@ -4045,6 +4072,7 @@ __int64 nn_gs_47e720(__int64 result, __int64 a2, __int64 a3,
   __int64 v37;
   __int64 v38;
   __int64 v39;
+  __int64 v40;
 
   v4 = (_QWORD*)a4[10];
   v5 = a3 & 0xFFFFFFFFFFFFFC00LL;
@@ -4099,10 +4127,12 @@ __int64 nn_gs_47e720(__int64 result, __int64 a2, __int64 a3,
       goto LABEL_23;
     }
   }
-  __atomic_exchange_n((unsigned int*)(v11 + 8), v11 + 8, 5);
-  __atomic_exchange_n((unsigned int*)v11, (unsigned int)v13, 5);
-  *(_QWORD*)(v11 + 8) = v13;
-  v13[1] = v11 + 8;
+  v40 = (__typeof__(v40))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v11 + 8), 0, memory_order_relaxed);
+  v13 = (__typeof__(v13))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v11), 0, memory_order_relaxed);
+  *(_QWORD*)(v40) = (__int64)(v13);
+  *(_QWORD*)((__int64)(v13) + 8) = (__int64)(v40);
   result = nn_os_SdkMutexType_Unlock_plt_alt1(a2);
   if (v4 == nullptr) {
     goto LABEL_21;
@@ -4303,6 +4333,7 @@ __int64 nn_gs_47eaa0(__int64 result, __int64 a2, __int64 a3,
   __int64 v37;
   __int64 v38;
   __int64 v39;
+  __int64 v40;
 
   v4 = (_QWORD*)a4[11];
   v5 = a3 & 0xFFFFFFFFFFFFFC00LL;
@@ -4357,10 +4388,12 @@ __int64 nn_gs_47eaa0(__int64 result, __int64 a2, __int64 a3,
       goto LABEL_23;
     }
   }
-  __atomic_exchange_n((unsigned int*)(v11 + 8), v11 + 8, 5);
-  __atomic_exchange_n((unsigned int*)v11, (unsigned int)v13, 5);
-  *(_QWORD*)(v11 + 8) = v13;
-  v13[1] = v11 + 8;
+  v40 = (__typeof__(v40))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v11 + 8), 0, memory_order_relaxed);
+  v13 = (__typeof__(v13))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v11), 0, memory_order_relaxed);
+  *(_QWORD*)(v40) = (__int64)(v13);
+  *(_QWORD*)((__int64)(v13) + 8) = (__int64)(v40);
   result = nn_os_SdkMutexType_Unlock_plt_alt1(a2);
   if (v4 == nullptr) {
     goto LABEL_21;
@@ -8807,6 +8840,7 @@ __int64 nn_gs_488780(__int64 a1, unsigned __int64 a2, __int64 a3, __int64*** a4)
   unsigned __int64* v10;
   unsigned __int64* v11;
   unsigned __int64* v12;
+  __int64 v13;
 
   nn_os_SdkMutexType_Lock_plt_alt1(a1);
   v7 = *(_QWORD*)(a1 + 8);
@@ -8831,10 +8865,12 @@ __int64 nn_gs_488780(__int64 a1, unsigned __int64 a2, __int64 a3, __int64*** a4)
   while (v7 != v9) {
     while (atomic_load_explicit((atomic_ullong* volatile)(v7 + 24),
                                 memory_order_acquire) == 62) {
-      __atomic_exchange_n((unsigned int*)(v7 + 8), v7 + 8, 5);
-      __atomic_exchange_n((unsigned int*)v7, a2, 5);
-      *(_QWORD*)(v7 + 8) = a2;
-      *(_QWORD*)(a2 + 8) = v7 + 8;
+      v13 = (__typeof__(v13))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7 + 8), 0, memory_order_relaxed);
+      a2 = (__typeof__(a2))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7), 0, memory_order_relaxed);
+      *(_QWORD*)(v13) = (__int64)(a2);
+      *(_QWORD*)((__int64)(a2) + 8) = (__int64)(v13);
       if (*(_QWORD*)(v7 + 24) != 62) {
         nn_diag_detail_AbortImpl_plt_856170_alt1();
       }
@@ -8858,6 +8894,7 @@ __int64 nn_gs_488880(__int64 a1, unsigned __int64 a2, __int64 a3, __int64*** a4)
   unsigned __int64* v10;
   unsigned __int64* v11;
   unsigned __int64* v12;
+  __int64 v13;
 
   nn_os_SdkMutexType_Lock_plt_alt1(a1);
   v7 = *(_QWORD*)(a1 + 8);
@@ -8882,10 +8919,12 @@ __int64 nn_gs_488880(__int64 a1, unsigned __int64 a2, __int64 a3, __int64*** a4)
   while (v7 != v9) {
     while (atomic_load_explicit((atomic_ullong* volatile)(v7 + 24),
                                 memory_order_acquire) == 126) {
-      __atomic_exchange_n((unsigned int*)(v7 + 8), v7 + 8, 5);
-      __atomic_exchange_n((unsigned int*)v7, a2, 5);
-      *(_QWORD*)(v7 + 8) = a2;
-      *(_QWORD*)(a2 + 8) = v7 + 8;
+      v13 = (__typeof__(v13))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7 + 8), 0, memory_order_relaxed);
+      a2 = (__typeof__(a2))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7), 0, memory_order_relaxed);
+      *(_QWORD*)(v13) = (__int64)(a2);
+      *(_QWORD*)((__int64)(a2) + 8) = (__int64)(v13);
       if (*(_QWORD*)(v7 + 24) != 126) {
         nn_diag_detail_AbortImpl_plt_856170_alt1();
       }
@@ -8909,6 +8948,7 @@ __int64 nn_gs_488980(__int64 a1, unsigned __int64 a2, __int64 a3, __int64*** a4)
   unsigned __int64* v10;
   unsigned __int64* v11;
   unsigned __int64* v12;
+  __int64 v13;
 
   nn_os_SdkMutexType_Lock_plt_alt1(a1);
   v7 = *(_QWORD*)(a1 + 8);
@@ -8933,10 +8973,12 @@ __int64 nn_gs_488980(__int64 a1, unsigned __int64 a2, __int64 a3, __int64*** a4)
   while (v7 != v9) {
     while (atomic_load_explicit((atomic_ullong* volatile)(v7 + 24),
                                 memory_order_acquire) == 254) {
-      __atomic_exchange_n((unsigned int*)(v7 + 8), v7 + 8, 5);
-      __atomic_exchange_n((unsigned int*)v7, a2, 5);
-      *(_QWORD*)(v7 + 8) = a2;
-      *(_QWORD*)(a2 + 8) = v7 + 8;
+      v13 = (__typeof__(v13))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7 + 8), 0, memory_order_relaxed);
+      a2 = (__typeof__(a2))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7), 0, memory_order_relaxed);
+      *(_QWORD*)(v13) = (__int64)(a2);
+      *(_QWORD*)((__int64)(a2) + 8) = (__int64)(v13);
       if (*(_QWORD*)(v7 + 24) != 254) {
         nn_diag_detail_AbortImpl_plt_856170_alt1();
       }
@@ -8960,6 +9002,7 @@ __int64 nn_gs_488a80(__int64 a1, unsigned __int64 a2, __int64 a3, __int64*** a4)
   unsigned __int64* v10;
   unsigned __int64* v11;
   unsigned __int64* v12;
+  __int64 v13;
 
   nn_os_SdkMutexType_Lock_plt_alt1(a1);
   v7 = *(_QWORD*)(a1 + 8);
@@ -8984,10 +9027,12 @@ __int64 nn_gs_488a80(__int64 a1, unsigned __int64 a2, __int64 a3, __int64*** a4)
   while (v7 != v9) {
     while (atomic_load_explicit((atomic_ullong* volatile)(v7 + 24),
                                 memory_order_acquire) == 510) {
-      __atomic_exchange_n((unsigned int*)(v7 + 8), v7 + 8, 5);
-      __atomic_exchange_n((unsigned int*)v7, a2, 5);
-      *(_QWORD*)(v7 + 8) = a2;
-      *(_QWORD*)(a2 + 8) = v7 + 8;
+      v13 = (__typeof__(v13))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7 + 8), 0, memory_order_relaxed);
+      a2 = (__typeof__(a2))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7), 0, memory_order_relaxed);
+      *(_QWORD*)(v13) = (__int64)(a2);
+      *(_QWORD*)((__int64)(a2) + 8) = (__int64)(v13);
       if (*(_QWORD*)(v7 + 24) != 510) {
         nn_diag_detail_AbortImpl_plt_856170_alt1();
       }
@@ -9014,6 +9059,7 @@ __int64 nn_gs_488b80(__int64 a1, atomic_ullong* a2, __int64 a3, __int64*** a4)
   unsigned __int64* v13;
   unsigned __int64 explicit;
   __int64 v15;
+  __int64 v16;
 
   nn_os_SdkMutexType_Lock_plt_alt1(a1);
   v8 = *(_QWORD*)(a1 + 8);
@@ -9047,10 +9093,12 @@ __int64 nn_gs_488b80(__int64 a1, atomic_ullong* a2, __int64 a3, __int64*** a4)
           return nn_os_SdkMutexType_Unlock_plt_alt1(a1);
         }
       }
-      __atomic_exchange_n((unsigned int*)(v8 + 8), v8 + 8, 5);
-      __atomic_exchange_n((unsigned int*)v8, v4, 5);
-      *(_QWORD*)(v8 + 8) = v4;
-      *(_QWORD*)(v4 + 8) = v8 + 8;
+      v16 = (__typeof__(v16))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v8 + 8), 0, memory_order_relaxed);
+      v4 = (__typeof__(v4))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v8), 0, memory_order_relaxed);
+      *(_QWORD*)(v16) = (__int64)(v4);
+      *(_QWORD*)((__int64)(v4) + 8) = (__int64)(v16);
       if (*(_QWORD*)(v8 + 24) != explicit) {
         nn_diag_detail_AbortImpl_plt_856170_alt1();
       }
@@ -9072,6 +9120,7 @@ __int64 nn_gs_488ca0(__int64 a1, atomic_ullong* a2, __int64 a3, __int64*** a4)
   unsigned __int64* v13;
   unsigned __int64 explicit;
   __int64 v15;
+  __int64 v16;
 
   nn_os_SdkMutexType_Lock_plt_alt1(a1);
   v8 = *(_QWORD*)(a1 + 8);
@@ -9105,10 +9154,12 @@ __int64 nn_gs_488ca0(__int64 a1, atomic_ullong* a2, __int64 a3, __int64*** a4)
           return nn_os_SdkMutexType_Unlock_plt_alt1(a1);
         }
       }
-      __atomic_exchange_n((unsigned int*)(v8 + 8), v8 + 8, 5);
-      __atomic_exchange_n((unsigned int*)v8, v4, 5);
-      *(_QWORD*)(v8 + 8) = v4;
-      *(_QWORD*)(v4 + 8) = v8 + 8;
+      v16 = (__typeof__(v16))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v8 + 8), 0, memory_order_relaxed);
+      v4 = (__typeof__(v4))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v8), 0, memory_order_relaxed);
+      *(_QWORD*)(v16) = (__int64)(v4);
+      *(_QWORD*)((__int64)(v4) + 8) = (__int64)(v16);
       if (*(_QWORD*)(v8 + 24) != explicit) {
         nn_diag_detail_AbortImpl_plt_856170_alt1();
       }
@@ -9130,16 +9181,18 @@ __int64 nn_gs_489460(_QWORD* a1)
   char* v9;
   _QWORD* v10;
   __int64 v11;
-  _QWORD v12[2];
-  _BYTE* v13;
+  struct {
+    _QWORD v12[2];
+    _BYTE* v13;
+  } v12_;
   char** v14;
 
   v2 = a1 + 25;
   v1 = *a1;
   v8[0] = 0;
-  v12[0] = &v11;
-  v12[1] = &v10;
-  v13 = v8;
+  v12_.v12[0] = &v11;
+  v12_.v12[1] = &v10;
+  v12_.v13 = v8;
   v14 = &v9;
   v10 = a1 + 33;
   v11 = v1;
@@ -9147,9 +9200,9 @@ __int64 nn_gs_489460(_QWORD* a1)
   SdkRoutine_489580();
   v4 = *a1;
   v8[0] = 0;
-  v12[0] = &v11;
-  v12[1] = &v10;
-  v13 = v8;
+  v12_.v12[0] = &v11;
+  v12_.v12[1] = &v10;
+  v12_.v13 = v8;
   v14 = &v9;
   v9 = (char*)a1 + 303;
   v10 = a1 + 29;
@@ -9157,24 +9210,24 @@ __int64 nn_gs_489460(_QWORD* a1)
   SdkRoutine_489680();
   v5 = *a1;
   v8[0] = 0;
-  v12[0] = &v11;
-  v12[1] = &v10;
-  v13 = v8;
+  v12_.v12[0] = &v11;
+  v12_.v12[1] = &v10;
+  v12_.v13 = v8;
   v14 = &v9;
   v10 = v2;
   v11 = v5;
   v9 = (char*)a1 + 302;
-  SdkRoutine_489780(v2, a1 + 28, 0, v12);
+  SdkRoutine_489780(v2, a1 + 28, 0, v12_.v12);
   v6 = *a1;
   v8[0] = 0;
-  v12[0] = &v11;
-  v12[1] = &v10;
+  v12_.v12[0] = &v11;
+  v12_.v12[1] = &v10;
   v9 = (char*)a1 + 301;
-  v13 = v8;
+  v12_.v13 = v8;
   v14 = &v9;
   v10 = a1 + 21;
   v11 = v6;
-  return SdkRoutine_489880(a1 + 21, a1 + 24, 0, v12);
+  return SdkRoutine_489880(a1 + 21, a1 + 24, 0, v12_.v12);
 }
 
 __int64 nn_gs_489580(__int64 a1, unsigned __int64 a2, __int64 a3, __int64 a4)
@@ -9185,6 +9238,7 @@ __int64 nn_gs_489580(__int64 a1, unsigned __int64 a2, __int64 a3, __int64 a4)
   unsigned __int64* v10;
   unsigned __int64* v11;
   unsigned __int64* v12;
+  __int64 v13;
 
   nn_os_SdkMutexType_Lock_plt_alt1(a1);
   v7 = *(_QWORD*)(a1 + 8);
@@ -9209,10 +9263,12 @@ __int64 nn_gs_489580(__int64 a1, unsigned __int64 a2, __int64 a3, __int64 a4)
   while (v7 != v9) {
     while (atomic_load_explicit((atomic_ullong* volatile)(v7 + 24),
                                 memory_order_acquire) == 6) {
-      __atomic_exchange_n((unsigned int*)(v7 + 8), v7 + 8, 5);
-      __atomic_exchange_n((unsigned int*)v7, a2, 5);
-      *(_QWORD*)(v7 + 8) = a2;
-      *(_QWORD*)(a2 + 8) = v7 + 8;
+      v13 = (__typeof__(v13))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7 + 8), 0, memory_order_relaxed);
+      a2 = (__typeof__(a2))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7), 0, memory_order_relaxed);
+      *(_QWORD*)(v13) = (__int64)(a2);
+      *(_QWORD*)((__int64)(a2) + 8) = (__int64)(v13);
       if (*(_QWORD*)(v7 + 24) != 6) {
         nn_diag_detail_AbortImpl_plt_856170_alt1();
       }
@@ -9239,6 +9295,7 @@ __int64 nn_gs_489680(__int64 a1, unsigned __int64 a2, __int64 a3, __int64 a4)
   unsigned __int64* v10;
   unsigned __int64* v11;
   unsigned __int64* v12;
+  __int64 v13;
 
   nn_os_SdkMutexType_Lock_plt_alt1(a1);
   v7 = *(_QWORD*)(a1 + 8);
@@ -9263,10 +9320,12 @@ __int64 nn_gs_489680(__int64 a1, unsigned __int64 a2, __int64 a3, __int64 a4)
   while (v7 != v9) {
     while (atomic_load_explicit((atomic_ullong* volatile)(v7 + 24),
                                 memory_order_acquire) == 14) {
-      __atomic_exchange_n((unsigned int*)(v7 + 8), v7 + 8, 5);
-      __atomic_exchange_n((unsigned int*)v7, a2, 5);
-      *(_QWORD*)(v7 + 8) = a2;
-      *(_QWORD*)(a2 + 8) = v7 + 8;
+      v13 = (__typeof__(v13))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7 + 8), 0, memory_order_relaxed);
+      a2 = (__typeof__(a2))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7), 0, memory_order_relaxed);
+      *(_QWORD*)(v13) = (__int64)(a2);
+      *(_QWORD*)((__int64)(a2) + 8) = (__int64)(v13);
       if (*(_QWORD*)(v7 + 24) != 14) {
         nn_diag_detail_AbortImpl_plt_856170_alt1();
       }
@@ -9293,6 +9352,7 @@ __int64 nn_gs_489780(__int64 a1, unsigned __int64 a2, __int64 a3, __int64 a4)
   unsigned __int64* v10;
   unsigned __int64* v11;
   unsigned __int64* v12;
+  __int64 v13;
 
   nn_os_SdkMutexType_Lock_plt_alt1(a1);
   v7 = *(_QWORD*)(a1 + 8);
@@ -9317,10 +9377,12 @@ __int64 nn_gs_489780(__int64 a1, unsigned __int64 a2, __int64 a3, __int64 a4)
   while (v7 != v9) {
     while (atomic_load_explicit((atomic_ullong* volatile)(v7 + 24),
                                 memory_order_acquire) == 30) {
-      __atomic_exchange_n((unsigned int*)(v7 + 8), v7 + 8, 5);
-      __atomic_exchange_n((unsigned int*)v7, a2, 5);
-      *(_QWORD*)(v7 + 8) = a2;
-      *(_QWORD*)(a2 + 8) = v7 + 8;
+      v13 = (__typeof__(v13))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7 + 8), 0, memory_order_relaxed);
+      a2 = (__typeof__(a2))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7), 0, memory_order_relaxed);
+      *(_QWORD*)(v13) = (__int64)(a2);
+      *(_QWORD*)((__int64)(a2) + 8) = (__int64)(v13);
       if (*(_QWORD*)(v7 + 24) != 30) {
         nn_diag_detail_AbortImpl_plt_856170_alt1();
       }
@@ -9347,6 +9409,7 @@ __int64 nn_gs_489880(__int64 a1, unsigned __int64 a2, __int64 a3, __int64 a4)
   unsigned __int64* v10;
   unsigned __int64* v11;
   unsigned __int64* v12;
+  __int64 v13;
 
   nn_os_SdkMutexType_Lock_plt_alt1(a1);
   v7 = *(_QWORD*)(a1 + 8);
@@ -9371,10 +9434,12 @@ __int64 nn_gs_489880(__int64 a1, unsigned __int64 a2, __int64 a3, __int64 a4)
   while (v7 != v9) {
     while (atomic_load_explicit((atomic_ullong* volatile)(v7 + 24),
                                 memory_order_acquire) == 62) {
-      __atomic_exchange_n((unsigned int*)(v7 + 8), v7 + 8, 5);
-      __atomic_exchange_n((unsigned int*)v7, a2, 5);
-      *(_QWORD*)(v7 + 8) = a2;
-      *(_QWORD*)(a2 + 8) = v7 + 8;
+      v13 = (__typeof__(v13))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7 + 8), 0, memory_order_relaxed);
+      a2 = (__typeof__(a2))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7), 0, memory_order_relaxed);
+      *(_QWORD*)(v13) = (__int64)(a2);
+      *(_QWORD*)((__int64)(a2) + 8) = (__int64)(v13);
       if (*(_QWORD*)(v7 + 24) != 62) {
         nn_diag_detail_AbortImpl_plt_856170_alt1();
       }
@@ -9401,6 +9466,7 @@ __int64 nn_gs_489980(__int64 a1, unsigned __int64 a2, __int64 a3, __int64 a4)
   unsigned __int64* v10;
   unsigned __int64* v11;
   unsigned __int64* v12;
+  __int64 v13;
 
   nn_os_SdkMutexType_Lock_plt_alt1(a1);
   v7 = *(_QWORD*)(a1 + 8);
@@ -9425,10 +9491,12 @@ __int64 nn_gs_489980(__int64 a1, unsigned __int64 a2, __int64 a3, __int64 a4)
   while (v7 != v9) {
     while (atomic_load_explicit((atomic_ullong* volatile)(v7 + 24),
                                 memory_order_acquire) == 126) {
-      __atomic_exchange_n((unsigned int*)(v7 + 8), v7 + 8, 5);
-      __atomic_exchange_n((unsigned int*)v7, a2, 5);
-      *(_QWORD*)(v7 + 8) = a2;
-      *(_QWORD*)(a2 + 8) = v7 + 8;
+      v13 = (__typeof__(v13))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7 + 8), 0, memory_order_relaxed);
+      a2 = (__typeof__(a2))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7), 0, memory_order_relaxed);
+      *(_QWORD*)(v13) = (__int64)(a2);
+      *(_QWORD*)((__int64)(a2) + 8) = (__int64)(v13);
       if (*(_QWORD*)(v7 + 24) != 126) {
         nn_diag_detail_AbortImpl_plt_856170_alt1();
       }
@@ -9455,6 +9523,7 @@ __int64 nn_gs_489a80(__int64 a1, unsigned __int64 a2, __int64 a3, __int64 a4)
   unsigned __int64* v10;
   unsigned __int64* v11;
   unsigned __int64* v12;
+  __int64 v13;
 
   nn_os_SdkMutexType_Lock_plt_alt1(a1);
   v7 = *(_QWORD*)(a1 + 8);
@@ -9479,10 +9548,12 @@ __int64 nn_gs_489a80(__int64 a1, unsigned __int64 a2, __int64 a3, __int64 a4)
   while (v7 != v9) {
     while (atomic_load_explicit((atomic_ullong* volatile)(v7 + 24),
                                 memory_order_acquire) == 254) {
-      __atomic_exchange_n((unsigned int*)(v7 + 8), v7 + 8, 5);
-      __atomic_exchange_n((unsigned int*)v7, a2, 5);
-      *(_QWORD*)(v7 + 8) = a2;
-      *(_QWORD*)(a2 + 8) = v7 + 8;
+      v13 = (__typeof__(v13))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7 + 8), 0, memory_order_relaxed);
+      a2 = (__typeof__(a2))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7), 0, memory_order_relaxed);
+      *(_QWORD*)(v13) = (__int64)(a2);
+      *(_QWORD*)((__int64)(a2) + 8) = (__int64)(v13);
       if (*(_QWORD*)(v7 + 24) != 254) {
         nn_diag_detail_AbortImpl_plt_856170_alt1();
       }
@@ -9509,6 +9580,7 @@ __int64 nn_gs_489d80(__int64 a1, unsigned __int64 a2, __int64 a3, __int64 a4)
   unsigned __int64* v10;
   unsigned __int64* v11;
   unsigned __int64* v12;
+  __int64 v13;
 
   nn_os_SdkMutexType_Lock_plt_alt1(a1);
   v7 = *(_QWORD*)(a1 + 8);
@@ -9533,10 +9605,12 @@ __int64 nn_gs_489d80(__int64 a1, unsigned __int64 a2, __int64 a3, __int64 a4)
   while (v7 != v9) {
     while (atomic_load_explicit((atomic_ullong* volatile)(v7 + 24),
                                 memory_order_acquire) == -4) {
-      __atomic_exchange_n((unsigned int*)(v7 + 8), v7 + 8, 5);
-      __atomic_exchange_n((unsigned int*)v7, a2, 5);
-      *(_QWORD*)(v7 + 8) = a2;
-      *(_QWORD*)(a2 + 8) = v7 + 8;
+      v13 = (__typeof__(v13))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7 + 8), 0, memory_order_relaxed);
+      a2 = (__typeof__(a2))atomic_exchange_explicit(
+          (atomic_ullong* volatile)(v7), 0, memory_order_relaxed);
+      *(_QWORD*)(v13) = (__int64)(a2);
+      *(_QWORD*)((__int64)(a2) + 8) = (__int64)(v13);
       if (*(_QWORD*)(v7 + 24) != -4) {
         nn_diag_detail_AbortImpl_plt_856170_alt1();
       }
@@ -9601,15 +9675,17 @@ __int64 nn_gs_489e80(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4,
   __int64 v50;
   __int64 v51;
   __int64 v52;
-  _QWORD* v54;
-  _QWORD v55[2];
-  __int64 v56;
-  __int64 v57;
-  __int64 v58;
-  __int64 v59;
-  __int64 v60;
-  __int64 v61;
-  __int64 v62;
+  struct {
+    _QWORD* v54;
+    _QWORD v55[2];
+    __int64 v56;
+    __int64 v57;
+    __int64 v58;
+    __int64 v59;
+    __int64 v60;
+    __int64 v61;
+    __int64 v62;
+  } v54_;
   __int64 v63;
   __int64 v64;
   __int64 v65;
@@ -9624,8 +9700,8 @@ __int64 nn_gs_489e80(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4,
     if (v12 != 0) {
       v14 = (_QWORD*)(a1 + 536);
       v15 = 13;
-      v54 = nullptr;
-      v55[0] = 0;
+      v54_.v54 = nullptr;
+      v54_.v55[0] = 0;
       do {
         v16 = v15 >> 1;
         v17 = &v14[3 * (v15 >> 1)];
@@ -9645,10 +9721,10 @@ __int64 nn_gs_489e80(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4,
         v35 = (_QWORD*)v14[1];
         v34 = v14[2];
       LABEL_39:
-        v54 = v35;
-        v55[0] = v34;
-        v22 = ((__int64 (*)(_QWORD*, __int64, __int64, __int64))v35)(v55, a2,
-                                                                     a3, v13);
+        v54_.v54 = v35;
+        v54_.v55[0] = v34;
+        v22 = ((__int64 (*)(_QWORD*, __int64, __int64, __int64))v35)(
+            v54_.v55, a2, a3, v13);
         return v22 & 1;
       }
     LABEL_15:
@@ -9659,17 +9735,17 @@ __int64 nn_gs_489e80(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4,
       v24 = 13;
       v64 = 0;
       v65 = 0;
-      v62 = 0;
+      v54_.v62 = 0;
       v63 = 0;
-      v60 = 0;
-      v61 = 0;
-      v58 = 0;
-      v59 = 0;
-      v56 = 0;
-      v57 = 0;
-      v55[0] = 0;
-      v55[1] = 0;
-      v54 = nullptr;
+      v54_.v60 = 0;
+      v54_.v61 = 0;
+      v54_.v58 = 0;
+      v54_.v59 = 0;
+      v54_.v56 = 0;
+      v54_.v57 = 0;
+      v54_.v55[0] = 0;
+      v54_.v55[1] = 0;
+      v54_.v54 = nullptr;
       v66 = nullptr;
       v67 = 0;
       do {
@@ -9683,7 +9759,7 @@ __int64 nn_gs_489e80(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4,
       } while (v25 != 0);
       if (v23 == (_QWORD*)(a1 + 848)) {
       LABEL_31:
-        v31 = nn_gs_48a320(a1 + 72, a2, a3, &v54, a4, a5);
+        v31 = nn_gs_48a320(a1 + 72, a2, a3, &v54_.v54, a4, a5);
       }
       else {
         while ((*v23 & v5) != 0) {
@@ -9696,12 +9772,12 @@ __int64 nn_gs_489e80(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4,
         v36 = v23[2];
         v66 = v37;
         v67 = v36;
-        v31 = v37(&v67, a2, a3, &v54);
+        v31 = v37(&v67, a2, a3, &v54_.v54);
       }
       v22 = v31;
-      nn_gs_47b000(a1 + 128, &v54);
-      v38 = v54;
-      v54 = nullptr;
+      nn_gs_47b000(a1 + 128, &v54_.v54);
+      v38 = v54_.v54;
+      v54_.v54 = nullptr;
       if (v38 != nullptr) {
         if ((nn_os_SdkMutexType_TryLock_plt(a1 + 88) & 1) != 0) {
           v39 = *(_QWORD*)(a1 + 96);
@@ -9740,15 +9816,15 @@ __int64 nn_gs_489e80(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4,
   if (v12 == 0) {
     v27 = (_QWORD*)(a1 + 1272);
     v28 = 9;
-    v60 = 0;
-    v61 = 0;
-    v58 = 0;
-    v59 = 0;
-    v56 = 0;
-    v57 = 0;
-    v55[0] = 0;
-    v55[1] = 0;
-    v54 = nullptr;
+    v54_.v60 = 0;
+    v54_.v61 = 0;
+    v54_.v58 = 0;
+    v54_.v59 = 0;
+    v54_.v56 = 0;
+    v54_.v57 = 0;
+    v54_.v55[0] = 0;
+    v54_.v55[1] = 0;
+    v54_.v54 = nullptr;
     v66 = nullptr;
     v67 = 0;
     do {
@@ -9762,13 +9838,13 @@ __int64 nn_gs_489e80(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4,
     } while (v29 != 0);
     if (v27 == (_QWORD*)(a1 + 1488)) {
     LABEL_35:
-      v32 = nn_gs_48a500_alt1(a1 + 952, a2, a3, &v54, a4, a5);
-      v33 = v54;
+      v32 = nn_gs_48a500_alt1(a1 + 952, a2, a3, &v54_.v54, a4, a5);
+      v33 = v54_.v54;
       v22 = v32;
-      v54 = nullptr;
+      v54_.v54 = nullptr;
       if (v33 == nullptr) {
       LABEL_56:
-        nn_gs_47b780(a1 + 960, &v54);
+        nn_gs_47b780(a1 + 960, &v54_.v54);
         return v22 & 1;
       }
     }
@@ -9783,10 +9859,10 @@ __int64 nn_gs_489e80(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4,
       v41 = v27[2];
       v66 = v42;
       v67 = v41;
-      v43 = v42(&v67, a2, a3, &v54);
-      v33 = v54;
+      v43 = v42(&v67, a2, a3, &v54_.v54);
+      v33 = v54_.v54;
       v22 = v43;
-      v54 = nullptr;
+      v54_.v54 = nullptr;
       if (v33 == nullptr) {
         goto LABEL_56;
       }
@@ -9824,8 +9900,8 @@ __int64 nn_gs_489e80(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4,
   }
   v18 = (_QWORD*)(a1 + 1272);
   v19 = 9;
-  v54 = nullptr;
-  v55[0] = 0;
+  v54_.v54 = nullptr;
+  v54_.v55[0] = 0;
   do {
     v20 = v19 >> 1;
     v21 = &v18[3 * (v19 >> 1)];
@@ -10118,6 +10194,7 @@ __int64 nn_gs_48a9c0(__int64 result, __int64 a2, unsigned __int64 a3,
   __int64 v37;
   __int64 v38;
   __int64 v39;
+  __int64 v40;
 
   v4 = (_QWORD*)*a4;
   v5 = a3 & 0xFFFFFFFFFFFFF000LL;
@@ -10167,10 +10244,12 @@ __int64 nn_gs_48a9c0(__int64 result, __int64 a2, unsigned __int64 a3,
       goto LABEL_23;
     }
   }
-  __atomic_exchange_n((unsigned int*)(v9 + 8), v9 + 8, 5);
-  __atomic_exchange_n((unsigned int*)v9, (unsigned int)v13, 5);
-  *(_QWORD*)(v9 + 8) = v13;
-  v13[1] = v9 + 8;
+  v40 = (__typeof__(v40))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v9 + 8), 0, memory_order_relaxed);
+  v13 = (__typeof__(v13))atomic_exchange_explicit((atomic_ullong* volatile)(v9),
+                                                  0, memory_order_relaxed);
+  *(_QWORD*)(v40) = (__int64)(v13);
+  *(_QWORD*)((__int64)(v13) + 8) = (__int64)(v40);
   result = nn_os_SdkMutexType_Unlock_plt_alt1(a2);
   if (v4 == nullptr) {
     v18 = 1;
@@ -10363,6 +10442,7 @@ __int64 nn_gs_48ad60(__int64 result, __int64 a2, __int64 a3, __int64 a4)
   __int64 v37;
   __int64 v38;
   __int64 v39;
+  __int64 v40;
 
   v4 = *(_QWORD**)(a4 + 8);
   v5 = a3 & 0xFFFFFFFFFFFFF000LL;
@@ -10412,10 +10492,12 @@ __int64 nn_gs_48ad60(__int64 result, __int64 a2, __int64 a3, __int64 a4)
       goto LABEL_23;
     }
   }
-  __atomic_exchange_n((unsigned int*)(v9 + 8), v9 + 8, 5);
-  __atomic_exchange_n((unsigned int*)v9, (unsigned int)v13, 5);
-  *(_QWORD*)(v9 + 8) = v13;
-  v13[1] = v9 + 8;
+  v40 = (__typeof__(v40))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v9 + 8), 0, memory_order_relaxed);
+  v13 = (__typeof__(v13))atomic_exchange_explicit((atomic_ullong* volatile)(v9),
+                                                  0, memory_order_relaxed);
+  *(_QWORD*)(v40) = (__int64)(v13);
+  *(_QWORD*)((__int64)(v13) + 8) = (__int64)(v40);
   result = nn_os_SdkMutexType_Unlock_plt_alt1(a2);
   if (v4 == nullptr) {
     v18 = 1;
@@ -10612,6 +10694,7 @@ __int64 nn_gs_48b4e0(__int64 result, __int64 a2, unsigned __int64 a3,
   __int64 v37;
   __int64 v38;
   __int64 v39;
+  __int64 v40;
 
   v4 = *(_QWORD**)(a4 + 24);
   v5 = a3 & 0xFFFFFFFFFFFFF000LL;
@@ -10661,10 +10744,12 @@ __int64 nn_gs_48b4e0(__int64 result, __int64 a2, unsigned __int64 a3,
       goto LABEL_23;
     }
   }
-  __atomic_exchange_n((unsigned int*)(v9 + 8), v9 + 8, 5);
-  __atomic_exchange_n((unsigned int*)v9, (unsigned int)v13, 5);
-  *(_QWORD*)(v9 + 8) = v13;
-  v13[1] = v9 + 8;
+  v40 = (__typeof__(v40))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v9 + 8), 0, memory_order_relaxed);
+  v13 = (__typeof__(v13))atomic_exchange_explicit((atomic_ullong* volatile)(v9),
+                                                  0, memory_order_relaxed);
+  *(_QWORD*)(v40) = (__int64)(v13);
+  *(_QWORD*)((__int64)(v13) + 8) = (__int64)(v40);
   result = nn_os_SdkMutexType_Unlock_plt_alt1(a2);
   if (v4 == nullptr) {
     v18 = 1;
@@ -10857,6 +10942,7 @@ __int64 nn_gs_48b880(__int64 result, __int64 a2, __int64 a3, __int64 a4)
   __int64 v37;
   __int64 v38;
   __int64 v39;
+  __int64 v40;
 
   v4 = *(_QWORD**)(a4 + 32);
   v5 = a3 & 0xFFFFFFFFFFFFF000LL;
@@ -10906,10 +10992,12 @@ __int64 nn_gs_48b880(__int64 result, __int64 a2, __int64 a3, __int64 a4)
       goto LABEL_23;
     }
   }
-  __atomic_exchange_n((unsigned int*)(v9 + 8), v9 + 8, 5);
-  __atomic_exchange_n((unsigned int*)v9, (unsigned int)v13, 5);
-  *(_QWORD*)(v9 + 8) = v13;
-  v13[1] = v9 + 8;
+  v40 = (__typeof__(v40))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v9 + 8), 0, memory_order_relaxed);
+  v13 = (__typeof__(v13))atomic_exchange_explicit((atomic_ullong* volatile)(v9),
+                                                  0, memory_order_relaxed);
+  *(_QWORD*)(v40) = (__int64)(v13);
+  *(_QWORD*)((__int64)(v13) + 8) = (__int64)(v40);
   result = nn_os_SdkMutexType_Unlock_plt_alt1(a2);
   if (v4 == nullptr) {
     v18 = 1;
@@ -11105,6 +11193,7 @@ __int64 nn_gs_48c000(__int64 result, __int64 a2, __int64 a3, __int64 a4)
   __int64 v37;
   __int64 v38;
   __int64 v39;
+  __int64 v40;
 
   v4 = *(_QWORD**)(a4 + 48);
   v5 = a3 & 0xFFFFFFFFFFFFF000LL;
@@ -11154,10 +11243,12 @@ __int64 nn_gs_48c000(__int64 result, __int64 a2, __int64 a3, __int64 a4)
       goto LABEL_23;
     }
   }
-  __atomic_exchange_n((unsigned int*)(v9 + 8), v9 + 8, 5);
-  __atomic_exchange_n((unsigned int*)v9, (unsigned int)v13, 5);
-  *(_QWORD*)(v9 + 8) = v13;
-  v13[1] = v9 + 8;
+  v40 = (__typeof__(v40))atomic_exchange_explicit(
+      (atomic_ullong* volatile)(v9 + 8), 0, memory_order_relaxed);
+  v13 = (__typeof__(v13))atomic_exchange_explicit((atomic_ullong* volatile)(v9),
+                                                  0, memory_order_relaxed);
+  *(_QWORD*)(v40) = (__int64)(v13);
+  *(_QWORD*)((__int64)(v13) + 8) = (__int64)(v40);
   result = nn_os_SdkMutexType_Unlock_plt_alt1(a2);
   if (v4 == nullptr) {
     v18 = 1;
@@ -11671,16 +11762,18 @@ __int64 nn_gs_48d060(_QWORD* a1)
   __int64 v21;
   __int64 v22;
   __int64 v23;
-  _QWORD* v24;
-  __int64 v25;
-  __int64 v26;
-  __int64 v27;
-  __int64 v28;
-  __int64 v29;
-  __int64 v30;
-  __int64 v31;
-  __int64 v32;
-  __int64 v33;
+  struct {
+    _QWORD* v24;
+    __int64 v25;
+    __int64 v26;
+    __int64 v27;
+    __int64 v28;
+    __int64 v29;
+    __int64 v30;
+    __int64 v31;
+    __int64 v32;
+    __int64 v33;
+  } v24_;
   __int64 v34;
   __int64 v35;
   __int64 v36;
@@ -11702,32 +11795,32 @@ __int64 nn_gs_48d060(_QWORD* a1)
       }
       nn_diag_detail_AbortImpl_plt_856170(result);
     }
-    v31 = 0;
-    v32 = 0;
-    v29 = 0;
-    v30 = 0;
-    v27 = 0;
-    v28 = 0;
-    v25 = 0;
-    v26 = 0;
-    v24 = nullptr;
+    v24_.v31 = 0;
+    v24_.v32 = 0;
+    v24_.v29 = 0;
+    v24_.v30 = 0;
+    v24_.v27 = 0;
+    v24_.v28 = 0;
+    v24_.v25 = 0;
+    v24_.v26 = 0;
+    v24_.v24 = nullptr;
     if (v7 != 0) {
-      v9 = nn_gs_48a6b0_alt1((_QWORD*)(v1 + 960), v2, (__int64)&v24);
+      v9 = nn_gs_48a6b0_alt1((_QWORD*)(v1 + 960), v2, (__int64)&v24_.v24);
       if ((v9 & 1) == 0) {
         goto LABEL_44;
       }
-      v10 = v24;
-      v24 = nullptr;
+      v10 = v24_.v24;
+      v24_.v24 = nullptr;
       if (v10 == nullptr) {
-        return nn_gs_47b780(v1 + 960, &v24);
+        return nn_gs_47b780(v1 + 960, &v24_.v24);
       }
     }
     else {
-      nn_gs_48ce20_alt1(v1 + 952, v2, &v24);
-      v10 = v24;
-      v24 = nullptr;
+      nn_gs_48ce20_alt1(v1 + 952, v2, &v24_.v24);
+      v10 = v24_.v24;
+      v24_.v24 = nullptr;
       if (v10 == nullptr) {
-        return nn_gs_47b780(v1 + 960, &v24);
+        return nn_gs_47b780(v1 + 960, &v24_.v24);
       }
     }
     if ((nn_os_SdkMutexType_TryLock_plt(v1 + 968) & 1) != 0) {
@@ -11759,7 +11852,7 @@ __int64 nn_gs_48d060(_QWORD* a1)
         } while (!v20);
       }
     }
-    return nn_gs_47b780(v1 + 960, &v24);
+    return nn_gs_47b780(v1 + 960, &v24_.v24);
   }
   if (v3 != 1) {
     result = nn_detail_UnexpectedDefaultImpl_plt_857150(a1);
@@ -11774,40 +11867,40 @@ __int64 nn_gs_48d060(_QWORD* a1)
   if (v4 == nullptr) {
     v35 = 0;
     v36 = 0;
-    v33 = 0;
+    v24_.v33 = 0;
     v34 = 0;
-    v31 = 0;
-    v32 = 0;
-    v29 = 0;
-    v30 = 0;
-    v27 = 0;
-    v28 = 0;
-    v25 = 0;
-    v26 = 0;
-    v24 = nullptr;
+    v24_.v31 = 0;
+    v24_.v32 = 0;
+    v24_.v29 = 0;
+    v24_.v30 = 0;
+    v24_.v27 = 0;
+    v24_.v28 = 0;
+    v24_.v25 = 0;
+    v24_.v26 = 0;
+    v24_.v24 = nullptr;
     if ((v2 & 0xFFF) != 0) {
       if ((v2 & 0x3FF) == 0) {
-        SdkRoutine_47c140(*(_QWORD*)(v1 + 80), v1 + 88, v2, (_QWORD)&v24);
-        result = nn_gs_47b000(v1 + 128, &v24);
-        v14 = v24;
-        v24 = nullptr;
+        SdkRoutine_47c140(*(_QWORD*)(v1 + 80), v1 + 88, v2, (_QWORD)&v24_.v24);
+        result = nn_gs_47b000(v1 + 128, &v24_.v24);
+        v14 = v24_.v24;
+        v24_.v24 = nullptr;
         if (v14 == nullptr) {
           return result;
         }
         goto LABEL_28;
       }
-      v11 = nn_gs_47bda0_alt2((_QWORD*)(v1 + 128), v2, (__int64)&v24);
+      v11 = nn_gs_47bda0_alt2((_QWORD*)(v1 + 128), v2, (__int64)&v24_.v24);
       if ((v11 & 1) == 0) {
         nn_diag_detail_AbortImpl_plt_856170(v11);
         return nn_gs_48ce20_alt1(v1 + 952, v2, v8 + 104);
       }
     }
     else {
-      nn_gs_47bc80_alt1(v1 + 72, v2, &v24);
+      nn_gs_47bc80_alt1(v1 + 72, v2, &v24_.v24);
     }
-    result = nn_gs_47b000(v1 + 128, &v24);
-    v14 = v24;
-    v24 = nullptr;
+    result = nn_gs_47b000(v1 + 128, &v24_.v24);
+    v14 = v24_.v24;
+    v24_.v24 = nullptr;
     if (v14 == nullptr) {
       return result;
     }

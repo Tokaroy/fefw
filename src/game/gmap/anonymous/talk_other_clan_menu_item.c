@@ -42,11 +42,14 @@ __int64 TalkOtherClanMenuItem_Unknown25(__int64 a1)
 
 __int64 TalkOtherClanMenuItem_19e1c70()
 {
-  __int64 v1;
+  struct {
+    __int64 v1;
+    char gap8_[4];
+  } v1_;
   _BYTE v2[200];
 
   snd_Fade_Fade_10c830(v2, 0.0f);
-  snd_play_ff2d0((void*)(&v1), "SE_SYS_Decide_M", "SE_SYS_Decide_M", v2, 0,
+  snd_play_ff2d0((void*)(&v1_.v1), "SE_SYS_Decide_M", "SE_SYS_Decide_M", v2, 0,
                  65537, 0, 0.0f, 1.0f);
   return snd_Fade_Destroy_Fade(v2);
 }

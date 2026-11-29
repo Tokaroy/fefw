@@ -33,7 +33,7 @@ extern _UNKNOWN GameData_21d40b0;
 extern _QWORD GameData_21d40b8[];
 extern _UNKNOWN GameData_21d41b0;
 extern __int64 GameData_2265ee0;
-__int64 GameRoutine_1a09fd0(_QWORD, _QWORD);
+__int64 GameRoutine_1a09fd0(_QWORD);
 __int64 GameRoutine_1a09fe0(_QWORD);
 __int64 GameRoutine_1a0a4e0(_QWORD, _QWORD);
 __int64 GameRoutine_1a0b950(_QWORD, _QWORD, _QWORD);

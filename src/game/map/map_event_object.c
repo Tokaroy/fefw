@@ -638,8 +638,10 @@ unsigned __int64 MapEventObject_c8c9e0(unsigned __int64 result)
   __int64 i;
   __int64 v25;
   __int64 v26;
-  unsigned __int64 v27[2];
-  __int64 v28;
+  struct {
+    unsigned __int64 v27[2];
+    __int64 v28;
+  } v27_;
 
   v1 = *(unsigned __int8*)(result + 32);
   v2 = *(_QWORD*)(result + 40);
@@ -698,14 +700,15 @@ unsigned __int64 MapEventObject_c8c9e0(unsigned __int64 result)
                   else {
                     v16 = v3;
                   }
-                  v27[1] = v16;
+                  v27_.v27[1] = v16;
                   v17 = game_HashString_alt1(v16);
                   v18 = *(_QWORD*)v4;
-                  v27[0] = v17;
+                  v27_.v27[0] = v17;
                   v19 = (*(__int64 (**)(unsigned __int64))(v18 + 80))(v4);
                   v20 = *(_QWORD*)(v5 + 48);
                   v21 = v19;
-                  v22 = game_GameVariableTable_Find_alt1((_QWORD*)v20, v27);
+                  v22 =
+                      game_GameVariableTable_Find_alt1((_QWORD*)v20, v27_.v27);
                   if (v22 != 0) {
                     v23 = v22;
                     if (*(_DWORD*)(v22 + 32) != v21) {
@@ -717,19 +720,19 @@ unsigned __int64 MapEventObject_c8c9e0(unsigned __int64 result)
                       }
                       v25 = *(_QWORD*)(v23 + 88);
                       for (i = *(_QWORD*)(v23 + 96); v25 != i; v25 += 48) {
-                        v28 = v23;
+                        v27_.v28 = v23;
                         v26 = *(_QWORD*)(v25 + 32);
                         if (v26 == 0) {
                           GameRoutine_60a310_alt1();
                         }
                         (*(void (**)(__int64, __int64*))(*(_QWORD*)v26 + 48LL))(
-                            v26, &v28);
+                            v26, &v27_.v28);
                       }
                     }
                   }
                   result = GameData_22400f8;
                   if (GameData_22400f8 != 0) {
-                    return GameRoutine_12274e0_alt1(GameData_22400f8, v27);
+                    return GameRoutine_12274e0_alt1(GameData_22400f8, v27_.v27);
                   }
                   return result;
                 }

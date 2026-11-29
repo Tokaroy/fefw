@@ -468,8 +468,10 @@ __attribute__((swiftcall)) void nerd_gyro_pointing_720480(PSEUDO_X8 x8_,
     __int64 v111;
     __int64 v112;
   } v104_;
-  __int64 v113;
-  int v114;
+  struct {
+    __int64 v113;
+    int v114;
+  } v113_;
   struct {
     __int64 v115;
     __int64 v116;
@@ -513,7 +515,7 @@ __attribute__((swiftcall)) void nerd_gyro_pointing_720480(PSEUDO_X8 x8_,
   v16 = (__int64*)(a1 + 6);
   v15 = *((_QWORD*)a1 + 3);
   v115_.v119 = v14;
-  v114 = v13;
+  v113_.v114 = v13;
   LODWORD(v115_.v120) = v11;
   *(float*)&v11 = a1[16];
   v115_.v118 = v15;
@@ -526,8 +528,8 @@ __attribute__((swiftcall)) void nerd_gyro_pointing_720480(PSEUDO_X8 x8_,
   v115_.v121 = v17;
   v115_.v122 = v18;
   v124 = &v115_.v115;
-  v113 = v19;
-  SdkRoutine_87a0a0((void*)(&v104_.v104), &v124, &v113);
+  v113_.v113 = v19;
+  SdkRoutine_87a0a0((void*)(&v104_.v104), &v124, &v113_.v113);
   v20 = v104_.v104;
   v101 = *(float*)&v104_.v106;
   if (v4 != 0) {
@@ -795,7 +797,7 @@ LABEL_55:
   v104_.v105 = v67;
   v70 = *v16;
   v71 = *((_QWORD*)a1 + 4);
-  v114 = v69;
+  v113_.v114 = v69;
   v104_.v107 = v70;
   v104_.v106 = v68;
   *(float*)&v70 = a1[10];
@@ -807,8 +809,8 @@ LABEL_55:
   v104_.v111 = v72;
   v74 = *(_QWORD*)a2;
   LODWORD(v104_.v112) = v73;
-  v113 = v74;
-  SdkRoutine_87a0b0((void*)(&v115_.v115), &v104_.v104, &v113);
+  v113_.v113 = v74;
+  SdkRoutine_87a0b0((void*)(&v115_.v115), &v104_.v104, &v113_.v113);
   v75 = *(float*)&v115_.v117;
   v76 = v115_.v115;
   if (v40 != 0) {

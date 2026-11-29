@@ -199,8 +199,10 @@ void game_combat_e566a0(__int64 a1, __int64 a2, int a3)
     __int64 v81;
     char* v82;
   } v81_;
-  _QWORD v83[2];
-  __int64 v84;
+  struct {
+    _QWORD v83[2];
+    __int64 v84;
+  } v83_;
   struct {
     __int64 v85;
     char* v86;
@@ -255,10 +257,10 @@ void game_combat_e566a0(__int64 a1, __int64 a2, int a3)
         v16 = (atomic_ullong*)(v12 + 1);
         GameRoutine_e3e720((__int64)(v12 + 4), v7, a1, (__int64)"Main", 4u, 0,
                            v11);
-        v83[0] = v14;
-        v83[1] = v15;
+        v83_.v83[0] = v14;
+        v83_.v83[1] = v15;
         atomic_fetch_add_explicit(v16, 1u, memory_order_relaxed);
-        GameRoutine_e56ec0(a1, v83, (__int64)"Main", 4u);
+        GameRoutine_e56ec0(a1, v83_.v83, (__int64)"Main", 4u);
         if (atomic_fetch_add(v16, 0xFFFFFFFFFFFFFFFFLL) == 0) {
           (*(void (**)(__int64))(*(_QWORD*)v15 + 16LL))(v15);
           std___1___shared_weak_count___release_weak(v15);
@@ -349,11 +351,12 @@ void game_combat_e566a0(__int64 a1, __int64 a2, int a3)
           if (v36 != 0) {
             break;
           }
-          v84 = 0;
+          v83_.v84 = 0;
           v85_.v86 = (char*)&GameData_1a9d735;
           v85_.v85 = game_HashString((__int64)&GameData_1a9d735);
-          GameRoutine_70f1c0(&v84, (unsigned __int64*)&v85_.v85);
-          CombatLegionGroup_e57320((void*)(&v81_.v81), a1, (__int64)&v84, 0, 1);
+          GameRoutine_70f1c0(&v83_.v84, (unsigned __int64*)&v85_.v85);
+          CombatLegionGroup_e57320((void*)(&v81_.v81), a1, (__int64)&v83_.v84,
+                                   0, 1);
           v39 = v81_.v82;
           v41 = *(_QWORD*)(*v32 + v33);
           v85_.v85 = v81_.v81;
@@ -427,7 +430,7 @@ void game_combat_e566a0(__int64 a1, __int64 a2, int a3)
   }
   v44 = *(_BYTE*)(v4 + 696);
   v45 = *(_QWORD*)(v4 + 712);
-  v84 = 0;
+  v83_.v84 = 0;
   if ((v44 & 1) != 0) {
     v46 = v45;
   }
@@ -436,7 +439,7 @@ void game_combat_e566a0(__int64 a1, __int64 a2, int a3)
   }
   v85_.v86 = (char*)v46;
   v85_.v85 = game_HashString(v46);
-  GameRoutine_70f1c0(&v84, (unsigned __int64*)&v85_.v85);
+  GameRoutine_70f1c0(&v83_.v84, (unsigned __int64*)&v85_.v85);
   v47 = *(_DWORD*)(v4 + 720);
   if (v47 >= 6) {
     v48 = 6;
@@ -452,7 +455,8 @@ void game_combat_e566a0(__int64 a1, __int64 a2, int a3)
   v51 = 0;
   v52 = nullptr;
   do {
-    CombatLegionGroup_e57320((void*)(&v85_.v85), a1, (__int64)&v84, v49, 1);
+    CombatLegionGroup_e57320((void*)(&v85_.v85), a1, (__int64)&v83_.v84, v49,
+                             1);
     v53 = v85_.v85;
     if (v85_.v85 == 0) {
       goto LABEL_62;

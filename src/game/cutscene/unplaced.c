@@ -710,8 +710,8 @@ __attribute__((swiftcall)) void game_cutscene_1800180(PSEUDO_X8 x8_,
   struct {
     __int64 v19;
     unsigned __int64 v20;
+    __int64 v21;
   } v19_;
-  __int64 v21;
 
   v3 = *a1;
   v4 = (v3 & 1) == 0;
@@ -742,7 +742,7 @@ __attribute__((swiftcall)) void game_cutscene_1800180(PSEUDO_X8 x8_,
     v10 = fw_memory_HeapManager_Allocate_alt1(fw_memory_g_heap_manager, v11, 16,
                                               0);
     v19_.v20 = v6 + 16;
-    v21 = v10;
+    v19_.v21 = v10;
     v19_.v19 = v11 | 1;
     v9 = v11 | 1;
   }
@@ -750,7 +750,7 @@ __attribute__((swiftcall)) void game_cutscene_1800180(PSEUDO_X8 x8_,
     v9 = 2 * v8;
     v10 = 0;
     v19_.v20 = 0;
-    v21 = 0;
+    v19_.v21 = 0;
     v19_.v19 = (unsigned __int8)(2 * v8);
   }
   if ((v9 & 1) != 0) {
@@ -764,7 +764,7 @@ __attribute__((swiftcall)) void game_cutscene_1800180(PSEUDO_X8 x8_,
     v13 = (char*)(v10 + 16);
   }
   else {
-    v13 = (char*)&v21 + 1;
+    v13 = (char*)&v19_.v21 + 1;
   }
   if (v6 != 0) {
     memmove_alt1((__int64)v13, v7, v6);
@@ -780,13 +780,13 @@ __attribute__((swiftcall)) void game_cutscene_1800180(PSEUDO_X8 x8_,
   v17 = v14[2];
   v14[2] = 0;
   a2[2] = v17;
-  if ((v19_.v19 & 1) != 0 && v21 != 0) {
+  if ((v19_.v19 & 1) != 0 && v19_.v21 != 0) {
     v18 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v18 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v18, v21);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v18, v19_.v21);
   }
 }
 
@@ -813,8 +813,8 @@ __attribute__((swiftcall)) void game_cutscene_18002e0(PSEUDO_X8 x8_,
   struct {
     __int64 v19;
     unsigned __int64 v20;
+    __int64 v21;
   } v19_;
-  __int64 v21;
 
   v3 = *a1;
   v4 = (v3 & 1) == 0;
@@ -845,7 +845,7 @@ __attribute__((swiftcall)) void game_cutscene_18002e0(PSEUDO_X8 x8_,
     v10 = fw_memory_HeapManager_Allocate_alt1(fw_memory_g_heap_manager, v11, 16,
                                               0);
     v19_.v20 = v6 + 16;
-    v21 = v10;
+    v19_.v21 = v10;
     v19_.v19 = v11 | 1;
     v9 = v11 | 1;
   }
@@ -853,7 +853,7 @@ __attribute__((swiftcall)) void game_cutscene_18002e0(PSEUDO_X8 x8_,
     v9 = 2 * v8;
     v10 = 0;
     v19_.v20 = 0;
-    v21 = 0;
+    v19_.v21 = 0;
     v19_.v19 = (unsigned __int8)(2 * v8);
   }
   if ((v9 & 1) != 0) {
@@ -867,7 +867,7 @@ __attribute__((swiftcall)) void game_cutscene_18002e0(PSEUDO_X8 x8_,
     v13 = (char*)(v10 + 16);
   }
   else {
-    v13 = (char*)&v21 + 1;
+    v13 = (char*)&v19_.v21 + 1;
   }
   if (v6 != 0) {
     memmove_alt1((__int64)v13, v7, v6);
@@ -883,13 +883,13 @@ __attribute__((swiftcall)) void game_cutscene_18002e0(PSEUDO_X8 x8_,
   v17 = v14[2];
   v14[2] = 0;
   a2[2] = v17;
-  if ((v19_.v19 & 1) != 0 && v21 != 0) {
+  if ((v19_.v19 & 1) != 0 && v19_.v21 != 0) {
     v18 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v18 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v18, v21);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v18, v19_.v21);
   }
 }
 

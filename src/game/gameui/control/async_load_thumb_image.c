@@ -1037,16 +1037,14 @@ __int64 AsyncLoadThumbImage_189a3a0(__int64* a1, __int64 a2)
     const char* v29;
     __int64 v30;
     __int64 v31;
-  } v29_;
-  __int64* v32;
-  __int64 v33[2];
-  struct {
+    __int64* v32;
+    __int64 v33[2];
     __int64 v34[4];
     int v35;
     char gap92_[4];
     __int64 v36;
     __int64 v37;
-  } v34_;
+  } v29_;
   _QWORD v38[2];
 
   if (a2 == 0) {
@@ -1087,18 +1085,18 @@ __int64 AsyncLoadThumbImage_189a3a0(__int64* a1, __int64 a2)
         v10 = 0;
       }
       v23 = v4[29];
-      v33[0] = 0;
-      v33[1] = 0;
+      v29_.v33[0] = 0;
+      v29_.v33[1] = 0;
       v29_.v29 = nullptr;
       v29_.v30 = 0;
-      memset(v34_.v34, 0, sizeof(v34_.v34));
-      v34_.v36 = 0;
-      v34_.v37 = 0;
+      memset(v29_.v34, 0, sizeof(v29_.v34));
+      v29_.v36 = 0;
+      v29_.v37 = 0;
       v38[0] = v9;
       v38[1] = v10;
       v29_.v31 = 0;
-      v32 = v33;
-      v34_.v35 = 1065353216;
+      v29_.v32 = v29_.v33;
+      v29_.v35 = 1065353216;
       if (v10 != 0) {
         v24 = (atomic_ullong*)(v10 + 8);
         atomic_fetch_add_explicit((atomic_ullong* volatile)(v10 + 8), 1u,
@@ -1137,15 +1135,15 @@ __int64 AsyncLoadThumbImage_189a3a0(__int64* a1, __int64 a2)
       }
       GameRoutine_157ac20_alt1(a1 + 11, (__int64)"IconEquip", v27, 1);
       LayoutAccessor_155e140((__int64*)&v29_.v29);
-      v28 = v34_.v37;
-      if (v34_.v37 != 0 &&
-          atomic_fetch_add((atomic_ullong* volatile)(v34_.v37 + 8),
+      v28 = v29_.v37;
+      if (v29_.v37 != 0 &&
+          atomic_fetch_add((atomic_ullong* volatile)(v29_.v37 + 8),
                            0xFFFFFFFFFFFFFFFFLL) == 0) {
         (*(void (**)(__int64))(*(_QWORD*)v28 + 16LL))(v28);
         std___1___shared_weak_count___release_weak_alt1(v28);
       }
-      GameRoutine_1564060_alt1(v34_.v34);
-      GameRoutine_1563f90_alt1((__int64)&v32, v33[0]);
+      GameRoutine_1564060_alt1(v29_.v34);
+      GameRoutine_1563f90_alt1((__int64)&v29_.v32, v29_.v33[0]);
       if (v29_.v30 != 0) {
         std___1___shared_weak_count___release_weak_alt1(v29_.v30);
       }
@@ -1979,8 +1977,10 @@ __int64 AsyncLoadThumbImage_18bf450(__int64 result, __int64 a2, const char* a3,
   __int64 v17;
   __int64 v18;
   __int64 v19;
-  _QWORD v20[2];
-  unsigned __int64 v21;
+  struct {
+    _QWORD v20[2];
+    unsigned __int64 v21;
+  } v20_;
   unsigned __int64 v22;
   int v23;
   int v24;
@@ -2025,14 +2025,14 @@ __int64 AsyncLoadThumbImage_18bf450(__int64 result, __int64 a2, const char* a3,
         v34 = -1;
         v35 = -1;
         v36 = -1;
-        v20[0] = v10 + 2;
-        v20[1] = 0xFFFF0001FFFF0000LL;
-        v21 = 0xFFFF0004FFFF0002LL;
+        v20_.v20[0] = v10 + 2;
+        v20_.v20[1] = 0xFFFF0001FFFF0000LL;
+        v20_.v21 = 0xFFFF0004FFFF0002LL;
         v22 = 0xFFFF0006FFFF0005LL;
         v37 = 8;
         v23 = -65529;
         v24 = -65528;
-        v13 = GameRoutine_a4dbe0(v12, a4, 0, v20);
+        v13 = GameRoutine_a4dbe0(v12, a4, 0, v20_.v20);
         if (v13 != 0) {
           v14 = v13;
         }
@@ -2063,14 +2063,14 @@ __int64 AsyncLoadThumbImage_18bf450(__int64 result, __int64 a2, const char* a3,
     v34 = -1;
     v35 = -1;
     v36 = -1;
-    v20[0] = v10 + 2;
-    v20[1] = 0xFFFF0001FFFF0000LL;
-    v21 = 0xFFFF0004FFFF0002LL;
+    v20_.v20[0] = v10 + 2;
+    v20_.v20[1] = 0xFFFF0001FFFF0000LL;
+    v20_.v21 = 0xFFFF0004FFFF0002LL;
     v22 = 0xFFFF0006FFFF0005LL;
     v37 = 8;
     v23 = -65529;
     v24 = -65528;
-    v17 = GameRoutine_a4dbe0(v16, a2, 0, v20);
+    v17 = GameRoutine_a4dbe0(v16, a2, 0, v20_.v20);
     if (v17 != 0) {
       v18 = v17;
       v19 = ui_LayoutAccessor_FindTextBox(v5 + 80, v4);

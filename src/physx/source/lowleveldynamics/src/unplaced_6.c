@@ -56,7 +56,7 @@ void physx_source_lowleveldynamics_src_3380c0(__int64 a1, _QWORD* a2, char a3);
 void physx_source_lowleveldynamics_src_338480(__int64 a1, _QWORD* a2);
 void physx_source_lowleveldynamics_src_338b20(__int64 a1, _QWORD* a2);
 __int64 physx_source_lowleveldynamics_src_33f090(__int64 a1, int a2);
-__int64 physx_source_lowleveldynamics_src_33f0a0(__int64 a1);
+__int64 physx_source_lowleveldynamics_src_33f0a0(__int64 a1, __int64 a2);
 __int64 physx_source_lowleveldynamics_src_33f0f0(__int64 a1, int a2);
 void physx_source_lowleveldynamics_src_3496c0(int32x2_t* a1, float* a2,
                                               _QWORD* a3);
@@ -513,7 +513,7 @@ __attribute__((swiftcall)) void physx_source_lowleveldynamics_src_323800(
       v100 = (int*)a4;
       v101 = (float)((float)(PSEUDO_UNFUSED(v97 * v97)) + (float)(v96 * v96)) +
              (float)(v98 * v98);
-      if (v101 >= 0x1.cd2b2a0000000p-54f) {
+      if (!(v101 < 0x1.cd2b2a0000000p-54f)) {
         v154 = v97;
         v157 = v96;
         v111 = 0x1.0000000000000p+0f /
@@ -523,7 +523,7 @@ __attribute__((swiftcall)) void physx_source_lowleveldynamics_src_323800(
         v105 = v98 * v111;
         v155 = v154 * v111;
         v158 = v157 * v111;
-        if (GameRoutine_1a0ccb0(v99) >= 0x1.5798ee0000000p-27f) {
+        if (!(GameRoutine_1a0ccb0(v99) < 0x1.5798ee0000000p-27f)) {
           v112 = GameRoutine_1a0ab40(v101 * v111, v99);
           v103 = v112 + v112;
         }
@@ -1754,8 +1754,10 @@ void physx_source_lowleveldynamics_src_3380c0(__int64 a1, _QWORD* a2, char a3)
   _QWORD* v44;
   __int64 v45;
   __int64 v46;
-  __int64 v47;
-  int v48;
+  struct {
+    __int64 v47;
+    int v48;
+  } v47_;
   struct {
     int* v49[3];
     _DWORD* v50;
@@ -1867,8 +1869,8 @@ void physx_source_lowleveldynamics_src_3380c0(__int64 a1, _QWORD* a2, char a3)
   }
   v49_.v55 = v15;
   if ((v9 & 1) != 0) {
-    v47 = 0;
-    v48 = 0;
+    v47_.v47 = 0;
+    v47_.v48 = 0;
     physx_Dy_FeatherstoneArticulation_computeLinkVelocities(a1, a1 + 128,
                                                             v49_.v49),
         v17 = COERCE_AS(__typeof__(v17),
@@ -1900,7 +1902,7 @@ void physx_source_lowleveldynamics_src_3380c0(__int64 a1, _QWORD* a2, char a3)
                         PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
         v30 = COERCE_AS(__typeof__(v30),
                         PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
-    physx_Dy_FeatherstoneArticulation_computeZ(a1, a1 + 128, (float*)&v47,
+    physx_Dy_FeatherstoneArticulation_computeZ(a1, a1 + 128, (float*)&v47_.v47,
                                                v49_.v49),
         v17 = COERCE_AS(__typeof__(v17),
                         PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
@@ -2002,8 +2004,8 @@ void physx_source_lowleveldynamics_src_3380c0(__int64 a1, _QWORD* a2, char a3)
     }
   }
   else {
-    v47 = 0;
-    v48 = 0;
+    v47_.v47 = 0;
+    v47_.v48 = 0;
     physx_Dy_FeatherstoneArticulation_computeLinkVelocities(a1, a1 + 128,
                                                             v49_.v49),
         v17 = COERCE_AS(__typeof__(v17),
@@ -2035,7 +2037,7 @@ void physx_source_lowleveldynamics_src_3380c0(__int64 a1, _QWORD* a2, char a3)
                         PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
         v30 = COERCE_AS(__typeof__(v30),
                         PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
-    physx_Dy_FeatherstoneArticulation_computeZ(a1, a1 + 128, (float*)&v47,
+    physx_Dy_FeatherstoneArticulation_computeZ(a1, a1 + 128, (float*)&v47_.v47,
                                                v49_.v49),
         v17 = COERCE_AS(__typeof__(v17),
                         PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
@@ -2322,12 +2324,9 @@ void physx_source_lowleveldynamics_src_338480(__int64 a1, _QWORD* a2)
     __int64 v118;
   } v109_;
 
-  v72 = COERCE_AS(__typeof__(v72),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v74 = COERCE_AS(__typeof__(v74),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v75 = COERCE_AS(__typeof__(v75),
-                  PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v72 = COERCE_AS(__typeof__(v72), (unsigned long long)(a1)),
+  v74 = COERCE_AS(__typeof__(v74), (unsigned long long)(a1)),
+  v75 = COERCE_AS(__typeof__(v75), (unsigned long long)(a1));
   if (*(_BYTE*)(a1 + 1048) == 1) {
     v2 = PxGetFoundation(),
     v72 = COERCE_AS(__typeof__(v72),
@@ -2765,8 +2764,10 @@ void physx_source_lowleveldynamics_src_338b20(__int64 a1, _QWORD* a2)
   __int64 v28;
   unsigned __int64 v29;
   __int64 v31;
-  __int64 v32;
-  int v33;
+  struct {
+    __int64 v32;
+    int v33;
+  } v32_;
   struct {
     _QWORD v34[2];
     __int64 v35;
@@ -2833,8 +2834,8 @@ void physx_source_lowleveldynamics_src_338b20(__int64 a1, _QWORD* a2)
   v28 = COERCE_AS(__typeof__(v28),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   if ((**(_BYTE**)(a1 + 1032) & 1) != 0) {
-    v32 = 0;
-    v33 = 0;
+    v32_.v32 = 0;
+    v32_.v33 = 0;
     physx_Dy_FeatherstoneArticulation_computeLinkVelocities(a1, a1 + 128,
                                                             (int**)v34_.v34),
         v25 = COERCE_AS(__typeof__(v25),
@@ -2853,7 +2854,7 @@ void physx_source_lowleveldynamics_src_338b20(__int64 a1, _QWORD* a2)
           v28 = COERCE_AS(__typeof__(v28),
                           PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
     }
-    physx_Dy_FeatherstoneArticulation_computeZ(a1, a1 + 128, (float*)&v32,
+    physx_Dy_FeatherstoneArticulation_computeZ(a1, a1 + 128, (float*)&v32_.v32,
                                                v34_.v34),
         v25 = COERCE_AS(__typeof__(v25),
                         PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
@@ -2889,10 +2890,10 @@ void physx_source_lowleveldynamics_src_338b20(__int64 a1, _QWORD* a2)
     }
   }
   else {
-    v32 = 0;
-    v33 = 0;
+    v32_.v32 = 0;
+    v32_.v33 = 0;
     physx_Dy_FeatherstoneArticulation_inverseDynamicFloatingBase(
-        a1, a1 + 128, (__int64)&v32, (__int64)v34_.v34, 0, 0),
+        a1, a1 + 128, (__int64)&v32_.v32, (__int64)v34_.v34, 0, 0),
         v25 = COERCE_AS(__typeof__(v25),
                         PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
         v27 = COERCE_AS(__typeof__(v27),
@@ -2983,12 +2984,12 @@ __int64 physx_source_lowleveldynamics_src_33f090(__int64 a1, int a2)
   return physx_source_lowleveldynamics_src_33f0f0(a1 + 8, a2);
 }
 
-__int64 physx_source_lowleveldynamics_src_33f0a0(__int64 a1)
+__int64 physx_source_lowleveldynamics_src_33f0a0(__int64 a1, __int64 a2)
 {
   __int64 v1;
 
   v1 = a1 + 40LL * *(unsigned int*)(a1 + 128);
-  return (**(__int64 (***)(__int64))(v1 + 48))(v1 + 48);
+  return (**(__int64 (***)(__int64, __int64))(v1 + 48))(v1 + 48, a2);
 }
 
 __int64 physx_source_lowleveldynamics_src_33f0f0(__int64 a1, int a2)

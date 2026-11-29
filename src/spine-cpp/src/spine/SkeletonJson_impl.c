@@ -98,11 +98,9 @@ void GameRoutine_3e140();
 void GameRoutine_3e220();
 __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3);
 __int64 GameRoutine_1a09c70(_QWORD);
-__int64 GameRoutine_1a09d30(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
-                            _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
-                            _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
+__int64 GameRoutine_1a09d30(_QWORD, _QWORD);
 __int64 GameRoutine_1a0b950(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_1a0ba60(_QWORD, _QWORD, _QWORD, float);
+__int64 GameRoutine_1a0ba60(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_4b820_alt1(_QWORD, _QWORD);
 __int64 spine_SkeletonData_findSkin_alt1(_QWORD);
 __n128 spine_Json_getBoolean_alt1(_QWORD, _QWORD, _QWORD);
@@ -17417,16 +17415,10 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
           while (1) {
             v28 = *(_QWORD*)(v27 + 48);
             v29 = *(int*)(v27 + 28);
-            if ((unsigned int)GameRoutine_1a09d30(
-                    v28, "attachment", v21, v22, v23, v24, v25, v26, v1043,
-                    v1044, v1045, v1047, v1048, v1049, v1050, v1052, v1054,
-                    v1056) == 0) {
+            if ((unsigned int)GameRoutine_1a09d30(v28, "attachment") == 0) {
               break;
             }
-            if ((unsigned int)GameRoutine_1a09d30(
-                    v28, "rgba", v30, v31, v32, v33, v34, v35, v1043, v1044,
-                    v1045, v1047, v1048, v1049, v1050, v1052, v1054,
-                    v1056) == 0) {
+            if ((unsigned int)GameRoutine_1a09d30(v28, "rgba") == 0) {
               v156 = GameRoutine_4e800(120,
                                        (__int64)"/Program/Externals/Spine/src/"
                                                 "spine/SkeletonJson.cpp",
@@ -27319,10 +27311,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                   v175 = v1121_.v1122;
                   v176 = v167;
                   if (*(_DWORD*)(v167 + 24) == v7 &&
-                      (unsigned int)GameRoutine_1a09d30(
-                          *(_QWORD*)(v167 + 32), "stepped", v168, v169, v170,
-                          v171, v172, v173, v1043, v1044, v1045, v1047, v1048,
-                          v1049, v1050, v1052, v1054, v1056) == 0) {
+                      (unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v167 + 32),
+                                                        "stepped") == 0) {
                     spine_CurveTimeline_setStepped(v156, v161),
                         v100 = COERCE_AS(
                             __typeof__(v100),
@@ -28423,10 +28413,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                       goto LABEL_106;
                     }
                   LABEL_102:
-                    if ((unsigned int)GameRoutine_1a09d30(
-                            *(_QWORD*)(v176 + 32), "stepped", v178, v179, v180,
-                            v181, v182, v183, v1043, v1044, v1045, v1047, v1048,
-                            v1049, v1050, v1052, v1054, v1056) != 0) {
+                    if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v176 + 32),
+                                                          "stepped") != 0) {
                       goto LABEL_106;
                     }
                     spine_CurveTimeline_setStepped(v156, v161),
@@ -29529,10 +29517,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                       goto LABEL_108;
                     }
                   LABEL_107:
-                    if ((unsigned int)GameRoutine_1a09d30(
-                            *(_QWORD*)(v176 + 32), "stepped", v186, v187, v188,
-                            v189, v190, v191, v1043, v1044, v1045, v1047, v1048,
-                            v1049, v1050, v1052, v1054, v1056) != 0) {
+                    if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v176 + 32),
+                                                          "stepped") != 0) {
                       goto LABEL_108;
                     }
                     spine_CurveTimeline_setStepped(v156, v161),
@@ -30635,10 +30621,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                       goto LABEL_96;
                     }
                   LABEL_109:
-                    if ((unsigned int)GameRoutine_1a09d30(
-                            *(_QWORD*)(v176 + 32), "stepped", v196, v197, v198,
-                            v199, v200, v201, v1043, v1044, v1045, v1047, v1048,
-                            v1049, v1050, v1052, v1054, v1056) != 0) {
+                    if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v176 + 32),
+                                                          "stepped") != 0) {
                       goto LABEL_96;
                     }
                     spine_CurveTimeline_setStepped(v156, v161),
@@ -41668,10 +41652,7 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                 continue;
               }
             }
-            if ((unsigned int)GameRoutine_1a09d30(
-                    v28, "rgb", v36, v37, v38, v39, v40, v41, v1043, v1044,
-                    v1045, v1047, v1048, v1049, v1050, v1052, v1054,
-                    v1056) == 0) {
+            if ((unsigned int)GameRoutine_1a09d30(v28, "rgb") == 0) {
               v156 = GameRoutine_4e800(120,
                                        (__int64)"/Program/Externals/Spine/src/"
                                                 "spine/SkeletonJson.cpp",
@@ -44987,8 +44968,7 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                   (LOBYTE(v1110_.v1110) = *(_BYTE*)v206,
                    *(_WORD*)((char*)&v1110_.v1110 + 1) =
                        *(unsigned __int8*)(v206 + 1),
-                   v210 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16,
-                                              v207),
+                   v210 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16),
                    *(_BYTE*)v1134_.v1134 != 0)) {
                 LODWORD(v1127_.v1128) =
                     COERCE_UNSIGNED_INT((float)(-0x1.0000000000000p+0f));
@@ -44997,8 +44977,7 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                   v212 = *(_WORD*)(v206 + 2);
                   BYTE2(v1110_.v1110) = 0;
                   LOWORD(v1110_.v1110) = v212;
-                  v213 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16,
-                                             v211),
+                  v213 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16),
                   v100 = COERCE_AS(
                       __typeof__(v100),
                       PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
@@ -46110,8 +46089,7 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                 v314 = *(_WORD*)(v206 + 4);
                 BYTE2(v1110_.v1110) = 0;
                 LOWORD(v1110_.v1110) = v314;
-                v315 =
-                    GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16, v312),
+                v315 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16),
                 v100 =
                     COERCE_AS(__typeof__(v100),
                               PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
@@ -50504,9 +50482,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                     LOBYTE(v1110_.v1110) = *(_BYTE*)v322;
                     *(_WORD*)((char*)&v1110_.v1110 + 1) =
                         *(unsigned __int8*)(v322 + 1);
-                    v329 = (float)(int)GameRoutine_1a0ba60(
-                               &v1110_.v1110, &v1134_.v1134, 16,
-                               -0x1.0000000000000p+0f) /
+                    v329 = (float)(int)GameRoutine_1a0ba60(&v1110_.v1110,
+                                                           &v1134_.v1134, 16) /
                            0x1.fe00000000000p+7f,
                     v100 = COERCE_AS(
                         __typeof__(v100),
@@ -51610,8 +51587,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                       v324 = *(_WORD*)(v322 + 2);
                       BYTE2(v1110_.v1110) = 0;
                       LOWORD(v1110_.v1110) = v324;
-                      v325 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134,
-                                                 16, v323),
+                      v325 =
+                          GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16),
                       v100 = COERCE_AS(
                           __typeof__(v100),
                           PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
@@ -52734,8 +52711,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                     v330 = *(_WORD*)(v322 + 4);
                     BYTE2(v1110_.v1110) = 0;
                     LOWORD(v1110_.v1110) = v330;
-                    v331 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16,
-                                               v327),
+                    v331 =
+                        GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16),
                     v100 = COERCE_AS(
                         __typeof__(v100),
                         PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
@@ -56036,10 +56013,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                   v340 = v1121_.v1122;
                   v341 = v332;
                   if (*(_DWORD*)(v332 + 24) == v7 &&
-                      (unsigned int)GameRoutine_1a09d30(
-                          *(_QWORD*)(v332 + 32), "stepped", v333, v334, v335,
-                          v336, v337, v338, v1043, v1044, v1045, v1047, v1048,
-                          v1049, v1050, v1052, v1054, v1056) == 0) {
+                      (unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v332 + 32),
+                                                        "stepped") == 0) {
                     spine_CurveTimeline_setStepped(v156, v317),
                         v100 = COERCE_AS(
                             __typeof__(v100),
@@ -59348,10 +59323,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                       goto LABEL_198;
                     }
                   }
-                  if ((unsigned int)GameRoutine_1a09d30(
-                          *(_QWORD*)(v341 + 32), "stepped", v343, v344, v345,
-                          v346, v347, v348, v1043, v1044, v1045, v1047, v1048,
-                          v1049, v1050, v1052, v1054, v1056) == 0) {
+                  if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v341 + 32),
+                                                        "stepped") == 0) {
                     spine_CurveTimeline_setStepped(v156, v317),
                         v100 = COERCE_AS(
                             __typeof__(v100),
@@ -62658,10 +62631,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                   v358 = v1121_.v1123;
                   if (*(_DWORD*)(v341 + 24) == v7) {
                   LABEL_199:
-                    if ((unsigned int)GameRoutine_1a09d30(
-                            *(_QWORD*)(v341 + 32), "stepped", v351, v352, v353,
-                            v354, v355, v356, v1043, v1044, v1045, v1047, v1048,
-                            v1049, v1050, v1052, v1054, v1056) == 0) {
+                    if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v341 + 32),
+                                                          "stepped") == 0) {
                       spine_CurveTimeline_setStepped(v156, v317),
                           v100 = COERCE_AS(
                               __typeof__(v100),
@@ -69278,18 +69249,9 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
               v18 = GameData_21322b8[0];
               goto LABEL_22;
             }
-            if ((unsigned int)GameRoutine_1a09d30(
-                    v28, "alpha", v42, v43, v44, v45, v46, v47, v1043, v1044,
-                    v1045, v1047, v1048, v1049, v1050, v1052, v1054,
-                    v1056) != 0) {
-              if ((unsigned int)GameRoutine_1a09d30(
-                      v28, "rgba2", v48, v49, v50, v51, v52, v53, v1043, v1044,
-                      v1045, v1047, v1048, v1049, v1050, v1052, v1054,
-                      v1056) != 0) {
-                if ((unsigned int)GameRoutine_1a09d30(
-                        v28, "rgb2", v54, v55, v56, v57, v58, v59, v1043, v1044,
-                        v1045, v1047, v1048, v1049, v1050, v1052, v1054,
-                        v1056) != 0) {
+            if ((unsigned int)GameRoutine_1a09d30(v28, "alpha") != 0) {
+              if ((unsigned int)GameRoutine_1a09d30(v28, "rgba2") != 0) {
+                if ((unsigned int)GameRoutine_1a09d30(v28, "rgb2") != 0) {
                   v948 = v1130_.v1131;
                   if ((int)v1130_.v1131 >= 1) {
                     v366 = v1130_.v1131 & 0x7FFFFFFF;
@@ -83596,8 +83558,7 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                     LOBYTE(v1110_.v1110) = *(_BYTE*)v73;
                     *(_WORD*)((char*)&v1110_.v1110 + 1) =
                         *(unsigned __int8*)(v73 + 1);
-                    v77 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16,
-                                              v74),
+                    v77 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16),
                     v100 = COERCE_AS(
                         __typeof__(v100),
                         PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
@@ -84703,8 +84664,7 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                     v79 = *(_WORD*)(v73 + 2);
                     BYTE2(v1110_.v1110) = 0;
                     LOWORD(v1110_.v1110) = v79;
-                    v80 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16,
-                                              v78),
+                    v80 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16),
                     v100 = COERCE_AS(
                         __typeof__(v100),
                         PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
@@ -85812,8 +85772,7 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                     v84 = *(_WORD*)(v73 + 4);
                     BYTE2(v1110_.v1110) = 0;
                     LOWORD(v1110_.v1110) = v84;
-                    v85 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16,
-                                              v81),
+                    v85 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16),
                     v100 = COERCE_AS(
                         __typeof__(v100),
                         PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
@@ -88013,8 +87972,7 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                     LOBYTE(v1110_.v1110) = *(_BYTE*)v86;
                     *(_WORD*)((char*)&v1110_.v1110 + 1) =
                         *(unsigned __int8*)(v86 + 1);
-                    v88 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16,
-                                              v87),
+                    v88 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16),
                     v100 = COERCE_AS(
                         __typeof__(v100),
                         PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
@@ -89123,7 +89081,7 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                       (v90 = *(_WORD*)(v86 + 2), BYTE2(v1110_.v1110) = 0,
                        LOWORD(v1110_.v1110) = v90,
                        v91 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134,
-                                                 16, -0x1.0000000000000p+0f),
+                                                 16),
                        *(_BYTE*)v1134_.v1134 != 0)) {
                     HIDWORD(v1118_.v1119) =
                         COERCE_UNSIGNED_INT((float)(-0x1.0000000000000p+0f));
@@ -89141,8 +89099,7 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                   v93 = *(_WORD*)(v86 + 4);
                   BYTE2(v1110_.v1110) = 0;
                   LOWORD(v1110_.v1110) = v93;
-                  v94 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16,
-                                            v92),
+                  v94 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16),
                   v100 = COERCE_AS(
                       __typeof__(v100),
                       PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
@@ -91341,10 +91298,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                   }
                   v102 = v95;
                   if (*(_DWORD*)(v95 + 24) == v7 &&
-                      (unsigned int)GameRoutine_1a09d30(
-                          *(_QWORD*)(v95 + 32), "stepped", v96, v97, v98, v99,
-                          v100, v101, v1043, v1044, v1045, v1047, v1048, v1049,
-                          v1050, v1052, v1054, v1056) == 0) {
+                      (unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v95 + 32),
+                                                        "stepped") == 0) {
                     spine_CurveTimeline_setStepped((__int64)v60, v65),
                         v100 = COERCE_AS(
                             __typeof__(v100),
@@ -94653,10 +94608,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                       goto LABEL_64;
                     }
                   }
-                  if ((unsigned int)GameRoutine_1a09d30(
-                          *(_QWORD*)(v102 + 32), "stepped", v106, v107, v108,
-                          v109, v110, v111, v1043, v1044, v1045, v1047, v1048,
-                          v1049, v1050, v1052, v1054, v1056) == 0) {
+                  if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v102 + 32),
+                                                        "stepped") == 0) {
                     spine_CurveTimeline_setStepped((__int64)v60, v65),
                         v100 = COERCE_AS(
                             __typeof__(v100),
@@ -97959,10 +97912,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                           PSEUDO_REGISTER(unsigned long long, "x5", "=r"));
                   if (*(_DWORD*)(v102 + 24) == v7) {
                   LABEL_65:
-                    if ((unsigned int)GameRoutine_1a09d30(
-                            *(_QWORD*)(v102 + 32), "stepped", v112, v113, v114,
-                            v115, v116, v117, v1043, v1044, v1045, v1047, v1048,
-                            v1049, v1050, v1052, v1054, v1056) == 0) {
+                    if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v102 + 32),
+                                                          "stepped") == 0) {
                       spine_CurveTimeline_setStepped((__int64)v60, v65),
                           v100 = COERCE_AS(
                               __typeof__(v100),
@@ -101266,10 +101217,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                           PSEUDO_REGISTER(unsigned long long, "x5", "=r"));
                   if (*(_DWORD*)(v102 + 24) == v7) {
                   LABEL_67:
-                    if ((unsigned int)GameRoutine_1a09d30(
-                            *(_QWORD*)(v102 + 32), "stepped", v120, v121, v122,
-                            v123, v124, v125, v1043, v1044, v1045, v1047, v1048,
-                            v1049, v1050, v1052, v1054, v1056) == 0) {
+                    if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v102 + 32),
+                                                          "stepped") == 0) {
                       spine_CurveTimeline_setStepped((__int64)v60, v65),
                           v100 = COERCE_AS(
                               __typeof__(v100),
@@ -104573,10 +104522,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                           PSEUDO_REGISTER(unsigned long long, "x5", "=r"));
                   if (*(_DWORD*)(v102 + 24) == v7) {
                   LABEL_72:
-                    if ((unsigned int)GameRoutine_1a09d30(
-                            *(_QWORD*)(v102 + 32), "stepped", v126, v127, v128,
-                            v129, v130, v131, v1043, v1044, v1045, v1047, v1048,
-                            v1049, v1050, v1052, v1054, v1056) == 0) {
+                    if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v102 + 32),
+                                                          "stepped") == 0) {
                       spine_CurveTimeline_setStepped((__int64)v60, v65),
                           v100 = COERCE_AS(
                               __typeof__(v100),
@@ -110091,10 +110038,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                     goto LABEL_30;
                   }
                 LABEL_74:
-                  if ((unsigned int)GameRoutine_1a09d30(
-                          *(_QWORD*)(v102 + 32), "stepped", v134, v135, v136,
-                          v137, v138, v139, v1043, v1044, v1045, v1047, v1048,
-                          v1049, v1050, v1052, v1054, v1056) != 0) {
+                  if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v102 + 32),
+                                                        "stepped") != 0) {
                     goto LABEL_30;
                   }
                   spine_CurveTimeline_setStepped((__int64)v60, v65),
@@ -126241,9 +126186,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                   LOBYTE(v1110_.v1110) = *(_BYTE*)v237;
                   *(_WORD*)((char*)&v1110_.v1110 + 1) =
                       *(unsigned __int8*)(v237 + 1);
-                  v239 = (float)(int)GameRoutine_1a0ba60(
-                             &v1110_.v1110, &v1134_.v1134, 16,
-                             -0x1.0000000000000p+0f) /
+                  v239 = (float)(int)GameRoutine_1a0ba60(&v1110_.v1110,
+                                                         &v1134_.v1134, 16) /
                          0x1.fe00000000000p+7f,
                   v100 = COERCE_AS(
                       __typeof__(v100),
@@ -127348,8 +127292,7 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                   v241 = *(_WORD*)(v237 + 2);
                   BYTE2(v1110_.v1110) = 0;
                   LOWORD(v1110_.v1110) = v241;
-                  v242 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16,
-                                             v240),
+                  v242 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16),
                   v100 = COERCE_AS(
                       __typeof__(v100),
                       PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
@@ -129547,8 +129490,7 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                   v245 = *(_WORD*)(v237 + 4);
                   BYTE2(v1110_.v1110) = 0;
                   LOWORD(v1110_.v1110) = v245;
-                  v246 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16,
-                                             -0x1.0000000000000p+0f),
+                  v246 = GameRoutine_1a0ba60(&v1110_.v1110, &v1134_.v1134, 16),
                   v100 = COERCE_AS(
                       __typeof__(v100),
                       PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
@@ -131751,10 +131693,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                 v256 = v233;
                 v257 = v1121_.v1122;
                 if (*(_DWORD*)(v247 + 24) == v7 &&
-                    (unsigned int)GameRoutine_1a09d30(
-                        *(_QWORD*)(v247 + 32), "stepped", v248, v249, v250,
-                        v251, v252, v253, v1043, v1044, v1045, v1047, v1048,
-                        v1049, v1050, v1052, v1054, v1056) == 0) {
+                    (unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v247 + 32),
+                                                      "stepped") == 0) {
                   spine_CurveTimeline_setStepped((__int64)v60, v227),
                       v100 = COERCE_AS(
                           __typeof__(v100),
@@ -135060,10 +135000,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                     goto LABEL_144;
                   }
                 }
-                if ((unsigned int)GameRoutine_1a09d30(
-                        *(_QWORD*)(v255 + 32), "stepped", v259, v260, v261,
-                        v262, v263, v264, v1043, v1044, v1045, v1047, v1048,
-                        v1049, v1050, v1052, v1054, v1056) == 0) {
+                if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v255 + 32),
+                                                      "stepped") == 0) {
                   spine_CurveTimeline_setStepped((__int64)v60, v227),
                       v100 = COERCE_AS(
                           __typeof__(v100),
@@ -138375,10 +138313,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                 v274 = *((float*)&v232 + 1);
                 if (*(_DWORD*)(v255 + 24) == v7) {
                 LABEL_145:
-                  if ((unsigned int)GameRoutine_1a09d30(
-                          *(_QWORD*)(v255 + 32), "stepped", v266, v267, v268,
-                          v269, v270, v271, v1043, v1044, v1045, v1047, v1048,
-                          v1049, v1050, v1052, v1054, v1056) == 0) {
+                  if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v255 + 32),
+                                                        "stepped") == 0) {
                     spine_CurveTimeline_setStepped((__int64)v60, v227),
                         v100 = COERCE_AS(
                             __typeof__(v100),
@@ -141684,10 +141620,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                 v284 = HIDWORD(v1121_.v1123);
                 if (*(_DWORD*)(v255 + 24) == v7) {
                 LABEL_147:
-                  if ((unsigned int)GameRoutine_1a09d30(
-                          *(_QWORD*)(v255 + 32), "stepped", v278, v279, v280,
-                          v281, v282, v283, v1043, v1044, v1045, v1047, v1048,
-                          v1049, v1050, v1052, v1054, v1056) == 0) {
+                  if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v255 + 32),
+                                                        "stepped") == 0) {
                     spine_CurveTimeline_setStepped((__int64)v60, v227),
                         v100 = COERCE_AS(
                             __typeof__(v100),
@@ -144993,10 +144927,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                   goto LABEL_153;
                 }
               LABEL_152:
-                if ((unsigned int)GameRoutine_1a09d30(
-                        *(_QWORD*)(v255 + 32), "stepped", v285, v286, v287,
-                        v288, v289, v290, v1043, v1044, v1045, v1047, v1048,
-                        v1049, v1050, v1052, v1054, v1056) != 0) {
+                if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v255 + 32),
+                                                      "stepped") != 0) {
                 LABEL_153:
                   v292 = spine_Json_getItem_4bb60(v255, 16),
                   v100 = COERCE_AS(
@@ -150505,10 +150437,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                   goto LABEL_159;
                 }
               LABEL_154:
-                if ((unsigned int)GameRoutine_1a09d30(
-                        *(_QWORD*)(v255 + 32), "stepped", v293, v294, v295,
-                        v296, v297, v298, v1043, v1044, v1045, v1047, v1048,
-                        v1049, v1050, v1052, v1054, v1056) != 0) {
+                if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v255 + 32),
+                                                      "stepped") != 0) {
                   goto LABEL_158;
                 }
                 spine_CurveTimeline_setStepped((__int64)v60, v227),
@@ -151609,10 +151539,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                   goto LABEL_124;
                 }
               LABEL_159:
-                if ((unsigned int)GameRoutine_1a09d30(
-                        *(_QWORD*)(v255 + 32), "stepped", v299, v300, v301,
-                        v302, v303, v304, v1043, v1044, v1045, v1047, v1048,
-                        v1049, v1050, v1052, v1054, v1056) != 0) {
+                if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v255 + 32),
+                                                      "stepped") != 0) {
                 LABEL_124:
                   v229 = spine_Json_getItem_4bb60(v255, 24),
                   v100 = COERCE_AS(
@@ -187736,14 +187664,8 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
           goto LABEL_222;
         }
         v381 = *(_QWORD*)(v379 + 48);
-        if ((unsigned int)GameRoutine_1a09d30(v381, "rotate", v373, v374, v375,
-                                              v376, v377, v378, v1043, v1044,
-                                              v1045, v1047, v1048, v1049, v1050,
-                                              v1052, v1054, v1056) != 0) {
-          if ((unsigned int)GameRoutine_1a09d30(
-                  v381, "translate", v382, v383, v384, v385, v386, v387, v1043,
-                  v1044, v1045, v1047, v1048, v1049, v1050, v1052, v1054,
-                  v1056) == 0) {
+        if ((unsigned int)GameRoutine_1a09d30(v381, "rotate") != 0) {
+          if ((unsigned int)GameRoutine_1a09d30(v381, "translate") == 0) {
             v436 = GameRoutine_4e7c0(120),
             v100 = COERCE_AS(__typeof__(v100),
                              PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
@@ -190681,22 +190603,10 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
             }
             goto LABEL_221;
           }
-          if ((unsigned int)GameRoutine_1a09d30(
-                  v381, "translatex", v388, v389, v390, v391, v392, v393, v1043,
-                  v1044, v1045, v1047, v1048, v1049, v1050, v1052, v1054,
-                  v1056) != 0) {
-            if ((unsigned int)GameRoutine_1a09d30(
-                    v381, "translatey", v394, v395, v396, v397, v398, v399,
-                    v1043, v1044, v1045, v1047, v1048, v1049, v1050, v1052,
-                    v1054, v1056) != 0) {
-              if ((unsigned int)GameRoutine_1a09d30(
-                      v381, "scale", v400, v401, v402, v403, v404, v405, v1043,
-                      v1044, v1045, v1047, v1048, v1049, v1050, v1052, v1054,
-                      v1056) != 0) {
-                if ((unsigned int)GameRoutine_1a09d30(
-                        v381, "scalex", v406, v407, v408, v409, v410, v411,
-                        v1043, v1044, v1045, v1047, v1048, v1049, v1050, v1052,
-                        v1054, v1056) == 0) {
+          if ((unsigned int)GameRoutine_1a09d30(v381, "translatex") != 0) {
+            if ((unsigned int)GameRoutine_1a09d30(v381, "translatey") != 0) {
+              if ((unsigned int)GameRoutine_1a09d30(v381, "scale") != 0) {
+                if ((unsigned int)GameRoutine_1a09d30(v381, "scalex") == 0) {
                   v436 =
                       GameRoutine_4e800(120,
                                         (__int64)"/Program/Externals/Spine/src/"
@@ -192891,10 +192801,7 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                           PSEUDO_REGISTER(unsigned long long, "x5", "=r"));
                   goto LABEL_251;
                 }
-                if ((unsigned int)GameRoutine_1a09d30(
-                        v381, "scaley", v412, v413, v414, v415, v416, v417,
-                        v1043, v1044, v1045, v1047, v1048, v1049, v1050, v1052,
-                        v1054, v1056) == 0) {
+                if ((unsigned int)GameRoutine_1a09d30(v381, "scaley") == 0) {
                   v436 =
                       GameRoutine_4e800(120,
                                         (__int64)"/Program/Externals/Spine/src/"
@@ -196190,18 +196097,10 @@ __int64 spine_SkeletonJson_readAnimation(__int64 a1, __int64 a2, _QWORD* a3)
                   }
                   goto LABEL_221;
                 }
-                if ((unsigned int)GameRoutine_1a09d30(
-                        v381, "shear", v418, v419, v420, v421, v422, v423,
-                        v1043, v1044, v1045, v1047, v1048, v1049, v1050, v1052,
-                        v1054, v1056) != 0) {
-                  if ((unsigned int)GameRoutine_1a09d30(
-                          v381, "shearx", v424, v425, v426, v427, v428, v429,
-                          v1043, v1044, v1045, v1047, v1048, v1049, v1050,
-                          v1052, v1054, v1056) != 0) {
-                    if ((unsigned int)GameRoutine_1a09d30(
-                            v381, "sheary", v430, v431, v432, v433, v434, v435,
-                            v1043, v1044, v1045, v1047, v1048, v1049, v1050,
-                            v1052, v1054, v1056) != 0) {
+                if ((unsigned int)GameRoutine_1a09d30(v381, "shear") != 0) {
+                  if ((unsigned int)GameRoutine_1a09d30(v381, "shearx") != 0) {
+                    if ((unsigned int)GameRoutine_1a09d30(v381, "sheary") !=
+                        0) {
                       v1033 = v1130_.v1131;
                       if ((int)v1130_.v1131 >= 1) {
                         v366 = v1130_.v1131 & 0x7FFFFFFF;
@@ -242760,10 +242659,8 @@ LABEL_257:
       if (v475 != 0) {
         v482 = v475;
         if (*(_DWORD*)(v475 + 24) == v449 &&
-            (unsigned int)GameRoutine_1a09d30(
-                *(_QWORD*)(v475 + 32), "stepped", v476, v477, v478, v479, v480,
-                v481, v1043, v1044, v1045, v1047, v1048, v1049, v1050, v1052,
-                v1054, v1056) == 0) {
+            (unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v475 + 32),
+                                              "stepped") == 0) {
           spine_CurveTimeline_setStepped(v459, v462),
               v100 = COERCE_AS(__typeof__(v100),
                                PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
@@ -246835,10 +246732,8 @@ LABEL_257:
             goto LABEL_276;
           }
         }
-        if ((unsigned int)GameRoutine_1a09d30(
-                *(_QWORD*)(v482 + 32), "stepped", v484, v485, v486, v487, v488,
-                v489, v1043, v1044, v1045, v1047, v1048, v1049, v1050, v1052,
-                v1054, v1056) != 0) {
+        if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v482 + 32),
+                                              "stepped") != 0) {
           goto LABEL_276;
         }
         spine_CurveTimeline_setStepped(v459, v462),
@@ -268976,10 +268871,8 @@ LABEL_295:
               }
               v530 = v523;
               if (*(_DWORD*)(v523 + 24) == v498 &&
-                  (unsigned int)GameRoutine_1a09d30(
-                      *(_QWORD*)(v523 + 32), "stepped", v524, v525, v526, v527,
-                      v528, v529, v1043, v1044, v1045, v1047, v1048, v1049,
-                      v1050, v1052, v1054, v1056) == 0) {
+                  (unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v523 + 32),
+                                                    "stepped") == 0) {
                 spine_CurveTimeline_setStepped(v508, v517),
                     v100 = COERCE_AS(
                         __typeof__(v100),
@@ -272283,10 +272176,8 @@ LABEL_295:
                   goto LABEL_325;
                 }
               }
-              if ((unsigned int)GameRoutine_1a09d30(
-                      *(_QWORD*)(v530 + 32), "stepped", v532, v533, v534, v535,
-                      v536, v537, v1043, v1044, v1045, v1047, v1048, v1049,
-                      v1050, v1052, v1054, v1056) == 0) {
+              if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v530 + 32),
+                                                    "stepped") == 0) {
                 spine_CurveTimeline_setStepped(v508, v517),
                     v100 = COERCE_AS(
                         __typeof__(v100),
@@ -275235,10 +275126,8 @@ LABEL_295:
               ++v518;
               if (*(_DWORD*)(v530 + 24) == v498) {
               LABEL_326:
-                if ((unsigned int)GameRoutine_1a09d30(
-                        *(_QWORD*)(v530 + 32), "stepped", v538, v539, v540,
-                        v541, v542, v543, v1043, v1044, v1045, v1047, v1048,
-                        v1049, v1050, v1052, v1054, v1056) == 0) {
+                if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v530 + 32),
+                                                      "stepped") == 0) {
                   spine_CurveTimeline_setStepped(v508, v517),
                       v100 = COERCE_AS(
                           __typeof__(v100),
@@ -278183,10 +278072,8 @@ LABEL_295:
                       PSEUDO_REGISTER(unsigned long long, "x5", "=r"));
               if (*(_DWORD*)(v530 + 24) == v498) {
               LABEL_328:
-                if ((unsigned int)GameRoutine_1a09d30(
-                        *(_QWORD*)(v530 + 32), "stepped", v548, v549, v550,
-                        v551, v552, v553, v1043, v1044, v1045, v1047, v1048,
-                        v1049, v1050, v1052, v1054, v1056) == 0) {
+                if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v530 + 32),
+                                                      "stepped") == 0) {
                   spine_CurveTimeline_setStepped(v508, v517),
                       v100 = COERCE_AS(
                           __typeof__(v100),
@@ -281133,10 +281020,8 @@ LABEL_295:
                 goto LABEL_334;
               }
             LABEL_333:
-              if ((unsigned int)GameRoutine_1a09d30(
-                      *(_QWORD*)(v530 + 32), "stepped", v554, v555, v556, v557,
-                      v558, v559, v1043, v1044, v1045, v1047, v1048, v1049,
-                      v1050, v1052, v1054, v1056) != 0) {
+              if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v530 + 32),
+                                                    "stepped") != 0) {
               LABEL_334:
                 v561 = spine_Json_getItem_4bb60(v530, 16),
                 v100 =
@@ -284439,10 +284324,8 @@ LABEL_295:
                       PSEUDO_REGISTER(unsigned long long, "x5", "=r"));
               if (*(_DWORD*)(v530 + 24) == v498) {
               LABEL_335:
-                if ((unsigned int)GameRoutine_1a09d30(
-                        *(_QWORD*)(v530 + 32), "stepped", v562, v563, v564,
-                        v565, v566, v567, v1043, v1044, v1045, v1047, v1048,
-                        v1049, v1050, v1052, v1054, v1056) == 0) {
+                if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v530 + 32),
+                                                      "stepped") == 0) {
                   spine_CurveTimeline_setStepped(v508, v517),
                       v100 = COERCE_AS(
                           __typeof__(v100),
@@ -307344,10 +307227,7 @@ LABEL_295:
         if (v597 != 0) {
           v598 = *(_QWORD*)(v591 + 48);
           v599 = *(int*)(v591 + 28);
-          if ((unsigned int)GameRoutine_1a09d30(
-                  v598, "position", v583, v584, v585, v586, v587, v588, v1043,
-                  v1044, v1045, v1047, v1048, v1049, v1050, v1052, v1054,
-                  v1056) == 0) {
+          if ((unsigned int)GameRoutine_1a09d30(v598, "position") == 0) {
             v612 = GameRoutine_4e800(
                 120,
                 (__int64)"/Program/Externals/Spine/src/spine/SkeletonJson.cpp",
@@ -309191,10 +309071,7 @@ LABEL_295:
             }
             goto LABEL_391;
           }
-          if ((unsigned int)GameRoutine_1a09d30(
-                  v598, "spacing", v600, v601, v602, v603, v604, v605, v1043,
-                  v1044, v1045, v1047, v1048, v1049, v1050, v1052, v1054,
-                  v1056) == 0) {
+          if ((unsigned int)GameRoutine_1a09d30(v598, "spacing") == 0) {
             v612 = GameRoutine_4e7c0(120),
             v100 = COERCE_AS(__typeof__(v100),
                              PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
@@ -313628,10 +313505,7 @@ LABEL_295:
             *(_QWORD*)(v650 + 8 * v649) = v612;
             goto LABEL_365;
           }
-          if ((unsigned int)GameRoutine_1a09d30(
-                  v598, "mix", v606, v607, v608, v609, v610, v611, v1043, v1044,
-                  v1045, v1047, v1048, v1049, v1050, v1052, v1054,
-                  v1056) == 0) {
+          if ((unsigned int)GameRoutine_1a09d30(v598, "mix") == 0) {
             v612 = GameRoutine_4e7c0(120),
             v100 = COERCE_AS(__typeof__(v100),
                              PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
@@ -324997,10 +324871,8 @@ LABEL_295:
                 }
                 v633 = v626;
                 if (*(_DWORD*)(v626 + 24) == (_DWORD)v366 &&
-                    (unsigned int)GameRoutine_1a09d30(
-                        *(_QWORD*)(v626 + 32), "stepped", v627, v628, v629,
-                        v630, v631, v632, v1043, v1044, v1045, v1047, v1048,
-                        v1049, v1050, v1052, v1054, v1056) == 0) {
+                    (unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v626 + 32),
+                                                      "stepped") == 0) {
                   spine_CurveTimeline_setStepped(v612, v618),
                       v100 = COERCE_AS(
                           __typeof__(v100),
@@ -326099,10 +325971,8 @@ LABEL_295:
                     goto LABEL_382;
                   }
                 LABEL_378:
-                  if ((unsigned int)GameRoutine_1a09d30(
-                          *(_QWORD*)(v633 + 32), "stepped", v635, v636, v637,
-                          v638, v639, v640, v1043, v1044, v1045, v1047, v1048,
-                          v1049, v1050, v1052, v1054, v1056) != 0) {
+                  if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v633 + 32),
+                                                        "stepped") != 0) {
                     goto LABEL_382;
                   }
                   spine_CurveTimeline_setStepped(v612, v618),
@@ -327201,10 +327071,8 @@ LABEL_295:
                           PSEUDO_REGISTER(unsigned long long, "x5", "=r"));
                   if (*(_DWORD*)(v633 + 24) == (_DWORD)v366) {
                   LABEL_383:
-                    if ((unsigned int)GameRoutine_1a09d30(
-                            *(_QWORD*)(v633 + 32), "stepped", v641, v642, v643,
-                            v644, v645, v646, v1043, v1044, v1045, v1047, v1048,
-                            v1049, v1050, v1052, v1054, v1056) == 0) {
+                    if ((unsigned int)GameRoutine_1a09d30(*(_QWORD*)(v633 + 32),
+                                                          "stepped") == 0) {
                       spine_CurveTimeline_setStepped(v612, v618),
                           v100 = COERCE_AS(
                               __typeof__(v100),
@@ -367715,11 +367583,8 @@ LABEL_425:
                     if (v1134_.v1135 == v1110_.v1111) {
                       v712 = false;
                       if (v1134_.v1136 != 0 && v1110_.v1112 != 0) {
-                        v712 = GameRoutine_1a09d30(v1134_.v1136, v1110_.v1112,
-                                                   v714, v715, v716, v717, v718,
-                                                   v719, v1043, v1044, v1046,
-                                                   v1047, v1048, v1049, v1051,
-                                                   v1053, v1055, v1057) == 0,
+                        v712 = GameRoutine_1a09d30(v1134_.v1136,
+                                                   v1110_.v1112) == 0,
                         v100 = COERCE_AS(
                             __typeof__(v100),
                             PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
@@ -390522,11 +390387,8 @@ LABEL_425:
                         if (v746 != 0) {
                           if (*(_DWORD*)(v746 + 24) == v1071 &&
                               (v753 = v746,
-                               v754 = GameRoutine_1a09d30(
-                                   *(_QWORD*)(v746 + 32), "stepped", v747, v748,
-                                   v749, v750, v751, v752, v1043, v1044, v1046,
-                                   v1047, v1048, v1049, v1051, v1053, v1055,
-                                   v1057),
+                               v754 = GameRoutine_1a09d30(*(_QWORD*)(v746 + 32),
+                                                          "stepped"),
                                v746 = v753, v754 == 0)) {
                             spine_CurveTimeline_setStepped((__int64)v723, v726),
                                 v100 = COERCE_AS(
@@ -403391,11 +403253,8 @@ LABEL_425:
                       if (v1134_.v1135 == v1110_.v1111) {
                         v772 = false;
                         if (v1134_.v1136 != 0 && v1110_.v1112 != 0) {
-                          v772 = GameRoutine_1a09d30(
-                                     v1134_.v1136, v1110_.v1112, v774, v775,
-                                     v776, v777, v778, v779, v1043, v1044,
-                                     v1046, v1047, v1048, v1049, v1051, v1053,
-                                     v1055, v1057) == 0,
+                          v772 = GameRoutine_1a09d30(v1134_.v1136,
+                                                     v1110_.v1112) == 0,
                           v100 = COERCE_AS(
                               __typeof__(v100),
                               PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
@@ -422423,11 +422282,8 @@ LABEL_425:
                           if (v1110_.v1111 == v1102_.v1103) {
                             v795 = 0;
                             if (v1110_.v1112 != 0 && v1102_.v1104 != 0) {
-                              v795 = GameRoutine_1a09d30(
-                                         v1110_.v1112, v1102_.v1104, v798, v799,
-                                         v800, v801, v802, v803, v1043, v1044,
-                                         v1046, v1047, v1048, v1049, v1051,
-                                         v1053, v1055, v1057) == 0,
+                              v795 = GameRoutine_1a09d30(v1110_.v1112,
+                                                         v1102_.v1104) == 0,
                               v100 =
                                   COERCE_AS(__typeof__(v100),
                                             PSEUDO_REGISTER(unsigned long long,
@@ -430865,10 +430721,7 @@ LABEL_425:
                         else if (v1110_.v1111 == v1102_.v1103 &&
                                  v1110_.v1112 != 0 && v1102_.v1104 != 0 &&
                                  (unsigned int)GameRoutine_1a09d30(
-                                     v1110_.v1112, v1102_.v1104, v807, v808,
-                                     v809, v810, v811, v812, v1043, v1044,
-                                     v1046, v1047, v1048, v1049, v1051, v1053,
-                                     v1055, v1057) == 0) {
+                                     v1110_.v1112, v1102_.v1104) == 0) {
                           v795 = 2;
                         }
                         v1102_.v1102 = v676 + 2;
@@ -437841,10 +437694,7 @@ LABEL_425:
                         else if (v1110_.v1111 == v1102_.v1103 &&
                                  v1110_.v1112 != 0 && v1102_.v1104 != 0 &&
                                  (unsigned int)GameRoutine_1a09d30(
-                                     v1110_.v1112, v1102_.v1104, v816, v817,
-                                     v818, v819, v820, v821, v1043, v1044,
-                                     v1046, v1047, v1048, v1049, v1051, v1053,
-                                     v1055, v1057) == 0) {
+                                     v1110_.v1112, v1102_.v1104) == 0) {
                           v795 = 3;
                         }
                         v1102_.v1102 = v676 + 2;
@@ -444817,10 +444667,7 @@ LABEL_425:
                         else if (v1110_.v1111 == v1102_.v1103 &&
                                  v1110_.v1112 != 0 && v1102_.v1104 != 0 &&
                                  (unsigned int)GameRoutine_1a09d30(
-                                     v1110_.v1112, v1102_.v1104, v825, v826,
-                                     v827, v828, v829, v830, v1043, v1044,
-                                     v1046, v1047, v1048, v1049, v1051, v1053,
-                                     v1055, v1057) == 0) {
+                                     v1110_.v1112, v1102_.v1104) == 0) {
                           v795 = 4;
                         }
                         v1102_.v1102 = v676 + 2;
@@ -451793,10 +451640,7 @@ LABEL_425:
                         else if (v1110_.v1111 == v1102_.v1103 &&
                                  v1110_.v1112 != 0 && v1102_.v1104 != 0 &&
                                  (unsigned int)GameRoutine_1a09d30(
-                                     v1110_.v1112, v1102_.v1104, v834, v835,
-                                     v836, v837, v838, v839, v1043, v1044,
-                                     v1046, v1047, v1048, v1049, v1051, v1053,
-                                     v1055, v1057) == 0) {
+                                     v1110_.v1112, v1102_.v1104) == 0) {
                           v795 = 5;
                         }
                         v1102_.v1102 = v676 + 2;
@@ -458769,10 +458613,7 @@ LABEL_425:
                         else if (v1110_.v1111 == v1102_.v1103 &&
                                  v1110_.v1112 != 0 && v1102_.v1104 != 0 &&
                                  (unsigned int)GameRoutine_1a09d30(
-                                     v1110_.v1112, v1102_.v1104, v843, v844,
-                                     v845, v846, v847, v848, v1043, v1044,
-                                     v1046, v1047, v1048, v1049, v1051, v1053,
-                                     v1055, v1057) == 0) {
+                                     v1110_.v1112, v1102_.v1104) == 0) {
                           v795 = 6;
                         }
                         v1102_.v1102 = v676 + 2;

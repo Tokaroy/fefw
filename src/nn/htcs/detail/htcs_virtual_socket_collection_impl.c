@@ -355,17 +355,19 @@ __int64 nn_htcs_detail_virtual_socket_collection_Select(__int64 a1, __int64 a2,
   _DWORD v41[41];
   unsigned int v42;
   _DWORD v43[40];
-  __int64 v44;
-  __int64 v45;
+  struct {
+    __int64 v44;
+    __int64 v45;
+  } v44_;
   _BYTE v46[4];
   _DWORD v47[3];
 
-  v44 = 0;
-  v45 = 0;
+  v44_.v44 = 0;
+  v44_.v45 = 0;
   if (a5 != nullptr) {
     v12 = a5[1];
-    v44 = *a5;
-    v45 = v12;
+    v44_.v44 = *a5;
+    v44_.v45 = v12;
   }
   memset(v43, 0, sizeof(v43));
   v13 = nn_htcs_detail_virtual_socket_collection_GetSockets_plt(a1, v43, a2,
@@ -378,21 +380,21 @@ __int64 nn_htcs_detail_virtual_socket_collection_Select(__int64 a1, __int64 a2,
   while (1) {
     if (v46[0] == 1) {
       if (a5 != nullptr) {
-        v17 = v44;
-        v18 = v45;
-        if (v44 <= 0 && v45 < 1) {
+        v17 = v44_.v44;
+        v18 = v44_.v45;
+        if (v44_.v44 <= 0 && v44_.v45 < 1) {
           return 0;
         }
-        if (v44 <= 0 && v45 < 1001) {
-          nn_os_SleepThread_plt(1000 * v45);
+        if (v44_.v44 <= 0 && v44_.v45 < 1001) {
+          nn_os_SleepThread_plt(1000 * v44_.v45);
           v20 = 0;
         LABEL_35:
-          v45 = v20;
+          v44_.v45 = v20;
           goto LABEL_7;
         }
         nn_os_SleepThread_plt(1000000);
         if (v18 < 1001) {
-          v44 = v17 - 1;
+          v44_.v44 = v17 - 1;
           v20 = v18 + 999000;
           goto LABEL_35;
         }
@@ -416,9 +418,9 @@ __int64 nn_htcs_detail_virtual_socket_collection_Select(__int64 a1, __int64 a2,
       if (a5 == nullptr) {
         goto LABEL_6;
       }
-      v22 = v44;
-      v18 = v45;
-      if (v44 <= 0 && v45 < 1) {
+      v22 = v44_.v44;
+      v18 = v44_.v45;
+      if (v44_.v44 <= 0 && v44_.v45 < 1) {
         return 0;
       }
       goto LABEL_28;
@@ -437,23 +439,23 @@ __int64 nn_htcs_detail_virtual_socket_collection_Select(__int64 a1, __int64 a2,
     if (a5 == nullptr) {
       goto LABEL_6;
     }
-    v22 = v44;
-    v18 = v45;
-    if (v44 <= 0 && v45 < 1) {
+    v22 = v44_.v44;
+    v18 = v44_.v45;
+    if (v44_.v44 <= 0 && v44_.v45 < 1) {
       return 0;
     }
   LABEL_28:
     if (v22 > 0 || v18 >= 1001) {
       nn_os_SleepThread_plt(1000000);
       if (v18 < 1001) {
-        v44 = v22 - 1;
-        v45 = v18 + 999000;
+        v44_.v44 = v22 - 1;
+        v44_.v45 = v18 + 999000;
         goto LABEL_7;
       }
       goto LABEL_34;
     }
     nn_os_SleepThread_plt(1000 * v18);
-    v45 = 0;
+    v44_.v45 = 0;
   LABEL_7:
     memset(v43, 0, sizeof(v43));
     v16 = nn_htcs_detail_virtual_socket_collection_GetSockets_plt(a1, v43, a2,
@@ -471,7 +473,7 @@ __int64 nn_htcs_detail_virtual_socket_collection_Select(__int64 a1, __int64 a2,
     return 0xFFFFFFFFLL;
   }
   if (a5 != nullptr) {
-    v24 = &v44;
+    v24 = &v44_.v44;
   }
   else {
     v24 = nullptr;

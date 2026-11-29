@@ -24,7 +24,7 @@ __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
 __int64 nn_g3d_5ed6f0(__int64, int, int32x4_t*, int);
 __int64 std___1___hash_memory(_QWORD, _QWORD);
-__n128 memset(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
+__n128 memset(_QWORD, _QWORD, _QWORD);
 __n128 std___1___shared_weak_count___release_weak_alt1(_QWORD) __asm__(
     "std___1___shared_weak_count___release_weak");
 extern __int64 (*GameData_211d4a8[])();

@@ -99,7 +99,7 @@ __int64 toolsEvaluateBlock(__int64 a1, __int64 a2, _BYTE* a3,
   int v93;
   int v94;
   int v95;
-  __int64 (*v96)(__int64, __int64);
+  __int64 (*v96)(__int64, __int64, unsigned __int64, unsigned __int64*);
   unsigned int v97;
   __int64 v98;
   unsigned int v99;
@@ -110,7 +110,7 @@ __int64 toolsEvaluateBlock(__int64 a1, __int64 a2, _BYTE* a3,
   __int64 v104;
   void (*v105)(__int64, const char*, __int64, const char*, const char*, _QWORD);
   int v106;
-  __int64 (*v107)(__int64, __int64);
+  __int64 (*v107)(__int64, __int64, unsigned __int64, unsigned __int64*);
   int v108;
   unsigned __int64 v109;
   int v110;
@@ -146,7 +146,9 @@ __int64 toolsEvaluateBlock(__int64 a1, __int64 a2, _BYTE* a3,
     }
     if ((unsigned int)(v14 - 112) > 0x1F) {
       if ((unsigned int)(v14 - 80) <= 0x1F) {
-        result = (*(__int64 (**)(__int64, __int64))(a1 + 24))(a1, a2);
+        result = (*(__int64 (**)(__int64, __int64, unsigned __int64,
+                                 unsigned __int64*))(a1 + 24))(
+            a1, a2, (unsigned int)(v14 - 80), &v114);
         if ((_DWORD)result != 0) {
           return result;
         }
@@ -626,9 +628,10 @@ __int64 toolsEvaluateBlock(__int64 a1, __int64 a2, _BYTE* a3,
           }
         }
       LABEL_145:
-        v107 = *(__int64 (**)(__int64, __int64))(a1 + 24);
+        v107 = *(__int64 (**)(__int64, __int64, unsigned __int64,
+                              unsigned __int64*))(a1 + 24);
         v114 = v42;
-        result = v107(a1, a2);
+        result = v107(a1, a2, v42, &v113);
         if ((_DWORD)result != 0) {
           return result;
         }
@@ -669,9 +672,10 @@ __int64 toolsEvaluateBlock(__int64 a1, __int64 a2, _BYTE* a3,
           }
         }
       LABEL_132:
-        v96 = *(__int64 (**)(__int64, __int64))(a1 + 24);
+        v96 = *(__int64 (**)(__int64, __int64, unsigned __int64,
+                             unsigned __int64*))(a1 + 24);
         v114 = v29;
-        result = v96(a1, a2);
+        result = v96(a1, a2, v29, &v113);
         if ((_DWORD)result != 0) {
           return result;
         }
@@ -712,7 +716,9 @@ __int64 toolsEvaluateBlock(__int64 a1, __int64 a2, _BYTE* a3,
       }
     }
     else {
-      result = (*(__int64 (**)(__int64, __int64))(a1 + 24))(a1, a2);
+      result = (*(__int64 (**)(__int64, __int64, unsigned __int64,
+                               unsigned __int64*))(a1 + 24))(
+          a1, a2, (unsigned int)(v14 - 112), &v114);
       if ((_DWORD)result != 0) {
         return result;
       }

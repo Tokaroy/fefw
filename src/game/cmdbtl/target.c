@@ -497,8 +497,11 @@ __int64 Target_f476f0(__int64 a1, __int64 a2)
   __int64 v8;
   char v9;
   char v10;
-  __int64 v12;
-  __int64 v13;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v12;
+    __int64 v13;
+  } v12_;
 
   v4 = (*(__int64 (**)(_QWORD))(**(_QWORD**)(a1 + 8) + 16LL))(
       *(_QWORD*)(a1 + 8));
@@ -508,14 +511,14 @@ __int64 Target_f476f0(__int64 a1, __int64 a2)
     v7 = *(_QWORD*)(v4 + 88);
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v5 + 16), 1u,
                               memory_order_relaxed);
-    v12 = 0;
+    v12_.v12 = 0;
     v8 = std___1___shared_weak_count_lock(v7);
-    v13 = v8;
+    v12_.v13 = v8;
     if (v8 != 0) {
-      v12 = v6;
+      v12_.v12 = v6;
     }
     std___1___shared_weak_count___release_weak(v5);
-    v9 = Target_f477e0(a1, a2, &v12);
+    v9 = Target_f477e0(a1, a2, &v12_.v12);
     if (v8 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v8 + 8),
                                     0xFFFFFFFFFFFFFFFFLL) == 0) {
       v10 = v9;
@@ -525,9 +528,9 @@ __int64 Target_f476f0(__int64 a1, __int64 a2)
     }
   }
   else {
-    v12 = 0;
-    v13 = 0;
-    v9 = Target_f477e0(a1, a2, &v12);
+    v12_.v12 = 0;
+    v12_.v13 = 0;
+    v9 = Target_f477e0(a1, a2, &v12_.v12);
   }
   return v9 & 1;
 }
@@ -734,8 +737,10 @@ __int64 game_cmdbtl_Target_CalcLink_lambda0_Invoke(_QWORD* a1, __int64* a2)
   __int64 v31;
   int v32;
   _QWORD v33[2];
-  __int64 v34;
-  __int64 v35;
+  struct {
+    __int64 v34;
+    __int64 v35;
+  } v34_;
 
   v3 = *a2;
   v2 = a2[1];
@@ -782,14 +787,14 @@ __int64 game_cmdbtl_Target_CalcLink_lambda0_Invoke(_QWORD* a1, __int64* a2)
     }
     v18 = (__int64*)a1[2];
     v19 = (__int64*)a1[3];
-    v34 = 0;
-    v35 = 0;
+    v34_.v34 = 0;
+    v34_.v35 = 0;
     v20 = *v18;
     v21 = v19[1];
     if (v21 != 0) {
-      v35 = std___1___shared_weak_count_lock(v21);
-      if (v35 != 0) {
-        v34 = *v19;
+      v34_.v35 = std___1___shared_weak_count_lock(v21);
+      if (v34_.v35 != 0) {
+        v34_.v34 = *v19;
       }
     }
     v33[0] = v3;
@@ -797,23 +802,23 @@ __int64 game_cmdbtl_Target_CalcLink_lambda0_Invoke(_QWORD* a1, __int64* a2)
     if (v2 != 0) {
       atomic_fetch_add_explicit((atomic_ullong* volatile)(v2 + 8), 1u,
                                 memory_order_relaxed);
-      result = CmdBtlParty_e773c0(v20, &v34, v33, v17);
+      result = CmdBtlParty_e773c0(v20, &v34_.v34, v33, v17);
       v22 = result;
       if (atomic_fetch_add((atomic_ullong* volatile)(v2 + 8),
                            0xFFFFFFFFFFFFFFFFLL) == 0) {
         (*(void (**)(__int64))(*(_QWORD*)v2 + 16LL))(v2);
         result = std___1___shared_weak_count___release_weak(v2);
       }
-      v23 = v35;
-      if (v35 == 0) {
+      v23 = v34_.v35;
+      if (v34_.v35 == 0) {
         goto LABEL_25;
       }
     }
     else {
-      result = CmdBtlParty_e773c0(v20, &v34, v33, v17);
+      result = CmdBtlParty_e773c0(v20, &v34_.v34, v33, v17);
       v22 = result;
-      v23 = v35;
-      if (v35 == 0) {
+      v23 = v34_.v35;
+      if (v34_.v35 == 0) {
         goto LABEL_25;
       }
     }

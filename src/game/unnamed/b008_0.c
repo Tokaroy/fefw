@@ -12722,16 +12722,18 @@ __int64 GameHr_9bb020(__int64 a1)
   int v9;
   __int64 v10;
   int v11;
-  __int64 v13;
-  __int64 v14;
+  struct {
+    __int64 v13;
+    __int64 v14;
+  } v13_;
 
   v2 = (_QWORD*)GameData_212bf68;
   v3 = (_QWORD*)GameRoutine_651b90(*(_QWORD*)GameData_212bf68, 1072, 16, 0);
-  v13 = 0;
-  v14 = 0;
-  GameRoutine_16dcd30(v3, "SortiePlanMenu", &v13, 0);
+  v13_.v13 = 0;
+  v13_.v14 = 0;
+  GameRoutine_16dcd30(v3, "SortiePlanMenu", &v13_.v13, 0);
   v4 = GameData_212d6a8;
-  v5 = v14;
+  v5 = v13_.v14;
   *v3 = GameData_212d6a8 + 2;
   v3[22] = v4 + 143;
   v3[132] = v4 + 169;

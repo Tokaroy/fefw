@@ -21,7 +21,7 @@ __int64 memchr_plt(_QWORD, _QWORD, _QWORD);
 __int64 memcmp_plt(_QWORD, _QWORD, _QWORD);
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 memmove_plt(_QWORD, _QWORD, _QWORD);
-__int64 memset_plt(void* this_, void*, int, unsigned __int64);
+__int64 memset_plt(void* this_, void*, int);
 __int64 memset_plt_alt1(void* this_, void*, int) __asm__("memset_plt");
 __int64 nn_detail_UnexpectedDefaultImpl_plt_857150(_QWORD);
 __int64 nn_diag_detail_AbortImpl_plt_856170(_QWORD);
@@ -2241,7 +2241,7 @@ __int64 nn_fs_da290(__int64* a1, __int64 a2, __int64 a3, unsigned __int64 a4)
   _BYTE v25[769];
   __int64* v26;
 
-  memset_plt((void*)v25, nullptr, 769, a4);
+  memset_plt((void*)v25, nullptr, 769);
   v6 = nn_util_SNPrintf_plt(v25, 769, "/rom0.fsimg");
   v24 = 0;
   nn_fs_detail_GetFileSystemProxyServiceObject_plt((void*)(&v24), v6);
@@ -5581,23 +5581,31 @@ __int64 nn_fs_dd7e0(__int64 a1, __int64 a2, char a3)
   __int64 v70;
   char v71;
   __int64 v72;
-  _QWORD v73[2];
-  unsigned __int8* v74;
-  __int64 v75;
+  struct {
+    _QWORD v73[2];
+    unsigned __int8* v74;
+    __int64 v75;
+  } v73_;
   _QWORD v76[2];
   unsigned __int8* v77;
   __int64 v78;
   __int64 v79;
-  _QWORD v80[2];
-  unsigned __int8* v81;
-  __int64 v82;
-  __int64 v83;
-  unsigned __int64 v84;
-  char* v85;
+  struct {
+    _QWORD v80[2];
+    unsigned __int8* v81;
+    __int64 v82;
+  } v80_;
+  struct {
+    __int64 v83;
+    unsigned __int64 v84;
+    char* v85;
+  } v83_;
   __int64 v86;
-  __int64 v87;
-  unsigned __int64 v88;
-  unsigned __int8* v89;
+  struct {
+    __int64 v87;
+    unsigned __int64 v88;
+    unsigned __int8* v89;
+  } v87_;
   __int64 v90;
 
   v6 = nn_fs_Path_GetString_plt(a2);
@@ -5610,9 +5618,9 @@ __int64 nn_fs_dd7e0(__int64 a1, __int64 a2, char a3)
     nn_fs_dc4d0_alt1();
   }
   v10 = v9;
-  v88 = 0;
-  v89 = nullptr;
-  v87 = 0;
+  v87_.v88 = 0;
+  v87_.v89 = nullptr;
+  v87_.v87 = 0;
   if (v9 >= 0x17) {
     if ((v9 | 7) == 0x17) {
       v12 = 26;
@@ -5627,21 +5635,21 @@ __int64 nn_fs_dd7e0(__int64 a1, __int64 a2, char a3)
       goto LABEL_137;
     }
     v11 = (char*)v13;
-    v88 = v10;
-    v89 = (unsigned __int8*)v13;
-    v87 = v12 | 1;
+    v87_.v88 = v10;
+    v87_.v89 = (unsigned __int8*)v13;
+    v87_.v87 = v12 | 1;
     goto LABEL_10;
   }
-  LOBYTE(v87) = 2 * v9;
-  v11 = (char*)&v87 + 1;
+  LOBYTE(v87_.v87) = 2 * v9;
+  v11 = (char*)&v87_.v87 + 1;
   if (v9 != 0) {
   LABEL_10:
     memmove_plt(v11, v8, v10);
   }
   v11[v10] = 0;
-  v84 = 0;
-  v85 = nullptr;
-  v83 = 0;
+  v83_.v84 = 0;
+  v83_.v85 = nullptr;
+  v83_.v83 = 0;
   v14 = nn_fs_Path_GetString_plt(a2);
   v15 = *(_QWORD*)(a1 + 24);
   v16 = v14;
@@ -5662,46 +5670,46 @@ __int64 nn_fs_dd7e0(__int64 a1, __int64 a2, char a3)
         v15, v20, 16);
     if (v21 != 0) {
       v19 = (char*)v21;
-      v84 = v18;
-      v85 = (char*)v21;
-      v83 = v20 | 1;
+      v83_.v84 = v18;
+      v83_.v85 = (char*)v21;
+      v83_.v83 = v20 | 1;
       goto LABEL_20;
     }
   LABEL_137:
     v31 = nn_diag_detail_AbortImpl_plt_856170(v21);
     goto LABEL_138;
   }
-  LOBYTE(v83) = 2 * v17;
-  v19 = (char*)&v83 + 1;
+  LOBYTE(v83_.v83) = 2 * v17;
+  v19 = (char*)&v83_.v83 + 1;
   if (v17 != 0) {
   LABEL_20:
     memmove_plt(v19, v16, v18);
   }
   v19[v18] = 0;
-  v22 = v84;
-  v23 = v85;
-  if ((v83 & 1) != 0) {
-    v24 = v85;
+  v22 = v83_.v84;
+  v23 = v83_.v85;
+  if ((v83_.v83 & 1) != 0) {
+    v24 = v83_.v85;
   }
   else {
-    v24 = (char*)&v83 + 1;
+    v24 = (char*)&v83_.v83 + 1;
   }
-  if ((v83 & 1) != 0) {
-    v25 = v84;
+  if ((v83_.v83 & 1) != 0) {
+    v25 = v83_.v84;
   }
   else {
-    v25 = (unsigned __int64)(unsigned __int8)v83 >> 1;
+    v25 = (unsigned __int64)(unsigned __int8)v83_.v83 >> 1;
   }
   if (v24[v25 - 1] != 47) {
-    if ((v83 & 1) != 0) {
-      v27 = v83 & 0xFFFFFFFFFFFFFFFELL;
-      if (v84 != (v83 & 0xFFFFFFFFFFFFFFFELL) - 1) {
-        v30 = v85;
+    if ((v83_.v83 & 1) != 0) {
+      v27 = v83_.v83 & 0xFFFFFFFFFFFFFFFELL;
+      if (v83_.v84 != (v83_.v83 & 0xFFFFFFFFFFFFFFFELL) - 1) {
+        v30 = v83_.v85;
       LABEL_47:
-        v84 = v22 + 1;
+        v83_.v84 = v22 + 1;
         goto LABEL_48;
       }
-      if (v84 > 0x7FFFFFFFFFFFFFF2LL) {
+      if (v83_.v84 > 0x7FFFFFFFFFFFFFF2LL) {
         v26 = -9;
       LABEL_43:
         v31 = (*(__int64 (**)(__int64, __int64, __int64))(*(_QWORD*)v86 +
@@ -5713,8 +5721,8 @@ __int64 nn_fs_dd7e0(__int64 a1, __int64 a2, char a3)
             (*(void (**)(__int64, char*, unsigned __int64, __int64))(
                 *(_QWORD*)v86 + 24LL))(v86, v23, v27, 16);
           }
-          v85 = v30;
-          v83 = v26 | 1;
+          v83_.v85 = v30;
+          v83_.v83 = v26 | 1;
           goto LABEL_47;
         }
       LABEL_138:
@@ -5723,14 +5731,14 @@ __int64 nn_fs_dd7e0(__int64 a1, __int64 a2, char a3)
         nn_detail_UnexpectedDefaultImpl_plt_857150(v42);
         __udf(0);
       }
-      v28 = (2 * v84) | 7;
+      v28 = (2 * v83_.v84) | 7;
       if (v28 == 23) {
         v29 = 26;
       }
       else {
         v29 = v28 + 1;
       }
-      if (v84 >= 0xC) {
+      if (v83_.v84 >= 0xC) {
         v26 = v29;
       }
       else {
@@ -5738,66 +5746,67 @@ __int64 nn_fs_dd7e0(__int64 a1, __int64 a2, char a3)
       }
     }
     else {
-      if ((unsigned __int8)v83 != 44) {
-        v22 = (unsigned __int64)(unsigned __int8)v83 >> 1;
-        v30 = (char*)&v83 + 1;
-        LOBYTE(v83) = v83 + 2;
+      if ((unsigned __int8)v83_.v83 != 44) {
+        v22 = (unsigned __int64)(unsigned __int8)v83_.v83 >> 1;
+        v30 = (char*)&v83_.v83 + 1;
+        LOBYTE(v83_.v83) = v83_.v83 + 2;
       LABEL_48:
         *(_WORD*)&v30[v22] = 47;
         goto LABEL_49;
       }
       v26 = 48;
       v22 = 22;
-      v23 = (char*)&v83 + 1;
+      v23 = (char*)&v83_.v83 + 1;
     }
     v27 = v22 + 1;
     goto LABEL_43;
   }
 LABEL_49:
   v32 = v90;
-  v33 = (unsigned __int8)v87;
-  v82 = v90;
-  if ((v87 & 1) != 0) {
-    nn_fs_dcab0_alt1(v80, v89, v88);
-    v34 = SdkRoutine_85af90(a1 + 40, v80);
-    if ((v80[0] & 1) == 0) {
+  v33 = (unsigned __int8)v87_.v87;
+  v80_.v82 = v90;
+  if ((v87_.v87 & 1) != 0) {
+    nn_fs_dcab0_alt1(v80_.v80, v87_.v89, v87_.v88);
+    v34 = SdkRoutine_85af90(a1 + 40, v80_.v80);
+    if ((v80_.v80[0] & 1) == 0) {
       goto LABEL_54;
     }
     goto LABEL_53;
   }
-  v80[0] = v87;
-  v80[1] = v88;
-  v81 = v89;
-  v34 = SdkRoutine_85af90(a1 + 40, v80);
-  if ((v80[0] & 1) != 0) {
+  v80_.v80[0] = v87_.v87;
+  v80_.v80[1] = v87_.v88;
+  v80_.v81 = v87_.v89;
+  v34 = SdkRoutine_85af90(a1 + 40, v80_.v80);
+  if ((v80_.v80[0] & 1) != 0) {
   LABEL_53:
     (*(void (**)(__int64, unsigned __int8*, unsigned __int64, __int64))(
-        *(_QWORD*)v82 + 24LL))(v82, v81, v80[0] & 0xFFFFFFFFFFFFFFFELL, 16);
+        *(_QWORD*)v80_.v82 + 24LL))(v80_.v82, v80_.v81,
+                                    v80_.v80[0] & 0xFFFFFFFFFFFFFFFELL, 16);
   }
 LABEL_54:
   v35 = (_QWORD*)(a1 + 48);
   if (a1 + 48 == v34 || *(_DWORD*)(v34 + 80) != 0) {
     v36 = 514;
-    if ((v83 & 1) != 0) {
+    if ((v83_.v83 & 1) != 0) {
       goto LABEL_57;
     }
     goto LABEL_58;
   }
-  v39 = v88;
-  v38 = v89;
+  v39 = v87_.v88;
+  v38 = v87_.v89;
   v71 = a3;
   if ((v33 & 1) != 0) {
-    v40 = v89;
+    v40 = v87_.v89;
   }
   else {
-    v40 = (unsigned __int8*)&v87 + 1;
+    v40 = (unsigned __int8*)&v87_.v87 + 1;
   }
-  v69 = v89;
+  v69 = v87_.v89;
   v70 = a1;
-  v68 = v88;
+  v68 = v87_.v88;
   v72 = v32;
   if ((v33 & 1) != 0) {
-    v41 = v88;
+    v41 = v87_.v88;
   }
   else {
     v41 = v33 >> 1;
@@ -5853,17 +5862,17 @@ LABEL_69:
       v58 = v55[5];
     }
     v67 = v57;
-    if ((v83 & 1) != 0) {
-      v59 = v85;
+    if ((v83_.v83 & 1) != 0) {
+      v59 = v83_.v85;
     }
     else {
-      v59 = (char*)&v83 + 1;
+      v59 = (char*)&v83_.v83 + 1;
     }
-    if ((v83 & 1) != 0) {
-      v60 = v84;
+    if ((v83_.v83 & 1) != 0) {
+      v60 = v83_.v84;
     }
     else {
-      v60 = (unsigned __int64)(unsigned __int8)v83 >> 1;
+      v60 = (unsigned __int64)(unsigned __int8)v83_.v83 >> 1;
     }
     if (v60 != 0) {
       if (v58 < v60) {
@@ -5919,9 +5928,9 @@ LABEL_69:
       }
     }
   LABEL_122:
-    v76[0] = v87;
-    v76[1] = v88;
-    v77 = v89;
+    v76[0] = v87_.v87;
+    v76[1] = v87_.v88;
+    v77 = v87_.v89;
     v42 = SdkRoutine_85af90(a1 + 40, v76);
     v79 = v42;
     if ((v76[0] & 1) != 0) {
@@ -5998,39 +6007,42 @@ LABEL_69:
 LABEL_125:
   if ((v71 & 1) != 0) {
     v32 = v72;
-    v75 = v72;
+    v73_.v75 = v72;
     if ((v33 & 1) != 0) {
-      nn_fs_dcab0_alt1(v73, v69, v68);
+      nn_fs_dcab0_alt1(v73_.v73, v69, v68);
     }
     else {
-      v73[0] = v87;
-      v73[1] = v88;
-      v74 = v89;
+      v73_.v73[0] = v87_.v87;
+      v73_.v73[1] = v87_.v88;
+      v73_.v74 = v87_.v89;
     }
-    v79 = SdkRoutine_85af90(v70 + 40, v73);
-    if ((v73[0] & 1) != 0) {
+    v79 = SdkRoutine_85af90(v70 + 40, v73_.v73);
+    if ((v73_.v73[0] & 1) != 0) {
       (*(void (**)(__int64, unsigned __int8*, unsigned __int64, __int64))(
-          *(_QWORD*)v75 + 24LL))(v75, v74, v73[0] & 0xFFFFFFFFFFFFFFFELL, 16);
+          *(_QWORD*)v73_.v75 + 24LL))(v73_.v75, v73_.v74,
+                                      v73_.v73[0] & 0xFFFFFFFFFFFFFFFELL, 16);
     }
     nn_fs_dd680_alt1(v70 + 32, &v79);
     v36 = 0;
-    if ((v83 & 1) != 0) {
+    if ((v83_.v83 & 1) != 0) {
     LABEL_57:
       (*(void (**)(__int64, char*, unsigned __int64, __int64))(
-          *(_QWORD*)v86 + 24LL))(v86, v85, v83 & 0xFFFFFFFFFFFFFFFELL, 16);
+          *(_QWORD*)v86 + 24LL))(v86, v83_.v85, v83_.v83 & 0xFFFFFFFFFFFFFFFELL,
+                                 16);
     }
   }
   else {
     v32 = v72;
     v36 = 0;
-    if ((v83 & 1) != 0) {
+    if ((v83_.v83 & 1) != 0) {
       goto LABEL_57;
     }
   }
 LABEL_58:
   if ((v33 & 1) != 0) {
     (*(void (**)(__int64, unsigned __int8*, unsigned __int64, __int64))(
-        *(_QWORD*)v32 + 24LL))(v32, v89, v87 & 0xFFFFFFFFFFFFFFFELL, 16);
+        *(_QWORD*)v32 + 24LL))(v32, v87_.v89, v87_.v87 & 0xFFFFFFFFFFFFFFFELL,
+                               16);
   }
   return v36;
 }
@@ -6186,7 +6198,7 @@ __int64 nn_fs_de240(__int64 a1, __int64* a2, __int64 a3, signed __int64 a4)
       v9 = a4;
     }
     while (1) {
-      memset_plt((void*)v11, nullptr, 784, a4);
+      memset_plt((void*)v11, nullptr, 784);
       nn_fs_de3c0(a1, (__int64)v11, v4);
       if (*(_QWORD*)(a1 + 40) == *(_QWORD*)(a1 + 56)) {
         break;
@@ -6280,9 +6292,11 @@ __int64 nn_fs_de3c0(__int64 result, __int64 a2, __int64 a3)
   _BYTE* v55;
   __int64 v57;
   unsigned __int8* v58;
-  __int64 v59;
-  unsigned __int64 v60;
-  char* v61;
+  struct {
+    __int64 v59;
+    unsigned __int64 v60;
+    char* v61;
+  } v59_;
   __int64 v62;
 
   v4 = result;
@@ -6370,11 +6384,11 @@ __int64 nn_fs_de3c0(__int64 result, __int64 a2, __int64 a3)
     if (*(_BYTE*)(v14 + v18) == 47) {
       v23 = v7[7];
       v24 = v18 + 1;
-      v59 = 0;
-      v60 = 0;
+      v59_.v59 = 0;
+      v59_.v60 = 0;
       v25 = v12 >= v18 + 1;
       v26 = v12 - (v18 + 1);
-      v61 = nullptr;
+      v59_.v61 = nullptr;
       v62 = v23;
       if (!v25) {
         nn_fs_dc820_alt1();
@@ -6396,32 +6410,32 @@ __int64 nn_fs_de3c0(__int64 result, __int64 a2, __int64 a3)
           __udf(0);
         }
         v27 = (char*)v29;
-        v60 = v26;
-        v61 = (char*)v29;
-        v59 = v28 | 1;
+        v59_.v60 = v26;
+        v59_.v61 = (char*)v29;
+        v59_.v59 = v28 | 1;
       LABEL_41:
         memmove_plt(v27, v14 + v24, v26);
         goto LABEL_42;
       }
-      v27 = (char*)&v59 + 1;
-      LOBYTE(v59) = 2 * v26;
+      v27 = (char*)&v59_.v59 + 1;
+      LOBYTE(v59_.v59) = 2 * v26;
       if (v12 != v24) {
         goto LABEL_41;
       }
     LABEL_42:
       v27[v26] = 0;
-      v30 = v59 & 1;
+      v30 = v59_.v59 & 1;
       if (v30 != 0) {
-        v31 = v60;
+        v31 = v59_.v60;
       }
       else {
-        v31 = (unsigned __int64)(unsigned __int8)v59 >> 1;
+        v31 = (unsigned __int64)(unsigned __int8)v59_.v59 >> 1;
       }
-      if ((v59 & 1) != 0) {
-        v32 = v61;
+      if ((v59_.v59 & 1) != 0) {
+        v32 = v59_.v61;
       }
       else {
-        v32 = (char*)&v59 + 1;
+        v32 = (char*)&v59_.v59 + 1;
       }
       result = memchr_plt(v32, 47, v31);
       if (result == 0 || result - (_QWORD)v32 == -1) {
@@ -6595,14 +6609,15 @@ __int64 nn_fs_de3c0(__int64 result, __int64 a2, __int64 a3)
         v55 = (_BYTE*)(v53 + 23);
       LABEL_117:
         *v55 = 0;
-        v30 = v59 & 1;
+        v30 = v59_.v59 & 1;
         goto LABEL_118;
       }
       v33 = 0;
     LABEL_119:
       if (v30 != 0) {
         result = (*(__int64 (**)(__int64, char*, unsigned __int64, __int64))(
-            *(_QWORD*)v62 + 24LL))(v62, v61, v59 & 0xFFFFFFFFFFFFFFFELL, 16);
+            *(_QWORD*)v62 + 24LL))(v62, v59_.v61,
+                                   v59_.v59 & 0xFFFFFFFFFFFFFFFELL, 16);
       }
       if ((v33 & 1) != 0) {
         return result;
@@ -6759,7 +6774,7 @@ __int64 nn_fs_de900(__int64 a1, __int64* a2, __int64 a3, unsigned __int64 a4)
 
   v62 = COERCE_AS(__typeof__(v62),
                   PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-  memset_plt((void*)v112_.v112, nullptr, 272, a4),
+  memset_plt((void*)v112_.v112, nullptr, 272),
       v62 = COERCE_AS(__typeof__(v62),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
   nn_fs_HierarchicalRomFileTable_HierarchicalRomFileTable_plt(v112_.v112),
@@ -7154,7 +7169,7 @@ __int64 nn_fs_de900(__int64 a1, __int64* a2, __int64 a3, unsigned __int64 a4)
         v62 = COERCE_AS(__typeof__(v62),
                         PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
   }
-  result = memset_plt((void*)(v35 + 10), nullptr, 432, v62),
+  result = memset_plt((void*)(v35 + 10), nullptr, 432),
   v62 = COERCE_AS(__typeof__(v62),
                   PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
   v35[2] = v33;
@@ -7421,24 +7436,28 @@ __int64 nn_fs_df530(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
   __int64 v9;
   __int64 v10;
   unsigned int v11;
-  char v12[8];
-  __int64 v13;
-  _QWORD v14[2];
-  __int64 v15;
+  struct {
+    char v12[8];
+    __int64 v13;
+  } v12_;
+  struct {
+    _QWORD v14[2];
+    __int64 v15;
+  } v14_;
 
-  v13 = a1;
-  v15 = 0;
-  v12[0] = 1;
-  result = nn_fs_da290(&v15, (__int64)v12, a3, a4);
+  v12_.v13 = a1;
+  v14_.v15 = 0;
+  v12_.v12[0] = 1;
+  result = nn_fs_da290(&v14_.v15, (__int64)v12_.v12, a3, a4);
   if ((_DWORD)result != 0) {
-    v5 = v15;
-    if (v15 == 0) {
+    v5 = v14_.v15;
+    if (v14_.v15 == 0) {
       return result;
     }
     goto LABEL_8;
   }
   v6 = nn_fs_detail_Allocate_plt(160);
-  v7 = v15;
+  v7 = v14_.v15;
   if (v6 != 0) {
     v5 = v6;
     v8 = nn_fs_detail_GetMemoryResource_plt();
@@ -7462,13 +7481,13 @@ __int64 nn_fs_df530(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
     *(_QWORD*)(v5 + 8) = v7;
     *(_QWORD*)(v5 + 120) = 0;
     *(_QWORD*)(v5 + 112) = v5 + 120;
-    v14[0] = 0;
-    v14[1] = 0x10000000000LL;
-    SdkRoutine_85af00(v5 + 112, v14);
-    LODWORD(v14[0]) = nn_fs_dbe80((__int64*)(v5 + 32), (__int64)"/",
-                                  (__int64)&SdkData_bbbd5c);
-    if (LODWORD(v14[0]) != 0) {
-      nn_diag_detail_AbortImpl_plt_858db0(v14);
+    v14_.v14[0] = 0;
+    v14_.v14[1] = 0x10000000000LL;
+    SdkRoutine_85af00(v5 + 112, v14_.v14);
+    LODWORD(v14_.v14[0]) = nn_fs_dbe80((__int64*)(v5 + 32), (__int64)"/",
+                                       (__int64)&SdkData_bbbd5c);
+    if (LODWORD(v14_.v14[0]) != 0) {
+      nn_diag_detail_AbortImpl_plt_858db0(v14_.v14);
       __udf(0);
     }
     v10 = *(_QWORD*)v5;
@@ -7478,8 +7497,8 @@ __int64 nn_fs_df530(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
     goto LABEL_8;
   }
   result = 1638402;
-  v5 = v15;
-  if (v15 != 0) {
+  v5 = v14_.v15;
+  if (v14_.v15 != 0) {
   LABEL_8:
     v11 = result;
     (*(void (**)(__int64))(*(_QWORD*)v5 + 8LL))(v5);
@@ -7652,22 +7671,24 @@ __int64 nn_fs_GetAndClearMemoryReportInfo(_QWORD* a1)
   __int64 v11;
   __int64 v12;
   unsigned int v14;
-  __int64 v15;
-  __int64 v16;
-  __int64 v17;
-  __int64 v18;
-  __int64 v19;
-  __int64 v20;
-  __int64 v21;
-  __int64 v22;
-  __int64 v23;
-  __int64 v24;
-  __int64 v25;
-  __int64 v26;
-  __int64 v27;
-  __int64 v28;
-  __int64 v29;
-  __int64 v30;
+  struct {
+    __int64 v15;
+    __int64 v16;
+    __int64 v17;
+    __int64 v18;
+    __int64 v19;
+    __int64 v20;
+    __int64 v21;
+    __int64 v22;
+    __int64 v23;
+    __int64 v24;
+    __int64 v25;
+    __int64 v26;
+    __int64 v27;
+    __int64 v28;
+    __int64 v29;
+    __int64 v30;
+  } v15_;
   __int64 v31;
 
   if (a1 != nullptr) {
@@ -7675,23 +7696,24 @@ __int64 nn_fs_GetAndClearMemoryReportInfo(_QWORD* a1)
     v1 = a1;
     v31 = 0;
     nn_fs_detail_GetFileSystemProxyServiceObject_plt((void*)&v31, a1);
-    v29 = 0;
-    v30 = 0;
-    v27 = 0;
-    v28 = 0;
-    v25 = 0;
-    v26 = 0;
-    v23 = 0;
-    v24 = 0;
-    v21 = 0;
-    v22 = 0;
-    v19 = 0;
-    v20 = 0;
-    v17 = 0;
-    v18 = 0;
-    v15 = 0;
-    v16 = 0;
-    v4 = (*(__int64 (**)(__int64, __int64*))(*(_QWORD*)v31 + 968LL))(v31, &v15);
+    v15_.v29 = 0;
+    v15_.v30 = 0;
+    v15_.v27 = 0;
+    v15_.v28 = 0;
+    v15_.v25 = 0;
+    v15_.v26 = 0;
+    v15_.v23 = 0;
+    v15_.v24 = 0;
+    v15_.v21 = 0;
+    v15_.v22 = 0;
+    v15_.v19 = 0;
+    v15_.v20 = 0;
+    v15_.v17 = 0;
+    v15_.v18 = 0;
+    v15_.v15 = 0;
+    v15_.v16 = 0;
+    v4 = (*(__int64 (**)(__int64, __int64*))(*(_QWORD*)v31 + 968LL))(v31,
+                                                                     &v15_.v15);
     v2 = v4;
     if ((nn_fs_detail_IsAbortNeeded_plt(v4) & 1) == 0) {
       if (v4 != 0) {
@@ -7707,8 +7729,8 @@ __int64 nn_fs_GetAndClearMemoryReportInfo(_QWORD* a1)
     }
     nn_fs_detail_LogResultErrorMessage_plt(3104258,
                                            "GetAndClearMemoryReportInfo");
-    LODWORD(v15) = 3104258;
-    nn_diag_detail_AbortImpl_plt_858db0(&v15);
+    LODWORD(v15_.v15) = 3104258;
+    nn_diag_detail_AbortImpl_plt_858db0(&v15_.v15);
   }
   nn_fs_detail_LogResultErrorMessage_plt(v2, "GetAndClearMemoryReportInfo");
   v14 = v4;
@@ -7717,30 +7739,30 @@ __int64 nn_fs_GetAndClearMemoryReportInfo(_QWORD* a1)
     __udf(0);
   }
 LABEL_4:
-  v5 = v28;
+  v5 = v15_.v28;
   v4 = 0;
-  v1[12] = v27;
+  v1[12] = v15_.v27;
   v1[13] = v5;
-  v6 = v30;
-  v1[14] = v29;
+  v6 = v15_.v30;
+  v1[14] = v15_.v29;
   v1[15] = v6;
-  v7 = v24;
-  v1[8] = v23;
+  v7 = v15_.v24;
+  v1[8] = v15_.v23;
   v1[9] = v7;
-  v8 = v26;
-  v1[10] = v25;
+  v8 = v15_.v26;
+  v1[10] = v15_.v25;
   v1[11] = v8;
-  v9 = v20;
-  v1[4] = v19;
+  v9 = v15_.v20;
+  v1[4] = v15_.v19;
   v1[5] = v9;
-  v10 = v22;
-  v1[6] = v21;
+  v10 = v15_.v22;
+  v1[6] = v15_.v21;
   v1[7] = v10;
-  v11 = v16;
-  *v1 = v15;
+  v11 = v15_.v16;
+  *v1 = v15_.v15;
   v1[1] = v11;
-  v12 = v18;
-  v1[2] = v17;
+  v12 = v15_.v18;
+  v1[2] = v15_.v17;
   v1[3] = v12;
 LABEL_5:
   if (*v3 != 0) {
@@ -8251,7 +8273,7 @@ __int64 nn_fs_101580(__int64 a1, _QWORD* a2, __int64 a3, __int64 a4, __int64 a5,
         else {
           v12 = v10;
         }
-        memset_plt((void*)(v11 + a5), nullptr, v12, 0);
+        memset_plt((void*)(v11 + a5), nullptr, v12);
         return 0;
       }
     }

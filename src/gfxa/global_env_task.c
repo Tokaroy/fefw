@@ -122,13 +122,18 @@ void GlobalEnvTask_b37340(__int64 a1, __int64 a2, _QWORD* a3)
   _QWORD* v55;
   _QWORD* v56;
   __int64 v57;
-  __int64 v58;
-  char v59;
-  __int64 v60;
-  int v61;
+  // The original frame keeps the texture size unaligned at offset 12.
+  struct __attribute__((packed, aligned(8))) {
+    __int64 v58;
+    char v59;
+    char gap9_[3];
+    __int64 v60;
+    int v61;
+  } v58_;
   struct {
     __int64 v62;
     int v63;
+    char gap12_[12];
   } v62_;
 
   v3 = a2;
@@ -274,16 +279,16 @@ void GlobalEnvTask_b37340(__int64 a1, __int64 a2, _QWORD* a3)
                      (__int64)"Cmn_Default_LSPV_BC", 0x13u, 0);
   v32 = *v6;
   v33 = *(_QWORD**)(a1 + 8);
-  v61 = 32;
-  v59 = 1;
+  v58_.v61 = 32;
+  v58_.v59 = 1;
   *(_QWORD*)(a1 + 160) = v62_.v62;
   *(_DWORD*)(a1 + 168) = v62_.v63;
   v34 = *(_DWORD*)(a1 + 128);
-  LODWORD(v58) = 1;
-  HIDWORD(v58) = v34;
-  v60 = 0x8000000080LL;
+  LODWORD(v58_.v58) = 1;
+  HIDWORD(v58_.v58) = v34;
+  v58_.v60 = 0x8000000080LL;
   v35 = fw_memory_HeapManager_Allocate(v32, 136, 16, 0);
-  gfxa_b6a300_alt1(v35, v33, &v58);
+  gfxa_b6a300_alt1(v35, v33, &v58_.v58);
   v36 = (_QWORD*)fw_memory_HeapManager_Allocate(*v6, 32, 16, 0);
   v37 = *(_QWORD*)(a1 + 40);
   v36[2] = 0;
@@ -300,13 +305,13 @@ void GlobalEnvTask_b37340(__int64 a1, __int64 a2, _QWORD* a3)
   v38 = *(_DWORD*)(a1 + 132);
   v39 = *v6;
   v40 = *(_QWORD**)(a1 + 8);
-  v59 = 0;
-  v61 = 32;
-  LODWORD(v58) = 1;
-  HIDWORD(v58) = v38;
-  v60 = 0x2000000100LL;
+  v58_.v59 = 0;
+  v58_.v61 = 32;
+  LODWORD(v58_.v58) = 1;
+  HIDWORD(v58_.v58) = v38;
+  v58_.v60 = 0x2000000100LL;
   v41 = fw_memory_HeapManager_Allocate(v39, 136, 16, 0);
-  gfxa_b6a300_alt1(v41, v40, &v58);
+  gfxa_b6a300_alt1(v41, v40, &v58_.v58);
   v42 = (_QWORD*)fw_memory_HeapManager_Allocate(*v6, 32, 16, 0);
   v43 = *(_QWORD*)(a1 + 56);
   *v42 = &GameData_1fc4f80;
@@ -322,12 +327,12 @@ void GlobalEnvTask_b37340(__int64 a1, __int64 a2, _QWORD* a3)
   }
   v44 = *v6;
   v45 = *(_QWORD**)(a1 + 8);
-  v59 = 0;
-  v58 = 0x300000001LL;
-  v60 = 0x2000000020LL;
-  v61 = 32;
+  v58_.v59 = 0;
+  v58_.v58 = 0x300000001LL;
+  v58_.v60 = 0x2000000020LL;
+  v58_.v61 = 32;
   v46 = fw_memory_HeapManager_Allocate(v44, 136, 16, 0);
-  gfxa_b6a300_alt1(v46, v45, &v58);
+  gfxa_b6a300_alt1(v46, v45, &v58_.v58);
   v47 = (_QWORD*)fw_memory_HeapManager_Allocate(*v6, 32, 16, 0);
   v48 = *(_QWORD*)(a1 + 72);
   *v47 = &GameData_1fc4f80;
@@ -343,9 +348,9 @@ void GlobalEnvTask_b37340(__int64 a1, __int64 a2, _QWORD* a3)
   }
   v49 = *v6;
   v50 = *(_QWORD*)(a1 + 8);
-  v58 = 0x40000000800LL;
+  v58_.v58 = 0x40000000800LL;
   v51 = fw_memory_HeapManager_Allocate(v49, 32, 16, 0);
-  gfxa_b77270(v51, v50, &v58);
+  gfxa_b77270(v51, v50, &v58_.v58);
   v52 = (_QWORD*)fw_memory_HeapManager_Allocate(*v6, 32, 16, 0);
   v53 = *(_QWORD*)(a1 + 88);
   v52[2] = 0;
@@ -923,12 +928,14 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
   __int64 v372[2];
   __int64 v373[2];
   __int64* v374;
-  __int64 v375;
-  __int64 v376;
-  unsigned __int64 v377;
-  __int64 v378;
-  __int64 v379;
-  __int64 v380;
+  struct {
+    __int64 v375;
+    __int64 v376;
+    unsigned __int64 v377;
+    __int64 v378;
+    __int64 v379;
+    __int64 v380;
+  } v375_;
   __int64 v381;
   __int64 v382[3];
   char v383;
@@ -1188,9 +1195,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
           LABEL_209:
             v282 = *(_QWORD*)(v3 + 80);
             v374 = v6;
-            LODWORD(v375) = v7;
-            v377 = __PAIR64__(v11, v281);
-            v376 = v282;
+            LODWORD(v375_.v375) = v7;
+            v375_.v377 = __PAIR64__(v11, v281);
+            v375_.v376 = v282;
             result = TaskSkyCloud_b77550(v12, a2, (__int64)&v374),
             v306 = COERCE_AS(__typeof__(v306),
                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -1221,7 +1228,7 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     v287 >= v286) {
               v288 = *(_QWORD*)(v3 + 40);
               v374 = *(__int64**)(v3 + 32);
-              v375 = v288;
+              v375_.v375 = v288;
               if (v288 != 0) {
                 atomic_fetch_add_explicit((atomic_ullong* volatile)(v288 + 8),
                                           1u, memory_order_relaxed);
@@ -2504,7 +2511,7 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
               v20 = *(_QWORD*)(*(_QWORD*)(v17 + 8) + 120LL);
               v374 = GameData_212e548[0] + 2;
               if ((*(_BYTE*)(v20 + 8) & 1) != 0) {
-                fw_text_String_CopyTerminated(&v375, *(_QWORD*)(v20 + 24),
+                fw_text_String_CopyTerminated(&v375_.v375, *(_QWORD*)(v20 + 24),
                                               *(_QWORD*)(v20 + 16)),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -2528,13 +2535,13 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
               else {
                 v21 = *(_QWORD*)(v20 + 8);
                 v22 = *(_QWORD*)(v20 + 24);
-                v376 = *(_QWORD*)(v20 + 16);
-                v377 = v22;
-                v375 = v21;
+                v375_.v376 = *(_QWORD*)(v20 + 16);
+                v375_.v377 = v22;
+                v375_.v375 = v21;
               }
-              v379 = 0;
-              v380 = 0;
-              v378 = 0;
+              v375_.v379 = 0;
+              v375_.v380 = 0;
+              v375_.v378 = 0;
               v24 = *(_QWORD*)(v20 + 32);
               v23 = *(_QWORD*)(v20 + 40);
               v25 = v23 - v24;
@@ -2581,9 +2588,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     COERCE_AS(__typeof__(v367),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 v27 = v26 + v25;
-                v378 = v26;
-                v379 = v26;
-                v380 = v26 + v25;
+                v375_.v378 = v26;
+                v375_.v379 = v26;
+                v375_.v380 = v26 + v25;
                 memcpy(v26, v24, v25),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -2603,7 +2610,7 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     v367 = COERCE_AS(
                         __typeof__(v367),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                v379 = v27;
+                v375_.v379 = v27;
               }
               v28 = GameData_212e530[0];
               v370 = v19;

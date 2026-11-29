@@ -982,16 +982,18 @@ __int64 GameHr_86c160(__int64 a1)
   __int64 v22;
   __int64 v23;
   int v24;
-  __int64 v26;
-  __int64 v27;
+  struct {
+    __int64 v26;
+    __int64 v27;
+  } v26_;
 
   v2 = (_QWORD*)GameData_212bf68;
   v3 = GameRoutine_651b90(*(_QWORD*)GameData_212bf68, 1312, 16, 0);
-  v26 = 0;
-  v27 = 0;
-  GameRoutine_16dcd30(v3, "MapSystemMenu", &v26, 0);
+  v26_.v26 = 0;
+  v26_.v27 = 0;
+  GameRoutine_16dcd30(v3, "MapSystemMenu", &v26_.v26, 0);
   v4 = GameData_212d6a8;
-  v5 = v27;
+  v5 = v26_.v27;
   *(_QWORD*)v3 = GameData_212d6a8 + 2;
   *(_QWORD*)(v3 + 176) = v4 + 143;
   *(_QWORD*)(v3 + 1056) = v4 + 169;

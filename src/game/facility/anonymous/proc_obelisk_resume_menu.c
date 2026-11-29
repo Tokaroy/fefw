@@ -1990,10 +1990,12 @@ game_facility_anonymous_ProcObeliskResumeMenu_ACall_closure_Invoke(__int64 a1)
   __int16* v11;
   int v12;
   int v13;
-  __int64 v15;
-  int v16;
-  int v17;
-  char v18;
+  struct {
+    __int64 v15;
+    int v16;
+    int v17;
+    char v18;
+  } v15_;
 
   v3 = *(_QWORD*)(a1 + 8);
   v4 = *(_QWORD*)(v3 + 1088);
@@ -2020,12 +2022,12 @@ game_facility_anonymous_ProcObeliskResumeMenu_ACall_closure_Invoke(__int64 a1)
       v8 = false;
     }
   }
-  LODWORD(v15) = v8;
-  BYTE4(v15) = v7;
-  v16 = v12;
-  v17 = v13;
-  v18 = 1;
-  GameRoutine_f8a870_alt1(*(_QWORD*)GameData_212efc0, &v15);
+  LODWORD(v15_.v15) = v8;
+  BYTE4(v15_.v15) = v7;
+  v15_.v16 = v12;
+  v15_.v17 = v13;
+  v15_.v18 = 1;
+  GameRoutine_f8a870_alt1(*(_QWORD*)GameData_212efc0, &v15_.v15);
   return 4;
 }
 

@@ -232,8 +232,8 @@ LABEL_3:
         (unsigned __int8)CudaDriverRoutine_944a0(v3 + 36) != 0) {
       for (i = v3[28]; i != 0; i = *(_QWORD*)(i + 1144)) {
         if (*(_QWORD*)(i + 944) != 0) {
-          v6 = (*(__int64 (**)(void*))(*(_QWORD*)(a1 + 64) + 19400LL))(
-              *(void**)(a1 + 64));
+          v6 = (*(__int64 (**)(void*, unsigned int, __int64))(
+              *(_QWORD*)(a1 + 64) + 19400LL))(*(void**)(a1 + 64), v1[2937], i);
           if (v6 > v4) {
             v4 = v6;
           }
@@ -758,7 +758,8 @@ __int64 cuda_driver_predicates_10ebf0(__int64* a1, __int64 a2, _BYTE* a3)
           return 2;
         }
         if (v22[0] != 0) {
-          v12 = (*(__int64 (**)(void*))(*a1 + 21048))(*(void**)a1);
+          v12 = (*(__int64 (**)(void*, __int64))(*a1 + 21048))(*(void**)a1,
+                                                               *(_QWORD*)v11);
           if ((_DWORD)v12 != 0) {
             v13 = v12;
             v14 = CudaDriverRoutine_b4720(v12);

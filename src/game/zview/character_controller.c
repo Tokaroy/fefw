@@ -57,8 +57,8 @@ extern __int64* GameData_212ed68;
 extern __int64* GameData_212eea8[2];
 extern __int64* GameData_212f0e8;
 float GameRoutine_d1cbc0(_QWORD, _QWORD);
-float atan2f(_QWORD, float, float);
-float atan2f_alt1(_QWORD, long double, float) __asm__("atan2f");
+float atan2f(float, float);
+float atan2f_alt1(long double, float) __asm__("atan2f");
 void __attribute__((noreturn)) GameRoutine_60a210(_QWORD);
 void __attribute__((noreturn)) GameRoutine_8123d0(_QWORD, long double);
 void __attribute__((noreturn)) GameRoutine_cdcc10(void);
@@ -298,7 +298,7 @@ typedef __int64 GameAlign_22110ac __attribute__((aligned(4)));
 extern GameAlign_22110ac GameData_22110ac_alt2;
 void __cxa_guard_release_alt2(__int64);
 void nn_mem_StandardAllocator_Free_alt4(__int64, __int64);
-double CharacterController_StateJump_Unknown4();
+double CharacterController_StateJump_Unknown4(__int64 a1);
 typedef __int64 GameAlign_22110ac __attribute__((aligned(4)));
 extern GameAlign_22110ac GameData_22110ac_alt3;
 typedef __int64 GameAlign_22110ac __attribute__((aligned(4)));
@@ -716,10 +716,14 @@ __int64 game_zview_CharacterController_CharacterController(__int64 a1,
   unsigned __int64 v148;
   __int64 v149;
   __int64 v150;
-  _QWORD v151[4];
-  _QWORD* v152;
-  _QWORD v153[4];
-  _QWORD* v154;
+  struct {
+    _QWORD v151[4];
+    _QWORD* v152;
+  } v151_;
+  struct {
+    _QWORD v153[4];
+    _QWORD* v154;
+  } v153_;
 
   *(_BYTE*)(a1 + 24) = 0;
   *(_BYTE*)(a1 + 28) = 0;
@@ -944,34 +948,34 @@ __int64 game_zview_CharacterController_CharacterController(__int64 a1,
     (*(void (**)(__int64))(*(_QWORD*)v16 + 16LL))(v16);
     std___1___shared_weak_count___release_weak(v16);
   }
-  v151[0] = GameData_1fdaa88;
-  v151[1] = a1;
-  v152 = v151;
-  v154 = v153;
-  v153[0] = GameData_1fdaa88;
-  v153[1] = a1;
-  GameRoutine_654050(v153, a1 + 64);
-  if (v154 == v153) {
+  v151_.v151[0] = GameData_1fdaa88;
+  v151_.v151[1] = a1;
+  v151_.v152 = v151_.v151;
+  v153_.v154 = v153_.v153;
+  v153_.v153[0] = GameData_1fdaa88;
+  v153_.v153[1] = a1;
+  GameRoutine_654050(v153_.v153, a1 + 64);
+  if (v153_.v154 == v153_.v153) {
     v17 = 32;
   }
   else {
-    if (v154 == nullptr) {
+    if (v153_.v154 == nullptr) {
       goto LABEL_14;
     }
     v17 = 40;
   }
-  (*(void (**)(void*))(*v154 + v17))(v154);
+  (*(void (**)(void*))(*v153_.v154 + v17))(v153_.v154);
 LABEL_14:
-  if (v152 == v151) {
+  if (v151_.v152 == v151_.v151) {
     v18 = 32;
   }
   else {
-    if (v152 == nullptr) {
+    if (v151_.v152 == nullptr) {
       goto LABEL_19;
     }
     v18 = 40;
   }
-  (*(void (**)(void*))(*v152 + v18))(v152);
+  (*(void (**)(void*))(*v151_.v152 + v18))(v151_.v152);
 LABEL_19:
   result = fw_memory_HeapManager_Allocate(*v10, 48, 16, 0);
   *(_WORD*)(result + 16) = 0;
@@ -4022,7 +4026,7 @@ void CharacterController_StateJump_Unknown5(__int64 a1)
   }
 }
 
-double CharacterController_StateJump_Unknown4()
+double CharacterController_StateJump_Unknown4(__int64 a1)
 {
 
 #pragma clang fp contract(on)
@@ -4119,8 +4123,7 @@ double CharacterController_StateJump_Unknown4()
   } v87_;
   __int64 v90;
 
-  v0 = COERCE_AS(__typeof__(v0),
-                 PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v0 = a1;
   v1 = *(_QWORD*)(v0 + 8);
   {
     __typeof__(result) z_ = (__typeof__(result)){0};
@@ -4738,8 +4741,10 @@ __int64 CharacterController_d40860(__int64 a1, __int64 a2, __int64 a3,
   float v48;
   float v49;
   float v50;
-  _QWORD v52[2];
-  __int64 v53;
+  struct {
+    _QWORD v52[2];
+    __int64 v53;
+  } v52_;
   __int128 v54;
 
   v4 = *(float**)(a1 + 8);
@@ -4769,9 +4774,9 @@ __int64 CharacterController_d40860(__int64 a1, __int64 a2, __int64 a3,
   LABEL_19:
     v16 = v4[73];
     *((_QWORD*)&v54 + 1) = 0;
-    v52[0] = 0x4020000040200000LL;
-    v52[1] = 0;
-    v53 = 0x40A0000040A00000LL;
+    v52_.v52[0] = 0x4020000040200000LL;
+    v52_.v52[1] = 0;
+    v52_.v53 = 0x40A0000040A00000LL;
     v17 = (int)(float)((float)(v16 + 1280.0f) * 0.2f);
     v18 = v17 - 256;
     v19 = (int)(float)((float)(v4[74] + 1280.0f) * 0.2f);
@@ -4786,12 +4791,12 @@ __int64 CharacterController_d40860(__int64 a1, __int64 a2, __int64 a3,
       v24 = v25 + -2.5f;
       v21 = v20 + -2.5f;
       v22 = v20 + 2.5f;
-      *(float*)v52 = v25;
-      *((float*)v52 + 1) = v20;
-      *(float*)&v52[1] = v25 + -2.5f;
-      *((float*)&v52[1] + 1) = v20 + -2.5f;
-      *(float*)&v53 = v25 + 2.5f;
-      *((float*)&v53 + 1) = v20 + 2.5f;
+      *(float*)v52_.v52 = v25;
+      *((float*)v52_.v52 + 1) = v20;
+      *(float*)&v52_.v52[1] = v25 + -2.5f;
+      *((float*)&v52_.v52[1] + 1) = v20 + -2.5f;
+      *(float*)&v52_.v53 = v25 + 2.5f;
+      *((float*)&v52_.v53 + 1) = v20 + 2.5f;
     }
     else {
       v20 = 2.5f;
@@ -4801,7 +4806,7 @@ __int64 CharacterController_d40860(__int64 a1, __int64 a2, __int64 a3,
       v24 = 0.0f;
       v25 = 2.5f;
     }
-    if ((GameRoutine_d744b0(v52, (unsigned int)v10) & 1) != 0) {
+    if ((GameRoutine_d744b0(v52_.v52, (unsigned int)v10) & 1) != 0) {
       v26 = *(_QWORD*)(a1 + 8);
       v27 = *(float*)(v26 + 292);
       if (v27 >= v24 && v27 <= v23) {

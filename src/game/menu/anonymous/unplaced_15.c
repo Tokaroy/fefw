@@ -323,7 +323,7 @@ bool game_menu_anonymous_1614020(__int64* a1, __int64* a2, __int64* a3)
   __int64 v30;
   char* v31;
 
-  v6 = a2 - a1;
+  v6 = ((char*)a2 - (char*)a1) >> 3;
   if (v6 > 2) {
     switch (v6) {
     case 3LL:

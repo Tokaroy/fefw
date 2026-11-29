@@ -56,10 +56,10 @@ __int64 nvidia_627be0(__int64*, unsigned __int64);
 __int64 nvidia_628d40(_QWORD, _QWORD);
 __int64 nvstl_mutex_impl_nvos_624170(_QWORD, _QWORD, _QWORD);
 __int64 nvstl_mutex_impl_nvos_6241e0(_QWORD);
-__int64 pow_plt(void* this_, double, double);
+__int64 pow_plt(double, double);
 __int64 powf_plt_alt2(float, float) __asm__("powf_plt");
 __int64 snprintf_plt(_QWORD, _QWORD, const char*, ...);
-__int64 strcmp_plt(void* this_, const char*, const char*);
+__int64 strcmp_plt(void* this_, const char*);
 bool nvidia_619320(__int64, int);
 extern _DWORD SdkData_bb2c90[4];
 extern _DWORD SdkData_bb35e0[4];
@@ -1026,8 +1026,7 @@ LABEL_22:
   if (a3 <= 4) {
     if (a3 > 2) {
       if (a3 == 3) {
-        v98 =
-            (void*)pow_plt(nullptr, 0x1.0624dd2f1a9fcp-7, 0x1.4640000000000p-3),
+        v98 = (void*)pow_plt(0x1.0624dd2f1a9fcp-7, 0x1.4640000000000p-3),
         v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
         v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
         v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -1084,7 +1083,7 @@ LABEL_22:
         v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
         v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
         v100 = v99 * 0x1.2da0000000000p+4 + 0x1.ac00000000000p-1;
-        v101 = (void*)pow_plt(v98, 0x1.0624dd2f1a9fcp-7, 0x1.4640000000000p-3),
+        v101 = (void*)pow_plt(0x1.0624dd2f1a9fcp-7, 0x1.4640000000000p-3),
         v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
         v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
         v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -1141,7 +1140,7 @@ LABEL_22:
         v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
         v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
         v103 = (void*)pow_plt(
-            v101, v100 / (v102 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
+            v100 / (v102 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
             0x1.3b60000000000p+6),
         v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
         v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -1199,7 +1198,7 @@ LABEL_22:
         v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
         v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
         v105 = v104;
-        v106 = (void*)pow_plt(v103, 0x0.0p+0, 0x1.4640000000000p-3),
+        v106 = (void*)pow_plt(0x0.0p+0, 0x1.4640000000000p-3),
         v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
         v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
         v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -1256,7 +1255,7 @@ LABEL_22:
         v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
         v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
         v108 = v107 * 0x1.2da0000000000p+4 + 0x1.ac00000000000p-1;
-        v109 = (void*)pow_plt(v106, 0x0.0p+0, 0x1.4640000000000p-3),
+        v109 = (void*)pow_plt(0x0.0p+0, 0x1.4640000000000p-3),
         v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
         v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
         v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -1313,7 +1312,7 @@ LABEL_22:
         v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
         v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
         v111 = (void*)pow_plt(
-            v109, v108 / (v110 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
+            v108 / (v110 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
             0x1.3b60000000000p+6),
         v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
         v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -1381,7 +1380,7 @@ LABEL_22:
         else {
           v115 = 0x1.0000000000000p+0;
         }
-        v116 = (void*)pow_plt(v111, v115, 0x1.4640000000000p-3),
+        v116 = (void*)pow_plt(v115, 0x1.4640000000000p-3),
         v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
         v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
         v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -1438,7 +1437,7 @@ LABEL_22:
         v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
         v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
         v118 = v117 * 0x1.2da0000000000p+4 + 0x1.ac00000000000p-1;
-        v119 = (void*)pow_plt(v116, v115, 0x1.4640000000000p-3),
+        v119 = (void*)pow_plt(v115, 0x1.4640000000000p-3),
         v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
         v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
         v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -1494,8 +1493,7 @@ LABEL_22:
         v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(double, "d0", "=w")),
         v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
         v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
-        pow_plt(v119,
-                v118 / (v120 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
+        pow_plt(v118 / (v120 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
                 0x1.3b60000000000p+6),
             v102 = COERCE_AS(__typeof__(v102),
                              PSEUDO_REGISTER(double, "d0", "=w")),
@@ -1661,8 +1659,7 @@ LABEL_22:
         } while (v123 != 0);
       }
       else {
-        v55 =
-            (void*)pow_plt(nullptr, 0x1.47ae147ae147bp-7, 0x1.4640000000000p-3),
+        v55 = (void*)pow_plt(0x1.47ae147ae147bp-7, 0x1.4640000000000p-3),
         v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
         v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
         v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -1719,7 +1716,7 @@ LABEL_22:
         v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
         v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
         v57 = v56 * 0x1.2da0000000000p+4 + 0x1.ac00000000000p-1;
-        v58 = (void*)pow_plt(v55, 0x1.47ae147ae147bp-7, 0x1.4640000000000p-3),
+        v58 = (void*)pow_plt(0x1.47ae147ae147bp-7, 0x1.4640000000000p-3),
         v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
         v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
         v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -1776,7 +1773,7 @@ LABEL_22:
         v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
         v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
         v60 = (void*)pow_plt(
-            v58, v57 / (v59 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
+            v57 / (v59 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
             0x1.3b60000000000p+6),
         v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
         v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -1834,7 +1831,7 @@ LABEL_22:
         v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
         v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
         v62 = v61;
-        v63 = (void*)pow_plt(v60, 0x0.0p+0, 0x1.4640000000000p-3),
+        v63 = (void*)pow_plt(0x0.0p+0, 0x1.4640000000000p-3),
         v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
         v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
         v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -1891,7 +1888,7 @@ LABEL_22:
         v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
         v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
         v65 = v64 * 0x1.2da0000000000p+4 + 0x1.ac00000000000p-1;
-        v66 = (void*)pow_plt(v63, 0x0.0p+0, 0x1.4640000000000p-3),
+        v66 = (void*)pow_plt(0x0.0p+0, 0x1.4640000000000p-3),
         v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
         v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
         v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -1948,7 +1945,7 @@ LABEL_22:
         v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
         v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
         v68 = (void*)pow_plt(
-            v66, v65 / (v67 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
+            v65 / (v67 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
             0x1.3b60000000000p+6),
         v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
         v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -2016,7 +2013,7 @@ LABEL_22:
         else {
           v72 = 0x1.0000000000000p+0;
         }
-        v73 = (void*)pow_plt(v68, v72, 0x1.4640000000000p-3),
+        v73 = (void*)pow_plt(v72, 0x1.4640000000000p-3),
         v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
         v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
         v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -2073,7 +2070,7 @@ LABEL_22:
         v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
         v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
         v75 = v74 * 0x1.2da0000000000p+4 + 0x1.ac00000000000p-1;
-        v76 = (void*)pow_plt(v73, v72, 0x1.4640000000000p-3),
+        v76 = (void*)pow_plt(v72, 0x1.4640000000000p-3),
         v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
         v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
         v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -2129,7 +2126,7 @@ LABEL_22:
         v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(double, "d0", "=w")),
         v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
         v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
-        pow_plt(v76, v75 / (v77 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
+        pow_plt(v75 / (v77 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
                 0x1.3b60000000000p+6),
             v102 = COERCE_AS(__typeof__(v102),
                              PSEUDO_REGISTER(double, "d0", "=w")),
@@ -2439,7 +2436,7 @@ LABEL_22:
       } while (v92 != 0);
     }
     else if (a3 == 2) {
-      v21 = (void*)pow_plt(nullptr, 0x1.0624dd2f1a9fcp-7, 0x1.4640000000000p-3),
+      v21 = (void*)pow_plt(0x1.0624dd2f1a9fcp-7, 0x1.4640000000000p-3),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
       v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -2496,7 +2493,7 @@ LABEL_22:
       v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
       v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
       v23 = v22 * 0x1.2da0000000000p+4 + 0x1.ac00000000000p-1;
-      v24 = (void*)pow_plt(v21, 0x1.0624dd2f1a9fcp-7, 0x1.4640000000000p-3),
+      v24 = (void*)pow_plt(0x1.0624dd2f1a9fcp-7, 0x1.4640000000000p-3),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
       v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -2553,7 +2550,7 @@ LABEL_22:
       v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
       v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
       v26 = (void*)pow_plt(
-          v24, v23 / (v25 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
+          v23 / (v25 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
           0x1.3b60000000000p+6),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -2611,7 +2608,7 @@ LABEL_22:
       v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
       v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
       v28 = v27;
-      v29 = (void*)pow_plt(v26, 0x0.0p+0, 0x1.4640000000000p-3),
+      v29 = (void*)pow_plt(0x0.0p+0, 0x1.4640000000000p-3),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
       v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -2668,7 +2665,7 @@ LABEL_22:
       v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
       v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
       v31 = v30 * 0x1.2da0000000000p+4 + 0x1.ac00000000000p-1;
-      v32 = (void*)pow_plt(v29, 0x0.0p+0, 0x1.4640000000000p-3),
+      v32 = (void*)pow_plt(0x0.0p+0, 0x1.4640000000000p-3),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
       v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -2725,7 +2722,7 @@ LABEL_22:
       v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
       v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
       v34 = (void*)pow_plt(
-          v32, v31 / (v33 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
+          v31 / (v33 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
           0x1.3b60000000000p+6),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -2793,7 +2790,7 @@ LABEL_22:
       else {
         v38 = 0x1.0000000000000p+0;
       }
-      v39 = (void*)pow_plt(v34, v38, 0x1.4640000000000p-3),
+      v39 = (void*)pow_plt(v38, 0x1.4640000000000p-3),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
       v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -2850,7 +2847,7 @@ LABEL_22:
       v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
       v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
       v41 = v40 * 0x1.2da0000000000p+4 + 0x1.ac00000000000p-1;
-      v42 = (void*)pow_plt(v39, v38, 0x1.4640000000000p-3),
+      v42 = (void*)pow_plt(v38, 0x1.4640000000000p-3),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
       v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -2906,7 +2903,7 @@ LABEL_22:
       v78 = COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(double, "d0", "=w")),
       v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
       v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
-      pow_plt(v42, v41 / (v43 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
+      pow_plt(v41 / (v43 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
               0x1.3b60000000000p+6),
           v102 =
               COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -3064,8 +3061,7 @@ LABEL_22:
   if (a3 <= 6) {
     if (a3 == 5) {
       v219_.v219[0] = 0x1.fff8000000000p+13;
-      v134 =
-          (void*)pow_plt(nullptr, 0x1.47ae147ae147bp-7, 0x1.4640000000000p-3),
+      v134 = (void*)pow_plt(0x1.47ae147ae147bp-7, 0x1.4640000000000p-3),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
       v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -3122,7 +3118,7 @@ LABEL_22:
       v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
       v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
       v136 = v135 * 0x1.2da0000000000p+4 + 0x1.ac00000000000p-1;
-      v137 = (void*)pow_plt(v134, 0x1.47ae147ae147bp-7, 0x1.4640000000000p-3),
+      v137 = (void*)pow_plt(0x1.47ae147ae147bp-7, 0x1.4640000000000p-3),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
       v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -3179,7 +3175,7 @@ LABEL_22:
       v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
       v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
       v139 = (void*)pow_plt(
-          v137, v136 / (v138 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
+          v136 / (v138 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
           0x1.3b60000000000p+6),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -3238,7 +3234,7 @@ LABEL_22:
       v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
       v141 = v140;
       v219_.v219[1] = v140;
-      v142 = (void*)pow_plt(v139, 0x0.0p+0, 0x1.4640000000000p-3),
+      v142 = (void*)pow_plt(0x0.0p+0, 0x1.4640000000000p-3),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
       v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -3295,7 +3291,7 @@ LABEL_22:
       v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
       v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
       v144 = v143 * 0x1.2da0000000000p+4 + 0x1.ac00000000000p-1;
-      v145 = (void*)pow_plt(v142, 0x0.0p+0, 0x1.4640000000000p-3),
+      v145 = (void*)pow_plt(0x0.0p+0, 0x1.4640000000000p-3),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
       v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -3352,7 +3348,7 @@ LABEL_22:
       v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
       v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
       v147 = (void*)pow_plt(
-          v145, v144 / (v146 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
+          v144 / (v146 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
           0x1.3b60000000000p+6),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -3422,7 +3418,7 @@ LABEL_22:
       else {
         v152 = 0x1.0000000000000p+0;
       }
-      v153 = (void*)pow_plt(v147, v152, 0x1.4640000000000p-3),
+      v153 = (void*)pow_plt(v152, 0x1.4640000000000p-3),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
       v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -3479,7 +3475,7 @@ LABEL_22:
       v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
       v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
       v155 = v154 * 0x1.2da0000000000p+4 + 0x1.ac00000000000p-1;
-      v156 = (void*)pow_plt(v153, v152, 0x1.4640000000000p-3),
+      v156 = (void*)pow_plt(v152, 0x1.4640000000000p-3),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
       v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -3536,7 +3532,7 @@ LABEL_22:
       v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
       v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
       v158 = (void*)pow_plt(
-          v156, v155 / (v157 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
+          v155 / (v157 * 0x1.2b00000000000p+4 + 0x1.0000000000000p+0),
           0x1.3b60000000000p+6),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -3601,7 +3597,7 @@ LABEL_22:
       v219_.v219[5] = v141 / v159;
       v219_.v219[6] =
           v141 / v159 * 0x1.8000000000000p+0 + -0x1.0000000000000p-1;
-      v160 = (void*)pow_plt(v158, 0x1.9000000000000p+6, 0x1.aaaaaaaaaaaabp-2),
+      v160 = (void*)pow_plt(0x1.9000000000000p+6, 0x1.aaaaaaaaaaaabp-2),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
       v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -3658,7 +3654,7 @@ LABEL_22:
       v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
       v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
       if (v161 >= 0x1.4bc6a7ef9db23p-4) {
-        pow_plt(v160, (v161 + 0x1.95810624dd2f2p-4) / 0x1.195810624dd2fp+0,
+        pow_plt((v161 + 0x1.95810624dd2f2p-4) / 0x1.195810624dd2fp+0,
                 0x1.1c71c71c71c72p+1),
             v102 = COERCE_AS(__typeof__(v102),
                              PSEUDO_REGISTER(double, "d0", "=w")),
@@ -3858,7 +3854,7 @@ LABEL_22:
       } while (v190 != 0);
     }
     else {
-      v88 = (void*)pow_plt(nullptr, 0x1.9000000000000p+6, 0x1.aaaaaaaaaaaabp-2),
+      v88 = (void*)pow_plt(0x1.9000000000000p+6, 0x1.aaaaaaaaaaaabp-2),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
       v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -3915,9 +3911,9 @@ LABEL_22:
       v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
       v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
       if (v89 >= 0x1.4bc6a7ef9db23p-4) {
-        v88 = (void*)pow_plt(
-            v88, (v89 + 0x1.95810624dd2f2p-4) / 0x1.195810624dd2fp+0,
-            0x1.1c71c71c71c72p+1),
+        v88 =
+            (void*)pow_plt((v89 + 0x1.95810624dd2f2p-4) / 0x1.195810624dd2fp+0,
+                           0x1.1c71c71c71c72p+1),
         v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
         v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
         v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -3992,7 +3988,7 @@ LABEL_22:
         }
         v178 = v90 * v177;
         if (v178 >= 0x1.26e978d4fdf3bp-6) {
-          v88 = (void*)pow_plt(v88, v178, 0x1.ccccccccccccdp-2),
+          v88 = (void*)pow_plt(v178, 0x1.ccccccccccccdp-2),
           v102 =
               COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
           v104 =
@@ -4087,7 +4083,7 @@ LABEL_22:
         else {
           v172 = v178 * 0x1.2000000000000p+2;
         }
-        v88 = (void*)pow_plt(v88, v172, 0x1.3333333333333p+1),
+        v88 = (void*)pow_plt(v172, 0x1.3333333333333p+1),
         v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
         v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
         v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -4172,7 +4168,7 @@ LABEL_22:
   }
   switch (a3) {
   case 7:
-    v131 = (void*)pow_plt(nullptr, 0x1.9000000000000p+6, 0x1.aaaaaaaaaaaabp-2),
+    v131 = (void*)pow_plt(0x1.9000000000000p+6, 0x1.aaaaaaaaaaaabp-2),
     v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
     v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
     v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -4229,9 +4225,9 @@ LABEL_22:
     v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
     v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
     if (v132 >= 0x1.4bc6a7ef9db23p-4) {
-      v131 = (void*)pow_plt(
-          v131, (v132 + 0x1.95810624dd2f2p-4) / 0x1.195810624dd2fp+0,
-          0x1.1c71c71c71c72p+1),
+      v131 =
+          (void*)pow_plt((v132 + 0x1.95810624dd2f2p-4) / 0x1.195810624dd2fp+0,
+                         0x1.1c71c71c71c72p+1),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
       v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -4304,8 +4300,7 @@ LABEL_22:
       if (v187 > 0x1.0000000000000p+0) {
         v187 = 0x1.0000000000000p+0;
       }
-      v131 = (void*)pow_plt(v131,
-                            v187 * 0x1.3880000000000p+13 / 0x1.9000000000000p+6,
+      v131 = (void*)pow_plt(v187 * 0x1.3880000000000p+13 / 0x1.9000000000000p+6,
                             0x1.aaaaaaaaaaaabp-2),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -4363,9 +4358,9 @@ LABEL_22:
       v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
       v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
       if (v188 >= 0x1.4bc6a7ef9db23p-4) {
-        v131 = (void*)pow_plt(
-            v131, (v188 + 0x1.95810624dd2f2p-4) / 0x1.195810624dd2fp+0,
-            0x1.1c71c71c71c72p+1),
+        v131 =
+            (void*)pow_plt((v188 + 0x1.95810624dd2f2p-4) / 0x1.195810624dd2fp+0,
+                           0x1.1c71c71c71c72p+1),
         v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
         v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
         v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -4451,7 +4446,7 @@ LABEL_22:
     } while (v181 != 0);
     return nvidia_620e80(v13 + 9032, v8, a4, 8448);
   case 8:
-    v164 = (void*)pow_plt(nullptr, 0x1.f400000000000p+6, 0x1.aaaaaaaaaaaabp-2),
+    v164 = (void*)pow_plt(0x1.f400000000000p+6, 0x1.aaaaaaaaaaaabp-2),
     v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
     v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
     v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -4508,9 +4503,9 @@ LABEL_22:
     v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
     v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
     if (v165 >= 0x1.4bc6a7ef9db23p-4) {
-      v164 = (void*)pow_plt(
-          v164, (v165 + 0x1.95810624dd2f2p-4) / 0x1.195810624dd2fp+0,
-          0x1.1c71c71c71c72p+1),
+      v164 =
+          (void*)pow_plt((v165 + 0x1.95810624dd2f2p-4) / 0x1.195810624dd2fp+0,
+                         0x1.1c71c71c71c72p+1),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
       v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -4585,7 +4580,7 @@ LABEL_22:
       }
       v216 = v166 * v215;
       if (v216 >= 0x1.26e978d4fdf3bp-6) {
-        v164 = (void*)pow_plt(v164, v216, 0x1.ccccccccccccdp-2),
+        v164 = (void*)pow_plt(v216, 0x1.ccccccccccccdp-2),
         v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
         v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
         v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -4654,9 +4649,9 @@ LABEL_22:
           goto LABEL_181;
         }
       }
-      v164 = (void*)pow_plt(
-          v164, (v217 + 0x1.c28f5c28f5c29p-5) / 0x1.0e147ae147ae1p+0,
-          0x1.3333333333333p+1),
+      v164 =
+          (void*)pow_plt((v217 + 0x1.c28f5c28f5c29p-5) / 0x1.0e147ae147ae1p+0,
+                         0x1.3333333333333p+1),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
       v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -4741,7 +4736,7 @@ LABEL_22:
       }
     }
   case 9:
-    v18 = (void*)pow_plt(nullptr, 0x1.f400000000000p+6, 0x1.aaaaaaaaaaaabp-2),
+    v18 = (void*)pow_plt(0x1.f400000000000p+6, 0x1.aaaaaaaaaaaabp-2),
     v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
     v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
     v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -4798,8 +4793,7 @@ LABEL_22:
     v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(double, "d0", "=w")),
     v99 = COERCE_AS(__typeof__(v99), PSEUDO_REGISTER(double, "d0", "=w"));
     if (v19 >= 0x1.4bc6a7ef9db23p-4) {
-      v18 = (void*)pow_plt(v18,
-                           (v19 + 0x1.95810624dd2f2p-4) / 0x1.195810624dd2fp+0,
+      v18 = (void*)pow_plt((v19 + 0x1.95810624dd2f2p-4) / 0x1.195810624dd2fp+0,
                            0x1.1c71c71c71c72p+1),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -4883,7 +4877,7 @@ LABEL_22:
         }
       }
       else {
-        v18 = (void*)pow_plt(v18, v204, 0x1.aaaaaaaaaaaabp-2),
+        v18 = (void*)pow_plt(v204, 0x1.aaaaaaaaaaaabp-2),
         v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
         v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
         v107 = COERCE_AS(__typeof__(v107), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -4944,8 +4938,7 @@ LABEL_22:
           goto LABEL_161;
         }
       }
-      v18 = (void*)pow_plt(v18,
-                           (v206 + 0x1.95810624dd2f2p-4) / 0x1.195810624dd2fp+0,
+      v18 = (void*)pow_plt((v206 + 0x1.95810624dd2f2p-4) / 0x1.195810624dd2fp+0,
                            0x1.1c71c71c71c72p+1),
       v102 = COERCE_AS(__typeof__(v102), PSEUDO_REGISTER(double, "d0", "=w")),
       v104 = COERCE_AS(__typeof__(v104), PSEUDO_REGISTER(double, "d0", "=w")),
@@ -6016,8 +6009,10 @@ __int64 nvidia_61de50(__int64 a1)
   float v78;
   _DWORD* v79;
   float v80;
-  unsigned __int64 v81;
-  unsigned __int64 v82;
+  struct {
+    unsigned __int64 v81;
+    unsigned __int64 v82;
+  } v81_;
   char v83;
   struct {
     unsigned __int64 v84;
@@ -6251,9 +6246,10 @@ __int64 nvidia_61de50(__int64 a1)
             return result;
           }
         }
-        v82 = v55;
-        v81 = (unsigned int)v54 | ((unsigned __int64)(unsigned int)v58 << 32);
-        v68 = nvidia_61e450((float*)&v84_.v84, (int*)&v81,
+        v81_.v82 = v55;
+        v81_.v81 =
+            (unsigned int)v54 | ((unsigned __int64)(unsigned int)v58 << 32);
+        v68 = nvidia_61e450((float*)&v84_.v84, (int*)&v81_.v81,
                             *(_DWORD*)(v31 + v20 + 3072)),
         v69 = COERCE_AS(__typeof__(v69), PSEUDO_REGISTER(double, "d1", "=w"));
         v70 = v69;
@@ -6337,8 +6333,8 @@ __int64 nvidia_61de50(__int64 a1)
         v29 = v84_.v85;
         *(_QWORD*)(v24 + 72) = v84_.v84;
         *(_QWORD*)(v24 + 80) = v29;
-        v30 = v82;
-        *(_QWORD*)(v24 + 88) = v81;
+        v30 = v81_.v82;
+        *(_QWORD*)(v24 + 88) = v81_.v81;
         *(_QWORD*)(v24 + 96) = v30;
         *(_QWORD*)(v24 + 120) = v75;
         *(_QWORD*)(v24 + 128) = v77;
@@ -10306,20 +10302,18 @@ __int64 nvidia_625d50(char* a1, _DWORD* a2, const char* a3)
                  PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
   v9 = COERCE_AS(__typeof__(v9),
                  PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
-  if ((unsigned int)strcmp_plt((void*)"silicon", a1, a3) != 0) {
-    if ((unsigned int)strcmp_plt((void*)"quickturn", a1, v5) != 0) {
-      if ((unsigned int)strcmp_plt((void*)"unit_fpga", a1, v6) != 0) {
-        if ((unsigned int)strcmp_plt((void*)"vdk", a1, v7) != 0) {
-          if ((unsigned int)strcmp_plt((void*)"vsp", a1, v8) != 0) {
-            if ((unsigned int)strcmp_plt((void*)"system_fpga", a1, v9) != 0) {
-              if ((unsigned int)strcmp_plt((void*)"asim_quickturn", a1, v10) !=
-                  0) {
-                if ((unsigned int)strcmp_plt((void*)"asim_linsim", a1, v11) !=
-                    0) {
-                  if ((unsigned int)strcmp_plt((void*)"dsim_asim_linsim", a1,
-                                               v12) != 0) {
-                    if ((unsigned int)strcmp_plt((void*)"simulation", a1,
-                                                 v13) != 0) {
+  if ((unsigned int)strcmp_plt((void*)"silicon", a1) != 0) {
+    if ((unsigned int)strcmp_plt((void*)"quickturn", a1) != 0) {
+      if ((unsigned int)strcmp_plt((void*)"unit_fpga", a1) != 0) {
+        if ((unsigned int)strcmp_plt((void*)"vdk", a1) != 0) {
+          if ((unsigned int)strcmp_plt((void*)"vsp", a1) != 0) {
+            if ((unsigned int)strcmp_plt((void*)"system_fpga", a1) != 0) {
+              if ((unsigned int)strcmp_plt((void*)"asim_quickturn", a1) != 0) {
+                if ((unsigned int)strcmp_plt((void*)"asim_linsim", a1) != 0) {
+                  if ((unsigned int)strcmp_plt((void*)"dsim_asim_linsim", a1) !=
+                      0) {
+                    if ((unsigned int)strcmp_plt((void*)"simulation", a1) !=
+                        0) {
                       return 11;
                     }
                     v15 = &SdkData_e72c00;
@@ -10531,9 +10525,11 @@ __int64 nvidia_6261a0(__int64 a1, _QWORD* a2, unsigned __int64* a3)
   int v32;
   int v33;
   int v34;
-  _QWORD v35[2];
-  __int64 v36;
-  __int64 v37;
+  struct {
+    _QWORD v35[2];
+    __int64 v36;
+    __int64 v37;
+  } v35_;
 
   v3 = a3[1];
   if (v3 != 0) {
@@ -10614,11 +10610,11 @@ __int64 nvidia_6261a0(__int64 a1, _QWORD* a2, unsigned __int64* a3)
         return 0;
       }
       v17 = (_DWORD*)*a3;
-      v36 = 0;
-      v37 = 0;
-      v35[0] = 0;
-      v35[1] = 0;
-      result = nvidia_626590_alt1(a2, v35);
+      v35_.v36 = 0;
+      v35_.v37 = 0;
+      v35_.v35[0] = 0;
+      v35_.v35[1] = 0;
+      result = nvidia_626590_alt1(a2, v35_.v35);
       if ((_DWORD)result != 0) {
         return result;
       }
@@ -10646,11 +10642,11 @@ __int64 nvidia_6261a0(__int64 a1, _QWORD* a2, unsigned __int64* a3)
         v26 = *(_DWORD*)(v24 + 12);
         v25 = (_DWORD*)(v24 + 12);
         if (*v17 != v26 || v17[1] != *(_DWORD*)(*a3 + v22 * 4 + 16)) {
-          v36 = 0;
-          v37 = 0;
-          v35[0] = 0;
-          v35[1] = 0;
-          result = nvidia_626590_alt1(a2, v35);
+          v35_.v36 = 0;
+          v35_.v37 = 0;
+          v35_.v35[0] = 0;
+          v35_.v35[1] = 0;
+          result = nvidia_626590_alt1(a2, v35_.v35);
           if ((_DWORD)result != 0) {
             return result;
           }
@@ -10888,16 +10884,18 @@ __int64 nvidia_626810(__int16 a1, __int64 a2, int a3, __int64 a4, __int64 a5)
   __int16 v12;
   char v13;
   _QWORD v14[3];
-  _QWORD v15[2];
-  int v16;
+  struct {
+    _QWORD v15[2];
+    int v16;
+  } v15_;
   __int64 v17;
   __int16 v18;
 
   v18 = a1;
   v17 = a2;
-  v16 = 0;
-  v15[0] = 0;
-  v15[1] = 0;
+  v15_.v16 = 0;
+  v15_.v15[0] = 0;
+  v15_.v15[1] = 0;
   memset(v14, 0, 23);
   v11[0] = 0xBF562452A3C916C8LL;
   v11[1] = 0x5BFB03A77EAC9A9DLL;
@@ -10917,8 +10915,8 @@ __int64 nvidia_626810(__int16 a1, __int64 a2, int a3, __int64 a4, __int64 a5)
   else {
     v8 = 38;
   }
-  NvSha1Digest(v11, v8, v15);
-  result = memcpy_plt(a5, v15, 16);
+  NvSha1Digest(v11, v8, v15_.v15);
+  result = memcpy_plt(a5, v15_.v15, 16);
   v10 = *(_BYTE*)(a5 + 8);
   *(_BYTE*)(a5 + 6) = *(_BYTE*)(a5 + 6) & 0xF | 0x50;
   *(_BYTE*)(a5 + 8) = v10 & 0x3F | 0x80;
@@ -10936,21 +10934,25 @@ __int64 nvidia_626a60(__int64 a1, unsigned int a2, unsigned __int16* a3,
   __int64 v16;
   __int64 v17;
   __int64 v18;
-  __int64 v19;
-  __int64 v20;
+  struct {
+    __int64 v19;
+    __int64 v20;
+  } v19_;
   _QWORD v21[3];
   __int16 v22;
   char v23;
   __int64 v24;
   _QWORD v25[2];
-  _QWORD v26[2];
-  int v27;
+  struct {
+    _QWORD v26[2];
+    int v27;
+  } v26_;
   __int64 v28;
   __int16 v29;
 
   v8 = *(_QWORD*)(a4 + 16);
-  v19 = 0;
-  v20 = 0;
+  v19_.v19 = 0;
+  v19_.v20 = 0;
   v17 = 0;
   v18 = 0;
   if (v8 != 0) {
@@ -10958,12 +10960,12 @@ __int64 nvidia_626a60(__int64 a1, unsigned int a2, unsigned __int16* a3,
     if (HIWORD(v11) != 0) {
       return 11;
     }
-    nvidia_626810(v11, v8, a5, a6, (__int64)&v19);
+    nvidia_626810(v11, v8, a5, a6, (__int64)&v19_.v19);
     v13 = *(_QWORD*)(a4 + 16);
     v29 = v11;
-    v27 = 0;
-    v26[0] = 0;
-    v26[1] = 0;
+    v26_.v27 = 0;
+    v26_.v26[0] = 0;
+    v26_.v26[1] = 0;
     v24 = 0;
     v25[0] = 0;
     *(_QWORD*)((char*)v25 + 7) = 0;
@@ -10976,22 +10978,22 @@ __int64 nvidia_626a60(__int64 a1, unsigned int a2, unsigned __int16* a3,
     memcpy_plt(&v24, &v29, 2);
     BYTE2(v24) = 8;
     memcpy_plt((char*)&v24 + 3, &v28, 8);
-    NvSha1Digest(v21, 38, v26);
-    memcpy_plt(&v17, v26, 16);
+    NvSha1Digest(v21, 38, v26_.v26);
+    memcpy_plt(&v17, v26_.v26, 16);
     BYTE6(v17) = BYTE6(v17) & 0xF | 0x50;
     LOBYTE(v18) = v18 & 0x3F | 0x80;
   }
   else {
-    result = nvidia_6266e0(a1, a2, a3, (unsigned int*)a4, (__int64)&v19);
+    result = nvidia_6266e0(a1, a2, a3, (unsigned int*)a4, (__int64)&v19_.v19);
     if ((_DWORD)result != 0) {
       return result;
     }
-    v17 = v19;
-    v18 = v20;
+    v17 = v19_.v19;
+    v18 = v19_.v20;
   }
-  v15 = v20;
+  v15 = v19_.v20;
   result = 0;
-  *a7 = v19;
+  *a7 = v19_.v19;
   a7[1] = v15;
   v16 = v18;
   *a8 = v17;

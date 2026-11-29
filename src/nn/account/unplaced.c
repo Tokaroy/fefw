@@ -62,12 +62,14 @@ __int64 nn_account_ShowUserSelectorForSystem(__int64 a1, __int64* a2,
   __int64 v18;
   __int64 v19;
   __int64 v20;
-  __int64 v22;
-  __int64 v23;
-  __int64 v24;
-  __int64 v25;
-  __int64 v26;
-  __int64 v27;
+  struct {
+    __int64 v22;
+    __int64 v23;
+    __int64 v24;
+    __int64 v25;
+    __int64 v26;
+    __int64 v27;
+  } v22_;
   __int64 v28;
   __int64 v29;
   __int64 v30;
@@ -85,25 +87,25 @@ __int64 nn_account_ShowUserSelectorForSystem(__int64 a1, __int64* a2,
   _BYTE v42[4];
 
   v42[0] = 0;
-  LODWORD(v22) = nn_account_IsUserRegistrationRequestPermitted_plt(v42);
-  if ((_DWORD)v22 != 0) {
-    nn_diag_detail_AbortImpl_plt_858db0(&v22);
+  LODWORD(v22_.v22) = nn_account_IsUserRegistrationRequestPermitted_plt(v42);
+  if ((_DWORD)v22_.v22 != 0) {
+    nn_diag_detail_AbortImpl_plt_858db0(&v22_.v22);
     __udf(0);
   }
   v6 = *a2;
   v7 = a2[1];
-  v22 = 0;
-  v23 = 0;
-  v24 = 0;
-  v25 = 0;
+  v22_.v22 = 0;
+  v22_.v23 = 0;
+  v22_.v24 = 0;
+  v22_.v25 = 0;
   v40 = 0;
   v41 = 0;
   v34 = 0;
   v35 = 0;
   v8 = a2[12];
   v9 = a2[13];
-  v26 = 0;
-  v27 = 0;
+  v22_.v26 = 0;
+  v22_.v27 = 0;
   v28 = 0;
   v29 = 0;
   v30 = 0;
@@ -112,14 +114,14 @@ __int64 nn_account_ShowUserSelectorForSystem(__int64 a1, __int64* a2,
   v33 = 0;
   v10 = a2[2];
   v11 = a2[3];
-  v23 = v6;
-  v24 = v7;
+  v22_.v23 = v6;
+  v22_.v24 = v7;
   LOBYTE(v6) = *((_BYTE*)a2 + 128);
   v35 = v8;
   v36 = v9;
   v37 = 0;
-  v25 = v10;
-  v26 = v11;
+  v22_.v25 = v10;
+  v22_.v26 = v11;
   BYTE1(v40) = v6;
   LOBYTE(v6) = *((_BYTE*)a2 + 129);
   v12 = a2[15];
@@ -132,7 +134,7 @@ __int64 nn_account_ShowUserSelectorForSystem(__int64 a1, __int64* a2,
   v38 = v12;
   v39 = 0;
   v17 = *(unsigned __int8*)(a3 + 5);
-  v27 = v13;
+  v22_.v27 = v13;
   v28 = v14;
   v29 = v15;
   v30 = v16;
@@ -151,7 +153,7 @@ __int64 nn_account_ShowUserSelectorForSystem(__int64 a1, __int64* a2,
   BYTE6(v40) = *(_BYTE*)(a3 + 4);
   LODWORD(v41) = *(_DWORD*)a3;
   BYTE4(v41) = *(_BYTE*)(a3 + 6);
-  return nn_account_detail_ShowUserSelectorCommon_plt(a1, &v22, v17);
+  return nn_account_detail_ShowUserSelectorCommon_plt(a1, &v22_.v22, v17);
 }
 
 __int64 nn_account_ShowUserSelectorForLauncher_1a7600(__int64 a1, __int64* a2,
@@ -198,12 +200,14 @@ __int64 nn_account_ShowUserSelectorForLauncher_1a7600(__int64 a1, __int64* a2,
   __int64 v45;
   __int64 v46;
   __int64 v47;
-  __int64 v48;
-  __int64 v49;
-  __int64 v50;
-  __int64 v51;
-  __int64 v52;
-  __int64 v53;
+  struct {
+    __int64 v48;
+    __int64 v49;
+    __int64 v50;
+    __int64 v51;
+    __int64 v52;
+    __int64 v53;
+  } v48_;
   __int64 v54;
   __int64 v55;
   __int64 v56;
@@ -224,12 +228,14 @@ __int64 nn_account_ShowUserSelectorForLauncher_1a7600(__int64 a1, __int64* a2,
   _QWORD* v71;
   __int64* v72;
   __int64 v73;
-  __int64 v74;
-  __int64 v75;
-  __int64 v76;
-  __int64 v77;
-  __int64 v78;
-  __int64 v79;
+  struct {
+    __int64 v74;
+    __int64 v75;
+    __int64 v76;
+    __int64 v77;
+    __int64 v78;
+    __int64 v79;
+  } v74_;
   __int64 v80;
   __int64 v81;
   __int64 v82;
@@ -247,9 +253,9 @@ __int64 nn_account_ShowUserSelectorForLauncher_1a7600(__int64 a1, __int64* a2,
   _BYTE v94[4];
 
   v94[0] = 0;
-  LODWORD(v74) = nn_account_IsUserRegistrationRequestPermitted_plt(v94);
-  if ((_DWORD)v74 != 0) {
-    v23 = nn_diag_detail_AbortImpl_plt_858db0(&v74);
+  LODWORD(v74_.v74) = nn_account_IsUserRegistrationRequestPermitted_plt(v94);
+  if ((_DWORD)v74_.v74 != 0) {
+    v23 = nn_diag_detail_AbortImpl_plt_858db0(&v74_.v74);
     v69 = &v93;
     v70 = v24;
     v71 = a3;
@@ -260,24 +266,24 @@ __int64 nn_account_ShowUserSelectorForLauncher_1a7600(__int64 a1, __int64* a2,
     v29 = v28;
     v31 = v30;
     v68[0] = 0;
-    LODWORD(v48) = nn_account_IsUserRegistrationRequestPermitted_plt(v68);
-    if ((_DWORD)v48 != 0) {
-      nn_diag_detail_AbortImpl_plt_858db0(&v48);
+    LODWORD(v48_.v48) = nn_account_IsUserRegistrationRequestPermitted_plt(v68);
+    if ((_DWORD)v48_.v48 != 0) {
+      nn_diag_detail_AbortImpl_plt_858db0(&v48_.v48);
       __udf(0);
     }
     v32 = *v31;
     v33 = v31[1];
     v34 = v31[12];
     v35 = v31[13];
-    v48 = 0;
-    v49 = 0;
-    v50 = 0;
-    v51 = 0;
+    v48_.v48 = 0;
+    v48_.v49 = 0;
+    v48_.v50 = 0;
+    v48_.v51 = 0;
     v60 = 0;
     v61 = 0;
     v67 = 0;
-    v52 = 0;
-    v53 = 0;
+    v48_.v52 = 0;
+    v48_.v53 = 0;
     v54 = 0;
     v55 = 0;
     v56 = 0;
@@ -289,12 +295,12 @@ __int64 nn_account_ShowUserSelectorForLauncher_1a7600(__int64 a1, __int64* a2,
     v61 = v34;
     v62 = v35;
     v63 = 0;
-    v49 = v32;
-    v50 = v33;
+    v48_.v49 = v32;
+    v48_.v50 = v33;
     v38 = *v29;
     LOBYTE(v33) = *((_BYTE*)v31 + 128);
-    v51 = v36;
-    v52 = v37;
+    v48_.v51 = v36;
+    v48_.v52 = v37;
     v39 = v31[15];
     v63 = v31[14];
     v64 = v39;
@@ -305,7 +311,7 @@ __int64 nn_account_ShowUserSelectorForLauncher_1a7600(__int64 a1, __int64* a2,
     v41 = v31[5];
     v42 = *(unsigned __int8*)(v27 + 5);
     BYTE1(v66) = v33;
-    v53 = v40;
+    v48_.v53 = v40;
     v54 = v41;
     BYTE2(v66) = 1;
     LOBYTE(v66) = v38;
@@ -326,22 +332,22 @@ __int64 nn_account_ShowUserSelectorForLauncher_1a7600(__int64 a1, __int64* a2,
     BYTE6(v66) = *(_BYTE*)(v27 + 4);
     LODWORD(v67) = *(_DWORD*)v27;
     BYTE4(v67) = *(_BYTE*)(v27 + 6);
-    return nn_account_detail_ShowUserSelectorCommon_plt(v25, &v48, v42);
+    return nn_account_detail_ShowUserSelectorCommon_plt(v25, &v48_.v48, v42);
   }
   else {
     v6 = *a2;
     v7 = a2[1];
     v8 = a2[12];
     v9 = a2[13];
-    v74 = 0;
-    v75 = 0;
-    v76 = 0;
-    v77 = 0;
+    v74_.v74 = 0;
+    v74_.v75 = 0;
+    v74_.v76 = 0;
+    v74_.v77 = 0;
     v86 = 0;
     v87 = 0;
     v92 = 0u;
-    v78 = 0;
-    v79 = 0;
+    v74_.v78 = 0;
+    v74_.v79 = 0;
     v80 = 0;
     v81 = 0;
     v82 = 0;
@@ -353,13 +359,13 @@ __int64 nn_account_ShowUserSelectorForLauncher_1a7600(__int64 a1, __int64* a2,
     v87 = v8;
     v88 = v9;
     v89 = 0;
-    v75 = v6;
-    v76 = v7;
+    v74_.v75 = v6;
+    v74_.v76 = v7;
     v12 = a2[14];
     v13 = a2[15];
     v14 = *a3;
-    v77 = v10;
-    v78 = v11;
+    v74_.v77 = v10;
+    v74_.v78 = v11;
     v89 = v12;
     v90 = v13;
     v91 = v14;
@@ -382,14 +388,14 @@ __int64 nn_account_ShowUserSelectorForLauncher_1a7600(__int64 a1, __int64* a2,
     v84 = v19;
     v85 = v21;
     v86 = v20;
-    v79 = v15;
+    v74_.v79 = v15;
     v80 = v16;
     v81 = v17;
     v82 = v18;
     BYTE2(v92) = 1;
     *(_QWORD*)((char*)&v92 + 7) = (unsigned __int8)v7 ^ 1u;
     BYTE6(v92) = 1;
-    return nn_account_detail_ShowUserSelectorCommon_plt(a1, &v74, 0);
+    return nn_account_detail_ShowUserSelectorCommon_plt(a1, &v74_.v74, 0);
   }
 }
 
@@ -521,12 +527,14 @@ __int64 nn_account_ShowUserSelector(__int64 a1, __int64* a2)
   __int64 v15;
   __int64 v16;
   __int64 v17;
-  __int64 v19;
-  __int64 v20;
-  __int64 v21;
-  __int64 v22;
-  __int64 v23;
-  __int64 v24;
+  struct {
+    __int64 v19;
+    __int64 v20;
+    __int64 v21;
+    __int64 v22;
+    __int64 v23;
+    __int64 v24;
+  } v19_;
   __int64 v25;
   __int64 v26;
   __int64 v27;
@@ -543,24 +551,24 @@ __int64 nn_account_ShowUserSelector(__int64 a1, __int64* a2)
   _BYTE v38[4];
 
   v38[0] = 0;
-  LODWORD(v19) = nn_account_IsUserRegistrationRequestPermitted_plt(v38);
-  if ((_DWORD)v19 != 0) {
-    nn_diag_detail_AbortImpl_plt_858db0(&v19);
+  LODWORD(v19_.v19) = nn_account_IsUserRegistrationRequestPermitted_plt(v38);
+  if ((_DWORD)v19_.v19 != 0) {
+    nn_diag_detail_AbortImpl_plt_858db0(&v19_.v19);
     __udf(0);
   }
   v4 = *a2;
   v5 = a2[1];
-  v19 = 0;
-  v20 = 0;
-  v21 = 0;
-  v22 = 0;
+  v19_.v19 = 0;
+  v19_.v20 = 0;
+  v19_.v21 = 0;
+  v19_.v22 = 0;
   v37 = 0u;
   v31 = 0;
   v32 = 0;
   v6 = a2[12];
   v7 = a2[13];
-  v23 = 0;
-  v24 = 0;
+  v19_.v23 = 0;
+  v19_.v24 = 0;
   v25 = 0;
   v26 = 0;
   v27 = 0;
@@ -569,15 +577,15 @@ __int64 nn_account_ShowUserSelector(__int64 a1, __int64* a2)
   v30 = 0;
   v8 = a2[2];
   v9 = a2[3];
-  v20 = v4;
-  v21 = v5;
+  v19_.v20 = v4;
+  v19_.v21 = v5;
   LOBYTE(v4) = *((_BYTE*)a2 + 128);
   v32 = v6;
   v33 = v7;
   v34 = 0;
   LOWORD(v5) = *((_WORD*)a2 + 65);
-  v22 = v8;
-  v23 = v9;
+  v19_.v22 = v8;
+  v19_.v23 = v9;
   BYTE1(v37) = v4;
   LOBYTE(v4) = *((_BYTE*)a2 + 129);
   WORD2(v37) = v5;
@@ -587,7 +595,7 @@ __int64 nn_account_ShowUserSelector(__int64 a1, __int64* a2)
   v34 = a2[14];
   v35 = v10;
   v36 = 0;
-  v24 = v11;
+  v19_.v24 = v11;
   v25 = v12;
   LOBYTE(v37) = v4;
   BYTE3(v37) = v38[0];
@@ -605,7 +613,7 @@ __int64 nn_account_ShowUserSelector(__int64 a1, __int64* a2)
   v27 = v14;
   *(_QWORD*)((char*)&v37 + 7) = (unsigned __int8)v4 ^ 1u;
   BYTE6(v37) = 1;
-  return nn_account_detail_ShowUserSelectorCommon_plt(a1, &v19, 0);
+  return nn_account_detail_ShowUserSelectorCommon_plt(a1, &v19_.v19, 0);
 }
 
 __int64 nn_account_ShowUserCreator(void* this_)
@@ -699,31 +707,9 @@ __int64 nn_account_PopOpenUsers(_DWORD* a1, __int64** a2, int a3)
   } v32_;
   int v35;
   __int64 v36;
-  _QWORD v37[2];
-  _QWORD v38[2];
-  _QWORD v39[2];
-  _QWORD v40[2];
-  _QWORD v41[2];
-  _QWORD v42[2];
-  _QWORD v43[2];
-  _QWORD v44[2];
+  _QWORD v37[16];
 
-  v44[0] = 0;
-  v44[1] = 0;
-  v43[0] = 0;
-  v43[1] = 0;
-  v42[0] = 0;
-  v42[1] = 0;
-  v41[0] = 0;
-  v41[1] = 0;
-  v40[0] = 0;
-  v40[1] = 0;
-  v39[0] = 0;
-  v39[1] = 0;
-  v38[0] = 0;
-  v38[1] = 0;
-  v37[0] = 0;
-  v37[1] = 0;
+  memset(v37, 0, sizeof(v37));
   result = nn_account_ListPushedOpenUsers_plt(v37, 8);
   if (a3 < (int)result) {
     nn_diag_detail_AbortImpl_plt_856170(result);
@@ -759,7 +745,7 @@ __int64 nn_account_PopOpenUsers(_DWORD* a1, __int64** a2, int a3)
       v11 = nn_account_detail_GetAccountServiceObjectForApplication_plt(result);
       v32_.v32 = &v36;
       v35 = (*(__int64 (**)(__int64, __int64**, _QWORD*))(
-          *(_QWORD*)v11 + 176LL))(v11, &v32_.v32, v38);
+          *(_QWORD*)v11 + 176LL))(v11, &v32_.v32, &v37[2]);
       if (v35 != 0) {
         goto LABEL_35;
       }
@@ -768,7 +754,7 @@ __int64 nn_account_PopOpenUsers(_DWORD* a1, __int64** a2, int a3)
       v32_.v34 = nullptr;
       v32_.v32 = nullptr;
       v36 = 0;
-      nn_account_detail_MakeUserHandle_plt((void*)(&v32_.v32), v38, v12);
+      nn_account_detail_MakeUserHandle_plt((void*)(&v32_.v32), &v37[2], v12);
       nn_account_detail_ClientUserHandleStore_Add_plt(&v32_.v32);
       v13 = v32_.v33;
       result = v36;
@@ -784,7 +770,7 @@ __int64 nn_account_PopOpenUsers(_DWORD* a1, __int64** a2, int a3)
             nn_account_detail_GetAccountServiceObjectForApplication_plt(result);
         v32_.v32 = &v36;
         v35 = (*(__int64 (**)(__int64, __int64**, _QWORD*))(
-            *(_QWORD*)v14 + 176LL))(v14, &v32_.v32, v39);
+            *(_QWORD*)v14 + 176LL))(v14, &v32_.v32, &v37[4]);
         if (v35 != 0) {
           goto LABEL_35;
         }
@@ -793,7 +779,7 @@ __int64 nn_account_PopOpenUsers(_DWORD* a1, __int64** a2, int a3)
         v32_.v34 = nullptr;
         v32_.v32 = nullptr;
         v36 = 0;
-        nn_account_detail_MakeUserHandle_plt((void*)(&v32_.v32), v39, v15);
+        nn_account_detail_MakeUserHandle_plt((void*)(&v32_.v32), &v37[4], v15);
         nn_account_detail_ClientUserHandleStore_Add_plt(&v32_.v32);
         v16 = v32_.v33;
         result = v36;
@@ -809,7 +795,7 @@ __int64 nn_account_PopOpenUsers(_DWORD* a1, __int64** a2, int a3)
               result);
           v32_.v32 = &v36;
           v35 = (*(__int64 (**)(__int64, __int64**, _QWORD*))(
-              *(_QWORD*)v17 + 176LL))(v17, &v32_.v32, v40);
+              *(_QWORD*)v17 + 176LL))(v17, &v32_.v32, &v37[6]);
           if (v35 != 0) {
             goto LABEL_35;
           }
@@ -818,7 +804,8 @@ __int64 nn_account_PopOpenUsers(_DWORD* a1, __int64** a2, int a3)
           v32_.v34 = nullptr;
           v32_.v32 = nullptr;
           v36 = 0;
-          nn_account_detail_MakeUserHandle_plt((void*)(&v32_.v32), v40, v18);
+          nn_account_detail_MakeUserHandle_plt((void*)(&v32_.v32), &v37[6],
+                                               v18);
           nn_account_detail_ClientUserHandleStore_Add_plt(&v32_.v32);
           v19 = v32_.v33;
           result = v36;
@@ -834,7 +821,7 @@ __int64 nn_account_PopOpenUsers(_DWORD* a1, __int64** a2, int a3)
                 result);
             v32_.v32 = &v36;
             v35 = (*(__int64 (**)(__int64, __int64**, _QWORD*))(
-                *(_QWORD*)v20 + 176LL))(v20, &v32_.v32, v41);
+                *(_QWORD*)v20 + 176LL))(v20, &v32_.v32, &v37[8]);
             if (v35 != 0) {
               goto LABEL_35;
             }
@@ -843,7 +830,8 @@ __int64 nn_account_PopOpenUsers(_DWORD* a1, __int64** a2, int a3)
             v32_.v34 = nullptr;
             v32_.v32 = nullptr;
             v36 = 0;
-            nn_account_detail_MakeUserHandle_plt((void*)(&v32_.v32), v41, v21);
+            nn_account_detail_MakeUserHandle_plt((void*)(&v32_.v32), &v37[8],
+                                                 v21);
             nn_account_detail_ClientUserHandleStore_Add_plt(&v32_.v32);
             v22 = v32_.v33;
             result = v36;
@@ -860,7 +848,7 @@ __int64 nn_account_PopOpenUsers(_DWORD* a1, __int64** a2, int a3)
                   result);
               v32_.v32 = &v36;
               v35 = (*(__int64 (**)(__int64, __int64**, _QWORD*))(
-                  *(_QWORD*)v23 + 176LL))(v23, &v32_.v32, v42);
+                  *(_QWORD*)v23 + 176LL))(v23, &v32_.v32, &v37[10]);
               if (v35 != 0) {
                 goto LABEL_35;
               }
@@ -869,7 +857,7 @@ __int64 nn_account_PopOpenUsers(_DWORD* a1, __int64** a2, int a3)
               v32_.v34 = nullptr;
               v32_.v32 = nullptr;
               v36 = 0;
-              nn_account_detail_MakeUserHandle_plt((void*)(&v32_.v32), v42,
+              nn_account_detail_MakeUserHandle_plt((void*)(&v32_.v32), &v37[10],
                                                    v24);
               nn_account_detail_ClientUserHandleStore_Add_plt(&v32_.v32);
               v25 = v32_.v33;
@@ -888,7 +876,7 @@ __int64 nn_account_PopOpenUsers(_DWORD* a1, __int64** a2, int a3)
                         result);
                 v32_.v32 = &v36;
                 v35 = (*(__int64 (**)(__int64, __int64**, _QWORD*))(
-                    *(_QWORD*)v26 + 176LL))(v26, &v32_.v32, v43);
+                    *(_QWORD*)v26 + 176LL))(v26, &v32_.v32, &v37[12]);
                 if (v35 != 0) {
                   goto LABEL_35;
                 }
@@ -897,8 +885,8 @@ __int64 nn_account_PopOpenUsers(_DWORD* a1, __int64** a2, int a3)
                 v32_.v34 = nullptr;
                 v32_.v32 = nullptr;
                 v36 = 0;
-                nn_account_detail_MakeUserHandle_plt((void*)(&v32_.v32), v43,
-                                                     v27);
+                nn_account_detail_MakeUserHandle_plt((void*)(&v32_.v32),
+                                                     &v37[12], v27);
                 nn_account_detail_ClientUserHandleStore_Add_plt(&v32_.v32);
                 v28 = v32_.v33;
                 result = v36;
@@ -916,7 +904,7 @@ __int64 nn_account_PopOpenUsers(_DWORD* a1, __int64** a2, int a3)
                           result);
                   v32_.v32 = &v36;
                   v35 = (*(__int64 (**)(__int64, __int64**, _QWORD*))(
-                      *(_QWORD*)v29 + 176LL))(v29, &v32_.v32, v44);
+                      *(_QWORD*)v29 + 176LL))(v29, &v32_.v32, &v37[14]);
                   if (v35 == 0) {
                     v30 = v36;
                     v32_.v33 = nullptr;
@@ -924,7 +912,7 @@ __int64 nn_account_PopOpenUsers(_DWORD* a1, __int64** a2, int a3)
                     v32_.v32 = nullptr;
                     v36 = 0;
                     nn_account_detail_MakeUserHandle_plt((void*)(&v32_.v32),
-                                                         v44, v30);
+                                                         &v37[14], v30);
                     nn_account_detail_ClientUserHandleStore_Add_plt(&v32_.v32);
                     v31 = v32_.v33;
                     result = v36;

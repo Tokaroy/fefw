@@ -563,10 +563,12 @@ __int64 cuda_driver_helpers2_1e47a0(__int64 a1, __int64 a2)
   _DWORD* v28;
   char v29;
   int v30;
-  int v31;
-  __int64 v32;
-  __int64 v33;
-  int v34;
+  struct __attribute__((packed, aligned(8))) {
+    int v31;
+    __int64 v32;
+    __int64 v33;
+    int v34;
+  } v31_;
 
   v2 = *(_DWORD*)(a2 + 20);
   v3 = *(_QWORD*)(a2 + 24);
@@ -574,16 +576,16 @@ __int64 cuda_driver_helpers2_1e47a0(__int64 a1, __int64 a2)
   v7 = CudaDriverRoutine_1e8740(v6, *(_DWORD*)(a2 + 20), v3);
   if (v7 == 0) {
     v10 = CudaDriverRoutine_1e2ce0(a1);
-    v31 = 24;
+    v31_.v31 = 24;
     if (v10 == 0) {
       v8 = 999;
       goto LABEL_3;
     }
-    v32 = v6;
-    v33 = v10;
-    v34 = v2;
+    v31_.v32 = v6;
+    v31_.v33 = v10;
+    v31_.v34 = v2;
     v11 = (*(__int64 (**)(int*))((char*)((__int64*)0x38LL) +
-                                 CudaDriverData_1422bb0))(&v31);
+                                 CudaDriverData_1422bb0))(&v31_.v31);
     if ((_DWORD)v11 == 0 || (v7 = CudaDriverRoutine_1e9390(v11)) == 0) {
       if (v2 < 1) {
         v8 = 0;
@@ -867,10 +869,12 @@ __int64 cuda_driver_helpers2_1e4c20(__int64 a1, __int64 a2)
   _DWORD* v28;
   char v29;
   int v30;
-  int v31;
-  __int64 v32;
-  __int64 v33;
-  int v34;
+  struct __attribute__((packed, aligned(8))) {
+    int v31;
+    __int64 v32;
+    __int64 v33;
+    int v34;
+  } v31_;
 
   v2 = *(_DWORD*)(a2 + 20);
   v3 = *(_QWORD*)(a2 + 24);
@@ -878,16 +882,16 @@ __int64 cuda_driver_helpers2_1e4c20(__int64 a1, __int64 a2)
   v7 = CudaDriverRoutine_1e8740(v6, *(_DWORD*)(a2 + 20), v3);
   if (v7 == 0) {
     v10 = *(_QWORD*)(*(_QWORD*)(a1 + 19824) + 64LL);
-    v31 = 24;
+    v31_.v31 = 24;
     if (v10 == 0) {
       v8 = 999;
       goto LABEL_3;
     }
-    v32 = v6;
-    v33 = v10;
-    v34 = v2;
+    v31_.v32 = v6;
+    v31_.v33 = v10;
+    v31_.v34 = v2;
     v11 = (*(__int64 (**)(int*))((char*)((__int64*)0x38LL) +
-                                 CudaDriverData_1422bb0))(&v31);
+                                 CudaDriverData_1422bb0))(&v31_.v31);
     if ((_DWORD)v11 == 0 || (v7 = CudaDriverRoutine_1e9390(v11)) == 0) {
       if (v2 < 1) {
         v8 = 0;

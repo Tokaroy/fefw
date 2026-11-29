@@ -480,8 +480,8 @@ __int64* HandlePtr_111ee0(__int64* result)
       if (v2 >= v1) {
       LABEL_7:
         if (v10_.v10 != nullptr) {
-          return (__int64*)(*(__int64 (**)(__int64))(*(_QWORD*)*v3 + 24LL))(
-              *v3);
+          return (__int64*)(*(__int64 (**)(__int64, __int64))(
+              *(_QWORD*)*v3 + 24LL))(*v3, (__int64)v10_.v10);
         }
         return result;
       }

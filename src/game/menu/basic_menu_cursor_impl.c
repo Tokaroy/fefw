@@ -865,7 +865,7 @@ __int64 BasicMenuCursor_16e0520(__int64 a1)
   if (v5 != v4 &&
       (int)(((unsigned __int64)(v5 - v4 + 0x7FFFFFFF8LL) >> 3) + 1) >= 2) {
     v8 = *(float*)(a1 + 220);
-    if (v8 != 0.0) {
+    if (__builtin_islessgreater(v8, 0.0)) {
       v9 = (int)(float)((float)*(int*)(a1 + 556) / v8);
       result =
           (*(__int64 (**)(__int64))(*(_QWORD*)(a1 + 176) + 16LL))(a1 + 176);

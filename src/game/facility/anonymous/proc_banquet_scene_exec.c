@@ -28,8 +28,8 @@ __int64 nn_mem_StandardAllocator_Free_alt1(_QWORD, _QWORD, _QWORD) __asm__(
 extern _QWORD game_g_shared_system_skills_ptr;
 extern _UNKNOWN* GameData_212c730;
 extern __int64 (**game_menu_MenuInput_InputUnknown00_ptr)();
-extern __int64 (**game_telop_RestListResultMenu_vtable)();
-extern __int64 (**game_telop_anonymous_RestMenuItem_vtable)();
+extern __int64 (*game_telop_RestListResultMenu_vtable[])();
+extern __int64 (*game_telop_anonymous_RestMenuItem_vtable[])();
 extern __int64* GameData_212c780;
 extern __int64* GameData_212c790;
 extern __int64* GameData_212c878[6];

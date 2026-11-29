@@ -1328,11 +1328,13 @@ __int64 SdkHr_419d40(__int64 result, __int64 a2, unsigned int a3, _DWORD* a4,
   __int64 v54;
   __int64 v55;
   __int64 v56;
-  __int64 v57;
-  __int64 v58;
-  __int64 v59;
-  __int64 v60;
-  int v61;
+  struct {
+    __int64 v57;
+    __int64 v58;
+    __int64 v59;
+    __int64 v60;
+    int v61;
+  } v57_;
   unsigned __int16 v62;
 
   v8 = *(unsigned __int8*)(a2 + 65);
@@ -1342,7 +1344,7 @@ __int64 SdkHr_419d40(__int64 result, __int64 a2, unsigned int a3, _DWORD* a4,
     return result;
   }
   v12 = *(_QWORD*)(a2 + 56);
-  LOWORD(v57) = 0;
+  LOWORD(v57_.v57) = 0;
   v62 = 0;
   SdkRoutine_41a8c0(result, v12);
   if (*(_DWORD*)(v9 + 72) == 0) {
@@ -1351,7 +1353,7 @@ __int64 SdkHr_419d40(__int64 result, __int64 a2, unsigned int a3, _DWORD* a4,
       return result;
     }
     v17 = result;
-    *a4 = (unsigned __int16)v57 << 16;
+    *a4 = (unsigned __int16)v57_.v57 << 16;
     *a5 = -65536 * v62;
     if (*(_BYTE*)(a2 + 65) == 6) {
       goto LABEL_35;
@@ -1439,11 +1441,11 @@ __int64 SdkHr_419d40(__int64 result, __int64 a2, unsigned int a3, _DWORD* a4,
     goto LABEL_31;
   }
   *(_DWORD*)(v9 + 72) = 0;
-  v61 = 0;
-  v59 = 0;
-  v60 = 0;
-  v57 = 0;
-  v58 = 0;
+  v57_.v61 = 0;
+  v57_.v59 = 0;
+  v57_.v60 = 0;
+  v57_.v57 = 0;
+  v57_.v58 = 0;
   result = SdkRoutine_8694c0(v9, 100);
   if (result == 0) {
     return result;
@@ -1459,15 +1461,15 @@ __int64 SdkHr_419d40(__int64 result, __int64 a2, unsigned int a3, _DWORD* a4,
     LABEL_23:
       v21 = *(__int64**)(v18 + 56);
       v22 = v21[3];
-      v59 = v21[2];
-      v60 = v22;
-      v61 = *((_DWORD*)v21 + 8);
+      v57_.v59 = v21[2];
+      v57_.v60 = v22;
+      v57_.v61 = *((_DWORD*)v21 + 8);
       v25 = v21;
       v23 = *v21;
       v24 = v25[1];
       *(_DWORD*)(v9 + 72) = 0;
-      v57 = v23;
-      v58 = v24;
+      v57_.v57 = v23;
+      v57_.v58 = v24;
       if (*(_BYTE*)(a2 + 65) != 6) {
         goto LABEL_24;
       }
@@ -1505,9 +1507,9 @@ LABEL_24:
     LABEL_52:
       *(_DWORD*)(v9 + 72) = v32;
     LABEL_53:
-      v33 = (unsigned int)SWORD2(v57);
-      v34 = (__int16)v58;
-      v35 = (__int16)-HIWORD(v57);
+      v33 = (unsigned int)SWORD2(v57_.v57);
+      v34 = (__int16)v57_.v58;
+      v35 = (__int16)-HIWORD(v57_.v57);
       *a7 = 2;
       *a4 = SdkRoutine_869880(v33, a3, v27);
       *a5 = SdkRoutine_869880(v35, a3, v27);
@@ -1556,7 +1558,7 @@ LABEL_24:
     *(_QWORD*)(v17 + 72) = v54;
     *(_DWORD*)(v9 + 72) = 0;
   LABEL_69:
-    SdkRoutine_41c200(v17, &v57, v27, a3, a4, a5, a6, a7);
+    SdkRoutine_41c200(v17, &v57_.v57, v27, a3, a4, a5, a6, a7);
     goto LABEL_70;
   }
   if (*(_DWORD*)(v9 + 72) == 0) {

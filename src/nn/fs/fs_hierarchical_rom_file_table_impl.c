@@ -366,8 +366,10 @@ __int64 nn_fs_HierarchicalRomFileTable_CreateDirectory(void* this_,
   __int64 v20;
   __int64 v21;
   unsigned int v22;
-  __int64 v23;
-  int v24;
+  struct {
+    __int64 v23;
+    int v24;
+  } v23_;
   struct {
     __int64 v25;
     unsigned __int8* v26;
@@ -392,8 +394,8 @@ __int64 nn_fs_HierarchicalRomFileTable_CreateDirectory(void* this_,
         this_, &v25_.v25, 4047874);
     if ((_DWORD)result == 0) {
       v22 = 0;
-      v23 = -1;
-      v24 = -1;
+      v23_.v23 = -1;
+      v23_.v24 = -1;
       v6 = v25_.v25 ^ 0x75BCD15;
       if (v25_.v27 != 0) {
         v7 = v25_.v27 & 7;
@@ -431,7 +433,7 @@ __int64 nn_fs_HierarchicalRomFileTable_CreateDirectory(void* this_,
       }
       LODWORD(result) =
           SdkRoutine_11f810((__int64)this_, &v22, &v25_.v25, v6,
-                            (__int64)v25_.v26, v25_.v27, (__int64)&v23);
+                            (__int64)v25_.v26, v25_.v27, (__int64)&v23_.v23);
       if ((_DWORD)result != 0) {
         if ((result & 0x3FFFFF) == 0x3DC602) {
           return 4048898;

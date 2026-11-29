@@ -245,15 +245,17 @@ __int64 BuildLeader_Unknown4(__int64 a1)
   __int64 v5;
   __int64 v6;
   _QWORD* v7;
-  __int64 v8;
-  __int64 v9;
+  struct {
+    __int64 v8;
+    __int64 v9;
+  } v8_;
 
   v7 = nullptr;
   result = nn_os_ReceiveMessageQueue(&v7, a1 + 1168);
   for (i = v7; v7 != nullptr; i = v7) {
-    GameRoutine_19421e0(&v8, *(_QWORD*)(a1 + 488), i);
-    v8 = 0;
-    v9 = 0;
+    GameRoutine_19421e0(&v8_.v8, *(_QWORD*)(a1 + 488), i);
+    v8_.v8 = 0;
+    v8_.v9 = 0;
     v6 = *(__int64*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)i);
     *i = 0;
     i[1] = 0;
@@ -262,8 +264,8 @@ __int64 BuildLeader_Unknown4(__int64 a1)
       (*(void (**)(__int64))(*(_QWORD*)v6 + 16LL))(v6);
       std___1___shared_weak_count___release_weak_alt1(v6);
     }
-    v4 = v8;
-    v5 = v9;
+    v4 = v8_.v8;
+    v5 = v8_.v9;
     *(_QWORD*)((char*)((_UNKNOWN*)0x20LL) + (_QWORD)i) = 0;
     *(_DWORD*)((char*)((_UNKNOWN*)0x70LL) + (_QWORD)i) = 0;
     *(_QWORD*)((char*)((__int128*)0x10LL) + (_QWORD)i) = v4;

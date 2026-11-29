@@ -1716,7 +1716,7 @@ __int64 nvidia_ebb40(__int64 a1, _DWORD* a2, __int64 (*a3)(int*, __int64),
   unsigned int v24;
   int v25;
   __int64 v26;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     __int64 v27;
     _DWORD v28[2];
     char gap16_[1];

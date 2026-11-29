@@ -2973,8 +2973,10 @@ __int64 llvm_libcxx_libcxx_src_80de80(__int64 a1, __int64 a2, _QWORD* a3,
   unsigned int* v35;
   _QWORD v37[13];
   _QWORD v38[5];
-  _QWORD v39[2];
-  __int64 v40;
+  struct {
+    _QWORD v39[2];
+    __int64 v40;
+  } v39_;
   unsigned __int64 v41;
   struct {
     unsigned int* v42;
@@ -2988,14 +2990,14 @@ __int64 llvm_libcxx_libcxx_src_80de80(__int64 a1, __int64 a2, _QWORD* a3,
   v42_.v42 = (unsigned int*)&v44;
   v42_.v43 = (void (*)(void))std___1___do_nothing,
   v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v0", "=w"));
-  std___1_ios_base_getloc_plt((void*)(&v40), a5),
+  std___1_ios_base_getloc_plt((void*)(&v39_.v40), a5),
       v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v0", "=w"));
-  v10 = v40;
+  v10 = v39_.v40;
   v11 = SdkData_e89480[0];
-  v39[0] = SdkData_e89480[0];
+  v39_.v39[0] = SdkData_e89480[0];
   if (atomic_load_explicit((atomic_ullong* volatile)SdkData_e89480[0],
                            memory_order_acquire) != -1) {
-    v37[0] = v39;
+    v37[0] = v39_.v39;
     v38[0] = v37;
     std___1___call_once_plt((__int64)SdkData_e89480[0], (__int64)v38,
                             (__int64)SdkRoutine_82f0b0),
@@ -3009,15 +3011,15 @@ __int64 llvm_libcxx_libcxx_src_80de80(__int64 a1, __int64 a2, _QWORD* a3,
         v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v0", "=w"));
   }
   v15 = *(_DWORD*)(a5 + 8);
-  BYTE4(v39[1]) = 0;
-  if ((SdkRoutine_87d140((__int64)v45, (__int64)a3, a4 & 1, (__int64)&v40, v15,
-                         (__int64)a6, (__int64)&v39[1] + 4, v14,
+  BYTE4(v39_.v39[1]) = 0;
+  if ((SdkRoutine_87d140((__int64)v45, (__int64)a3, a4 & 1, (__int64)&v39_.v40,
+                         v15, (__int64)a6, (__int64)&v39_.v39[1] + 4, v14,
                          (__int64)&v42_.v42, (__int64)&v41,
                          (unsigned __int64)v45) &
        1) != 0) {
-    strcpy((char*)v39, "0123456789");
+    strcpy((char*)v39_.v39, "0123456789");
     (*(void (**)(__int64, _QWORD*, char*, _QWORD*))(*(_QWORD*)v14 + 96LL))(
-        v14, v39, (char*)&v39[1] + 2, v38),
+        v14, v39_.v39, (char*)&v39_.v39[1] + 2, v38),
         v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v0", "=w"));
     v18 = v41;
     v17 = v42_.v42;
@@ -3025,7 +3027,7 @@ __int64 llvm_libcxx_libcxx_src_80de80(__int64 a1, __int64 a2, _QWORD* a3,
       v21 = (char*)v37;
       v20 = 0;
       v22 = v37;
-      if (BYTE4(v39[1]) != 1) {
+      if (BYTE4(v39_.v39[1]) != 1) {
         goto LABEL_10;
       }
     }
@@ -3038,7 +3040,7 @@ __int64 llvm_libcxx_libcxx_src_80de80(__int64 a1, __int64 a2, _QWORD* a3,
         goto LABEL_40;
       }
       v22 = (_BYTE*)v19;
-      if (BYTE4(v39[1]) != 1) {
+      if (BYTE4(v39_.v39[1]) != 1) {
       LABEL_10:
         if ((unsigned __int64)v17 < v18) {
           do {
@@ -3050,9 +3052,9 @@ __int64 llvm_libcxx_libcxx_src_80de80(__int64 a1, __int64 a2, _QWORD* a3,
               v25 = (char*)v24;
             }
             else {
-              v25 = (char*)v39;
+              v25 = (char*)v39_.v39;
             }
-            *v22++ = *((_BYTE*)v39 + ((v25 - (char*)v38) >> 2));
+            *v22++ = *((_BYTE*)v39_.v39 + ((v25 - (char*)v38) >> 2));
           } while ((unsigned __int64)v17 < v41);
         }
         *v22 = 0;
@@ -3068,7 +3070,7 @@ __int64 llvm_libcxx_libcxx_src_80de80(__int64 a1, __int64 a2, _QWORD* a3,
       LABEL_40:
         v34 = std___throw_bad_alloc_plt(v19),
         v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v0", "=w"));
-        std___1_locale_Destroy_locale_plt((__int64)&v40),
+        std___1_locale_Destroy_locale_plt((__int64)&v39_.v40),
             v16 =
                 COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v0", "=w"));
         v35 = v42_.v42;
@@ -3132,7 +3134,7 @@ LABEL_26:
   }
 LABEL_35:
   v31 = v45[0];
-  std___1_locale_Destroy_locale_plt((__int64)&v40),
+  std___1_locale_Destroy_locale_plt((__int64)&v39_.v40),
       v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v0", "=w"));
   v32 = v42_.v42;
   v42_.v42 = nullptr;

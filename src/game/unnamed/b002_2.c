@@ -4238,7 +4238,8 @@ void GameHr_55c000(__int64* a1, _QWORD* a2)
   __int64 v2;
 
   while (atomic_exchange((atomic_uint* volatile)(a1 + 1), 1u) != 0) {
-    while (*((_DWORD*)a1 + 2) != 0)
+    while (atomic_load_explicit((atomic_uint*)((_DWORD*)a1 + 2),
+                                memory_order_relaxed) != 0)
       ;
   }
   v2 = *a1;
@@ -4253,7 +4254,8 @@ _QWORD* GameHr_55c040(__int64 a1)
   unsigned int* v2;
 
   while (atomic_exchange((atomic_uint* volatile)(a1 + 8), 1u) != 0) {
-    while (*(_DWORD*)(a1 + 8) != 0)
+    while (atomic_load_explicit((atomic_uint*)(a1 + 8), memory_order_relaxed) !=
+           0)
       ;
   }
   v1 = *(_QWORD**)a1;
@@ -4270,7 +4272,8 @@ __int64 GameHr_55c0a0(__int64* a1)
   __int64 v1;
 
   while (atomic_exchange((atomic_uint* volatile)(a1 + 1), 1u) != 0) {
-    while (*((_DWORD*)a1 + 2) != 0)
+    while (atomic_load_explicit((atomic_uint*)((_DWORD*)a1 + 2),
+                                memory_order_relaxed) != 0)
       ;
   }
   v1 = *a1;

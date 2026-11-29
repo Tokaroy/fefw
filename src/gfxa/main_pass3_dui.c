@@ -75,10 +75,12 @@ __int64 gfxa_MainPass3DUI_Setup3DUIPass(__int64 a1, __int64 a2, __int64 a3)
   __int64 v19;
   __int64 v20;
   __int64 v21;
-  _QWORD v23[2];
-  __int64 v24;
+  struct {
+    _QWORD v23[2];
+    __int64 v24;
+  } v23_;
 
-  v24 = a3;
+  v23_.v24 = a3;
   v3 = *(_DWORD*)(a2 + 96);
   v6 = (__int64*)fw_memory_g_heap_manager_ptr;
   v7 = fw_memory_HeapManager_Allocate_alt1(
@@ -104,7 +106,7 @@ __int64 gfxa_MainPass3DUI_Setup3DUIPass(__int64 a1, __int64 a2, __int64 a3)
   *(_BYTE*)(v7 + 84) = 1;
   *(_QWORD*)v7 = GameData_1fc8438;
   *(_QWORD*)(v7 + 160) = GameData_1fc8318;
-  *(_QWORD*)(v7 + 168) = &v24;
+  *(_QWORD*)(v7 + 168) = &v23_.v24;
   *(_QWORD*)(v7 + 192) = v7 + 160;
   *(_QWORD*)(v7 + 208) = GameData_1fc83a8;
   v9 = *(__int64**)(a2 + 8);
@@ -160,9 +162,10 @@ __int64 gfxa_MainPass3DUI_Setup3DUIPass(__int64 a1, __int64 a2, __int64 a3)
   }
   *(_QWORD*)(a2 + 8) = v10;
   v21 = *(_QWORD*)(v10 - 8);
-  v23[0] = a2;
-  v23[1] = v21;
-  return (*(__int64 (**)(__int64, _QWORD*))(*(_QWORD*)v21 + 16LL))(v21, v23);
+  v23_.v23[0] = a2;
+  v23_.v23[1] = v21;
+  return (*(__int64 (**)(__int64, _QWORD*))(*(_QWORD*)v21 + 16LL))(v21,
+                                                                   v23_.v23);
 }
 
 __int64 gfxa_MainPass3DUI_SetupPrimitivePass(__int64 a1, __int64 a2, __int64 a3,
@@ -268,7 +271,7 @@ __int64 gfxa_MainPass3DUI_SetupPrimitivePass(__int64 a1, __int64 a2, __int64 a3,
   }
   if (v14 == v35_.v35) {
     *(_QWORD*)(v9 + 160) = v9 + 128;
-    (*(void (**)(_QWORD*))(*v14 + 24LL))(v14);
+    (*(void (**)(_QWORD*, __int64))(*v14 + 24LL))(v14, (__int64)(v9 + 128));
     v15 = v33_.v34;
     if (v33_.v34 != nullptr) {
       goto LABEL_15;
@@ -285,7 +288,7 @@ __int64 gfxa_MainPass3DUI_SetupPrimitivePass(__int64 a1, __int64 a2, __int64 a3,
 LABEL_15:
   if (v15 == v33_.v33) {
     *(_QWORD*)(v9 + 208) = v9 + 176;
-    (*(void (**)(_QWORD*))(*v15 + 24LL))(v15);
+    (*(void (**)(_QWORD*, __int64))(*v15 + 24LL))(v15, (__int64)(v9 + 176));
   }
   else {
     *(_QWORD*)(v9 + 208) = (*(__int64 (**)(_QWORD*))(*v15 + 16LL))(v15);

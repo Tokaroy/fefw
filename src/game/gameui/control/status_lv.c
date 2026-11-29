@@ -353,8 +353,10 @@ __int64 StatusLV_18a30a0(__int64 result, __int64 a2)
   int v19;
   __int64 v20;
   __int64 v21;
-  __int64 v22;
-  __int64 v23;
+  struct {
+    __int64 v22;
+    __int64 v23;
+  } v22_;
 
   *(_QWORD*)(result + 1104) = a2;
   if (a2 != 0) {
@@ -401,7 +403,7 @@ __int64 StatusLV_18a30a0(__int64 result, __int64 a2)
       }
       v14 = *(_DWORD*)(a2 + 504);
       v15 = *(_DWORD*)(GameData_21d9968 + 4 * v12);
-      GameRoutine_1560070((void*)&v22, v2 + 88, v9 + 176);
+      GameRoutine_1560070((void*)&v22_.v22, v2 + 88, v9 + 176);
       v16 = 1.0;
       if (v13 >= 1) {
         v17 = v13 - v15;
@@ -419,13 +421,13 @@ __int64 StatusLV_18a30a0(__int64 result, __int64 a2)
           v16 = (float)v19 / (float)v17;
         }
       }
-      result = v23;
-      if (v23 != 0) {
-        v20 = std___1___shared_weak_count_lock(v23);
+      result = v22_.v23;
+      if (v22_.v23 != 0) {
+        v20 = std___1___shared_weak_count_lock(v22_.v23);
         if (v20 != 0) {
           v21 = v20;
-          if (v22 != 0) {
-            GameRoutine_174d800(v22, v16, v16);
+          if (v22_.v22 != 0) {
+            GameRoutine_174d800(v22_.v22, v16, v16);
           }
           if (atomic_fetch_add((atomic_ullong* volatile)(v21 + 8),
                                0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -433,9 +435,9 @@ __int64 StatusLV_18a30a0(__int64 result, __int64 a2)
             std___1___shared_weak_count___release_weak(v21);
           }
         }
-        result = v23;
-        if (v23 != 0) {
-          return std___1___shared_weak_count___release_weak(v23);
+        result = v22_.v23;
+        if (v22_.v23 != 0) {
+          return std___1___shared_weak_count___release_weak(v22_.v23);
         }
       }
     }

@@ -25,7 +25,7 @@ __int64 __cxa_decrement_exception_refcount_plt(_QWORD);
 __int64 __cxa_increment_exception_refcount_plt(void);
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 memmove_plt(_QWORD, _QWORD, _QWORD);
-__int64 memset_plt(void* this_, void*, int, unsigned __int64);
+__int64 memset_plt(void* this_, void*, int);
 __int64 memset_plt_alt1(void* this_, void*, int) __asm__("memset_plt");
 __int64 nn_os_FinalizeMutex_plt(_QWORD);
 __int64 nn_os_InitializeMutex_plt(_QWORD, _QWORD, _QWORD);
@@ -439,7 +439,7 @@ __int64 nn_6a39c0(__int64 result, void* this_, __int64 a3, unsigned __int64 a4)
 
   if (result != 0 && this_ != nullptr) {
     v5 = result;
-    result = memset_plt(this_, nullptr, 1656, a4);
+    result = memset_plt(this_, nullptr, 1656);
     v6 = *(_DWORD*)(v5 + 16);
     *((_QWORD*)this_ + 2) = v5;
     *((_DWORD*)this_ + 1) = v6;
@@ -1026,7 +1026,7 @@ __int64 nn_6a4ff0(__int64 result, __int64 a2, __int64 a3, unsigned __int64 a4)
     }
     if (*(_QWORD*)(result + 24) != 0) {
       return memset_plt(*(void**)(result + 24), nullptr,
-                        4 * *(_DWORD*)(result + 20), a4);
+                        4 * *(_DWORD*)(result + 20));
     }
     v6 = result;
     result = (*(__int64 (**)(_QWORD, __int64))((char*)((__int64*)0x4LL) +
@@ -1594,7 +1594,7 @@ __int64 nn_6a97c0(unsigned int* a1, __int64 a2, __int64 a3, unsigned __int64 a4)
     return 10;
   }
   v7 = a1 + 2;
-  memset_plt((void*)(a1 + 2), nullptr, a1[1], a4);
+  memset_plt((void*)(a1 + 2), nullptr, a1[1]);
   if ((unsigned int)NvRmGpuDeviceOpen_plt(SdkData_10450c8, *a1, 0, &v16) != 0) {
     return 1;
   }

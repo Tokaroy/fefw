@@ -4160,8 +4160,10 @@ __int64 BuildDltssNetwork(_QWORD* a1, __int64 a2, __int64 a3, __int64 a4)
   char* v35;
   const char* v36;
   __int64 v37;
-  unsigned __int64 v38;
-  __int64 v39;
+  struct {
+    unsigned __int64 v38;
+    __int64 v39;
+  } v38_;
   __int64 v40;
   __int64 v41;
   int v42;
@@ -4194,8 +4196,8 @@ __int64 BuildDltssNetwork(_QWORD* a1, __int64 a2, __int64 a3, __int64 a4)
     v8 = a1[1];
     v9 = a1 + 45;
   }
-  v38 = v7 & 0xFFFF0000FFFFFFFFLL | 0x100000000LL;
-  v39 = 0xFFFFFFFFLL;
+  v38_.v38 = v7 & 0xFFFF0000FFFFFFFFLL | 0x100000000LL;
+  v38_.v39 = 0xFFFFFFFFLL;
   v10 = *(_DWORD*)(a2 + 116);
   v11 = *(_DWORD*)(a2 + 120);
   v40 = 0x200000001LL;
@@ -4204,7 +4206,7 @@ __int64 BuildDltssNetwork(_QWORD* a1, __int64 a2, __int64 a3, __int64 a4)
   v42 = v11;
   if ((*(unsigned int (**)(__int64, unsigned __int64*, _QWORD*, char*,
                            __int64))(*(_QWORD*)v8 + 136LL))(
-          v8, &v38, v9, "ScratchBuffer", 0xFFFFFFFFLL) != 0) {
+          v8, &v38_.v38, v9, "ScratchBuffer", 0xFFFFFFFFLL) != 0) {
     return 3134193666LL;
   }
 LABEL_8:
@@ -4218,8 +4220,8 @@ LABEL_8:
     v19 = NgxData_94cd38;
     v18 = NgxData_94cd40;
     v40 = (__int64)(v14 + 8);
-    v38 = (unsigned __int64)v14;
-    v39 = (__int64)(v14 + 8);
+    v38_.v38 = (unsigned __int64)v14;
+    v38_.v39 = (__int64)(v14 + 8);
     v35 = NgxData_94cd18;
     v21 = NgxData_94cd48;
     v20 = NgxData_94cd50;
@@ -4231,7 +4233,7 @@ LABEL_8:
     v14[5] = v18;
     v14[6] = v21;
     v14[7] = v20;
-    v36 = (const char*)nvidia_dlss_rel_source_a3620_alt1(v13, &v38);
+    v36 = (const char*)nvidia_dlss_rel_source_a3620_alt1(v13, &v38_.v38);
     v22 = (char**)NgxRoutine_420_alt1(64);
     v23 = v13 & 0xFFFFFFFD;
     v22[2] = v16;
@@ -4255,9 +4257,9 @@ LABEL_8:
       v53 = v52;
       NgxRoutine_430(v52, v54 - (char*)v52);
     }
-    if (v38 != 0) {
-      v39 = v38;
-      NgxRoutine_430(v38, v40 - v38);
+    if (v38_.v38 != 0) {
+      v38_.v39 = v38_.v38;
+      NgxRoutine_430(v38_.v38, v40 - v38_.v38);
     }
     a4 = v37;
     *(_DWORD*)(a2 + 580) = v23;
@@ -4269,8 +4271,8 @@ LABEL_8:
   v27 = *(_QWORD*)(v25 + 40);
   v26 = *(_QWORD*)(v25 + 48);
   v28 = *(_DWORD*)(a2 + 520);
-  v38 = a1[1];
-  v39 = a4;
+  v38_.v38 = a1[1];
+  v38_.v39 = a4;
   v29 = *(_DWORD*)(a2 + 524);
   v40 = v27;
   v41 = v26;
@@ -4289,7 +4291,7 @@ LABEL_8:
   v34 = *(_QWORD*)(a2 + 1336);
   v50 = *(_QWORD*)(a2 + 1352);
   v51 = v34;
-  return dltss_network_transformers_71740(a2 + 776, &v38);
+  return dltss_network_transformers_71740(a2 + 776, &v38_.v38);
 }
 
 #pragma GCC visibility pop

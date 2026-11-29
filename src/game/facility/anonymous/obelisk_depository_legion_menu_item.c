@@ -2,7 +2,8 @@
 
 #pragma GCC visibility push(hidden)
 
-__attribute__((swiftcall)) void GameRoutine_936f60(PSEUDO_X8, _QWORD);
+__attribute__((swiftcall)) void GameRoutine_936f60(PSEUDO_X8, _QWORD, _QWORD,
+                                                   _QWORD);
 __int64 GameRoutine_667ea0(_QWORD, _QWORD);
 __int64 GameRoutine_6680e0(_QWORD, _QWORD);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -390,7 +391,7 @@ __int64 ObeliskDepositoryLegionMenuItem_Unknown73(__int64 a1)
         LODWORD(v12) = *(unsigned __int16*)(v12 + 32);
       }
       if (v9 >= (int)v12) {
-        GameRoutine_936f60((void*)&v20, *(_QWORD*)(*v8 + 16));
+        GameRoutine_936f60((void*)&v20, *(_QWORD*)(*v8 + 16), (_QWORD)v11, 0);
         v3 = game_GameModeData_instance_;
         if ((v20 & 0x8000000000000000LL) == 0) {
           v13 = *(unsigned int*)(a1 + 40);
@@ -449,10 +450,14 @@ __int64 ObeliskDepositoryLegionMenuItem_Unknown74(__int64 a1)
   __int64 v9;
   __int64 v10;
   __int64 v11;
-  _BYTE v12[32];
-  _BYTE* v13;
-  __int64 v14;
-  __int64 v15;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    _BYTE v12[32];
+    _BYTE* v13;
+    char gap28_[8];
+    __int64 v14;
+    __int64 v15;
+  } v12_;
   const char* v16;
 
   v3 = game_GameModeData_instance_;
@@ -487,22 +492,22 @@ __int64 ObeliskDepositoryLegionMenuItem_Unknown74(__int64 a1)
           300) {
     return 1;
   }
-  v14 = v1;
-  v15 = v2;
+  v12_.v14 = v1;
+  v12_.v15 = v2;
   v9 = *(_QWORD*)(a1 + 8);
   v16 = "MID_DepositoryMenu_FullItem_Legion_Message";
   v10 = GameRoutine_667ea0(v9, &v16);
   if (v10 != 0) {
-    v13 = nullptr;
-    GameRoutine_6680e0(v12, v10 + 1248);
-    if (v13 == v12) {
+    v12_.v13 = nullptr;
+    GameRoutine_6680e0(v12_.v12, v10 + 1248);
+    if (v12_.v13 == v12_.v12) {
       v11 = 32;
       goto LABEL_18;
     }
-    if (v13 != nullptr) {
+    if (v12_.v13 != nullptr) {
       v11 = 40;
     LABEL_18:
-      (*(void (**)(void*))(*(_QWORD*)v13 + v11))((void*)v13);
+      (*(void (**)(void*))(*(_QWORD*)v12_.v13 + v11))((void*)v12_.v13);
     }
   }
   return 12;
@@ -625,9 +630,12 @@ void ObeliskDepositoryLegionMenuItem_Unknown76(__int64 a1, __int64 a2)
   __int64 v17;
   _QWORD* v18;
   __int64 v19;
-  int v20;
-  __int64 v21;
-  __int64 v22;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    int v20;
+    __int64 v21;
+    __int64 v22;
+  } v20_;
   struct {
     __int64 v23;
     int v24;
@@ -656,16 +664,16 @@ void ObeliskDepositoryLegionMenuItem_Unknown76(__int64 a1, __int64 a2)
   else {
     v8 = GameData_212ceb0;
   }
-  v20 = 8;
+  v20_.v20 = 8;
   v9 = game_g_empty_item_ptr;
-  v21 = *game_g_empty_item_ptr;
+  v20_.v21 = *game_g_empty_item_ptr;
   if (*(_BYTE*)v8 != 0) {
     v10 = *v8;
   }
   else {
     v10 = 0;
   }
-  v22 = v10;
+  v20_.v22 = v10;
   WORD1(v23_.v23) = 0;
   HIDWORD(v23_.v23) = 0;
   v26_.v27 = 0;
@@ -678,7 +686,7 @@ void ObeliskDepositoryLegionMenuItem_Unknown76(__int64 a1, __int64 a2)
   v26_.v31 = 0;
   v26_.v32 = v7;
   v26_.v33 = 0;
-  ObeliskDestinyMenuItem_1a06060((_QWORD*)(a2 + 1520), &v20, 0);
+  ObeliskDestinyMenuItem_1a06060((_QWORD*)(a2 + 1520), &v20_.v20, 0);
   v23_.v24 = 0;
   v23_.v23 = 0;
   if ((v26_.v28 & 1) != 0) {
@@ -729,15 +737,15 @@ void ObeliskDepositoryLegionMenuItem_Unknown76(__int64 a1, __int64 a2)
     LODWORD(v15) = *(unsigned __int16*)(v15 + 32);
   }
   v16 = *(_DWORD*)(a1 + 84) * v15;
-  v20 = 3;
-  v21 = *v9;
+  v20_.v20 = 3;
+  v20_.v21 = *v9;
   if (*(_BYTE*)v6 != 0) {
     v17 = *v6;
   }
   else {
     v17 = 0;
   }
-  v22 = v17;
+  v20_.v22 = v17;
   WORD1(v23_.v23) = 0;
   HIDWORD(v23_.v23) = 0;
   v26_.v27 = 0;
@@ -750,7 +758,7 @@ void ObeliskDepositoryLegionMenuItem_Unknown76(__int64 a1, __int64 a2)
   v26_.v31 = 0;
   v26_.v32 = v16;
   v26_.v33 = 0;
-  ObeliskDestinyMenuItem_1a06060((_QWORD*)(a2 + 1544), &v20, 0);
+  ObeliskDestinyMenuItem_1a06060((_QWORD*)(a2 + 1544), &v20_.v20, 0);
   v23_.v24 = 0;
   v23_.v23 = 0;
   if ((v26_.v28 & 1) != 0) {
@@ -820,15 +828,15 @@ void game_facility_anonymous_ObeliskDepositoryLegionMenuItem_CreateDialog_closur
   __int64 v14;
   _QWORD* v15;
   __int64 v16;
-  int v17;
-  __int64 v18;
-  __int64 v19;
+  struct __attribute__((packed, aligned(8))) {
+    int v17;
+    __int64 v18;
+    __int64 v19;
+  } v17_;
   struct {
     __int64 v20;
     int v21;
-  } v20_;
-  _QWORD** v22;
-  struct {
+    _QWORD** v22;
     _QWORD* v23;
     __int64 v24;
     __int64 v25;
@@ -837,7 +845,7 @@ void game_facility_anonymous_ObeliskDepositoryLegionMenuItem_CreateDialog_closur
     int v28;
     int v29;
     int v30;
-  } v23_;
+  } v20_;
 
   v4 = *(_QWORD*)(*(_QWORD*)a2 + 8LL);
   if (v4 != 0) {
@@ -876,57 +884,58 @@ void game_facility_anonymous_ObeliskDepositoryLegionMenuItem_CreateDialog_closur
         v12 = 0;
       }
       v13 = v11 * v5;
-      v17 = 3;
-      v18 = *game_g_empty_item_ptr;
+      v17_.v17 = 3;
+      v17_.v18 = *game_g_empty_item_ptr;
       if (*(_BYTE*)GameData_212ceb0 != 0) {
         v14 = *GameData_212ceb0;
       }
       else {
         v14 = 0;
       }
-      v19 = v14;
+      v17_.v19 = v14;
       WORD1(v20_.v20) = 0;
       HIDWORD(v20_.v20) = 0;
-      v23_.v24 = 0;
-      v23_.v25 = 0;
-      v23_.v26 = 0;
-      v23_.v27 = nullptr;
-      v22 = &v23_.v23;
-      v23_.v23 = nullptr;
+      v20_.v24 = 0;
+      v20_.v25 = 0;
+      v20_.v26 = 0;
+      v20_.v27 = nullptr;
+      v20_.v22 = &v20_.v23;
+      v20_.v23 = nullptr;
       GameRoutine_930b90((__int64)&v20_.v20, (__int64)GameData_212c8b0[0]);
-      v23_.v28 = 0;
-      v23_.v29 = v13;
-      v23_.v30 = v12;
-      (*(void (**)(__int64, _QWORD, int*))(*(_QWORD*)v9 + 1088LL))(v9, 0, &v17);
+      v20_.v28 = 0;
+      v20_.v29 = v13;
+      v20_.v30 = v12;
+      (*(void (**)(__int64, _QWORD, int*))(*(_QWORD*)v9 + 1088LL))(v9, 0,
+                                                                   &v17_.v17);
       v20_.v21 = 0;
       v20_.v20 = 0;
-      if ((v23_.v25 & 1) != 0) {
-        *v23_.v27 = 0;
-        v23_.v26 = 0;
+      if ((v20_.v25 & 1) != 0) {
+        *v20_.v27 = 0;
+        v20_.v26 = 0;
       }
       else {
-        LOWORD(v23_.v25) = 0;
+        LOWORD(v20_.v25) = 0;
       }
-      GameRoutine_6e3b50((__int64)&v22, v23_.v23);
-      v23_.v23 = nullptr;
-      v23_.v24 = 0;
-      v22 = &v23_.v23;
-      if ((v23_.v25 & 1) != 0) {
-        v15 = v23_.v27;
-        if (v23_.v27 != nullptr) {
+      GameRoutine_6e3b50((__int64)&v20_.v22, v20_.v23);
+      v20_.v23 = nullptr;
+      v20_.v24 = 0;
+      v20_.v22 = &v20_.v23;
+      if ((v20_.v25 & 1) != 0) {
+        v15 = v20_.v27;
+        if (v20_.v27 != nullptr) {
           v16 = 128;
           if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
             v16 = 56;
           }
           nn_mem_StandardAllocator_Free(
-              *(_QWORD*)fw_memory_g_heap_manager_ptr + v16, (__int64)v23_.v27);
-          v15 = v23_.v23;
+              *(_QWORD*)fw_memory_g_heap_manager_ptr + v16, (__int64)v20_.v27);
+          v15 = v20_.v23;
         }
       }
       else {
         v15 = nullptr;
       }
-      GameRoutine_6e3b50((__int64)&v22, v15);
+      GameRoutine_6e3b50((__int64)&v20_.v22, v15);
     }
   }
 }

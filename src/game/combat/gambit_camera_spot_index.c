@@ -17,19 +17,21 @@ float GambitCameraSpotIndex_Dispatch(__int64 a1)
   int v2;
   __int64 v3;
   float result;
-  __int64 v5;
-  int v6;
+  struct {
+    __int64 v5;
+    int v6;
+  } v5_;
 
   result = COERCE_AS(__typeof__(result), PSEUDO_REGISTER(float, "s0", "=w"));
   v1 = *(_BYTE*)(a1 + 72);
   v2 = *(_DWORD*)(a1 + 68);
-  v5 = *(_QWORD*)(a1 + 60);
+  v5_.v5 = *(_QWORD*)(a1 + 60);
   v3 = *(_QWORD*)(a1 + 48);
-  v6 = v2;
+  v5_.v6 = v2;
   *(_BYTE*)(*(_QWORD*)(v3 + 96) + 149LL) = v1;
   LegionGambitCamera_e5a4a0(*(_QWORD*)(*(_QWORD*)(a1 + 48) + 96LL),
                             *(unsigned int*)(*(_QWORD*)(a1 + 48) + 8LL),
-                            *(unsigned int*)(a1 + 56), (__int64)&v5),
+                            *(unsigned int*)(a1 + 56), (__int64)&v5_.v5),
       result =
           COERCE_AS(__typeof__(result), PSEUDO_REGISTER(float, "s0", "=w"));
   return result;

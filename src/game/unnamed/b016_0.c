@@ -3916,13 +3916,11 @@ __int64 GameHr_111bfe0(__int64* a1, __int64 a2, __int64 a3, int a4)
     char gap69_[3];
     __int64 v69;
     __int64 v70;
-  } v60_;
-  struct {
     _QWORD v71[2];
     char v72;
     char gap105_[3];
     int v73;
-  } v71_;
+  } v60_;
   struct {
     _QWORD v74[2];
     __int64 v75;
@@ -4033,17 +4031,17 @@ __int64 GameHr_111bfe0(__int64* a1, __int64 a2, __int64 a3, int a4)
   v60_.v68 = 0;
   v60_.v69 = 0;
   v60_.v70 = 0;
-  v71_.v71[0] = 0;
-  v71_.v71[1] = 0;
-  v71_.v72 = 0;
+  v60_.v71[0] = 0;
+  v60_.v71[1] = 0;
+  v60_.v72 = 0;
   v60_.v62 = nullptr;
   v60_.v63 = GameData_212dea8 + 2;
-  v71_.v73 = 1;
+  v60_.v73 = 1;
   if ((GameRoutine_111c720_alt1((unsigned __int8*)v74_.v74) & 1) != 0) {
     TaskPassNodes_bbf020((__int64)&v60_.v60, a2 + 2104, a3),
         v12 = COERCE_AS(__typeof__(v12),
                         PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
-    v71_.v73 = a4;
+    v60_.v73 = a4;
     if (v60_.v69 == 0) {
       goto LABEL_46;
     }
@@ -4124,13 +4122,13 @@ __int64 GameHr_111bfe0(__int64* a1, __int64 a2, __int64 a3, int a4)
         goto LABEL_21;
       }
       v28 = HIDWORD(a1[v16 + 14]);
-      v29 = v71_.v73;
+      v29 = v60_.v73;
     }
     else {
-      v56 = LOBYTE(v71_.v71[0]);
+      v56 = LOBYTE(v60_.v71[0]);
       v58 = *((unsigned __int8*)v26 + 96);
       v30 = GameRoutine_191eea0_alt1((__int64*)((char*)v26 + 97),
-                                     (_QWORD*)((char*)v71_.v71 + 1)),
+                                     (_QWORD*)((char*)v60_.v71 + 1)),
       v12 = COERCE_AS(__typeof__(v12),
                       PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
       v18 = 81936;
@@ -4210,18 +4208,18 @@ LABEL_46:
                             v18 = 81936;
                             if (a1[v33 + 11] == 0) {
                               v45 = HIDWORD(a1[v33 + 14]);
-                              v46 = v71_.v73;
+                              v46 = v60_.v73;
                               goto LABEL_71;
                             }
                           }
                         }
                       }
                       else {
-                        v57 = LOBYTE(v71_.v71[0]);
+                        v57 = LOBYTE(v60_.v71[0]);
                         v59 = *((unsigned __int8*)v43 + 96);
                         v47 = GameRoutine_191eea0_alt1(
                             (__int64*)((char*)v43 + 97),
-                            (_QWORD*)((char*)v71_.v71 + 1)),
+                            (_QWORD*)((char*)v60_.v71 + 1)),
                         v12 = COERCE_AS(
                             __typeof__(v12),
                             PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
@@ -7269,8 +7267,10 @@ __int64 GameHr_11516e0(__int64 result)
   __int64 v17;
   bool v18;
   __int64 v19;
-  _QWORD v20[2];
-  __int64 v21;
+  struct {
+    _QWORD v20[2];
+    __int64 v21;
+  } v20_;
   _QWORD* v22;
 
   v1 = *(_QWORD**)(result + 576);
@@ -7279,14 +7279,14 @@ __int64 GameHr_11516e0(__int64 result)
     v3 = GameData_212bf68;
     do {
       if ((v1[2] & 1) != 0) {
-        result = GameRoutine_60a270(v20, v1[4], v1[3]);
+        result = GameRoutine_60a270(v20_.v20, v1[4], v1[3]);
       }
       else {
         v4 = v1[3];
         v5 = v1[4];
-        v20[0] = v1[2];
-        v20[1] = v4;
-        v21 = v5;
+        v20_.v20[0] = v1[2];
+        v20_.v20[1] = v4;
+        v20_.v21 = v5;
       }
       v6 = (_QWORD*)v1[5];
       v22 = v6;
@@ -7317,16 +7317,16 @@ __int64 GameHr_11516e0(__int64 result)
           } while (v11 != v7);
         }
       }
-      v12 = v20[0];
+      v12 = v20_.v20[0];
       v6[1] = v7;
-      if ((v12 & 1) != 0 && v21 != 0) {
+      if ((v12 & 1) != 0 && v20_.v21 != 0) {
         if (*(_QWORD*)(*(_QWORD*)v3 + 200LL) != 0) {
           v13 = 128;
         }
         else {
           v13 = 56;
         }
-        result = GameRoutine_1a0a4e0(*(_QWORD*)v3 + v13, v21);
+        result = GameRoutine_1a0a4e0(*(_QWORD*)v3 + v13, v20_.v21);
       }
       v1 = (_QWORD*)*v1;
     } while (v1 != nullptr);

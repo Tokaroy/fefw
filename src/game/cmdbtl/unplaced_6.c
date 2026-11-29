@@ -47,6 +47,7 @@ void game_cmdbtl_1005280(_QWORD* a1)
   struct {
     __int64* v29;
     __int64* v30;
+    char gap16_[8];
   } v29_;
   int v31;
 

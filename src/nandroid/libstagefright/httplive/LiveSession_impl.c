@@ -563,24 +563,28 @@ __int64 nandroid_LiveSession_onMasterPlaylistFetched(__int64 a1, _QWORD* a2)
   _QWORD v42[3];
   __int64 v43;
   __int64 v44;
-  _QWORD v45[2];
-  __int64 v46;
+  struct {
+    _QWORD v45[2];
+    __int64 v46;
+  } v45_;
   _QWORD v47[3];
-  __int64 v48;
-  __int64 v49;
+  struct {
+    __int64 v48;
+    __int64 v49;
+  } v48_;
   unsigned __int64 v50;
   _QWORD v51[3];
 
   memset(v47, 0, sizeof(v47));
   nandroid_AString_AString_plt_86d9f0(v47);
   nandroid_AMessage_findString_plt(*a2, "uri", v47);
-  nandroid_AString_AString_plt_86dba0(&v48, v47);
+  nandroid_AString_AString_plt_86dba0(&v48_.v48, v47);
   v51[0] = 0;
-  v4 = nandroid_SortedVectorImpl_indexOf_plt(a1 + 592, &v48);
+  v4 = nandroid_SortedVectorImpl_indexOf_plt(a1 + 592, &v48_.v48);
   if (v51[0] != 0) {
     nandroid_RefBase_decStrong_plt(v51[0], v51);
   }
-  nandroid_AString_Destroy_AString_plt(&v48);
+  nandroid_AString_Destroy_AString_plt(&v48_.v48);
   if ((v4 & 0x8000000000000000LL) == 0) {
     nandroid_ALooper_unregisterHandler_plt(
         *(_QWORD*)(a1 + 584),
@@ -594,27 +598,27 @@ __int64 nandroid_LiveSession_onMasterPlaylistFetched(__int64 a1, _QWORD* a2)
       if ((nandroid_M3UParser_isVariantPlaylist_plt() & 1) != 0) {
         v51[0] = 0;
         v51[1] = 0;
-        v49 = 0;
+        v48_.v49 = 0;
         v50 = 0;
-        v48 = 0;
-        nandroid_VectorImpl_VectorImpl_plt_86e620(&v48, 32, 0);
+        v48_.v48 = 0;
+        nandroid_VectorImpl_VectorImpl_plt_86e620(&v48_.v48, 32, 0);
         v7 = *v6;
-        v48 = SdkData_e88a90 + 16;
+        v48_.v48 = SdkData_e88a90 + 16;
         if (nandroid_M3UParser_size_plt(v7) != 0) {
           v8 = 0;
           v9 = 0;
           v10 = 0;
           v11 = 0;
           while (1) {
-            v46 = 0;
-            v45[0] = 0;
+            v45_.v46 = 0;
+            v45_.v45[0] = 0;
             v43 = 0;
             v44 = v11;
             memset(v42, 0, sizeof(v42));
-            v45[1] = -1;
+            v45_.v45[1] = -1;
             nandroid_AString_AString_plt_86d9f0(v42);
             nandroid_M3UParser_itemAt_plt(*v6, v11, v42, &v43);
-            nandroid_AMessage_findInt32_plt(v43, "bandwidth", v45);
+            nandroid_AMessage_findInt32_plt(v43, "bandwidth", v45_.v45);
             v41 = 0;
             v12 =
                 nandroid_AMessage_findInt32_plt(v43, "width", (char*)&v41 + 4);
@@ -635,10 +639,10 @@ __int64 nandroid_LiveSession_onMasterPlaylistFetched(__int64 a1, _QWORD* a2)
             if ((v14 & 1) != 0) {
               v9 = v15;
             }
-            v46 = SHIDWORD(v41) * (__int64)(int)v41;
+            v45_.v46 = SHIDWORD(v41) * (__int64)(int)v41;
             nandroid_VectorImpl_push_plt_86ea50(a1 + 464, &v44);
             if ((nandroid_M3UParser_hasType_plt(*v6, v11, "video") & 1) != 0) {
-              nandroid_VectorImpl_push_plt_86ea50(&v48, &v44);
+              nandroid_VectorImpl_push_plt_86ea50(&v48_.v48, &v44);
               if ((nandroid_M3UParser_getAacAudioObjectType_plt(*v6, v11,
                                                                 "audio") &
                    1) == 0) {
@@ -686,7 +690,7 @@ __int64 nandroid_LiveSession_onMasterPlaylistFetched(__int64 a1, _QWORD* a2)
           if (v50 != 0) {
             v24 = 0;
             for (i = 0; i < v50; ++i) {
-              nandroid_VectorImpl_push_plt_86ea50(a1 + 464, v49 + v24);
+              nandroid_VectorImpl_push_plt_86ea50(a1 + 464, v48_.v49 + v24);
               v24 += 32;
             }
           }
@@ -726,9 +730,9 @@ __int64 nandroid_LiveSession_onMasterPlaylistFetched(__int64 a1, _QWORD* a2)
         LABEL_50:
           v23 = 0;
         }
-        v48 = SdkData_e88a90 + 16;
-        nandroid_VectorImpl_finish_vector_plt(&v48);
-        nandroid_VectorImpl_Destroy_VectorImpl_plt(&v48);
+        v48_.v48 = SdkData_e88a90 + 16;
+        nandroid_VectorImpl_finish_vector_plt(&v48_.v48);
+        nandroid_VectorImpl_Destroy_VectorImpl_plt(&v48_.v48);
         v36 = *(_DWORD*)(a1 + 544);
         if (v8 > 0) {
           v36 = v8;
@@ -747,9 +751,9 @@ __int64 nandroid_LiveSession_onMasterPlaylistFetched(__int64 a1, _QWORD* a2)
       else {
         v50 = 0;
         v51[0] = 0;
-        v48 = 0;
-        v49 = 0;
-        nandroid_VectorImpl_push_plt_86ea50(a1 + 464, &v48);
+        v48_.v48 = 0;
+        v48_.v49 = 0;
+        nandroid_VectorImpl_push_plt_86ea50(a1 + 464, &v48_.v48);
         v22 = *(_DWORD*)(a1 + 552);
         v23 = 0;
       }
@@ -760,18 +764,18 @@ __int64 nandroid_LiveSession_onMasterPlaylistFetched(__int64 a1, _QWORD* a2)
     }
     else {
       v19 = *(_QWORD*)(a1 + 360);
-      v48 = 0;
-      *(struct PseudoSret*)(&v48) = nandroid_AMessage_dup_plt(v19);
-      v20 = v48;
+      v48_.v48 = 0;
+      *(struct PseudoSret*)(&v48_.v48) = nandroid_AMessage_dup_plt(v19);
+      v20 = v48_.v48;
       ++*(_DWORD*)(a1 + 388);
       *(_DWORD*)(a1 + 392) = -1;
       nandroid_AMessage_setInt32_plt(v20, "what", 3);
-      nandroid_AMessage_setInt32_plt(v48, "err", 4294966292LL);
-      nandroid_AMessage_post_plt(v48, 0);
-      v21 = v48;
+      nandroid_AMessage_setInt32_plt(v48_.v48, "err", 4294966292LL);
+      nandroid_AMessage_post_plt(v48_.v48, 0);
+      v21 = v48_.v48;
       *(_BYTE*)(a1 + 385) = 0;
       if (v21 != 0) {
-        nandroid_RefBase_decStrong_plt(v21, &v48);
+        nandroid_RefBase_decStrong_plt(v21, &v48_.v48);
       }
     }
   }

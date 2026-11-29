@@ -2141,8 +2141,10 @@ __int64 CudaDriverHr_2178f0(__int64 a1, unsigned int* a2)
   unsigned int v7;
   _QWORD* v9;
   __int128 v10;
-  __int128 v11;
-  __int64 v12;
+  struct {
+    __int128 v11;
+    __int64 v12;
+  } v11_;
   __int64 v13;
   __int64 v14;
   _BYTE v15[4];
@@ -2170,9 +2172,9 @@ LABEL_9:
   v13 = v2;
   v14 = v3;
   v7 = *a2;
-  v12 = 0;
+  v11_.v12 = 0;
   v10 = 0u;
-  v11 = 0u;
+  v11_.v11 = 0u;
   if (v7 >= 0x28) {
     v7 = 40;
   }
@@ -2183,12 +2185,12 @@ LABEL_9:
   else {
     v9 = (_QWORD*)(*(_QWORD*)(a1 + 800) + 24LL);
   }
-  CudaDriverRoutine_fd0f0((char*)&v10 + 8, &v11, 0, 0, 0, v9);
-  CudaDriverRoutine_fd0f0((unsigned __int64)&v10 | 0xC, (char*)&v11 + 8, 0, 0,
-                          0, v9 + 25);
+  CudaDriverRoutine_fd0f0((char*)&v10 + 8, &v11_.v11, 0, 0, 0, v9);
+  CudaDriverRoutine_fd0f0((unsigned __int64)&v10 | 0xC, (char*)&v11_.v11 + 8, 0,
+                          0, 0, v9 + 25);
   CudaDriverRoutine_fcf20(v15, v9);
   BYTE4(v10) = v15[0];
-  v12 = v9[51] * v9[50] * v9[52];
+  v11_.v12 = v9[51] * v9[50] * v9[52];
   CudaDriverRoutine_25cf30(a2, &v10, (unsigned int)v10);
   return 0;
 }

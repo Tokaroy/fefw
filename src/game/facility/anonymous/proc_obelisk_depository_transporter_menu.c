@@ -325,8 +325,10 @@ __int64 ProcObeliskDepositoryTransporterMenu_Unknown141(__int64 a1)
   __int64* v40;
   __int64 v41;
   __int64 result;
-  _QWORD v43[2];
-  unsigned __int64 v44;
+  struct {
+    _QWORD v43[2];
+    unsigned __int64 v44;
+  } v43_;
   unsigned __int64 v45;
   int v46;
   int v47;
@@ -377,15 +379,15 @@ __int64 ProcObeliskDepositoryTransporterMenu_Unknown141(__int64 a1)
   v57 = -1;
   v58 = -1;
   v59 = -1;
-  v44 = 0xFFFF0004FFFF0002LL;
+  v43_.v44 = 0xFFFF0004FFFF0002LL;
   v45 = 0xFFFF0006FFFF0005LL;
   v46 = -65529;
   v47 = -65528;
   v11 = GameData_212e348 + 2;
-  v43[0] = GameData_212e348 + 2;
-  v43[1] = 0xFFFF0001FFFF0000LL;
+  v43_.v43[0] = GameData_212e348 + 2;
+  v43_.v43[1] = 0xFFFF0001FFFF0000LL;
   v60 = 8;
-  v12 = GameRoutine_a4dbe0(v10, "MID_DepositoryMenu_TotalNum", 0, v43);
+  v12 = GameRoutine_a4dbe0(v10, "MID_DepositoryMenu_TotalNum", 0, v43_.v43);
   if (v12 != 0) {
     v13 = v12;
     v14 = ui_LayoutAccessor_FindTextBox(a1 + 848, "T_NumTitle");
@@ -406,14 +408,14 @@ __int64 ProcObeliskDepositoryTransporterMenu_Unknown141(__int64 a1)
   v57 = -1;
   v58 = -1;
   v59 = -1;
-  v43[0] = v11;
-  v43[1] = 0xFFFF0001FFFF0000LL;
-  v44 = 0xFFFF0004FFFF0002LL;
+  v43_.v43[0] = v11;
+  v43_.v43[1] = 0xFFFF0001FFFF0000LL;
+  v43_.v44 = 0xFFFF0004FFFF0002LL;
   v45 = 0xFFFF0006FFFF0005LL;
   v60 = 8;
   v46 = -65529;
   v47 = -65528;
-  v16 = GameRoutine_a4dbe0(v15, "MID_DepositoryMenu_TotalPrice", 0, v43);
+  v16 = GameRoutine_a4dbe0(v15, "MID_DepositoryMenu_TotalPrice", 0, v43_.v43);
   if (v16 != 0) {
     v17 = v16;
     v18 = ui_LayoutAccessor_FindTextBox(a1 + 848, "T_CostTitle");

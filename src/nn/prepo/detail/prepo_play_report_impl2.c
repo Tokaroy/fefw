@@ -34,26 +34,28 @@ __int64 nn_prepo_detail_PlayReportImpl_Save_5a9830(void* this_)
   unsigned int v6;
   unsigned int v7;
   _QWORD v9[2];
-  _QWORD v10[2];
-  __int64 v11;
+  struct {
+    _QWORD v10[2];
+    __int64 v11;
+  } v10_;
 
   if (!SdkRoutine_5a9900()) {
     return 0;
   }
-  v11 = 0;
-  if ((nn_srepo_detail_VerifyEventId_plt(&v11, this_) & 1) == 0) {
+  v10_.v11 = 0;
+  if ((nn_srepo_detail_VerifyEventId_plt(&v10_.v11, this_) & 1) == 0) {
     return 2689;
   }
   v2 = nn_prepo_detail_ShimLibraryGlobal_GetSession_plt(SdkData_e88e58);
-  v10[0] = this_;
-  v10[1] = v11 + 1;
+  v10_.v10[0] = this_;
+  v10_.v10[1] = v10_.v11 + 1;
   v4 = *((_QWORD*)this_ + 7);
   v3 = (char*)this_ + 56;
   v5 = (unsigned __int8)*(v3 - 24);
   v9[0] = *((_QWORD*)v3 - 2);
   v9[1] = v4;
   v6 = (*(__int64 (**)(__int64, _QWORD*, _QWORD*, _QWORD, __int64))(
-      *(_QWORD*)v2 + 80LL))(v2, v10, v9, 0, v5);
+      *(_QWORD*)v2 + 80LL))(v2, v10_.v10, v9, 0, v5);
   v7 = nn_prepo_detail_HandleSaveResult_plt(v6);
   nn_srepo_detail_ReportGenerator_Initialize_plt(v3, *((_QWORD*)v3 - 2),
                                                  *((_QWORD*)v3 - 1));
@@ -69,26 +71,28 @@ __int64 nn_prepo_detail_PlayReportImpl_Save_5a9a20(__int64 a1, __int64 a2)
   unsigned int v8;
   unsigned int v9;
   _QWORD v11[2];
-  _QWORD v12[2];
-  __int64 v13;
+  struct {
+    _QWORD v12[2];
+    __int64 v13;
+  } v12_;
 
   if (!SdkRoutine_5a9900()) {
     return 0;
   }
-  v13 = 0;
-  if ((nn_srepo_detail_VerifyEventId_plt(&v13, a1) & 1) == 0) {
+  v12_.v13 = 0;
+  if ((nn_srepo_detail_VerifyEventId_plt(&v12_.v13, a1) & 1) == 0) {
     return 2689;
   }
   v4 = nn_prepo_detail_ShimLibraryGlobal_GetSession_plt(SdkData_e88e58);
-  v12[0] = a1;
-  v12[1] = v13 + 1;
+  v12_.v12[0] = a1;
+  v12_.v12[1] = v12_.v13 + 1;
   v6 = *(_QWORD*)(a1 + 56);
   v5 = a1 + 56;
   v7 = *(unsigned __int8*)(v5 - 24);
   v11[0] = *(_QWORD*)(v5 - 16);
   v11[1] = v6;
   v8 = (*(__int64 (**)(__int64, __int64, _QWORD*, _QWORD*, _QWORD, __int64))(
-      *(_QWORD*)v4 + 88LL))(v4, a2, v12, v11, 0, v7);
+      *(_QWORD*)v4 + 88LL))(v4, a2, v12_.v12, v11, 0, v7);
   v9 = nn_prepo_detail_HandleSaveResult_plt(v8);
   nn_srepo_detail_ReportGenerator_Initialize_plt(v5, *(_QWORD*)(v5 - 16),
                                                  *(_QWORD*)(v5 - 8));

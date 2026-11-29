@@ -3394,8 +3394,10 @@ __attribute__((swiftcall)) void HubDisposFileReader_c9bf60(PSEUDO_X8 x8_,
   __int64 i;
   __int64 v28;
   __int64 v29;
-  _QWORD v31[2];
-  __int64 v32;
+  struct {
+    _QWORD v31[2];
+    __int64 v32;
+  } v31_;
 
   v6 = *a3;
   v5 = a3[1];
@@ -3411,23 +3413,23 @@ __attribute__((swiftcall)) void HubDisposFileReader_c9bf60(PSEUDO_X8 x8_,
     v11 = 0;
     do {
       if ((*(_BYTE*)v6 & 1) != 0) {
-        fw_text_String_CopyTerminated(v31, v6[2], v6[1]);
+        fw_text_String_CopyTerminated(v31_.v31, v6[2], v6[1]);
       }
       else {
         v12 = *v6;
         v13 = v6[2];
-        v31[1] = v6[1];
-        v32 = v13;
-        v31[0] = v12;
+        v31_.v31[1] = v6[1];
+        v31_.v32 = v13;
+        v31_.v31[0] = v12;
       }
-      result = GameRoutine_c9c1d0(v31);
+      result = GameRoutine_c9c1d0(v31_.v31);
       v14 = result;
-      if ((v31[0] & 1) != 0 && v32 != 0) {
+      if ((v31_.v31[0] & 1) != 0 && v31_.v32 != 0) {
         v15 = 128;
         if (*(_QWORD*)(*v8 + 200LL) == 0) {
           v15 = 56;
         }
-        result = nn_mem_StandardAllocator_Free_alt1(*v8 + v15, v32);
+        result = nn_mem_StandardAllocator_Free_alt1(*v8 + v15, v31_.v32);
       }
       if ((unsigned __int64)v10 < v11) {
         *(_DWORD*)v10 = v14;

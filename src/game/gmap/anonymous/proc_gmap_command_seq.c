@@ -6,7 +6,7 @@ __int64 BladeResonance_14b7950(void);
 __int64 GameManager_a2d080(_QWORD);
 __int64 GameManager_a2f660(_QWORD);
 __int64 GameRoutine_13150c0(_QWORD);
-__int64 GameRoutine_14cced0(void);
+__int64 GameRoutine_14cced0(__int64);
 __int64 GameRoutine_1522300(_QWORD, _QWORD);
 __int64 GameRoutine_1522780(_QWORD);
 __int64 GameRoutine_152c1d0(_QWORD);
@@ -19,7 +19,7 @@ __int64 GameRoutine_16f9d60(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_175b880(_QWORD);
 __int64 GameRoutine_175bde0(_QWORD);
 __int64 GameRoutine_176b750(_QWORD, _QWORD);
-__int64 GameRoutine_17b8dd0(void);
+__int64 GameRoutine_17b8dd0(__int64);
 __int64 GameRoutine_17b8e80(_QWORD, _QWORD);
 __int64 GameRoutine_17b8f40(_QWORD, _QWORD);
 __int64 GameRoutine_17bcf90(_QWORD);
@@ -48,6 +48,7 @@ __int64 game_gmap_BanquetManager_CommitReliance(_QWORD, _QWORD);
 __int64 game_gmap_SpotMgr_GetCurrentSpot(_QWORD, _QWORD);
 __int64 game_menu_Dialog__CreateBind_game_menu_Dialog(_QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
+extern __int64 GameData_2264c50;
 extern _UNKNOWN GameData_1a925e2;
 extern _UNKNOWN GameData_1ab95e2;
 extern _UNKNOWN GameData_1abd682;
@@ -128,7 +129,7 @@ __int64 ProcGmapCommandSeq_14b3530();
 __int64 ProcGmapCommandSeq_14b35f0(__int64 a1);
 __int64 ProcGmapCommandSeq_14b3660(__int64 result);
 __int64 ProcGmapCommandSeq_14b3a20(__int64 result);
-void ProcGmapCommandSeq_14b3ab0();
+void ProcGmapCommandSeq_14b3ab0(__int64 a1);
 void ProcGmapCommandSeq_14b3b50();
 __int64 ProcGmapCommandSeq_14b3f90(__int64 a1);
 __int64 ProcGmapCommandSeq_14b4020(__int64 result, __int64 a2);
@@ -217,7 +218,7 @@ __int64 GameRoutine_1779bf0(_QWORD, _QWORD, _QWORD);
 __int64 LegionPool_937620(_QWORD, _QWORD, _QWORD);
 __int64 Spot_132ad00(_QWORD, _QWORD);
 __int64 Spot_132adf0(_QWORD);
-__int64 game_1514470(void);
+__int64 game_1514470(__int64);
 extern _UNKNOWN GameData_1ae356b;
 extern _UNKNOWN GameData_1ae7357;
 extern _UNKNOWN GameData_1aeebf6;
@@ -406,11 +407,13 @@ void game_gmap_anonymous_ProcGmapCommandSeq_ExecuteStay()
     __int64 v30;
     __int64 v31;
   } v29_;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 (**v32)();
     __int64* v33;
     char gap64_[16];
     unsigned __int64* v34;
+    char gap40_[160];
   } v32_;
 
   v29_.v30 = 0;
@@ -1062,8 +1065,10 @@ _QWORD* ProcGmapCommandSeq_14b1080()
   unsigned __int64 v9;
   __int64 v10;
   __int64 v11;
-  unsigned __int64 v12[2];
-  __int64 v13;
+  struct {
+    unsigned __int64 v12[2];
+    __int64 v13;
+  } v12_;
 
   v0 = *(_QWORD*)(GameData_21c96e8 + 8);
   v1 = *(_DWORD*)(v0 + 56);
@@ -1103,14 +1108,14 @@ LABEL_12:
     v10 = game_TransporterConst_List_instance__ptr[0];
     do {
       v11 = *(_QWORD*)(v8[5] + 8 * v9);
-      v13 = 0;
-      v12[1] = v11;
-      v12[0] = game_HashString_alt1(v11);
-      UnitItem_6e8800((__int64)&v13, v12);
-      result = X8CALL_X0(
-          void*,
-          TransporterConst_89b3d0((void*)(v12), *(_QWORD*)(*(_QWORD*)v10 + 8LL),
-                                  &v13, *(unsigned __int8*)(v8[7] + v9++)));
+      v12_.v13 = 0;
+      v12_.v12[1] = v11;
+      v12_.v12[0] = game_HashString_alt1(v11);
+      UnitItem_6e8800((__int64)&v12_.v13, v12_.v12);
+      result = X8CALL_X0(void*,
+                         TransporterConst_89b3d0(
+                             (void*)(v12_.v12), *(_QWORD*)(*(_QWORD*)v10 + 8LL),
+                             &v12_.v13, *(unsigned __int8*)(v8[7] + v9++)));
     } while (v9 < *((unsigned __int16*)v8 + 16));
   }
   return result;
@@ -1405,12 +1410,15 @@ void ProcGmapCommandSeq_14b1600()
 __int64 ProcGmapCommandSeq_14b1640(__int64 a1)
 {
   __int64 result;
-  char v3;
+  struct {
+    char v3;
+    char gap1_[7];
+  } v3_;
 
   result = GameRoutine_1536e70(3);
   if ((result & 1) != 0) {
-    GameRoutine_887920(&v3, &GameData_1a925e2);
-    return GameRoutine_162aea0(a1, &v3);
+    GameRoutine_887920(&v3_.v3, &GameData_1a925e2);
+    return GameRoutine_162aea0(a1, &v3_.v3);
   }
   return result;
 }
@@ -1763,26 +1771,28 @@ __int64 ProcGmapCommandSeq_14b1d80(__int64 a1)
 {
   __int64 result;
   __int64 v2;
-  _BYTE v3[32];
-  _BYTE* v4;
+  struct {
+    _BYTE v3[32];
+    _BYTE* v4;
+  } v3_;
   const char* v5;
 
   v5 = "MID_Gmap_CorpsDelete_Message";
   result = game_menu_Dialog__CreateBind_game_menu_Dialog(a1, &v5);
   if (result != 0) {
-    v4 = nullptr;
-    GameRoutine_6680e0(v3, result + 1248);
-    result = (__int64)v4;
-    if (v4 == v3) {
+    v3_.v4 = nullptr;
+    GameRoutine_6680e0(v3_.v3, result + 1248);
+    result = (__int64)v3_.v4;
+    if (v3_.v4 == v3_.v3) {
       v2 = 32;
     }
     else {
-      if (v4 == nullptr) {
+      if (v3_.v4 == nullptr) {
         return result;
       }
       v2 = 40;
     }
-    return (*(__int64 (**)(void*))(*(_QWORD*)v4 + v2))((void*)v4);
+    return (*(__int64 (**)(void*))(*(_QWORD*)v3_.v4 + v2))((void*)v3_.v4);
   }
   return result;
 }
@@ -1866,8 +1876,15 @@ __int64 ProcGmapCommandSeq_14b1ee0()
   __int64 v26;
   char v27;
   __int64 v28;
-  __int64 result;
-  __int64 v31;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    __int64 result;
+    char gap8_[8];
+  } result_;
+  struct {
+    __int64 v31;
+    char gap8_[4];
+  } v31_;
   _BYTE v32[200];
 
   v0 = *(_QWORD*)(GameData_21c96e8 + 8);
@@ -1964,11 +1981,11 @@ LABEL_22:
     *(_DWORD*)(v28 + 64) = 0;
   }
   snd_Fade_Fade_10c830_alt1(v32, 0.0f);
-  snd_play_ff2d0_alt1((void*)(&v31), "SE_EVT_Catching_Setup",
+  snd_play_ff2d0_alt1((void*)(&v31_.v31), "SE_EVT_Catching_Setup",
                       "SE_EVT_Catching_Setup", v32, 0, 65537, 0, 0.0f, 1.0f);
-  result = snd_Fade_Destroy_Fade_alt1(v32);
+  result_.result = snd_Fade_Destroy_Fade_alt1(v32);
   *(_BYTE*)(*(_QWORD*)(*GameData_212d728[0] + 8) + 5835LL) = 1;
-  return result;
+  return result_.result;
 }
 
 __int64 ProcGmapCommandSeq_14b2100(__int64 result)
@@ -2036,7 +2053,7 @@ LABEL_9:
   v15 = (unsigned __int8)Impl_13261c0(*v6);
   result = *(_QWORD*)(v14 + 152);
   if (v15 == 6 && result != 0) {
-    result = game_1514470();
+    result = game_1514470(result);
     if (result != 0 && *GameData_212d460[0] == 0) {
       v18 = result;
       v19 = fw_memory_HeapManager_Allocate(
@@ -2294,7 +2311,11 @@ __int64 ProcGmapCommandSeq_14b26e0()
   __int64 v23;
   __int64 v24;
   __int64 v25;
-  __int64 v27;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    __int64 v27;
+    char gap8_[8];
+  } v27_;
   _BYTE v28[200];
 
   v0 = *(_QWORD*)(GameData_21c96e8 + 8);
@@ -2389,7 +2410,7 @@ LABEL_25:
   }
   Spot_132ad00(*(_QWORD*)v19, *(_QWORD*)(*GameData_2130e70 + 32));
   snd_Fade_Fade_10c830_alt1(v28, 0.0f);
-  snd_play_ff2d0_alt1((void*)(&v27), "SE_EVT_Cultivation_Plant",
+  snd_play_ff2d0_alt1((void*)(&v27_.v27), "SE_EVT_Cultivation_Plant",
                       "SE_EVT_Cultivation_Plant", v28, 0, 65537, 0, 0.0f, 1.0f);
   return snd_Fade_Destroy_Fade_alt1(v28);
 }
@@ -2460,7 +2481,11 @@ __int64 ProcGmapCommandSeq_14b2a00()
   __int64 v10;
   __int64* v11;
   __int64 v12;
-  __int64 v14;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    __int64 v14;
+    char gap8_[8];
+  } v14_;
   _BYTE v15[200];
 
   v0 = *(_QWORD*)(GameData_21c96e8 + 8);
@@ -2512,7 +2537,7 @@ LABEL_8:
   (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(v12 + 280) + 160LL))(
       *(_QWORD*)(v12 + 280), *(_QWORD*)(*GameData_2130e70 + 32));
   snd_Fade_Fade_10c830_alt1(v15, 0.0f);
-  snd_play_ff2d0_alt1((void*)(&v14), "SE_EVT_Cultivation_Fertilizer",
+  snd_play_ff2d0_alt1((void*)(&v14_.v14), "SE_EVT_Cultivation_Fertilizer",
                       "SE_EVT_Cultivation_Fertilizer", v15, 0, 65537, 0, 0.0f,
                       1.0f);
   return snd_Fade_Destroy_Fade_alt1(v15);
@@ -2833,8 +2858,15 @@ __int64 ProcGmapCommandSeq_14b30c0()
   __int64 v10;
   __int64* v11;
   __int64 v12;
-  __int64 result;
-  __int64 v14;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    __int64 result;
+    char gap8_[8];
+  } result_;
+  struct {
+    __int64 v14;
+    char gap8_[4];
+  } v14_;
   _QWORD v15[25];
 
   v0 = *(_QWORD*)(GameData_21c96e8 + 8);
@@ -2881,23 +2913,23 @@ LABEL_8:
   LegionPool_937620(*(_QWORD*)(GameData_21f4280 + 8), *v4,
                     *(unsigned int*)(*GameData_2130e70 + 40));
   snd_Fade_Fade_10c830_alt1(v15, 0.0f);
-  snd_play_ff2d0_alt1((void*)(&v14), "SE_EVT_Legion_Send", "SE_EVT_Legion_Send",
-                      v15, 0, 65537, 0, 0.0f, 1.0f);
+  snd_play_ff2d0_alt1((void*)(&v14_.v14), "SE_EVT_Legion_Send",
+                      "SE_EVT_Legion_Send", v15, 0, 65537, 0, 0.0f, 1.0f);
   snd_Fade_Destroy_Fade_alt1(v15);
-  result = Spot_132adf0(v12);
+  result_.result = Spot_132adf0(v12);
   if (((*(_BYTE*)(v12 + 178) & 4) == 0 || game_GameModeData_instance_ == 0 ||
        *(_DWORD*)(game_GameModeData_instance_ + 60) != 3) &&
       ((unsigned __int8)Impl_13261c0(v12) == 5 ||
-       (unsigned __int8)(result = Impl_13261c0(v12)) == 9)) {
+       (unsigned __int8)(result_.result = Impl_13261c0(v12)) == 9)) {
     v15[1] = &GameData_1ae7357;
-    result = game_HashString(&GameData_1ae7357);
-    v15[0] = result;
+    result_.result = game_HashString(&GameData_1ae7357);
+    v15[0] = result_.result;
     if (game_GameModeData_instance_ != 0) {
       return GameVariable_828dc0(*(_QWORD*)(game_GameModeData_instance_ + 48),
                                  v15, 1);
     }
   }
-  return result;
+  return result_.result;
 }
 
 __int64 ProcGmapCommandSeq_14b3280(__int64 result, __int64 a2)
@@ -3332,7 +3364,7 @@ __int64 ProcGmapCommandSeq_14b3a20(__int64 result)
   return result;
 }
 
-void ProcGmapCommandSeq_14b3ab0()
+void ProcGmapCommandSeq_14b3ab0(__int64 a1)
 {
   _QWORD* v0;
   __int64 v1;
@@ -3340,7 +3372,7 @@ void ProcGmapCommandSeq_14b3ab0()
 
   v0 = *(_QWORD**)(GameData_21f1620 + 8);
   if (v0[2] != 0) {
-    GameRoutine_14cced0();
+    GameRoutine_14cced0(a1);
     if (game_GameModeData_instance_ != 0) {
       v1 = *(_QWORD*)(game_GameModeData_instance_ + 24);
       if (v1 != 0 && *(_QWORD*)(*v0 + 120LL) == *(_QWORD*)(v1 + 200)) {
@@ -3348,7 +3380,7 @@ void ProcGmapCommandSeq_14b3ab0()
         v2[0] = game_HashString(&GameData_1aeeeee);
         game_VariableManager_SetFlag(v2, 0);
         if (game_hub_ProgressEventView_instance_ != 0) {
-          GameRoutine_17b8dd0();
+          GameRoutine_17b8dd0(GameData_2264c50);
         }
       }
     }

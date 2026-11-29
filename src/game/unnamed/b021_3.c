@@ -1070,16 +1070,18 @@ __int64 GameHr_1670c60(__int64 a1, char a2, char a3)
   _QWORD* v13;
   _QWORD* v14;
   __int64 v15;
-  __int64 v17;
-  __int64 v18;
+  struct {
+    __int64 v17;
+    __int64 v18;
+  } v17_;
   int v19;
 
   v6 = GameRoutine_651b90(*(_QWORD*)GameData_212bf68, 1088, 16, 0);
-  v17 = 0;
-  v18 = 0;
-  GameRoutine_16dcd30(v6, "ConfigMenu", &v17, 0);
+  v17_.v17 = 0;
+  v17_.v18 = 0;
+  GameRoutine_16dcd30(v6, "ConfigMenu", &v17_.v17, 0);
   v7 = GameData_212d6a8;
-  v8 = v18;
+  v8 = v17_.v18;
   *(_QWORD*)v6 = GameData_212d6a8 + 2;
   *(_QWORD*)(v6 + 176) = v7 + 143;
   *(_QWORD*)(v6 + 1056) = v7 + 169;
@@ -1161,16 +1163,18 @@ __int64 GameHr_1670ea0(__int64 a1)
   __int64 v21;
   __int64 v22;
   int v23;
-  __int64 v24;
-  __int64 v25;
+  struct {
+    __int64 v24;
+    __int64 v25;
+  } v24_;
   int v26;
 
   v2 = GameRoutine_651b90(*(_QWORD*)GameData_212bf68, 1088, 16, 0);
-  v24 = 0;
-  v25 = 0;
-  GameRoutine_16dcd30(v2, "ConfigMenu", &v24, 0);
+  v24_.v24 = 0;
+  v24_.v25 = 0;
+  GameRoutine_16dcd30(v2, "ConfigMenu", &v24_.v24, 0);
   v3 = GameData_212d6a8;
-  v4 = v25;
+  v4 = v24_.v25;
   *(_QWORD*)v2 = GameData_212d6a8 + 2;
   *(_QWORD*)(v2 + 176) = v3 + 143;
   *(_QWORD*)(v2 + 1056) = v3 + 169;

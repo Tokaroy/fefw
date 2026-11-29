@@ -197,6 +197,7 @@ __int64 nvidia_638a20(__int64* a1, unsigned __int64 a2);
 
 __int64 nvidia_632740(__int64 a1, __int64 a2)
 {
+  unsigned __int64 v41;
   __int64 v2;
   int v5;
   int v6;
@@ -232,8 +233,10 @@ __int64 nvidia_632740(__int64 a1, __int64 a2)
   int v36;
   unsigned int v37;
   char v38;
-  __int64 v39;
-  __int64 v40;
+  struct {
+    __int64 v39;
+    __int64 v40;
+  } v39_;
 
   v2 = *(_QWORD*)(a1 + 96);
   v5 = 0;
@@ -377,13 +380,13 @@ LABEL_39:
   }
   if (*(_DWORD*)(v15 + 320) >= 0x20u) {
     v17 = *(_QWORD*)(a1 + 56);
-    LODWORD(v39) = v8;
+    LODWORD(v39_.v39) = v8;
     if (*(_DWORD*)(v17 + 40) < 0x20u) {
       v21 = 2;
     }
     else {
       v18 = result;
-      v19 = nvidia_644da0(*(unsigned int*)(a1 + 48), 1074022432, &v39, 4);
+      v19 = nvidia_644da0(*(unsigned int*)(a1 + 48), 1074022432, &v39_.v39, 4);
       if (v19 == 0) {
         result = v18;
         goto LABEL_46;
@@ -405,11 +408,11 @@ LABEL_46:
     return result;
   }
   v22 = *(_QWORD*)(a1 + 96);
-  LODWORD(v39) = *(_DWORD*)(a1 + 48);
+  LODWORD(v39_.v39) = *(_DWORD*)(a1 + 48);
   if (*(_DWORD*)(*(_QWORD*)(v22 + 32) + 32LL) == 0) {
     return 2;
   }
-  result = nvidia_644da0(*(unsigned int*)(v22 + 24), 1074020609, &v39, 4);
+  result = nvidia_644da0(*(unsigned int*)(v22 + 24), 1074020609, &v39_.v39, 4);
   if ((_DWORD)result != 0) {
     return result;
   }
@@ -423,9 +426,9 @@ LABEL_46:
   }
   if (*(_BYTE*)(a1 + 116) == 1) {
     v24 = *(_QWORD*)a1;
-    LOBYTE(v39) = 0;
+    LOBYTE(v39_.v39) = 0;
     result = (*(__int64 (**)(__int64, __int64, __int64*))(v24 + 136))(
-        a1, 0xFFFFFFFFLL, &v39);
+        a1, 0xFFFFFFFFLL, &v39_.v39);
     if ((_DWORD)result != 0) {
       return result;
     }
@@ -438,31 +441,33 @@ LABEL_46:
   if ((*(_BYTE*)(v25 + 363) & 0x10) != 0 && (SdkData_10406d0 & 1) == 0 &&
       (*(_BYTE*)(a1 + 93) & 1) != 0) {
     v26 = *(_QWORD*)(a1 + 56);
-    v39 = 0;
-    v40 = 0;
+    v39_.v39 = 0;
+    v39_.v40 = 0;
     if (*(_DWORD*)(v26 + 40) < 0x1Eu) {
       return 2;
     }
-    result = nvidia_644da0(*(unsigned int*)(a1 + 48), 3222292510LL, &v39, 16);
+    result =
+        nvidia_644da0(*(unsigned int*)(a1 + 48), 3222292510LL, &v39_.v39, 16);
     if ((_DWORD)result != 0) {
       return result;
     }
-    v27 = v39;
-    *(_QWORD*)(a1 + 152) = v40;
+    v27 = v39_.v39;
+    *(_QWORD*)(a1 + 152) = v39_.v40;
     if (*(_DWORD*)(v25 + 312) >= 0xBu &&
         (*(_QWORD*)(v25 + 360) & 0x4000000) != 0) {
       *(_QWORD*)(a1 + 160) = v27;
     }
   }
   v28 = *(_DWORD*)(a1 + 108);
-  v39 = 0;
-  v40 = 3735928559LL;
+  v39_.v39 = 0;
+  v39_.v40 = 3735928559LL;
   v29 = *(_QWORD*)(a1 + 56);
-  LODWORD(v39) = v28;
+  LODWORD(v39_.v39) = v28;
   if (*(_DWORD*)(v29 + 40) < 9u) {
     return 2;
   }
-  result = nvidia_644da0(*(unsigned int*)(a1 + 48), 3222292489LL, &v39, 16);
+  result =
+      nvidia_644da0(*(unsigned int*)(a1 + 48), 3222292489LL, &v39_.v39, 16);
   if ((_DWORD)result != 0) {
     return result;
   }
@@ -475,28 +480,28 @@ LABEL_46:
   }
   if (*(_DWORD*)(*(_QWORD*)(a1 + 8) + 320LL) >= 0x14u) {
     v31 = *(_QWORD*)(a1 + 56);
-    v39 = a1;
+    v39_.v39 = a1;
     if (*(_DWORD*)(v31 + 40) <= 0x13u) {
       return 2;
     }
-    result = nvidia_644da0(*(unsigned int*)(a1 + 48), 1074284308, &v39, 8);
+    result = nvidia_644da0(*(unsigned int*)(a1 + 48), 1074284308, &v39_.v39, 8);
     if ((_DWORD)result != 0) {
       return result;
     }
   }
   v32 = *(_QWORD*)(a1 + 8);
-  LOBYTE(v39) = 0;
+  LOBYTE(v39_.v39) = 0;
   v33 = (*(__int64 (**)(__int64))(*(_QWORD*)v32 + 40LL))(v32);
-  if ((*(unsigned int*)(v33 + 748) *
-           (unsigned __int64)(0x3E8u % *(_DWORD*)(v33 + 744)) /
-           *(unsigned int*)(v33 + 744) +
-       *(unsigned int*)(v33 + 748) *
-           (unsigned __int64)(0x3E8u / *(_DWORD*)(v33 + 744))) >>
-          32 !=
-      0) {
+  v41 = *(unsigned int*)(v33 + 748) *
+            (unsigned __int64)(0x3E8u % *(_DWORD*)(v33 + 744)) /
+            *(unsigned int*)(v33 + 744) +
+        *(unsigned int*)(v33 + 748) *
+            (unsigned __int64)(0x3E8u / *(_DWORD*)(v33 + 744));
+  if (v41 >> 32 != 0) {
     return 11;
   }
-  result = (*(__int64 (**)(__int64))(*(_QWORD*)a1 + 128LL))(a1);
+  result = (*(__int64 (**)(__int64, unsigned __int64, __int64*))(
+      *(_QWORD*)a1 + 128LL))(a1, v41, &v39_.v39);
   if ((_DWORD)result == 0) {
     if (*(_QWORD*)(a1 + 72) == 0 &&
         *(_BYTE*)(*(__int64 (**)(__int64))(*(_QWORD*)a1 + 32LL))(a1) == 1) {
@@ -506,9 +511,9 @@ LABEL_46:
         v35 =
             *(_DWORD*)((*(__int64 (**)(__int64))(*(_QWORD*)a1 + 32LL))(a1) + 4);
         if (v35 <= 2) {
-          LODWORD(v39) = 50 * v35 + 50;
+          LODWORD(v39_.v39) = 50 * v35 + 50;
           if (*(_DWORD*)(*(_QWORD*)(a1 + 56) + 40LL) >= 0xDu) {
-            nvidia_644da0(*(unsigned int*)(a1 + 48), 1074022413, &v39, 4);
+            nvidia_644da0(*(unsigned int*)(a1 + 48), 1074022413, &v39_.v39, 4);
           }
         }
       }
@@ -637,19 +642,21 @@ __int64 nvidia_632d00(__int64* a1, _QWORD* a2)
 __int64 nvidia_632e80(__int64 a1, __int64 a2, int a3)
 {
   __int64 v3;
-  __int64 v5;
-  int v6;
+  struct {
+    __int64 v5;
+    int v6;
+  } v5_;
   int v7;
 
   v3 = *(_QWORD*)(a1 + 56);
-  v5 = a2;
+  v5_.v5 = a2;
   v7 = 0;
-  v6 = a3;
+  v5_.v6 = a3;
   if (*(_DWORD*)(v3 + 40) < 0xBu) {
     return 2;
   }
   else {
-    return nvidia_644da0(*(unsigned int*)(a1 + 48), 3222292491LL, &v5, 16);
+    return nvidia_644da0(*(unsigned int*)(a1 + 48), 3222292491LL, &v5_.v5, 16);
   }
 }
 
@@ -1590,8 +1597,10 @@ __int64 nvidia_634fa0(__int64 a1)
   __int64 v9;
   __int64 v10;
   __int64 v11;
-  __int64 v12;
-  int v13;
+  struct {
+    __int64 v12;
+    int v13;
+  } v12_;
   int v14;
   __int64 v15;
   int v16;
@@ -1608,14 +1617,14 @@ __int64 nvidia_634fa0(__int64 a1)
       *(_QWORD*)(a1 + 8));
   v15 = 0;
   v16 = 0;
-  v12 = 0;
+  v12_.v12 = 0;
   v14 = 0;
-  v13 = -1;
+  v12_.v13 = -1;
   v17 = -1;
   v18 = 0;
   v3 = *(_QWORD*)(*(_QWORD*)(a1 + 8) + 360LL);
   LOBYTE(v18) = 1;
-  BYTE4(v12) = 1;
+  BYTE4(v12_.v12) = 1;
   v4 = *(unsigned int*)(a1 + 208);
   if ((((v3 & 0x100000) == 0) | *SdkData_e89a18 & 1) != 0) {
     v5 = 2;
@@ -1627,7 +1636,7 @@ __int64 nvidia_634fa0(__int64 a1)
   v6 = (*(__int64 (**)(__int64, __int64))(*(_QWORD*)v2 + 24LL))(v2, v4);
   result = (*(__int64 (**)(_QWORD, __int64, __int64, __int64, __int64*,
                            __int64))(**(_QWORD**)(a1 + 8) + 80LL))(
-      *(_QWORD*)(a1 + 8), 2, v6, 2304, &v12, a1 + 196);
+      *(_QWORD*)(a1 + 8), 2, v6, 2304, &v12_.v12, a1 + 196);
   if ((_DWORD)result == 0) {
     result = NvRmMemMap_plt(*(unsigned int*)(a1 + 196), 0, v6, 3, a1 + 232);
     if ((_DWORD)result == 0) {
@@ -1638,7 +1647,7 @@ __int64 nvidia_634fa0(__int64 a1)
       v11 = v9 + *SdkData_e89a40 - 1;
       result = (*(__int64 (**)(_QWORD, __int64, __int64, __int64, __int64*,
                                __int64))(**(_QWORD**)(a1 + 8) + 80LL))(
-          *(_QWORD*)(a1 + 8), 2, v11 & v10, 2304, &v12, a1 + 200);
+          *(_QWORD*)(a1 + 8), 2, v11 & v10, 2304, &v12_.v12, a1 + 200);
       if ((_DWORD)result == 0) {
         return NvRmMemMap_plt(*(unsigned int*)(a1 + 200), 0, v11 & v10, 3,
                               a1 + 224);
@@ -1983,29 +1992,31 @@ __int64 nvidia_635be0(__int64 a1, __int64* a2)
   int v49;
   _DWORD* v50;
   unsigned __int64 v51;
-  __int64 v52;
-  __int64 v53;
-  __int64 v54;
+  struct {
+    __int64 v52;
+    __int64 v53;
+    __int64 v54;
+  } v52_;
 
-  v53 = 0;
-  v54 = 0;
-  v52 = 0;
-  v3 = nvidia_638760_alt1(a1, &v52);
+  v52_.v53 = 0;
+  v52_.v54 = 0;
+  v52_.v52 = 0;
+  v3 = nvidia_638760_alt1(a1, &v52_.v52);
   if (v3 == 0) {
-    v4 = v53;
-    if (v53 != 0) {
+    v4 = v52_.v53;
+    if (v52_.v53 != 0) {
       v5 = a2[1];
       if (v5 == 0) {
         goto LABEL_23;
       }
-      v6 = v52;
+      v6 = v52_.v52;
       v7 = (_DWORD*)*a2;
       if ((*SdkData_e89a90 & 1) != 0) {
-        if (v53 == 1) {
+        if (v52_.v53 == 1) {
           v37 = 0;
         }
         else {
-          v43 = v53 & 0xFFFFFFFFFFFFFFFELL;
+          v43 = v52_.v53 & 0xFFFFFFFFFFFFFFFELL;
           v37 = 0;
           do {
             v44 = (_DWORD*)(v6 + 16 * v37);
@@ -2060,11 +2071,11 @@ __int64 nvidia_635be0(__int64 a1, __int64* a2)
         }
       }
       else {
-        if (v53 == 1) {
+        if (v52_.v53 == 1) {
           v8 = 0;
         }
         else {
-          v25 = v53 & 0xFFFFFFFFFFFFFFFELL;
+          v25 = v52_.v53 & 0xFFFFFFFFFFFFFFFELL;
           v8 = 0;
           do {
             v26 = (unsigned int*)(v6 + 16 * v8);
@@ -2157,8 +2168,8 @@ __int64 nvidia_635be0(__int64 a1, __int64* a2)
     nvidia_628d40(a2, v16);
     v3 = 0;
   }
-  nvidia_624080(&v52, 0);
-  NvOsFree_plt(v52);
+  nvidia_624080(&v52_.v52, 0);
+  NvOsFree_plt(v52_.v52);
   return v3;
 }
 
@@ -2684,23 +2695,25 @@ __int64 nvidia_636960(_QWORD* a1, __int64 a2, __int64 a3, int a4, __int64 a5,
   __int64 v9;
   unsigned int v10;
   unsigned int v11;
-  _QWORD v13[4];
-  int v14;
+  struct {
+    _QWORD v13[4];
+    int v14;
+  } v13_;
   int v15;
   __int64 v16[3];
 
   v7 = a1[181];
   v8 = a1[182];
   memset(v16, 0, sizeof(v16));
-  v13[0] = v7;
-  v13[1] = v8;
+  v13_.v13[0] = v7;
+  v13_.v13[1] = v8;
   v9 = a1[184];
-  v13[2] = a1[183];
-  v13[3] = v9;
+  v13_.v13[2] = a1[183];
+  v13_.v13[3] = v9;
   LODWORD(v7) = *a7;
-  v14 = a4;
+  v13_.v14 = a4;
   v15 = v7;
-  v10 = nvidia_62ed90((__int64)v13, v16);
+  v10 = nvidia_62ed90((__int64)v13_.v13, v16);
   if (v10 != 0) {
     v11 = v10;
   }
@@ -3521,6 +3534,7 @@ __int64 nvidia_637ba0(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
     char gap56_[3016];
     __int64 v27[4];
     _QWORD v28[2];
+    char gap3120_[16];
   } f_;
   __int64 v29;
 
@@ -3663,17 +3677,21 @@ __int64 nvidia_638160(__int64 a1, __int64* a2, unsigned int a3, int* a4)
   unsigned int v17;
   __int64 v18;
   _QWORD v21[2];
-  __int64 v22;
-  __int64 v23;
-  __int64 v24;
-  _QWORD v25[2];
-  _QWORD v26[4];
+  struct {
+    __int64 v22;
+    __int64 v23;
+    __int64 v24;
+  } v22_;
+  struct {
+    _QWORD v25[2];
+    _QWORD v26[4];
+  } v25_;
 
-  v22 = 0;
-  v23 = 0;
-  v24 = 0;
+  v22_.v22 = 0;
+  v22_.v23 = 0;
+  v22_.v24 = 0;
   v8 = a3;
-  v9 = nvidia_624a40(&v22, a3);
+  v9 = nvidia_624a40(&v22_.v22, a3);
   if (v9 != 0) {
     goto LABEL_21;
   }
@@ -3684,9 +3702,9 @@ __int64 nvidia_638160(__int64 a1, __int64* a2, unsigned int a3, int* a4)
   do {
     v11 = *a2++;
     v12 = *(unsigned __int8*)(v11 + 93);
-    LODWORD(v26[0]) = *(_DWORD*)(v11 + 48);
+    LODWORD(v25_.v26[0]) = *(_DWORD*)(v11 + 48);
     if (v12 == 1) {
-      v13 = nvidia_626630(&v22, v26);
+      v13 = nvidia_626630(&v22_.v22, v25_.v26);
       v14 = v10 != 0 ? v10 : v13;
       if (v13 != 0) {
         v10 = v14;
@@ -3709,18 +3727,18 @@ __int64 nvidia_638160(__int64 a1, __int64* a2, unsigned int a3, int* a4)
       HIDWORD(v21[0]) = v15;
     }
     LODWORD(v21[0]) = a3;
-    v26[0] = v21;
-    v26[1] = 16;
-    v25[0] = v21;
-    v25[1] = 16;
-    v26[2] = v22;
-    v26[3] = 4 * v23;
+    v25_.v26[0] = v21;
+    v25_.v26[1] = 16;
+    v25_.v25[0] = v21;
+    v25_.v25[1] = 16;
+    v25_.v26[2] = v22_.v22;
+    v25_.v26[3] = 4 * v22_.v23;
     v16 = *(_QWORD*)(a1 + 928);
     v17 = *(_DWORD*)(v16 + 52);
     v18 = *(_QWORD*)(v16 + 80) & 0x1000000LL;
     if (v17 >= 0x1E && v18 != 0) {
-      v9 = nvidia_644cf0_alt1(*(unsigned int*)(a1 + 920), 3222292254LL, v26, 2,
-                              v25, 1);
+      v9 = nvidia_644cf0_alt1(*(unsigned int*)(a1 + 920), 3222292254LL,
+                              v25_.v26, 2, v25_.v25, 1);
     LABEL_21:
       v10 = v9;
       goto LABEL_23;
@@ -3728,8 +3746,8 @@ __int64 nvidia_638160(__int64 a1, __int64* a2, unsigned int a3, int* a4)
     v10 = 2;
   }
 LABEL_23:
-  nvidia_623fe0(&v22, 0);
-  NvOsFree_plt(v22);
+  nvidia_623fe0(&v22_.v22, 0);
+  NvOsFree_plt(v22_.v22);
   return v10;
 }
 
@@ -3865,17 +3883,24 @@ __int64 nvidia_638760(unsigned int* a1, __int64* a2)
   __int64 v20;
   __int64 v21;
   bool v22;
-  __int64 v23;
-  __int64 v24;
-  _QWORD v25[2];
-  __int64 v26;
-  __int64 v27;
-  _QWORD v28[2];
+  struct {
+    __int64 v23;
+    __int64 v24;
+  } v23_;
+  struct {
+    _QWORD v25[2];
+    __int64 v26;
+    __int64 v27;
+  } v25_;
+  struct {
+    _QWORD v28[2];
+    char gap16_[16];
+  } v28_;
 
   result = nvidia_624080(a2, 0x40u);
   v5 = a2[1];
-  v23 = 0;
-  v24 = 0;
+  v23_.v23 = 0;
+  v23_.v24 = 0;
   if (v5 != 0) {
     v6 = *a2;
     v7 = 0;
@@ -3896,25 +3921,25 @@ __int64 nvidia_638760(unsigned int* a1, __int64* a2)
     }
     v5 = 16 * v10;
   }
-  LODWORD(v23) = v5;
+  LODWORD(v23_.v23) = v5;
   if ((_DWORD)result != 0) {
     return result;
   }
   v12 = *a2;
-  v28[0] = &v23;
-  v28[1] = 16;
-  v25[0] = &v23;
-  v25[1] = 16;
-  v26 = v12;
-  v27 = v5;
+  v28_.v28[0] = &v23_.v23;
+  v28_.v28[1] = 16;
+  v25_.v25[0] = &v23_.v23;
+  v25_.v25[1] = 16;
+  v25_.v26 = v12;
+  v25_.v27 = v5;
   if (*(_DWORD*)(*((_QWORD*)a1 + 1) + 52LL) <= 0x1Eu) {
     return 2;
   }
-  result = nvidia_644cf0_alt1(*a1, 3222292255LL, v28, 1, v25, 2);
+  result = nvidia_644cf0_alt1(*a1, 3222292255LL, v28_.v28, 1, v25_.v25, 2);
   if ((_DWORD)result != 0) {
     return result;
   }
-  v13 = (unsigned __int64)(unsigned int)v23 >> 4;
+  v13 = (unsigned __int64)(unsigned int)v23_.v23 >> 4;
   if (a2[1] >= v13) {
     v22 = true;
   LABEL_26:
@@ -3926,27 +3951,27 @@ __int64 nvidia_638760(unsigned int* a1, __int64* a2)
   }
   result = nvidia_624080(a2, v13);
   v14 = a2[1];
-  v23 = 0;
-  v24 = 0;
+  v23_.v23 = 0;
+  v23_.v24 = 0;
   if (v14 == 0) {
   LABEL_16:
-    LODWORD(v23) = v14;
+    LODWORD(v23_.v23) = v14;
     if ((_DWORD)result != 0) {
       return result;
     }
     v21 = *a2;
-    v28[0] = &v23;
-    v28[1] = 16;
-    v25[0] = &v23;
-    v25[1] = 16;
-    v26 = v21;
-    v27 = v14;
+    v28_.v28[0] = &v23_.v23;
+    v28_.v28[1] = 16;
+    v25_.v25[0] = &v23_.v23;
+    v25_.v25[1] = 16;
+    v25_.v26 = v21;
+    v25_.v27 = v14;
     if (*(_DWORD*)(*((_QWORD*)a1 + 1) + 52LL) >= 0x1Fu) {
-      result = nvidia_644cf0_alt1(*a1, 3222292255LL, v28, 1, v25, 2);
+      result = nvidia_644cf0_alt1(*a1, 3222292255LL, v28_.v28, 1, v25_.v25, 2);
       if ((_DWORD)result != 0) {
         return result;
       }
-      v13 = (unsigned __int64)(unsigned int)v23 >> 4;
+      v13 = (unsigned __int64)(unsigned int)v23_.v23 >> 4;
       v22 = a2[1] >= v13;
       goto LABEL_26;
     }

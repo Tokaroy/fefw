@@ -839,29 +839,31 @@ nn_sf_hipc_server_v1_detail_HipcAllInOneServerManagerBase_LoopAuto_17d5d0(
     __int64 a1, __int64 a2)
 {
   __int64 result;
-  _QWORD v4[2];
-  __int64 v5;
-  _BYTE v6[48];
-  _BYTE v7[64];
-  _BYTE v8[40];
-  _BYTE v9[72];
+  struct {
+    _QWORD v4[2];
+    __int64 v5;
+    _BYTE v6[48];
+    _BYTE v7[64];
+    _BYTE v8[40];
+    _BYTE v9[72];
+  } v4_;
 
-  v5 = a1;
-  v4[0] = v4;
-  v4[1] = v4;
-  nn_os_InitializeEvent_plt(v8, 0, 0);
-  v9[64] = 0;
-  nn_os_InitializeMultiWait_plt(v6);
-  nn_os_InitializeMultiWaitHolder_plt_858be0(v7, v5 + 112);
-  nn_os_InitializeMultiWaitHolder_plt_858be0(v9, v8);
-  LODWORD(a2) = nn_sf_v1_17e660(v4, a2);
-  nn_os_FinalizeMultiWaitHolder_plt(v9);
-  nn_os_FinalizeMultiWaitHolder_plt(v7);
-  nn_os_FinalizeMultiWait_plt(v6);
-  result = nn_os_FinalizeEvent_plt(v8);
-  LODWORD(v4[0]) = a2;
+  v4_.v5 = a1;
+  v4_.v4[0] = v4_.v4;
+  v4_.v4[1] = v4_.v4;
+  nn_os_InitializeEvent_plt(v4_.v8, 0, 0);
+  v4_.v9[64] = 0;
+  nn_os_InitializeMultiWait_plt(v4_.v6);
+  nn_os_InitializeMultiWaitHolder_plt_858be0(v4_.v7, v4_.v5 + 112);
+  nn_os_InitializeMultiWaitHolder_plt_858be0(v4_.v9, v4_.v8);
+  LODWORD(a2) = nn_sf_v1_17e660(v4_.v4, a2);
+  nn_os_FinalizeMultiWaitHolder_plt(v4_.v9);
+  nn_os_FinalizeMultiWaitHolder_plt(v4_.v7);
+  nn_os_FinalizeMultiWait_plt(v4_.v6);
+  result = nn_os_FinalizeEvent_plt(v4_.v8);
+  LODWORD(v4_.v4[0]) = a2;
   if ((_DWORD)a2 != 0) {
-    nn_diag_detail_AbortImpl_plt_858db0(v4);
+    nn_diag_detail_AbortImpl_plt_858db0(v4_.v4);
     __udf(0);
   }
   return result;
@@ -877,25 +879,25 @@ nn_sf_hipc_server_v1_detail_HipcAllInOneServerManagerBase_LoopAuto_17d690(
   struct {
     __int64 v3[2];
     void* v4;
+    _BYTE v5[48];
+    _BYTE v6[64];
+    _BYTE v7[40];
+    _BYTE v8[72];
   } v3_;
-  _BYTE v5[48];
-  _BYTE v6[64];
-  _BYTE v7[40];
-  _BYTE v8[72];
 
   v3_.v4 = this_;
   v3_.v3[0] = (__int64)v3_.v3;
   v3_.v3[1] = (__int64)v3_.v3;
-  nn_os_InitializeEvent_plt(v7, 0, 0);
-  v8[64] = 0;
-  nn_os_InitializeMultiWait_plt(v5);
-  nn_os_InitializeMultiWaitHolder_plt_858be0(v6, (char*)v3_.v4 + 112);
-  nn_os_InitializeMultiWaitHolder_plt_858be0(v8, v7);
+  nn_os_InitializeEvent_plt(v3_.v7, 0, 0);
+  v3_.v8[64] = 0;
+  nn_os_InitializeMultiWait_plt(v3_.v5);
+  nn_os_InitializeMultiWaitHolder_plt_858be0(v3_.v6, (char*)v3_.v4 + 112);
+  nn_os_InitializeMultiWaitHolder_plt_858be0(v3_.v8, v3_.v7);
   v1 = nn_sf_v1_17e660_alt1(v3_.v3, nullptr);
-  nn_os_FinalizeMultiWaitHolder_plt(v8);
-  nn_os_FinalizeMultiWaitHolder_plt(v6);
-  nn_os_FinalizeMultiWait_plt(v5);
-  result = nn_os_FinalizeEvent_plt(v7);
+  nn_os_FinalizeMultiWaitHolder_plt(v3_.v8);
+  nn_os_FinalizeMultiWaitHolder_plt(v3_.v6);
+  nn_os_FinalizeMultiWait_plt(v3_.v5);
+  result = nn_os_FinalizeEvent_plt(v3_.v7);
   LODWORD(v3_.v3[0]) = v1;
   if (v1 != 0) {
     nn_diag_detail_AbortImpl_plt_858db0(v3_.v3);

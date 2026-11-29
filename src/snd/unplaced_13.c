@@ -58,9 +58,11 @@ __int64 snd_db740(__int64 result, __int64 a2, __int64 a3)
   unsigned __int64 v9;
   char* v10;
   bool v11;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     _QWORD v12[2];
     char* v13;
+    char gap24_[176];
   } v12_;
 
   v3 = *(_QWORD*)(result + 16);
@@ -73,7 +75,8 @@ __int64 snd_db740(__int64 result, __int64 a2, __int64 a3)
         *(_BYTE*)(v3 - 77) != 1) {
       v6 = a3;
       v7 = (const char*)a2;
-      (*(void (**)(__int64))(*(_QWORD*)(v3 - 416) + 32LL))(v3 - 416);
+      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+          *(_QWORD*)(v3 - 416) + 32LL))((void*)v12_.v12, v3 - 416);
       result = GameRoutine_1a09c70(v7);
       v8 = LOBYTE(v12_.v12[0]) >> 1;
       if ((v12_.v12[0] & 1) != 0) {
@@ -304,7 +307,8 @@ bool snd_141a80(__int64 a1, unsigned __int8 a2)
   v8 = v7;
   if (v7 != 0) {
     if (v2[1790] == 1 && *(_BYTE*)(v7 + 68) != 1) {
-      (*(void (**)(__int64))(*(_QWORD*)(v7 - 5592) + 112LL))(v7 - 5592),
+      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+          *(_QWORD*)(v7 - 5592) + 112LL))((void*)v32, v7 - 5592),
           v11 = COERCE_AS(__typeof__(v11), PSEUDO_REGISTER(float, "s0", "=w")),
           v15 = COERCE_AS(__typeof__(v15), PSEUDO_REGISTER(double, "d0", "=w")),
           v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(float, "s0", "=w")),
@@ -314,7 +318,8 @@ bool snd_141a80(__int64 a1, unsigned __int8 a2)
       v9 = *(_QWORD*)(a1 + 40);
     }
     else {
-      (*(void (**)(__int64))(*(_QWORD*)(v7 - 5592) + 96LL))(v7 - 5592),
+      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+          *(_QWORD*)(v7 - 5592) + 96LL))((void*)v32, v7 - 5592),
           v11 = COERCE_AS(__typeof__(v11), PSEUDO_REGISTER(float, "s0", "=w")),
           v15 = COERCE_AS(__typeof__(v15), PSEUDO_REGISTER(double, "d0", "=w")),
           v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(float, "s0", "=w")),
@@ -327,7 +332,8 @@ bool snd_141a80(__int64 a1, unsigned __int8 a2)
           v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(float, "s0", "=w")),
           v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(float, "s0", "=w")),
           v30 = COERCE_AS(__typeof__(v30), PSEUDO_REGISTER(float, "s0", "=w"));
-      (*(void (**)(__int64))(*(_QWORD*)(v8 - 5592) + 112LL))(v8 - 5592),
+      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+          *(_QWORD*)(v8 - 5592) + 112LL))((void*)v32, v8 - 5592),
           v11 = COERCE_AS(__typeof__(v11), PSEUDO_REGISTER(float, "s0", "=w")),
           v15 = COERCE_AS(__typeof__(v15), PSEUDO_REGISTER(double, "d0", "=w")),
           v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(float, "s0", "=w")),
@@ -336,7 +342,7 @@ bool snd_141a80(__int64 a1, unsigned __int8 a2)
       v9 = *(_QWORD*)(a1 + 40);
       v10 = a1 + 40;
     }
-    (*(void (**)(__int64))(v9 + 1072))(v10),
+    (*(void (**)(__int64, __int64))(v9 + 1072))(v10, (__int64)v32),
         v11 = COERCE_AS(__typeof__(v11), PSEUDO_REGISTER(float, "s0", "=w")),
         v15 = COERCE_AS(__typeof__(v15), PSEUDO_REGISTER(double, "d0", "=w")),
         v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(float, "s0", "=w")),
@@ -820,7 +826,7 @@ LABEL_22:
   if (*(_QWORD*)(v17 + 16) != 0) {
     v18 = *v5;
     *(_QWORD*)(v17 + 16) = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v18 + 24LL))(v18);
+    (*(void (**)(_QWORD*, __int64))(*(_QWORD*)v18 + 24LL))(v18, (__int64)(0));
     v17 = *(_QWORD*)(a1 + 160);
   }
   if (*(_QWORD*)(v17 + 72) != 0) {
@@ -840,10 +846,14 @@ LABEL_22:
         **(_QWORD**)(a1 + 160), *(unsigned int*)(a2 + 12),
         (unsigned int)*(char*)(a2 + 9), *(_QWORD*)(*(_QWORD*)(a1 + 160) + 16LL),
         v25);
-    if ((_DWORD)result == 0) {
-      goto LABEL_34;
+    if ((_DWORD)result != 0) {
+      result = (*(__int64 (**)(__int64, const char*, unsigned int))(
+          **(_QWORD**)snd_g_proxy_ptr[0] + 392LL))(
+          *(_QWORD*)snd_g_proxy_ptr[0],
+          "#SoundLibrary : OpusDecoder initialize failed. [%d]",
+          (unsigned int)result);
     }
-    goto LABEL_33;
+    goto LABEL_34;
   }
   v23 = *(unsigned __int8*)(a1 + 42);
   *(_QWORD*)(*(_QWORD*)(a1 + 160) + 72LL) =
@@ -879,9 +889,11 @@ LABEL_26:
       (unsigned int)*(char*)(a2 + 9), v19, v20, a2 + 44,
       *(_QWORD*)(*(_QWORD*)(a1 + 160) + 16LL), v21);
   if ((_DWORD)result != 0) {
-  LABEL_33:
-    result = (*(__int64 (**)(__int64))(**(_QWORD**)snd_g_proxy_ptr[0] + 392LL))(
-        *(_QWORD*)snd_g_proxy_ptr[0]);
+    result = (*(__int64 (**)(__int64, const char*, unsigned int))(
+        **(_QWORD**)snd_g_proxy_ptr[0] + 392LL))(
+        *(_QWORD*)snd_g_proxy_ptr[0],
+        "#SoundLibrary : OpusMultiStreamDecoder initialize failed. [%d]",
+        (unsigned int)result);
   }
 LABEL_34:
   v26 = *(_DWORD*)(a2 + 12);

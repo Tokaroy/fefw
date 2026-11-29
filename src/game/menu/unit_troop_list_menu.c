@@ -101,11 +101,11 @@ GameRoutine_60a310_alt1(_QWORD, _QWORD) __asm__("GameRoutine_60a310");
 __int64
 UnitTroopListMenu_1792940_alt1(_QWORD* a1,
                                __int64 a2) __asm__("UnitTroopListMenu_1792940");
-__int64 GameRoutine_156d790(__int64);
+__int64 GameRoutine_156d790(__int64, __int64);
 bool UnitTroopListMenu_17940a0_alt1(__int64, __int64) __asm__(
     "UnitTroopListMenu_17940a0");
 extern __int64 (*GameData_20c92b8[])();
-__int64 UnitTroopListMenu_1792f90(__int64 a1);
+__int64 UnitTroopListMenu_1792f90(__int64 a1, __int64 a2);
 void UnitTroopListMenu_17932c0(__int64* result, __int64* a2, __int64 a3,
                                char a4);
 __int64* UnitTroopListMenu_1793f10(__int64* result, __int64* a2, __int64* a3,
@@ -215,8 +215,10 @@ _QWORD* game_menu_UnitTroopListMenu_ApplyChangeUnit(_QWORD* result, __int64 a2)
   __int64 v18;
   int v19;
   int v20;
-  _QWORD v21[4];
-  _QWORD* v22;
+  struct {
+    _QWORD v21[4];
+    _QWORD* v22;
+  } v21_;
   __int64 v23;
 
   if (result[134] == 0) {
@@ -225,10 +227,10 @@ _QWORD* game_menu_UnitTroopListMenu_ApplyChangeUnit(_QWORD* result, __int64 a2)
   v2 = result;
   v3 = (_QWORD*)result[29];
   v4 = (_QWORD*)result[30];
-  v21[0] = GameData_20c9448;
-  v21[1] = result;
-  result = v21;
-  v22 = v21;
+  v21_.v21[0] = GameData_20c9448;
+  v21_.v21[1] = result;
+  result = v21_.v21;
+  v21_.v22 = v21_.v21;
   if (v3 == v4) {
     v9 = 0;
   LABEL_15:
@@ -243,10 +245,11 @@ _QWORD* game_menu_UnitTroopListMenu_ApplyChangeUnit(_QWORD* result, __int64 a2)
       if (v7 != 0) {
         v9 = v7;
         v23 = v7;
-        if (v22 == nullptr) {
+        if (v21_.v22 == nullptr) {
           GameRoutine_60a310(0, a2, v8);
         }
-        if (((*(__int64 (**)(_QWORD*, __int64*))(*v22 + 48LL))(v22, &v23) &
+        if (((*(__int64 (**)(_QWORD*, __int64*))(*v21_.v22 + 48LL))(v21_.v22,
+                                                                    &v23) &
              1) != 0) {
           break;
         }
@@ -257,11 +260,11 @@ _QWORD* game_menu_UnitTroopListMenu_ApplyChangeUnit(_QWORD* result, __int64 a2)
       break;
     }
   }
-  result = v22;
-  if (v22 == v21) {
+  result = v21_.v22;
+  if (v21_.v22 == v21_.v21) {
     goto LABEL_15;
   }
-  if (v22 != nullptr) {
+  if (v21_.v22 != nullptr) {
     v10 = 40;
   LABEL_16:
     result =
@@ -687,22 +690,24 @@ __int64 UnitTroopListMenu_17924c0(_QWORD* a1, __int64 a2)
   __int64 v3;
   __int64 result;
   __int64 v6;
-  __int64 v7;
-  __int64 v8;
-  __int64 v9;
+  struct {
+    __int64 v7;
+    __int64 v8;
+    __int64 v9;
+  } v7_;
 
   v3 = *(unsigned __int8*)(a2 + 49);
-  v8 = 0;
-  v9 = 0;
-  v7 = 0;
-  GameRoutine_19ef790(&v7, v3, 8);
-  GameRoutine_19ef790(&v7, *(unsigned __int8*)(a2 + 536), 8);
+  v7_.v8 = 0;
+  v7_.v9 = 0;
+  v7_.v7 = 0;
+  GameRoutine_19ef790(&v7_.v7, v3, 8);
+  GameRoutine_19ef790(&v7_.v7, *(unsigned __int8*)(a2 + 536), 8);
   result = GameRoutine_19ef790(
-      &v7, *(unsigned __int16*)(a2 + 16) | 0x80000000LL, 32);
-  v6 = v8;
-  *a1 = v7;
+      &v7_.v7, *(unsigned __int16*)(a2 + 16) | 0x80000000LL, 32);
+  v6 = v7_.v8;
+  *a1 = v7_.v7;
   a1[1] = v6;
-  a1[2] = v9;
+  a1[2] = v7_.v9;
   return result;
 }
 
@@ -984,8 +989,7 @@ void UnitTroopListMenu_1792940(_QWORD* a1, __int64 a2)
 
   v10 = COERCE_AS(__typeof__(v10),
                   PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v9 = COERCE_AS(__typeof__(v9),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v9 = COERCE_AS(__typeof__(v9), (unsigned long long)(a2));
   v2 = *(_QWORD*)(a2 + 400);
   v49_.v50 = 0;
   v49_.v51 = 0;
@@ -1401,7 +1405,7 @@ __int64 UnitTroopListMenu_1792ee0(__int64 a1)
   return v3;
 }
 
-__int64 UnitTroopListMenu_1792f90(__int64 a1)
+__int64 UnitTroopListMenu_1792f90(__int64 a1, __int64 a2)
 {
   __int64 v1;
   struct {
@@ -1417,7 +1421,7 @@ __int64 UnitTroopListMenu_1792f90(__int64 a1)
   v3_.v3[1] = &v5;
   v3_.v4 = v3_.v3;
   v3_.v3[2] = &v6;
-  GameRoutine_156d790((__int64)v3_.v3);
+  GameRoutine_156d790((__int64)v3_.v3, a2);
   if (v3_.v4 == v3_.v3) {
     v1 = 32;
     goto LABEL_5;

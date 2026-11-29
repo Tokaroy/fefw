@@ -556,10 +556,12 @@ bool GameVariable_718130(__int64 a1, __int64 a2)
   struct {
     __int64 (*v16)();
     __int64 (*v17)();
+    char gap16_[8];
   } v16_;
   struct {
     __int64 v18;
     __int64 v19;
+    char gap16_[8];
   } v18_;
 
   if (a1 == 0) {
@@ -3798,13 +3800,15 @@ __int64 game_GameVariable_Deserialize(__int64 a1, __int64* a2, __int64 a3)
   __int64 v11;
   __int64 v12;
   __int64 v13;
-  _DWORD v15[8];
-  __int64 v16;
+  struct {
+    _DWORD v15[8];
+    __int64 v16;
+  } v15_;
 
   v6 = game_HashString32("Variable");
   v7 = *a2;
-  v15[0] = v6;
-  if (((*(__int64 (**)(__int64*, _DWORD*))(v7 + 16))(a2, v15) & 1) != 0) {
+  v15_.v15[0] = v6;
+  if (((*(__int64 (**)(__int64*, _DWORD*))(v7 + 16))(a2, v15_.v15) & 1) != 0) {
     v8 = *((int*)a2 + 5);
     *((_DWORD*)a2 + 5) = v8 + 1;
     v9 = a2[1];
@@ -3815,10 +3819,10 @@ __int64 game_GameVariable_Deserialize(__int64 a1, __int64* a2, __int64 a3)
       *(_DWORD*)(v11 + 16) = v10;
       *(_QWORD*)(v11 + 24) = a2;
       *(_QWORD*)(v11 + 32) = a3;
-      v16 = v11;
+      v15_.v16 = v11;
       *(_QWORD*)v11 = GameData_1f9fbc0;
       *(_QWORD*)(v11 + 8) = a1;
-      GameVariable_827530((__int64)v15, v12, v13);
+      GameVariable_827530((__int64)v15_.v15, v12, v13);
       (*(void (**)(__int64))(*(_QWORD*)v11 + 40LL))(v11);
       Impl_829ca0(*(_QWORD*)(a1 + 8));
     }
@@ -6837,7 +6841,10 @@ _QWORD* GameVariable_82f8a0(_QWORD* result, __int64 a2)
   _WORD* v20;
   __int64 v21;
   unsigned __int16 v22;
-  _WORD* v23[3];
+  struct {
+    _WORD* v23[3];
+    char gap24_[8];
+  } v23_;
 
   v2 = result + 491008;
   v3 = *((_DWORD*)result + 983012);
@@ -6894,19 +6901,20 @@ _QWORD* GameVariable_82f8a0(_QWORD* result, __int64 a2)
                   v19 = *((unsigned __int16*)v14 + 9);
                   *(_QWORD*)(result[491507] + 8 * v19) = v18;
                   v22 = 28087 * ((unsigned int)(v18 - (_DWORD)result) >> 4);
-                  v23[0] = &v22;
+                  v23_.v23[0] = &v22;
                   *(_WORD*)(GameRoutine_82f5a0_alt1(
                                 (__int64)(result + 491510), &v22,
-                                (__int64)std___1_piecewise_construct_ptr, v23) +
+                                (__int64)std___1_piecewise_construct_ptr,
+                                v23_.v23) +
                             18) = v19;
                   v17 = v2[500];
                 }
                 v2[500] = v17 - 8;
                 result = X8CALL_X0(
-                    _QWORD*, GameRoutine_82faa0_alt1((void*)((__int64)v23),
+                    _QWORD*, GameRoutine_82faa0_alt1((void*)((__int64)v23_.v23),
                                                      v2 + 502, v14));
-                v20 = v23[0];
-                v23[0] = nullptr;
+                v20 = v23_.v23[0];
+                v23_.v23[0] = nullptr;
                 if (v20 != nullptr) {
                   v21 = 128;
                   if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr +

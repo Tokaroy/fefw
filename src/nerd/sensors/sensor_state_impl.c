@@ -776,19 +776,23 @@ nerd_sensors_SensorState_GetUnbiasedAccelerationAtLocationOffset(__int64 a1,
   int v6;
   int v7;
   _DWORD v9[3];
-  __int64 v10;
-  int v11;
-  __int64 v12;
-  int v13;
+  struct {
+    __int64 v10;
+    int v11;
+  } v10_;
+  struct {
+    __int64 v12;
+    int v13;
+  } v12_;
 
   v2 = *(_DWORD*)(a1 + 28480);
-  v12 = *(_QWORD*)(a1 + 28472);
+  v12_.v12 = *(_QWORD*)(a1 + 28472);
   v3 = *(_QWORD*)(a1 + 28484);
-  v13 = v2;
+  v12_.v13 = v2;
   v4 = *(_DWORD*)(a1 + 28492);
   v5 = *(_QWORD*)(a1 + 28504);
-  v10 = v3;
-  v11 = v4;
+  v10_.v10 = v3;
+  v10_.v11 = v4;
   if ((v5 & 0x100000000LL) != 0) {
     v7 = *(_DWORD*)(a1 + 28496);
     v6 = *(_DWORD*)(a1 + 28500);
@@ -801,8 +805,8 @@ nerd_sensors_SensorState_GetUnbiasedAccelerationAtLocationOffset(__int64 a1,
   v9[0] = v7;
   v9[1] = v6;
   v9[2] = v5;
-  return nerd_sensors_ConvertAccelerationToAnotherLocation_plt(&v10, v9, &v12,
-                                                               a2);
+  return nerd_sensors_ConvertAccelerationToAnotherLocation_plt(&v10_.v10, v9,
+                                                               &v12_.v12, a2);
 }
 
 #pragma GCC visibility pop

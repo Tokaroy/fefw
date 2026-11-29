@@ -245,7 +245,8 @@ __int64 nn_atk_detail_fnd_2b47f0(__int64 a1, __int64 a2, int a3)
   v7 = *(__int64**)(a1 + 8);
   v8 = *v7;
   if (v7 == nullptr || *(_QWORD*)(a1 + 24) == 0 || *(_QWORD*)(a1 + 32) == 0) {
-    return (*(__int64 (**)(__int64))(v8 + 48))((__int64)v7);
+    return (*(__int64 (**)(__int64, __int64, int))(v8 + 48))((__int64)v7, a2,
+                                                             a3);
   }
   if (((*(__int64 (**)(__int64))(v8 + 88))((__int64)v7) & 1) == 0) {
     return 0x80000000LL;

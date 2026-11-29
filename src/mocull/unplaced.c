@@ -114,9 +114,11 @@ __int64 mocull_19421e0(__int64 a1, _QWORD* a2, float32x4_t* a3)
   char* v99;
   unsigned __int64 v100;
   signed __int32 v101;
-  __int64 v102;
-  int v103;
-  int v104;
+  struct {
+    __int64 v102;
+    int v103;
+    int v104;
+  } v102_;
   float32x4_t v105[9];
   int v106;
 
@@ -204,9 +206,9 @@ __int64 mocull_19421e0(__int64 a1, _QWORD* a2, float32x4_t* a3)
   v101 = v9;
   v34 = LANES128(a3[2]).n128_i64[0];
   v100 = v7;
-  v102 = 0;
-  v103 = 32 * v9;
-  v104 = v15;
+  v102_.v102 = 0;
+  v102_.v103 = 32 * v9;
+  v102_.v104 = v15;
   v98 = v34;
   v99 = v6;
   v106 = v31;
@@ -367,7 +369,7 @@ LABEL_34:
                 LANES128(v51).n128_f64[0], v52, v53, v54, *(_QWORD*)(v91 + 16),
                 *(unsigned int**)(v91 + 24), *(_QWORD*)(v91 + 32),
                 *(_QWORD*)(v91 + 48), *(_QWORD*)(v91 + 56), v105,
-                (__int64)&v102, *(_DWORD*)LANES128(a3[2]).n128_u64[0],
+                (__int64)&v102_.v102, *(_DWORD*)LANES128(a3[2]).n128_u64[0],
                 *(_DWORD*)(LANES128(a3[2]).n128_u64[0] + 4),
                 *(_DWORD*)(v91 + 40));
             atomic_store(

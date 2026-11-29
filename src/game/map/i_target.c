@@ -2743,20 +2743,22 @@ __int64 game_map_ITarget_Enumerate(__int64 a1, long double a2)
 {
   char v2;
   __int64 v3;
-  _QWORD v5[4];
-  _QWORD* v6;
+  struct {
+    _QWORD v5[4];
+    _QWORD* v6;
+  } v5_;
 
-  v5[0] = GameData_1f97a90;
-  v6 = v5;
-  v2 = GameRoutine_773420(a1, (__int64)v5, a2);
-  if (v6 == v5) {
+  v5_.v5[0] = GameData_1f97a90;
+  v5_.v6 = v5_.v5;
+  v2 = GameRoutine_773420(a1, (__int64)v5_.v5, a2);
+  if (v5_.v6 == v5_.v5) {
     v3 = 32;
     goto LABEL_5;
   }
-  if (v6 != nullptr) {
+  if (v5_.v6 != nullptr) {
     v3 = 40;
   LABEL_5:
-    (*(void (**)(__int64))(*v6 + v3))((__int64)v6);
+    (*(void (**)(__int64))(*v5_.v6 + v3))((__int64)v5_.v6);
   }
   return v2 & 1;
 }
@@ -3650,8 +3652,7 @@ __int64 game_map_ITarget_EachSelectable(__int64 a1, __int64 a2, __int64 a3)
 
   v10 = COERCE_AS(__typeof__(v10),
                   PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
-  v8 = COERCE_AS(__typeof__(v8),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+  v8 = COERCE_AS(__typeof__(v8), (unsigned long long)(a2)),
   v9 = COERCE_AS(__typeof__(v9),
                  PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
   if ((*(_DWORD*)(a1 + 40) & 0xFFF) != 0) {
@@ -3762,7 +3763,8 @@ __int64 game_map_ITarget_EnumerateSubTarget_lambda0_CloneInto(_QWORD* a1,
   if (result != 0) {
     if ((_QWORD*)result == a1 + 4) {
       a2[8] = a2 + 4;
-      result = (*(__int64 (**)(_QWORD))(*(_QWORD*)a1[8] + 24LL))(a1[8]);
+      result = (*(__int64 (**)(_QWORD, _QWORD))(*(_QWORD*)a1[8] + 24LL))(
+          a1[8], (_QWORD)(a2 + 4));
     }
     else {
       result = (*(__int64 (**)(__int64))(*(_QWORD*)result + 16LL))(result);
@@ -3808,14 +3810,17 @@ __int64 game_map_ITarget_EnumerateSubTarget_lambda0_Invoke(__int64 a1, int* a2,
   __int64 v29;
   __int64* v30;
   __int64 result;
-  int v32;
-  char v33;
-  char v34;
-  char v35;
-  __int16 v36;
-  char v37;
-  __int16 v38;
-  int v39;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    int v32;
+    char v33;
+    char v34;
+    char v35;
+    __int16 v36;
+    char v37;
+    __int16 v38;
+    int v39;
+  } v32_;
   struct {
     char gap0_[20];
     _BYTE v40[4];
@@ -3833,7 +3838,7 @@ __int64 game_map_ITarget_EnumerateSubTarget_lambda0_Invoke(__int64 a1, int* a2,
   if (v5 != 0) {
     LODWORD(v5) = *(_WORD*)(v5 + 16) & 0xFFF;
   }
-  v32 = v5;
+  v32_.v32 = v5;
   TargetEnumerator_77c150_alt1((__int64)f_.v40, (__int64*)v6, v3, v4),
       v10 = COERCE_AS(__typeof__(v10),
                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
@@ -3845,7 +3850,7 @@ __int64 game_map_ITarget_EnumerateSubTarget_lambda0_Invoke(__int64 a1, int* a2,
   else {
     v8 = nullptr;
   }
-  if ((TargetEnumerator_77e300(v6, &v32, v8) & 1) != 0) {
+  if ((TargetEnumerator_77e300(v6, &v32_.v32, v8) & 1) != 0) {
     v9 = f_.v41 | 4;
   LABEL_8:
     f_.v41 = v9;
@@ -3863,7 +3868,8 @@ __int64 game_map_ITarget_EnumerateSubTarget_lambda0_Invoke(__int64 a1, int* a2,
     goto LABEL_41;
   }
   v14 = GameData_212c880[0];
-  v15 = *(_QWORD*)(*(_QWORD*)(*GameData_212c880[0] + 64) + 8LL * (v32 & 0xFFF));
+  v15 = *(_QWORD*)(*(_QWORD*)(*GameData_212c880[0] + 64) +
+                   8LL * (v32_.v32 & 0xFFF));
   if (v15 != 0) {
     v16 = *(unsigned __int8*)(v15 + 250);
     if ((unsigned int)v16 > 0x25) {
@@ -3889,23 +3895,24 @@ __int64 game_map_ITarget_EnumerateSubTarget_lambda0_Invoke(__int64 a1, int* a2,
   }
   if (((*(__int64 (**)(__int64, __int64*))(*(_QWORD*)v13 + 280LL))(v13, v19) &
        1) == 0 ||
-      (v20 = *(_QWORD*)(*(_QWORD*)(*v14 + 64) + 8LL * (v32 & 0xFFF)),
+      (v20 = *(_QWORD*)(*(_QWORD*)(*v14 + 64) + 8LL * (v32_.v32 & 0xFFF)),
        (((unsigned __int16)*GameData_212cf08[0] >> *(_BYTE*)(v20 + 104)) & 1) ==
            0)) {
   LABEL_35:
-    if (((*(__int64 (**)(__int64, int*))(*(_QWORD*)v13 + 296LL))(v13, &v32) &
+    if (((*(__int64 (**)(__int64, int*))(*(_QWORD*)v13 + 296LL))(v13,
+                                                                 &v32_.v32) &
          1) != 0) {
       goto LABEL_36;
     }
   LABEL_41:
     v30 = *(__int64**)(a1 + 64);
-    v33 = 0;
-    v39 = 0;
-    v37 = 0;
-    v34 = v3;
-    v35 = v4;
-    v38 = -1;
-    v36 = 1033;
+    v32_.v33 = 0;
+    v32_.v39 = 0;
+    v32_.v37 = 0;
+    v32_.v34 = v3;
+    v32_.v35 = v4;
+    v32_.v38 = -1;
+    v32_.v36 = 1033;
     if (v30 != nullptr) {
       v11 = *v30;
       goto LABEL_43;
@@ -3940,7 +3947,7 @@ LABEL_36:
   v27 = f_.v41;
   v28 = *(_QWORD*)(*v14 + 64);
   f_.v41 |= 4u;
-  v29 = *(_QWORD*)(v28 + 8LL * (v32 & 0xFFF));
+  v29 = *(_QWORD*)(v28 + 8LL * (v32_.v32 & 0xFFF));
   if (v29 != 0 && (unsigned int)*(unsigned __int8*)(v29 + 250) - 15 <= 1) {
     v9 = v27 | 5;
     goto LABEL_8;
@@ -4013,7 +4020,8 @@ __int64 game_map_ITarget_EnumerateSubTarget_lambda1_CloneInto(_QWORD* a1,
   if (result != 0) {
     if ((_QWORD*)result == a1 + 4) {
       a2[8] = a2 + 4;
-      result = (*(__int64 (**)(_QWORD))(*(_QWORD*)a1[8] + 24LL))(a1[8]);
+      result = (*(__int64 (**)(_QWORD, _QWORD))(*(_QWORD*)a1[8] + 24LL))(
+          a1[8], (_QWORD)(a2 + 4));
     }
     else {
       result = (*(__int64 (**)(__int64))(*(_QWORD*)result + 16LL))(result);
@@ -4042,6 +4050,7 @@ __int64 game_map_ITarget_EnumerateSubTarget_lambda1_Invoke(__int64 a1, int* a2,
   __int64 v10;
   __int64* v11;
   __int64 v12;
+  void* v13;
   __int64 result;
   struct {
     _BYTE v14[4];
@@ -4050,6 +4059,13 @@ __int64 game_map_ITarget_EnumerateSubTarget_lambda1_Invoke(__int64 a1, int* a2,
     char gap32_[28];
     int v17;
   } v14_;
+  struct {
+    unsigned char v18[3];
+    unsigned char v19[2];
+    unsigned char v20;
+    unsigned short v21;
+    unsigned int v22;
+  } v18_;
 
   v3 = *a2;
   v4 = *a3;
@@ -4069,8 +4085,17 @@ __int64 game_map_ITarget_EnumerateSubTarget_lambda1_Invoke(__int64 a1, int* a2,
   if ((TargetEnumerator_77e300_alt1((__int64)v6, &v14_.v17, (__int64)v8) & 1) ==
       0) {
     v11 = *(__int64**)(a1 + 64);
+    v18_.v18[0] = 0;
+    v18_.v18[1] = v3;
+    v18_.v18[2] = v4;
+    v18_.v19[0] = 9;
+    v18_.v19[1] = 8;
+    v18_.v20 = 0;
+    v18_.v21 = 0xFFFF;
+    v18_.v22 = 0;
     if (v11 != nullptr) {
       v12 = *v11;
+      v13 = &v18_;
       goto LABEL_14;
     }
   LABEL_15:
@@ -4088,8 +4113,9 @@ __int64 game_map_ITarget_EnumerateSubTarget_lambda1_Invoke(__int64 a1, int* a2,
     goto LABEL_15;
   }
   v12 = *v11;
+  v13 = v14_.v14;
 LABEL_14:
-  result = (*(__int64 (**)(__int64))(v12 + 48))((__int64)v11);
+  result = (*(__int64 (**)(__int64, void*))(v12 + 48))((__int64)v11, v13);
   **(_BYTE**)(a1 + 80) = 1;
   return result;
 }
@@ -4146,7 +4172,8 @@ __int64 game_map_ITarget_EnumerateSubTarget_lambda2_CloneInto(_QWORD* a1,
   if (result != 0) {
     if ((_QWORD*)result == a1 + 4) {
       a2[8] = a2 + 4;
-      result = (*(__int64 (**)(_QWORD))(*(_QWORD*)a1[8] + 24LL))(a1[8]);
+      result = (*(__int64 (**)(_QWORD, _QWORD))(*(_QWORD*)a1[8] + 24LL))(
+          a1[8], (_QWORD)(a2 + 4));
     }
     else {
       result = (*(__int64 (**)(__int64))(*(_QWORD*)result + 16LL))(result);
@@ -4264,7 +4291,7 @@ __int64 game_map_ITarget_EachTarget_lambda0_Invoke(__int64 a1, __int64 a2,
   if (v4 == 0) {
     GameRoutine_60a310((unsigned __int8)v4, a2, a3, a4);
   }
-  return (*(__int64 (**)(__int64))(*(_QWORD*)v4 + 48LL))(v4);
+  return (*(__int64 (**)(__int64, __int64))(*(_QWORD*)v4 + 48LL))(v4, a2);
 }
 
 __int64 game_map_ITarget_EachTarget_lambda1_Invoke_7820b0(__int64 a1,
@@ -4275,26 +4302,28 @@ __int64 game_map_ITarget_EachTarget_lambda1_Invoke_7820b0(__int64 a1,
   __int64 v4;
   __int64 result;
   __int64 v6;
-  _QWORD v7[4];
-  _QWORD* v8;
+  struct {
+    _QWORD v7[4];
+    _QWORD* v8;
+  } v7_;
 
   v3 = *(__int64 (***)())(a1 + 8);
   v4 = *(_QWORD*)(a1 + 16);
-  v8 = v7;
-  v7[0] = GameData_1f97f00;
-  v7[1] = v4;
-  GameRoutine_775580(v3, a2, v7, a3);
-  result = (__int64)v8;
-  if (v8 == v7) {
+  v7_.v8 = v7_.v7;
+  v7_.v7[0] = GameData_1f97f00;
+  v7_.v7[1] = v4;
+  GameRoutine_775580(v3, a2, v7_.v7, a3);
+  result = (__int64)v7_.v8;
+  if (v7_.v8 == v7_.v7) {
     v6 = 32;
   }
   else {
-    if (v8 == nullptr) {
+    if (v7_.v8 == nullptr) {
       return result;
     }
     v6 = 40;
   }
-  return (*(__int64 (**)(__int64))(*v8 + v6))((__int64)v8);
+  return (*(__int64 (**)(__int64))(*v7_.v8 + v6))((__int64)v7_.v8);
 }
 
 __int64 game_map_ITarget_EachTarget_lambda1_Invoke_782210(__int64 a1,
@@ -4308,7 +4337,7 @@ __int64 game_map_ITarget_EachTarget_lambda1_Invoke_782210(__int64 a1,
   if (v4 == 0) {
     GameRoutine_60a310((unsigned __int8)v4, a2, a3, a4);
   }
-  return (*(__int64 (**)(__int64))(*(_QWORD*)v4 + 48LL))(v4);
+  return (*(__int64 (**)(__int64, __int64))(*(_QWORD*)v4 + 48LL))(v4, a2);
 }
 
 #pragma GCC visibility pop

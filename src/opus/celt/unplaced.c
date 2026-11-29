@@ -4,7 +4,7 @@
 
 __int64 ec_enc_uint(_QWORD, _QWORD, _QWORD);
 __int64 frac_div32(int, unsigned int);
-__int64 memset_plt(void* this_, void*, unsigned __int64, unsigned __int64);
+__int64 memset_plt(void* this_, void*, unsigned __int64);
 extern _UNKNOWN* SdkData_e615a0;
 unsigned __int64 opus_fft_impl(unsigned __int64 result, _DWORD*);
 __int64 opus_celt_2de540(__int64 a1, signed int* a2, int a3,
@@ -99,7 +99,7 @@ __int64 opus_celt_2de540(__int64 a1, signed int* a2, int a3,
   w_.v77 = 0;
   memset(w_.v79, 0, sizeof(w_.v79));
   w_.v78 = 0;
-  result = memset_plt((void*)&w_.v77, nullptr, 4LL * a3, a4);
+  result = memset_plt((void*)&w_.v77, nullptr, 4LL * a3);
   if (v4 != 0) {
     v6 = v76;
     v7 = (int*)&w_.v77 - 1;
@@ -716,12 +716,12 @@ unsigned __int64 opus_celt_2e2a60(__int64 a1, __int64 a2, _DWORD* a3,
   v151_.v154 = v17;
   v21 = 4LL * (v12 >> 1);
   v22 = __builtin_alloca((v21 + 15) & 0xFFFFFFFFFFFFFFF0LL);
-  memset_plt(v22, nullptr, v21, a4),
+  memset_plt(v22, nullptr, v21),
       v25 = COERCE_AS(__typeof__(v25),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
   v23 = 8LL * (int)v19;
   v24 = __builtin_alloca((v23 + 15) & 0xFFFFFFFFFFFFFFF0LL);
-  memset_plt(v24, nullptr, v23, v25),
+  memset_plt(v24, nullptr, v23),
       v25 = COERCE_AS(__typeof__(v25),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
   v26 = v151_.v157;

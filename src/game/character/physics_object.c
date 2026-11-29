@@ -291,8 +291,10 @@ _QWORD* PhysicsObject_10fa360(_QWORD* result, float32x4_t* a2)
   float32x4_t* v56;
   float v57;
   int v58;
-  unsigned __int64 v59;
-  unsigned __int32 v60;
+  struct {
+    unsigned __int64 v59;
+    unsigned __int32 v60;
+  } v59_;
 
   v2 = result[4];
   if (v2 != 0) {
@@ -447,15 +449,15 @@ _QWORD* PhysicsObject_10fa360(_QWORD* result, float32x4_t* a2)
             }
             v44 = *(_QWORD*)(v43 + 16);
             v45 = vmulq_f32(*v10, vdupq_n_s32(0x3E99999Au));
-            v59 = LANES128(v45).n128_u64[0];
-            v60 = LANES128(v45).n128_u32[2];
+            v59_.v59 = LANES128(v45).n128_u64[0];
+            v59_.v60 = LANES128(v45).n128_u32[2];
             (*(void (**)(__int64, unsigned __int64*, __int64))(
-                *(_QWORD*)v44 + 656LL))(v44, &v59, 1);
+                *(_QWORD*)v44 + 656LL))(v44, &v59_.v59, 1);
             v46 = *(_QWORD*)(v43 + 16);
-            v59 = LODWORD(v36);
-            v60 = LODWORD(v37);
+            v59_.v59 = LODWORD(v36);
+            v59_.v60 = LODWORD(v37);
             (*(void (**)(__int64, unsigned __int64*, __int64))(
-                *(_QWORD*)v46 + 648LL))(v46, &v59, 1);
+                *(_QWORD*)v46 + 648LL))(v46, &v59_.v59, 1);
             (*(void (**)(_QWORD, float))(**(_QWORD**)(v43 + 16) + 320LL))(
                 *(_QWORD*)(v43 + 16), 0x1.0000000000000p+0);
             v47 = *(_QWORD*)(v9 + 24);
@@ -483,15 +485,15 @@ _QWORD* PhysicsObject_10fa360(_QWORD* result, float32x4_t* a2)
           }
           v51 = *v10;
           v52 = *(_QWORD*)(v50 + 16);
-          v59 = LANES128(*(v10)).n128_u64[0];
-          v60 = LANES128(v51).n128_u32[2];
+          v59_.v59 = LANES128(*(v10)).n128_u64[0];
+          v59_.v60 = LANES128(v51).n128_u32[2];
           (*(void (**)(__int64, unsigned __int64*, __int64))(
-              *(_QWORD*)v52 + 656LL))(v52, &v59, 1);
+              *(_QWORD*)v52 + 656LL))(v52, &v59_.v59, 1);
           v53 = *(_QWORD*)(v50 + 16);
-          v59 = __PAIR64__(v12, LODWORD(v36));
-          v60 = LODWORD(v37);
+          v59_.v59 = __PAIR64__(v12, LODWORD(v36));
+          v59_.v60 = LODWORD(v37);
           (*(void (**)(__int64, unsigned __int64*, __int64))(
-              *(_QWORD*)v53 + 648LL))(v53, &v59, 1);
+              *(_QWORD*)v53 + 648LL))(v53, &v59_.v59, 1);
           (*(void (**)(_QWORD, float))(**(_QWORD**)(v50 + 16) + 320LL))(
               *(_QWORD*)(v50 + 16), 0.5);
           v54 = *(_QWORD*)(v9 + 24);

@@ -63,9 +63,11 @@ __int64 nn_fs_dbm_HierarchicalFileTableTemplate_RenameDirectory(
   _QWORD v47[9];
   _QWORD v48[9];
   _QWORD v49[9];
-  __int64 v50;
-  __int64 v51;
-  __int64 v52;
+  struct {
+    __int64 v50;
+    __int64 v51;
+    __int64 v52;
+  } v50_;
   _QWORD v53[9];
   __int64 v54;
   __int128 v55;
@@ -73,12 +75,14 @@ __int64 nn_fs_dbm_HierarchicalFileTableTemplate_RenameDirectory(
   _QWORD v57[9];
   _QWORD v58[3];
   _QWORD v59[9];
-  __int64 v60;
-  __int64 v61;
-  __int64 v62;
-  __int64 v63;
-  __int64 v64;
-  __int64 v65;
+  struct {
+    __int64 v60;
+    __int64 v61;
+    __int64 v62;
+    __int64 v63;
+    __int64 v64;
+    __int64 v65;
+  } v60_;
   __int64 v66;
   __int64 v67;
   _QWORD v68[4];
@@ -94,9 +98,9 @@ __int64 nn_fs_dbm_HierarchicalFileTableTemplate_RenameDirectory(
   v55 = 0u;
   v54 = 0;
   memset(v53, 0, 68);
-  v51 = 0;
-  v52 = 0;
-  v50 = 0;
+  v50_.v51 = 0;
+  v50_.v52 = 0;
+  v50_.v50 = 0;
   memset(v49, 0, 68);
   nn_fs_dbm_BufferedAllocationTableStorage_EnterHoldingCacheSection_plt(v12);
   nn_fs_dbm_BufferedAllocationTableStorage_EnterHoldingCacheSection_plt(*a1);
@@ -108,7 +112,7 @@ __int64 nn_fs_dbm_HierarchicalFileTableTemplate_RenameDirectory(
   if (v13 != 0) {
     goto LABEL_2;
   }
-  v15 = SdkRoutine_85ac80(a1, v53, &v50, v49, a5);
+  v15 = SdkRoutine_85ac80(a1, v53, &v50_.v50, v49, a5);
   if (v15 != 0) {
     if (LODWORD(v57[0]) == LODWORD(v59[0])) {
       v14 = 3088386;
@@ -175,15 +179,15 @@ __int64 nn_fs_dbm_HierarchicalFileTableTemplate_RenameDirectory(
         memset(v68, 0, sizeof(v68));
         v66 = 0;
         v67 = 0;
-        v64 = 0;
-        v65 = 0;
-        v62 = 0;
-        v63 = 0;
-        v60 = 0;
-        v61 = 0;
+        v60_.v64 = 0;
+        v60_.v65 = 0;
+        v60_.v62 = 0;
+        v60_.v63 = 0;
+        v60_.v60 = 0;
+        v60_.v61 = 0;
         v13 = (*(__int64 (**)(__int64, unsigned __int64, __int64*, __int64,
                               _QWORD, _QWORD))(*(_QWORD*)v34 + 16LL))(
-            v34, 96 * v24, &v60, 96, *(_QWORD*)((char*)&v57[7] + 4),
+            v34, 96 * v24, &v60_.v60, 96, *(_QWORD*)((char*)&v57[7] + 4),
             *(_QWORD*)((char*)&v48[7] + 4));
         if (v13 != 0) {
           goto LABEL_2;
@@ -197,14 +201,14 @@ __int64 nn_fs_dbm_HierarchicalFileTableTemplate_RenameDirectory(
         v48[6] = v66;
         v48[7] = v67;
         LODWORD(v48[8]) = v68[0];
-        v48[2] = v62;
-        v48[3] = v63;
-        v48[4] = v64;
-        v48[5] = v65;
-        v48[0] = v60;
-        v48[1] = v61;
-        v24 = (unsigned int)v60;
-      } while ((_DWORD)v60 != 0);
+        v48[2] = v60_.v62;
+        v48[3] = v60_.v63;
+        v48[4] = v60_.v64;
+        v48[5] = v60_.v65;
+        v48[0] = v60_.v60;
+        v48[1] = v60_.v61;
+        v24 = (unsigned int)v60_.v60;
+      } while ((_DWORD)v60_.v60 != 0);
     }
     qmemcpy(v47, v59, 68);
     v35 = SdkRoutine_85ad30(a1, v49, v47, 3088386);
@@ -218,9 +222,9 @@ __int64 nn_fs_dbm_HierarchicalFileTableTemplate_RenameDirectory(
     if (v13 == 0) {
       v38 = v49[0];
       if (LODWORD(v57[0]) != LODWORD(v49[0])) {
-        v39 = v50;
-        if ((_DWORD)v50 == v56) {
-          LODWORD(v50) = v54;
+        v39 = v50_.v50;
+        if ((_DWORD)v50_.v50 == v56) {
+          LODWORD(v50_.v50) = v54;
         }
         else {
           v13 = SdkRoutine_85ac90(a1, v58);
@@ -230,9 +234,9 @@ __int64 nn_fs_dbm_HierarchicalFileTableTemplate_RenameDirectory(
           v39 = v56;
           v38 = v49[0];
         }
-        v40 = HIDWORD(v50);
+        v40 = HIDWORD(v50_.v50);
         v41 = *((_DWORD*)a1 + 2);
-        HIDWORD(v50) = v39;
+        HIDWORD(v50_.v50) = v39;
         v42 = 2420226;
         LODWORD(v54) = v40;
         if (v38 >= v41 && v41 != 1) {
@@ -242,14 +246,14 @@ __int64 nn_fs_dbm_HierarchicalFileTableTemplate_RenameDirectory(
         memset(v68, 0, sizeof(v68));
         v66 = 0;
         v67 = 0;
-        v64 = 0;
-        v65 = 0;
-        v62 = 0;
-        v63 = 0;
-        v60 = 0;
-        v61 = 0;
+        v60_.v64 = 0;
+        v60_.v65 = 0;
+        v60_.v62 = 0;
+        v60_.v63 = 0;
+        v60_.v60 = 0;
+        v60_.v61 = 0;
         v13 = (*(__int64 (**)(__int64, __int64, __int64*, __int64))(
-            *(_QWORD*)v43 + 16LL))(v43, 96LL * v38, &v60, 96);
+            *(_QWORD*)v43 + 16LL))(v43, 96LL * v38, &v60_.v60, 96);
         if (v13 != 0) {
           goto LABEL_2;
         }
@@ -257,16 +261,16 @@ __int64 nn_fs_dbm_HierarchicalFileTableTemplate_RenameDirectory(
         if (HIDWORD(v68[3]) >= v41) {
           goto LABEL_8;
         }
-        *(_QWORD*)((char*)v68 + 4) = v50;
-        *(_QWORD*)((char*)&v68[1] + 4) = v51;
-        *(_QWORD*)((char*)&v68[2] + 4) = v52;
+        *(_QWORD*)((char*)v68 + 4) = v50_.v50;
+        *(_QWORD*)((char*)&v68[1] + 4) = v50_.v51;
+        *(_QWORD*)((char*)&v68[2] + 4) = v50_.v52;
         if (v38 >= *((_DWORD*)a1 + 2)) {
         LABEL_80:
           v14 = 2420226;
           goto LABEL_8;
         }
         v13 = (*(__int64 (**)(_QWORD, __int64, __int64*, __int64))(
-            *(_QWORD*)*a1 + 24LL))(*a1, 96LL * v38, &v60, 96);
+            *(_QWORD*)*a1 + 24LL))(*a1, 96LL * v38, &v60_.v60, 96);
         if (v13 != 0) {
           goto LABEL_2;
         }
@@ -279,14 +283,14 @@ __int64 nn_fs_dbm_HierarchicalFileTableTemplate_RenameDirectory(
         memset(v68, 0, sizeof(v68));
         v66 = 0;
         v67 = 0;
-        v64 = 0;
-        v65 = 0;
-        v62 = 0;
-        v63 = 0;
-        v60 = 0;
-        v61 = 0;
+        v60_.v64 = 0;
+        v60_.v65 = 0;
+        v60_.v62 = 0;
+        v60_.v63 = 0;
+        v60_.v60 = 0;
+        v60_.v61 = 0;
         v13 = (*(__int64 (**)(__int64, __int64, __int64*, __int64))(
-            *(_QWORD*)v46 + 16LL))(v46, 96LL * v56, &v60, 96);
+            *(_QWORD*)v46 + 16LL))(v46, 96LL * v56, &v60_.v60, 96);
         if (v13 != 0) {
           goto LABEL_2;
         }
@@ -300,7 +304,7 @@ __int64 nn_fs_dbm_HierarchicalFileTableTemplate_RenameDirectory(
           goto LABEL_8;
         }
         v13 = (*(__int64 (**)(_QWORD, __int64, __int64*, __int64))(
-            *(_QWORD*)*a1 + 24LL))(*a1, 96 * v44, &v60, 96);
+            *(_QWORD*)*a1 + 24LL))(*a1, 96 * v44, &v60_.v60, 96);
         if (v13 != 0) {
           goto LABEL_2;
         }

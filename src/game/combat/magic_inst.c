@@ -1641,6 +1641,7 @@ void game_combat_MagicInst_MagicInst_lambda0_Invoke(__int64 a1)
   struct {
     _QWORD* v15;
     _QWORD* v16;
+    char gap16_[8];
   } v15_;
 
   v2 = *(_QWORD*)(a1 + 8);

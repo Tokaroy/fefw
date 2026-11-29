@@ -81,6 +81,7 @@ void GmapTalkMenu_Unknown128(_QWORD* a1)
   struct {
     __int64* v27;
     __int64* v28;
+    char gap16_[8];
   } v27_;
 
   v2 = a1[148];

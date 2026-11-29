@@ -73,8 +73,7 @@ __int64 SdkRoutine_f3200(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 memset_plt(void* this_, void*, int);
-__int64 memset_plt_alt1(void* this_, void*, int,
-                        unsigned __int64) __asm__("memset_plt");
+__int64 memset_plt_alt1(void* this_, void*, int) __asm__("memset_plt");
 __int64 nn_audio_driver_GetSynchronizedTimeStamp_plt(_QWORD);
 __int64 nn_audio_driver_InvalidateDataCache_plt(_QWORD, _QWORD);
 __int64 nn_audio_driver_StoreDataCache_plt(_QWORD, _QWORD);
@@ -1203,24 +1202,27 @@ __int64 nn_sf_cmif_client_1d49fc(__int64 a1, __int64 a2, __int64* a3,
   __int64 v9;
   unsigned int v10;
   __int64 v12;
-  __int64 v13;
-  __int64* v14;
-  __int64 v15;
+  struct {
+    __int64 v13;
+    __int64* v14;
+    __int64 v15;
+    char gap24_[8];
+  } v13_;
 
-  v15 = 0;
-  v13 = a1;
-  v14 = &v15;
-  SdkRoutine_1d4aa0(&v13, 0);
-  if (v14 != nullptr) {
+  v13_.v15 = 0;
+  v13_.v13 = a1;
+  v13_.v14 = &v13_.v15;
+  SdkRoutine_1d4aa0(&v13_.v13, 0);
+  if (v13_.v14 != nullptr) {
     v9 = *a5;
     v12 = *a3;
-    v10 = SdkRoutine_f3200(a2, &v12, a4, v9, 100, &v15);
+    v10 = SdkRoutine_f3200(a2, &v12, a4, v9, 100, &v13_.v15);
   }
   else {
     v10 = 5642;
   }
-  if (v15 != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)v15 + 8LL))(v15);
+  if (v13_.v15 != 0) {
+    (*(void (**)(__int64))(*(_QWORD*)v13_.v15 + 8LL))(v13_.v15);
   }
   return v10;
 }
@@ -1434,29 +1436,34 @@ __int64 nn_sf_cmif_client_1ded00(__int64 a1, __int64 a2, __int64* a3,
   __int64 v14;
   unsigned int v15;
   __int64 v16;
-  __int64 v18;
-  __int64* v19;
-  __int64 v20;
+  struct {
+    __int64 v18;
+    __int64* v19;
+    char gap16_[24];
+    __int64 v20;
+    char gap48_[480];
+  } v18_;
 
   v6 = *(_QWORD*)(a1 + 32);
-  v20 = 0;
-  v18 = v6;
-  v19 = &v20;
-  SdkRoutine_1df160(&v18, 0);
-  if (v19 == nullptr) {
+  v18_.v20 = 0;
+  v18_.v18 = v6;
+  v18_.v19 = &v18_.v20;
+  SdkRoutine_1df160(&v18_.v18, 0);
+  if (v18_.v19 == nullptr) {
     v15 = 5642;
-    v16 = v20;
-    if (v20 == 0) {
+    v16 = v18_.v20;
+    if (v18_.v20 == 0) {
       return v15;
     }
     goto LABEL_3;
   }
   v13 = *a6;
   v14 = a6[1];
-  v18 = *a3;
-  v15 = SdkRoutine_1deeb0(a1 + 8, a2, &v18, a4, a5, v13, v14, 0, &v20);
-  v16 = v20;
-  if (v20 != 0) {
+  v18_.v18 = *a3;
+  v15 =
+      SdkRoutine_1deeb0(a1 + 8, a2, &v18_.v18, a4, a5, v13, v14, 0, &v18_.v20);
+  v16 = v18_.v20;
+  if (v18_.v20 != 0) {
   LABEL_3:
     (*(void (**)(__int64))(*(_QWORD*)v16 + 8LL))(v16);
   }
@@ -1472,29 +1479,33 @@ __int64 nn_sf_cmif_client_1dedd0(__int64 a1, __int64 a2, __int64* a3,
   __int64 v16;
   unsigned int v17;
   __int64 v18;
-  __int64 v20;
-  __int64* v21;
-  __int64 v22;
+  struct {
+    __int64 v20;
+    __int64* v21;
+    __int64 v22;
+    char gap24_[504];
+  } v20_;
 
   v7 = *(_QWORD*)(a1 + 32);
-  v22 = 0;
-  v20 = v7;
-  v21 = &v22;
-  SdkRoutine_1df160(&v20, 0);
-  if (v21 == nullptr) {
+  v20_.v22 = 0;
+  v20_.v20 = v7;
+  v20_.v21 = &v20_.v22;
+  SdkRoutine_1df160(&v20_.v20, 0);
+  if (v20_.v21 == nullptr) {
     v17 = 5642;
-    v18 = v22;
-    if (v22 == 0) {
+    v18 = v20_.v22;
+    if (v20_.v22 == 0) {
       return v17;
     }
     goto LABEL_3;
   }
   v15 = *a7;
   v16 = a7[1];
-  v20 = *a3;
-  v17 = SdkRoutine_1df4c0(a1 + 8, a2, &v20, a4, a5, a6, v15, v16, 1, &v22);
-  v18 = v22;
-  if (v22 != 0) {
+  v20_.v20 = *a3;
+  v17 = SdkRoutine_1df4c0(a1 + 8, a2, &v20_.v20, a4, a5, a6, v15, v16, 1,
+                          &v20_.v22);
+  v18 = v20_.v22;
+  if (v20_.v22 != 0) {
   LABEL_3:
     (*(void (**)(__int64))(*(_QWORD*)v18 + 8LL))(v18);
   }
@@ -2164,8 +2175,10 @@ __int64 nn_sf_cmif_client_2b2b80(__int64 a1, __int64 a2, __int64 a3)
   unsigned int v8;
   bool v9;
   unsigned int v10;
-  _QWORD v12[2];
-  __int64 v13;
+  struct {
+    _QWORD v12[2];
+    __int64 v13;
+  } v12_;
   int v14;
   char v15;
 
@@ -2173,14 +2186,14 @@ __int64 nn_sf_cmif_client_2b2b80(__int64 a1, __int64 a2, __int64 a3)
   v15 = 0;
   nn_sf_cmif_client_2b2c70_alt1(a1, a2, a3);
   v5 = 0;
-  v12[1] = a1;
-  v13 = 0;
+  v12_.v12[1] = a1;
+  v12_.v13 = 0;
   *(_BYTE*)(a1 + 129) = v3;
   *(_QWORD*)(a1 + 132) = 0;
   *(_QWORD*)(a1 + 144) = 0;
   *(_QWORD*)(a1 + 152) = 0;
-  v12[0] = &v15;
-  LOBYTE(v13) = 1;
+  v12_.v12[0] = &v15;
+  LOBYTE(v12_.v13) = 1;
   if ((v3 & 1) != 0) {
     nn_audio_driver_InvalidateDataCache_plt(*(_QWORD*)(a1 + 32),
                                             *(_QWORD*)(a1 + 40));
@@ -2202,7 +2215,7 @@ __int64 nn_sf_cmif_client_2b2b80(__int64 a1, __int64 a2, __int64 a3)
   *(_QWORD*)(a1 + 160) = v5;
   *(_BYTE*)(a1 + 128) = 1;
   v15 = 1;
-  nn_sf_cmif_client_2b2ec0_alt1(v12);
+  nn_sf_cmif_client_2b2ec0_alt1(v12_.v12);
   return 0;
 }
 
@@ -3373,7 +3386,7 @@ __int64 nn_sf_cmif_client_2b4680(__int64 a1, __int64 a2, __int64 a3,
   __int64 v7[3];
   __int64 v8;
 
-  memset_plt_alt1((void*)&SdkData_f28a80, nullptr, 528, a4);
+  memset_plt_alt1((void*)&SdkData_f28a80, nullptr, 528);
   v7[2] = 0;
   v7[0] = (__int64)&SdkData_f28a80;
   v7[1] = (__int64)"auddev:s";

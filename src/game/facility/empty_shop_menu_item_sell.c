@@ -19,7 +19,10 @@ __int64 EmptyShopMenuItem_Sell_BCall(__int64 a1)
   __int64 v2;
   __int64 v3;
   __int64 v4;
-  __int64 v6;
+  struct {
+    __int64 v6;
+    char gap8_[4];
+  } v6_;
   _BYTE v7[200];
 
   v2 = *(_QWORD*)(a1 + 8);
@@ -37,7 +40,7 @@ __int64 EmptyShopMenuItem_Sell_BCall(__int64 a1)
   (*(void (**)(__int64))(*(_QWORD*)v4 + 1136LL))(v4);
   (*(void (**)(__int64))(*(_QWORD*)v4 + 1120LL))(v4);
   snd_Fade_Fade_10c830(v7, 0.0f);
-  snd_play_ff2d0((void*)(&v6), "SE_SYS_Multiple_CancelAll",
+  snd_play_ff2d0((void*)(&v6_.v6), "SE_SYS_Multiple_CancelAll",
                  "SE_SYS_Multiple_CancelAll", v7, 0, 65537, 0, 0.0f, 1.0f);
   snd_Fade_Destroy_Fade(v7);
   return 13;

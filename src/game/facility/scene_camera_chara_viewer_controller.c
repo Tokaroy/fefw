@@ -864,8 +864,10 @@ game_facility_SceneCameraCharaViewerController_CommitBlend_lambda0_Invoke(
   __int64 v58;
   unsigned __int64 v59;
   _QWORD* v60;
-  __int64 v61;
-  __int64 v62;
+  struct {
+    __int64 v61;
+    __int64 v62;
+  } v61_;
   __int128 v63;
   _QWORD* v64;
 
@@ -965,14 +967,14 @@ game_facility_SceneCameraCharaViewerController_CommitBlend_lambda0_Invoke(
     game_13f9460((void*)(&v63), v32 + 4);
     v34 = GameData_212dce8;
     game_facility_1450df0(
-        (void*)(&v61), &v63, *v32,
+        (void*)(&v61_.v61), &v63, *v32,
         v32[2] - *(float*)(*(_QWORD*)GameData_212dce8 + 128LL), v32[1], v32[3]);
-    v35 = v61;
-    wld_a7fda0(LANES128(v2[3]).n128_u64[1], v61);
+    v35 = v61_.v61;
+    wld_a7fda0(LANES128(v2[3]).n128_u64[1], v61_.v61);
     result = wld_a7fda0(v31, v35);
     v36 = LANES128(v2[2]).n128_u64[1];
     v37 = LANES128(v2[1]).n128_u64[0];
-    v38 = v62;
+    v38 = v61_.v62;
     v39 = v36 >> 1;
     LODWORD(v36) = v36 & 0xF;
     v39 &= 0x7FFFFFFFFFFFFFF8uLL;
@@ -1002,7 +1004,7 @@ game_facility_SceneCameraCharaViewerController_CommitBlend_lambda0_Invoke(
         game_13f9460((void*)(&v63), v44 + 4);
         result = X8CALL_X0(
             __int64,
-            game_facility_1450df0((void*)(&v61), &v63, *v44,
+            game_facility_1450df0((void*)(&v61_.v61), &v63, *v44,
                                   v44[2] - *(float*)(*(_QWORD*)v34 + 128LL),
                                   v44[1], v44[3]));
         v45 = *(
@@ -1013,13 +1015,13 @@ game_facility_SceneCameraCharaViewerController_CommitBlend_lambda0_Invoke(
                     344);
         if (v45 > 0.0f) {
           v46 = v45 / v43;
-          v47 = v61;
+          v47 = v61_.v61;
           v48 = LANES128(v2[3]).n128_u64[1];
           if ((float)(v45 / v43) <= 0.0f) {
             v49 = v31;
           }
           else {
-            v49 = v61;
+            v49 = v61_.v61;
           }
           wld_a7fda0(LANES128(v2[3]).n128_u64[1], v49);
           if (v46 > 0.0f && v46 < 0x1.0000000000000p+0f) {
@@ -1047,9 +1049,10 @@ game_facility_SceneCameraCharaViewerController_CommitBlend_lambda0_Invoke(
               (float)((float)(*(float*)(v57 + 64) - LANES128(v55).n128_f32[0]) *
                       (float)(*(float*)(v57 + 344) / v43));
         }
-        v58 = v62;
-        if (v62 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v62 + 8),
-                                         0xFFFFFFFFFFFFFFFFLL) == 0) {
+        v58 = v61_.v62;
+        if (v61_.v62 != 0 &&
+            atomic_fetch_add((atomic_ullong* volatile)(v61_.v62 + 8),
+                             0xFFFFFFFFFFFFFFFFLL) == 0) {
           (*(void (**)(__int64))(*(_QWORD*)v58 + 16LL))(v58);
           result = std___1___shared_weak_count___release_weak(v58);
         }

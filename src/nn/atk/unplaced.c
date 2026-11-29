@@ -24,8 +24,8 @@ extern char* GameData_2135070;
 extern char* GameData_2135290[2];
 void* BaseNx_2a1b90();
 float32x4_t nn_atk_277c50(float32x4_t* a1, float32x4_t* a2);
-__int64 nn_atk_2784e0(__int64* a1, __int64 a2, __int64 a3, __int64 a4,
-                      __int64 a5);
+__int64 nn_atk_2784e0(__int64* a1, __int64 a2, __int64 a3, char a4, __int64 a5,
+                      __int64 a6);
 __int64 nn_atk_278700(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
                       __int64 a5, __int64 a6, __int64 a7, __int64 a8);
 __n128 nn_atk_2ae7a0(__int64* a1);
@@ -98,17 +98,21 @@ float32x4_t nn_atk_277c50(float32x4_t* a1, float32x4_t* a2)
   return result;
 }
 
-__int64 nn_atk_2784e0(__int64* a1, __int64 a2, __int64 a3, __int64 a4,
-                      __int64 a5)
+__int64 nn_atk_2784e0(__int64* a1, __int64 a2, __int64 a3, char a4, __int64 a5,
+                      __int64 a6)
 {
   __int64 v5;
+  char v6;
 
   v5 = *a1;
+  v6 = a4;
   if (a5 != 0) {
-    return (*(__int64 (**)(__int64))(v5 + 48))((__int64)a1);
+    return (*(__int64 (**)(__int64*, __int64, __int64, __int64, __int64,
+                           char*))(v5 + 48))(a1, a2, a3, a5, a6, &v6);
   }
   else {
-    return (*(__int64 (**)(__int64))(v5 + 40))((__int64)a1);
+    return (*(__int64 (**)(__int64*, __int64, __int64, __int64, char*))(
+        v5 + 40))(a1, a2, a3, a6, &v6);
   }
 }
 

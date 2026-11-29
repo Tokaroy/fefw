@@ -1369,7 +1369,7 @@ LABEL_28:
   v802_.v841 = v46;
   v802_.v834 = (int*)(unsigned int)(v22 + v11);
   v47 = 4LL * (int)v802_.v834 * (int)v9;
-  v802_.v839 = &v802_.v802[-((v47 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+  v802_.v839 = (char*)__builtin_alloca((v47 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt(v802_.v839, 0, v47);
   v48 = v802_.v854;
   v49 = *((_DWORD*)v802_.v857 + 57);
@@ -1998,7 +1998,7 @@ LABEL_214:
       v802_.v857, (__int64)v802_.v839, (__int64)v802_.v832, (int)v53, v48, v215,
       &v876, v875, &v869, v208, v802_.v831, (__int64)v802_.v857 + 124);
   if ((signed __int16)v875[0] <= 13107 && *((__int16*)v207 + 56) < 13108 ||
-      *v802_.v837 != 0 && *((float*)v207 + 32) <= 0x1.3333333333333p-2) {
+      *v802_.v837 != 0 && !(*((float*)v207 + 32) > 0x1.3333333333333p-2)) {
     v218 = true;
     v802_.v803 = v216;
     if (v216 != 0) {
@@ -2007,8 +2007,8 @@ LABEL_214:
   }
   else {
     v217 = (double)*((int*)v207 + 27);
-    v218 = v217 * 0x1.947ae147ae148p-1 <= (double)v876 &&
-           v217 * 0x1.428f5c28f5c29p+0 >= (double)v876;
+    v218 = !(v217 * 0x1.947ae147ae148p-1 > (double)v876) &&
+           !(v217 * 0x1.428f5c28f5c29p+0 < (double)v876);
     v802_.v803 = v216;
     if (v216 != 0) {
     LABEL_272:
@@ -2080,19 +2080,20 @@ LABEL_277:
     v802_.v812 = 1;
   }
   v232 = 4LL * (v225 * v226);
-  v866_.v868 = &v802_.v802[-((v232 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+  v866_.v868 = (char*)__builtin_alloca((v232 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt(v866_.v868, 0, v232);
   v233 = v802_.v835;
-  v234 = (int*)&v802_.v802[-((4 * v802_.v835 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+  v234 = (int*)(char*)__builtin_alloca((4 * v802_.v835 + 15) &
+                                       0xFFFFFFFFFFFFFFF0LL);
   v802_.v815 = 4 * v802_.v835;
   memset_plt(v234, 0, 4 * v802_.v835);
-  v802_.v840 = &v802_.v802[-((2 * v233 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+  v802_.v840 = (char*)__builtin_alloca((2 * v233 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   v802_.v828 = 2 * v233;
   memset_plt(v802_.v840, 0, 2 * v233);
   if (v230 == 0) {
     v257 = 2LL * (int)v214 * v210;
     v802_.v813 = (int)v214 * v210;
-    v802_.v865 = &v802_.v802[-((v257 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+    v802_.v865 = (char*)__builtin_alloca((v257 + 15) & 0xFFFFFFFFFFFFFFF0LL);
     v866_.v867 = 2 * v802_.v813;
     memset_plt(v802_.v865, 0, v257);
     v248 = (__int64*)v802_.v864;
@@ -2112,7 +2113,7 @@ LABEL_277:
   v239 = v213;
   v240 = 2LL * (int)v238;
   v802_.v813 = (int)v238;
-  v241 = &v802_.v802[-((v240 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+  v241 = (char*)__builtin_alloca((v240 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   v866_.v867 = v240;
   memset_plt(v241, 0, v240);
   v802_.v865 = v241;
@@ -2309,7 +2310,7 @@ LABEL_306:
   }
   op_pvq_search_c((__int64)v802_.v864, v256, v212, (__int64)v234,
                   (__int64)v802_.v840, v210);
-  v281 = &v802_.v802[-((v866_.v867 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+  v281 = (char*)__builtin_alloca((v866_.v867 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt(v281, 0, v866_.v867);
   v802_.v861 = v281;
   memset_plt(v281, 0, 2 * v212);
@@ -2854,7 +2855,7 @@ LABEL_502:
   LODWORD(v802_.v850) = v408;
   v802_.v819 = v230;
   v420 = 2LL * (v284 * v210);
-  v421 = &v802_.v802[-((v420 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+  v421 = (char*)__builtin_alloca((v420 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   v802_.v832 = v421;
   memset_plt(v421, 0, v420);
   normalise_bands((__int64)v802_.v864, (__int64)v866_.v868, (__int64)v421,
@@ -3037,7 +3038,8 @@ LABEL_502:
   }
 LABEL_576:
   LODWORD(v802_.v865) = v441;
-  v802_.v839 = &v802_.v802[-((v866_.v867 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+  v802_.v839 =
+      (char*)__builtin_alloca((v866_.v867 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt(v802_.v839, 0, v866_.v867);
   v466 = 0;
   v467 = nullptr;
@@ -3354,7 +3356,7 @@ LABEL_666:
     }
     *(_DWORD*)v866_.v866 = v543;
   }
-  v544 = &v802_.v802[-((v802_.v827 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+  v544 = (char*)__builtin_alloca((v802_.v827 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt(v544, 0, v802_.v827);
   v802_.v860 = (__int64)v544;
   init_caps((__int64)v802_.v864, (__int64)v544, v542, v528);
@@ -3818,7 +3820,7 @@ LABEL_780:
         HIDWORD(v870) + (-19 << v542) + v651;
     if (v650 == 0 && *v802_.v837 != 0) {
       v663 = *((float*)v443 + 32) + -0x1.3333340000000p-3f;
-      if (v663 >= 0x0.0p+0f) {
+      if (!(v663 < 0x0.0p+0f)) {
         v664 = v663 + -0x1.eb851e0000000p-4f;
       }
       else {
@@ -4042,7 +4044,7 @@ LABEL_883:
   v704 = 8 * v802_.v847;
   quant_fine_energy((__int64*)v802_.v864, v628, v212, (__int64)v802_.v845,
                     (__int64)v802_.v839, (__int64)v802_.v865, v693, v802_.v858);
-  v705 = &v802_.v802[-((v802_.v813 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+  v705 = (char*)__builtin_alloca((v802_.v813 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt(v705, 0, v802_.v813);
   v261 = v703 == 2;
   v706 = v802_.v862;
@@ -4538,8 +4540,10 @@ __int64 run_prefilter(_QWORD* a1, __int64 a2, __int64 a3, int a4, int a5,
     __int64 v99;
   } v80_;
   int v100;
-  _QWORD v101[2];
-  __int64 v102;
+  struct {
+    _QWORD v101[2];
+    __int64 v102;
+  } v101_;
 
   v12 = *a1;
   v13 = (unsigned int)a5;
@@ -4552,7 +4556,7 @@ __int64 run_prefilter(_QWORD* a1, __int64 a2, __int64 a3, int a4, int a5,
   v18 = a5 + 1024LL;
   v80_.v91 = a5;
   v19 = 4LL * (int)v18 * a4;
-  v20 = &v80_.v80[-((v19 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+  v20 = (char*)__builtin_alloca((v19 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt(v20, 0, v19);
   v21 = 4LL * (int)v13;
   v80_.v95 = v17;
@@ -4564,8 +4568,8 @@ __int64 run_prefilter(_QWORD* a1, __int64 a2, __int64 a3, int a4, int a5,
   else {
     v22 = (unsigned int)a4;
   }
-  v101[0] = v20;
-  v101[1] = &v20[4 * v18];
+  v101_.v101[0] = v20;
+  v101_.v101[1] = &v20[4 * v18];
   v80_.v87 = a3;
   v23 = (int)v17 + (int)v13;
   v24 = v22 & 3;
@@ -4588,7 +4592,7 @@ __int64 run_prefilter(_QWORD* a1, __int64 a2, __int64 a3, int a4, int a5,
   v31 = -(__int64)((unsigned int)v22 & 0xFFFFFFFC);
   v80_.v92 = 12 * v23;
   v80_.v93 = 16 * v23;
-  v32 = &v102;
+  v32 = &v101_.v102;
   v80_.v89 = 8 * v23;
   do {
     v33 = *(v32 - 2);
@@ -4616,7 +4620,7 @@ __int64 run_prefilter(_QWORD* a1, __int64 a2, __int64 a3, int a4, int a5,
   LABEL_10:
     v37 = a2 + 4 * v25 * v23 + 4 * v80_.v95;
     v38 = v80_.v87 + (v25 << 12);
-    v39 = &v101[v25];
+    v39 = &v101_.v101[v25];
     do {
       v40 = *v39++;
       memcpy_plt(v40, v38, 4096);
@@ -4631,10 +4635,10 @@ LABEL_12:
   if (v26 != 0) {
     v41 = (int)v80_.v83;
     v42 = 2LL * ((int)v80_.v83 >> 1);
-    v43 = &v80_.v80[-((v42 + 15) & 0xFFFFFFFFFFFFFFF0LL)];
+    v43 = (char*)__builtin_alloca((v42 + 15) & 0xFFFFFFFFFFFFFFF0LL);
     memset_plt(v43, 0, v42);
     v44 = v80_.v97;
-    opus_celt_3aa60((__int64)v101, v43, v41, v80_.v88,
+    opus_celt_3aa60((__int64)v101_.v101, v43, v41, v80_.v88,
                     *((_DWORD*)v44 + 19));
     v45 = v80_.v96;
     MovieRoutine_3b720((__int64)(v43 + 512), (__int64)v43, v80_.v96, 979,
@@ -4756,13 +4760,13 @@ LABEL_12:
     memcpy_plt(a2, v68, v66);
     v75 = v73 - v55;
     if (v75 != 0) {
-      comb_filter(a2 + v66, v101[v67 / 8] + 4096LL, *((_DWORD*)v65 + 27),
+      comb_filter(a2 + v66, v101_.v101[v67 / 8] + 4096LL, *((_DWORD*)v65 + 27),
                   *((_DWORD*)v65 + 27), v75, -*((_WORD*)v65 + 56),
                   -*((_WORD*)v65 + 56), *((_DWORD*)v65 + 29),
                   *((_DWORD*)v65 + 29), nullptr, 0);
     }
     v76 = v80_.v96;
-    v77 = v101[v67 / 8] + 4LL * v75;
+    v77 = v101_.v101[v67 / 8] + 4LL * v75;
     v78 = v80_.v96 - v75;
     v55 = v80_.v95;
     comb_filter(a2 + 4 * v73, v77 + 4096, *((_DWORD*)v65 + 27), v100, v78,
@@ -4773,12 +4777,12 @@ LABEL_12:
       memmove_plt(v50, v50 + v69, v80_.v89);
       v70 = v80_.v90;
       v71 = v50 + v80_.v88;
-      v72 = v101[v67 / 8] + 4096LL;
+      v72 = v101_.v101[v67 / 8] + 4096LL;
     }
     else {
       v71 = v50;
       v70 = 4096;
-      v72 = v101[v67 / 8] + 4 * v80_.v91;
+      v72 = v101_.v101[v67 / 8] + 4 * v80_.v91;
     }
     memcpy_plt(v71, v72, v70);
     v65 = v80_.v97;

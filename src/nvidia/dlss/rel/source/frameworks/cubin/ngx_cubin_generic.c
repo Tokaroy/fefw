@@ -1061,7 +1061,8 @@ __int64 CreateTexture2DResourceShared(__int64 a1, unsigned int* a2,
     v37 = HIDWORD(v53_.v54);
     v52 = HIDWORD(v53_.v54);
     if (HIDWORD(v53_.v54) == 0 && (_DWORD)v53_.v54 != -1) {
-      (*(void (**)(__int64))(*(_QWORD*)a1 + 48LL))(a1),
+      (*(void (**)(__int64, unsigned int, int*))(*(_QWORD*)a1 + 48LL))(
+          a1, (_DWORD)v53_.v54, &v52),
           v16 = COERCE_AS(__typeof__(v16),
                           PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
           v17 = COERCE_AS(__typeof__(v17),
@@ -1328,7 +1329,9 @@ _QWORD* ngx_cubin_generic_a55e0(_QWORD* result, __int64 a2, unsigned __int64 a3)
       }
       if (a3 >= v8 && *((_BYTE*)v9 + 100) == 1) {
         v10 = *((_DWORD*)v9 + 26);
-        result = (_QWORD*)(*(__int64 (**)(_QWORD*))(*result + 616LL))(result);
+        result = (_QWORD*)(*(__int64 (**)(_QWORD*, __int64, unsigned __int64,
+                                          unsigned int, int))(*result + 616LL))(
+            result, a2, a3, *((_DWORD*)v9 + 24), v10);
         *((_DWORD*)v9 + 24) = v10;
         *((_BYTE*)v9 + 100) = 0;
       }

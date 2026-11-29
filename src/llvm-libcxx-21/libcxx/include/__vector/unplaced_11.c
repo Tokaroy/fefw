@@ -6,8 +6,7 @@
 
 __attribute__((swiftcall)) void eft_bc9d40(PSEUDO_X8, __int64 result, __int64);
 __int64* GameRoutine_b3f6c0(_QWORD*, const char*);
-__int64 GameRoutine_1a09d30(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
-                            _QWORD, _QWORD);
+__int64 GameRoutine_1a09d30(_QWORD, _QWORD);
 __int64 GameRoutine_1a0b950(__int64, __int64, unsigned __int64);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 __int64 std___1___shared_weak_count___release_weak(__int64);
@@ -159,19 +158,17 @@ __int64 llvm_libcxx_21_libcxx_include___vector_14a650(__int64 result,
     else {
       v16 = "<null>";
     }
-    result = GameRoutine_1a09d30(v16, ".rela.rodata", a3, a4, a5, a6, a7, a8);
+    result = GameRoutine_1a09d30(v16, ".rela.rodata");
     if ((_DWORD)result != 0) {
-      result = GameRoutine_1a09d30(v16, ".rodata", a3, a4, a5, a6, a7, a8);
+      result = GameRoutine_1a09d30(v16, ".rodata");
       if ((_DWORD)result != 0) {
-        result = GameRoutine_1a09d30(v16, ".rela.data", a3, a4, a5, a6, a7, a8);
+        result = GameRoutine_1a09d30(v16, ".rela.data");
         if ((_DWORD)result != 0) {
-          result = GameRoutine_1a09d30(v16, ".data", a3, a4, a5, a6, a7, a8);
+          result = GameRoutine_1a09d30(v16, ".data");
           if ((_DWORD)result != 0) {
-            result =
-                GameRoutine_1a09d30(v16, ".symtab", a3, a4, a5, a6, a7, a8);
+            result = GameRoutine_1a09d30(v16, ".symtab");
             if ((_DWORD)result != 0) {
-              result =
-                  GameRoutine_1a09d30(v16, ".strtab", a3, a4, a5, a6, a7, a8);
+              result = GameRoutine_1a09d30(v16, ".strtab");
               if ((_DWORD)result == 0) {
                 *(_QWORD*)(v8 + 56) = v10;
               }

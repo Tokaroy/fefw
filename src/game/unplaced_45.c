@@ -734,8 +734,10 @@ __int64 game_14a3260(__int64 result, char a2)
   char* v50;
   __int64 v51;
   __int64 v52;
-  __int64 v53;
-  __int64 v54;
+  struct {
+    __int64 v53;
+    __int64 v54;
+  } v53_;
   unsigned __int64 v55;
   _QWORD v56[2];
 
@@ -777,8 +779,8 @@ __int64 game_14a3260(__int64 result, char a2)
       v55 = 0;
       v26 = 0;
       v27 = (_QWORD*)fw_memory_g_heap_manager_ptr;
-      v53 = 0;
-      v54 = 0;
+      v53_.v53 = 0;
+      v53_.v54 = 0;
       if (v16 == 0) {
       LABEL_71:
         v49 = *(_QWORD*)v7;
@@ -792,12 +794,12 @@ __int64 game_14a3260(__int64 result, char a2)
         v56[1] = GameRoutine_1a09c70(v50);
         result = GameRoutine_14a5020(&GameData_224b6b0, v56);
         if (result == 0) {
-          result = game_templates_14a51c0(&GameData_224b6b0, v56, &v53);
-          v26 = v53;
+          result = game_templates_14a51c0(&GameData_224b6b0, v56, &v53_.v53);
+          v26 = v53_.v53;
         }
         if (v26 != 0) {
           v51 = *v27;
-          v54 = v26;
+          v53_.v54 = v26;
           v52 = 128;
           if (*(_QWORD*)(v51 + 200) == 0) {
             v52 = 56;
@@ -836,7 +838,7 @@ __int64 game_14a3260(__int64 result, char a2)
       if (v26 == v28 && (unsigned __int64)v37 <= 0x6F) {
         v38 = v29;
         v28 = fw_memory_HeapManager_Allocate(*v27, 112, 16, 0);
-        v53 = v28;
+        v53_.v53 = v28;
         v55 = v28 + 112;
         if (v26 != 0) {
           if (*(_QWORD*)(*v27 + 200LL) != 0) {
@@ -883,7 +885,7 @@ __int64 game_14a3260(__int64 result, char a2)
         v28 = v45 + v40 + 16;
         *(_DWORD*)(v46 + 8) = *(_DWORD*)(v32 + 1900);
         GameRoutine_1a0b950(v30, v26, v40);
-        v53 = v30;
+        v53_.v53 = v30;
         v55 = v47;
         if (v26 != 0) {
           if (*(_QWORD*)(*v27 + 200LL) != 0) {
@@ -895,14 +897,14 @@ __int64 game_14a3260(__int64 result, char a2)
           nn_mem_StandardAllocator_Free(*v27 + v48, v26);
         }
       LABEL_38:
-        v54 = v28;
+        v53_.v54 = v28;
         v26 = v30;
       LABEL_39:
         *(_DWORD*)(v32 + 1900) = 0;
         goto LABEL_40;
       }
       *(_QWORD*)v28 = v29;
-      v30 = v53;
+      v30 = v53_.v53;
       *(_DWORD*)(v28 + 8) = *(_DWORD*)(v32 + 1900);
       v28 += 16LL;
       goto LABEL_38;
@@ -932,9 +934,9 @@ __int64 game_14a3260(__int64 result, char a2)
   else {
     v18 = &GameData_1a9f09e;
   }
-  v53 = (__int64)v18;
-  v54 = GameRoutine_1a09c70(v18);
-  result = GameRoutine_14a5020(&GameData_224b6b0, &v53);
+  v53_.v53 = (__int64)v18;
+  v53_.v54 = GameRoutine_1a09c70(v18);
+  result = GameRoutine_14a5020(&GameData_224b6b0, &v53_.v53);
   if (v16 != 0) {
     v19 = result;
     if (result != 0) {
@@ -996,6 +998,7 @@ __n128 game_159da00(__int64** a1, unsigned int a2, unsigned int a3,
     __int64 v30;
     __int64 v31;
     char* v32;
+    char gap24_[1];
   } v30_;
 
   result = COERCE_AS(__typeof__(result), PSEUDO_REGISTER(__n128, "v0", "=w"));

@@ -83,8 +83,10 @@ __int64 fs_save_data_for_account_465080(__int64 result)
   unsigned __int64 v13;
   int v14;
   _QWORD v15[3];
-  __int64 v16;
-  int v17;
+  struct {
+    __int64 v16;
+    int v17;
+  } v16_;
   int v18;
   __int64 v19;
   __int64 v20;
@@ -107,12 +109,12 @@ __int64 fs_save_data_for_account_465080(__int64 result)
       if (v12 != 0) {
         v4 = *v1;
         v5 = v1[1];
-        v16 = v12;
+        v16_.v16 = v12;
         v18 = 0;
         v19 = 0;
         v20 = 0;
         memset(v15, 0, sizeof(v15));
-        v17 = 1;
+        v16_.v17 = 1;
         v21 = v4;
         v22 = v5;
         v24 = 0;
@@ -120,8 +122,8 @@ __int64 fs_save_data_for_account_465080(__int64 result)
         nn_la_CommonArgumentsWriter_CommonArgumentsWriter_plt_85fb00(v15, 2);
         v14 = 0;
         v13 = 0;
-        v6 = nn_la_StartLibraryAppletEasy_plt(16777229, v15, &v16, 56, &v14, 4,
-                                              &v13, 0);
+        v6 = nn_la_StartLibraryAppletEasy_plt(16777229, v15, &v16_.v16, 56,
+                                              &v14, 4, &v13, 0);
         v7 = v13;
         v8 = v14;
         v9 = v6;
@@ -174,8 +176,10 @@ __int64 fs_save_data_for_account_465220(__int64 a1)
   unsigned __int64 v10;
   int v11;
   _QWORD v12[3];
-  __int64 v13;
-  int v14;
+  struct {
+    __int64 v13;
+    int v14;
+  } v13_;
   int v15;
   __int64 v16;
   __int64 v17;
@@ -192,7 +196,7 @@ __int64 fs_save_data_for_account_465220(__int64 a1)
     result = nn_fs_detail_EnsureApplicationDeviceSaveData_plt(&v9, *v4);
     if ((_DWORD)result == 0) {
       if (v9 != 0) {
-        v13 = v9;
+        v13_.v13 = v9;
         v15 = 0;
         v19 = 0;
         v21 = 0;
@@ -200,13 +204,13 @@ __int64 fs_save_data_for_account_465220(__int64 a1)
         v17 = 0;
         v18 = 0;
         memset(v12, 0, sizeof(v12));
-        v14 = 1;
+        v13_.v14 = 1;
         v20 = 3;
         nn_la_CommonArgumentsWriter_CommonArgumentsWriter_plt_85fb00(v12, 2);
         v11 = 0;
         v10 = 0;
-        v5 = nn_la_StartLibraryAppletEasy_plt(16777229, v12, &v13, 56, &v11, 4,
-                                              &v10, 0);
+        v5 = nn_la_StartLibraryAppletEasy_plt(16777229, v12, &v13_.v13, 56,
+                                              &v11, 4, &v10, 0);
         v6 = v10;
         v7 = v11;
         v8 = v5;
@@ -259,8 +263,10 @@ __int64 fs_save_data_for_account_465390(__int64* a1)
   unsigned __int64 v20;
   int v21;
   _QWORD v22[3];
-  __int64 v23;
-  int v24;
+  struct {
+    __int64 v23;
+    int v24;
+  } v23_;
   int v25;
   __int64 v26;
   __int64 v27;
@@ -287,12 +293,12 @@ __int64 fs_save_data_for_account_465390(__int64* a1)
     if (v19 != 0) {
       v8 = *a1;
       v9 = a1[1];
-      v23 = v19;
+      v23_.v23 = v19;
       v25 = 0;
       v26 = 0;
       v27 = 0;
       memset(v22, 0, sizeof(v22));
-      v24 = 1;
+      v23_.v24 = 1;
       v28 = v8;
       v29 = v9;
       v31 = 0;
@@ -300,8 +306,8 @@ __int64 fs_save_data_for_account_465390(__int64* a1)
       nn_la_CommonArgumentsWriter_CommonArgumentsWriter_plt_85fb00(v22, 2);
       v21 = 0;
       v20 = 0;
-      v10 = nn_la_StartLibraryAppletEasy_plt(16777229, v22, &v23, 56, &v21, 4,
-                                             &v20, 0);
+      v10 = nn_la_StartLibraryAppletEasy_plt(16777229, v22, &v23_.v23, 56, &v21,
+                                             4, &v20, 0);
       v11 = v20;
       v12 = v21;
       v13 = v10;
@@ -364,8 +370,10 @@ __int64 fs_save_data_for_account_465770(__int64 a1)
   unsigned __int64 v19;
   int v20;
   _QWORD v21[3];
-  __int64 v22;
-  int v23;
+  struct {
+    __int64 v22;
+    int v23;
+  } v22_;
   int v24;
   __int64 v25;
   __int64 v26;
@@ -390,7 +398,7 @@ __int64 fs_save_data_for_account_465770(__int64 a1)
   }
   if ((_DWORD)result == 0) {
     if (v18 != 0) {
-      v22 = v18;
+      v22_.v22 = v18;
       v24 = 0;
       v28 = 0;
       v30 = 0;
@@ -399,12 +407,12 @@ __int64 fs_save_data_for_account_465770(__int64 a1)
       v27 = 0;
       memset(v21, 0, sizeof(v21));
       v29 = 2;
-      v23 = v17;
+      v22_.v23 = v17;
       nn_la_CommonArgumentsWriter_CommonArgumentsWriter_plt_85fb00(v21, 2);
       v20 = 0;
       v19 = 0;
-      v8 = nn_la_StartLibraryAppletEasy_plt(16777229, v21, &v22, 56, &v20, 4,
-                                            &v19, 0);
+      v8 = nn_la_StartLibraryAppletEasy_plt(16777229, v21, &v22_.v22, 56, &v20,
+                                            4, &v19, 0);
       v9 = v19;
       v10 = v20;
       v11 = v8;

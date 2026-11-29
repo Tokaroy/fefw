@@ -1043,8 +1043,10 @@ __int64 CudaDriverHr_70110(__int64 a1)
   __int64 result;
   __int64 v5;
   __int64 v6;
-  int v7;
-  __int64 v8;
+  struct {
+    int v7;
+    __int64 v8;
+  } v7_;
   char v9;
   __int64 v10;
   __int64 v11;
@@ -1060,9 +1062,9 @@ __int64 CudaDriverHr_70110(__int64 a1)
           (unsigned int)CudaDriverData_14324cc) != 0) {
     return 44;
   }
-  v8 = a1;
+  v7_.v8 = a1;
   v9 = 0;
-  v7 = -1;
+  v7_.v7 = -1;
   v5 = CudaDriverRoutine_223310(CudaDriverData_14324d0, a1);
   if (v5 == 0) {
     return 0;
@@ -1073,7 +1075,7 @@ __int64 CudaDriverHr_70110(__int64 a1)
     if ((v12 & 1) != 0) {
       return 18;
     }
-    result = CudaDriverRoutine_701f0(v6, &v7);
+    result = CudaDriverRoutine_701f0(v6, &v7_.v7);
     if ((_DWORD)result == 0) {
       return 0;
     }

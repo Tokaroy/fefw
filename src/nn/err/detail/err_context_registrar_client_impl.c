@@ -20,8 +20,10 @@ __int64 nn_err_detail_ContextRegistrarClient_Complete(__int64* a1,
   __int64 v8;
   __int64 v9;
   unsigned int v10;
-  _QWORD v12[2];
-  __int64 v13;
+  struct {
+    _QWORD v12[2];
+    __int64 v13;
+  } v12_;
   _QWORD v14[2];
   unsigned int v15;
 
@@ -32,22 +34,22 @@ __int64 nn_err_detail_ContextRegistrarClient_Complete(__int64* a1,
     v6 = a1[2];
     v7 = v5;
     v14[1] = v4;
-    v13 = 0;
+    v12_.v13 = 0;
     v14[0] = v6;
     nn_err_detail_RawContext_Serialize_plt(a1 + 3, v5, v4);
     v8 = *a1;
-    v12[0] = v7;
-    v12[1] = v4;
+    v12_.v12[0] = v7;
+    v12_.v12[1] = v4;
     v9 = *((unsigned int*)a1 + 14);
     v15 = 0;
     v10 = (*(__int64 (**)(__int64, unsigned int*, _QWORD*, __int64))(
-        *(_QWORD*)v8 + 32LL))(v8, &v15, v12, v9);
+        *(_QWORD*)v8 + 32LL))(v8, &v15, v12_.v12, v9);
     if (v10 == 0) {
       nn_err_detail_ContextSeriesArray_CreateContextSeries_plt(
           a1[1], v15, *((unsigned int*)a1 + 14));
       *a2 = v15;
     }
-    v13 = 0;
+    v12_.v13 = 0;
     SdkRoutine_868c50_alt1((__int64)v14, v7);
   }
   else {

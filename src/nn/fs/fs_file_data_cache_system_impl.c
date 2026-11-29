@@ -210,11 +210,15 @@ __int64 nn_fs_detail_FileDataCacheSystem_Read(__int64 a1, __int64 a2,
     _QWORD v37[2];
   } v36_;
   __int64 v38;
-  signed __int64 v39;
-  __int64 v40;
+  struct {
+    signed __int64 v39;
+    __int64 v40;
+  } v39_;
   __int64 v41;
-  signed __int64 v42;
-  __int64 v43;
+  struct {
+    signed __int64 v42;
+    __int64 v43;
+  } v42_;
   _QWORD v44[3];
 
   if (a7 - a6 < 0) {
@@ -226,12 +230,12 @@ __int64 nn_fs_detail_FileDataCacheSystem_Read(__int64 a1, __int64 a2,
   v44[2] = a7 - a6;
   v44[0] = a8;
   v44[1] = a6;
-  v42 = 0;
-  v43 = 0;
-  v40 = 0;
+  v42_.v42 = 0;
+  v42_.v43 = 0;
+  v39_.v40 = 0;
   v41 = 0;
   v38 = 0;
-  v39 = 0;
+  v39_.v39 = 0;
   v36_.v37[0] = a3;
   v36_.v37[1] = a5;
   *(_BYTE*)(a8 + 136) = 1;
@@ -271,11 +275,11 @@ __int64 nn_fs_detail_FileDataCacheSystem_Read(__int64 a1, __int64 a2,
           nn_os_SdkMutexType_Unlock_plt(v10 + 116);
           if (v17) {
             v35 += 0x4000;
-            v40 = v35;
+            v39_.v40 = v35;
           }
           else {
-            v39 = v12;
-            v40 = 0x4000;
+            v39_.v39 = v12;
+            v39_.v40 = 0x4000;
             LOBYTE(v38) = 1;
             BYTE4(v34) = 1;
             v35 = 0x4000;
@@ -295,7 +299,7 @@ __int64 nn_fs_detail_FileDataCacheSystem_Read(__int64 a1, __int64 a2,
       if ((v18 & 1) != 0) {
         v25 = v14 + 0x4000;
         if (!v17) {
-          v43 = v14 + 0x4000;
+          v42_.v43 = v14 + 0x4000;
           v18 = 1;
           v14 += 0x4000;
           goto LABEL_6;
@@ -324,8 +328,8 @@ __int64 nn_fs_detail_FileDataCacheSystem_Read(__int64 a1, __int64 a2,
             }
           LABEL_35:
             BYTE4(v34) = 0;
-            v42 = v27;
-            v43 = v14;
+            v42_.v42 = v27;
+            v42_.v43 = v14;
             v18 = 1;
             v15 = v27;
             LOBYTE(v38) = 0;
@@ -344,24 +348,24 @@ __int64 nn_fs_detail_FileDataCacheSystem_Read(__int64 a1, __int64 a2,
           }
         }
       LABEL_28:
-        nn_fs_detail_FileDataCacheSystem_DoCopy_plt(v10, a2, a4, &v39,
+        nn_fs_detail_FileDataCacheSystem_DoCopy_plt(v10, a2, a4, &v39_.v39,
                                                     v36_.v37);
         LOBYTE(v38) = 0;
-        v28 = nn_fs_detail_FileDataCacheSystem_DoCache_plt(v10, a2, a4, &v42,
-                                                           v36_.v37, v44);
+        v28 = nn_fs_detail_FileDataCacheSystem_DoCache_plt(
+            v10, a2, a4, &v42_.v42, v36_.v37, v44);
         if (v28 == 0) {
           v18 = 1;
           v14 = 0x4000;
           BYTE4(v34) = 0;
           v15 = v12;
-          v42 = v12;
-          v43 = 0x4000;
+          v42_.v42 = v12;
+          v42_.v43 = 0x4000;
           goto LABEL_6;
         }
         goto LABEL_49;
       }
       if (v17) {
-        nn_fs_detail_FileDataCacheSystem_DoCopy_plt(v10, a2, a4, &v39,
+        nn_fs_detail_FileDataCacheSystem_DoCopy_plt(v10, a2, a4, &v39_.v39,
                                                     v36_.v37);
         BYTE4(v34) = 0;
         LOBYTE(v38) = 0;
@@ -369,8 +373,8 @@ __int64 nn_fs_detail_FileDataCacheSystem_Read(__int64 a1, __int64 a2,
       v14 = 0x4000;
       v15 = v12;
       v18 = 1;
-      v42 = v12;
-      v43 = 0x4000;
+      v42_.v42 = v12;
+      v42_.v43 = 0x4000;
       LOBYTE(v41) = 1;
       LOBYTE(v34) = 1;
     LABEL_6:
@@ -382,10 +386,11 @@ __int64 nn_fs_detail_FileDataCacheSystem_Read(__int64 a1, __int64 a2,
       break;
     }
     if ((v34 & 0x100000000LL) != 0) {
-      nn_fs_detail_FileDataCacheSystem_DoCopy_plt(v10, a2, a4, &v39, v36_.v37);
+      nn_fs_detail_FileDataCacheSystem_DoCopy_plt(v10, a2, a4, &v39_.v39,
+                                                  v36_.v37);
     }
     if ((v34 & 1) != 0) {
-      v28 = nn_fs_detail_FileDataCacheSystem_DoCache_plt(v10, a2, a4, &v42,
+      v28 = nn_fs_detail_FileDataCacheSystem_DoCache_plt(v10, a2, a4, &v42_.v42,
                                                          v36_.v37, v44);
       if (v28 != 0) {
       LABEL_49:
@@ -428,20 +433,24 @@ __int64 nn_fs_detail_FileDataCacheSystem_DoCache(__int64 a1, __int64 a2,
   signed __int64 v30;
   unsigned int v31;
   __int64 v33;
-  __int64 v34;
-  __int64 v35;
+  struct {
+    __int64 v34;
+    __int64 v35;
+  } v34_;
   __int64 v36;
-  __int64 v37;
-  __int64 v38;
+  struct {
+    __int64 v37;
+    __int64 v38;
+  } v37_;
 
   nn_os_ReleaseReadLock_plt(a1 + 120);
   nn_os_AcquireWriteLock_plt(a1 + 120);
   v12 = a4[1];
-  v37 = 0;
-  v38 = 0;
+  v37_.v37 = 0;
+  v37_.v38 = 0;
   v36 = 0;
-  v34 = 0;
-  v35 = 0;
+  v34_.v34 = 0;
+  v34_.v35 = 0;
   if (v12 < 1) {
   LABEL_38:
     v31 = 0;
@@ -469,12 +478,12 @@ __int64 nn_fs_detail_FileDataCacheSystem_DoCache(__int64 a1, __int64 a2,
       if (v22[2] == a2 && v22[3] == v13) {
         if (v19) {
           v18 += 0x4000;
-          v35 = v18;
+          v34_.v35 = v18;
         }
         else {
           v15 = 1;
-          v34 = v13;
-          v35 = 0x4000;
+          v34_.v34 = v13;
+          v34_.v35 = 0x4000;
           v18 = 0x4000;
         }
         goto LABEL_4;
@@ -483,13 +492,13 @@ __int64 nn_fs_detail_FileDataCacheSystem_DoCache(__int64 a1, __int64 a2,
     if ((v20 & 1) == 0) {
       if (v19) {
         v29 = v18;
-        nn_fs_detail_FileDataCacheSystem_DoCopy_plt(a1, a2, a3, &v34, a5);
+        nn_fs_detail_FileDataCacheSystem_DoCopy_plt(a1, a2, a3, &v34_.v34, a5);
         v18 = v29;
         v15 = 0;
       }
       v14 = 1;
-      v37 = v13;
-      v38 = 0x4000;
+      v37_.v37 = v13;
+      v37_.v38 = 0x4000;
       v16 = 0x4000;
       v17 = v13;
       v20 = 1;
@@ -498,7 +507,7 @@ __int64 nn_fs_detail_FileDataCacheSystem_DoCache(__int64 a1, __int64 a2,
     }
     v25 = v16 + 0x4000;
     if (!v19) {
-      v38 = v16 + 0x4000;
+      v37_.v38 = v16 + 0x4000;
       v20 = 1;
       v16 += 0x4000;
       goto LABEL_4;
@@ -527,8 +536,8 @@ __int64 nn_fs_detail_FileDataCacheSystem_DoCache(__int64 a1, __int64 a2,
         }
       LABEL_31:
         v15 = 0;
-        v37 = v27;
-        v38 = v16;
+        v37_.v37 = v27;
+        v37_.v38 = v16;
         v20 = 1;
         v17 = v27;
         goto LABEL_4;
@@ -544,9 +553,9 @@ __int64 nn_fs_detail_FileDataCacheSystem_DoCache(__int64 a1, __int64 a2,
     }
   LABEL_24:
     v33 = v18;
-    nn_fs_detail_FileDataCacheSystem_DoCopy_plt(a1, a2, a3, &v34, a5);
-    v28 = nn_fs_detail_FileDataCacheSystem_DoCacheForce_plt(a1, a2, a3, &v37,
-                                                            a5, a6);
+    nn_fs_detail_FileDataCacheSystem_DoCopy_plt(a1, a2, a3, &v34_.v34, a5);
+    v28 = nn_fs_detail_FileDataCacheSystem_DoCacheForce_plt(a1, a2, a3,
+                                                            &v37_.v37, a5, a6);
     if (v28 != 0) {
       goto LABEL_41;
     }
@@ -554,8 +563,8 @@ __int64 nn_fs_detail_FileDataCacheSystem_DoCache(__int64 a1, __int64 a2,
     v20 = 1;
     v15 = 0;
     v17 = v13;
-    v37 = v13;
-    v38 = 0x4000;
+    v37_.v37 = v13;
+    v37_.v38 = 0x4000;
     v16 = 0x4000;
   LABEL_4:
     v13 += 0x4000LL;
@@ -566,7 +575,7 @@ __int64 nn_fs_detail_FileDataCacheSystem_DoCache(__int64 a1, __int64 a2,
     break;
   }
   if ((v15 & 1) != 0) {
-    nn_fs_detail_FileDataCacheSystem_DoCopy_plt(a1, a2, a3, &v34, a5);
+    nn_fs_detail_FileDataCacheSystem_DoCopy_plt(a1, a2, a3, &v34_.v34, a5);
     if ((v14 & 1) == 0) {
       goto LABEL_38;
     }
@@ -574,8 +583,8 @@ __int64 nn_fs_detail_FileDataCacheSystem_DoCache(__int64 a1, __int64 a2,
   else if ((v14 & 1) == 0) {
     goto LABEL_38;
   }
-  v28 = nn_fs_detail_FileDataCacheSystem_DoCacheForce_plt(a1, a2, a3, &v37, a5,
-                                                          a6);
+  v28 = nn_fs_detail_FileDataCacheSystem_DoCacheForce_plt(a1, a2, a3, &v37_.v37,
+                                                          a5, a6);
 LABEL_41:
   v31 = v28;
 LABEL_42:

@@ -163,9 +163,11 @@ __int64 Alignment_56b780(__int64 result)
   float v29;
   char v30;
   float v31;
-  __int64 v32;
-  __int64 v33;
-  __int64 v34;
+  struct {
+    __int64 v32;
+    __int64 v33;
+    __int64 v34;
+  } v32_;
 
   v1 = *(_QWORD*)(result + 40);
   v2 = (_QWORD*)(result + 32);
@@ -188,10 +190,10 @@ __int64 Alignment_56b780(__int64 result)
     v9 = *(float*)(result + 80) * -0.5;
   }
   do {
-    v33 = 0;
-    v34 = 0;
-    v32 = 0;
-    result = GameRoutine_56ba40(v8 - 8, &v32);
+    v32_.v33 = 0;
+    v32_.v34 = 0;
+    v32_.v32 = 0;
+    result = GameRoutine_56ba40(v8 - 8, &v32_.v32);
     if ((result & 1) == 0) {
       goto LABEL_15;
     }
@@ -203,8 +205,8 @@ __int64 Alignment_56b780(__int64 result)
           if (v17 == 1) {
             if ((_QWORD*)v8 == v16) {
             LABEL_5:
-              LODWORD(v32) = 0;
-              LODWORD(v33) = 0;
+              LODWORD(v32_.v32) = 0;
+              LODWORD(v32_.v33) = 0;
               goto LABEL_6;
             }
           }
@@ -220,17 +222,17 @@ __int64 Alignment_56b780(__int64 result)
       }
     }
   LABEL_6:
-    v10 = *(float*)&v32;
+    v10 = *(float*)&v32_.v32;
     v11 = (v5 & 1) == 0;
-    v12 = *(float*)&v33;
-    v7 = v34;
+    v12 = *(float*)&v32_.v33;
+    v7 = v32_.v34;
     v5 = 1;
     if (v11) {
-      v6 = v34;
+      v6 = v32_.v34;
     }
-    v13 = v9 + *((float*)&v32 + 1);
-    v14 = v4 - *((float*)&v32 + 1);
-    v15 = *(float*)&v32 + *((float*)&v32 + 1);
+    v13 = v9 + *((float*)&v32_.v32 + 1);
+    v14 = v4 - *((float*)&v32_.v32 + 1);
+    v15 = *(float*)&v32_.v32 + *((float*)&v32_.v32 + 1);
     *(_BYTE*)(v8 + 80) |= 0x10u;
     if (v11) {
       v13 = v9;
@@ -958,9 +960,11 @@ __int64 Alignment_56c0c0(__int64 result)
   char v22;
   float v23;
   int v24;
-  __int64 v25;
-  __int64 v26;
-  __int64 v27;
+  struct {
+    __int64 v25;
+    __int64 v26;
+    __int64 v27;
+  } v25_;
 
   v1 = *(_QWORD**)(result + 40);
   v2 = (_QWORD*)(result + 32);
@@ -973,10 +977,10 @@ __int64 Alignment_56c0c0(__int64 result)
     v8 = *(float*)(result + 80) * 0.5;
     while (1) {
       v16 = (_QWORD*)*v7;
-      v26 = 0;
-      v27 = 0;
-      v25 = 0;
-      result = GameRoutine_56ba40(v16 - 1, (__int64)&v25);
+      v25_.v26 = 0;
+      v25_.v27 = 0;
+      v25_.v25 = 0;
+      result = GameRoutine_56ba40(v16 - 1, (__int64)&v25_.v25);
       if ((result & 1) != 0) {
         break;
       }
@@ -989,15 +993,15 @@ __int64 Alignment_56c0c0(__int64 result)
     v17 = (_QWORD*)*v7;
     if (*(_BYTE*)(v3 + 220) != 1 || (v18 = *(_QWORD**)(v3 + 40)) == v2) {
     LABEL_4:
-      v9 = *(float*)&v25;
+      v9 = *(float*)&v25_.v25;
       v10 = (v5 & 1) == 0;
-      v11 = *(float*)&v26;
+      v11 = *(float*)&v25_.v26;
       v5 = 1;
-      v6 = v27;
-      v12 = v8 - *((float*)&v25 + 1);
-      v13 = *(float*)&v25 * -0.5;
-      v14 = v4 - *((float*)&v25 + 1);
-      v15 = *((float*)&v25 + 1) + *(float*)&v25;
+      v6 = v25_.v27;
+      v12 = v8 - *((float*)&v25_.v25 + 1);
+      v13 = *(float*)&v25_.v25 * -0.5;
+      v14 = v4 - *((float*)&v25_.v25 + 1);
+      v15 = *((float*)&v25_.v25 + 1) + *(float*)&v25_.v25;
       *((_BYTE*)v17 + 80) |= 0x10u;
       if (v10) {
         v12 = v8;
@@ -1015,8 +1019,8 @@ __int64 Alignment_56c0c0(__int64 result)
       if (v19 == 1) {
         if (v17 == v18) {
         LABEL_3:
-          LODWORD(v25) = 0;
-          LODWORD(v26) = 0;
+          LODWORD(v25_.v25) = 0;
+          LODWORD(v25_.v26) = 0;
           goto LABEL_4;
         }
       }
@@ -1087,9 +1091,11 @@ __int64 Alignment_56c260(__int64 result)
   char v30;
   float v31;
   int v32;
-  __int64 v33;
-  __int64 v34;
-  __int64 v35;
+  struct {
+    __int64 v33;
+    __int64 v34;
+    __int64 v35;
+  } v33_;
 
   v1 = *(_QWORD*)(result + 40);
   v2 = (_QWORD*)(result + 32);
@@ -1112,10 +1118,10 @@ __int64 Alignment_56c260(__int64 result)
     v9 = *(float*)(result + 84) * 0.5;
   }
   do {
-    v34 = 0;
-    v35 = 0;
-    v33 = 0;
-    result = GameRoutine_56c520(v8 - 8, &v33);
+    v33_.v34 = 0;
+    v33_.v35 = 0;
+    v33_.v33 = 0;
+    result = GameRoutine_56c520(v8 - 8, &v33_.v33);
     if ((result & 1) == 0) {
       goto LABEL_15;
     }
@@ -1127,8 +1133,8 @@ __int64 Alignment_56c260(__int64 result)
           if (v17 == 1) {
             if ((_QWORD*)v8 == v16) {
             LABEL_5:
-              LODWORD(v33) = 0;
-              LODWORD(v34) = 0;
+              LODWORD(v33_.v33) = 0;
+              LODWORD(v33_.v34) = 0;
               goto LABEL_6;
             }
           }
@@ -1144,17 +1150,17 @@ __int64 Alignment_56c260(__int64 result)
       }
     }
   LABEL_6:
-    v10 = *(float*)&v33;
+    v10 = *(float*)&v33_.v33;
     v11 = (v5 & 1) == 0;
-    v12 = *(float*)&v34;
-    v7 = v35;
+    v12 = *(float*)&v33_.v34;
+    v7 = v33_.v35;
     v5 = 1;
     if (v11) {
-      v6 = v35;
+      v6 = v33_.v35;
     }
-    v13 = v9 - *((float*)&v33 + 1);
-    v14 = v4 - *((float*)&v33 + 1);
-    v15 = *(float*)&v33 + *((float*)&v33 + 1);
+    v13 = v9 - *((float*)&v33_.v33 + 1);
+    v14 = v4 - *((float*)&v33_.v33 + 1);
+    v15 = *(float*)&v33_.v33 + *((float*)&v33_.v33 + 1);
     *(_BYTE*)(v8 + 80) |= 0x10u;
     if (v11) {
       v13 = v9;
@@ -1263,9 +1269,11 @@ __int64 Alignment_56cbc0(__int64 result)
   unsigned int v22;
   float v23;
   int v24;
-  __int64 v25;
-  __int64 v26;
-  __int64 v27;
+  struct {
+    __int64 v25;
+    __int64 v26;
+    __int64 v27;
+  } v25_;
 
   v1 = *(_QWORD**)(result + 40);
   v2 = (_QWORD*)(result + 32);
@@ -1278,10 +1286,10 @@ __int64 Alignment_56cbc0(__int64 result)
     v8 = *(float*)(result + 84) * -0.5;
     while (1) {
       v16 = (_QWORD*)*v7;
-      v26 = 0;
-      v27 = 0;
-      v25 = 0;
-      result = GameRoutine_56c520(v16 - 1, (__int64)&v25);
+      v25_.v26 = 0;
+      v25_.v27 = 0;
+      v25_.v25 = 0;
+      result = GameRoutine_56c520(v16 - 1, (__int64)&v25_.v25);
       if ((result & 1) != 0) {
         break;
       }
@@ -1294,15 +1302,15 @@ __int64 Alignment_56cbc0(__int64 result)
     v17 = (_QWORD*)*v7;
     if (*(_BYTE*)(v3 + 220) != 1 || (v18 = *(_QWORD**)(v3 + 40)) == v2) {
     LABEL_4:
-      v9 = *(float*)&v25;
+      v9 = *(float*)&v25_.v25;
       v10 = (v5 & 1) == 0;
-      v11 = *(float*)&v26;
+      v11 = *(float*)&v25_.v26;
       v5 = 1;
-      v6 = v27;
-      v12 = v8 + *((float*)&v25 + 1);
-      v13 = *(float*)&v25 * 0.5;
-      v14 = v4 - *((float*)&v25 + 1);
-      v15 = *((float*)&v25 + 1) + *(float*)&v25;
+      v6 = v25_.v27;
+      v12 = v8 + *((float*)&v25_.v25 + 1);
+      v13 = *(float*)&v25_.v25 * 0.5;
+      v14 = v4 - *((float*)&v25_.v25 + 1);
+      v15 = *((float*)&v25_.v25 + 1) + *(float*)&v25_.v25;
       *((_BYTE*)v17 + 80) |= 0x10u;
       if (v10) {
         v12 = v8;
@@ -1320,8 +1328,8 @@ __int64 Alignment_56cbc0(__int64 result)
       if (v19 == 1) {
         if (v17 == v18) {
         LABEL_3:
-          LODWORD(v25) = 0;
-          LODWORD(v26) = 0;
+          LODWORD(v25_.v25) = 0;
+          LODWORD(v25_.v26) = 0;
           goto LABEL_4;
         }
       }

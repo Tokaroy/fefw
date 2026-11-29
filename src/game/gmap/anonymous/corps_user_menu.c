@@ -82,8 +82,8 @@ __int64 ui_LayoutAccessor_SetPaneVisible_alt1(
     __int64 result, __int64, char) __asm__("ui_LayoutAccessor_SetPaneVisible");
 __n128 GameRoutine_172f060(__int64*);
 extern _UNKNOWN GameData_1ada5b4;
-extern __int64 (**GameData_20b6068)();
-extern __int64 (**GameData_20b61e8)();
+extern __int64 (*GameData_20b6068[])();
+extern __int64 (*GameData_20b61e8[])();
 extern __int64 (*GameData_20b41a8[])();
 extern __int64 (*GameData_20b4688[])();
 extern __int64 (*GameData_20b6268[])();

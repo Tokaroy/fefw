@@ -2742,7 +2742,7 @@ llvm_libcxx_21_libcxx_include___vector_ad1560(PSEUDO_X8 x8_, __int64 a1,
   v14_.v14[1] = 256;
   v18_.v19 = v18_.v18;
   v26_.v26[0] = "Shaders/{}.bfsha";
-  v26_.v26[1] = "";
+  v26_.v26[1] = (__typeof__(v26_.v26[1]))((const char*)v26_.v26[0] + 16);
   v26_.v28 = 0;
   v26_.v29 = 1;
   v20_.v22 = v13;
@@ -4616,8 +4616,9 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
               goto LABEL_130;
             }
             v4[10] = v4 + 6;
-            result = (*(__int64 (**)(_QWORD))(**(_QWORD**)(a2 - 80) + 24LL))(
-                *(_QWORD*)(a2 - 80));
+            result =
+                (*(__int64 (**)(_QWORD, _QWORD))(**(_QWORD**)(a2 - 80) + 24LL))(
+                    *(_QWORD*)(a2 - 80), (_QWORD)(v4 + 6));
             v15 = *(_QWORD*)(a2 - 32);
             if (v15 == 0) {
               goto LABEL_84;
@@ -4625,8 +4626,9 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
           LABEL_17:
             if (v15 == a2 - 64) {
               v4[16] = v4 + 12;
-              result = (*(__int64 (**)(_QWORD))(**(_QWORD**)(a2 - 32) + 24LL))(
-                  *(_QWORD*)(a2 - 32));
+              result = (*(__int64 (**)(_QWORD, _QWORD))(
+                  **(_QWORD**)(a2 - 32) + 24LL))(*(_QWORD*)(a2 - 32),
+                                                 (_QWORD)(v4 + 12));
             }
             else {
               v4[16] = v15;
@@ -4640,8 +4642,8 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
             if (v61 != nullptr) {
               if (v61 == v6) {
                 v4[24] = v4 + 20;
-                result =
-                    (*(__int64 (**)(_QWORD))(*(_QWORD*)v6[4] + 24LL))(v6[4]);
+                result = (*(__int64 (**)(_QWORD, _QWORD))(
+                    *(_QWORD*)v6[4] + 24LL))(v6[4], (_QWORD)(v4 + 20));
                 v62 = (_QWORD*)v6[10];
                 if (v62 != nullptr) {
                   goto LABEL_133;
@@ -4670,8 +4672,8 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
                     return result;
                   }
                   v4[30] = v4 + 26;
-                  result = (*(__int64 (**)(_QWORD))(*(_QWORD*)v6[10] + 24LL))(
-                      v6[10]);
+                  result = (*(__int64 (**)(_QWORD, _QWORD))(
+                      *(_QWORD*)v6[10] + 24LL))(v6[10], (_QWORD)(v4 + 26));
                   v63 = (_QWORD*)v6[16];
                   if (v63 == nullptr) {
                     goto LABEL_139;
@@ -4679,8 +4681,8 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
                 LABEL_135:
                   if (v63 == v6 + 12) {
                     v4[36] = v4 + 32;
-                    result = (*(__int64 (**)(_QWORD))(*(_QWORD*)v6[16] + 24LL))(
-                        v6[16]);
+                    result = (*(__int64 (**)(_QWORD, _QWORD))(
+                        *(_QWORD*)v6[16] + 24LL))(v6[16], (_QWORD)(v4 + 32));
                   }
                   else {
                     v4[36] = v63;
@@ -4749,7 +4751,8 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
             goto LABEL_145;
           }
           v4[10] = v4 + 6;
-          result = (*(__int64 (**)(_QWORD))(*(_QWORD*)v6[10] + 24LL))(v6[10]);
+          result = (*(__int64 (**)(_QWORD, _QWORD))(*(_QWORD*)v6[10] + 24LL))(
+              v6[10], (_QWORD)(v4 + 6));
           v21 = (_QWORD*)v6[16];
           if (v21 == nullptr) {
             goto LABEL_87;
@@ -4757,7 +4760,8 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
         LABEL_33:
           if (v21 == v6 + 12) {
             v4[16] = v4 + 12;
-            result = (*(__int64 (**)(_QWORD))(*(_QWORD*)v6[16] + 24LL))(v6[16]);
+            result = (*(__int64 (**)(_QWORD, _QWORD))(*(_QWORD*)v6[16] + 24LL))(
+                v6[16], (_QWORD)(v4 + 12));
           }
           else {
             v4[16] = v21;
@@ -4771,8 +4775,9 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
           if (v65 != 0) {
             if (v65 == v12) {
               v4[24] = v4 + 20;
-              result = (*(__int64 (**)(_QWORD))(**(_QWORD**)(a2 - 128) + 24LL))(
-                  *(_QWORD*)(a2 - 128));
+              result = (*(__int64 (**)(_QWORD, _QWORD))(
+                  **(_QWORD**)(a2 - 128) + 24LL))(*(_QWORD*)(a2 - 128),
+                                                  (_QWORD)(v4 + 20));
               v66 = *(_QWORD*)(a2 - 80);
               if (v66 != 0) {
                 goto LABEL_148;
@@ -4799,8 +4804,9 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
                   goto LABEL_167;
                 }
                 v4[30] = v4 + 26;
-                result = (*(__int64 (**)(_QWORD))(**(_QWORD**)(a2 - 80) +
-                                                  24LL))(*(_QWORD*)(a2 - 80));
+                result = (*(__int64 (**)(_QWORD, _QWORD))(
+                    **(_QWORD**)(a2 - 80) + 24LL))(*(_QWORD*)(a2 - 80),
+                                                   (_QWORD)(v4 + 26));
                 v67 = *(_QWORD*)(a2 - 32);
                 if (v67 == 0) {
                   goto LABEL_154;
@@ -4808,8 +4814,9 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
               LABEL_150:
                 if (v67 == a2 - 64) {
                   v4[36] = v4 + 32;
-                  result = (*(__int64 (**)(_QWORD))(**(_QWORD**)(a2 - 32) +
-                                                    24LL))(*(_QWORD*)(a2 - 32));
+                  result = (*(__int64 (**)(_QWORD, _QWORD))(
+                      **(_QWORD**)(a2 - 32) + 24LL))(*(_QWORD*)(a2 - 32),
+                                                     (_QWORD)(v4 + 32));
                 }
                 else {
                   v4[36] = v67;
@@ -4882,7 +4889,8 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
             return result;
           }
           v4[10] = v4 + 6;
-          result = (*(__int64 (**)(_QWORD))(*(_QWORD*)v6[10] + 24LL))(v6[10]);
+          result = (*(__int64 (**)(_QWORD, _QWORD))(*(_QWORD*)v6[10] + 24LL))(
+              v6[10], (_QWORD)(v4 + 6));
           v9 = (_QWORD*)v6[16];
           if (v9 == nullptr) {
             goto LABEL_75;
@@ -4890,7 +4898,8 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
         LABEL_9:
           if (v9 == v6 + 12) {
             v4[16] = v4 + 12;
-            result = (*(__int64 (**)(_QWORD))(*(_QWORD*)v6[16] + 24LL))(v6[16]);
+            result = (*(__int64 (**)(_QWORD, _QWORD))(*(_QWORD*)v6[16] + 24LL))(
+                v6[16], (_QWORD)(v4 + 12));
           }
           else {
             v4[16] = v9;
@@ -4982,8 +4991,8 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
                   LABEL_195:
                     if (v81 == v6 + 32) {
                       v71[36] = v71 + 32;
-                      result = (*(__int64 (**)(_QWORD))(*(_QWORD*)v6[36] +
-                                                        24LL))(v6[36]);
+                      result = (*(__int64 (**)(_QWORD, _QWORD))(
+                          *(_QWORD*)v6[36] + 24LL))(v6[36], (_QWORD)(v71 + 32));
                     }
                     else {
                       v71[36] = v81;
@@ -5009,8 +5018,8 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
               LABEL_193:
                 if (v80 == v6 + 26) {
                   v71[30] = v71 + 26;
-                  result = (*(__int64 (**)(_QWORD))(*(_QWORD*)v6[30] + 24LL))(
-                      v6[30]);
+                  result = (*(__int64 (**)(_QWORD, _QWORD))(
+                      *(_QWORD*)v6[30] + 24LL))(v6[30], (_QWORD)(v71 + 26));
                   v81 = (_QWORD*)v6[36];
                   if (v81 == nullptr) {
                     goto LABEL_202;
@@ -5060,13 +5069,15 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
               }
               if (v77 == v71 + 6) {
                 v71[30] = v71 + 26;
-                (*(void (**)(_QWORD*))(*v77 + 24LL))(v77);
+                (*(void (**)(_QWORD*, _QWORD*))(*v77 + 24LL))(
+                    v77, (_QWORD*)(v71 + 26));
                 v78 = (_QWORD*)v71[16];
                 if (v78 != nullptr) {
                 LABEL_188:
                   if (v78 == v71 + 12) {
                     v71[36] = v71 + 32;
-                    (*(void (**)(_QWORD*))(*v78 + 24LL))(v78);
+                    (*(void (**)(_QWORD*, _QWORD*))(*v78 + 24LL))(
+                        v78, (_QWORD*)(v71 + 32));
                   }
                   else {
                     v71[36] = v78;
@@ -5207,7 +5218,8 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
             }
           }
           v4[10] = v4 + 6;
-          result = (*(__int64 (**)(_QWORD))(*(_QWORD*)v6[10] + 24LL))(v6[10]);
+          result = (*(__int64 (**)(_QWORD, _QWORD))(*(_QWORD*)v6[10] + 24LL))(
+              v6[10], (_QWORD)(v4 + 6));
           v18 = (_QWORD*)v6[16];
           if (v18 == nullptr) {
             goto LABEL_171;
@@ -5215,7 +5227,8 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
         LABEL_26:
           if (v18 == v6 + 12) {
             v4[16] = v4 + 12;
-            result = (*(__int64 (**)(_QWORD))(*(_QWORD*)v6[16] + 24LL))(v6[16]);
+            result = (*(__int64 (**)(_QWORD, _QWORD))(*(_QWORD*)v6[16] + 24LL))(
+                v6[16], (_QWORD)(v4 + 12));
           }
           else {
             v4[16] = v18;
@@ -5259,8 +5272,8 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
             if (v53 != nullptr) {
               if (v51 == v53) {
                 v52[4] = v52;
-                result =
-                    (*(__int64 (**)(_QWORD))(*(_QWORD*)v51[4] + 24LL))(v51[4]);
+                result = (*(__int64 (**)(_QWORD, _QWORD))(
+                    *(_QWORD*)v51[4] + 24LL))(v51[4], (_QWORD)(v52));
               }
               else {
                 v52[4] = v53;
@@ -5276,8 +5289,8 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
             if (v56 != nullptr) {
               if (v54 + 6 == v56) {
                 v55[10] = v55 + 6;
-                result = (*(__int64 (**)(_QWORD))(*(_QWORD*)v54[10] + 24LL))(
-                    v54[10]);
+                result = (*(__int64 (**)(_QWORD, _QWORD))(
+                    *(_QWORD*)v54[10] + 24LL))(v54[10], (_QWORD)(v55 + 6));
               }
               else {
                 v55[10] = v56;
@@ -5293,8 +5306,8 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
             if (v59 != nullptr) {
               if (v57 + 12 == v59) {
                 v58[16] = v58 + 12;
-                result = (*(__int64 (**)(_QWORD))(*(_QWORD*)v57[16] + 24LL))(
-                    v57[16]);
+                result = (*(__int64 (**)(_QWORD, _QWORD))(
+                    *(_QWORD*)v57[16] + 24LL))(v57[16], (_QWORD)(v58 + 12));
               }
               else {
                 v58[16] = v59;
@@ -5341,8 +5354,8 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
           LABEL_47:
             if (v32 == v26 + 12) {
               v4[16] = v4 + 12;
-              result =
-                  (*(__int64 (**)(_QWORD))(*(_QWORD*)v26[16] + 24LL))(v26[16]);
+              result = (*(__int64 (**)(_QWORD, _QWORD))(
+                  *(_QWORD*)v26[16] + 24LL))(v26[16], (_QWORD)(v4 + 12));
             }
             else {
               v4[16] = v32;
@@ -5368,7 +5381,8 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
       LABEL_45:
         if (v31 == v26 + 6) {
           v4[10] = v4 + 6;
-          result = (*(__int64 (**)(_QWORD))(*(_QWORD*)v26[10] + 24LL))(v26[10]);
+          result = (*(__int64 (**)(_QWORD, _QWORD))(*(_QWORD*)v26[10] + 24LL))(
+              v26[10], (_QWORD)(v4 + 6));
           v32 = (_QWORD*)v26[16];
           if (v32 == nullptr) {
             goto LABEL_57;
@@ -5419,13 +5433,15 @@ __int64 llvm_libcxx_21_libcxx_include___vector_befd80(__int64 result,
       }
       if (v34 == v6 + 6) {
         v4[10] = v4 + 6;
-        result = (*(__int64 (**)(_QWORD))(*(_QWORD*)v6[10] + 24LL))(v6[10]);
+        result = (*(__int64 (**)(_QWORD, _QWORD))(*(_QWORD*)v6[10] + 24LL))(
+            v6[10], (_QWORD)(v4 + 6));
         v35 = (_QWORD*)v6[16];
         if (v35 != nullptr) {
         LABEL_70:
           if (v35 == v6 + 12) {
             v4[16] = v4 + 12;
-            result = (*(__int64 (**)(_QWORD))(*(_QWORD*)v6[16] + 24LL))(v6[16]);
+            result = (*(__int64 (**)(_QWORD, _QWORD))(*(_QWORD*)v6[16] + 24LL))(
+                v6[16], (_QWORD)(v4 + 12));
           }
           else {
             v4[16] = v35;
@@ -5467,7 +5483,8 @@ LABEL_89:
       if (v41 != nullptr) {
         if (v39 == v41) {
           v40[4] = v40;
-          result = (*(__int64 (**)(_QWORD))(*(_QWORD*)v39[4] + 24LL))(v39[4]);
+          result = (*(__int64 (**)(_QWORD, _QWORD))(*(_QWORD*)v39[4] + 24LL))(
+              v39[4], (_QWORD)(v40));
         }
         else {
           v40[4] = v41;
@@ -5483,7 +5500,8 @@ LABEL_89:
       if (v44 != nullptr) {
         if (v42 + 6 == v44) {
           v43[10] = v43 + 6;
-          result = (*(__int64 (**)(_QWORD))(*(_QWORD*)v42[10] + 24LL))(v42[10]);
+          result = (*(__int64 (**)(_QWORD, _QWORD))(*(_QWORD*)v42[10] + 24LL))(
+              v42[10], (_QWORD)(v43 + 6));
         }
         else {
           v43[10] = v44;
@@ -5499,7 +5517,8 @@ LABEL_89:
       if (v47 != nullptr) {
         if (v45 + 12 == v47) {
           v46[16] = v46 + 12;
-          result = (*(__int64 (**)(_QWORD))(*(_QWORD*)v45[16] + 24LL))(v45[16]);
+          result = (*(__int64 (**)(_QWORD, _QWORD))(*(_QWORD*)v45[16] + 24LL))(
+              v45[16], (_QWORD)(v46 + 12));
         }
         else {
           v46[16] = v47;
@@ -5764,8 +5783,8 @@ char* llvm_libcxx_21_libcxx_include___vector_bf0be0(char* result, char* a2,
         if (v59 != nullptr) {
           if (v57 == v59) {
             *((_QWORD*)v58 + 4) = v58;
-            (*(void (**)(_QWORD))(**((_QWORD**)v57 + 4) + 24LL))(
-                *((_QWORD*)v57 + 4));
+            (*(void (**)(_QWORD, _QWORD))(**((_QWORD**)v57 + 4) + 24LL))(
+                *((_QWORD*)v57 + 4), (_QWORD)(v58));
           }
           else {
             *((_QWORD*)v58 + 4) = v59;
@@ -5781,8 +5800,8 @@ char* llvm_libcxx_21_libcxx_include___vector_bf0be0(char* result, char* a2,
         if (v62 != nullptr) {
           if (v60 + 48 == v62) {
             *((_QWORD*)v61 + 10) = v61 + 48;
-            (*(void (**)(_QWORD))(**((_QWORD**)v60 + 10) + 24LL))(
-                *((_QWORD*)v60 + 10));
+            (*(void (**)(_QWORD, _QWORD))(**((_QWORD**)v60 + 10) + 24LL))(
+                *((_QWORD*)v60 + 10), (_QWORD)(v61 + 48));
           }
           else {
             *((_QWORD*)v61 + 10) = v62;
@@ -5798,8 +5817,8 @@ char* llvm_libcxx_21_libcxx_include___vector_bf0be0(char* result, char* a2,
         if (v65 != nullptr) {
           if (v63 + 96 == v65) {
             *((_QWORD*)v64 + 16) = v64 + 96;
-            (*(void (**)(_QWORD))(**((_QWORD**)v63 + 16) + 24LL))(
-                *((_QWORD*)v63 + 16));
+            (*(void (**)(_QWORD, _QWORD))(**((_QWORD**)v63 + 16) + 24LL))(
+                *((_QWORD*)v63 + 16), (_QWORD)(v64 + 96));
           }
           else {
             *((_QWORD*)v64 + 16) = v65;
@@ -5853,8 +5872,8 @@ char* llvm_libcxx_21_libcxx_include___vector_bf0be0(char* result, char* a2,
         if (v47 != nullptr) {
           if (v45 == v47) {
             *((_QWORD*)v46 + 4) = v46;
-            (*(void (**)(_QWORD))(**((_QWORD**)v45 + 4) + 24LL))(
-                *((_QWORD*)v45 + 4));
+            (*(void (**)(_QWORD, _QWORD))(**((_QWORD**)v45 + 4) + 24LL))(
+                *((_QWORD*)v45 + 4), (_QWORD)(v46));
           }
           else {
             *((_QWORD*)v46 + 4) = v47;
@@ -5870,8 +5889,8 @@ char* llvm_libcxx_21_libcxx_include___vector_bf0be0(char* result, char* a2,
         if (v50 != nullptr) {
           if (v48 + 48 == v50) {
             *((_QWORD*)v49 + 10) = v49 + 48;
-            (*(void (**)(_QWORD))(**((_QWORD**)v48 + 10) + 24LL))(
-                *((_QWORD*)v48 + 10));
+            (*(void (**)(_QWORD, _QWORD))(**((_QWORD**)v48 + 10) + 24LL))(
+                *((_QWORD*)v48 + 10), (_QWORD)(v49 + 48));
           }
           else {
             *((_QWORD*)v49 + 10) = v50;
@@ -5887,8 +5906,8 @@ char* llvm_libcxx_21_libcxx_include___vector_bf0be0(char* result, char* a2,
         if (v53 != nullptr) {
           if (v51 + 96 == v53) {
             *((_QWORD*)v52 + 16) = v52 + 96;
-            (*(void (**)(_QWORD))(**((_QWORD**)v51 + 16) + 24LL))(
-                *((_QWORD*)v51 + 16));
+            (*(void (**)(_QWORD, _QWORD))(**((_QWORD**)v51 + 16) + 24LL))(
+                *((_QWORD*)v51 + 16), (_QWORD)(v52 + 96));
           }
           else {
             *((_QWORD*)v52 + 16) = v53;
@@ -6587,6 +6606,7 @@ __int64 llvm_libcxx_21_libcxx_include___vector_14a6dc0(__int64 a1, __int64 a2)
   struct {
     __int64 v17;
     __int64 v18;
+    char gap16_[8];
   } v17_;
 
   v4 = (__int64*)fw_memory_g_heap_manager_ptr;
@@ -12600,9 +12620,11 @@ __int64 llvm_libcxx_21_libcxx_include___vector_190cb20(_QWORD* a1, __int64* a2)
   __int64 v54;
   __int64 v55;
   unsigned __int64 v56;
-  char v57;
-  __int16 v58;
-  char v59;
+  struct __attribute__((packed, aligned(8))) {
+    char v57;
+    __int16 v58;
+    char v59;
+  } v57_;
   char v60;
   __int64 v61;
 
@@ -12640,7 +12662,7 @@ __int64 llvm_libcxx_21_libcxx_include___vector_190cb20(_QWORD* a1, __int64* a2)
   v7 = (__int64*)a1[4];
   v8 = (__int64*)fw_memory_g_heap_manager_ptr;
   if (v6 == v7) {
-    GameRoutine_1a0a7b0(0, 0, (__int64)&v57);
+    GameRoutine_1a0a7b0(0, 0, (__int64)&v57_.v57);
     v33 = 0;
     goto LABEL_65;
   }
@@ -12669,16 +12691,16 @@ __int64 llvm_libcxx_21_libcxx_include___vector_190cb20(_QWORD* a1, __int64* a2)
     if (v15 <= 2) {
       fs_60a230();
     }
-    v57 = 6;
+    v57_.v57 = 6;
     v20 = *(_WORD*)(v19 + v15 - 3);
     v21 = *(_BYTE*)(v19 + v15 - 1);
     v60 = 0;
-    v59 = v21;
-    v58 = v20;
-    v22 = std___1_stoi((__int64)&v57, 0, 10);
+    v57_.v59 = v21;
+    v57_.v58 = v20;
+    v22 = std___1_stoi((__int64)&v57_.v57, 0, 10);
     if ((unsigned __int64)v10 < v56) {
       *v10++ = v22;
-      if ((v57 & 1) == 0) {
+      if ((v57_.v57 & 1) == 0) {
         goto LABEL_6;
       }
     LABEL_42:
@@ -12726,7 +12748,7 @@ __int64 llvm_libcxx_21_libcxx_include___vector_190cb20(_QWORD* a1, __int64* a2)
     if (v9 == 0) {
       v9 = v29;
       v8 = (__int64*)fw_memory_g_heap_manager_ptr;
-      if ((v57 & 1) == 0) {
+      if ((v57_.v57 & 1) == 0) {
         goto LABEL_6;
       }
       goto LABEL_42;
@@ -12739,13 +12761,13 @@ __int64 llvm_libcxx_21_libcxx_include___vector_190cb20(_QWORD* a1, __int64* a2)
     nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr + v30,
                                   v9);
     v9 = v29;
-    if ((v57 & 1) != 0) {
+    if ((v57_.v57 & 1) != 0) {
       goto LABEL_42;
     }
   LABEL_6:
     v6 += 2;
   } while (v6 != v7);
-  GameRoutine_1a0a7b0(v9, (__int64)v10, (__int64)&v57);
+  GameRoutine_1a0a7b0(v9, (__int64)v10, (__int64)&v57_.v57);
   if ((signed int*)v9 == v10) {
     v33 = 0;
   }

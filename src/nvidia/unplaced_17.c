@@ -179,7 +179,7 @@ void __attribute__((noreturn)) nvidia_bc6dc(__int64 a1, __int64 a2, __int64 a3,
                                             __int64 a4, __int64 a5, __int64 a6,
                                             __int64 a7, __int64 a8, __int64 a9,
                                             __int64 a10);
-__int64* nvidia_bd030(__int64* a1);
+__int64* nvidia_bd030(__int64* a1, __int64 a2);
 __attribute__((swiftcall)) void nvidia_be4b0(PSEUDO_X8 x8_, __int64 a1,
                                              signed int a2);
 __attribute__((swiftcall)) void nvidia_be5c0(PSEUDO_X8 x8_, _QWORD* a1,
@@ -849,11 +849,13 @@ __int64* nvidia_28900(__int64* a1, __int64 a2, __int64 a3)
   __int64 v10;
   __int64 v11;
   unsigned __int8 v12;
-  _BYTE v14[16];
-  __int64 v15;
+  struct {
+    _BYTE v14[16];
+    __int64 v15;
+  } v14_;
 
-  NgxRoutine_bcf20((__int64)v14, a1);
-  if (v14[0] == 1) {
+  NgxRoutine_bcf20((__int64)v14_.v14, a1);
+  if (v14_.v14[0] == 1) {
     v6 = a2 + a3;
     v7 = (char*)a1 + *(_QWORD*)(*a1 - 24);
     v8 = *((_QWORD*)v7 + 5);
@@ -865,10 +867,11 @@ __int64* nvidia_28900(__int64* a1, __int64 a2, __int64 a3)
       v10 = a2;
     }
     if (v9 == -1) {
-      nvidia_be650((void*)((__int64)&v15), (__int64)a1 + *(_QWORD*)(*a1 - 24));
-      v11 = NgxRoutine_db310(&v15, (__int64)NgxData_9511b8);
+      nvidia_be650((void*)((__int64)&v14_.v15),
+                   (__int64)a1 + *(_QWORD*)(*a1 - 24));
+      v11 = NgxRoutine_db310(&v14_.v15, (__int64)NgxData_9511b8);
       v12 = (*(__int64 (**)(__int64, __int64))(*(_QWORD*)v11 + 56LL))(v11, 32);
-      NgxRoutine_db240(&v15);
+      NgxRoutine_db240(&v14_.v15);
       LOBYTE(v9) = v12;
       *((_DWORD*)v7 + 36) = v12;
     }
@@ -877,7 +880,7 @@ __int64* nvidia_28900(__int64* a1, __int64 a2, __int64 a3)
                    *(_DWORD*)((char*)a1 + *(_QWORD*)(*a1 - 24) + 32) | 5);
     }
   }
-  NgxRoutine_bcf80((__int64)v14);
+  NgxRoutine_bcf80((__int64)v14_.v14);
   return a1;
 }
 
@@ -1059,7 +1062,7 @@ LABEL_24:
       goto LABEL_33;
     }
   }
-  if ((float)(v17 * (float)v5) >= v18) {
+  if (!((float)(v17 * (float)v5) < v18)) {
     v19 = *(_QWORD*)a1;
     v20 = *(__int64**)(*(_QWORD*)a1 + 8 * v3);
     if (v20 == nullptr) {
@@ -1707,18 +1710,13 @@ bool nvidia_b42a0(__int64 a1, __int64 a2, char a3, int a4, void* a5, char a6,
   __int64 v58[3];
   __int64 v59[3];
 
-  v25 = COERCE_AS(__typeof__(v25),
-                  PSEUDO_REGISTER(unsigned long long, "x5", "=r")),
-  v26 = COERCE_AS(__typeof__(v26),
-                  PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
+  v25 = COERCE_AS(__typeof__(v25), (unsigned long long)(a6)),
+  v26 = COERCE_AS(__typeof__(v26), (unsigned long long)(a7)),
   v27 = COERCE_AS(__typeof__(v27),
                   PSEUDO_REGISTER(unsigned long long, "x7", "=r")),
-  v37 = COERCE_AS(__typeof__(v37),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v54 = COERCE_AS(__typeof__(v54),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v55 = COERCE_AS(__typeof__(v55),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v37 = COERCE_AS(__typeof__(v37), (unsigned long long)(a2)),
+  v54 = COERCE_AS(__typeof__(v54), (unsigned long long)(a2)),
+  v55 = COERCE_AS(__typeof__(v55), (unsigned long long)(a2));
   *NgxData_954768[0] = a7;
   v13 = NgxData_954770;
   if (*NgxData_954770 != 0) {
@@ -2752,7 +2750,6 @@ __int64 nvidia_bbb20(__int64 a1, unsigned int a2)
     char v18;
     _BYTE v19[7];
   } v18_;
-  __int64 vars0;
 
   if (a2 != -1) {
     v3 = a2;
@@ -2769,7 +2766,8 @@ __int64 nvidia_bbb20(__int64 a1, unsigned int a2)
       v14_.v15 = *(_DWORD*)(a1 + 92);
       v8 = (*(__int64 (**)(__int64*, __int64, char*, _BYTE*, _BYTE*, char*,
                            __int64*, char**))(v7 + 24))(
-          v5, v6, &v14_.v15, v14_.v16, v14_.v14, &v18_.v18, &vars0, &v17);
+          v5, v6, &v14_.v15, v14_.v16, v14_.v14, &v18_.v18,
+          (__int64*)(v18_.v19 + 7), &v17);
       if ((unsigned int)(v8 - 1) >= 2) {
         if (v8 == 3) {
           v18_.v18 = *(_DWORD*)(a1 + 92);
@@ -2857,7 +2855,6 @@ __int64 nvidia_bc340(__int64 a1, unsigned int a2)
     char v17;
     _BYTE v18[7];
   } v17_;
-  __int64 vars0;
 
   if (a2 != -1) {
     v3 = a2;
@@ -2874,7 +2871,8 @@ __int64 nvidia_bc340(__int64 a1, unsigned int a2)
       v14_.v15 = *(_DWORD*)(a1 + 92);
       v8 = (*(__int64 (**)(__int64*, __int64, int*, char**, _BYTE*, char*,
                            __int64*, char**))(v7 + 24))(
-          v5, v6, &v14_.v15, &v16, v14_.v14, &v17_.v17, &vars0, &v16);
+          v5, v6, &v14_.v15, (char**)(&v14_.v15 + 1), v14_.v14, &v17_.v17,
+          (__int64*)(v17_.v18 + 7), &v16);
       if ((unsigned int)(v8 - 1) >= 2) {
         if (v8 == 3) {
           v17_.v17 = *(_DWORD*)(a1 + 92);
@@ -2942,7 +2940,7 @@ unplaced_17_bc6dc(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
   __udf(0);
 }
 
-__int64* nvidia_bd030(__int64* a1)
+__int64* nvidia_bd030(__int64* a1, __int64 a2)
 {
   __int64 v1;
   __int64 v4;
@@ -2975,8 +2973,8 @@ __int64* nvidia_bd030(__int64* a1)
       v5 = v7;
       *((_DWORD*)v7 + 36) = v9;
     }
-    if ((*(__int64 (**)(__int64, __int64, char*))(*(_QWORD*)v4 + 48LL))(
-            v4, v6, v5) == 0) {
+    if ((*(__int64 (**)(__int64, __int64, char*, int, __int64))(
+            *(_QWORD*)v4 + 48LL))(v4, v6, v5, *((_DWORD*)v5 + 36), a2) == 0) {
       nvidia_be740((__int64)a1 + *(_QWORD*)(*a1 - 24),
                    *(_DWORD*)((char*)a1 + *(_QWORD*)(*a1 - 24) + 32) | 5);
     }

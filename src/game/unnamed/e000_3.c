@@ -113,7 +113,7 @@ __int64 GameRoutine_1a0cb80(_QWORD, float);
 __int64 GameRoutine_1a0cb90(_QWORD, _QWORD);
 __int64 GameRoutine_1a0cba0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_276b50(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_277c00(void);
+__int64 GameRoutine_277c00(__int64);
 __int64 GameRoutine_277cf0(_QWORD, float);
 __int64 GameRoutine_277d00(_QWORD, float);
 __int64 GameRoutine_277d10(_QWORD, float);
@@ -1500,7 +1500,8 @@ __int64 GameHr_13e100(_QWORD* a1, const char* a2)
     v17 = snd_g_memory_ptr[0];
     if (v11 != 0) {
       *(_QWORD*)(v4 - 16) = v11;
-      (*(void (**)(__int64))(*(_QWORD*)*v17 + 24LL))(*v17);
+      (*(void (**)(__int64, __int64))(*(_QWORD*)*v17 + 24LL))(*v17,
+                                                              (__int64)v11);
     }
     if ((*v16 & 1) != 0) {
       (*(void (**)(__int64, _QWORD))(*(_QWORD*)*v17 + 24LL))(
@@ -1737,11 +1738,11 @@ __n128 GameHr_14cd40(__int64 a1, int a2, int a3)
   v6 = GameData_212d480[0];
   v7 = (*(__int64 (**)(_QWORD, __int64, __int64))(
       **(_QWORD**)GameData_212d480[0] + 16LL))(*GameData_212d480[0], 160, 32);
-  GameRoutine_277c00();
+  GameRoutine_277c00(v7);
   v8 = *(_QWORD*)(a1 + 16);
   *(_QWORD*)(a1 + 16) = v7;
   if (v8 != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)*v6 + 24LL))(*v6);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)*v6 + 24LL))(*v6, (__int64)v8);
     v7 = *(_QWORD*)(a1 + 16);
   }
   v9 = GameData_2199048 + 4088LL * *(int*)(a1 + 12) + 96LL * *(int*)(a1 + 8);
@@ -2138,6 +2139,7 @@ __int64 GameHr_17f0e0(__int64 result, _QWORD* a2, int a3, int a4,
   float v83;
   float v84;
   float v85;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v86;
     float v87;
@@ -2147,6 +2149,7 @@ __int64 GameHr_17f0e0(__int64 result, _QWORD* a2, int a3, int a4,
     float v91;
     float v92;
     float v93;
+    char gap36_[164];
   } v86_;
 
   v73 = result + 11122;

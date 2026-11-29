@@ -2388,8 +2388,10 @@ __int64 nerd_gillette_internal_otete_jaimev1_DecodeSilhouetteROK(
 {
   unsigned __int64 v6;
   __int64 result;
-  __int64 v10;
-  __int64 v11;
+  struct {
+    __int64 v10;
+    __int64 v11;
+  } v10_;
   __int64 v12;
   __int64 v13;
   unsigned __int64 v14;
@@ -2398,17 +2400,17 @@ __int64 nerd_gillette_internal_otete_jaimev1_DecodeSilhouetteROK(
   v6 = *a6;
   v12 = a3;
   v13 = a4;
-  v10 = a1;
-  v11 = 0;
+  v10_.v10 = a1;
+  v10_.v11 = 0;
   if (v6 >= 8 * a5) {
     v6 = 8 * a5;
   }
   v14 = v6;
   v15 = 8 * a5;
   result = nerd_gillette_internal_otete_jaimev1_DecodeFullSilhouetteROK_plt(
-               &v10, &v13, &SdkData_ca72b4, SdkRoutine_745d80) &
+               &v10_.v10, &v13, &SdkData_ca72b4, SdkRoutine_745d80) &
            1;
-  *a2 = v11;
+  *a2 = v10_.v11;
   *a6 = v14;
   return result;
 }
@@ -2499,25 +2501,27 @@ __int64 nerd_gillette_internal_otete_jaimev1_DecodeImageROK(
   unsigned __int64 v5;
   float v6;
   char v8;
-  _QWORD v10[2];
-  __int64 v11;
+  struct {
+    _QWORD v10[2];
+    __int64 v11;
+  } v10_;
   __int64 v12;
   unsigned __int64 v13;
   __int64 v14;
 
   v5 = *a4;
   v6 = *a5;
-  v11 = 0;
+  v10_.v11 = 0;
   v12 = a2;
   if (v5 >= 8 * a3) {
     v5 = 8 * a3;
   }
   v13 = v5;
   v14 = 8 * a3;
-  LODWORD(v11) = 40;
-  v10[0] = a1;
-  v10[1] = 0x1E00000028LL;
-  v8 = SdkRoutine_87ace0(v10, &v12, 25500.0 / v6);
+  LODWORD(v10_.v11) = 40;
+  v10_.v10[0] = a1;
+  v10_.v10[1] = 0x1E00000028LL;
+  v8 = SdkRoutine_87ace0(v10_.v10, &v12, 25500.0 / v6);
   if ((v8 & 1) != 0) {
     *a4 = v13;
   }

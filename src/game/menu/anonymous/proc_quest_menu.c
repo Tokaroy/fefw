@@ -692,9 +692,11 @@ __int64 ProcQuestMenu_Unknown128(_QWORD* a1)
   __int64 v59;
   __int64* v60;
   __int64* v61;
-  _QWORD* v62;
-  _QWORD* v63;
-  __int64 v64;
+  struct {
+    _QWORD* v62;
+    _QWORD* v63;
+    __int64 v64;
+  } v62_;
   struct {
     __int64* v65;
     unsigned __int64 v66;
@@ -910,13 +912,13 @@ LABEL_30:
     GameRoutine_1847710(v37, 3, v36);
     GameRoutine_16e0c00(a1, v37);
   }
-  v63 = nullptr;
-  v64 = 0;
-  v62 = nullptr;
-  result = GameSideStoryData_12b51c0(*(_QWORD*)GameData_212c7b8[0], &v62);
-  v39 = v62;
-  v40 = v63;
-  if (v62 != v63) {
+  v62_.v63 = nullptr;
+  v62_.v64 = 0;
+  v62_.v62 = nullptr;
+  result = GameSideStoryData_12b51c0(*(_QWORD*)GameData_212c7b8[0], &v62_.v62);
+  v39 = v62_.v62;
+  v40 = v62_.v63;
+  if (v62_.v62 != v62_.v63) {
     v61 = GameData_212d630[0] + 2;
     v60 = GameData_212e348 + 2;
     while (1) {
@@ -1028,14 +1030,14 @@ LABEL_30:
       }
       result = GameRoutine_16e0c00(a1, v42);
       if (++v39 == v40) {
-        v39 = v62;
+        v39 = v62_.v62;
         break;
       }
     }
   }
   if (v39 != nullptr) {
     v58 = *v26;
-    v63 = v39;
+    v62_.v63 = v39;
     v59 = 128;
     if (*(_QWORD*)(v58 + 200) == 0) {
       v59 = 56;

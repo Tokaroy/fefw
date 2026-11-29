@@ -849,6 +849,7 @@ void MapPanelTutorial_Unknown4(_QWORD* a1)
   __int64 v38;
   _QWORD* v39;
   _QWORD* v40;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v41;
     unsigned __int64 v42;
@@ -862,6 +863,7 @@ void MapPanelTutorial_Unknown4(_QWORD* a1)
     float32x4_t v48;
     unsigned __int64 v49;
     unsigned __int8 v50;
+    char gap105_[95];
   } v41_;
   struct {
     _QWORD v51[4];
@@ -1087,31 +1089,33 @@ game_map_MapPanelTutorial_UpdateTarget_lambda0_Invoke_f4ca30(__int64 a1,
   __int64 v4;
   __int64 result;
   __int64 v6;
-  _QWORD v7[4];
-  _QWORD* v8;
+  struct {
+    _QWORD v7[4];
+    _QWORD* v8;
+  } v7_;
   __int64 v9;
 
   v2 = *(_QWORD*)(a1 + 8);
   v3 = *(_QWORD*)(a1 + 16);
   v4 = *a2;
-  v7[0] = GameData_1ff5668;
-  v7[1] = &v9;
-  v8 = v7;
+  v7_.v7[0] = GameData_1ff5668;
+  v7_.v7[1] = &v9;
+  v7_.v8 = v7_.v7;
   v9 = v4;
-  v7[2] = v2;
-  v7[3] = v3;
-  (*(void (**)(__int64, _QWORD*))(*(_QWORD*)v4 + 744LL))(v4, v7);
-  result = (__int64)v8;
-  if (v8 == v7) {
+  v7_.v7[2] = v2;
+  v7_.v7[3] = v3;
+  (*(void (**)(__int64, _QWORD*))(*(_QWORD*)v4 + 744LL))(v4, v7_.v7);
+  result = (__int64)v7_.v8;
+  if (v7_.v8 == v7_.v7) {
     v6 = 32;
   }
   else {
-    if (v8 == nullptr) {
+    if (v7_.v8 == nullptr) {
       return result;
     }
     v6 = 40;
   }
-  return (*(__int64 (**)(__int64))(*v8 + v6))((__int64)v8);
+  return (*(__int64 (**)(__int64))(*v7_.v8 + v6))((__int64)v7_.v8);
 }
 
 _BYTE* game_map_MapPanelTutorial_UpdateTarget_lambda0_Invoke_f4cbc0(__int64 a1,

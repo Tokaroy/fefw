@@ -64,7 +64,7 @@ extern __int64 fw_memory_g_heap_manager_ptr;
 float Unit_6c7fa0(__int64, __int64);
 int __cxa_guard_acquire(__int64);
 int memcmp(__int64, __int64, unsigned __int64);
-long double asin(long double, long double);
+long double asin(long double);
 long double atan2(double, double);
 unsigned __int64 fs_6360e0(__int64, __int64, unsigned __int64, char, int);
 unsigned __int64 strlen(const char*);
@@ -1679,7 +1679,7 @@ long double llvm_libcxx_21_libcxx_include___functional_a79e70(__int64 a1,
       if (*(double*)&v113 < -0x1.0000000000000p+0) {
         *(double*)&v113 = -0x1.0000000000000p+0;
       }
-      v114 = asin(v113, v112);
+      v114 = asin(v113);
       v115 = *(float32x4_t*)&v206;
       *(float*)&v114 = *(double*)&v114;
       v184 = LODWORD(v114);

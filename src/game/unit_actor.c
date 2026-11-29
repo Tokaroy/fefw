@@ -4317,20 +4317,22 @@ __int64 game_UnitActor_FuncBuildCompleteSubscribe(_QWORD* a1, _QWORD* a2)
   __int64 v37;
   __int64 v38;
   __int64 (***v39)();
-  _QWORD v40[2];
-  __int64 v41;
+  struct {
+    _QWORD v40[2];
+    __int64 v41;
+  } v40_;
 
   v2 = a2[1];
-  v40[0] = *a2;
-  v40[1] = v2;
+  v40_.v40[0] = *a2;
+  v40_.v40[1] = v2;
   if (v2 != 0) {
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v2 + 16), 1u,
                               memory_order_relaxed);
-    UnitActor_81de20_alt1(a1, v40);
+    UnitActor_81de20_alt1(a1, v40_.v40);
     v5 = std___1___shared_weak_count___release_weak(v2);
   }
   else {
-    v5 = UnitActor_81de20_alt1(a1, v40);
+    v5 = UnitActor_81de20_alt1(a1, v40_.v40);
   }
   v8 = (_QWORD*)a1[44];
   v9 = a1[45];
@@ -4411,11 +4413,11 @@ __int64 game_UnitActor_FuncBuildCompleteSubscribe(_QWORD* a1, _QWORD* a2)
         v29 = v28;
         if (v37 != 0) {
           v30 = *(__int64 (****)())(v37 + 32);
-          v41 = v27;
+          v40_.v41 = v27;
           if (v30 == nullptr) {
             goto LABEL_39;
           }
-          ((void (*)(__int64 (***)(), __int64*))(*v30)[6])(v30, &v41);
+          ((void (*)(__int64 (***)(), __int64*))(*v30)[6])(v30, &v40_.v41);
         }
         if (atomic_fetch_add((atomic_ullong* volatile)(v29 + 8),
                              0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -4437,11 +4439,11 @@ __int64 game_UnitActor_FuncBuildCompleteSubscribe(_QWORD* a1, _QWORD* a2)
     while (1) {
       v33 = *v32++;
       v30 = v39;
-      v41 = v33;
+      v40_.v41 = v33;
       if (v39 == nullptr) {
         break;
       }
-      ((void (*)(__int64 (***)(), __int64*))(*v39)[6])(v39, &v41);
+      ((void (*)(__int64 (***)(), __int64*))(*v39)[6])(v39, &v40_.v41);
       if (v32 == v31) {
         goto LABEL_33;
       }

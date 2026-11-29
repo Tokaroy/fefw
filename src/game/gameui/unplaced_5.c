@@ -680,6 +680,7 @@ void game_gameui_171a220(__int64 a1)
     __int64 v32;
     __int64 v33;
     char* v34;
+    char gap24_[1];
   } v32_;
   struct {
     char gap64_[4];

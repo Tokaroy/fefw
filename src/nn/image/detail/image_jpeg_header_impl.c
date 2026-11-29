@@ -146,22 +146,24 @@ __int64 image_jpeg_header_61f60(__int64 a1, __int64 a2, __int64 a3)
   char v8;
   int v9;
   int v10;
-  __int64 v11;
-  __int64 v12;
-  __int16 v13;
+  struct {
+    __int64 v11;
+    __int64 v12;
+    __int16 v13;
+  } v11_;
   char v14;
 
-  v13 = 0;
-  v11 = 0;
-  v12 = 0;
-  v4 = image_jpeg_header_62cc0_alt1(&v11, &v14, a2, a3, 0, a1);
+  v11_.v13 = 0;
+  v11_.v11 = 0;
+  v11_.v12 = 0;
+  v4 = image_jpeg_header_62cc0_alt1(&v11_.v11, &v14, a2, a3, 0, a1);
   result = 0;
   if ((v4 & 1) == 0) {
     return result;
   }
-  v6 = BYTE4(v11);
-  v7 = BYTE4(v11) >= (unsigned int)*(unsigned __int8*)(a1 + 10);
-  *(_BYTE*)(a1 + 165) = BYTE4(v11);
+  v6 = BYTE4(v11_.v11);
+  v7 = BYTE4(v11_.v11) >= (unsigned int)*(unsigned __int8*)(a1 + 10);
+  *(_BYTE*)(a1 + 165) = BYTE4(v11_.v11);
   v8 = !v7;
   *(_BYTE*)(a1 + 163) = v8;
   if (v6 != 0) {
@@ -175,22 +177,22 @@ __int64 image_jpeg_header_61f60(__int64 a1, __int64 a2, __int64 a3)
     *(_DWORD*)(a1 + 96) = v9;
     return result;
   }
-  v10 = BYTE6(v12);
+  v10 = BYTE6(v11_.v12);
   result = 0;
-  if (BYTE6(v12) > 0x77u) {
-    if (BYTE6(v12) <= 0xA7u) {
-      if (BYTE6(v12) == 120) {
+  if (BYTE6(v11_.v12) > 0x77u) {
+    if (BYTE6(v11_.v12) <= 0xA7u) {
+      if (BYTE6(v11_.v12) == 120) {
         v9 = 11;
       }
       else {
-        if (BYTE6(v12) != 143) {
+        if (BYTE6(v11_.v12) != 143) {
           return result;
         }
         v9 = 12;
       }
     }
     else {
-      switch (BYTE6(v12)) {
+      switch (BYTE6(v11_.v12)) {
       case 0xA8u:
         v9 = 13;
         break;
@@ -207,7 +209,7 @@ __int64 image_jpeg_header_61f60(__int64 a1, __int64 a2, __int64 a3)
     goto LABEL_7;
   }
   v9 = 1;
-  switch (BYTE6(v12)) {
+  switch (BYTE6(v11_.v12)) {
   case 0:
     goto LABEL_8;
   case 3:

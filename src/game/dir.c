@@ -28,8 +28,10 @@ __int64 Dir_70e760(__int16* a1, __int16* a2)
   __int64 v8;
   __int64 v9;
   unsigned int v10;
-  __int64 v13;
-  int v14;
+  struct {
+    __int64 v13;
+    int v14;
+  } v13_;
   struct {
     __int64 v15;
     int v16;
@@ -58,13 +60,16 @@ __int64 Dir_70e760(__int16* a1, __int16* a2)
   else {
     v10 = 0;
     do {
-      Dir_70ea50_alt1((void*)((__int64)&v13), (__int16*)&v15_.v15, (__int64)a2);
+      Dir_70ea50_alt1((void*)((__int64)&v13_.v13), (__int16*)&v15_.v15,
+                      (__int64)a2);
       ++v10;
-      v15_.v16 = v14;
-      v15_.v15 = v13;
-    } while (SHIWORD(v14) + ((__int64)(__int16)v14 << 6) +
-                 ((__int64)SHIWORD(v13) << 12) + ((__int64)SWORD2(v13) << 18) +
-                 ((__int64)SWORD1(v13) << 24) + ((__int64)(__int16)v13 << 32) !=
+      v15_.v16 = v13_.v14;
+      v15_.v15 = v13_.v13;
+    } while (SHIWORD(v13_.v14) + ((__int64)(__int16)v13_.v14 << 6) +
+                 ((__int64)SHIWORD(v13_.v13) << 12) +
+                 ((__int64)SWORD2(v13_.v13) << 18) +
+                 ((__int64)SWORD1(v13_.v13) << 24) +
+                 ((__int64)(__int16)v13_.v13 << 32) !=
              v9);
   }
   return v10;

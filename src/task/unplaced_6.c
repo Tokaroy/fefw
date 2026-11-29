@@ -43,19 +43,21 @@ __int64 task_199a900(__int64 a1)
   _QWORD* v19;
   _QWORD* v20;
   __int64 v21;
-  __int64 v23;
-  __int64 v24;
+  struct {
+    __int64 v23;
+    __int64 v24;
+  } v23_;
 
   v2 = fw_memory_HeapManager_Allocate(*(_QWORD*)fw_memory_g_heap_manager_ptr,
                                       1072, 16, 0);
-  v23 = 0;
-  v24 = 0;
+  v23_.v23 = 0;
+  v23_.v24 = 0;
   *(_QWORD*)v2 = ProcObeliskDepositoryLegionMenu_Destructor_ptr;
   *(_QWORD*)(v2 + 176) = game_menu_MenuInput_InputUnknown00_ptr_211de40;
   *(_QWORD*)(v2 + 1056) = game_menu_GameMenuImpl_ImplUnknown00_ptr_211df10;
-  game_menu_16dcd30(v2, "ShopSelectMenu", &v23, 0);
+  game_menu_16dcd30(v2, "ShopSelectMenu", &v23_.v23, 0);
   v3 = GameData_212d6a8;
-  v4 = v24;
+  v4 = v23_.v24;
   *(_QWORD*)v2 = GameData_212d6a8 + 2;
   *(_QWORD*)(v2 + 176) = v3 + 143;
   *(_QWORD*)(v2 + 1056) = v3 + 169;
@@ -67,17 +69,17 @@ __int64 task_199a900(__int64 a1)
   v5 = GameData_2132038[0];
   *(_QWORD*)(v2 + 1064) = 0;
   *(_DWORD*)(v2 + 664) = 0;
-  LODWORD(v23) = 0;
+  LODWORD(v23_.v23) = 0;
   *(_QWORD*)v2 = v5 + 16;
   *(_QWORD*)(v2 + 1056) = v5 + 1464;
   *(_QWORD*)(v2 + 176) = v5 + 1256;
   *(_QWORD*)(v2 + 656) = 4;
   *(_QWORD*)(v2 + 792) = *(_QWORD*)(v2 + 784);
   *(_QWORD*)(v2 + 816) = *(_QWORD*)(v2 + 808);
-  GameRoutine_6e5a40(v2 + 784, 5, &v23);
+  GameRoutine_6e5a40(v2 + 784, 5, &v23_.v23);
   v7 = *(_QWORD*)(v2 + 816);
   v8 = *(_QWORD*)(v2 + 808);
-  LODWORD(v23) = 0;
+  LODWORD(v23_.v23) = 0;
   v9 = v7 - v8;
   v10 = (v7 - v8) >> 2;
   if (v10 > 4) {
@@ -86,7 +88,7 @@ __int64 task_199a900(__int64 a1)
     }
   }
   else {
-    GameRoutine_6e5a40(v2 + 808, 5 - v10, &v23);
+    GameRoutine_6e5a40(v2 + 808, 5 - v10, &v23_.v23);
   }
   v11 = GameData_212cf98[0];
   *(_QWORD*)v2 = ProcObeliskDepositoryLegionMenu_Destructor_ptr;

@@ -107,8 +107,10 @@ __int64 FloatingHelp_18a4560(__int64 a1, int a2)
   const char* v16;
   int v17;
   _BYTE v18[24];
-  __int64* v19;
-  unsigned __int64 v20;
+  struct {
+    __int64* v19;
+    unsigned __int64 v20;
+  } v19_;
   unsigned __int64 v21;
   unsigned __int64 v22;
   int v23;
@@ -143,14 +145,14 @@ __int64 FloatingHelp_18a4560(__int64 a1, int a2)
   v34 = -1;
   v35 = -1;
   v36 = -1;
-  v19 = GameData_212e348 + 2;
-  v20 = 0xFFFF0001FFFF0000LL;
+  v19_.v19 = GameData_212e348 + 2;
+  v19_.v20 = 0xFFFF0001FFFF0000LL;
   v21 = 0xFFFF0004FFFF0002LL;
   v22 = 0xFFFF0006FFFF0005LL;
   v37 = 8;
   v23 = -65529;
   v24 = -65528;
-  v7 = GameRoutine_a4dbe0(v5, "MID_XHelp_Class", 0, &v19);
+  v7 = GameRoutine_a4dbe0(v5, "MID_XHelp_Class", 0, &v19_.v19);
   if (v7 != 0) {
     v8 = v7;
     v9 = ui_LayoutAccessor_FindTextBox(a1, v18);
@@ -159,14 +161,14 @@ __int64 FloatingHelp_18a4560(__int64 a1, int a2)
     }
   }
   nn_util_SNPrintf(v18, 24, "L_StatusDetail_Num%02d", 1);
-  LayoutAccessor_1560070((void*)(&v19), a1, v18);
-  result = v20;
-  if (v20 != 0) {
-    v11 = std___1___shared_weak_count_lock(v20);
-    v12 = v19;
-    result = v20;
-    if (v20 != 0) {
-      result = std___1___shared_weak_count___release_weak(v20);
+  LayoutAccessor_1560070((void*)(&v19_.v19), a1, v18);
+  result = v19_.v20;
+  if (v19_.v20 != 0) {
+    v11 = std___1___shared_weak_count_lock(v19_.v20);
+    v12 = v19_.v19;
+    result = v19_.v20;
+    if (v19_.v20 != 0) {
+      result = std___1___shared_weak_count___release_weak(v19_.v20);
     }
     if (v11 == 0 || v12 == nullptr) {
       if (v11 == 0) {
@@ -200,14 +202,15 @@ __int64 FloatingHelp_18a4560(__int64 a1, int a2)
         v34 = -1;
         v35 = -1;
         v36 = -1;
-        v19 = v6 + 2;
-        v20 = 0xFFFF0001FFFF0000LL;
+        v19_.v19 = v6 + 2;
+        v19_.v20 = 0xFFFF0001FFFF0000LL;
         v21 = 0xFFFF0004FFFF0002LL;
         v22 = 0xFFFF0006FFFF0005LL;
         v37 = 8;
         v23 = -65529;
         v24 = -65528;
-        v16 = (const char*)GameRoutine_a4dbe0(v15, "MID_Sys_Plus", 0, &v19);
+        v16 =
+            (const char*)GameRoutine_a4dbe0(v15, "MID_Sys_Plus", 0, &v19_.v19);
         game_util_Format("%s%d", v16, a2);
         result = GameRoutine_156c910(v14, "%s", (_BYTE*)((_UNKNOWN*)0x0LL) + 1);
         if (v14 == 0) {

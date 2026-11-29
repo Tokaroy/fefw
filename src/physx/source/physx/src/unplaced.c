@@ -8,7 +8,8 @@ void GameRoutine_2f3390();
 __int64 physx_source_physx_src_2dc9d0(__int64 a1, _DWORD* a2);
 __int64 physx_source_physx_src_2ec130(__int64 a1);
 __int64 physx_source_physx_src_2f32e0(__int64 a1, __int64 a2, __int64 a3,
-                                      long double a4);
+                                      unsigned int a4, unsigned int a5,
+                                      __int64 a6, __int64 a7);
 __attribute__((swiftcall)) void
 physx_source_physx_src_2f3780(__attribute__((swift_indirect_result)) void* x8_,
                               __int64 a1);
@@ -52,7 +53,8 @@ __int64 physx_source_physx_src_2ec130(__int64 a1)
 }
 
 __int64 physx_source_physx_src_2f32e0(__int64 a1, __int64 a2, __int64 a3,
-                                      long double a4)
+                                      unsigned int a4, unsigned int a5,
+                                      __int64 a6, __int64 a7)
 {
 
 #pragma clang fp contract(on)
@@ -62,6 +64,7 @@ __int64 physx_source_physx_src_2f32e0(__int64 a1, __int64 a2, __int64 a3,
   __int64 v5;
   float v7;
   bool v8;
+  float v9;
 
   v4 = *(_QWORD*)(a1 + 8);
   if (*(_BYTE*)(v4 + 1002) == 1) {
@@ -77,12 +80,14 @@ __int64 physx_source_physx_src_2f32e0(__int64 a1, __int64 a2, __int64 a3,
     if (a2 != 0 && a3 != 0) {
       v7 = *(float*)(v4 + 648);
       v8 = v7 == 0x0.0p+0f;
-      *(float*)&a4 = 0x1.0000000000000p+0f / v7;
+      v9 = 0x1.0000000000000p+0f / v7;
       if (v8) {
-        *(float*)&a4 = 0x0.0p+0f;
+        v9 = 0x0.0p+0f;
       }
-      return (*(__int64 (**)(_QWORD, long double))(
-          **(_QWORD**)(v4 + 1488) + 336LL))(*(_QWORD*)(v4 + 1488), a4);
+      return (*(__int64 (**)(_QWORD, __int64, __int64, unsigned int,
+                             unsigned int, float, __int64, __int64))(
+          **(_QWORD**)(v4 + 1488) + 336LL))(*(_QWORD*)(v4 + 1488), a2, a3, a4,
+                                            a5, v9, a6, a7);
     }
     else {
       return physx_source_physx_src_2f3390(

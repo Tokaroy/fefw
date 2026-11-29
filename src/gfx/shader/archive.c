@@ -148,13 +148,20 @@ gfx_shader_Archive_CreateShader(PSEUDO_X8 x8_, __int64 a1, __int64 a2,
   __int64 v65;
   _QWORD v66[2];
   char* v67;
-  __int64 v68;
-  __int64 v69;
+  struct {
+    __int64 v68;
+    char gap8_[8];
+    __int64 v69;
+  } v68_;
   _QWORD v70[2];
-  _QWORD v71[4];
-  _QWORD* v72;
-  _QWORD v73[4];
-  _QWORD* v74;
+  struct {
+    _QWORD v71[4];
+    _QWORD* v72;
+  } v71_;
+  struct {
+    _QWORD v73[4];
+    _QWORD* v74;
+  } v73_;
 
   v70[0] = a2;
   v70[1] = a3;
@@ -174,12 +181,12 @@ gfx_shader_Archive_CreateShader(PSEUDO_X8 x8_, __int64 a1, __int64 a2,
     v14 = fw_memory_HeapManager_Allocate(fw_memory_g_heap_manager, v13, 16, 0);
     a2 = v12;
     v11 = (char*)v14;
-    v69 = v14;
-    v68 = v13 | 1;
+    v68_.v69 = v14;
+    v68_.v68 = v13 | 1;
     goto LABEL_9;
   }
-  LOBYTE(v68) = 2 * a3;
-  v11 = (char*)&v68 + 1;
+  LOBYTE(v68_.v68) = 2 * a3;
+  v11 = (char*)&v68_.v68 + 1;
   if (a3 != 0) {
   LABEL_9:
     a1 = memmove(v11, a2, a3);
@@ -276,18 +283,18 @@ gfx_shader_Archive_CreateShader(PSEUDO_X8 x8_, __int64 a1, __int64 a2,
           v43[2] = 0;
           v43[7] = v9;
           v43[13] = v9;
-          v74 = v73;
+          v73_.v74 = v73_.v73;
           *v43 = GameData_1fc2440;
           v43[4] = v37;
           v44 = v43 + 4;
-          v71[0] = GameData_1fc2520;
-          v71[1] = v9;
-          v72 = v71;
+          v71_.v71[0] = GameData_1fc2520;
+          v71_.v71[1] = v9;
+          v71_.v72 = v71_.v71;
           v43[18] = 0;
           v43[19] = 0;
           v43[6] = GameData_1fc2490;
-          v73[0] = GameData_1fc2490;
-          v73[1] = v9;
+          v73_.v73[0] = GameData_1fc2490;
+          v73_.v73[1] = v9;
           v43[20] = 0;
           v43[21] = 0;
           v43[22] = 0;
@@ -310,30 +317,31 @@ gfx_shader_Archive_CreateShader(PSEUDO_X8 x8_, __int64 a1, __int64 a2,
           v43[35] = v65;
           GameRoutine_ad4be0(v43 + 4, v19, (unsigned int)v36,
                              (unsigned int)v35);
-          if (v72 == v71) {
+          if (v71_.v72 == v71_.v71) {
             v46 = 32;
             v45 = (__int64*)fw_memory_g_heap_manager_ptr;
           }
           else {
             v45 = &fw_memory_g_heap_manager;
-            if (v72 == nullptr) {
+            if (v71_.v72 == nullptr) {
               goto LABEL_55;
             }
             v46 = 40;
           }
-          (*(void (**)(__int64))(*v72 + v46))((__int64)v72);
+          (*(void (**)(__int64))(*v71_.v72 + v46))((__int64)v71_.v72);
         LABEL_55:
-          result = (__int64)v74;
-          if (v74 == v73) {
+          result = (__int64)v73_.v74;
+          if (v73_.v74 == v73_.v73) {
             v47 = 32;
           }
           else {
-            if (v74 == nullptr) {
+            if (v73_.v74 == nullptr) {
               goto LABEL_60;
             }
             v47 = 40;
           }
-          result = (*(__int64 (**)(__int64))(*v74 + v47))((__int64)v74);
+          result =
+              (*(__int64 (**)(__int64))(*v73_.v74 + v47))((__int64)v73_.v74);
         LABEL_60:
           v48 = (_QWORD*)v9[23];
           v49 = v9[24];
@@ -406,7 +414,7 @@ gfx_shader_Archive_CreateShader(PSEUDO_X8 x8_, __int64 a1, __int64 a2,
             }
           }
         LABEL_43:
-          if ((v68 & 1) != 0 && v69 != 0) {
+          if ((v68_.v68 & 1) != 0 && v68_.v69 != 0) {
             v33 = 128;
             if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) ==
                 0) {
@@ -415,7 +423,8 @@ gfx_shader_Archive_CreateShader(PSEUDO_X8 x8_, __int64 a1, __int64 a2,
             {
               ((__int64 (*)(__int64,
                             __int64))nn_mem_StandardAllocator_Free_alt1)(
-                  *(_QWORD*)fw_memory_g_heap_manager_ptr + v33, (__int64)v69);
+                  *(_QWORD*)fw_memory_g_heap_manager_ptr + v33,
+                  (__int64)v68_.v69);
               return;
             }
           }
@@ -669,6 +678,7 @@ void Archive_ad3360(__int64 a1, char a2)
   struct {
     unsigned __int8* v170;
     __int64 v171;
+    char gap16_[8];
   } v170_;
 
   Archive_ad3220(a1);

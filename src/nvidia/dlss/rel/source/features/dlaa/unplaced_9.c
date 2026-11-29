@@ -2225,8 +2225,10 @@ nvidia_dlss_rel_source_features_dlaa_902c0(__int64* a1, __int64* a2,
   __int64 v54;
   __int64 v55;
   __int16 v56;
-  _QWORD v57[2];
-  __int64 v58;
+  struct {
+    _QWORD v57[2];
+    __int64 v58;
+  } v57_;
 
   result = COERCE_AS(__typeof__(result),
                      PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
@@ -2296,10 +2298,10 @@ nvidia_dlss_rel_source_features_dlaa_902c0(__int64* a1, __int64* a2,
         result = COERCE_AS(__typeof__(result),
                            PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   }
-  v57[0] = 2;
-  v57[1] = 12288;
-  nvidia_dlss_rel_source_features_dlaa_97540_alt1((__int64)(a3 + 1),
-                                                  (__int64)v57, &v58, 2u),
+  v57_.v57[0] = 2;
+  v57_.v57[1] = 12288;
+  nvidia_dlss_rel_source_features_dlaa_97540_alt1(
+      (__int64)(a3 + 1), (__int64)v57_.v57, &v57_.v58, 2u),
       result = COERCE_AS(__typeof__(result),
                          PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   v19 = *a2;

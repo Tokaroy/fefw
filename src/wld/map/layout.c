@@ -1958,9 +1958,11 @@ _QWORD* wld_map_Layout_Internal_LoadDirectModelFile_lambda0_Invoke(__int64 a1,
   __int64 v25;
   __int64 v26;
   __int64 v27;
-  __int64 v28;
-  __int64 v29;
-  __int64 v30;
+  struct {
+    __int64 v28;
+    __int64 v29;
+    __int64 v30;
+  } v28_;
   __int64 v31;
 
   GameRoutine_ad7390(a2);
@@ -2008,7 +2010,7 @@ _QWORD* wld_map_Layout_Internal_LoadDirectModelFile_lambda0_Invoke(__int64 a1,
     v23 = fw_memory_g_heap_manager_ptr;
     do {
       result = X8CALL_X0(
-          _QWORD*, GameRoutine_a97000((void*)&v28, a2, (unsigned int)v22));
+          _QWORD*, GameRoutine_a97000((void*)&v28_.v28, a2, (unsigned int)v22));
       v24 = (_QWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 8) + 24LL) + v21);
       if (*v24 != 0) {
         v24[1] = *v24;
@@ -2024,24 +2026,24 @@ _QWORD* wld_map_Layout_Internal_LoadDirectModelFile_lambda0_Invoke(__int64 a1,
         v24[2] = 0;
         *v24 = 0;
       }
-      *v24 = v28;
-      v24[1] = v29;
-      v24[2] = v30;
-      v29 = 0;
-      v30 = 0;
-      v28 = 0;
+      *v24 = v28_.v28;
+      v24[1] = v28_.v29;
+      v24[2] = v28_.v30;
+      v28_.v29 = 0;
+      v28_.v30 = 0;
+      v28_.v28 = 0;
       v24[3] = v31;
-      if (v28 != 0) {
+      if (v28_.v28 != 0) {
         v26 = *(_QWORD*)v23;
-        v29 = v28;
+        v28_.v29 = v28_.v28;
         if (*(_QWORD*)(v26 + 200) != 0) {
           v27 = 128;
         }
         else {
           v27 = 56;
         }
-        result =
-            (_QWORD*)nn_mem_StandardAllocator_Free(v26 + v27, (_QWORD)(v28));
+        result = (_QWORD*)nn_mem_StandardAllocator_Free(v26 + v27,
+                                                        (_QWORD)(v28_.v28));
       }
       ++v22;
       v21 += 32;

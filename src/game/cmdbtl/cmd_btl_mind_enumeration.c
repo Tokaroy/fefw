@@ -1579,25 +1579,29 @@ __int64 game_cmdbtl_CmdBtlMindEnumeration_CalcWholeMind_SkillMind(__int64 a1,
   __int64 v66;
   __int64 v67;
   _QWORD v68[2];
-  _QWORD v69[2];
-  __int64 v70;
+  struct {
+    _QWORD v69[2];
+    __int64 v70;
+  } v69_;
   __int64 v71;
   _QWORD v72[2];
-  _QWORD v73[2];
-  __int64 v74;
+  struct {
+    _QWORD v73[2];
+    __int64 v74;
+  } v73_;
   __int64 v75;
   __int64 v76;
   __int64 v77;
 
   v4 = *GameData_212ea58 + ((__int64)*(int*)(a1 + 8) << 7);
   v5 = a2[1];
-  v74 = *a2;
+  v73_.v74 = *a2;
   v75 = v5;
   if (v5 != 0) {
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v5 + 8), 1u,
                               memory_order_relaxed);
   }
-  result = GameRoutine_e76940(v4 + 672, &v74);
+  result = GameRoutine_e76940(v4 + 672, &v73_.v74);
   v7 = v75;
   if (v75 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v75 + 8),
                                    0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -1616,12 +1620,12 @@ __int64 game_cmdbtl_CmdBtlMindEnumeration_CalcWholeMind_SkillMind(__int64 a1,
     do {
       v10 = a2[1];
       v11 = *(_QWORD*)(*a2 + 16LL);
-      v73[0] = *a2;
-      v73[1] = v10;
+      v73_.v73[0] = *a2;
+      v73_.v73[1] = v10;
       if (v10 != 0) {
         atomic_fetch_add_explicit((atomic_ullong* volatile)(v10 + 8), 1u,
                                   memory_order_relaxed);
-        result = GameRoutine_e76770(v4 + 672, v73, v11 + v8);
+        result = GameRoutine_e76770(v4 + 672, v73_.v73, v11 + v8);
         v12 = result;
         if (atomic_fetch_add((atomic_ullong* volatile)(v10 + 8),
                              0xFFFFFFFFFFFFFFFFLL) != 0) {
@@ -1654,7 +1658,7 @@ __int64 game_cmdbtl_CmdBtlMindEnumeration_CalcWholeMind_SkillMind(__int64 a1,
         }
       }
       else {
-        result = GameRoutine_e76770(v4 + 672, v73, v11 + v8);
+        result = GameRoutine_e76770(v4 + 672, v73_.v73, v11 + v8);
         if ((result & 1) != 0) {
           goto LABEL_16;
         }
@@ -1665,13 +1669,13 @@ __int64 game_cmdbtl_CmdBtlMindEnumeration_CalcWholeMind_SkillMind(__int64 a1,
   }
   if ((*(_BYTE*)(a1 + 40) & 2) != 0) {
     v15 = a2[1];
-    v70 = *a2;
+    v69_.v70 = *a2;
     v71 = v15;
     if (v15 != 0) {
       atomic_fetch_add_explicit((atomic_ullong* volatile)(v15 + 8), 1u,
                                 memory_order_relaxed);
     }
-    result = GameRoutine_e76c00(v4 + 672, &v70);
+    result = GameRoutine_e76c00(v4 + 672, &v69_.v70);
     v16 = v71;
     if (v71 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v71 + 8),
                                      0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -1686,12 +1690,12 @@ __int64 game_cmdbtl_CmdBtlMindEnumeration_CalcWholeMind_SkillMind(__int64 a1,
       do {
         v20 = a2[1];
         v21 = *(_QWORD*)(*a2 + 16LL);
-        v69[0] = *a2;
-        v69[1] = v20;
+        v69_.v69[0] = *a2;
+        v69_.v69[1] = v20;
         if (v20 != 0) {
           atomic_fetch_add_explicit((atomic_ullong* volatile)(v20 + 8), 1u,
                                     memory_order_relaxed);
-          result = GameRoutine_e76a50(v4 + 672, v69, v21 + v18);
+          result = GameRoutine_e76a50(v4 + 672, v69_.v69, v21 + v18);
           v22 = result;
           if (atomic_fetch_add((atomic_ullong* volatile)(v20 + 8),
                                0xFFFFFFFFFFFFFFFFLL) != 0) {
@@ -1724,7 +1728,7 @@ __int64 game_cmdbtl_CmdBtlMindEnumeration_CalcWholeMind_SkillMind(__int64 a1,
           }
         }
         else {
-          result = GameRoutine_e76a50(v4 + 672, v69, v21 + v18);
+          result = GameRoutine_e76a50(v4 + 672, v69_.v69, v21 + v18);
           if ((result & 1) != 0) {
             goto LABEL_37;
           }
@@ -2345,7 +2349,7 @@ game_cmdbtl_CmdBtlMindEnumeration_CalcWholeMind_SkillMind_lambda0_Invoke(
   __int64 v100;
   __int64 v101;
   int v102;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     __int64 v103;
     __int64* v104;
     __int64* v105;

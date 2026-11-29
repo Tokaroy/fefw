@@ -22,12 +22,14 @@ bool settings_chat_transcription_5b8f20(unsigned __int8* a1)
   _BYTE* m;
   _BYTE* k;
   unsigned __int8* j;
-  __int64 v17;
-  _QWORD v18[31];
+  struct {
+    __int64 v17;
+    _QWORD v18[31];
+  } v17_;
 
-  v17 = 0;
-  memset(v18, 0, sizeof(v18));
-  v2 = nn_settings_GetAvailableLanguageCodes_plt(&v17, 32);
+  v17_.v17 = 0;
+  memset(v17_.v18, 0, sizeof(v17_.v18));
+  v2 = nn_settings_GetAvailableLanguageCodes_plt(&v17_.v17, 32);
   if (v2 < 1) {
     return false;
   }
@@ -41,7 +43,7 @@ bool settings_chat_transcription_5b8f20(unsigned __int8* a1)
         v7 = a1[3];
         if (v7 != 0) {
           if (a1[4] != 0) {
-            for (i = (unsigned __int8*)&v17 + 3;
+            for (i = (unsigned __int8*)&v17_.v17 + 3;
                  *(i - 3) != v3 || *(i - 2) != v4 || *(i - 1) != v6 ||
                  *i != v7 || i[1] != a1[4] || a1[5] != i[2] ||
                  a1[5] != 0 && (a1[6] != i[3] || a1[6] != 0 && a1[7] != i[4]);
@@ -52,7 +54,7 @@ bool settings_chat_transcription_5b8f20(unsigned __int8* a1)
             }
           }
           else {
-            for (j = (unsigned __int8*)&v17 + 2;
+            for (j = (unsigned __int8*)&v17_.v17 + 2;
                  *(j - 2) != v3 || *(j - 1) != v4 || *j != v6 || j[1] != v7 ||
                  j[2] != 0;
                  j += 8) {
@@ -63,9 +65,10 @@ bool settings_chat_transcription_5b8f20(unsigned __int8* a1)
           }
         }
         else {
-          for (k = (char*)&v17 + 3; (unsigned __int8)*(k - 3) != v3 ||
-                                    (unsigned __int8)*(k - 2) != v4 ||
-                                    (unsigned __int8)*(k - 1) != v6 || *k != 0;
+          for (k = (char*)&v17_.v17 + 3;
+               (unsigned __int8)*(k - 3) != v3 ||
+               (unsigned __int8)*(k - 2) != v4 ||
+               (unsigned __int8)*(k - 1) != v6 || *k != 0;
                k += 8) {
             if (--v5 == 0) {
               return false;
@@ -74,8 +77,9 @@ bool settings_chat_transcription_5b8f20(unsigned __int8* a1)
         }
       }
       else {
-        for (m = (char*)&v17 + 2; (unsigned __int8)*(m - 2) != v3 ||
-                                  (unsigned __int8)*(m - 1) != v4 || *m != 0;
+        for (m = (char*)&v17_.v17 + 2;
+             (unsigned __int8)*(m - 2) != v3 ||
+             (unsigned __int8)*(m - 1) != v4 || *m != 0;
              m += 8) {
           if (--v5 == 0) {
             return false;
@@ -84,7 +88,7 @@ bool settings_chat_transcription_5b8f20(unsigned __int8* a1)
       }
       return true;
     }
-    for (n = (char*)&v17 + 1; (unsigned __int8)*(n - 1) != v3 || *n != 0;
+    for (n = (char*)&v17_.v17 + 1; (unsigned __int8)*(n - 1) != v3 || *n != 0;
          n += 8) {
       if (--v5 == 0) {
         return false;
@@ -93,11 +97,11 @@ bool settings_chat_transcription_5b8f20(unsigned __int8* a1)
     return true;
   }
   else {
-    if ((_BYTE)v17 == 0) {
+    if ((_BYTE)v17_.v17 == 0) {
       return true;
     }
     v9 = (unsigned int)(v2 - 1) + 1LL;
-    v10 = (unsigned __int8*)v18;
+    v10 = (unsigned __int8*)v17_.v18;
     do {
       result = --v9 != 0;
       if (v9 == 0) {

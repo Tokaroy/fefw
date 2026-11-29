@@ -1283,8 +1283,10 @@ __int64 SdkHr_6aa020(__int64 a1)
   int v2;
   __int64 v3;
   int v4;
-  __int16 v6;
-  char v7;
+  struct {
+    __int16 v6;
+    char v7;
+  } v6_;
 
   if (SdkData_10450c0 != 2) {
     v2 = 0;
@@ -1308,22 +1310,22 @@ __int64 SdkHr_6aa020(__int64 a1)
     return 10;
   }
   v4 = *(_DWORD*)(a1 + 4);
-  v7 = 0;
-  v6 = 0;
+  v6_.v7 = 0;
+  v6_.v6 = 0;
   switch (v4) {
   case 3:
-    v7 = 1;
+    v6_.v7 = 1;
     break;
   case 2:
-    v6 = 257;
+    v6_.v6 = 257;
     break;
   case 1:
-    LOBYTE(v6) = 1;
+    LOBYTE(v6_.v6) = 1;
     break;
   default:
     return 5;
   }
-  if ((unsigned int)SdkRoutine_8765a0(**(_QWORD**)(a1 + 8), &v6) != 0) {
+  if ((unsigned int)SdkRoutine_8765a0(**(_QWORD**)(a1 + 8), &v6_.v6) != 0) {
     return 7;
   }
   else {
@@ -1672,8 +1674,10 @@ __int64 SdkHr_6ab1e0(__int64 a1)
   __int64 v5;
   int v7;
   __int64 v8;
-  __int64 v9;
-  __int64 v10;
+  struct {
+    __int64 v9;
+    __int64 v10;
+  } v9_;
   __int64 v11;
 
   if (SdkData_10450c0 != 2) {
@@ -1700,16 +1704,16 @@ __int64 SdkHr_6ab1e0(__int64 a1)
   v4 = *(_QWORD**)(a1 + 8);
   if (v4 != nullptr) {
     v5 = v4[4];
-    v9 = 0;
-    v10 = 0;
+    v9_.v9 = 0;
+    v9_.v10 = 0;
     if (v5 != 0) {
-      v10 = v5;
+      v9_.v10 = v5;
     }
     else if (v4[3] != 0) {
-      v9 = v4[3];
+      v9_.v9 = v4[3];
     }
     v11 = 0;
-    v7 = SdkRoutine_8769c0(*v4, &v9, &v11);
+    v7 = SdkRoutine_8769c0(*v4, &v9_.v9, &v11);
     if (v7 == 0) {
       v8 = v11;
       v4[5] = v11;

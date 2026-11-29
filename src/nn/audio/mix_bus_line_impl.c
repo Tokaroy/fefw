@@ -19,27 +19,32 @@ __int64 nn_audio_util_MixBusLine_MixInputJunction(__int64 a1, float a2,
   float v14;
   long double v15;
   long double v16;
-  __int64 v17;
-  __int64 v18;
-  __int64 v19;
-  __int64 v20;
-  __int64 v21;
-  __int64 v22;
+  struct {
+    __int64 v17;
+    __int64 v18;
+    __int64 v19;
+  } v17_;
+  struct {
+    __int64 v20;
+    __int64 v21;
+    __int64 v22;
+  } v20_;
 
   v6 = *(_DWORD*)(a1 + 44);
-  v21 = 0;
-  v22 = 0;
-  v20 = 0;
+  v20_.v21 = 0;
+  v20_.v22 = 0;
+  v20_.v20 = 0;
   *(_DWORD*)(a1 + 44) = v6 + 1;
-  result = nn_audio_util_MixBusJunction_GetSignalBuffer_plt(a6, &v20);
-  if (v20 != 0 && SHIDWORD(v21) >= a5) {
+  result = nn_audio_util_MixBusJunction_GetSignalBuffer_plt(a6, &v20_.v20);
+  if (v20_.v20 != 0 && SHIDWORD(v20_.v21) >= a5) {
     result = *(_QWORD*)(a1 + 24);
     if (result != 0) {
-      v18 = 0;
-      v19 = 0;
-      v17 = 0;
-      result = nn_audio_util_MixBusJunction_GetSignalBuffer_plt(result, &v17);
-      if (v17 != 0 && SHIDWORD(v18) >= a5) {
+      v17_.v18 = 0;
+      v17_.v19 = 0;
+      v17_.v17 = 0;
+      result =
+          nn_audio_util_MixBusJunction_GetSignalBuffer_plt(result, &v17_.v17);
+      if (v17_.v17 != 0 && SHIDWORD(v17_.v18) >= a5) {
         v14 = a2 * nn_audio_util_MixBusJunction_GetWeight_plt(a6);
         *(float*)&v16 = a3 * nn_audio_util_MixBusJunction_GetWeight_plt(a6);
         if (v14 <= 128.0) {
@@ -52,12 +57,12 @@ __int64 nn_audio_util_MixBusLine_MixInputJunction(__int64 a1, float a2,
           *(float*)&v16 = 128.0;
         }
         if ((*(_BYTE*)(a1 + 40) & 1) != 0) {
-          return nn_audio_util_MixSignal(&v17, &v20, (unsigned int)a5, 0, v15,
-                                         v16);
+          return nn_audio_util_MixSignal(&v17_.v17, &v20_.v20, (unsigned int)a5,
+                                         0, v15, v16);
         }
         else {
-          result = nn_audio_util_MixSignal(&v17, &v20, (unsigned int)a5, 1, v15,
-                                           v16);
+          result = nn_audio_util_MixSignal(&v17_.v17, &v20_.v20,
+                                           (unsigned int)a5, 1, v15, v16);
           *(_BYTE*)(a1 + 40) = 1;
         }
       }

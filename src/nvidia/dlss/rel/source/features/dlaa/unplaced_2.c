@@ -5640,8 +5640,10 @@ __int64 nvidia_dlss_rel_source_features_dlaa_89280(_QWORD* a1, _QWORD* a2,
   __int64 v43;
   __int64 v44;
   __int64 v45;
-  _QWORD v46[2];
-  __int64 v47;
+  struct {
+    _QWORD v46[2];
+    __int64 v47;
+  } v46_;
 
   *a3 = *a1;
   if (a3 == a1) {
@@ -5654,9 +5656,10 @@ __int64 nvidia_dlss_rel_source_features_dlaa_89280(_QWORD* a1, _QWORD* a2,
     nvidia_dlss_rel_source_features_dlaa_76570(a3 + 5, a1[5], a1[6],
                                                (__int64)(a1[6] - a1[5]) >> 3);
   }
-  v46[0] = 4;
-  v46[1] = 24576;
-  nvidia_dlss_rel_source_features_dlaa_97540_alt1(a3 + 1, v46, v46 + 2, 2);
+  v46_.v46[0] = 4;
+  v46_.v46[1] = 24576;
+  nvidia_dlss_rel_source_features_dlaa_97540_alt1(a3 + 1, v46_.v46,
+                                                  v46_.v46 + 2, 2);
   v8 = NgxRoutine_420_alt1(196608);
   v9 = v8;
   v10 = 0;
@@ -5696,11 +5699,11 @@ __int64 nvidia_dlss_rel_source_features_dlaa_89280(_QWORD* a1, _QWORD* a2,
         v32 = 0;
         v33 = 0;
         while (1) {
-          LODWORD(v46[0]) = 0;
-          result = memcpy_plt((char*)&v47 + 4, v46, 4);
-          v38 = HIDWORD(v47) & 0x7FFFFFFF;
-          v34 = HIWORD(HIDWORD(v47)) & 0x8000;
-          if ((unsigned __int8)(HIDWORD(v47) >> 23) == 255) {
+          LODWORD(v46_.v46[0]) = 0;
+          result = memcpy_plt((char*)&v46_.v47 + 4, v46_.v46, 4);
+          v38 = HIDWORD(v46_.v47) & 0x7FFFFFFF;
+          v34 = HIWORD(HIDWORD(v46_.v47)) & 0x8000;
+          if ((unsigned __int8)(HIDWORD(v46_.v47) >> 23) == 255) {
             LOWORD(v34) = v34 | 0x7C00;
             if (v38 != 2139095040) {
               LOWORD(v34) = 0x7FFF;
@@ -5715,7 +5718,7 @@ __int64 nvidia_dlss_rel_source_features_dlaa_89280(_QWORD* a1, _QWORD* a2,
             if (v38 < 0x33000001) {
               goto LABEL_18;
             }
-            v41 = HIDWORD(v47) & 0x7FFFFF | 0x800000;
+            v41 = HIDWORD(v46_.v47) & 0x7FFFFF | 0x800000;
             v40 = v41 << (v39 - 94);
             v34 |= v41 >> (126 - v39);
             if (v40 > 0x80000000) {
@@ -5731,9 +5734,9 @@ __int64 nvidia_dlss_rel_source_features_dlaa_89280(_QWORD* a1, _QWORD* a2,
             }
             goto LABEL_17;
           }
-          v40 = HIDWORD(v47) << 19;
+          v40 = HIDWORD(v46_.v47) << 19;
           v34 |= (v38 - 939524096) >> 13;
-          if (HIDWORD(v47) << 19 <= 0x80000000) {
+          if (HIDWORD(v46_.v47) << 19 <= 0x80000000) {
             goto LABEL_27;
           }
         LABEL_17:
@@ -5837,8 +5840,10 @@ __int64 nvidia_dlss_rel_source_features_dlaa_89680(_QWORD* a1, __int64* a2,
   unsigned int v43;
   unsigned int v44;
   char v45;
-  _QWORD v46[2];
-  __int64 v47;
+  struct {
+    _QWORD v46[2];
+    __int64 v47;
+  } v46_;
 
   *a3 = *a1;
   if (a3 == a1) {
@@ -5851,9 +5856,10 @@ __int64 nvidia_dlss_rel_source_features_dlaa_89680(_QWORD* a1, __int64* a2,
     nvidia_dlss_rel_source_features_dlaa_76570(a3 + 5, a1[5], a1[6],
                                                (__int64)(a1[6] - a1[5]) >> 3);
   }
-  v46[0] = 4;
-  v46[1] = 48;
-  nvidia_dlss_rel_source_features_dlaa_97540_alt1(a3 + 1, v46, v46 + 2, 2);
+  v46_.v46[0] = 4;
+  v46_.v46[1] = 48;
+  nvidia_dlss_rel_source_features_dlaa_97540_alt1(a3 + 1, v46_.v46,
+                                                  v46_.v46 + 2, 2);
   v8 = NgxRoutine_420_alt1(384);
   v9 = v8;
   v10 = 0;
@@ -5881,19 +5887,19 @@ __int64 nvidia_dlss_rel_source_features_dlaa_89680(_QWORD* a1, __int64* a2,
       LOWORD(v17) = *(_WORD*)(v16 + 2 * v15);
       goto LABEL_10;
     }
-    LODWORD(v46[0]) = 0;
-    result = memcpy_plt((char*)&v47 + 4, v46, 4);
-    v18 = HIDWORD(v47) & 0x7FFFFFFF;
-    v17 = HIWORD(HIDWORD(v47)) & 0x8000;
-    if ((HIDWORD(v47) & 0x7FFFFFFFu) <= 0x7F7FFFFF) {
+    LODWORD(v46_.v46[0]) = 0;
+    result = memcpy_plt((char*)&v46_.v47 + 4, v46_.v46, 4);
+    v18 = HIDWORD(v46_.v47) & 0x7FFFFFFF;
+    v17 = HIWORD(HIDWORD(v46_.v47)) & 0x8000;
+    if ((HIDWORD(v46_.v47) & 0x7FFFFFFFu) <= 0x7F7FFFFF) {
       if (v18 > 0x477FEFFF) {
         LOWORD(v17) = v17 | 0x7BFF;
         goto LABEL_21;
       }
       if (v18 > 0x387FFFFF) {
-        v19 = HIDWORD(v47) << 19;
+        v19 = HIDWORD(v46_.v47) << 19;
         v17 |= (v18 - 939524096) >> 13;
-        if (HIDWORD(v47) << 19 > 0x80000000) {
+        if (HIDWORD(v46_.v47) << 19 > 0x80000000) {
         LABEL_22:
           LOWORD(v17) = v17 + 1;
           goto LABEL_10;
@@ -5910,7 +5916,7 @@ __int64 nvidia_dlss_rel_source_features_dlaa_89680(_QWORD* a1, __int64* a2,
       }
       if (v18 >= 0x33000001) {
         v20 = v18 >> 23;
-        v21 = HIDWORD(v47) & 0x7FFFFF | 0x800000;
+        v21 = HIDWORD(v46_.v47) & 0x7FFFFF | 0x800000;
         v19 = v21 << (v20 - 94);
         v17 |= v21 >> (126 - v20);
         if (v19 > 0x80000000) {
@@ -5933,16 +5939,16 @@ __int64 nvidia_dlss_rel_source_features_dlaa_89680(_QWORD* a1, __int64* a2,
       LOWORD(v23) = *(_WORD*)(v16 + 80 + 2 * i);
       goto LABEL_28;
     }
-    LODWORD(v46[0]) = 0;
-    result = memcpy_plt((char*)&v47 + 4, v46, 4);
-    v24 = HIDWORD(v47) & 0x7FFFFFFF;
-    v23 = HIWORD(HIDWORD(v47)) & 0x8000;
-    if ((HIDWORD(v47) & 0x7FFFFFFFu) <= 0x7F7FFFFF) {
+    LODWORD(v46_.v46[0]) = 0;
+    result = memcpy_plt((char*)&v46_.v47 + 4, v46_.v46, 4);
+    v24 = HIDWORD(v46_.v47) & 0x7FFFFFFF;
+    v23 = HIWORD(HIDWORD(v46_.v47)) & 0x8000;
+    if ((HIDWORD(v46_.v47) & 0x7FFFFFFFu) <= 0x7F7FFFFF) {
       if (v24 <= 0x477FEFFF) {
         if (v24 <= 0x387FFFFF) {
           if (v24 >= 0x33000001) {
             v27 = v24 >> 23;
-            v28 = HIDWORD(v47) & 0x7FFFFF | 0x800000;
+            v28 = HIDWORD(v46_.v47) & 0x7FFFFF | 0x800000;
             v29 = 126 - v27;
             v24 = v28 << (v27 - 94);
             v23 |= v28 >> v29;
@@ -5955,9 +5961,9 @@ __int64 nvidia_dlss_rel_source_features_dlaa_89680(_QWORD* a1, __int64* a2,
         }
         else {
           v26 = (v24 - 939524096) >> 13;
-          v24 = HIDWORD(v47) << 19;
+          v24 = HIDWORD(v46_.v47) << 19;
           LOWORD(v23) = v26 | v23;
-          if (HIDWORD(v47) << 19 > 0x80000000) {
+          if (HIDWORD(v46_.v47) << 19 > 0x80000000) {
             goto LABEL_42;
           }
         }
@@ -5986,16 +5992,16 @@ __int64 nvidia_dlss_rel_source_features_dlaa_89680(_QWORD* a1, __int64* a2,
       LOWORD(v31) = *(_WORD*)(v16 + 160 + 2 * j);
       goto LABEL_45;
     }
-    LODWORD(v46[0]) = 0;
-    result = memcpy_plt((char*)&v47 + 4, v46, 4);
-    v32 = HIDWORD(v47) & 0x7FFFFFFF;
-    v31 = HIWORD(HIDWORD(v47)) & 0x8000;
-    if ((HIDWORD(v47) & 0x7FFFFFFFu) <= 0x7F7FFFFF) {
+    LODWORD(v46_.v46[0]) = 0;
+    result = memcpy_plt((char*)&v46_.v47 + 4, v46_.v46, 4);
+    v32 = HIDWORD(v46_.v47) & 0x7FFFFFFF;
+    v31 = HIWORD(HIDWORD(v46_.v47)) & 0x8000;
+    if ((HIDWORD(v46_.v47) & 0x7FFFFFFFu) <= 0x7F7FFFFF) {
       if (v32 <= 0x477FEFFF) {
         if (v32 <= 0x387FFFFF) {
           if (v32 >= 0x33000001) {
             v34 = v32 >> 23;
-            v35 = HIDWORD(v47) & 0x7FFFFF | 0x800000;
+            v35 = HIDWORD(v46_.v47) & 0x7FFFFF | 0x800000;
             v36 = 126 - v34;
             v32 = v35 << (v34 - 94);
             v31 |= v35 >> v36;
@@ -6008,9 +6014,9 @@ __int64 nvidia_dlss_rel_source_features_dlaa_89680(_QWORD* a1, __int64* a2,
         }
         else {
           v33 = (v32 - 939524096) >> 13;
-          v32 = HIDWORD(v47) << 19;
+          v32 = HIDWORD(v46_.v47) << 19;
           LOWORD(v31) = v33 | v31;
-          if (HIDWORD(v47) << 19 > 0x80000000) {
+          if (HIDWORD(v46_.v47) << 19 > 0x80000000) {
             goto LABEL_59;
           }
         }
@@ -6041,16 +6047,16 @@ __int64 nvidia_dlss_rel_source_features_dlaa_89680(_QWORD* a1, __int64* a2,
       LOWORD(v40) = *(_WORD*)(v37 + 2 * k);
       goto LABEL_62;
     }
-    LODWORD(v46[0]) = 0;
-    result = memcpy_plt((char*)&v47 + 4, v46, 4);
-    v41 = HIDWORD(v47) & 0x7FFFFFFF;
-    v40 = HIWORD(HIDWORD(v47)) & 0x8000;
-    if ((HIDWORD(v47) & 0x7FFFFFFFu) <= 0x7F7FFFFF) {
+    LODWORD(v46_.v46[0]) = 0;
+    result = memcpy_plt((char*)&v46_.v47 + 4, v46_.v46, 4);
+    v41 = HIDWORD(v46_.v47) & 0x7FFFFFFF;
+    v40 = HIWORD(HIDWORD(v46_.v47)) & 0x8000;
+    if ((HIDWORD(v46_.v47) & 0x7FFFFFFFu) <= 0x7F7FFFFF) {
       if (v41 <= 0x477FEFFF) {
         if (v41 <= 0x387FFFFF) {
           if (v41 >= 0x33000001) {
             v43 = v41 >> 23;
-            v44 = HIDWORD(v47) & 0x7FFFFF | 0x800000;
+            v44 = HIDWORD(v46_.v47) & 0x7FFFFF | 0x800000;
             v45 = 126 - v43;
             v41 = v44 << (v43 - 94);
             v40 |= v44 >> v45;
@@ -6063,9 +6069,9 @@ __int64 nvidia_dlss_rel_source_features_dlaa_89680(_QWORD* a1, __int64* a2,
         }
         else {
           v42 = (v41 - 939524096) >> 13;
-          v41 = HIDWORD(v47) << 19;
+          v41 = HIDWORD(v46_.v47) << 19;
           LOWORD(v40) = v42 | v40;
-          if (HIDWORD(v47) << 19 > 0x80000000) {
+          if (HIDWORD(v46_.v47) << 19 > 0x80000000) {
             goto LABEL_76;
           }
         }
@@ -11605,8 +11611,10 @@ __int64 nvidia_dlss_rel_source_features_dlaa_97020(_QWORD* a1, _QWORD* a2,
   unsigned int v39;
   unsigned int v40;
   unsigned int v41;
-  _QWORD v42[2];
-  __int64 v43;
+  struct {
+    _QWORD v42[2];
+    __int64 v43;
+  } v42_;
 
   *a3 = *a1;
   if (a3 == a1) {
@@ -11619,9 +11627,10 @@ __int64 nvidia_dlss_rel_source_features_dlaa_97020(_QWORD* a1, _QWORD* a2,
     nvidia_dlss_rel_source_features_dlaa_76570(a3 + 5, a1[5], a1[6],
                                                (__int64)(a1[6] - a1[5]) >> 3);
   }
-  v42[0] = 48;
-  v42[1] = 32;
-  nvidia_dlss_rel_source_features_dlaa_97540_alt1(a3 + 1, v42, v42 + 2, 2);
+  v42_.v42[0] = 48;
+  v42_.v42[1] = 32;
+  nvidia_dlss_rel_source_features_dlaa_97540_alt1(a3 + 1, v42_.v42,
+                                                  v42_.v42 + 2, 2);
   v8 = NgxRoutine_420_alt1(3072);
   v9 = v8;
   v10 = 0;
@@ -11651,11 +11660,11 @@ __int64 nvidia_dlss_rel_source_features_dlaa_97020(_QWORD* a1, _QWORD* a2,
     if (v15 >= 0x28) {
       v32 = 0;
       while (1) {
-        LODWORD(v42[0]) = 0;
-        result = memcpy_plt((char*)&v43 + 4, v42, 4);
-        v38 = HIDWORD(v43) & 0x7FFFFFFF;
-        v33 = HIWORD(HIDWORD(v43)) & 0x8000;
-        if ((unsigned __int8)(HIDWORD(v43) >> 23) == 255) {
+        LODWORD(v42_.v42[0]) = 0;
+        result = memcpy_plt((char*)&v42_.v43 + 4, v42_.v42, 4);
+        v38 = HIDWORD(v42_.v43) & 0x7FFFFFFF;
+        v33 = HIWORD(HIDWORD(v42_.v43)) & 0x8000;
+        if ((unsigned __int8)(HIDWORD(v42_.v43) >> 23) == 255) {
           LOWORD(v33) = v33 | 0x7C00;
           if (v38 != 2139095040) {
             LOWORD(v33) = 0x7FFF;
@@ -11670,7 +11679,7 @@ __int64 nvidia_dlss_rel_source_features_dlaa_97020(_QWORD* a1, _QWORD* a2,
           if (v38 < 0x33000001) {
             goto LABEL_16;
           }
-          v41 = HIDWORD(v43) & 0x7FFFFF | 0x800000;
+          v41 = HIDWORD(v42_.v43) & 0x7FFFFF | 0x800000;
           v40 = v41 << (v39 - 94);
           v33 |= v41 >> (126 - v39);
           if (v40 > 0x80000000) {
@@ -11686,9 +11695,9 @@ __int64 nvidia_dlss_rel_source_features_dlaa_97020(_QWORD* a1, _QWORD* a2,
           }
           goto LABEL_15;
         }
-        v40 = HIDWORD(v43) << 19;
+        v40 = HIDWORD(v42_.v43) << 19;
         v33 |= (v38 - 939524096) >> 13;
-        if (HIDWORD(v43) << 19 <= 0x80000000) {
+        if (HIDWORD(v42_.v43) << 19 <= 0x80000000) {
           goto LABEL_25;
         }
       LABEL_15:

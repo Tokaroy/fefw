@@ -1599,8 +1599,10 @@ __int64 nvidia_6054d0()
   __int64 result;
   int v3;
   _BOOL8 v4;
-  __int64 v6;
-  __int64 v7;
+  struct {
+    __int64 v6;
+    __int64 v7;
+  } v6_;
   int v8;
   __int64 v9;
   __int64 v10;
@@ -1610,13 +1612,13 @@ __int64 nvidia_6054d0()
     v9 = v0;
     v10 = v1;
     v8 = 0;
-    v6 = 0;
-    v7 = 0;
-    v3 = NvOsGetConfigString_plt("NV_COMPRESSION", &v6, 20);
+    v6_.v6 = 0;
+    v6_.v7 = 0;
+    v3 = NvOsGetConfigString_plt("NV_COMPRESSION", &v6_.v6, 20);
     v4 = true;
-    if (v3 == 0 && (_BYTE)v6 != 0) {
-      v4 = (v6 ^ 0x64656C6261736964LL | (unsigned __int8)v7) != 0 &&
-           (_DWORD)v6 != 6710895 && (unsigned __int16)v6 != 48;
+    if (v3 == 0 && (_BYTE)v6_.v6 != 0) {
+      v4 = (v6_.v6 ^ 0x64656C6261736964LL | (unsigned __int8)v6_.v7) != 0 &&
+           (_DWORD)v6_.v6 != 6710895 && (unsigned __int16)v6_.v6 != 48;
     }
     NvOsAtomicCompareExchange32_plt(&SdkData_ea4448, 0xFFFFFFFFLL, v4);
     return (unsigned int)SdkData_ea4448;
@@ -4002,8 +4004,10 @@ __int64 nvidia_618d00(__int64 a1, unsigned int a2, unsigned int a3)
   __int64 v12;
   __int64 v13;
   __int64 v14;
-  __int64 v15;
-  __int64 v16;
+  struct {
+    __int64 v15;
+    __int64 v16;
+  } v15_;
   __int64 v17;
   __int64 v18;
   __int64 v19;
@@ -4066,10 +4070,10 @@ LABEL_17:
   v21 = 0;
   v18 = 0;
   v19 = 0;
-  v16 = 0;
+  v15_.v16 = 0;
   v17 = 0;
-  v15 = 0;
-  if ((unsigned int)NvRmMemQueryHandleParams_plt(a2, 0, &v15, 56) != 0) {
+  v15_.v15 = 0;
+  if ((unsigned int)NvRmMemQueryHandleParams_plt(a2, 0, &v15_.v15, 56) != 0) {
     return 0;
   }
   if ((_BYTE)v18 != 0) {
@@ -4078,10 +4082,10 @@ LABEL_17:
   v12 = *(_QWORD*)(nvidia_617aa0_alt1(v9) + 24);
   v14 = 0;
   if ((unsigned int)NvRmHost1xChannelPinDataBuffer_plt(&v14, v12, a2, v10, 0,
-                                                       v16) != 0) {
+                                                       v15_.v16) != 0) {
     return 0;
   }
-  v13 = v16;
+  v13 = v15_.v16;
   *(_WORD*)(v5 + 24) = 0;
   *(_DWORD*)(v5 + 28) = a2;
   *(_DWORD*)(v5 + 40) = v10;

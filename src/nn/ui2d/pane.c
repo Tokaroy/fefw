@@ -414,14 +414,16 @@ __int64 Pane_58e0c0(unsigned __int8* a1, int a2)
     return a1[89];
   }
   else {
-    return (*(__int64 (**)(unsigned __int8*))(*(_QWORD*)a1 + 64LL))(a1);
+    return (*(__int64 (**)(unsigned __int8*, int))(*(_QWORD*)a1 + 64LL))(a1,
+                                                                         a2);
   }
 }
 
 _BYTE* Pane_58e0e0(_BYTE* result, int a2, char a3)
 {
   if (a2 != 16) {
-    return (_BYTE*)(*(__int64 (**)(_BYTE*))(*(_QWORD*)result + 72LL))(result);
+    return (_BYTE*)(*(__int64 (**)(_BYTE*, int, char))(*(_QWORD*)result +
+                                                       72LL))(result, a2, a3);
   }
   result[89] = a3;
   return result;

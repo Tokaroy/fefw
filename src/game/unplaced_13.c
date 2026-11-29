@@ -9720,9 +9720,11 @@ __int64 game_eade00(__int64 a1)
   __int64 v36;
   int v37;
   unsigned __int64 v38[2];
-  __int64 v39;
-  __int64 v40;
-  __int64 v41;
+  struct {
+    __int64 v39;
+    __int64 v40;
+    __int64 v41;
+  } v39_;
   __int64 v42;
   __int64 v43;
   char v44;
@@ -9765,15 +9767,16 @@ __int64 game_eade00(__int64 a1)
     v13 = 0;
   }
   v14 = strlen(v12);
-  v39 = 0;
-  v40 = 0;
-  v41 = 0;
-  v15 = GameRoutine_1195900(v10, v13, (__int64)v12, v14, &v39, (__int64)&v44);
-  v16 = v39;
+  v39_.v39 = 0;
+  v39_.v40 = 0;
+  v39_.v41 = 0;
+  v15 = GameRoutine_1195900(v10, v13, (__int64)v12, v14, &v39_.v39,
+                            (__int64)&v44);
+  v16 = v39_.v39;
   v17 = v15;
-  if (v39 != 0) {
-    v18 = v40;
-    if (v39 == v40) {
+  if (v39_.v39 != 0) {
+    v18 = v39_.v40;
+    if (v39_.v39 == v39_.v40) {
       goto LABEL_24;
     }
     do {
@@ -9786,9 +9789,9 @@ __int64 game_eade00(__int64 a1)
       *(_DWORD*)(v18 - 8) = -1;
       v18 -= 32;
     } while (v20 != v16);
-    v40 = v16;
-    v16 = v39;
-    if (v39 != 0) {
+    v39_.v40 = v16;
+    v16 = v39_.v39;
+    if (v39_.v39 != 0) {
     LABEL_24:
       v21 = 128;
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
@@ -16276,26 +16279,26 @@ __int64 game_145d6e0()
     _QWORD v12[4];
     _QWORD* v13;
   } v12_;
-  _BYTE v14[16];
   struct {
+    _BYTE v14[16];
     _QWORD v15[4];
     _QWORD* v16;
-  } v15_;
+  } v14_;
 
   v0 = *(_QWORD*)(game_UnitListSet_instance_ + 24);
-  v15_.v16 = nullptr;
-  v14[0] = 5;
-  FacilityUnitList_145d160(v0, (__int64)v14);
+  v14_.v16 = nullptr;
+  v14_.v14[0] = 5;
+  FacilityUnitList_145d160(v0, (__int64)v14_.v14);
   v1 = *(_QWORD*)(game_UnitListSet_instance_ + 32);
   v12_.v13 = v12_.v12;
-  v15_.v16 = v15_.v15;
+  v14_.v16 = v14_.v15;
   v12_.v12[0] = GameData_203f9b0;
-  v15_.v15[0] = GameData_203f9b0;
-  v14[0] = 1;
-  FacilityUnitList_145d160(v1, (__int64)v14);
-  v2 = v15_.v16;
-  v15_.v16 = nullptr;
-  if (v2 == v15_.v15) {
+  v14_.v15[0] = GameData_203f9b0;
+  v14_.v14[0] = 1;
+  FacilityUnitList_145d160(v1, (__int64)v14_.v14);
+  v2 = v14_.v16;
+  v14_.v16 = nullptr;
+  if (v2 == v14_.v15) {
     v3 = 32;
   }
   else {
@@ -16305,16 +16308,16 @@ __int64 game_145d6e0()
     v3 = 40;
   }
   (*(void (**)(__int64))(*v2 + v3))((__int64)v2);
-  if (v15_.v16 == v15_.v15) {
+  if (v14_.v16 == v14_.v15) {
     v4 = 32;
   }
   else {
-    if (v15_.v16 == nullptr) {
+    if (v14_.v16 == nullptr) {
       goto LABEL_10;
     }
     v4 = 40;
   }
-  (*(void (**)(__int64))(*v15_.v16 + v4))((__int64)v15_.v16);
+  (*(void (**)(__int64))(*v14_.v16 + v4))((__int64)v14_.v16);
 LABEL_10:
   if (v12_.v13 == v12_.v12) {
     v5 = 32;
@@ -16329,14 +16332,14 @@ LABEL_10:
 LABEL_15:
   v12_.v13 = v12_.v12;
   v6 = *(_QWORD*)(game_UnitListSet_instance_ + 40);
-  v15_.v16 = v15_.v15;
+  v14_.v16 = v14_.v15;
   v12_.v12[0] = GameData_203fa30;
-  v15_.v15[0] = GameData_203fa30;
-  v14[0] = 1;
-  FacilityUnitList_145d160(v6, (__int64)v14);
-  v7 = v15_.v16;
-  v15_.v16 = nullptr;
-  if (v7 == v15_.v15) {
+  v14_.v15[0] = GameData_203fa30;
+  v14_.v14[0] = 1;
+  FacilityUnitList_145d160(v6, (__int64)v14_.v14);
+  v7 = v14_.v16;
+  v14_.v16 = nullptr;
+  if (v7 == v14_.v15) {
     v8 = 32;
   }
   else {
@@ -16346,16 +16349,16 @@ LABEL_15:
     v8 = 40;
   }
   (*(void (**)(__int64))(*v7 + v8))((__int64)v7);
-  if (v15_.v16 == v15_.v15) {
+  if (v14_.v16 == v14_.v15) {
     v9 = 32;
   }
   else {
-    if (v15_.v16 == nullptr) {
+    if (v14_.v16 == nullptr) {
       goto LABEL_24;
     }
     v9 = 40;
   }
-  (*(void (**)(__int64))(*v15_.v16 + v9))((__int64)v15_.v16);
+  (*(void (**)(__int64))(*v14_.v16 + v9))((__int64)v14_.v16);
 LABEL_24:
   result = (__int64)v12_.v13;
   if (v12_.v13 == v12_.v12) {
@@ -16386,11 +16389,11 @@ void game_145d990(int* a1)
     _QWORD v11[4];
     _QWORD* v12;
   } v11_;
-  _BYTE v13[16];
   struct {
+    _BYTE v13[16];
     _QWORD v14[4];
     _QWORD* v15;
-  } v14_;
+  } v13_;
 
   v1 = *a1;
   if (*a1 > 7) {
@@ -16423,25 +16426,25 @@ void game_145d990(int* a1)
           return;
         }
         v2 = *(_QWORD*)(game_UnitListSet_instance_ + 24);
-        v14_.v15 = nullptr;
-        v13[0] = 5;
-        FacilityUnitList_145d160(v2, (__int64)v13);
+        v13_.v15 = nullptr;
+        v13_.v13[0] = 5;
+        FacilityUnitList_145d160(v2, (__int64)v13_.v13);
         v3 = *(_QWORD*)(game_UnitListSet_instance_ + 32);
         goto LABEL_18;
       }
     LABEL_15:
       v3 = *(_QWORD*)(game_UnitListSet_instance_ + 24);
       v6 = 5;
-      v14_.v15 = nullptr;
+      v13_.v15 = nullptr;
     LABEL_19:
-      v13[0] = v6;
-      FacilityUnitList_145d160(v3, (__int64)v13);
+      v13_.v13[0] = v6;
+      FacilityUnitList_145d160(v3, (__int64)v13_.v13);
       return;
     }
     if (v1 == 6) {
       v3 = *(_QWORD*)(game_UnitListSet_instance_ + 24);
     LABEL_18:
-      v14_.v15 = nullptr;
+      v13_.v15 = nullptr;
       v6 = 3;
       goto LABEL_19;
     }
@@ -16453,13 +16456,13 @@ void game_145d990(int* a1)
   }
   v11_.v12 = v11_.v11;
   v11_.v11[0] = v5;
-  v14_.v14[0] = v5;
-  v14_.v15 = v14_.v14;
-  v13[0] = 1;
-  FacilityUnitList_145d160(v4, (__int64)v13);
-  v7 = v14_.v15;
-  v14_.v15 = nullptr;
-  if (v7 == v14_.v14) {
+  v13_.v14[0] = v5;
+  v13_.v15 = v13_.v14;
+  v13_.v13[0] = 1;
+  FacilityUnitList_145d160(v4, (__int64)v13_.v13);
+  v7 = v13_.v15;
+  v13_.v15 = nullptr;
+  if (v7 == v13_.v14) {
     v8 = 32;
   }
   else {
@@ -16469,16 +16472,16 @@ void game_145d990(int* a1)
     v8 = 40;
   }
   (*(void (**)(__int64))(*v7 + v8))((__int64)v7);
-  if (v14_.v15 == v14_.v14) {
+  if (v13_.v15 == v13_.v14) {
     v9 = 32;
   }
   else {
-    if (v14_.v15 == nullptr) {
+    if (v13_.v15 == nullptr) {
       goto LABEL_30;
     }
     v9 = 40;
   }
-  (*(void (**)(__int64))(*v14_.v15 + v9))((__int64)v14_.v15);
+  (*(void (**)(__int64))(*v13_.v15 + v9))((__int64)v13_.v15);
 LABEL_30:
   if (v11_.v12 == v11_.v11) {
     v10 = 32;
@@ -16565,6 +16568,7 @@ void game_1489b40(unsigned __int8* a1, const char* a2)
     char v66;
     char gap97_[15];
     __int64 v67;
+    char gap112_[4];
   } v59_;
   struct {
     unsigned __int8* v68;

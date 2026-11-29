@@ -197,8 +197,10 @@ __int64 nn_fs_1184c0(__int64 this_, ...)
   __builtin_va_list va;
   __builtin_va_list va1;
   __builtin_va_list va2;
-  _QWORD v29[2];
-  __int64 v30;
+  struct {
+    _QWORD v29[2];
+    __int64 v30;
+  } v29_;
 
   v10 = COERCE_AS(__typeof__(v10),
                   PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
@@ -314,8 +316,8 @@ __int64 nn_fs_1184c0(__int64 this_, ...)
         }
       }
       v17 = v15;
-      v30 = 0;
-      nn_fs_detail_GetFileSystemProxyServiceObject_plt((void*)(&v30)),
+      v29_.v30 = 0;
+      nn_fs_detail_GetFileSystemProxyServiceObject_plt((void*)(&v29_.v30)),
           v10 = COERCE_AS(__typeof__(v10),
                           PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
           v11 = COERCE_AS(__typeof__(v11),
@@ -330,9 +332,10 @@ __int64 nn_fs_1184c0(__int64 this_, ...)
                          PSEUDO_REGISTER(unsigned long long, "x4", "=r")),
           v9 = COERCE_AS(__typeof__(v9),
                          PSEUDO_REGISTER(unsigned long long, "x5", "=r"));
-      v29[0] = v13;
-      v29[1] = v17;
-      (*(void (**)(__int64, _QWORD*))(*(_QWORD*)v30 + 944LL))(v30, v29),
+      v29_.v29[0] = v13;
+      v29_.v29[1] = v17;
+      (*(void (**)(__int64, _QWORD*))(*(_QWORD*)v29_.v30 + 944LL))(v29_.v30,
+                                                                   v29_.v29),
           v10 = COERCE_AS(__typeof__(v10),
                           PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
           v11 = COERCE_AS(__typeof__(v11),
@@ -347,8 +350,8 @@ __int64 nn_fs_1184c0(__int64 this_, ...)
                          PSEUDO_REGISTER(unsigned long long, "x4", "=r")),
           v9 = COERCE_AS(__typeof__(v9),
                          PSEUDO_REGISTER(unsigned long long, "x5", "=r"));
-      if (v30 != 0) {
-        (*(void (**)(__int64))(*(_QWORD*)v30 + 8LL))(v30),
+      if (v29_.v30 != 0) {
+        (*(void (**)(__int64))(*(_QWORD*)v29_.v30 + 8LL))(v29_.v30),
             v10 = COERCE_AS(__typeof__(v10),
                             PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
             v11 = COERCE_AS(__typeof__(v11),

@@ -967,12 +967,16 @@ __int64 nn_wsi_ounce_native_NativeWindow_InitializeImpl(__int64* a1,
   int v41;
   int v42;
   int v43;
-  __int64 v44;
-  unsigned __int64 v45;
-  __int64 v46;
-  __int64 v47;
-  int v48;
-  int v49;
+  struct {
+    __int64 v44;
+    unsigned __int64 v45;
+    __int64 v46;
+  } v44_;
+  struct {
+    __int64 v47;
+    int v48;
+    int v49;
+  } v47_;
   __int64 v50;
   __int64 v51;
   _QWORD v60[8];
@@ -1073,21 +1077,21 @@ __int64 nn_wsi_ounce_native_NativeWindow_InitializeImpl(__int64* a1,
   for (i = (_DWORD*)(v29 + 20);; i += 10) {
     v41 = *(i - 3);
     v42 = *(i - 2);
-    v47 = 0;
+    v47_.v47 = 0;
     v50 = 0;
     v51 = 0;
-    v45 = 0;
-    v46 = 0;
-    v44 = 0;
-    v48 = v41;
-    v49 = v42;
+    v44_.v45 = 0;
+    v44_.v46 = 0;
+    v44_.v44 = 0;
+    v47_.v48 = v41;
+    v47_.v49 = v42;
     LOWORD(v50) = *((_WORD*)i - 2);
     v43 = i[1];
     HIDWORD(v50) = *i;
     LODWORD(v51) = v43;
-    nn_wsi_ounce_native_NativeWindow_CalculateRequirement_plt((void*)&v44,
-                                                              &v47);
-    if (v45 > (unsigned int)i[3] || (((_DWORD)v46 - 1) & i[4]) != 0) {
+    nn_wsi_ounce_native_NativeWindow_CalculateRequirement_plt((void*)&v44_.v44,
+                                                              &v47_.v47);
+    if (v44_.v45 > (unsigned int)i[3] || (((_DWORD)v44_.v46 - 1) & i[4]) != 0) {
       break;
     }
     if (--v39 == 0) {
@@ -1358,8 +1362,10 @@ __int64 nn_wsi_ounce_native_NativeWindow_Acquire(__int64 result, _DWORD* a2,
   __int64 v17;
   __int64 v18;
   int v19;
-  __int64 v20;
-  __int64 v21;
+  struct {
+    __int64 v20;
+    __int64 v21;
+  } v20_;
   _DWORD v22[5];
 
   v3 = *(_QWORD*)(result + 264);
@@ -1388,27 +1394,28 @@ __int64 nn_wsi_ounce_native_NativeWindow_Acquire(__int64 result, _DWORD* a2,
   else {
   LABEL_5:
     v22[0] = 0;
-    v20 = 0;
-    v21 = 0;
+    v20_.v20 = 0;
+    v20_.v21 = 0;
     do {
-      result = nn_gs_sdk_AcquireNativeWindowBuffer_plt(v22, &v20, *(_QWORD*)v6);
+      result =
+          nn_gs_sdk_AcquireNativeWindowBuffer_plt(v22, &v20_.v20, *(_QWORD*)v6);
       v19 = result;
       if ((_DWORD)result != 0) {
         nn_diag_detail_AbortImpl_plt_858db0(&v19);
         __udf(0);
       }
       v8 = v22[0];
-      v10 = v21;
+      v10 = v20_.v21;
       v11 = v6 + 152 + 24LL * v22[0];
       v12 = *(_DWORD*)(v11 + 16);
-      *(_QWORD*)v11 = v20;
+      *(_QWORD*)v11 = v20_.v20;
       *(_QWORD*)(v11 + 8) = v10;
       if (v12 != 1) {
         *(_DWORD*)(v11 + 16) = 1;
       }
     } while (*(_QWORD*)(v6 + 264) <= v8);
-    v13 = v20;
-    v14 = v21;
+    v13 = v20_.v20;
+    v14 = v20_.v21;
     *(_DWORD*)(v11 + 16) = 2;
     *(_QWORD*)v11 = v13;
     *(_QWORD*)(v11 + 8) = v14;

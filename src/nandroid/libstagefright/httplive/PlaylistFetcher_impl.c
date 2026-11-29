@@ -1202,8 +1202,10 @@ __int64 nandroid_PlaylistFetcher_onDownloadNext(void* this_)
   void(__attribute__((noreturn)) * v66)();
   _QWORD v67[3];
   _QWORD* v68;
-  _QWORD v69[2];
-  __int64 v70;
+  struct {
+    _QWORD v69[2];
+    __int64 v70;
+  } v69_;
   __int64 v71;
   __int64 v72;
   _QWORD* v73;
@@ -1228,17 +1230,18 @@ __int64 nandroid_PlaylistFetcher_onDownloadNext(void* this_)
     goto LABEL_102;
   }
   v4 = v3 ^ 1;
-  v70 = 0;
+  v69_.v70 = 0;
   v71 = 0;
   if ((nandroid_AMessage_findInt64_plt(v76, "range-offset", &v71) & 1) != 0 &&
-      (nandroid_AMessage_findInt64_plt(v76, "range-length", &v70) & 1) != 0) {
-    if (v70 != 0) {
+      (nandroid_AMessage_findInt64_plt(v76, "range-length", &v69_.v70) & 1) !=
+          0) {
+    if (v69_.v70 != 0) {
       goto LABEL_10;
     }
     ++*((_DWORD*)this_ + 76);
     goto LABEL_8;
   }
-  v70 = -1;
+  v69_.v70 = -1;
   v71 = 0;
   while (1) {
   LABEL_10:
@@ -1246,8 +1249,8 @@ __int64 nandroid_PlaylistFetcher_onDownloadNext(void* this_)
     v6 = *((_QWORD*)this_ + 13);
     v7 = v5;
     v8 = nandroid_AString_c_str_plt(v75);
-    v9 = nandroid_HTTPDownloader_fetchBlock_plt(v6, v8, &v74, v71, v70, 48128,
-                                                0, v4 & 1);
+    v9 = nandroid_HTTPDownloader_fetchBlock_plt(v6, v8, &v74, v71, v69_.v70,
+                                                48128, 0, v4 & 1);
     v10 = nandroid_ALooper_GetNowUs_plt();
     if (v9 == -1001) {
       goto LABEL_102;
@@ -1432,13 +1435,14 @@ __int64 nandroid_PlaylistFetcher_onDownloadNext(void* this_)
         if ((nandroid_ATSParser_hasSource_plt(*((_QWORD*)this_ + 47), 0) & 1) ==
             0) {
           v52 = *((_DWORD*)this_ + 37);
-          v69[0] = 0;
+          v69_.v69[0] = 0;
           *((_DWORD*)this_ + 37) = v52 & 0xFFFFFFFD;
           LODWORD(v68) = 2;
           nandroid_SortedVectorImpl_remove_plt((char*)this_ + 192, &v68);
-          if (v69[0] != 0) {
+          if (v69_.v69[0] != 0) {
             nandroid_RefBase_decStrong_plt(
-                v69[0] + *(_QWORD*)(*(_QWORD*)v69[0] - 24LL), v69);
+                v69_.v69[0] + *(_QWORD*)(*(_QWORD*)v69_.v69[0] - 24LL),
+                v69_.v69);
           }
         }
         if (v67[0] != 0) {
@@ -1461,12 +1465,13 @@ __int64 nandroid_PlaylistFetcher_onDownloadNext(void* this_)
         if ((v32 & 1) == 0) {
           v54 = *((_DWORD*)this_ + 37);
           LODWORD(v68) = 1;
-          v69[0] = 0;
+          v69_.v69[0] = 0;
           *((_DWORD*)this_ + 37) = v54 & 0xFFFFFFFE;
           v32 = nandroid_SortedVectorImpl_remove_plt((char*)this_ + 192, &v68);
-          if (v69[0] != 0) {
+          if (v69_.v69[0] != 0) {
             v32 = nandroid_RefBase_decStrong_plt(
-                v69[0] + *(_QWORD*)(*(_QWORD*)v69[0] - 24LL), v69);
+                v69_.v69[0] + *(_QWORD*)(*(_QWORD*)v69_.v69[0] - 24LL),
+                v69_.v69);
           }
         }
         if (v67[0] != 0) {
@@ -1486,8 +1491,8 @@ __int64 nandroid_PlaylistFetcher_onDownloadNext(void* this_)
         goto LABEL_99;
       }
       if (v73 != nullptr) {
-        v69[0] = 0;
-        v69[1] = 0;
+        v69_.v69[0] = 0;
+        v69_.v69[1] = 0;
         v68 = nullptr;
         nandroid_AString_AString_plt_86d9f0(&v68);
         nandroid_ABuffer_meta_plt((void*)(v67), (_QWORD)v74);

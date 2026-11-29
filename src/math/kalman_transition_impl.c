@@ -415,8 +415,10 @@ __int64 nerd_kalman_ExtendedKalmanFilter_ObservationUpdate_70cc40(
     unsigned __int128 v384;
     __int64 v385;
   } v384_;
-  _QWORD v386[2];
-  __int64 v387;
+  struct {
+    _QWORD v386[2];
+    __int64 v387;
+  } v386_;
   _QWORD v388[3];
   _QWORD v389[46];
   struct {
@@ -750,9 +752,9 @@ LABEL_38:
   memset(vk_.v404_.v404, 0, sizeof(vk_.v404_.v404));
   qmemcpy(v388, &v392[1], sizeof(v388));
   v389[0] = v392[4];
-  v386[1] = v390_.v391;
-  v386[0] = v390_.v390;
-  v387 = v392[0];
+  v386_.v386[1] = v390_.v391;
+  v386_.v386[0] = v390_.v390;
+  v386_.v387 = v392[0];
   v112 = *a4;
   v113 = a4[1];
   vk_.v402_.v402 = v112;
@@ -909,19 +911,20 @@ LABEL_51:
     goto LABEL_54;
   }
 LABEL_64:
-  v387 = vk_.v404_.v404[0];
+  v386_.v387 = vk_.v404_.v404[0];
   if (vk_.v404_.v404[0] != 0) {
-    v143 = (void*)memcpy_plt(v386, &vk_.v402_.v402, 4LL * vk_.v404_.v404[0]),
+    v143 =
+        (void*)memcpy_plt(v386_.v386, &vk_.v402_.v402, 4LL * vk_.v404_.v404[0]),
     v173 = COERCE_AS(__typeof__(v173), PSEUDO_REGISTER(double, "d0", "=w")),
     v284 = COERCE_AS(__typeof__(v284), PSEUDO_REGISTER(double, "d0", "=w"));
     v168 = *(_QWORD*)(a2 + 16);
-    if (v387 != 0 && v168 != 0) {
-      v169 = v387 & 7;
-      if (!((unsigned __int64)(v387 - 1) < 7)) {
+    if (v386_.v387 != 0 && v168 != 0) {
+      v169 = v386_.v387 & 7;
+      if (!((unsigned __int64)(v386_.v387 - 1) < 7)) {
         v171 = 0x0.0p+0f;
         v271 = (float*)(a2 + 16);
         v272 = 0;
-        v273 = (float*)&v387;
+        v273 = (float*)&v386_.v387;
         do {
           v272 -= 8;
           v274 = (float)((float)((float)((float)((float)(v171 +
@@ -940,9 +943,9 @@ LABEL_64:
           v271 += 8;
           v273 += 8;
           v171 = (float)(v274 + (float)(v275 * v277)) + (float)(v276 * v278);
-        } while (-(__int64)(v387 & 0xFFFFFFFFFFFFFFF8LL) != v272);
+        } while (-(__int64)(v386_.v387 & 0xFFFFFFFFFFFFFFF8LL) != v272);
         v170 = -v272;
-        if ((v387 & 7) == 0) {
+        if ((v386_.v387 & 7) == 0) {
         LABEL_119:
           math_722a20(v143, vcvtd_n_f64_u64(v168, 1u),
                       v171 * 0x1.0000000000000p-1),
@@ -960,12 +963,12 @@ LABEL_64:
       else {
         v170 = 0;
         v171 = 0x0.0p+0f;
-        if ((v387 & 7) == 0) {
+        if ((v386_.v387 & 7) == 0) {
           goto LABEL_119;
         }
       }
       v279 = (float*)(a2 + 4 * v170);
-      v280 = (float*)v386 + v170;
+      v280 = (float*)v386_.v386 + v170;
       do {
         v281 = *v280++;
         v282 = v281;
@@ -1107,8 +1110,8 @@ LABEL_85:
       v284 = COERCE_AS(__typeof__(v284), PSEUDO_REGISTER(double, "d0", "=w"));
   v225 = v381;
   v226 = v382;
-  v227 = &v387;
-  memset_plt((void*)&v387, nullptr, 396),
+  v227 = &v386_.v387;
+  memset_plt((void*)&v386_.v387, nullptr, 396),
       v173 = COERCE_AS(__typeof__(v173), PSEUDO_REGISTER(double, "d0", "=w")),
       v284 = COERCE_AS(__typeof__(v284), PSEUDO_REGISTER(double, "d0", "=w"));
   if (v225 != 0 && v226 != 0) {

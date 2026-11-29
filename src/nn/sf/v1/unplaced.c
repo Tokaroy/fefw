@@ -890,8 +890,10 @@ __int64 nn_sf_v1_17e660(__int64* a1, __int64 (***a2)(_QWORD, __int64*))
   __int64 v27;
   _BYTE v29[4];
   __int64* v30;
-  _QWORD v31[2];
-  __int64 v32;
+  struct {
+    _QWORD v31[2];
+    __int64 v32;
+  } v31_;
   __int64 v33;
 
   v4 = nn_sf_hipc_GetMessageBufferOnTls_plt(a1);
@@ -899,9 +901,9 @@ __int64 nn_sf_v1_17e660(__int64* a1, __int64 (***a2)(_QWORD, __int64*))
   v33 = 0;
   v6 = (*(__int64 (**)(__int64))(*(_QWORD*)v5 + 64LL))(v5);
   v7 = nullptr;
-  v31[1] = a1;
-  v31[0] = &v33;
-  v32 = 1;
+  v31_.v31[1] = a1;
+  v31_.v31[0] = &v33;
+  v31_.v32 = 1;
   while (1) {
     nn_os_ClearEvent_plt(a1[2] + 216);
     v8 = a1[2];
@@ -1039,8 +1041,8 @@ __int64 nn_sf_v1_17e660(__int64* a1, __int64 (***a2)(_QWORD, __int64*))
       *((_DWORD*)v7 + 16) = 1;
     }
   }
-  if ((unsigned __int8)v32 == 1) {
-    nn_sf_17ec50(v31);
+  if ((unsigned __int8)v31_.v32 == 1) {
+    nn_sf_17ec50(v31_.v31);
   }
   return v15;
 }

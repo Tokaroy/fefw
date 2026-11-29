@@ -454,16 +454,18 @@ __int64 cspine_1919480(__int64 a1, __int64 a2, unsigned __int64 a3)
   unsigned __int64 v13;
   unsigned __int64 v14;
   __int64 result;
-  __int64 v16;
-  __int64 v17;
+  struct {
+    __int64 v16;
+    __int64 v17;
+  } v16_;
 
-  v16 = 0;
-  v17 = 0;
+  v16_.v16 = 0;
+  v16_.v17 = 0;
   *(_QWORD*)a1 = (*(__int64 (**)(_QWORD, __int64, unsigned __int64, __int64*))(
       **(_QWORD**)(*game_g_frame_clock_ptr[0] + 13432) + 40LL))(
-      *(_QWORD*)(*game_g_frame_clock_ptr[0] + 13432), a2, a3, &v16);
-  if (v17 != 0) {
-    *(__n128*)&v6 = std___1___shared_weak_count___release_weak(v17);
+      *(_QWORD*)(*game_g_frame_clock_ptr[0] + 13432), a2, a3, &v16_.v16);
+  if (v16_.v17 != 0) {
+    *(__n128*)&v6 = std___1___shared_weak_count___release_weak(v16_.v17);
   }
   if (a3 != 0) {
     v7 = a2 - 1;

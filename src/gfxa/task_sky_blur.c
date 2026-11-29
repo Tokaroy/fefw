@@ -47,7 +47,7 @@ __int64 gfxa_TaskSkyBlur_Impl_drawMask(__int64 a1, __int64 a2, __int64 a3,
 __int64 TaskSkyBlur_b764b0(__int64 a1, _QWORD* a2, _QWORD* a3, __int64* a4,
                            __int64 a5);
 float GameRoutine_1a09fb0(float);
-float GameRoutine_1a0a8d0(_QWORD, long double);
+float GameRoutine_1a0a8d0(_QWORD);
 
 __int64 gfxa_TaskSkyBlur_Impl_Impl(__int64* a1, __int64 a2)
 {
@@ -1417,7 +1417,7 @@ __int64 TaskSkyBlur_b75c60(_DWORD* a1, __int64 a2, __int64 a3)
   }
   LANES128(v13).n128_u32[0] = *(_DWORD*)(*(_QWORD*)a3 + v20);
   *(float*)(v9 +
-            16) = GameRoutine_1a0a8d0(v9, *(long double*)&v13),
+            16) = GameRoutine_1a0a8d0(v9),
             result = COERCE_AS(__typeof__(result),
                                PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
             v30 =
@@ -1609,7 +1609,7 @@ __int64 TaskSkyBlur_b75c60(_DWORD* a1, __int64 a2, __int64 a3)
                                 0x1.3bd3ca0000000p-1f) +
                         0x1.0000000000000p+0f));
     LANES128(v34).n128_u64[0] = 0;
-    LANES128(v34).n128_u64[1] = __PAIR64__(-0x1.0000000000000p+0f, v42);
+    LANES128(v34).n128_u64[1] = __PAIR64F__(-0x1.0000000000000p+0f, v42);
   }
   v44 = *(_DWORD*)(a3 + 16);
   v45 = *(int*)(a3 + 20) / 2;
@@ -1820,10 +1820,8 @@ __int64 gfxa_TaskSkyBlur_Impl_drawMask(__int64 a1, __int64 a2, __int64 a3,
     _QWORD* v28;
   } v27_;
 
-  v20 = COERCE_AS(__typeof__(v20),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v24 = COERCE_AS(__typeof__(v24),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v20 = COERCE_AS(__typeof__(v20), (unsigned long long)(a2)),
+  v24 = COERCE_AS(__typeof__(v24), (unsigned long long)(a2));
   v5 = *(_QWORD*)(a5 + 64);
   v27_.v27[0] = GameData_1fc7910;
   v27_.v27[1] = a1;
@@ -2052,34 +2050,20 @@ __int64 TaskSkyBlur_b764b0(__int64 a1, _QWORD* a2, _QWORD* a3, __int64* a4,
   unsigned int v99;
   _QWORD v100[2];
 
-  v15 = COERCE_AS(__typeof__(v15),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v25 = COERCE_AS(__typeof__(v25),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v29 = COERCE_AS(__typeof__(v29),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v33 = COERCE_AS(__typeof__(v33),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v37 = COERCE_AS(__typeof__(v37),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v42 = COERCE_AS(__typeof__(v42),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v64 = COERCE_AS(__typeof__(v64),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v69 = COERCE_AS(__typeof__(v69),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v73 = COERCE_AS(__typeof__(v73),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v77 = COERCE_AS(__typeof__(v77),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v81 = COERCE_AS(__typeof__(v81),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v85 = COERCE_AS(__typeof__(v85),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v89 = COERCE_AS(__typeof__(v89),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v94 = COERCE_AS(__typeof__(v94),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v15 = COERCE_AS(__typeof__(v15), (unsigned long long)(a2)),
+  v25 = COERCE_AS(__typeof__(v25), (unsigned long long)(a2)),
+  v29 = COERCE_AS(__typeof__(v29), (unsigned long long)(a2)),
+  v33 = COERCE_AS(__typeof__(v33), (unsigned long long)(a2)),
+  v37 = COERCE_AS(__typeof__(v37), (unsigned long long)(a2)),
+  v42 = COERCE_AS(__typeof__(v42), (unsigned long long)(a2)),
+  v64 = COERCE_AS(__typeof__(v64), (unsigned long long)(a2)),
+  v69 = COERCE_AS(__typeof__(v69), (unsigned long long)(a2)),
+  v73 = COERCE_AS(__typeof__(v73), (unsigned long long)(a2)),
+  v77 = COERCE_AS(__typeof__(v77), (unsigned long long)(a2)),
+  v81 = COERCE_AS(__typeof__(v81), (unsigned long long)(a2)),
+  v85 = COERCE_AS(__typeof__(v85), (unsigned long long)(a2)),
+  v89 = COERCE_AS(__typeof__(v89), (unsigned long long)(a2)),
+  v94 = COERCE_AS(__typeof__(v94), (unsigned long long)(a2));
   ((void (*)(__int64, __int64))*GameData_212e738)(*a4 + 8, 17),
       v15 = COERCE_AS(__typeof__(v15),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),

@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_120d940(_QWORD, _QWORD);
-__int64 GameRoutine_15de780(void);
+__int64 GameRoutine_15de780(unsigned __int16* a1, int a2, __int64 a3);
 __int64 GameRoutine_16d88b0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_177c650(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -316,7 +316,7 @@ __int64 BlacksmithMenuItem_Refine_Unknown81(__int64 a1)
                             12LL * (int)v3 + 4);
   }
   v5 = *v4;
-  GameRoutine_15de780();
+  GameRoutine_15de780(v4, *(_DWORD*)(a1 + 120), v2);
   v6 = *(_QWORD*)(a1 + 8);
   if (*(_QWORD*)(v6 + 152) != 0) {
     v7 = *(_QWORD*)(v6 + 152);
@@ -408,14 +408,22 @@ __int64 BlacksmithMenuItem_Refine_Unknown83(__int64 a1, __int64 a2)
   _BYTE* v43;
   __int64 v44;
   __int64 v46;
-  int v47;
-  unsigned __int64 v48;
-  __int64 v49;
-  __int64 v50;
-  int v51;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    int v47;
+    unsigned __int64 v48;
+    __int64 v49;
+  } v47_;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v50;
+    int v51;
+  } v50_;
   _QWORD* v52;
-  _BYTE* v53;
-  __int64 v54;
+  struct {
+    _BYTE* v53;
+    __int64 v54;
+  } v53_;
   __int64 v55;
   __int64 v56;
   _BYTE* v57;
@@ -437,8 +445,8 @@ __int64 BlacksmithMenuItem_Refine_Unknown83(__int64 a1, __int64 a2)
                                        8LL) +
                             12LL * (int)v3 + 4);
   }
-  v47 = 8;
-  v48 = *v6;
+  v47_.v47 = 8;
+  v47_.v48 = *v6;
   v7 = GameData_212ceb0;
   if (*(_BYTE*)GameData_212ceb0 != 0) {
     v8 = *GameData_212ceb0;
@@ -446,21 +454,21 @@ __int64 BlacksmithMenuItem_Refine_Unknown83(__int64 a1, __int64 a2)
   else {
     v8 = 0;
   }
-  v49 = v8;
-  WORD1(v50) = 0;
-  HIDWORD(v50) = 0;
-  v54 = 0;
+  v47_.v49 = v8;
+  WORD1(v50_.v50) = 0;
+  HIDWORD(v50_.v50) = 0;
+  v53_.v54 = 0;
   v55 = 0;
   v56 = 0;
   v57 = nullptr;
-  v52 = &v53;
-  v53 = nullptr;
-  GameRoutine_930b90(&v50, GameData_212c8b0[0]);
+  v52 = &v53_.v53;
+  v53_.v53 = nullptr;
+  GameRoutine_930b90(&v50_.v50, GameData_212c8b0[0]);
   v58 = 0x100000000LL;
   v59 = -1;
-  ObeliskDestinyMenuItem_1a06060(a2 + 1520, &v47, 0);
-  v51 = 0;
-  v50 = 0;
+  ObeliskDestinyMenuItem_1a06060(a2 + 1520, &v47_.v47, 0);
+  v50_.v51 = 0;
+  v50_.v50 = 0;
   if ((v55 & 1) != 0) {
     *v57 = 0;
     v56 = 0;
@@ -468,10 +476,10 @@ __int64 BlacksmithMenuItem_Refine_Unknown83(__int64 a1, __int64 a2)
   else {
     LOWORD(v55) = 0;
   }
-  GameRoutine_6e3b50(&v52, v53);
-  v53 = nullptr;
-  v54 = 0;
-  v52 = &v53;
+  GameRoutine_6e3b50(&v52, v53_.v53);
+  v53_.v53 = nullptr;
+  v53_.v54 = 0;
+  v52 = &v53_.v53;
   if ((v55 & 1) != 0) {
     v9 = v57;
     if (v57 != nullptr) {
@@ -481,7 +489,7 @@ __int64 BlacksmithMenuItem_Refine_Unknown83(__int64 a1, __int64 a2)
       }
       nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr +
                                     v10, (_QWORD)(v57));
-      v9 = v53;
+      v9 = v53_.v53;
     }
   }
   else {
@@ -526,29 +534,29 @@ __int64 BlacksmithMenuItem_Refine_Unknown83(__int64 a1, __int64 a2)
   else {
     LODWORD(v12) = 0;
   }
-  v47 = 8;
-  v48 = v11 | (unsigned int)v12;
+  v47_.v47 = 8;
+  v47_.v48 = v11 | (unsigned int)v12;
   if (*(_BYTE*)v7 != 0) {
     v18 = *v7;
   }
   else {
     v18 = 0;
   }
-  v49 = v18;
-  WORD1(v50) = 0;
-  HIDWORD(v50) = 0;
-  v54 = 0;
+  v47_.v49 = v18;
+  WORD1(v50_.v50) = 0;
+  HIDWORD(v50_.v50) = 0;
+  v53_.v54 = 0;
   v55 = 0;
   v56 = 0;
   v57 = nullptr;
-  v52 = &v53;
-  v53 = nullptr;
-  GameRoutine_930b90(&v50, GameData_212c8b0[0]);
+  v52 = &v53_.v53;
+  v53_.v53 = nullptr;
+  GameRoutine_930b90(&v50_.v50, GameData_212c8b0[0]);
   v58 = 0x100000000LL;
   v59 = -1;
-  ObeliskDestinyMenuItem_1a06060(a2 + 1520, &v47, 0);
-  v51 = 0;
-  v50 = 0;
+  ObeliskDestinyMenuItem_1a06060(a2 + 1520, &v47_.v47, 0);
+  v50_.v51 = 0;
+  v50_.v50 = 0;
   if ((v55 & 1) != 0) {
     *v57 = 0;
     v56 = 0;
@@ -556,10 +564,10 @@ __int64 BlacksmithMenuItem_Refine_Unknown83(__int64 a1, __int64 a2)
   else {
     LOWORD(v55) = 0;
   }
-  GameRoutine_6e3b50(&v52, v53);
-  v53 = nullptr;
-  v54 = 0;
-  v52 = &v53;
+  GameRoutine_6e3b50(&v52, v53_.v53);
+  v53_.v53 = nullptr;
+  v53_.v54 = 0;
+  v52 = &v53_.v53;
   if ((v55 & 1) != 0) {
     v19 = v57;
     if (v57 != nullptr) {
@@ -569,7 +577,7 @@ __int64 BlacksmithMenuItem_Refine_Unknown83(__int64 a1, __int64 a2)
       }
       nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr +
                                     v20, (_QWORD)(v57));
-      v19 = v53;
+      v19 = v53_.v53;
     }
   }
   else {
@@ -618,31 +626,31 @@ __int64 BlacksmithMenuItem_Refine_Unknown83(__int64 a1, __int64 a2)
       else {
         v29 = 0;
       }
-      v48 = v27 | v29;
+      v47_.v48 = v27 | v29;
       v37 = *(unsigned __int8*)v7;
-      v47 = 8;
+      v47_.v47 = 8;
       if (v37 != 0) {
         v38 = *v7;
       }
       else {
         v38 = 0;
       }
-      v49 = v38;
-      WORD1(v50) = 0;
-      HIDWORD(v50) = 0;
-      v53 = nullptr;
-      v54 = 0;
-      v52 = &v53;
+      v47_.v49 = v38;
+      WORD1(v50_.v50) = 0;
+      HIDWORD(v50_.v50) = 0;
+      v53_.v53 = nullptr;
+      v53_.v54 = 0;
+      v52 = &v53_.v53;
       v55 = 0;
       v56 = 0;
       v57 = nullptr;
-      GameRoutine_930b90(&v50, GameData_212c8b0[0]);
+      GameRoutine_930b90(&v50_.v50, GameData_212c8b0[0]);
       LODWORD(v58) = 0;
       HIDWORD(v58) = v28;
       v59 = -1;
-      ObeliskDestinyMenuItem_1a06060(a2 + 1544, &v47, 0);
-      v51 = 0;
-      v50 = 0;
+      ObeliskDestinyMenuItem_1a06060(a2 + 1544, &v47_.v47, 0);
+      v50_.v51 = 0;
+      v50_.v50 = 0;
       if ((v55 & 1) != 0) {
         *v57 = 0;
         v56 = 0;
@@ -650,10 +658,10 @@ __int64 BlacksmithMenuItem_Refine_Unknown83(__int64 a1, __int64 a2)
       else {
         LOWORD(v55) = 0;
       }
-      GameRoutine_6e3b50(&v52, v53);
-      v53 = nullptr;
-      v54 = 0;
-      v52 = &v53;
+      GameRoutine_6e3b50(&v52, v53_.v53);
+      v53_.v53 = nullptr;
+      v53_.v54 = 0;
+      v52 = &v53_.v53;
       if ((v55 & 1) != 0) {
         v25 = v57;
         if (v57 != nullptr) {
@@ -663,7 +671,7 @@ __int64 BlacksmithMenuItem_Refine_Unknown83(__int64 a1, __int64 a2)
           }
           nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr +
                                         v39, (_QWORD)(v57));
-          v25 = v53;
+          v25 = v53_.v53;
         }
       }
       else {
@@ -677,31 +685,31 @@ __int64 BlacksmithMenuItem_Refine_Unknown83(__int64 a1, __int64 a2)
     } while (v24 < (v21[1] - *v21) >> 4);
   }
   v40 = GameRoutine_9db9e0(22, *((unsigned int*)v21 + 11));
-  v47 = 0;
+  v47_.v47 = 0;
   v41 = v40;
-  v48 = *game_g_empty_item_ptr;
+  v47_.v48 = *game_g_empty_item_ptr;
   if (*(_BYTE*)v7 != 0) {
     v42 = *v7;
   }
   else {
     v42 = 0;
   }
-  v49 = v42;
-  WORD1(v50) = 0;
-  HIDWORD(v50) = 0;
-  v54 = 0;
+  v47_.v49 = v42;
+  WORD1(v50_.v50) = 0;
+  HIDWORD(v50_.v50) = 0;
+  v53_.v54 = 0;
   v55 = 0;
   v56 = 0;
   v57 = nullptr;
-  v52 = &v53;
-  v53 = nullptr;
-  GameRoutine_930b90(&v50, GameData_212c8b0[0]);
+  v52 = &v53_.v53;
+  v53_.v53 = nullptr;
+  GameRoutine_930b90(&v50_.v50, GameData_212c8b0[0]);
   LODWORD(v58) = 0;
   HIDWORD(v58) = v41;
   v59 = 0;
-  ObeliskDestinyMenuItem_1a06060(a2 + 1544, &v47, 0);
-  v51 = 0;
-  v50 = 0;
+  ObeliskDestinyMenuItem_1a06060(a2 + 1544, &v47_.v47, 0);
+  v50_.v51 = 0;
+  v50_.v50 = 0;
   if ((v55 & 1) != 0) {
     *v57 = 0;
     v56 = 0;
@@ -709,10 +717,10 @@ __int64 BlacksmithMenuItem_Refine_Unknown83(__int64 a1, __int64 a2)
   else {
     LOWORD(v55) = 0;
   }
-  GameRoutine_6e3b50(&v52, v53);
-  v53 = nullptr;
-  v54 = 0;
-  v52 = &v53;
+  GameRoutine_6e3b50(&v52, v53_.v53);
+  v53_.v53 = nullptr;
+  v53_.v54 = 0;
+  v52 = &v53_.v53;
   if ((v55 & 1) != 0) {
     v43 = v57;
     if (v57 != nullptr) {
@@ -722,7 +730,7 @@ __int64 BlacksmithMenuItem_Refine_Unknown83(__int64 a1, __int64 a2)
       }
       nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr +
                                     v44, (_QWORD)(v57));
-      v43 = v53;
+      v43 = v53_.v53;
     }
   }
   else {

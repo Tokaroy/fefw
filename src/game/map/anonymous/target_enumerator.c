@@ -2289,9 +2289,11 @@ game_map_anonymous_TargetEnumerator_AssistSkill_closure_Invoke(__int64 a1,
   char v2;
   __int16 v3;
   __int64 v4;
-  char v6;
-  __int16 v7;
-  __int16 v8;
+  struct __attribute__((packed, aligned(4))) {
+    char v6;
+    __int16 v7;
+    __int16 v8;
+  } v6_;
   char v9;
   __int16 v10;
   int v11;
@@ -2299,16 +2301,16 @@ game_map_anonymous_TargetEnumerator_AssistSkill_closure_Invoke(__int64 a1,
   v2 = *(_BYTE*)(a1 + 16);
   v3 = *(_WORD*)(a2 + 1);
   v4 = *(_QWORD*)(a1 + 64);
-  v6 = 0;
+  v6_.v6 = 0;
   v9 = 0;
-  v7 = v3;
+  v6_.v7 = v3;
   v10 = -1;
   v11 = 1 << v2;
-  v8 = 9;
+  v6_.v8 = 9;
   if (v4 == 0) {
     GameRoutine_60a310_alt1();
   }
-  return (*(__int64 (**)(__int64, char*))(*(_QWORD*)v4 + 48LL))(v4, &v6);
+  return (*(__int64 (**)(__int64, char*))(*(_QWORD*)v4 + 48LL))(v4, &v6_.v6);
 }
 
 __int64 TargetEnumerator_77f800(__int64 a1, unsigned __int8 a2, __int64 a3,
@@ -2349,9 +2351,11 @@ __int64 TargetEnumerator_77f800(__int64 a1, unsigned __int8 a2, __int64 a3,
   int v39;
   int v40;
   char v42;
-  __int16 v44;
-  char v45;
-  __int16 v46;
+  struct __attribute__((packed, aligned(4))) {
+    __int16 v44;
+    char v45;
+    __int16 v46;
+  } v44_;
   char v47;
   __int16 v48;
   int v49;
@@ -2430,21 +2434,21 @@ __int64 TargetEnumerator_77f800(__int64 a1, unsigned __int8 a2, __int64 a3,
                        1) != 0) {
                     v49 = 0;
                     v47 = 0;
-                    v44 = -256;
-                    v45 = -1;
+                    v44_.v44 = -256;
+                    v44_.v45 = -1;
                     v48 = -1;
-                    v46 = 9;
+                    v44_.v46 = 9;
                     v48 = (*(__int64 (**)(__int64))(*(_QWORD*)v36 + 32LL))(v36);
                     (*(void (**)(__int64))(*(_QWORD*)v36 + 56LL))(v36);
                     (*(void (**)(__int64))(*(_QWORD*)v36 + 64LL))(v36);
-                    HIBYTE(v44) = v10;
-                    v45 = v11;
+                    HIBYTE(v44_.v44) = v10;
+                    v44_.v45 = v11;
                     v38 = *(_QWORD*)(a3 + 32);
                     if (v38 == 0) {
                       GameRoutine_60a310_alt1();
                     }
                     (*(void (**)(__int64, __int16*))(*(_QWORD*)v38 + 48LL))(
-                        v38, &v44);
+                        v38, &v44_.v44);
                     v42 = 1;
                   }
                 }

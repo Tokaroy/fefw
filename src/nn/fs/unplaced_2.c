@@ -633,30 +633,32 @@ __int64 nn_fs_118da0(__int64 a1)
   _QWORD v5[2];
   _QWORD v6[3];
   char v7[56];
-  _QWORD v8[2];
-  __int64 v9;
+  struct {
+    _QWORD v8[2];
+    __int64 v9;
+  } v8_;
 
   strcpy(v7, "Error: FS Access Log failed to allocate memory.\n");
   if ((SdkData_eafa2c & 2) != 0) {
-    v9 = 0;
-    nn_fs_detail_GetFileSystemProxyServiceObject_plt((void*)&v9, a1);
-    v8[0] = v7;
-    v8[1] = 48;
-    (*(void (**)(__int64, _QWORD*))(*(_QWORD*)v9 + 944LL))(v9, v8);
-    if (v9 != 0) {
-      (*(void (**)(__int64))(*(_QWORD*)v9 + 8LL))(v9);
+    v8_.v9 = 0;
+    nn_fs_detail_GetFileSystemProxyServiceObject_plt((void*)&v8_.v9, a1);
+    v8_.v8[0] = v7;
+    v8_.v8[1] = 48;
+    (*(void (**)(__int64, _QWORD*))(*(_QWORD*)v8_.v9 + 944LL))(v8_.v9, v8_.v8);
+    if (v8_.v9 != 0) {
+      (*(void (**)(__int64))(*(_QWORD*)v8_.v9 + 8LL))(v8_.v9);
     }
   }
   result = nn_fs_detail_IsAbortNeeded_plt(1752066);
   if ((result & 1) != 0) {
-    v8[0] = 0;
-    nn_fs_detail_GetFileSystemProxyServiceObject_plt((void*)v8, result);
-    (*(void (**)(_QWORD))(*(_QWORD*)v8[0] + 1000LL))(v8[0]);
-    if (v8[0] != 0) {
-      (*(void (**)(_QWORD))(*(_QWORD*)v8[0] + 8LL))(v8[0]);
+    v8_.v8[0] = 0;
+    nn_fs_detail_GetFileSystemProxyServiceObject_plt((void*)v8_.v8, result);
+    (*(void (**)(_QWORD))(*(_QWORD*)v8_.v8[0] + 1000LL))(v8_.v8[0]);
+    if (v8_.v8[0] != 0) {
+      (*(void (**)(_QWORD))(*(_QWORD*)v8_.v8[0] + 8LL))(v8_.v8[0]);
     }
-    LODWORD(v8[0]) = 1752066;
-    v2 = nn_diag_detail_AbortImpl_plt_858db0(v8);
+    LODWORD(v8_.v8[0]) = 1752066;
+    v2 = nn_diag_detail_AbortImpl_plt_858db0(v8_.v8);
     v6[0] = 0;
     strcpy(v4, "Error: FS Access Log to SD Card failed to allocate memory.\n");
     nn_fs_detail_GetFileSystemProxyServiceObject_plt((void*)v6, v2);
@@ -791,8 +793,10 @@ __int64 nn_fs_11cc60(__int64 a1, _QWORD* a2, __int64 a3, __int64 a4, __int64 a5)
   unsigned int v98;
   _QWORD* v100;
   _QWORD* v101;
-  __int64 v102;
-  __int64 v103;
+  struct {
+    __int64 v102;
+    __int64 v103;
+  } v102_;
 
   v10 = nn_fs_detail_Allocate_plt(769);
   if (v10 != 0) {
@@ -1250,17 +1254,17 @@ __int64 nn_fs_11cc60(__int64 a1, _QWORD* a2, __int64 a3, __int64 a4, __int64 a5)
           goto LABEL_139;
         }
         v55 = *(_QWORD*)(a1 + 8);
-        v102 = 0;
-        v103 = 0;
-        v16 = nn_fs_HierarchicalRomFileTable_OpenFile_plt_85b790(v55 + 8, &v102,
-                                                                 v15);
+        v102_.v102 = 0;
+        v102_.v103 = 0;
+        v16 = nn_fs_HierarchicalRomFileTable_OpenFile_plt_85b790(
+            v55 + 8, &v102_.v102, v15);
         if (v16 != 0) {
           goto LABEL_138;
         }
         ++v13;
         v14 += 784;
         *(_BYTE*)(v18 + 772) = 1;
-        *(_QWORD*)(v18 + 776) = v103;
+        *(_QWORD*)(v18 + 776) = v102_.v103;
         if (a5 <= v13) {
           a2 = v100;
           LODWORD(v12) = v13;
@@ -2454,9 +2458,11 @@ __int64 nn_fs_131410(_QWORD** a1)
   unsigned int v7;
   int v8;
   int v9;
-  __int64 v10;
-  __int64 v11;
-  __int64 v12;
+  struct {
+    __int64 v10;
+    __int64 v11;
+    __int64 v12;
+  } v10_;
   __int64 v13;
   __int64 v14;
   __int64 v15;
@@ -2469,14 +2475,14 @@ __int64 nn_fs_131410(_QWORD** a1)
   v16 = v2;
   v13 = 0;
   v14 = 0;
-  v11 = 0;
-  v12 = 0;
-  v10 = 0;
-  nn_fs_Path_Path_plt(&v10);
-  result = nn_fs_Path_InitializeWithReplaceBackslash_plt(&v10, *a1[1]);
+  v10_.v11 = 0;
+  v10_.v12 = 0;
+  v10_.v10 = 0;
+  nn_fs_Path_Path_plt(&v10_.v10);
+  result = nn_fs_Path_InitializeWithReplaceBackslash_plt(&v10_.v10, *a1[1]);
   if ((_DWORD)result == 0) {
     v9 = 0;
-    result = nn_fs_Path_Normalize_plt(&v10, &v9);
+    result = nn_fs_Path_Normalize_plt(&v10_.v10, &v9);
     if ((_DWORD)result == 0) {
       v8 = 0;
       if ((atomic_load_explicit((atomic_uchar* volatile)&SdkData_eafad8,
@@ -2489,7 +2495,7 @@ __int64 nn_fs_131410(_QWORD** a1)
                                       (__int64)&SdkData_e4c300);
         __cxa_guard_release_plt(&SdkData_eafad8);
       }
-      v5 = nn_fs_Path_GetString_plt(&v10);
+      v5 = nn_fs_Path_GetString_plt(&v10_.v10);
       result = SdkData_eafb20_alt1(&v8, v5);
       if ((_DWORD)result == 0) {
         if ((atomic_load_explicit((atomic_uchar* volatile)&SdkData_eafad8,
@@ -2515,18 +2521,18 @@ __int64 nn_fs_131410(_QWORD** a1)
                                         (__int64)&SdkData_e4c300);
           __cxa_guard_release_plt(&SdkData_eafad8);
         }
-        nn_fs_detail_PathBasedFileDataCache_Remove_plt_85bc80(&SdkData_eafae0,
-                                                              **a1, &v8, &v10);
+        nn_fs_detail_PathBasedFileDataCache_Remove_plt_85bc80(
+            &SdkData_eafae0, **a1, &v8, &v10_.v10);
         nn_os_ReleaseWriteLock_plt(&SdkData_eafaf0);
         result = 0;
       }
     }
   }
-  v6 = v11;
-  v11 = 0;
+  v6 = v10_.v11;
+  v10_.v11 = 0;
   if (v6 != 0) {
     v7 = result;
-    nn_fs_detail_Deallocate_plt(v6, v12);
+    nn_fs_detail_Deallocate_plt(v6, v10_.v12);
     return v7;
   }
   return result;

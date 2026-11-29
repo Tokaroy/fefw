@@ -7236,7 +7236,8 @@ __int64 nn_67bfc0(__int64 result, int a2, int a3, unsigned int a4,
   __int64 v34;
   __int64 v35;
   const double* v36;
-  char* v37;
+  __int64 v37;
+  __int64 v23n;
   const double* v38;
   __int64 v39;
   const double* v40;
@@ -7302,13 +7303,14 @@ __int64 nn_67bfc0(__int64 result, int a2, int a3, unsigned int a4,
         v24 = nullptr;
         v25 = (float*)(v19 + 8);
       LABEL_22:
-        v23 = (float*)(a4 & 3);
-        if (v23 != nullptr) {
+        v23n = a4 & 3;
+        v23 = (float*)v23n;
+        if (v23n != 0) {
           v26 = (__int64*)(a5 + 16LL * (_QWORD)v24 + 8);
-          v27 = (char*)v23 + (_QWORD)v24;
+          v27 = (char*)v23n + (_QWORD)v24;
           do {
             v28 = *(v26 - 1);
-            v23 = (float*)((char*)v23 - 1);
+            --v23n;
             *(_DWORD*)v25 = v28;
             *(_DWORD*)(v19 + 12) = HIDWORD(v28);
             v29 = *v26;
@@ -7316,7 +7318,7 @@ __int64 nn_67bfc0(__int64 result, int a2, int a3, unsigned int a4,
             *(_QWORD*)(v19 + 16) = (unsigned int)v29;
             v19 += 16;
             v25 = (float*)(v19 + 8);
-          } while (v23 != nullptr);
+          } while (v23n != 0);
           v23 = (float*)(v19 + 8);
         }
         else {
@@ -7353,7 +7355,7 @@ __int64 nn_67bfc0(__int64 result, int a2, int a3, unsigned int a4,
       v36 = (const double*)a5;
       v25 = &v23[4 * (_QWORD)v24];
       v19 += 16LL * (_QWORD)v24;
-      v37 = v24;
+      v37 = (__int64)v24;
       do {
         v58 = vld2q_f64(v36);
         v38 = v36 + 4;
@@ -7365,7 +7367,7 @@ __int64 nn_67bfc0(__int64 result, int a2, int a3, unsigned int a4,
         v61.val[0] = vuzp1q_s32(v58.val[0], v59.val[0]);
         vst4q_f32(v23, v61);
         v23 += 16;
-      } while (v37 != nullptr);
+      } while (v37 != 0);
       if (v24 != (char*)a4) {
         goto LABEL_22;
       }
@@ -7521,7 +7523,8 @@ __int64 nn_67c500(__int64 result, int a2, int a3, int a4, unsigned __int64 a5)
   __int64 v34;
   __int64 v35;
   const double* v36;
-  char* v37;
+  __int64 v37;
+  __int64 v23n;
   const double* v38;
   __int64 v39;
   const double* v40;
@@ -7581,13 +7584,14 @@ __int64 nn_67c500(__int64 result, int a2, int a3, int a4, unsigned __int64 a5)
         v24 = nullptr;
         v25 = (float*)(v19 + 8);
       LABEL_22:
-        v23 = (float*)(a4 & 3);
-        if (v23 != nullptr) {
+        v23n = a4 & 3;
+        v23 = (float*)v23n;
+        if (v23n != 0) {
           v26 = (__int64*)(a5 + 16LL * (_QWORD)v24 + 8);
-          v27 = (char*)v23 + (_QWORD)v24;
+          v27 = (char*)v23n + (_QWORD)v24;
           do {
             v28 = *(v26 - 1);
-            v23 = (float*)((char*)v23 - 1);
+            --v23n;
             *(_DWORD*)v25 = v28;
             *(_DWORD*)(v19 + 12) = HIDWORD(v28);
             v29 = *v26;
@@ -7595,7 +7599,7 @@ __int64 nn_67c500(__int64 result, int a2, int a3, int a4, unsigned __int64 a5)
             *(_QWORD*)(v19 + 16) = (unsigned int)v29;
             v19 += 16;
             v25 = (float*)(v19 + 8);
-          } while (v23 != nullptr);
+          } while (v23n != 0);
           v23 = (float*)(v19 + 8);
         }
         else {
@@ -7632,7 +7636,7 @@ __int64 nn_67c500(__int64 result, int a2, int a3, int a4, unsigned __int64 a5)
       v36 = (const double*)a5;
       v25 = &v23[4 * (_QWORD)v24];
       v19 += 16LL * (_QWORD)v24;
-      v37 = v24;
+      v37 = (__int64)v24;
       do {
         v57 = vld2q_f64(v36);
         v38 = v36 + 4;
@@ -7644,7 +7648,7 @@ __int64 nn_67c500(__int64 result, int a2, int a3, int a4, unsigned __int64 a5)
         v60.val[0] = vuzp1q_s32(v57.val[0], v58.val[0]);
         vst4q_f32(v23, v60);
         v23 += 16;
-      } while (v37 != nullptr);
+      } while (v37 != 0);
       if (v24 != (char*)(unsigned int)a4) {
         goto LABEL_22;
       }
@@ -12236,8 +12240,10 @@ __int64 nn_688b60(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
   __int128 v16;
   __int64 result;
   __int16 v18;
-  __int128 v19;
-  int v20;
+  struct {
+    __int128 v19;
+    int v20;
+  } v19_;
   struct {
     _QWORD v21[4];
     __int128 v22;
@@ -12299,10 +12305,10 @@ __int64 nn_688b60(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
   v14 = *(_DWORD*)(v13 + 2600);
   v15 = *(_OWORD*)(v13 + 2568);
   v16 = *(_OWORD*)(v13 + 2584);
-  *(_QWORD*)&v19 = a2;
-  *((_QWORD*)&v19 + 1) = a3;
+  *(_QWORD*)&v19_.v19 = a2;
+  *((_QWORD*)&v19_.v19 + 1) = a3;
   LOBYTE(v21_.v22) = 2;
-  v20 = a4;
+  v19_.v20 = a4;
   LODWORD(v23[1]) = v14;
   *(_OWORD*)v21_.v21 = v15;
   *(_OWORD*)&v21_.v21[2] = v16;
@@ -12313,7 +12319,7 @@ __int64 nn_688b60(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
   if ((v18 & 0x200) != 0) {
     result = nn_687020(a1, (__int64)v21_.v21,
                        ((a4 >> __clz(__rbit64(v7))) + 31) >> 5, 1, 1, 0,
-                       (__int64)v24, 0x18u, &v19);
+                       (__int64)v24, 0x18u, &v19_.v19);
     ++*(_DWORD*)(a1 + 11140);
     v18 = *(_WORD*)(a1 + 360);
   }

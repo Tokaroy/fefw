@@ -2284,7 +2284,7 @@ LABEL_13:
   if ((*(_WORD*)(a4[2] + 2LL * v13) & 0x800) == 0) {
     goto LABEL_22;
   }
-  v18 = (*(unsigned __int8 (**)(_QWORD*))(*a4 + 72LL))(a4);
+  v18 = (*(unsigned __int8 (**)(_QWORD*, int, int))(*a4 + 72LL))(a4, v13, 0);
   v19 = (_QWORD*)*a1;
   v20 = *(_QWORD*)(*a1 + 24LL);
   if (v20 == *(_QWORD*)(*a1 + 32LL)) {
@@ -2351,7 +2351,7 @@ LABEL_13:
     if ((*(_WORD*)(a4[2] + 2LL * v27) & 0x800) == 0) {
       return v15;
     }
-    v28 = (*(__int64 (**)(_QWORD*))(*a4 + 72LL))(a4);
+    v28 = (*(__int64 (**)(_QWORD*, int, int))(*a4 + 72LL))(a4, v27, 0);
     v29 = (_QWORD*)*a1;
     v30 = *(_QWORD*)(*a1 + 24LL);
     if (v30 == *(_QWORD*)(*a1 + 32LL)) {
@@ -3023,20 +3023,22 @@ _QWORD* NgxHr_d1680(__int64 a1, _QWORD* a2, __int64 a3, __int64 a4, __int64 a5,
   __int64 v11;
   _BYTE* v12;
   _BYTE v14[100];
-  char v15;
-  char v16;
-  char v17;
+  struct {
+    char v15;
+    char v16;
+    char v17;
+  } v15_;
   char v18;
 
-  v16 = a6;
-  v17 = a7;
+  v15_.v16 = a6;
+  v15_.v17 = a7;
   v18 = 0;
-  v15 = 37;
+  v15_.v15 = 37;
   if (a7 != 0) {
-    v16 = a7;
-    v17 = a6;
+    v15_.v16 = a7;
+    v15_.v17 = a6;
   }
-  v8 = NgxRoutine_e38b0(v14, 100, &v15, a5, *(_QWORD*)(a1 + 16));
+  v8 = NgxRoutine_e38b0(v14, 100, &v15_.v15, a5, *(_QWORD*)(a1 + 16));
   if (v8 != 0) {
     v9 = v14;
     for (i = v8; i != 0; --i) {
@@ -5312,8 +5314,10 @@ __int64 NgxHr_dc0e0(__int64 a1, __int64* a2, _BYTE* a3, _BYTE* a4, __int64* a5,
   __int64 v23;
   _BYTE* v25;
   _BYTE* v26;
-  __int64 v30;
-  __int64 v31;
+  struct {
+    __int64 v30;
+    __int64 v31;
+  } v30_;
 
   v10 = a6;
   v12 = (__int64)a3;
@@ -5371,9 +5375,9 @@ LABEL_8:
   }
   v26 = a4 - 1;
   while (1) {
-    v30 = *a2;
+    v30_.v30 = *a2;
     v15 = NgxRoutine_e3230(*(_QWORD*)(a1 + 16));
-    v31 = v15;
+    v30_.v31 = v15;
     v16 = NgxRoutine_e3900(v10, a5, &v13[-v12], (a7 - v10) >> 2, a2);
     if (v15 != 0) {
       NgxRoutine_e3230(v15);
@@ -5392,7 +5396,7 @@ LABEL_8:
       goto LABEL_25;
     }
     v17 = NgxRoutine_e3230(*(_QWORD*)(a1 + 16));
-    v31 = v17;
+    v30_.v31 = v17;
     v18 = NgxRoutine_e3910(v10, v12, 1, a2);
     if (v17 != 0) {
       NgxRoutine_e3230(v17);
@@ -5462,8 +5466,8 @@ LABEL_8:
       return v12 != (_QWORD)a4;
     }
     v23 = NgxRoutine_e3230(*(_QWORD*)(a1 + 16));
-    v31 = v23;
-    v22 = NgxRoutine_e3910(v10, v12, &v13[-v12], &v30);
+    v30_.v31 = v23;
+    v22 = NgxRoutine_e3910(v10, v12, &v13[-v12], &v30_.v30);
     if (v23 != 0) {
       NgxRoutine_e3230(v23);
     }

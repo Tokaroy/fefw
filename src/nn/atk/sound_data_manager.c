@@ -108,8 +108,10 @@ unsigned __int64 SoundDataManager_Unknown2(unsigned __int64 result,
   int j;
   unsigned int v15;
   _QWORD v18[4];
-  unsigned int v19;
-  __int64 v20;
+  struct __attribute__((packed, aligned(4))) {
+    unsigned int v19;
+    __int64 v20;
+  } v19_;
 
   v3 = *(unsigned int**)(result + 560);
   v6 = result;
@@ -133,16 +135,16 @@ unsigned __int64 SoundDataManager_Unknown2(unsigned __int64 result,
     if ((_DWORD)result != 0) {
       v13 = result;
       for (j = 0; j != v13; ++j) {
-        v20 = 0;
-        v19 = -1;
-        result = GameRoutine_278e00(v12, j | 0x5000000u, (__int64)&v19);
-        if ((result & 1) != 0 && (v20 & 0x100000000LL) != 0) {
-          result = (*(__int64 (**)(unsigned __int64, _QWORD))(*(_QWORD*)v6 +
-                                                              32LL))(v6, v19);
+        v19_.v20 = 0;
+        v19_.v19 = -1;
+        result = GameRoutine_278e00(v12, j | 0x5000000u, (__int64)&v19_.v19);
+        if ((result & 1) != 0 && (v19_.v20 & 0x100000000LL) != 0) {
+          result = (*(__int64 (**)(unsigned __int64, _QWORD))(
+              *(_QWORD*)v6 + 32LL))(v6, v19_.v19);
           if (result != 0) {
             memset(v18, 0, sizeof(v18));
             result = GameRoutine_2888d0(v18, result, 1);
-            if ((_DWORD)v20 != 0) {
+            if ((_DWORD)v19_.v20 != 0) {
               v15 = 0;
               do {
                 result = GameRoutine_288b50(v18, v15);
@@ -150,7 +152,7 @@ unsigned __int64 SoundDataManager_Unknown2(unsigned __int64 result,
                   result = GameRoutine_288c50(v18, v15, 0);
                 }
                 ++v15;
-              } while (v15 < (unsigned int)v20);
+              } while (v15 < (unsigned int)v19_.v20);
             }
           }
         }

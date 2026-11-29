@@ -1476,8 +1476,10 @@ __int64 png_image_read_direct(__int64 a1)
   unsigned __int8* v41;
   __int64 v42;
   unsigned __int64 v43;
-  __int64 v44;
-  __int16 v45;
+  struct {
+    __int64 v44;
+    __int16 v45;
+  } v44_;
   unsigned int v46;
 
   v1 = *(_QWORD***)a1;
@@ -1631,14 +1633,14 @@ LABEL_51:
     }
     v41 = *(unsigned __int8**)(a1 + 32);
     if (v41 != nullptr) {
-      v45 = 0;
-      v44 = 0;
+      v44_.v45 = 0;
+      v44_.v44 = 0;
       v18 = 1;
-      WORD1(v44) = *v41;
-      WORD2(v44) = v41[1];
-      HIWORD(v44) = v41[2];
-      v45 = v41[1];
-      nndetailImagePng_png_set_background_fixed_plt(v5, &v44, 1, 0, 0);
+      WORD1(v44_.v44) = *v41;
+      WORD2(v44_.v44) = v41[1];
+      HIWORD(v44_.v44) = v41[2];
+      v44_.v45 = v41[1];
+      nndetailImagePng_png_set_background_fixed_plt(v5, &v44_.v44, 1, 0, 0);
       v17 = 0;
     }
     else {

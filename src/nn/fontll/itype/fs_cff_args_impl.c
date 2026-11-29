@@ -1008,13 +1008,15 @@ __int64 cff_GridFit(__int64 a1, __int64 a2)
   __int64 v11;
   __int64 v12;
   unsigned int v13;
-  __int16 v14;
-  char v15;
+  struct {
+    __int16 v14;
+    char v15;
+  } v14_;
   char v16;
 
   v2 = *(unsigned __int16*)(a2 + 16);
-  v15 = 127;
-  v14 = 2992;
+  v14_.v15 = 127;
+  v14_.v14 = 2992;
   v5 = *(_QWORD*)(*(_QWORD*)(a1 + 48) + 56LL);
   *(_WORD*)(a1 + 108) = 0;
   *(_BYTE*)(a1 + 110) = 0;
@@ -1056,7 +1058,8 @@ __int64 cff_GridFit(__int64 a1, __int64 a2)
       *(_WORD*)(a2 + 960) = *(_WORD*)(v11 + 48);
       *(_WORD*)(a2 + 962) = *(unsigned __int8*)(*(_QWORD*)(a1 + 48) + 65LL);
       *(_DWORD*)(a2 + 944) = which_script_plt(a1, v2, a2 + 948);
-      fnt_Execute_plt(a2 + 256, &v14, &v16, a2 + 544, *(_QWORD*)(a1 + 128));
+      fnt_Execute_plt(a2 + 256, &v14_.v14, &v16, a2 + 544,
+                      *(_QWORD*)(a1 + 128));
       *(_BYTE*)(a1 + 109) |= 0x10u;
     }
     v12 = *(_QWORD*)(*(_QWORD*)(a1 + 56) + 40LL);

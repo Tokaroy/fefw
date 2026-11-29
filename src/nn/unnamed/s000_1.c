@@ -1439,17 +1439,19 @@ __int64 SdkHr_1768b0(__int64 a1, __int64 a2, __int64 a3)
   unsigned int v3;
   __int64 result;
   unsigned int v5;
-  unsigned int v6;
-  char v7;
+  struct {
+    unsigned int v6;
+    char v7;
+  } v6_;
 
   v3 = **(_DWORD**)(a1 + 8);
-  v7 = 0;
-  v6 = v3;
+  v6_.v7 = 0;
+  v6_.v6 = v3;
   result = (*(__int64 (**)(__int64, _QWORD, unsigned int*, __int64, __int64))(
-      *(_QWORD*)SdkData_eb8098 + 72LL))(SdkData_eb8098, 0, &v6, a2, a3);
-  if (v7 == 1) {
+      *(_QWORD*)SdkData_eb8098 + 72LL))(SdkData_eb8098, 0, &v6_.v6, a2, a3);
+  if (v6_.v7 == 1) {
     v5 = result;
-    SdkRoutine_85adb0(v6);
+    SdkRoutine_85adb0(v6_.v6);
     return v5;
   }
   return result;

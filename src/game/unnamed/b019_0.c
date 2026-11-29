@@ -2932,16 +2932,18 @@ __int64 GameHr_1435d90(__int64 a1)
   __int64 v6;
   __int64 v7;
   __int64 v8;
-  __int64 v10;
-  __int64 v11;
+  struct {
+    __int64 v10;
+    __int64 v11;
+  } v10_;
 
   v2 = (_QWORD*)GameData_212bf68;
   v3 = (_QWORD*)GameRoutine_651b90(*(_QWORD*)GameData_212bf68, 1072, 16, 0);
-  v10 = 0;
-  v11 = 0;
-  GameRoutine_16dcd30(v3, "ClassExaminerMenu", &v10, 0);
+  v10_.v10 = 0;
+  v10_.v11 = 0;
+  GameRoutine_16dcd30(v3, "ClassExaminerMenu", &v10_.v10, 0);
   v4 = GameData_212d6a8;
-  v5 = v11;
+  v5 = v10_.v11;
   *v3 = GameData_212d6a8 + 2;
   v3[22] = v4 + 143;
   v3[132] = v4 + 169;

@@ -22,12 +22,14 @@ void GameRoutine_635810(__int64*, char*, char*);
 void __attribute__((noreturn)) GameRoutine_60a310();
 void __attribute__((noreturn)) String_60a1d0();
 void nn_mem_StandardAllocator_Free(__int64, __int64);
-__int64 fs_635a60(__int64 a1, __int64* a2, char a3, char a4, __int64 a5,
-                  __int64 a6);
+unsigned __int128 fs_635a60(__int64 a1, __int64* a2, char a3, char a4,
+                            __int64 a5, __int64 a6);
 
-__int64 fs_635a60(__int64 a1, __int64* a2, char a3, char a4, __int64 a5,
-                  __int64 a6)
+// Whether the resource was made by this call comes back in x1.
+unsigned __int128 fs_635a60(__int64 a1, __int64* a2, char a3, char a4,
+                            __int64 a5, __int64 a6)
 {
+  unsigned __int64 v93 = 0;
   unsigned __int64 v6;
   __int64 v7;
   __int64* v11;
@@ -87,8 +89,8 @@ __int64 fs_635a60(__int64 a1, __int64* a2, char a3, char a4, __int64 a5,
   __int64 v66;
   unsigned __int64 v67;
   char v68;
-  __int64 v71;
   struct {
+    __int64 v71;
     unsigned __int64 v72;
     __int64 v73;
     __int64 v74;
@@ -106,7 +108,7 @@ __int64 fs_635a60(__int64 a1, __int64* a2, char a3, char a4, __int64 a5,
     __int64 v86;
     __int64 v87;
     char* v88;
-  } v72_;
+  } v71_;
   struct {
     __int64 v89;
     unsigned __int64 v90;
@@ -212,23 +214,23 @@ LABEL_10:
         }
         v27 = fw_memory_HeapManager_Allocate(fw_memory_g_heap_manager, v28, 16,
                                              0);
-        v72_.v72 = v24;
-        v72_.v73 = v27;
-        v71 = v28 | 1;
+        v71_.v72 = v24;
+        v71_.v73 = v27;
+        v71_.v71 = v28 | 1;
         v26 = v28 | 1;
       }
       else {
         v26 = 2 * v24;
         v27 = 0;
-        v72_.v72 = 0;
-        v72_.v73 = 0;
-        v71 = (unsigned __int8)(2 * v24);
+        v71_.v72 = 0;
+        v71_.v73 = 0;
+        v71_.v71 = (unsigned __int8)(2 * v24);
       }
       if ((v26 & 1) != 0) {
         v29 = (char*)v27;
       }
       else {
-        v29 = (char*)&v71 + 1;
+        v29 = (char*)&v71_.v71 + 1;
       }
       if (v25 != 0) {
         memcpy((__int64)v29, (__int64)v22, v25);
@@ -250,9 +252,9 @@ LABEL_10:
         }
         nn_mem_StandardAllocator_Free(fw_memory_g_heap_manager + v31, v15);
       }
-      v89_.v89 = v71;
-      v89_.v90 = v72_.v72;
-      v89_.v91 = (const char*)v72_.v73;
+      v89_.v89 = v71_.v71;
+      v89_.v90 = v71_.v72;
+      v89_.v91 = (const char*)v71_.v73;
       goto LABEL_47;
     }
   LABEL_92:
@@ -264,32 +266,32 @@ LABEL_47:
     v32 = a2[1];
     __asm__ volatile("" ::"r"(v32));
   }
-  v71 = 0;
-  v72_.v72 = 0;
-  v72_.v73 = 0;
-  v72_.v74 = 0;
-  v72_.v75 = 0;
-  v72_.v76 = 0;
-  v72_.v77 = 0;
-  v72_.v78 = 0;
-  v72_.v79 = 0;
-  v72_.v80 = 0;
-  v72_.v81 = 0;
-  v72_.v82 = 0;
-  v72_.v83 = 0;
-  v72_.v84 = 0;
-  v72_.v85 = 0;
-  v72_.v86 = 0;
-  v72_.v87 = 0;
+  v71_.v71 = 0;
+  v71_.v72 = 0;
+  v71_.v73 = 0;
+  v71_.v74 = 0;
+  v71_.v75 = 0;
+  v71_.v76 = 0;
+  v71_.v77 = 0;
+  v71_.v78 = 0;
+  v71_.v79 = 0;
+  v71_.v80 = 0;
+  v71_.v81 = 0;
+  v71_.v82 = 0;
+  v71_.v83 = 0;
+  v71_.v84 = 0;
+  v71_.v85 = 0;
+  v71_.v86 = 0;
+  v71_.v87 = 0;
   if (v32 != 0) {
     if (v33[v32] != 0) {
       if (v32 - 128 > 0xFFFFFFFFFFFFFF7ELL) {
-        v34 = (char*)&v72_.v72;
+        v34 = (char*)&v71_.v72;
       }
       else {
         v34 = (char*)fw_memory_HeapManager_Allocate(*v11, v32 + 1, 16, 0);
         memset((__int64)v34, 0, v32 + 1);
-        v71 = (__int64)v34;
+        v71_.v71 = (__int64)v34;
       }
       strncpy((__int64)v34, v33, v32);
       v34[v32] = 0;
@@ -301,7 +303,7 @@ LABEL_47:
   else {
     v34 = &GameData_1a9f09e;
   }
-  v72_.v88 = v34;
+  v71_.v88 = v34;
   if ((v89_.v89 & 1) != 0) {
     v35 = v89_.v91;
   }
@@ -376,7 +378,7 @@ LABEL_47:
           }
           goto LABEL_82;
         }
-        v34 = v72_.v88;
+        v34 = v71_.v88;
       }
     }
   }
@@ -451,9 +453,10 @@ LABEL_47:
     *(_QWORD*)(v48 + 752) = v60;
     atomic_fetch_add((atomic_uint* volatile)(v48 + 760), 0xFFFFFFFF);
   }
+  v93 = 1;
 LABEL_82:
-  v61 = v71;
-  v71 = 0;
+  v61 = v71_.v71;
+  v71_.v71 = 0;
   if (v61 != 0) {
     v62 = 128;
     if (*(_QWORD*)(*v11 + 200) == 0) {
@@ -468,7 +471,7 @@ LABEL_82:
     }
     nn_mem_StandardAllocator_Free(*v11 + v63, (__int64)v89_.v91);
   }
-  return v48;
+  return (unsigned __int64)v48 | (unsigned __int128)v93 << 64;
 }
 
 #pragma GCC visibility pop

@@ -10,7 +10,7 @@ __int64 GameRoutine_5875e0(__int64 result, __int64);
 __int64 GameRoutine_599f10(_QWORD);
 __int64 GameRoutine_599f20(_QWORD);
 __int64 __cxa_guard_acquire(_QWORD);
-__int64 __cxa_guard_release(_QWORD, _QWORD);
+__int64 __cxa_guard_release(_QWORD);
 __int64 nn_ui2d_TextureInfo_GetRuntimeTypeInfoStatic(void);
 extern _UNKNOWN GameData_21a3998;
 extern __int64 GameData_21a3990;
@@ -28,7 +28,7 @@ __int64 GameRoutine_58a150(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_59ed60(int*, int, __int64, __int64);
 __int64 Material_58a8a0_alt1(_QWORD, _QWORD, _QWORD,
                              _QWORD) __asm__("Material_58a8a0");
-__int64 memset(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
+__int64 memset(_QWORD, _QWORD, _QWORD);
 extern _UNKNOWN* GameData_2135448;
 bool Material_586ee0(__int64 a1, __int64 a2, __int64 a3);
 float Material_588c10(float* a1, float* a2);

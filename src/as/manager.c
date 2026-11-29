@@ -572,13 +572,14 @@ __attribute__((swiftcall)) void Manager_628460(PSEUDO_X8 x8_, __int64 a1,
   __int64 v64;
   char v65;
   char* v66;
-  __int64 v67;
-  unsigned int v68;
+  struct {
+    __int64 v67;
+    unsigned int v68;
+  } v67_;
   __int64 v69;
   unsigned int v70;
   char* v71;
-  _QWORD v72[2];
-  char* v73;
+  _QWORD v72[3];
 
   v10 = a4 & 1;
   if (strstr(a2, ".bin") != 0) {
@@ -608,7 +609,7 @@ __attribute__((swiftcall)) void Manager_628460(PSEUDO_X8 x8_, __int64 a1,
     v15 = (char*)fw_memory_HeapManager_Allocate(
         *(_QWORD*)fw_memory_g_heap_manager_ptr, v16, 16, 0);
     v72[1] = v14;
-    v73 = v15;
+    v72[2] = (_QWORD)(v15);
     v72[0] = v16 | 1;
   }
   else {
@@ -631,9 +632,9 @@ LABEL_15:
                                   v71);
   }
   v65 = v72[0];
-  v66 = v73;
+  v66 = ((char*)v72[2]);
   if ((v72[0] & 1) != 0) {
-    v19 = v73;
+    v19 = ((char*)v72[2]);
   }
   else {
     v19 = (char*)v72 + 1;
@@ -752,19 +753,20 @@ LABEL_15:
       }
     }
   }
-  result = (Manager_6297a0_alt1((void*)(&v67), a1, a2), (void*)(&v67));
-  if (v68 != 0x2000) {
-    v20 = (char*)&as_g_context_slots_alt1[2 * v68];
+  result =
+      (Manager_6297a0_alt1((void*)(&v67_.v67), a1, a2), (void*)(&v67_.v67));
+  if (v67_.v68 != 0x2000) {
+    v20 = (char*)&as_g_context_slots_alt1[2 * v67_.v68];
     v26 = *((_QWORD*)v20 + 1);
     if (v26 != 0) {
       v22 = *(_QWORD*)v20;
-      if (*(_QWORD*)v20 == v67) {
+      if (*(_QWORD*)v20 == v67_.v67) {
         if (v19 != nullptr || *(_BYTE*)(v26 + 56) == 0) {
           result = (_QWORD*)strcmp(v19, v26 + 56);
           if ((_DWORD)result == 0) {
             v27 = v22;
             if ((a4 & 1) != 0) {
-              result = (_QWORD*)Registration_629740(a1, &v67);
+              result = (_QWORD*)Registration_629740(a1, &v67_.v67);
               v27 = *(_QWORD*)v20;
               v26 = *((_QWORD*)v20 + 1);
             }
@@ -2400,6 +2402,7 @@ __int64 Manager_62c360(__int64 result, __int64 a2)
   struct {
     __int64 v16;
     unsigned int v17;
+    char gap12_[12];
   } v16_;
 
   if ((*(_WORD*)(a2 + 2144) & 0x100) != 0) {
@@ -3459,7 +3462,7 @@ __attribute__((swiftcall)) void Manager_d9ba20(PSEUDO_X8 x8_, __int64 a1,
   unsigned int v21;
   __int64 v22;
   int v23;
-  __int64 (*v24)(void);
+  __int64 (*v24)(_QWORD, _QWORD, _QWORD);
   __int64 v25;
   __int64 v26;
   struct {
@@ -3547,10 +3550,10 @@ __attribute__((swiftcall)) void Manager_d9ba20(PSEUDO_X8 x8_, __int64 a1,
                   }
                   break;
                 case 6:
-                  v24 = *(__int64 (**)(void))(**(_QWORD**)(v20[1] + 24LL) +
-                                              104LL);
-                  result = ((__int64 (*)(_QWORD, _QWORD, _QWORD))v24)(
-                      *(_QWORD*)(v20[1] + 24LL), v21, *(unsigned __int8*)v18);
+                  v24 = *(__int64 (**)(_QWORD, _QWORD, _QWORD))(
+                      **(_QWORD**)(v20[1] + 24LL) + 104LL);
+                  result = v24(*(_QWORD*)(v20[1] + 24LL), v21,
+                               *(unsigned __int8*)v18);
                   break;
                 default:
                   break;
@@ -3567,10 +3570,10 @@ __attribute__((swiftcall)) void Manager_d9ba20(PSEUDO_X8 x8_, __int64 a1,
                   break;
                 case 2:
                 LABEL_29:
-                  v24 = *(__int64 (**)(void))(**(_QWORD**)(v20[1] + 24LL) +
-                                              120LL);
-                  result = ((__int64 (*)(_QWORD, _QWORD, _QWORD))v24)(
-                      *(_QWORD*)(v20[1] + 24LL), v21, *(unsigned int*)v18);
+                  v24 = *(__int64 (**)(_QWORD, _QWORD, _QWORD))(
+                      **(_QWORD**)(v20[1] + 24LL) + 120LL);
+                  result =
+                      v24(*(_QWORD*)(v20[1] + 24LL), v21, *(unsigned int*)v18);
                   break;
                 default:
                   break;
@@ -3665,6 +3668,7 @@ __int64 Manager_d9c8c0(__int64 a1, unsigned __int64* a2)
   struct {
     __int64 v65;
     unsigned int v66;
+    char gapC_[12];
   } v65_;
   char v67;
   struct {
@@ -4047,51 +4051,56 @@ __int64 as_Manager_executeContext(__int64 a1, const char* a2, __int64 a3,
     unsigned int v12;
     char gapc_[12];
   } v11_;
-  __int64 v13[2];
-  __int64 v14;
-  _QWORD v15[4];
-  _QWORD* v16;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    __int64 v13[2];
+    __int64 v14;
+  } v13_;
+  struct {
+    _QWORD v15[4];
+    _QWORD* v16;
+  } v15_;
   unsigned int v17;
 
   v17 = 0;
   if (a3 == 0) {
     return 0;
   }
-  v13[1] = 0;
-  v14 = 0;
-  v13[0] = 0;
+  v13_.v13[1] = 0;
+  v13_.v14 = 0;
+  v13_.v13[0] = 0;
   Manager_d9b900((void*)(&v11_), a1, (_QWORD) "s32", 3, (_QWORD)a2, a3,
-                 (_QWORD)a4, a5, (_QWORD)v13);
+                 (_QWORD)a4, a5, (_QWORD)v13_.v13);
   if (v11_.v12 != 0x2000) {
     v5 = (_QWORD*)((char*)&as_g_context_slots + 16 * v11_.v12);
     v6 = v5[1];
     if (v6 != 0 && *v5 == v11_.v11 && *(_DWORD*)(v6 + 52) == 1) {
-      v16 = v15;
+      v15_.v16 = v15_.v15;
       v7 = *as_g_script_manager_ptr;
-      v15[0] = GameData_1f8e750;
-      v15[1] = &v17;
-      GameRoutine_627e70(v7, v6, 0, v15, 0);
-      if (v16 == v15) {
+      v15_.v15[0] = GameData_1f8e750;
+      v15_.v15[1] = &v17;
+      GameRoutine_627e70(v7, v6, 0, v15_.v15, 0);
+      if (v15_.v16 == v15_.v15) {
         v8 = 32;
       }
       else {
-        if (v16 == nullptr) {
+        if (v15_.v16 == nullptr) {
           goto LABEL_12;
         }
         v8 = 40;
       }
-      (*(void (**)(void*))(*v16 + v8))(v16);
+      (*(void (**)(void*))(*v15_.v16 + v8))(v15_.v16);
     }
   }
 
 LABEL_12:
-  if ((v13[0] & 1) != 0 && v14 != 0) {
+  if ((v13_.v13[0] & 1) != 0 && v13_.v14 != 0) {
     v10 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v10 = 56;
     }
     nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr + v10,
-                                  v14);
+                                  v13_.v14);
   }
   return v17;
 }

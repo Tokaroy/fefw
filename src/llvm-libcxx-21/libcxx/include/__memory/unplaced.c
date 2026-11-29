@@ -813,23 +813,25 @@ bool llvm_libcxx_21_libcxx_include___memory_d2d4e0(__int64 a1)
   char* v7;
   char* v9;
   __int64 v10;
-  unsigned __int8 v13;
-  _BYTE v14[15];
-  _BYTE* v15;
+  struct {
+    unsigned __int8 v13;
+    _BYTE v14[15];
+    _BYTE* v15;
+  } v13_;
 
-  llvm_libcxx_21_libcxx_include___memory_d2caa0_alt1((void*)((__int64)&v13),
-                                                     a1);
-  v1 = v13;
-  v2 = *(_QWORD*)&v14[7];
-  v3 = v15;
-  if ((v13 & 1) != 0) {
-    v4 = v15;
+  llvm_libcxx_21_libcxx_include___memory_d2caa0_alt1(
+      (void*)((__int64)&v13_.v13), a1);
+  v1 = v13_.v13;
+  v2 = *(_QWORD*)&v13_.v14[7];
+  v3 = v13_.v15;
+  if ((v13_.v13 & 1) != 0) {
+    v4 = v13_.v15;
   }
   else {
-    v4 = v14;
+    v4 = v13_.v14;
   }
-  if ((v13 & 1) == 0) {
-    v2 = (unsigned __int64)v13 >> 1;
+  if ((v13_.v13 & 1) == 0) {
+    v2 = (unsigned __int64)v13_.v13 >> 1;
   }
   v5 = &v4[v2];
   if (v2 >= 7) {

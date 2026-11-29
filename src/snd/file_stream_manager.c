@@ -81,7 +81,8 @@ _QWORD* FileStreamManager_Destructor(_QWORD* result)
     v1[6] = 0;
     *v9 = 0;
     if (v8 != 0) {
-      result = (_QWORD*)(*(__int64 (**)(__int64))(*(_QWORD*)*v5 + 24LL))(*v5);
+      result = (_QWORD*)(*(__int64 (**)(__int64, __int64))(*(_QWORD*)*v5 +
+                                                           24LL))(*v5, v8);
     }
   }
   v13 = v1[10];
@@ -96,7 +97,8 @@ _QWORD* FileStreamManager_Destructor(_QWORD* result)
         v17 = v18;
         if (v18 != 0) {
           *(_QWORD*)(v14 - 16) = v17;
-          (*(void (**)(__int64))(*(_QWORD*)*v5 + 24LL))(*v5);
+          (*(void (**)(__int64, __int64))(*(_QWORD*)*v5 + 24LL))(*v5,
+                                                                 (__int64)v18);
         }
         v14 = v16;
       } while (v16 != v13);

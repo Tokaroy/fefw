@@ -9648,12 +9648,18 @@ __attribute__((swiftcall)) void snd_a307a0(PSEUDO_X8 x8_, __int64 unused_int0,
   __int64 v3;
   __int64 v4;
   __int64 v6;
-  __int64 v7;
-  int v8;
-  __int64 v9;
-  int v10;
-  __int64 v11;
-  int v12;
+  struct {
+    __int64 v7;
+    int v8;
+  } v7_;
+  struct {
+    __int64 v9;
+    int v10;
+  } v9_;
+  struct {
+    __int64 v11;
+    int v12;
+  } v11_;
   // One record in the original frame.
   struct __attribute__((packed, aligned(16))) {
     _BYTE v13[232];
@@ -9668,16 +9674,16 @@ __attribute__((swiftcall)) void snd_a307a0(PSEUDO_X8 x8_, __int64 unused_int0,
     v16 = v4;
     GameManager_a308c0(v13_.v13, a2, 0, 0, 65537, 0, 0.0f, 1.0f);
     v13_.v14 = a1;
-    v11 = 0;
-    v12 = 0x2000;
-    v9 = 0;
-    v10 = 0x2000;
+    v11_.v11 = 0;
+    v11_.v12 = 0x2000;
+    v9_.v9 = 0;
+    v9_.v10 = 0x2000;
     v6 = *GameData_212e248[0];
-    v7 = 0;
-    v8 = 0x2000;
-    snd_1190b0((void*)(a3), v6, (__int64)&v11, (__int64)a1,
-               (unsigned __int8*)"V_MID_Replacement", (__int64)&v9,
-               (__int64)v13_.v13, (__int64)&v7);
+    v7_.v7 = 0;
+    v7_.v8 = 0x2000;
+    snd_1190b0((void*)(a3), v6, (__int64)&v11_.v11, (__int64)a1,
+               (unsigned __int8*)"V_MID_Replacement", (__int64)&v9_.v9,
+               (__int64)v13_.v13, (__int64)&v7_.v7);
     snd_Fade_Destroy_Fade_alt1(v13_.v13);
   }
   else {
@@ -9692,10 +9698,14 @@ __attribute__((swiftcall)) void snd_a30960(PSEUDO_X8 x8_, __int64 unused_int0,
   long double v5;
   __int64 v6;
   __int64 v7;
-  __int64 v9;
-  int v10;
-  __int64 v11;
-  int v12;
+  struct {
+    __int64 v9;
+    int v10;
+  } v9_;
+  struct {
+    __int64 v11;
+    int v12;
+  } v11_;
   // One record in the original frame.
   struct __attribute__((packed, aligned(8))) {
     __int64 v13;
@@ -9720,14 +9730,14 @@ __attribute__((swiftcall)) void snd_a30960(PSEUDO_X8 x8_, __int64 unused_int0,
     v15_.v16 = a1;
     v13_.v13 = 0;
     v13_.v14 = 0x2000;
-    v11 = 0;
-    v12 = 0x2000;
+    v11_.v11 = 0;
+    v11_.v12 = 0x2000;
     v6 = *GameData_212e248[0];
-    v9 = 0;
-    v10 = 0x2000;
+    v9_.v9 = 0;
+    v9_.v10 = 0x2000;
     snd_1190b0((void*)(a2), v6, (__int64)&v13_.v13, (__int64)a1,
-               (unsigned __int8*)"V_MID_Replacement", (__int64)&v11,
-               (__int64)v15_.v15, (__int64)&v9);
+               (unsigned __int8*)"V_MID_Replacement", (__int64)&v11_.v11,
+               (__int64)v15_.v15, (__int64)&v9_.v9);
   }
   else {
     *(_QWORD*)&a3 = 0;

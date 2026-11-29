@@ -58,6 +58,7 @@ __int64 as_627e70(__int64 a1, __int64 a2, char a3, __int64 a4, char a5)
   struct {
     __int64 v43;
     unsigned int v44;
+    char gap12_[12];
   } v43_;
   const char* v45;
 

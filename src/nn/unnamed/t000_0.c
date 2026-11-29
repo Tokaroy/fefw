@@ -138,8 +138,10 @@ __int64 SdkHr_468f40(_QWORD* a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
   __int64 v20;
   __int64 v21;
   __int64 v23;
-  _QWORD v24[2];
-  __int64 v25;
+  struct {
+    _QWORD v24[2];
+    __int64 v25;
+  } v24_;
   _QWORD v26[2];
   __int64* v27;
   __int64 v28;
@@ -156,9 +158,9 @@ __int64 SdkHr_468f40(_QWORD* a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
   v26[1] = a3;
   v27 = &v28;
   v28 = 0;
-  v25 = 1;
-  v24[0] = a5;
-  v24[1] = 40 * a6;
+  v24_.v25 = 1;
+  v24_.v24[0] = a5;
+  v24_.v24[1] = 40 * a6;
   v23 = 40;
   if (a7 >= 2u) {
   LABEL_19:
@@ -168,7 +170,7 @@ __int64 SdkHr_468f40(_QWORD* a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
   v29[0] = a7;
   v17 = ((__int64 (*)(void*, __int64**, _QWORD*, __int64*, __int64, _QWORD*,
                       __int64*, _BYTE*, unsigned int*))SdkRoutine_469140)(
-      &SdkData_f38d34, &v27, v26, &v25, a4 + 8, v24, &v23, v29, &v30);
+      &SdkData_f38d34, &v27, v26, &v24_.v25, a4 + 8, v24_.v24, &v23, v29, &v30);
   do {
     v18 =
         SdkRoutine_85d450((char*)&SdkData_f38d28 + 48 * v30 + 416, 1000000000);

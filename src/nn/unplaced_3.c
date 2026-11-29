@@ -124,7 +124,7 @@ __int64 graphics_68f9e0(__int64 result);
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 memcpy_plt_alt1(__int64, __int64,
                         unsigned __int64) __asm__("memcpy_plt");
-__int64 memset_plt(void* this_, void*, int, unsigned __int64);
+__int64 memset_plt(void* this_, void*, int);
 __int64 memset_plt_alt1(void* this_, void*, int) __asm__("memset_plt");
 __int64 memset_plt_alt2(__int64, int, unsigned __int64) __asm__("memset_plt");
 __int64 nandroid_AMediaFormat_fromMsg_plt(_QWORD);
@@ -188,7 +188,7 @@ __int64 nvidia_649850(__int64, char, char);
 __int64 nvidia_64afc0(__int64, __int64);
 __int64 nvidia_64b2a0(__int64 result, __int64, __int64);
 __int64 snprintf_plt(_QWORD, _QWORD, const char*, ...);
-__int64 strcmp_plt(void* this_, const char*, const char*);
+__int64 strcmp_plt(void* this_, const char*);
 __int64 strtoul_plt(_QWORD, _QWORD, _QWORD);
 bool SdkRoutine_653ca0(__int64, __int64);
 bool SdkRoutine_656190(unsigned int, unsigned int, unsigned int, int,
@@ -441,7 +441,7 @@ __int64 nn_aee50(unsigned __int8* a1, __int64 a2, __int64 a3,
   }
   v12[0] = 0;
   v12[1] = 0;
-  memset_plt((void*)v11, nullptr, 785, a4);
+  memset_plt((void*)v11, nullptr, 785);
   LODWORD(result) = nnmusl_b1220(v12, v11, 0x311u, a1, 0xFFFFFF9C);
   if ((_DWORD)result != 0) {
     goto LABEL_10;
@@ -489,7 +489,7 @@ __int64 nn_aef20(unsigned int a1, unsigned __int8* a2, __int64 a3,
   }
   v12[0] = 0;
   v12[1] = 0;
-  memset_plt((void*)v11, nullptr, 785, a4);
+  memset_plt((void*)v11, nullptr, 785);
   LODWORD(result) = nnmusl_b1220(v12, v11, 0x311u, a2, a1);
   if ((_DWORD)result != 0) {
     goto LABEL_11;
@@ -577,7 +577,7 @@ __int64 nn_1e9710(__int64 a1, __int64 a2)
 __int64 nn_2c57fc(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
 {
   nn_capsrv_detail_g_ScreenShotServiceHolder = 0;
-  memset_plt((void*)&SdkData_f29808, nullptr, 344, a4);
+  memset_plt((void*)&SdkData_f29808, nullptr, 344);
   return fw_rtld_RegisterCrtDestructor();
 }
 
@@ -586,7 +586,7 @@ __int64 nn_2c853c(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
   SdkData_f29960 = 0;
   SdkData_f29968 = 0;
   nn_capsrv_detail_g_AlbumAccessorService = 0;
-  memset_plt((void*)&SdkData_f29980, nullptr, 464, a4);
+  memset_plt((void*)&SdkData_f29980, nullptr, 464);
   fw_rtld_RegisterCrtDestructor();
   return fw_rtld_RegisterCrtDestructor();
 }
@@ -1904,8 +1904,7 @@ __int64 nn_6554e0(_BYTE* a1, __int64 a2, const char* a3)
     while (1) {
       while (1) {
         v6 = (v5 + v4) >> 1;
-        v7 = strcmp_plt((void*)(a1 + 3), &SdkData_c77db2[SdkData_c7d240[v6]],
-                        a3);
+        v7 = strcmp_plt((void*)(a1 + 3), &SdkData_c77db2[SdkData_c7d240[v6]]);
         if (v7 < 1) {
           break;
         }
@@ -1941,7 +1940,7 @@ __int64 nn_6559e0(__int64 (*a1)(), __int64 a2, const char* a3)
   while (1) {
     v6 = (unsigned int)((v3 + v5) >> 1);
     result = strcmp_plt((void*)"TexturePoolRegisterTexture",
-                        &SdkData_c77db2[SdkData_c7d240[(unsigned int)v6]], a3);
+                        &SdkData_c77db2[SdkData_c7d240[(unsigned int)v6]]);
     if ((int)result < 1) {
       break;
     }
@@ -1963,7 +1962,7 @@ __int64 nn_6559e0(__int64 (*a1)(), __int64 a2, const char* a3)
 
 __int64 nn_655c00(void* a1, __int64 a2, __int64 a3, unsigned __int64 a4)
 {
-  memset_plt(a1, nullptr, 5880, a4);
+  memset_plt(a1, nullptr, 5880);
   if (atomic_fetch_add((atomic_ullong* volatile)&SdkData_10420c8, 1u) == 0) {
     SdkRoutine_69efe0();
     if (SdkRoutine_69f0a0() == nullptr) {
@@ -2848,7 +2847,7 @@ int64x2_t nn_658950(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
   *(_DWORD*)(a1 + 11534416) = 0;
   *(_QWORD*)(a1 + 11534360) = a2;
   *(_QWORD*)(a1 + 11534368) = a1;
-  memset_plt((void*)a1, nullptr, 11534336, a4);
+  memset_plt((void*)a1, nullptr, 11534336);
   result = vdupq_n_s64(0xB00000u);
   *(_QWORD*)(v4 + 56) = 0;
   *(int64x2_t*)(v4 + 40) = result;
@@ -2869,9 +2868,11 @@ __int64 nn_6589b0(__int64 a1, unsigned int a2, unsigned int a3)
   *(_DWORD*)(a1 + 580) = a3;
   *(_DWORD*)(a1 + 548) = a2;
   *(_DWORD*)(a1 + 552) = a3;
-  (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
-      *(_QWORD*)SdkData_1042130 + 24LL))((void*)(SdkData_1042130),
-                                         SdkData_1042130);
+  (*(void (**)(__int64, unsigned int, unsigned int, unsigned int, __int64,
+               __int64, __int64, __int64, __int64,
+               __int64))(*(_QWORD*)SdkData_1042130 + 24LL))(
+      SdkData_1042130, a2, a3, *(unsigned int*)(a1 + 524), a1 + 540, a1 + 544,
+      a1 + 560, a1 + 564, a1 + 568, a1 + 572);
   nn_os_LockMutex_plt_alt1(&SdkData_10420d8);
   SdkData_1042100 = 0;
   SdkData_1042108 = 0;
@@ -2939,6 +2940,7 @@ __int64 nn_658b20(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
     int v51;
     char gap68_[4];
     __int64 v52;
+    char gap56_[16];
   } v49_;
 
   v12 = COERCE_AS(__typeof__(v12),
@@ -2947,7 +2949,7 @@ __int64 nn_658b20(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
                  PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
   v9 = COERCE_AS(__typeof__(v9),
                  PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-  memset_plt((void*)a1, nullptr, 600, a4),
+  memset_plt((void*)a1, nullptr, 600),
       v12 = COERCE_AS(__typeof__(v12),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
       v6 = COERCE_AS(__typeof__(v6),
@@ -2968,7 +2970,7 @@ __int64 nn_658b20(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
                    PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
     v9 = COERCE_AS(__typeof__(v9),
                    PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-    memset_plt(v8, nullptr, 96 * *(_DWORD*)(a1 + 168), v9),
+    memset_plt(v8, nullptr, 96 * *(_DWORD*)(a1 + 168)),
         v12 = COERCE_AS(__typeof__(v12),
                         PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
         v6 = COERCE_AS(__typeof__(v6),
@@ -2987,10 +2989,9 @@ __int64 nn_658b20(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
                      PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
       v9 = COERCE_AS(__typeof__(v9),
                      PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-      memset_plt(
-          v11, nullptr,
-          96 * *(_DWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 8) + 7720LL) + 11534336LL),
-          v12),
+      memset_plt(v11, nullptr,
+                 96 * *(_DWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 8) + 7720LL) +
+                                 11534336LL)),
           v12 = COERCE_AS(__typeof__(v12),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
           v6 = COERCE_AS(__typeof__(v6),
@@ -3047,7 +3048,7 @@ __int64 nn_658b20(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
   v31 = *(_QWORD*)(a2 + 24);
   *(_QWORD*)(a1 + 192) = *(_QWORD*)a2;
   *(_QWORD*)(a1 + 200) = v30;
-  memset_plt(v30, nullptr, v31, v6),
+  memset_plt(v30, nullptr, v31),
       v12 = COERCE_AS(__typeof__(v12),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
       v6 = COERCE_AS(__typeof__(v6),
@@ -4123,8 +4124,8 @@ _QWORD* nn_65e620(__int64 a1, _QWORD* a2, _QWORD* a3)
     char gap176_[16];
     int v22;
     unsigned int v23;
+    char v24[8];
   } v20_;
-  char v24[8];
 
   v3 = *(_QWORD*)(a1 + 40);
   v4 = *(_DWORD*)(a1 + 56);
@@ -4182,7 +4183,7 @@ LABEL_20:
                 LOBYTE(v20_.v20[0]), HIBYTE(v20_.v20[0]), v20_.v21 >> 27,
                 v20_.v22, (unsigned __int16)v20_.v23, HIWORD(v20_.v23));
   v17 = 1;
-  nvidia_647a50(v19, v18, &v17, v24, 0);
+  nvidia_647a50(v19, v18, &v17, v20_.v24, 0);
   v12_.v15 =
       ((v17 << 6) +
        (unsigned __int8)v20_.v21 *
@@ -4191,7 +4192,7 @@ LABEL_20:
        1) /
       (v17 << 6) * v17;
   nn_66a170(v20_.v20, a1);
-  v12_.v16 = (unsigned __int8)v24[1];
+  v12_.v16 = (unsigned __int8)v20_.v24[1];
   result = X8CALL_X0(
       void*, nn_wsi_nv_CalculateTextureRequirement_plt((void*)(v19), v12_.v12));
   v11 = v19[2];
@@ -4481,7 +4482,7 @@ long double nn_65fa80(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
   long double result;
 
   result = COERCE_AS(__typeof__(result), PSEUDO_REGISTER(__n128, "v0", "=w"));
-  memset_plt((void*)a1, nullptr, 1792, a4),
+  memset_plt((void*)a1, nullptr, 1792),
       result =
           COERCE_AS(__typeof__(result), PSEUDO_REGISTER(__n128, "v0", "=w"));
   SdkRoutine_65fae0(a1, a2),
@@ -4781,7 +4782,7 @@ nn_65fce0(__int64 a1, int a2, __int64 a3, unsigned __int64 a4)
   v148_.v149 = 0;
   memset(&v142_.v142[3], 0, 24);
   memset(&v148_.v148[3], 0, 24);
-  memset_plt((void*)v98_.v98, nullptr, 1564, a4),
+  memset_plt((void*)v98_.v98, nullptr, 1564),
       v10 = COERCE_AS(__typeof__(v10),
                       PSEUDO_REGISTER(unsigned long long, "x4", "=r")),
       v21 = COERCE_AS(__typeof__(v21),
@@ -4850,7 +4851,7 @@ nn_65fce0(__int64 a1, int a2, __int64 a3, unsigned __int64 a4)
         v23 = 0;
       }
       v24 = &v154[224 * v20];
-      memset_plt((void*)v24, nullptr, 1792, v21),
+      memset_plt((void*)v24, nullptr, 1792),
           v10 = COERCE_AS(__typeof__(v10),
                           PSEUDO_REGISTER(unsigned long long, "x4", "=r")),
           v21 = COERCE_AS(__typeof__(v21),
@@ -6855,6 +6856,7 @@ __int64 nn_66a170(unsigned __int16* a1, __int64 a2)
   struct {
     int v37[10];
     int v38;
+    char gap44_[4];
   } v37_;
 
   v2 = *(_QWORD*)(a2 + 8);
@@ -7556,7 +7558,7 @@ __int64 nn_66c420(void* this_, __int64 a2, __int64 a3, unsigned __int64 a4)
   if (*(_QWORD*)SdkData_e89c78 == 0) {
     *v6 = nn_66f9b0();
   }
-  memset_plt(this_, nullptr, 552, a4);
+  memset_plt(this_, nullptr, 552);
   v7 = 0;
   v8 = 0;
   *(_QWORD*)this_ = *(_QWORD*)(a2 + 8);

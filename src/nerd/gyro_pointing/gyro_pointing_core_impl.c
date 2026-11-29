@@ -3,25 +3,10 @@
 #include "decomp/pseudo_float.h"
 
 #pragma GCC visibility push(hidden)
-
-_QWORD* SdkRoutine_717820(_QWORD*, __int64*);
-__attribute__((swiftcall)) void SdkRoutine_70ace0(PSEUDO_X8, __int64, _QWORD*);
-__attribute__((swiftcall)) void SdkRoutine_70b0c0(PSEUDO_X8, float*, float,
-                                                  float, float);
-__attribute__((swiftcall)) void SdkRoutine_719ca0(PSEUDO_X8, _QWORD*, __int64*);
-__attribute__((swiftcall)) void SdkRoutine_7202e0(PSEUDO_X8, __int64, __int64*,
-                                                  __int64*, unsigned __int64);
-__attribute__((swiftcall)) void SdkRoutine_720480(PSEUDO_X8, __int64*, float*);
-__attribute__((swiftcall)) void SdkRoutine_722d40(PSEUDO_X8, float*);
-__attribute__((swiftcall)) void SdkRoutine_728730(PSEUDO_X8, float*);
-__attribute__((swiftcall)) void SdkRoutine_879f80(PSEUDO_X8, _QWORD, _QWORD);
-__attribute__((swiftcall)) void SdkRoutine_879f90(PSEUDO_X8, _QWORD, _QWORD);
-__attribute__((swiftcall)) void SdkRoutine_879fa0(PSEUDO_X8, _QWORD, _QWORD);
-__attribute__((swiftcall)) void SdkRoutine_87a1e0(PSEUDO_X8, _QWORD, _QWORD);
-__attribute__((swiftcall)) void
-fw_math_MapStateIndices21(PSEUDO_X8, unsigned __int64*, __int64*);
-__attribute__((swiftcall)) void
-fw_math_MapStateIndices9(PSEUDO_X8, unsigned __int64*, __int64*);
+__attribute__((swiftcall)) void nerd_gyro_pointing_70ace0(PSEUDO_X8, __int64,
+                                                          _QWORD*);
+__attribute__((swiftcall)) void math_70b0c0(PSEUDO_X8, float*, float, float,
+                                            float);
 __attribute__((swiftcall)) void kalman_transition_70e160(PSEUDO_X8, float*);
 __attribute__((swiftcall)) void kalman_transition_70ed80(PSEUDO_X8, float*,
                                                          float*);
@@ -31,61 +16,89 @@ __attribute__((swiftcall)) void kalman_transition_70f680(PSEUDO_X8, float*,
                                                          float*);
 __attribute__((swiftcall)) void kalman_transition_70f9d0(PSEUDO_X8, float*,
                                                          float*);
+void math_711380_alt1(unsigned __int64*);
+__attribute__((swiftcall)) void nerd_gyro_pointing_720480(PSEUDO_X8, __int64*,
+                                                          float*);
+__attribute__((swiftcall)) void SdkRoutine_722d40(PSEUDO_X8, float*);
+__attribute__((swiftcall)) void math_7241f0_alt1(PSEUDO_X8, float*,
+                                                 float*) __asm__("math_7241f0");
+__attribute__((swiftcall)) void math_724480_alt1(PSEUDO_X8,
+                                                 float*) __asm__("math_724480");
+__attribute__((swiftcall)) void math_724870(PSEUDO_X8, float*);
+__int64 memcpy_plt_alt1(__int64, __int64, unsigned __int64);
+__int64 memset_plt_alt3(__int64, int, unsigned __int64) __asm__("memset_plt");
+float atan2f_plt_alt1(float, float) __asm__("atan2f_plt");
+__int64 SdkRoutine_879cb0(__int64, unsigned __int64, __int64, unsigned __int64,
+                          unsigned __int64);
+__int64 nerd_gyro_pointing_GyroPointingCore_Recover_plt_alt1(__int64, bool);
+__int64 nerd_gyro_pointing_GyroPointingKalmanFilter_GetIntegrityState_plt_alt2(
+    __int64) __asm__("nerd_gyro_pointing_GyroPointingKalmanFilter_"
+                     "GetIntegrityState_plt_alt1");
+__int64
+nerd_gyro_pointing_GyroPointingCore_UpdateFusedGyroBiasEstimate_plt_alt1(
+    __int64, __int64);
+void nerd_gyro_pointing_GyroPointingCore_UpdateStableOrientation_plt_alt1(
+    __int64, float, float, float, float);
+__attribute__((swiftcall)) void SdkRoutine_879f80(PSEUDO_X8, _QWORD, _QWORD);
+__attribute__((swiftcall)) void SdkRoutine_879f90(PSEUDO_X8, _QWORD, _QWORD);
+__attribute__((swiftcall)) void SdkRoutine_879fa0(PSEUDO_X8, _QWORD, _QWORD);
+__int64 SdkRoutine_879fb0(__int64, __int64, __int64, __int64, __int64);
+__int64
+nerd_gyro_pointing_GyroPointingKalmanFilter_AddUnbiasedGyrVariable_plt_alt1(
+    __int64, __int64, __int64);
+__int64 SdkRoutine_879fd0_alt2(__int64, __int64, __int64, __int64,
+                               __int64) __asm__("SdkRoutine_879fd0");
+__int64 SdkRoutine_879fe0(__int64, __int64, __int64, __int64, __int64, float);
+__int64
+nerd_gyro_pointing_GyroPointingKalmanFilter_AddRelativeRotationVariable_plt_alt1(
+    __int64, __int64, __int64);
+__int64 SdkRoutine_87a000(__int64, __int64, __int64, __int64, __int64);
+__int64
+nerd_gyro_pointing_GyroPointingKalmanFilter_RemoveUnbiasedGyrVariable_plt_alt1(
+    __int64);
+__int64 SdkRoutine_87a020(__int64, __int64, __int64, __int64, __int64);
+__int64
+nerd_gyro_pointing_GyroPointingKalmanFilter_RemoveRelativeRotationVariable_plt_alt1(
+    __int64);
+__int64
+nerd_gyro_pointing_GyroPointingKalmanFilter_AddVariableCovariances_plt_alt1(
+    __int64, float);
+__int64 SdkRoutine_87a050(__int64, __int64, __int64, __int64, __int64, float);
+__int64
+nerd_gyro_pointing_GyroPointingKalmanFilter_TestParameterStates_plt_alt1(
+    __int64);
+__int64 nerd_gyro_pointing_GyroPointingKalmanFilter_PushParameterState_plt_alt1(
+    __int64);
+
+_QWORD* SdkRoutine_717820(_QWORD*, __int64*);
+__attribute__((swiftcall)) void SdkRoutine_719ca0(PSEUDO_X8, _QWORD*, __int64*);
+__attribute__((swiftcall)) void SdkRoutine_7202e0(PSEUDO_X8, __int64, __int64*,
+                                                  __int64*, unsigned __int64);
+__attribute__((swiftcall)) void SdkRoutine_728730(PSEUDO_X8, float*);
+__attribute__((swiftcall)) void SdkRoutine_87a1e0(PSEUDO_X8, _QWORD, _QWORD);
+__attribute__((swiftcall)) void
+fw_math_MapStateIndices21(PSEUDO_X8, unsigned __int64*, __int64*);
+__attribute__((swiftcall)) void
+fw_math_MapStateIndices9(PSEUDO_X8, unsigned __int64*, __int64*);
 __attribute__((swiftcall)) void math_71d560(PSEUDO_X8, _QWORD*, __int64*);
 __attribute__((swiftcall)) void math_7241f0(PSEUDO_X8, float*, float*);
 __attribute__((swiftcall)) void math_724480(PSEUDO_X8, float*);
-__attribute__((swiftcall)) void math_724870(PSEUDO_X8, float*);
-__int64 SdkRoutine_711380(__int64*);
-__int64 SdkRoutine_879cb0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 SdkRoutine_879f50(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 SdkRoutine_879fb0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 SdkRoutine_879fd0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 SdkRoutine_879fe0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, float);
-__int64 SdkRoutine_87a000(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 SdkRoutine_87a020(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 SdkRoutine_87a050(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, double);
 __int64 SdkRoutine_87a1f0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                           _QWORD);
 __int64
     fw_math_LookupStateIndex_alt1(_QWORD,
                                   _QWORD) __asm__("fw_math_LookupStateIndex");
-__int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 memset_plt(void* this_, void*, int);
-__int64 memset_plt_alt1(void* this_, void*, int,
-                        unsigned __int64) __asm__("memset_plt");
+__int64 memset_plt_alt1(void* this_, void*, int) __asm__("memset_plt");
 __int64
     nerd_gyro_pointing_GyroPointingCore_InitializeOrientationFromAcceleration_plt(
         _QWORD);
-__int64 nerd_gyro_pointing_GyroPointingCore_Recover_plt(_QWORD, _QWORD);
 __int64 nerd_gyro_pointing_GyroPointingCore_ResetHeadingCovariance_plt(_QWORD);
-__int64 nerd_gyro_pointing_GyroPointingCore_UpdateStableOrientation_plt(
-    _QWORD, float, float, float, float);
-__int64
-    nerd_gyro_pointing_GyroPointingKalmanFilter_AddRelativeRotationVariable_plt(
-        _QWORD, _QWORD, _QWORD);
-__int64 nerd_gyro_pointing_GyroPointingKalmanFilter_AddUnbiasedGyrVariable_plt(
-    _QWORD, _QWORD, _QWORD);
-__int64
-nerd_gyro_pointing_GyroPointingKalmanFilter_AddVariableCovariances_plt(_QWORD,
-                                                                       float);
-__int64
-    nerd_gyro_pointing_GyroPointingKalmanFilter_GetIntegrityState_plt(_QWORD);
-__int64
-    nerd_gyro_pointing_GyroPointingKalmanFilter_PushParameterState_plt(_QWORD);
-__int64
-    nerd_gyro_pointing_GyroPointingKalmanFilter_RemoveRelativeRotationVariable_plt(
-        _QWORD);
-__int64
-    nerd_gyro_pointing_GyroPointingKalmanFilter_RemoveUnbiasedGyrVariable_plt(
-        _QWORD);
 __int64
     nerd_gyro_pointing_GyroPointingKalmanFilter_ResetVelocityAndParameters_plt(
         _QWORD);
-__int64
-    nerd_gyro_pointing_GyroPointingKalmanFilter_TestParameterStates_plt(_QWORD);
-__n128
-    nerd_gyro_pointing_GyroPointingCore_UpdateFusedGyroBiasEstimate_plt(_QWORD,
-                                                                        _QWORD);
 extern void (*SdkData_e891a8[31])();
 float SdkRoutine_712760(float*, float*, long double, double, double,
                         long double);
@@ -108,8 +121,6 @@ nerd_gyro_pointing_GyroPointingCore_InitializeOrientationFromAcceleration(
 __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_);
 float nerd_gyro_pointing_GyroPointingCore_UpdateFusedGyroBiasEstimate(
     __int64 a1, float* a2);
-void nerd_gyro_pointing_GyroPointingCore_UpdateStableOrientation_alt1(
-    float* a1, float a2, float a3, float a4, float a5);
 __int64 nerd_gyro_pointing_GyroPointingCore_Recover(void* this_, char a2);
 float nerd_gyro_pointing_GyroPointingCore_GetHeuristicOrientationWithoutAccumulated(
     void* this_);
@@ -132,60 +143,8 @@ __int64 nerd_gyro_pointing_GyroPointingCore_ResetHeading(__int64 result,
                                                          long double a2,
                                                          double a3, double a4,
                                                          long double a5);
-__attribute__((swiftcall)) void math_70b0c0(PSEUDO_X8, float*, float, float,
-                                            float);
-__attribute__((swiftcall)) void nerd_gyro_pointing_70ace0(PSEUDO_X8, __int64,
-                                                          _QWORD*);
-__attribute__((swiftcall)) void nerd_gyro_pointing_720480(PSEUDO_X8, __int64*,
-                                                          float*);
-__int64 math_711380(__int64*);
-__int64 SdkRoutine_879cb0_alt1(__int64, unsigned __int64, __int64,
-                               unsigned __int64, unsigned __int64);
-__attribute__((swiftcall)) void SdkRoutine_879f80_alt1(PSEUDO_X8, _QWORD,
-                                                       _QWORD);
-__attribute__((swiftcall)) void SdkRoutine_879f90_alt1(PSEUDO_X8, _QWORD,
-                                                       _QWORD);
-__attribute__((swiftcall)) void SdkRoutine_879fa0_alt1(PSEUDO_X8, _QWORD,
-                                                       _QWORD);
-__int64 SdkRoutine_879fb0_alt1(__int64, __int64, __int64, __int64, __int64);
-__int64 SdkRoutine_879fd0_alt1(__int64, __int64, __int64, __int64, __int64);
-__int64 SdkRoutine_879fe0_alt1(__int64, __int64, __int64, __int64, __int64,
-                               float);
-__int64 SdkRoutine_87a000_alt1(__int64, __int64, __int64, __int64, __int64);
-__int64 SdkRoutine_87a020_alt1(__int64, __int64, __int64, __int64, __int64);
-__int64 SdkRoutine_87a050_alt1(__int64, __int64, __int64, __int64, __int64,
-                               float);
-__int64 memcpy_plt_alt1(__int64, __int64, unsigned __int64);
-__int64 memset_plt_alt2(__int64, int, unsigned __int64);
-__int64 nerd_gyro_pointing_GyroPointingCore_Recover_plt_alt1(__int64, bool);
-__int64
-nerd_gyro_pointing_GyroPointingCore_UpdateFusedGyroBiasEstimate_plt_alt1(
-    __int64, __int64);
-__int64
-nerd_gyro_pointing_GyroPointingKalmanFilter_AddRelativeRotationVariable_plt_alt1(
-    __int64, __int64, __int64);
-__int64
-nerd_gyro_pointing_GyroPointingKalmanFilter_AddUnbiasedGyrVariable_plt_alt1(
-    __int64, __int64, __int64);
-__int64
-nerd_gyro_pointing_GyroPointingKalmanFilter_AddVariableCovariances_plt_alt1(
-    __int64, float);
 __int64
 nerd_gyro_pointing_GyroPointingKalmanFilter_GetIntegrityState_plt_alt1(__int64);
-__int64 nerd_gyro_pointing_GyroPointingKalmanFilter_PushParameterState_plt_alt1(
-    __int64);
-__int64
-nerd_gyro_pointing_GyroPointingKalmanFilter_RemoveRelativeRotationVariable_plt_alt1(
-    __int64);
-__int64
-nerd_gyro_pointing_GyroPointingKalmanFilter_RemoveUnbiasedGyrVariable_plt_alt1(
-    __int64);
-__int64
-nerd_gyro_pointing_GyroPointingKalmanFilter_TestParameterStates_plt_alt1(
-    __int64);
-void math_711380_alt1(__int64*);
-void nerd_gyro_pointing_GyroPointingCore_UpdateStableOrientation_plt_alt1(
-    __int64, float, float, float, float);
 __int64
 nerd_gyro_pointing_GyroPointingCore_InitializeOrientationFromAcceleration_plt_alt1(
     __int64);
@@ -1259,85 +1218,85 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
   __int64* v136;
   __int64 v137;
   float v138;
-  __int64 v139;
-  __int64 v140;
+  float v139;
+  float v140;
   __int64 v141;
-  float v142;
-  float v143;
-  __int64 v144;
-  __int64 v145;
-  char v146;
-  float v147;
-  char v148;
+  char v142;
+  __int64 v143;
+  float v144;
+  char v145;
+  __int64 v146;
+  __int64 v147;
+  float v148;
   float v149;
   __int64 v150;
   __int64 v151;
-  float v152;
+  char v152;
   float v153;
-  __int64 v154;
-  __int64 v155;
-  char v156;
-  float v157;
-  char v158;
+  char v154;
+  float v155;
+  __int64 v156;
+  __int64 v157;
+  float v158;
   float v159;
   __int64 v160;
   __int64 v161;
-  __int64 v162;
-  __int64 v163;
-  __int64 v164;
-  __int64 v165;
+  char v162;
+  float v163;
+  char v164;
+  float v165;
   __int64 v166;
   __int64 v167;
-  bool v168;
-  float v169;
-  char v170;
+  __int64 v168;
+  __int64 v169;
+  __int64 v170;
   __int64 v171;
   __int64 v172;
   __int64 v173;
-  float v174;
+  bool v174;
   float v175;
-  float v176;
-  bool v177;
-  char v178;
-  float v179;
-  char v180;
-  __int64 v181;
-  __int64 v182;
-  float v183;
-  float v184;
+  char v176;
+  __int64 v177;
+  __int64 v178;
+  __int64 v179;
+  float v180;
+  float v181;
+  float v182;
+  bool v183;
+  char v184;
   float v185;
-  float v186;
-  float v187;
-  float v188;
-  bool v189;
-  char v190;
+  char v186;
+  __int64 v187;
+  __int64 v188;
+  float v189;
+  float v190;
   float v191;
-  char v192;
-  __int64 v193;
-  __int64 v194;
-  __int64 v195;
-  __int64 v196;
+  float v192;
+  float v193;
+  float v194;
+  bool v195;
+  char v196;
   float v197;
-  __int64* v198;
+  char v198;
   __int64 v199;
   __int64 v200;
-  float v201;
-  float v202;
-  __int64* v203;
-  __int64 v204;
+  __int64 v201;
+  __int64 v202;
+  float v203;
+  __int64* v204;
   __int64 v205;
-  float v206;
-  __int64 v207;
-  __int64 v208;
-  __int64 v209;
-  float v210;
+  __int64 v206;
+  float v207;
+  float v208;
+  __int64* v209;
+  __int64 v210;
   __int64 v211;
   float v212;
-  float v213;
-  float v214;
-  float v215;
+  __int64 v213;
+  __int64 v214;
+  __int64 v215;
   float v216;
-  float v217;
+  __int64 v217;
   float v218;
   float v219;
   float v220;
@@ -1346,20 +1305,20 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
   float v223;
   float v224;
   float v225;
-  int v226;
-  _DWORD* v227;
-  int v228;
-  __int64 v229;
-  __int64 v230;
-  int v231;
-  __int64 v232;
-  __int64 v233;
+  float v226;
+  float v227;
+  float v228;
+  float v229;
+  float v230;
+  float v231;
+  int v232;
+  _DWORD* v233;
   int v234;
-  int v235;
-  int v236;
+  __int64 v235;
+  __int64 v236;
   int v237;
-  int v238;
-  int v239;
+  __int64 v238;
+  __int64 v239;
   int v240;
   int v241;
   int v242;
@@ -1371,25 +1330,25 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
   int v248;
   int v249;
   int v250;
-  __int64* v251;
-  __int64 v252;
-  unsigned __int64 v253;
-  __int64* v254;
-  __int64 v255;
-  bool v256;
+  int v251;
+  int v252;
+  int v253;
+  int v254;
+  int v255;
+  int v256;
   __int64* v257;
-  unsigned __int64* v258;
-  float* v259;
-  unsigned __int64 v260;
+  __int64 v258;
+  unsigned __int64 v259;
+  __int64* v260;
   __int64 v261;
-  float v262;
-  float* v263;
-  float v264;
-  float v265;
-  float v266;
-  float v267;
+  bool v262;
+  __int64* v263;
+  unsigned __int64* v264;
+  float* v265;
+  unsigned __int64 v266;
+  __int64 v267;
   float v268;
-  float v269;
+  float* v269;
   float v270;
   float v271;
   float v272;
@@ -1410,69 +1369,69 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
   float v287;
   float v288;
   float v289;
-  __int64 v290;
-  __int64 v291;
-  __int64 v292;
+  float v290;
+  float v291;
+  float v292;
   float v293;
   float v294;
   float v295;
-  __int64* v296;
+  __int64 v296;
   __int64 v297;
-  __int64* v298;
-  __int64 v299;
-  __int64* v300;
-  __int64 v301;
-  __int64 v302;
+  __int64 v298;
+  float v299;
+  float v300;
+  float v301;
+  __int64* v302;
   __int64 v303;
   __int64* v304;
   __int64 v305;
-  __int64 v306;
+  __int64* v306;
   __int64 v307;
-  unsigned __int64 v308;
-  float* v309;
-  __int64 v310;
-  float v311;
-  float* v312;
-  float v313;
-  float v314;
-  float v315;
-  float v316;
+  __int64 v308;
+  __int64 v309;
+  __int64* v310;
+  __int64 v311;
+  __int64 v312;
+  __int64 v313;
+  unsigned __int64 v314;
+  float* v315;
+  __int64 v316;
   float v317;
-  float v318;
+  float* v318;
   float v319;
-  unsigned __int64 v320;
-  char* v321;
-  __int64 v322;
-  char* v323;
-  __int64 v324;
-  __int64 v325;
+  float v320;
+  float v321;
+  float v322;
+  float v323;
+  float v324;
+  float v325;
   unsigned __int64 v326;
-  float* v327;
+  char* v327;
   __int64 v328;
-  float v329;
-  float* v330;
-  float v331;
-  float v332;
-  float v333;
-  float v334;
+  char* v329;
+  __int64 v330;
+  __int64 v331;
+  unsigned __int64 v332;
+  float* v333;
+  __int64 v334;
   float v335;
-  float v336;
+  float* v336;
   float v337;
-  unsigned __int64 v338;
-  char* v339;
-  __int64 v340;
-  char* v341;
-  unsigned __int64 v342;
-  float* v343;
-  __int64 v344;
-  float v345;
-  float* v346;
-  float v347;
-  float v348;
-  float v349;
-  float v350;
+  float v338;
+  float v339;
+  float v340;
+  float v341;
+  float v342;
+  float v343;
+  unsigned __int64 v344;
+  char* v345;
+  __int64 v346;
+  char* v347;
+  unsigned __int64 v348;
+  float* v349;
+  __int64 v350;
   float v351;
-  float v352;
+  float* v352;
   float v353;
   float v354;
   float v355;
@@ -1480,165 +1439,165 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
   float v357;
   float v358;
   float v359;
-  char v360;
-  unsigned __int64 v361;
+  float v360;
+  float v361;
   float v362;
-  __int64 v363;
-  __int64 v364;
+  float v363;
+  float v364;
   float v365;
-  float v366;
-  float v367;
+  char v366;
+  unsigned __int64 v367;
   float v368;
-  unsigned __int64 v369;
-  unsigned __int64 v370;
-  __int64 v371;
-  __int64 v372;
-  _BYTE* v373;
-  __int64* v374;
-  char* v375;
-  char* v376;
+  __int64 v369;
+  __int64 v370;
+  float v371;
+  float v372;
+  float v373;
+  float v374;
+  unsigned __int64 v375;
+  unsigned __int64 v376;
   __int64 v377;
   __int64 v378;
-  __int64 v379;
-  __int64 v380;
+  _BYTE* v379;
+  __int64* v380;
   char* v381;
-  __int64 v382;
-  char* v383;
+  char* v382;
+  __int64 v383;
   __int64 v384;
-  __int64* v385;
-  _BYTE* v386;
-  __int64 v387;
-  char* v388;
-  __int64 v389;
+  __int64 v385;
+  __int64 v386;
+  char* v387;
+  __int64 v388;
+  char* v389;
   __int64 v390;
-  __int64 v391;
-  __int64 v392;
-  unsigned __int64 v393;
-  unsigned __int64 v394;
+  __int64* v391;
+  _BYTE* v392;
+  __int64 v393;
+  char* v394;
   __int64 v395;
   __int64 v396;
   __int64 v397;
   __int64 v398;
-  __int64 v399;
-  __int64 v400;
-  __int64* v401;
+  unsigned __int64 v399;
+  unsigned __int64 v400;
+  __int64 v401;
   __int64 v402;
   __int64 v403;
-  __int64* v404;
+  __int64 v404;
   __int64 v405;
   __int64 v406;
-  float v407;
-  float v408;
-  float v409;
-  float v410;
+  __int64* v407;
+  __int64 v408;
+  __int64 v409;
+  __int64* v410;
   __int64 v411;
   __int64 v412;
-  __int64 v413;
+  float v413;
   float v414;
-  __int64 v415;
-  __int64 v416;
+  float v415;
+  float v416;
   __int64 v417;
-  float v418;
+  __int64 v418;
   __int64 v419;
-  __int64 v420;
+  float v420;
   __int64 v421;
-  int v422;
-  int v423;
-  int v424;
-  float v425;
-  unsigned int v426;
-  unsigned int v427;
-  unsigned __int64 v428;
-  __int64 v429;
-  __int64 v430;
-  unsigned __int64 v431;
-  __int64* v432;
-  __int64 v433;
-  __int64* v434;
+  __int64 v422;
+  __int64 v423;
+  float v424;
+  __int64 v425;
+  __int64 v426;
+  __int64 v427;
+  int v428;
+  int v429;
+  int v430;
+  float v431;
+  unsigned int v432;
+  unsigned int v433;
+  unsigned __int64 v434;
   __int64 v435;
   __int64 v436;
   unsigned __int64 v437;
-  float* v438;
+  __int64* v438;
   __int64 v439;
-  float v440;
-  float* v441;
-  float v442;
-  float v443;
-  float v444;
-  float v445;
-  unsigned __int64 v446;
-  char* v447;
-  __int64 v448;
-  char* v449;
-  __int64 v450;
-  __int64 v451;
+  __int64* v440;
+  __int64 v441;
+  __int64 v442;
+  unsigned __int64 v443;
+  float* v444;
+  __int64 v445;
+  float v446;
+  float* v447;
+  float v448;
+  float v449;
+  float v450;
+  float v451;
   unsigned __int64 v452;
-  float* v453;
+  char* v453;
   __int64 v454;
-  float v455;
-  float* v456;
-  float v457;
-  float v458;
-  float v459;
-  float v460;
-  unsigned __int64 v461;
-  char* v462;
-  __int64 v463;
-  char* v464;
-  unsigned __int64 v465;
-  float* v466;
-  __int64 v467;
-  float v468;
-  float* v469;
-  float v470;
-  float v471;
-  float v472;
-  float v473;
-  __int64 v474;
-  __int64 v475;
-  __int64 v476;
-  __int64 v477;
+  char* v455;
+  __int64 v456;
+  __int64 v457;
+  unsigned __int64 v458;
+  float* v459;
+  __int64 v460;
+  float v461;
+  float* v462;
+  float v463;
+  float v464;
+  float v465;
+  float v466;
+  unsigned __int64 v467;
+  char* v468;
+  __int64 v469;
+  char* v470;
+  unsigned __int64 v471;
+  float* v472;
+  __int64 v473;
+  float v474;
+  float* v475;
+  float v476;
+  float v477;
   float v478;
-  __int64 v479;
+  float v479;
   __int64 v480;
-  float v481;
-  float v482;
+  __int64 v481;
+  __int64 v482;
   __int64 v483;
-  __int64 v484;
-  float v485;
-  float v486;
-  __int64 v487;
+  float v484;
+  __int64 v485;
+  __int64 v486;
+  float v487;
   float v488;
-  float v489;
-  float v490;
-  __int64 v491;
+  __int64 v489;
+  __int64 v490;
+  float v491;
   float v492;
-  float v493;
+  __int64 v493;
   float v494;
   float v495;
-  __int64 v496;
-  float v497;
+  float v496;
+  __int64 v497;
   float v498;
   float v499;
   float v500;
-  __int64 v501;
-  float v502;
-  unsigned int v503;
+  float v501;
+  __int64 v502;
+  float v503;
   float v504;
   float v505;
   float v506;
-  float v507;
+  __int64 v507;
   float v508;
-  __int64 v509;
-  __int64 v510;
+  unsigned int v509;
+  float v510;
   float v511;
-  unsigned int v512;
+  float v512;
   float v513;
   float v514;
-  float v515;
-  float v516;
+  __int64 v515;
+  __int64 v516;
   float v517;
-  float v518;
+  unsigned int v518;
   float v519;
   float v520;
   float v521;
@@ -1661,18 +1620,18 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
   float v538;
   float v539;
   float v540;
-  __int64 v541;
+  float v541;
   float v542;
   float v543;
   float v544;
   float v545;
-  __int64 v546;
-  float v547;
+  float v546;
+  __int64 v547;
   float v548;
   float v549;
   float v550;
   float v551;
-  float v552;
+  __int64 v552;
   float v553;
   float v554;
   float v555;
@@ -1789,46 +1748,46 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
   float v666;
   float v667;
   float v668;
-  __int64 v669;
+  float v669;
   float v670;
   float v671;
   float v672;
   float v673;
   float v674;
   __int64 v675;
-  __int64 v676;
-  unsigned __int64* v677;
-  __int64 v678;
-  _DWORD* v679;
-  int v680;
-  int v681;
-  int v682;
-  int v683;
-  int v684;
-  _BYTE* v685;
-  int* v686;
-  _DWORD* v687;
+  float v676;
+  float v677;
+  float v678;
+  float v679;
+  float v680;
+  __int64 v681;
+  __int64 v682;
+  unsigned __int64* v683;
+  __int64 v684;
+  _DWORD* v685;
+  int v686;
+  int v687;
   int v688;
-  float v689;
-  float v690;
-  float v691;
-  __int64 v692;
-  float v693;
-  float v694;
+  int v689;
+  int v690;
+  _BYTE* v691;
+  int* v692;
+  _DWORD* v693;
+  int v694;
   float v695;
   float v696;
   float v697;
-  float v698;
+  __int64 v698;
   float v699;
   float v700;
   float v701;
-  unsigned __int64 v702;
+  float v702;
   float v703;
   float v704;
   float v705;
   float v706;
   float v707;
-  float v708;
+  unsigned __int64 v708;
   float v709;
   float v710;
   float v711;
@@ -1837,21 +1796,21 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
   float v714;
   float v715;
   float v716;
-  __int64* v717;
+  float v717;
   float v718;
   float v719;
-  __int64 v720;
+  float v720;
   float v721;
-  char v722;
-  float v723;
-  __int64 v724;
-  __int64 v725;
-  float v726;
+  float v722;
+  __int64* v723;
+  float v724;
+  float v725;
+  __int64 v726;
   float v727;
-  float v728;
+  char v728;
   float v729;
-  float v730;
-  float v731;
+  __int64 v730;
+  __int64 v731;
   float v732;
   float v733;
   float v734;
@@ -1859,46 +1818,46 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
   float v736;
   float v737;
   float v738;
-  __int64 v739;
+  float v739;
   float v740;
   float v741;
   float v742;
   float v743;
   float v744;
-  float v745;
+  __int64 v745;
   float v746;
   float v747;
-  unsigned int v748;
+  float v748;
   float v749;
   float v750;
   float v751;
   float v752;
   float v753;
   unsigned int v754;
-  __int64 v755;
+  float v755;
   float v756;
   float v757;
   float v758;
   float v759;
-  float v760;
-  float v761;
-  __int64* v762;
+  unsigned int v760;
+  __int64 v761;
+  float v762;
   float v763;
   float v764;
   float v765;
   float v766;
-  __int64 v767;
-  float v768;
+  float v767;
+  __int64* v768;
   float v769;
   float v770;
   float v771;
-  __int64 v772;
-  float v773;
+  float v772;
+  __int64 v773;
   float v774;
   float v775;
   float v776;
   float v777;
-  float v778;
+  __int64 v778;
   float v779;
   float v780;
   float v781;
@@ -1919,101 +1878,102 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
   float v796;
   float v797;
   float v798;
-  unsigned int v799;
+  float v799;
   float v800;
   float v801;
   float v802;
-  struct {
+  float v803;
+  float v804;
+  unsigned int v805;
+  float v806;
+  float v807;
+  float v808;
+  float v809;
+  float v810;
+  struct __attribute__((packed, aligned(8))) {
+    char gap320_[4];
+    float v811[2];
+    __int64 v812;
+    float v813;
     __int64 v814;
-    __int64 v815;
-    __int64 v816;
+    int v815;
+    float v816;
     __int64 v817;
-    float v818;
-  } v814_;
+    int v818;
+    float v819[9];
+  } v811_;
   struct {
-    unsigned __int64 v820;
-    unsigned __int64 v821;
+    __int64 v820;
+    __int64 v821;
     __int64 v822;
     __int64 v823;
-    __int64 v824;
-    float v825;
-    int v826;
-    __int64 v827;
-    __int64 v828;
-    float v829;
-    int v830;
+    float v824;
   } v820_;
+  _QWORD v825[3];
   struct {
-    unsigned __int64 v831;
-    unsigned __int64 v832;
-  } v831_;
-  struct {
-    unsigned __int64 v833;
+    unsigned __int64 v826;
+    unsigned __int64 v827;
+    __int64 v828;
+    __int64 v829;
+    __int64 v830;
+    float v831;
+    int v832;
+    __int64 v833;
     __int64 v834;
-    __int64 v835;
-    __int64 v836;
-    __int64 v837;
-    __int64 v838;
-    __int64 v839;
-  } v833_;
-  _QWORD v1037[9];
-  struct __attribute__((packed)) {
-    float v803;
-    float v804;
-    float v805[2];
-    __int64 v806;
-    float v807;
-    __int64 v808;
-    int v809;
-    float v810;
-    __int64 v811;
-    int v812;
-    float v813[9];
-    char gap92_[40];
-    _QWORD v819[3];
-    char gap156_[144];
+    float v835;
+    int v836;
+  } v826_;
+  struct {
+    unsigned __int64 v837;
+    unsigned __int64 v838;
+  } v837_;
+  struct {
+    unsigned __int64 v839;
     __int64 v840;
     __int64 v841;
     __int64 v842;
-    __int64* v843;
+    __int64 v843;
     __int64 v844;
     __int64 v845;
-    __int64* v846;
+  } v839_;
+  struct __attribute__((packed, aligned(16))) {
+    char gap608_[8];
+    __int64 v846;
     __int64 v847;
     __int64 v848;
-    __int64 v849;
+    __int64* v849;
     __int64 v850;
-    unsigned int v851;
-    char gap392_[4];
-    __int64 v852;
+    __int64 v851;
+    __int64* v852;
     __int64 v853;
-    unsigned int v854;
-    char gap416_[4];
+    __int64 v854;
     __int64 v855;
     __int64 v856;
     unsigned int v857;
-    char gap440_[4];
+    char gap708_[4];
     __int64 v858;
     __int64 v859;
     unsigned int v860;
-    char gap464_[4];
+    char gap732_[4];
     __int64 v861;
     __int64 v862;
     unsigned int v863;
-    char gap488_[4];
+    char gap756_[4];
     __int64 v864;
     __int64 v865;
     unsigned int v866;
-    char gap512_[4];
-    __int64 v867[2];
+    char gap780_[4];
+    __int64 v867;
     __int64 v868;
-    __int128 v869;
+    unsigned int v869;
+    char gap804_[4];
     __int64 v870;
     __int64 v871;
-    __int64 v872;
-    __int64 v873;
+    unsigned int v872;
+    char gap828_[4];
+    __int64 v873[2];
     __int64 v874;
-    __int64 v875;
+    __int128 v875;
     __int64 v876;
     __int64 v877;
     __int64 v878;
@@ -2043,50 +2003,50 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
     __int64 v902;
     __int64 v903;
     __int64 v904;
-    _BYTE v905[184];
-    __int64* v906;
-    unsigned __int64 v907;
+    __int64 v905;
+    __int64 v906;
+    __int64 v907;
     __int64 v908;
     __int64 v909;
     __int64 v910;
-    char gap1060_[8];
-    __int64 v911;
-    __int64 v912;
-    char gap1084_[8];
-    __int64 v913;
+    _BYTE v911[184];
+    __int64* v912;
+    unsigned __int64 v913;
     __int64 v914;
-    char gap1108_[8];
     __int64 v915;
     __int64 v916;
-    char gap1132_[8];
+    char gap1376_[8];
     __int64 v917;
     __int64 v918;
-    char gap1156_[8];
+    char gap1400_[8];
     __int64 v919;
     __int64 v920;
-    char gap1180_[8];
+    char gap1424_[8];
     __int64 v921;
     __int64 v922;
-    char gap1204_[8];
+    char gap1448_[8];
     __int64 v923;
     __int64 v924;
-    char gap1228_[8];
+    char gap1472_[8];
     __int64 v925;
     __int64 v926;
-    char gap1252_[8];
-    __int64* v927;
+    char gap1496_[8];
+    __int64 v927;
     __int64 v928;
+    char gap1520_[8];
     __int64 v929;
-    __int64* v930;
+    __int64 v930;
+    char gap1544_[8];
     __int64 v931;
     __int64 v932;
+    char gap1568_[8];
     __int64* v933;
     __int64 v934;
     __int64 v935;
-    __int64 v936;
+    __int64* v936;
     __int64 v937;
     __int64 v938;
-    __int64 v939;
+    __int64* v939;
     __int64 v940;
     __int64 v941;
     __int64 v942;
@@ -2096,19 +2056,19 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
     __int64 v946;
     __int64 v947;
     __int64 v948;
-    __int64* v949;
+    __int64 v949;
     __int64 v950;
     __int64 v951;
-    __int64* v952;
+    __int64 v952;
     __int64 v953;
     __int64 v954;
     __int64* v955;
     __int64 v956;
     __int64 v957;
-    __int64 v958;
+    __int64* v958;
     __int64 v959;
     __int64 v960;
-    __int64 v961;
+    __int64* v961;
     __int64 v962;
     __int64 v963;
     __int64 v964;
@@ -2122,76 +2082,76 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
     __int64 v972;
     __int64 v973;
     __int64 v974;
-    float v975;
-    __int16 v976;
-    char gap1650_[2];
+    __int64 v975;
+    __int64 v976;
     __int64 v977;
-    float v978;
-    __int16 v979;
-    char gap1666_[2];
+    __int64 v978;
+    __int64 v979;
     __int64 v980;
     float v981;
     __int16 v982;
-    char gap1682_[2];
+    char gap1966_[2];
     __int64 v983;
     float v984;
     __int16 v985;
-    char gap1698_[2];
+    char gap1982_[2];
     __int64 v986;
-    int v987;
+    float v987;
     __int16 v988;
-    char gap1714_[2];
+    char gap1998_[2];
     __int64 v989;
-    int v990;
+    float v990;
     __int16 v991;
-    char gap1730_[2];
+    char gap2014_[2];
     __int64 v992;
     int v993;
     __int16 v994;
-    char gap1746_[2];
+    char gap2030_[2];
     __int64 v995;
-    char gap1756_[4];
-    __int16 v996;
-    char gap1762_[2];
-    __int64 v997;
-    char gap1772_[4];
-    __int16 v998;
-    char gap1778_[2];
-    __int64 v999;
-    char gap1788_[4];
+    int v996;
+    __int16 v997;
+    char gap2046_[2];
+    __int64 v998;
+    int v999;
     __int16 v1000;
-    char gap1794_[2];
+    char gap2062_[2];
     __int64 v1001;
-    char gap1804_[4];
+    char gap2072_[4];
     __int16 v1002;
-    char gap1810_[2];
-    unsigned __int64 v1003;
-    char gap1820_[4];
+    char gap2078_[2];
+    __int64 v1003;
+    char gap2088_[4];
     __int16 v1004;
-    char gap1826_[2];
-    unsigned __int64 v1005;
-    char gap1836_[4];
+    char gap2094_[2];
+    __int64 v1005;
+    char gap2104_[4];
     __int16 v1006;
-    char gap1842_[2];
-    unsigned __int64 v1007;
-    char gap1852_[3856];
-    __int64 v1008;
-    _QWORD v1009[4];
-    int v1010;
-    char gap5752_[4];
-    _QWORD v1011[10];
-    __int64 v1012;
-    __int64 v1013;
+    char gap2110_[2];
+    __int64 v1007;
+    char gap2120_[4];
+    __int16 v1008;
+    char gap2126_[2];
+    unsigned __int64 v1009;
+    char gap2136_[4];
+    __int16 v1010;
+    char gap2142_[2];
+    unsigned __int64 v1011;
+    char gap2152_[4];
+    __int16 v1012;
+    char gap2158_[2];
+    unsigned __int64 v1013;
+    char gap2168_[3856];
     __int64 v1014;
-    __int64 v1015;
-    __int64 v1016[2];
-    _QWORD v1017[6];
+    _QWORD v1015[4];
+    int v1016;
+    char gap6068_[4];
+    _QWORD v1017[10];
     __int64 v1018;
     __int64 v1019;
     __int64 v1020;
     __int64 v1021;
-    __int64 v1022;
-    __int64 v1023;
+    __int64 v1022[2];
+    _QWORD v1023[6];
     __int64 v1024;
     __int64 v1025;
     __int64 v1026;
@@ -2205,8 +2165,13 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
     __int64 v1034;
     __int64 v1035;
     __int64 v1036;
-    char gap6084_[216];
-  } g_;
+    __int64 v1037;
+    __int64 v1038;
+    __int64 v1039;
+    __int64 v1040;
+    __int64 v1041;
+    __int64 v1042;
+  } v846_;
 
   v1 = this_ + 12288;
   if (*(_BYTE*)(this_ + 15552) == 1) {
@@ -2217,64 +2182,65 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
     v6 = *(float*)(this_ + 15284);
     v7 = *(float*)(this_ + 15280);
     *(_BYTE*)(this_ + 15552) = 0;
-    g_.v975 = 0x0.0p+0f;
-    g_.v974 = 0;
-    g_.v973 = 0;
-    g_.v972 = 0;
-    g_.v971 = 0;
-    g_.v1012 = v2;
+    v846_.v981 = 0x0.0p+0f;
+    v846_.v980 = 0;
+    v846_.v979 = 0;
+    v846_.v978 = 0;
+    v846_.v977 = 0;
+    v846_.v1018 = v2;
     v8 = *(_QWORD*)(this_ + 15536);
-    g_.v1013 = v4;
+    v846_.v1019 = v4;
     v9 = *(_QWORD*)(this_ + 15544);
-    v802 = v3;
+    v808 = v3;
     v10 = *(float*)(this_ + 15412);
-    g_.v1014 = v8;
+    v846_.v1020 = v8;
     v11 = *(_QWORD*)(this_ + 15488);
-    g_.v1015 = v9;
+    v846_.v1021 = v9;
     v12 = *(_QWORD*)(this_ + 15496);
-    v800 = v10;
+    v806 = v10;
     v13 = *(float*)(this_ + 15416);
-    g_.v1011[6] = v11;
+    v846_.v1017[6] = v11;
     v14 = *(_QWORD*)(this_ + 15504);
-    g_.v1011[7] = v12;
+    v846_.v1017[7] = v12;
     v15 = *(_QWORD*)(this_ + 15512);
-    v792 = v13;
+    v798 = v13;
     v16 = *(float*)(this_ + 15276);
-    g_.v1011[8] = v14;
+    v846_.v1017[8] = v14;
     v17 = *(_QWORD*)(this_ + 15456);
-    g_.v1011[9] = v15;
-    g_.v1011[2] = v17;
-    g_.v804 = v16;
+    v846_.v1017[9] = v15;
+    v846_.v1017[2] = v17;
+    v810 = v16;
     v18 = *(float*)(this_ + 15288);
-    g_.v1011[3] = *(_QWORD*)(this_ + 15464);
-    v728 = v18;
-    v731 = v6;
-    g_.v1011[4] = *(_QWORD*)(this_ + 15472);
-    g_.v1011[5] = *(_QWORD*)(this_ + 15480);
-    g_.v1011[0] = *(_QWORD*)(this_ + 15440);
-    g_.v1011[1] = *(_QWORD*)(this_ + 15448);
-    g_.v1009[1] = *(_QWORD*)(this_ + 8464);
-    g_.v1009[2] = *(_QWORD*)(this_ + 8472);
-    g_.v1009[3] = *(_QWORD*)(this_ + 8480);
-    g_.v1010 = *(_DWORD*)(this_ + 8488);
-    g_.v1009[0] = *(_QWORD*)(this_ + 8456);
-    if ((SdkRoutine_879cb0_alt1((__int64)g_.v1009, 3u, (__int64)&g_.v971, 3u, 3u) &
+    v846_.v1017[3] = *(_QWORD*)(this_ + 15464);
+    v734 = v18;
+    v737 = v6;
+    v846_.v1017[4] = *(_QWORD*)(this_ + 15472);
+    v846_.v1017[5] = *(_QWORD*)(this_ + 15480);
+    v846_.v1017[0] = *(_QWORD*)(this_ + 15440);
+    v846_.v1017[1] = *(_QWORD*)(this_ + 15448);
+    v846_.v1015[1] = *(_QWORD*)(this_ + 8464);
+    v846_.v1015[2] = *(_QWORD*)(this_ + 8472);
+    v846_.v1015[3] = *(_QWORD*)(this_ + 8480);
+    v846_.v1016 = *(_DWORD*)(this_ + 8488);
+    v846_.v1015[0] = *(_QWORD*)(this_ + 8456);
+    if ((SdkRoutine_879cb0((__int64)v846_.v1015, 3u, (__int64)&v846_.v977, 3u,
+                           3u) &
          1) == 0) {
-      g_.v1010 = 0;
-      memset(g_.v1009, 0, sizeof(g_.v1009));
+      v846_.v1016 = 0;
+      memset(v846_.v1015, 0, sizeof(v846_.v1015));
     }
     v19 = *(float*)(v5 + 15304);
-    v20 = g_.v971;
-    v21 = *(float*)&g_.v972;
-    v22 = *(float*)&g_.v973;
+    v20 = v846_.v977;
+    v21 = *(float*)&v846_.v978;
+    v22 = *(float*)&v846_.v979;
     v23 = *(float*)(v5 + 15292);
     v24 = *(float*)(v5 + 15296);
     v25 = *(float*)(v5 + 15300);
-    v734 = v7;
-    v796 = *((float*)&g_.v972 + 1);
-    v788 = *((float*)&g_.v973 + 1);
-    v26 = g_.v974;
-    v781 = g_.v975;
+    v740 = v7;
+    v802 = *((float*)&v846_.v978 + 1);
+    v794 = *((float*)&v846_.v979 + 1);
+    v26 = v846_.v980;
+    v787 = v846_.v981;
     if (v19 < 0x0.0p+0f) {
       v23 = -v23;
       v24 = -v24;
@@ -2285,7 +2251,7 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
                         (float)((float)(PSEUDO_UNFUSED(v24 * v24)) +
                                 (float)(PSEUDO_UNFUSED(v23 * v23)))) +
                 0x1.0000000000000p-126f);
-    v28 = atan2f_plt(v27, v19);
+    v28 = atan2f_plt_alt1(v27, v19);
     v29 = v28 + v28;
     v30 = v29 * (float)(v23 / v27);
     v31 = v29 * (float)(v24 / v27);
@@ -2293,11 +2259,11 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
     v33 = 0x0.0p+0f;
     v34 = *(float*)(v5 + 15276);
     v35 =
-        (float)((float)((float)(v796 * v30) + 0x0.0p+0f) + (float)(v22 * v31)) +
-        (float)(v788 * v32);
+        (float)((float)((float)(v802 * v30) + 0x0.0p+0f) + (float)(v22 * v31)) +
+        (float)(v794 * v32);
     v36 = (float)((float)((float)(*(float*)&v26 * v30) + 0x0.0p+0f) +
                   (float)(*((float*)&v26 + 1) * v31)) +
-          (float)(v781 * v32);
+          (float)(v787 * v32);
     v37 = (float)((float)((float)((float)(*(float*)&v20 * v30) + 0x0.0p+0f) +
                           (float)(*((float*)&v20 + 1) * v31)) +
                   (float)(v21 * v32)) /
@@ -2317,43 +2283,43 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
     *(_QWORD*)(v5 + 15276) = 0;
     *(_QWORD*)(v5 + 15384) = 0;
     *(_DWORD*)(v5 + 15304) = 1065353216;
-    v784 = v40;
-    v782 = *(float*)(v5 + 15312);
-    v778 = *(float*)(v5 + 15316);
+    v790 = v40;
+    v788 = *(float*)(v5 + 15312);
+    v784 = *(float*)(v5 + 15316);
     v44 = *(float*)(v5 + 15320);
     *(_QWORD*)(v5 + 15308) = 0;
     *(_QWORD*)(v5 + 15316) = 0;
-    v775 = v44;
-    v773 = *(float*)(v5 + 15324);
-    v771 = *(float*)(v5 + 15328);
-    v769 = *(float*)(v5 + 15332);
+    v781 = v44;
+    v779 = *(float*)(v5 + 15324);
+    v777 = *(float*)(v5 + 15328);
+    v775 = *(float*)(v5 + 15332);
     v45 = *(float*)(v5 + 15336);
     *(_QWORD*)(v5 + 15324) = 0;
     *(_QWORD*)(v5 + 15332) = 0;
-    v768 = v45;
-    v766 = *(float*)(v5 + 15340);
-    v46 = v802 + v37;
-    v47 = v800 + v38;
-    v761 = v42;
-    v763 = *(float*)(v5 + 15344);
+    v774 = v45;
+    v772 = *(float*)(v5 + 15340);
+    v46 = v808 + v37;
+    v47 = v806 + v38;
+    v767 = v42;
+    v769 = *(float*)(v5 + 15344);
     v48 = *(float*)(v5 + 15360);
-    v49 = v792 + (float)(v36 / v34);
+    v49 = v798 + (float)(v36 / v34);
     v50 = *(float*)(v5 + 15348);
     v51 = *(float*)(v5 + 15352);
     *(_QWORD*)(v5 + 15340) = 0;
     *(_QWORD*)(v5 + 15348) = 0;
-    v764 = v48;
-    v757 = v51;
-    v759 = v50;
-    v786 = *(float*)(v5 + 15364);
+    v770 = v48;
+    v763 = v51;
+    v765 = v50;
+    v792 = *(float*)(v5 + 15364);
     v52 = *(float*)(v5 + 15368);
     *(_QWORD*)(v5 + 15356) = 0;
     *(_QWORD*)(v5 + 15364) = 0;
-    v789 = v52;
+    v795 = v52;
     v53 = *(float*)(v5 + 15372);
     *(_QWORD*)(v5 + 15372) = 0;
     *(_BYTE*)(v5 + 15380) = 0;
-    v793 = v53;
+    v799 = v53;
     if (!v41) {
       v54 = *(_BYTE*)(v1 + 3108);
       *(float*)(v5 + 15400) = v33;
@@ -2364,88 +2330,88 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
       }
     }
     nerd_gyro_pointing_GyroPointingCore_UpdateFusedGyroBiasEstimate_plt_alt1(
-        v5, (__int64)g_.v1011);
+        v5, (__int64)v846_.v1017);
     nerd_gyro_pointing_GyroPointingCore_UpdateStableOrientation_plt_alt1(
-        v5, v46, v47, v49, g_.v804);
-    memset_plt_alt2((__int64)&g_.v971, 0, 0x1000u);
+        v5, v46, v47, v49, v810);
+    memset_plt_alt3((__int64)&v846_.v977, 0, 0x1000u);
     v55 = *(__int64**)(v5 + 8200);
-    g_.v967 = 0;
-    g_.v945 = 0;
-    g_.v944 = 0;
-    g_.v943 = 0;
-    g_.v942 = 0;
-    g_.v969 = 6;
-    g_.v970 = 9;
-    g_.v947 = 6;
-    g_.v948 = 9;
-    g_.v941 = 0;
-    g_.v940 = 0;
-    g_.v939 = 0;
-    g_.v938 = 0;
-    g_.v936 = 0;
-    g_.v937 = 0;
-    g_.v1008 = 0;
-    g_.v949 = v55;
-    g_.v950 = *(_QWORD*)(v5 + 8208);
-    g_.v951 = *(_QWORD*)(v5 + 8216);
-    g_.v952 = *(__int64**)(v5 + 8240);
-    g_.v953 = *(_QWORD*)(v5 + 8248);
-    g_.v954 = *(_QWORD*)(v5 + 8256);
-    g_.v955 = *(__int64**)(v5 + 8280);
-    g_.v956 = *(_QWORD*)(v5 + 8288);
-    g_.v957 = *(_QWORD*)(v5 + 8296);
-    g_.v958 = *(_QWORD*)(v5 + 8344);
-    g_.v959 = *(_QWORD*)(v5 + 8352);
-    g_.v960 = *(_QWORD*)(v5 + 8360);
-    g_.v961 = *(_QWORD*)(v5 + 8368);
-    g_.v962 = *(_QWORD*)(v5 + 8376);
-    g_.v963 = *(_QWORD*)(v5 + 8384);
-    g_.v964 = *(_QWORD*)(v5 + 8392);
-    g_.v965 = *(_QWORD*)(v5 + 8400);
-    g_.v966 = *(_QWORD*)(v5 + 8408);
-    g_.v968 = 3;
-    g_.v946 = 3;
-    memset_plt_alt2((__int64)&g_.v904, 0, 0x1F8u);
-    SdkRoutine_879f80_alt1(g_.v1016, (_QWORD)&g_.v971, (_QWORD)&g_.v936);
-    v56 = &g_.v971 + 2 * g_.v1008;
+    v846_.v973 = 0;
+    v846_.v951 = 0;
+    v846_.v950 = 0;
+    v846_.v949 = 0;
+    v846_.v948 = 0;
+    v846_.v975 = 6;
+    v846_.v976 = 9;
+    v846_.v953 = 6;
+    v846_.v954 = 9;
+    v846_.v947 = 0;
+    v846_.v946 = 0;
+    v846_.v945 = 0;
+    v846_.v944 = 0;
+    v846_.v942 = 0;
+    v846_.v943 = 0;
+    v846_.v1014 = 0;
+    v846_.v955 = v55;
+    v846_.v956 = *(_QWORD*)(v5 + 8208);
+    v846_.v957 = *(_QWORD*)(v5 + 8216);
+    v846_.v958 = *(__int64**)(v5 + 8240);
+    v846_.v959 = *(_QWORD*)(v5 + 8248);
+    v846_.v960 = *(_QWORD*)(v5 + 8256);
+    v846_.v961 = *(__int64**)(v5 + 8280);
+    v846_.v962 = *(_QWORD*)(v5 + 8288);
+    v846_.v963 = *(_QWORD*)(v5 + 8296);
+    v846_.v964 = *(_QWORD*)(v5 + 8344);
+    v846_.v965 = *(_QWORD*)(v5 + 8352);
+    v846_.v966 = *(_QWORD*)(v5 + 8360);
+    v846_.v967 = *(_QWORD*)(v5 + 8368);
+    v846_.v968 = *(_QWORD*)(v5 + 8376);
+    v846_.v969 = *(_QWORD*)(v5 + 8384);
+    v846_.v970 = *(_QWORD*)(v5 + 8392);
+    v846_.v971 = *(_QWORD*)(v5 + 8400);
+    v846_.v972 = *(_QWORD*)(v5 + 8408);
+    v846_.v974 = 3;
+    v846_.v952 = 3;
+    memset_plt_alt3((__int64)&v846_.v910, 0, 0x1F8u);
+    SdkRoutine_879f80((void*)(v846_.v1022), &v846_.v977, &v846_.v942);
+    v56 = &v846_.v977 + 2 * v846_.v1014;
     *((_WORD*)v56 + 2) = 0;
     v56[1] = 0;
-    v57 = g_.v1008++;
-    v58 = &g_.v971 + 2 * g_.v1008;
+    v57 = v846_.v1014++;
+    v58 = &v846_.v977 + 2 * v846_.v1014;
     *((_WORD*)v58 + 2) = 0;
     v58[1] = 0;
-    v59 = g_.v1008++;
-    v60 = &g_.v971 + 2 * g_.v1008;
+    v59 = v846_.v1014++;
+    v60 = &v846_.v977 + 2 * v846_.v1014;
     *((_WORD*)v60 + 2) = 0;
     v60[1] = 0;
-    v61 = g_.v1008++;
-    memcpy_plt_alt1((__int64)&g_.v904, (__int64)g_.v1016, 0x1B0u);
-    g_.v927 = &g_.v971;
-    g_.v928 = v57;
-    v62 = &g_.v905[24 * g_.v945 - 8];
-    g_.v929 = 0;
-    g_.v930 = &g_.v971;
-    g_.v931 = v59;
-    g_.v932 = 0;
-    g_.v933 = &g_.v971;
-    g_.v934 = v61;
-    g_.v935 = 0;
+    v61 = v846_.v1014++;
+    memcpy_plt_alt1((__int64)&v846_.v910, (__int64)v846_.v1022, 0x1B0u);
+    v846_.v933 = &v846_.v977;
+    v846_.v934 = v57;
+    v62 = &v846_.v911[24 * v846_.v951 - 8];
+    v846_.v935 = 0;
+    v846_.v936 = &v846_.v977;
+    v846_.v937 = v59;
+    v846_.v938 = 0;
+    v846_.v939 = &v846_.v977;
+    v846_.v940 = v61;
+    v846_.v941 = 0;
     v63 = *(_QWORD*)v62;
     v65 = *((_QWORD*)v62 + 3);
     v64 = *((_QWORD*)v62 + 4);
     v67 = *((_QWORD*)v62 + 6);
     v66 = *((_QWORD*)v62 + 7);
-    v749 = *((float*)v62 + 10);
-    v752 = *((float*)v62 + 4);
-    v743 = *(float*)(v5 + 8184);
-    v746 = *((float*)v62 + 16);
+    v755 = *((float*)v62 + 10);
+    v758 = *((float*)v62 + 4);
+    v749 = *(float*)(v5 + 8184);
+    v752 = *((float*)v62 + 16);
     if (*(_QWORD*)v62 != 0) {
       v68 = v63 + 16LL * *(_QWORD*)(v63 + 4096);
       *(_WORD*)(v68 + 4) = (unsigned __int8)*((_QWORD*)v62 + 1);
       *(_QWORD*)(v68 + 8) = 1065353216;
-      v720 = *(_QWORD*)(v63 + 4096);
-      *(_QWORD*)(v63 + 4096) = v720 + 1;
-      v741 = *(float*)(v5 + 8188);
+      v726 = *(_QWORD*)(v63 + 4096);
+      *(_QWORD*)(v63 + 4096) = v726 + 1;
+      v747 = *(float*)(v5 + 8188);
       if (v65 != 0) {
       LABEL_13:
         v69 = v65 + 16LL * *(_QWORD*)(v65 + 4096);
@@ -2458,41 +2424,41 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
       }
     }
     else {
-      LOBYTE(v720) = -1;
-      v741 = *(float*)(v5 + 8188);
+      LOBYTE(v726) = -1;
+      v747 = *(float*)(v5 + 8188);
       if (v65 != 0) {
         goto LABEL_13;
       }
     }
     LOBYTE(v70) = -1;
   LABEL_16:
-    v797 = v47;
-    v755 = v67;
-    v739 = v65;
-    v722 = v70;
-    v737 = *(float*)(v5 + 0x2000);
+    v803 = v47;
+    v761 = v67;
+    v745 = v65;
+    v728 = v70;
+    v743 = *(float*)(v5 + 0x2000);
     if (v67 != 0) {
       v71 = v67 + 16LL * *(_QWORD*)(v67 + 4096);
       *(_BYTE*)(v71 + 4) = v66;
       *(_BYTE*)(v71 + 5) = 0;
       *(_QWORD*)(v71 + 8) = 1065353216;
-      v724 = *(_QWORD*)(v67 + 4096);
-      *(_QWORD*)(v67 + 4096) = v724 + 1;
+      v730 = *(_QWORD*)(v67 + 4096);
+      *(_QWORD*)(v67 + 4096) = v730 + 1;
     }
     else {
-      LOBYTE(v724) = -1;
+      LOBYTE(v730) = -1;
     }
-    g_.v903 = 0;
-    g_.v902 = 0;
-    v72 = &g_.v905[24 * g_.v946 - 8];
-    g_.v901 = 0;
-    g_.v900 = 0;
-    g_.v899 = 0;
-    g_.v898 = 0;
-    g_.v897 = 0;
-    g_.v896 = 0;
-    g_.v895 = 0;
-    g_.v894 = 0;
+    v846_.v909 = 0;
+    v846_.v908 = 0;
+    v72 = &v846_.v911[24 * v846_.v952 - 8];
+    v846_.v907 = 0;
+    v846_.v906 = 0;
+    v846_.v905 = 0;
+    v846_.v904 = 0;
+    v846_.v903 = 0;
+    v846_.v902 = 0;
+    v846_.v901 = 0;
+    v846_.v900 = 0;
     v73 = *(_QWORD*)v72;
     v74 = *((_QWORD*)v72 + 1);
     v75 = *((unsigned int*)v72 + 4);
@@ -2502,23 +2468,23 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
     v79 = *((_QWORD*)v72 + 6);
     v80 = *((_QWORD*)v72 + 7);
     v81 = *((unsigned int*)v72 + 16);
-    g_.v893 = 0;
-    g_.v892 = 0;
-    g_.v873 = v81;
-    g_.v867[0] = v73;
-    g_.v867[1] = v74;
-    g_.v868 = v75;
-    *(_QWORD*)&g_.v869 = v76;
-    *((_QWORD*)&g_.v869 + 1) = v77;
-    g_.v870 = v78;
-    g_.v871 = v79;
-    g_.v872 = v80;
-    kalman_transition_70e160((void*)((float*)g_.v1016), (float*)g_.v867);
-    nerd_gyro_pointing_720480((void*)((float*)&g_.v892), g_.v1016,
+    v846_.v899 = 0;
+    v846_.v898 = 0;
+    v846_.v879 = v81;
+    v846_.v873[0] = v73;
+    v846_.v873[1] = v74;
+    v846_.v874 = v75;
+    *(_QWORD*)&v846_.v875 = v76;
+    *((_QWORD*)&v846_.v875 + 1) = v77;
+    v846_.v876 = v78;
+    v846_.v877 = v79;
+    v846_.v878 = v80;
+    kalman_transition_70e160((void*)((float*)v846_.v1022), (float*)v846_.v873);
+    nerd_gyro_pointing_720480((void*)((float*)&v846_.v898), v846_.v1022,
                               (float*)(v5 + 8224));
     v82 = *(float*)(v5 + 8264);
-    g_.v803 = v46;
-    v83 = (float*)&g_.v905[24 * g_.v947 - 8];
+    v809 = v46;
+    v83 = (float*)&v846_.v911[24 * v846_.v953 - 8];
     v84 = v83[4];
     v85 = v83[10];
     v86 = v83[16];
@@ -2534,7 +2500,7 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
       *(_QWORD*)(v92 + 8) = 1065353216;
       *(_QWORD*)(v87 + 4096) = v93 + 1;
       v94 = *(float*)(v5 + 8268);
-      v801 = v49;
+      v807 = v49;
       if (v89 != nullptr) {
         goto LABEL_21;
       }
@@ -2542,7 +2508,7 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
     else {
       LOBYTE(v93) = -1;
       v94 = *(float*)(v5 + 8268);
-      v801 = v49;
+      v807 = v49;
       if (v89 != nullptr) {
       LABEL_21:
         v95 = &v89[2 * v89[512]];
@@ -2558,99 +2524,100 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
           *((_BYTE*)v98 + 4) = v90;
           *((_BYTE*)v98 + 5) = 0;
           v98[1] = 1065353216;
-          v725 = v91[512];
-          v91[512] = v725 + 1;
+          v731 = v91[512];
+          v91[512] = v731 + 1;
           goto LABEL_26;
         }
       LABEL_25:
-        LOBYTE(v725) = -1;
+        LOBYTE(v731) = -1;
       LABEL_26:
-        g_.v891 = 0;
-        g_.v890 = 0;
-        g_.v889 = 0;
-        g_.v888 = 0;
-        g_.v887 = 0;
-        g_.v886 = 0;
-        g_.v885 = 0;
-        g_.v884 = 0;
-        g_.v883 = 0;
-        g_.v882 = 0;
-        g_.v880 = 0;
-        g_.v881 = 0;
-        g_.v878 = 0;
-        g_.v879 = 0;
-        g_.v876 = 0;
-        g_.v877 = 0;
-        g_.v874 = 0;
-        g_.v875 = 0;
-        g_.v872 = 0;
-        g_.v873 = 0;
-        g_.v870 = 0;
-        g_.v871 = 0;
-        g_.v869 = (__typeof__(g_.v869)){0};
-        g_.v867[1] = 0;
-        g_.v868 = 0;
-        g_.v867[0] = 0;
-        nerd_gyro_pointing_70ace0((void*)(&g_.v840), (__int64)&g_.v904, &g_.v948);
-        g_.v1016[0] = g_.v840;
-        g_.v1016[1] = g_.v841;
-        g_.v1025 = g_.v855;
-        g_.v1026 = g_.v856;
-        g_.v1031 = g_.v861;
-        g_.v1032 = g_.v862;
-        g_.v1017[1] = g_.v843;
-        g_.v1017[2] = g_.v844;
-        g_.v1017[0] = (unsigned int)g_.v842;
-        g_.v1017[3] = (unsigned int)g_.v845;
-        g_.v1024 = g_.v854;
-        g_.v1027 = g_.v857;
-        g_.v1017[4] = g_.v846;
-        g_.v1017[5] = g_.v847;
-        g_.v1034 = g_.v864;
-        g_.v1035 = g_.v865;
-        g_.v1036 = g_.v866;
-        g_.v1018 = (unsigned int)g_.v848;
-        g_.v1021 = g_.v851;
-        g_.v1028 = g_.v858;
-        g_.v1029 = g_.v859;
-        g_.v1019 = g_.v849;
-        g_.v1020 = g_.v850;
-        g_.v1030 = g_.v860;
-        g_.v1033 = g_.v863;
-        g_.v1022 = g_.v852;
-        g_.v1023 = g_.v853;
-        SdkRoutine_879f90_alt1(g_.v867, (_QWORD)g_.v1016, v5 + 8304);
-        v99 = *(float*)&g_.v929;
-        v100 = g_.v927;
-        if (g_.v927 != nullptr) {
-          v101 = &g_.v927[2 * g_.v927[512]];
-          *((_WORD*)v101 + 2) = (unsigned __int8)g_.v928;
+        v846_.v897 = 0;
+        v846_.v896 = 0;
+        v846_.v895 = 0;
+        v846_.v894 = 0;
+        v846_.v893 = 0;
+        v846_.v892 = 0;
+        v846_.v891 = 0;
+        v846_.v890 = 0;
+        v846_.v889 = 0;
+        v846_.v888 = 0;
+        v846_.v886 = 0;
+        v846_.v887 = 0;
+        v846_.v884 = 0;
+        v846_.v885 = 0;
+        v846_.v882 = 0;
+        v846_.v883 = 0;
+        v846_.v880 = 0;
+        v846_.v881 = 0;
+        v846_.v878 = 0;
+        v846_.v879 = 0;
+        v846_.v876 = 0;
+        v846_.v877 = 0;
+        v846_.v875 = (__typeof__(v846_.v875)){0};
+        v846_.v873[1] = 0;
+        v846_.v874 = 0;
+        v846_.v873[0] = 0;
+        nerd_gyro_pointing_70ace0((void*)(&v846_.v846), (__int64)&v846_.v910,
+                                  &v846_.v954);
+        v846_.v1022[0] = v846_.v846;
+        v846_.v1022[1] = v846_.v847;
+        v846_.v1031 = v846_.v861;
+        v846_.v1032 = v846_.v862;
+        v846_.v1037 = v846_.v867;
+        v846_.v1038 = v846_.v868;
+        v846_.v1023[1] = v846_.v849;
+        v846_.v1023[2] = v846_.v850;
+        v846_.v1023[0] = (unsigned int)v846_.v848;
+        v846_.v1023[3] = (unsigned int)v846_.v851;
+        v846_.v1030 = v846_.v860;
+        v846_.v1033 = v846_.v863;
+        v846_.v1023[4] = v846_.v852;
+        v846_.v1023[5] = v846_.v853;
+        v846_.v1040 = v846_.v870;
+        v846_.v1041 = v846_.v871;
+        v846_.v1042 = v846_.v872;
+        v846_.v1024 = (unsigned int)v846_.v854;
+        v846_.v1027 = v846_.v857;
+        v846_.v1034 = v846_.v864;
+        v846_.v1035 = v846_.v865;
+        v846_.v1025 = v846_.v855;
+        v846_.v1026 = v846_.v856;
+        v846_.v1036 = v846_.v866;
+        v846_.v1039 = v846_.v869;
+        v846_.v1028 = v846_.v858;
+        v846_.v1029 = v846_.v859;
+        SdkRoutine_879f90((void*)(v846_.v873), v846_.v1022, v5 + 8304);
+        v99 = *(float*)&v846_.v935;
+        v100 = v846_.v933;
+        if (v846_.v933 != nullptr) {
+          v101 = &v846_.v933[2 * v846_.v933[512]];
+          *((_WORD*)v101 + 2) = (unsigned __int8)v846_.v934;
           v102 = v100[512];
           v101[1] = 1065353216;
           v100[512] = v102 + 1;
-          v103 = *(float*)&g_.v932;
-          v104 = g_.v930;
-          if (g_.v930 != nullptr) {
+          v103 = *(float*)&v846_.v938;
+          v104 = v846_.v936;
+          if (v846_.v936 != nullptr) {
             goto LABEL_28;
           }
         }
         else {
           LOBYTE(v102) = -1;
-          v103 = *(float*)&g_.v932;
-          v104 = g_.v930;
-          if (g_.v930 != nullptr) {
+          v103 = *(float*)&v846_.v938;
+          v104 = v846_.v936;
+          if (v846_.v936 != nullptr) {
           LABEL_28:
             v105 = &v104[2 * v104[512]];
-            *((_WORD*)v105 + 2) = (unsigned __int8)g_.v931;
+            *((_WORD*)v105 + 2) = (unsigned __int8)v846_.v937;
             v106 = v104[512];
             v105[1] = 1065353216;
             v104[512] = v106 + 1;
-            v107 = *(float*)&g_.v935;
-            v108 = g_.v933;
-            if (g_.v933 != nullptr) {
+            v107 = *(float*)&v846_.v941;
+            v108 = v846_.v939;
+            if (v846_.v939 != nullptr) {
             LABEL_29:
               v109 = &v108[2 * v108[512]];
-              *((_WORD*)v109 + 2) = (unsigned __int8)g_.v934;
+              *((_WORD*)v109 + 2) = (unsigned __int8)v846_.v940;
               v109[1] = 1065353216;
               v110 = v108[512];
               v108[512] = v110 + 1;
@@ -2659,9 +2626,9 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
           LABEL_32:
             LOBYTE(v110) = -1;
           LABEL_33:
-            v111 = v734 / g_.v804;
-            v112 = v731 / g_.v804;
-            v113 = v728 / g_.v804;
+            v111 = v740 / v810;
+            v112 = v737 / v810;
+            v113 = v734 / v810;
             if (v100 != nullptr) {
               v114 = -0x1.0000000000000p+0f;
               v115 = v87 == 0;
@@ -2728,10 +2695,10 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
               v130 = v120 + v99;
               v131 = v122 + v107;
               if (v108 != nullptr) {
-                v132 = g_.v804;
+                v132 = v810;
                 v133 = -0x1.0000000000000p+0f;
                 if (v91 != nullptr) {
-                  v134 = v725;
+                  v134 = v731;
                 }
                 else {
                   v134 = 0;
@@ -2742,3673 +2709,4306 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
                 v135 = 0x1.0000000000000p+0f;
               }
               else {
-                v132 = g_.v804;
+                v132 = v810;
                 if (v91 == nullptr) {
                   v108 = nullptr;
                   v137 = -1;
                 LABEL_63:
-                  g_.v843 = v104;
-                  g_.v844 = v127;
-                  g_.v840 = v87;
-                  g_.v841 = v119;
-                  DWORDn(g_.v842, sizeof(g_.v842) / 4 - 1) = 0;
-                  DWORDn(g_.v845, sizeof(g_.v845) / 4 - 1) = 0;
-                  g_.v846 = v108;
-                  g_.v847 = v137;
-                  DWORDn(g_.v848, sizeof(g_.v848) / 4 - 1) = 0;
-                  v833_.v838 = 0;
-                  v833_.v839 = 0;
-                  v833_.v836 = 0;
-                  v833_.v837 = 0;
-                  v833_.v834 = 0;
-                  v833_.v835 = 0;
-                  v831_.v832 = 0;
-                  v833_.v833 = 0;
-                  v831_.v831 = 0;
-                  *(float*)&g_.v842 = v130 - (float)(v84 + v82);
-                  *(float*)&g_.v845 = v129 - v128;
-                  *(float*)&g_.v848 = v131 - (float)(v86 + v97);
-                  SdkRoutine_879fa0_alt1(v1037, (_QWORD)g_.v867,
-                                         (_QWORD)&g_.v840);
-                  qmemcpy(&v831_, v1037, sizeof(v831_));
-                  qmemcpy(&v833_, &v1037[2], sizeof(v833_));
-                  math_70b0c0((void*)((__int64)g_.v1016), (float*)&g_.v892, 0x0.0p+0f,
-                              0x0.0p+0f, 0x1.ea80000000000p+9f);
-                  v138 = *(float*)g_.v1017;
-                  v139 = g_.v1016[0];
-                  if (g_.v1016[0] != 0) {
-                    v140 = g_.v1016[0] + 16LL * *(_QWORD*)(g_.v1016[0] + 4096);
-                    *(_BYTE*)(v140 + 4) = g_.v1016[1];
-                    *(_BYTE*)(v140 + 5) = 0;
-                    *(float*)(v140 + 8) = -0x1.0000000000000p+0f;
-                    *(_DWORD*)(v140 + 12) = 0;
-                    v141 = *(_QWORD*)(v139 + 4096);
-                    *(_QWORD*)(v139 + 4096) = v141 + 1;
-                    v142 = *(float*)&v833_.v836;
-                    v143 = *(float*)&g_.v1017[3];
-                    v144 = v833_.v834;
-                    v145 = g_.v1017[1];
-                    if (v833_.v834 != 0) {
-                      v146 = v833_.v835;
-                      v147 = 0x1.0000000000000p+0f;
-                      if (g_.v1017[1] != 0) {
-                        v148 = g_.v1017[2];
-                        v149 = -0x1.0000000000000p+0f;
-                      }
-                      else {
-                        v148 = 0;
-                        v149 = 0x0.0p+0f;
-                      }
-                      goto LABEL_73;
+                  v846_.v849 = v104;
+                  v846_.v850 = v127;
+                  v846_.v846 = v87;
+                  v846_.v847 = v119;
+                  HIDWORD(v846_.v848) = 0;
+                  HIDWORD(v846_.v851) = 0;
+                  v846_.v852 = v108;
+                  v846_.v853 = v137;
+                  HIDWORD(v846_.v854) = 0;
+                  v839_.v844 = 0;
+                  v839_.v845 = 0;
+                  v839_.v842 = 0;
+                  v839_.v843 = 0;
+                  v839_.v840 = 0;
+                  v839_.v841 = 0;
+                  v837_.v838 = 0;
+                  v839_.v839 = 0;
+                  v837_.v837 = 0;
+                  *(float*)&v846_.v848 = v130 - (float)(v84 + v82);
+                  *(float*)&v846_.v851 = v129 - v128;
+                  *(float*)&v846_.v854 = v131 - (float)(v86 + v97);
+                  SdkRoutine_879fa0((void*)(&v837_.v837), v846_.v873,
+                                    &v846_.v846);
+                  v138 = 0x0.0p+0f;
+                  math_70b0c0((void*)((__int64)v846_.v1022),
+                              (float*)&v846_.v898, 0x0.0p+0f, 0x0.0p+0f,
+                              0x1.ea80000000000p+9f);
+                  v139 = *(float*)&v839_.v839;
+                  v140 = *(float*)v846_.v1023;
+                  v141 = v846_.v1022[0];
+                  if (v837_.v837 != 0) {
+                    v142 = v837_.v838;
+                    v143 = v761;
+                    v144 = 0x1.0000000000000p+0f;
+                    if (v846_.v1022[0] != 0) {
+                      v145 = v846_.v1022[1];
+                      v138 = -0x1.0000000000000p+0f;
                     }
+                    else {
+                      v145 = 0;
+                    }
+                    v141 = v837_.v837;
                   }
                   else {
-                    LOBYTE(v141) = -1;
-                    v142 = *(float*)&v833_.v836;
-                    v143 = *(float*)&g_.v1017[3];
-                    v145 = g_.v1017[1];
-                  }
-                  if (v145 == 0) {
-                    v144 = 0;
-                    LOBYTE(v151) = -1;
-                    v152 = *(float*)&v833_.v839;
-                    v153 = *(float*)&g_.v1018;
-                    v154 = v833_.v837;
-                    v155 = g_.v1017[4];
-                    if (v833_.v837 != 0) {
-                    LABEL_74:
-                      v156 = v833_.v838;
-                      v157 = 0x1.0000000000000p+0f;
-                      if (v155 != 0) {
-                        v158 = g_.v1017[5];
-                        v159 = -0x1.0000000000000p+0f;
-                      }
-                      else {
-                        v158 = 0;
-                        v159 = 0x0.0p+0f;
-                      }
-                      goto LABEL_80;
-                    }
-                  LABEL_78:
-                    if (v155 == 0) {
-                      v154 = 0;
-                      LOBYTE(v161) = -1;
-                      if (v139 != 0) {
-                      LABEL_81:
-                        v162 = v139 + 16LL * *(_QWORD*)(v139 + 4096);
-                        *(_BYTE*)(v162 + 4) = v141;
-                        *(_BYTE*)(v162 + 5) = 0;
-                        *(float*)(v162 + 8) = v132;
-                        *(_DWORD*)(v162 + 12) = 0;
-                        v163 = *(_QWORD*)(v139 + 4096);
-                        *(_QWORD*)(v139 + 4096) = v163 + 1;
-                        if (v144 != 0) {
-                          goto LABEL_82;
-                        }
-                        goto LABEL_92;
-                      }
-                    LABEL_91:
-                      LOBYTE(v163) = -1;
-                      if (v144 != 0) {
-                      LABEL_82:
-                        v164 = v144 + 16LL * *(_QWORD*)(v144 + 4096);
-                        *(_BYTE*)(v164 + 4) = v151;
-                        *(_BYTE*)(v164 + 5) = 0;
-                        *(float*)(v164 + 8) = v132;
-                        *(_DWORD*)(v164 + 12) = 0;
-                        v165 = *(_QWORD*)(v144 + 4096);
-                        *(_QWORD*)(v144 + 4096) = v165 + 1;
-                        if (v154 != 0) {
-                          goto LABEL_83;
-                        }
-                        goto LABEL_93;
-                      }
-                    LABEL_92:
-                      LOBYTE(v165) = -1;
-                      if (v154 != 0) {
-                      LABEL_83:
-                        v166 = v154 + 16LL * *(_QWORD*)(v154 + 4096);
-                        *(_BYTE*)(v166 + 4) = v161;
-                        *(_BYTE*)(v166 + 5) = 0;
-                        *(float*)(v166 + 8) = v132;
-                        *(_DWORD*)(v166 + 12) = 0;
-                        v167 = *(_QWORD*)(v154 + 4096);
-                        *(_QWORD*)(v154 + 4096) = v167 + 1;
-                        if (v63 != 0) {
-                          goto LABEL_84;
-                        }
-                        goto LABEL_94;
-                      }
-                    LABEL_93:
-                      LOBYTE(v167) = -1;
-                      if (v63 != 0) {
-                      LABEL_84:
-                        v168 = v139 == 0;
-                        v169 = 0x1.0000000000000p+0f;
-                        v139 = v63;
-                        if (v168) {
-                          v170 = 0;
+                    v143 = v761;
+                    if (v846_.v1022[0] == 0) {
+                      LOBYTE(v147) = -1;
+                      v148 = *(float*)&v839_.v842;
+                      v149 = *(float*)&v846_.v1023[3];
+                      v150 = v839_.v840;
+                      v151 = v846_.v1023[1];
+                      if (v839_.v840 != 0) {
+                      LABEL_71:
+                        v152 = v839_.v841;
+                        v153 = 0x1.0000000000000p+0f;
+                        if (v151 != 0) {
+                          v154 = v846_.v1023[2];
+                          v155 = -0x1.0000000000000p+0f;
                         }
                         else {
-                          v170 = v163;
+                          v154 = 0;
+                          v155 = 0x0.0p+0f;
                         }
-                        LOBYTE(v163) = v720;
-                        if (v168) {
-                          v169 = 0x0.0p+0f;
-                        }
-                        goto LABEL_96;
+                        goto LABEL_79;
                       }
-                    LABEL_94:
-                      if (v139 == 0) {
-                        LOBYTE(v172) = -1;
-                        v173 = v739;
-                        v174 = v142 - v143;
-                        v175 = 0x0.0p+0f - v138;
-                        v176 = v152 - v153;
-                        if (v739 != 0) {
-                        LABEL_97:
-                          v177 = v144 == 0;
-                          v144 = v173;
-                          v178 = v722;
-                          v179 = 0x1.0000000000000p+0f;
-                          if (v177) {
-                            v180 = 0;
+                    LABEL_77:
+                      if (v151 == 0) {
+                        v150 = 0;
+                        LOBYTE(v157) = -1;
+                        v158 = *(float*)&v839_.v845;
+                        v159 = *(float*)&v846_.v1024;
+                        v160 = v839_.v843;
+                        v161 = v846_.v1023[4];
+                        if (v839_.v843 != 0) {
+                        LABEL_80:
+                          v162 = v839_.v844;
+                          v163 = 0x1.0000000000000p+0f;
+                          if (v161 != 0) {
+                            v164 = v846_.v1023[5];
+                            v165 = -0x1.0000000000000p+0f;
                           }
                           else {
-                            v180 = v165;
+                            v164 = 0;
+                            v165 = 0x0.0p+0f;
                           }
-                          if (v177) {
-                            v179 = 0x0.0p+0f;
-                          }
-                          goto LABEL_106;
+                          goto LABEL_86;
                         }
-                      LABEL_104:
-                        if (v144 == 0) {
-                          LOBYTE(v182) = -1;
-                        LABEL_107:
-                          v183 = v132 * v175;
-                          v184 = v749 + v741;
-                          v185 = v752 + v743;
-                          v186 = v746 + v737;
-                          v187 = v132 * v174;
-                          v188 = v132 * v176;
-                          if (v755 != 0) {
-                            v189 = v154 == 0;
-                            v154 = v755;
-                            v190 = v724;
-                            v191 = 0x1.0000000000000p+0f;
-                            if (v189) {
-                              v192 = 0;
+                      LABEL_84:
+                        if (v161 == 0) {
+                          v160 = 0;
+                          LOBYTE(v167) = -1;
+                          if (v141 != 0) {
+                          LABEL_87:
+                            v168 = v141 + 16LL * *(_QWORD*)(v141 + 4096);
+                            *(_BYTE*)(v168 + 4) = v147;
+                            *(_BYTE*)(v168 + 5) = 0;
+                            *(float*)(v168 + 8) = v132;
+                            *(_DWORD*)(v168 + 12) = 0;
+                            v169 = *(_QWORD*)(v141 + 4096);
+                            *(_QWORD*)(v141 + 4096) = v169 + 1;
+                            if (v150 != 0) {
+                              goto LABEL_88;
+                            }
+                            goto LABEL_98;
+                          }
+                        LABEL_97:
+                          LOBYTE(v169) = -1;
+                          if (v150 != 0) {
+                          LABEL_88:
+                            v170 = v150 + 16LL * *(_QWORD*)(v150 + 4096);
+                            *(_BYTE*)(v170 + 4) = v157;
+                            *(_BYTE*)(v170 + 5) = 0;
+                            *(float*)(v170 + 8) = v132;
+                            *(_DWORD*)(v170 + 12) = 0;
+                            v171 = *(_QWORD*)(v150 + 4096);
+                            *(_QWORD*)(v150 + 4096) = v171 + 1;
+                            if (v160 != 0) {
+                              goto LABEL_89;
+                            }
+                            goto LABEL_99;
+                          }
+                        LABEL_98:
+                          LOBYTE(v171) = -1;
+                          if (v160 != 0) {
+                          LABEL_89:
+                            v172 = v160 + 16LL * *(_QWORD*)(v160 + 4096);
+                            *(_BYTE*)(v172 + 4) = v167;
+                            *(_BYTE*)(v172 + 5) = 0;
+                            *(float*)(v172 + 8) = v132;
+                            *(_DWORD*)(v172 + 12) = 0;
+                            v173 = *(_QWORD*)(v160 + 4096);
+                            *(_QWORD*)(v160 + 4096) = v173 + 1;
+                            if (v63 != 0) {
+                              goto LABEL_90;
+                            }
+                            goto LABEL_100;
+                          }
+                        LABEL_99:
+                          LOBYTE(v173) = -1;
+                          if (v63 != 0) {
+                          LABEL_90:
+                            v174 = v141 == 0;
+                            v175 = 0x1.0000000000000p+0f;
+                            v141 = v63;
+                            if (v174) {
+                              v176 = 0;
                             }
                             else {
-                              v192 = v167;
+                              v176 = v169;
                             }
-                            if (v189) {
-                              v191 = 0x0.0p+0f;
+                            LOBYTE(v169) = v726;
+                            if (v174) {
+                              v175 = 0x0.0p+0f;
                             }
+                            goto LABEL_102;
                           }
-                          else {
-                            if (v154 == 0) {
-                              LOBYTE(v194) = -1;
-                            LABEL_117:
-                              *(float*)(v5 + 8184) = v185 + v183;
-                              *(float*)(v5 + 8188) = v184 + v187;
-                              *(float*)(v5 + 0x2000) = v186 + v188;
-                              if (v139 != 0) {
-                                v195 = v139 + 16LL * *(_QWORD*)(v139 + 4096);
-                                *(_BYTE*)(v195 + 4) = v172;
-                                *(_BYTE*)(v195 + 5) = 0;
-                                v196 = *(_QWORD*)(v139 + 4096);
-                                *(_QWORD*)(v195 + 8) = 1065353216;
-                                *(_QWORD*)(v139 + 4096) = v196 + 1;
-                                v197 = *(float*)(v5 + 8188);
-                                v198 = (__int64*)(v5 + 8200);
-                                if (v144 != 0) {
-                                  goto LABEL_119;
+                        LABEL_100:
+                          if (v141 == 0) {
+                            LOBYTE(v178) = -1;
+                            v179 = v745;
+                            v180 = v148 - v149;
+                            v181 = v139 - v140;
+                            v182 = v158 - v159;
+                            if (v745 != 0) {
+                            LABEL_103:
+                              v183 = v150 == 0;
+                              v150 = v179;
+                              v184 = v728;
+                              v185 = 0x1.0000000000000p+0f;
+                              if (v183) {
+                                v186 = 0;
+                              }
+                              else {
+                                v186 = v171;
+                              }
+                              if (v183) {
+                                v185 = 0x0.0p+0f;
+                              }
+                              goto LABEL_112;
+                            }
+                          LABEL_110:
+                            if (v150 == 0) {
+                              LOBYTE(v188) = -1;
+                            LABEL_113:
+                              v189 = v132 * v181;
+                              v190 = v755 + v747;
+                              v191 = v758 + v749;
+                              v192 = v752 + v743;
+                              v193 = v132 * v180;
+                              v194 = v132 * v182;
+                              if (v143 != 0) {
+                                v195 = v160 == 0;
+                                v160 = v143;
+                                v196 = v730;
+                                v197 = 0x1.0000000000000p+0f;
+                                if (v195) {
+                                  v198 = 0;
+                                }
+                                else {
+                                  v198 = v173;
+                                }
+                                if (v195) {
+                                  v197 = 0x0.0p+0f;
                                 }
                               }
                               else {
-                                v196 = -1;
-                                v197 = v184 + v187;
-                                v198 = (__int64*)(v5 + 8200);
-                                if (v144 != 0) {
-                                LABEL_119:
-                                  v199 = v144 + 16LL * *(_QWORD*)(v144 + 4096);
-                                  *(_BYTE*)(v199 + 4) = v182;
-                                  *(_BYTE*)(v199 + 5) = 0;
-                                  *(_QWORD*)(v199 + 8) = 1065353216;
-                                  v200 = *(_QWORD*)(v144 + 4096);
-                                  *(_QWORD*)(v144 + 4096) = v200 + 1;
-                                  v201 = *(float*)(v5 + 0x2000);
-                                  v202 = v34 * v34;
-                                  v203 = &g_.v950;
-                                  if (v154 != 0) {
-                                  LABEL_120:
-                                    v204 =
-                                        v154 + 16LL * *(_QWORD*)(v154 + 4096);
-                                    *(_BYTE*)(v204 + 4) = v194;
-                                    *(_BYTE*)(v204 + 5) = 0;
-                                    *(_QWORD*)(v204 + 8) = 1065353216;
-                                    v205 = *(_QWORD*)(v154 + 4096);
-                                    *(_QWORD*)(v154 + 4096) = v205 + 1;
-                                  LABEL_124:
-                                    v820_.v820 = v139;
-                                    v820_.v821 = v196;
-                                    v820_.v823 = v144;
-                                    v820_.v824 = v200;
-                                    v206 = v43 / v202;
-                                    v207 = *v198;
-                                    v208 = v198[1];
-                                    v820_.v827 = v154;
-                                    v820_.v828 = v205;
-                                    v209 = 0;
-                                    DWORDn(v820_.v822,
-                                           sizeof(v820_.v822) / 4 - 1) = 0;
-                                    v820_.v826 = 0;
-                                    v820_.v830 = 0;
-                                    v814_.v818 = 0x0.0p+0f;
-                                    v814_.v816 = 0;
-                                    v814_.v817 = 0;
-                                    v814_.v814 = 0;
-                                    v814_.v815 = 0;
-                                    v210 = v784 / v202;
-                                    v820_.v825 = (float)(v184 + v187) - v197;
-                                    *(float*)&v820_.v822 =
-                                        (float)(v185 + v183) -
-                                        (float)(v185 + v183);
-                                    g_.v819[0] = v207;
-                                    v211 = v198[2];
-                                    v820_.v829 = (float)(v186 + v188) - v201;
-                                    g_.v1035 = 0;
-                                    g_.v1036 = 0;
-                                    g_.v1033 = 0;
-                                    g_.v1034 = 0;
-                                    g_.v1031 = 0;
-                                    g_.v1032 = 0;
-                                    g_.v1029 = 0;
-                                    g_.v1030 = 0;
-                                    g_.v1027 = 0;
-                                    g_.v1028 = 0;
-                                    g_.v1025 = 0;
-                                    g_.v1026 = 0;
-                                    g_.v1023 = 0;
-                                    g_.v1024 = 0;
-                                    g_.v1021 = 0;
-                                    g_.v1022 = 0;
-                                    g_.v1019 = 0;
-                                    g_.v1020 = 0;
-                                    g_.v1018 = 0;
-                                    g_.v1016[1] = 0;
-                                    memset(g_.v1017, 0, sizeof(g_.v1017));
-                                    g_.v1016[0] = 0;
-                                    g_.v819[1] = v208;
-                                    g_.v819[2] = v211;
-                                    v212 = v782 / v202;
-                                    v213 = v778;
-                                    v779 = v763 / v202;
-                                    v214 = v213 / v202;
-                                    v215 = v775;
-                                    v776 = v761 / v202;
-                                    v783 = v759 / v202;
-                                    v216 = v215 / v202;
-                                    v217 = v773;
-                                    v774 = v764 / v202;
-                                    v218 = v217 / v202;
-                                    v219 = v786 / v202;
-                                    v220 = v771 / v202;
-                                    v221 = v789 / v202;
-                                    v785 = v757 / v202;
-                                    v222 = v769 / v202;
-                                    v223 = v793 / v202;
-                                    v224 = v768 / v202;
-                                    v225 = v766 / v202;
-                                    do {
-                                      v252 = g_.v1008;
-                                      if (g_.v1008 != 0) {
-                                        v253 = 16 * g_.v1008 - 16;
-                                        if ((~(_BYTE)v253 & 0x70) != 0) {
-                                          v255 = -(
-                                              __int64)(((unsigned __int8)((unsigned int)
-                                                                              v253 >>
-                                                                          4) +
-                                                        1) &
-                                                       7);
-                                          v254 = &g_.v971;
-                                          do {
-                                            *(_DWORD*)v254 = 0;
-                                            v254 += 2;
-                                            v256 = __CFADD__(v255++, 1);
-                                          } while (!v256);
+                                if (v160 == 0) {
+                                  LOBYTE(v200) = -1;
+                                LABEL_123:
+                                  *(float*)(v5 + 8184) = v191 + v189;
+                                  *(float*)(v5 + 8188) = v190 + v193;
+                                  *(float*)(v5 + 0x2000) = v192 + v194;
+                                  if (v141 != 0) {
+                                    v201 =
+                                        v141 + 16LL * *(_QWORD*)(v141 + 4096);
+                                    *(_BYTE*)(v201 + 4) = v178;
+                                    *(_BYTE*)(v201 + 5) = 0;
+                                    v202 = *(_QWORD*)(v141 + 4096);
+                                    *(_QWORD*)(v201 + 8) = 1065353216;
+                                    *(_QWORD*)(v141 + 4096) = v202 + 1;
+                                    v203 = *(float*)(v5 + 8188);
+                                    v204 = (__int64*)(v5 + 8200);
+                                    if (v150 != 0) {
+                                      goto LABEL_125;
+                                    }
+                                  }
+                                  else {
+                                    v202 = -1;
+                                    v203 = v190 + v193;
+                                    v204 = (__int64*)(v5 + 8200);
+                                    if (v150 != 0) {
+                                    LABEL_125:
+                                      v205 =
+                                          v150 + 16LL * *(_QWORD*)(v150 + 4096);
+                                      *(_BYTE*)(v205 + 4) = v188;
+                                      *(_BYTE*)(v205 + 5) = 0;
+                                      *(_QWORD*)(v205 + 8) = 1065353216;
+                                      v206 = *(_QWORD*)(v150 + 4096);
+                                      *(_QWORD*)(v150 + 4096) = v206 + 1;
+                                      v207 = *(float*)(v5 + 0x2000);
+                                      v208 = v34 * v34;
+                                      v209 = &v846_.v956;
+                                      if (v160 != 0) {
+                                      LABEL_126:
+                                        v210 = v160 +
+                                               16LL * *(_QWORD*)(v160 + 4096);
+                                        *(_BYTE*)(v210 + 4) = v200;
+                                        *(_BYTE*)(v210 + 5) = 0;
+                                        *(_QWORD*)(v210 + 8) = 1065353216;
+                                        v211 = *(_QWORD*)(v160 + 4096);
+                                        *(_QWORD*)(v160 + 4096) = v211 + 1;
+                                      LABEL_130:
+                                        v826_.v826 = v141;
+                                        v826_.v827 = v202;
+                                        v826_.v829 = v150;
+                                        v826_.v830 = v206;
+                                        v212 = v43 / v208;
+                                        v213 = *v204;
+                                        v214 = v204[1];
+                                        v826_.v833 = v160;
+                                        v826_.v834 = v211;
+                                        v215 = 0;
+                                        HIDWORD(v826_.v828) = 0;
+                                        v826_.v832 = 0;
+                                        v826_.v836 = 0;
+                                        v820_.v824 = 0x0.0p+0f;
+                                        v820_.v822 = 0;
+                                        v820_.v823 = 0;
+                                        v820_.v820 = 0;
+                                        v820_.v821 = 0;
+                                        v216 = v790 / v208;
+                                        v826_.v831 =
+                                            (float)(v190 + v193) - v203;
+                                        *(float*)&v826_.v828 =
+                                            (float)(v191 + v189) -
+                                            (float)(v191 + v189);
+                                        v825[0] = v213;
+                                        v217 = v204[2];
+                                        v826_.v835 =
+                                            (float)(v192 + v194) - v207;
+                                        v846_.v1041 = 0;
+                                        v846_.v1042 = 0;
+                                        v846_.v1039 = 0;
+                                        v846_.v1040 = 0;
+                                        v846_.v1037 = 0;
+                                        v846_.v1038 = 0;
+                                        v846_.v1035 = 0;
+                                        v846_.v1036 = 0;
+                                        v846_.v1033 = 0;
+                                        v846_.v1034 = 0;
+                                        v846_.v1031 = 0;
+                                        v846_.v1032 = 0;
+                                        v846_.v1029 = 0;
+                                        v846_.v1030 = 0;
+                                        v846_.v1027 = 0;
+                                        v846_.v1028 = 0;
+                                        v846_.v1025 = 0;
+                                        v846_.v1026 = 0;
+                                        v846_.v1024 = 0;
+                                        v846_.v1022[1] = 0;
+                                        memset(v846_.v1023, 0,
+                                               sizeof(v846_.v1023));
+                                        v846_.v1022[0] = 0;
+                                        v825[1] = v214;
+                                        v825[2] = v217;
+                                        v218 = v788 / v208;
+                                        v219 = v784;
+                                        v785 = v769 / v208;
+                                        v220 = v219 / v208;
+                                        v221 = v781;
+                                        v782 = v767 / v208;
+                                        v789 = v765 / v208;
+                                        v222 = v221 / v208;
+                                        v223 = v779;
+                                        v780 = v770 / v208;
+                                        v224 = v223 / v208;
+                                        v225 = v792 / v208;
+                                        v226 = v777 / v208;
+                                        v227 = v795 / v208;
+                                        v791 = v763 / v208;
+                                        v228 = v775 / v208;
+                                        v229 = v799 / v208;
+                                        v230 = v774 / v208;
+                                        v231 = v772 / v208;
+                                        do {
+                                          v258 = v846_.v1014;
+                                          if (v846_.v1014 != 0) {
+                                            v259 = 16 * v846_.v1014 - 16;
+                                            if ((~(_BYTE)v259 & 0x70) != 0) {
+                                              v261 = -(
+                                                  __int64)(((unsigned __int8)((unsigned int)
+                                                                                  v259 >>
+                                                                              4) +
+                                                            1) &
+                                                           7);
+                                              v260 = &v846_.v977;
+                                              do {
+                                                *(_DWORD*)v260 = 0;
+                                                v260 += 2;
+                                                v262 = __CFADD__(v261++, 1);
+                                              } while (!v262);
+                                            }
+                                            else {
+                                              v260 = &v846_.v977;
+                                            }
+                                            if (v259 >= 0x70) {
+                                              v263 = &v846_.v977 + 2 * v258;
+                                              do {
+                                                *(_DWORD*)v260 = 0;
+                                                *((_DWORD*)v260 + 4) = 0;
+                                                *((_DWORD*)v260 + 8) = 0;
+                                                *((_DWORD*)v260 + 12) = 0;
+                                                *((_DWORD*)v260 + 16) = 0;
+                                                *((_DWORD*)v260 + 20) = 0;
+                                                *((_DWORD*)v260 + 24) = 0;
+                                                *((_DWORD*)v260 + 28) = 0;
+                                                v260 += 16;
+                                              } while (v260 != v263);
+                                            }
+                                          }
+                                          v264 = &v826_.v826 + 3 * v215;
+                                          if (*v264 != 0) {
+                                            *(_DWORD*)(*v264 + 16 * v264[1]) =
+                                                1065353216;
+                                          }
+                                          if (v846_.v1014 != 0) {
+                                            v265 = (float*)(&v846_.v977 +
+                                                            2 * v846_.v1014);
+                                            v266 = 16 * v846_.v1014 - 16;
+                                            if ((~(_BYTE)v266 & 0x70) != 0) {
+                                              v267 = -(
+                                                  __int64)(((unsigned __int8)((unsigned int)
+                                                                                  v266 >>
+                                                                              4) +
+                                                            1) &
+                                                           7);
+                                              do {
+                                                v268 = *(v265 - 4);
+                                                v265 -= 4;
+                                                v262 = __CFADD__(v267++, 1);
+                                                *((float*)&v846_.v977 +
+                                                  4 * *((unsigned __int8*)v265 +
+                                                        4)) =
+                                                    *((float*)&v846_.v977 +
+                                                      4 * *((unsigned __int8*)
+                                                                v265 +
+                                                            4)) +
+                                                    (float)(v265[2] * v268);
+                                                *((float*)&v846_.v977 +
+                                                  4 * *((unsigned __int8*)v265 +
+                                                        5)) =
+                                                    *((float*)&v846_.v977 +
+                                                      4 * *((unsigned __int8*)
+                                                                v265 +
+                                                            5)) +
+                                                    (float)(v265[3] * v268);
+                                              } while (!v262);
+                                            }
+                                            if (v266 >= 0x70) {
+                                              v269 = v265 - 32;
+                                              do {
+                                                v270 = v269[28];
+                                                *((float*)&v846_.v977 +
+                                                  4 * *((unsigned __int8*)v269 +
+                                                        116)) =
+                                                    *((float*)&v846_.v977 +
+                                                      4 * *((unsigned __int8*)
+                                                                v269 +
+                                                            116)) +
+                                                    (float)(v269[30] * v270);
+                                                *((float*)&v846_.v977 +
+                                                  4 * *((unsigned __int8*)v269 +
+                                                        117)) =
+                                                    *((float*)&v846_.v977 +
+                                                      4 * *((unsigned __int8*)
+                                                                v269 +
+                                                            117)) +
+                                                    (float)(v269[31] * v270);
+                                                v271 = v269[24];
+                                                *((float*)&v846_.v977 +
+                                                  4 * *((unsigned __int8*)v269 +
+                                                        100)) =
+                                                    *((float*)&v846_.v977 +
+                                                      4 * *((unsigned __int8*)
+                                                                v269 +
+                                                            100)) +
+                                                    (float)(v269[26] * v271);
+                                                *((float*)&v846_.v977 +
+                                                  4 * *((unsigned __int8*)v269 +
+                                                        101)) =
+                                                    *((float*)&v846_.v977 +
+                                                      4 * *((unsigned __int8*)
+                                                                v269 +
+                                                            101)) +
+                                                    (float)(v269[27] * v271);
+                                                v272 = v269[20];
+                                                *((float*)&v846_.v977 +
+                                                  4 * *((unsigned __int8*)v269 +
+                                                        84)) =
+                                                    *((float*)&v846_.v977 +
+                                                      4 * *((unsigned __int8*)
+                                                                v269 +
+                                                            84)) +
+                                                    (float)(v269[22] * v272);
+                                                *((float*)&v846_.v977 +
+                                                  4 * *((unsigned __int8*)v269 +
+                                                        85)) =
+                                                    *((float*)&v846_.v977 +
+                                                      4 * *((unsigned __int8*)
+                                                                v269 +
+                                                            85)) +
+                                                    (float)(v269[23] * v272);
+                                                v273 = v269[16];
+                                                *((float*)&v846_.v977 +
+                                                  4 * *((unsigned __int8*)v269 +
+                                                        68)) =
+                                                    *((float*)&v846_.v977 +
+                                                      4 * *((unsigned __int8*)
+                                                                v269 +
+                                                            68)) +
+                                                    (float)(v269[18] * v273);
+                                                *((float*)&v846_.v977 +
+                                                  4 * *((unsigned __int8*)v269 +
+                                                        69)) =
+                                                    *((float*)&v846_.v977 +
+                                                      4 * *((unsigned __int8*)
+                                                                v269 +
+                                                            69)) +
+                                                    (float)(v269[19] * v273);
+                                                v274 = v269[12];
+                                                *((float*)&v846_.v977 +
+                                                  4 * *((unsigned __int8*)v269 +
+                                                        52)) =
+                                                    *((float*)&v846_.v977 +
+                                                      4 * *((unsigned __int8*)
+                                                                v269 +
+                                                            52)) +
+                                                    (float)(v269[14] * v274);
+                                                *((float*)&v846_.v977 +
+                                                  4 * *((unsigned __int8*)v269 +
+                                                        53)) =
+                                                    *((float*)&v846_.v977 +
+                                                      4 * *((unsigned __int8*)
+                                                                v269 +
+                                                            53)) +
+                                                    (float)(v269[15] * v274);
+                                                v275 = v269[8];
+                                                *((float*)&v846_.v977 +
+                                                  4 * *((unsigned __int8*)v269 +
+                                                        36)) =
+                                                    *((float*)&v846_.v977 +
+                                                      4 * *((unsigned __int8*)
+                                                                v269 +
+                                                            36)) +
+                                                    (float)(v269[10] * v275);
+                                                *((float*)&v846_.v977 +
+                                                  4 * *((unsigned __int8*)v269 +
+                                                        37)) =
+                                                    *((float*)&v846_.v977 +
+                                                      4 * *((unsigned __int8*)
+                                                                v269 +
+                                                            37)) +
+                                                    (float)(v269[11] * v275);
+                                                v276 = v269[4];
+                                                *((float*)&v846_.v977 +
+                                                  4 * *((unsigned __int8*)v269 +
+                                                        20)) =
+                                                    *((float*)&v846_.v977 +
+                                                      4 * *((unsigned __int8*)
+                                                                v269 +
+                                                            20)) +
+                                                    (float)(v269[6] * v276);
+                                                *((float*)&v846_.v977 +
+                                                  4 * *((unsigned __int8*)v269 +
+                                                        21)) =
+                                                    *((float*)&v846_.v977 +
+                                                      4 * *((unsigned __int8*)
+                                                                v269 +
+                                                            21)) +
+                                                    (float)(v269[7] * v276);
+                                                v277 = *v269;
+                                                *((float*)&v846_.v977 +
+                                                  4 * *((unsigned __int8*)v269 +
+                                                        4)) =
+                                                    *((float*)&v846_.v977 +
+                                                      4 * *((unsigned __int8*)
+                                                                v269 +
+                                                            4)) +
+                                                    (float)(v269[2] * *v269);
+                                                *((float*)&v846_.v977 +
+                                                  4 * *((unsigned __int8*)v269 +
+                                                        5)) =
+                                                    *((float*)&v846_.v977 +
+                                                      4 * *((unsigned __int8*)
+                                                                v269 +
+                                                            5)) +
+                                                    (float)(v269[3] * v277);
+                                                v115 =
+                                                    v269 == (float*)&v846_.v977;
+                                                v269 -= 32;
+                                              } while (!v115);
+                                            }
+                                          }
+                                          v232 = v846_.v936[2 * v846_.v937];
+                                          v233 =
+                                              (_DWORD*)&v820_.v820 + 3 * v215;
+                                          v234 = v846_.v939[2 * v846_.v940];
+                                          v235 = *(_QWORD*)v846_.v911;
+                                          v236 = v846_.v910;
+                                          *(_DWORD*)v233 =
+                                              v846_.v933[2 * v846_.v934];
+                                          v233[1] = v232;
+                                          v237 = *(_DWORD*)(v236 + 16 * v235);
+                                          v238 = *(_QWORD*)&v846_.v911[24];
+                                          v239 = *(_QWORD*)&v846_.v911[16];
+                                          v233[2] = v234;
+                                          v240 = *(_DWORD*)(v239 + 16 * v238);
+                                          v241 =
+                                              *(_DWORD*)(*(_QWORD*)&v846_
+                                                              .v911[40] +
+                                                         16LL * *(_QWORD*)&v846_
+                                                                     .v911[48]);
+                                          v242 =
+                                              *(_DWORD*)(*(_QWORD*)&v846_
+                                                              .v911[64] +
+                                                         16LL * *(_QWORD*)&v846_
+                                                                     .v911[72]);
+                                          v243 =
+                                              *(_DWORD*)(*(_QWORD*)&v846_
+                                                              .v911[88] +
+                                                         16LL * *(_QWORD*)&v846_
+                                                                     .v911[96]);
+                                          v244 = *(
+                                              _DWORD*)(*(_QWORD*)&v846_
+                                                            .v911[112] +
+                                                       16LL * *(_QWORD*)&v846_
+                                                                   .v911[120]);
+                                          v245 = *(
+                                              _DWORD*)(*(_QWORD*)&v846_
+                                                            .v911[136] +
+                                                       16LL * *(_QWORD*)&v846_
+                                                                   .v911[144]);
+                                          v246 = *(
+                                              _DWORD*)(*(_QWORD*)&v846_
+                                                            .v911[160] +
+                                                       16LL * *(_QWORD*)&v846_
+                                                                   .v911[168]);
+                                          v247 = v846_.v912[2 * v846_.v913];
+                                          v248 = *(_DWORD*)(v846_.v915 +
+                                                            16 * v846_.v916);
+                                          v249 = *(_DWORD*)(v846_.v917 +
+                                                            16 * v846_.v918);
+                                          v250 = *(_DWORD*)(v846_.v919 +
+                                                            16 * v846_.v920);
+                                          v251 = *(_DWORD*)(v846_.v921 +
+                                                            16 * v846_.v922);
+                                          v252 = *(_DWORD*)(v846_.v923 +
+                                                            16 * v846_.v924);
+                                          v253 = *(_DWORD*)(v846_.v925 +
+                                                            16 * v846_.v926);
+                                          v254 = *(_DWORD*)(v846_.v927 +
+                                                            16 * v846_.v928);
+                                          v255 = *(_DWORD*)(v846_.v929 +
+                                                            16 * v846_.v930);
+                                          v256 = *(_DWORD*)(v846_.v931 +
+                                                            16 * v846_.v932);
+                                          v257 = &v846_.v1022[9 * v215++];
+                                          *(_DWORD*)v257 = v237;
+                                          *((_DWORD*)v257 + 1) = v240;
+                                          *((_DWORD*)v257 + 2) = v241;
+                                          *((_DWORD*)v257 + 3) = v242;
+                                          *((_DWORD*)v257 + 4) = v243;
+                                          *((_DWORD*)v257 + 5) = v244;
+                                          *((_DWORD*)v257 + 6) = v245;
+                                          *((_DWORD*)v257 + 7) = v246;
+                                          *((_DWORD*)v257 + 8) = v247;
+                                          *((_DWORD*)v257 + 9) = v248;
+                                          *((_DWORD*)v257 + 10) = v249;
+                                          *((_DWORD*)v257 + 11) = v250;
+                                          *((_DWORD*)v257 + 12) = v251;
+                                          *((_DWORD*)v257 + 13) = v252;
+                                          *((_DWORD*)v257 + 14) = v253;
+                                          *((_DWORD*)v257 + 15) = v254;
+                                          *((_DWORD*)v257 + 16) = v255;
+                                          *((_DWORD*)v257 + 17) = v256;
+                                        } while (v215 != 3);
+                                        v278 = v220 * 0x1.3880000000000p+13f;
+                                        v279 = v224 * 0x1.3880000000000p+13f;
+                                        v280 = v228 * 0x1.3880000000000p+13f;
+                                        v281 = v226 * 0x1.3880000000000p+13f;
+                                        v282 = v230 * 0x1.3880000000000p+13f;
+                                        v283 = v231 * 0x1.3880000000000p+13f;
+                                        v284 =
+                                            (float)((float)((float)(*(float*)&v820_
+                                                                         .v820 *
+                                                                    (float)(v216 *
+                                                                            0x1.3880000000000p+13f)) +
+                                                            0x0.0p+0f) +
+                                                    (float)(*((float*)&v820_
+                                                                  .v820 +
+                                                              1) *
+                                                            (float)(v222 *
+                                                                    0x1.3880000000000p+13f))) +
+                                            (float)(*(float*)&v820_.v821 *
+                                                    v280);
+                                        v285 =
+                                            (float)((float)((float)(*((float*)&v820_
+                                                                          .v821 +
+                                                                      1) *
+                                                                    (float)(v216 *
+                                                                            0x1.3880000000000p+13f)) +
+                                                            0x0.0p+0f) +
+                                                    (float)(*(float*)&v820_
+                                                                 .v822 *
+                                                            (float)(v222 *
+                                                                    0x1.3880000000000p+13f))) +
+                                            (float)(*((float*)&v820_.v822 + 1) *
+                                                    v280);
+                                        v286 =
+                                            (float)((float)((float)(*(float*)&v820_
+                                                                         .v823 *
+                                                                    (float)(v216 *
+                                                                            0x1.3880000000000p+13f)) +
+                                                            0x0.0p+0f) +
+                                                    (float)(*((float*)&v820_
+                                                                  .v823 +
+                                                              1) *
+                                                            (float)(v222 *
+                                                                    0x1.3880000000000p+13f))) +
+                                            (float)(v820_.v824 * v280);
+                                        v287 =
+                                            (float)((float)(*(float*)&v820_
+                                                                 .v820 *
+                                                            v278) +
+                                                    0x0.0p+0f) +
+                                            (float)(*((float*)&v820_.v820 + 1) *
+                                                    v281);
+                                        v288 = (float)((float)(*((float*)&v820_
+                                                                     .v821 +
+                                                                 1) *
+                                                               v278) +
+                                                       0x0.0p+0f) +
+                                               (float)(*(float*)&v820_.v822 *
+                                                       v281);
+                                        v289 =
+                                            (float)((float)(*(float*)&v820_
+                                                                 .v823 *
+                                                            v278) +
+                                                    0x0.0p+0f) +
+                                            (float)(*((float*)&v820_.v823 + 1) *
+                                                    v281);
+                                        v290 =
+                                            (float)((float)((float)(*(float*)&v820_
+                                                                         .v820 *
+                                                                    (float)(v218 *
+                                                                            0x1.3880000000000p+13f)) +
+                                                            0x0.0p+0f) +
+                                                    (float)(*((float*)&v820_
+                                                                  .v820 +
+                                                              1) *
+                                                            v279)) +
+                                            (float)(*(float*)&v820_.v821 *
+                                                    v282);
+                                        v291 =
+                                            (float)((float)((float)(*((float*)&v820_
+                                                                          .v821 +
+                                                                      1) *
+                                                                    (float)(v218 *
+                                                                            0x1.3880000000000p+13f)) +
+                                                            0x0.0p+0f) +
+                                                    (float)(*(float*)&v820_
+                                                                 .v822 *
+                                                            v279)) +
+                                            (float)(*((float*)&v820_.v822 + 1) *
+                                                    v282);
+                                        v292 =
+                                            (float)((float)((float)(*(float*)&v820_
+                                                                         .v823 *
+                                                                    (float)(v218 *
+                                                                            0x1.3880000000000p+13f)) +
+                                                            0x0.0p+0f) +
+                                                    (float)(*((float*)&v820_
+                                                                  .v823 +
+                                                              1) *
+                                                            v279)) +
+                                            (float)(v820_.v824 * v282);
+                                        v293 = v287 +
+                                               (float)(*(float*)&v820_.v821 *
+                                                       v283);
+                                        v294 =
+                                            v288 +
+                                            (float)(*((float*)&v820_.v822 + 1) *
+                                                    v283);
+                                        v295 =
+                                            v289 + (float)(v820_.v824 * v283);
+                                        v811_.v819[0] =
+                                            (float)((float)((float)(v284 *
+                                                                    *(float*)&v820_
+                                                                         .v820) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v290 *
+                                                            *((float*)&v820_
+                                                                  .v820 +
+                                                              1))) +
+                                            (float)(v293 *
+                                                    *(float*)&v820_.v821);
+                                        v811_.v819[2] =
+                                            (float)((float)((float)(v284 *
+                                                                    *(float*)&v820_
+                                                                         .v823) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v290 *
+                                                            *((float*)&v820_
+                                                                  .v823 +
+                                                              1))) +
+                                            (float)(v293 * v820_.v824);
+                                        v811_.v819[1] =
+                                            (float)((float)((float)(v284 *
+                                                                    *((float*)&v820_
+                                                                          .v821 +
+                                                                      1)) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v290 *
+                                                            *(float*)&v820_
+                                                                 .v822)) +
+                                            (float)(v293 *
+                                                    *((float*)&v820_.v822 + 1));
+                                        v811_.v819[3] =
+                                            (float)((float)((float)(v285 *
+                                                                    *(float*)&v820_
+                                                                         .v820) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v291 *
+                                                            *((float*)&v820_
+                                                                  .v820 +
+                                                              1))) +
+                                            (float)(v294 *
+                                                    *(float*)&v820_.v821);
+                                        v811_.v819[6] =
+                                            (float)((float)((float)(v286 *
+                                                                    *(float*)&v820_
+                                                                         .v820) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v292 *
+                                                            *((float*)&v820_
+                                                                  .v820 +
+                                                              1))) +
+                                            (float)(v295 *
+                                                    *(float*)&v820_.v821);
+                                        v811_.v819[4] =
+                                            (float)((float)((float)(v285 *
+                                                                    *((float*)&v820_
+                                                                          .v821 +
+                                                                      1)) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v291 *
+                                                            *(float*)&v820_
+                                                                 .v822)) +
+                                            (float)(v294 *
+                                                    *((float*)&v820_.v822 + 1));
+                                        v811_.v819[5] =
+                                            (float)((float)((float)(v285 *
+                                                                    *(float*)&v820_
+                                                                         .v823) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v291 *
+                                                            *((float*)&v820_
+                                                                  .v823 +
+                                                              1))) +
+                                            (float)(v294 * v820_.v824);
+                                        v811_.v819[7] =
+                                            (float)((float)((float)(v286 *
+                                                                    *((float*)&v820_
+                                                                          .v821 +
+                                                                      1)) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v292 *
+                                                            *(float*)&v820_
+                                                                 .v822)) +
+                                            (float)(v295 *
+                                                    *((float*)&v820_.v822 + 1));
+                                        v811_.v819[8] =
+                                            (float)((float)((float)(v286 *
+                                                                    *(float*)&v820_
+                                                                         .v823) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v292 *
+                                                            *((float*)&v820_
+                                                                  .v823 +
+                                                              1))) +
+                                            (float)(v295 * v820_.v824);
+                                        SdkRoutine_879fb0(
+                                            v5 + 200, (__int64)v846_.v1022,
+                                            (__int64)&v846_.v955, (__int64)v825,
+                                            (__int64)v811_.v819);
+                                        LODWORD(v846_.v1022[1]) = 0;
+                                        v846_.v1022[0] = 0;
+                                        memset(v846_.v911, 0, 28);
+                                        v846_.v910 = 0;
+                                        v296 =
+                                            nerd_gyro_pointing_GyroPointingKalmanFilter_AddUnbiasedGyrVariable_plt_alt1(
+                                                v5 + 200, (__int64)v846_.v1022,
+                                                (__int64)&v846_.v910);
+                                        v297 = *(_QWORD*)(v5 + 8440);
+                                        v298 = v296;
+                                        v299 = *(float*)(v5 + 8416) + 0x0.0p+0f;
+                                        v846_.v873[0] = *(_QWORD*)(v5 + 8432);
+                                        v846_.v873[1] = v297;
+                                        v300 = *(float*)(v5 + 8420);
+                                        v301 = *(float*)(v5 + 8424);
+                                        v846_.v997 = 1;
+                                        v846_.v874 = *(_QWORD*)(v5 + 8448);
+                                        *(_QWORD*)&v846_.v875 = 0;
+                                        v846_.v1010 = 1802;
+                                        WORD2(v846_.v977) = 0;
+                                        v846_.v978 = 0;
+                                        WORD2(v846_.v979) = 0;
+                                        v846_.v980 = 0;
+                                        v846_.v982 = 0;
+                                        v846_.v1000 = 2;
+                                        v846_.v1002 = 3;
+                                        v846_.v983 = 0;
+                                        v846_.v985 = 0;
+                                        v846_.v986 = 0;
+                                        v846_.v988 = 0;
+                                        v846_.v989 = 0;
+                                        v846_.v991 = 0;
+                                        v846_.v992 = 0;
+                                        v846_.v994 = 0;
+                                        v846_.v995 = 1065353216;
+                                        v846_.v998 = 1065353216;
+                                        v846_.v1001 = 1065353216;
+                                        v846_.v1003 = 1065353216;
+                                        v846_.v1005 = 1065353216;
+                                        v846_.v1007 = 1065353216;
+                                        v846_.v1012 = 2059;
+                                        v846_.v1004 = 4;
+                                        v846_.v1006 = 5;
+                                        v846_.v1008 = 1545;
+                                        v846_.v1009 = 0xBF8000003F800000LL;
+                                        v846_.v1011 = 0xBF8000003F800000LL;
+                                        v846_.v1013 = 0xBF8000003F800000LL;
+                                        v846_.v1014 = 15;
+                                        *(float*)v296 =
+                                            (float)(v809 + 0x0.0p+0f) - v299;
+                                        *(float*)(v296 + 4) =
+                                            (float)(v803 + 0x0.0p+0f) -
+                                            (float)(v300 + 0x0.0p+0f);
+                                        *(float*)(v296 + 8) =
+                                            (float)(v807 + 0x0.0p+0f) -
+                                            (float)(v301 + 0x0.0p+0f);
+                                        v302 = &v846_.v977 + 2 * v846_.v1014;
+                                        *((_WORD*)v302 + 2) = 12;
+                                        v302[1] = 1065353216;
+                                        v303 = v846_.v1014++;
+                                        v304 = &v846_.v977 + 2 * v846_.v1014;
+                                        *((_WORD*)v304 + 2) = 13;
+                                        v304[1] = 1065353216;
+                                        v305 = v846_.v1014++;
+                                        v306 = &v846_.v977 + 2 * v846_.v1014;
+                                        *((_WORD*)v306 + 2) = 14;
+                                        v306[1] = 1065353216;
+                                        v307 = v846_.v1014++;
+                                        v308 = *(_QWORD*)(v296 + 24);
+                                        v846_.v846 = *(_QWORD*)(v296 + 16);
+                                        v846_.v847 = v308;
+                                        v309 = *(_QWORD*)(v296 + 32);
+                                        *(_DWORD*)&v846_.v911[24] = 0;
+                                        *(_QWORD*)&v846_.v911[16] = 0;
+                                        v846_.v848 = v309;
+                                        if (v307 != -1) {
+                                          if ((~(_BYTE)v307 & 7) != 0) {
+                                            v311 = ((_BYTE)v307 + 1) & 7;
+                                            v310 = &v846_.v977;
+                                            do {
+                                              *(_DWORD*)v310 = 0;
+                                              v310 += 2;
+                                              --v311;
+                                            } while (v311 != 0);
+                                          }
+                                          else {
+                                            v310 = &v846_.v977;
+                                          }
+                                          if ((v307 & 0xFFFFFFFFFFFFFFFuLL) >=
+                                              7) {
+                                            do {
+                                              *(_DWORD*)v310 = 0;
+                                              *((_DWORD*)v310 + 4) = 0;
+                                              *((_DWORD*)v310 + 8) = 0;
+                                              *((_DWORD*)v310 + 12) = 0;
+                                              *((_DWORD*)v310 + 16) = 0;
+                                              *((_DWORD*)v310 + 20) = 0;
+                                              *((_DWORD*)v310 + 24) = 0;
+                                              *((_DWORD*)v310 + 28) = 0;
+                                              v310 += 16;
+                                            } while (v310 != &v846_.v977 +
+                                                                 2 * v307 + 2);
+                                          }
+                                        }
+                                        *((_DWORD*)&v846_.v977 + 4 * v303) =
+                                            1065353216;
+                                        v312 = v846_.v1014;
+                                        if (v846_.v1014 != 0) {
+                                          v313 = 16 * v846_.v1014;
+                                          v314 = 16 * v846_.v1014 - 16;
+                                          v315 = (float*)(&v846_.v977 +
+                                                          2 * v846_.v1014);
+                                          if ((~(_BYTE)v314 & 0x30) != 0) {
+                                            v316 = -(
+                                                __int64)(((unsigned __int8)((unsigned int)
+                                                                                v314 >>
+                                                                            4) +
+                                                          1) &
+                                                         3);
+                                            do {
+                                              v317 = *(v315 - 4);
+                                              v315 -= 4;
+                                              v262 = __CFADD__(v316++, 1);
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v315 +
+                                                      4)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v315 +
+                                                          4)) +
+                                                  (float)(v315[2] * v317);
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v315 +
+                                                      5)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v315 +
+                                                          5)) +
+                                                  (float)(v315[3] * v317);
+                                            } while (!v262);
+                                          }
+                                          if (v314 >= 0x30) {
+                                            v318 = v315 - 16;
+                                            do {
+                                              v319 = v318[12];
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v318 +
+                                                      52)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v318 +
+                                                          52)) +
+                                                  (float)(v318[14] * v319);
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v318 +
+                                                      53)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v318 +
+                                                          53)) +
+                                                  (float)(v318[15] * v319);
+                                              v320 = v318[8];
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v318 +
+                                                      36)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v318 +
+                                                          36)) +
+                                                  (float)(v318[10] * v320);
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v318 +
+                                                      37)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v318 +
+                                                          37)) +
+                                                  (float)(v318[11] * v320);
+                                              v321 = v318[4];
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v318 +
+                                                      20)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v318 +
+                                                          20)) +
+                                                  (float)(v318[6] * v321);
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v318 +
+                                                      21)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v318 +
+                                                          21)) +
+                                                  (float)(v318[7] * v321);
+                                              v322 = *v318;
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v318 +
+                                                      4)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v318 +
+                                                          4)) +
+                                                  (float)(v318[2] * *v318);
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v318 +
+                                                      5)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v318 +
+                                                          5)) +
+                                                  (float)(v318[3] * v322);
+                                              v115 =
+                                                  v318 == (float*)&v846_.v977;
+                                              v318 -= 16;
+                                            } while (!v115);
+                                          }
                                         }
                                         else {
-                                          v254 = &g_.v971;
+                                          v313 = 0;
                                         }
-                                        if (v253 >= 0x70) {
-                                          v257 = &g_.v971 + 2 * v252;
-                                          do {
-                                            *(_DWORD*)v254 = 0;
-                                            *((_DWORD*)v254 + 4) = 0;
-                                            *((_DWORD*)v254 + 8) = 0;
-                                            *((_DWORD*)v254 + 12) = 0;
-                                            *((_DWORD*)v254 + 16) = 0;
-                                            *((_DWORD*)v254 + 20) = 0;
-                                            *((_DWORD*)v254 + 24) = 0;
-                                            *((_DWORD*)v254 + 28) = 0;
-                                            v254 += 16;
-                                          } while (v254 != v257);
-                                        }
-                                      }
-                                      v258 = &v820_.v820 + 3 * v209;
-                                      if (*v258 != 0) {
-                                        *(_DWORD*)(*v258 + 16 * v258[1]) =
-                                            1065353216;
-                                      }
-                                      if (g_.v1008 != 0) {
-                                        v259 = (float*)(&g_.v971 + 2 * g_.v1008);
-                                        v260 = 16 * g_.v1008 - 16;
-                                        if ((~(_BYTE)v260 & 0x70) != 0) {
-                                          v261 = -(
-                                              __int64)(((unsigned __int8)((unsigned int)
-                                                                              v260 >>
-                                                                          4) +
-                                                        1) &
-                                                       7);
-                                          do {
-                                            v262 = *(v259 - 4);
-                                            v259 -= 4;
-                                            v256 = __CFADD__(v261++, 1);
-                                            *((float*)&g_.v971 +
-                                              4 * *((unsigned __int8*)v259 +
-                                                    4)) =
-                                                *((float*)&g_.v971 +
-                                                  4 * *((unsigned __int8*)v259 +
-                                                        4)) +
-                                                (float)(v259[2] * v262);
-                                            *((float*)&g_.v971 +
-                                              4 * *((unsigned __int8*)v259 +
-                                                    5)) =
-                                                *((float*)&g_.v971 +
-                                                  4 * *((unsigned __int8*)v259 +
-                                                        5)) +
-                                                (float)(v259[3] * v262);
-                                          } while (!v256);
-                                        }
-                                        if (v260 >= 0x70) {
-                                          v263 = v259 - 32;
-                                          do {
-                                            v264 = v263[28];
-                                            *((float*)&g_.v971 +
-                                              4 * *((unsigned __int8*)v263 +
-                                                    116)) =
-                                                *((float*)&g_.v971 +
-                                                  4 * *((unsigned __int8*)v263 +
-                                                        116)) +
-                                                (float)(v263[30] * v264);
-                                            *((float*)&g_.v971 +
-                                              4 * *((unsigned __int8*)v263 +
-                                                    117)) =
-                                                *((float*)&g_.v971 +
-                                                  4 * *((unsigned __int8*)v263 +
-                                                        117)) +
-                                                (float)(v263[31] * v264);
-                                            v265 = v263[24];
-                                            *((float*)&g_.v971 +
-                                              4 * *((unsigned __int8*)v263 +
-                                                    100)) =
-                                                *((float*)&g_.v971 +
-                                                  4 * *((unsigned __int8*)v263 +
-                                                        100)) +
-                                                (float)(v263[26] * v265);
-                                            *((float*)&g_.v971 +
-                                              4 * *((unsigned __int8*)v263 +
-                                                    101)) =
-                                                *((float*)&g_.v971 +
-                                                  4 * *((unsigned __int8*)v263 +
-                                                        101)) +
-                                                (float)(v263[27] * v265);
-                                            v266 = v263[20];
-                                            *((float*)&g_.v971 +
-                                              4 * *((unsigned __int8*)v263 +
-                                                    84)) =
-                                                *((float*)&g_.v971 +
-                                                  4 * *((unsigned __int8*)v263 +
-                                                        84)) +
-                                                (float)(v263[22] * v266);
-                                            *((float*)&g_.v971 +
-                                              4 * *((unsigned __int8*)v263 +
-                                                    85)) =
-                                                *((float*)&g_.v971 +
-                                                  4 * *((unsigned __int8*)v263 +
-                                                        85)) +
-                                                (float)(v263[23] * v266);
-                                            v267 = v263[16];
-                                            *((float*)&g_.v971 +
-                                              4 * *((unsigned __int8*)v263 +
-                                                    68)) =
-                                                *((float*)&g_.v971 +
-                                                  4 * *((unsigned __int8*)v263 +
-                                                        68)) +
-                                                (float)(v263[18] * v267);
-                                            *((float*)&g_.v971 +
-                                              4 * *((unsigned __int8*)v263 +
-                                                    69)) =
-                                                *((float*)&g_.v971 +
-                                                  4 * *((unsigned __int8*)v263 +
-                                                        69)) +
-                                                (float)(v263[19] * v267);
-                                            v268 = v263[12];
-                                            *((float*)&g_.v971 +
-                                              4 * *((unsigned __int8*)v263 +
-                                                    52)) =
-                                                *((float*)&g_.v971 +
-                                                  4 * *((unsigned __int8*)v263 +
-                                                        52)) +
-                                                (float)(v263[14] * v268);
-                                            *((float*)&g_.v971 +
-                                              4 * *((unsigned __int8*)v263 +
-                                                    53)) =
-                                                *((float*)&g_.v971 +
-                                                  4 * *((unsigned __int8*)v263 +
-                                                        53)) +
-                                                (float)(v263[15] * v268);
-                                            v269 = v263[8];
-                                            *((float*)&g_.v971 +
-                                              4 * *((unsigned __int8*)v263 +
-                                                    36)) =
-                                                *((float*)&g_.v971 +
-                                                  4 * *((unsigned __int8*)v263 +
-                                                        36)) +
-                                                (float)(v263[10] * v269);
-                                            *((float*)&g_.v971 +
-                                              4 * *((unsigned __int8*)v263 +
-                                                    37)) =
-                                                *((float*)&g_.v971 +
-                                                  4 * *((unsigned __int8*)v263 +
-                                                        37)) +
-                                                (float)(v263[11] * v269);
-                                            v270 = v263[4];
-                                            *((float*)&g_.v971 +
-                                              4 * *((unsigned __int8*)v263 +
-                                                    20)) =
-                                                *((float*)&g_.v971 +
-                                                  4 * *((unsigned __int8*)v263 +
-                                                        20)) +
-                                                (float)(v263[6] * v270);
-                                            *((float*)&g_.v971 +
-                                              4 * *((unsigned __int8*)v263 +
-                                                    21)) =
-                                                *((float*)&g_.v971 +
-                                                  4 * *((unsigned __int8*)v263 +
-                                                        21)) +
-                                                (float)(v263[7] * v270);
-                                            v271 = *v263;
-                                            *((float*)&g_.v971 +
-                                              4 * *((unsigned __int8*)v263 +
-                                                    4)) =
-                                                *((float*)&g_.v971 +
-                                                  4 * *((unsigned __int8*)v263 +
-                                                        4)) +
-                                                (float)(v263[2] * *v263);
-                                            *((float*)&g_.v971 +
-                                              4 * *((unsigned __int8*)v263 +
-                                                    5)) =
-                                                *((float*)&g_.v971 +
-                                                  4 * *((unsigned __int8*)v263 +
-                                                        5)) +
-                                                (float)(v263[3] * v271);
-                                            v115 = v263 == (float*)&g_.v971;
-                                            v263 -= 32;
-                                          } while (!v115);
-                                        }
-                                      }
-                                      v226 = g_.v930[2 * g_.v931];
-                                      v227 = (_DWORD*)&v814_.v814 + 3 * v209;
-                                      v228 = g_.v933[2 * g_.v934];
-                                      v229 = *(_QWORD*)g_.v905;
-                                      v230 = g_.v904;
-                                      *(_DWORD*)v227 = g_.v927[2 * g_.v928];
-                                      v227[1] = v226;
-                                      v231 = *(_DWORD*)(v230 + 16 * v229);
-                                      v232 = *(_QWORD*)&g_.v905[24];
-                                      v233 = *(_QWORD*)&g_.v905[16];
-                                      v227[2] = v228;
-                                      v234 = *(_DWORD*)(v233 + 16 * v232);
-                                      v235 = *(
-                                          _DWORD*)(*(_QWORD*)&g_.v905[40] +
-                                                   16LL * *(_QWORD*)&g_.v905[48]);
-                                      v236 = *(
-                                          _DWORD*)(*(_QWORD*)&g_.v905[64] +
-                                                   16LL * *(_QWORD*)&g_.v905[72]);
-                                      v237 = *(
-                                          _DWORD*)(*(_QWORD*)&g_.v905[88] +
-                                                   16LL * *(_QWORD*)&g_.v905[96]);
-                                      v238 = *(
-                                          _DWORD*)(*(_QWORD*)&g_.v905[112] +
-                                                   16LL * *(_QWORD*)&g_.v905[120]);
-                                      v239 = *(
-                                          _DWORD*)(*(_QWORD*)&g_.v905[136] +
-                                                   16LL * *(_QWORD*)&g_.v905[144]);
-                                      v240 = *(
-                                          _DWORD*)(*(_QWORD*)&g_.v905[160] +
-                                                   16LL * *(_QWORD*)&g_.v905[168]);
-                                      v241 = g_.v906[2 * g_.v907];
-                                      v242 = *(_DWORD*)(g_.v909 + 16 * g_.v910);
-                                      v243 = *(_DWORD*)(g_.v911 + 16 * g_.v912);
-                                      v244 = *(_DWORD*)(g_.v913 + 16 * g_.v914);
-                                      v245 = *(_DWORD*)(g_.v915 + 16 * g_.v916);
-                                      v246 = *(_DWORD*)(g_.v917 + 16 * g_.v918);
-                                      v247 = *(_DWORD*)(g_.v919 + 16 * g_.v920);
-                                      v248 = *(_DWORD*)(g_.v921 + 16 * g_.v922);
-                                      v249 = *(_DWORD*)(g_.v923 + 16 * g_.v924);
-                                      v250 = *(_DWORD*)(g_.v925 + 16 * g_.v926);
-                                      v251 = &g_.v1016[9 * v209++];
-                                      *(_DWORD*)v251 = v231;
-                                      *((_DWORD*)v251 + 1) = v234;
-                                      *((_DWORD*)v251 + 2) = v235;
-                                      *((_DWORD*)v251 + 3) = v236;
-                                      *((_DWORD*)v251 + 4) = v237;
-                                      *((_DWORD*)v251 + 5) = v238;
-                                      *((_DWORD*)v251 + 6) = v239;
-                                      *((_DWORD*)v251 + 7) = v240;
-                                      *((_DWORD*)v251 + 8) = v241;
-                                      *((_DWORD*)v251 + 9) = v242;
-                                      *((_DWORD*)v251 + 10) = v243;
-                                      *((_DWORD*)v251 + 11) = v244;
-                                      *((_DWORD*)v251 + 12) = v245;
-                                      *((_DWORD*)v251 + 13) = v246;
-                                      *((_DWORD*)v251 + 14) = v247;
-                                      *((_DWORD*)v251 + 15) = v248;
-                                      *((_DWORD*)v251 + 16) = v249;
-                                      *((_DWORD*)v251 + 17) = v250;
-                                    } while (v209 != 3);
-                                    v272 = v214 * 0x1.3880000000000p+13f;
-                                    v273 = v218 * 0x1.3880000000000p+13f;
-                                    v274 = v222 * 0x1.3880000000000p+13f;
-                                    v275 = v220 * 0x1.3880000000000p+13f;
-                                    v276 = v224 * 0x1.3880000000000p+13f;
-                                    v277 = v225 * 0x1.3880000000000p+13f;
-                                    v278 =
-                                        (float)((float)((float)(*(float*)&v814_
-                                                                     .v814 *
-                                                                (float)(v210 *
-                                                                        0x1.3880000000000p+13f)) +
-                                                        0x0.0p+0f) +
-                                                (float)(*((float*)&v814_.v814 +
-                                                          1) *
-                                                        (float)(v216 *
-                                                                0x1.3880000000000p+13f))) +
-                                        (float)(*(float*)&v814_.v815 * v274);
-                                    v279 =
-                                        (float)((float)((float)(*((float*)&v814_
-                                                                      .v815 +
-                                                                  1) *
-                                                                (float)(v210 *
-                                                                        0x1.3880000000000p+13f)) +
-                                                        0x0.0p+0f) +
-                                                (float)(*(float*)&v814_.v816 *
-                                                        (float)(v216 *
-                                                                0x1.3880000000000p+13f))) +
-                                        (float)(*((float*)&v814_.v816 + 1) *
-                                                v274);
-                                    v280 =
-                                        (float)((float)((float)(*(float*)&v814_
-                                                                     .v817 *
-                                                                (float)(v210 *
-                                                                        0x1.3880000000000p+13f)) +
-                                                        0x0.0p+0f) +
-                                                (float)(*((float*)&v814_.v817 +
-                                                          1) *
-                                                        (float)(v216 *
-                                                                0x1.3880000000000p+13f))) +
-                                        (float)(v814_.v818 * v274);
-                                    v281 =
-                                        (float)((float)(*(float*)&v814_.v814 *
-                                                        v272) +
-                                                0x0.0p+0f) +
-                                        (float)(*((float*)&v814_.v814 + 1) *
-                                                v275);
-                                    v282 =
-                                        (float)((float)(*((float*)&v814_.v815 +
-                                                          1) *
-                                                        v272) +
-                                                0x0.0p+0f) +
-                                        (float)(*(float*)&v814_.v816 * v275);
-                                    v283 =
-                                        (float)((float)(*(float*)&v814_.v817 *
-                                                        v272) +
-                                                0x0.0p+0f) +
-                                        (float)(*((float*)&v814_.v817 + 1) *
-                                                v275);
-                                    v284 =
-                                        (float)((float)((float)(*(float*)&v814_
-                                                                     .v814 *
-                                                                (float)(v212 *
-                                                                        0x1.3880000000000p+13f)) +
-                                                        0x0.0p+0f) +
-                                                (float)(*((float*)&v814_.v814 +
-                                                          1) *
-                                                        v273)) +
-                                        (float)(*(float*)&v814_.v815 * v276);
-                                    v285 =
-                                        (float)((float)((float)(*((float*)&v814_
-                                                                      .v815 +
-                                                                  1) *
-                                                                (float)(v212 *
-                                                                        0x1.3880000000000p+13f)) +
-                                                        0x0.0p+0f) +
-                                                (float)(*(float*)&v814_.v816 *
-                                                        v273)) +
-                                        (float)(*((float*)&v814_.v816 + 1) *
-                                                v276);
-                                    v286 =
-                                        (float)((float)((float)(*(float*)&v814_
-                                                                     .v817 *
-                                                                (float)(v212 *
-                                                                        0x1.3880000000000p+13f)) +
-                                                        0x0.0p+0f) +
-                                                (float)(*((float*)&v814_.v817 +
-                                                          1) *
-                                                        v273)) +
-                                        (float)(v814_.v818 * v276);
-                                    v287 = v281 +
-                                           (float)(*(float*)&v814_.v815 * v277);
-                                    v288 = v282 +
-                                           (float)(*((float*)&v814_.v816 + 1) *
-                                                   v277);
-                                    v289 = v283 + (float)(v814_.v818 * v277);
-                                    g_.v813[0] =
-                                        (float)((float)((float)(v278 *
-                                                                *(float*)&v814_
-                                                                     .v814) +
-                                                        0x0.0p+0f) +
-                                                (float)(v284 *
-                                                        *((float*)&v814_.v814 +
-                                                          1))) +
-                                        (float)(v287 * *(float*)&v814_.v815);
-                                    g_.v813[2] =
-                                        (float)((float)((float)(v278 *
-                                                                *(float*)&v814_
-                                                                     .v817) +
-                                                        0x0.0p+0f) +
-                                                (float)(v284 *
-                                                        *((float*)&v814_.v817 +
-                                                          1))) +
-                                        (float)(v287 * v814_.v818);
-                                    g_.v813[1] =
-                                        (float)((float)((float)(v278 *
-                                                                *((float*)&v814_
-                                                                      .v815 +
-                                                                  1)) +
-                                                        0x0.0p+0f) +
-                                                (float)(v284 *
-                                                        *(float*)&v814_.v816)) +
-                                        (float)(v287 *
-                                                *((float*)&v814_.v816 + 1));
-                                    g_.v813[3] =
-                                        (float)((float)((float)(v279 *
-                                                                *(float*)&v814_
-                                                                     .v814) +
-                                                        0x0.0p+0f) +
-                                                (float)(v285 *
-                                                        *((float*)&v814_.v814 +
-                                                          1))) +
-                                        (float)(v288 * *(float*)&v814_.v815);
-                                    g_.v813[6] =
-                                        (float)((float)((float)(v280 *
-                                                                *(float*)&v814_
-                                                                     .v814) +
-                                                        0x0.0p+0f) +
-                                                (float)(v286 *
-                                                        *((float*)&v814_.v814 +
-                                                          1))) +
-                                        (float)(v289 * *(float*)&v814_.v815);
-                                    g_.v813[4] =
-                                        (float)((float)((float)(v279 *
-                                                                *((float*)&v814_
-                                                                      .v815 +
-                                                                  1)) +
-                                                        0x0.0p+0f) +
-                                                (float)(v285 *
-                                                        *(float*)&v814_.v816)) +
-                                        (float)(v288 *
-                                                *((float*)&v814_.v816 + 1));
-                                    g_.v813[5] =
-                                        (float)((float)((float)(v279 *
-                                                                *(float*)&v814_
-                                                                     .v817) +
-                                                        0x0.0p+0f) +
-                                                (float)(v285 *
-                                                        *((float*)&v814_.v817 +
-                                                          1))) +
-                                        (float)(v288 * v814_.v818);
-                                    g_.v813[7] =
-                                        (float)((float)((float)(v280 *
-                                                                *((float*)&v814_
-                                                                      .v815 +
-                                                                  1)) +
-                                                        0x0.0p+0f) +
-                                                (float)(v286 *
-                                                        *(float*)&v814_.v816)) +
-                                        (float)(v289 *
-                                                *((float*)&v814_.v816 + 1));
-                                    g_.v813[8] =
-                                        (float)((float)((float)(v280 *
-                                                                *(float*)&v814_
-                                                                     .v817) +
-                                                        0x0.0p+0f) +
-                                                (float)(v286 *
-                                                        *((float*)&v814_.v817 +
-                                                          1))) +
-                                        (float)(v289 * v814_.v818);
-                                    SdkRoutine_879fb0_alt1(
-                                        v5 + 200, (__int64)g_.v1016,
-                                        (__int64)&g_.v949, (__int64)g_.v819,
-                                        (__int64)g_.v813);
-                                    LODWORD(g_.v1016[1]) = 0;
-                                    g_.v1016[0] = 0;
-                                    memset(g_.v905, 0, 28);
-                                    g_.v904 = 0;
-                                    v290 =
-                                        nerd_gyro_pointing_GyroPointingKalmanFilter_AddUnbiasedGyrVariable_plt_alt1(
-                                            v5 + 200, (__int64)g_.v1016,
-                                            (__int64)&g_.v904);
-                                    v291 = *(_QWORD*)(v5 + 8440);
-                                    v292 = v290;
-                                    v293 = *(float*)(v5 + 8416) + 0x0.0p+0f;
-                                    g_.v867[0] = *(_QWORD*)(v5 + 8432);
-                                    g_.v867[1] = v291;
-                                    v294 = *(float*)(v5 + 8420);
-                                    v295 = *(float*)(v5 + 8424);
-                                    g_.v991 = 1;
-                                    g_.v868 = *(_QWORD*)(v5 + 8448);
-                                    *(_QWORD*)&g_.v869 = 0;
-                                    g_.v1004 = 1802;
-                                    WORD2(g_.v971) = 0;
-                                    g_.v972 = 0;
-                                    WORD2(g_.v973) = 0;
-                                    g_.v974 = 0;
-                                    g_.v976 = 0;
-                                    g_.v994 = 2;
-                                    g_.v996 = 3;
-                                    g_.v977 = 0;
-                                    g_.v979 = 0;
-                                    g_.v980 = 0;
-                                    g_.v982 = 0;
-                                    g_.v983 = 0;
-                                    g_.v985 = 0;
-                                    g_.v986 = 0;
-                                    g_.v988 = 0;
-                                    g_.v989 = 1065353216;
-                                    g_.v992 = 1065353216;
-                                    g_.v995 = 1065353216;
-                                    g_.v997 = 1065353216;
-                                    g_.v999 = 1065353216;
-                                    g_.v1001 = 1065353216;
-                                    g_.v1006 = 2059;
-                                    g_.v998 = 4;
-                                    g_.v1000 = 5;
-                                    g_.v1002 = 1545;
-                                    g_.v1003 = 0xBF8000003F800000LL;
-                                    g_.v1005 = 0xBF8000003F800000LL;
-                                    g_.v1007 = 0xBF8000003F800000LL;
-                                    g_.v1008 = 15;
-                                    *(float*)v290 =
-                                        (float)(g_.v803 + 0x0.0p+0f) - v293;
-                                    *(float*)(v290 + 4) =
-                                        (float)(v797 + 0x0.0p+0f) -
-                                        (float)(v294 + 0x0.0p+0f);
-                                    *(float*)(v290 + 8) =
-                                        (float)(v801 + 0x0.0p+0f) -
-                                        (float)(v295 + 0x0.0p+0f);
-                                    v296 = &g_.v971 + 2 * g_.v1008;
-                                    *((_WORD*)v296 + 2) = 12;
-                                    v296[1] = 1065353216;
-                                    v297 = g_.v1008++;
-                                    v298 = &g_.v971 + 2 * g_.v1008;
-                                    *((_WORD*)v298 + 2) = 13;
-                                    v298[1] = 1065353216;
-                                    v299 = g_.v1008++;
-                                    v300 = &g_.v971 + 2 * g_.v1008;
-                                    *((_WORD*)v300 + 2) = 14;
-                                    v300[1] = 1065353216;
-                                    v301 = g_.v1008++;
-                                    v302 = *(_QWORD*)(v290 + 24);
-                                    g_.v840 = *(_QWORD*)(v290 + 16);
-                                    g_.v841 = v302;
-                                    v303 = *(_QWORD*)(v290 + 32);
-                                    *(_DWORD*)&g_.v905[24] = 0;
-                                    *(_QWORD*)&g_.v905[16] = 0;
-                                    g_.v842 = v303;
-                                    if (v301 != -1) {
-                                      if ((~(_BYTE)v301 & 7) != 0) {
-                                        v305 = ((_BYTE)v301 + 1) & 7;
-                                        v304 = &g_.v971;
-                                        do {
-                                          *(_DWORD*)v304 = 0;
-                                          v304 += 2;
-                                          --v305;
-                                        } while (v305 != 0);
-                                      }
-                                      else {
-                                        v304 = &g_.v971;
-                                      }
-                                      if ((v301 & 0xFFFFFFFFFFFFFFFuLL) >= 7) {
-                                        do {
-                                          *(_DWORD*)v304 = 0;
-                                          *((_DWORD*)v304 + 4) = 0;
-                                          *((_DWORD*)v304 + 8) = 0;
-                                          *((_DWORD*)v304 + 12) = 0;
-                                          *((_DWORD*)v304 + 16) = 0;
-                                          *((_DWORD*)v304 + 20) = 0;
-                                          *((_DWORD*)v304 + 24) = 0;
-                                          *((_DWORD*)v304 + 28) = 0;
-                                          v304 += 16;
-                                        } while (v304 != &g_.v971 + 2 * v301 + 2);
-                                      }
-                                    }
-                                    *((_DWORD*)&g_.v971 + 4 * v297) = 1065353216;
-                                    v306 = g_.v1008;
-                                    if (g_.v1008 != 0) {
-                                      v307 = 16 * g_.v1008;
-                                      v308 = 16 * g_.v1008 - 16;
-                                      v309 = (float*)(&g_.v971 + 2 * g_.v1008);
-                                      if ((~(_BYTE)v308 & 0x30) != 0) {
-                                        v310 = -(
-                                            __int64)(((unsigned __int8)((unsigned int)
-                                                                            v308 >>
-                                                                        4) +
-                                                      1) &
-                                                     3);
-                                        do {
-                                          v311 = *(v309 - 4);
-                                          v309 -= 4;
-                                          v256 = __CFADD__(v310++, 1);
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v309 + 4)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v309 +
-                                                      4)) +
-                                              (float)(v309[2] * v311);
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v309 + 5)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v309 +
-                                                      5)) +
-                                              (float)(v309[3] * v311);
-                                        } while (!v256);
-                                      }
-                                      if (v308 >= 0x30) {
-                                        v312 = v309 - 16;
-                                        do {
-                                          v313 = v312[12];
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v312 +
-                                                  52)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v312 +
-                                                      52)) +
-                                              (float)(v312[14] * v313);
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v312 +
-                                                  53)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v312 +
-                                                      53)) +
-                                              (float)(v312[15] * v313);
-                                          v314 = v312[8];
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v312 +
-                                                  36)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v312 +
-                                                      36)) +
-                                              (float)(v312[10] * v314);
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v312 +
-                                                  37)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v312 +
-                                                      37)) +
-                                              (float)(v312[11] * v314);
-                                          v315 = v312[4];
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v312 +
-                                                  20)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v312 +
-                                                      20)) +
-                                              (float)(v312[6] * v315);
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v312 +
-                                                  21)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v312 +
-                                                      21)) +
-                                              (float)(v312[7] * v315);
-                                          v316 = *v312;
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v312 + 4)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v312 +
-                                                      4)) +
-                                              (float)(v312[2] * *v312);
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v312 + 5)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v312 +
-                                                      5)) +
-                                              (float)(v312[3] * v316);
-                                          v115 = v312 == (float*)&g_.v971;
-                                          v312 -= 16;
-                                        } while (!v115);
-                                      }
-                                    }
-                                    else {
-                                      v307 = 0;
-                                    }
-                                    v317 = g_.v981;
-                                    v318 = g_.v984;
-                                    v319 = g_.v978;
-                                    g_.v904 = __PAIR64__(g_.v973, g_.v971);
-                                    *(float*)g_.v905 = g_.v975;
-                                    if (v306 != 0) {
-                                      v320 = v307 - 16;
-                                      if ((~((_BYTE)v307 - 16) & 0x70) != 0) {
-                                        v322 = ((unsigned __int8)((unsigned int)
-                                                                      v320 >>
-                                                                  4) +
-                                                1) &
-                                               7;
-                                        v321 = (char*)&g_.v971;
-                                        do {
-                                          *(_DWORD*)v321 = 0;
-                                          v321 += 16;
-                                          --v322;
-                                        } while (v322 != 0);
-                                      }
-                                      else {
-                                        v321 = (char*)&g_.v971;
-                                      }
-                                      if (v320 >= 0x70) {
-                                        v323 = (char*)&g_.v971 + v307;
-                                        do {
-                                          *(_DWORD*)v321 = 0;
-                                          *((_DWORD*)v321 + 4) = 0;
-                                          *((_DWORD*)v321 + 8) = 0;
-                                          *((_DWORD*)v321 + 12) = 0;
-                                          *((_DWORD*)v321 + 16) = 0;
-                                          *((_DWORD*)v321 + 20) = 0;
-                                          *((_DWORD*)v321 + 24) = 0;
-                                          *((_DWORD*)v321 + 28) = 0;
-                                          v321 += 128;
-                                        } while (v321 != v323);
-                                      }
-                                    }
-                                    *((_DWORD*)&g_.v971 + 4 * v299) = 1065353216;
-                                    v324 = g_.v1008;
-                                    if (g_.v1008 != 0) {
-                                      v325 = 16 * g_.v1008;
-                                      v326 = 16 * g_.v1008 - 16;
-                                      v327 = (float*)(&g_.v971 + 2 * g_.v1008);
-                                      if ((~(_BYTE)v326 & 0x30) != 0) {
-                                        v328 = -(
-                                            __int64)(((unsigned __int8)((unsigned int)
-                                                                            v326 >>
-                                                                        4) +
-                                                      1) &
-                                                     3);
-                                        do {
-                                          v329 = *(v327 - 4);
-                                          v327 -= 4;
-                                          v256 = __CFADD__(v328++, 1);
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v327 + 4)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v327 +
-                                                      4)) +
-                                              (float)(v327[2] * v329);
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v327 + 5)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v327 +
-                                                      5)) +
-                                              (float)(v327[3] * v329);
-                                        } while (!v256);
-                                      }
-                                      if (v326 >= 0x30) {
-                                        v330 = v327 - 16;
-                                        do {
-                                          v331 = v330[12];
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v330 +
-                                                  52)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v330 +
-                                                      52)) +
-                                              (float)(v330[14] * v331);
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v330 +
-                                                  53)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v330 +
-                                                      53)) +
-                                              (float)(v330[15] * v331);
-                                          v332 = v330[8];
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v330 +
-                                                  36)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v330 +
-                                                      36)) +
-                                              (float)(v330[10] * v332);
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v330 +
-                                                  37)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v330 +
-                                                      37)) +
-                                              (float)(v330[11] * v332);
-                                          v333 = v330[4];
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v330 +
-                                                  20)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v330 +
-                                                      20)) +
-                                              (float)(v330[6] * v333);
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v330 +
-                                                  21)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v330 +
-                                                      21)) +
-                                              (float)(v330[7] * v333);
-                                          v334 = *v330;
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v330 + 4)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v330 +
-                                                      4)) +
-                                              (float)(v330[2] * *v330);
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v330 + 5)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v330 +
-                                                      5)) +
-                                              (float)(v330[3] * v334);
-                                          v115 = v330 == (float*)&g_.v971;
-                                          v330 -= 16;
-                                        } while (!v115);
-                                      }
-                                    }
-                                    else {
-                                      v325 = 0;
-                                    }
-                                    v335 = g_.v981;
-                                    v336 = g_.v984;
-                                    v337 = g_.v978;
-                                    *(_DWORD*)&g_.v905[4] = g_.v971;
-                                    *(_DWORD*)&g_.v905[8] = g_.v973;
-                                    *(float*)&g_.v905[12] = g_.v975;
-                                    if (v324 != 0) {
-                                      v338 = v325 - 16;
-                                      if ((~((_BYTE)v325 - 16) & 0x70) != 0) {
-                                        v340 = ((unsigned __int8)((unsigned int)
-                                                                      v338 >>
-                                                                  4) +
-                                                1) &
-                                               7;
-                                        v339 = (char*)&g_.v971;
-                                        do {
-                                          *(_DWORD*)v339 = 0;
-                                          v339 += 16;
-                                          --v340;
-                                        } while (v340 != 0);
-                                      }
-                                      else {
-                                        v339 = (char*)&g_.v971;
-                                      }
-                                      if (v338 >= 0x70) {
-                                        v341 = (char*)&g_.v971 + v325;
-                                        do {
-                                          *(_DWORD*)v339 = 0;
-                                          *((_DWORD*)v339 + 4) = 0;
-                                          *((_DWORD*)v339 + 8) = 0;
-                                          *((_DWORD*)v339 + 12) = 0;
-                                          *((_DWORD*)v339 + 16) = 0;
-                                          *((_DWORD*)v339 + 20) = 0;
-                                          *((_DWORD*)v339 + 24) = 0;
-                                          *((_DWORD*)v339 + 28) = 0;
-                                          v339 += 128;
-                                        } while (v339 != v341);
-                                      }
-                                    }
-                                    *((_DWORD*)&g_.v971 + 4 * v301) = 1065353216;
-                                    if (g_.v1008 != 0) {
-                                      v342 = 16 * g_.v1008 - 16;
-                                      v343 = (float*)(&g_.v971 + 2 * g_.v1008);
-                                      if ((~(_BYTE)v342 & 0x30) != 0) {
-                                        v344 = -(
-                                            __int64)(((unsigned __int8)((unsigned int)
-                                                                            v342 >>
-                                                                        4) +
-                                                      1) &
-                                                     3);
-                                        do {
-                                          v345 = *(v343 - 4);
-                                          v343 -= 4;
-                                          v256 = __CFADD__(v344++, 1);
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v343 + 4)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v343 +
-                                                      4)) +
-                                              (float)(v343[2] * v345);
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v343 + 5)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v343 +
-                                                      5)) +
-                                              (float)(v343[3] * v345);
-                                        } while (!v256);
-                                      }
-                                      if (v342 >= 0x30) {
-                                        v346 = v343 - 16;
-                                        do {
-                                          v347 = v346[12];
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v346 +
-                                                  52)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v346 +
-                                                      52)) +
-                                              (float)(v346[14] * v347);
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v346 +
-                                                  53)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v346 +
-                                                      53)) +
-                                              (float)(v346[15] * v347);
-                                          v348 = v346[8];
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v346 +
-                                                  36)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v346 +
-                                                      36)) +
-                                              (float)(v346[10] * v348);
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v346 +
-                                                  37)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v346 +
-                                                      37)) +
-                                              (float)(v346[11] * v348);
-                                          v349 = v346[4];
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v346 +
-                                                  20)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v346 +
-                                                      20)) +
-                                              (float)(v346[6] * v349);
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v346 +
-                                                  21)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v346 +
-                                                      21)) +
-                                              (float)(v346[7] * v349);
-                                          v350 = *v346;
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v346 + 4)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v346 +
-                                                      4)) +
-                                              (float)(v346[2] * *v346);
-                                          *((float*)&g_.v971 +
-                                            4 * *((unsigned __int8*)v346 + 5)) =
-                                              *((float*)&g_.v971 +
-                                                4 * *((unsigned __int8*)v346 +
-                                                      5)) +
-                                              (float)(v346[3] * v350);
-                                          v115 = v346 == (float*)&g_.v971;
-                                          v346 -= 16;
-                                        } while (!v115);
-                                      }
-                                    }
-                                    *(_DWORD*)&g_.v905[16] = g_.v971;
-                                    *(_DWORD*)&g_.v905[20] = g_.v973;
-                                    *(float*)&g_.v905[24] = g_.v975;
-                                    v351 =
-                                        (float)((float)((float)(v319 * v779) +
-                                                        0x0.0p+0f) +
-                                                (float)(v317 * v776)) +
-                                        (float)(v318 * v221);
-                                    v352 =
-                                        (float)((float)((float)(v319 * v783) +
-                                                        0x0.0p+0f) +
-                                                (float)(v317 * v774)) +
-                                        (float)(v318 * v223);
-                                    v353 =
-                                        (float)((float)((float)(v319 * v785) +
-                                                        0x0.0p+0f) +
-                                                (float)(v317 * v219)) +
-                                        (float)(v318 * v206);
-                                    v354 =
-                                        (float)((float)((float)(v337 * v779) +
-                                                        0x0.0p+0f) +
-                                                (float)(v335 * v776)) +
-                                        (float)(v336 * v221);
-                                    v355 =
-                                        (float)((float)((float)(v337 * v785) +
-                                                        0x0.0p+0f) +
-                                                (float)(v335 * v219)) +
-                                        (float)(v336 * v206);
-                                    v356 =
-                                        (float)((float)((float)(v337 * v783) +
-                                                        0x0.0p+0f) +
-                                                (float)(v335 * v774)) +
-                                        (float)(v336 * v223);
-                                    v357 =
-                                        (float)((float)((float)(g_.v978 * v779) +
-                                                        0x0.0p+0f) +
-                                                (float)(g_.v981 * v776)) +
-                                        (float)(g_.v984 * v221);
-                                    v358 =
-                                        (float)((float)((float)(g_.v978 * v783) +
-                                                        0x0.0p+0f) +
-                                                (float)(g_.v981 * v774)) +
-                                        (float)(g_.v984 * v223);
-                                    v359 =
-                                        (float)((float)((float)(g_.v978 * v785) +
-                                                        0x0.0p+0f) +
-                                                (float)(g_.v981 * v219)) +
-                                        (float)(g_.v984 * v206);
-                                    *(float*)g_.v1016 =
-                                        (float)((float)((float)(v351 * v319) +
-                                                        0x0.0p+0f) +
-                                                (float)(v352 * v317)) +
-                                        (float)(v353 * v318);
-                                    *((float*)g_.v1016 + 1) =
-                                        (float)((float)((float)(v351 * v337) +
-                                                        0x0.0p+0f) +
-                                                (float)(v352 * v335)) +
-                                        (float)(v353 * v336);
-                                    *(float*)&g_.v1016[1] =
-                                        (float)((float)((float)(v351 * g_.v978) +
-                                                        0x0.0p+0f) +
-                                                (float)(v352 * g_.v981)) +
-                                        (float)(v353 * g_.v984);
-                                    *(float*)g_.v1017 =
-                                        (float)((float)((float)(v354 * v337) +
-                                                        0x0.0p+0f) +
-                                                (float)(v356 * v335)) +
-                                        (float)(v355 * v336);
-                                    *((float*)&g_.v1016[1] + 1) =
-                                        (float)((float)((float)(v354 * v319) +
-                                                        0x0.0p+0f) +
-                                                (float)(v356 * v317)) +
-                                        (float)(v355 * v318);
-                                    *((float*)g_.v1017 + 1) =
-                                        (float)((float)((float)(v354 * g_.v978) +
-                                                        0x0.0p+0f) +
-                                                (float)(v356 * g_.v981)) +
-                                        (float)(v355 * g_.v984);
-                                    *(float*)&g_.v1017[1] =
-                                        (float)((float)((float)(v357 * v319) +
-                                                        0x0.0p+0f) +
-                                                (float)(v358 * v317)) +
-                                        (float)(v359 * v318);
-                                    *((float*)&g_.v1017[1] + 1) =
-                                        (float)((float)((float)(v357 * v337) +
-                                                        0x0.0p+0f) +
-                                                (float)(v358 * v335)) +
-                                        (float)(v359 * v336);
-                                    *(float*)&g_.v1017[2] =
-                                        (float)((float)((float)(v357 * g_.v978) +
-                                                        0x0.0p+0f) +
-                                                (float)(v358 * g_.v981)) +
-                                        (float)(v359 * g_.v984);
-                                    SdkRoutine_879fd0_alt1(
-                                        v5 + 200, (__int64)&g_.v904, (__int64)g_.v867,
-                                        (__int64)&g_.v840, (__int64)g_.v1016);
-                                    if ((g_.v1012 & 0x100000000LL) != 0) {
-                                    LABEL_237:
-                                      g_.v1016[0] = 0;
-                                      g_.v1016[1] = 0;
-                                      memset(g_.v905, 0, 28);
-                                      g_.v904 = 0;
-                                      v396 =
-                                          nerd_gyro_pointing_GyroPointingKalmanFilter_AddRelativeRotationVariable_plt_alt1(
-                                              v5 + 200, (__int64)g_.v1016,
-                                              (__int64)&g_.v904);
-                                      v397 = *(_QWORD*)(v292 + 16);
-                                      v398 = *(_QWORD*)(v292 + 24);
-                                      v399 = *(_QWORD*)(v292 + 32);
-                                      v400 = v396;
-                                      v401 = *(__int64**)(v5 + 8496);
-                                      v402 = *(_QWORD*)(v5 + 8504);
-                                      v403 = *(_QWORD*)(v5 + 8512);
-                                      v404 = *(__int64**)(v5 + 8520);
-                                      WORD2(g_.v971) = 0;
-                                      g_.v972 = 0;
-                                      WORD2(g_.v973) = 0;
-                                      g_.v974 = 0;
-                                      g_.v976 = 0;
-                                      g_.v977 = 0;
-                                      g_.v979 = 0;
-                                      g_.v980 = 0;
-                                      g_.v982 = 0;
-                                      g_.v983 = 0;
-                                      g_.v985 = 0;
-                                      g_.v849 = 0;
-                                      g_.v850 = 3;
-                                      g_.v986 = 0;
-                                      g_.v988 = 0;
-                                      g_.v989 = 0;
-                                      g_.v991 = 0;
-                                      g_.v992 = 0;
-                                      g_.v994 = 0;
-                                      g_.v995 = 0;
-                                      g_.v957 = 0;
-                                      g_.v956 = 0;
-                                      g_.v955 = nullptr;
-                                      g_.v954 = 0;
-                                      g_.v953 = 0;
-                                      g_.v952 = nullptr;
-                                      g_.v951 = 0;
-                                      g_.v950 = 0;
-                                      g_.v949 = nullptr;
-                                      g_.v840 = v397;
-                                      g_.v841 = v398;
-                                      v405 = *(_QWORD*)(v5 + 8536);
-                                      v406 = *(_QWORD*)(v5 + 8528);
-                                      g_.v842 = v399;
-                                      g_.v843 = v401;
-                                      g_.v844 = v402;
-                                      g_.v845 = v403;
-                                      g_.v848 = v405;
-                                      g_.v846 = v404;
-                                      g_.v847 = v406;
-                                      g_.v1008 = 9;
-                                      v407 = *(float*)v292 + 0x0.0p+0f;
-                                      g_.v996 = 0;
-                                      g_.v997 = 1065353216;
-                                      g_.v1008 = 10;
-                                      v408 = *(float*)(v292 + 4) + 0x0.0p+0f;
-                                      g_.v998 = 1;
-                                      g_.v999 = 1065353216;
-                                      g_.v1008 = 11;
-                                      v409 = *(float*)(v292 + 8) + 0x0.0p+0f;
-                                      *(_QWORD*)g_.v905 = 3;
-                                      *(_QWORD*)&g_.v905[24] = 4;
-                                      *(_QWORD*)&g_.v905[72] = 4;
-                                      *(_QWORD*)&g_.v905[48] = 5;
-                                      *(_QWORD*)&g_.v905[144] = 5;
-                                      *(_QWORD*)&g_.v905[96] = 6;
-                                      *(_QWORD*)&g_.v905[120] = 7;
-                                      *(_QWORD*)&g_.v905[168] = 7;
-                                      g_.v1001 = 1065353216;
-                                      g_.v907 = 8;
-                                      g_.v1008 = 12;
-                                      g_.v1000 = 2;
-                                      g_.v949 = &g_.v971;
-                                      g_.v950 = 9;
-                                      g_.v952 = &g_.v971;
-                                      g_.v953 = 10;
-                                      *(float*)&g_.v951 = v407;
-                                      *(float*)&g_.v954 = v408;
-                                      g_.v955 = &g_.v971;
-                                      g_.v956 = 11;
-                                      g_.v1035 = 0;
-                                      g_.v1036 = 0;
-                                      g_.v1033 = 0;
-                                      g_.v1034 = 0;
-                                      g_.v1031 = 0;
-                                      g_.v1032 = 0;
-                                      g_.v1029 = 0;
-                                      g_.v1030 = 0;
-                                      g_.v1027 = 0;
-                                      g_.v1028 = 0;
-                                      g_.v1025 = 0;
-                                      g_.v1026 = 0;
-                                      g_.v1023 = 0;
-                                      g_.v1024 = 0;
-                                      g_.v1021 = 0;
-                                      g_.v1022 = 0;
-                                      g_.v1019 = 0;
-                                      g_.v1020 = 0;
-                                      g_.v1018 = 0;
-                                      g_.v1016[1] = 0;
-                                      memset(g_.v1017, 0, sizeof(g_.v1017));
-                                      g_.v1016[0] = 0;
-                                      g_.v908 = 0;
-                                      *(_QWORD*)&g_.v905[176] = 0;
-                                      *(_QWORD*)&g_.v905[152] = 0;
-                                      *(_QWORD*)&g_.v905[128] = 0;
-                                      *(_QWORD*)&g_.v905[104] = 0;
-                                      *(_QWORD*)&g_.v905[80] = 0;
-                                      *(_QWORD*)&g_.v905[56] = 0;
-                                      *(_QWORD*)&g_.v905[32] = 0;
-                                      *(_QWORD*)&g_.v905[8] = 0;
-                                      g_.v904 = (__int64)&g_.v971;
-                                      *(_QWORD*)&g_.v905[16] = &g_.v971;
-                                      *(_QWORD*)&g_.v905[64] = &g_.v971;
-                                      *(_QWORD*)&g_.v905[40] = &g_.v971;
-                                      *(_QWORD*)&g_.v905[136] = &g_.v971;
-                                      *(_QWORD*)&g_.v905[88] = &g_.v971;
-                                      *(_QWORD*)&g_.v905[112] = &g_.v971;
-                                      *(_QWORD*)&g_.v905[160] = &g_.v971;
-                                      g_.v906 = &g_.v971;
-                                      *(float*)&g_.v957 = v409;
-                                      SdkRoutine_879f90_alt1(g_.v1016,
-                                                             (_QWORD)&g_.v904,
-                                                             v5 + 8456);
-                                      g_.v900 = 0;
-                                      g_.v899 = 0;
-                                      g_.v898 = 0;
-                                      g_.v897 = 0;
-                                      g_.v896 = 0;
-                                      g_.v895 = 0;
-                                      g_.v894 = 0;
-                                      g_.v893 = 0;
-                                      g_.v892 = 0;
-                                      SdkRoutine_879fa0_alt1(&g_.v892,
-                                                             (_QWORD)g_.v1016,
-                                                             (_QWORD)&g_.v949);
-                                      v410 = *(float*)&g_.v894;
-                                      v411 = g_.v892;
-                                      g_.v875 = 0;
-                                      g_.v876 = 0;
-                                      g_.v873 = 0;
-                                      g_.v874 = 0;
-                                      g_.v871 = 0;
-                                      g_.v872 = 0;
-                                      g_.v870 = 0;
-                                      g_.v868 = 0;
-                                      g_.v869 = (__typeof__(g_.v869)){0};
-                                      g_.v867[0] = 0;
-                                      g_.v867[1] = 0;
-                                      if (g_.v892 != 0) {
-                                        v412 = g_.v892 +
-                                               16LL * *(_QWORD*)(g_.v892 + 4096);
-                                        *(_WORD*)(v412 + 4) =
-                                            (unsigned __int8)g_.v893;
-                                        *(float*)(v412 + 8) = g_.v804;
-                                        *(_DWORD*)(v412 + 12) = 0;
-                                        v413 = *(_QWORD*)(v411 + 4096);
-                                        *(_QWORD*)(v411 + 4096) = v413 + 1;
-                                        v414 = *(float*)&g_.v897;
-                                        v415 = g_.v895;
-                                        if (g_.v895 != 0) {
-                                          goto LABEL_239;
-                                        }
-                                      }
-                                      else {
-                                        v413 = -1;
-                                        v414 = *(float*)&g_.v897;
-                                        v415 = g_.v895;
-                                        if (g_.v895 != 0) {
-                                        LABEL_239:
-                                          v416 = v415 +
-                                                 16LL * *(_QWORD*)(v415 + 4096);
-                                          *(_WORD*)(v416 + 4) =
-                                              (unsigned __int8)g_.v896;
-                                          *(float*)(v416 + 8) = g_.v804;
-                                          *(_DWORD*)(v416 + 12) = 0;
-                                          v417 = *(_QWORD*)(v415 + 4096);
-                                          *(_QWORD*)(v415 + 4096) = v417 + 1;
-                                          v418 = *(float*)&g_.v900;
-                                          v419 = g_.v898;
-                                          if (g_.v898 != 0) {
-                                          LABEL_240:
-                                            v420 =
-                                                v419 +
-                                                16LL * *(_QWORD*)(v419 + 4096);
-                                            *(_WORD*)(v420 + 4) =
-                                                (unsigned __int8)g_.v899;
-                                            *(float*)(v420 + 8) = g_.v804;
-                                            *(_DWORD*)(v420 + 12) = 0;
-                                            v421 = *(_QWORD*)(v419 + 4096);
-                                            *(_QWORD*)(v419 + 4096) = v421 + 1;
-                                          LABEL_244:
-                                            g_.v904 = v411;
-                                            *(_QWORD*)g_.v905 = v413;
-                                            *(_DWORD*)&g_.v905[12] = 0;
-                                            *(_QWORD*)&g_.v905[16] = v415;
-                                            *(_QWORD*)&g_.v905[24] = v417;
-                                            *(_DWORD*)&g_.v905[36] = 0;
-                                            *(_QWORD*)&g_.v905[40] = v419;
-                                            *(_QWORD*)&g_.v905[48] = v421;
-                                            *(_DWORD*)&g_.v905[60] = 0;
-                                            *(float*)&g_.v905[8] = g_.v804 * v410;
-                                            *(float*)&g_.v905[32] = g_.v804 * v414;
-                                            *(float*)&g_.v905[56] = g_.v804 * v418;
-                                            kalman_transition_70e160(
-                                                (void*)((float*)g_.v867),
-                                                (float*)&g_.v904);
-                                            v422 = g_.v870;
-                                            v423 = g_.v873;
-                                            v424 = g_.v876;
-                                            *(_DWORD*)v400 = g_.v868;
-                                            *(_DWORD*)(v400 + 4) = v422;
-                                            *(_DWORD*)(v400 + 8) = v423;
-                                            *(_DWORD*)(v400 + 12) = v424;
-                                            g_.v944 = 0;
-                                            g_.v943 = 0;
-                                            g_.v942 = 0;
-                                            g_.v941 = 0;
-                                            g_.v940 = 0;
-                                            g_.v939 = 0;
-                                            g_.v938 = 0;
-                                            g_.v936 = 0;
-                                            g_.v937 = 0;
-                                            v425 = *(float*)(v400 + 8);
-                                            *(float*)&v426 = -*(float*)v400;
-                                            *(float*)&v427 =
-                                                -*(float*)(v400 + 4);
-                                            DWORDn(v831_.v832,
-                                                   sizeof(v831_.v832) / 4 - 1) =
-                                                *(_DWORD*)(v400 + 12);
-                                            v831_.v831 = __PAIR64__(v427, v426);
-                                            *(float*)&v831_.v832 = -v425;
-                                            nerd_gyro_pointing_720480(
-                                                (void*)((float*)&g_.v904), g_.v867,
-                                                (float*)&v831_.v831);
-                                            SdkRoutine_722d40(
-                                                (void*)((__int64)&g_.v936),
-                                                (float*)&g_.v904);
-                                            v428 = *(_QWORD*)(v400 + 24);
-                                            v820_.v820 = *(_QWORD*)(v400 + 16);
-                                            v820_.v821 = v428;
-                                            v429 = *(_QWORD*)(v400 + 32);
-                                            memset(&g_.v905[28], 0, 72);
-                                            v820_.v822 = v429;
-                                            v430 = g_.v1008;
-                                            if (g_.v1008 != 0) {
-                                              v431 = 16 * g_.v1008 - 16;
-                                              if ((~(_BYTE)v431 & 0x70) != 0) {
-                                                v433 = -(
-                                                    __int64)(((unsigned __int8)((unsigned int)
-                                                                                    v431 >>
-                                                                                4) +
-                                                              1) &
-                                                             7);
-                                                v432 = &g_.v971;
-                                                do {
-                                                  *(_DWORD*)v432 = 0;
-                                                  v432 += 2;
-                                                  v256 = __CFADD__(v433++, 1);
-                                                } while (!v256);
-                                              }
-                                              else {
-                                                v432 = &g_.v971;
-                                              }
-                                              if (v431 >= 0x70) {
-                                                v434 = &g_.v971 + 2 * v430;
-                                                do {
-                                                  *(_DWORD*)v432 = 0;
-                                                  *((_DWORD*)v432 + 4) = 0;
-                                                  *((_DWORD*)v432 + 8) = 0;
-                                                  *((_DWORD*)v432 + 12) = 0;
-                                                  *((_DWORD*)v432 + 16) = 0;
-                                                  *((_DWORD*)v432 + 20) = 0;
-                                                  *((_DWORD*)v432 + 24) = 0;
-                                                  *((_DWORD*)v432 + 28) = 0;
-                                                  v432 += 16;
-                                                } while (v432 != v434);
-                                              }
-                                            }
-                                            if (g_.v936 != 0) {
-                                              *(_DWORD*)(g_.v936 + 16 * g_.v937) =
-                                                  1065353216;
-                                            }
-                                            v435 = g_.v1008;
-                                            if (g_.v1008 != 0) {
-                                              v436 = 16 * g_.v1008;
-                                              v437 = 16 * g_.v1008 - 16;
-                                              v438 =
-                                                  (float*)(&g_.v971 + 2 * g_.v1008);
-                                              if ((~(_BYTE)v437 & 0x30) != 0) {
-                                                v439 = -(
-                                                    __int64)(((unsigned __int8)((unsigned int)
-                                                                                    v437 >>
-                                                                                4) +
-                                                              1) &
-                                                             3);
-                                                do {
-                                                  v440 = *(v438 - 4);
-                                                  v438 -= 4;
-                                                  v256 = __CFADD__(v439++, 1);
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v438 +
-                                                          4)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v438 +
-                                                              4)) +
-                                                      (float)(v438[2] * v440);
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v438 +
-                                                          5)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v438 +
-                                                              5)) +
-                                                      (float)(v438[3] * v440);
-                                                } while (!v256);
-                                              }
-                                              if (v437 >= 0x30) {
-                                                v441 = v438 - 16;
-                                                do {
-                                                  v442 = v441[12];
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v441 +
-                                                          52)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v441 +
-                                                              52)) +
-                                                      (float)(v441[14] * v442);
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v441 +
-                                                          53)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v441 +
-                                                              53)) +
-                                                      (float)(v441[15] * v442);
-                                                  v443 = v441[8];
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v441 +
-                                                          36)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v441 +
-                                                              36)) +
-                                                      (float)(v441[10] * v443);
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v441 +
-                                                          37)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v441 +
-                                                              37)) +
-                                                      (float)(v441[11] * v443);
-                                                  v444 = v441[4];
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v441 +
-                                                          20)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v441 +
-                                                              20)) +
-                                                      (float)(v441[6] * v444);
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v441 +
-                                                          21)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v441 +
-                                                              21)) +
-                                                      (float)(v441[7] * v444);
-                                                  v445 = *v441;
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v441 +
-                                                          4)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v441 +
-                                                              4)) +
-                                                      (float)(v441[2] * *v441);
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v441 +
-                                                          5)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v441 +
-                                                              5)) +
-                                                      (float)(v441[3] * v445);
-                                                  v115 = v441 == (float*)&g_.v971;
-                                                  v441 -= 16;
-                                                } while (!v115);
-                                              }
-                                            }
-                                            else {
-                                              v436 = 0;
-                                            }
-                                            g_.v904 = __PAIR64__(g_.v973, g_.v971);
-                                            *(float*)g_.v905 = g_.v975;
-                                            *(float*)&g_.v905[4] = g_.v978;
-                                            *(float*)&g_.v905[8] = g_.v981;
-                                            *(float*)&g_.v905[12] = g_.v984;
-                                            *(_DWORD*)&g_.v905[16] = g_.v987;
-                                            *(_DWORD*)&g_.v905[20] = g_.v990;
-                                            *(_DWORD*)&g_.v905[24] = g_.v993;
-                                            if (v435 != 0) {
-                                              v446 = v436 - 16;
-                                              if ((~((_BYTE)v436 - 16) &
-                                                   0x70) != 0) {
-                                                v448 =
-                                                    ((unsigned __int8)((unsigned int)
-                                                                           v446 >>
-                                                                       4) +
-                                                     1) &
-                                                    7;
-                                                v447 = (char*)&g_.v971;
-                                                do {
-                                                  *(_DWORD*)v447 = 0;
-                                                  v447 += 16;
-                                                  --v448;
-                                                } while (v448 != 0);
-                                              }
-                                              else {
-                                                v447 = (char*)&g_.v971;
-                                              }
-                                              if (v446 >= 0x70) {
-                                                v449 = (char*)&g_.v971 + v436;
-                                                do {
-                                                  *(_DWORD*)v447 = 0;
-                                                  *((_DWORD*)v447 + 4) = 0;
-                                                  *((_DWORD*)v447 + 8) = 0;
-                                                  *((_DWORD*)v447 + 12) = 0;
-                                                  *((_DWORD*)v447 + 16) = 0;
-                                                  *((_DWORD*)v447 + 20) = 0;
-                                                  *((_DWORD*)v447 + 24) = 0;
-                                                  *((_DWORD*)v447 + 28) = 0;
-                                                  v447 += 128;
-                                                } while (v447 != v449);
-                                              }
-                                            }
-                                            if (g_.v939 != 0) {
-                                              *(_DWORD*)(g_.v939 + 16 * g_.v940) =
-                                                  1065353216;
-                                            }
-                                            v450 = g_.v1008;
-                                            if (g_.v1008 != 0) {
-                                              v451 = 16 * g_.v1008;
-                                              v452 = 16 * g_.v1008 - 16;
-                                              v453 =
-                                                  (float*)(&g_.v971 + 2 * g_.v1008);
-                                              if ((~(_BYTE)v452 & 0x30) != 0) {
-                                                v454 = -(
-                                                    __int64)(((unsigned __int8)((unsigned int)
-                                                                                    v452 >>
-                                                                                4) +
-                                                              1) &
-                                                             3);
-                                                do {
-                                                  v455 = *(v453 - 4);
-                                                  v453 -= 4;
-                                                  v256 = __CFADD__(v454++, 1);
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v453 +
-                                                          4)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v453 +
-                                                              4)) +
-                                                      (float)(v453[2] * v455);
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v453 +
-                                                          5)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v453 +
-                                                              5)) +
-                                                      (float)(v453[3] * v455);
-                                                } while (!v256);
-                                              }
-                                              if (v452 >= 0x30) {
-                                                v456 = v453 - 16;
-                                                do {
-                                                  v457 = v456[12];
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v456 +
-                                                          52)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v456 +
-                                                              52)) +
-                                                      (float)(v456[14] * v457);
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v456 +
-                                                          53)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v456 +
-                                                              53)) +
-                                                      (float)(v456[15] * v457);
-                                                  v458 = v456[8];
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v456 +
-                                                          36)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v456 +
-                                                              36)) +
-                                                      (float)(v456[10] * v458);
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v456 +
-                                                          37)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v456 +
-                                                              37)) +
-                                                      (float)(v456[11] * v458);
-                                                  v459 = v456[4];
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v456 +
-                                                          20)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v456 +
-                                                              20)) +
-                                                      (float)(v456[6] * v459);
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v456 +
-                                                          21)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v456 +
-                                                              21)) +
-                                                      (float)(v456[7] * v459);
-                                                  v460 = *v456;
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v456 +
-                                                          4)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v456 +
-                                                              4)) +
-                                                      (float)(v456[2] * *v456);
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v456 +
-                                                          5)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v456 +
-                                                              5)) +
-                                                      (float)(v456[3] * v460);
-                                                  v115 = v456 == (float*)&g_.v971;
-                                                  v456 -= 16;
-                                                } while (!v115);
-                                              }
-                                            }
-                                            else {
-                                              v451 = 0;
-                                            }
-                                            *(_DWORD*)&g_.v905[28] = g_.v971;
-                                            *(_DWORD*)&g_.v905[32] = g_.v973;
-                                            *(float*)&g_.v905[36] = g_.v975;
-                                            *(float*)&g_.v905[40] = g_.v978;
-                                            *(float*)&g_.v905[44] = g_.v981;
-                                            *(float*)&g_.v905[48] = g_.v984;
-                                            *(_DWORD*)&g_.v905[52] = g_.v987;
-                                            *(_DWORD*)&g_.v905[56] = g_.v990;
-                                            *(_DWORD*)&g_.v905[60] = g_.v993;
-                                            if (v450 != 0) {
-                                              v461 = v451 - 16;
-                                              if ((~((_BYTE)v451 - 16) &
-                                                   0x70) != 0) {
-                                                v463 =
-                                                    ((unsigned __int8)((unsigned int)
-                                                                           v461 >>
-                                                                       4) +
-                                                     1) &
-                                                    7;
-                                                v462 = (char*)&g_.v971;
-                                                do {
-                                                  *(_DWORD*)v462 = 0;
-                                                  v462 += 16;
-                                                  --v463;
-                                                } while (v463 != 0);
-                                              }
-                                              else {
-                                                v462 = (char*)&g_.v971;
-                                              }
-                                              if (v461 >= 0x70) {
-                                                v464 = (char*)&g_.v971 + v451;
-                                                do {
-                                                  *(_DWORD*)v462 = 0;
-                                                  *((_DWORD*)v462 + 4) = 0;
-                                                  *((_DWORD*)v462 + 8) = 0;
-                                                  *((_DWORD*)v462 + 12) = 0;
-                                                  *((_DWORD*)v462 + 16) = 0;
-                                                  *((_DWORD*)v462 + 20) = 0;
-                                                  *((_DWORD*)v462 + 24) = 0;
-                                                  *((_DWORD*)v462 + 28) = 0;
-                                                  v462 += 128;
-                                                } while (v462 != v464);
-                                              }
-                                            }
-                                            if (g_.v942 != 0) {
-                                              *(_DWORD*)(g_.v942 + 16 * g_.v943) =
-                                                  1065353216;
-                                            }
-                                            if (g_.v1008 != 0) {
-                                              v465 = 16 * g_.v1008 - 16;
-                                              v466 =
-                                                  (float*)(&g_.v971 + 2 * g_.v1008);
-                                              if ((~(_BYTE)v465 & 0x30) != 0) {
-                                                v467 = -(
-                                                    __int64)(((unsigned __int8)((unsigned int)
-                                                                                    v465 >>
-                                                                                4) +
-                                                              1) &
-                                                             3);
-                                                do {
-                                                  v468 = *(v466 - 4);
-                                                  v466 -= 4;
-                                                  v256 = __CFADD__(v467++, 1);
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v466 +
-                                                          4)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v466 +
-                                                              4)) +
-                                                      (float)(v466[2] * v468);
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v466 +
-                                                          5)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v466 +
-                                                              5)) +
-                                                      (float)(v466[3] * v468);
-                                                } while (!v256);
-                                              }
-                                              if (v465 >= 0x30) {
-                                                v469 = v466 - 16;
-                                                do {
-                                                  v470 = v469[12];
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v469 +
-                                                          52)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v469 +
-                                                              52)) +
-                                                      (float)(v469[14] * v470);
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v469 +
-                                                          53)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v469 +
-                                                              53)) +
-                                                      (float)(v469[15] * v470);
-                                                  v471 = v469[8];
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v469 +
-                                                          36)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v469 +
-                                                              36)) +
-                                                      (float)(v469[10] * v471);
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v469 +
-                                                          37)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v469 +
-                                                              37)) +
-                                                      (float)(v469[11] * v471);
-                                                  v472 = v469[4];
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v469 +
-                                                          20)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v469 +
-                                                              20)) +
-                                                      (float)(v469[6] * v472);
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v469 +
-                                                          21)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v469 +
-                                                              21)) +
-                                                      (float)(v469[7] * v472);
-                                                  v473 = *v469;
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v469 +
-                                                          4)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v469 +
-                                                              4)) +
-                                                      (float)(v469[2] * *v469);
-                                                  *((float*)&g_.v971 +
-                                                    4 * *((unsigned __int8*)
-                                                              v469 +
-                                                          5)) =
-                                                      *((float*)&g_.v971 +
-                                                        4 * *((unsigned __int8*)
-                                                                  v469 +
-                                                              5)) +
-                                                      (float)(v469[3] * v473);
-                                                  v115 = v469 == (float*)&g_.v971;
-                                                  v469 -= 16;
-                                                } while (!v115);
-                                              }
-                                            }
-                                            LODWORD(v833_.v835) = 0;
-                                            v833_.v833 = 0;
-                                            v833_.v834 = 0;
-                                            v831_.v831 = 0;
-                                            v831_.v832 = 0;
-                                            *(_DWORD*)&g_.v905[64] = g_.v971;
-                                            *(_DWORD*)&g_.v905[68] = g_.v973;
-                                            *(float*)&g_.v905[80] = g_.v981;
-                                            *(float*)&g_.v905[84] = g_.v984;
-                                            *(_DWORD*)&g_.v905[88] = g_.v987;
-                                            *(_DWORD*)&g_.v905[92] = g_.v990;
-                                            *(float*)&g_.v905[72] = g_.v975;
-                                            *(float*)&g_.v905[76] = g_.v978;
-                                            *(_DWORD*)&g_.v905[96] = g_.v993;
-                                            SdkRoutine_87a000_alt1(
-                                                v5 + 200, (__int64)&g_.v904,
-                                                (__int64)&g_.v840,
-                                                (__int64)&v820_.v820,
-                                                (__int64)&v831_.v831);
-                                            nerd_gyro_pointing_GyroPointingKalmanFilter_RemoveUnbiasedGyrVariable_plt_alt1(
-                                                v5 + 200);
-                                            v474 = *(_QWORD*)(v5 + 8208);
-                                            v475 = *(_QWORD*)(v400 + 16);
-                                            v476 = *(_QWORD*)(v400 + 24);
-                                            v477 = *(_QWORD*)(v400 + 32);
-                                            v478 = *(float*)(v5 + 8184) +
-                                                   0x0.0p+0f;
-                                            g_.v867[0] = *(_QWORD*)(v5 + 8200);
-                                            g_.v867[1] = v474;
-                                            v479 = *(_QWORD*)(v5 + 8216);
-                                            v480 = *(_QWORD*)(v5 + 8240);
-                                            v481 = *(float*)(v5 + 8188);
-                                            g_.v871 = v475;
-                                            g_.v872 = v476;
-                                            g_.v873 = v477;
-                                            g_.v874 = 0;
-                                            g_.v846 = nullptr;
-                                            g_.v847 = 0;
-                                            g_.v844 = 0;
-                                            g_.v845 = 0;
-                                            g_.v842 = 0;
-                                            g_.v843 = nullptr;
-                                            g_.v840 = 0;
-                                            g_.v841 = 0;
-                                            g_.v1016[0] = 0x3F80000000000000LL;
-                                            g_.v1016[1] = 0;
-                                            g_.v1017[0] = 0;
-                                            v482 = v481 + 0x0.0p+0f;
-                                            g_.v868 = v479;
-                                            *(_QWORD*)&g_.v869 = v480;
-                                            v483 = *(_QWORD*)(v5 + 8248);
-                                            v484 = *(_QWORD*)(v5 + 8256);
-                                            v485 = *(float*)(v5 + 0x2000);
-                                            *(_QWORD*)((char*)&g_.v1017[1] + 4) =
-                                                0;
-                                            *(_QWORD*)((char*)&g_.v1017[2] + 4) =
-                                                0;
-                                            LODWORD(g_.v1017[1]) = 1065353216;
-                                            DWORDn(g_.v1017[3],
-                                                   sizeof(g_.v1017[3]) / 4 - 1) =
-                                                1065353216;
-                                            *((_QWORD*)&g_.v869 + 1) = v483;
-                                            g_.v870 = v484;
-                                            g_.v875 = 3;
-                                            g_.v876 = 6;
-                                            v486 = v485 + 0x0.0p+0f;
-                                            math_724480((void*)((float*)&g_.v904),
-                                                        (float*)g_.v1016);
-                                            math_7241f0((void*)((float*)&g_.v840),
-                                                        (float*)&g_.v904,
-                                                        (float*)(v5 + 8224));
-                                            g_.v956 = 0;
-                                            g_.v955 = nullptr;
-                                            g_.v954 = 0;
-                                            g_.v953 = 0;
-                                            g_.v952 = nullptr;
-                                            g_.v951 = 0;
-                                            g_.v950 = 0;
-                                            g_.v949 = nullptr;
-                                            g_.v1016[0] = 0x3F80000000000000LL;
-                                            g_.v1016[1] = 0;
-                                            g_.v1017[0] = 0;
-                                            *(_QWORD*)((char*)&g_.v1017[1] + 4) =
-                                                0;
-                                            *(_QWORD*)((char*)&g_.v1017[2] + 4) =
-                                                0;
-                                            LODWORD(g_.v1017[1]) = 1065353216;
-                                            DWORDn(g_.v1017[3],
-                                                   sizeof(g_.v1017[3]) / 4 - 1) =
-                                                1065353216;
-                                            v729 = *((float*)&g_.v840 + 1);
-                                            v726 = *((float*)&g_.v842 + 1);
-                                            v750 = *((float*)&g_.v844 + 1);
-                                            v753 = *((float*)&g_.v846 + 1);
-                                            v831_.v832 = __PAIR64__(
-                                                (unsigned int)g_.v846, g_.v844);
-                                            v831_.v831 = __PAIR64__(g_.v842, g_.v840);
-                                            v716 = *(float*)&g_.v841;
-                                            v717 = g_.v843;
-                                            v718 = *((float*)&g_.v841 + 1);
-                                            v732 = *((float*)&g_.v845 + 1);
-                                            v735 = *(float*)&g_.v845;
-                                            v744 = *((float*)&g_.v847 + 1);
-                                            v747 = *(float*)&g_.v847;
-                                            math_724480((void*)((float*)&g_.v904),
-                                                        (float*)g_.v1016);
-                                            math_7241f0((void*)((float*)&g_.v949),
-                                                        (float*)&g_.v904,
-                                                        (float*)v400);
-                                            g_.v805[0] = v478;
-                                            g_.v805[1] = 0x1.0000000000000p+0f;
-                                            g_.v807 = v482;
-                                            g_.v809 = 0;
-                                            g_.v810 = v486;
-                                            g_.v806 = 0;
-                                            g_.v812 = 1065353216;
-                                            g_.v808 = 0x3F80000000000000LL;
-                                            g_.v811 = 0;
-                                            v767 = g_.v950;
-                                            v787 = *((float*)&g_.v953 + 1);
-                                            v798 = *((float*)&g_.v955 + 1);
-                                            v820_.v821 = __PAIR64__(
-                                                (unsigned int)g_.v955, g_.v953);
-                                            v762 = g_.v952;
-                                            v794 = *(float*)&g_.v954;
-                                            v756 = *((float*)&g_.v951 + 1);
-                                            v790 = *((float*)&g_.v954 + 1);
-                                            v487 = g_.v956;
-                                            v758 = *((float*)&g_.v949 + 1);
-                                            v820_.v820 = __PAIR64__(
-                                                g_.v951, (unsigned int)g_.v949);
-                                            v488 =
-                                                (float)((float)(PSEUDO_UNFUSED(
-                                                            *(float*)&g_.v949 *
-                                                            *(float*)&g_.v949)) +
-                                                        (float)(PSEUDO_UNFUSED(
-                                                            *(float*)&g_.v951 *
-                                                            *(float*)&g_.v951))) +
-                                                (float)(PSEUDO_UNFUSED(
-                                                    *(float*)&v820_.v821 *
-                                                    *(float*)&v820_.v821));
-                                            v489 =
-                                                (float)((float)((float)(*(float*)&g_.v949 *
-                                                                        v478) +
-                                                                0x0.0p+0f) +
-                                                        (float)(*(float*)&g_.v951 *
-                                                                v482)) +
-                                                (float)(*(float*)&g_.v953 * v486);
-                                            v490 =
-                                                0x1.0000000000000p+1f /
-                                                (float)((float)(PSEUDO_UNFUSED(
-                                                            *(float*)&g_.v955 *
-                                                            *(float*)&g_.v955)) +
-                                                        v488);
-                                            v707 =
-                                                v482 +
-                                                (float)(PSEUDO_UNFUSED(
-                                                    v490 *
-                                                    (float)((float)((float)(PSEUDO_UNFUSED(
-                                                                        *(float*)&g_.v951 *
-                                                                        v489)) -
-                                                                    (float)(PSEUDO_UNFUSED(
-                                                                        v482 *
-                                                                        v488))) -
-                                                            (float)(PSEUDO_UNFUSED(
-                                                                (float)((float)(*(float*)&g_.v953 *
-                                                                                v478) -
-                                                                        (float)(PSEUDO_UNFUSED(
-                                                                            v486 *
-                                                                            *(float*)&g_.v949))) *
-                                                                *(float*)&g_.v955)))));
-                                            v709 =
-                                                v478 +
-                                                (float)(PSEUDO_UNFUSED(
-                                                    v490 *
-                                                    (float)((float)((float)(PSEUDO_UNFUSED(
-                                                                        *(float*)&g_.v949 *
-                                                                        v489)) -
-                                                                    (float)(PSEUDO_UNFUSED(
-                                                                        v478 *
-                                                                        v488))) -
-                                                            (float)(PSEUDO_UNFUSED(
-                                                                *(float*)&g_.v955 *
-                                                                (float)((float)(*(float*)&g_.v951 *
-                                                                                v486) -
-                                                                        (float)(PSEUDO_UNFUSED(
-                                                                            v482 *
-                                                                            *(float*)&g_.v953))))))));
-                                            v705 =
-                                                v486 +
-                                                (float)(PSEUDO_UNFUSED(
-                                                    v490 *
-                                                    (float)((float)((float)(PSEUDO_UNFUSED(
-                                                                        *(float*)&g_.v953 *
-                                                                        v489)) -
-                                                                    (float)(PSEUDO_UNFUSED(
-                                                                        v486 *
-                                                                        v488))) -
-                                                            (float)(PSEUDO_UNFUSED(
-                                                                (float)((float)(*(float*)&g_.v949 *
-                                                                                v482) -
-                                                                        (float)(PSEUDO_UNFUSED(
-                                                                            v478 *
-                                                                            *(float*)&g_.v951))) *
-                                                                *(float*)&g_.v955)))));
-                                            kalman_transition_70ed80(
-                                                (void*)((float*)&g_.v904),
-                                                (float*)&v820_.v820, g_.v805);
-                                            *(_DWORD*)&g_.v905[8] = 0;
-                                            *(_QWORD*)&g_.v905[44] = 1065353216;
-                                            *(_QWORD*)&g_.v905[56] = 0;
-                                            *(_QWORD*)&g_.v905[64] =
-                                                0x3F80000000000000LL;
-                                            v780 = *((float*)&g_.v904 + 1);
-                                            v772 = *(_QWORD*)&g_.v905[16];
-                                            *(_DWORD*)&g_.v905[52] = DWORDn(
-                                                v820_.v821,
-                                                sizeof(v820_.v821) / 4 - 1);
-                                            v491 = *(_QWORD*)g_.v905;
-                                            v492 = *(float*)&g_.v905[28];
-                                            *(_QWORD*)g_.v905 = 0;
-                                            *(_QWORD*)&g_.v905[16] =
-                                                0x3F80000000000000LL;
-                                            *(_QWORD*)&g_.v905[24] = 0;
-                                            v493 = *(float*)&g_.v905[12];
-                                            v765 = v492;
-                                            *(_DWORD*)&g_.v905[12] = DWORDn(
-                                                v820_.v820,
-                                                sizeof(v820_.v820) / 4 - 1);
-                                            v777 = v493;
-                                            v770 = *(float*)&g_.v905[32];
-                                            g_.v904 = (unsigned int)v820_.v820 |
-                                                   0x3F80000000000000LL;
-                                            *(_DWORD*)&g_.v905[32] = v820_.v821;
-                                            v494 = *(float*)&g_.v905[36];
-                                            *(_QWORD*)&g_.v905[36] = 0;
-                                            v760 = v494;
-                                            kalman_transition_70f080(
-                                                (void*)((float*)g_.v1016),
-                                                (float*)&g_.v904, v478, v482,
-                                                v486);
-                                            v495 = *((float*)g_.v1016 + 1);
-                                            v496 = g_.v1016[1];
-                                            v497 = *(float*)g_.v1017;
-                                            g_.v1016[0] =
-                                                (unsigned int)v831_.v831 |
-                                                0x3F80000000000000LL;
-                                            g_.v1016[1] = 0;
-                                            LODWORD(g_.v1017[0]) = 0;
-                                            DWORDn(g_.v1017[0],
-                                                   sizeof(g_.v1017[0]) / 4 - 1) =
-                                                DWORDn(v831_.v831,
-                                                       sizeof(v831_.v831) / 4 -
-                                                           1);
-                                            DWORDn(g_.v1017[5],
-                                                   sizeof(g_.v1017[5]) / 4 - 1) =
-                                                DWORDn(v831_.v832,
-                                                       sizeof(v831_.v832) / 4 -
-                                                           1);
-                                            LODWORD(g_.v1017[3]) = v831_.v832;
-                                            g_.v1018 = 0;
-                                            g_.v1019 = 0x3F80000000000000LL;
-                                            v742 = v497;
-                                            v498 = -(
-                                                float)((float)((float)((float)((float)(*(float*)&v831_
-                                                                                            .v831 *
-                                                                                       *(float*)&v820_
-                                                                                            .v820) +
-                                                                               0x0.0p+0f) +
-                                                                       (float)(*((float*)&v831_
-                                                                                     .v831 +
-                                                                                 1) *
-                                                                               *((float*)&v820_
-                                                                                     .v820 +
-                                                                                 1))) +
-                                                               (float)(*(float*)&v831_
-                                                                            .v832 *
-                                                                       *(float*)&v820_
-                                                                            .v821)) -
-                                                       (float)(*((float*)&v831_
-                                                                     .v832 +
-                                                                 1) *
-                                                               *((float*)&v820_
-                                                                     .v821 +
-                                                                 1)));
-                                            v713 = *(float*)&g_.v1017[1];
-                                            v714 = v495;
-                                            v499 = *((float*)&g_.v1017[2] + 1);
-                                            v500 = *(float*)&g_.v1017[2];
-                                            v715 = *((float*)&g_.v1017[1] + 1);
-                                            g_.v1017[1] = 0x3F80000000000000LL;
-                                            g_.v1017[2] = 0;
-                                            v723 = v500;
-                                            v501 = *(_QWORD*)((char*)&g_.v1017[3] +
-                                                              4);
-                                            *(_QWORD*)((char*)&g_.v1017[3] + 4) =
-                                                0;
-                                            v721 = *((float*)&g_.v1017[4] + 1);
-                                            v502 = *(float*)&g_.v1017[5];
-                                            *(_QWORD*)((char*)&g_.v1017[4] + 4) =
-                                                1065353216;
-                                            v738 = v502;
-                                            v740 = v499;
-                                            *(float*)&v503 =
-                                                (float)((float)(PSEUDO_UNFUSED(
-                                                            *((float*)&v820_
-                                                                  .v821 +
-                                                              1) *
-                                                            *(float*)&v831_
-                                                                 .v831)) +
-                                                        (float)(PSEUDO_UNFUSED(
-                                                            *((float*)&v831_
-                                                                  .v832 +
-                                                              1) *
-                                                            *(float*)&v820_
-                                                                 .v820))) +
-                                                (float)((float)(*((float*)&v831_
-                                                                      .v831 +
-                                                                  1) *
-                                                                *(float*)&v820_
-                                                                     .v821) -
-                                                        (float)(PSEUDO_UNFUSED(
-                                                            *((float*)&v820_
-                                                                  .v820 +
-                                                              1) *
-                                                            *(float*)&v831_
-                                                                 .v832)));
-                                            v504 =
-                                                (float)((float)(PSEUDO_UNFUSED(
-                                                            *((float*)&v820_
-                                                                  .v821 +
-                                                              1) *
-                                                            *((float*)&v831_
-                                                                  .v831 +
-                                                              1))) +
-                                                        (float)(PSEUDO_UNFUSED(
-                                                            *((float*)&v831_
-                                                                  .v832 +
-                                                              1) *
-                                                            *((float*)&v820_
-                                                                  .v820 +
-                                                              1)))) +
-                                                (float)((float)(*(float*)&v831_
-                                                                     .v832 *
-                                                                *(float*)&v820_
-                                                                     .v820) -
-                                                        (float)(PSEUDO_UNFUSED(
-                                                            *(float*)&v820_
-                                                                 .v821 *
-                                                            *(float*)&v831_
-                                                                 .v831)));
-                                            v505 =
-                                                (float)((float)(*(float*)&v831_
-                                                                     .v831 *
-                                                                *((float*)&v820_
-                                                                      .v820 +
-                                                                  1)) -
-                                                        (float)(PSEUDO_UNFUSED(
-                                                            *(float*)&v820_
-                                                                 .v820 *
-                                                            *((float*)&v831_
-                                                                  .v831 +
-                                                              1)))) +
-                                                (float)((float)(PSEUDO_UNFUSED(
-                                                            *((float*)&v820_
-                                                                  .v821 +
-                                                              1) *
-                                                            *(float*)&v831_
-                                                                 .v832)) +
-                                                        (float)(PSEUDO_UNFUSED(
-                                                            *((float*)&v831_
-                                                                  .v832 +
-                                                              1) *
-                                                            *(float*)&v820_
-                                                                 .v821)));
-                                            kalman_transition_70f680(
-                                                (void*)((float*)&g_.v904),
-                                                (float*)g_.v1016,
-                                                (float*)&v820_.v820);
-                                            v506 = *((float*)&g_.v904 + 1);
-                                            v507 = *(float*)&g_.v905[16];
-                                            v508 = *(float*)&g_.v905[56];
-                                            g_.v1016[1] = 0;
-                                            LODWORD(g_.v1017[0]) = 0;
-                                            g_.v1017[1] = 0x3F80000000000000LL;
-                                            g_.v1017[2] = 0;
-                                            *(_QWORD*)((char*)&g_.v1017[3] + 4) =
-                                                0;
-                                            *(_QWORD*)((char*)&g_.v1017[4] + 4) =
-                                                1065353216;
-                                            g_.v1018 = 0;
-                                            g_.v1019 = 0x3F80000000000000LL;
-                                            v690 = *(float*)g_.v905;
-                                            v691 = *(float*)&g_.v905[20];
-                                            v509 = *(_QWORD*)&g_.v905[24];
-                                            v692 = *(_QWORD*)&g_.v905[36];
-                                            v697 = *(float*)&g_.v905[44];
-                                            v698 = *(float*)&g_.v905[4];
-                                            DWORDn(g_.v1017[0],
-                                                   sizeof(g_.v1017[0]) / 4 - 1) =
-                                                DWORDn(v820_.v820,
-                                                       sizeof(v820_.v820) / 4 -
-                                                           1);
-                                            v711 = *(float*)&g_.v905[48];
-                                            v712 = *(float*)&g_.v905[8];
-                                            DWORDn(g_.v1017[5],
-                                                   sizeof(g_.v1017[5]) / 4 - 1) =
-                                                DWORDn(v820_.v821,
-                                                       sizeof(v820_.v821) / 4 -
-                                                           1);
-                                            v689 = *(float*)&g_.v905[60];
-                                            g_.v1016[0] =
-                                                (unsigned int)v820_.v820 |
-                                                0x3F80000000000000LL;
-                                            LODWORD(g_.v1017[3]) = v820_.v821;
-                                            v510 = *(_QWORD*)&g_.v905[64];
-                                            kalman_transition_70f9d0(
-                                                (void*)((float*)&g_.v904),
-                                                (float*)&v831_.v831,
-                                                (float*)g_.v1016);
-                                            v511 = *((float*)&g_.v904 + 1);
-                                            v512 = *(_DWORD*)g_.v905;
-                                            v513 = *(float*)&g_.v905[20];
-                                            v514 = *(float*)&g_.v905[44];
-                                            *(float*)(v5 + 8228) = v504;
-                                            *(float*)(v5 + 8232) = v505;
-                                            *((float*)g_.v1017 + 1) = v504;
-                                            *(float*)&g_.v1017[3] = v505;
-                                            *(float*)(v5 + 8224) =
-                                                *(float*)&v503;
-                                            *(float*)(v5 + 8236) = v498;
-                                            g_.v1016[0] =
-                                                v503 | 0x3F80000000000000LL;
-                                            g_.v1016[1] = 0;
-                                            LODWORD(g_.v1017[0]) = 0;
-                                            g_.v1017[1] = 0x3F80000000000000LL;
-                                            g_.v1017[2] = 0;
-                                            *(_QWORD*)((char*)&g_.v1017[3] + 4) =
-                                                0;
-                                            *(_QWORD*)((char*)&g_.v1017[4] + 4) =
-                                                1065353216;
-                                            *((float*)&g_.v1017[5] + 1) = v498;
-                                            g_.v1018 = 0;
-                                            g_.v1019 = 0x3F80000000000000LL;
-                                            *((float*)&g_.v937 + 1) = v498;
-                                            v699 = v511;
-                                            v702 = __PAIR64__(
-                                                *(unsigned int*)&g_.v905[4], v512);
-                                            v515 = *(float*)&g_.v905[16];
-                                            v703 = *(float*)&g_.v905[8];
-                                            *(float*)(v5 + 8188) = v707;
-                                            *(float*)(v5 + 8184) = v709;
-                                            v516 = *(float*)&g_.v905[48];
-                                            *(float*)(v5 + 0x2000) = v705;
-                                            v700 = v516;
-                                            v701 = v514;
-                                            v693 = v515;
-                                            v694 = *(float*)&g_.v905[24];
-                                            v704 = *(float*)&g_.v905[60];
-                                            v706 = *(float*)&g_.v905[56];
-                                            v695 = v513;
-                                            v696 = *(float*)&g_.v905[28];
-                                            v517 = -v505;
-                                            v518 = *(float*)&g_.v905[68];
-                                            *(float*)&g_.v937 = v517;
-                                            v708 = *(float*)&g_.v905[40];
-                                            v710 = *(float*)&g_.v905[36];
-                                            v519 = -v504;
-                                            v520 = *(float*)&g_.v905[64];
-                                            *(float*)&g_.v936 = -*(float*)&v503;
-                                            *((float*)&g_.v936 + 1) = v519;
-                                            kalman_transition_70f680(
-                                                (void*)((float*)&g_.v904),
-                                                (float*)g_.v1016, (float*)&g_.v936);
-                                            math_724870((void*)((float*)&g_.v892),
-                                                        (float*)&g_.v904);
-                                            v521 = *((float*)&g_.v892 + 1);
-                                            v522 = *(float*)&g_.v895;
-                                            v523 = *((float*)&g_.v897 + 1);
-                                            v524 = *(float*)&g_.v893;
-                                            v525 = *((float*)&g_.v895 + 1);
-                                            v526 = *(float*)&g_.v898;
-                                            v527 = *((float*)&g_.v893 + 1);
-                                            v528 = *(float*)&g_.v896;
-                                            v529 = *((float*)&g_.v898 + 1);
-                                            v530 =
-                                                (float)(*((float*)&g_.v892 + 1) *
-                                                        v506) +
-                                                0x0.0p+0f;
-                                            v531 = *(float*)&g_.v894;
-                                            v532 = *((float*)&g_.v896 + 1);
-                                            v533 = *(float*)&g_.v899;
-                                            memset(&g_.v905[164], 0, 20);
-                                            *(_QWORD*)&g_.v905[156] = 0;
-                                            *(_QWORD*)&g_.v905[148] = 0;
-                                            v534 =
-                                                (float)((float)((float)(*((float*)&g_.v892 +
-                                                                          1) *
-                                                                        v690) +
-                                                                0x0.0p+0f) +
-                                                        (float)(*(float*)&g_.v893 *
-                                                                v691)) +
-                                                (float)(*((float*)&g_.v893 + 1) *
-                                                        *((float*)&v692 + 1));
-                                            memset(&g_.v905[116], 0, 32);
-                                            g_.v892 = *(_QWORD*)(v5 + 8200);
-                                            g_.v893 = *(_QWORD*)(v5 + 8208);
-                                            g_.v894 = *(_QWORD*)(v5 + 8216);
-                                            v535 =
-                                                (float)((float)(v530 +
-                                                                (float)(v524 *
-                                                                        v507)) +
-                                                        (float)(v527 *
-                                                                *(float*)&v692)) +
-                                                (float)(v531 * v508);
-                                            v536 =
-                                                (float)((float)((float)((float)(*(float*)&g_.v895 *
-                                                                                v506) +
-                                                                        0x0.0p+0f) +
-                                                                (float)(*((float*)&g_.v895 +
-                                                                          1) *
-                                                                        v507)) +
-                                                        (float)(*(float*)&g_.v896 *
-                                                                *(float*)&v692)) +
-                                                (float)(*((float*)&g_.v896 + 1) *
-                                                        v508);
-                                            v537 =
-                                                (float)((float)((float)((float)(*((float*)&g_.v897 +
-                                                                                  1) *
-                                                                                v506) +
-                                                                        0x0.0p+0f) +
-                                                                (float)(*(float*)&g_.v898 *
-                                                                        v507)) +
-                                                        (float)(*((float*)&g_.v898 +
-                                                                  1) *
-                                                                *(float*)&v692)) +
-                                                (float)(*(float*)&g_.v899 * v508);
-                                            v538 = v534 + (float)(v531 * v689);
-                                            v539 =
-                                                (float)((float)((float)((float)(*(float*)&g_.v895 *
-                                                                                v690) +
-                                                                        0x0.0p+0f) +
-                                                                (float)(*((float*)&g_.v895 +
-                                                                          1) *
-                                                                        v691)) +
-                                                        (float)(*(float*)&g_.v896 *
-                                                                *((float*)&v692 +
-                                                                  1))) +
-                                                (float)(*((float*)&g_.v896 + 1) *
-                                                        v689);
-                                            v540 =
-                                                (float)((float)((float)((float)(*((float*)&g_.v897 +
-                                                                                  1) *
-                                                                                v690) +
-                                                                        0x0.0p+0f) +
-                                                                (float)(*(float*)&g_.v898 *
-                                                                        v691)) +
-                                                        (float)(*((float*)&g_.v898 +
-                                                                  1) *
-                                                                *((float*)&v692 +
-                                                                  1))) +
-                                                (float)(*(float*)&g_.v899 * v689);
-                                            g_.v895 = *(_QWORD*)(v5 + 8240);
-                                            v541 = *(_QWORD*)(v5 + 8248);
-                                            g_.v898 = 0;
-                                            g_.v899 = 3;
-                                            memset(&g_.v905[4], 0, 112);
-                                            g_.v1026 = 0;
-                                            g_.v1027 = 0;
-                                            g_.v1024 = 0;
-                                            g_.v1025 = 0;
-                                            g_.v1022 = 0;
-                                            g_.v1023 = 0;
-                                            g_.v1020 = 0;
-                                            g_.v1021 = 0;
-                                            g_.v1018 = 0;
-                                            g_.v1019 = 0;
-                                            v542 =
-                                                (float)((float)(v535 * v729) +
-                                                        0x0.0p+0f) +
-                                                (float)(v538 * v726);
-                                            v543 =
-                                                (float)((float)(v535 * v716) +
-                                                        0x0.0p+0f) +
-                                                (float)(v538 * *(float*)&v717);
-                                            v544 =
-                                                (float)((float)(v535 * v718) +
-                                                        0x0.0p+0f) +
-                                                (float)(v538 *
-                                                        *((float*)&v717 + 1));
-                                            v545 =
-                                                (float)((float)(v536 * v716) +
-                                                        0x0.0p+0f) +
-                                                (float)(v539 * *(float*)&v717);
-                                            g_.v896 = v541;
-                                            v546 = *(_QWORD*)(v5 + 8256);
-                                            memset(g_.v1017, 0, sizeof(g_.v1017));
-                                            g_.v1016[0] = 0;
-                                            g_.v1016[1] = 0;
-                                            v547 =
-                                                (float)((float)(v536 * v729) +
-                                                        0x0.0p+0f) +
-                                                (float)(v539 * v726);
-                                            v548 =
-                                                (float)((float)(v536 * v718) +
-                                                        0x0.0p+0f) +
-                                                (float)(v539 *
-                                                        *((float*)&v717 + 1));
-                                            g_.v897 = v546;
-                                            v549 =
-                                                (float)((float)(v537 * v729) +
-                                                        0x0.0p+0f) +
-                                                (float)(v540 * v726);
-                                            v550 =
-                                                (float)((float)(v537 * v716) +
-                                                        0x0.0p+0f) +
-                                                (float)(v540 * *(float*)&v717);
-                                            v551 =
-                                                (float)((float)(v537 * v718) +
-                                                        0x0.0p+0f) +
-                                                (float)(v540 *
-                                                        *((float*)&v717 + 1));
-                                            v552 =
-                                                (float)((float)((float)((float)(v521 *
-                                                                                v698) +
-                                                                        0x0.0p+0f) +
-                                                                (float)(v524 *
-                                                                        *(float*)&v509)) +
-                                                        (float)(v527 * v697)) +
-                                                (float)(v531 * *(float*)&v510);
-                                            v553 =
-                                                (float)((float)((float)((float)(v522 *
-                                                                                v698) +
-                                                                        0x0.0p+0f) +
-                                                                (float)(v525 *
-                                                                        *(float*)&v509)) +
-                                                        (float)(v528 * v697)) +
-                                                (float)(v532 * *(float*)&v510);
-                                            v554 =
-                                                (float)((float)((float)((float)(v523 *
-                                                                                v698) +
-                                                                        0x0.0p+0f) +
-                                                                (float)(v526 *
-                                                                        *(float*)&v509)) +
-                                                        (float)(v529 * v697)) +
-                                                (float)(v533 * *(float*)&v510);
-                                            v555 = v543 + (float)(v552 * v735);
-                                            v556 = v544 + (float)(v552 * v732);
-                                            v557 = v545 + (float)(v553 * v735);
-                                            v558 = v548 + (float)(v553 * v732);
-                                            v559 = v550 + (float)(v554 * v735);
-                                            v560 = v542 + (float)(v552 * v750);
-                                            v561 = v547 + (float)(v553 * v750);
-                                            v562 = v549 + (float)(v554 * v750);
-                                            v563 = v551 + (float)(v554 * v732);
-                                            v564 =
-                                                (float)((float)((float)((float)(v522 *
-                                                                                v712) +
-                                                                        0x0.0p+0f) +
-                                                                (float)(v525 *
-                                                                        *((float*)&v509 +
-                                                                          1))) +
-                                                        (float)(v528 * v711)) +
-                                                (float)(v532 *
-                                                        *((float*)&v510 + 1));
-                                            v565 =
-                                                (float)((float)((float)((float)(v521 *
-                                                                                v712) +
-                                                                        0x0.0p+0f) +
-                                                                (float)(v524 *
-                                                                        *((float*)&v509 +
-                                                                          1))) +
-                                                        (float)(v527 * v711)) +
-                                                (float)(v531 *
-                                                        *((float*)&v510 + 1));
-                                            v566 =
-                                                (float)((float)((float)((float)(v523 *
-                                                                                v712) +
-                                                                        0x0.0p+0f) +
-                                                                (float)(v526 *
-                                                                        *((float*)&v509 +
-                                                                          1))) +
-                                                        (float)(v529 * v711)) +
-                                                (float)(v533 *
-                                                        *((float*)&v510 + 1));
-                                            v733 = v560 + (float)(v565 * v753);
-                                            v730 = v555 + (float)(v565 * v747);
-                                            v736 = v556 + (float)(v565 * v744);
-                                            v727 = v561 + (float)(v564 * v753);
-                                            *((float*)&v717 + 1) =
-                                                v562 + (float)(v566 * v753);
-                                            v719 = v557 + (float)(v564 * v747);
-                                            *(float*)&v748 =
-                                                v559 + (float)(v566 * v747);
-                                            v751 = v558 + (float)(v564 * v744);
-                                            *(float*)&v754 =
-                                                v563 + (float)(v566 * v744);
-                                            v567 =
-                                                (float)((float)(v521 * v699) +
-                                                        0x0.0p+0f) +
-                                                (float)(v524 * v693);
-                                            v568 =
-                                                (float)((float)(v521 *
-                                                                *(float*)&v702) +
-                                                        0x0.0p+0f) +
-                                                (float)(v524 * v695);
-                                            v569 =
-                                                (float)((float)(v521 *
-                                                                *((float*)&v702 +
-                                                                  1)) +
-                                                        0x0.0p+0f) +
-                                                (float)(v524 * v694);
-                                            v570 =
-                                                (float)((float)(v522 *
-                                                                *(float*)&v702) +
-                                                        0x0.0p+0f) +
-                                                (float)(v525 * v695);
-                                            v571 =
-                                                (float)((float)(v522 *
-                                                                *((float*)&v702 +
-                                                                  1)) +
-                                                        0x0.0p+0f) +
-                                                (float)(v525 * v694);
-                                            v572 =
-                                                (float)((float)(v523 *
-                                                                *(float*)&v702) +
-                                                        0x0.0p+0f) +
-                                                (float)(v526 * v695);
-                                            v573 =
-                                                (float)((float)(v523 *
-                                                                *((float*)&v702 +
-                                                                  1)) +
-                                                        0x0.0p+0f) +
-                                                (float)(v526 * v694);
-                                            v574 =
-                                                (float)((float)(v521 * v703) +
-                                                        0x0.0p+0f) +
-                                                (float)(v524 * v696);
-                                            v575 =
-                                                (float)((float)(v522 * v699) +
-                                                        0x0.0p+0f) +
-                                                (float)(v525 * v693);
-                                            v576 =
-                                                (float)((float)(v522 * v703) +
-                                                        0x0.0p+0f) +
-                                                (float)(v525 * v696);
-                                            v577 =
-                                                (float)((float)(v523 * v699) +
-                                                        0x0.0p+0f) +
-                                                (float)(v526 * v693);
-                                            v578 =
-                                                (float)((float)(v523 * v703) +
-                                                        0x0.0p+0f) +
-                                                (float)(v526 * v696);
-                                            v579 = v574 + (float)(v527 * v700);
-                                            v580 = v567 + (float)(v527 * v710);
-                                            v581 = v568 + (float)(v527 * v708);
-                                            v582 = v569 + (float)(v527 * v701);
-                                            v583 = v575 + (float)(v528 * v710);
-                                            v584 = v570 + (float)(v528 * v708);
-                                            v585 = v571 + (float)(v528 * v701);
-                                            v586 = v576 + (float)(v528 * v700);
-                                            v587 = v577 + (float)(v529 * v710);
-                                            v588 = v572 + (float)(v529 * v708);
-                                            v589 = v579 + (float)(v531 * v518);
-                                            v590 = v582 + (float)(v531 * v520);
-                                            v591 = v586 + (float)(v532 * v518);
-                                            v592 =
-                                                (float)(v578 +
-                                                        (float)(v529 * v700)) +
-                                                (float)(v533 * v518);
-                                            v593 = v585 + (float)(v532 * v520);
-                                            v594 = v583 + (float)(v532 * v706);
-                                            v595 = v580 + (float)(v531 * v706);
-                                            v596 = v581 + (float)(v531 * v704);
-                                            v597 = v584 + (float)(v532 * v704);
-                                            v598 = v587 + (float)(v533 * v706);
-                                            v599 = v588 + (float)(v533 * v704);
-                                            v600 =
-                                                (float)(v573 +
-                                                        (float)(v529 * v701)) +
-                                                (float)(v533 * v520);
-                                            v745 = v589;
-                                            v601 = (float)(v714 * 0x0.0p+0f) +
-                                                   0x0.0p+0f;
-                                            v602 = (float)((float)(v714 +
-                                                                   0x0.0p+0f) +
-                                                           (float)(v713 *
-                                                                   0x0.0p+0f)) +
-                                                   (float)(*(float*)&v501 *
-                                                           0x0.0p+0f);
-                                            v603 = (float)(v601 + v713) +
-                                                   (float)(*(float*)&v501 *
-                                                           0x0.0p+0f);
-                                            v604 = (float)(v601 +
-                                                           (float)(v713 *
-                                                                   0x0.0p+0f)) +
-                                                   *(float*)&v501;
-                                            v605 = (float)(*(float*)&v496 *
-                                                           0x0.0p+0f) +
-                                                   0x0.0p+0f;
-                                            v606 =
-                                                (float)((float)(*(float*)&v496 +
-                                                                0x0.0p+0f) +
-                                                        (float)(v715 *
-                                                                0x0.0p+0f)) +
-                                                (float)(*((float*)&v501 + 1) *
-                                                        0x0.0p+0f);
-                                            v607 =
-                                                (float)(v605 + v715) +
-                                                (float)(*((float*)&v501 + 1) *
-                                                        0x0.0p+0f);
-                                            v608 = (float)(v605 +
-                                                           (float)(v715 *
-                                                                   0x0.0p+0f)) +
-                                                   *((float*)&v501 + 1);
-                                            v609 =
-                                                (float)((float)(v602 * v758) +
-                                                        0x0.0p+0f) +
-                                                (float)(v606 * v756);
-                                            v610 =
-                                                (float)((float)(v602 *
-                                                                *(float*)&v767) +
-                                                        0x0.0p+0f) +
-                                                (float)(v606 * *(float*)&v762);
-                                            v611 =
-                                                (float)((float)(v595 *
-                                                                *(float*)&v767) +
-                                                        0x0.0p+0f) +
-                                                (float)(v596 * *(float*)&v762);
-                                            v612 =
-                                                (float)((float)(v594 *
-                                                                *(float*)&v767) +
-                                                        0x0.0p+0f) +
-                                                (float)(v597 * *(float*)&v762);
-                                            v613 =
-                                                (float)((float)(v598 *
-                                                                *(float*)&v767) +
-                                                        0x0.0p+0f) +
-                                                (float)(v599 * *(float*)&v762);
-                                            v614 =
-                                                (float)((float)(v603 *
-                                                                *(float*)&v767) +
-                                                        0x0.0p+0f) +
-                                                (float)(v607 * *(float*)&v762);
-                                            v615 =
-                                                (float)((float)(v604 *
-                                                                *(float*)&v767) +
-                                                        0x0.0p+0f) +
-                                                (float)(v608 * *(float*)&v762);
-                                            v616 =
-                                                (float)((float)(v602 *
-                                                                *((float*)&v767 +
-                                                                  1)) +
-                                                        0x0.0p+0f) +
-                                                (float)(v606 *
-                                                        *((float*)&v762 + 1));
-                                            v617 =
-                                                (float)((float)(v603 * v758) +
-                                                        0x0.0p+0f) +
-                                                (float)(v607 * v756);
-                                            v618 =
-                                                (float)((float)(v603 *
-                                                                *((float*)&v767 +
-                                                                  1)) +
-                                                        0x0.0p+0f) +
-                                                (float)(v607 *
-                                                        *((float*)&v762 + 1));
-                                            v619 =
-                                                (float)((float)(v604 * v758) +
-                                                        0x0.0p+0f) +
-                                                (float)(v608 * v756);
-                                            v620 =
-                                                (float)((float)(v604 *
-                                                                *((float*)&v767 +
-                                                                  1)) +
-                                                        0x0.0p+0f) +
-                                                (float)(v608 *
-                                                        *((float*)&v762 + 1));
-                                            v621 =
-                                                (float)((float)(v595 * v758) +
-                                                        0x0.0p+0f) +
-                                                (float)(v596 * v756);
-                                            v622 =
-                                                (float)((float)(v595 *
-                                                                *((float*)&v767 +
-                                                                  1)) +
-                                                        0x0.0p+0f) +
-                                                (float)(v596 *
-                                                        *((float*)&v762 + 1));
-                                            v623 =
-                                                (float)((float)(v594 * v758) +
-                                                        0x0.0p+0f) +
-                                                (float)(v597 * v756);
-                                            v624 =
-                                                (float)((float)(v594 *
-                                                                *((float*)&v767 +
-                                                                  1)) +
-                                                        0x0.0p+0f) +
-                                                (float)(v597 *
-                                                        *((float*)&v762 + 1));
-                                            v625 =
-                                                (float)((float)(v598 * v758) +
-                                                        0x0.0p+0f) +
-                                                (float)(v599 * v756);
-                                            v626 =
-                                                (float)((float)(v598 *
-                                                                *((float*)&v767 +
-                                                                  1)) +
-                                                        0x0.0p+0f) +
-                                                (float)(v599 *
-                                                        *((float*)&v762 + 1));
-                                            v627 =
-                                                (float)(*((float*)&v496 + 1) *
-                                                        0x0.0p+0f) +
-                                                0x0.0p+0f;
-                                            v628 =
-                                                (float)((float)(*((float*)&v496 +
-                                                                  1) +
-                                                                0x0.0p+0f) +
-                                                        (float)(v723 *
-                                                                0x0.0p+0f)) +
-                                                (float)(v721 * 0x0.0p+0f);
-                                            v629 = (float)(v627 + v723) +
-                                                   (float)(v721 * 0x0.0p+0f);
-                                            v630 = (float)(v627 +
-                                                           (float)(v723 *
-                                                                   0x0.0p+0f)) +
-                                                   v721;
-                                            v631 = v620 + (float)(v630 * v790);
-                                            v632 = v609 + (float)(v628 * v787);
-                                            v633 = v610 + (float)(v628 * v794);
-                                            v634 = v616 + (float)(v628 * v790);
-                                            v635 = v617 + (float)(v629 * v787);
-                                            v636 = v614 + (float)(v629 * v794);
-                                            v637 = v615 + (float)(v630 * v794);
-                                            v638 = v621 + (float)(v590 * v787);
-                                            v639 = v611 + (float)(v590 * v794);
-                                            v640 = v622 + (float)(v590 * v790);
-                                            v641 = v612 + (float)(v593 * v794);
-                                            v642 = v613 + (float)(v600 * v794);
-                                            v643 = v623 + (float)(v593 * v787);
-                                            v644 = v624 + (float)(v593 * v790);
-                                            v645 = v625 + (float)(v600 * v787);
-                                            v646 = v626 + (float)(v600 * v790);
-                                            v647 = (float)(v742 * 0x0.0p+0f) +
-                                                   0x0.0p+0f;
-                                            v648 = (float)((float)(v742 +
-                                                                   0x0.0p+0f) +
-                                                           (float)(v740 *
-                                                                   0x0.0p+0f)) +
-                                                   (float)(v738 * 0x0.0p+0f);
-                                            v649 = (float)(v647 + v740) +
-                                                   (float)(v738 * 0x0.0p+0f);
-                                            v650 = (float)(v647 +
-                                                           (float)(v740 *
-                                                                   0x0.0p+0f)) +
-                                                   v738;
-                                            *(float*)&g_.v905[16] =
-                                                v632 + (float)(v648 * v798);
-                                            *(float*)&g_.v905[24] =
-                                                v634 +
-                                                (float)(v648 *
-                                                        *((float*)&v487 + 1));
-                                            *(float*)&g_.v905[52] =
-                                                v635 + (float)(v649 * v798);
-                                            *(float*)&g_.v905[96] =
-                                                v631 +
-                                                (float)(v650 *
-                                                        *((float*)&v487 + 1));
-                                            *(float*)&g_.v905[20] =
-                                                v633 +
-                                                (float)(v648 * *(float*)&v487);
-                                            *(float*)&g_.v905[56] =
-                                                v636 +
-                                                (float)(v649 * *(float*)&v487);
-                                            *(float*)&g_.v905[60] =
-                                                (float)(v618 +
-                                                        (float)(v629 * v790)) +
-                                                (float)(v649 *
-                                                        *((float*)&v487 + 1));
-                                            *(float*)&g_.v905[88] =
-                                                (float)(v619 +
-                                                        (float)(v630 * v787)) +
-                                                (float)(v650 * v798);
-                                            *(float*)&g_.v905[92] =
-                                                v637 +
-                                                (float)(v650 * *(float*)&v487);
-                                            v791 =
-                                                v644 +
-                                                (float)(v591 *
-                                                        *((float*)&v487 + 1));
-                                            v795 =
-                                                v641 +
-                                                (float)(v591 * *(float*)&v487);
-                                            *(float*)&g_.v905[124] =
-                                                v638 + (float)(v745 * v798);
-                                            *(float*)&g_.v905[128] =
-                                                v639 +
-                                                (float)(v745 * *(float*)&v487);
-                                            *(float*)&g_.v905[132] =
-                                                v640 +
-                                                (float)(v745 *
-                                                        *((float*)&v487 + 1));
-                                            *(float*)&g_.v905[160] =
-                                                v643 + (float)(v591 * v798);
-                                            v651 =
-                                                (float)(*((float*)&v491 + 1) *
-                                                        0x0.0p+0f) +
-                                                0x0.0p+0f;
-                                            *(float*)&v799 =
-                                                v645 + (float)(v592 * v798);
-                                            v652 = (float)(*(float*)&v491 *
-                                                           0x0.0p+0f) +
-                                                   0x0.0p+0f;
-                                            *((float*)&g_.v908 + 1) =
-                                                v646 +
-                                                (float)(v592 *
-                                                        *((float*)&v487 + 1));
-                                            v653 =
-                                                (float)((float)(*(float*)&v491 +
-                                                                0x0.0p+0f) +
-                                                        (float)(*(float*)&v772 *
-                                                                0x0.0p+0f)) +
-                                                (float)(v770 * 0x0.0p+0f);
-                                            v654 = (float)((float)(v780 +
-                                                                   0x0.0p+0f) +
-                                                           (float)(v777 *
-                                                                   0x0.0p+0f)) +
-                                                   (float)(v765 * 0x0.0p+0f);
-                                            v655 =
-                                                (float)((float)(*((float*)&v491 +
-                                                                  1) +
-                                                                0x0.0p+0f) +
-                                                        (float)(*((float*)&v772 +
-                                                                  1) *
-                                                                0x0.0p+0f)) +
-                                                (float)(v760 * 0x0.0p+0f);
-                                            v656 =
-                                                (float)(v651 +
-                                                        *((float*)&v772 + 1)) +
-                                                (float)(v760 * 0x0.0p+0f);
-                                            v657 =
-                                                (float)(v651 +
-                                                        (float)(*((float*)&v772 +
-                                                                  1) *
-                                                                0x0.0p+0f)) +
-                                                v760;
-                                            v658 = v654 + 0x0.0p+0f;
-                                            v659 = (float)(v654 * 0x0.0p+0f) +
-                                                   0x0.0p+0f;
-                                            *(float*)&g_.v904 =
-                                                (float)(v658 +
-                                                        (float)(v653 *
-                                                                0x0.0p+0f)) +
-                                                (float)(v655 * 0x0.0p+0f);
-                                            v660 = (float)(v780 * 0x0.0p+0f) +
-                                                   0x0.0p+0f;
-                                            v661 =
-                                                (float)(v652 + *(float*)&v772) +
-                                                (float)(v770 * 0x0.0p+0f);
-                                            *((float*)&g_.v904 + 1) =
-                                                (float)(v653 + v659) +
-                                                (float)(v655 * 0x0.0p+0f);
-                                            *(float*)g_.v905 =
-                                                v655 +
-                                                (float)(v659 +
-                                                        (float)(v653 *
-                                                                0x0.0p+0f));
-                                            v662 =
-                                                (float)(v652 +
-                                                        (float)(*(float*)&v772 *
-                                                                0x0.0p+0f)) +
-                                                v770;
-                                            v663 = (float)(v660 + v777) +
-                                                   (float)(v765 * 0x0.0p+0f);
-                                            v664 = (float)(v660 +
-                                                           (float)(v777 *
-                                                                   0x0.0p+0f)) +
-                                                   v765;
-                                            *(float*)&g_.v905[116] = v730;
-                                            *(float*)&g_.v905[112] = v733;
-                                            v665 = v663 + 0x0.0p+0f;
-                                            v666 = (float)(v663 * 0x0.0p+0f) +
-                                                   0x0.0p+0f;
-                                            *(float*)&g_.v905[148] = v727;
-                                            *(float*)&g_.v905[28] =
-                                                (float)(v665 +
-                                                        (float)(v661 *
-                                                                0x0.0p+0f)) +
-                                                (float)(v656 * 0x0.0p+0f);
-                                            v667 = v664 + 0x0.0p+0f;
-                                            v668 = (float)(v664 * 0x0.0p+0f) +
-                                                   0x0.0p+0f;
-                                            *(float*)&g_.v905[36] =
-                                                v656 +
-                                                (float)(v666 +
-                                                        (float)(v661 *
-                                                                0x0.0p+0f));
-                                            g_.v906 = (__int64*)__PAIR64__(
-                                                v748,
-                                                DWORDn(v717,
-                                                       sizeof(v717) / 4 - 1));
-                                            *(float*)&g_.v905[152] = v719;
-                                            *(float*)&g_.v905[32] =
-                                                (float)(v661 + v666) +
-                                                (float)(v656 * 0x0.0p+0f);
-                                            *(float*)&g_.v905[64] =
-                                                (float)(v667 +
-                                                        (float)(v662 *
-                                                                0x0.0p+0f)) +
-                                                (float)(v657 * 0x0.0p+0f);
-                                            *(float*)&g_.v905[72] =
-                                                v657 +
-                                                (float)(v668 +
-                                                        (float)(v662 *
-                                                                0x0.0p+0f));
-                                            *(float*)&g_.v905[68] =
-                                                (float)(v662 + v668) +
-                                                (float)(v657 * 0x0.0p+0f);
-                                            *(float*)&g_.v905[120] = v736;
-                                            *(float*)&g_.v905[156] = v751;
-                                            *(float*)&g_.v905[164] = v795;
-                                            *(float*)&g_.v905[168] = v791;
-                                            g_.v907 = __PAIR64__(v799, v754);
-                                            *(float*)&g_.v908 =
-                                                v642 +
-                                                (float)(v592 * *(float*)&v487);
-                                            SdkRoutine_87a020_alt1(
-                                                v5 + 200, (__int64)&g_.v904,
-                                                (__int64)g_.v867, (__int64)&g_.v892,
-                                                (__int64)g_.v1016);
-                                            nerd_gyro_pointing_GyroPointingKalmanFilter_RemoveRelativeRotationVariable_plt_alt1(
-                                                v5 + 200);
-                                            nerd_gyro_pointing_GyroPointingKalmanFilter_AddVariableCovariances_plt_alt1(
-                                                v5 + 200, g_.v804);
-                                            v669 = *(_QWORD*)(v5 + 8208);
-                                            v670 = *(float*)(v5 + 8188);
-                                            v671 = *(float*)(v5 + 8184) +
-                                                   0x0.0p+0f;
-                                            g_.v867[0] = *(_QWORD*)(v5 + 8200);
-                                            g_.v867[1] = v669;
-                                            v672 = *(float*)(v5 + 0x2000) +
-                                                   0x0.0p+0f;
-                                            g_.v868 = *(_QWORD*)(v5 + 8216);
-                                            g_.v904 = 1065353216;
-                                            *(_QWORD*)g_.v905 = 0;
-                                            *(_DWORD*)&g_.v905[8] = 1065353216;
-                                            *(_DWORD*)&g_.v905[12] = 0;
-                                            *(_QWORD*)&g_.v905[16] = 0;
-                                            *(_DWORD*)&g_.v905[24] = 1065353216;
-                                            *(__int64*)((char*)g_.v1016 + 4) = 0;
-                                            v673 = 0x1.99999a0000000p-4f;
-                                            DWORDn(g_.v1016[1],
-                                                   sizeof(g_.v1016[1]) / 4 - 1) =
-                                                0;
-                                            *(_QWORD*)((char*)g_.v1017 + 4) = 0;
-                                            DWORDn(g_.v1017[1],
-                                                   sizeof(g_.v1017[1]) / 4 - 1) =
-                                                0;
-                                            *(float*)&g_.v840 = v671;
-                                            *((float*)&g_.v840 + 1) =
-                                                v670 + 0x0.0p+0f;
-                                            *(float*)&g_.v841 = v672;
-                                            if (g_.v804 <= 0x1.99999a0000000p-4f) {
-                                              v673 = g_.v804;
-                                            }
-                                            *(float*)g_.v1016 =
-                                                *(float*)&g_.v1013 /
-                                                (float)(v673 / *(float*)&g_.v1015);
-                                            *(float*)g_.v1017 = *(float*)g_.v1016;
-                                            *(float*)&g_.v1017[2] = *(float*)g_.v1016;
-                                            SdkRoutine_87a050_alt1(
-                                                v5 + 200, (__int64)&g_.v840,
-                                                (__int64)&g_.v904, (__int64)g_.v1016,
-                                                (__int64)g_.v867, 0x0.0p+0f);
-                                            math_711380_alt1(
-                                                (__int64*)(v5 + 200));
-                                            if ((nerd_gyro_pointing_GyroPointingKalmanFilter_TestParameterStates_plt_alt1(
-                                                     v5 + 200) &
-                                                 1) != 0) {
-                                              if ((signed __int64)g_.v1011[0] <
-                                                  *(__int64*)(v5 + 15424)) {
-                                                goto LABEL_310;
-                                              }
-                                            }
-                                            else {
-                                              nerd_gyro_pointing_GyroPointingCore_Recover_plt_alt1(
-                                                  v5, false);
-                                              if ((signed __int64)g_.v1011[0] <
-                                                  *(__int64*)(v5 + 15424)) {
-                                              LABEL_310:
-                                                this_ =
-                                                    nerd_gyro_pointing_GyroPointingKalmanFilter_GetIntegrityState_plt_alt1(
-                                                        v5 + 200);
-                                                if ((_DWORD)this_ == 2) {
-                                                  goto LABEL_311;
-                                                }
-                                                goto LABEL_315;
-                                              }
-                                            }
-                                            nerd_gyro_pointing_GyroPointingKalmanFilter_PushParameterState_plt_alt1(
-                                                v5 + 200);
-                                            v675 = *(_QWORD*)(v5 + 15432);
-                                            *(_QWORD*)(v5 + 15424) += v675;
-                                            *(_QWORD*)(v5 + 15432) = 2 * v675;
-                                            this_ =
-                                                nerd_gyro_pointing_GyroPointingKalmanFilter_GetIntegrityState_plt_alt1(
-                                                    v5 + 200);
-                                            if ((_DWORD)this_ == 2) {
-                                            LABEL_311:
-                                              v674 =
-                                                  g_.v804 + *(float*)(v5 + 15004);
-                                              *(float*)(v5 + 15004) = v674;
-                                              if (v674 >
-                                                  0x1.0000000000000p-1f) {
-                                                return nerd_gyro_pointing_GyroPointingCore_Recover_plt_alt1(
-                                                    v5, true);
-                                              }
-                                              return this_;
-                                            }
-                                          LABEL_315:
-                                            *(_DWORD*)(v5 + 15004) = 0;
-                                            return this_;
-                                          }
-                                        LABEL_243:
-                                          v421 = -1;
-                                          goto LABEL_244;
-                                        }
-                                      }
-                                      v417 = -1;
-                                      v418 = *(float*)&g_.v900;
-                                      v419 = g_.v898;
-                                      if (g_.v898 != 0) {
-                                        goto LABEL_240;
-                                      }
-                                      goto LABEL_243;
-                                    }
-                                    v360 = BYTE5(g_.v1012);
-                                    g_.v952 = nullptr;
-                                    g_.v951 = 0;
-                                    g_.v950 = 0;
-                                    g_.v949 = nullptr;
-                                    if ((g_.v1012 & 0x10000000000LL) != 0) {
-                                      v361 = 1;
-                                      g_.v952 = (_QWORD*)(((char*)0x0LL) + 1);
-                                      if ((g_.v1012 & 0x20000000000LL) == 0) {
-                                        goto LABEL_207;
-                                      }
-                                    }
-                                    else {
-                                      v361 = 0;
-                                      v203 = (__int64*)&g_.v949;
-                                      if ((g_.v1012 & 0x20000000000LL) == 0) {
-                                      LABEL_207:
-                                        if ((v360 & 4) != 0) {
-                                          (&g_.v949)[v361] =
-                                              (_QWORD*)(((char*)0x0LL) + 2);
-                                          v361 = (unsigned __int64)g_.v952 + 1;
-                                          g_.v952 = (__int64*)((char*)g_.v952 + 1);
-                                        }
-                                        v362 = 0x1.99999a0000000p-4f;
-                                        v363 = *(_QWORD*)(v292 + 24);
-                                        v364 = *(_QWORD*)(v292 + 32);
-                                        g_.v892 = *(_QWORD*)(v292 + 16);
-                                        g_.v893 = v363;
-                                        if (g_.v804 <= 0x1.99999a0000000p-4f) {
-                                          v362 = g_.v804;
-                                        }
-                                        g_.v894 = v364;
-                                        v365 = 0x1.2dfd6a0000000p-19f / v362;
-                                        v366 = *(float*)v292;
-                                        v367 = *(float*)(v292 + 4);
-                                        *((float*)&v820_.v820 + 1) =
-                                            0x1.2dfd6a0000000p-17f / v362;
-                                        v368 = *(float*)(v292 + 8);
-                                        *(float*)&v820_.v820 = v365;
-                                        *(float*)&v820_.v821 = v365;
-                                        g_.v840 = 1065353216;
-                                        g_.v841 = 0;
-                                        g_.v842 = 1065353216;
-                                        g_.v843 = nullptr;
-                                        LODWORD(g_.v844) = 1065353216;
-                                        *(_QWORD*)&g_.v905[8] = v361;
-                                        *(float*)&v814_.v814 = v366 + 0x0.0p+0f;
-                                        *((float*)&v814_.v814 + 1) =
-                                            v367 + 0x0.0p+0f;
-                                        *(float*)&v814_.v815 = v368 + 0x0.0p+0f;
-                                        if (v361 != 0) {
-                                          *(_QWORD*)g_.v905 = 0;
-                                          g_.v904 = 0;
-                                          memset_plt_alt2((__int64)&g_.v904, 0,
-                                                          4 * v361);
-                                          if (*(_QWORD*)&g_.v905[8] != 0) {
-                                            v369 = 0;
+                                        v323 = v846_.v987;
+                                        v324 = v846_.v990;
+                                        v325 = v846_.v984;
+                                        v846_.v910 =
+                                            __PAIR64__(v846_.v979, v846_.v977);
+                                        *(float*)v846_.v911 = v846_.v981;
+                                        if (v312 != 0) {
+                                          v326 = v313 - 16;
+                                          if ((~((_BYTE)v313 - 16) & 0x70) !=
+                                              0) {
+                                            v328 =
+                                                ((unsigned __int8)((unsigned int)
+                                                                       v326 >>
+                                                                   4) +
+                                                 1) &
+                                                7;
+                                            v327 = (char*)&v846_.v977;
                                             do {
-                                              *(_DWORD*)&g_.v905[4 * v369 - 8] =
-                                                  *((_DWORD*)&v814_.v814 +
-                                                    (_QWORD)(&g_.v949)[v369]);
-                                              ++v369;
-                                            } while (v369 < *(_QWORD*)&g_.v905[8]);
-                                            g_.v938 = *(_QWORD*)&g_.v905[8];
-                                            if (*(_QWORD*)&g_.v905[8] != 0) {
-                                              memcpy_plt_alt1(
-                                                  (__int64)&g_.v936,
-                                                  (__int64)&g_.v904,
-                                                  4LL * *(_QWORD*)&g_.v905[8]);
+                                              *(_DWORD*)v327 = 0;
+                                              v327 += 16;
+                                              --v328;
+                                            } while (v328 != 0);
+                                          }
+                                          else {
+                                            v327 = (char*)&v846_.v977;
+                                          }
+                                          if (v326 >= 0x70) {
+                                            v329 = (char*)&v846_.v977 + v313;
+                                            do {
+                                              *(_DWORD*)v327 = 0;
+                                              *((_DWORD*)v327 + 4) = 0;
+                                              *((_DWORD*)v327 + 8) = 0;
+                                              *((_DWORD*)v327 + 12) = 0;
+                                              *((_DWORD*)v327 + 16) = 0;
+                                              *((_DWORD*)v327 + 20) = 0;
+                                              *((_DWORD*)v327 + 24) = 0;
+                                              *((_DWORD*)v327 + 28) = 0;
+                                              v327 += 128;
+                                            } while (v327 != v329);
+                                          }
+                                        }
+                                        *((_DWORD*)&v846_.v977 + 4 * v305) =
+                                            1065353216;
+                                        v330 = v846_.v1014;
+                                        if (v846_.v1014 != 0) {
+                                          v331 = 16 * v846_.v1014;
+                                          v332 = 16 * v846_.v1014 - 16;
+                                          v333 = (float*)(&v846_.v977 +
+                                                          2 * v846_.v1014);
+                                          if ((~(_BYTE)v332 & 0x30) != 0) {
+                                            v334 = -(
+                                                __int64)(((unsigned __int8)((unsigned int)
+                                                                                v332 >>
+                                                                            4) +
+                                                          1) &
+                                                         3);
+                                            do {
+                                              v335 = *(v333 - 4);
+                                              v333 -= 4;
+                                              v262 = __CFADD__(v334++, 1);
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v333 +
+                                                      4)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v333 +
+                                                          4)) +
+                                                  (float)(v333[2] * v335);
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v333 +
+                                                      5)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v333 +
+                                                          5)) +
+                                                  (float)(v333[3] * v335);
+                                            } while (!v262);
+                                          }
+                                          if (v332 >= 0x30) {
+                                            v336 = v333 - 16;
+                                            do {
+                                              v337 = v336[12];
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v336 +
+                                                      52)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v336 +
+                                                          52)) +
+                                                  (float)(v336[14] * v337);
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v336 +
+                                                      53)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v336 +
+                                                          53)) +
+                                                  (float)(v336[15] * v337);
+                                              v338 = v336[8];
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v336 +
+                                                      36)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v336 +
+                                                          36)) +
+                                                  (float)(v336[10] * v338);
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v336 +
+                                                      37)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v336 +
+                                                          37)) +
+                                                  (float)(v336[11] * v338);
+                                              v339 = v336[4];
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v336 +
+                                                      20)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v336 +
+                                                          20)) +
+                                                  (float)(v336[6] * v339);
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v336 +
+                                                      21)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v336 +
+                                                          21)) +
+                                                  (float)(v336[7] * v339);
+                                              v340 = *v336;
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v336 +
+                                                      4)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v336 +
+                                                          4)) +
+                                                  (float)(v336[2] * *v336);
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v336 +
+                                                      5)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v336 +
+                                                          5)) +
+                                                  (float)(v336[3] * v340);
+                                              v115 =
+                                                  v336 == (float*)&v846_.v977;
+                                              v336 -= 16;
+                                            } while (!v115);
+                                          }
+                                        }
+                                        else {
+                                          v331 = 0;
+                                        }
+                                        v341 = v846_.v987;
+                                        v342 = v846_.v990;
+                                        v343 = v846_.v984;
+                                        *(_DWORD*)&v846_.v911[4] = v846_.v977;
+                                        *(_DWORD*)&v846_.v911[8] = v846_.v979;
+                                        *(float*)&v846_.v911[12] = v846_.v981;
+                                        if (v330 != 0) {
+                                          v344 = v331 - 16;
+                                          if ((~((_BYTE)v331 - 16) & 0x70) !=
+                                              0) {
+                                            v346 =
+                                                ((unsigned __int8)((unsigned int)
+                                                                       v344 >>
+                                                                   4) +
+                                                 1) &
+                                                7;
+                                            v345 = (char*)&v846_.v977;
+                                            do {
+                                              *(_DWORD*)v345 = 0;
+                                              v345 += 16;
+                                              --v346;
+                                            } while (v346 != 0);
+                                          }
+                                          else {
+                                            v345 = (char*)&v846_.v977;
+                                          }
+                                          if (v344 >= 0x70) {
+                                            v347 = (char*)&v846_.v977 + v331;
+                                            do {
+                                              *(_DWORD*)v345 = 0;
+                                              *((_DWORD*)v345 + 4) = 0;
+                                              *((_DWORD*)v345 + 8) = 0;
+                                              *((_DWORD*)v345 + 12) = 0;
+                                              *((_DWORD*)v345 + 16) = 0;
+                                              *((_DWORD*)v345 + 20) = 0;
+                                              *((_DWORD*)v345 + 24) = 0;
+                                              *((_DWORD*)v345 + 28) = 0;
+                                              v345 += 128;
+                                            } while (v345 != v347);
+                                          }
+                                        }
+                                        *((_DWORD*)&v846_.v977 + 4 * v307) =
+                                            1065353216;
+                                        if (v846_.v1014 != 0) {
+                                          v348 = 16 * v846_.v1014 - 16;
+                                          v349 = (float*)(&v846_.v977 +
+                                                          2 * v846_.v1014);
+                                          if ((~(_BYTE)v348 & 0x30) != 0) {
+                                            v350 = -(
+                                                __int64)(((unsigned __int8)((unsigned int)
+                                                                                v348 >>
+                                                                            4) +
+                                                          1) &
+                                                         3);
+                                            do {
+                                              v351 = *(v349 - 4);
+                                              v349 -= 4;
+                                              v262 = __CFADD__(v350++, 1);
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v349 +
+                                                      4)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v349 +
+                                                          4)) +
+                                                  (float)(v349[2] * v351);
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v349 +
+                                                      5)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v349 +
+                                                          5)) +
+                                                  (float)(v349[3] * v351);
+                                            } while (!v262);
+                                          }
+                                          if (v348 >= 0x30) {
+                                            v352 = v349 - 16;
+                                            do {
+                                              v353 = v352[12];
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v352 +
+                                                      52)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v352 +
+                                                          52)) +
+                                                  (float)(v352[14] * v353);
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v352 +
+                                                      53)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v352 +
+                                                          53)) +
+                                                  (float)(v352[15] * v353);
+                                              v354 = v352[8];
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v352 +
+                                                      36)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v352 +
+                                                          36)) +
+                                                  (float)(v352[10] * v354);
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v352 +
+                                                      37)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v352 +
+                                                          37)) +
+                                                  (float)(v352[11] * v354);
+                                              v355 = v352[4];
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v352 +
+                                                      20)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v352 +
+                                                          20)) +
+                                                  (float)(v352[6] * v355);
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v352 +
+                                                      21)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v352 +
+                                                          21)) +
+                                                  (float)(v352[7] * v355);
+                                              v356 = *v352;
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v352 +
+                                                      4)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v352 +
+                                                          4)) +
+                                                  (float)(v352[2] * *v352);
+                                              *((float*)&v846_.v977 +
+                                                4 * *((unsigned __int8*)v352 +
+                                                      5)) =
+                                                  *((float*)&v846_.v977 +
+                                                    4 * *((unsigned __int8*)
+                                                              v352 +
+                                                          5)) +
+                                                  (float)(v352[3] * v356);
+                                              v115 =
+                                                  v352 == (float*)&v846_.v977;
+                                              v352 -= 16;
+                                            } while (!v115);
+                                          }
+                                        }
+                                        *(_DWORD*)&v846_.v911[16] = v846_.v977;
+                                        *(_DWORD*)&v846_.v911[20] = v846_.v979;
+                                        *(float*)&v846_.v911[24] = v846_.v981;
+                                        v357 = (float)((float)((float)(v325 *
+                                                                       v785) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v323 * v782)) +
+                                               (float)(v324 * v227);
+                                        v358 = (float)((float)((float)(v325 *
+                                                                       v789) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v323 * v780)) +
+                                               (float)(v324 * v229);
+                                        v359 = (float)((float)((float)(v325 *
+                                                                       v791) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v323 * v225)) +
+                                               (float)(v324 * v212);
+                                        v360 = (float)((float)((float)(v343 *
+                                                                       v785) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v341 * v782)) +
+                                               (float)(v342 * v227);
+                                        v361 = (float)((float)((float)(v343 *
+                                                                       v791) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v341 * v225)) +
+                                               (float)(v342 * v212);
+                                        v362 = (float)((float)((float)(v343 *
+                                                                       v789) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v341 * v780)) +
+                                               (float)(v342 * v229);
+                                        v363 =
+                                            (float)((float)((float)(v846_.v984 *
+                                                                    v785) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v846_.v987 *
+                                                            v782)) +
+                                            (float)(v846_.v990 * v227);
+                                        v364 =
+                                            (float)((float)((float)(v846_.v984 *
+                                                                    v789) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v846_.v987 *
+                                                            v780)) +
+                                            (float)(v846_.v990 * v229);
+                                        v365 =
+                                            (float)((float)((float)(v846_.v984 *
+                                                                    v791) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v846_.v987 *
+                                                            v225)) +
+                                            (float)(v846_.v990 * v212);
+                                        *(float*)v846_.v1022 =
+                                            (float)((float)((float)(v357 *
+                                                                    v325) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v358 * v323)) +
+                                            (float)(v359 * v324);
+                                        *((float*)v846_.v1022 + 1) =
+                                            (float)((float)((float)(v357 *
+                                                                    v343) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v358 * v341)) +
+                                            (float)(v359 * v342);
+                                        *(float*)&v846_.v1022[1] =
+                                            (float)((float)((float)(v357 *
+                                                                    v846_
+                                                                        .v984) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v358 *
+                                                            v846_.v987)) +
+                                            (float)(v359 * v846_.v990);
+                                        *(float*)v846_.v1023 =
+                                            (float)((float)((float)(v360 *
+                                                                    v343) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v362 * v341)) +
+                                            (float)(v361 * v342);
+                                        *((float*)&v846_.v1022[1] + 1) =
+                                            (float)((float)((float)(v360 *
+                                                                    v325) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v362 * v323)) +
+                                            (float)(v361 * v324);
+                                        *((float*)v846_.v1023 + 1) =
+                                            (float)((float)((float)(v360 *
+                                                                    v846_
+                                                                        .v984) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v362 *
+                                                            v846_.v987)) +
+                                            (float)(v361 * v846_.v990);
+                                        *(float*)&v846_.v1023[1] =
+                                            (float)((float)((float)(v363 *
+                                                                    v325) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v364 * v323)) +
+                                            (float)(v365 * v324);
+                                        *((float*)&v846_.v1023[1] + 1) =
+                                            (float)((float)((float)(v363 *
+                                                                    v343) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v364 * v341)) +
+                                            (float)(v365 * v342);
+                                        *(float*)&v846_.v1023[2] =
+                                            (float)((float)((float)(v363 *
+                                                                    v846_
+                                                                        .v984) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v364 *
+                                                            v846_.v987)) +
+                                            (float)(v365 * v846_.v990);
+                                        SdkRoutine_879fd0_alt2(
+                                            v5 + 200, (__int64)&v846_.v910,
+                                            (__int64)v846_.v873,
+                                            (__int64)&v846_.v846,
+                                            (__int64)v846_.v1022);
+                                        if ((v846_.v1018 & 0x100000000LL) !=
+                                            0) {
+                                        LABEL_243:
+                                          v846_.v1022[0] = 0;
+                                          v846_.v1022[1] = 0;
+                                          memset(v846_.v911, 0, 28);
+                                          v846_.v910 = 0;
+                                          v402 =
+                                              nerd_gyro_pointing_GyroPointingKalmanFilter_AddRelativeRotationVariable_plt_alt1(
+                                                  v5 + 200,
+                                                  (__int64)v846_.v1022,
+                                                  (__int64)&v846_.v910);
+                                          v403 = *(_QWORD*)(v298 + 16);
+                                          v404 = *(_QWORD*)(v298 + 24);
+                                          v405 = *(_QWORD*)(v298 + 32);
+                                          v406 = v402;
+                                          v407 = *(__int64**)(v5 + 8496);
+                                          v408 = *(_QWORD*)(v5 + 8504);
+                                          v409 = *(_QWORD*)(v5 + 8512);
+                                          v410 = *(__int64**)(v5 + 8520);
+                                          WORD2(v846_.v977) = 0;
+                                          v846_.v978 = 0;
+                                          WORD2(v846_.v979) = 0;
+                                          v846_.v980 = 0;
+                                          v846_.v982 = 0;
+                                          v846_.v983 = 0;
+                                          v846_.v985 = 0;
+                                          v846_.v986 = 0;
+                                          v846_.v988 = 0;
+                                          v846_.v989 = 0;
+                                          v846_.v991 = 0;
+                                          v846_.v855 = 0;
+                                          v846_.v856 = 3;
+                                          v846_.v992 = 0;
+                                          v846_.v994 = 0;
+                                          v846_.v995 = 0;
+                                          v846_.v997 = 0;
+                                          v846_.v998 = 0;
+                                          v846_.v1000 = 0;
+                                          v846_.v1001 = 0;
+                                          v846_.v963 = 0;
+                                          v846_.v962 = 0;
+                                          v846_.v961 = nullptr;
+                                          v846_.v960 = 0;
+                                          v846_.v959 = 0;
+                                          v846_.v958 = nullptr;
+                                          v846_.v957 = 0;
+                                          v846_.v956 = 0;
+                                          v846_.v955 = nullptr;
+                                          v846_.v846 = v403;
+                                          v846_.v847 = v404;
+                                          v411 = *(_QWORD*)(v5 + 8536);
+                                          v412 = *(_QWORD*)(v5 + 8528);
+                                          v846_.v848 = v405;
+                                          v846_.v849 = v407;
+                                          v846_.v850 = v408;
+                                          v846_.v851 = v409;
+                                          v846_.v854 = v411;
+                                          v846_.v852 = v410;
+                                          v846_.v853 = v412;
+                                          v846_.v1014 = 9;
+                                          v413 = *(float*)v298 + 0x0.0p+0f;
+                                          v846_.v1002 = 0;
+                                          v846_.v1003 = 1065353216;
+                                          v846_.v1014 = 10;
+                                          v414 =
+                                              *(float*)(v298 + 4) + 0x0.0p+0f;
+                                          v846_.v1004 = 1;
+                                          v846_.v1005 = 1065353216;
+                                          v846_.v1014 = 11;
+                                          v415 =
+                                              *(float*)(v298 + 8) + 0x0.0p+0f;
+                                          *(_QWORD*)v846_.v911 = 3;
+                                          *(_QWORD*)&v846_.v911[24] = 4;
+                                          *(_QWORD*)&v846_.v911[72] = 4;
+                                          *(_QWORD*)&v846_.v911[48] = 5;
+                                          *(_QWORD*)&v846_.v911[144] = 5;
+                                          *(_QWORD*)&v846_.v911[96] = 6;
+                                          *(_QWORD*)&v846_.v911[120] = 7;
+                                          *(_QWORD*)&v846_.v911[168] = 7;
+                                          v846_.v1007 = 1065353216;
+                                          v846_.v913 = 8;
+                                          v846_.v1014 = 12;
+                                          v846_.v1006 = 2;
+                                          v846_.v955 = &v846_.v977;
+                                          v846_.v956 = 9;
+                                          v846_.v958 = &v846_.v977;
+                                          v846_.v959 = 10;
+                                          *(float*)&v846_.v957 = v413;
+                                          *(float*)&v846_.v960 = v414;
+                                          v846_.v961 = &v846_.v977;
+                                          v846_.v962 = 11;
+                                          v846_.v1041 = 0;
+                                          v846_.v1042 = 0;
+                                          v846_.v1039 = 0;
+                                          v846_.v1040 = 0;
+                                          v846_.v1037 = 0;
+                                          v846_.v1038 = 0;
+                                          v846_.v1035 = 0;
+                                          v846_.v1036 = 0;
+                                          v846_.v1033 = 0;
+                                          v846_.v1034 = 0;
+                                          v846_.v1031 = 0;
+                                          v846_.v1032 = 0;
+                                          v846_.v1029 = 0;
+                                          v846_.v1030 = 0;
+                                          v846_.v1027 = 0;
+                                          v846_.v1028 = 0;
+                                          v846_.v1025 = 0;
+                                          v846_.v1026 = 0;
+                                          v846_.v1024 = 0;
+                                          v846_.v1022[1] = 0;
+                                          memset(v846_.v1023, 0,
+                                                 sizeof(v846_.v1023));
+                                          v846_.v1022[0] = 0;
+                                          v846_.v914 = 0;
+                                          *(_QWORD*)&v846_.v911[176] = 0;
+                                          *(_QWORD*)&v846_.v911[152] = 0;
+                                          *(_QWORD*)&v846_.v911[128] = 0;
+                                          *(_QWORD*)&v846_.v911[104] = 0;
+                                          *(_QWORD*)&v846_.v911[80] = 0;
+                                          *(_QWORD*)&v846_.v911[56] = 0;
+                                          *(_QWORD*)&v846_.v911[32] = 0;
+                                          *(_QWORD*)&v846_.v911[8] = 0;
+                                          v846_.v910 = (__int64)&v846_.v977;
+                                          *(_QWORD*)&v846_.v911[16] =
+                                              &v846_.v977;
+                                          *(_QWORD*)&v846_.v911[64] =
+                                              &v846_.v977;
+                                          *(_QWORD*)&v846_.v911[40] =
+                                              &v846_.v977;
+                                          *(_QWORD*)&v846_.v911[136] =
+                                              &v846_.v977;
+                                          *(_QWORD*)&v846_.v911[88] =
+                                              &v846_.v977;
+                                          *(_QWORD*)&v846_.v911[112] =
+                                              &v846_.v977;
+                                          *(_QWORD*)&v846_.v911[160] =
+                                              &v846_.v977;
+                                          v846_.v912 = &v846_.v977;
+                                          *(float*)&v846_.v963 = v415;
+                                          SdkRoutine_879f90(
+                                              (void*)(v846_.v1022), &v846_.v910,
+                                              v5 + 8456);
+                                          v846_.v906 = 0;
+                                          v846_.v905 = 0;
+                                          v846_.v904 = 0;
+                                          v846_.v903 = 0;
+                                          v846_.v902 = 0;
+                                          v846_.v901 = 0;
+                                          v846_.v900 = 0;
+                                          v846_.v899 = 0;
+                                          v846_.v898 = 0;
+                                          SdkRoutine_879fa0(
+                                              (void*)(&v846_.v898), v846_.v1022,
+                                              &v846_.v955);
+                                          v416 = *(float*)&v846_.v900;
+                                          v417 = v846_.v898;
+                                          v846_.v881 = 0;
+                                          v846_.v882 = 0;
+                                          v846_.v879 = 0;
+                                          v846_.v880 = 0;
+                                          v846_.v877 = 0;
+                                          v846_.v878 = 0;
+                                          v846_.v876 = 0;
+                                          v846_.v874 = 0;
+                                          v846_.v875 =
+                                              (__typeof__(v846_.v875)){0};
+                                          v846_.v873[0] = 0;
+                                          v846_.v873[1] = 0;
+                                          if (v846_.v898 != 0) {
+                                            v418 =
+                                                v846_.v898 +
+                                                16LL * *(_QWORD*)(v846_.v898 +
+                                                                  4096);
+                                            *(_WORD*)(v418 + 4) =
+                                                (unsigned __int8)v846_.v899;
+                                            *(float*)(v418 + 8) = v810;
+                                            *(_DWORD*)(v418 + 12) = 0;
+                                            v419 = *(_QWORD*)(v417 + 4096);
+                                            *(_QWORD*)(v417 + 4096) = v419 + 1;
+                                            v420 = *(float*)&v846_.v903;
+                                            v421 = v846_.v901;
+                                            if (v846_.v901 != 0) {
+                                              goto LABEL_245;
                                             }
                                           }
                                           else {
-                                            g_.v938 = 0;
-                                          }
-                                          v370 = v361 & 3;
-                                          v371 = 0;
-                                          g_.v904 = v361;
-                                          memset(g_.v905, 0, 40);
-                                          if (v361 >= 4) {
-                                            v372 = 0;
-                                            v373 = &g_.v905[24];
-                                            v374 = &g_.v951;
-                                            do {
-                                              v372 -= 4;
-                                              v375 = (char*)&g_.v840 +
-                                                     12 * *(v374 - 2);
-                                              v376 = (char*)&g_.v840 +
-                                                     12 * *(v374 - 1);
-                                              v377 = *(_QWORD*)v375;
-                                              LODWORD(v375) =
-                                                  *((_DWORD*)v375 + 2);
-                                              *((_QWORD*)v373 - 3) = v377;
-                                              v378 = *(_QWORD*)v376;
-                                              *((_DWORD*)v373 - 4) =
-                                                  (_DWORD)v375;
-                                              LODWORD(v376) =
-                                                  *((_DWORD*)v376 + 2);
-                                              *(_QWORD*)(v373 - 12) = v378;
-                                              v379 = *v374;
-                                              v380 = v374[1];
-                                              v374 += 4;
-                                              *((_DWORD*)v373 - 1) =
-                                                  (_DWORD)v376;
-                                              v381 = (char*)&g_.v840 + 12 * v379;
-                                              v382 = *(_QWORD*)v381;
-                                              *((_DWORD*)v373 + 2) =
-                                                  *((_DWORD*)v381 + 2);
-                                              v383 = (char*)&g_.v840 + 12 * v380;
-                                              *(_QWORD*)v373 = v382;
-                                              v384 = *(_QWORD*)v383;
-                                              *((_DWORD*)v373 + 5) =
-                                                  *((_DWORD*)v383 + 2);
-                                              *(_QWORD*)(v373 + 12) = v384;
-                                              v373 += 48;
-                                            } while (
-                                                -(__int64)(v361 &
-                                                           0xFFFFFFFFFFFFFFFCLL) !=
-                                                v372);
-                                            v371 = -v372;
-                                          }
-                                          if ((v361 & 3) != 0) {
-                                            v385 = (__int64*)&(&g_.v949)[v371];
-                                            v386 = &g_.v905[12 * v371];
-                                            do {
-                                              v387 = *v385++;
-                                              --v370;
-                                              v388 = (char*)&g_.v840 + 12 * v387;
-                                              v389 = *(_QWORD*)v388;
-                                              LODWORD(v388) =
-                                                  *((_DWORD*)v388 + 2);
-                                              *(_QWORD*)v386 = v389;
-                                              *((_DWORD*)v386 + 2) =
-                                                  (_DWORD)v388;
-                                              v386 += 12;
-                                            } while (v370 != 0);
-                                          }
-                                          v390 = *(_QWORD*)&g_.v905[8];
-                                          *(_QWORD*)&g_.v905[8] = v361;
-                                          g_.v868 = v390;
-                                          g_.v869 = *(_OWORD*)&g_.v905[16];
-                                          g_.v870 = *(_QWORD*)&g_.v905[32];
-                                          v391 = g_.v904;
-                                          v392 = *(_QWORD*)g_.v905;
-                                          g_.v904 = 0;
-                                          *(_QWORD*)g_.v905 = 0;
-                                          g_.v867[0] = v391;
-                                          g_.v867[1] = v392;
-                                          memset_plt_alt2((__int64)&g_.v904, 0,
-                                                          4 * v361);
-                                          if (*(_QWORD*)&g_.v905[8] != 0) {
-                                            v393 = 0;
-                                            do {
-                                              *(_DWORD*)&g_.v905[4 * v393 - 8] =
-                                                  *((_DWORD*)&v820_.v820 +
-                                                    (_QWORD)(&g_.v949)[v393]);
-                                              ++v393;
-                                            } while (v393 < *(_QWORD*)&g_.v905[8]);
-                                            v833_.v833 = *(_QWORD*)&g_.v905[8];
-                                            if (*(_QWORD*)&g_.v905[8] != 0) {
-                                              memcpy_plt_alt1(
-                                                  (__int64)&v831_.v831,
-                                                  (__int64)&g_.v904,
-                                                  4LL * *(_QWORD*)&g_.v905[8]);
-                                              memset(&g_.v905[8], 0, 40);
-                                              g_.v904 = v833_.v833;
-                                              *(_QWORD*)g_.v905 = v833_.v833;
-                                              if (v833_.v833 != 0) {
-                                                v394 = v833_.v833 & 7;
-                                                if (v833_.v833 >= 8) {
-                                                  v676 = 0;
-                                                  v677 = &v833_.v833;
-                                                  v678 = -(
-                                                      __int64)(v833_.v833 &
-                                                               0xFFFFFFFFFFFFFFF8LL);
-                                                  v679 = &g_.v905[56];
-                                                  do {
-                                                    v680 = *((_DWORD*)v677 - 3);
-                                                    v676 -= 8;
-                                                    *(v679 - 12) =
-                                                        *((_DWORD*)v677 - 4);
-                                                    *(v679 - 8) = v680;
-                                                    v681 = *((_DWORD*)v677 - 1);
-                                                    *(v679 - 4) =
-                                                        *((_DWORD*)v677 - 2);
-                                                    *(_DWORD*)v679 = v681;
-                                                    v682 = *((_DWORD*)v677 + 1);
-                                                    v679[4] = *(_DWORD*)v677;
-                                                    v679[8] = v682;
-                                                    v683 = *((_DWORD*)v677 + 2);
-                                                    v684 = *((_DWORD*)v677 + 3);
-                                                    v677 += 4;
-                                                    v679[12] = v683;
-                                                    v679[16] = v684;
-                                                    v679 += 32;
-                                                  } while (v678 != v676);
-                                                  v395 = -v676;
+                                            v419 = -1;
+                                            v420 = *(float*)&v846_.v903;
+                                            v421 = v846_.v901;
+                                            if (v846_.v901 != 0) {
+                                            LABEL_245:
+                                              v422 = v421 +
+                                                     16LL * *(_QWORD*)(v421 +
+                                                                       4096);
+                                              *(_WORD*)(v422 + 4) =
+                                                  (unsigned __int8)v846_.v902;
+                                              *(float*)(v422 + 8) = v810;
+                                              *(_DWORD*)(v422 + 12) = 0;
+                                              v423 = *(_QWORD*)(v421 + 4096);
+                                              *(_QWORD*)(v421 + 4096) =
+                                                  v423 + 1;
+                                              v424 = *(float*)&v846_.v906;
+                                              v425 = v846_.v904;
+                                              if (v846_.v904 != 0) {
+                                              LABEL_246:
+                                                v426 = v425 +
+                                                       16LL * *(_QWORD*)(v425 +
+                                                                         4096);
+                                                *(_WORD*)(v426 + 4) =
+                                                    (unsigned __int8)v846_.v905;
+                                                *(float*)(v426 + 8) = v810;
+                                                *(_DWORD*)(v426 + 12) = 0;
+                                                v427 = *(_QWORD*)(v425 + 4096);
+                                                *(_QWORD*)(v425 + 4096) =
+                                                    v427 + 1;
+                                              LABEL_250:
+                                                v846_.v910 = v417;
+                                                *(_QWORD*)v846_.v911 = v419;
+                                                *(_DWORD*)&v846_.v911[12] = 0;
+                                                *(_QWORD*)&v846_.v911[16] =
+                                                    v421;
+                                                *(_QWORD*)&v846_.v911[24] =
+                                                    v423;
+                                                *(_DWORD*)&v846_.v911[36] = 0;
+                                                *(_QWORD*)&v846_.v911[40] =
+                                                    v425;
+                                                *(_QWORD*)&v846_.v911[48] =
+                                                    v427;
+                                                *(_DWORD*)&v846_.v911[60] = 0;
+                                                *(float*)&v846_.v911[8] =
+                                                    v810 * v416;
+                                                *(float*)&v846_.v911[32] =
+                                                    v810 * v420;
+                                                *(float*)&v846_.v911[56] =
+                                                    v810 * v424;
+                                                kalman_transition_70e160(
+                                                    (void*)((float*)v846_.v873),
+                                                    (float*)&v846_.v910);
+                                                v428 = v846_.v876;
+                                                v429 = v846_.v879;
+                                                v430 = v846_.v882;
+                                                *(_DWORD*)v406 = v846_.v874;
+                                                *(_DWORD*)(v406 + 4) = v428;
+                                                *(_DWORD*)(v406 + 8) = v429;
+                                                *(_DWORD*)(v406 + 12) = v430;
+                                                v846_.v950 = 0;
+                                                v846_.v949 = 0;
+                                                v846_.v948 = 0;
+                                                v846_.v947 = 0;
+                                                v846_.v946 = 0;
+                                                v846_.v945 = 0;
+                                                v846_.v944 = 0;
+                                                v846_.v942 = 0;
+                                                v846_.v943 = 0;
+                                                v431 = *(float*)(v406 + 8);
+                                                *(float*)&v432 = -*(float*)v406;
+                                                *(float*)&v433 =
+                                                    -*(float*)(v406 + 4);
+                                                HIDWORD(v837_.v838) =
+                                                    *(_DWORD*)(v406 + 12);
+                                                v837_.v837 =
+                                                    __PAIR64__(v433, v432);
+                                                *(float*)&v837_.v838 = -v431;
+                                                nerd_gyro_pointing_720480(
+                                                    (void*)((float*)&v846_
+                                                                .v910),
+                                                    v846_.v873,
+                                                    (float*)&v837_.v837);
+                                                SdkRoutine_722d40(
+                                                    (void*)((__int64)&v846_
+                                                                .v942),
+                                                    (float*)&v846_.v910);
+                                                v434 = *(_QWORD*)(v406 + 24);
+                                                v826_.v826 =
+                                                    *(_QWORD*)(v406 + 16);
+                                                v826_.v827 = v434;
+                                                v435 = *(_QWORD*)(v406 + 32);
+                                                memset(&v846_.v911[28], 0, 72);
+                                                v826_.v828 = v435;
+                                                v436 = v846_.v1014;
+                                                if (v846_.v1014 != 0) {
+                                                  v437 = 16 * v846_.v1014 - 16;
+                                                  if ((~(_BYTE)v437 & 0x70) !=
+                                                      0) {
+                                                    v439 = -(
+                                                        __int64)(((unsigned __int8)((unsigned int)
+                                                                                        v437 >>
+                                                                                    4) +
+                                                                  1) &
+                                                                 7);
+                                                    v438 = &v846_.v977;
+                                                    do {
+                                                      *(_DWORD*)v438 = 0;
+                                                      v438 += 2;
+                                                      v262 =
+                                                          __CFADD__(v439++, 1);
+                                                    } while (!v262);
+                                                  }
+                                                  else {
+                                                    v438 = &v846_.v977;
+                                                  }
+                                                  if (v437 >= 0x70) {
+                                                    v440 =
+                                                        &v846_.v977 + 2 * v436;
+                                                    do {
+                                                      *(_DWORD*)v438 = 0;
+                                                      *((_DWORD*)v438 + 4) = 0;
+                                                      *((_DWORD*)v438 + 8) = 0;
+                                                      *((_DWORD*)v438 + 12) = 0;
+                                                      *((_DWORD*)v438 + 16) = 0;
+                                                      *((_DWORD*)v438 + 20) = 0;
+                                                      *((_DWORD*)v438 + 24) = 0;
+                                                      *((_DWORD*)v438 + 28) = 0;
+                                                      v438 += 16;
+                                                    } while (v438 != v440);
+                                                  }
+                                                }
+                                                if (v846_.v942 != 0) {
+                                                  *(_DWORD*)(v846_.v942 +
+                                                             16 * v846_.v943) =
+                                                      1065353216;
+                                                }
+                                                v441 = v846_.v1014;
+                                                if (v846_.v1014 != 0) {
+                                                  v442 = 16 * v846_.v1014;
+                                                  v443 = 16 * v846_.v1014 - 16;
+                                                  v444 =
+                                                      (float*)(&v846_.v977 +
+                                                               2 * v846_.v1014);
+                                                  if ((~(_BYTE)v443 & 0x30) !=
+                                                      0) {
+                                                    v445 = -(
+                                                        __int64)(((unsigned __int8)((unsigned int)
+                                                                                        v443 >>
+                                                                                    4) +
+                                                                  1) &
+                                                                 3);
+                                                    do {
+                                                      v446 = *(v444 - 4);
+                                                      v444 -= 4;
+                                                      v262 =
+                                                          __CFADD__(v445++, 1);
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v444 +
+                                                              4)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v444 +
+                                                                  4)) +
+                                                          (float)(v444[2] *
+                                                                  v446);
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v444 +
+                                                              5)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v444 +
+                                                                  5)) +
+                                                          (float)(v444[3] *
+                                                                  v446);
+                                                    } while (!v262);
+                                                  }
+                                                  if (v443 >= 0x30) {
+                                                    v447 = v444 - 16;
+                                                    do {
+                                                      v448 = v447[12];
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v447 +
+                                                              52)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v447 +
+                                                                  52)) +
+                                                          (float)(v447[14] *
+                                                                  v448);
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v447 +
+                                                              53)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v447 +
+                                                                  53)) +
+                                                          (float)(v447[15] *
+                                                                  v448);
+                                                      v449 = v447[8];
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v447 +
+                                                              36)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v447 +
+                                                                  36)) +
+                                                          (float)(v447[10] *
+                                                                  v449);
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v447 +
+                                                              37)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v447 +
+                                                                  37)) +
+                                                          (float)(v447[11] *
+                                                                  v449);
+                                                      v450 = v447[4];
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v447 +
+                                                              20)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v447 +
+                                                                  20)) +
+                                                          (float)(v447[6] *
+                                                                  v450);
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v447 +
+                                                              21)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v447 +
+                                                                  21)) +
+                                                          (float)(v447[7] *
+                                                                  v450);
+                                                      v451 = *v447;
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v447 +
+                                                              4)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v447 +
+                                                                  4)) +
+                                                          (float)(v447[2] *
+                                                                  *v447);
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v447 +
+                                                              5)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v447 +
+                                                                  5)) +
+                                                          (float)(v447[3] *
+                                                                  v451);
+                                                      v115 =
+                                                          v447 ==
+                                                          (float*)&v846_.v977;
+                                                      v447 -= 16;
+                                                    } while (!v115);
+                                                  }
                                                 }
                                                 else {
-                                                  v395 = 0;
+                                                  v442 = 0;
                                                 }
-                                                if (v394 != 0) {
-                                                  v685 = &g_.v905[16 * v395 - 8];
-                                                  v686 =
-                                                      (int*)&v831_.v831 + v395;
-                                                  v687 = v685 + 16;
-                                                  do {
-                                                    v688 = *v686++;
-                                                    --v394;
-                                                    *(_DWORD*)v687 = v688;
-                                                    v687 += 4;
-                                                  } while (v394 != 0);
+                                                v846_.v910 = __PAIR64__(
+                                                    v846_.v979, v846_.v977);
+                                                *(float*)v846_.v911 =
+                                                    v846_.v981;
+                                                *(float*)&v846_.v911[4] =
+                                                    v846_.v984;
+                                                *(float*)&v846_.v911[8] =
+                                                    v846_.v987;
+                                                *(float*)&v846_.v911[12] =
+                                                    v846_.v990;
+                                                *(_DWORD*)&v846_.v911[16] =
+                                                    v846_.v993;
+                                                *(_DWORD*)&v846_.v911[20] =
+                                                    v846_.v996;
+                                                *(_DWORD*)&v846_.v911[24] =
+                                                    v846_.v999;
+                                                if (v441 != 0) {
+                                                  v452 = v442 - 16;
+                                                  if ((~((_BYTE)v442 - 16) &
+                                                       0x70) != 0) {
+                                                    v454 =
+                                                        ((unsigned __int8)((unsigned int)
+                                                                               v452 >>
+                                                                           4) +
+                                                         1) &
+                                                        7;
+                                                    v453 = (char*)&v846_.v977;
+                                                    do {
+                                                      *(_DWORD*)v453 = 0;
+                                                      v453 += 16;
+                                                      --v454;
+                                                    } while (v454 != 0);
+                                                  }
+                                                  else {
+                                                    v453 = (char*)&v846_.v977;
+                                                  }
+                                                  if (v452 >= 0x70) {
+                                                    v455 = (char*)&v846_.v977 +
+                                                           v442;
+                                                    do {
+                                                      *(_DWORD*)v453 = 0;
+                                                      *((_DWORD*)v453 + 4) = 0;
+                                                      *((_DWORD*)v453 + 8) = 0;
+                                                      *((_DWORD*)v453 + 12) = 0;
+                                                      *((_DWORD*)v453 + 16) = 0;
+                                                      *((_DWORD*)v453 + 20) = 0;
+                                                      *((_DWORD*)v453 + 24) = 0;
+                                                      *((_DWORD*)v453 + 28) = 0;
+                                                      v453 += 128;
+                                                    } while (v453 != v455);
+                                                  }
                                                 }
+                                                if (v846_.v945 != 0) {
+                                                  *(_DWORD*)(v846_.v945 +
+                                                             16 * v846_.v946) =
+                                                      1065353216;
+                                                }
+                                                v456 = v846_.v1014;
+                                                if (v846_.v1014 != 0) {
+                                                  v457 = 16 * v846_.v1014;
+                                                  v458 = 16 * v846_.v1014 - 16;
+                                                  v459 =
+                                                      (float*)(&v846_.v977 +
+                                                               2 * v846_.v1014);
+                                                  if ((~(_BYTE)v458 & 0x30) !=
+                                                      0) {
+                                                    v460 = -(
+                                                        __int64)(((unsigned __int8)((unsigned int)
+                                                                                        v458 >>
+                                                                                    4) +
+                                                                  1) &
+                                                                 3);
+                                                    do {
+                                                      v461 = *(v459 - 4);
+                                                      v459 -= 4;
+                                                      v262 =
+                                                          __CFADD__(v460++, 1);
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v459 +
+                                                              4)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v459 +
+                                                                  4)) +
+                                                          (float)(v459[2] *
+                                                                  v461);
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v459 +
+                                                              5)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v459 +
+                                                                  5)) +
+                                                          (float)(v459[3] *
+                                                                  v461);
+                                                    } while (!v262);
+                                                  }
+                                                  if (v458 >= 0x30) {
+                                                    v462 = v459 - 16;
+                                                    do {
+                                                      v463 = v462[12];
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v462 +
+                                                              52)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v462 +
+                                                                  52)) +
+                                                          (float)(v462[14] *
+                                                                  v463);
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v462 +
+                                                              53)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v462 +
+                                                                  53)) +
+                                                          (float)(v462[15] *
+                                                                  v463);
+                                                      v464 = v462[8];
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v462 +
+                                                              36)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v462 +
+                                                                  36)) +
+                                                          (float)(v462[10] *
+                                                                  v464);
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v462 +
+                                                              37)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v462 +
+                                                                  37)) +
+                                                          (float)(v462[11] *
+                                                                  v464);
+                                                      v465 = v462[4];
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v462 +
+                                                              20)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v462 +
+                                                                  20)) +
+                                                          (float)(v462[6] *
+                                                                  v465);
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v462 +
+                                                              21)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v462 +
+                                                                  21)) +
+                                                          (float)(v462[7] *
+                                                                  v465);
+                                                      v466 = *v462;
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v462 +
+                                                              4)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v462 +
+                                                                  4)) +
+                                                          (float)(v462[2] *
+                                                                  *v462);
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v462 +
+                                                              5)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v462 +
+                                                                  5)) +
+                                                          (float)(v462[3] *
+                                                                  v466);
+                                                      v115 =
+                                                          v462 ==
+                                                          (float*)&v846_.v977;
+                                                      v462 -= 16;
+                                                    } while (!v115);
+                                                  }
+                                                }
+                                                else {
+                                                  v457 = 0;
+                                                }
+                                                *(_DWORD*)&v846_.v911[28] =
+                                                    v846_.v977;
+                                                *(_DWORD*)&v846_.v911[32] =
+                                                    v846_.v979;
+                                                *(float*)&v846_.v911[36] =
+                                                    v846_.v981;
+                                                *(float*)&v846_.v911[40] =
+                                                    v846_.v984;
+                                                *(float*)&v846_.v911[44] =
+                                                    v846_.v987;
+                                                *(float*)&v846_.v911[48] =
+                                                    v846_.v990;
+                                                *(_DWORD*)&v846_.v911[52] =
+                                                    v846_.v993;
+                                                *(_DWORD*)&v846_.v911[56] =
+                                                    v846_.v996;
+                                                *(_DWORD*)&v846_.v911[60] =
+                                                    v846_.v999;
+                                                if (v456 != 0) {
+                                                  v467 = v457 - 16;
+                                                  if ((~((_BYTE)v457 - 16) &
+                                                       0x70) != 0) {
+                                                    v469 =
+                                                        ((unsigned __int8)((unsigned int)
+                                                                               v467 >>
+                                                                           4) +
+                                                         1) &
+                                                        7;
+                                                    v468 = (char*)&v846_.v977;
+                                                    do {
+                                                      *(_DWORD*)v468 = 0;
+                                                      v468 += 16;
+                                                      --v469;
+                                                    } while (v469 != 0);
+                                                  }
+                                                  else {
+                                                    v468 = (char*)&v846_.v977;
+                                                  }
+                                                  if (v467 >= 0x70) {
+                                                    v470 = (char*)&v846_.v977 +
+                                                           v457;
+                                                    do {
+                                                      *(_DWORD*)v468 = 0;
+                                                      *((_DWORD*)v468 + 4) = 0;
+                                                      *((_DWORD*)v468 + 8) = 0;
+                                                      *((_DWORD*)v468 + 12) = 0;
+                                                      *((_DWORD*)v468 + 16) = 0;
+                                                      *((_DWORD*)v468 + 20) = 0;
+                                                      *((_DWORD*)v468 + 24) = 0;
+                                                      *((_DWORD*)v468 + 28) = 0;
+                                                      v468 += 128;
+                                                    } while (v468 != v470);
+                                                  }
+                                                }
+                                                if (v846_.v948 != 0) {
+                                                  *(_DWORD*)(v846_.v948 +
+                                                             16 * v846_.v949) =
+                                                      1065353216;
+                                                }
+                                                if (v846_.v1014 != 0) {
+                                                  v471 = 16 * v846_.v1014 - 16;
+                                                  v472 =
+                                                      (float*)(&v846_.v977 +
+                                                               2 * v846_.v1014);
+                                                  if ((~(_BYTE)v471 & 0x30) !=
+                                                      0) {
+                                                    v473 = -(
+                                                        __int64)(((unsigned __int8)((unsigned int)
+                                                                                        v471 >>
+                                                                                    4) +
+                                                                  1) &
+                                                                 3);
+                                                    do {
+                                                      v474 = *(v472 - 4);
+                                                      v472 -= 4;
+                                                      v262 =
+                                                          __CFADD__(v473++, 1);
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v472 +
+                                                              4)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v472 +
+                                                                  4)) +
+                                                          (float)(v472[2] *
+                                                                  v474);
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v472 +
+                                                              5)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v472 +
+                                                                  5)) +
+                                                          (float)(v472[3] *
+                                                                  v474);
+                                                    } while (!v262);
+                                                  }
+                                                  if (v471 >= 0x30) {
+                                                    v475 = v472 - 16;
+                                                    do {
+                                                      v476 = v475[12];
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v475 +
+                                                              52)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v475 +
+                                                                  52)) +
+                                                          (float)(v475[14] *
+                                                                  v476);
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v475 +
+                                                              53)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v475 +
+                                                                  53)) +
+                                                          (float)(v475[15] *
+                                                                  v476);
+                                                      v477 = v475[8];
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v475 +
+                                                              36)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v475 +
+                                                                  36)) +
+                                                          (float)(v475[10] *
+                                                                  v477);
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v475 +
+                                                              37)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v475 +
+                                                                  37)) +
+                                                          (float)(v475[11] *
+                                                                  v477);
+                                                      v478 = v475[4];
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v475 +
+                                                              20)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v475 +
+                                                                  20)) +
+                                                          (float)(v475[6] *
+                                                                  v478);
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v475 +
+                                                              21)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v475 +
+                                                                  21)) +
+                                                          (float)(v475[7] *
+                                                                  v478);
+                                                      v479 = *v475;
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v475 +
+                                                              4)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v475 +
+                                                                  4)) +
+                                                          (float)(v475[2] *
+                                                                  *v475);
+                                                      *((float*)&v846_.v977 +
+                                                        4 * *((unsigned __int8*)
+                                                                  v475 +
+                                                              5)) =
+                                                          *((float*)&v846_
+                                                                .v977 +
+                                                            4 * *((unsigned __int8*)
+                                                                      v475 +
+                                                                  5)) +
+                                                          (float)(v475[3] *
+                                                                  v479);
+                                                      v115 =
+                                                          v475 ==
+                                                          (float*)&v846_.v977;
+                                                      v475 -= 16;
+                                                    } while (!v115);
+                                                  }
+                                                }
+                                                LODWORD(v839_.v841) = 0;
+                                                v839_.v839 = 0;
+                                                v839_.v840 = 0;
+                                                v837_.v837 = 0;
+                                                v837_.v838 = 0;
+                                                *(_DWORD*)&v846_.v911[64] =
+                                                    v846_.v977;
+                                                *(_DWORD*)&v846_.v911[68] =
+                                                    v846_.v979;
+                                                *(float*)&v846_.v911[80] =
+                                                    v846_.v987;
+                                                *(float*)&v846_.v911[84] =
+                                                    v846_.v990;
+                                                *(_DWORD*)&v846_.v911[88] =
+                                                    v846_.v993;
+                                                *(_DWORD*)&v846_.v911[92] =
+                                                    v846_.v996;
+                                                *(float*)&v846_.v911[72] =
+                                                    v846_.v981;
+                                                *(float*)&v846_.v911[76] =
+                                                    v846_.v984;
+                                                *(_DWORD*)&v846_.v911[96] =
+                                                    v846_.v999;
+                                                SdkRoutine_87a000(
+                                                    v5 + 200,
+                                                    (__int64)&v846_.v910,
+                                                    (__int64)&v846_.v846,
+                                                    (__int64)&v826_.v826,
+                                                    (__int64)&v837_.v837);
+                                                nerd_gyro_pointing_GyroPointingKalmanFilter_RemoveUnbiasedGyrVariable_plt_alt1(
+                                                    v5 + 200);
+                                                v480 = *(_QWORD*)(v5 + 8208);
+                                                v481 = *(_QWORD*)(v406 + 16);
+                                                v482 = *(_QWORD*)(v406 + 24);
+                                                v483 = *(_QWORD*)(v406 + 32);
+                                                v484 = *(float*)(v5 + 8184) +
+                                                       0x0.0p+0f;
+                                                v846_.v873[0] =
+                                                    *(_QWORD*)(v5 + 8200);
+                                                v846_.v873[1] = v480;
+                                                v485 = *(_QWORD*)(v5 + 8216);
+                                                v486 = *(_QWORD*)(v5 + 8240);
+                                                v487 = *(float*)(v5 + 8188);
+                                                v846_.v877 = v481;
+                                                v846_.v878 = v482;
+                                                v846_.v879 = v483;
+                                                v846_.v880 = 0;
+                                                v846_.v852 = nullptr;
+                                                v846_.v853 = 0;
+                                                v846_.v850 = 0;
+                                                v846_.v851 = 0;
+                                                v846_.v848 = 0;
+                                                v846_.v849 = nullptr;
+                                                v846_.v846 = 0;
+                                                v846_.v847 = 0;
+                                                v846_.v1022[0] =
+                                                    0x3F80000000000000LL;
+                                                v846_.v1022[1] = 0;
+                                                v846_.v1023[0] = 0;
+                                                v488 = v487 + 0x0.0p+0f;
+                                                v846_.v874 = v485;
+                                                *(_QWORD*)&v846_.v875 = v486;
+                                                v489 = *(_QWORD*)(v5 + 8248);
+                                                v490 = *(_QWORD*)(v5 + 8256);
+                                                v491 = *(float*)(v5 + 0x2000);
+                                                *(_QWORD*)((char*)&v846_
+                                                               .v1023[1] +
+                                                           4) = 0;
+                                                *(_QWORD*)((char*)&v846_
+                                                               .v1023[2] +
+                                                           4) = 0;
+                                                LODWORD(v846_.v1023[1]) =
+                                                    1065353216;
+                                                HIDWORD(v846_.v1023[3]) =
+                                                    1065353216;
+                                                *((_QWORD*)&v846_.v875 + 1) =
+                                                    v489;
+                                                v846_.v876 = v490;
+                                                v846_.v881 = 3;
+                                                v846_.v882 = 6;
+                                                v492 = v491 + 0x0.0p+0f;
+                                                math_724480_alt1(
+                                                    (void*)((float*)&v846_
+                                                                .v910),
+                                                    (float*)v846_.v1022);
+                                                math_7241f0_alt1(
+                                                    (void*)((float*)&v846_
+                                                                .v846),
+                                                    (float*)&v846_.v910,
+                                                    (float*)(v5 + 8224));
+                                                v846_.v962 = 0;
+                                                v846_.v961 = nullptr;
+                                                v846_.v960 = 0;
+                                                v846_.v959 = 0;
+                                                v846_.v958 = nullptr;
+                                                v846_.v957 = 0;
+                                                v846_.v956 = 0;
+                                                v846_.v955 = nullptr;
+                                                v846_.v1022[0] =
+                                                    0x3F80000000000000LL;
+                                                v846_.v1022[1] = 0;
+                                                v846_.v1023[0] = 0;
+                                                *(_QWORD*)((char*)&v846_
+                                                               .v1023[1] +
+                                                           4) = 0;
+                                                *(_QWORD*)((char*)&v846_
+                                                               .v1023[2] +
+                                                           4) = 0;
+                                                LODWORD(v846_.v1023[1]) =
+                                                    1065353216;
+                                                HIDWORD(v846_.v1023[3]) =
+                                                    1065353216;
+                                                v735 =
+                                                    *((float*)&v846_.v846 + 1);
+                                                v732 =
+                                                    *((float*)&v846_.v848 + 1);
+                                                v756 =
+                                                    *((float*)&v846_.v850 + 1);
+                                                v759 =
+                                                    *((float*)&v846_.v852 + 1);
+                                                v837_.v838 = __PAIR64__(
+                                                    (unsigned int)v846_.v852,
+                                                    v846_.v850);
+                                                v837_.v837 = __PAIR64__(
+                                                    v846_.v848, v846_.v846);
+                                                v722 = *(float*)&v846_.v847;
+                                                v723 = v846_.v849;
+                                                v724 =
+                                                    *((float*)&v846_.v847 + 1);
+                                                v738 =
+                                                    *((float*)&v846_.v851 + 1);
+                                                v741 = *(float*)&v846_.v851;
+                                                v750 =
+                                                    *((float*)&v846_.v853 + 1);
+                                                v753 = *(float*)&v846_.v853;
+                                                math_724480_alt1(
+                                                    (void*)((float*)&v846_
+                                                                .v910),
+                                                    (float*)v846_.v1022);
+                                                math_7241f0_alt1(
+                                                    (void*)((float*)&v846_
+                                                                .v955),
+                                                    (float*)&v846_.v910,
+                                                    (float*)v406);
+                                                v811_.v811[0] = v484;
+                                                v811_.v811[1] =
+                                                    0x1.0000000000000p+0f;
+                                                v811_.v813 = v488;
+                                                v811_.v815 = 0;
+                                                v811_.v816 = v492;
+                                                v811_.v812 = 0;
+                                                v811_.v818 = 1065353216;
+                                                v811_.v814 =
+                                                    0x3F80000000000000LL;
+                                                v811_.v817 = 0;
+                                                v773 = v846_.v956;
+                                                v793 =
+                                                    *((float*)&v846_.v959 + 1);
+                                                v804 =
+                                                    *((float*)&v846_.v961 + 1);
+                                                v826_.v827 = __PAIR64__(
+                                                    (unsigned int)v846_.v961,
+                                                    v846_.v959);
+                                                v768 = v846_.v958;
+                                                v800 = *(float*)&v846_.v960;
+                                                v762 =
+                                                    *((float*)&v846_.v957 + 1);
+                                                v796 =
+                                                    *((float*)&v846_.v960 + 1);
+                                                v493 = v846_.v962;
+                                                v764 =
+                                                    *((float*)&v846_.v955 + 1);
+                                                v826_.v826 = __PAIR64__(
+                                                    v846_.v957,
+                                                    (unsigned int)v846_.v955);
+                                                v494 =
+                                                    (float)((float)(PSEUDO_UNFUSED(
+                                                                *(float*)&v846_
+                                                                     .v955 *
+                                                                *(float*)&v846_
+                                                                     .v955)) +
+                                                            (float)(PSEUDO_UNFUSED(
+                                                                *(float*)&v846_
+                                                                     .v957 *
+                                                                *(float*)&v846_
+                                                                     .v957))) +
+                                                    (float)(PSEUDO_UNFUSED(
+                                                        *(float*)&v826_.v827 *
+                                                        *(float*)&v826_.v827));
+                                                v495 =
+                                                    (float)((float)((float)(*(float*)&v846_
+                                                                                 .v955 *
+                                                                            v484) +
+                                                                    0x0.0p+0f) +
+                                                            (float)(*(float*)&v846_
+                                                                         .v957 *
+                                                                    v488)) +
+                                                    (float)(*(float*)&v846_
+                                                                 .v959 *
+                                                            v492);
+                                                v496 =
+                                                    0x1.0000000000000p+1f /
+                                                    (float)((float)(PSEUDO_UNFUSED(
+                                                                *(float*)&v846_
+                                                                     .v961 *
+                                                                *(float*)&v846_
+                                                                     .v961)) +
+                                                            v494);
+                                                v713 =
+                                                    v488 +
+                                                    (float)(PSEUDO_UNFUSED(
+                                                        v496 *
+                                                        (float)((float)((float)(PSEUDO_UNFUSED(
+                                                                            *(float*)&v846_
+                                                                                 .v957 *
+                                                                            v495)) -
+                                                                        (float)(PSEUDO_UNFUSED(
+                                                                            v488 *
+                                                                            v494))) -
+                                                                (float)(PSEUDO_UNFUSED(
+                                                                    (float)((float)(*(float*)&v846_
+                                                                                         .v959 *
+                                                                                    v484) -
+                                                                            (float)(PSEUDO_UNFUSED(
+                                                                                v492 *
+                                                                                *(float*)&v846_
+                                                                                     .v955))) *
+                                                                    *(float*)&v846_
+                                                                         .v961)))));
+                                                v715 =
+                                                    v484 +
+                                                    (float)(PSEUDO_UNFUSED(
+                                                        v496 *
+                                                        (float)((float)((float)(PSEUDO_UNFUSED(
+                                                                            *(float*)&v846_
+                                                                                 .v955 *
+                                                                            v495)) -
+                                                                        (float)(PSEUDO_UNFUSED(
+                                                                            v484 *
+                                                                            v494))) -
+                                                                (float)(PSEUDO_UNFUSED(
+                                                                    *(float*)&v846_
+                                                                         .v961 *
+                                                                    (float)((float)(*(float*)&v846_
+                                                                                         .v957 *
+                                                                                    v492) -
+                                                                            (float)(PSEUDO_UNFUSED(
+                                                                                v488 *
+                                                                                *(float*)&v846_
+                                                                                     .v959))))))));
+                                                v711 =
+                                                    v492 +
+                                                    (float)(PSEUDO_UNFUSED(
+                                                        v496 *
+                                                        (float)((float)((float)(PSEUDO_UNFUSED(
+                                                                            *(float*)&v846_
+                                                                                 .v959 *
+                                                                            v495)) -
+                                                                        (float)(PSEUDO_UNFUSED(
+                                                                            v492 *
+                                                                            v494))) -
+                                                                (float)(PSEUDO_UNFUSED(
+                                                                    (float)((float)(*(float*)&v846_
+                                                                                         .v955 *
+                                                                                    v488) -
+                                                                            (float)(PSEUDO_UNFUSED(
+                                                                                v484 *
+                                                                                *(float*)&v846_
+                                                                                     .v957))) *
+                                                                    *(float*)&v846_
+                                                                         .v961)))));
+                                                kalman_transition_70ed80(
+                                                    (void*)((float*)&v846_
+                                                                .v910),
+                                                    (float*)&v826_.v826,
+                                                    v811_.v811);
+                                                *(_DWORD*)&v846_.v911[8] = 0;
+                                                *(_QWORD*)&v846_.v911[44] =
+                                                    1065353216;
+                                                *(_QWORD*)&v846_.v911[56] = 0;
+                                                *(_QWORD*)&v846_.v911[64] =
+                                                    0x3F80000000000000LL;
+                                                v786 =
+                                                    *((float*)&v846_.v910 + 1);
+                                                v778 =
+                                                    *(_QWORD*)&v846_.v911[16];
+                                                *(_DWORD*)&v846_.v911[52] =
+                                                    HIDWORD(v826_.v827);
+                                                v497 = *(_QWORD*)v846_.v911;
+                                                v498 = *(float*)&v846_.v911[28];
+                                                *(_QWORD*)v846_.v911 = 0;
+                                                *(_QWORD*)&v846_.v911[16] =
+                                                    0x3F80000000000000LL;
+                                                *(_QWORD*)&v846_.v911[24] = 0;
+                                                v499 = *(float*)&v846_.v911[12];
+                                                v771 = v498;
+                                                *(_DWORD*)&v846_.v911[12] =
+                                                    HIDWORD(v826_.v826);
+                                                v783 = v499;
+                                                v776 = *(float*)&v846_.v911[32];
+                                                v846_.v910 =
+                                                    (unsigned int)v826_.v826 |
+                                                    0x3F80000000000000LL;
+                                                *(_DWORD*)&v846_.v911[32] =
+                                                    v826_.v827;
+                                                v500 = *(float*)&v846_.v911[36];
+                                                *(_QWORD*)&v846_.v911[36] = 0;
+                                                v766 = v500;
+                                                kalman_transition_70f080(
+                                                    (void*)((float*)
+                                                                v846_.v1022),
+                                                    (float*)&v846_.v910, v484,
+                                                    v488, v492);
+                                                v501 =
+                                                    *((float*)v846_.v1022 + 1);
+                                                v502 = v846_.v1022[1];
+                                                v503 = *(float*)v846_.v1023;
+                                                v846_.v1022[0] =
+                                                    (unsigned int)v837_.v837 |
+                                                    0x3F80000000000000LL;
+                                                v846_.v1022[1] = 0;
+                                                LODWORD(v846_.v1023[0]) = 0;
+                                                HIDWORD(v846_.v1023[0]) =
+                                                    HIDWORD(v837_.v837);
+                                                HIDWORD(v846_.v1023[5]) =
+                                                    HIDWORD(v837_.v838);
+                                                LODWORD(v846_.v1023[3]) =
+                                                    v837_.v838;
+                                                v846_.v1024 = 0;
+                                                v846_.v1025 =
+                                                    0x3F80000000000000LL;
+                                                v748 = v503;
+                                                v504 = -(
+                                                    float)((float)((float)((float)((float)(*(float*)&v837_
+                                                                                                .v837 *
+                                                                                           *(float*)&v826_
+                                                                                                .v826) +
+                                                                                   0x0.0p+0f) +
+                                                                           (float)(*((float*)&v837_
+                                                                                         .v837 +
+                                                                                     1) *
+                                                                                   *((float*)&v826_
+                                                                                         .v826 +
+                                                                                     1))) +
+                                                                   (float)(*(float*)&v837_
+                                                                                .v838 *
+                                                                           *(float*)&v826_
+                                                                                .v827)) -
+                                                           (float)(*((float*)&v837_
+                                                                         .v838 +
+                                                                     1) *
+                                                                   *((float*)&v826_
+                                                                         .v827 +
+                                                                     1)));
+                                                v719 = *(float*)&v846_.v1023[1];
+                                                v720 = v501;
+                                                v505 =
+                                                    *((float*)&v846_.v1023[2] +
+                                                      1);
+                                                v506 = *(float*)&v846_.v1023[2];
+                                                v721 =
+                                                    *((float*)&v846_.v1023[1] +
+                                                      1);
+                                                v846_.v1023[1] =
+                                                    0x3F80000000000000LL;
+                                                v846_.v1023[2] = 0;
+                                                v729 = v506;
+                                                v507 =
+                                                    *(_QWORD*)((char*)&v846_
+                                                                   .v1023[3] +
+                                                               4);
+                                                *(_QWORD*)((char*)&v846_
+                                                               .v1023[3] +
+                                                           4) = 0;
+                                                v727 =
+                                                    *((float*)&v846_.v1023[4] +
+                                                      1);
+                                                v508 = *(float*)&v846_.v1023[5];
+                                                *(_QWORD*)((char*)&v846_
+                                                               .v1023[4] +
+                                                           4) = 1065353216;
+                                                v744 = v508;
+                                                v746 = v505;
+                                                *(float*)&v509 =
+                                                    (float)((float)(PSEUDO_UNFUSED(
+                                                                *((float*)&v826_
+                                                                      .v827 +
+                                                                  1) *
+                                                                *(float*)&v837_
+                                                                     .v837)) +
+                                                            (float)(PSEUDO_UNFUSED(
+                                                                *((float*)&v837_
+                                                                      .v838 +
+                                                                  1) *
+                                                                *(float*)&v826_
+                                                                     .v826))) +
+                                                    (float)((float)(*((float*)&v837_
+                                                                          .v837 +
+                                                                      1) *
+                                                                    *(float*)&v826_
+                                                                         .v827) -
+                                                            (float)(PSEUDO_UNFUSED(
+                                                                *((float*)&v826_
+                                                                      .v826 +
+                                                                  1) *
+                                                                *(float*)&v837_
+                                                                     .v838)));
+                                                v510 =
+                                                    (float)((float)(PSEUDO_UNFUSED(
+                                                                *((float*)&v826_
+                                                                      .v827 +
+                                                                  1) *
+                                                                *((float*)&v837_
+                                                                      .v837 +
+                                                                  1))) +
+                                                            (float)(PSEUDO_UNFUSED(
+                                                                *((float*)&v837_
+                                                                      .v838 +
+                                                                  1) *
+                                                                *((float*)&v826_
+                                                                      .v826 +
+                                                                  1)))) +
+                                                    (float)((float)(*(float*)&v837_
+                                                                         .v838 *
+                                                                    *(float*)&v826_
+                                                                         .v826) -
+                                                            (float)(PSEUDO_UNFUSED(
+                                                                *(float*)&v826_
+                                                                     .v827 *
+                                                                *(float*)&v837_
+                                                                     .v837)));
+                                                v511 =
+                                                    (float)((float)(*(float*)&v837_
+                                                                         .v837 *
+                                                                    *((float*)&v826_
+                                                                          .v826 +
+                                                                      1)) -
+                                                            (float)(PSEUDO_UNFUSED(
+                                                                *(float*)&v826_
+                                                                     .v826 *
+                                                                *((float*)&v837_
+                                                                      .v837 +
+                                                                  1)))) +
+                                                    (float)((float)(PSEUDO_UNFUSED(
+                                                                *((float*)&v826_
+                                                                      .v827 +
+                                                                  1) *
+                                                                *(float*)&v837_
+                                                                     .v838)) +
+                                                            (float)(PSEUDO_UNFUSED(
+                                                                *((float*)&v837_
+                                                                      .v838 +
+                                                                  1) *
+                                                                *(float*)&v826_
+                                                                     .v827)));
+                                                kalman_transition_70f680(
+                                                    (void*)((float*)&v846_
+                                                                .v910),
+                                                    (float*)v846_.v1022,
+                                                    (float*)&v826_.v826);
+                                                v512 =
+                                                    *((float*)&v846_.v910 + 1);
+                                                v513 = *(float*)&v846_.v911[16];
+                                                v514 = *(float*)&v846_.v911[56];
+                                                v846_.v1022[1] = 0;
+                                                LODWORD(v846_.v1023[0]) = 0;
+                                                v846_.v1023[1] =
+                                                    0x3F80000000000000LL;
+                                                v846_.v1023[2] = 0;
+                                                *(_QWORD*)((char*)&v846_
+                                                               .v1023[3] +
+                                                           4) = 0;
+                                                *(_QWORD*)((char*)&v846_
+                                                               .v1023[4] +
+                                                           4) = 1065353216;
+                                                v846_.v1024 = 0;
+                                                v846_.v1025 =
+                                                    0x3F80000000000000LL;
+                                                v696 = *(float*)v846_.v911;
+                                                v697 = *(float*)&v846_.v911[20];
+                                                v515 =
+                                                    *(_QWORD*)&v846_.v911[24];
+                                                v698 =
+                                                    *(_QWORD*)&v846_.v911[36];
+                                                v703 = *(float*)&v846_.v911[44];
+                                                v704 = *(float*)&v846_.v911[4];
+                                                HIDWORD(v846_.v1023[0]) =
+                                                    HIDWORD(v826_.v826);
+                                                v717 = *(float*)&v846_.v911[48];
+                                                v718 = *(float*)&v846_.v911[8];
+                                                HIDWORD(v846_.v1023[5]) =
+                                                    HIDWORD(v826_.v827);
+                                                v695 = *(float*)&v846_.v911[60];
+                                                v846_.v1022[0] =
+                                                    (unsigned int)v826_.v826 |
+                                                    0x3F80000000000000LL;
+                                                LODWORD(v846_.v1023[3]) =
+                                                    v826_.v827;
+                                                v516 =
+                                                    *(_QWORD*)&v846_.v911[64];
+                                                kalman_transition_70f9d0(
+                                                    (void*)((float*)&v846_
+                                                                .v910),
+                                                    (float*)&v837_.v837,
+                                                    (float*)v846_.v1022);
+                                                v517 =
+                                                    *((float*)&v846_.v910 + 1);
+                                                v518 = *(_DWORD*)v846_.v911;
+                                                v519 = *(float*)&v846_.v911[20];
+                                                v520 = *(float*)&v846_.v911[44];
+                                                *(float*)(v5 + 8228) = v510;
+                                                *(float*)(v5 + 8232) = v511;
+                                                *((float*)v846_.v1023 + 1) =
+                                                    v510;
+                                                *(float*)&v846_.v1023[3] = v511;
+                                                *(float*)(v5 + 8224) =
+                                                    *(float*)&v509;
+                                                *(float*)(v5 + 8236) = v504;
+                                                v846_.v1022[0] =
+                                                    v509 | 0x3F80000000000000LL;
+                                                v846_.v1022[1] = 0;
+                                                LODWORD(v846_.v1023[0]) = 0;
+                                                v846_.v1023[1] =
+                                                    0x3F80000000000000LL;
+                                                v846_.v1023[2] = 0;
+                                                *(_QWORD*)((char*)&v846_
+                                                               .v1023[3] +
+                                                           4) = 0;
+                                                *(_QWORD*)((char*)&v846_
+                                                               .v1023[4] +
+                                                           4) = 1065353216;
+                                                *((float*)&v846_.v1023[5] + 1) =
+                                                    v504;
+                                                v846_.v1024 = 0;
+                                                v846_.v1025 =
+                                                    0x3F80000000000000LL;
+                                                *((float*)&v846_.v943 + 1) =
+                                                    v504;
+                                                v705 = v517;
+                                                v708 = __PAIR64__(
+                                                    *(unsigned int*)&v846_
+                                                         .v911[4],
+                                                    v518);
+                                                v521 = *(float*)&v846_.v911[16];
+                                                v709 = *(float*)&v846_.v911[8];
+                                                *(float*)(v5 + 8188) = v713;
+                                                *(float*)(v5 + 8184) = v715;
+                                                v522 = *(float*)&v846_.v911[48];
+                                                *(float*)(v5 + 0x2000) = v711;
+                                                v706 = v522;
+                                                v707 = v520;
+                                                v699 = v521;
+                                                v700 = *(float*)&v846_.v911[24];
+                                                v710 = *(float*)&v846_.v911[60];
+                                                v712 = *(float*)&v846_.v911[56];
+                                                v701 = v519;
+                                                v702 = *(float*)&v846_.v911[28];
+                                                v523 = -v511;
+                                                v524 = *(float*)&v846_.v911[68];
+                                                *(float*)&v846_.v943 = v523;
+                                                v714 = *(float*)&v846_.v911[40];
+                                                v716 = *(float*)&v846_.v911[36];
+                                                v525 = -v510;
+                                                v526 = *(float*)&v846_.v911[64];
+                                                *(float*)&v846_.v942 =
+                                                    -*(float*)&v509;
+                                                *((float*)&v846_.v942 + 1) =
+                                                    v525;
+                                                kalman_transition_70f680(
+                                                    (void*)((float*)&v846_
+                                                                .v910),
+                                                    (float*)v846_.v1022,
+                                                    (float*)&v846_.v942);
+                                                math_724870(
+                                                    (void*)((float*)&v846_
+                                                                .v898),
+                                                    (float*)&v846_.v910);
+                                                v527 =
+                                                    *((float*)&v846_.v898 + 1);
+                                                v528 = *(float*)&v846_.v901;
+                                                v529 =
+                                                    *((float*)&v846_.v903 + 1);
+                                                v530 = *(float*)&v846_.v899;
+                                                v531 =
+                                                    *((float*)&v846_.v901 + 1);
+                                                v532 = *(float*)&v846_.v904;
+                                                v533 =
+                                                    *((float*)&v846_.v899 + 1);
+                                                v534 = *(float*)&v846_.v902;
+                                                v535 =
+                                                    *((float*)&v846_.v904 + 1);
+                                                v536 = (float)(*((float*)&v846_
+                                                                     .v898 +
+                                                                 1) *
+                                                               v512) +
+                                                       0x0.0p+0f;
+                                                v537 = *(float*)&v846_.v900;
+                                                v538 =
+                                                    *((float*)&v846_.v902 + 1);
+                                                v539 = *(float*)&v846_.v905;
+                                                memset(&v846_.v911[164], 0, 20);
+                                                *(_QWORD*)&v846_.v911[156] = 0;
+                                                *(_QWORD*)&v846_.v911[148] = 0;
+                                                v540 =
+                                                    (float)((float)((float)(*((float*)&v846_
+                                                                                  .v898 +
+                                                                              1) *
+                                                                            v696) +
+                                                                    0x0.0p+0f) +
+                                                            (float)(*(float*)&v846_
+                                                                         .v899 *
+                                                                    v697)) +
+                                                    (float)(*((float*)&v846_
+                                                                  .v899 +
+                                                              1) *
+                                                            *((float*)&v698 +
+                                                              1));
+                                                memset(&v846_.v911[116], 0, 32);
+                                                v846_.v898 =
+                                                    *(_QWORD*)(v5 + 8200);
+                                                v846_.v899 =
+                                                    *(_QWORD*)(v5 + 8208);
+                                                v846_.v900 =
+                                                    *(_QWORD*)(v5 + 8216);
+                                                v541 =
+                                                    (float)((float)(v536 +
+                                                                    (float)(v530 *
+                                                                            v513)) +
+                                                            (float)(v533 *
+                                                                    *(float*)&v698)) +
+                                                    (float)(v537 * v514);
+                                                v542 =
+                                                    (float)((float)((float)((float)(*(float*)&v846_
+                                                                                         .v901 *
+                                                                                    v512) +
+                                                                            0x0.0p+0f) +
+                                                                    (float)(*((float*)&v846_
+                                                                                  .v901 +
+                                                                              1) *
+                                                                            v513)) +
+                                                            (float)(*(float*)&v846_
+                                                                         .v902 *
+                                                                    *(float*)&v698)) +
+                                                    (float)(*((float*)&v846_
+                                                                  .v902 +
+                                                              1) *
+                                                            v514);
+                                                v543 =
+                                                    (float)((float)((float)((float)(*((float*)&v846_
+                                                                                          .v903 +
+                                                                                      1) *
+                                                                                    v512) +
+                                                                            0x0.0p+0f) +
+                                                                    (float)(*(float*)&v846_
+                                                                                 .v904 *
+                                                                            v513)) +
+                                                            (float)(*((float*)&v846_
+                                                                          .v904 +
+                                                                      1) *
+                                                                    *(float*)&v698)) +
+                                                    (float)(*(float*)&v846_
+                                                                 .v905 *
+                                                            v514);
+                                                v544 =
+                                                    v540 + (float)(v537 * v695);
+                                                v545 =
+                                                    (float)((float)((float)((float)(*(float*)&v846_
+                                                                                         .v901 *
+                                                                                    v696) +
+                                                                            0x0.0p+0f) +
+                                                                    (float)(*((float*)&v846_
+                                                                                  .v901 +
+                                                                              1) *
+                                                                            v697)) +
+                                                            (float)(*(float*)&v846_
+                                                                         .v902 *
+                                                                    *((float*)&v698 +
+                                                                      1))) +
+                                                    (float)(*((float*)&v846_
+                                                                  .v902 +
+                                                              1) *
+                                                            v695);
+                                                v546 =
+                                                    (float)((float)((float)((float)(*((float*)&v846_
+                                                                                          .v903 +
+                                                                                      1) *
+                                                                                    v696) +
+                                                                            0x0.0p+0f) +
+                                                                    (float)(*(float*)&v846_
+                                                                                 .v904 *
+                                                                            v697)) +
+                                                            (float)(*((float*)&v846_
+                                                                          .v904 +
+                                                                      1) *
+                                                                    *((float*)&v698 +
+                                                                      1))) +
+                                                    (float)(*(float*)&v846_
+                                                                 .v905 *
+                                                            v695);
+                                                v846_.v901 =
+                                                    *(_QWORD*)(v5 + 8240);
+                                                v547 = *(_QWORD*)(v5 + 8248);
+                                                v846_.v904 = 0;
+                                                v846_.v905 = 3;
+                                                memset(&v846_.v911[4], 0, 112);
+                                                v846_.v1032 = 0;
+                                                v846_.v1033 = 0;
+                                                v846_.v1030 = 0;
+                                                v846_.v1031 = 0;
+                                                v846_.v1028 = 0;
+                                                v846_.v1029 = 0;
+                                                v846_.v1026 = 0;
+                                                v846_.v1027 = 0;
+                                                v846_.v1024 = 0;
+                                                v846_.v1025 = 0;
+                                                v548 = (float)((float)(v541 *
+                                                                       v735) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v544 * v732);
+                                                v549 = (float)((float)(v541 *
+                                                                       v722) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v544 *
+                                                               *(float*)&v723);
+                                                v550 = (float)((float)(v541 *
+                                                                       v724) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v544 *
+                                                               *((float*)&v723 +
+                                                                 1));
+                                                v551 = (float)((float)(v542 *
+                                                                       v722) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v545 *
+                                                               *(float*)&v723);
+                                                v846_.v902 = v547;
+                                                v552 = *(_QWORD*)(v5 + 8256);
+                                                memset(v846_.v1023, 0,
+                                                       sizeof(v846_.v1023));
+                                                v846_.v1022[0] = 0;
+                                                v846_.v1022[1] = 0;
+                                                v553 = (float)((float)(v542 *
+                                                                       v735) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v545 * v732);
+                                                v554 = (float)((float)(v542 *
+                                                                       v724) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v545 *
+                                                               *((float*)&v723 +
+                                                                 1));
+                                                v846_.v903 = v552;
+                                                v555 = (float)((float)(v543 *
+                                                                       v735) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v546 * v732);
+                                                v556 = (float)((float)(v543 *
+                                                                       v722) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v546 *
+                                                               *(float*)&v723);
+                                                v557 = (float)((float)(v543 *
+                                                                       v724) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v546 *
+                                                               *((float*)&v723 +
+                                                                 1));
+                                                v558 =
+                                                    (float)((float)((float)((float)(v527 *
+                                                                                    v704) +
+                                                                            0x0.0p+0f) +
+                                                                    (float)(v530 *
+                                                                            *(float*)&v515)) +
+                                                            (float)(v533 *
+                                                                    v703)) +
+                                                    (float)(v537 *
+                                                            *(float*)&v516);
+                                                v559 =
+                                                    (float)((float)((float)((float)(v528 *
+                                                                                    v704) +
+                                                                            0x0.0p+0f) +
+                                                                    (float)(v531 *
+                                                                            *(float*)&v515)) +
+                                                            (float)(v534 *
+                                                                    v703)) +
+                                                    (float)(v538 *
+                                                            *(float*)&v516);
+                                                v560 =
+                                                    (float)((float)((float)((float)(v529 *
+                                                                                    v704) +
+                                                                            0x0.0p+0f) +
+                                                                    (float)(v532 *
+                                                                            *(float*)&v515)) +
+                                                            (float)(v535 *
+                                                                    v703)) +
+                                                    (float)(v539 *
+                                                            *(float*)&v516);
+                                                v561 =
+                                                    v549 + (float)(v558 * v741);
+                                                v562 =
+                                                    v550 + (float)(v558 * v738);
+                                                v563 =
+                                                    v551 + (float)(v559 * v741);
+                                                v564 =
+                                                    v554 + (float)(v559 * v738);
+                                                v565 =
+                                                    v556 + (float)(v560 * v741);
+                                                v566 =
+                                                    v548 + (float)(v558 * v756);
+                                                v567 =
+                                                    v553 + (float)(v559 * v756);
+                                                v568 =
+                                                    v555 + (float)(v560 * v756);
+                                                v569 =
+                                                    v557 + (float)(v560 * v738);
+                                                v570 =
+                                                    (float)((float)((float)((float)(v528 *
+                                                                                    v718) +
+                                                                            0x0.0p+0f) +
+                                                                    (float)(v531 *
+                                                                            *((float*)&v515 +
+                                                                              1))) +
+                                                            (float)(v534 *
+                                                                    v717)) +
+                                                    (float)(v538 *
+                                                            *((float*)&v516 +
+                                                              1));
+                                                v571 =
+                                                    (float)((float)((float)((float)(v527 *
+                                                                                    v718) +
+                                                                            0x0.0p+0f) +
+                                                                    (float)(v530 *
+                                                                            *((float*)&v515 +
+                                                                              1))) +
+                                                            (float)(v533 *
+                                                                    v717)) +
+                                                    (float)(v537 *
+                                                            *((float*)&v516 +
+                                                              1));
+                                                v572 =
+                                                    (float)((float)((float)((float)(v529 *
+                                                                                    v718) +
+                                                                            0x0.0p+0f) +
+                                                                    (float)(v532 *
+                                                                            *((float*)&v515 +
+                                                                              1))) +
+                                                            (float)(v535 *
+                                                                    v717)) +
+                                                    (float)(v539 *
+                                                            *((float*)&v516 +
+                                                              1));
+                                                v739 =
+                                                    v566 + (float)(v571 * v759);
+                                                v736 =
+                                                    v561 + (float)(v571 * v753);
+                                                v742 =
+                                                    v562 + (float)(v571 * v750);
+                                                v733 =
+                                                    v567 + (float)(v570 * v759);
+                                                *((float*)&v723 + 1) =
+                                                    v568 + (float)(v572 * v759);
+                                                v725 =
+                                                    v563 + (float)(v570 * v753);
+                                                *(float*)&v754 =
+                                                    v565 + (float)(v572 * v753);
+                                                v757 =
+                                                    v564 + (float)(v570 * v750);
+                                                *(float*)&v760 =
+                                                    v569 + (float)(v572 * v750);
+                                                v573 = (float)((float)(v527 *
+                                                                       v705) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v530 * v699);
+                                                v574 =
+                                                    (float)((float)(v527 *
+                                                                    *(float*)&v708) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v530 * v701);
+                                                v575 =
+                                                    (float)((float)(v527 *
+                                                                    *((float*)&v708 +
+                                                                      1)) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v530 * v700);
+                                                v576 =
+                                                    (float)((float)(v528 *
+                                                                    *(float*)&v708) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v531 * v701);
+                                                v577 =
+                                                    (float)((float)(v528 *
+                                                                    *((float*)&v708 +
+                                                                      1)) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v531 * v700);
+                                                v578 =
+                                                    (float)((float)(v529 *
+                                                                    *(float*)&v708) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v532 * v701);
+                                                v579 =
+                                                    (float)((float)(v529 *
+                                                                    *((float*)&v708 +
+                                                                      1)) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v532 * v700);
+                                                v580 = (float)((float)(v527 *
+                                                                       v709) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v530 * v702);
+                                                v581 = (float)((float)(v528 *
+                                                                       v705) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v531 * v699);
+                                                v582 = (float)((float)(v528 *
+                                                                       v709) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v531 * v702);
+                                                v583 = (float)((float)(v529 *
+                                                                       v705) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v532 * v699);
+                                                v584 = (float)((float)(v529 *
+                                                                       v709) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v532 * v702);
+                                                v585 =
+                                                    v580 + (float)(v533 * v706);
+                                                v586 =
+                                                    v573 + (float)(v533 * v716);
+                                                v587 =
+                                                    v574 + (float)(v533 * v714);
+                                                v588 =
+                                                    v575 + (float)(v533 * v707);
+                                                v589 =
+                                                    v581 + (float)(v534 * v716);
+                                                v590 =
+                                                    v576 + (float)(v534 * v714);
+                                                v591 =
+                                                    v577 + (float)(v534 * v707);
+                                                v592 =
+                                                    v582 + (float)(v534 * v706);
+                                                v593 =
+                                                    v583 + (float)(v535 * v716);
+                                                v594 =
+                                                    v578 + (float)(v535 * v714);
+                                                v595 =
+                                                    v585 + (float)(v537 * v524);
+                                                v596 =
+                                                    v588 + (float)(v537 * v526);
+                                                v597 =
+                                                    v592 + (float)(v538 * v524);
+                                                v598 = (float)(v584 +
+                                                               (float)(v535 *
+                                                                       v706)) +
+                                                       (float)(v539 * v524);
+                                                v599 =
+                                                    v591 + (float)(v538 * v526);
+                                                v600 =
+                                                    v589 + (float)(v538 * v712);
+                                                v601 =
+                                                    v586 + (float)(v537 * v712);
+                                                v602 =
+                                                    v587 + (float)(v537 * v710);
+                                                v603 =
+                                                    v590 + (float)(v538 * v710);
+                                                v604 =
+                                                    v593 + (float)(v539 * v712);
+                                                v605 =
+                                                    v594 + (float)(v539 * v710);
+                                                v606 = (float)(v579 +
+                                                               (float)(v535 *
+                                                                       v707)) +
+                                                       (float)(v539 * v526);
+                                                v751 = v595;
+                                                v607 =
+                                                    (float)(v720 * 0x0.0p+0f) +
+                                                    0x0.0p+0f;
+                                                v608 =
+                                                    (float)((float)(v720 +
+                                                                    0x0.0p+0f) +
+                                                            (float)(v719 *
+                                                                    0x0.0p+0f)) +
+                                                    (float)(*(float*)&v507 *
+                                                            0x0.0p+0f);
+                                                v609 = (float)(v607 + v719) +
+                                                       (float)(*(float*)&v507 *
+                                                               0x0.0p+0f);
+                                                v610 =
+                                                    (float)(v607 +
+                                                            (float)(v719 *
+                                                                    0x0.0p+0f)) +
+                                                    *(float*)&v507;
+                                                v611 = (float)(*(float*)&v502 *
+                                                               0x0.0p+0f) +
+                                                       0x0.0p+0f;
+                                                v612 =
+                                                    (float)((float)(*(float*)&v502 +
+                                                                    0x0.0p+0f) +
+                                                            (float)(v721 *
+                                                                    0x0.0p+0f)) +
+                                                    (float)(*((float*)&v507 +
+                                                              1) *
+                                                            0x0.0p+0f);
+                                                v613 = (float)(v611 + v721) +
+                                                       (float)(*((float*)&v507 +
+                                                                 1) *
+                                                               0x0.0p+0f);
+                                                v614 =
+                                                    (float)(v611 +
+                                                            (float)(v721 *
+                                                                    0x0.0p+0f)) +
+                                                    *((float*)&v507 + 1);
+                                                v615 = (float)((float)(v608 *
+                                                                       v764) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v612 * v762);
+                                                v616 =
+                                                    (float)((float)(v608 *
+                                                                    *(float*)&v773) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v612 *
+                                                            *(float*)&v768);
+                                                v617 =
+                                                    (float)((float)(v601 *
+                                                                    *(float*)&v773) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v602 *
+                                                            *(float*)&v768);
+                                                v618 =
+                                                    (float)((float)(v600 *
+                                                                    *(float*)&v773) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v603 *
+                                                            *(float*)&v768);
+                                                v619 =
+                                                    (float)((float)(v604 *
+                                                                    *(float*)&v773) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v605 *
+                                                            *(float*)&v768);
+                                                v620 =
+                                                    (float)((float)(v609 *
+                                                                    *(float*)&v773) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v613 *
+                                                            *(float*)&v768);
+                                                v621 =
+                                                    (float)((float)(v610 *
+                                                                    *(float*)&v773) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v614 *
+                                                            *(float*)&v768);
+                                                v622 =
+                                                    (float)((float)(v608 *
+                                                                    *((float*)&v773 +
+                                                                      1)) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v612 *
+                                                            *((float*)&v768 +
+                                                              1));
+                                                v623 = (float)((float)(v609 *
+                                                                       v764) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v613 * v762);
+                                                v624 =
+                                                    (float)((float)(v609 *
+                                                                    *((float*)&v773 +
+                                                                      1)) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v613 *
+                                                            *((float*)&v768 +
+                                                              1));
+                                                v625 = (float)((float)(v610 *
+                                                                       v764) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v614 * v762);
+                                                v626 =
+                                                    (float)((float)(v610 *
+                                                                    *((float*)&v773 +
+                                                                      1)) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v614 *
+                                                            *((float*)&v768 +
+                                                              1));
+                                                v627 = (float)((float)(v601 *
+                                                                       v764) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v602 * v762);
+                                                v628 =
+                                                    (float)((float)(v601 *
+                                                                    *((float*)&v773 +
+                                                                      1)) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v602 *
+                                                            *((float*)&v768 +
+                                                              1));
+                                                v629 = (float)((float)(v600 *
+                                                                       v764) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v603 * v762);
+                                                v630 =
+                                                    (float)((float)(v600 *
+                                                                    *((float*)&v773 +
+                                                                      1)) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v603 *
+                                                            *((float*)&v768 +
+                                                              1));
+                                                v631 = (float)((float)(v604 *
+                                                                       v764) +
+                                                               0x0.0p+0f) +
+                                                       (float)(v605 * v762);
+                                                v632 =
+                                                    (float)((float)(v604 *
+                                                                    *((float*)&v773 +
+                                                                      1)) +
+                                                            0x0.0p+0f) +
+                                                    (float)(v605 *
+                                                            *((float*)&v768 +
+                                                              1));
+                                                v633 = (float)(*((float*)&v502 +
+                                                                 1) *
+                                                               0x0.0p+0f) +
+                                                       0x0.0p+0f;
+                                                v634 =
+                                                    (float)((float)(*((float*)&v502 +
+                                                                      1) +
+                                                                    0x0.0p+0f) +
+                                                            (float)(v729 *
+                                                                    0x0.0p+0f)) +
+                                                    (float)(v727 * 0x0.0p+0f);
+                                                v635 =
+                                                    (float)(v633 + v729) +
+                                                    (float)(v727 * 0x0.0p+0f);
+                                                v636 =
+                                                    (float)(v633 +
+                                                            (float)(v729 *
+                                                                    0x0.0p+0f)) +
+                                                    v727;
+                                                v637 =
+                                                    v626 + (float)(v636 * v796);
+                                                v638 =
+                                                    v615 + (float)(v634 * v793);
+                                                v639 =
+                                                    v616 + (float)(v634 * v800);
+                                                v640 =
+                                                    v622 + (float)(v634 * v796);
+                                                v641 =
+                                                    v623 + (float)(v635 * v793);
+                                                v642 =
+                                                    v620 + (float)(v635 * v800);
+                                                v643 =
+                                                    v621 + (float)(v636 * v800);
+                                                v644 =
+                                                    v627 + (float)(v596 * v793);
+                                                v645 =
+                                                    v617 + (float)(v596 * v800);
+                                                v646 =
+                                                    v628 + (float)(v596 * v796);
+                                                v647 =
+                                                    v618 + (float)(v599 * v800);
+                                                v648 =
+                                                    v619 + (float)(v606 * v800);
+                                                v649 =
+                                                    v629 + (float)(v599 * v793);
+                                                v650 =
+                                                    v630 + (float)(v599 * v796);
+                                                v651 =
+                                                    v631 + (float)(v606 * v793);
+                                                v652 =
+                                                    v632 + (float)(v606 * v796);
+                                                v653 =
+                                                    (float)(v748 * 0x0.0p+0f) +
+                                                    0x0.0p+0f;
+                                                v654 =
+                                                    (float)((float)(v748 +
+                                                                    0x0.0p+0f) +
+                                                            (float)(v746 *
+                                                                    0x0.0p+0f)) +
+                                                    (float)(v744 * 0x0.0p+0f);
+                                                v655 =
+                                                    (float)(v653 + v746) +
+                                                    (float)(v744 * 0x0.0p+0f);
+                                                v656 =
+                                                    (float)(v653 +
+                                                            (float)(v746 *
+                                                                    0x0.0p+0f)) +
+                                                    v744;
+                                                *(float*)&v846_.v911[16] =
+                                                    v638 + (float)(v654 * v804);
+                                                *(float*)&v846_.v911[24] =
+                                                    v640 +
+                                                    (float)(v654 *
+                                                            *((float*)&v493 +
+                                                              1));
+                                                *(float*)&v846_.v911[52] =
+                                                    v641 + (float)(v655 * v804);
+                                                *(float*)&v846_.v911[96] =
+                                                    v637 +
+                                                    (float)(v656 *
+                                                            *((float*)&v493 +
+                                                              1));
+                                                *(float*)&v846_.v911[20] =
+                                                    v639 +
+                                                    (float)(v654 *
+                                                            *(float*)&v493);
+                                                *(float*)&v846_.v911[56] =
+                                                    v642 +
+                                                    (float)(v655 *
+                                                            *(float*)&v493);
+                                                *(float*)&v846_.v911[60] =
+                                                    (float)(v624 +
+                                                            (float)(v635 *
+                                                                    v796)) +
+                                                    (float)(v655 *
+                                                            *((float*)&v493 +
+                                                              1));
+                                                *(float*)&v846_.v911[88] =
+                                                    (float)(v625 +
+                                                            (float)(v636 *
+                                                                    v793)) +
+                                                    (float)(v656 * v804);
+                                                *(float*)&v846_.v911[92] =
+                                                    v643 +
+                                                    (float)(v656 *
+                                                            *(float*)&v493);
+                                                v797 = v650 +
+                                                       (float)(v597 *
+                                                               *((float*)&v493 +
+                                                                 1));
+                                                v801 = v647 +
+                                                       (float)(v597 *
+                                                               *(float*)&v493);
+                                                *(float*)&v846_.v911[124] =
+                                                    v644 + (float)(v751 * v804);
+                                                *(float*)&v846_.v911[128] =
+                                                    v645 +
+                                                    (float)(v751 *
+                                                            *(float*)&v493);
+                                                *(float*)&v846_.v911[132] =
+                                                    v646 +
+                                                    (float)(v751 *
+                                                            *((float*)&v493 +
+                                                              1));
+                                                *(float*)&v846_.v911[160] =
+                                                    v649 + (float)(v597 * v804);
+                                                v657 = (float)(*((float*)&v497 +
+                                                                 1) *
+                                                               0x0.0p+0f) +
+                                                       0x0.0p+0f;
+                                                *(float*)&v805 =
+                                                    v651 + (float)(v598 * v804);
+                                                v658 = (float)(*(float*)&v497 *
+                                                               0x0.0p+0f) +
+                                                       0x0.0p+0f;
+                                                *((float*)&v846_.v914 + 1) =
+                                                    v652 +
+                                                    (float)(v598 *
+                                                            *((float*)&v493 +
+                                                              1));
+                                                v659 =
+                                                    (float)((float)(*(float*)&v497 +
+                                                                    0x0.0p+0f) +
+                                                            (float)(*(float*)&v778 *
+                                                                    0x0.0p+0f)) +
+                                                    (float)(v776 * 0x0.0p+0f);
+                                                v660 =
+                                                    (float)((float)(v786 +
+                                                                    0x0.0p+0f) +
+                                                            (float)(v783 *
+                                                                    0x0.0p+0f)) +
+                                                    (float)(v771 * 0x0.0p+0f);
+                                                v661 =
+                                                    (float)((float)(*((float*)&v497 +
+                                                                      1) +
+                                                                    0x0.0p+0f) +
+                                                            (float)(*((float*)&v778 +
+                                                                      1) *
+                                                                    0x0.0p+0f)) +
+                                                    (float)(v766 * 0x0.0p+0f);
+                                                v662 =
+                                                    (float)(v657 +
+                                                            *((float*)&v778 +
+                                                              1)) +
+                                                    (float)(v766 * 0x0.0p+0f);
+                                                v663 =
+                                                    (float)(v657 +
+                                                            (float)(*((float*)&v778 +
+                                                                      1) *
+                                                                    0x0.0p+0f)) +
+                                                    v766;
+                                                v664 = v660 + 0x0.0p+0f;
+                                                v665 =
+                                                    (float)(v660 * 0x0.0p+0f) +
+                                                    0x0.0p+0f;
+                                                *(float*)&v846_.v910 =
+                                                    (float)(v664 +
+                                                            (float)(v659 *
+                                                                    0x0.0p+0f)) +
+                                                    (float)(v661 * 0x0.0p+0f);
+                                                v666 =
+                                                    (float)(v786 * 0x0.0p+0f) +
+                                                    0x0.0p+0f;
+                                                v667 =
+                                                    (float)(v658 +
+                                                            *(float*)&v778) +
+                                                    (float)(v776 * 0x0.0p+0f);
+                                                *((float*)&v846_.v910 + 1) =
+                                                    (float)(v659 + v665) +
+                                                    (float)(v661 * 0x0.0p+0f);
+                                                *(float*)v846_.v911 =
+                                                    v661 +
+                                                    (float)(v665 +
+                                                            (float)(v659 *
+                                                                    0x0.0p+0f));
+                                                v668 =
+                                                    (float)(v658 +
+                                                            (float)(*(float*)&v778 *
+                                                                    0x0.0p+0f)) +
+                                                    v776;
+                                                v669 =
+                                                    (float)(v666 + v783) +
+                                                    (float)(v771 * 0x0.0p+0f);
+                                                v670 =
+                                                    (float)(v666 +
+                                                            (float)(v783 *
+                                                                    0x0.0p+0f)) +
+                                                    v771;
+                                                *(float*)&v846_.v911[116] =
+                                                    v736;
+                                                *(float*)&v846_.v911[112] =
+                                                    v739;
+                                                v671 = v669 + 0x0.0p+0f;
+                                                v672 =
+                                                    (float)(v669 * 0x0.0p+0f) +
+                                                    0x0.0p+0f;
+                                                *(float*)&v846_.v911[148] =
+                                                    v733;
+                                                *(float*)&v846_.v911[28] =
+                                                    (float)(v671 +
+                                                            (float)(v667 *
+                                                                    0x0.0p+0f)) +
+                                                    (float)(v662 * 0x0.0p+0f);
+                                                v673 = v670 + 0x0.0p+0f;
+                                                v674 =
+                                                    (float)(v670 * 0x0.0p+0f) +
+                                                    0x0.0p+0f;
+                                                *(float*)&v846_.v911[36] =
+                                                    v662 +
+                                                    (float)(v672 +
+                                                            (float)(v667 *
+                                                                    0x0.0p+0f));
+                                                v846_.v912 =
+                                                    (__int64*)__PAIR64__(
+                                                        v754, HIDWORD(v723));
+                                                *(float*)&v846_.v911[152] =
+                                                    v725;
+                                                *(float*)&v846_.v911[32] =
+                                                    (float)(v667 + v672) +
+                                                    (float)(v662 * 0x0.0p+0f);
+                                                *(float*)&v846_.v911[64] =
+                                                    (float)(v673 +
+                                                            (float)(v668 *
+                                                                    0x0.0p+0f)) +
+                                                    (float)(v663 * 0x0.0p+0f);
+                                                *(float*)&v846_.v911[72] =
+                                                    v663 +
+                                                    (float)(v674 +
+                                                            (float)(v668 *
+                                                                    0x0.0p+0f));
+                                                *(float*)&v846_.v911[68] =
+                                                    (float)(v668 + v674) +
+                                                    (float)(v663 * 0x0.0p+0f);
+                                                *(float*)&v846_.v911[120] =
+                                                    v742;
+                                                *(float*)&v846_.v911[156] =
+                                                    v757;
+                                                *(float*)&v846_.v911[164] =
+                                                    v801;
+                                                *(float*)&v846_.v911[168] =
+                                                    v797;
+                                                v846_.v913 =
+                                                    __PAIR64__(v805, v760);
+                                                *(float*)&v846_.v914 =
+                                                    v648 +
+                                                    (float)(v598 *
+                                                            *(float*)&v493);
+                                                SdkRoutine_87a020(
+                                                    v5 + 200,
+                                                    (__int64)&v846_.v910,
+                                                    (__int64)v846_.v873,
+                                                    (__int64)&v846_.v898,
+                                                    (__int64)v846_.v1022);
+                                                nerd_gyro_pointing_GyroPointingKalmanFilter_RemoveRelativeRotationVariable_plt_alt1(
+                                                    v5 + 200);
+                                                nerd_gyro_pointing_GyroPointingKalmanFilter_AddVariableCovariances_plt_alt1(
+                                                    v5 + 200, v810);
+                                                v675 = *(_QWORD*)(v5 + 8208);
+                                                v676 = *(float*)(v5 + 8188);
+                                                v677 = *(float*)(v5 + 8184) +
+                                                       0x0.0p+0f;
+                                                v846_.v873[0] =
+                                                    *(_QWORD*)(v5 + 8200);
+                                                v846_.v873[1] = v675;
+                                                v678 = *(float*)(v5 + 0x2000) +
+                                                       0x0.0p+0f;
+                                                v846_.v874 =
+                                                    *(_QWORD*)(v5 + 8216);
+                                                v846_.v910 = 1065353216;
+                                                *(_QWORD*)v846_.v911 = 0;
+                                                *(_DWORD*)&v846_.v911[8] =
+                                                    1065353216;
+                                                *(_DWORD*)&v846_.v911[12] = 0;
+                                                *(_QWORD*)&v846_.v911[16] = 0;
+                                                *(_DWORD*)&v846_.v911[24] =
+                                                    1065353216;
+                                                *(__int64*)((char*)v846_.v1022 +
+                                                            4) = 0;
+                                                v679 = 0x1.99999a0000000p-4f;
+                                                HIDWORD(v846_.v1022[1]) = 0;
+                                                *(_QWORD*)((char*)v846_.v1023 +
+                                                           4) = 0;
+                                                HIDWORD(v846_.v1023[1]) = 0;
+                                                *(float*)&v846_.v846 = v677;
+                                                *((float*)&v846_.v846 + 1) =
+                                                    v676 + 0x0.0p+0f;
+                                                *(float*)&v846_.v847 = v678;
+                                                if (v810 <=
+                                                    0x1.99999a0000000p-4f) {
+                                                  v679 = v810;
+                                                }
+                                                *(float*)v846_.v1022 =
+                                                    *(float*)&v846_.v1019 /
+                                                    (float)(v679 /
+                                                            *(float*)&v846_
+                                                                 .v1021);
+                                                *(float*)v846_.v1023 =
+                                                    *(float*)v846_.v1022;
+                                                *(float*)&v846_.v1023[2] =
+                                                    *(float*)v846_.v1022;
+                                                SdkRoutine_87a050(
+                                                    v5 + 200,
+                                                    (__int64)&v846_.v846,
+                                                    (__int64)&v846_.v910,
+                                                    (__int64)v846_.v1022,
+                                                    (__int64)v846_.v873,
+                                                    0x0.0p+0f);
+                                                math_711380_alt1(
+                                                    (unsigned __int64*)(v5 +
+                                                                        200));
+                                                if ((nerd_gyro_pointing_GyroPointingKalmanFilter_TestParameterStates_plt_alt1(
+                                                         v5 + 200) &
+                                                     1) != 0) {
+                                                  if ((signed __int64)
+                                                          v846_.v1017[0] <
+                                                      *(__int64*)(v5 + 15424)) {
+                                                    goto LABEL_316;
+                                                  }
+                                                }
+                                                else {
+                                                  nerd_gyro_pointing_GyroPointingCore_Recover_plt_alt1(
+                                                      v5, false);
+                                                  if ((signed __int64)
+                                                          v846_.v1017[0] <
+                                                      *(__int64*)(v5 + 15424)) {
+                                                  LABEL_316:
+                                                    this_ =
+                                                        nerd_gyro_pointing_GyroPointingKalmanFilter_GetIntegrityState_plt_alt2(
+                                                            v5 + 200);
+                                                    if ((_DWORD)this_ == 2) {
+                                                      goto LABEL_317;
+                                                    }
+                                                    goto LABEL_321;
+                                                  }
+                                                }
+                                                nerd_gyro_pointing_GyroPointingKalmanFilter_PushParameterState_plt_alt1(
+                                                    v5 + 200);
+                                                v681 = *(_QWORD*)(v5 + 15432);
+                                                *(_QWORD*)(v5 + 15424) += v681;
+                                                *(_QWORD*)(v5 + 15432) =
+                                                    2 * v681;
+                                                this_ =
+                                                    nerd_gyro_pointing_GyroPointingKalmanFilter_GetIntegrityState_plt_alt2(
+                                                        v5 + 200);
+                                                if ((_DWORD)this_ == 2) {
+                                                LABEL_317:
+                                                  v680 = v810 +
+                                                         *(float*)(v5 + 15004);
+                                                  *(float*)(v5 + 15004) = v680;
+                                                  if (v680 >
+                                                      0x1.0000000000000p-1f) {
+                                                    return nerd_gyro_pointing_GyroPointingCore_Recover_plt_alt1(
+                                                        v5, true);
+                                                  }
+                                                  return this_;
+                                                }
+                                              LABEL_321:
+                                                *(_DWORD*)(v5 + 15004) = 0;
+                                                return this_;
                                               }
-                                              goto LABEL_236;
+                                            LABEL_249:
+                                              v427 = -1;
+                                              goto LABEL_250;
                                             }
+                                          }
+                                          v423 = -1;
+                                          v424 = *(float*)&v846_.v906;
+                                          v425 = v846_.v904;
+                                          if (v846_.v904 != 0) {
+                                            goto LABEL_246;
+                                          }
+                                          goto LABEL_249;
+                                        }
+                                        v366 = BYTE5(v846_.v1018);
+                                        v846_.v958 = nullptr;
+                                        v846_.v957 = 0;
+                                        v846_.v956 = 0;
+                                        v846_.v955 = nullptr;
+                                        if ((v846_.v1018 & 0x10000000000LL) !=
+                                            0) {
+                                          v367 = 1;
+                                          v846_.v958 = (_QWORD*)((
+                                              (char*)((char*)0x0LL + 1)));
+                                          if ((v846_.v1018 & 0x20000000000LL) ==
+                                              0) {
+                                            goto LABEL_213;
                                           }
                                         }
                                         else {
-                                          g_.v938 = 0;
-                                          g_.v867[0] = 0;
-                                          g_.v867[1] = 0;
-                                          g_.v868 = 0;
-                                          g_.v869 = (__typeof__(g_.v869)){0};
-                                          g_.v870 = 0;
+                                          v367 = 0;
+                                          v209 = (__int64*)&v846_.v955;
+                                          if ((v846_.v1018 & 0x20000000000LL) ==
+                                              0) {
+                                          LABEL_213:
+                                            if ((v366 & 4) != 0) {
+                                              (&v846_.v955)[v367] = (_QWORD*)((
+                                                  (char*)((char*)0x0LL + 2)));
+                                              v367 =
+                                                  (unsigned __int64)v846_.v958 +
+                                                  1;
+                                              v846_.v958 =
+                                                  (__int64*)((char*)v846_.v958 +
+                                                             1);
+                                            }
+                                            v368 = 0x1.99999a0000000p-4f;
+                                            v369 = *(_QWORD*)(v298 + 24);
+                                            v370 = *(_QWORD*)(v298 + 32);
+                                            v846_.v898 = *(_QWORD*)(v298 + 16);
+                                            v846_.v899 = v369;
+                                            if (v810 <= 0x1.99999a0000000p-4f) {
+                                              v368 = v810;
+                                            }
+                                            v846_.v900 = v370;
+                                            v371 =
+                                                0x1.2dfd6a0000000p-19f / v368;
+                                            v372 = *(float*)v298;
+                                            v373 = *(float*)(v298 + 4);
+                                            *((float*)&v826_.v826 + 1) =
+                                                0x1.2dfd6a0000000p-17f / v368;
+                                            v374 = *(float*)(v298 + 8);
+                                            *(float*)&v826_.v826 = v371;
+                                            *(float*)&v826_.v827 = v371;
+                                            v846_.v846 = 1065353216;
+                                            v846_.v847 = 0;
+                                            v846_.v848 = 1065353216;
+                                            v846_.v849 = nullptr;
+                                            LODWORD(v846_.v850) = 1065353216;
+                                            *(_QWORD*)&v846_.v911[8] = v367;
+                                            *(float*)&v820_.v820 =
+                                                v372 + 0x0.0p+0f;
+                                            *((float*)&v820_.v820 + 1) =
+                                                v373 + 0x0.0p+0f;
+                                            *(float*)&v820_.v821 =
+                                                v374 + 0x0.0p+0f;
+                                            if (v367 != 0) {
+                                              *(_QWORD*)v846_.v911 = 0;
+                                              v846_.v910 = 0;
+                                              memset_plt_alt3(
+                                                  (__int64)&v846_.v910, 0,
+                                                  4 * v367);
+                                              if (*(_QWORD*)&v846_.v911[8] !=
+                                                  0) {
+                                                v375 = 0;
+                                                do {
+                                                  *(_DWORD*)&v846_
+                                                       .v911[4 * v375 - 8] =
+                                                      *((_DWORD*)&v820_.v820 +
+                                                        (_QWORD)(&v846_.v955)
+                                                            [v375]);
+                                                  ++v375;
+                                                } while (
+                                                    v375 <
+                                                    *(_QWORD*)&v846_.v911[8]);
+                                                v846_.v944 =
+                                                    *(_QWORD*)&v846_.v911[8];
+                                                if (*(_QWORD*)&v846_.v911[8] !=
+                                                    0) {
+                                                  memcpy_plt_alt1(
+                                                      (__int64)&v846_.v942,
+                                                      (__int64)&v846_.v910,
+                                                      4LL * *(_QWORD*)&v846_
+                                                                 .v911[8]);
+                                                }
+                                              }
+                                              else {
+                                                v846_.v944 = 0;
+                                              }
+                                              v376 = v367 & 3;
+                                              v377 = 0;
+                                              v846_.v910 = v367;
+                                              memset(v846_.v911, 0, 40);
+                                              if (v367 >= 4) {
+                                                v378 = 0;
+                                                v379 = &v846_.v911[24];
+                                                v380 = &v846_.v957;
+                                                do {
+                                                  v378 -= 4;
+                                                  v381 = (char*)&v846_.v846 +
+                                                         12 * *(v380 - 2);
+                                                  v382 = (char*)&v846_.v846 +
+                                                         12 * *(v380 - 1);
+                                                  v383 = *(_QWORD*)v381;
+                                                  LODWORD(v381) =
+                                                      *((_DWORD*)v381 + 2);
+                                                  *((_QWORD*)v379 - 3) = v383;
+                                                  v384 = *(_QWORD*)v382;
+                                                  *((_DWORD*)v379 - 4) =
+                                                      (_DWORD)v381;
+                                                  LODWORD(v382) =
+                                                      *((_DWORD*)v382 + 2);
+                                                  *(_QWORD*)(v379 - 12) = v384;
+                                                  v385 = *v380;
+                                                  v386 = v380[1];
+                                                  v380 += 4;
+                                                  *((_DWORD*)v379 - 1) =
+                                                      (_DWORD)v382;
+                                                  v387 = (char*)&v846_.v846 +
+                                                         12 * v385;
+                                                  v388 = *(_QWORD*)v387;
+                                                  *((_DWORD*)v379 + 2) =
+                                                      *((_DWORD*)v387 + 2);
+                                                  v389 = (char*)&v846_.v846 +
+                                                         12 * v386;
+                                                  *(_QWORD*)v379 = v388;
+                                                  v390 = *(_QWORD*)v389;
+                                                  *((_DWORD*)v379 + 5) =
+                                                      *((_DWORD*)v389 + 2);
+                                                  *(_QWORD*)(v379 + 12) = v390;
+                                                  v379 += 48;
+                                                } while (
+                                                    -(__int64)(v367 &
+                                                               0xFFFFFFFFFFFFFFFCLL) !=
+                                                    v378);
+                                                v377 = -v378;
+                                              }
+                                              if ((v367 & 3) != 0) {
+                                                v391 = (__int64*)&(
+                                                    &v846_.v955)[v377];
+                                                v392 = &v846_.v911[12 * v377];
+                                                do {
+                                                  v393 = *v391++;
+                                                  --v376;
+                                                  v394 = (char*)&v846_.v846 +
+                                                         12 * v393;
+                                                  v395 = *(_QWORD*)v394;
+                                                  LODWORD(v394) =
+                                                      *((_DWORD*)v394 + 2);
+                                                  *(_QWORD*)v392 = v395;
+                                                  *((_DWORD*)v392 + 2) =
+                                                      (_DWORD)v394;
+                                                  v392 += 12;
+                                                } while (v376 != 0);
+                                              }
+                                              v396 = *(_QWORD*)&v846_.v911[8];
+                                              *(_QWORD*)&v846_.v911[8] = v367;
+                                              v846_.v874 = v396;
+                                              v846_.v875 =
+                                                  *(_OWORD*)&v846_.v911[16];
+                                              v846_.v876 =
+                                                  *(_QWORD*)&v846_.v911[32];
+                                              v397 = v846_.v910;
+                                              v398 = *(_QWORD*)v846_.v911;
+                                              v846_.v910 = 0;
+                                              *(_QWORD*)v846_.v911 = 0;
+                                              v846_.v873[0] = v397;
+                                              v846_.v873[1] = v398;
+                                              memset_plt_alt3(
+                                                  (__int64)&v846_.v910, 0,
+                                                  4 * v367);
+                                              if (*(_QWORD*)&v846_.v911[8] !=
+                                                  0) {
+                                                v399 = 0;
+                                                do {
+                                                  *(_DWORD*)&v846_
+                                                       .v911[4 * v399 - 8] =
+                                                      *((_DWORD*)&v826_.v826 +
+                                                        (_QWORD)(&v846_.v955)
+                                                            [v399]);
+                                                  ++v399;
+                                                } while (
+                                                    v399 <
+                                                    *(_QWORD*)&v846_.v911[8]);
+                                                v839_.v839 =
+                                                    *(_QWORD*)&v846_.v911[8];
+                                                if (*(_QWORD*)&v846_.v911[8] !=
+                                                    0) {
+                                                  memcpy_plt_alt1(
+                                                      (__int64)&v837_.v837,
+                                                      (__int64)&v846_.v910,
+                                                      4LL * *(_QWORD*)&v846_
+                                                                 .v911[8]);
+                                                  memset(&v846_.v911[8], 0, 40);
+                                                  v846_.v910 = v839_.v839;
+                                                  *(_QWORD*)v846_.v911 =
+                                                      v839_.v839;
+                                                  if (v839_.v839 != 0) {
+                                                    v400 = v839_.v839 & 7;
+                                                    if (v839_.v839 >= 8) {
+                                                      v682 = 0;
+                                                      v683 = &v839_.v839;
+                                                      v684 = -(
+                                                          __int64)(v839_.v839 &
+                                                                   0xFFFFFFFFFFFFFFF8LL);
+                                                      v685 = &v846_.v911[56];
+                                                      do {
+                                                        v686 = *((_DWORD*)v683 -
+                                                                 3);
+                                                        v682 -= 8;
+                                                        *(v685 - 12) = *(
+                                                            (_DWORD*)v683 - 4);
+                                                        *(v685 - 8) = v686;
+                                                        v687 = *((_DWORD*)v683 -
+                                                                 1);
+                                                        *(v685 - 4) = *(
+                                                            (_DWORD*)v683 - 2);
+                                                        *(_DWORD*)v685 = v687;
+                                                        v688 = *((_DWORD*)v683 +
+                                                                 1);
+                                                        v685[4] =
+                                                            *(_DWORD*)v683;
+                                                        v685[8] = v688;
+                                                        v689 = *((_DWORD*)v683 +
+                                                                 2);
+                                                        v690 = *((_DWORD*)v683 +
+                                                                 3);
+                                                        v683 += 4;
+                                                        v685[12] = v689;
+                                                        v685[16] = v690;
+                                                        v685 += 32;
+                                                      } while (v684 != v682);
+                                                      v401 = -v682;
+                                                    }
+                                                    else {
+                                                      v401 = 0;
+                                                    }
+                                                    if (v400 != 0) {
+                                                      v691 =
+                                                          &v846_
+                                                               .v911[16 * v401 -
+                                                                     8];
+                                                      v692 = (int*)&v837_.v837 +
+                                                             v401;
+                                                      v693 = v691 + 16;
+                                                      do {
+                                                        v694 = *v692++;
+                                                        --v400;
+                                                        *(_DWORD*)v693 = v694;
+                                                        v693 += 4;
+                                                      } while (v400 != 0);
+                                                    }
+                                                  }
+                                                  goto LABEL_242;
+                                                }
+                                              }
+                                            }
+                                            else {
+                                              v846_.v944 = 0;
+                                              v846_.v873[0] = 0;
+                                              v846_.v873[1] = 0;
+                                              v846_.v874 = 0;
+                                              v846_.v875 =
+                                                  (__typeof__(v846_.v875)){0};
+                                              v846_.v876 = 0;
+                                            }
+                                            memset(v846_.v911, 0, 48);
+                                            v846_.v910 = 0;
+                                          LABEL_242:
+                                            qmemcpy(v846_.v1023, &v846_.v911[8],
+                                                    40);
+                                            v846_.v1022[0] = v846_.v910;
+                                            v846_.v1022[1] =
+                                                *(_QWORD*)v846_.v911;
+                                            SdkRoutine_879fe0(
+                                                v5 + 200, (__int64)&v846_.v942,
+                                                (__int64)v846_.v873,
+                                                (__int64)v846_.v1022,
+                                                (__int64)&v846_.v898,
+                                                0x1.99999a0000000p-4f);
+                                            goto LABEL_243;
+                                          }
                                         }
-                                        memset(g_.v905, 0, 48);
-                                        g_.v904 = 0;
-                                      LABEL_236:
-                                        qmemcpy(g_.v1017, &g_.v905[8], 40);
-                                        g_.v1016[0] = g_.v904;
-                                        g_.v1016[1] = *(_QWORD*)g_.v905;
-                                        SdkRoutine_879fe0_alt1(
-                                            v5 + 200, (__int64)&g_.v936,
-                                            (__int64)g_.v867, (__int64)g_.v1016,
-                                            (__int64)&g_.v892,
-                                            0x1.99999a0000000p-4f);
-                                        goto LABEL_237;
+                                        ++v367;
+                                        *v209 = 1;
+                                        v846_.v958 = (__int64*)v367;
+                                        goto LABEL_213;
                                       }
+                                    LABEL_129:
+                                      v211 = -1;
+                                      goto LABEL_130;
                                     }
-                                    ++v361;
-                                    *v203 = 1;
-                                    g_.v952 = (__int64*)v361;
-                                    goto LABEL_207;
                                   }
-                                LABEL_123:
-                                  v205 = -1;
-                                  goto LABEL_124;
+                                  v206 = -1;
+                                  v207 = *(float*)(v5 + 0x2000);
+                                  v208 = v34 * v34;
+                                  v209 = &v846_.v956;
+                                  if (v160 != 0) {
+                                    goto LABEL_126;
+                                  }
+                                  goto LABEL_129;
                                 }
+                                v197 = 0x0.0p+0f;
+                                v198 = 0;
+                                v196 = v173;
                               }
-                              v200 = -1;
-                              v201 = *(float*)(v5 + 0x2000);
-                              v202 = v34 * v34;
-                              v203 = &g_.v950;
-                              if (v154 != 0) {
-                                goto LABEL_120;
-                              }
+                              v199 = v160 + 16LL * *(_QWORD*)(v160 + 4096);
+                              *(_BYTE*)(v199 + 4) = v196;
+                              *(_BYTE*)(v199 + 5) = v198;
+                              *(float*)(v199 + 12) = v197;
+                              v200 = *(_QWORD*)(v160 + 4096);
+                              *(_DWORD*)(v199 + 8) = 1065353216;
+                              *(_QWORD*)(v160 + 4096) = v200 + 1;
                               goto LABEL_123;
                             }
-                            v191 = 0x0.0p+0f;
-                            v192 = 0;
-                            v190 = v167;
+                            v185 = 0x0.0p+0f;
+                            v186 = 0;
+                            v184 = v171;
+                          LABEL_112:
+                            v187 = v150 + 16LL * *(_QWORD*)(v150 + 4096);
+                            *(_BYTE*)(v187 + 4) = v184;
+                            *(_BYTE*)(v187 + 5) = v186;
+                            *(float*)(v187 + 12) = v185;
+                            *(_DWORD*)(v187 + 8) = 1065353216;
+                            v188 = *(_QWORD*)(v150 + 4096);
+                            *(_QWORD*)(v150 + 4096) = v188 + 1;
+                            goto LABEL_113;
                           }
-                          v193 = v154 + 16LL * *(_QWORD*)(v154 + 4096);
-                          *(_BYTE*)(v193 + 4) = v190;
-                          *(_BYTE*)(v193 + 5) = v192;
-                          *(float*)(v193 + 12) = v191;
-                          v194 = *(_QWORD*)(v154 + 4096);
-                          *(_DWORD*)(v193 + 8) = 1065353216;
-                          *(_QWORD*)(v154 + 4096) = v194 + 1;
-                          goto LABEL_117;
+                          v176 = 0;
+                          v175 = 0x0.0p+0f;
+                        LABEL_102:
+                          v177 = v141 + 16LL * *(_QWORD*)(v141 + 4096);
+                          *(_BYTE*)(v177 + 4) = v169;
+                          *(_BYTE*)(v177 + 5) = v176;
+                          *(float*)(v177 + 12) = v175;
+                          *(_DWORD*)(v177 + 8) = 1065353216;
+                          v178 = *(_QWORD*)(v141 + 4096);
+                          *(_QWORD*)(v141 + 4096) = v178 + 1;
+                          v179 = v745;
+                          v180 = v148 - v149;
+                          v181 = v139 - v140;
+                          v182 = v158 - v159;
+                          if (v745 != 0) {
+                            goto LABEL_103;
+                          }
+                          goto LABEL_110;
                         }
-                        v179 = 0x0.0p+0f;
-                        v180 = 0;
-                        v178 = v165;
-                      LABEL_106:
-                        v181 = v144 + 16LL * *(_QWORD*)(v144 + 4096);
-                        *(_BYTE*)(v181 + 4) = v178;
-                        *(_BYTE*)(v181 + 5) = v180;
-                        *(float*)(v181 + 12) = v179;
-                        *(_DWORD*)(v181 + 8) = 1065353216;
-                        v182 = *(_QWORD*)(v144 + 4096);
-                        *(_QWORD*)(v144 + 4096) = v182 + 1;
-                        goto LABEL_107;
-                      }
-                      v170 = 0;
-                      v169 = 0x0.0p+0f;
-                    LABEL_96:
-                      v171 = v139 + 16LL * *(_QWORD*)(v139 + 4096);
-                      *(_BYTE*)(v171 + 4) = v163;
-                      *(_BYTE*)(v171 + 5) = v170;
-                      *(float*)(v171 + 12) = v169;
-                      *(_DWORD*)(v171 + 8) = 1065353216;
-                      v172 = *(_QWORD*)(v139 + 4096);
-                      *(_QWORD*)(v139 + 4096) = v172 + 1;
-                      v173 = v739;
-                      v174 = v142 - v143;
-                      v175 = 0x0.0p+0f - v138;
-                      v176 = v152 - v153;
-                      if (v739 != 0) {
+                        v162 = v846_.v1023[5];
+                        v165 = 0x0.0p+0f;
+                        v163 = -0x1.0000000000000p+0f;
+                        v164 = 0;
+                        v160 = v161;
+                      LABEL_86:
+                        v166 = v160 + 16LL * *(_QWORD*)(v160 + 4096);
+                        *(_BYTE*)(v166 + 4) = v162;
+                        *(_BYTE*)(v166 + 5) = v164;
+                        *(float*)(v166 + 8) = v163;
+                        *(float*)(v166 + 12) = v165;
+                        v167 = *(_QWORD*)(v160 + 4096);
+                        *(_QWORD*)(v160 + 4096) = v167 + 1;
+                        if (v141 != 0) {
+                          goto LABEL_87;
+                        }
                         goto LABEL_97;
                       }
-                      goto LABEL_104;
+                      v152 = v846_.v1023[2];
+                      v155 = 0x0.0p+0f;
+                      v153 = -0x1.0000000000000p+0f;
+                      v154 = 0;
+                      v150 = v151;
+                    LABEL_79:
+                      v156 = v150 + 16LL * *(_QWORD*)(v150 + 4096);
+                      *(_BYTE*)(v156 + 4) = v152;
+                      *(_BYTE*)(v156 + 5) = v154;
+                      *(float*)(v156 + 8) = v153;
+                      *(float*)(v156 + 12) = v155;
+                      v157 = *(_QWORD*)(v150 + 4096);
+                      *(_QWORD*)(v150 + 4096) = v157 + 1;
+                      v158 = *(float*)&v839_.v845;
+                      v159 = *(float*)&v846_.v1024;
+                      v160 = v839_.v843;
+                      v161 = v846_.v1023[4];
+                      if (v839_.v843 != 0) {
+                        goto LABEL_80;
+                      }
+                      goto LABEL_84;
                     }
-                    v156 = g_.v1017[5];
-                    v159 = 0x0.0p+0f;
-                    v157 = -0x1.0000000000000p+0f;
-                    v158 = 0;
-                    v154 = v155;
-                  LABEL_80:
-                    v160 = v154 + 16LL * *(_QWORD*)(v154 + 4096);
-                    *(_BYTE*)(v160 + 4) = v156;
-                    *(_BYTE*)(v160 + 5) = v158;
-                    *(float*)(v160 + 8) = v157;
-                    *(float*)(v160 + 12) = v159;
-                    v161 = *(_QWORD*)(v154 + 4096);
-                    *(_QWORD*)(v154 + 4096) = v161 + 1;
-                    if (v139 != 0) {
-                      goto LABEL_81;
-                    }
-                    goto LABEL_91;
+                    v142 = v846_.v1022[1];
+                    v145 = 0;
+                    v144 = -0x1.0000000000000p+0f;
                   }
-                  v146 = g_.v1017[2];
-                  v149 = 0x0.0p+0f;
-                  v147 = -0x1.0000000000000p+0f;
-                  v148 = 0;
-                  v144 = v145;
-                LABEL_73:
-                  v150 = v144 + 16LL * *(_QWORD*)(v144 + 4096);
-                  *(_BYTE*)(v150 + 4) = v146;
-                  *(_BYTE*)(v150 + 5) = v148;
-                  *(float*)(v150 + 8) = v147;
-                  *(float*)(v150 + 12) = v149;
-                  v151 = *(_QWORD*)(v144 + 4096);
-                  *(_QWORD*)(v144 + 4096) = v151 + 1;
-                  v152 = *(float*)&v833_.v839;
-                  v153 = *(float*)&g_.v1018;
-                  v154 = v833_.v837;
-                  v155 = g_.v1017[4];
-                  if (v833_.v837 != 0) {
-                    goto LABEL_74;
+                  v146 = v141 + 16LL * *(_QWORD*)(v141 + 4096);
+                  *(_BYTE*)(v146 + 4) = v142;
+                  *(_BYTE*)(v146 + 5) = v145;
+                  *(float*)(v146 + 8) = v144;
+                  *(float*)(v146 + 12) = v138;
+                  v147 = *(_QWORD*)(v141 + 4096);
+                  *(_QWORD*)(v141 + 4096) = v147 + 1;
+                  v148 = *(float*)&v839_.v842;
+                  v149 = *(float*)&v846_.v1023[3];
+                  v150 = v839_.v840;
+                  v151 = v846_.v1023[1];
+                  if (v839_.v840 != 0) {
+                    goto LABEL_71;
                   }
-                  goto LABEL_78;
+                  goto LABEL_77;
                 }
-                LOBYTE(v110) = v725;
+                LOBYTE(v110) = v731;
                 v133 = 0x0.0p+0f;
                 v135 = -0x1.0000000000000p+0f;
                 v134 = 0;
@@ -6440,9 +7040,9 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Update(__int64 this_)
           }
         }
         LOBYTE(v106) = -1;
-        v107 = *(float*)&g_.v935;
-        v108 = g_.v933;
-        if (g_.v933 != nullptr) {
+        v107 = *(float*)&v846_.v941;
+        v108 = v846_.v939;
+        if (v846_.v939 != nullptr) {
           goto LABEL_29;
         }
         goto LABEL_32;
@@ -8054,7 +8654,7 @@ nerd_gyro_pointing_GyroPointingCore_StoreParameters(PSEUDO_X8 x8_, void* this_,
 
   v35 = COERCE_AS(__typeof__(v35),
                   PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-  memset_plt_alt1((void*)(a3 + 96), nullptr, 1764, a2),
+  memset_plt_alt1((void*)(a3 + 96), nullptr, 1764),
       v35 = COERCE_AS(__typeof__(v35),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
   v5 = *((_QWORD*)this_ + 1033);
@@ -8157,8 +8757,10 @@ __int64 nerd_gyro_pointing_GyroPointingCore_ResetHeadingCovariance(void* this_)
   __int128 v14;
   __int128 v15;
   __int128 v16;
-  _QWORD v17[2];
-  __int64 v18;
+  struct {
+    _QWORD v17[2];
+    __int64 v18;
+  } v17_;
   __int64 v19;
   __int128 v20;
   __int64 v21;
@@ -8179,10 +8781,10 @@ __int64 nerd_gyro_pointing_GyroPointingCore_ResetHeadingCovariance(void* this_)
   v21 = 0;
   v22 = 0;
   v20 = (__typeof__(v20)){0};
-  v18 = 0;
+  v17_.v18 = 0;
   v19 = 0;
-  v17[0] = 0;
-  v17[1] = 0;
+  v17_.v17[0] = 0;
+  v17_.v17[1] = 0;
   v24[0] = 0x3F80000000000000LL;
   v24[1] = 0;
   v26 = 0;
@@ -8193,9 +8795,9 @@ __int64 nerd_gyro_pointing_GyroPointingCore_ResetHeadingCovariance(void* this_)
   v23[1] = v1;
   v23[2] = *((_QWORD*)this_ + 1032);
   math_724480((void*)((float*)&v29), (float*)v24);
-  math_7241f0((void*)((float*)v17), (float*)&v29, (float*)this_ + 2056);
-  v3 = *(float*)v17;
-  v4 = *(float*)&v18;
+  math_7241f0((void*)((float*)v17_.v17), (float*)&v29, (float*)this_ + 2056);
+  v3 = *(float*)v17_.v17;
+  v4 = *(float*)&v17_.v18;
   v5 = *(float*)&v20;
   v6 = v21;
   *(_QWORD*)((char*)&v20 + 4) = 0;
@@ -8203,7 +8805,7 @@ __int64 nerd_gyro_pointing_GyroPointingCore_ResetHeadingCovariance(void* this_)
   v16 = (__typeof__(v16)){0};
   v15 = (__typeof__(v15)){0};
   v14 = (__typeof__(v14)){0};
-  *((_DWORD*)this_ + 2056) = v17[0];
+  *((_DWORD*)this_ + 2056) = v17_.v17[0];
   *((float*)this_ + 2057) = v4;
   *((float*)this_ + 2058) = v5;
   *((_DWORD*)this_ + 2059) = v6;
@@ -8211,7 +8813,7 @@ __int64 nerd_gyro_pointing_GyroPointingCore_ResetHeadingCovariance(void* this_)
   *((float*)v11_.v11 + 1) = -v4;
   *(float*)&v11_.v11[1] = -v5;
   HIDWORD(v11_.v11[1]) = v6;
-  math_7241f0((void*)((float*)&v29), (float*)v17, (float*)v11_.v11);
+  math_7241f0((void*)((float*)&v29), (float*)v17_.v17, (float*)v11_.v11);
   SdkRoutine_728730((void*)((float*)&v14), (float*)&v29);
   v7 = *((_QWORD*)this_ + 1031);
   v13[0] = *((_QWORD*)this_ + 1030);

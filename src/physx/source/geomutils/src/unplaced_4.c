@@ -183,8 +183,10 @@ __int64 physx_source_geomutils_src_41bf20(__int64 a1, int32x4_t* a2, __int64 a3,
   float32x4_t v162;
   int v163;
   __int64 v164;
-  _QWORD v166[2];
-  __int64 v167;
+  struct {
+    _QWORD v166[2];
+    __int64 v167;
+  } v166_;
   _QWORD v168[3];
   int v169;
   struct {
@@ -249,15 +251,15 @@ __int64 physx_source_geomutils_src_41bf20(__int64 a1, int32x4_t* a2, __int64 a3,
     v168[2] = LANES128_OF(vextq_s8(v10, v10, 4u)).n128_u64[0];
     physx_Gu_computeBoxAroundCapsule((float*)v168, (float*)&v181_.v181);
     v17 = *(_QWORD*)(a1 + 40);
-    v18 = physx_Gu_computeVertexSpaceOBB((__int64)v166, (__int64)&v181_.v181,
-                                         (__int64)a2, v152);
+    v18 = physx_Gu_computeVertexSpaceOBB(
+        (__int64)v166_.v166, (__int64)&v181_.v181, (__int64)a2, v152);
     v178_.v179 = 2;
     v178_.v180 = &v170_.v170;
     v178_.v178 = MeshMTDGenerationCallback_processHit_ptr;
     ((void (*)(__int64, _QWORD*, __int64 (***)(void), __int64, __int64,
                float))physx_Gu_intersectOBB_RTREE_ptr_1f88980
          [(unsigned int)*(unsigned __int16*)(v17 + 8) - 3])(
-        v17, v166, &v178_.v178, 1, 1, v18);
+        v17, v166_.v166, &v178_.v178, 1, 1, v18);
     if ((_DWORD)v170_.v171 == 0) {
       goto LABEL_81;
     }
@@ -285,7 +287,7 @@ __int64 physx_source_geomutils_src_41bf20(__int64 a1, int32x4_t* a2, __int64 a3,
         v28 = v27;
       }
       if (v26 != v159) {
-        v29 = (float*)&v167;
+        v29 = (float*)&v166_.v167;
         v30 = *(float*)v176;
         v31 = *(float*)&v176[1];
         v32 = 0;
@@ -398,7 +400,7 @@ __int64 physx_source_geomutils_src_41bf20(__int64 a1, int32x4_t* a2, __int64 a3,
             LANES128(v82).n128_u32[3] = 0;
             v172 = 0;
             v181_.v184 = 0;
-            v80 = &v166[5 * v78];
+            v80 = &v166_.v166[5 * v78];
             v181_.v181 = (__typeof__(v181_.v181)){0};
             v181_.v182 = 0x7F7FFFFF3CA3D70ALL;
             v181_.v183 = 0x57F7FFFFFLL;

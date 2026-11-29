@@ -80,8 +80,10 @@ void game_character_IKChariot_IKChariot(__int64 a1, _QWORD* a2, __int64 a3)
   __int64 v20;
   __int64 v21;
   __int64 v22;
-  _QWORD v23[4];
-  const char* v24;
+  struct {
+    _QWORD v23[4];
+    const char* v24;
+  } v23_;
   const char* v25;
 
   *(_QWORD*)(a1 + 24) = a2;
@@ -163,112 +165,116 @@ void game_character_IKChariot_IKChariot(__int64 a1, _QWORD* a2, __int64 a3)
   if (v14 != 0) {
     v15 = a2[56];
     if (v15 != 0 && GameRoutine_109f1e0(a2[51], "Jnt_C_Hip") != 0) {
-      v23[0] = "Jnt_C_Hip";
-      v23[1] = "Loc_LH_C_Trans";
-      v23[2] = "Loc_RH_C_Trans";
-      v23[3] = "Jnt_L_Wheel";
-      v24 = "Jnt_R_Wheel";
+      v23_.v23[0] = "Jnt_C_Hip";
+      v23_.v23[1] = "Loc_LH_C_Trans";
+      v23_.v23[2] = "Loc_RH_C_Trans";
+      v23_.v23[3] = "Jnt_L_Wheel";
+      v23_.v24 = "Jnt_R_Wheel";
       v25 = "Jnt_C_Fulcrum";
-      if ((GameRoutine_109f3c0(v15, v23, 6) & 1) != 0) {
+      if ((GameRoutine_109f3c0(v15, v23_.v23, 6) & 1) != 0) {
         *(_QWORD*)(a1 + 40) = v15;
         *(_QWORD*)(a1 + 48) = GameRoutine_109f1e0(v15, "Jnt_L_Wheel");
         *(_QWORD*)(a1 + 56) = GameRoutine_109f1e0(v15, "Jnt_R_Wheel");
         v16 = GameRoutine_109f1e0(v15, "Jnt_C_Fulcrum");
         *(_QWORD*)(a1 + 64) = v16;
         if (v16 != 0 && *(_QWORD*)(a1 + 48) != 0 && *(_QWORD*)(a1 + 56) != 0) {
-          v23[0] = GameData_200c6e0;
-          v23[1] = a1;
-          v24 = (const char*)v23;
-          GameRoutine_109d2e0(v5, v14, (__int64)"Jnt_C_Hip", (__int64)v23, 0);
-          if (v24 == (const char*)v23) {
+          v23_.v23[0] = GameData_200c6e0;
+          v23_.v23[1] = a1;
+          v23_.v24 = (const char*)v23_.v23;
+          GameRoutine_109d2e0(v5, v14, (__int64)"Jnt_C_Hip", (__int64)v23_.v23,
+                              0);
+          if (v23_.v24 == (const char*)v23_.v23) {
             v17 = 32;
           }
           else {
-            if (v24 == nullptr) {
+            if (v23_.v24 == nullptr) {
               goto LABEL_20;
             }
             v17 = 40;
           }
-          (*(void (**)(__int64))(*(_QWORD*)v24 + v17))((__int64)v24);
+          (*(void (**)(__int64))(*(_QWORD*)v23_.v24 + v17))((__int64)v23_.v24);
         LABEL_20:
-          v23[0] = GameData_200c760;
-          v23[1] = a1;
-          v24 = (const char*)v23;
-          GameRoutine_109d2e0(v6, v15, (__int64)"Jnt_C_Hip", (__int64)v23, 0);
-          if (v24 == (const char*)v23) {
+          v23_.v23[0] = GameData_200c760;
+          v23_.v23[1] = a1;
+          v23_.v24 = (const char*)v23_.v23;
+          GameRoutine_109d2e0(v6, v15, (__int64)"Jnt_C_Hip", (__int64)v23_.v23,
+                              0);
+          if (v23_.v24 == (const char*)v23_.v23) {
             v18 = 32;
           }
           else {
-            if (v24 == nullptr) {
+            if (v23_.v24 == nullptr) {
               goto LABEL_25;
             }
             v18 = 40;
           }
-          (*(void (**)(__int64))(*(_QWORD*)v24 + v18))((__int64)v24);
+          (*(void (**)(__int64))(*(_QWORD*)v23_.v24 + v18))((__int64)v23_.v24);
         LABEL_25:
-          v23[0] = GameData_200c7e0;
-          v23[1] = a1;
-          v24 = (const char*)v23;
-          GameRoutine_109d2e0(v4, v15, (__int64)"Loc_LH_C_Trans", (__int64)v23,
-                              0);
-          if (v24 == (const char*)v23) {
+          v23_.v23[0] = GameData_200c7e0;
+          v23_.v23[1] = a1;
+          v23_.v24 = (const char*)v23_.v23;
+          GameRoutine_109d2e0(v4, v15, (__int64)"Loc_LH_C_Trans",
+                              (__int64)v23_.v23, 0);
+          if (v23_.v24 == (const char*)v23_.v23) {
             v19 = 32;
           }
           else {
-            if (v24 == nullptr) {
+            if (v23_.v24 == nullptr) {
               goto LABEL_30;
             }
             v19 = 40;
           }
-          (*(void (**)(__int64))(*(_QWORD*)v24 + v19))((__int64)v24);
+          (*(void (**)(__int64))(*(_QWORD*)v23_.v24 + v19))((__int64)v23_.v24);
         LABEL_30:
-          v23[0] = GameData_200c860;
-          v23[1] = a1;
-          v24 = (const char*)v23;
-          GameRoutine_109d2e0(v7, v15, (__int64)"Loc_RH_C_Trans", (__int64)v23,
-                              0);
-          if (v24 == (const char*)v23) {
+          v23_.v23[0] = GameData_200c860;
+          v23_.v23[1] = a1;
+          v23_.v24 = (const char*)v23_.v23;
+          GameRoutine_109d2e0(v7, v15, (__int64)"Loc_RH_C_Trans",
+                              (__int64)v23_.v23, 0);
+          if (v23_.v24 == (const char*)v23_.v23) {
             v20 = 32;
           }
           else {
-            if (v24 == nullptr) {
+            if (v23_.v24 == nullptr) {
               goto LABEL_35;
             }
             v20 = 40;
           }
-          (*(void (**)(__int64))(*(_QWORD*)v24 + v20))((__int64)v24);
+          (*(void (**)(__int64))(*(_QWORD*)v23_.v24 + v20))((__int64)v23_.v24);
         LABEL_35:
-          v23[0] = GameData_200c8e0;
-          v23[1] = a1;
-          v24 = (const char*)v23;
-          GameRoutine_109d2e0(v8, v15, (__int64)"Jnt_L_Wheel", (__int64)v23, 0);
-          if (v24 == (const char*)v23) {
+          v23_.v23[0] = GameData_200c8e0;
+          v23_.v23[1] = a1;
+          v23_.v24 = (const char*)v23_.v23;
+          GameRoutine_109d2e0(v8, v15, (__int64)"Jnt_L_Wheel",
+                              (__int64)v23_.v23, 0);
+          if (v23_.v24 == (const char*)v23_.v23) {
             v21 = 32;
           }
           else {
-            if (v24 == nullptr) {
+            if (v23_.v24 == nullptr) {
               goto LABEL_40;
             }
             v21 = 40;
           }
-          (*(void (**)(__int64))(*(_QWORD*)v24 + v21))((__int64)v24);
+          (*(void (**)(__int64))(*(_QWORD*)v23_.v24 + v21))((__int64)v23_.v24);
         LABEL_40:
-          v23[0] = GameData_200c960;
-          v23[1] = a1;
-          v24 = (const char*)v23;
-          GameRoutine_109d2e0(v9, v15, (__int64)"Jnt_R_Wheel", (__int64)v23, 0);
-          if (v24 == (const char*)v23) {
+          v23_.v23[0] = GameData_200c960;
+          v23_.v23[1] = a1;
+          v23_.v24 = (const char*)v23_.v23;
+          GameRoutine_109d2e0(v9, v15, (__int64)"Jnt_R_Wheel",
+                              (__int64)v23_.v23, 0);
+          if (v23_.v24 == (const char*)v23_.v23) {
             v22 = 32;
           }
           else {
-            if (v24 == nullptr) {
+            if (v23_.v24 == nullptr) {
             LABEL_45:
               *(_BYTE*)(a1 + 16) = 1;
               return;
             }
             v22 = 40;
           }
-          (*(void (**)(__int64))(*(_QWORD*)v24 + v22))((__int64)v24);
+          (*(void (**)(__int64))(*(_QWORD*)v23_.v24 + v22))((__int64)v23_.v24);
           goto LABEL_45;
         }
       }

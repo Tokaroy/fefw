@@ -92,7 +92,8 @@ __int64 VibrationGroup_Destructor(__int64 result)
         v10 = *(_QWORD*)(v8 - 24);
         if (v10 != 0) {
           *(_QWORD*)(v8 - 16) = v10;
-          (*(void (**)(__int64))(*(_QWORD*)*v5 + 24LL))(*v5);
+          (*(void (**)(__int64, __int64))(*(_QWORD*)*v5 + 24LL))(*v5,
+                                                                 (__int64)v10);
         }
         v11 = v8 - 48;
         if ((*(_BYTE*)(v8 - 48) & 1) != 0) {

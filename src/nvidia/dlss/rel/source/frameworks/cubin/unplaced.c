@@ -144,8 +144,10 @@ __int64 nvidia_dlss_rel_source_frameworks_cubin_a5d80(
   int v51;
   __int64 v52;
   __int64 v53;
-  unsigned __int64 v54;
-  __int64 v55;
+  struct {
+    unsigned __int64 v54;
+    __int64 v55;
+  } v54_;
   __int64 v56;
   int v57;
   int v58;
@@ -154,8 +156,10 @@ __int64 nvidia_dlss_rel_source_frameworks_cubin_a5d80(
   _DWORD v61[4];
   __int64 v62;
   __int64 v63;
-  __int64 v64;
-  float v65;
+  struct {
+    __int64 v64;
+    float v65;
+  } v64_;
   _DWORD v66[3];
 
   result = (*(__int64 (**)(__int64, _DWORD*))(*(_QWORD*)a1 + 104LL))(a1, v66);
@@ -219,8 +223,8 @@ __int64 nvidia_dlss_rel_source_frameworks_cubin_a5d80(
         else {
           v57 = 0;
           v53 = 0x1000004D3LL;
-          v54 = 0xFFFFFFFFLL;
-          v55 = 0x200000001LL;
+          v54_.v54 = 0xFFFFFFFFLL;
+          v54_.v55 = 0x200000001LL;
           v56 = 0x100000001LL;
           result = CreateBufferResource((__int64*)a1, (__int64)&v53,
                                         (_QWORD*)(v35 + 8 * v34),
@@ -230,8 +234,8 @@ __int64 nvidia_dlss_rel_source_frameworks_cubin_a5d80(
           }
           v57 = 0;
           v53 = 0x100004000LL;
-          v54 = 0xFFFFFFFFLL;
-          v55 = 0x200000001LL;
+          v54_.v54 = 0xFFFFFFFFLL;
+          v54_.v55 = 0x200000001LL;
           v56 = 0x100000001LL;
           result = CreateBufferResource(
               (__int64*)a1, (__int64)&v53,
@@ -242,8 +246,8 @@ __int64 nvidia_dlss_rel_source_frameworks_cubin_a5d80(
           }
           v57 = 0;
           v53 = 0x100004000LL;
-          v54 = 0xFFFFFFFFLL;
-          v55 = 0x200000001LL;
+          v54_.v54 = 0xFFFFFFFFLL;
+          v54_.v55 = 0x200000001LL;
           v56 = 0x100000002LL;
           result = CreateBufferResource(
               (__int64*)a1, (__int64)&v53,
@@ -316,16 +320,16 @@ __int64 nvidia_dlss_rel_source_frameworks_cubin_a5d80(
                       *(_QWORD*)a1 + 240LL))(a1, *(_QWORD*)(a1 + 688));
                   if ((_DWORD)result == 0) {
                     v53 = NgxData_952ba8 + 16;
-                    v65 = 1.0;
-                    memset_plt(&v54, 0, 96);
+                    v64_.v65 = 1.0;
+                    memset_plt(&v54_.v54, 0, 96);
                     v45 = a6[2];
                     v46 = *a6;
-                    v54 = __PAIR64__(a4, a3);
+                    v54_.v54 = __PAIR64__(a4, a3);
                     v57 = a7;
                     v58 = a8;
                     *(float*)&v61[2] = a9;
-                    v65 = a10;
-                    v55 = v45;
+                    v64_.v65 = a10;
+                    v54_.v55 = v45;
                     v47 = *((_DWORD*)a6 + 3);
                     LODWORD(v56) = *((_DWORD*)a6 + 2);
                     HIDWORD(v56) = v47;
@@ -344,7 +348,7 @@ __int64 nvidia_dlss_rel_source_frameworks_cubin_a5d80(
                             *(_QWORD*)a1 + 208LL))(
                             a1,
                             *(_QWORD*)(v50 + 8LL * *(unsigned int*)(a1 + 300)),
-                            &v64);
+                            &v64_.v64);
                         if ((_DWORD)result == 0) {
                           result = (*(
                               __int64 (**)(__int64, __int64, _DWORD*, __int64))(

@@ -338,17 +338,19 @@ __int64* nn_applet_OpenNamedChannelAsParent(void* this_, const char* a2)
   __int64* v6;
   int v9;
   __int64 v10;
-  _BYTE v11[16];
-  __int64 v12;
+  struct {
+    _BYTE v11[16];
+    __int64 v12;
+  } v11_;
   __int64* v13;
 
-  v12 = 0;
-  v11[15] = 0;
-  v2 = strncpy_plt(v11, this_, 15);
+  v11_.v12 = 0;
+  v11_.v11[15] = 0;
+  v2 = strncpy_plt(v11_.v11, this_, 15);
   v3 = nn_am_GetAppletCommonFunctions_plt(v2);
-  v13 = &v12;
+  v13 = &v11_.v12;
   v4 = (*(__int64 (**)(__int64, __int64**, _BYTE*))(*(_QWORD*)v3 + 168LL))(
-      v3, &v13, v11);
+      v3, &v13, v11_.v11);
   if (v4 != 0) {
     if ((v4 & 0x3FFFFF) == 0x3F480) {
       LODWORD(v13) = 35972;
@@ -363,15 +365,15 @@ __int64* nn_applet_OpenNamedChannelAsParent(void* this_, const char* a2)
     LODWORD(v13) = v9;
     nn_diag_detail_AbortImpl_plt_858db0(&v13);
   }
-  v5 = v12;
-  v12 = 0;
+  v5 = v11_.v12;
+  v11_.v12 = 0;
   v10 = v5;
   v6 = nn_applet_1e12d0(&v10);
   if (v10 != 0) {
     (*(void (**)(__int64))(*(_QWORD*)v10 + 8LL))(v10);
   }
-  if (v12 != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)v12 + 8LL))(v12);
+  if (v11_.v12 != 0) {
+    (*(void (**)(__int64))(*(_QWORD*)v11_.v12 + 8LL))(v11_.v12);
   }
   return v6;
 }
@@ -435,17 +437,19 @@ __int64* nn_applet_OpenNamedChannelAsChild(void* this_, const char* a2)
   __int64* v6;
   int v9;
   __int64 v10;
-  _BYTE v11[16];
-  __int64 v12;
+  struct {
+    _BYTE v11[16];
+    __int64 v12;
+  } v11_;
   __int64* v13;
 
-  v12 = 0;
-  v11[15] = 0;
-  v2 = strncpy_plt(v11, this_, 15);
+  v11_.v12 = 0;
+  v11_.v11[15] = 0;
+  v2 = strncpy_plt(v11_.v11, this_, 15);
   v3 = nn_am_GetAppletCommonFunctions_plt(v2);
-  v13 = &v12;
+  v13 = &v11_.v12;
   v4 = (*(__int64 (**)(__int64, __int64**, _BYTE*))(*(_QWORD*)v3 + 176LL))(
-      v3, &v13, v11);
+      v3, &v13, v11_.v11);
   if (v4 != 0) {
     if ((v4 & 0x3FFFFF) == 0x3F480) {
       LODWORD(v13) = 35972;
@@ -460,15 +464,15 @@ __int64* nn_applet_OpenNamedChannelAsChild(void* this_, const char* a2)
     LODWORD(v13) = v9;
     nn_diag_detail_AbortImpl_plt_858db0(&v13);
   }
-  v5 = v12;
-  v12 = 0;
+  v5 = v11_.v12;
+  v11_.v12 = 0;
   v10 = v5;
   v6 = nn_applet_1e12d0(&v10);
   if (v10 != 0) {
     (*(void (**)(__int64))(*(_QWORD*)v10 + 8LL))(v10);
   }
-  if (v12 != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)v12 + 8LL))(v12);
+  if (v11_.v12 != 0) {
+    (*(void (**)(__int64))(*(_QWORD*)v11_.v12 + 8LL))(v11_.v12);
   }
   return v6;
 }

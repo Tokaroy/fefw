@@ -139,8 +139,8 @@ void game_anonymous_1260fa0(__int64* a1, __int64* a2, _BYTE* a3)
   __int64 v56;
   __int64 v57;
   __int64 (**v58)();
-  __int64 v59;
   struct {
+    __int64 v59;
     __int64 v60;
     _QWORD* v61;
     __int64 v62;
@@ -154,10 +154,11 @@ void game_anonymous_1260fa0(__int64* a1, __int64* a2, _BYTE* a3)
     int v70;
     char gap100_[4];
     int v71;
-  } v60_;
+  } v59_;
   struct {
     __int64* v72;
     __int64 v73;
+    char gap16_[8];
   } v72_;
   int v74;
   int v75;
@@ -229,12 +230,12 @@ void game_anonymous_1260fa0(__int64* a1, __int64* a2, _BYTE* a3)
     v18 = v72_.v72;
     v19 = v72_.v73;
     v58 = game_anonymous_DeliveryItemExecutorBase_vtable;
-    v60_.v60 = 0;
-    v60_.v61 = nullptr;
-    v60_.v62 = 0;
-    v60_.v63 = 0;
-    v60_.v64 = 1065353216;
-    LODWORD(v59) = *(unsigned __int8*)(v17 + 368);
+    v59_.v60 = 0;
+    v59_.v61 = nullptr;
+    v59_.v62 = 0;
+    v59_.v63 = 0;
+    v59_.v64 = 1065353216;
+    LODWORD(v59_.v59) = *(unsigned __int8*)(v17 + 368);
     if (v72_.v72 != (__int64*)v72_.v73) {
       v20 = v72_.v72;
       do {
@@ -244,14 +245,14 @@ void game_anonymous_1260fa0(__int64* a1, __int64* a2, _BYTE* a3)
                                    16LL);
         v75 = *(_DWORD*)(v21 + 76);
         v76 = v22;
-        game_anonymous_1261cc0((__int64)&v60_.v60, &v76, &v74, &v75);
+        game_anonymous_1261cc0((__int64)&v59_.v60, &v76, &v74, &v75);
       } while (v20 != (__int64*)v19);
     }
-    v60_.v68 = 0;
-    v60_.v69 = 0;
-    v60_.v66 = 0;
-    v60_.v67 = 0;
-    v60_.v70 = 1065353216;
+    v59_.v68 = 0;
+    v59_.v69 = 0;
+    v59_.v66 = 0;
+    v59_.v67 = 0;
+    v59_.v70 = 1065353216;
     v58 = game_anonymous_DeliveryItemExecutor_vtable;
     GameRoutine_1261500(v18, v19, (__int64)&v58);
     GameHr_1261760(&v58);
@@ -272,12 +273,12 @@ void game_anonymous_1260fa0(__int64* a1, __int64* a2, _BYTE* a3)
     v27 = v72_.v72;
     v28 = v72_.v73;
     v58 = game_anonymous_DeliveryItemExecutorBase_vtable;
-    v60_.v60 = 0;
-    v60_.v61 = nullptr;
-    v60_.v62 = 0;
-    v60_.v63 = 0;
-    v60_.v64 = 1065353216;
-    LODWORD(v59) = *(unsigned __int8*)(v26 + 368);
+    v59_.v60 = 0;
+    v59_.v61 = nullptr;
+    v59_.v62 = 0;
+    v59_.v63 = 0;
+    v59_.v64 = 1065353216;
+    LODWORD(v59_.v59) = *(unsigned __int8*)(v26 + 368);
     if (v72_.v72 != (__int64*)v72_.v73) {
       v29 = v72_.v72;
       do {
@@ -287,15 +288,15 @@ void game_anonymous_1260fa0(__int64* a1, __int64* a2, _BYTE* a3)
                                    16LL);
         v75 = *(_DWORD*)(v30 + 76);
         v76 = v31;
-        game_anonymous_1261cc0((__int64)&v60_.v60, &v76, &v74, &v75);
+        game_anonymous_1261cc0((__int64)&v59_.v60, &v76, &v74, &v75);
       } while (v29 != (__int64*)v28);
     }
-    v60_.v68 = 0;
-    v60_.v69 = 0;
-    v60_.v66 = 0;
-    v60_.v67 = 0;
-    v60_.v70 = 1065353216;
-    v60_.v71 = 0;
+    v59_.v68 = 0;
+    v59_.v69 = 0;
+    v59_.v66 = 0;
+    v59_.v67 = 0;
+    v59_.v70 = 1065353216;
+    v59_.v71 = 0;
     v58 = game_anonymous_DeliveryKindExecutor_vtable;
     GameRoutine_1261500(v27, v28, (__int64)&v58);
     GameHr_1261760(&v58);
@@ -311,22 +312,22 @@ void game_anonymous_1260fa0(__int64* a1, __int64* a2, _BYTE* a3)
   }
   v33 = *(_QWORD*)(v4 + 360);
   if (v33 != 0) {
-    v60_.v60 = 0;
-    v60_.v61 = nullptr;
-    v60_.v62 = 0;
+    v59_.v60 = 0;
+    v59_.v61 = nullptr;
+    v59_.v62 = 0;
     v34 = *(unsigned __int8*)(v4 + 368);
     v58 = game_anonymous_DeliveryRideExecutor_vtable;
-    v59 = 0;
-    LODWORD(v60_.v63) = 1065353216;
+    v59_.v59 = 0;
+    LODWORD(v59_.v63) = 1065353216;
     v35 = *(unsigned __int16*)(v33 + 16);
     v36 = *(unsigned __int8*)(v33 + 110);
     LODWORD(v72_.v72) = v35;
     v75 = 0;
     v76 = v36;
-    game_anonymous_1261cc0((__int64)&v59, (int*)&v72_.v72, &v75, &v76);
+    game_anonymous_1261cc0((__int64)&v59_.v59, (int*)&v72_.v72, &v75, &v76);
     v37 = *a1;
-    v60_.v64 = v34;
-    v60_.v65 = 0;
+    v59_.v64 = v34;
+    v59_.v65 = 0;
     v38 = 0;
     v39 = 0;
     v40 = *(_QWORD*)(v37 + 360);
@@ -354,8 +355,8 @@ void game_anonymous_1260fa0(__int64* a1, __int64* a2, _BYTE* a3)
             ((void (*)(__int64 (***)(void)))v58[5])(&v58);
           }
           v58 = game_anonymous_DeliveryRideExecutor_vtable;
-          v45 = v60_.v61;
-          if (v60_.v61 != nullptr) {
+          v45 = v59_.v61;
+          if (v59_.v61 != nullptr) {
             v46 = fw_memory_g_heap_manager_ptr;
             do {
               v51 = (__int64)v45;
@@ -403,8 +404,8 @@ void game_anonymous_1260fa0(__int64* a1, __int64* a2, _BYTE* a3)
               nn_mem_StandardAllocator_Free(*(_QWORD*)v46 + v50, v51);
             } while (v45 != nullptr);
           }
-          v56 = v59;
-          v59 = 0;
+          v56 = v59_.v59;
+          v59_.v59 = 0;
           if (v56 != 0) {
             v57 = 128;
             if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) ==

@@ -135,7 +135,8 @@ __int64 Sound3DActorNx_14b560(_QWORD* a1, __int64* a2, int a3, __int64 a4)
       a1[6] = v14;
       a1[7] = v22 + 8 * v21;
       if (v24 != nullptr) {
-        (*(void (**)(__int64))(*(_QWORD*)*v19 + 24LL))(*v19);
+        (*(void (**)(__int64, __int64))(*(_QWORD*)*v19 + 24LL))(*v19,
+                                                                (__int64)v24);
       }
     }
     else {
@@ -230,9 +231,11 @@ __int64 Sound3DActorNX_Unknown5(__int64* a1, __int64 a2, __int64 a3, __int64 a4)
   unsigned __int64 v33;
   __int64 v34;
   void* v35;
-  __int64 v37;
-  char v38;
-  char v39;
+  struct {
+    __int64 v37;
+    char v38;
+    char v39;
+  } v37_;
   __int64 v40;
 
   v8 = BaseNx_2a1b90_alt1();
@@ -255,25 +258,25 @@ __int64 Sound3DActorNX_Unknown5(__int64* a1, __int64 a2, __int64 a3, __int64 a4)
     else {
       v14 = 2;
     }
-    HIDWORD(v37) = v12[107];
-    v38 = v14;
-    v39 = v12[108];
+    HIDWORD(v37_.v37) = v12[107];
+    v37_.v38 = v14;
+    v37_.v39 = v12[108];
     v15 = v12[101] != 0;
-    LODWORD(v37) = v15;
+    LODWORD(v37_.v37) = v15;
     if (v13 != 0) {
       v15 |= 2u;
-      LODWORD(v37) = v15;
+      LODWORD(v37_.v37) = v15;
     }
     if (v12[102] != 0) {
       v15 |= 4u;
-      LODWORD(v37) = v15;
+      LODWORD(v37_.v37) = v15;
     }
     if (v12[103] != 0) {
       v15 |= 8u;
-      LODWORD(v37) = v15;
+      LODWORD(v37_.v37) = v15;
     }
     if (v12[105] != 0) {
-      LODWORD(v37) = v15 | 0x10;
+      LODWORD(v37_.v37) = v15 | 0x10;
     }
     v16 = (*(__int64 (**)(__int64*, long double))(*a1 + 32))(a1, v11);
     v17 = v9 + 56;
@@ -287,14 +290,14 @@ __int64 Sound3DActorNX_Unknown5(__int64* a1, __int64 a2, __int64 a3, __int64 a4)
     *(_DWORD*)(v19 + 4048) = *(_DWORD*)(a2 + 24);
     v20 = *(_QWORD*)(v19 + 4000);
     v21 = *(_QWORD*)(v19 + 3992);
-    *(_QWORD*)(v19 + 4040) = &v37;
+    *(_QWORD*)(v19 + 4040) = &v37_.v37;
     if (v20 != v21) {
       v22 = 0;
       do {
         v23 = *(_QWORD*)(v21 + 8 * v22);
         if (*(_BYTE*)(v23 + 1440) == 1) {
           v24 = *(_DWORD*)(a2 + 24);
-          *(_QWORD*)(v23 + 1400) = &v37;
+          *(_QWORD*)(v23 + 1400) = &v37_.v37;
           *(_DWORD*)(v23 + 1408) = v24;
           v20 = *(_QWORD*)(v19 + 4000);
           v21 = *(_QWORD*)(v19 + 3992);
@@ -318,7 +321,7 @@ __int64 Sound3DActorNX_Unknown5(__int64* a1, __int64 a2, __int64 a3, __int64 a4)
     GameRoutine_278be0_alt1(v28 + v29, (__int64)&v40, v30);
     if (HIDWORD(v40) != 0 && *(_QWORD*)(a2 + 32) != 0) {
       *(_DWORD*)(*(_QWORD*)(a2 + 32) + 132LL) =
-          Sound3DActorNx_14b560((_QWORD*)(v18 + 4016), &v37,
+          Sound3DActorNx_14b560((_QWORD*)(v18 + 4016), &v37_.v37,
                                 *(_DWORD*)(a2 + 24), a3) +
           1;
     }

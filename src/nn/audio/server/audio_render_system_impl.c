@@ -11,13 +11,13 @@ __int64 nn_audio_server_AudioRenderSystem_SetUpRenderResourceSet_plt(
 __int64 nn_audio_server_BehaviorInfo_BehaviorInfo_plt(_QWORD);
 __int64 nn_audio_server_BehaviorInfo_SetUserLibRevision_plt(_QWORD, _QWORD);
 __int64 nn_audio_server_EffectContext_GetCount_plt(_QWORD);
-__int64 nn_audio_server_EffectContext_GetInfo_plt(_QWORD);
+__int64 nn_audio_server_EffectContext_GetInfo_plt(_QWORD, _QWORD);
 __int64 nn_audio_server_MemoryPoolInfo_IsMapped_plt(_QWORD);
 __int64 nn_audio_server_MixContext_GetCount_plt(_QWORD);
 __int64 nn_audio_server_MixContext_GetInfo_plt(_QWORD, _QWORD);
 __int64 nn_audio_server_SinkContext_GetCount_plt(_QWORD);
 __int64 nn_audio_server_SinkContext_GetInfo_plt(_QWORD, _QWORD);
-__int64 nn_audio_server_SinkInfoBase_IsUsed_plt(void);
+__int64 nn_audio_server_SinkInfoBase_IsUsed_plt(_QWORD);
 __int64 nn_audio_server_VoiceContext_GetCount_plt(_QWORD);
 __int64 nn_audio_server_VoiceContext_GetInfo_plt(_QWORD, _QWORD);
 __int64 nn_audio_server_AudioRenderSystem_InitializeImpl(__int64 a1,
@@ -214,7 +214,8 @@ __int64 nn_audio_server_AudioRenderSystem_DumpRenderResourceSet(void* this_)
       1) {
     v6 = 0;
     do {
-      v7 = nn_audio_server_EffectContext_GetInfo_plt((char*)this_ + 576);
+      v7 = nn_audio_server_EffectContext_GetInfo_plt((char*)this_ + 576,
+                                                     (unsigned int)v6);
       if (*(_BYTE*)(v7 + 44) == 1) {
         v8 = v7;
         if ((**(unsigned __int8 (***)(__int64))v7)(v7) != 3 &&
@@ -273,7 +274,7 @@ __int64 nn_audio_server_AudioRenderSystem_DumpRenderResourceSet(void* this_)
     do {
       v13 = nn_audio_server_SinkContext_GetInfo_plt((char*)this_ + 624,
                                                     (unsigned int)v12);
-      if ((nn_audio_server_SinkInfoBase_IsUsed_plt() & 1) != 0) {
+      if ((nn_audio_server_SinkInfoBase_IsUsed_plt(v13) & 1) != 0) {
         v14 = *(_QWORD*)v13;
         v21_.v34 = 0;
         v21_.v35 = 0;

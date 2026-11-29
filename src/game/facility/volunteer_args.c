@@ -1473,50 +1473,54 @@ __int64 VolunteerArgs_141aec0(__int64 result, __int64 a2, __int64 a3)
   __int64* v18;
   __int64* v19;
   __int64 v20;
-  _QWORD v21[2];
-  __int64 v22;
-  __int64 v23;
-  __int64 v24;
-  __int64 v25;
+  struct {
+    _QWORD v21[2];
+    __int64 v22;
+  } v21_;
+  struct {
+    __int64 v23;
+    __int64 v24;
+    __int64 v25;
+  } v23_;
 
   v5 = result;
   v6 = game_RelianceCheck_unknown_;
   v7 = *(_QWORD*)game_RelianceCheck_unknown_;
   *(_DWORD*)(game_RelianceCheck_unknown_ + 24) = 0;
   *(_QWORD*)(v6 + 8) = v7;
-  v23 = a2;
-  v24 = 0;
-  v25 = 0;
+  v23_.v23 = a2;
+  v23_.v24 = 0;
+  v23_.v25 = 0;
   if (a2 != 0) {
     v8 = *(_QWORD*)(a2 + 392);
-    v24 = v8;
+    v23_.v24 = v8;
     if (v8 != 0) {
       v8 = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(v8 + 24) + 1784LL) + 272LL);
     }
-    v25 = v8;
+    v23_.v25 = v8;
     v9 = v8 == 0;
-    v21[0] = a3;
+    v21_.v21[0] = a3;
     if (a3 == 0) {
       goto LABEL_14;
     }
   }
   else {
     v9 = true;
-    v21[0] = a3;
+    v21_.v21[0] = a3;
     if (a3 == 0) {
       goto LABEL_14;
     }
   }
   v10 = *(_QWORD*)(a3 + 392);
-  v21[1] = v10;
+  v21_.v21[1] = v10;
   if (v10 != 0) {
-    v22 = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(v10 + 24) + 1784LL) + 272LL);
-    if (v22 == 0) {
+    v21_.v22 = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(v10 + 24) + 1784LL) + 272LL);
+    if (v21_.v22 == 0) {
       v9 = true;
     }
     if (!v9) {
       v11 = *(_QWORD*)(game_GameModeData_instance_ + 128);
-      result = GameRoutine_8e17a0(v11, &v23, v21);
+      result = GameRoutine_8e17a0(v11, &v23_.v23, v21_.v21);
       if ((result & 0x80000000) == 0) {
         v12 = (__int64 (***)())(*(_QWORD*)(v11 + 8) +
                                 56LL * (unsigned int)result);

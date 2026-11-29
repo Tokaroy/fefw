@@ -1103,8 +1103,10 @@ __attribute__((swiftcall)) void JostleManager_ea1180(PSEUDO_X8 x8_, _QWORD* a1,
   char* v46;
   __int64 v47;
   __int64* v48;
-  _QWORD v50[2];
-  __int64 v51;
+  struct {
+    _QWORD v50[2];
+    __int64 v51;
+  } v50_;
 
   v3 = (_QWORD*)a1[6];
   v4 = (_QWORD*)a1[7];
@@ -1216,18 +1218,18 @@ LABEL_38:
     *v23 = GameData_1fed3f8;
     v26 = *a2;
     v27 = a2[1];
-    v50[0] = v26;
-    v50[1] = v27;
+    v50_.v50[0] = v26;
+    v50_.v50[1] = v27;
     if (v27 != 0) {
       atomic_fetch_add_explicit((atomic_ullong* volatile)(v27 + 16), 1u,
                                 memory_order_relaxed);
-      v51 = *v10;
-      GameRoutine_e9ef40(v23 + 3, v50);
+      v50_.v51 = *v10;
+      GameRoutine_e9ef40(v23 + 3, v50_.v50);
       *(__n128*)&v29 = std___1___shared_weak_count___release_weak_alt1(v27);
     }
     else {
-      v51 = *v10;
-      v28 = GameRoutine_e9ef40(v23 + 3, v50);
+      v50_.v51 = *v10;
+      v28 = GameRoutine_e9ef40(v23 + 3, v50_.v50);
     }
     v30 = *((_DWORD*)v25 + 26);
     *v8 = v24;

@@ -82,21 +82,23 @@ __int64 nn_sf_hipc_server_v1_HipcServerSessionManager_Process2InvokeMethodImpl(
   int v23;
   _DWORD v24[9];
   _QWORD v25[2];
-  _QWORD v26[2];
-  __int64 v27;
-  __int64 v28;
-  __int64 v29;
+  struct {
+    _QWORD v26[2];
+    __int64 v27;
+    __int64 v28;
+    __int64 v29;
+  } v26_;
 
-  v28 = 0;
-  v29 = 0;
-  v26[1] = 0;
-  v27 = 0;
-  v26[0] = 0;
-  nn_sf_e3940((__int64)v26, a4);
-  if (a5 < 4 * (unsigned __int64)WORD2(v29)) {
+  v26_.v28 = 0;
+  v26_.v29 = 0;
+  v26_.v26[1] = 0;
+  v26_.v27 = 0;
+  v26_.v26[0] = 0;
+  nn_sf_e3940((__int64)v26_.v26, a4);
+  if (a5 < 4 * (unsigned __int64)WORD2(v26_.v29)) {
     return 205835;
   }
-  v22[2] = v26;
+  v22[2] = v26_.v26;
   v22[7] = a6;
   v22[8] = a7;
   v23 = 0;
@@ -112,13 +114,13 @@ __int64 nn_sf_hipc_server_v1_HipcServerSessionManager_Process2InvokeMethodImpl(
   if (v13 == 0 ||
       (nn_sf_hipc_server_SetCurrentClientInfo_plt(a3 + 128),
        (_DWORD)(result = (**(__int64 (***)(__int64))v13)(v13)) == 0)) {
-    if ((unsigned __int16)v27 <= 0xFu) {
+    if ((unsigned __int16)v26_.v27 <= 0xFu) {
       v17 = 0;
     }
     else {
-      v17 = (unsigned __int16)v27 - 16LL;
+      v17 = (unsigned __int16)v26_.v27 - 16LL;
     }
-    v21[0] = (v26[0] + 4LL * BYTE1(v29) + 15) & 0xFFFFFFFFFFFFFFF0LL;
+    v21[0] = (v26_.v26[0] + 4LL * BYTE1(v26_.v29) + 15) & 0xFFFFFFFFFFFFFFF0LL;
     v21[1] = v17;
     result = (**(__int64 (***)(_QWORD, _QWORD*, _QWORD*))(a2 + 8))(*(_QWORD*)a2,
                                                                    v22, v21);

@@ -62,7 +62,7 @@ __int64 FxMultiBridge_Destructor_178880(_QWORD* a1)
     v4[1] = 0;
     a1[710] = 0;
     if (v3 != 0) {
-      (*(void (**)(__int64))(*(_QWORD*)*v5 + 24LL))(*v5);
+      (*(void (**)(__int64, __int64))(*(_QWORD*)*v5 + 24LL))(*v5, (__int64)v3);
     }
   }
   nn_os_FinalizeMutex(a1 + 713);

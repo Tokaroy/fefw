@@ -146,7 +146,8 @@ LABEL_10:
     v12[5] = v15;
     v12[6] = v23 + 8 * v22;
     if (v25 != nullptr) {
-      (*(void (**)(__int64))(*(_QWORD*)*v20 + 24LL))(*v20);
+      (*(void (**)(__int64, __int64))(*(_QWORD*)*v20 + 24LL))(*v20,
+                                                              (__int64)v25);
     }
   }
   else {

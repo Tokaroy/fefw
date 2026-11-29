@@ -1766,8 +1766,10 @@ __attribute__((swiftcall)) void game_facility_140a320(PSEUDO_X8 x8_, __int64 a1)
     char gap112_[8];
     char v27;
   } v18_;
-  __int16 v28;
-  char v29;
+  struct {
+    __int16 v28;
+    char v29;
+  } v28_;
   char v30;
   __int64 v31;
 
@@ -1788,11 +1790,11 @@ __attribute__((swiftcall)) void game_facility_140a320(PSEUDO_X8 x8_, __int64 a1)
   v18_.v27 = 6;
   v7 = *(_WORD*)v6;
   v8 = v6[2];
-  v28 = v7;
-  v29 = v8;
+  v28_.v28 = v7;
+  v28_.v29 = v8;
   v9 = SceneCharacter_14020c0(v4);
   SceneTalk_1497180((unsigned __int8*)&v18_.v18, (__int64)"Thermae", 7u,
-                    (__int64)v9, (__int64)&v28, 3u, 1);
+                    (__int64)v9, (__int64)&v28_.v28, 3u, 1);
   if ((v18_.v18 & 1) != 0) {
     v10 = v18_.v20;
   }

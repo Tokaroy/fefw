@@ -48,7 +48,7 @@ __int64 make_outline_plt(_QWORD, _QWORD, _QWORD);
 __int64 map_char_plt(_QWORD, _QWORD, _QWORD);
 __int64 memchr_plt(_QWORD, _QWORD, _QWORD);
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
-__int64 memset_plt(void* this_, void*, int, unsigned __int64);
+__int64 memset_plt(void* this_, void*, int);
 __int64 muldiv_64_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_fontll_itype_441a20_alt1(__int64, unsigned __int16, __int64,
                                     __int64) __asm__("nn_fontll_itype_441a20");
@@ -538,7 +538,7 @@ make_graymap(__int64 a1, __int64 a2, __int64 a3, int a4)
       }
       v209 = v24;
       v28 = result;
-      memset_plt((void*)result, nullptr, v25, v27),
+      memset_plt((void*)result, nullptr, v25),
           v27 = COERCE_AS(__typeof__(v27),
                           PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
           v29 = COERCE_AS(__typeof__(v29),
@@ -717,7 +717,7 @@ make_graymap(__int64 a1, __int64 a2, __int64 a3, int a4)
       while (2) {
         v83 = v79;
         v84 = v82;
-        memset_plt(v215, nullptr, 2052, v29),
+        memset_plt(v215, nullptr, 2052),
             v27 = COERCE_AS(__typeof__(v27),
                             PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
             v29 = COERCE_AS(__typeof__(v29),
@@ -1088,7 +1088,7 @@ make_graymap(__int64 a1, __int64 a2, __int64 a3, int a4)
           v154 = 8 * v153;
           v235 = v153;
           if ((int)v153 <= 0) {
-            memset_plt(v90, nullptr, v154, v29),
+            memset_plt(v90, nullptr, v154),
                 v27 =
                     COERCE_AS(__typeof__(v27),
                               PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
@@ -1104,7 +1104,7 @@ make_graymap(__int64 a1, __int64 a2, __int64 a3, int a4)
             v233 = (unsigned int)(v91 + 1);
             do {
               v158 = v154;
-              memset_plt(v90, nullptr, v154, v29),
+              memset_plt(v90, nullptr, v154),
                   v27 = COERCE_AS(
                       __typeof__(v27),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r")),

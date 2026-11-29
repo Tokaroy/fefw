@@ -269,16 +269,19 @@ __int64 nn_ec_BeginGetConsumableRightData_3f38a0(__int64 a1, __int64 a2, int a3,
   __int64 v14;
   __int64 v15;
   unsigned int v17;
-  _QWORD v19[9];
-  _QWORD v20[2];
+  struct {
+    _QWORD v19[9];
+    _QWORD v20[2];
+    char gap88_[160];
+  } v19_;
 
-  memset(v19, 0, sizeof(v19));
-  nn_mem_StandardAllocator_StandardAllocator_plt_85d090(v19);
-  nn_mem_StandardAllocator_Initialize_plt_85d020(v19, a6, a7);
-  v14 = nn_mem_StandardAllocator_Allocate_plt_85d030(v19, 256);
+  memset(v19_.v19, 0, sizeof(v19_.v19));
+  nn_mem_StandardAllocator_StandardAllocator_plt_85d090(v19_.v19);
+  nn_mem_StandardAllocator_Initialize_plt_85d020(v19_.v19, a6, a7);
+  v14 = nn_mem_StandardAllocator_Allocate_plt_85d030(v19_.v19, 256);
   if (v14 == 0) {
     v17 = 46244;
-    if (LOBYTE(v19[0]) != 1) {
+    if (LOBYTE(v19_.v19[0]) != 1) {
       return v17;
     }
     goto LABEL_3;
@@ -289,14 +292,14 @@ __int64 nn_ec_BeginGetConsumableRightData_3f38a0(__int64 a1, __int64 a2, int a3,
       "/v1/rights/"
       "my?application_id={applicationId}&status=PURCHASED&page=%d&per_page=%d",
       a3, a4);
-  v20[0] = 0;
-  v20[1] = 0;
-  v17 = nn_ec_ShopServiceAccessor_Request_plt_alt1(a5, a1, a2, 0, v15, v20,
+  v19_.v20[0] = 0;
+  v19_.v20[1] = 0;
+  v17 = nn_ec_ShopServiceAccessor_Request_plt_alt1(a5, a1, a2, 0, v15, v19_.v20,
                                                    *(_QWORD*)SdkData_e87fe0[0]);
-  nn_mem_StandardAllocator_Free_plt(v19, v15);
-  if (LOBYTE(v19[0]) == 1) {
+  nn_mem_StandardAllocator_Free_plt(v19_.v19, v15);
+  if (LOBYTE(v19_.v19[0]) == 1) {
   LABEL_3:
-    nn_mem_StandardAllocator_Finalize_plt(v19);
+    nn_mem_StandardAllocator_Finalize_plt(v19_.v19);
   }
   return v17;
 }
@@ -433,8 +436,10 @@ __int64 nn_ec_3f3b80(__int64 a1, __int64 a2, int a3, __int64 a4, __int64 a5)
     __int64 v41;
     __int64 v42;
   } v35_;
-  _QWORD v43[15];
-  _QWORD v44[17];
+  struct {
+    _QWORD v43[15];
+    _QWORD v44[17];
+  } v43_;
   char v45;
 
   v34 = 0;
@@ -469,17 +474,17 @@ __int64 nn_ec_3f3b80(__int64 a1, __int64 a2, int a3, __int64 a4, __int64 a5)
             v24_.v27 = a1;
             v24_.v28 = a3;
             v24_.v29 = 0;
-            v43[14] = 0xFFFFFFFF00000000LL;
-            memset(v44, 0, sizeof(v44));
-            v43[0] = &v24_.v24;
-            v43[1] = 0;
+            v43_.v43[14] = 0xFFFFFFFF00000000LL;
+            memset(v43_.v44, 0, sizeof(v43_.v44));
+            v43_.v43[0] = &v24_.v24;
+            v43_.v43[1] = 0;
             v24_.v24 = SdkData_e87ff0 + 16;
             v24_.v25 = 0;
             v35_.v35 = *(char**)SdkData_e87ff8[0];
-            v43[2] = v35_.v35;
-            memset(&v43[3], 0, 88);
-            WORD1(v44[16]) =
-                nn_http_json_Node_Print_plt(&v35_.v35, v44, 129, 0);
+            v43_.v43[2] = v35_.v35;
+            memset(&v43_.v43[3], 0, 88);
+            WORD1(v43_.v44[16]) =
+                nn_http_json_Node_Print_plt(&v35_.v35, v43_.v44, 129, 0);
             v35_.v37 = 0;
             v35_.v38 = 0;
             LODWORD(v35_.v41) = 0;
@@ -504,7 +509,7 @@ __int64 nn_ec_3f3b80(__int64 a1, __int64 a2, int a3, __int64 a4, __int64 a5)
               }
             }
             if (v18 != v19 && *(_BYTE*)(v12 + v19) != 0) {
-              nn_ec_3f57a0((__int64)&v35_.v35, v32_.v32, v43);
+              nn_ec_3f57a0((__int64)&v35_.v35, v32_.v32, v43_.v43);
               v22 = v35_.v41;
               v35_.v38 = v35_.v37;
               if (v35_.v36 != 0) {
@@ -578,16 +583,19 @@ __int64 nn_ec_EndGetConsumableRightData_3f3e40(void* this_, int* a2, void* a3,
   unsigned int v10;
   __int64 result;
   unsigned int v13;
-  _QWORD v14[9];
+  struct {
+    _QWORD v14[9];
+    char gap72_[176];
+  } v14_;
 
   v10 = (unsigned int)a3;
-  memset(v14, 0, sizeof(v14));
-  nn_mem_StandardAllocator_StandardAllocator_plt_85d090(v14);
-  nn_mem_StandardAllocator_Initialize_plt_85d020(v14, a5, a6);
-  result = nn_ec_EndGetConsumableRightData_plt(this_, a2, v10, a4, v14);
-  if (LOBYTE(v14[0]) == 1) {
+  memset(v14_.v14, 0, sizeof(v14_.v14));
+  nn_mem_StandardAllocator_StandardAllocator_plt_85d090(v14_.v14);
+  nn_mem_StandardAllocator_Initialize_plt_85d020(v14_.v14, a5, a6);
+  result = nn_ec_EndGetConsumableRightData_plt(this_, a2, v10, a4, v14_.v14);
+  if (LOBYTE(v14_.v14[0]) == 1) {
     v13 = result;
-    nn_mem_StandardAllocator_Finalize_plt(v14);
+    nn_mem_StandardAllocator_Finalize_plt(v14_.v14);
     return v13;
   }
   return result;
@@ -746,15 +754,19 @@ __int64 nn_ec_BeginProvidableRightDataInquiry_3f4150(__int64 a1, __int64 a2,
 {
   __int64 result;
   unsigned int v15;
-  _QWORD v16[9];
+  struct {
+    _QWORD v16[9];
+    char gap72_[176];
+  } v16_;
 
-  memset(v16, 0, sizeof(v16));
-  nn_mem_StandardAllocator_StandardAllocator_plt_85d090(v16);
-  nn_mem_StandardAllocator_Initialize_plt_85d020(v16, a6, a7);
-  result = nn_ec_BeginProvidableRightDataInquiry_plt(a1, a2, a3, a4, a5, v16);
-  if (LOBYTE(v16[0]) == 1) {
+  memset(v16_.v16, 0, sizeof(v16_.v16));
+  nn_mem_StandardAllocator_StandardAllocator_plt_85d090(v16_.v16);
+  nn_mem_StandardAllocator_Initialize_plt_85d020(v16_.v16, a6, a7);
+  result =
+      nn_ec_BeginProvidableRightDataInquiry_plt(a1, a2, a3, a4, a5, v16_.v16);
+  if (LOBYTE(v16_.v16[0]) == 1) {
     v15 = result;
-    nn_mem_StandardAllocator_Finalize_plt(v16);
+    nn_mem_StandardAllocator_Finalize_plt(v16_.v16);
     return v15;
   }
   return result;
@@ -1092,38 +1104,43 @@ __int64 nn_ec_EndProvidableRightDataInquiry_3f4640(void* this_, int* a2,
   __int64 v33;
   __int64 v34;
   __int64 v35;
-  _QWORD v37[9];
-  int v38;
+  struct {
+    _QWORD v37[9];
+    char gap72_[4];
+    int v38;
+    char gap80_[168];
+  } v37_;
 
   v13 = (unsigned int)a5;
   v15 = (unsigned int)a3;
-  memset(v37, 0, sizeof(v37));
-  nn_mem_StandardAllocator_StandardAllocator_plt_85d090(v37);
-  nn_mem_StandardAllocator_Initialize_plt_85d020(v37, a7, a8);
-  v38 = 0;
-  v17 = nn_mem_StandardAllocator_Allocate_plt_85d030(v37, 104LL * (int)v15);
+  memset(v37_.v37, 0, sizeof(v37_.v37));
+  nn_mem_StandardAllocator_StandardAllocator_plt_85d090(v37_.v37);
+  nn_mem_StandardAllocator_Initialize_plt_85d020(v37_.v37, a7, a8);
+  v37_.v38 = 0;
+  v17 =
+      nn_mem_StandardAllocator_Allocate_plt_85d030(v37_.v37, 104LL * (int)v15);
   if (v17 == 0) {
     v23 = 46244;
-    if (LOBYTE(v37[0]) != 1) {
+    if (LOBYTE(v37_.v37[0]) != 1) {
       return v23;
     }
     goto LABEL_32;
   }
   v18 = v17;
   v19 = nn_ec_EndProvidableRightDataInquiryWithKeepingUnconsumedRightData_plt(
-      &v38, v17, v15, a4, v13, a6, v37);
+      &v37_.v38, v17, v15, a4, v13, a6, v37_.v37);
   if (v19 != 0) {
     v23 = v19;
     goto LABEL_31;
   }
   v20 = v18;
-  v21 = v18 + 104LL * v38;
-  if (v38 == 0) {
+  v21 = v18 + 104LL * v37_.v38;
+  if (v37_.v38 == 0) {
     goto LABEL_22;
   }
   v20 = v18;
-  if ((v38 & 3) != 0) {
-    v22 = v38 & 3;
+  if ((v37_.v38 & 3) != 0) {
+    v22 = v37_.v38 & 3;
     v20 = v18;
     while (*(_BYTE*)(v20 + 55) != 0) {
       v20 += 104;
@@ -1134,7 +1151,7 @@ __int64 nn_ec_EndProvidableRightDataInquiry_3f4640(void* this_, int* a2,
     goto LABEL_22;
   }
 LABEL_8:
-  if (((v38 - 1LL) & 0x1FFFFFFFFFFFFFFFuLL) >= 3) {
+  if (((v37_.v38 - 1LL) & 0x1FFFFFFFFFFFFFFFuLL) >= 3) {
     v20 += 208;
     while (1) {
       if (*(_BYTE*)(v20 - 153) == 0) {
@@ -1191,7 +1208,7 @@ LABEL_8:
     goto LABEL_28;
   }
 LABEL_9:
-  v20 = v18 + 104LL * v38;
+  v20 = v18 + 104LL * v37_.v38;
 LABEL_28:
   v35 = 0x4EC4EC4EC4EC4EC5LL * ((v20 - v18) >> 3);
   if (v20 != v18) {
@@ -1200,10 +1217,10 @@ LABEL_28:
   v23 = 0;
   *(_DWORD*)this_ = v35;
 LABEL_31:
-  nn_mem_StandardAllocator_Free_plt(v37, v18);
-  if (LOBYTE(v37[0]) == 1) {
+  nn_mem_StandardAllocator_Free_plt(v37_.v37, v18);
+  if (LOBYTE(v37_.v37[0]) == 1) {
   LABEL_32:
-    nn_mem_StandardAllocator_Finalize_plt(v37);
+    nn_mem_StandardAllocator_Finalize_plt(v37_.v37);
   }
   return v23;
 }
@@ -1848,15 +1865,18 @@ __int64 nn_ec_BeginConsumeRightData_3f51b0(__int64 a1, __int64 a2, __int64 a3,
 {
   __int64 result;
   unsigned int v15;
-  _QWORD v16[9];
+  struct {
+    _QWORD v16[9];
+    char gap72_[176];
+  } v16_;
 
-  memset(v16, 0, sizeof(v16));
-  nn_mem_StandardAllocator_StandardAllocator_plt_85d090(v16);
-  nn_mem_StandardAllocator_Initialize_plt_85d020(v16, a6, a7);
-  result = nn_ec_BeginConsumeRightData_plt(a1, a2, a3, a4, a5, v16);
-  if (LOBYTE(v16[0]) == 1) {
+  memset(v16_.v16, 0, sizeof(v16_.v16));
+  nn_mem_StandardAllocator_StandardAllocator_plt_85d090(v16_.v16);
+  nn_mem_StandardAllocator_Initialize_plt_85d020(v16_.v16, a6, a7);
+  result = nn_ec_BeginConsumeRightData_plt(a1, a2, a3, a4, a5, v16_.v16);
+  if (LOBYTE(v16_.v16[0]) == 1) {
     v15 = result;
-    nn_mem_StandardAllocator_Finalize_plt(v16);
+    nn_mem_StandardAllocator_Finalize_plt(v16_.v16);
     return v15;
   }
   return result;
@@ -2186,18 +2206,21 @@ __int64 nn_ec_EndConsumeRightData_3f54e0(void* this_, int* a2, void* a3,
   __int64 v81;
   __int64 v82;
   __int64 v83;
-  _QWORD v84[9];
-  __int64 v85;
+  struct {
+    _QWORD v84[9];
+    __int64 v85;
+    char gap80_[168];
+  } v84_;
 
   v13 = (int)a5;
   v15 = (int)a3;
-  memset(v84, 0, sizeof(v84));
-  nn_mem_StandardAllocator_StandardAllocator_plt_85d090(v84);
-  nn_mem_StandardAllocator_Initialize_plt_85d020(v84, a7, a8);
-  v85 = 0;
-  result = nn_ec_ShopServiceAccessor_AsyncResponse_GetSize_plt(a6, &v85);
+  memset(v84_.v84, 0, sizeof(v84_.v84));
+  nn_mem_StandardAllocator_StandardAllocator_plt_85d090(v84_.v84);
+  nn_mem_StandardAllocator_Initialize_plt_85d020(v84_.v84, a7, a8);
+  v84_.v85 = 0;
+  result = nn_ec_ShopServiceAccessor_AsyncResponse_GetSize_plt(a6, &v84_.v85);
   if ((_DWORD)result != 0) {
-    if (LOBYTE(v84[0]) != 1) {
+    if (LOBYTE(v84_.v84[0]) != 1) {
       return result;
     }
     goto LABEL_3;
@@ -2366,12 +2389,12 @@ __int64 nn_ec_EndConsumeRightData_3f54e0(void* this_, int* a2, void* a3,
   }
 LABEL_17:
   *(_DWORD*)this_ = v13;
-  if (LOBYTE(v84[0]) != 1) {
+  if (LOBYTE(v84_.v84[0]) != 1) {
     return result;
   }
 LABEL_3:
   v18 = result;
-  nn_mem_StandardAllocator_Finalize_plt(v84);
+  nn_mem_StandardAllocator_Finalize_plt(v84_.v84);
   return v18;
 }
 
@@ -5268,8 +5291,10 @@ __int64 nn_ec_RequestContentsAuthorizationToken_3f8b40(__int64 a1, __int64 a2,
   __int64 v23;
   __int64 v24;
   unsigned int v26;
-  _QWORD v28[2];
-  __int64 v29;
+  struct {
+    _QWORD v28[2];
+    __int64 v29;
+  } v28_;
   __int64 v30;
   __int64 v31;
   __int64 v32;
@@ -5320,14 +5345,14 @@ __int64 nn_ec_RequestContentsAuthorizationToken_3f8b40(__int64 a1, __int64 a2,
         LABEL_16:
           v30 = 0;
           v31 = 0;
-          nn_ec_3f8d30_alt1(&v29);
-          v23 = v29;
-          v28[0] = a4;
-          v28[1] = strlen_plt(a4) + 1;
+          nn_ec_3f8d30_alt1(&v28_.v29);
+          v23 = v28_.v29;
+          v28_.v28[0] = a4;
+          v28_.v28[1] = strlen_plt(a4) + 1;
           v34 = &v30;
           v13 = (*(__int64 (**)(__int64, __int64*, __int64**, _QWORD, _QWORD*,
                                 __int64, _QWORD*))(*(_QWORD*)v23 + 40LL))(
-              v23, &v31, &v34, 0, v33, a3, v28);
+              v23, &v31, &v34, 0, v33, a3, v28_.v28);
           (*(void (**)(__int64))(*(_QWORD*)v23 + 8LL))(v23);
           if (v13 == 0) {
             v24 = v30;
@@ -5366,8 +5391,10 @@ __int64 nn_ec_3f8d30(_QWORD* a1)
   __int64 v13;
   unsigned int v14;
   __int64 v15;
-  _QWORD v16[2];
-  __int64 v17;
+  struct {
+    _QWORD v16[2];
+    __int64 v17;
+  } v16_;
   __int64 v18;
   __int64 v19;
   _QWORD v20[7];
@@ -5411,14 +5438,14 @@ __int64 nn_ec_3f8d30(_QWORD* a1)
   if ((nn_nifm_IsAnyInternetRequestAccepted_plt(v12) & 1) != 0) {
     v19 = 0;
     v18 = 0;
-    nn_ec_3f8d30(&v17);
-    v13 = v17;
-    v16[0] = v8;
-    v16[1] = strlen_plt(v8) + 1;
+    nn_ec_3f8d30(&v16_.v17);
+    v13 = v16_.v17;
+    v16_.v16[0] = v8;
+    v16_.v16[1] = strlen_plt(v8) + 1;
     v20[0] = &v18;
     v14 =
         (*(__int64 (**)(__int64, __int64*, _QWORD*, _QWORD, __int64, _QWORD*))(
-            *(_QWORD*)v13 + 32LL))(v13, &v19, v20, 0, v10, v16);
+            *(_QWORD*)v13 + 32LL))(v13, &v19, v20, 0, v10, v16_.v16);
     (*(void (**)(__int64))(*(_QWORD*)v13 + 8LL))(v13);
     if (v14 == 0) {
       v15 = v18;
@@ -5447,8 +5474,10 @@ __int64 nn_ec_RequestContentsAuthorizationToken_3f8e20(__int64 a1, __int64 a2,
   __int64 v7;
   unsigned int v8;
   __int64 v9;
-  _QWORD v11[2];
-  __int64 v12;
+  struct {
+    _QWORD v11[2];
+    __int64 v12;
+  } v11_;
   __int64 v13;
   __int64 v14;
   __int64* v15;
@@ -5457,14 +5486,14 @@ __int64 nn_ec_RequestContentsAuthorizationToken_3f8e20(__int64 a1, __int64 a2,
   if ((nn_nifm_IsAnyInternetRequestAccepted_plt(v6) & 1) != 0) {
     v14 = 0;
     v13 = 0;
-    nn_ec_3f8d30(&v12);
-    v7 = v12;
-    v11[0] = a3;
-    v11[1] = strlen_plt(a3) + 1;
+    nn_ec_3f8d30(&v11_.v12);
+    v7 = v11_.v12;
+    v11_.v11[0] = a3;
+    v11_.v11[1] = strlen_plt(a3) + 1;
     v15 = &v13;
     v8 = (*(__int64 (**)(__int64, __int64*, __int64**, _QWORD, __int64,
                          _QWORD*))(*(_QWORD*)v7 + 32LL))(v7, &v14, &v15, 0, a2,
-                                                         v11);
+                                                         v11_.v11);
     (*(void (**)(__int64))(*(_QWORD*)v7 + 8LL))(v7);
     if (v8 == 0) {
       v9 = v13;

@@ -94,7 +94,7 @@ void nvidia_f29c0(unsigned __int64 a1);
 bool nvidia_fa910(__int64 a1, _DWORD* a2);
 __int64 nvidia_1181a0(__int64 a1);
 __int64 nvidia_128540(__int64 a1, __int64 a2, __int64 a3);
-bool nvidia_1288d0(__int64 a1, unsigned __int64* a2);
+unsigned __int8 nvidia_1288d0(__int64 a1, unsigned __int64* a2);
 __int64 nvidia_12f6b0(__int64 a1, __int64 a2);
 bool nvidia_19ab80(_DWORD* a1);
 __int64 nvidia_202420(__int64* a1, _BYTE* a2);
@@ -748,12 +748,12 @@ LABEL_24:
   return v20;
 }
 
-bool nvidia_1288d0(__int64 a1, unsigned __int64* a2)
+unsigned __int8 nvidia_1288d0(__int64 a1, unsigned __int64* a2)
 {
   unsigned __int64 v3;
   unsigned __int64 v4;
   __int64 v5;
-  _BOOL8 result;
+  unsigned __int8 result;
 
   v3 = *a2 & 0xFFFFFFFFFFFFFFF8LL | 1;
   *a2 = v3;
@@ -805,7 +805,8 @@ bool nvidia_19ab80(_DWORD* a1)
     case 3:
       v4 = cuda_driver_1c02d0((__int64)a1);
       v5 = CudaDriverData_1422118;
-      if ((*((_BYTE*)&CudaDriverRoutine_4338 + (_QWORD)CudaDriverData_1422118) &
+      if ((*((_BYTE*)&CudaDriverRoutine_4338 + (_QWORD)CudaDriverData_1422118 +
+             1) &
            3) == 0) {
         return v4 == 0;
       }
@@ -813,7 +814,8 @@ bool nvidia_19ab80(_DWORD* a1)
     case 4:
       v4 = cuda_driver_1f2120((__int64)a1);
       v5 = CudaDriverData_1422118;
-      if ((*((_BYTE*)&CudaDriverRoutine_4338 + (_QWORD)CudaDriverData_1422118) &
+      if ((*((_BYTE*)&CudaDriverRoutine_4338 + (_QWORD)CudaDriverData_1422118 +
+             1) &
            3) == 0) {
         return v4 == 0;
       }
@@ -821,7 +823,8 @@ bool nvidia_19ab80(_DWORD* a1)
     case 5:
       v4 = cuda_driver_23cce0((__int64)a1);
       v5 = CudaDriverData_1422118;
-      if ((*((_BYTE*)&CudaDriverRoutine_4338 + (_QWORD)CudaDriverData_1422118) &
+      if ((*((_BYTE*)&CudaDriverRoutine_4338 + (_QWORD)CudaDriverData_1422118 +
+             1) &
            3) == 0) {
         return v4 == 0;
       }
@@ -835,7 +838,8 @@ bool nvidia_19ab80(_DWORD* a1)
     if (v2 == 6) {
       v4 = cuda_driver_22cbd0((__int64)a1);
       v5 = CudaDriverData_1422118;
-      if ((*((_BYTE*)&CudaDriverRoutine_4338 + (_QWORD)CudaDriverData_1422118) &
+      if ((*((_BYTE*)&CudaDriverRoutine_4338 + (_QWORD)CudaDriverData_1422118 +
+             1) &
            3) == 0) {
         return v4 == 0;
       }
@@ -843,7 +847,8 @@ bool nvidia_19ab80(_DWORD* a1)
     else {
       v4 = nvidia_16d30((__int64)a1);
       v5 = CudaDriverData_1422118;
-      if ((*((_BYTE*)&CudaDriverRoutine_4338 + (_QWORD)CudaDriverData_1422118) &
+      if ((*((_BYTE*)&CudaDriverRoutine_4338 + (_QWORD)CudaDriverData_1422118 +
+             1) &
            3) == 0) {
         return v4 == 0;
       }
@@ -864,7 +869,8 @@ bool nvidia_19ab80(_DWORD* a1)
   if (v2 == 8) {
     v4 = cuda_driver_1a9930((__int64)a1);
     v5 = CudaDriverData_1422118;
-    if ((*((_BYTE*)&CudaDriverRoutine_4338 + (_QWORD)CudaDriverData_1422118) &
+    if ((*((_BYTE*)&CudaDriverRoutine_4338 + (_QWORD)CudaDriverData_1422118 +
+           1) &
          3) != 0) {
       goto LABEL_20;
     }
@@ -875,7 +881,8 @@ bool nvidia_19ab80(_DWORD* a1)
     }
     v4 = ((__int64 (*)(_DWORD*))CudaDriverRoutine_43e0)(a1);
     v5 = CudaDriverData_1422118;
-    if ((*((_BYTE*)&CudaDriverRoutine_4338 + (_QWORD)CudaDriverData_1422118) &
+    if ((*((_BYTE*)&CudaDriverRoutine_4338 + (_QWORD)CudaDriverData_1422118 +
+           1) &
          3) != 0) {
       goto LABEL_20;
     }

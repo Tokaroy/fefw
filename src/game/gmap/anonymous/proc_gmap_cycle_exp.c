@@ -206,7 +206,10 @@ __int64 ProcGmapCycleExp_152ef30(__int64 a1)
 
 __int64 ProcGmapCycleExp_152f160()
 {
-  __int64 v1;
+  struct {
+    __int64 v1;
+    char gap8_[4];
+  } v1_;
   _BYTE v2[200];
 
   GameRoutine_867df0();
@@ -215,8 +218,8 @@ __int64 ProcGmapCycleExp_152f160()
                        0, 0);
   }
   snd_Fade_Fade_10c830(v2, 0.0f);
-  snd_play_ff2d0((void*)(&v1), "SE_SYS_EXP_All", "SE_SYS_EXP_All", v2, 0, 65537,
-                 0, 0.0f, 1.0f);
+  snd_play_ff2d0((void*)(&v1_.v1), "SE_SYS_EXP_All", "SE_SYS_EXP_All", v2, 0,
+                 65537, 0, 0.0f, 1.0f);
   return snd_Fade_Destroy_Fade(v2);
 }
 
@@ -278,8 +281,8 @@ void ProcGmapCycleExp_152f200(__int64 a1)
     __int64 v55;
     __int64 v56;
     __int64 v57;
+    _BYTE v58[11];
   } v47_;
-  _BYTE v58[11];
   struct {
     __int16 v59;
     char v60;
@@ -343,7 +346,7 @@ void ProcGmapCycleExp_152f200(__int64 a1)
   }
   do {
     v47_.v57 = 0;
-    memset(v58, 0, sizeof(v58));
+    memset(v47_.v58, 0, sizeof(v47_.v58));
     v47_.v55 = 0;
     v47_.v56 = 0;
     v47_.v53 = 0;
@@ -367,7 +370,7 @@ void ProcGmapCycleExp_152f200(__int64 a1)
     else {
       v5 = 1;
     }
-    v58[10] = v5;
+    v47_.v58[10] = v5;
     if ((*(_BYTE*)(v1 + 16) & 1) != 0 || *(_BYTE*)(v1 + 17) == 1) {
       v59_.v60 = 0;
       v59_.v59 = 256;

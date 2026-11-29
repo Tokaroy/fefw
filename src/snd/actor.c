@@ -118,6 +118,7 @@ __int64 Actor_Destructor_101a70(__int64 a1)
   __int64 v6;
   _QWORD* v7;
   __int64 v8;
+  __int64 v9;
 
   v2 = GameData_2134488;
   *(_QWORD*)a1 = GameData_2134488 + 2;
@@ -126,13 +127,14 @@ __int64 Actor_Destructor_101a70(__int64 a1)
   v3 = (_QWORD*)(a1 + 40);
   LODWORD(v2) = *(unsigned __int8*)(a1 + 5720);
   v4 = snd_s_target_ptr;
+  v9 = *(_QWORD*)(a1 + 5624);
   *(_QWORD*)(a1 + 5624) = 0;
   v5 = (_DWORD)v2 == 0;
   v6 = 480;
   if (!v5) {
     v6 = 464;
   }
-  (*(void (**)(void*))(*(_QWORD*)*v4 + v6))((void*)*v4);
+  (*(void (**)(void*, __int64))(*(_QWORD*)*v4 + v6))((void*)*v4, v9);
   if (*(_QWORD*)(a1 + 5632) != 0) {
     v7 = (_QWORD*)*v4;
     v8 = *(_QWORD*)(a1 + 5632);

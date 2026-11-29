@@ -45,7 +45,7 @@ __int64 SdkRoutine_6af3e0(__int64, unsigned int, unsigned int, unsigned int,
 __int64 __cxa_guard_acquire_plt(_QWORD);
 __int64 __cxa_guard_release_plt(_QWORD);
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
-__int64 memset_plt(void* this_, void*, int, unsigned __int64);
+__int64 memset_plt(void* this_, void*, int);
 __int64 nn_diag_detail_AbortImpl_plt_859ba0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 nn_wsi_gl_SetNextHdrContentMetadata_plt(_QWORD, _QWORD);
 __int64 nn_wsi_gl_SetNextHdrDisplayMetadata_plt(_QWORD, _QWORD);
@@ -311,7 +311,7 @@ __int64 OpenGL(__int64 a1, __int64 a2, _DWORD** a3, unsigned __int64 a4)
   __int64 v21;
 
   v5 = a4;
-  memset_plt((void*)a1, nullptr, 32, a4);
+  memset_plt((void*)a1, nullptr, 32);
   *(_QWORD*)(a1 + 8) = 0;
   v8 = *(_DWORD*)(a2 + 4);
   *(_DWORD*)(a1 + 16) = *(_DWORD*)a2;

@@ -359,14 +359,7 @@ __int64 nn_audio_server_238e20(__int64 result, __int64 a2, __int64 a3,
   _QWORD* v22;
   __int16 v23;
   _QWORD* v24;
-  _QWORD v25[2];
-  _QWORD v26[2];
-  _QWORD v27[2];
-  _QWORD v28[2];
-  _QWORD v29[2];
-  _QWORD v30[2];
-  _QWORD v31[2];
-  _QWORD v32[2];
+  _QWORD v25[8][2];
   _QWORD v33[2];
   struct {
     __int64 v34;
@@ -616,47 +609,47 @@ __int64 nn_audio_server_238e20(__int64 result, __int64 a2, __int64 a3,
     if (LODWORD(v33[0]) != 0) {
       nn_audio_server_BehaviorInfo_AppendError_plt(a5, v33);
     }
-    v32[0] = 0;
-    v32[1] = 0;
-    v31[0] = 0;
-    v31[1] = 0;
-    v30[0] = 0;
-    v30[1] = 0;
-    v29[0] = 0;
-    v29[1] = 0;
-    v28[0] = 0;
-    v28[1] = 0;
-    v27[0] = 0;
-    v27[1] = 0;
-    v26[0] = 0;
-    v26[1] = 0;
-    v25[0] = 0;
-    v25[1] = 0;
+    v25[7][0] = 0;
+    v25[7][1] = 0;
+    v25[6][0] = 0;
+    v25[6][1] = 0;
+    v25[5][0] = 0;
+    v25[5][1] = 0;
+    v25[4][0] = 0;
+    v25[4][1] = 0;
+    v25[3][0] = 0;
+    v25[3][1] = 0;
+    v25[2][0] = 0;
+    v25[2][1] = 0;
+    v25[1][0] = 0;
+    v25[1][1] = 0;
+    v25[0][0] = 0;
+    v25[0][1] = 0;
     result =
-        nn_audio_server_239900(v11, (__int64)v25, 8, a3, &v34_.v34, a4, a5);
-    if (LODWORD(v25[0]) != 0) {
-      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v25);
+        nn_audio_server_239900(v11, (__int64)v25[0], 8, a3, &v34_.v34, a4, a5);
+    if (LODWORD(v25[0][0]) != 0) {
+      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v25[0]);
     }
-    if (LODWORD(v26[0]) != 0) {
-      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v26);
+    if (LODWORD(v25[1][0]) != 0) {
+      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v25[1]);
     }
-    if (LODWORD(v27[0]) != 0) {
-      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v27);
+    if (LODWORD(v25[2][0]) != 0) {
+      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v25[2]);
     }
-    if (LODWORD(v28[0]) != 0) {
-      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v28);
+    if (LODWORD(v25[3][0]) != 0) {
+      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v25[3]);
     }
-    if (LODWORD(v29[0]) != 0) {
-      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v29);
+    if (LODWORD(v25[4][0]) != 0) {
+      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v25[4]);
     }
-    if (LODWORD(v30[0]) != 0) {
-      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v30);
+    if (LODWORD(v25[5][0]) != 0) {
+      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v25[5]);
     }
-    if (LODWORD(v31[0]) != 0) {
-      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v31);
+    if (LODWORD(v25[6][0]) != 0) {
+      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v25[6]);
     }
-    if (LODWORD(v32[0]) != 0) {
-      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v32);
+    if (LODWORD(v25[7][0]) != 0) {
+      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v25[7]);
     }
     v23 = *(_WORD*)(v11 + 36);
     if ((*(_BYTE*)(a3 + 8) & 1) != 0) {
@@ -693,14 +686,7 @@ __int64 nn_audio_server_239220(__int64 result, __int64 a2, __int64 a3,
   _QWORD* v22;
   __int16 v23;
   _QWORD* v24;
-  _QWORD v25[2];
-  _QWORD v26[2];
-  _QWORD v27[2];
-  _QWORD v28[2];
-  _QWORD v29[2];
-  _QWORD v30[2];
-  _QWORD v31[2];
-  _QWORD v32[2];
+  _QWORD v25[8][2];
   _QWORD v33[2];
   struct {
     __int64 v34;
@@ -950,47 +936,47 @@ __int64 nn_audio_server_239220(__int64 result, __int64 a2, __int64 a3,
     if (LODWORD(v33[0]) != 0) {
       nn_audio_server_BehaviorInfo_AppendError_plt(a5, v33);
     }
-    v32[0] = 0;
-    v32[1] = 0;
-    v31[0] = 0;
-    v31[1] = 0;
-    v30[0] = 0;
-    v30[1] = 0;
-    v29[0] = 0;
-    v29[1] = 0;
-    v28[0] = 0;
-    v28[1] = 0;
-    v27[0] = 0;
-    v27[1] = 0;
-    v26[0] = 0;
-    v26[1] = 0;
-    v25[0] = 0;
-    v25[1] = 0;
+    v25[7][0] = 0;
+    v25[7][1] = 0;
+    v25[6][0] = 0;
+    v25[6][1] = 0;
+    v25[5][0] = 0;
+    v25[5][1] = 0;
+    v25[4][0] = 0;
+    v25[4][1] = 0;
+    v25[3][0] = 0;
+    v25[3][1] = 0;
+    v25[2][0] = 0;
+    v25[2][1] = 0;
+    v25[1][0] = 0;
+    v25[1][1] = 0;
+    v25[0][0] = 0;
+    v25[0][1] = 0;
     result =
-        nn_audio_server_239e60(v11, (__int64)v25, 8, a3, &v34_.v34, a4, a5);
-    if (LODWORD(v25[0]) != 0) {
-      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v25);
+        nn_audio_server_239e60(v11, (__int64)v25[0], 8, a3, &v34_.v34, a4, a5);
+    if (LODWORD(v25[0][0]) != 0) {
+      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v25[0]);
     }
-    if (LODWORD(v26[0]) != 0) {
-      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v26);
+    if (LODWORD(v25[1][0]) != 0) {
+      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v25[1]);
     }
-    if (LODWORD(v27[0]) != 0) {
-      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v27);
+    if (LODWORD(v25[2][0]) != 0) {
+      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v25[2]);
     }
-    if (LODWORD(v28[0]) != 0) {
-      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v28);
+    if (LODWORD(v25[3][0]) != 0) {
+      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v25[3]);
     }
-    if (LODWORD(v29[0]) != 0) {
-      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v29);
+    if (LODWORD(v25[4][0]) != 0) {
+      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v25[4]);
     }
-    if (LODWORD(v30[0]) != 0) {
-      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v30);
+    if (LODWORD(v25[5][0]) != 0) {
+      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v25[5]);
     }
-    if (LODWORD(v31[0]) != 0) {
-      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v31);
+    if (LODWORD(v25[6][0]) != 0) {
+      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v25[6]);
     }
-    if (LODWORD(v32[0]) != 0) {
-      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v32);
+    if (LODWORD(v25[7][0]) != 0) {
+      result = nn_audio_server_BehaviorInfo_AppendError_plt(a5, v25[7]);
     }
     v23 = *(_WORD*)(v11 + 36);
     if ((*(_BYTE*)(a3 + 8) & 1) != 0) {

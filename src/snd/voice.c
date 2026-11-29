@@ -4,7 +4,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 BaseNx_14a240(_QWORD, _QWORD);
+__int64 BaseNx_14a240(_QWORD, _QWORD, char*, unsigned __int64);
 __int64 Crc32List_119b10(__int64);
 __int64 GameRoutine_190020(_QWORD, _QWORD);
 __int64 GameRoutine_190200(_QWORD, _QWORD);
@@ -870,15 +870,18 @@ void Voice_143d90(_QWORD* a1, __int64 a2)
   __int64 v72;
   __int64 v73;
   __int64 v74;
-  struct {
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
     __int64 v75;
     int v76;
+    char gapC_[188];
   } v75_;
 
   v2 = a1 + 512;
   if (*((_BYTE*)a1 + 5884) == 1 && *((_DWORD*)a1 + 1442) != -1 &&
       (*((_BYTE*)a1 + 5895) & 1) == 0 && a1[722] == 0) {
-    (*(void (**)(__int64))(*(_QWORD*)snd_s_target + 320LL))(snd_s_target);
+    (*(void (**)(__int64, _QWORD, _QWORD))(*(_QWORD*)snd_s_target + 320LL))(
+        snd_s_target, *((unsigned int*)a1 + 1442), *((unsigned int*)a1 + 1443));
   }
   LODWORD(v5) = 0;
   if ((*((_BYTE*)v2 + 1799) & 1) == 0) {
@@ -1831,6 +1834,8 @@ __int64 Voice_Destructor(__int64 a1)
   void (***v19)(_QWORD, long double);
   void (**v20)(_QWORD, long double);
   bool v21;
+  __int64 v22;
+  __int64 v23;
 
   v2 = GameData_21346c0[0];
   *(_QWORD*)a1 = GameData_21346c0[0] + 2;
@@ -1844,8 +1849,9 @@ __int64 Voice_Destructor(__int64 a1)
   v5 = snd_s_target_ptr;
   if (*(_QWORD*)(a1 + 5760) != 0) {
     v6 = *snd_s_target_ptr;
+    v22 = *(_QWORD*)(a1 + 5760);
     *(_QWORD*)(a1 + 5760) = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v6 + 416LL))(v6);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v6 + 416LL))(v6, v22);
   }
   v7 = *(_QWORD*)(a1 + 5664);
   if (v7 != 0 &&
@@ -1880,8 +1886,9 @@ __int64 Voice_Destructor(__int64 a1)
   }
   if (*(_QWORD*)(a1 + 5664) != 0) {
     v15 = *v5;
+    v23 = *(_QWORD*)(a1 + 5664);
     *(_QWORD*)(a1 + 5664) = 0;
-    (*(void (**)(__int64, long double))(*(_QWORD*)v15 + 432LL))(v15, v3);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v15 + 432LL))(v15, v23);
   }
   v16 = *(void (****)(_QWORD, long double))(a1 + 6016);
   v17 = *(void (****)(_QWORD, long double))(a1 + 6008);
@@ -1900,7 +1907,8 @@ __int64 Voice_Destructor(__int64 a1)
   Voice_145920_alt1(a1 + 6008);
   if (*(_QWORD*)(a1 + 5976) != 0) {
     *(_QWORD*)(a1 + 5976) = 0;
-    (*(void (**)(__int64))(*(_QWORD*)snd_g_memory + 24LL))(snd_g_memory);
+    (*(void (**)(_QWORD*, __int64))(*(_QWORD*)snd_g_memory + 24LL))(
+        snd_g_memory, (__int64)(0));
   }
   return VoiceBase_Destructor(a1);
 }
@@ -1944,7 +1952,8 @@ char** Voice_145920(char** result)
         if (v6 == nullptr) {
           return result;
         }
-        return (char**)(*(__int64 (**)(__int64))(*(_QWORD*)*v5 + 24LL))(*v5);
+        return (char**)(*(__int64 (**)(__int64, __int64))(
+            *(_QWORD*)*v5 + 24LL))(*v5, (__int64)v6);
       }
     }
     else {
@@ -1991,7 +2000,8 @@ char** Voice_145920(char** result)
     v4[1] = v8;
     v4[2] = v8;
     if (v1 != nullptr) {
-      return (char**)(*(__int64 (**)(__int64))(*(_QWORD*)*v5 + 24LL))(*v5);
+      return (char**)(*(__int64 (**)(__int64, __int64))(*(_QWORD*)*v5 + 24LL))(
+          *v5, (__int64)v1);
     }
   }
   return result;
@@ -2518,7 +2528,8 @@ LABEL_6:
       v9 = 584;
       v8 = snd_s_target_ptr;
     }
-    v10 = (*(__int64 (**)(void*))(*(_QWORD*)*v8 + v9))((void*)*v8);
+    v10 = (*(__int64 (**)(void*, _QWORD, _QWORD, __int64))(*(_QWORD*)*v8 + v9))(
+        (void*)*v8, *(_QWORD*)(a1 + 5664), *(_QWORD*)(a1 + 5760), a1);
     *(_DWORD*)(a1 + 5784) = v10;
     if (v10 != 0) {
       v11 = v10;
@@ -2962,7 +2973,9 @@ __int64 Voice_149b20(__int64 a1, _QWORD* a2)
 
   result = a1 + 6008;
   if ((_QWORD*)result != a2) {
-    return BaseNx_14a240(result, *a2);
+    return BaseNx_14a240(result, *a2, ((char**)(a2))[1],
+                         0xCCCCCCCCCCCCCCCDLL *
+                             ((((char**)(a2))[1] - *((char**)(a2))) >> 3));
   }
   return result;
 }

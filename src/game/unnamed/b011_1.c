@@ -1566,7 +1566,7 @@ __int64 GameHr_cfb0d0(__int64* a1, __int64* a2, __int64 a3, int a4)
   v6 = *a1;
   if (0xCCCCCCCCCCCCCCCDLL * ((a1[1] - v6) >> 4) >= 0x40) {
     v9 = a4;
-    v10 = GameRoutine_cfb400(v6, v14);
+    v10 = GameRoutine_cfb400(v6, a1[1]);
     GameRoutine_cfb240(a1, v10, a1[1]);
     a4 = v9;
   }

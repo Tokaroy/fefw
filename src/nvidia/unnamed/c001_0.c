@@ -2178,8 +2178,10 @@ __int64 CudaDriverHr_75bd0(__int64 a1, __int64 a2, int a3)
   __int64 result;
   __int64 v7;
   int v8;
-  __int64 v9;
-  __int64 v10;
+  struct {
+    __int64 v9;
+    __int64 v10;
+  } v9_;
   __int64 v11;
   __int64 v12;
   __int64 v13;
@@ -2196,14 +2198,14 @@ __int64 CudaDriverHr_75bd0(__int64 a1, __int64 a2, int a3)
         return 44;
       }
       else {
-        v10 = 0;
+        v9_.v10 = 0;
         v11 = 0;
-        v9 = a1;
-        result = CudaDriverRoutine_1a0a80(CudaDriverRoutine_76f80, &v9);
+        v9_.v9 = a1;
+        result = CudaDriverRoutine_1a0a80(CudaDriverRoutine_76f80, &v9_.v9);
         if ((_DWORD)result == 0) {
-          if (v10 != 0) {
+          if (v9_.v10 != 0) {
             return (*(__int64 (**)(__int64, __int64, __int64, int))(
-                *(_QWORD*)(v10 + 8) + 23375776LL))(v10, a1, a2, a3);
+                *(_QWORD*)(v9_.v10 + 8) + 23375776LL))(v9_.v10, a1, a2, a3);
           }
           else {
             return 8;
@@ -2225,8 +2227,10 @@ __int64 CudaDriverHr_75cd0(__int64 a1, __int64 a2, int a3)
   __int64 result;
   __int64 v7;
   int v8;
-  __int64 v9;
-  __int64 v10;
+  struct {
+    __int64 v9;
+    __int64 v10;
+  } v9_;
   __int64 v11;
   __int64 v12;
   __int64 v13;
@@ -2243,14 +2247,14 @@ __int64 CudaDriverHr_75cd0(__int64 a1, __int64 a2, int a3)
         return 44;
       }
       else {
-        v10 = 0;
+        v9_.v10 = 0;
         v11 = 0;
-        v9 = a1;
-        result = CudaDriverRoutine_1a0a80(CudaDriverRoutine_76f80, &v9);
+        v9_.v9 = a1;
+        result = CudaDriverRoutine_1a0a80(CudaDriverRoutine_76f80, &v9_.v9);
         if ((_DWORD)result == 0) {
-          if (v10 != 0) {
+          if (v9_.v10 != 0) {
             return (*(__int64 (**)(__int64, __int64, __int64, int))(
-                *(_QWORD*)(v10 + 8) + 23375920LL))(v10, a1, a2, a3);
+                *(_QWORD*)(v9_.v10 + 8) + 23375920LL))(v9_.v10, a1, a2, a3);
           }
           else {
             return 8;
@@ -8041,20 +8045,22 @@ __int64 CudaDriverHr_8eac0(__int64 a1, int a2, int a3, unsigned int a4,
 
 __int64 CudaDriverHr_8ec20(int a1, __int64 a2)
 {
-  __int64 v3;
-  int v4;
-  int v5;
-  __int64 v6;
+  struct {
+    __int64 v3;
+    int v4;
+    int v5;
+    __int64 v6;
+  } v3_;
   __int64 v7;
   __int64 v8;
 
-  v3 = 0;
+  v3_.v3 = 0;
   v7 = 0;
   v8 = 0;
-  v6 = a2;
-  v4 = 2;
-  v5 = a1;
-  return CudaDriverRoutine_8ec60(&v3);
+  v3_.v6 = a2;
+  v3_.v4 = 2;
+  v3_.v5 = a1;
+  return CudaDriverRoutine_8ec60(&v3_.v3);
 }
 
 __int64 CudaDriverHr_8f2f0(__int64 a1)

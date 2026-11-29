@@ -1,4 +1,5 @@
 #include "decomp/pseudo_helpers.h"
+#include "msg/tag_selector.h"
 
 #include "decomp/pseudo_float.h"
 
@@ -112,7 +113,7 @@ extern __int64 GameData_2265ee0;
 __int64 GameRoutine_13261c0(_QWORD);
 __int64 GameRoutine_132a4e0(_QWORD);
 __int64 GameRoutine_13305c0(void);
-__int64 GameRoutine_133f1d0(void);
+__int64 GameRoutine_133f1d0(__int64);
 __int64 GameRoutine_1345be0(void);
 __int64 GameRoutine_136a920(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_14db2f0(void);
@@ -140,7 +141,7 @@ __int64 GameRoutine_15e5b50(__int64, __int64*, __int64);
 __int64 GameRoutine_15e5e00(__int64);
 void __attribute__((noreturn)) GameRoutine_1601ed0(_QWORD);
 __int64 GameRoutine_1605f00(_QWORD);
-__int64 GameRoutine_1618260(void);
+__int64 GameRoutine_1618260(__int64, float*, __int64, char);
 __int64 GameRoutine_161e8e0(__int64, __int64, char);
 __int64 GameRoutine_161ed40(__int64, __int64);
 __int64 GameRoutine_161f7b0();
@@ -148,7 +149,7 @@ __int64 GameRoutine_1625030(_QWORD);
 __int64 GameRoutine_1628ee0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1629760(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_162a200(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_16318c0(void);
+__int64 GameRoutine_16318c0(__int64*, int);
 void __attribute__((noreturn)) GameRoutine_1635840(_QWORD);
 __int64 GameRoutine_1635860(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_163a9f0(_QWORD*, _QWORD*, _QWORD*, _QWORD*);
@@ -165,7 +166,7 @@ __int64 GameRoutine_16de1f0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_16de2e0(_QWORD, _QWORD);
 __int64 GameRoutine_16dea40(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_16e0c00(_QWORD, _QWORD);
-__int64 GameRoutine_16ea950(void);
+__int64 GameRoutine_16ea950(__int64);
 __int64 GameRoutine_179d9e0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_179e240(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1842580(_QWORD, _QWORD, _QWORD);
@@ -181,7 +182,7 @@ __int64 GameRoutine_1a0a4e0(_QWORD, _QWORD);
 __int64 GameRoutine_1a0a6c0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1a0b940(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1a0b950(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_56b600(void);
+__int64 GameRoutine_56b600(__int64);
 __int64 GameRoutine_58dee0(_QWORD, _QWORD);
 __int64 GameRoutine_58df60(_QWORD, _QWORD);
 __int64 GameRoutine_60a060(_QWORD, _QWORD, _QWORD);
@@ -196,7 +197,7 @@ __int64 GameRoutine_65c580(_QWORD, _QWORD);
 __int64 GameRoutine_6e5a40(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_6ea8c0(_QWORD);
 __int64 GameRoutine_7a7dc0(const char*, ...);
-__int64 GameRoutine_7a8520(void);
+__int64 GameRoutine_7a8520(_QWORD);
 __int64 GameRoutine_7a86e0(_QWORD, _QWORD);
 __int64 GameRoutine_812170(_QWORD);
 __int64 GameRoutine_8209e0(void);
@@ -328,8 +329,8 @@ __int64 ui_LayoutAccessor_SetPaneVisible_alt1(
     __int64 result, const char*,
     char) __asm__("ui_LayoutAccessor_SetPaneVisible");
 __int64 ui_LayoutAccessor_SetScale(__int64 result, _QWORD*);
-char* GameRoutine_a4dbe0_alt1(__int64, const char*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, const char*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 extern __int64 (*msg_TagSelector_vtable[])();
 extern __int64* msg_MessageManager_instance__ptr[2];
 int strcmp(const char*, const char*);
@@ -470,6 +471,7 @@ __int64 GameHr_15fc630(__int64 a1)
   __int64 v16;
   __int64* v17;
   __int64* v18;
+  __int64 v19;
 
   v2 = *(_QWORD*)(a1 + 8);
   if (v2 != 0) {
@@ -491,8 +493,9 @@ __int64 GameHr_15fc630(__int64 a1)
   else {
     v4 = &GameData_22587d8;
   }
-  if (GameRoutine_1563e00(v4, "A_Icon") != 0) {
-    GameRoutine_56b600();
+  v19 = GameRoutine_1563e00(v4, "A_Icon");
+  if (v19 != 0) {
+    GameRoutine_56b600(v19);
   }
   v6 = *(_QWORD*)(a1 + 8);
   if (v6 != 0) {
@@ -656,50 +659,57 @@ __int64 GameHr_1605f00(__int64 a1)
   __int64 v7;
   int v8;
   __int64 v9;
-  __int64 v10;
-  __int64 v11;
-  __int64 v12;
-  __int64 v13;
+  // The shared pointer, its object then its control block.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v10;
+    __int64 v11;
+  } v10_;
+  // The shared pointer, its object then its control block.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v12;
+    __int64 v13;
+  } v12_;
 
   *(_DWORD*)(a1 + 24) = 0;
   *(_QWORD*)(a1 + 32) = 0;
   *(_QWORD*)(a1 + 40) = 0;
   *(_BYTE*)(a1 + 64) = 0;
-  v10 = 0;
-  v11 = 0;
+  v10_.v10 = 0;
+  v10_.v11 = 0;
   *(_QWORD*)(a1 + 48) = 0;
   *(_QWORD*)(a1 + 56) = 0xFFFFFFFFLL;
   result = *(_QWORD*)(a1 + 16);
   if (result != 0 &&
-      (result = GameRoutine_1a0a0c0(result), v11 = result, result != 0) &&
-      (v3 = result, result = *(_QWORD*)(a1 + 8), v10 = result, result != 0) &&
+      (result = GameRoutine_1a0a0c0(result), v10_.v11 = result, result != 0) &&
+      (v3 = result, result = *(_QWORD*)(a1 + 8), v10_.v10 = result,
+       result != 0) &&
       (v4 = v3, (result = GameRoutine_1a0a6c0(result, GameData_2131a58[0],
                                               GameData_2131a28[0], 0)) != 0)) {
-    v5 = &v10;
-    v12 = result;
-    v13 = v4;
+    v5 = &v10_.v10;
+    v12_.v12 = result;
+    v12_.v13 = v4;
   }
   else {
-    v5 = &v12;
+    v5 = &v12_.v12;
   }
   *v5 = 0;
   v5[1] = 0;
-  v6 = v11;
-  if (v11 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v11 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) == 0) {
+  v6 = v10_.v11;
+  if (v10_.v11 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v10_.v11 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v6 + 16LL))(v6);
     result = GameRoutine_1a09c50(v6);
   }
-  v7 = v12;
-  if (v12 != 0) {
-    *(_QWORD*)(v12 + 1072) = 0;
+  v7 = v12_.v12;
+  if (v12_.v12 != 0) {
+    *(_QWORD*)(v12_.v12 + 1072) = 0;
     v8 = *((_DWORD*)GameData_212cea0 + 1);
     *(_DWORD*)(v7 + 1080) = *(_DWORD*)GameData_212cea0;
     *(_DWORD*)(v7 + 1084) = v8;
   }
-  v9 = v13;
-  if (v13 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v13 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) == 0) {
+  v9 = v12_.v13;
+  if (v12_.v13 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v12_.v13 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v9 + 16LL))(v9);
     return GameRoutine_1a09c50(v9);
   }
@@ -874,7 +884,9 @@ __int64 GameHr_1607600(__int64 result)
       v7 = result;
     }
     else {
-      GameRoutine_1618260();
+      GameRoutine_1618260(
+          result, (float*)v6,
+          (2 * __clz(0xAAAAAAAAAAAAAAABLL * ((v6 - result) >> 4))) ^ 0x7E, 1);
       result = *(_QWORD*)(v3 + 16);
       v7 = *(_QWORD*)(v3 + 24);
     }
@@ -1964,8 +1976,10 @@ void GameHr_16253e0()
   __int64 v83;
   __int64 v84;
   __int64 v85;
-  unsigned __int64 v86;
-  __int64 v87;
+  struct {
+    unsigned __int64 v86;
+    __int64 v87;
+  } v86_;
   __int64 v88;
 
   v0 = GameData_225ca88;
@@ -2135,10 +2149,10 @@ void GameHr_16253e0()
             GameRoutine_15611c0(v44);
             if (v47 > 445.0) {
               v48 = *(_DWORD*)(v0 + 1960);
-              LODWORD(v87) = v46;
-              *(float*)&v86 = (float)((float)v48 * 10.0) + 445.0;
-              HIDWORD(v86) = v45;
-              GameRoutine_15613b0(*v42, &v86);
+              LODWORD(v86_.v87) = v46;
+              *(float*)&v86_.v86 = (float)((float)v48 * 10.0) + 445.0;
+              HIDWORD(v86_.v86) = v45;
+              GameRoutine_15613b0(*v42, &v86_.v86);
               ++*(_DWORD*)(v0 + 1960);
             }
           }
@@ -2183,10 +2197,10 @@ void GameHr_16253e0()
             GameRoutine_15611c0(v59);
             if (v62 < -445.0) {
               v63 = *(_DWORD*)(v0 + 1964);
-              LODWORD(v87) = v61;
-              *(float*)&v86 = (float)((float)v63 * -10.0) + -445.0;
-              HIDWORD(v86) = v60;
-              GameRoutine_15613b0(*v57, &v86);
+              LODWORD(v86_.v87) = v61;
+              *(float*)&v86_.v86 = (float)((float)v63 * -10.0) + -445.0;
+              HIDWORD(v86_.v86) = v60;
+              GameRoutine_15613b0(*v57, &v86_.v86);
               ++*(_DWORD*)(v0 + 1964);
             }
           }
@@ -2202,12 +2216,12 @@ void GameHr_16253e0()
           v65 = 0;
           while (1) {
             v66 = GameRoutine_7a7dc0("L_Destination%02d", v65);
-            GameRoutine_1560070((void*)&v86, v3, v66);
-            if (v87 != 0) {
-              v67 = GameRoutine_1a0a0c0(v87);
-              v68 = v86;
-              if (v87 != 0) {
-                GameRoutine_1a09c50(v87);
+            GameRoutine_1560070((void*)&v86_.v86, v3, v66);
+            if (v86_.v87 != 0) {
+              v67 = GameRoutine_1a0a0c0(v86_.v87);
+              v68 = v86_.v86;
+              if (v86_.v87 != 0) {
+                GameRoutine_1a09c50(v86_.v87);
               }
               if (v67 != 0 && v68 != 0) {
                 GameRoutine_15611c0(v68);
@@ -2221,12 +2235,12 @@ void GameHr_16253e0()
                   for (m = 0; m < *(int*)(v0 + 1904); ++m) {
                     if (v65 != m) {
                       v77 = GameRoutine_7a7dc0("L_Destination%02d", m);
-                      GameRoutine_1560070((void*)&v86, v3, v77);
-                      if (v87 != 0) {
-                        v78 = GameRoutine_1a0a0c0(v87);
-                        v79 = v86;
-                        if (v87 != 0) {
-                          GameRoutine_1a09c50(v87);
+                      GameRoutine_1560070((void*)&v86_.v86, v3, v77);
+                      if (v86_.v87 != 0) {
+                        v78 = GameRoutine_1a0a0c0(v86_.v87);
+                        v79 = v86_.v86;
+                        if (v86_.v87 != 0) {
+                          GameRoutine_1a09c50(v86_.v87);
                         }
                         if (v78 != 0 && v79 != 0) {
                           if ((GameRoutine_155ea30(v79) & 1) != 0 &&
@@ -2268,9 +2282,9 @@ void GameHr_16253e0()
                     }
                   }
                 }
-                v86 = __PAIR64__(v72, LODWORD(v70));
-                LODWORD(v87) = 0;
-                GameRoutine_15613b0(v68, &v86);
+                v86_.v86 = __PAIR64__(v72, LODWORD(v70));
+                LODWORD(v86_.v87) = 0;
+                GameRoutine_15613b0(v68, &v86_.v86);
               }
               if (v67 != 0 &&
                   atomic_fetch_add((atomic_ullong* volatile)(v67 + 8),
@@ -2427,24 +2441,26 @@ __int64 GameHr_162f8c0(__int64 a1)
   __int64 v2;
   __int64 result;
   __int64 v4;
-  __int64 v5;
-  __int64 v6;
+  struct {
+    __int64 v5;
+    __int64 v6;
+  } v5_;
 
-  GameRoutine_16318c0();
+  GameRoutine_16318c0((__int64*)a1, *(_DWORD*)(a1 + 152));
   v2 = *(_QWORD*)(a1 + 320);
-  v5 = 0;
-  v6 = 0;
+  v5_.v5 = 0;
+  v5_.v6 = 0;
   if (v2 != 0) {
-    v6 = GameRoutine_1a0a0c0(v2);
-    if (v6 != 0) {
-      v5 = *(_QWORD*)(a1 + 312);
+    v5_.v6 = GameRoutine_1a0a0c0(v2);
+    if (v5_.v6 != 0) {
+      v5_.v5 = *(_QWORD*)(a1 + 312);
     }
   }
   result = GameRoutine_179d9e0(
-      a1, &v5, *(unsigned int*)(a1 + 4LL * *(int*)(a1 + 152) + 156));
-  v4 = v6;
-  if (v6 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v6 + 8),
-                                  0xFFFFFFFFFFFFFFFFLL) == 0) {
+      a1, &v5_.v5, *(unsigned int*)(a1 + 4LL * *(int*)(a1 + 152) + 156));
+  v4 = v5_.v6;
+  if (v5_.v6 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v5_.v6 + 8),
+                                      0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v4 + 16LL))(v4);
     result = GameRoutine_1a09c50(v4);
   }
@@ -2457,24 +2473,27 @@ __int64 GameHr_162fbe0(__int64 a1)
   __int64 v2;
   __int64 result;
   __int64 v4;
-  __int64 v5;
-  __int64 v6;
+  // The shared pointer, its object then its control block.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v5;
+    __int64 v6;
+  } v5_;
 
-  GameRoutine_16318c0();
+  GameRoutine_16318c0((__int64*)a1, *(_DWORD*)(a1 + 152));
   v2 = *(_QWORD*)(a1 + 320);
-  v5 = 0;
-  v6 = 0;
+  v5_.v5 = 0;
+  v5_.v6 = 0;
   if (v2 != 0) {
-    v6 = GameRoutine_1a0a0c0(v2);
-    if (v6 != 0) {
-      v5 = *(_QWORD*)(a1 + 312);
+    v5_.v6 = GameRoutine_1a0a0c0(v2);
+    if (v5_.v6 != 0) {
+      v5_.v5 = *(_QWORD*)(a1 + 312);
     }
   }
   result = GameRoutine_179e240(
-      a1, &v5, *(unsigned int*)(a1 + 4LL * *(int*)(a1 + 152) + 156));
-  v4 = v6;
-  if (v6 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v6 + 8),
-                                  0xFFFFFFFFFFFFFFFFLL) == 0) {
+      a1, &v5_.v5, *(unsigned int*)(a1 + 4LL * *(int*)(a1 + 152) + 156));
+  v4 = v5_.v6;
+  if (v5_.v6 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v5_.v6 + 8),
+                                      0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v4 + 16LL))(v4);
     return GameRoutine_1a09c50(v4);
   }
@@ -3366,7 +3385,7 @@ __int64 GameHr_1634960(__int64 result)
     v43_.v61 = 8;
     v43_.v47 = -65529;
     v43_.v48 = -65528;
-    v24 = GameRoutine_a4dbe0_alt1(v23, v22, 0);
+    v24 = GameRoutine_a4dbe0_alt1(v23, v22, 0, &v43_.v43);
     if (v24 != nullptr) {
       v25 = (__int64)v24;
       v26 = ui_LayoutAccessor_FindTextBox_alt1(v5, "T_Title");
@@ -3890,8 +3909,11 @@ __int64 GameHr_16401e0(__int64 a1)
   __int64 v10;
   __int64 v11;
   __int64 v13;
-  __int64 v14;
-  __int64 v15;
+  // The shared pointer, its object then its control block.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v14;
+    __int64 v15;
+  } v14_;
 
   v2 = (_QWORD*)GameData_212bf68;
   v3 = GameRoutine_651b90(*(_QWORD*)GameData_212bf68, 1072, 16, 0);
@@ -3930,7 +3952,7 @@ __int64 GameHr_16401e0(__int64 a1)
                               memory_order_relaxed);
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v5 + 8), 1u,
                               memory_order_relaxed);
-    v15 = v5;
+    v14_.v15 = v5;
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v5 + 8), 1u,
                               memory_order_relaxed);
     goto LABEL_13;
@@ -3940,13 +3962,13 @@ __int64 GameHr_16401e0(__int64 a1)
     goto LABEL_12;
   }
 LABEL_10:
-  v15 = 0;
+  v14_.v15 = 0;
 LABEL_13:
-  v14 = v6;
-  GameRoutine_16dcd30(v3, "BanquetSideMenu", &v14, v7);
-  v10 = v15;
-  if (v15 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v15 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) == 0) {
+  v14_.v14 = v6;
+  GameRoutine_16dcd30(v3, "BanquetSideMenu", &v14_.v14, v7);
+  v10 = v14_.v15;
+  if (v14_.v15 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v14_.v15 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v10 + 16LL))(v10);
     GameRoutine_1a09c50(v10);
   }
@@ -4020,8 +4042,10 @@ __int64 GameHr_16404a0(__int64 a1)
   _QWORD* v21;
   _QWORD* v22;
   __int64 v23;
-  __int64 v25;
-  __int64 v26;
+  struct {
+    __int64 v25;
+    __int64 v26;
+  } v25_;
 
   v2 = GameRoutine_651b90(*(_QWORD*)GameData_212bf68, 1072, 16, 0);
   v3 = *(_QWORD*)(a1 + 208);
@@ -4034,22 +4058,22 @@ __int64 GameHr_16404a0(__int64 a1)
                               memory_order_relaxed);
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v6 + 8), 1u,
                               memory_order_relaxed);
-    v25 = v5;
-    v26 = v6;
+    v25_.v25 = v5;
+    v25_.v26 = v6;
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v6 + 8), 1u,
                               memory_order_relaxed);
   }
   else {
     v7 = GameRoutine_155f570(a1 + 200, "L_Pool");
     v6 = 0;
-    v25 = 0;
-    v26 = 0;
+    v25_.v25 = 0;
+    v25_.v26 = 0;
     v8 = 1;
   }
-  GameRoutine_16dcd30(v2, "BanquetSideMenu", &v25, v7);
-  v9 = v26;
-  if (v26 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v26 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) == 0) {
+  GameRoutine_16dcd30(v2, "BanquetSideMenu", &v25_.v25, v7);
+  v9 = v25_.v26;
+  if (v25_.v26 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v25_.v26 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v9 + 16LL))(v9);
     GameRoutine_1a09c50(v9);
   }
@@ -4063,14 +4087,14 @@ __int64 GameHr_16404a0(__int64 a1)
     *(_QWORD*)(v2 + 176) = GameData_2071808;
     *(_DWORD*)(v2 + 1068) = GameRoutine_89cc80(20);
     *(_DWORD*)(v2 + 664) = 0;
-    LODWORD(v25) = 0;
+    LODWORD(v25_.v25) = 0;
     *(_QWORD*)(v2 + 656) = 3;
     *(_QWORD*)(v2 + 792) = *(_QWORD*)(v2 + 784);
     *(_QWORD*)(v2 + 816) = *(_QWORD*)(v2 + 808);
-    GameRoutine_6e5a40(v2 + 784, 4, &v25);
+    GameRoutine_6e5a40(v2 + 784, 4, &v25_.v25);
     v10 = *(_QWORD*)(v2 + 816);
     v11 = *(_QWORD*)(v2 + 808);
-    LODWORD(v25) = 0;
+    LODWORD(v25_.v25) = 0;
     v12 = v10 - v11;
     v13 = (v10 - v11) >> 2;
     if (v13 > 3) {
@@ -4079,7 +4103,7 @@ __int64 GameHr_16404a0(__int64 a1)
       }
     }
     else {
-      GameRoutine_6e5a40(v2 + 808, 4 - v13, &v25);
+      GameRoutine_6e5a40(v2 + 808, 4 - v13, &v25_.v25);
     }
     v19 = *(_QWORD**)(v2 + 256);
     v18 = *(_QWORD**)(v2 + 264);
@@ -4120,14 +4144,14 @@ __int64 GameHr_16404a0(__int64 a1)
     *(_QWORD*)(v2 + 176) = GameData_2071808;
     *(_DWORD*)(v2 + 1068) = GameRoutine_89cc80(20);
     *(_DWORD*)(v2 + 664) = 0;
-    LODWORD(v25) = 0;
+    LODWORD(v25_.v25) = 0;
     *(_QWORD*)(v2 + 656) = 3;
     *(_QWORD*)(v2 + 792) = *(_QWORD*)(v2 + 784);
     *(_QWORD*)(v2 + 816) = *(_QWORD*)(v2 + 808);
-    GameRoutine_6e5a40(v2 + 784, 4, &v25);
+    GameRoutine_6e5a40(v2 + 784, 4, &v25_.v25);
     v14 = *(_QWORD*)(v2 + 816);
     v15 = *(_QWORD*)(v2 + 808);
-    LODWORD(v25) = 0;
+    LODWORD(v25_.v25) = 0;
     v16 = v14 - v15;
     v17 = (v14 - v15) >> 2;
     if (v17 > 3) {
@@ -4136,7 +4160,7 @@ __int64 GameHr_16404a0(__int64 a1)
       }
     }
     else {
-      GameRoutine_6e5a40(v2 + 808, 4 - v17, &v25);
+      GameRoutine_6e5a40(v2 + 808, 4 - v17, &v25_.v25);
     }
     v22 = *(_QWORD**)(v2 + 256);
     v21 = *(_QWORD**)(v2 + 264);
@@ -4223,7 +4247,8 @@ __int64 GameHr_16477d0(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
   }
   if (v12 == a3) {
     *(_QWORD*)(a1 + 128) = a1 + 96;
-    (*(void (**)(_QWORD))(**(_QWORD**)(a3 + 32) + 24LL))(*(_QWORD*)(a3 + 32));
+    (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(a3 + 32) + 24LL))(
+        *(_QWORD*)(a3 + 32), (_QWORD)(a1 + 96));
     result = *(_QWORD*)(a4 + 32);
     if (result != 0) {
       goto LABEL_15;
@@ -4314,15 +4339,18 @@ __int64 GameHr_1647b80(__int64 a1, char** a2)
   __int64 v11;
   int v12;
   float v13;
-  __int64 v14;
-  __int64 v15;
+  // The shared pointer, its object then its control block.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v14;
+    __int64 v15;
+  } v14_;
 
-  v14 = 0;
-  v15 = 0;
-  GameRoutine_16dcd30(a1, "Dialog", &v14, 0);
-  v4 = v15;
-  if (v15 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v15 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) == 0) {
+  v14_.v14 = 0;
+  v14_.v15 = 0;
+  GameRoutine_16dcd30(a1, "Dialog", &v14_.v14, 0);
+  v4 = v14_.v15;
+  if (v14_.v15 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v14_.v15 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v4 + 16LL))(v4);
     GameRoutine_1a09c50(v4);
   }
@@ -4665,7 +4693,7 @@ __int64 GameHr_16512e0(__int64* a1, __int64 a2)
       if (**v5 == a2) {
         v7 = a1[12];
         if (v7 != 0 && (unsigned int)*(unsigned __int8*)(v7 + 32) - 3 < 2) {
-          LODWORD(a1) = GameRoutine_133f1d0();
+          LODWORD(a1) = GameRoutine_133f1d0(a1);
           v8 = 1;
           goto LABEL_10;
         }
@@ -5533,8 +5561,7 @@ __int64 GameHr_165ad90(__int64 a1, unsigned int a2, __int64 a3)
   char* v14;
   __int64 v15;
   __int64 v16;
-  _QWORD v17[2];
-  char* v18;
+  _QWORD v17[3];
 
   v3 = *(_QWORD*)(a1 + 8);
   result = GameRoutine_1595650(a2, a3);
@@ -5556,7 +5583,7 @@ __int64 GameHr_165ad90(__int64 a1, unsigned int a2, __int64 a3)
     }
     v11 = (char*)GameRoutine_651b90(*(_QWORD*)GameData_212bf68, v12, 16, 0);
     v17[1] = v10;
-    v18 = v11;
+    v17[2] = (_QWORD)(v11);
     v17[0] = v12 | 1;
   }
   else {
@@ -5570,14 +5597,14 @@ __int64 GameHr_165ad90(__int64 a1, unsigned int a2, __int64 a3)
 LABEL_11:
   v11[v10] = 0;
   if ((v17[0] & 1) != 0) {
-    v13 = v18;
+    v13 = ((char*)v17[2]);
   }
   else {
     v13 = (char*)v17 + 1;
   }
   GameRoutine_1560ec0(*(_QWORD*)(v3 + 8), v13, 1);
   if ((v17[0] & 1) != 0) {
-    v14 = v18;
+    v14 = ((char*)v17[2]);
   }
   else {
     v14 = (char*)v17 + 1;
@@ -5588,12 +5615,13 @@ LABEL_11:
   }
   result = GameRoutine_1842580(v15, a2, a3);
   ++**(_DWORD**)a1;
-  if ((v17[0] & 1) != 0 && v18 != nullptr) {
+  if ((v17[0] & 1) != 0 && ((char*)v17[2]) != nullptr) {
     v16 = 128;
     if (*(_QWORD*)(*(_QWORD*)GameData_212bf68 + 200LL) == 0) {
       v16 = 56;
     }
-    return GameRoutine_1a0a4e0(*(_QWORD*)GameData_212bf68 + v16, v18);
+    return GameRoutine_1a0a4e0(*(_QWORD*)GameData_212bf68 + v16,
+                               ((char*)v17[2]));
   }
   return result;
 }
@@ -6616,19 +6644,21 @@ _QWORD* GameHr_1661600(__int64 a1, char a2, int a3, __int64* a4)
   _QWORD* result;
   __int64* v16;
   __int64* v17;
-  __int64 v18;
-  __int64 v19;
+  struct {
+    __int64 v18;
+    __int64 v19;
+  } v18_;
 
   v4 = a4[1];
-  v18 = *a4;
-  v19 = v4;
+  v18_.v18 = *a4;
+  v18_.v19 = v4;
   if (v4 != 0) {
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v4 + 8), 1u,
                               memory_order_relaxed);
   }
-  GameRoutine_16dcd30(a1, "ObeliskHeroMenu", &v18, 0);
+  GameRoutine_16dcd30(a1, "ObeliskHeroMenu", &v18_.v18, 0);
   v8 = GameData_212d6a8;
-  v9 = v19;
+  v9 = v18_.v19;
   *(_QWORD*)a1 = GameData_212d6a8 + 2;
   *(_QWORD*)(a1 + 176) = v8 + 143;
   *(_QWORD*)(a1 + 1056) = v8 + 169;
@@ -6787,7 +6817,7 @@ __int64 GameHr_1663a50(__int64 a1)
   __int64 v25;
   __int64 v26;
 
-  GameRoutine_16ea950();
+  GameRoutine_16ea950(a1);
   result = *(_QWORD*)(a1 + 56);
   if (result != 0) {
     result = GameRoutine_1a0a0c0(result);
@@ -6922,15 +6952,18 @@ unsigned __int64 GameHr_16691f0(__int64 a1, __int64 a2, int a3)
   unsigned __int64 v8;
   __int64 v9;
   __int64 v10;
-  __int64 v11;
-  __int64 v12;
+  // The shared pointer, its object then its control block.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v11;
+    __int64 v12;
+  } v11_;
 
-  v11 = 0;
-  v12 = 0;
-  GameRoutine_16dcd30(a1, 0, &v11, 0);
-  v6 = v12;
-  if (v12 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v12 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) == 0) {
+  v11_.v11 = 0;
+  v11_.v12 = 0;
+  GameRoutine_16dcd30(a1, 0, &v11_.v11, 0);
+  v6 = v11_.v12;
+  if (v11_.v12 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v11_.v12 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v6 + 16LL))(v6);
     GameRoutine_1a09c50(v6);
   }
@@ -7032,8 +7065,11 @@ __int64 GameHr_166c3e0(__int64 a1)
   __int64 v2;
   __int64 v3;
   __int64 v4;
-  __int64 v6;
-  __int64 v7;
+  // The shared pointer, its object then its control block.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v6;
+    __int64 v7;
+  } v6_;
 
   v2 = GameRoutine_651b90(*(_QWORD*)GameData_212bf68, 248, 16, 0);
   *(_QWORD*)v2 = 0;
@@ -7067,12 +7103,12 @@ __int64 GameHr_166c3e0(__int64 a1)
   *(_QWORD*)(v2 + 224) = 0;
   *(_QWORD*)(v2 + 232) = 0;
   *(_QWORD*)(v2 + 240) = 0;
-  v6 = 0;
-  v7 = 0;
-  GameRoutine_15e5b50(v2, &v6, 0);
-  v3 = v7;
-  if (v7 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v7 + 8),
-                                  0xFFFFFFFFFFFFFFFFLL) == 0) {
+  v6_.v6 = 0;
+  v6_.v7 = 0;
+  GameRoutine_15e5b50(v2, &v6_.v6, 0);
+  v3 = v6_.v7;
+  if (v6_.v7 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v6_.v7 + 8),
+                                      0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v3 + 16LL))(v3);
     GameRoutine_1a09c50(v3);
   }
@@ -7095,7 +7131,7 @@ __int64 GameHr_166c3e0(__int64 a1)
     *(_QWORD*)(a1 + 40) = v2;
     *(_QWORD*)(v2 + 24) = "CompareInfo";
     *(_QWORD*)(v2 + 32) = a1;
-    *(_DWORD*)(v2 + 140) = GameRoutine_7a8520();
+    *(_DWORD*)(v2 + 140) = GameRoutine_7a8520("CompareInfo");
     *(_QWORD*)(v2 + 64) = 0;
     *(_QWORD*)(v2 + 72) = 24;
     *(_QWORD*)(v2 + 80) = 1;
@@ -7118,8 +7154,11 @@ __int64 GameHr_166c870(__int64 a1)
   __int64 v2;
   __int64 v3;
   __int64 v4;
-  __int64 v6;
-  __int64 v7;
+  // The shared pointer, its object then its control block.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v6;
+    __int64 v7;
+  } v6_;
 
   v2 = GameRoutine_651b90(*(_QWORD*)GameData_212bf68, 248, 16, 0);
   *(_QWORD*)v2 = 0;
@@ -7153,12 +7192,12 @@ __int64 GameHr_166c870(__int64 a1)
   *(_QWORD*)(v2 + 224) = 0;
   *(_QWORD*)(v2 + 232) = 0;
   *(_QWORD*)(v2 + 240) = 0;
-  v6 = 0;
-  v7 = 0;
-  GameRoutine_15e5b50(v2, &v6, 0);
-  v3 = v7;
-  if (v7 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v7 + 8),
-                                  0xFFFFFFFFFFFFFFFFLL) == 0) {
+  v6_.v6 = 0;
+  v6_.v7 = 0;
+  GameRoutine_15e5b50(v2, &v6_.v6, 0);
+  v3 = v6_.v7;
+  if (v6_.v7 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v6_.v7 + 8),
+                                      0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v3 + 16LL))(v3);
     GameRoutine_1a09c50(v3);
   }
@@ -7181,7 +7220,7 @@ __int64 GameHr_166c870(__int64 a1)
     *(_QWORD*)(a1 + 40) = v2;
     *(_QWORD*)(v2 + 24) = "CompareInfoCreate";
     *(_QWORD*)(v2 + 32) = a1;
-    *(_DWORD*)(v2 + 140) = GameRoutine_7a8520();
+    *(_DWORD*)(v2 + 140) = GameRoutine_7a8520("CompareInfoCreate");
     *(_QWORD*)(v2 + 64) = 0;
     *(_QWORD*)(v2 + 72) = 24;
     *(_QWORD*)(v2 + 80) = 1;

@@ -15,7 +15,7 @@ __int64 GameRoutine_14a1520(_QWORD, _QWORD);
 __int64 GameRoutine_db1bc0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_dfca40(__int64, __int64, __int64, __int64, __int64, __int64,
                            long double, long double);
-unsigned int __cxa_guard_acquire(_QWORD, long double, long double);
+unsigned int __cxa_guard_acquire(_QWORD);
 __int64 __cxa_guard_release(_QWORD);
 __int64 fw_text_String_CopyTerminated(_QWORD, _QWORD, _QWORD);
 __int64 game_HashString(_QWORD);
@@ -91,6 +91,8 @@ __int64 fw_text_String_CopyTerminated_alt1(
 __int64 game_HashString_alt1(__int64 result) __asm__("game_HashString");
 int __cxa_guard_acquire_alt1(__int64) __asm__("__cxa_guard_acquire");
 void __cxa_guard_release_alt1(__int64) __asm__("__cxa_guard_release");
+__int64 __cxa_guard_acquire_x0(__int64) __asm__("__cxa_guard_acquire");
+__int64 __cxa_guard_release_x0(__int64) __asm__("__cxa_guard_release");
 void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
 void ObjectControllerDropItem_DeletingDestructor(_QWORD* a1);
@@ -461,6 +463,7 @@ __int64 ObjectControllerDropItem_Unknown6(__int64 a1)
   __int64 v34;
   __int64 v35;
   __int64 v36;
+  __int64 v8x;
   struct {
     _QWORD v37[4];
     _QWORD* v38;
@@ -513,6 +516,9 @@ __int64 ObjectControllerDropItem_Unknown6(__int64 a1)
         *(_QWORD*)fw_memory_g_heap_manager_ptr + v10, (__int64)v41_.v43);
     v8 = *(_DWORD*)(a1 + 104);
   }
+  // The callee ignores x0, which holds the reloaded result or the last guard
+  // call's return.
+  v8x = (unsigned int)v8;
   if (v8 != 2) {
     v11 = *(_QWORD*)GameData_212dc48[0];
     v14 = *(_QWORD*)(a1 + 8);
@@ -527,14 +533,15 @@ __int64 ObjectControllerDropItem_Unknown6(__int64 a1)
       goto LABEL_25;
     }
     v13 = (__int64*)&GameData_21a6120;
-    if (__cxa_guard_acquire_alt1((__int64)&GameData_21a6130) == 0) {
+    v8x = __cxa_guard_acquire_x0((__int64)&GameData_21a6130);
+    if ((unsigned int)v8x == 0) {
       goto LABEL_25;
     }
   LABEL_73:
     v35 = *((_QWORD*)GameData_212c540 + 1);
     *(_QWORD*)&GameData_21a6120 = *(_QWORD*)GameData_212c540;
     *((_QWORD*)&GameData_21a6120 + 1) = v35;
-    __cxa_guard_release_alt1((__int64)&GameData_21a6130);
+    v8x = __cxa_guard_release_x0((__int64)&GameData_21a6130);
     goto LABEL_25;
   }
   v11 = *(_QWORD*)GameData_212dc48[0];
@@ -547,14 +554,15 @@ __int64 ObjectControllerDropItem_Unknown6(__int64 a1)
       goto LABEL_25;
     }
     v13 = (__int64*)&GameData_21a6120;
-    if (__cxa_guard_acquire_alt1((__int64)&GameData_21a6130) == 0) {
+    v8x = __cxa_guard_acquire_x0((__int64)&GameData_21a6130);
+    if ((unsigned int)v8x == 0) {
       goto LABEL_25;
     }
     goto LABEL_73;
   }
   v13 = (__int64*)(v12 + 960);
 LABEL_25:
-  game_hub_e1b4d0((void*)(&v41_.v41), v8, v8 == 2 ? 10 : 9);
+  game_hub_e1b4d0((void*)(&v41_.v41), v8x, v8 == 2 ? 10 : 9);
   game_hub_e1bfe0((void*)(&v39_.v39), v11, (__int64)&v41_.v41, v13);
   if ((v41_.v41 & 1) != 0 && v41_.v43 != nullptr) {
     v15 = 128;

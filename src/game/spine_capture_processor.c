@@ -412,10 +412,15 @@ void SpineCaptureProcessor_1920da0(__int64 a1)
   __int64* v93;
   __int64* v94;
   __int64* v95;
-  __int64 v96;
-  __int64 v97;
-  __int64 v98;
-  unsigned __int64 v99;
+  struct {
+    __int64 v96;
+    __int64 v97;
+  } v96_;
+  // The shared pointer, its object then its control block.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v98;
+    unsigned __int64 v99;
+  } v98_;
   __int16 v100;
   char v101;
   __int16 v102;
@@ -424,8 +429,10 @@ void SpineCaptureProcessor_1920da0(__int64 a1)
   int v105;
   _QWORD* v106;
   _QWORD* v107;
-  _QWORD v108[2];
-  char* v109;
+  struct {
+    _QWORD v108[2];
+    char* v109;
+  } v108_;
   _BYTE* v110;
 
   v93 = (__int64*)(a1 + 120);
@@ -705,16 +712,16 @@ void SpineCaptureProcessor_1920da0(__int64 a1)
                       *(_BYTE*)(v25 + 195) == 0) {
                 v43 = *game_spine_g_resource_releaser_ptr;
                 v44 = *(_QWORD*)(a1 + 176);
-                v98 = v42;
-                v99 = v44;
+                v98_.v98 = v42;
+                v98_.v99 = v44;
                 if (v44 != 0) {
                   atomic_fetch_add_explicit((atomic_ullong* volatile)(v44 + 8),
                                             1u, memory_order_relaxed);
                 }
-                GameRoutine_190bf00(v43, &v98);
-                v46 = v99;
-                if (v99 != 0 &&
-                    atomic_fetch_add((atomic_ullong* volatile)(v99 + 8),
+                GameRoutine_190bf00(v43, &v98_.v98);
+                v46 = v98_.v99;
+                if (v98_.v99 != 0 &&
+                    atomic_fetch_add((atomic_ullong* volatile)(v98_.v99 + 8),
                                      0xFFFFFFFFFFFFFFFFLL) == 0) {
                   (*(void (**)(unsigned __int64))(*(_QWORD*)v46 + 16LL))(v46);
                   *(__n128*)&v45 =
@@ -746,10 +753,10 @@ void SpineCaptureProcessor_1920da0(__int64 a1)
             }
           LABEL_114:
             v62 = *(_QWORD*)(v25 + 112);
-            v108[1] = 0;
-            v109 = nullptr;
-            v108[0] = 0;
-            SpineSlotChecker_1923b20(v108, v62);
+            v108_.v108[1] = 0;
+            v108_.v109 = nullptr;
+            v108_.v108[0] = 0;
+            SpineSlotChecker_1923b20(v108_.v108, v62);
             v63 = (_QWORD*)fw_memory_HeapManager_Allocate(
                 *(_QWORD*)fw_memory_g_heap_manager_ptr, 120, 16, 0);
             v63[1] = 0;
@@ -774,21 +781,21 @@ void SpineCaptureProcessor_1920da0(__int64 a1)
             v66 = v63 + 3;
             v67 = *(unsigned int*)(v25 + 152) |
                   ((unsigned __int64)*(unsigned int*)(v25 + 152) << 32);
-            v98 = *(_QWORD*)(v25 + 144);
-            v99 = v67;
-            GameRoutine_191c250(v63 + 3, &v98);
+            v98_.v98 = *(_QWORD*)(v25 + 144);
+            v98_.v99 = v67;
+            GameRoutine_191c250(v63 + 3, &v98_.v98);
             (*(void (**)(_QWORD*, __int64))(*v66 + 40LL))(v66, v25 + 192);
-            LOWORD(v99) = 0;
+            LOWORD(v98_.v99) = 0;
             v102 = 0;
             v103 = 0;
             v104 = 0;
             v106 = nullptr;
             v107 = nullptr;
             v105 = 1065353216;
-            v98 = (__int64)v94;
-            v68 = (char*)v108 + 1;
-            if ((v108[0] & 1) != 0) {
-              v68 = v109;
+            v98_.v98 = (__int64)v94;
+            v68 = (char*)v108_.v108 + 1;
+            if ((v108_.v108[0] & 1) != 0) {
+              v68 = v108_.v109;
             }
             if (v68 != nullptr) {
               v69 = v68;
@@ -796,7 +803,7 @@ void SpineCaptureProcessor_1920da0(__int64 a1)
             else {
               v69 = &GameData_1a9f09e;
             }
-            GameRoutine_60a020(&v99, v69);
+            GameRoutine_60a020(&v98_.v99, v69);
             v105 = *(_DWORD*)(v25 + 152);
             atomic_fetch_add_explicit(v64, 1u, memory_order_relaxed);
             atomic_fetch_add_explicit(v64, 1u, memory_order_relaxed);
@@ -813,28 +820,28 @@ void SpineCaptureProcessor_1920da0(__int64 a1)
               (*(void (**)(_QWORD*))(*v65 + 16LL))(v65);
               std___1___shared_weak_count___release_weak_alt1(v65);
             }
-            GameRoutine_190bad0((void*)(&v96),
+            GameRoutine_190bad0((void*)(&v96_.v96),
                                 (__int64*)*game_spine_g_resource_releaser_ptr,
-                                (__int64)&v98);
-            v71 = v96;
-            v72 = v97;
+                                (__int64)&v98_.v98);
+            v71 = v96_.v96;
+            v72 = v96_.v97;
             v73 = *(_QWORD*)(a1 + 176);
-            v96 = 0;
-            v97 = 0;
+            v96_.v96 = 0;
+            v96_.v97 = 0;
             *(_QWORD*)(a1 + 168) = v71;
             *(_QWORD*)(a1 + 176) = v72;
             if (v73 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v73 + 8),
                                              0xFFFFFFFFFFFFFFFFLL) == 0) {
               (*(void (**)(__int64))(*(_QWORD*)v73 + 16LL))(v73);
               std___1___shared_weak_count___release_weak_alt1(v73);
-              v74 = v97;
-              if (v97 != 0) {
+              v74 = v96_.v97;
+              if (v96_.v97 != 0) {
                 goto LABEL_127;
               }
             }
             else {
-              v74 = v97;
-              if (v97 != 0) {
+              v74 = v96_.v97;
+              if (v96_.v97 != 0) {
               LABEL_127:
                 if (atomic_fetch_add((atomic_ullong* volatile)(v74 + 8),
                                      0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -843,27 +850,28 @@ void SpineCaptureProcessor_1920da0(__int64 a1)
                 }
               }
             }
-            cspine_SpineModel_AsyncArgument_Destroy_AsyncArgument(&v98);
+            cspine_SpineModel_AsyncArgument_Destroy_AsyncArgument(&v98_.v98);
             if (atomic_fetch_add(v64, 0xFFFFFFFFFFFFFFFFLL) != 0) {
-              if ((v108[0] & 1) == 0) {
+              if ((v108_.v108[0] & 1) == 0) {
                 goto LABEL_138;
               }
             }
             else {
               (*(void (**)(_QWORD*))(*v65 + 16LL))(v65);
               std___1___shared_weak_count___release_weak_alt1(v65);
-              if ((v108[0] & 1) == 0) {
+              if ((v108_.v108[0] & 1) == 0) {
                 goto LABEL_138;
               }
             }
-            if (v109 != nullptr) {
+            if (v108_.v109 != nullptr) {
               v75 = 128;
               if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) ==
                   0) {
                 v75 = 56;
               }
               nn_mem_StandardAllocator_Free(
-                  *(_QWORD*)fw_memory_g_heap_manager_ptr + v75, (_QWORD)(v109));
+                  *(_QWORD*)fw_memory_g_heap_manager_ptr + v75,
+                  (_QWORD)(v108_.v109));
             }
           LABEL_138:
             v27 = *(_QWORD*)(a1 + 168);

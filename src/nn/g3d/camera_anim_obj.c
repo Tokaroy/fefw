@@ -88,7 +88,7 @@ float CameraAnimObj_5e44e0(__int64 a1, float a2)
 {
   char* v2;
 
-  v2 = (char*)(*(_QWORD*)(a1 + 8) + (int)a2 - (int)*(float*)(a1 + 24));
+  v2 = (char*)(*(_QWORD*)(a1 + 8) + (int)((int)a2 - (int)*(float*)(a1 + 24)));
   return (float)(PSEUDO_UNFUSED(
              (float)(0x1.0000000000000p+0f - (float)(a2 - (float)(int)a2)) *
              (float)*v2)) +
@@ -801,8 +801,8 @@ __int64 CameraAnimObj_5e64c0(int32x4_t* a1, __int64 a2, double a3, double a4,
   LANES128(a8).n128_u32[1] = *(_DWORD*)(a2 + 16);
   LANES128(a5).n128_u32[1] = *(_DWORD*)(a2 + 28);
   LANES128(a8).n128_u32[2] = *(_DWORD*)(a2 + 20);
-  v8 = vmlaq_f32(a8, vdupq_n_s32(0xC0C90FDB),
-                 vrndnq_f32(vmulq_f32(a8, vdupq_n_s32(0x3E22F983u))));
+  v8 = vmlaq_f32(a8, vrndnq_f32(vmulq_f32(a8, vdupq_n_s32(0x3E22F983u))),
+                 vdupq_n_s32(0xC0C90FDB));
   v9 = vcgtq_f32(v8, vdupq_n_s32(0x3FC90FDBu));
   v10 = vmvnq_s8(v9);
   v11 = vbslq_s8(v9, vsubq_f32(vdupq_n_s32(0x40490FDBu), v8), v8);
@@ -821,9 +821,9 @@ __int64 CameraAnimObj_5e64c0(int32x4_t* a1, __int64 a2, double a3, double a4,
       -COERCE_FLOAT(HIDWORD(
           *(_QWORD*)((char*)((_UNKNOWN*)0x4LL) + (_QWORD)GameData_212c190))));
   v19 = vmlaq_f32(
-      vdupq_lane_s32(COERCE_AS(int32x2_t, LANES128(v13).n128_u64[0]), 0), v17,
-      v18);
-  v20 = vmlaq_f32(vdupq_laneq_s32(v14, 2), v17, v19);
+      vdupq_lane_s32(COERCE_AS(int32x2_t, LANES128(v13).n128_u64[0]), 0), v18,
+      v17);
+  v20 = vmlaq_f32(vdupq_laneq_s32(v14, 2), v19, v17);
   LANES128(v14).n128_u64[0] = 0x3F8000003F800000LL;
   LANES128(v14).n128_u64[1] = 0x3F8000003F800000LL;
   PSEUDO_LOW_LANE128(
@@ -831,9 +831,9 @@ __int64 CameraAnimObj_5e64c0(int32x4_t* a1, __int64 a2, double a3, double a4,
       -COERCE_FLOAT(DWORD3(
           *(_OWORD*)((char*)((_UNKNOWN*)0x4LL) + (_QWORD)GameData_212c190))));
   v21 = vmlaq_f32(
-      vdupq_lane_s32(COERCE_AS(int32x2_t, LANES128(v19).n128_u64[0]), 0), v17,
-      v20);
-  v22 = vmlaq_f32(v14, v17, v21);
+      vdupq_lane_s32(COERCE_AS(int32x2_t, LANES128(v19).n128_u64[0]), 0), v20,
+      v17);
+  v22 = vmlaq_f32(v14, v21, v17);
   PSEUDO_LOW_LANE128(v21, n128_u32, *(_DWORD*)GameData_212c188);
   v23 = vmulq_f32(v15, v22);
   v24 = *(int32x4_t*)((char*)((_UNKNOWN*)0x4LL) + (_QWORD)GameData_212c188);
@@ -845,15 +845,16 @@ __int64 CameraAnimObj_5e64c0(int32x4_t* a1, __int64 a2, double a3, double a4,
       -COERCE_FLOAT(HIDWORD(
           *(_QWORD*)((char*)((_UNKNOWN*)0x4LL) + (_QWORD)GameData_212c188))));
   v26 = vmlaq_f32(
-      vdupq_lane_s32(COERCE_AS(int32x2_t, LANES128(v21).n128_u64[0]), 0), v17,
-      v25);
-  v27 = vmlaq_f32(vdupq_laneq_s32(v24, 2), v17, v26);
+      vdupq_lane_s32(COERCE_AS(int32x2_t, LANES128(v21).n128_u64[0]), 0), v25,
+      v17);
+  v27 = vmlaq_f32(vdupq_laneq_s32(v24, 2), v26, v17);
   LANES128(v26).n128_f32[0] = -LANES128(v24).n128_f32[3];
   v28 = vmlaq_f32(
-      v14, v17,
+      v14,
       vmlaq_f32(
           vdupq_lane_s32(COERCE_AS(int32x2_t, LANES128(v26).n128_u64[0]), 0),
-          v17, v27));
+          v27, v17),
+      v17);
   v29 = vbslq_s8(v16, v28, vnegq_f32(v28));
   LANES128(v17).n128_u64[0] =
       LANES128(v29).n128_u32[2] |

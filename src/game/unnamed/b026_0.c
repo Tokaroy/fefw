@@ -518,8 +518,8 @@ unsigned __int64* GameHr_1905100(unsigned __int64* result)
         if (v6 == nullptr) {
           return result;
         }
-        return (unsigned __int64*)(*(__int64 (**)(__int64))(*(_QWORD*)*v5 +
-                                                            24LL))(*v5);
+        return (unsigned __int64*)(*(__int64 (**)(__int64, __int64))(
+            *(_QWORD*)*v5 + 24LL))(*v5, (__int64)v6);
       }
     }
     else {
@@ -555,8 +555,8 @@ unsigned __int64* GameHr_1905100(unsigned __int64* result)
     v4[1] = (unsigned __int64)v8;
     v4[2] = (unsigned __int64)v8;
     if (v1 != 0) {
-      return (unsigned __int64*)(*(__int64 (**)(__int64))(*(_QWORD*)*v5 +
-                                                          24LL))(*v5);
+      return (unsigned __int64*)(*(__int64 (**)(__int64, __int64))(
+          *(_QWORD*)*v5 + 24LL))(*v5, (__int64)v1);
     }
   }
   return result;

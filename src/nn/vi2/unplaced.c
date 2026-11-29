@@ -1074,59 +1074,61 @@ __int64 nn_vi2_5e6950(__int64 a1, __int64 a2, unsigned int a3)
   __int64* v5;
   __int64 v6;
   __int64 v8;
-  __int64 v9;
-  __int64 v10;
-  int v11;
-  int v12;
-  __int64 v13;
-  _QWORD v14[5];
-  __int64 v15;
-  __int64* v16;
+  struct {
+    __int64 v9;
+    __int64 v10;
+    int v11;
+    int v12;
+    __int64 v13;
+    _QWORD v14[5];
+    __int64 v15;
+    __int64* v16;
+  } v9_;
   _QWORD v17[2];
 
-  v15 = 0;
-  v16 = nullptr;
+  v9_.v15 = 0;
+  v9_.v16 = nullptr;
   v17[0] = 1;
   v17[1] = a3;
-  memset(v14, 0, sizeof(v14));
-  v10 = 0;
-  v12 = 0;
-  v9 = 0;
-  nn_os_InitializeEvent_plt(v14, 0, 0);
-  v15 = (__int64)&v15;
-  v16 = &v15;
-  nn_os_SignalEvent_plt(v14);
-  v13 = 0;
-  v11 = 0;
-  nn_vi2_5e6a80_alt1(a1 + 16, &v9, v17);
+  memset(v9_.v14, 0, sizeof(v9_.v14));
+  v9_.v10 = 0;
+  v9_.v12 = 0;
+  v9_.v9 = 0;
+  nn_os_InitializeEvent_plt(v9_.v14, 0, 0);
+  v9_.v15 = (__int64)&v9_.v15;
+  v9_.v16 = &v9_.v15;
+  nn_os_SignalEvent_plt(v9_.v14);
+  v9_.v13 = 0;
+  v9_.v11 = 0;
+  nn_vi2_5e6a80_alt1(a1 + 16, &v9_.v9, v17);
   v8 = 0;
   if (a2 == 0) {
-    nn_vi2_5e6da0_alt1(&v8, a1 + 16, &v9);
+    nn_vi2_5e6da0_alt1(&v8, a1 + 16, &v9_.v9);
     nn_os_SdkMutexType_Lock_plt(a1 + 16);
-    if (&v15 == (__int64*)(a1 + 152)) {
+    if (&v9_.v15 == (__int64*)(a1 + 152)) {
       goto LABEL_4;
     }
     goto LABEL_3;
   }
-  nn_vi2_5e6b80_alt1(&v8, a2, a1, a1 + 16, &v9);
+  nn_vi2_5e6b80_alt1(&v8, a2, a1, a1 + 16, &v9_.v9);
   nn_os_SdkMutexType_Lock_plt(a1 + 16);
-  if (&v15 != (__int64*)(a1 + 152)) {
+  if (&v9_.v15 != (__int64*)(a1 + 152)) {
   LABEL_3:
-    v5 = v16;
-    v6 = *v16;
-    *(_QWORD*)(v15 + 8) = v16;
-    *v5 = v15;
-    *(_QWORD*)(v6 + 8) = &v15;
-    v15 = v6;
+    v5 = v9_.v16;
+    v6 = *v9_.v16;
+    *(_QWORD*)(v9_.v15 + 8) = v9_.v16;
+    *v5 = v9_.v15;
+    *(_QWORD*)(v6 + 8) = &v9_.v15;
+    v9_.v15 = v6;
   }
 LABEL_4:
-  nn_os_SignalEvent_plt(v14);
-  v13 = 0;
-  v11 = 0;
-  v9 = 0;
-  v10 = 0;
+  nn_os_SignalEvent_plt(v9_.v14);
+  v9_.v13 = 0;
+  v9_.v11 = 0;
+  v9_.v9 = 0;
+  v9_.v10 = 0;
   nn_os_SdkMutexType_Unlock_plt(a1 + 16);
-  return nn_os_FinalizeEvent_plt(v14);
+  return nn_os_FinalizeEvent_plt(v9_.v14);
 }
 
 __int64 nn_vi2_5e6a80(__int64 a1, unsigned __int64* a2, unsigned __int64* a3)

@@ -230,8 +230,10 @@ __int64 nn_fs_d9e20(void* this_, const char* a2, size_t a3)
   unsigned int v17;
   __int64 v18;
   __int64 v19;
-  _QWORD v20[2];
-  __int64 v21;
+  struct {
+    _QWORD v20[2];
+    __int64 v21;
+  } v20_;
 
   v6 = nn_fs_detail_IsEnabledAccessLog_plt_85aec0(1);
   if ((v6 & 1) == 0) {
@@ -243,18 +245,19 @@ __int64 nn_fs_d9e20(void* this_, const char* a2, size_t a3)
       v11 = 3104258;
       goto LABEL_11;
     }
-    v21 = 0;
-    v20[0] = 0;
-    v20[1] = 0;
-    v17 = nn_fs_da290(&v21, (__int64)v20);
-    v18 = v21;
+    v20_.v21 = 0;
+    v20_.v20[0] = 0;
+    v20_.v20[1] = 0;
+    v17 = nn_fs_da290(&v20_.v21, (__int64)v20_.v20);
+    v18 = v20_.v21;
     if (v17 == 0) {
       v19 = 0;
-      v17 = nn_fs_RomFsFileSystem_GetRequiredWorkingMemorySize_plt(&v19, v21);
+      v17 = nn_fs_RomFsFileSystem_GetRequiredWorkingMemorySize_plt(&v19,
+                                                                   v20_.v21);
       if (v17 == 0) {
         if (v19 == 0) {
           v11 = 2191362;
-          v21 = 0;
+          v20_.v21 = 0;
           if (v18 == 0) {
           LABEL_24:
             if (v11 == 0) {
@@ -267,8 +270,8 @@ __int64 nn_fs_d9e20(void* this_, const char* a2, size_t a3)
               if ((nn_fs_detail_IsAbortNeeded_plt(v11) & 1) != 0) {
                 nn_fs_detail_LogResultErrorMessage_plt(
                     v11, "MountDevelopmentStorage");
-                LODWORD(v20[0]) = v11;
-                nn_diag_detail_AbortImpl_plt_858db0(v20);
+                LODWORD(v20_.v20[0]) = v11;
+                nn_diag_detail_AbortImpl_plt_858db0(v20_.v20);
               }
               return v11;
             }
@@ -278,12 +281,12 @@ __int64 nn_fs_d9e20(void* this_, const char* a2, size_t a3)
           (*(void (**)(__int64))(*(_QWORD*)v18 + 8LL))(v18);
           goto LABEL_24;
         }
-        v17 = nn_fs_detail_MountRomOnFileImpl_plt(this_, &v21, a2, a3);
-        v18 = v21;
+        v17 = nn_fs_detail_MountRomOnFileImpl_plt(this_, &v20_.v21, a2, a3);
+        v18 = v20_.v21;
       }
     }
     v11 = v17;
-    v21 = 0;
+    v20_.v21 = 0;
     if (v18 == 0) {
       goto LABEL_24;
     }
@@ -296,30 +299,30 @@ __int64 nn_fs_d9e20(void* this_, const char* a2, size_t a3)
     goto LABEL_10;
   }
   if (a2 != nullptr) {
-    v21 = 0;
-    v20[0] = 0;
-    v20[1] = 0;
-    v8 = nn_fs_da290(&v21, (__int64)v20);
-    v12 = v21;
+    v20_.v21 = 0;
+    v20_.v20[0] = 0;
+    v20_.v20[1] = 0;
+    v8 = nn_fs_da290(&v20_.v21, (__int64)v20_.v20);
+    v12 = v20_.v21;
     if ((_DWORD)v8 != 0 ||
         (v19 = 0,
          (_DWORD)(v8 = nn_fs_RomFsFileSystem_GetRequiredWorkingMemorySize_plt(
-                      &v19, v21)) != 0)) {
+                      &v19, v20_.v21)) != 0)) {
     LABEL_8:
       v11 = v8;
-      v21 = 0;
+      v20_.v21 = 0;
       if (v12 == 0) {
         goto LABEL_10;
       }
       goto LABEL_9;
     }
     if (v19 != 0) {
-      v8 = nn_fs_detail_MountRomOnFileImpl_plt(this_, &v21, a2, a3);
-      v12 = v21;
+      v8 = nn_fs_detail_MountRomOnFileImpl_plt(this_, &v20_.v21, a2, a3);
+      v12 = v20_.v21;
       goto LABEL_8;
     }
     v11 = 2191362;
-    v21 = 0;
+    v20_.v21 = 0;
     if (v12 != 0) {
     LABEL_9:
       v8 = (*(__int64 (**)(__int64))(*(_QWORD*)v12 + 8LL))(v12);

@@ -4411,8 +4411,8 @@ bool cuda_driver_misc_helpers_78750(__int64 a1)
 {
   int v3;
 
-  if ((*(unsigned int (**)(void*))(*(_QWORD*)(a1 + 64) + 21288LL))((void*)a1) !=
-      0) {
+  if ((*(unsigned int (**)(void*, bool))(*(_QWORD*)(a1 + 64) + 21288LL))(
+          (void*)a1, true) != 0) {
     return true;
   }
   if ((unsigned __int8)CudaDriverRoutine_9ad90(*(_QWORD*)(a1 + 64)) == 0) {
@@ -4427,8 +4427,8 @@ bool cuda_driver_misc_helpers_787e0(__int64 a1)
 {
   int v3;
 
-  if ((*(unsigned int (**)(void*))(*(_QWORD*)(a1 + 64) + 21288LL))((void*)a1) !=
-      0) {
+  if ((*(unsigned int (**)(void*, bool))(*(_QWORD*)(a1 + 64) + 21288LL))(
+          (void*)a1, false) != 0) {
     return true;
   }
   if ((unsigned __int8)CudaDriverRoutine_9ad90(*(_QWORD*)(a1 + 64)) == 0) {
@@ -4479,8 +4479,10 @@ __int64 cuda_driver_misc_helpers_78990(__int64 a1, __int64 a2)
   __int64 v11;
   __int64 v12;
   int v13;
-  int v14;
-  __int64 v15;
+  struct {
+    int v14;
+    __int64 v15;
+  } v14_;
 
   if (*(_QWORD*)(a1 + 16560) != 0) {
     CudaDriverRoutine_7f130();
@@ -4488,13 +4490,13 @@ __int64 cuda_driver_misc_helpers_78990(__int64 a1, __int64 a2)
   }
   if ((CudaDriverData_1432630 & 1) == 0) {
     v5 = a2;
-    result = CudaDriverRoutine_6bce0(&v14);
+    result = CudaDriverRoutine_6bce0(&v14_.v14);
     if ((_DWORD)result != 0) {
       return result;
     }
-    v15 = v5;
-    v14 |= 1u;
-    result = CudaDriverRoutine_19b120(&v14);
+    v14_.v15 = v5;
+    v14_.v14 |= 1u;
+    result = CudaDriverRoutine_19b120(&v14_.v14);
     if ((_DWORD)result != 23 && (_DWORD)result != 0) {
       return result;
     }

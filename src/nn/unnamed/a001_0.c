@@ -53,22 +53,24 @@ __int64 SdkHr_61b980(__int64 a1, __int64 a2)
   char v4;
   __int64 result;
   unsigned int v6;
-  __int64 v7;
-  char v8;
-  int v9;
-  char v10;
+  struct {
+    __int64 v7;
+    char v8;
+    int v9;
+    char v10;
+  } v7_;
 
-  *(struct PseudoSret*)(&v7) = SdkRoutine_61cee0(a1);
-  if ((v7 & 1) == 0) {
-    return HIDWORD(v7);
+  *(struct PseudoSret*)(&v7_.v7) = SdkRoutine_61cee0(a1);
+  if ((v7_.v7 & 1) == 0) {
+    return HIDWORD(v7_.v7);
   }
-  v4 = BYTE4(v7);
-  v3 = v8;
+  v4 = BYTE4(v7_.v7);
+  v3 = v7_.v8;
   result = 0;
   v6 = *(_DWORD*)(a2 + 48) & 0xFFFFFF00;
   *(_QWORD*)(a2 + 52) = 0;
   *(_DWORD*)(a2 + 48) = v6 & 0xF000FF00 | v3 & 3 | (4 * (v4 & 3)) & 0xF |
-                        (16 * (v10 & 3)) & 0x3F | ((v9 & 3) << 6);
+                        (16 * (v7_.v10 & 3)) & 0x3F | ((v7_.v9 & 3) << 6);
   return result;
 }
 
@@ -542,9 +544,11 @@ __int64 SdkHr_69dc00(__int64 a1, unsigned __int64 a2, __int64 a3)
   __int64 v41;
   __int64 v42;
   int v43;
-  __int64 v44;
-  __int64 v45;
-  int v46;
+  struct {
+    __int64 v44;
+    __int64 v45;
+    int v46;
+  } v44_;
   int32x2_t v47;
   _DWORD v48[8];
 
@@ -711,16 +715,16 @@ __int64 SdkHr_69dc00(__int64 a1, unsigned __int64 a2, __int64 a3)
   if ((v38 & 1) == 0) {
     return 0;
   }
-  SdkRoutine_856130(&v44, v48, v39);
-  v40 = HIDWORD(v44);
-  if (v16 + HIDWORD(v44) == 0) {
+  SdkRoutine_856130(&v44_.v44, v48, v39);
+  v40 = HIDWORD(v44_.v44);
+  if (v16 + HIDWORD(v44_.v44) == 0) {
     return 0;
   }
-  v41 = v45;
+  v41 = v44_.v45;
   *(_DWORD*)(a3 + 12) = 0;
   *(_DWORD*)(a3 + 16) = v40;
   v42 = -v16 - v40;
-  v43 = v46;
+  v43 = v44_.v46;
   *(_QWORD*)a3 = v42;
   *(_QWORD*)(a3 + 36) = v41;
   *(_DWORD*)(a3 + 8) = v43;

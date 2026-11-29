@@ -2617,17 +2617,19 @@ __int64 (*nandroid_MatroskaExtractor_Sniff(__int64 a1, _DWORD* a2))()
   __int64 (*v3)();
   _QWORD v5[2];
   _QWORD v6[7];
-  _QWORD v7[2];
-  __int64 v8;
+  struct {
+    _QWORD v7[2];
+    __int64 v8;
+  } v7_;
 
   memset(v6, 0, sizeof(v6));
   v5[0] = SdkData_e88720 + 16;
   v5[1] = a1;
-  v7[0] = SdkData_e88678 + 16;
-  v7[1] = v5;
+  v7_.v7[0] = SdkData_e88678 + 16;
+  v7_.v7[1] = v5;
   mkvparser_EBMLHeader_EBMLHeader_plt(v6);
-  v8 = 0;
-  if (mkvparser_EBMLHeader_Parse_plt(v6, v7, &v8) < 0) {
+  v7_.v8 = 0;
+  if (mkvparser_EBMLHeader_Parse_plt(v6, v7_.v7, &v7_.v8) < 0) {
     v3 = nullptr;
   }
   else {
@@ -2981,17 +2983,19 @@ __int64 MatroskaExtractor_4e6ca0(__int64* a1, _QWORD* a2, unsigned int a3,
   __int64 v4;
   __int64 (*v6)(__int64*, __int64*, _QWORD*);
   __int64 result;
-  _QWORD v9[2];
-  __int64 v10;
+  struct {
+    _QWORD v9[2];
+    __int64 v10;
+  } v9_;
 
   v4 = *a1;
-  v9[1] = a4;
-  v9[0] = a3;
+  v9_.v9[1] = a4;
+  v9_.v9[0] = a3;
   v6 = *(__int64 (**)(__int64*, __int64*, _QWORD*))(v4 + 40);
-  v10 = 0;
-  result = v6(a1, &v10, v9);
-  if ((_DWORD)result == 0 && v10 != 0) {
-    *a2 = *(__int64*)((char*)((__int64*)0x4LL) + v10 + 4);
+  v9_.v10 = 0;
+  result = v6(a1, &v9_.v10, v9_.v9);
+  if ((_DWORD)result == 0 && v9_.v10 != 0) {
+    *a2 = *(__int64*)((char*)((__int64*)0x4LL) + v9_.v10 + 4);
   }
   return result;
 }

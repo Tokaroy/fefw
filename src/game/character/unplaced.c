@@ -2293,18 +2293,20 @@ game_character_111a1c0(PSEUDO_X8 x8_, __int64 a1, int8x16_t* a2)
   __int64 a3 = (__int64)PSEUDO_X8_VALUE(x8_);
   __int64 v3;
   __int64 v5;
-  __int128 v6;
-  __int64 v7;
-  __int64 v8;
+  struct {
+    __int128 v6;
+    __int64 v7;
+    __int64 v8;
+  } v6_;
 
   v3 = *(_QWORD*)(a1 + 8);
-  v7 = 0;
-  v8 = 0;
-  v6 = (__typeof__(v6)){0};
-  GameRoutine_109ded0(&v6, a2, v3);
-  *(_OWORD*)a3 = v6;
-  v5 = v8;
-  *(_QWORD*)(a3 + 16) = v7;
+  v6_.v7 = 0;
+  v6_.v8 = 0;
+  v6_.v6 = (__typeof__(v6_.v6)){0};
+  GameRoutine_109ded0(&v6_.v6, a2, v3);
+  *(_OWORD*)a3 = v6_.v6;
+  v5 = v6_.v8;
+  *(_QWORD*)(a3 + 16) = v6_.v7;
   *(_QWORD*)(a3 + 24) = v5;
 }
 

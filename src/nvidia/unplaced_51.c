@@ -895,7 +895,8 @@ __int64 nvidia_99530(__int64 a1)
 
 bool nvidia_bbe30(__int64 a1)
 {
-  return (*((_BYTE*)&CudaDriverRoutine_4460 + (_QWORD)CudaDriverData_1422118) &
+  return (*((_BYTE*)&CudaDriverRoutine_4460 + (_QWORD)CudaDriverData_1422118 +
+            1) &
           4) != 0 &&
          *(_QWORD*)(a1 + 1056) == 0 &&
          (*(_WORD*)(*(_QWORD*)(a1 + 32) + 36LL) & 1) == 0;

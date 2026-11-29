@@ -34,8 +34,10 @@ __int64 gs_sdk_misc_476f10(__int64* a1, unsigned __int64* a2, unsigned int a3)
   __int64 v28;
   unsigned __int64 v29;
   unsigned __int64 v30;
-  _QWORD v31[2];
-  unsigned __int64 v32;
+  struct {
+    _QWORD v31[2];
+    unsigned __int64 v32;
+  } v31_;
   unsigned __int64 v33;
   unsigned __int64 v34;
   unsigned __int64 v35;
@@ -70,18 +72,18 @@ __int64 gs_sdk_misc_476f10(__int64* a1, unsigned __int64* a2, unsigned int a3)
   v37 = v9;
   v10 = a2[1];
   v11 = a2[2];
-  v31[0] = v3;
-  v31[1] = v10;
-  v32 = v11;
+  v31_.v31[0] = v3;
+  v31_.v31[1] = v10;
+  v31_.v32 = v11;
   v33 = v8;
   if (a3 == 0) {
     v14 = 0;
-    v16 = (unsigned __int8)v32;
+    v16 = (unsigned __int8)v31_.v32;
     v18 = v34;
     v17 = v35;
     v19 = v36;
     v20 = (unsigned __int8)v37;
-    if ((_BYTE)v32 == 0) {
+    if ((_BYTE)v31_.v32 == 0) {
       goto LABEL_15;
     }
   LABEL_9:
@@ -122,18 +124,18 @@ __int64 gs_sdk_misc_476f10(__int64* a1, unsigned __int64* a2, unsigned int a3)
   }
   v12 = a1;
   v39 = 0;
-  v5 = SdkRoutine_4772e0(&v39, v38, v31, a3);
+  v5 = SdkRoutine_4772e0(&v39, v38, v31_.v31, a3);
   if (v5 != 0) {
     return v5;
   }
   v14 = v39;
   a1 = v12;
-  v16 = (unsigned __int8)v32;
+  v16 = (unsigned __int8)v31_.v32;
   v18 = v34;
   v17 = v35;
   v19 = v36;
   v20 = (unsigned __int8)v37;
-  if ((_BYTE)v32 != 0) {
+  if ((_BYTE)v31_.v32 != 0) {
     goto LABEL_9;
   }
 LABEL_15:

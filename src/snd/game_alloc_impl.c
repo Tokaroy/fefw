@@ -166,8 +166,10 @@ __int64 GameAlloc_e2400(__int64 a1, __int64 a2, __int64 a3)
   __int64 v16;
   __int64 v18;
   __int64 v19;
-  _QWORD v20[2];
-  char* v21;
+  struct {
+    _QWORD v20[2];
+    char* v21;
+  } v20_;
 
   nn_os_LockMutex(a1 + 416);
   v6 = *(_QWORD*)(a1 + 8);
@@ -181,23 +183,23 @@ __int64 GameAlloc_e2400(__int64 a1, __int64 a2, __int64 a3)
     v7 = *(_QWORD*)(*(_QWORD*)v6 + 40LL);
     while (v8 != v7) {
       (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, void*))(
-          **(_QWORD**)v8 + 32LL))((void*)v20, (void*)*(_QWORD**)v8);
+          **(_QWORD**)v8 + 32LL))((void*)v20_.v20, (void*)*(_QWORD**)v8);
       v9 = strlen(a2);
-      v11 = v20[0];
-      v12 = LOBYTE(v20[0]) >> 1;
-      if ((v20[0] & 1) != 0) {
-        v12 = v20[1];
+      v11 = v20_.v20[0];
+      v12 = LOBYTE(v20_.v20[0]) >> 1;
+      if ((v20_.v20[0] & 1) != 0) {
+        v12 = v20_.v20[1];
       }
       if (v9 == v12) {
         v13 = v9;
         if (v9 == -1) {
           GameRoutine_a36650();
         }
-        if ((v20[0] & 1) != 0) {
-          v14 = v21;
+        if ((v20_.v20[0] & 1) != 0) {
+          v14 = v20_.v21;
         }
         else {
-          v14 = (char*)v20 + 1;
+          v14 = (char*)v20_.v20 + 1;
         }
         v15 = memcmp(v14, a2, v13) == 0;
         if ((v11 & 1) == 0) {
@@ -210,12 +212,12 @@ __int64 GameAlloc_e2400(__int64 a1, __int64 a2, __int64 a3)
       }
       else {
         v15 = false;
-        if ((v20[0] & 1) == 0) {
+        if ((v20_.v20[0] & 1) == 0) {
           goto LABEL_18;
         }
       }
       (*(void (**)(_QWORD, char*))(**(_QWORD**)snd_g_memory_ptr[0] + 24LL))(
-          *snd_g_memory_ptr[0], v21);
+          *snd_g_memory_ptr[0], v20_.v21);
       if (v15) {
       LABEL_19:
         *(_BYTE*)(*(_QWORD*)v8 + 149LL) = 1;

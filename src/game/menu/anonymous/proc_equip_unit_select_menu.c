@@ -2202,9 +2202,11 @@ bool ProcEquipUnitSelectMenu_17ae020(__int64 a1, __int64 a2, char a3)
     _QWORD v19[4];
     _QWORD* v20;
   } v19_;
-  __int64 v21;
-  int v22;
-  __int64 v23;
+  struct __attribute__((packed, aligned(8))) {
+    __int64 v21;
+    int v22;
+    __int64 v23;
+  } v21_;
   struct {
     _QWORD v24[4];
     _QWORD* v25;
@@ -2258,16 +2260,16 @@ bool ProcEquipUnitSelectMenu_17ae020(__int64 a1, __int64 a2, char a3)
             (*(void (**)(_QWORD*))(*v8 + v14))(v8);
           LABEL_17:
             v15 = *(_BYTE*)(a1 + 1392);
-            v21 = a2;
-            v22 = 1;
+            v21_.v21 = a2;
+            v21_.v22 = 1;
             v19_.v20 = v19_.v19;
-            v23 = 0x42280000C1600000LL;
+            v21_.v23 = 0x42280000C1600000LL;
             v24_.v24[0] = GameData_20d22a8;
             v24_.v24[1] = a1;
             v24_.v25 = v24_.v24;
             v19_.v19[0] = GameData_20d23a8;
             v19_.v19[1] = a1;
-            GameRoutine_17b1d00(a1, v27, &v21, (__int64)v24_.v24,
+            GameRoutine_17b1d00(a1, v27, &v21_.v21, (__int64)v24_.v24,
                                 (__int64)v19_.v19, v26, v15, a3 & 1);
             if (v19_.v20 == v19_.v19) {
               v16 = 32;

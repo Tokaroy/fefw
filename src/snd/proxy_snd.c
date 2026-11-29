@@ -8,7 +8,7 @@ __int64 GameRoutine_a1efd0(__int16*);
 __int64 GameRoutine_a1efe0(_QWORD);
 __int64 GameRoutine_a3a490(_QWORD, _QWORD, _QWORD);
 __int64 __cxa_guard_acquire(_QWORD);
-__int64 __cxa_guard_release(_QWORD, _QWORD, _QWORD, _QWORD);
+__int64 __cxa_guard_release(_QWORD);
 __int64 nn_diag_detail_AbortImpl_1a0a590(_QWORD);
 __int64 nn_os_LockMutex(_QWORD);
 __int64 nn_os_UnlockMutex(_QWORD);
@@ -45,9 +45,10 @@ __int64 ProxySnd_Unknown70(__int64 a1, void (***a2)(_QWORD));
 __attribute__((swiftcall)) void snd_BGM_getFirstHandle(PSEUDO_X8, __int64);
 __int64 Archive_106500(__int64, const char*, unsigned __int8*);
 __int64 GameRoutine_118fd0(_QWORD);
-__int64 GameRoutine_18d7c60(void);
+__attribute__((swiftcall)) void GameRoutine_18d7c60(PSEUDO_X8, __int64, __int64,
+                                                    unsigned __int64);
 __int64 GameRoutine_190240(__int64);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 __int64 fw_text_String_CopyTerminated(__int64*, __int64, unsigned __int64);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
@@ -58,8 +59,9 @@ __int64 snd_Fade_Destroy_Fade(_QWORD*);
 __int64 snd_Fade_Fade_10cc10(__int64, __int64);
 __int64 snd_Voice_finish(_BYTE*);
 __int64 snd_Voice_getBufferLabel(_QWORD);
-__int64 snd_Voice_setArchiveName(__int64);
+__int64 snd_Voice_setArchiveName(__int64, __int64);
 __int64 snd_Voice_setLabel_alt1(__int64) __asm__("snd_Voice_setLabel");
+__int64 snd_Voice_setLabel_alt3(__int64, __int64) __asm__("snd_Voice_setLabel");
 __int64 snd_data_findFadeData(_DWORD*);
 __int64 snd_fnd_WeakHandle_get_alt1(__int64) __asm__("snd_fnd_WeakHandle_get");
 __int64 strlen(_QWORD);
@@ -143,6 +145,11 @@ __int64 ProxySnd_Unknown69(__int64 a1, __int64 a2, int a3);
 __int64 snd_isLoaded(unsigned __int8*);
 __int64 strstr(const char*, const char*);
 __int64 ProxySnd_Unknown55(__int64 a1, _QWORD* a2);
+extern char GameData_1a9f09e;
+extern _UNKNOWN* GameData_1f50948;
+__int64 GameRoutine_a1b7a0();
+__int64 GameRoutine_a1b880();
+__int64 GameRoutine_a1b960();
 __attribute__((swiftcall)) void
 
 ProxySnd_Unknown23(PSEUDO_X8 x8_, __int64 unused_int0, __int64* a1)
@@ -155,7 +162,10 @@ ProxySnd_Unknown23(PSEUDO_X8 x8_, __int64 unused_int0, __int64* a1)
 
   result = *(_QWORD*)(snd_g_fileIndex + 4752);
   if (result != 0) {
-    GameRoutine_18d7c60();
+    GameRoutine_18d7c60(
+        (void*)a2, result, (*(_BYTE*)a1 & 1) != 0 ? a1[2] : (__int64)a1 + 1,
+        (*(_BYTE*)a1 & 1) != 0 ? (unsigned __int64)a1[1]
+                               : (unsigned __int64)(*(_BYTE*)a1 >> 1));
     return;
   }
   v3 = *a1;
@@ -187,6 +197,9 @@ __int64 ProxySnd_Unknown52(__int64 a1, __int64 a2, _BYTE* a3)
     char v14;
     char v15;
     char v16;
+    // The label is copied in after the prefix, the original buffer is 256
+    // bytes.
+    char gap5_[251];
   } v13_;
 
   if (*a3 != 86 || a3[1] != 95) {
@@ -294,10 +307,12 @@ __int64 ProxySnd_Unknown53(__int64 a1, _QWORD* a2, _BYTE* a3)
     _QWORD v57[2];
     __int64* v58;
   } v57_;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v59;
     __int64 v60;
     __int64* v61;
+    char gap24_[176];
   } v59_;
   struct {
     __int64 v62;
@@ -567,13 +582,13 @@ LABEL_52:
           v55 = Archive_106500(v54, "sound", v51);
           if (v55 != 0) {
             v56 = v55;
-            snd_Voice_setArchiveName((__int64)a2);
+            snd_Voice_setArchiveName((__int64)a2, (__int64)v51);
             snd_Voice_setLabel_alt1((__int64)a2);
             if (((*(__int64 (**)(__int64, _QWORD))(*(_QWORD*)*v52 + 264LL))(
                      *v52, *(_QWORD*)(v56 + 8)) &
                  1) == 0) {
-              snd_Voice_setArchiveName((__int64)a2);
-              snd_Voice_setLabel_alt1((__int64)a2);
+              snd_Voice_setArchiveName((__int64)a2, (__int64)&GameData_1a9f09e);
+              snd_Voice_setLabel_alt3((__int64)a2, (__int64)v51);
             }
           }
         }
@@ -652,10 +667,12 @@ __int64 ProxySnd_Unknown54(__int64 a1, _QWORD* a2)
   __int64 v39;
   bool v41;
   __int64 v42;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v44;
     __int64 v45;
     unsigned __int16* v46;
+    char gap24_[176];
   } v44_;
   struct {
     _QWORD v47[2];
@@ -1466,7 +1483,8 @@ __int64 ProxySnd_a1f040()
   GameData_21fa808 = (__int64)GameData_1fbda18;
   nn_os_InitializeMutex(&GameData_21fa828, 1, 0);
   GameData_21fa848 = 0;
-  GameRoutine_2b0();
+  GameRoutine_2b0((__int64)GameRoutine_a1b7a0, (__int64)&GameData_21fa800,
+                  (__int64)&GameData_1f50948);
   GameData_21fa878 = 0;
   GameData_21fa850 = (__int64)GameData_1fbda48;
   GameData_21fa858 = (__int64)GameData_1fbda78;
@@ -1478,7 +1496,8 @@ __int64 ProxySnd_a1f040()
   GameData_21fa870 = 0;
   nn_os_InitializeMutex(&GameData_21fa878, 1, 0);
   GameData_21fa898 = 0;
-  GameRoutine_2b0();
+  GameRoutine_2b0((__int64)GameRoutine_a1b880, (__int64)&GameData_21fa850,
+                  (__int64)&GameData_1f50948);
   GameData_21fa8c8 = 0;
   GameData_21fa8a0 = (__int64)GameData_1fbdaa8;
   GameData_21fa8a8 = (__int64)GameData_1fbdad8;
@@ -1490,7 +1509,9 @@ __int64 ProxySnd_a1f040()
   GameData_21fa8c0 = 0;
   nn_os_InitializeMutex(&GameData_21fa8c8, 1, 0);
   GameData_21fa8e8 = 0;
-  result = GameRoutine_2b0();
+  result =
+      GameRoutine_2b0((__int64)GameRoutine_a1b960, (__int64)&GameData_21fa8a0,
+                      (__int64)&GameData_1f50948);
   GameData_21fa8f0 = 0;
   GameData_21fa8f8 = 0;
   return result;

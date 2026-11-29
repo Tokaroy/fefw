@@ -70,8 +70,8 @@ __int64 ui_LayoutAccessor_IsPaneVisible_alt1(__int64*, __int64) __asm__(
     "ui_LayoutAccessor_IsPaneVisible");
 __int64 ui_LayoutAccessor_SetPaneVisible_alt1(
     __int64 result, __int64, char) __asm__("ui_LayoutAccessor_SetPaneVisible");
-char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 int __cxa_guard_acquire_alt1(__int64) __asm__("__cxa_guard_acquire");
 void GameRoutine_156c5d0_alt1(__int64, __int64,
                               char) __asm__("GameRoutine_156c5d0");
@@ -196,7 +196,7 @@ _QWORD* StatusClass_189ce00(__int64* a1)
       v22_.v37 = 8;
       v22_.v23 = -65529;
       v22_.v24 = -65528;
-      v6 = GameRoutine_a4dbe0_alt1(v5, "MID_Sys_ValueEmptyLong", 0);
+      v6 = GameRoutine_a4dbe0_alt1(v5, "MID_Sys_ValueEmptyLong", 0, v22_.v22);
       GameRoutine_156c5d0_alt1((__int64)v2, (__int64)v6, 0);
     }
   }
@@ -422,7 +422,8 @@ __int64 StatusClass_189d120(__int64* a1, _QWORD* a2, char a3, char a4, char a5,
         v86_.v104 = 8;
         v86_.v90 = -65529;
         v86_.v91 = -65528;
-        v18 = (__int64)GameRoutine_a4dbe0_alt1(v17, "MID_Sys_Unknown", 0);
+        v18 = (__int64)GameRoutine_a4dbe0_alt1(v17, "MID_Sys_Unknown", 0,
+                                               &v86_.v86);
       }
       else {
         v18 = game_Unit_GetJobName(a2);
@@ -941,16 +942,16 @@ __int64 StatusClass_189ddb0(__int64* a1, unsigned __int8 a2, char a3)
   __int64 v26;
   const char* v27;
   __int64 result;
-  const char* v29;
   struct {
+    const char* v29;
     __int64 v30;
     __int64 v31;
-  } v30_;
+  } v29_;
 
   v5 = a2 & (unsigned __int8)~a3 & 1;
-  v29 = "State";
-  v30_.v30 = 5;
-  v6 = Element_1886290_alt1((__int64)a1, &v29);
+  v29_.v29 = "State";
+  v29_.v30 = 5;
+  v6 = Element_1886290_alt1((__int64)a1, &v29_.v29);
   if (v6 != nullptr) {
     *((_BYTE*)v6 + 88) = v6[11] & 0xFE | a2 & 1;
   }
@@ -963,27 +964,27 @@ __int64 StatusClass_189ddb0(__int64* a1, unsigned __int8 a2, char a3)
       if (v9 != 0) {
         *(_BYTE*)(v9 + 1109) = v5;
         if (v5 != 0) {
-          v11 = &v30_.v30;
-          *(_DWORD*)((char*)&v29 + 1) = *(_DWORD*)"Disable";
-          HIDWORD(v29) = *(_DWORD*)"able";
+          v11 = &v29_.v30;
+          *(_DWORD*)((char*)&v29_.v29 + 1) = *(_DWORD*)"Disable";
+          HIDWORD(v29_.v29) = *(_DWORD*)"able";
           v12 = 14;
         }
         else {
-          v11 = (__int64*)((char*)&v29 + 7);
-          *(_WORD*)((char*)&v29 + 5) = *(_WORD*)"le";
+          v11 = (__int64*)((char*)&v29_.v29 + 7);
+          *(_WORD*)((char*)&v29_.v29 + 5) = *(_WORD*)"le";
           v12 = 12;
-          *(_DWORD*)((char*)&v29 + 1) = *(_DWORD*)"Enable";
+          *(_DWORD*)((char*)&v29_.v29 + 1) = *(_DWORD*)"Enable";
         }
-        LOBYTE(v29) = v12;
+        LOBYTE(v29_.v29) = v12;
         *(_BYTE*)v11 = 0;
-        LayoutAccessor_1562cf0(v9 + 88, (const char*)&v29 + 1);
-        if (((unsigned __int8)v29 & 1) != 0 && v30_.v31 != 0) {
+        LayoutAccessor_1562cf0(v9 + 88, (const char*)&v29_.v29 + 1);
+        if (((unsigned __int8)v29_.v29 & 1) != 0 && v29_.v31 != 0) {
           v13 = 128;
           if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
             v13 = 56;
           }
           nn_mem_StandardAllocator_Free_alt1(
-              *(_QWORD*)fw_memory_g_heap_manager_ptr + v13, v30_.v31);
+              *(_QWORD*)fw_memory_g_heap_manager_ptr + v13, v29_.v31);
         }
       }
       if (atomic_fetch_add((atomic_ullong* volatile)(v10 + 8),
@@ -1002,27 +1003,27 @@ __int64 StatusClass_189ddb0(__int64* a1, unsigned __int8 a2, char a3)
       if (v16 != 0) {
         *(_BYTE*)(v16 + 1109) = v5;
         if (v5 != 0) {
-          v18 = &v30_.v30;
-          *(_DWORD*)((char*)&v29 + 1) = *(_DWORD*)"Disable";
-          HIDWORD(v29) = *(_DWORD*)"able";
+          v18 = &v29_.v30;
+          *(_DWORD*)((char*)&v29_.v29 + 1) = *(_DWORD*)"Disable";
+          HIDWORD(v29_.v29) = *(_DWORD*)"able";
           v19 = 14;
         }
         else {
-          v18 = (__int64*)((char*)&v29 + 7);
-          *(_WORD*)((char*)&v29 + 5) = *(_WORD*)"le";
+          v18 = (__int64*)((char*)&v29_.v29 + 7);
+          *(_WORD*)((char*)&v29_.v29 + 5) = *(_WORD*)"le";
           v19 = 12;
-          *(_DWORD*)((char*)&v29 + 1) = *(_DWORD*)"Enable";
+          *(_DWORD*)((char*)&v29_.v29 + 1) = *(_DWORD*)"Enable";
         }
-        LOBYTE(v29) = v19;
+        LOBYTE(v29_.v29) = v19;
         *(_BYTE*)v18 = 0;
-        LayoutAccessor_1562cf0(v16 + 88, (const char*)&v29 + 1);
-        if (((unsigned __int8)v29 & 1) != 0 && v30_.v31 != 0) {
+        LayoutAccessor_1562cf0(v16 + 88, (const char*)&v29_.v29 + 1);
+        if (((unsigned __int8)v29_.v29 & 1) != 0 && v29_.v31 != 0) {
           v20 = 128;
           if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
             v20 = 56;
           }
           nn_mem_StandardAllocator_Free_alt1(
-              *(_QWORD*)fw_memory_g_heap_manager_ptr + v20, v30_.v31);
+              *(_QWORD*)fw_memory_g_heap_manager_ptr + v20, v29_.v31);
         }
       }
       if (atomic_fetch_add((atomic_ullong* volatile)(v17 + 8),
@@ -1038,12 +1039,12 @@ __int64 StatusClass_189ddb0(__int64* a1, unsigned __int8 a2, char a3)
   else {
     v21 = "Enable";
   }
-  LayoutAccessor_1560070((void*)(&v29), a1 + 11, "L_IconEfficacy00");
-  if (v30_.v30 != 0) {
-    v22 = std___1___shared_weak_count_lock_alt1(v30_.v30);
-    v23 = v29;
-    if (v30_.v30 != 0) {
-      std___1___shared_weak_count___release_weak_alt1(v30_.v30);
+  LayoutAccessor_1560070((void*)(&v29_.v29), a1 + 11, "L_IconEfficacy00");
+  if (v29_.v30 != 0) {
+    v22 = std___1___shared_weak_count_lock_alt1(v29_.v30);
+    v23 = v29_.v29;
+    if (v29_.v30 != 0) {
+      std___1___shared_weak_count___release_weak_alt1(v29_.v30);
     }
     if (v22 != 0 && v23 != nullptr) {
       LayoutAccessor_1562cf0((__int64)v23, v21);
@@ -1058,12 +1059,12 @@ __int64 StatusClass_189ddb0(__int64* a1, unsigned __int8 a2, char a3)
     }
   }
 LABEL_41:
-  LayoutAccessor_1560070((void*)(&v29), a1 + 11, "L_IconEfficacy01");
-  if (v30_.v30 != 0) {
-    v24 = std___1___shared_weak_count_lock_alt1(v30_.v30);
-    v25 = v29;
-    if (v30_.v30 != 0) {
-      std___1___shared_weak_count___release_weak_alt1(v30_.v30);
+  LayoutAccessor_1560070((void*)(&v29_.v29), a1 + 11, "L_IconEfficacy01");
+  if (v29_.v30 != 0) {
+    v24 = std___1___shared_weak_count_lock_alt1(v29_.v30);
+    v25 = v29_.v29;
+    if (v29_.v30 != 0) {
+      std___1___shared_weak_count___release_weak_alt1(v29_.v30);
     }
     if (v24 != 0 && v25 != nullptr) {
       LayoutAccessor_1562cf0((__int64)v25, v21);
@@ -1078,12 +1079,12 @@ LABEL_41:
     }
   }
 LABEL_50:
-  LayoutAccessor_1560070((void*)(&v29), a1 + 11, "L_IconEfficacy02");
-  if (v30_.v30 != 0) {
-    v26 = std___1___shared_weak_count_lock_alt1(v30_.v30);
-    v27 = v29;
-    if (v30_.v30 != 0) {
-      std___1___shared_weak_count___release_weak_alt1(v30_.v30);
+  LayoutAccessor_1560070((void*)(&v29_.v29), a1 + 11, "L_IconEfficacy02");
+  if (v29_.v30 != 0) {
+    v26 = std___1___shared_weak_count_lock_alt1(v29_.v30);
+    v27 = v29_.v29;
+    if (v29_.v30 != 0) {
+      std___1___shared_weak_count___release_weak_alt1(v29_.v30);
     }
     if (v26 != 0 && v27 != nullptr) {
       LayoutAccessor_1562cf0((__int64)v27, v21);

@@ -238,18 +238,20 @@ nn_err_detail_ContextReaderClientImpl_ListContextDescriptorWithResultForDebug_nn
   __int64 v5;
   __int64 result;
   int v9;
-  _QWORD v10[2];
-  __int64 v11;
+  struct {
+    _QWORD v10[2];
+    __int64 v11;
+  } v10_;
 
   v5 = *a5;
-  v10[0] = a3;
-  v10[1] = a4;
-  v11 = 0;
+  v10_.v10[0] = a3;
+  v10_.v10[1] = a4;
+  v10_.v11 = 0;
   result = (*(__int64 (**)(__int64*, char*, __int64*, _QWORD*))(v5 + 48))(
-      a5, (char*)&v11 + 4, &v11, v10);
+      a5, (char*)&v10_.v11 + 4, &v10_.v11, v10_.v10);
   if ((_DWORD)result == 0) {
-    v9 = v11;
-    *a1 = HIDWORD(v11);
+    v9 = v10_.v11;
+    *a1 = HIDWORD(v10_.v11);
     *a2 = v9;
   }
   return result;

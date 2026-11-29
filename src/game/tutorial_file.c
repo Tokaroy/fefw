@@ -654,9 +654,11 @@ __attribute__((swiftcall)) void TutorialFile_97fb60(PSEUDO_X8 x8_, __int64 a1,
   __int64 v45;
   __int64 v46;
   int v47;
-  __int64* v48;
-  unsigned __int64 v49;
-  unsigned __int64 v50;
+  struct {
+    __int64* v48;
+    unsigned __int64 v49;
+    unsigned __int64 v50;
+  } v48_;
   unsigned __int64 v51;
   int v52;
   int v53;
@@ -744,9 +746,9 @@ __attribute__((swiftcall)) void TutorialFile_97fb60(PSEUDO_X8 x8_, __int64 a1,
       goto LABEL_78;
     }
   LABEL_21:
-    v49 = 0;
-    v50 = 0;
-    v48 = nullptr;
+    v48_.v49 = 0;
+    v48_.v50 = 0;
+    v48_.v48 = nullptr;
     v16 = msg_MessageManager_instance__ptr[0];
     if (*(_WORD*)(a1 + 56) != 0) {
       v17 = 8LL * *(unsigned __int16*)(a1 + 56);
@@ -755,11 +757,11 @@ __attribute__((swiftcall)) void TutorialFile_97fb60(PSEUDO_X8 x8_, __int64 a1,
         v19 = *(_QWORD*)(*(_QWORD*)(a1 + 64) + v18);
         v47 = 0;
         v46 = v19;
-        GameRoutine_7a7e90(&v48, &v46);
+        GameRoutine_7a7e90(&v48_.v48, &v46);
         v18 += 8;
       } while (v17 != v18);
-      v20 = v48;
-      if ((__int64*)v49 != v48) {
+      v20 = v48_.v48;
+      if ((__int64*)v48_.v49 != v48_.v48) {
         v21 = 1;
         v22 = 0;
         do {
@@ -773,16 +775,16 @@ __attribute__((swiftcall)) void TutorialFile_97fb60(PSEUDO_X8 x8_, __int64 a1,
             GameRoutine_60a020(v24 + 24LL * v25 + 14704, v23);
           }
           else {
-            Manager_a51e10(v24 + 14704, (unsigned int)v22, LODWORD(v48[v21]),
-                           0);
+            Manager_a51e10(v24 + 14704, (unsigned int)v22,
+                           LODWORD(v48_.v48[v21]), 0);
           }
-          v20 = v48;
+          v20 = v48_.v48;
           ++v22;
           v21 += 2;
-        } while (v22 < (__int64)(v49 - (_QWORD)v48) >> 4);
+        } while (v22 < (__int64)(v48_.v49 - (_QWORD)v48_.v48) >> 4);
       }
       if (v20 != nullptr) {
-        v49 = (unsigned __int64)v20;
+        v48_.v49 = (unsigned __int64)v20;
         v26 = 128;
         if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
           v26 = 56;
@@ -805,14 +807,14 @@ __attribute__((swiftcall)) void TutorialFile_97fb60(PSEUDO_X8 x8_, __int64 a1,
     v63 = -1;
     v64 = -1;
     v65 = -1;
-    v48 = GameData_212e348 + 2;
-    v49 = 0xFFFF0001FFFF0000LL;
-    v50 = 0xFFFF0004FFFF0002LL;
+    v48_.v48 = GameData_212e348 + 2;
+    v48_.v49 = 0xFFFF0001FFFF0000LL;
+    v48_.v50 = 0xFFFF0004FFFF0002LL;
     v51 = 0xFFFF0006FFFF0005LL;
     v66 = 8;
     v52 = -65529;
     v53 = -65528;
-    v29 = GameRoutine_a4dbe0(v27, v28, 0, &v48);
+    v29 = GameRoutine_a4dbe0(v27, v28, 0, &v48_.v48);
     v30 = (char*)v29;
     goto LABEL_80;
   }

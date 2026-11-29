@@ -1139,9 +1139,11 @@ double nvidia_bf9f0(__int64 a1, __int64* a2)
     int v37;
     int v38;
   } v30_;
-  __int64 v39;
-  int v40;
-  int v41;
+  struct {
+    __int64 v39;
+    int v40;
+    int v41;
+  } v39_;
   __int128 v42;
   __int128 v43;
   __int64 v44;
@@ -1180,25 +1182,25 @@ double nvidia_bf9f0(__int64 a1, __int64* a2)
   CudaDriverData_14324a0(v45_.v45);
   if (DWORDn(v45_.v45[0], sizeof(v45_.v45[0]) / 4 - 1) == 0 && v30_.v31 != 0) {
     *(_QWORD*)(a1 + 40) = v30_.v31;
-    if ((v30_.v35 | v41) != 0) {
+    if ((v30_.v35 | v39_.v41) != 0) {
       goto LABEL_35;
     }
     if ((*(_BYTE*)(a1 + 32) & 8) != 0) {
       v11 = (char*)&CudaDriverData_1132d00;
       v13 = 76;
-      while (*((_DWORD*)v11 - 15) != v40 || (*(v11 - 40) & 4) == 0) {
-        if (*((_DWORD*)v11 - 6) == v40 && (*(v11 - 4) & 4) != 0) {
+      while (*((_DWORD*)v11 - 15) != v39_.v40 || (*(v11 - 40) & 4) == 0) {
+        if (*((_DWORD*)v11 - 6) == v39_.v40 && (*(v11 - 4) & 4) != 0) {
         LABEL_37:
           v11 -= 36;
           goto LABEL_38;
         }
-        if (*((_DWORD*)v11 + 3) == v40 && (v11[32] & 4) != 0) {
+        if (*((_DWORD*)v11 + 3) == v39_.v40 && (v11[32] & 4) != 0) {
           goto LABEL_38;
         }
         if (v13 == 0) {
           goto LABEL_35;
         }
-        if (*((_DWORD*)v11 + 12) == v40 && (v11[68] & 4) != 0) {
+        if (*((_DWORD*)v11 + 12) == v39_.v40 && (v11[68] & 4) != 0) {
         LABEL_34:
           v11 += 36;
           goto LABEL_38;
@@ -1210,17 +1212,17 @@ double nvidia_bf9f0(__int64 a1, __int64* a2)
     else {
       v11 = (char*)&CudaDriverData_1132d00;
       v12 = 76;
-      while (*((_DWORD*)v11 - 15) != v40 || (*(v11 - 40) & 1) == 0) {
-        if (*((_DWORD*)v11 - 6) == v40 && (*(v11 - 4) & 1) != 0) {
+      while (*((_DWORD*)v11 - 15) != v39_.v40 || (*(v11 - 40) & 1) == 0) {
+        if (*((_DWORD*)v11 - 6) == v39_.v40 && (*(v11 - 4) & 1) != 0) {
           goto LABEL_37;
         }
-        if (*((_DWORD*)v11 + 3) == v40 && (v11[32] & 1) != 0) {
+        if (*((_DWORD*)v11 + 3) == v39_.v40 && (v11[32] & 1) != 0) {
           goto LABEL_38;
         }
         if (v12 == 0) {
           goto LABEL_35;
         }
-        if (*((_DWORD*)v11 + 12) == v40 && (v11[68] & 1) != 0) {
+        if (*((_DWORD*)v11 + 12) == v39_.v40 && (v11[68] & 1) != 0) {
           goto LABEL_34;
         }
         v12 -= 4;
@@ -1254,7 +1256,7 @@ double nvidia_bf9f0(__int64 a1, __int64* a2)
     v22 = v18 - v21 + 1;
     *(_DWORD*)(a1 + 124) = v18;
     *(_DWORD*)(a1 + 128) = v22;
-    memcpy_plt(a1 + 176, (__int64)&v39, 40LL * v22),
+    memcpy_plt(a1 + 176, (__int64)&v39_.v39, 40LL * v22),
         result =
             COERCE_AS(__typeof__(result), PSEUDO_REGISTER(double, "d0", "=w"));
     v23 = *(_DWORD*)(a1 + 16);

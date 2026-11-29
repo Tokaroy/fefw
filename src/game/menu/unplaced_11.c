@@ -2455,10 +2455,13 @@ void game_menu_16df380(__int64 a1)
   float v31;
   float v32;
   int v33;
+  __int64 v34;
 
   v4 = COERCE_AS(__typeof__(v4), PSEUDO_REGISTER(float, "s0", "=w"));
   v2 = *(unsigned __int8*)(a1 + 360);
-  if (v2 != ((*(__int64 (**)(__int64))(*(_QWORD*)a1 + 984LL))(a1) & 1)) {
+  v34 = (*(__int64 (**)(__int64))(*(_QWORD*)a1 + 984LL))(a1),
+  v4 = COERCE_AS(__typeof__(v4), PSEUDO_REGISTER(float, "s0", "=w"));
+  if (v2 != (v34 & 1)) {
     v5 = (*(__int64 (**)(__int64))(*(_QWORD*)a1 + 984LL))(a1),
     v4 = COERCE_AS(__typeof__(v4), PSEUDO_REGISTER(float, "s0", "=w"));
     *(_BYTE*)(a1 + 360) = v5 & 1;
@@ -2614,8 +2617,10 @@ __int64 game_menu_16ec3d0(__int64 a1, __int64 a2)
   __int64* v20;
   __int64 v21;
   int v23;
-  __int64 v24;
-  __int64 v25;
+  struct {
+    __int64 v24;
+    __int64 v25;
+  } v24_;
 
   v4 = *(_QWORD*)(a2 + 8);
   if (v4 == 0) {
@@ -2686,11 +2691,11 @@ LABEL_23:
   v19 = *((float*)&v9 + 1) + -44.0f;
   v5 = fw_memory_HeapManager_Allocate_alt1(
       *(_QWORD*)fw_memory_g_heap_manager_ptr, 1136, 16, 0);
-  v24 = 0;
-  v25 = 0;
-  game_menu_16dcd30(v5, (__int64)"SubMenu", &v24, 0);
+  v24_.v24 = 0;
+  v24_.v25 = 0;
+  game_menu_16dcd30(v5, (__int64)"SubMenu", &v24_.v24, 0);
   v20 = GameData_212d6a8;
-  v21 = v25;
+  v21 = v24_.v25;
   *(_QWORD*)v5 = GameData_212d6a8 + 2;
   *(_QWORD*)(v5 + 176) = v20 + 143;
   *(_QWORD*)(v5 + 1056) = v20 + 169;

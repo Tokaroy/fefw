@@ -36,7 +36,7 @@ void Voice::mainUnlocked() {
 
 void Voice::updateTarget() {
   if (!dead_ && prepared_ == true) {
-    g_target->updateVoices();
+    g_target->updateVoices(this, handle_, false);
   }
 }
 
@@ -600,12 +600,12 @@ float Voice::calcMainSend() const {
   if (Voice* owner = owner_.get<Voice>()) {
     value += owner->calcMainSend();
   }
-  float result = 0.0f;
-  if (value >= 0.0f) {
-    result = value;
-    if (value > 1.0f) {
-      result = 1.0f;
-    }
+  float result = value;
+  if (value < 0.0f) {
+    result = 0.0f;
+  }
+  else if (value > 1.0f) {
+    result = 1.0f;
   }
   results_[5] = result;
   nn::os::UnlockMutex(&mutex_);
@@ -631,12 +631,12 @@ float Voice::calcFxSend() const {
   if (Voice* owner = owner_.get<Voice>()) {
     value += owner->calcFxSend();
   }
-  float result = 0.0f;
-  if (value >= 0.0f) {
-    result = value;
-    if (value > 1.0f) {
-      result = 1.0f;
-    }
+  float result = value;
+  if (value < 0.0f) {
+    result = 0.0f;
+  }
+  else if (value > 1.0f) {
+    result = 1.0f;
   }
   results_[7] = result;
   nn::os::UnlockMutex(&mutex_);
@@ -661,12 +661,12 @@ float Voice::calcOutputVolume() const {
   if (Voice* owner = owner_.get<Voice>()) {
     value += owner->calcOutputVolume();
   }
-  float result = 0.0f;
-  if (value >= 0.0f) {
-    result = value;
-    if (value > 1.0f) {
-      result = 1.0f;
-    }
+  float result = value;
+  if (value < 0.0f) {
+    result = 0.0f;
+  }
+  else if (value > 1.0f) {
+    result = 1.0f;
   }
   results_[8] = result;
   nn::os::UnlockMutex(&mutex_);
@@ -691,12 +691,12 @@ float Voice::calcMixVolume0() const {
   if (Voice* owner = owner_.get<Voice>()) {
     value += owner->calcMixVolume0();
   }
-  float result = 0.0f;
-  if (value >= 0.0f) {
-    result = value;
-    if (value > 1.0f) {
-      result = 1.0f;
-    }
+  float result = value;
+  if (value < 0.0f) {
+    result = 0.0f;
+  }
+  else if (value > 1.0f) {
+    result = 1.0f;
   }
   results_[9] = result;
   nn::os::UnlockMutex(&mutex_);
@@ -721,12 +721,12 @@ float Voice::calcMixVolume1() const {
   if (Voice* owner = owner_.get<Voice>()) {
     value += owner->calcMixVolume1();
   }
-  float result = 0.0f;
-  if (value >= 0.0f) {
-    result = value;
-    if (value > 1.0f) {
-      result = 1.0f;
-    }
+  float result = value;
+  if (value < 0.0f) {
+    result = 0.0f;
+  }
+  else if (value > 1.0f) {
+    result = 1.0f;
   }
   results_[10] = result;
   nn::os::UnlockMutex(&mutex_);

@@ -89,8 +89,10 @@ __int64 nn_fs_detail_FileAccessor_ReadWithCacheAccessLog(__int64 a1, _QWORD* a2,
   __int64 v48;
   __int64 v49;
   __int64 v50;
-  __int64* v51;
-  int* v52;
+  struct {
+    __int64* v51;
+    int* v52;
+  } v51_;
   __int64* v53;
   __int64* v54;
   __int64* v55;
@@ -100,12 +102,14 @@ __int64 nn_fs_detail_FileAccessor_ReadWithCacheAccessLog(__int64 a1, _QWORD* a2,
   __int64 v59;
   __int64 v60;
   int v61;
-  __int64 v62;
-  __int64 v63;
-  __int64 v64;
-  __int64 v65;
-  __int64 v66;
-  __int64 v67;
+  struct {
+    __int64 v62;
+    __int64 v63;
+    __int64 v64;
+    __int64 v65;
+    __int64 v66;
+    __int64 v67;
+  } v62_;
   __int64 v68;
   __int64 v69;
   __int64 v70;
@@ -139,12 +143,12 @@ __int64 nn_fs_detail_FileAccessor_ReadWithCacheAccessLog(__int64 a1, _QWORD* a2,
   v71 = 0;
   v68 = 0;
   v69 = 0;
-  v66 = 0;
-  v67 = 0;
-  v64 = 0;
-  v65 = 0;
-  v62 = 0;
-  v63 = 0;
+  v62_.v66 = 0;
+  v62_.v67 = 0;
+  v62_.v64 = 0;
+  v62_.v65 = 0;
+  v62_.v62 = 0;
+  v62_.v63 = 0;
   v16 = nn_os_GetSystemTick_plt(a1);
   v17 = v16;
   v60 = v16;
@@ -152,7 +156,7 @@ __int64 nn_fs_detail_FileAccessor_ReadWithCacheAccessLog(__int64 a1, _QWORD* a2,
     v18 = nn_fs_detail_ReadViaPathBasedFileDataCache_plt(
         *(_QWORD*)(a1 + 16), *(unsigned int*)(a1 + 40), *(_QWORD*)(a1 + 24),
         *(_QWORD*)(a1 + 48), *(unsigned int*)(a1 + 56), a2, a3, a4, a5, a6,
-        &v62);
+        &v62_.v62);
     v19 = v18;
     v61 = v18;
     goto LABEL_3;
@@ -230,21 +234,22 @@ __int64 nn_fs_detail_FileAccessor_ReadWithCacheAccessLog(__int64 a1, _QWORD* a2,
     v26 = v31;
     goto LABEL_56;
   }
-  v51 = nullptr;
-  v52 = nullptr;
-  if ((nn_fs_detail_TryGetGlobalFileDataCacheAccessor_plt(&v51) & 1) == 0) {
-    v16 = (__int64)v52;
-    if (v52 != nullptr) {
-      v16 = nn_os_ReleaseReadLock_plt(v52);
+  v51_.v51 = nullptr;
+  v51_.v52 = nullptr;
+  if ((nn_fs_detail_TryGetGlobalFileDataCacheAccessor_plt(&v51_.v51) & 1) ==
+      0) {
+    v16 = (__int64)v51_.v52;
+    if (v51_.v52 != nullptr) {
+      v16 = nn_os_ReleaseReadLock_plt(v51_.v52);
     }
     goto LABEL_30;
   }
-  v19 = nn_fs_detail_FileDataCacheAccessor_Read_plt(v51, *(_QWORD*)(a1 + 16),
-                                                    a2, a3, a4, a5, a6, &v62);
+  v19 = nn_fs_detail_FileDataCacheAccessor_Read_plt(
+      v51_.v51, *(_QWORD*)(a1 + 16), a2, a3, a4, a5, a6, &v62_.v62);
   v61 = v19;
-  v18 = (__int64)v52;
-  if (v52 != nullptr) {
-    v18 = nn_os_ReleaseReadLock_plt(v52);
+  v18 = (__int64)v51_.v52;
+  if (v51_.v52 != nullptr) {
+    v18 = nn_os_ReleaseReadLock_plt(v51_.v52);
   }
 LABEL_3:
   v20 = nn_os_GetSystemTick_plt(v18);
@@ -282,8 +287,8 @@ LABEL_3:
       v22 = *a2;
     }
     v34 = v22;
-    v37 = v65;
-    v38 = v66;
+    v37 = v62_.v65;
+    v38 = v62_.v66;
     v47 = v75;
     v48 = v76;
     v45 = v73;
@@ -292,10 +297,10 @@ LABEL_3:
     v44 = v72;
     v41 = v69;
     v42 = v70;
-    v39 = v67;
+    v39 = v62_.v67;
     v40 = v68;
-    v35 = v63;
-    v36 = v64;
+    v35 = v62_.v63;
+    v36 = v62_.v64;
     v49 = v77;
     v50 = v78;
     v24 = ", offset: %ld, size: %zu, read_size: %zu, fetched: [{ offset: %ld, "
@@ -306,93 +311,93 @@ LABEL_3:
           "fetch_exceeded: true";
     goto LABEL_21;
   }
-  if ((int)v62 <= 3) {
-    if ((int)v62 > 1) {
-      v51 = &v80;
-      v52 = &v61;
+  if ((int)v62_.v62 <= 3) {
+    if ((int)v62_.v62 > 1) {
+      v51_.v51 = &v80;
+      v51_.v52 = &v61;
       v53 = &v60;
       v54 = &v59;
       v55 = &v82;
       v56 = &v81;
       v57 = &v83;
-      v58 = &v62;
-      if ((_DWORD)v62 == 2) {
-        return (unsigned int)fs_file_accessor_c3680_alt1(&v51);
+      v58 = &v62_.v62;
+      if ((_DWORD)v62_.v62 == 2) {
+        return (unsigned int)fs_file_accessor_c3680_alt1(&v51_.v51);
       }
       else {
-        return (unsigned int)fs_file_accessor_c3750_alt1(&v51);
+        return (unsigned int)fs_file_accessor_c3750_alt1(&v51_.v51);
       }
     }
-    if ((_DWORD)v62 == 0) {
-      v51 = &v80;
-      v52 = &v61;
+    if ((_DWORD)v62_.v62 == 0) {
+      v51_.v51 = &v80;
+      v51_.v52 = &v61;
       v53 = &v60;
       v54 = &v59;
       v55 = &v82;
       v56 = &v81;
       v57 = &v83;
-      return (unsigned int)fs_file_accessor_c3500_alt1(&v51);
+      return (unsigned int)fs_file_accessor_c3500_alt1(&v51_.v51);
     }
-    if ((_DWORD)v62 == 1) {
-      v51 = &v80;
-      v52 = &v61;
+    if ((_DWORD)v62_.v62 == 1) {
+      v51_.v51 = &v80;
+      v51_.v52 = &v61;
       v53 = &v60;
       v54 = &v59;
       v55 = &v82;
       v56 = &v81;
       v57 = &v83;
-      v58 = &v62;
-      return (unsigned int)fs_file_accessor_c35c0_alt1(&v51);
+      v58 = &v62_.v62;
+      return (unsigned int)fs_file_accessor_c35c0_alt1(&v51_.v51);
     }
   }
   else {
-    if ((int)v62 <= 5) {
-      v51 = &v80;
-      v52 = &v61;
+    if ((int)v62_.v62 <= 5) {
+      v51_.v51 = &v80;
+      v51_.v52 = &v61;
       v53 = &v60;
       v54 = &v59;
       v55 = &v82;
       v56 = &v81;
       v57 = &v83;
-      v58 = &v62;
-      if ((_DWORD)v62 == 4) {
-        return (unsigned int)fs_file_accessor_c3820_alt1(&v51);
+      v58 = &v62_.v62;
+      if ((_DWORD)v62_.v62 == 4) {
+        return (unsigned int)fs_file_accessor_c3820_alt1(&v51_.v51);
       }
       else {
-        return (unsigned int)fs_file_accessor_c3900_alt1(&v51);
+        return (unsigned int)fs_file_accessor_c3900_alt1(&v51_.v51);
       }
     }
-    switch ((_DWORD)v62) {
+    switch ((_DWORD)v62_.v62) {
     case 6:
-      v51 = &v80;
-      v52 = &v61;
+      v51_.v51 = &v80;
+      v51_.v52 = &v61;
       v53 = &v60;
       v54 = &v59;
       v55 = &v82;
       v56 = &v81;
       v57 = &v83;
-      v58 = &v62;
-      return (unsigned int)fs_file_accessor_c39e0_alt1(&v51);
+      v58 = &v62_.v62;
+      return (unsigned int)fs_file_accessor_c39e0_alt1(&v51_.v51);
     case 7:
-      v51 = &v80;
-      v52 = &v61;
+      v51_.v51 = &v80;
+      v51_.v52 = &v61;
       v53 = &v60;
       v54 = &v59;
       v55 = &v82;
       v56 = &v81;
       v57 = &v83;
-      v58 = &v62;
-      return (unsigned int)fs_file_accessor_c3ad0_alt1(&v51);
+      v58 = &v62_.v62;
+      return (unsigned int)fs_file_accessor_c3ad0_alt1(&v51_.v51);
     case 8:
-      v51 = &v80;
-      v52 = &v61;
+      v51_.v51 = &v80;
+      v51_.v52 = &v61;
       v53 = &v60;
       v54 = &v59;
       v55 = &v82;
       v56 = &v81;
       v57 = &v83;
-      v58 = &v62;
-      return (unsigned int)fs_file_accessor_c3bd0_alt1(&v51);
+      v58 = &v62_.v62;
+      return (unsigned int)fs_file_accessor_c3bd0_alt1(&v51_.v51);
     default:
       break;
     }

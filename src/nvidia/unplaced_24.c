@@ -2224,8 +2224,9 @@ __int64 nvidia_204850(__int64 a1, __int64 a2, int** a3)
   }
   __builtin_arm_dmb(0xDu);
   if ((signed __int32)(v9 - *((_DWORD*)a3 + 2)) < 0) {
-    return (*(__int64 (**)(__int64, _QWORD, _QWORD, __int64, __int64))(
-        *(_QWORD*)(v5 + 64) + 19112LL))(a2, 0, 0, v5, (__int64)v8 + v7);
+    return (*(__int64 (**)(__int64, _QWORD, _QWORD, __int64, __int64, int,
+                           int))(*(_QWORD*)(v5 + 64) + 19112LL))(
+        a2, 0, 0, v5, (__int64)v8 + v7, *((_DWORD*)a3 + 2), 0);
   }
   else {
     return a2;

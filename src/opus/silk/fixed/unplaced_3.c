@@ -336,7 +336,7 @@ LABEL_29:
         v81 = v79 + ((unsigned __int64)(v74 * (__int64)(2 * v80)) >> 16);
         v82 = *((_DWORD*)v78 - 5);
         *((_DWORD*)v78 - 7) = v81;
-        v83 = v74 * (__int64)(2 * *v77);
+        v83 = v74 * (__int64)(2 * (int)*v77);
         *v77 += (unsigned __int64)(v74 * (__int64)(2 * v82)) >> 16;
         LODWORD(v83) = v82 + (v83 >> 16);
         v84 = *((_DWORD*)v78 - 3);
@@ -365,7 +365,7 @@ LABEL_29:
       do {
         v89 = *v86;
         --v87;
-        v90 = v74 * (__int64)(2 * *v88);
+        v90 = v74 * (__int64)(2 * (int)*v88);
         *v88 += (unsigned __int64)(v74 * (__int64)(2 * *v86)) >> 16;
         v88 += 2;
         *v86 = v89 + (v90 >> 16);
@@ -603,7 +603,7 @@ __int64 opus_silk_fixed_64800(__int64 a1, int* a2, int a3)
               v52 = v50 + ((unsigned __int64)(v45 * (__int64)(2 * v51)) >> 32);
               v53 = *((_DWORD*)v49 - 5);
               *((_DWORD*)v49 - 7) = v52;
-              v54 = v45 * (__int64)(2 * *v48);
+              v54 = v45 * (__int64)(2 * (int)*v48);
               *v48 += (unsigned __int64)(v45 * (__int64)(2 * v53)) >> 32;
               LODWORD(v54) = v53 + HIDWORD(v54);
               v55 = *((_DWORD*)v49 - 3);
@@ -636,7 +636,7 @@ __int64 opus_silk_fixed_64800(__int64 a1, int* a2, int a3)
             do {
               v60 = *v57;
               --v58;
-              v61 = v45 * (__int64)(2 * *v59);
+              v61 = v45 * (__int64)(2 * (int)*v59);
               *v59 += (unsigned __int64)(v45 * (__int64)(2 * *v57)) >> 32;
               v59 += 2;
               *v57 = v60 + HIDWORD(v61);
@@ -755,16 +755,10 @@ __int64 opus_silk_fixed_64c40(__int64 a1, unsigned int* a2, int a3)
   int v89;
   unsigned __int64 v90;
   __int16 v92;
-  _QWORD v93[2];
-  _QWORD v94[2];
-  _QWORD v95[21];
+  _QWORD v93[25];
 
   v3 = *a2;
-  v94[1] = 0;
-  memset(v95, 0, sizeof(v95));
-  v93[1] = 0;
-  v94[0] = 0;
-  v93[0] = 0;
+  memset(v93, 0, sizeof(v93));
   if (v3 >> 30 == 0) {
     v7 = __clz(v3) - 2;
     if (v7 != 0) {
@@ -774,7 +768,7 @@ __int64 opus_silk_fixed_64c40(__int64 a1, unsigned int* a2, int a3)
         v46 = a2 + 4;
         v47 = 0;
         v48 = -(__int64)(v27 & 0xFFFFFFF8);
-        v49 = v95;
+        v49 = &v93[4];
         do {
           v50 = *(v46 - 3);
           v47 -= 8;
@@ -834,7 +828,7 @@ __int64 opus_silk_fixed_64c40(__int64 a1, unsigned int* a2, int a3)
       v30 = (int*)(a2 + 4);
       v31 = 0;
       v32 = -(__int64)(v8 & 0xFFFFFFF8);
-      v33 = (int*)v95;
+      v33 = (int*)&v93[4];
       do {
         v34 = *(v30 - 4);
         v35 = *(v30 - 3);
@@ -893,7 +887,7 @@ __int64 opus_silk_fixed_64c40(__int64 a1, unsigned int* a2, int a3)
     v11 = (int*)(a2 + 4);
     v12 = 0;
     v13 = -(__int64)(v4 & 0xFFFFFFF8);
-    v14 = (int*)v95;
+    v14 = (int*)&v93[4];
     do {
       v15 = *(v11 - 3);
       v12 -= 8;
@@ -951,7 +945,7 @@ LABEL_29:
   v63 = 0;
   v64 = 1;
   v65 = a3;
-  v66 = v94;
+  v66 = &v93[2];
   while (1) {
     v67 = v63++;
     v68 = v93[v63];
@@ -982,7 +976,7 @@ LABEL_29:
     if ((unsigned int)(v65 - 1) >= 3) {
       v76 = 0;
       v77 = v66;
-      v78 = v95;
+      v78 = &v93[4];
       do {
         v79 = *((_DWORD*)v78 - 7);
         v80 = *(v77 - 2);
@@ -991,7 +985,7 @@ LABEL_29:
         v81 = v79 + ((unsigned __int64)(v74 * (__int64)(2 * v80)) >> 16);
         v82 = *((_DWORD*)v78 - 5);
         *((_DWORD*)v78 - 7) = v81;
-        v83 = v74 * (__int64)(2 * *v77);
+        v83 = v74 * (__int64)(2 * (int)*v77);
         *v77 += (unsigned __int64)(v74 * (__int64)(2 * v82)) >> 16;
         LODWORD(v83) = v82 + (v83 >> 16);
         v84 = *((_DWORD*)v78 - 3);
@@ -1020,7 +1014,7 @@ LABEL_29:
       do {
         v89 = *v86;
         --v87;
-        v90 = v74 * (__int64)(2 * *v88);
+        v90 = v74 * (__int64)(2 * (int)*v88);
         *v88 += (unsigned __int64)(v74 * (__int64)(2 * *v86)) >> 16;
         v88 += 2;
         *v86 = v89 + (v90 >> 16);

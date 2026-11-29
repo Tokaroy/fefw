@@ -647,8 +647,10 @@ _QWORD* hub_ui_GainGoldFund(unsigned int a1)
   _QWORD* result;
   __int64 v20;
   __int64 v21;
-  char v22[16];
-  __int64 v23;
+  struct {
+    char v22[16];
+    __int64 v23;
+  } v22_;
   char v24;
   char* v25;
 
@@ -697,10 +699,10 @@ _QWORD* hub_ui_GainGoldFund(unsigned int a1)
     v9 = ObeliskDestinyMenuItem_1a070b0(v7, a1, "MID_Menu_FundGet_Message");
     Se_80e330(v9, "FF_Positive1");
     v10 = game_hub_ProcHubSeqView_instance_;
-    v22[0] = 24;
-    strcpy(&v22[1], "GainGoldFund");
+    v22_.v22[0] = 24;
+    strcpy(&v22_.v22[1], "GainGoldFund");
     if (game_hub_ProcHubSeqView_instance_ != 0) {
-      GameRoutine_d8b9c0(game_hub_ProcHubSeqView_instance_ + 424, v22);
+      GameRoutine_d8b9c0(game_hub_ProcHubSeqView_instance_ + 424, v22_.v22);
       v11 = *(_QWORD*)(*(_QWORD*)(v10 + 416) + 40LL);
       if (v11 != 0) {
         v12 = 0;
@@ -708,26 +710,26 @@ _QWORD* hub_ui_GainGoldFund(unsigned int a1)
           v11 = *(_QWORD*)(v11 + 40);
           ++v12;
         } while (v11 != 0);
-        v25 = v22;
-        *(_DWORD*)(GameRoutine_d8bae0(v10 + 424, v22,
+        v25 = v22_.v22;
+        *(_DWORD*)(GameRoutine_d8bae0(v10 + 424, v22_.v22,
                                       std___1_piecewise_construct_ptr, &v25,
                                       &v24) +
                    56) = v12;
       }
     }
-    if ((v22[0] & 1) != 0 && v23 != 0) {
+    if ((v22_.v22[0] & 1) != 0 && v22_.v23 != 0) {
       v13 = 128;
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
         v13 = 56;
       }
-      nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr +
-                                    v13, (_QWORD)(v23));
+      nn_mem_StandardAllocator_Free(
+          *(_QWORD*)fw_memory_g_heap_manager_ptr + v13, (_QWORD)(v22_.v23));
     }
   }
 LABEL_26:
-  v22[0] = 24;
-  strcpy(&v22[1], "GainGoldFund");
-  v14 = GameRoutine_d859a0(v22);
+  v22_.v22[0] = 24;
+  strcpy(&v22_.v22[1], "GainGoldFund");
+  v14 = GameRoutine_d859a0(v22_.v22);
   v15 = *v2;
   v16 = *(
       _QWORD*)(v15 +
@@ -760,13 +762,13 @@ LABEL_26:
   result = (_QWORD*)((__int64 (*)(__int64, __int64))v18)(
       *(_QWORD*)(v17 + 24), 0);
 LABEL_36:
-  if ((v22[0] & 1) != 0 && v23 != 0) {
+  if ((v22_.v22[0] & 1) != 0 && v22_.v23 != 0) {
     v21 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v21 = 56;
     }
     return (_QWORD*)nn_mem_StandardAllocator_Free(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v21, (_QWORD)(v23));
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v21, (_QWORD)(v22_.v23));
   }
   return result;
 }

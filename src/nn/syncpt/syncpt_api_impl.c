@@ -94,8 +94,10 @@ __int64 syncpt_api_5d2150(__int64 a1, __int64 a2, _DWORD* a3,
   int v26;
   int v27;
   __int64* v28;
-  _QWORD v29[2];
-  __int64 v30;
+  struct {
+    _QWORD v29[2];
+    __int64 v30;
+  } v29_;
   __int64 v31;
   __int64 v32;
   __int64 v33;
@@ -112,28 +114,29 @@ __int64 syncpt_api_5d2150(__int64 a1, __int64 a2, _DWORD* a3,
     v35 = 0;
     v32 = 0;
     v33 = 0;
-    v30 = 0;
+    v29_.v30 = 0;
     v31 = 0;
-    v29[0] = 0;
-    v29[1] = 0;
-    LODWORD(v28) = nn_os_CreateTransferMemory_plt(v29, a3, 4096, 3);
+    v29_.v29[0] = 0;
+    v29_.v29[1] = 0;
+    LODWORD(v28) = nn_os_CreateTransferMemory_plt(v29_.v29, a3, 4096, 3);
     if ((_DWORD)v28 != 0) {
     LABEL_20:
       nn_diag_detail_AbortImpl_plt_858db0(&v28);
       goto LABEL_21;
     }
     v7 = a3 + 1024;
-    v8 = nn_os_DetachTransferMemory_plt(v29);
-    nn_os_DestroyTransferMemory_plt(v29);
+    v8 = nn_os_DetachTransferMemory_plt(v29_.v29);
+    nn_os_DestroyTransferMemory_plt(v29_.v29);
     v34 = 0;
     v35 = 0;
     v32 = 0;
     v33 = 0;
-    v30 = 0;
+    v29_.v30 = 0;
     v31 = 0;
-    v29[0] = 0;
-    v29[1] = 0;
-    LODWORD(v28) = nn_os_CreateTransferMemory_plt(v29, a3 + 1024, 0x2000, 1);
+    v29_.v29[0] = 0;
+    v29_.v29[1] = 0;
+    LODWORD(v28) =
+        nn_os_CreateTransferMemory_plt(v29_.v29, a3 + 1024, 0x2000, 1);
     if ((_DWORD)v28 != 0) {
     LABEL_21:
       v10 = nn_diag_detail_AbortImpl_plt_858db0(&v28);
@@ -143,18 +146,19 @@ __int64 syncpt_api_5d2150(__int64 a1, __int64 a2, _DWORD* a3,
       nn_diag_detail_AbortImpl_plt_856170(v10);
       __udf(0);
     }
-    v9 = nn_os_DetachTransferMemory_plt(v29);
-    nn_os_DestroyTransferMemory_plt(v29);
+    v9 = nn_os_DetachTransferMemory_plt(v29_.v29);
+    nn_os_DestroyTransferMemory_plt(v29_.v29);
     v36 = 0;
     v25 = v8;
     v23 = v9;
-    v29[0] = (char*)&v36 + 4;
+    v29_.v29[0] = (char*)&v36 + 4;
     v28 = &v36;
     v26 = 511;
     v27 = 1;
     v24 = 4096;
     v22 = 0x2000;
-    v10 = syncpt_api_5d2380(a2, v29, &v28, &v27, &v26, &v25, &v24, &v23, &v22);
+    v10 = syncpt_api_5d2380(a2, v29_.v29, &v28, &v27, &v26, &v25, &v24, &v23,
+                            &v22);
     if ((_DWORD)v10 != 0) {
       goto LABEL_9;
     }

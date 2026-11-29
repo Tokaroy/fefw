@@ -62,16 +62,20 @@ __attribute__((swiftcall)) void
 asCBuilder_CreateDataTypeFromNode(PSEUDO_X8 x8_, __int64 a1, __int64 a2,
                                   __int64 a3, __int64 a4, char a5, __int64 a6,
                                   char a7, _BYTE* a8);
-__int64 asCBuilder_WriteError_1e0ca0(__int64 result);
+void asCBuilder_WriteError_1e0ca0(__int64 a1, unsigned int* a2,
+                                  unsigned int* a3, int a4, int a5);
 
-__int64 asCBuilder_WriteError_1e0ca0(__int64 result)
+void asCBuilder_WriteError_1e0ca0(__int64 a1, unsigned int* a2,
+                                  unsigned int* a3, int a4, int a5)
 {
-  ++*(_DWORD*)result;
-  if ((*(_BYTE*)(result + 8) & 1) == 0) {
-    return (*(__int64 (**)(void*))(**(_QWORD**)(result + 16) + 56LL))(
-        (void*)*(_QWORD**)(result + 16));
+  ++*(_DWORD*)a1;
+  if ((*(_BYTE*)(a1 + 8) & 1) == 0) {
+    (*(void (**)(_QWORD, const char*, int, int, int, const char*))(
+        **(_QWORD**)(a1 + 16) + 56LL))(
+        *(_QWORD*)(a1 + 16),
+        *a2 < 12 ? (const char*)(a2 + 2) : *(const char**)(a2 + 2), a4, a5, 0,
+        *a3 < 12 ? (const char*)(a3 + 2) : *(const char**)(a3 + 2));
   }
-  return result;
 }
 
 __int64 asCBuilder_CheckNameConflict(__int64 a1, __int64 a2, __int64 a3,

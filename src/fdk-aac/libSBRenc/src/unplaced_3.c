@@ -654,8 +654,10 @@ __int64 fdk_aac_libSBRenc_src_3e2e00(int* a1, _DWORD* a2, __int64 a3,
   __int64* v635;
   __int64 v636;
   __int64 v637;
-  _BYTE v638[16];
-  __int64 v639;
+  struct {
+    _BYTE v638[16];
+    __int64 v639;
+  } v638_;
   _BYTE v640[560];
   _QWORD v641[40];
   _OWORD v642[20];
@@ -756,7 +758,7 @@ __int64 fdk_aac_libSBRenc_src_3e2e00(int* a1, _DWORD* a2, __int64 a3,
       }
     }
   }
-  memset_plt_alt1((__int64)v638, 0, 0x780u),
+  memset_plt_alt1((__int64)v638_.v638, 0, 0x780u),
       v408 = COERCE_AS(__typeof__(v408),
                        PSEUDO_REGISTER(unsigned long long, "x7", "=r")),
       v513 = COERCE_AS(__typeof__(v513),
@@ -776,7 +778,7 @@ __int64 fdk_aac_libSBRenc_src_3e2e00(int* a1, _DWORD* a2, __int64 a3,
   LODWORD(v18) = v637;
   v19 = 0;
   v622 = v17;
-  v20 = v638;
+  v20 = v638_.v638;
   v21 = v613 + 273;
   v22 = v613 + 224;
   v23 = -(v637 & 0x7FFFFFF8);
@@ -844,7 +846,7 @@ __int64 fdk_aac_libSBRenc_src_3e2e00(int* a1, _DWORD* a2, __int64 a3,
       v626 = v37;
       v624 = v35;
       while (1) {
-        v38 = &v638[80 * v19];
+        v38 = &v638_.v638[80 * v19];
         v39 = &v640[80 * v19 + 240];
         v40 = &v643[10 * v19];
         v41 = &v644[10 * v19];
@@ -872,7 +874,7 @@ __int64 fdk_aac_libSBRenc_src_3e2e00(int* a1, _DWORD* a2, __int64 a3,
           goto LABEL_12;
         }
       }
-      v634 = &v638[80 * v19];
+      v634 = &v638_.v638[80 * v19];
       v50 = v49 - 1;
       v51 = v35;
       v52 = *((_BYTE*)v613 + v42 + 1336);
@@ -1005,7 +1007,7 @@ __int64 fdk_aac_libSBRenc_src_3e2e00(int* a1, _DWORD* a2, __int64 a3,
     v24 = v19 + 1;
   LABEL_12:
     v25 = 5 * v19;
-    nn_codec_LdDataVector_plt_alt1((__int64)&v638[80 * v19],
+    nn_codec_LdDataVector_plt_alt1((__int64)&v638_.v638[80 * v19],
                                    (__int64)&v641[10 * v19], v612),
         v408 = COERCE_AS(__typeof__(v408),
                          PSEUDO_REGISTER(unsigned long long, "x7", "=r")),
@@ -1280,10 +1282,10 @@ LABEL_74:
       v119 = v120 >> 1;
       v616 = v120;
       if (v120 >= 2) {
-        v206 = &v639;
+        v206 = &v638_.v639;
         v207 = (int*)v640;
-        v208 = v638;
-        v209 = v638;
+        v208 = v638_.v638;
+        v209 = v638_.v638;
         v210 = 0;
         v627 = v120 >> 1;
         while (1) {
@@ -1442,7 +1444,7 @@ LABEL_74:
           v212 = 5 * v210;
           v213 = 2 * v210;
           v214 = v210;
-          nn_codec_LdDataVector_plt_alt1((__int64)&v638[80 * v210],
+          nn_codec_LdDataVector_plt_alt1((__int64)&v638_.v638[80 * v210],
                                          (__int64)&v641[10 * v210], v637),
               v408 = COERCE_AS(__typeof__(v408),
                                PSEUDO_REGISTER(unsigned long long, "x7", "=r")),

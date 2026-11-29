@@ -180,7 +180,7 @@ void __attribute__((noreturn))
 GameRoutine_919020_alt1() __asm__("GameRoutine_919020");
 __int64 HubEventNatives_d64dc0(__int64 result, __int64 a2, _BYTE* a3,
                                _QWORD* a4);
-__int64 __cxa_guard_release_alt2(_QWORD, float);
+__int64 __cxa_guard_release_alt2(_QWORD);
 extern _QWORD GameData_21a6130_alt1[];
 struct PseudoSret __cxa_guard_acquire_alt2(_QWORD);
 struct PseudoSret game_hub_d6abb0_alt1(_QWORD, float);
@@ -1144,7 +1144,7 @@ __attribute__((swiftcall)) void hub_event_GetCharaExitPosNearest(
         v102 = *((_QWORD*)GameData_212c540 + 1);
         *(_QWORD*)&GameData_21a6120 = *(_QWORD*)GameData_212c540;
         *((_QWORD*)&GameData_21a6120 + 1) = v102;
-        result = __cxa_guard_release_alt2(GameData_21a6130_alt1, v101);
+        result = __cxa_guard_release_alt2(GameData_21a6130_alt1);
       }
     }
     *(_OWORD*)a3 = GameData_21a6120;

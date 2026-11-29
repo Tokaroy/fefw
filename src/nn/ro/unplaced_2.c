@@ -51,8 +51,10 @@ void nn_ro_175dc0(__int64 a1, __int64 a2, const char* a3)
     __int64 v36;
     __int64 v37;
   } v33_;
-  _QWORD v38[2];
-  __int64 v39;
+  struct {
+    _QWORD v38[2];
+    __int64 v39;
+  } v38_;
 
   v9 = COERCE_AS(__typeof__(v9),
                  PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
@@ -141,22 +143,22 @@ void nn_ro_175dc0(__int64 a1, __int64 a2, const char* a3)
   }
 LABEL_5:
   v5 = *(_QWORD*)(a1 + 40);
-  v38[1] = 0;
-  v39 = 0;
-  v38[0] = 0;
-  v6 = SdkRoutine_85e090(&v39, v38, v5),
+  v38_.v38[1] = 0;
+  v38_.v39 = 0;
+  v38_.v38[0] = 0;
+  v6 = SdkRoutine_85e090(&v38_.v39, v38_.v38, v5),
   v9 = COERCE_AS(__typeof__(v9),
                  PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   if ((v6 & 1) == 0) {
     goto LABEL_44;
   }
-  if (v39 == 0) {
+  if (v38_.v39 == 0) {
     nn_diag_detail_AbortImpl_plt_856170(v6),
         v9 = COERCE_AS(__typeof__(v9),
                        PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   }
-  v7 = *(unsigned int*)(v39 + 28) + v39;
-  v8 = *(unsigned int*)(v39 + 32) + v39;
+  v7 = *(unsigned int*)(v38_.v39 + 28) + v38_.v39;
+  v8 = *(unsigned int*)(v38_.v39 + 32) + v38_.v39;
   while (v7 < v8) {
     v33_.v36 = 0;
     v33_.v37 = 0;

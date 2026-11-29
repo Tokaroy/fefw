@@ -122,10 +122,12 @@ __int64 nvidia_dlss_rel_source_a34d0(_QWORD* a1, unsigned int* a2, char* a3,
     LODWORD(z_) = *((_DWORD*)a1 + 11);
     v8 = z_;
   }
-  v17 = (*(__int64 (**)(_QWORD, _QWORD, _QWORD, _QWORD, long double,
-                        long double))(*(_QWORD*)*a1 + 504LL))(
+  v17 = (*(__int64 (**)(_QWORD, _QWORD, _QWORD, _QWORD, __int64, __int64,
+                        unsigned int, unsigned int, long double, long double,
+                        __int64, __int64))(*(_QWORD*)*a1 + 504LL))(
       *a1, a1[1], (unsigned int)(*((_DWORD*)a1 + 12) + 8 * v15),
-      *((_DWORD*)a1 + 13) + *((_DWORD*)a1 + 16) * v11, v7, v8);
+      *((_DWORD*)a1 + 13) + *((_DWORD*)a1 + 16) * v11, a1[9], a1[2],
+      *((_DWORD*)a1 + 6), *((_DWORD*)a1 + 7), v7, v8, 0, a1[4]);
   LODWORD(v18) = *a2;
   LODWORD(v19) = a2[1];
   if (v17 != 0) {

@@ -4196,8 +4196,10 @@ unsigned __int64 GameHr_c6dc40(__int64 a1, __int64 a2)
   __int64 v190;
   __int64 v191;
   __int64 v192;
-  _QWORD v193[2];
-  __int64 v194;
+  struct {
+    _QWORD v193[2];
+    __int64 v194;
+  } v193_;
   char* v195;
   unsigned __int64 v196;
   _QWORD* v197;
@@ -4502,7 +4504,7 @@ LABEL_91:
   if (v49 + 17 >= 0xFFFFFFFFFFFFFFF7LL) {
     goto LABEL_406;
   }
-  v194 = a1 + 89;
+  v193_.v194 = a1 + 89;
   v52 = v21;
   if (v51 >= 0x17) {
     if ((v51 | 7) == 0x17) {
@@ -4557,7 +4559,7 @@ LABEL_91:
   if (v60 + 1 >= 0xFFFFFFFFFFFFFFF7LL) {
     goto LABEL_406;
   }
-  qmemcpy(v193, "_Keyfram_Weather", sizeof(v193));
+  qmemcpy(v193_.v193, "_Keyfram_Weather", sizeof(v193_.v193));
   if (v62 >= 0x17) {
     if ((v62 | 7) == 0x17) {
       v64 = 26;
@@ -4696,8 +4698,8 @@ LABEL_147:
       if (v83 == 0) {
       LABEL_173:
         v88 = &v86[v83];
-        *(_QWORD*)v88 = v193[1];
-        *((_QWORD*)v88 + 1) = v193[0];
+        *(_QWORD*)v88 = v193_.v193[1];
+        *((_QWORD*)v88 + 1) = v193_.v193[0];
         *((_WORD*)v88 + 8) = 101;
         if ((f_.v220 & 1) != 0) {
           v89 = f_.v221;
@@ -4879,7 +4881,7 @@ LABEL_237:
     v121 = *(_QWORD*)(a1 + 96);
   }
   if (v119) {
-    v122 = v194;
+    v122 = v193_.v194;
   }
   else {
     v122 = *(_QWORD*)(a1 + 104);

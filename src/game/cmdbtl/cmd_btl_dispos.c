@@ -1665,42 +1665,44 @@ __int64 CmdBtlDispos_f35d20(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
   __int64 v6;
   _QWORD* v7;
   __int64 v8;
-  _QWORD v10[4];
-  _QWORD* v11;
+  struct {
+    _QWORD v10[4];
+    _QWORD* v11;
+  } v10_;
   int v12;
   unsigned int v13;
 
   *(_DWORD*)(a1 + 12) = a2;
   v12 = 0;
   v13 = 1;
-  v10[0] = GameData_1ff4360;
-  v10[1] = &v13;
-  v10[2] = &v12;
-  v10[3] = a1;
-  v11 = v10;
+  v10_.v10[0] = GameData_1ff4360;
+  v10_.v10[1] = &v13;
+  v10_.v10[2] = &v12;
+  v10_.v10[3] = a1;
+  v10_.v11 = v10_.v10;
   if ((GameData_2216858 & 1) == 0) {
     GameRoutine_8123d0(a1);
   }
   v5 = GameData_22167c8;
   v6 = GameData_22167d0;
   if (GameData_22167c8 == GameData_22167d0) {
-    v7 = v10;
+    v7 = v10_.v10;
   LABEL_9:
     v8 = 32;
     goto LABEL_10;
   }
   do {
-    if (v11 == nullptr) {
+    if (v10_.v11 == nullptr) {
       GameRoutine_60a310(0, a2, a3);
     }
-    (*(void (**)(_QWORD*, __int64))(*v11 + 48LL))(v11, v5);
+    (*(void (**)(_QWORD*, __int64))(*v10_.v11 + 48LL))(v10_.v11, v5);
     v5 += 88;
   } while (v5 != v6);
-  v7 = v11;
-  if (v11 == v10) {
+  v7 = v10_.v11;
+  if (v10_.v11 == v10_.v10) {
     goto LABEL_9;
   }
-  if (v11 != nullptr) {
+  if (v10_.v11 != nullptr) {
     v8 = 40;
   LABEL_10:
     (*(void (**)(_QWORD*, __int64, __int64, __int64))(*v7 + v8))(v7, a2, a3,
@@ -2919,6 +2921,7 @@ void CmdBtlDispos_1004ca0(_QWORD* a1)
   struct {
     _BYTE* v15;
     _BYTE* v16;
+    char gap16_[8];
   } v15_;
 
   v15_.v16 = &GameData_1acbe42;
@@ -3013,6 +3016,7 @@ void CmdBtlDispos_1004e00(_QWORD* a1)
   struct {
     __int64* v40;
     __int64* v41;
+    char gap10_[8];
   } v40_;
   struct {
     __int64 (**v42)();
@@ -3234,10 +3238,6 @@ LABEL_59:
 
 void CmdBtlDispos_1005280(__int64 a1)
 {
-  __int64 v1;
-  __int64 v2;
-  __int64 v3;
-  __int64 v4;
   __int64 v6;
   float v7;
   _QWORD* v8;
@@ -3264,16 +3264,8 @@ void CmdBtlDispos_1005280(__int64 a1)
   _QWORD* v29;
   _QWORD* v30;
   int v31;
-  __int64 v32;
-  __int64 v33;
-  __int64 v34;
-  __int64 v35;
 
   if (*(_QWORD*)(a1 + 16) != *(_QWORD*)(a1 + 8)) {
-    v32 = v4;
-    v33 = v3;
-    v34 = v1;
-    v35 = v2;
     v30 = &GameData_1ae6c42;
     v29 = (_QWORD*)game_HashString_alt1(&GameData_1ae6c42);
     if (game_GameModeData_instance_ != 0 &&

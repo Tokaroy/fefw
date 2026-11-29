@@ -1841,7 +1841,7 @@ __int64 opus_silk_4f690(unsigned int* a1, int a2)
   _BYTE* v12;
   int v13;
   int v14;
-  _BYTE v15[304];
+  _BYTE* v15;
 
   v2 = a1[1144];
   v3 = a2;
@@ -1851,6 +1851,7 @@ __int64 opus_silk_4f690(unsigned int* a1, int a2)
   else if (v2 != 0) {
     v6 = 10 * a1[1145] + 5;
     v7 = v6 * v2;
+    v15 = (_BYTE*)__builtin_alloca(304);
     memset_plt(v15, 0, 304);
     v8 = silk_resampler_init(v15, (unsigned int)(1000 * (__int16)v2), a1[1139],
                              0);
@@ -3887,10 +3888,10 @@ int* opus_silk_575a0(__int64 a1, _WORD* a2, __int16* a3, int a4)
   } v34_;
 
   v4 = *(_DWORD*)(a1 + 268);
-  v9 = 4LL * v4;
+  v9 = 2LL * (int)(2 * v4);
   v10 = (_QWORD**)((char*)__builtin_alloca((v9 + 31) & 0xFFFFFFFFFFFFFFF0LL));
   if (v9 < 0xFFFFFFFFFFFFFFF0LL) {
-    v11 = 4LL * v4;
+    v11 = v9;
   }
   else {
     v11 = 0;

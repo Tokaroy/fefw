@@ -50,7 +50,7 @@ __int64 Model_a619c0(__int64 a1, __int64 a2, __int64 a3);
 __int64 Model_a636e0(__int64* a1, __int64 a2, __int64 a3, __int64 a4);
 __int64 g3d_Model_CollectElements_lambda0_Invoke(__int64 a1, __int64 a2);
 __int64 GameRoutine_654050(_QWORD, _QWORD);
-__int64 GameRoutine_a67be0(void);
+__int64 GameRoutine_a67be0(__int64 result, __int64* a2, __int64 a3, char a4);
 __int64 nn_mem_StandardAllocator_Free_alt1(_QWORD, _QWORD) __asm__(
     "nn_mem_StandardAllocator_Free");
 void __attribute__((noreturn)) GameRoutine_a67bb0(_QWORD);
@@ -185,7 +185,7 @@ __int64 GameRoutine_a69c80_alt1(__int64 result, __int64, unsigned __int64,
 __int64 Material_add560_alt1(__int64 result);
 __int64 fw_memory_HeapManager_Allocate_alt2(__int64, __int64, __int64,
                                             unsigned int);
-__int64 nn_g3d_5e3ab0_alt1(_QWORD);
+__int64 nn_g3d_5e3ab0_alt1(_QWORD, int);
 void __attribute__((noreturn)) GameRoutine_60a210_alt2();
 void __attribute__((noreturn)) GameRoutine_8123d0_alt1();
 void __attribute__((noreturn)) GameRoutine_a67b90_alt1();
@@ -1990,10 +1990,8 @@ __int64 Model_a636e0(__int64* a1, __int64 a2, __int64 a3, __int64 a4)
   } v17_;
   __int64 v20;
 
-  v13 = COERCE_AS(__typeof__(v13),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v15 = COERCE_AS(__typeof__(v15),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v13 = COERCE_AS(__typeof__(v13), (unsigned long long)(a2)),
+  v15 = COERCE_AS(__typeof__(v15), (unsigned long long)(a2));
   v17_.v18 = a4;
   v17_.v19 = a2;
   v17_.v17 = 4;
@@ -3791,7 +3789,7 @@ __int64 Model_Unknown2(__int64 a1)
     v9 = v5;
   }
   *(_DWORD*)(a1 + 604) = v9;
-  nn_g3d_5e3ab0_alt1(a1 + 136);
+  nn_g3d_5e3ab0_alt1(a1 + 136, v5);
   result = GameRoutine_5e3bc0_alt1(a1 + 136, *(_DWORD*)(a1 + 496));
   if ((*(_BYTE*)(a1 + 104) & 4) != 0) {
     if (*(_BYTE*)(a1 + 516) == 1) {
@@ -3943,10 +3941,12 @@ __int64 g3d_Model_CollectElements(__int64 result, __int64 a2, __int64 a3,
   __int64 v64;
   __int64 v65;
   __int64 v66;
-  unsigned __int64 v67;
-  unsigned __int32 v68;
-  int v69;
-  int v70;
+  struct {
+    unsigned __int64 v67;
+    unsigned __int32 v68;
+    int v69;
+    int v70;
+  } v67_;
   struct {
     _QWORD v71[2];
     int v72;
@@ -4203,11 +4203,12 @@ __int64 g3d_Model_CollectElements(__int64 result, __int64 a2, __int64 a3,
               v71_.v71[1] = v7;
               v60 = LANES128(v7[2]).n128_u32[1];
               v71_.v76 = v71_.v71;
-              v67 = __PAIR64__(LODWORD(v35), v60);
-              v68 = LANES128(v7[31]).n128_u32[3];
-              v69 = v38;
-              v70 = v71_.v77;
-              ElementRenderer_a74470(a2, (__int64)v71_.v71, (__int64*)&v67);
+              v67_.v67 = __PAIR64__(LODWORD(v35), v60);
+              v67_.v68 = LANES128(v7[31]).n128_u32[3];
+              v67_.v69 = v38;
+              v67_.v70 = v71_.v77;
+              ElementRenderer_a74470(a2, (__int64)v71_.v71,
+                                     (__int64*)&v67_.v67);
               result = (__int64)v71_.v76;
               if (v71_.v76 == v71_.v71) {
                 v37 = 32;
@@ -5332,7 +5333,8 @@ LABEL_11:
     if (v41 != nullptr) {
       if (v41 == v40) {
         v8[6] = v8 + 2;
-        (*(void (**)(_BYTE*))(*(_QWORD*)v41 + 24LL))(v41);
+        (*(void (**)(_BYTE*, void*))(*(_QWORD*)v41 + 24LL))(v41,
+                                                            (void*)(v8 + 2));
       }
       else {
         v8[6] = (*(__int64 (**)(void*))(*(_QWORD*)v41 + 16))((void*)v41);
@@ -5375,7 +5377,7 @@ LABEL_11:
   if (v22 != nullptr) {
     if (v22 == v40) {
       *((_QWORD*)v21 + 6) = v23;
-      (*(void (**)(_BYTE*))(*(_QWORD*)v22 + 24LL))(v22);
+      (*(void (**)(_BYTE*, _BYTE*))(*(_QWORD*)v22 + 24LL))(v22, (_BYTE*)(v23));
     }
     else {
       *((_QWORD*)v21 + 6) =
@@ -5400,8 +5402,8 @@ LABEL_11:
       if (v31 != 0) {
         if (v29 + 16 == v31) {
           *((_QWORD*)v30 + 6) = &v27[v28 + 16];
-          (*(void (**)(_QWORD))(**(_QWORD**)(v29 + 48) + 24LL))(
-              *(_QWORD*)(v29 + 48));
+          (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(v29 + 48) + 24LL))(
+              *(_QWORD*)(v29 + 48), (_QWORD)(&v27[v28 + 16]));
         }
         else {
           *((_QWORD*)v30 + 6) = v31;
@@ -5447,7 +5449,11 @@ LABEL_48:
   v35 = *(_QWORD**)(a1 + 688);
   *(_QWORD*)(a1 + 696) = v10;
   if (v35 != v10) {
-    GameRoutine_a67be0();
+    GameRoutine_a67be0(
+        (__int64)v35, (__int64*)v10,
+        (2 * __clz((unsigned __int64)(((__int64)v10 - (__int64)v35) >> 6))) ^
+            0x7E,
+        1);
   }
   v36 = v41;
   ++*(_DWORD*)(a1 + 680);
@@ -6016,7 +6022,8 @@ __int64* Model_a6aa00(__int64* result, __int64* a2, __int64* a3, __int64 a4,
       if (v62 != 0) {
         if (v59 + 2 == (__int64*)v62) {
           *(_QWORD*)(v60 + 48) = v60 + 16;
-          (*(void (**)(__int64))(*(_QWORD*)v59[6] + 24LL))(v59[6]);
+          (*(void (**)(__int64, __int64))(*(_QWORD*)v59[6] + 24LL))(
+              v59[6], (__int64)(v60 + 16));
           result = v51;
         }
         else {
@@ -6178,7 +6185,8 @@ __int64* Model_a6aa00(__int64* result, __int64* a2, __int64* a3, __int64 a4,
     if (v57 != 0) {
       if (v54 + 2 == (__int64*)v57) {
         *(_QWORD*)(v55 + 48) = v55 + 16;
-        (*(void (**)(__int64))(*(_QWORD*)v54[6] + 24LL))(v54[6]);
+        (*(void (**)(__int64, __int64))(*(_QWORD*)v54[6] + 24LL))(
+            v54[6], (__int64)(v55 + 16));
         result = v51;
       }
       else {

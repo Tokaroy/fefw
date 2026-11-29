@@ -160,19 +160,18 @@ void hub_schedule_AddDateEventTiny(int* a1, unsigned __int8* a2)
     __int64 v19;
     __int64 v20;
   } v19_;
-  __int16 v21[8];
   struct {
+    __int16 v21[8];
     _QWORD v22[2];
     __int64 v23;
-  } v22_;
-  struct {
+    char gap40_[8];
     __int64 v24;
     char gap72_[24];
     __int64* v25;
     char gap104_[8];
     int v26;
     char v27;
-  } v24_;
+  } v21_;
 
   v4 = *as_g_script_manager_ptr;
   v5 = *(
@@ -205,17 +204,17 @@ LABEL_9:
   v10 = a1[1];
   v11 = a1[2];
   v12 = a1[3];
-  v22_.v22[0] = 0;
-  v22_.v22[1] = 0;
-  v22_.v23 = 0;
-  v24_.v25 = nullptr;
-  v24_.v26 = 0;
-  v24_.v27 = 0;
-  v21[0] = v9;
+  v21_.v22[0] = 0;
+  v21_.v22[1] = 0;
+  v21_.v23 = 0;
+  v21_.v25 = nullptr;
+  v21_.v26 = 0;
+  v21_.v27 = 0;
+  v21_.v21[0] = v9;
   v13 = *a2;
-  v21[1] = v10;
-  v21[2] = v11;
-  v21[3] = v12;
+  v21_.v21[1] = v10;
+  v21_.v21[2] = v11;
+  v21_.v21[3] = v12;
   if ((v13 & 1) != 0) {
     v14 = *((_QWORD*)a2 + 1);
   }
@@ -229,31 +228,31 @@ LABEL_9:
   else {
     v16 = (__int64)(a2 + 1);
   }
-  v21[4] = a1[4];
-  v21[5] = v15;
-  GameRoutine_60a060((char*)v22_.v22, v16, v14);
-  v24_.v26 = 0;
+  v21_.v21[4] = a1[4];
+  v21_.v21[5] = v15;
+  GameRoutine_60a060((char*)v21_.v22, v16, v14);
+  v21_.v26 = 0;
   ScheduleManager_d9f100((void*)(&v19_.v19), *(_QWORD**)GameData_212dc30[0],
-                         v21);
+                         v21_.v21);
   if (v19_.v20 != 0) {
     std___1___shared_weak_count___release_weak(v19_.v20);
   }
-  if (v24_.v25 == &v24_.v24) {
+  if (v21_.v25 == &v21_.v24) {
     v17 = 32;
     goto LABEL_21;
   }
-  if (v24_.v25 != nullptr) {
+  if (v21_.v25 != nullptr) {
     v17 = 40;
   LABEL_21:
-    (*(void (**)(__int64))(*v24_.v25 + v17))((__int64)v24_.v25);
+    (*(void (**)(__int64))(*v21_.v25 + v17))((__int64)v21_.v25);
   }
-  if ((v22_.v22[0] & 1) != 0 && v22_.v23 != 0) {
+  if ((v21_.v22[0] & 1) != 0 && v21_.v23 != 0) {
     v18 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v18 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v18, v22_.v23);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v18, v21_.v23);
   }
 }
 
@@ -273,8 +272,10 @@ _QWORD* HubScheduleNatives_dafab0(int* a1)
   __int64 v13;
   __int64 v14;
   __int64 v15;
-  _QWORD v16[2];
-  __int64 v17;
+  struct {
+    _QWORD v16[2];
+    __int64 v17;
+  } v16_;
 
   v2 = *as_g_script_manager_ptr;
   v3 = *(
@@ -327,17 +328,18 @@ LABEL_9:
   v14 = GameData_21f3c90;
   *(_WORD*)(v13 + 26) = v11;
   if (v14 != 0) {
-    v16[1] = 0;
-    v17 = 0;
-    v16[0] = 0;
-    result = (_QWORD*)GameRoutine_1a09ce0(v16, "Insert - ProgressDate", 21);
-    if ((v16[0] & 1) != 0 && v17 != 0) {
+    v16_.v16[1] = 0;
+    v16_.v17 = 0;
+    v16_.v16[0] = 0;
+    result =
+        (_QWORD*)GameRoutine_1a09ce0(v16_.v16, "Insert - ProgressDate", 21);
+    if ((v16_.v16[0] & 1) != 0 && v16_.v17 != 0) {
       v15 = 128;
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
         v15 = 56;
       }
       return (_QWORD*)nn_mem_StandardAllocator_Free(
-          *(_QWORD*)fw_memory_g_heap_manager_ptr + v15, v17);
+          *(_QWORD*)fw_memory_g_heap_manager_ptr + v15, v16_.v17);
     }
   }
   else if (game_hub_ProcHubSeqView_instance_ != 0) {

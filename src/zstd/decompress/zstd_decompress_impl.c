@@ -439,10 +439,12 @@ __int64 ZSTD_DCtx_reset(__int64* a1, __int64 a2, __int64 a3, int a4,
   __int64 result;
   __int64* v11;
   __int64 v12;
-  __int64 v13;
-  int v14;
-  unsigned int v15;
-  __int64 v16;
+  struct {
+    __int64 v13;
+    int v14;
+    unsigned int v15;
+    __int64 v16;
+  } v13_;
   __int128 v17;
   int v18;
   __int64 v19;
@@ -455,16 +457,16 @@ __int64 ZSTD_DCtx_reset(__int64* a1, __int64 a2, __int64 a3, int a4,
   if (a5 <= 4 && ((1 << a5) & 0x16) != 0 && a3 != 0) {
     v19 = v7;
     v20 = v8;
-    v13 = a3;
-    v14 = a4;
-    v15 = a5;
-    v16 = a6;
+    v13_.v13 = a3;
+    v13_.v14 = a4;
+    v13_.v15 = a5;
+    v13_.v16 = a6;
     v18 = 1;
     v17 = CudaDriverData_1115780;
     if (a7 <= 2) {
       v11 = a1;
       v12 = (*(__int64 (**)(__int64, __int64, __int64*, _QWORD, _QWORD))(
-          *(_QWORD*)(a2 + 64) + 19320LL))(*a1, a2, &v13, 0, 2 - a7);
+          *(_QWORD*)(a2 + 64) + 19320LL))(*a1, a2, &v13_.v13, 0, 2 - a7);
       result = 0;
       *v11 = v12;
     }

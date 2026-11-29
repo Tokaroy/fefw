@@ -167,19 +167,21 @@ __int64 ItemTable_560020(__int64 a1, int* a2, __int64* a3)
   __int64 v4;
   __int64 v5;
   __int64 v6;
-  int v8;
-  __int64 v9;
-  __int64 v10;
+  struct {
+    int v8;
+    __int64 v9;
+    __int64 v10;
+  } v8_;
   _QWORD v11[5];
 
-  v8 = *a2;
+  v8_.v8 = *a2;
   v4 = a3[1];
-  v9 = *a3;
-  v10 = v4;
+  v8_.v9 = *a3;
+  v8_.v10 = v4;
   nandroid_VectorImpl_VectorImpl_plt_86e990(v11, a3 + 2);
   v5 = SdkData_e88c50 + 16;
   v11[0] = SdkData_e88c50 + 16;
-  v6 = nandroid_SortedVectorImpl_add_plt(a1, &v8);
+  v6 = nandroid_SortedVectorImpl_add_plt(a1, &v8_.v8);
   v11[0] = v5;
   nandroid_VectorImpl_finish_vector_plt(v11);
   nandroid_VectorImpl_Destroy_VectorImpl_plt(v11);
@@ -1225,12 +1227,14 @@ __int64 ItemTable_5635d0(__int64 a1, int* a2, __int64* a3)
   __int64 v11;
   __int64 v12;
   __int64 v13;
-  int v15;
-  __int64 v16;
-  __int64 v17;
-  __int64 v18;
-  __int64 v19;
-  __int64 v20;
+  struct {
+    int v15;
+    __int64 v16;
+    __int64 v17;
+    __int64 v18;
+    __int64 v19;
+    __int64 v20;
+  } v15_;
   __int64 v21;
   __int64 v22;
   __int64 v23;
@@ -1239,18 +1243,18 @@ __int64 ItemTable_5635d0(__int64 a1, int* a2, __int64* a3)
   _QWORD v26[6];
 
   v4 = a3[6];
-  v15 = *a2;
+  v15_.v15 = *a2;
   v6 = a3[2];
   v7 = a3[3];
   v22 = v4;
-  v18 = v6;
-  v19 = v7;
+  v15_.v18 = v6;
+  v15_.v19 = v7;
   v8 = a3[5];
-  v20 = a3[4];
+  v15_.v20 = a3[4];
   v21 = v8;
   v9 = a3[1];
-  v16 = *a3;
-  v17 = v9;
+  v15_.v16 = *a3;
+  v15_.v17 = v9;
   if (v4 != 0) {
     nandroid_RefBase_incStrong_plt(v4, &v22);
   }
@@ -1268,7 +1272,7 @@ __int64 ItemTable_5635d0(__int64 a1, int* a2, __int64* a3)
   v12 = a3[23];
   v26[0] = v11;
   v26[5] = v12;
-  v13 = nandroid_SortedVectorImpl_add_plt(a1, &v15);
+  v13 = nandroid_SortedVectorImpl_add_plt(a1, &v15_.v15);
   v26[0] = v11;
   nandroid_VectorImpl_finish_vector_plt(v26);
   nandroid_VectorImpl_Destroy_VectorImpl_plt(v26);

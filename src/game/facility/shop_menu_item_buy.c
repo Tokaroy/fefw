@@ -73,7 +73,7 @@ __attribute__((swiftcall)) void
 __attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, _QWORD, _QWORD,
                                                _QWORD, _QWORD, _QWORD, _QWORD,
                                                double, float);
-__int64 EmptyShopMenuItem_Buy_186b2c0(void);
+__int64 EmptyShopMenuItem_Buy_186b2c0(__int64*);
 __int64 nn_os_LockMutex(_QWORD);
 __int64 nn_os_UnlockMutex(_QWORD);
 __int64 snd_Fade_Destroy_Fade(_QWORD);
@@ -609,7 +609,10 @@ __int64 ShopMenuItem_Buy_BCall(__int64 a1)
   __int64 v2;
   __int64 v3;
   __int64 v4;
-  __int64 v6;
+  struct {
+    __int64 v6;
+    char gap8_[4];
+  } v6_;
   _BYTE v7[200];
 
   v2 = *(_QWORD*)(a1 + 8);
@@ -620,14 +623,14 @@ __int64 ShopMenuItem_Buy_BCall(__int64 a1)
   if (v3 == 0 || (int)((*(_QWORD*)(v3 + 16) - *(_QWORD*)(v3 + 8)) >> 3) < 1) {
     return 3;
   }
-  EmptyShopMenuItem_Buy_186b2c0();
+  EmptyShopMenuItem_Buy_186b2c0((__int64*)v3);
   v4 = __dynamic_cast(*(_QWORD*)(a1 + 8), GameData_212e030[0],
                       GameData_212e000[0], 0);
   (*(void (**)(__int64))(*(_QWORD*)v4 + 1128LL))(v4);
   (*(void (**)(__int64))(*(_QWORD*)v4 + 1136LL))(v4);
   (*(void (**)(__int64))(*(_QWORD*)v4 + 1120LL))(v4);
   snd_Fade_Fade_10c830(v7, 0.0f);
-  snd_play_ff2d0((void*)(&v6), "SE_SYS_Multiple_CancelAll",
+  snd_play_ff2d0((void*)(&v6_.v6), "SE_SYS_Multiple_CancelAll",
                  "SE_SYS_Multiple_CancelAll", v7, 0, 65537, 0, 0.0f, 1.0f);
   snd_Fade_Destroy_Fade(v7);
   return 13;
@@ -975,13 +978,11 @@ void ShopMenuItem_Buy_Unknown78(__int64 a1, __int64* a2)
   __int64 v37;
   _QWORD* v38;
   __int64 v39;
-  _BYTE v40[20];
   struct {
+    _BYTE v40[20];
     __int64 v41;
     _BYTE* v42;
-  } v41_;
-  _QWORD** v43;
-  struct {
+    _QWORD** v43;
     _QWORD* v44;
     __int64 v45;
     __int64 v46;
@@ -990,7 +991,7 @@ void ShopMenuItem_Buy_Unknown78(__int64 a1, __int64* a2)
     int v49;
     int v50;
     int v51;
-  } v44_;
+  } v40_;
   struct {
     _QWORD v52[4];
     _QWORD* v53;
@@ -1017,9 +1018,9 @@ void ShopMenuItem_Buy_Unknown78(__int64 a1, __int64* a2)
   v52_.v53 = v52_.v52;
   v52_.v52[0] = GameData_20f39c8;
   v52_.v52[1] = &v54;
-  *(_QWORD*)v40 = GameData_20f39c8;
-  *(_QWORD*)&v40[8] = &v54;
-  v41_.v42 = v40;
+  *(_QWORD*)v40_.v40 = GameData_20f39c8;
+  *(_QWORD*)&v40_.v40[8] = &v54;
+  v40_.v42 = v40_.v40;
   v8 = (char*)v5[1];
   v7 = (char*)v5[2];
   if ((int)((unsigned __int64)(v7 - v8) >> 3) < 1) {
@@ -1030,11 +1031,11 @@ void ShopMenuItem_Buy_Unknown78(__int64 a1, __int64* a2)
         v27 = v26;
         v28 = (*(__int64 (**)(__int64))(*(_QWORD*)v26 + 560LL))(v26);
         LODWORD(v55_.v55) = *(_DWORD*)(v27 + 84);
-        if (v41_.v42 == nullptr) {
+        if (v40_.v42 == nullptr) {
           goto LABEL_64;
         }
-        (*(void (**)(_BYTE*, __int64, __int64*))(*(_QWORD*)v41_.v42 + 48LL))(
-            v41_.v42, v28, &v55_.v55);
+        (*(void (**)(_BYTE*, __int64, __int64*))(*(_QWORD*)v40_.v42 + 48LL))(
+            v40_.v42, v28, &v55_.v55);
       }
     }
   }
@@ -1092,11 +1093,11 @@ void ShopMenuItem_Buy_Unknown78(__int64 a1, __int64* a2)
         while (1) {
           v21 = v19[2];
           v58[0] = *((_DWORD*)v19 + 6);
-          if (v41_.v42 == nullptr) {
+          if (v40_.v42 == nullptr) {
             break;
           }
-          (*(void (**)(_BYTE*, __int64, int*))(*(_QWORD*)v41_.v42 + 48LL))(
-              v41_.v42, v21, v58);
+          (*(void (**)(_BYTE*, __int64, int*))(*(_QWORD*)v40_.v42 + 48LL))(
+              v40_.v42, v21, v58);
           v19 = (__int64*)v19[1];
           if (v19 == &v55_.v55) {
             goto LABEL_21;
@@ -1129,16 +1130,16 @@ void ShopMenuItem_Buy_Unknown78(__int64 a1, __int64* a2)
       }
     }
   }
-  if (v41_.v42 == v40) {
+  if (v40_.v42 == v40_.v40) {
     v29 = 32;
   }
   else {
-    if (v41_.v42 == nullptr) {
+    if (v40_.v42 == nullptr) {
       goto LABEL_37;
     }
     v29 = 40;
   }
-  (*(void (**)(_BYTE*, __int64*))(*(_QWORD*)v41_.v42 + v29))(v41_.v42, a2);
+  (*(void (**)(_BYTE*, __int64*))(*(_QWORD*)v40_.v42 + v29))(v40_.v42, a2);
 LABEL_37:
   if (v52_.v53 == v52_.v52) {
     v30 = 32;
@@ -1173,57 +1174,57 @@ LABEL_37:
       v32 += 8;
     } while (v32 != v31);
   }
-  *(_DWORD*)v40 = 0;
-  *(_QWORD*)&v40[4] = *game_g_empty_item_ptr;
+  *(_DWORD*)v40_.v40 = 0;
+  *(_QWORD*)&v40_.v40[4] = *game_g_empty_item_ptr;
   if (*(_BYTE*)GameData_212ceb0 != 0) {
     v37 = *GameData_212ceb0;
   }
   else {
     v37 = 0;
   }
-  *(_QWORD*)&v40[12] = v37;
-  WORD1(v41_.v41) = 0;
-  HIDWORD(v41_.v41) = 0;
-  v44_.v45 = 0;
-  v44_.v46 = 0;
-  v44_.v47 = 0;
-  v44_.v48 = nullptr;
-  v43 = &v44_.v44;
-  v44_.v44 = nullptr;
-  GameRoutine_930b90_alt1((__int64)&v41_.v41, (__int64)GameData_212c8b0[0]);
-  v44_.v49 = 0;
-  v44_.v50 = v34;
-  v44_.v51 = 0;
-  ObeliskDestinyMenuItem_1a06060_alt1(v33 + 193, (int*)v40, 0);
-  LODWORD(v41_.v42) = 0;
-  v41_.v41 = 0;
-  if ((v44_.v46 & 1) != 0) {
-    *v44_.v48 = 0;
-    v44_.v47 = 0;
+  *(_QWORD*)&v40_.v40[12] = v37;
+  WORD1(v40_.v41) = 0;
+  HIDWORD(v40_.v41) = 0;
+  v40_.v45 = 0;
+  v40_.v46 = 0;
+  v40_.v47 = 0;
+  v40_.v48 = nullptr;
+  v40_.v43 = &v40_.v44;
+  v40_.v44 = nullptr;
+  GameRoutine_930b90_alt1((__int64)&v40_.v41, (__int64)GameData_212c8b0[0]);
+  v40_.v49 = 0;
+  v40_.v50 = v34;
+  v40_.v51 = 0;
+  ObeliskDestinyMenuItem_1a06060_alt1(v33 + 193, (int*)v40_.v40, 0);
+  LODWORD(v40_.v42) = 0;
+  v40_.v41 = 0;
+  if ((v40_.v46 & 1) != 0) {
+    *v40_.v48 = 0;
+    v40_.v47 = 0;
   }
   else {
-    LOWORD(v44_.v46) = 0;
+    LOWORD(v40_.v46) = 0;
   }
-  GameRoutine_6e3b50_alt1((__int64)&v43, v44_.v44);
-  v44_.v44 = nullptr;
-  v44_.v45 = 0;
-  v43 = &v44_.v44;
-  if ((v44_.v46 & 1) != 0) {
-    v38 = v44_.v48;
-    if (v44_.v48 != nullptr) {
+  GameRoutine_6e3b50_alt1((__int64)&v40_.v43, v40_.v44);
+  v40_.v44 = nullptr;
+  v40_.v45 = 0;
+  v40_.v43 = &v40_.v44;
+  if ((v40_.v46 & 1) != 0) {
+    v38 = v40_.v48;
+    if (v40_.v48 != nullptr) {
       v39 = 128;
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
         v39 = 56;
       }
       nn_mem_StandardAllocator_Free_alt1(
-          *(_QWORD*)fw_memory_g_heap_manager_ptr + v39, (__int64)v44_.v48);
-      v38 = v44_.v44;
+          *(_QWORD*)fw_memory_g_heap_manager_ptr + v39, (__int64)v40_.v48);
+      v38 = v40_.v44;
     }
   }
   else {
     v38 = nullptr;
   }
-  GameRoutine_6e3b50_alt1((__int64)&v43, v38);
+  GameRoutine_6e3b50_alt1((__int64)&v40_.v43, v38);
 }
 
 _QWORD* game_facility_ShopMenuItem_Buy_OnDialogYes_lambda0_Clone(__int64 a1)
@@ -1568,9 +1569,12 @@ void game_facility_ShopMenuItem_Buy_OnOpenDialog_lambda0_Invoke(__int64 a1,
   __int64 v5;
   _QWORD* v6;
   __int64 v7;
-  int v8;
-  __int64 v9;
-  __int64 v10;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    int v8;
+    __int64 v9;
+    __int64 v10;
+  } v8_;
   struct {
     __int64 v11;
     int v12;
@@ -1589,15 +1593,15 @@ void game_facility_ShopMenuItem_Buy_OnOpenDialog_lambda0_Invoke(__int64 a1,
 
   v3 = *a3;
   v4 = **(_QWORD**)(a1 + 8);
-  v8 = 8;
-  v9 = *a2;
+  v8_.v8 = 8;
+  v8_.v9 = *a2;
   if ((_BYTE)GameData_21caa2c != 0) {
     v5 = GameData_21caa2c;
   }
   else {
     v5 = 0;
   }
-  v10 = v5;
+  v8_.v10 = v5;
   WORD1(v11_.v11) = 0;
   HIDWORD(v11_.v11) = 0;
   v14_.v15 = 0;
@@ -1610,7 +1614,7 @@ void game_facility_ShopMenuItem_Buy_OnOpenDialog_lambda0_Invoke(__int64 a1,
   v14_.v19 = 0;
   v14_.v20 = v3;
   v14_.v21 = -1;
-  ObeliskDestinyMenuItem_1a06060_alt1((_QWORD*)(v4 + 1520), &v8, 0);
+  ObeliskDestinyMenuItem_1a06060_alt1((_QWORD*)(v4 + 1520), &v8_.v8, 0);
   v11_.v12 = 0;
   v11_.v11 = 0;
   if ((v14_.v16 & 1) != 0) {

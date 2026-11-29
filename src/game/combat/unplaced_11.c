@@ -45,7 +45,7 @@ extern __int64* GameData_212f428[26];
 extern __int64 fw_memory_g_heap_manager_ptr;
 float game_e9f360(__int64 result);
 int __cxa_guard_acquire(__int64);
-long double GameRoutine_1a0a000(long double, long double);
+long double GameRoutine_1a0a000(long double);
 unsigned __int8* GameRoutine_a539c0(unsigned __int8* result, __int64,
                                     unsigned __int64);
 void GameRoutine_ce6d60();
@@ -109,6 +109,7 @@ float game_combat_e443d0()
   if (v3 == nullptr) {
     v10 = *(_QWORD*)(v0 + 96);
     if (v10 != 0) {
+      (void)*(volatile __int64*)(*(_QWORD*)(v10 + 80) + 8);
       v11 = CharacterBuilder_1084a50(*(_QWORD*)(v10 + 88), "Jnt_C_Head"),
       result =
           COERCE_AS(__typeof__(result), PSEUDO_REGISTER(float, "s0", "=w")),
@@ -169,7 +170,7 @@ float game_combat_e443d0()
       v27 = LANES128(*(v5)).n128_f32[1];
       v28 = v26 + -0x1.e000000000000p+3f;
       result = v26 + 0x1.e000000000000p+3f;
-      if (result >= v27) {
+      if (!(result < v27)) {
         result = LANES128(*(v5)).n128_f32[1];
       }
       if (v27 < v28) {
@@ -194,6 +195,7 @@ float game_combat_e443d0()
                  PSEUDO_REGISTER(unsigned long long, "x8", "=r")),
   v24 = COERCE_AS(__typeof__(v24),
                   PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
+  (void)*(volatile __int64*)(v3[6] + 8);
   v7 = CharacterBuilder_1084a50(v3[7], "Jnt_C_Head"),
   result = COERCE_AS(__typeof__(result), PSEUDO_REGISTER(float, "s0", "=w")),
   v0 = COERCE_AS(__typeof__(v0),
@@ -1246,7 +1248,7 @@ LABEL_20:
   if (*(double*)&v59 < -0x1.0000000000000p+0) {
     *(double*)&v59 = -0x1.0000000000000p+0;
   }
-  v60 = GameRoutine_1a0a000(v59, v58);
+  v60 = GameRoutine_1a0a000(v59);
   v61 = a1[12];
   *(float*)&v60 = *(double*)&v60;
   v86 = LODWORD(v60);

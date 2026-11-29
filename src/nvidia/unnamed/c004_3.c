@@ -227,10 +227,10 @@ __int64 CudaDriverHr_2085d0(_QWORD* a1, __int64 a2)
   v13 = *a1;
   v17 = 0;
   CudaDriverRoutine_205fa0(0, *(_QWORD*)(v13 + 760), &v18, &v17);
-  v14 = (*(__int64 (**)(__int64, _QWORD, _QWORD, __int64))(
+  v14 = (*(__int64 (**)(__int64, _QWORD, _QWORD, __int64, unsigned int, int))(
       *(_QWORD*)(*a1 + 64LL) + 19248LL))(
       v18, *a1, a1[25] + a1[22] + (unsigned int)(*((_DWORD*)a1 + 63) * v12),
-      a2 + 56);
+      a2 + 56, *((_DWORD*)a1 + 63), 2);
   v15 = *a1;
   v18 = v14;
   CudaDriverRoutine_206060(*(_QWORD*)(v15 + 760), v14);
@@ -337,10 +337,10 @@ __int64 CudaDriverHr_2088c0(_QWORD* a1, __int64 a2)
   v15 = *a1;
   v19 = 0;
   CudaDriverRoutine_205fa0(0, *(_QWORD*)(v15 + 760), &v20, &v19);
-  v16 = (*(__int64 (**)(__int64, _QWORD, _QWORD, __int64))(
+  v16 = (*(__int64 (**)(__int64, _QWORD, _QWORD, __int64, unsigned int, int))(
       *(_QWORD*)(*a1 + 64LL) + 19248LL))(
       v20, *a1, a1[24] + a1[22] + (unsigned int)(*((_DWORD*)a1 + 62) * v14),
-      a2 + 208);
+      a2 + 208, *((_DWORD*)a1 + 62), 2);
   v17 = *a1;
   v20 = v16;
   CudaDriverRoutine_206060(*(_QWORD*)(v17 + 760), v16);
@@ -1081,15 +1081,17 @@ __int64 CudaDriverHr_21ef60(__int64 a1, __int64 a2,
 __int64 CudaDriverHr_21efd0(__int64 a1, __int64 a2, __int64 a3)
 {
   __int64 v3;
-  _QWORD v5[2];
-  __int64 v6;
+  struct {
+    _QWORD v5[2];
+    __int64 v6;
+  } v5_;
 
   v3 = *(_QWORD*)(a1 + 4144);
-  v5[1] = a3;
-  v6 = 0;
-  v5[0] = a2;
-  CudaDriverRoutine_1a2800(v3, CudaDriverRoutine_21f5d0, v5);
-  return (unsigned int)v6;
+  v5_.v5[1] = a3;
+  v5_.v6 = 0;
+  v5_.v5[0] = a2;
+  CudaDriverRoutine_1a2800(v3, CudaDriverRoutine_21f5d0, v5_.v5);
+  return (unsigned int)v5_.v6;
 }
 
 __int64 CudaDriverHr_21f0d0(__int64 a1, int* a2)
@@ -1852,7 +1854,8 @@ __int64 CudaDriverHr_220500(int a1, _DWORD* a2, int a3, __int64 a4, int* a5,
       if (a3 == 0 || (unsigned int)(a6 - 1) > 1) {
         return result;
       }
-      result = (*(__int64 (**)(__int64, _QWORD))(v8 + 20768))(v8, 0);
+      result = (*(__int64 (**)(__int64, _DWORD*, int, unsigned int, int*))(
+          v8 + 20768))(v8, a2, a3, (unsigned int)a4 & 0x3F, &v13);
       *a5 = v13 & 0x3F;
       if ((int)result <= 499) {
         if ((unsigned int)result < 2) {
@@ -1896,7 +1899,8 @@ __int64 CudaDriverHr_220500(int a1, _DWORD* a2, int a3, __int64 a4, int* a5,
   if (a3 == 0 || (unsigned int)(a6 - 1) > 1) {
     return result;
   }
-  result = (*(__int64 (**)(__int64))(v8 + 20768))(v8);
+  result = (*(__int64 (**)(__int64, _DWORD*, int, unsigned int, int*))(
+      v8 + 20768))(v8, a2, a3, (unsigned int)a4 & 0x3F, &v14);
   *a5 = v14 & 0x3F;
   if ((int)result > 499) {
     if ((_DWORD)result != 500) {
@@ -1980,7 +1984,8 @@ __int64 CudaDriverHr_220770(int a1, _DWORD* a2, int a3, __int64 a4, int* a5,
       if (a3 == 0 || (unsigned int)(a6 - 1) > 1) {
         return result;
       }
-      result = (*(__int64 (**)(__int64, _QWORD))(v8 + 20768))(v8, 0);
+      result = (*(__int64 (**)(__int64, _DWORD*, int, unsigned int, int*))(
+          v8 + 20768))(v8, a2, a3, ((unsigned int)a4 & 3) << 8, &v13);
       *a5 = (v13 >> 8) & 3;
       if ((int)result <= 499) {
         if ((unsigned int)result < 2) {
@@ -2021,7 +2026,8 @@ __int64 CudaDriverHr_220770(int a1, _DWORD* a2, int a3, __int64 a4, int* a5,
   if (a3 == 0 || (unsigned int)(a6 - 1) > 1) {
     return result;
   }
-  result = (*(__int64 (**)(__int64))(v8 + 20768))(v8);
+  result = (*(__int64 (**)(__int64, _DWORD*, int, unsigned int, int*))(
+      v8 + 20768))(v8, a2, a3, ((unsigned int)a4 & 3) << 8, &v14);
   *a5 = (v14 >> 8) & 3;
   if ((int)result > 499) {
     if ((_DWORD)result != 500) {
@@ -2081,7 +2087,8 @@ __int64 CudaDriverHr_220b00(int a1, _DWORD* a2, int a3, __int64 a4, int* a5,
       if (a3 == 0 || (unsigned int)(a6 - 1) > 1) {
         return result;
       }
-      result = (*(__int64 (**)(__int64, _QWORD))(v8 + 20768))(v8, 0);
+      result = (*(__int64 (**)(__int64, _DWORD*, int, unsigned int, int*))(
+          v8 + 20768))(v8, a2, a3, (unsigned int)a4 & 0xC00, &v13);
       *a5 = v13 & 0xC00;
       if ((int)result <= 499) {
         if ((unsigned int)result < 2) {
@@ -2122,7 +2129,8 @@ __int64 CudaDriverHr_220b00(int a1, _DWORD* a2, int a3, __int64 a4, int* a5,
   if (a3 == 0 || (unsigned int)(a6 - 1) > 1) {
     return result;
   }
-  result = (*(__int64 (**)(__int64))(v8 + 20768))(v8);
+  result = (*(__int64 (**)(__int64, _DWORD*, int, unsigned int, int*))(
+      v8 + 20768))(v8, a2, a3, (unsigned int)a4 & 0xC00, &v14);
   *a5 = v14 & 0xC00;
   if ((int)result > 499) {
     if ((_DWORD)result != 500) {

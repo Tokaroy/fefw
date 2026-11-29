@@ -10,7 +10,7 @@ __int64 DungeonEnemyTrajectory_fa03f0(__int64 a1, char a2);
 __attribute__((swiftcall)) void DungeonController_f5f960(PSEUDO_X8);
 __int64** GameRoutine_14a1940(__int64** result, float);
 __int64 GameRoutine_112180(__int64, __int64);
-__int64 GameRoutine_14a17c0(__int64*, long double);
+__int64 GameRoutine_14a17c0(__int64*, float32x4_t);
 __int64 GameRoutine_14a1b00(__int64*, float);
 __int64 GameRoutine_14a3920(__int64 result);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
@@ -33,7 +33,7 @@ extern __int64 GameData_21f3d08;
 extern __int64 fw_memory_g_heap_manager;
 extern __int64 fw_memory_g_heap_manager_ptr;
 extern __int64 game_script_hub_g_frame_counter;
-float atan2f(_QWORD, float, float);
+float atan2f(float, float);
 void __attribute__((noreturn)) String_60a1d0();
 void snd_Fade_Fade_10c830_alt1(__int64, float) __asm__("snd_Fade_Fade_10c830");
 __int64 DungeonEnemyTrajectory_fa0960_alt1(__int64 a1, float a2) __asm__(
@@ -255,7 +255,7 @@ void DungeonEnemyTrajectory_fa0960(__int64 a1, float a2)
   char* v154;
   __int64 v155;
   __int64 v156;
-  long double v157;
+  float32x4_t v157;
   struct {
     char* v158;
     char* v159;
@@ -301,7 +301,7 @@ void DungeonEnemyTrajectory_fa0960(__int64 a1, float a2)
   v10 = fabsf(a2 / v9);
   if (v8 > v7) {
     v8 = v8 - v10;
-    if (v8 >= v7) {
+    if (!(v8 < v7)) {
       goto LABEL_17;
     }
   LABEL_16:
@@ -335,7 +335,7 @@ LABEL_17:
           *(float32x4_t*)(*(_QWORD*)(*(_QWORD*)(v12 + 24) + 16LL) + 560LL),
           COERCE_AS(float32x4_t, GameData_1a82cb0));
       LANES128(v16).n128_u32[3] = 0;
-      v157 = *(long double*)&v16;
+      v157 = v16;
     }
     if (atomic_fetch_add((atomic_ullong* volatile)(v14 + 8),
                          0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -357,7 +357,7 @@ LABEL_28:
         if ((int)v19 > (int)i) {
           v21 = *(_QWORD*)(v18 + 40 + 8LL * (int)i);
           if (v21 != 0) {
-            *(long double*)(v21 + 16) = v157;
+            *(float32x4_t*)(v21 + 16) = v157;
             *(_BYTE*)(v21 + 128) = 1;
             v19 = *(_DWORD*)(v18 + 36);
           }
@@ -389,7 +389,7 @@ LABEL_28:
           if ((int)v30 > (int)j) {
             v32 = *(_QWORD*)(v29 + 40 + 8LL * (int)j);
             if (v32 != 0) {
-              *(long double*)(v32 + 16) = v157;
+              *(float32x4_t*)(v32 + 16) = v157;
               *(_BYTE*)(v32 + 128) = 1;
               v30 = *(_DWORD*)(v29 + 36);
             }
@@ -450,7 +450,7 @@ LABEL_28:
             if ((int)v44 > (int)m) {
               v46 = *(_QWORD*)(v43 + 40 + 8LL * (int)m);
               if (v46 != 0) {
-                *(long double*)(v46 + 16) = v157;
+                *(float32x4_t*)(v46 + 16) = v157;
                 *(_BYTE*)(v46 + 128) = 1;
                 v44 = *(_DWORD*)(v43 + 36);
               }
@@ -511,7 +511,7 @@ LABEL_28:
               if ((int)v57 > (int)ii) {
                 v59 = *(_QWORD*)(v56 + 40 + 8LL * (int)ii);
                 if (v59 != 0) {
-                  *(long double*)(v59 + 16) = v157;
+                  *(float32x4_t*)(v59 + 16) = v157;
                   *(_BYTE*)(v59 + 128) = 1;
                   v57 = *(_DWORD*)(v56 + 36);
                 }
@@ -575,7 +575,7 @@ LABEL_28:
                 if ((int)v70 > (int)kk) {
                   v72 = *(_QWORD*)(v69 + 40 + 8LL * (int)kk);
                   if (v72 != 0) {
-                    *(long double*)(v72 + 16) = v157;
+                    *(float32x4_t*)(v72 + 16) = v157;
                     *(_BYTE*)(v72 + 128) = 1;
                     v70 = *(_DWORD*)(v69 + 36);
                   }
@@ -639,7 +639,7 @@ LABEL_28:
                   if ((int)v83 > (int)nn) {
                     v85 = *(_QWORD*)(v82 + 40 + 8LL * (int)nn);
                     if (v85 != 0) {
-                      *(long double*)(v85 + 16) = v157;
+                      *(float32x4_t*)(v85 + 16) = v157;
                       *(_BYTE*)(v85 + 128) = 1;
                       v83 = *(_DWORD*)(v82 + 36);
                     }

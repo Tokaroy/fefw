@@ -264,8 +264,7 @@ bool Base::startVoice(SoundVoice*, void*) {
   return false;
 }
 
-void Base::updateVoices() {
-}
+void Base::updateVoices(VoiceBase*, SoundHandle*, bool) {}
 
 void Base::updateVoiceParam(SoundVoice*) {
 }

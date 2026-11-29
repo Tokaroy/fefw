@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __attribute__((swiftcall)) void SdkRoutine_5e7c50(PSEUDO_X8, __int64);
-__int64 memset_plt(void* this_, void*, int, unsigned __int64);
+__int64 memset_plt(void* this_, void*, int);
 __int64 nn_detail_UnexpectedDefaultImpl_plt_857150(_QWORD);
 __int64 nn_diag_detail_AbortImpl_plt_856170(_QWORD);
 __int64 nn_diag_detail_AbortImpl_plt_858db0(_QWORD);
@@ -225,20 +225,22 @@ __int64 vi2_frontend_5e75d0(__int64 a1, _DWORD* a2, __int64* a3)
   __int64 v12;
   __int64 v13;
   __int64 v14;
-  _QWORD v15[2];
-  __int64 v16;
+  struct {
+    _QWORD v15[2];
+    __int64 v16;
+  } v15_;
 
   v3 = *(_QWORD*)(a1 + 16);
   if (*(_DWORD*)(v3 + 24) != 0) {
     return 5234;
   }
   v5 = *(_QWORD*)(a1 + 8);
-  v16 = 0;
-  result = vi2_frontend_5e7d80_alt1(v3, &v16, v5, 1);
+  v15_.v16 = 0;
+  result = vi2_frontend_5e7d80_alt1(v3, &v15_.v16, v5, 1);
   if ((_DWORD)result == 0) {
     v8 = *(unsigned int*)(v3 + 656);
     if ((_DWORD)v8 == *(_DWORD*)(v3 + 660)) {
-      *(_QWORD*)(v3 + 168) &= ~v16;
+      *(_QWORD*)(v3 + 168) &= ~v15_.v16;
       return 3698;
     }
     else {
@@ -246,12 +248,12 @@ __int64 vi2_frontend_5e75d0(__int64 a1, _DWORD* a2, __int64* a3)
       *(_DWORD*)(v3 + 656) = ((_BYTE)v8 + 1) & 0xF;
       v10 = v3 + 32 * v9;
       v11 = *(_QWORD*)(v10 + 200);
-      v15[0] = *(_QWORD*)(v10 + 192);
-      v15[1] = v11;
-      v12 = v16;
+      v15_.v15[0] = *(_QWORD*)(v10 + 192);
+      v15_.v15[1] = v11;
+      v12 = v15_.v16;
       *(_BYTE*)(v10 + 176) = 2;
       *(_QWORD*)(v10 + 184) = v12;
-      v13 = nn_syncpt_sdk_MakeNativeSyncHandleFromSyncPointHandle_plt(v15);
+      v13 = nn_syncpt_sdk_MakeNativeSyncHandleFromSyncPointHandle_plt(v15_.v15);
       *a2 = v9;
       *a3 = v13;
       a3[1] = v14;
@@ -273,8 +275,10 @@ __int64 vi2_frontend_5e76f0(__int64 a1, _DWORD* a2, __int64* a3)
   __int64 v12;
   __int64 result;
   __int64 v14;
-  _QWORD v15[2];
-  __int64 v16;
+  struct {
+    _QWORD v15[2];
+    __int64 v16;
+  } v15_;
 
   v3 = *(_QWORD*)(a1 + 16);
   if (*(_DWORD*)(v3 + 24) != 0) {
@@ -282,16 +286,16 @@ __int64 vi2_frontend_5e76f0(__int64 a1, _DWORD* a2, __int64* a3)
     goto LABEL_6;
   }
   v5 = *(_QWORD*)(a1 + 8);
-  v16 = 0;
-  v7 = vi2_frontend_5e7d80_alt1(v3, &v16, v5, 1);
+  v15_.v16 = 0;
+  v7 = vi2_frontend_5e7d80_alt1(v3, &v15_.v16, v5, 1);
   if (v7 != 0) {
   LABEL_6:
-    LODWORD(v15[0]) = v7;
-    nn_diag_detail_AbortImpl_plt_858db0(v15);
+    LODWORD(v15_.v15[0]) = v7;
+    nn_diag_detail_AbortImpl_plt_858db0(v15_.v15);
   LABEL_7:
-    *(_QWORD*)(v3 + 168) &= ~v16;
-    LODWORD(v15[0]) = 3698;
-    nn_diag_detail_AbortImpl_plt_858db0(v15);
+    *(_QWORD*)(v3 + 168) &= ~v15_.v16;
+    LODWORD(v15_.v15[0]) = 3698;
+    nn_diag_detail_AbortImpl_plt_858db0(v15_.v15);
     __udf(0);
   }
   v8 = *(unsigned int*)(v3 + 656);
@@ -302,14 +306,15 @@ __int64 vi2_frontend_5e76f0(__int64 a1, _DWORD* a2, __int64* a3)
   *(_DWORD*)(v3 + 656) = ((_BYTE)v8 + 1) & 0xF;
   v10 = v3 + 32 * v9;
   v11 = *(_QWORD*)(v10 + 200);
-  v15[0] = *(_QWORD*)(v10 + 192);
-  v15[1] = v11;
-  v12 = v16;
+  v15_.v15[0] = *(_QWORD*)(v10 + 192);
+  v15_.v15[1] = v11;
+  v12 = v15_.v16;
   *(_BYTE*)(v10 + 176) = 2;
   *(_QWORD*)(v10 + 184) = v12;
   result = ({
     unsigned __int128 r_ =
-        nn_syncpt_sdk_MakeNativeSyncHandleFromSyncPointHandle_plt_pair(v15);
+        nn_syncpt_sdk_MakeNativeSyncHandleFromSyncPointHandle_plt_pair(
+            v15_.v15);
     v14 = COERCE_AS(__typeof__(v14), (unsigned long long)(r_ >> 64));
     (__int64)(unsigned long long)r_;
   });
@@ -720,60 +725,64 @@ __int64 vi2_frontend_5e7f40(__int64 a1, __int64 a2, unsigned int a3, __int64 a4)
   char v7;
   __int64* v8;
   __int64 v9;
-  unsigned __int64 v11;
-  __int64 v12;
-  int v13;
-  int v14;
-  __int64 v15;
-  _QWORD v16[5];
-  __int64 v17;
-  __int64* v18;
-  unsigned __int64 v19[2];
-  __int64 v20;
+  struct {
+    unsigned __int64 v11;
+    __int64 v12;
+    int v13;
+    int v14;
+    __int64 v15;
+    _QWORD v16[5];
+    __int64 v17;
+    __int64* v18;
+  } v11_;
+  struct {
+    unsigned __int64 v19[2];
+    __int64 v20;
+  } v19_;
 
-  v17 = 0;
-  v18 = nullptr;
-  v19[0] = 1;
-  v19[1] = a3;
-  memset(v16, 0, sizeof(v16));
-  v12 = 0;
-  v14 = 0;
-  v11 = 0;
-  nn_os_InitializeEvent_plt(v16, 0, 0);
-  v17 = (__int64)&v17;
-  v18 = &v17;
-  nn_os_SignalEvent_plt(v16);
-  v15 = 0;
-  v13 = 0;
-  nn_vi2_5e6a80(a1 + 16, &v11, v19);
-  v20 = 0;
+  v11_.v17 = 0;
+  v11_.v18 = nullptr;
+  v19_.v19[0] = 1;
+  v19_.v19[1] = a3;
+  memset(v11_.v16, 0, sizeof(v11_.v16));
+  v11_.v12 = 0;
+  v11_.v14 = 0;
+  v11_.v11 = 0;
+  nn_os_InitializeEvent_plt(v11_.v16, 0, 0);
+  v11_.v17 = (__int64)&v11_.v17;
+  v11_.v18 = &v11_.v17;
+  nn_os_SignalEvent_plt(v11_.v16);
+  v11_.v15 = 0;
+  v11_.v13 = 0;
+  nn_vi2_5e6a80(a1 + 16, &v11_.v11, v19_.v19);
+  v19_.v20 = 0;
   if (a2 == 0) {
-    v7 = vi2_frontend_5e8340_alt1(&v20, a1 + 16, &v11, a4);
+    v7 = vi2_frontend_5e8340_alt1(&v19_.v20, a1 + 16, &v11_.v11, a4);
     nn_os_SdkMutexType_Lock_plt(a1 + 16);
-    if (&v17 == (__int64*)(a1 + 152)) {
+    if (&v11_.v17 == (__int64*)(a1 + 152)) {
       goto LABEL_4;
     }
     goto LABEL_3;
   }
-  v7 = vi2_frontend_5e80a0_alt1(&v20, a2, a1, a1 + 16, &v11, a4);
+  v7 = vi2_frontend_5e80a0_alt1(&v19_.v20, a2, a1, a1 + 16, &v11_.v11, a4);
   nn_os_SdkMutexType_Lock_plt(a1 + 16);
-  if (&v17 != (__int64*)(a1 + 152)) {
+  if (&v11_.v17 != (__int64*)(a1 + 152)) {
   LABEL_3:
-    v8 = v18;
-    v9 = *v18;
-    *(_QWORD*)(v17 + 8) = v18;
-    *v8 = v17;
-    *(_QWORD*)(v9 + 8) = &v17;
-    v17 = v9;
+    v8 = v11_.v18;
+    v9 = *v11_.v18;
+    *(_QWORD*)(v11_.v17 + 8) = v11_.v18;
+    *v8 = v11_.v17;
+    *(_QWORD*)(v9 + 8) = &v11_.v17;
+    v11_.v17 = v9;
   }
 LABEL_4:
-  nn_os_SignalEvent_plt(v16);
-  v15 = 0;
-  v13 = 0;
-  v11 = 0;
-  v12 = 0;
+  nn_os_SignalEvent_plt(v11_.v16);
+  v11_.v15 = 0;
+  v11_.v13 = 0;
+  v11_.v11 = 0;
+  v11_.v12 = 0;
   nn_os_SdkMutexType_Unlock_plt(a1 + 16);
-  nn_os_FinalizeEvent_plt(v16);
+  nn_os_FinalizeEvent_plt(v11_.v16);
   return v7 & 1;
 }
 
@@ -1057,8 +1066,10 @@ __int64 vi2_frontend_5e85e0(__int64 result, unsigned int a2, _QWORD* a3)
     __int64 v28;
     __int64 v29;
   } v28_;
-  _QWORD v30[2];
-  __int64 v31;
+  struct {
+    _QWORD v30[2];
+    __int64 v31;
+  } v30_;
 
   v3 = result + 32LL * a2;
   v4 = *(_QWORD*)(result + 120);
@@ -1075,18 +1086,18 @@ __int64 vi2_frontend_5e85e0(__int64 result, unsigned int a2, _QWORD* a3)
       goto LABEL_4;
     }
     v10 = *(_QWORD*)(v7 + 16);
-    v31 = 0;
+    v30_.v31 = 0;
     v28_.v28 = 0;
     v28_.v29 = 0;
     v11 = *(unsigned int*)(v3 + 180);
     v12 = __clz(__rbit64(v8));
     v13 = a3[1];
-    v30[0] = *a3;
-    v30[1] = v13;
+    v30_.v30[0] = *a3;
+    v30_.v30[1] = v13;
     result = (*(__int64 (**)(_QWORD, __int64*, __int64*, __int64, _QWORD,
                              __int64, _QWORD*, _QWORD*))(
-        **(_QWORD**)v10 + 280LL))(*(_QWORD*)(**(_QWORD**)v10 + 24LL), &v31,
-                                  &v28_.v28, v10, v12, v11, v25_.v25, v30);
+        **(_QWORD**)v10 + 280LL))(*(_QWORD*)(**(_QWORD**)v10 + 24LL), &v30_.v31,
+                                  &v28_.v28, v10, v12, v11, v25_.v25, v30_.v30);
     if ((_DWORD)result != 0) {
     LABEL_4:
       *(_DWORD*)(v7 + 24) = result;
@@ -1096,7 +1107,7 @@ __int64 vi2_frontend_5e85e0(__int64 result, unsigned int a2, _QWORD* a3)
       v25_.v26 = v28_.v28;
       v25_.v27 = v28_.v29;
       v19 = *(_QWORD*)(v7 + 168) & ~(1LL << v12);
-      *(_QWORD*)(v7 + 160) = v31;
+      *(_QWORD*)(v7 + 160) = v30_.v31;
       *(_QWORD*)(v7 + 168) = v19;
       if (v4 != 0) {
         v20 = *(_QWORD*)(v7 + 128);
@@ -1194,8 +1205,10 @@ __int64 vi2_frontend_5e87d0(__int64 a1, _QWORD* a2, __int64 a3)
   v12_.v13 |= 1uLL;
   if (a3 != 0) {
     if (*(_BYTE*)(a1 + 118) == 1) {
-      result = (*(__int64 (**)(_QWORD))(***(_QWORD***)(a1 + 16) + 464LL))(
-          *(_QWORD*)(***(_QWORD***)(a1 + 16) + 24LL));
+      result = (*(__int64 (**)(_QWORD, _QWORD, _QWORD))(
+          ***(_QWORD***)(a1 + 16) + 464LL))(
+          *(_QWORD*)(***(_QWORD***)(a1 + 16) + 24LL), *(_QWORD*)(a1 + 16),
+          *(_QWORD*)(a1 + 128));
       if ((_DWORD)result != 0) {
         return result;
       }
@@ -1222,17 +1235,17 @@ __int64 vi2_frontend_5e87d0(__int64 a1, _QWORD* a2, __int64 a3)
   }
   v7 = *(_QWORD*)(a1 + 16);
   if (*(_BYTE*)(a1 + 140) == 1) {
-    result =
-        (*(__int64 (**)(_QWORD, float, float, float))(**(_QWORD**)v7 + 472LL))(
-            *(_QWORD*)(**(_QWORD**)v7 + 24LL), *(float*)(a1 + 144),
-            *(float*)(a1 + 148), *(float*)(a1 + 152));
+    result = (*(__int64 (**)(_QWORD, __int64, float, float, float))(
+        **(_QWORD**)v7 + 472LL))(*(_QWORD*)(**(_QWORD**)v7 + 24LL), v7,
+                                 *(float*)(a1 + 144), *(float*)(a1 + 148),
+                                 *(float*)(a1 + 152));
     if ((_DWORD)result == 0) {
       goto LABEL_12;
     }
   }
   else {
-    result = (*(__int64 (**)(_QWORD))(**(_QWORD**)v7 + 480LL))(
-        *(_QWORD*)(**(_QWORD**)v7 + 24LL));
+    result = (*(__int64 (**)(_QWORD, __int64))(**(_QWORD**)v7 + 480LL))(
+        *(_QWORD*)(**(_QWORD**)v7 + 24LL), v7);
     if ((_DWORD)result == 0) {
     LABEL_12:
       *(_BYTE*)(a1 + 136) = 0;
@@ -1525,7 +1538,7 @@ __int64 vi2_frontend_5e8e40(_QWORD* a1, __int64 a2, __int64 a3,
   *(_QWORD*)(a2 + 136) = 0;
   *(_QWORD*)(a2 + 144) = 0;
   *(_BYTE*)(a2 + 68) = 0;
-  memset_plt((void*)(a2 + 200), nullptr, 576, a4);
+  memset_plt((void*)(a2 + 200), nullptr, 576);
   result = vi2_frontend_5e8af0(a1, a2, *(_DWORD*)(a2 + 8), *(_DWORD*)(a2 + 12));
   *(_QWORD*)a2 = 0;
   *(_QWORD*)(a2 + 8) = 0;
@@ -1540,18 +1553,20 @@ __int64 vi2_frontend_5e9100(__int64 a1, _DWORD* a2, _QWORD* a3, __int64 a4)
   __int64 v10;
   __int64 v11;
   __int64 v12;
-  _QWORD v13[2];
-  __int64 v14;
+  struct {
+    _QWORD v13[2];
+    __int64 v14;
+  } v13_;
 
   if (*(_DWORD*)(a4 + 64) != 0) {
     return 5234;
   }
-  v14 = 0;
-  result = vi2_frontend_5e7d80(a4 + 40, &v14, a1, 1);
+  v13_.v14 = 0;
+  result = vi2_frontend_5e7d80(a4 + 40, &v13_.v14, a1, 1);
   if ((_DWORD)result == 0) {
     v8 = *(unsigned int*)(a4 + 696);
     if ((_DWORD)v8 == *(_DWORD*)(a4 + 700)) {
-      *(_QWORD*)(a4 + 208) &= ~v14;
+      *(_QWORD*)(a4 + 208) &= ~v13_.v14;
       return 3698;
     }
     else {
@@ -1559,12 +1574,12 @@ __int64 vi2_frontend_5e9100(__int64 a1, _DWORD* a2, _QWORD* a3, __int64 a4)
       *(_DWORD*)(a4 + 696) = ((_BYTE)v8 + 1) & 0xF;
       v10 = a4 + 32 * v9;
       v11 = *(_QWORD*)(v10 + 240);
-      v13[0] = *(_QWORD*)(v10 + 232);
-      v13[1] = v11;
+      v13_.v13[0] = *(_QWORD*)(v10 + 232);
+      v13_.v13[1] = v11;
       *(_BYTE*)(v10 + 216) = 2;
-      *(_QWORD*)(v10 + 224) = v14;
+      *(_QWORD*)(v10 + 224) = v13_.v14;
       *a2 = v9;
-      *a3 = nn_syncpt_sdk_MakeNativeSyncHandleFromSyncPointHandle_plt(v13);
+      *a3 = nn_syncpt_sdk_MakeNativeSyncHandleFromSyncPointHandle_plt(v13_.v13);
       a3[1] = v12;
       return 0;
     }

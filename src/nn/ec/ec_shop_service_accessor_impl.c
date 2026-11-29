@@ -42,8 +42,10 @@ __int64 nn_ec_ShopServiceAccessor_Request(__int64 a1, void* a2, __int64* a3,
   __int64 v35;
   unsigned int v36;
   _QWORD v38[2];
-  _QWORD v39[2];
-  __int64 v40;
+  struct {
+    _QWORD v39[2];
+    __int64 v40;
+  } v39_;
   __int64 v41;
   struct {
     _QWORD v42[3];
@@ -90,7 +92,7 @@ LABEL_21:
   v42_.v44 = 0;
   v42_.v45 = 0;
   v42_.v46 = 0;
-  v40 = 0;
+  v39_.v40 = 0;
   v41 = 0;
   v25 = 2147483647000000000LL;
   if ((unsigned __int64)(a7 / 1000000000) >> 31 == 0) {
@@ -102,32 +104,32 @@ LABEL_21:
   v26 = *a3;
   v27 = a3[1];
   v42_.v42[2] = v25;
-  v39[0] = &v40;
+  v39_.v39[0] = &v39_.v40;
   v42_.v42[0] = v26;
   v42_.v42[1] = v27;
   v28 = (*(__int64 (**)(__int64, __int64*, _QWORD*, _QWORD*))(
-      *(_QWORD*)v24 + 32LL))(v24, &v41, v39, v42_.v42);
+      *(_QWORD*)v24 + 32LL))(v24, &v41, v39_.v39, v42_.v42);
   v29 = nn_ec_detail_ShopServiceAccessServer_ToResult_plt(v28);
   if (v29 == 0) {
     if (*a6 != 0 && (v30 = a6[1]) != 0) {
-      v39[0] = *a6;
-      v39[1] = v30;
+      v39_.v39[0] = *a6;
+      v39_.v39[1] = v30;
     }
     else {
-      v39[0] = 0;
-      v39[1] = 0;
+      v39_.v39[0] = 0;
+      v39_.v39[1] = 0;
     }
     v38[0] = a5;
     v38[1] = v16;
-    v31 = (*(__int64 (**)(__int64, _QWORD*, _QWORD*))(*(_QWORD*)v40 + 72LL))(
-        v40, v38, v39);
+    v31 = (*(__int64 (**)(__int64, _QWORD*, _QWORD*))(
+        *(_QWORD*)v39_.v40 + 72LL))(v39_.v40, v38, v39_.v39);
     v29 = nn_ec_detail_ShopServiceAccessServer_ToResult_plt(v31);
     if (v29 == 0) {
-      v32 = (*(__int64 (**)(__int64))(*(_QWORD*)v40 + 64LL))(v40);
+      v32 = (*(__int64 (**)(__int64))(*(_QWORD*)v39_.v40 + 64LL))(v39_.v40);
       v29 = nn_ec_detail_ShopServiceAccessServer_ToResult_plt(v32);
       if (v29 == 0) {
-        v33 = v40;
-        v40 = 0;
+        v33 = v39_.v40;
+        v39_.v40 = 0;
         v34 = nn_ec_ShopServiceAccessor_AsyncResponse_Detach_plt(a2);
         if (*((_BYTE*)a2 + 72) != 0) {
           nn_diag_detail_AbortImpl_plt_856170(v34);
@@ -150,8 +152,8 @@ LABEL_21:
     }
   }
   v36 = v29;
-  if (v40 != 0) {
-    (*(void (**)(__int64))(*(_QWORD*)v40 + 8LL))(v40);
+  if (v39_.v40 != 0) {
+    (*(void (**)(__int64))(*(_QWORD*)v39_.v40 + 8LL))(v39_.v40);
   }
   if (BYTE4(v41) == 1) {
     nn_os_CloseNativeHandle_plt((unsigned int)v41);

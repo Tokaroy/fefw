@@ -3325,14 +3325,14 @@ __int64* GameHr_10f800(__int64* result, unsigned __int64 a2)
       v15 = *(_QWORD*)(i - 24);
       if (v15 != 0) {
         *(_QWORD*)(i - 16) = v15;
-        result = (__int64*)(*(__int64 (**)(__int64))(*(_QWORD*)snd_g_memory +
-                                                     24LL))(snd_g_memory);
+        result = (__int64*)(*(__int64 (**)(__int64, __int64))(
+            *(_QWORD*)snd_g_memory + 24LL))(snd_g_memory, (__int64)v15);
         goto LABEL_19;
       }
     }
     if (v17_.v17 != 0) {
-      return (__int64*)(*(__int64 (**)(__int64))(*(_QWORD*)snd_g_memory +
-                                                 24LL))(snd_g_memory);
+      return (__int64*)(*(__int64 (**)(__int64, __int64))(
+          *(_QWORD*)snd_g_memory + 24LL))(snd_g_memory, (__int64)v17_.v17);
     }
   }
   return result;

@@ -71,16 +71,18 @@ __int64 GameHr_19e25c0(__int64 a1, char a2)
   _QWORD* v25;
   _QWORD* v26;
   __int64 v27;
-  __int64 v30;
-  __int64 v31;
+  struct {
+    __int64 v30;
+    __int64 v31;
+  } v30_;
 
   v3 = GameRoutine_651b90(*(_QWORD*)GameData_212bf68, 1632, 16, 0);
   v4 = a2 & 1;
-  v30 = 0;
-  v31 = 0;
-  v5 = GameRoutine_16dcd30(v3, "EventMemoryMenu", &v30, 0);
+  v30_.v30 = 0;
+  v30_.v31 = 0;
+  v5 = GameRoutine_16dcd30(v3, "EventMemoryMenu", &v30_.v30, 0);
   v6 = GameData_212d6a8;
-  v7 = v31;
+  v7 = v30_.v31;
   *(_QWORD*)v3 = GameData_212d6a8 + 2;
   *(_QWORD*)(v3 + 176) = v6 + 143;
   *(_QWORD*)(v3 + 1056) = v6 + 169;

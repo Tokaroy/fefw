@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
-__int64 memset_plt(void* this_, void*, int, unsigned __int64);
+__int64 memset_plt(void* this_, void*, int);
 extern _UNKNOWN* SdkData_e877b8;
 __int16* celt_encoder_2d4920(__int16* result, void* this_, int a3,
                              unsigned __int64 a4, int a5, __int16* a6, int* a7,
@@ -88,7 +88,7 @@ __int16* celt_encoder_2d4920(__int16* result, void* this_, int a3,
       v16 = (__int64)result;
       v17 = this_;
       v18 = a7;
-      memset_plt(this_, nullptr, 4 * a3, a4);
+      memset_plt(this_, nullptr, 4 * a3);
       result = (__int16*)v16;
       this_ = v17;
       a7 = v18;
@@ -797,9 +797,9 @@ __int64 celt_encoder_2dac20(__int64 a1, __int64 a2, int a3, unsigned __int64 a4,
   v518_.v531 = a1;
   v25 = 2LL * a6 * a3;
   v518_.v532 = a6;
-  v26 = (void*)((char*)&v518_.v518 - ((v25 + 15) & 0xFFFFFFFFFFFFFFF0LL));
+  v26 = (void*)((char*)__builtin_alloca((v25 + 15) & 0xFFFFFFFFFFFFFFF0LL));
   v27 = v26;
-  memset_plt(v26, nullptr, 2 * a6 * a3, a4),
+  memset_plt(v26, nullptr, 2 * a6 * a3),
       v29 = COERCE_AS(__typeof__(v29),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
       v30 = COERCE_AS(__typeof__(v30),
@@ -808,7 +808,7 @@ __int64 celt_encoder_2dac20(__int64 a1, __int64 a2, int a3, unsigned __int64 a4,
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
   v28 = a3;
   v518_.v526 = a7;
-  memset_plt(a7, nullptr, 4 * a3, v29),
+  memset_plt(a7, nullptr, 4 * a3),
       v29 = COERCE_AS(__typeof__(v29),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
       v30 = COERCE_AS(__typeof__(v30),
@@ -956,8 +956,8 @@ __int64 celt_encoder_2dac20(__int64 a1, __int64 a2, int a3, unsigned __int64 a4,
 LABEL_5:
   v518_.v528 = a16;
   v518_.v530 = a14;
-  v38 = (void*)((char*)&v518_.v518 - ((v31 + 15) & 0xFFFFFFFFFFFFFFF0LL));
-  memset_plt(v38, nullptr, 2 * v28, v30),
+  v38 = (void*)((char*)__builtin_alloca((v31 + 15) & 0xFFFFFFFFFFFFFFF0LL));
+  memset_plt(v38, nullptr, 2 * v28),
       v29 = COERCE_AS(__typeof__(v29),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
       v30 = COERCE_AS(__typeof__(v30),
@@ -965,7 +965,7 @@ LABEL_5:
       v39 = COERCE_AS(__typeof__(v39),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
   v518_.v538 = 2 * v28;
-  memset_plt(v38, nullptr, 2 * v28, v39),
+  memset_plt(v38, nullptr, 2 * v28),
       v29 = COERCE_AS(__typeof__(v29),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
       v30 = COERCE_AS(__typeof__(v30),
@@ -1353,7 +1353,7 @@ LABEL_147:
     v518_.v521 = a13;
     v518_.v524 = a12;
     v518_.v525 = a11;
-    memset_plt(v26, nullptr, v25, v44),
+    memset_plt(v26, nullptr, v25),
         v29 = COERCE_AS(__typeof__(v29),
                         PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
         v30 = COERCE_AS(__typeof__(v30),
@@ -1370,7 +1370,7 @@ LABEL_147:
     v518_.v542 = v23 - 2;
     v198 = 0;
     v199 = v45;
-    v200 = (void*)((char*)&v518_.v518 - ((v25 + 15) & 0xFFFFFFFFFFFFFFF0LL));
+    v200 = (void*)((char*)__builtin_alloca((v25 + 15) & 0xFFFFFFFFFFFFFFF0LL));
     v518_.v545 = v43;
     v518_.v541 = v194;
     v518_.v534 = v23;

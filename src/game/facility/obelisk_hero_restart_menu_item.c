@@ -46,8 +46,8 @@ __int64 std___1___shared_weak_count_lock_alt1(__int64) __asm__(
     "std___1___shared_weak_count_lock");
 __int64 ui_LayoutAccessor_FindTextBox_alt1(__int64*, __int64) __asm__(
     "ui_LayoutAccessor_FindTextBox");
-char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 char* game_util_Format_alt1(const char*, ...) __asm__("game_util_Format");
 unsigned __int64 strlen_alt1(const char*) __asm__("strlen");
 void GameRoutine_156c5d0_alt1(__int64, __int64,
@@ -140,7 +140,8 @@ __int64 ObeliskHeroRestartMenuItem_Unknown55(__int64 a1)
         v27_.v47 = 8;
         v27_.v33 = -65529;
         v27_.v34 = -65528;
-        v8 = GameRoutine_a4dbe0_alt1(v7, "MID_HeroMenu_Continue_Part2", 0);
+        v8 = GameRoutine_a4dbe0_alt1(v7, "MID_HeroMenu_Continue_Part2", 0,
+                                     &v27_.v29);
         if (v8 != nullptr) {
           v9 = (__int64)v8;
           v10 = ui_LayoutAccessor_FindTextBox_alt1(v3, (__int64)"T_Txt");
@@ -214,7 +215,7 @@ __int64 ObeliskHeroRestartMenuItem_Unknown55(__int64 a1)
         v27_.v47 = 8;
         v27_.v33 = -65529;
         v27_.v34 = -65528;
-        v19 = GameRoutine_a4dbe0_alt1(v18, v17, 0);
+        v19 = GameRoutine_a4dbe0_alt1(v18, v17, 0, &v27_.v29);
       }
       else {
         v19 = *msg_MessageManager_empty_text__ptr;
@@ -248,7 +249,8 @@ __int64 ObeliskHeroRestartMenuItem_Unknown55(__int64 a1)
       v27_.v47 = 8;
       v27_.v33 = -65529;
       v27_.v34 = -65528;
-      v23 = GameRoutine_a4dbe0_alt1(v22, "MID_HeroMenu_Continue_Part1", 0);
+      v23 = GameRoutine_a4dbe0_alt1(v22, "MID_HeroMenu_Continue_Part1", 0,
+                                    &v27_.v29);
       if (v23 != nullptr) {
         v24 = (__int64)v23;
         v25 = ui_LayoutAccessor_FindTextBox_alt1(v3, (__int64)"T_Txt");
@@ -331,22 +333,24 @@ game_facility_ObeliskHeroRestartMenuItem_CreateConfirmDialog_lambda0_Invoke(
   __int64 v2;
   __int64 v3;
   char v4;
-  __int64 v6;
-  int v7;
-  int v8;
-  char v9;
+  struct {
+    __int64 v6;
+    int v7;
+    int v8;
+    char v9;
+  } v6_;
 
   v2 = *(_QWORD*)GameData_212efc0;
   if (*(_QWORD*)GameData_212efc0 != 0) {
     v3 = *(_QWORD*)(a1 + 8);
-    LODWORD(v6) = 2;
+    LODWORD(v6_.v6) = 2;
     v4 = *(_BYTE*)(v3 + 83);
     LODWORD(v3) = *(_DWORD*)(v3 + 84);
-    BYTE4(v6) = v4;
-    v7 = v3;
-    v8 = -1;
-    v9 = 1;
-    GameRoutine_f8a870_alt1(v2, &v6);
+    BYTE4(v6_.v6) = v4;
+    v6_.v7 = v3;
+    v6_.v8 = -1;
+    v6_.v9 = 1;
+    GameRoutine_f8a870_alt1(v2, &v6_.v6);
   }
   return 4;
 }

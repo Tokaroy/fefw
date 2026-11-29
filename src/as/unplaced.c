@@ -983,8 +983,10 @@ as_c7a950(__attribute__((swift_indirect_result)) void* x8_, __int64 a1,
   _QWORD* result;
   __int64 v155;
   __int64 v156;
-  __int64 v157;
-  unsigned int v158;
+  struct {
+    __int64 v157;
+    unsigned int v158;
+  } v157_;
   _BYTE v159[256];
   __int64 v160;
   unsigned int v161;
@@ -1061,22 +1063,23 @@ as_c7a950(__attribute__((swift_indirect_result)) void* x8_, __int64 a1,
       v60 = (*(__int64 (**)(_QWORD, _QWORD))(**(_QWORD**)(v59 + 24) + 336LL))(
           *(_QWORD*)(v59 + 24), 0);
       v61 = (*(__int64 (**)(__int64))(*(_QWORD*)v60 + 40LL))(v60);
-      Manager_629620((void*)(&v157), *v6, v61);
-      v23 = v158;
-      v160 = v157;
-      v161 = v158;
-      if (v158 == 0x2000 || (v62 = (_QWORD*)((char*)as_g_context_slots_ptr +
-                                             16 * v158))[1] == 0) {
+      Manager_629620((void*)(&v157_.v157), *v6, v61);
+      v23 = v157_.v158;
+      v160 = v157_.v157;
+      v161 = v157_.v158;
+      if (v157_.v158 == 0x2000 ||
+          (v62 = (_QWORD*)((char*)as_g_context_slots_ptr +
+                           16 * v157_.v158))[1] == 0) {
         v63 = 0;
       }
-      else if (*v62 == v157) {
+      else if (*v62 == v157_.v157) {
         v63 = v62[1];
       }
       else {
         v63 = 0;
       }
       v162 = v63;
-      if (v158 == 0x2000) {
+      if (v157_.v158 == 0x2000) {
         goto LABEL_110;
       }
     }
@@ -1104,11 +1107,11 @@ as_c7a950(__attribute__((swift_indirect_result)) void* x8_, __int64 a1,
                                as_g_thread_info) +
                      4384);
     v74 = (*(__int64 (**)(__int64))(*(_QWORD*)v73 + 472LL))(v73);
-    GameRoutine_62a940((void*)(&v157), v66, v65 + 56, &v160, v67, v68, v69,
-                       v159, (unsigned int)v70, *(_DWORD*)(v74 + 2116), 2);
-    v55 = v157;
-    v56 = v158;
-    *(_QWORD*)a3 = v157;
+    GameRoutine_62a940((void*)(&v157_.v157), v66, v65 + 56, &v160, v67, v68,
+                       v69, v159, (unsigned int)v70, *(_DWORD*)(v74 + 2116), 2);
+    v55 = v157_.v157;
+    v56 = v157_.v158;
+    *(_QWORD*)a3 = v157_.v157;
     *(_DWORD*)(a3 + 8) = v56;
     if ((_DWORD)v56 == 0x2000) {
       v76 = 0;
@@ -1168,15 +1171,15 @@ as_c7a950(__attribute__((swift_indirect_result)) void* x8_, __int64 a1,
     v42 = (*(__int64 (**)(_QWORD, _QWORD))(**(_QWORD**)(v41 + 24) + 336LL))(
         *(_QWORD*)(v41 + 24), 0);
     v43 = (*(__int64 (**)(__int64))(*(_QWORD*)v42 + 40LL))(v42);
-    Manager_629620((void*)(&v157), *v6, v43);
-    v38 = v158;
-    v160 = v157;
-    v161 = v158;
-    if (v158 == 0x2000 ||
-        (v44 = (_QWORD*)((char*)as_g_context_slots_ptr + 16 * v158))[1] == 0) {
+    Manager_629620((void*)(&v157_.v157), *v6, v43);
+    v38 = v157_.v158;
+    v160 = v157_.v157;
+    v161 = v157_.v158;
+    if (v157_.v158 == 0x2000 || (v44 = (_QWORD*)((char*)as_g_context_slots_ptr +
+                                                 16 * v157_.v158))[1] == 0) {
       v45 = 0;
     }
-    else if (*v44 == v157) {
+    else if (*v44 == v157_.v157) {
       v45 = v44[1];
     }
     else {
@@ -1207,11 +1210,11 @@ as_c7a950(__attribute__((swift_indirect_result)) void* x8_, __int64 a1,
                                                     72LL))(as_g_thread_info) +
                4384);
   v54 = (*(__int64 (**)(__int64))(*(_QWORD*)v53 + 472LL))(v53);
-  Manager_62b060((void*)(&v157), v49, v48 + 56, &v160, v159, v51,
+  Manager_62b060((void*)(&v157_.v157), v49, v48 + 56, &v160, v159, v51,
                  *(unsigned int*)(v54 + 2116), 2);
-  v55 = v157;
-  v56 = v158;
-  *(_QWORD*)a3 = v157;
+  v55 = v157_.v157;
+  v56 = v157_.v158;
+  *(_QWORD*)a3 = v157_.v157;
   *(_DWORD*)(a3 + 8) = v56;
   if ((_DWORD)v56 != 0x2000) {
   LABEL_48:

@@ -798,12 +798,14 @@ __int64 ngx_templates_b5e90(int* a1)
   unsigned int v12;
   __int64 v14;
   _QWORD* v15;
-  __int64 v16;
-  __int64 v17;
-  __int64 v18;
+  struct {
+    __int64 v16;
+    __int64 v17;
+    __int64 v18;
+  } v16_;
 
-  v17 = v1;
-  v18 = v2;
+  v16_.v17 = v1;
+  v16_.v18 = v2;
   NgxRoutine_e2db0_alt1(&NgxData_2b88b58);
   if (NgxData_2b88b70 == 0 || NgxData_2b88b80 == 0) {
     goto LABEL_25;
@@ -878,9 +880,9 @@ LABEL_27:
   v14 = *(_QWORD*)(v9 + 24);
   nvidia_dlss_a8d00(NgxData_9547b8, (__int64*)v9);
   if (v14 != 0) {
-    v16 = v14;
-    v15 =
-        nvidia_dlss_rel_source_frameworks_cubin_a7260(NgxData_9547b0[0], &v16);
+    v16_.v16 = v14;
+    v15 = nvidia_dlss_rel_source_frameworks_cubin_a7260(NgxData_9547b0[0],
+                                                        &v16_.v16);
     if (v15 != nullptr) {
       v12 = dlaa_36960(v15[9], a1);
     }
@@ -919,12 +921,14 @@ __int64 ngx_templates_b60a0(__int64 a1, unsigned int* a2, __int64 a3,
   __int64 v17;
   unsigned int v18;
   _QWORD* v20;
-  __int64 v21;
-  __int64 v22;
-  __int64 v23;
+  struct {
+    __int64 v21;
+    __int64 v22;
+    __int64 v23;
+  } v21_;
 
-  v22 = v4;
-  v23 = v5;
+  v21_.v22 = v4;
+  v21_.v23 = v5;
   NgxRoutine_e2db0_alt1(NgxData_9547a8);
   if (NgxData_2b88b70 == 0 || NgxData_2b88b80 == 0) {
     goto LABEL_25;
@@ -996,8 +1000,9 @@ __int64 ngx_templates_b60a0(__int64 a1, unsigned int* a2, __int64 a3,
     goto LABEL_15;
   }
 LABEL_27:
-  v21 = v15[3];
-  v20 = nvidia_dlss_rel_source_frameworks_cubin_a7260(NgxData_9547b0[0], &v21);
+  v21_.v21 = v15[3];
+  v20 = nvidia_dlss_rel_source_frameworks_cubin_a7260(NgxData_9547b0[0],
+                                                      &v21_.v21);
   if (v20 != nullptr) {
     v18 = NgxRoutine_36f20(v20[9], a1, a2, a3, a4);
   }

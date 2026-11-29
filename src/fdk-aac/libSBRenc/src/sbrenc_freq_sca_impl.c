@@ -283,9 +283,11 @@ __int64 sbrenc_freq_sca_3e8980(__int64 result, int a2, unsigned int a3, int a4)
   int v17;
   int v18;
   int v19;
-  int v20;
-  unsigned int v21;
-  unsigned int v22;
+  struct {
+    int v20;
+    unsigned int v21;
+    unsigned int v22;
+  } v20_;
   __int64 v23;
   __int64 v24;
 
@@ -296,19 +298,19 @@ __int64 sbrenc_freq_sca_3e8980(__int64 result, int a2, unsigned int a3, int a4)
     v8 = result;
     v9 = 0;
     v10 = (unsigned int)a4;
-    v22 = 0;
-    v20 = 0;
-    v21 = 0;
+    v20_.v22 = 0;
+    v20_.v20 = 0;
+    v20_.v21 = 0;
     v11 = a2;
     do {
       v12 = v9 + 1;
       v13 = nn_codec_fDivNorm_plt_866980(a3);
       v14 = nn_codec_fDivNorm_plt_866980((unsigned int)(v9 + 1));
-      result = nn_codec_fPow_plt(v13, v22, v14, v21, &v20);
+      result = nn_codec_fPow_plt(v13, v20_.v22, v14, v20_.v21, &v20_.v20);
       v15 = ((unsigned __int64)(v6 * (__int64)(int)result) >> 31) & 0xFFFFFFFE;
-      v16 = v15 << (v20 - 23);
-      v17 = v15 >> (23 - v20);
-      if (v20 > 23) {
+      v16 = v15 << (v20_.v20 - 23);
+      v17 = v15 >> (23 - v20_.v20);
+      if (v20_.v20 > 23) {
         v17 = v16;
       }
       v18 = (v17 + 1) >> 1;

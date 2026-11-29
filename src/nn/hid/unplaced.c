@@ -296,10 +296,12 @@ bool nn_hid_6d69f0(__int64 a1, int a2, char a3)
 
 __int64 nn_hid_ShowControllerStrapGuide_6d6bc0(void* this_, void* a2)
 {
-  __int64 v4;
-  int v5;
-  int v6;
-  int v7;
+  struct {
+    __int64 v4;
+    int v5;
+    int v6;
+    int v7;
+  } v4_;
   struct {
     __int64 v8;
     __int64 v9;
@@ -307,10 +309,10 @@ __int64 nn_hid_ShowControllerStrapGuide_6d6bc0(void* this_, void* a2)
   } v8_;
   __int64 v11;
 
-  v4 = 0x43000000014LL;
-  v5 = 0x10000;
-  v6 = nn_hid_GetSupportedNpadStyleSet_plt(this_, a2);
-  v7 = nn_hid_GetNpadJoyHoldType_plt();
+  v4_.v4 = 0x43000000014LL;
+  v4_.v5 = 0x10000;
+  v4_.v6 = nn_hid_GetSupportedNpadStyleSet_plt(this_, a2);
+  v4_.v7 = nn_hid_GetNpadJoyHoldType_plt();
   v11 = 0;
   LODWORD(v8_.v8) = nn_applet_CreateLibraryApplet_plt(&v11, 16777228, 0);
   if ((_DWORD)v8_.v8 != 0) {
@@ -323,7 +325,7 @@ __int64 nn_hid_ShowControllerStrapGuide_6d6bc0(void* this_, void* a2)
   nn_la_CommonArgumentsWriter_SetPlayStartupSound_plt(&v8_.v8, 0);
   nn_la_CommonArgumentsWriter_PushToInChannel_plt(&v8_.v8, v11);
   nn_la_CommonArgumentsWriter_Destroy_CommonArgumentsWriter_plt(&v8_.v8);
-  nn_la_PushToInChannel_plt(v11, &v4, 20);
+  nn_la_PushToInChannel_plt(v11, &v4_.v4, 20);
   nn_la_PushToInChannel_plt(v11, this_, 32);
   if ((unsigned int)nn_la_StartLibraryApplet_plt(v11, 0) == 0) {
     LODWORD(v8_.v9) = 0;

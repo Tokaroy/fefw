@@ -1259,23 +1259,25 @@ __int64 cuda_driver_requests_67a90(__int64 a1)
 __int64 cuda_driver_requests_67ab0(__int64 a1)
 {
   unsigned int v1;
-  __int16 v3;
-  bool v4;
+  struct {
+    __int16 v3;
+    bool v4;
+  } v3_;
 
   v1 = *(_DWORD*)a1;
-  v4 = false;
-  v3 = 0;
+  v3_.v4 = false;
+  v3_.v3 = 0;
   if (v1 < 0x10) {
     return 2;
   }
-  v4 = *(_BYTE*)(a1 + 13) != 0;
+  v3_.v4 = *(_BYTE*)(a1 + 13) != 0;
   if (*(_BYTE*)(a1 + 12) != 0) {
-    LOBYTE(v3) = 1;
+    LOBYTE(v3_.v3) = 1;
   }
   if (*(_BYTE*)(a1 + 14) != 0) {
-    HIBYTE(v3) = 1;
+    HIBYTE(v3_.v3) = 1;
   }
-  return NvRmGpuDeviceCacheControl_plt(*(_QWORD*)(a1 + 4), &v3);
+  return NvRmGpuDeviceCacheControl_plt(*(_QWORD*)(a1 + 4), &v3_.v3);
 }
 
 __int64 cuda_driver_requests_67b30(__int64 a1)

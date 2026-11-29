@@ -409,9 +409,11 @@ __int64 nn_670360(__int64 a1, __int64 a2, _QWORD* a3, _QWORD* a4, _QWORD* a5)
   __int64 v18;
   __int64 result;
   _QWORD v20[3];
-  int v21;
-  unsigned int v22;
-  _BOOL4 v23;
+  struct {
+    int v21;
+    unsigned int v22;
+    _BOOL4 v23;
+  } v21_;
   __int128 v24;
   __int128 v25;
   __int128 v26;
@@ -423,15 +425,15 @@ __int64 nn_670360(__int64 a1, __int64 a2, _QWORD* a3, _QWORD* a4, _QWORD* a5)
   v24 = (__typeof__(v24)){0};
   v25 = (__typeof__(v25)){0};
   v26 = (__typeof__(v26)){0};
-  v21 = 3;
-  v22 = v5;
-  v23 = v6 == 1;
+  v21_.v21 = 3;
+  v21_.v22 = v5;
+  v21_.v23 = v6 == 1;
   LODWORD(v25) = 1;
   DWORD2(v25) = 1;
   *(_QWORD*)((char*)&v24 + 4) = 0x100000001LL;
   if ((v5 & 0x10000000) != 0) {
     v27 = 1;
-    v22 = v5 & 0xEFFFFFFF;
+    v21_.v22 = v5 & 0xEFFFFFFF;
   }
   v12 = SdkData_e89bd8;
   v13 = (*(__int64 (**)(__int64, __int64))(
@@ -452,8 +454,8 @@ __int64 nn_670360(__int64 a1, __int64 a2, _QWORD* a3, _QWORD* a4, _QWORD* a5)
     } while (v17 < v14);
   }
   (*(void (**)(__int64, __int64, __int64, __int64, __int64, __int64))(
-      *(_QWORD*)(a1 + 7688) + 208LL))(*(_QWORD*)(a1 + 7696), (__int64)&v21, v14,
-                                      v15, 0, (__int64)v20);
+      *(_QWORD*)(a1 + 7688) + 208LL))(*(_QWORD*)(a1 + 7696), (__int64)&v21_.v21,
+                                      v14, v15, 0, (__int64)v20);
   result = (*(__int64 (**)(__int64))((char*)(*(void*(*)[1])0x18LL) +
                                      (_QWORD)v12))(v15);
   if (a3 != nullptr) {

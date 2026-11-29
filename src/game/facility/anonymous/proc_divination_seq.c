@@ -319,9 +319,11 @@ __int64 ProcDivinationSeq_1964e60(__int64 a1)
   __int64 v21;
   __int64 v22;
   _QWORD v23[3];
-  __int64 v24;
-  __int64 v25;
-  __int64 v26;
+  struct {
+    __int64 v24;
+    __int64 v25;
+    __int64 v26;
+  } v24_;
   int v27;
 
   v2 = game_RelianceCheck_unknown_;
@@ -330,8 +332,8 @@ __int64 ProcDivinationSeq_1964e60(__int64 a1)
   *(_DWORD*)(game_RelianceCheck_unknown_ + 24) = 0;
   *(_QWORD*)(v2 + 8) = v4;
   v5 = GameRoutine_94b9a0(a1);
-  v24 = 0;
-  v25 = v5;
+  v24_.v24 = 0;
+  v24_.v25 = v5;
   if (v5 != 0) {
     v6 = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(v5 + 24) + 1784LL) + 272LL);
   }
@@ -339,7 +341,7 @@ __int64 ProcDivinationSeq_1964e60(__int64 a1)
     v6 = 0;
   }
   v7 = game_GameModeData_instance_;
-  v26 = v6;
+  v24_.v26 = v6;
   if (game_GameModeData_instance_ != 0) {
     v7 = *(_QWORD*)(game_GameModeData_instance_ + 96);
   }
@@ -367,7 +369,7 @@ __int64 ProcDivinationSeq_1964e60(__int64 a1)
     goto LABEL_17;
   }
   v12 = *(_QWORD*)(v3 + 128);
-  result = GameReliance_8e17a0(v12, &v24, v23);
+  result = GameReliance_8e17a0(v12, &v24_.v24, v23);
   if ((result & 0x80000000) == 0) {
     v11 = (__int64 (***)())(*(_QWORD*)(v12 + 8) + 56LL * (unsigned int)result);
     if (*((_BYTE*)v11 + 10) == 0) {
@@ -396,13 +398,13 @@ LABEL_17:
     }
     v14 = &GameData_1aefb6e;
   }
-  v25 = (__int64)v14;
-  v24 = game_HashString(v14);
+  v24_.v25 = (__int64)v14;
+  v24_.v24 = game_HashString(v14);
   if (game_GameModeData_instance_ == 0) {
     goto LABEL_26;
   }
   v15 = game_GameVariableTable_Find(
-      *(_QWORD*)(game_GameModeData_instance_ + 48), &v24);
+      *(_QWORD*)(game_GameModeData_instance_ + 48), &v24_.v24);
   if (v15 == 0) {
     goto LABEL_26;
   }

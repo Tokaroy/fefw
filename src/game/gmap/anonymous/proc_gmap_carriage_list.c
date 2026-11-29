@@ -106,6 +106,7 @@ __int64 ProcGmapCarriageList_168b1e0(__int64 a1)
   struct {
     char* v54;
     char* v55;
+    char gap16_[8];
   } v54_;
 
   v2 = (_QWORD*)fw_memory_g_heap_manager_ptr;

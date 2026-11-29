@@ -26,8 +26,7 @@ __int64
                                   _QWORD) __asm__("fw_math_LookupStateIndex");
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64 memset_plt(void* this_, void*, int);
-__int64 memset_plt_alt1(void* this_, void*, int,
-                        unsigned __int64) __asm__("memset_plt");
+__int64 memset_plt_alt1(void* this_, void*, int) __asm__("memset_plt");
 float SdkRoutine_87a340(_QWORD, _QWORD, _QWORD, _QWORD);
 float cosf_plt(float);
 float math_7314a0(__int64, __int64);
@@ -1707,7 +1706,7 @@ bool nerd_gyro_pointing_GyroPointingKalmanFilter_TestParameterStates(
   v70 = *((_QWORD*)this_ + 1025);
   v71 = *((_QWORD*)this_ + 1024);
   v69 = *((_QWORD*)this_ + 1026);
-  memset_plt_alt1((void*)v86, nullptr, 1764, a4),
+  memset_plt_alt1((void*)v86, nullptr, 1764),
       v13 = COERCE_AS(__typeof__(v13),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
   memset(v88, 0, 168);
@@ -3017,7 +3016,7 @@ nerd_gyro_pointing_GyroPointingKalmanFilter_StoreState(PSEUDO_X8 x8_,
   v12 = *((_QWORD*)this_ + 1027);
   *(_DWORD*)(a3 + 84) = *((_DWORD*)this_ + 2056);
   *(_QWORD*)(a3 + 76) = v12;
-  memset_plt_alt1((void*)(a3 + 124), nullptr, 2972, a2),
+  memset_plt_alt1((void*)(a3 + 124), nullptr, 2972),
       v42 = COERCE_AS(__typeof__(v42),
                       PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
   v13 = *((_QWORD*)this_ + 1033);

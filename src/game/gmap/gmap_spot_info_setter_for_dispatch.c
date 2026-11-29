@@ -27,7 +27,7 @@ __int64 ui_LayoutAccessor_FindPane(__int64*, __int64);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
 __int64 ui_LayoutAccessor_SetPaneVisible(__int64 result, __int64, char);
 char* GameHr_6ed030(__int64);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* game_GmapExploreData_GetShowRareFlagName(__int64);
 char* game_util_Format(const char*, ...);
 extern _UNKNOWN* GameData_212da30;
@@ -202,6 +202,7 @@ void GmapSpotInfoSetterForDispatch_Unknown3(__int64** a1)
     unsigned __int64 v140;
     _QWORD* v141;
     __int64 v142;
+    char gap32_[4];
   } v139_;
   struct {
     __int64* v143;
@@ -265,7 +266,7 @@ void GmapSpotInfoSetterForDispatch_Unknown3(__int64** a1)
   v143_.v161 = 8;
   v143_.v147 = -65529;
   v143_.v148 = -65528;
-  v8 = GameRoutine_a4dbe0(v6, v3, 0);
+  v8 = GameRoutine_a4dbe0(v6, v3, 0, &v143_.v143);
   if (v8 != nullptr) {
     v9 = (__int64)v8;
     v10 = ui_LayoutAccessor_FindTextBox(v5, (__int64)"T_Txt");
@@ -551,7 +552,7 @@ void GmapSpotInfoSetterForDispatch_Unknown3(__int64** a1)
           v143_.v161 = 8;
           v143_.v147 = -65529;
           v143_.v148 = -65528;
-          v49 = GameRoutine_a4dbe0(v48, "MID_Sys_Unknown", 0);
+          v49 = GameRoutine_a4dbe0(v48, "MID_Sys_Unknown", 0, &v143_.v143);
           if (v49 != nullptr) {
           LABEL_85:
             v52 = ui_LayoutAccessor_FindTextBox(v40, (__int64)"T_Txt");

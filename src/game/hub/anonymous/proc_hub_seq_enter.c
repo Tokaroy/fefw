@@ -3034,8 +3034,11 @@ void ProcHubSeqEnter_918b10()
   __int64 v8;
   __int64 v9;
   __int64 v10;
-  __int64 v12;
-  char* v13;
+  struct {
+    __int64 v12;
+    char gap8_[8];
+    char* v13;
+  } v12_;
   _BYTE v14[256];
 
   v0 = *(unsigned int*)(GameData_21c9608 + 928);
@@ -3063,12 +3066,12 @@ void ProcHubSeqEnter_918b10()
     }
     v4 = (char*)fw_memory_HeapManager_Allocate(fw_memory_g_heap_manager, v5, 16,
                                                0);
-    v13 = v4;
-    v12 = v5 | 1;
+    v12_.v13 = v4;
+    v12_.v12 = v5 | 1;
   }
   else {
-    LOBYTE(v12) = 2 * v2;
-    v4 = (char*)&v12 + 1;
+    LOBYTE(v12_.v12) = 2 * v2;
+    v4 = (char*)&v12_.v12 + 1;
     if (v2 == 0) {
       goto LABEL_14;
     }
@@ -3076,13 +3079,13 @@ void ProcHubSeqEnter_918b10()
   memcpy(v4, v14, v3);
 LABEL_14:
   v4[v3] = 0;
-  if ((v12 & 1) != 0 && v13 != nullptr) {
+  if ((v12_.v12 & 1) != 0 && v12_.v13 != nullptr) {
     v6 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v6 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v6, v13);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v6, v12_.v13);
   }
   if (*(_DWORD*)(GameData_21c9608 + 928) != 0) {
     *(_DWORD*)(GameData_21c9608 + 928) = 0;
@@ -3321,8 +3324,10 @@ game_hub_anonymous_ProcHubSeqEnter_RunRecallData_closure_Invoke(__int64 a1,
   __int64 v8;
   __int64 result;
   __int64 v10;
-  _BYTE v11[32];
-  _BYTE* v12;
+  struct {
+    _BYTE v11[32];
+    _BYTE* v12;
+  } v11_;
   __int64 v13;
 
   v2 = *(unsigned __int8*)(a1 + 8);
@@ -3346,19 +3351,19 @@ game_hub_anonymous_ProcHubSeqEnter_RunRecallData_closure_Invoke(__int64 a1,
   v13 = v8;
   result = game_menu_Dialog__CreateBind_game_menu_Dialog(v3, &v13);
   if (result != 0) {
-    v12 = nullptr;
-    GameRoutine_6680e0(v11, result + 1248);
-    result = (__int64)v12;
-    if (v12 == v11) {
+    v11_.v12 = nullptr;
+    GameRoutine_6680e0(v11_.v11, result + 1248);
+    result = (__int64)v11_.v12;
+    if (v11_.v12 == v11_.v11) {
       v10 = 32;
     }
     else {
-      if (v12 == nullptr) {
+      if (v11_.v12 == nullptr) {
         return result;
       }
       v10 = 40;
     }
-    return (*(__int64 (**)(void*))(*(_QWORD*)v12 + v10))((void*)v12);
+    return (*(__int64 (**)(void*))(*(_QWORD*)v11_.v12 + v10))((void*)v11_.v12);
   }
   return result;
 }

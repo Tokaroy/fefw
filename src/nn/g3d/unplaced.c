@@ -3428,8 +3428,10 @@ __int64 nn_g3d_5f6180(__int64 result, unsigned __int16* a2, __int64 a3,
   char* v53;
   __int64 v54;
   __int64 v55;
-  __int128 v56;
-  __int64 v57;
+  struct {
+    __int128 v56;
+    __int64 v57;
+  } v56_;
   __int64 v58;
   __int64 v59;
   __int64 v60;
@@ -3492,13 +3494,13 @@ __int64 nn_g3d_5f6180(__int64 result, unsigned __int16* a2, __int64 a3,
               if (fabsf(LANES128(v31[4]).n128_f32[1]) <
                   0x1.0624de0000000p-10f) {
                 v32 = *((_QWORD*)v22 + 17);
-                v56 = (__typeof__(v56)){0};
+                v56_.v56 = (__typeof__(v56_.v56)){0};
                 v33 = *((_DWORD*)v23 + 3);
                 v34 = v23[3];
                 v35 = *(_QWORD*)(v32 + 16);
                 v59 = 0;
                 v60 = 0;
-                v57 = 0;
+                v56_.v57 = 0;
                 v58 = 0;
                 v36 = v35 + 96LL * (unsigned int)v28;
                 v37 = *(_DWORD*)(v36 + 52);
@@ -3508,16 +3510,16 @@ __int64 nn_g3d_5f6180(__int64 result, unsigned __int16* a2, __int64 a3,
                 else {
                   v38 = v37 & 0xF800000 | 0x100000;
                 }
-                LODWORD(v56) = v38;
+                LODWORD(v56_.v56) = v38;
                 v39 = *(_QWORD*)(v36 + 76);
                 v59 = *(_QWORD*)(v36 + 68);
                 v60 = v39;
                 v40 = *(_QWORD*)(v36 + 56);
-                DWORD3(v56) = *(_DWORD*)(v36 + 64);
-                *(_QWORD*)((char*)&v56 + 4) = v40;
+                DWORD3(v56_.v56) = *(_DWORD*)(v36 + 64);
+                *(_QWORD*)((char*)&v56_.v56 + 4) = v40;
                 v41 = *(_QWORD*)(v36 + 84);
                 LODWORD(v58) = *(_DWORD*)(v36 + 92);
-                v57 = v41;
+                v56_.v57 = v41;
                 *((_DWORD*)v23 + 3) = v33 & 0xFFFFFFFB;
                 if (v34 != 0) {
                   *(_QWORD*)v62_.v62 = 0;
@@ -3534,7 +3536,7 @@ __int64 nn_g3d_5f6180(__int64 result, unsigned __int16* a2, __int64 a3,
                 (*((void (**)(_QWORD*, _QWORD, __int128*, _QWORD,
                               long double))nn_g3d_5f33e0_ptr_ptr +
                    6 * ((v33 & 2) != 0) + 2 * ((v38 & 0x100000) != 0)))(
-                    v23, *v23, &v56, (unsigned int)v28, v13);
+                    v23, *v23, &v56_.v56, (unsigned int)v28, v13);
                 v21 = v50;
                 LANES128(v31[4]).n128_u32[1] = 0;
               }
@@ -3552,10 +3554,10 @@ __int64 nn_g3d_5f6180(__int64 result, unsigned __int16* a2, __int64 a3,
                   v49 = v23[3];
                   *((_DWORD*)v23 + 3) = v47 & 0xFFFFFFFB;
                   if (v49 != 0) {
-                    *(_QWORD*)&v56 = 0;
-                    *((_QWORD*)&v56 + 1) = __PAIR64__(LODWORD(a4), v28);
+                    *(_QWORD*)&v56_.v56 = 0;
+                    *((_QWORD*)&v56_.v56 + 1) = __PAIR64__(LODWORD(a4), v28);
                     (*(void (**)(__int64, __int128*, float))(
-                        *(_QWORD*)v49 + 16LL))(v49, &v56, a4);
+                        *(_QWORD*)v49 + 16LL))(v49, &v56_.v56, a4);
                   }
                   result = (*((__int64 (**)(_QWORD*, _QWORD, _DWORD*,
                                             _QWORD))nn_g3d_5f33e0_ptr_ptr +
@@ -3576,11 +3578,11 @@ __int64 nn_g3d_5f6180(__int64 result, unsigned __int16* a2, __int64 a3,
                   *(float*)&v13 = a4;
                   *((_DWORD*)v23 + 3) = v43 & 0xFFFFFFFB;
                   if (v45 != 0) {
-                    *(_QWORD*)&v56 = 0;
-                    *((_QWORD*)&v56 + 1) = __PAIR64__(LODWORD(a4), v28);
+                    *(_QWORD*)&v56_.v56 = 0;
+                    *((_QWORD*)&v56_.v56 + 1) = __PAIR64__(LODWORD(a4), v28);
                     (*(void (**)(__int64, __int128*, float))(
-                        *(_QWORD*)v45 + 16LL))(v45, &v56, a4);
-                    LODWORD(v13) = DWORD3(v56);
+                        *(_QWORD*)v45 + 16LL))(v45, &v56_.v56, a4);
+                    LODWORD(v13) = DWORD3(v56_.v56);
                   }
                   result = (*((__int64 (**)(_QWORD*, _QWORD, _DWORD*, _QWORD,
                                             long double))nn_g3d_5f33e0_ptr_ptr +

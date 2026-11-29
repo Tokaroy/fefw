@@ -10,7 +10,7 @@ __int64 Trick_7d2180_alt1(_QWORD, _QWORD, _QWORD,
                           _QWORD) __asm__("Trick_7d2180");
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
-__int64 memset(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
+__int64 memset(_QWORD, _QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 extern __int64 (*GameData_1f9a818[])();
 extern __int64 (*GameData_1f9a868[])();
@@ -179,8 +179,7 @@ void game_map_Trick_Impl_EachDanger(__int64 a1, __int64 a2)
   } v18_;
   __int64 v20;
 
-  v6 = COERCE_AS(__typeof__(v6),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v6 = COERCE_AS(__typeof__(v6), (unsigned long long)(a2));
   v4 = fw_memory_g_heap_manager_ptr;
   v5 = (_WORD*)fw_memory_HeapManager_Allocate_alt1(
       *(_QWORD*)fw_memory_g_heap_manager_ptr, 2, 16, 0),
@@ -351,8 +350,10 @@ __int64 Trick_7ca860(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
   unsigned __int64 v99;
   char* v100;
   __int64 v101;
-  _QWORD v102[4];
-  _QWORD* v103;
+  struct {
+    _QWORD v102[4];
+    _QWORD* v103;
+  } v102_;
   char* v104;
   __int64 v105;
   __int64 v106;
@@ -371,8 +372,10 @@ __int64 Trick_7ca860(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
   __int64 v119;
   unsigned __int64 v120;
   __int64 v121;
-  _QWORD v122[4];
-  _QWORD* v123;
+  struct {
+    _QWORD v122[4];
+    _QWORD* v123;
+  } v122_;
   __int64 v124;
   __int64 v125;
   __int64 v126;
@@ -399,10 +402,9 @@ __int64 Trick_7ca860(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
   }
   *(_QWORD*)(v8 + 40) = v6;
   *(_BYTE*)(v8 + 92848) = 0;
-  memset(v8 + 104, 255, 18432, a4, a5, a6);
+  memset(v8 + 104, 255, 18432);
   v10 = (unsigned __int8*)*GameData_212ce98[0];
-  v14 = memset(*(_QWORD*)(*GameData_212ce98[0] + 48) + 8LL, 0, 2048, v11, v12,
-               v13);
+  v14 = memset(*(_QWORD*)(*GameData_212ce98[0] + 48) + 8LL, 0, 2048);
   if (HIDWORD(game_map_g_hint_data) * (int)game_map_g_hint_data < 1 ||
       GameData_21ca108 - GameData_21ca100 != 2048 ||
       GameData_21ca120 - GameData_21ca118 != 2048) {
@@ -418,13 +420,13 @@ __int64 Trick_7ca860(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
   v128 = 0;
   v125 = 0;
   v126 = 0;
-  v123 = nullptr;
+  v122_.v123 = nullptr;
   v124 = 0;
   v18 = v10[29];
   v19 = v10[31];
   v20 = v10[28];
   v21 = v10[30];
-  __builtin_memset(v122, 0, sizeof(v122));
+  __builtin_memset(v122_.v122, 0, sizeof(v122_.v122));
   if ((unsigned int)v18 > (unsigned int)v19 ||
       (unsigned int)v20 > (unsigned int)v21) {
     goto LABEL_12;
@@ -439,8 +441,8 @@ __int64 Trick_7ca860(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
     v36 = 32 * v18;
     v101 = v18;
     while (2) {
-      if (((*((_DWORD*)v122 + ((unsigned int)(v20 + v36) >> 5)) >> v20) & 1) !=
-          0) {
+      if (((*((_DWORD*)v122_.v122 + ((unsigned int)(v20 + v36) >> 5)) >> v20) &
+           1) != 0) {
         goto LABEL_27;
       }
       if (*(_WORD*)(GameData_21ca130 + 2 * (v20 + v36)) == 0) {
@@ -604,10 +606,10 @@ __int64 Trick_7ca860(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
             LABEL_54:
               HIDWORD(v108) = v58;
             }
-            WORD1(v102[0]) = 0;
-            LOBYTE(v102[0]) = v59;
-            BYTE1(v102[0]) = v60;
-            GameRoutine_74e080(&v104, v102);
+            WORD1(v102_.v102[0]) = 0;
+            LOBYTE(v102_.v102[0]) = v59;
+            BYTE1(v102_.v102[0]) = v60;
+            GameRoutine_74e080(&v104, v102_.v102);
             goto LABEL_56;
           }
           v58 = 1;
@@ -627,16 +629,16 @@ __int64 Trick_7ca860(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
       if ((v14 & 1) == 0) {
         goto LABEL_83;
       }
-      v102[0] = GameData_1f9b8a8;
-      v102[1] = v122;
-      v103 = v102;
+      v102_.v102[0] = GameData_1f9b8a8;
+      v102_.v102[1] = v122_.v122;
+      v102_.v103 = v102_.v102;
       if (HIDWORD(v108) * (int)v108 < 2) {
         if (HIDWORD(v108) * (_DWORD)v108 == 1) {
-          *((_DWORD*)v122 + ((int)((int)v107 + 32 * HIDWORD(v107)) >> 5)) |= 1
-                                                                        << v107;
+          *((_DWORD*)v122_.v122 +
+            ((int)((int)v107 + 32 * HIDWORD(v107)) >> 5)) |= 1 << v107;
         }
       LABEL_80:
-        v14 = (__int64)v102;
+        v14 = (__int64)v102_.v102;
         goto LABEL_81;
       }
       v74 = v104;
@@ -646,19 +648,20 @@ __int64 Trick_7ca860(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
       }
       do {
         v76 = *v74;
-        v28 = v103;
+        v28 = v102_.v103;
         v135 = v74[1];
         v136[0] = v76;
-        if (v103 == nullptr) {
+        if (v102_.v103 == nullptr) {
         LABEL_109:
           GameRoutine_60a310_alt1(v28, v27);
         }
-        (*(void (**)(_QWORD*, int*, int*))(*v103 + 48LL))(v103, v136, &v135);
+        (*(void (**)(_QWORD*, int*, int*))(*v102_.v103 + 48LL))(v102_.v103,
+                                                                v136, &v135);
         v74 += 4;
       } while (v74 != v75);
-      v14 = (__int64)v103;
-      if (v103 != v102) {
-        if (v103 != nullptr) {
+      v14 = (__int64)v102_.v103;
+      if (v102_.v103 != v102_.v102) {
+        if (v102_.v103 != nullptr) {
           v77 = 40;
           goto LABEL_82;
         }
@@ -781,36 +784,36 @@ __int64 Trick_7ca860(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
                                   v80);
   }
 LABEL_12:
-  memset(v8 + 104, 255, 18432, v15, v16, v17);
+  memset(v8 + 104, 255, 18432);
   v23 = *(char***)(v8 + 32);
   v24 = *(char***)(v8 + 40);
-  v25 = v122;
-  v122[0] = GameData_1f9b928;
-  v122[1] = v8;
-  v123 = v122;
+  v25 = v122_.v122;
+  v122_.v122[0] = GameData_1f9b928;
+  v122_.v122[1] = v8;
+  v122_.v123 = v122_.v122;
   if (v23 == v24) {
     goto LABEL_21;
   }
   do {
     v26 = *v23;
     if (((*(__int64 (**)(char*))(*(_QWORD*)*v23 + 504LL))(*v23) & 1) == 0) {
-      v28 = v123;
+      v28 = v122_.v123;
       v104 = v26;
-      if (v123 == nullptr) {
+      if (v122_.v123 == nullptr) {
         goto LABEL_109;
       }
-      (*(void (**)(_QWORD*, char**))(*v123 + 48LL))(v123, &v104);
+      (*(void (**)(_QWORD*, char**))(*v122_.v123 + 48LL))(v122_.v123, &v104);
     }
     ++v23;
   } while (v23 != v24);
-  v25 = v123;
-  if (v123 == v122) {
+  v25 = v122_.v123;
+  if (v122_.v123 == v122_.v122) {
   LABEL_21:
     v29 = 32;
   LABEL_22:
     (*(void (**)(__int64))(*v25 + v29))((__int64)v25);
   }
-  else if (v123 != nullptr) {
+  else if (v122_.v123 != nullptr) {
     v29 = 40;
     goto LABEL_22;
   }
@@ -1806,28 +1809,30 @@ __int64 game_map_Trick_Impl_UpdateMap_closure_Invoke_7d4d10(__int64 a1,
   __int64 v3;
   __int64 result;
   __int64 v5;
-  _QWORD v6[4];
-  _QWORD* v7;
+  struct {
+    _QWORD v6[4];
+    _QWORD* v7;
+  } v6_;
 
   v2 = *a2;
   v3 = *(_QWORD*)(a1 + 8);
-  v7 = v6;
-  v6[0] = GameData_1f9b998;
-  v6[1] = v3;
-  v6[2] = v2;
+  v6_.v7 = v6_.v6;
+  v6_.v6[0] = GameData_1f9b998;
+  v6_.v6[1] = v3;
+  v6_.v6[2] = v2;
   (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, _QWORD*, _QWORD*))(
-      *v2 + 744LL))((void*)v2, v2, v6);
-  result = (__int64)v7;
-  if (v7 == v6) {
+      *v2 + 744LL))((void*)v2, v2, v6_.v6);
+  result = (__int64)v6_.v7;
+  if (v6_.v7 == v6_.v6) {
     v5 = 32;
   }
   else {
-    if (v7 == nullptr) {
+    if (v6_.v7 == nullptr) {
       return result;
     }
     v5 = 40;
   }
-  return (*(__int64 (**)(__int64))(*v7 + v5))((__int64)v7);
+  return (*(__int64 (**)(__int64))(*v6_.v7 + v5))((__int64)v6_.v7);
 }
 
 __int64 game_map_Trick_Impl_UpdateMap_closure_Invoke_7d4e80(__int64 a1, int* a2,

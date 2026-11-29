@@ -14,9 +14,11 @@ extern __int64 game_script_hub_g_frame_counter_ptr[3];
 __int64 ProcPerchScene_15f0f70();
 void ProcPerchScene_15f0fa0();
 __int64 ProcPerchScene_Unknown18(__int64 a1, __int64 a2);
-__int64 GameRoutine_14368c0(void);
-__int64 GameRoutine_144fca0(_QWORD, _QWORD);
-__int64 GameRoutine_1451020(_QWORD, _QWORD, _QWORD);
+__int64 GameRoutine_14368c0(__int64, char);
+__attribute__((swiftcall)) void GameRoutine_144fca0(PSEUDO_X8, __int64,
+                                                    __int64);
+__attribute__((swiftcall)) void GameRoutine_1451020(PSEUDO_X8, __int64, __int64,
+                                                    __int64);
 __int64 GameRoutine_14514d0(_QWORD, _QWORD);
 __int64 GameRoutine_1462640(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1472720(_QWORD);
@@ -70,10 +72,12 @@ __int64 ProcPerchScene_15efc80(__int64 result);
 __int64 ProcPerchScene_15efd40(__int64 a1);
 __int64 ProcPerchScene_15efd70(__int64 a1);
 __int64 ProcPerchScene_15f02e0();
-__int64 game_facility_anonymous_ProcPerchScene_SetGreetCamera_closure_Invoke(
-    __int64 a1);
-__int64
-game_facility_anonymous_ProcPerchScene_SetQuestionCamera_closure_Invoke();
+__attribute__((swiftcall)) void
+game_facility_anonymous_ProcPerchScene_SetGreetCamera_closure_Invoke(
+    PSEUDO_X8 x8_, __int64 a1);
+__attribute__((swiftcall)) void
+game_facility_anonymous_ProcPerchScene_SetQuestionCamera_closure_Invoke(
+    PSEUDO_X8 x8_);
 _QWORD* GameRoutine_658c00(_QWORD* result);
 __attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, _QWORD, _QWORD,
                                                _QWORD, _QWORD, _QWORD, _QWORD,
@@ -1899,10 +1903,14 @@ __int64 game_facility_anonymous_ProcPerchScene_SetGreetCamera()
   __int64 v6;
   __int64 v7;
   __int64 v8;
-  _QWORD v9[4];
-  _QWORD* v10;
-  _QWORD v11[4];
-  _QWORD* v12;
+  struct {
+    _QWORD v9[4];
+    _QWORD* v10;
+  } v9_;
+  struct {
+    _QWORD v11[4];
+    _QWORD* v12;
+  } v11_;
 
   v0 = GameData_212dce8;
   result = SceneManager_138e5e0(*(_QWORD*)GameData_212dce8, 0);
@@ -1920,35 +1928,35 @@ __int64 game_facility_anonymous_ProcPerchScene_SetGreetCamera()
         if (v3 == 0) {
           goto LABEL_15;
         }
-        v9[0] = GameData_2060a68;
-        v9[1] = v4;
-        v10 = v9;
-        v12 = v11;
-        v11[0] = GameData_2060a68;
-        v11[1] = v4;
-        GameRoutine_14514d0(v11, v3 + 272);
-        if (v12 == v11) {
+        v9_.v9[0] = GameData_2060a68;
+        v9_.v9[1] = v4;
+        v9_.v10 = v9_.v9;
+        v11_.v12 = v11_.v11;
+        v11_.v11[0] = GameData_2060a68;
+        v11_.v11[1] = v4;
+        GameRoutine_14514d0(v11_.v11, v3 + 272);
+        if (v11_.v12 == v11_.v11) {
           v7 = 32;
         }
         else {
-          if (v12 == nullptr) {
+          if (v11_.v12 == nullptr) {
             goto LABEL_10;
           }
           v7 = 40;
         }
-        (*(void (**)(void*))(*v12 + v7))(v12);
+        (*(void (**)(void*))(*v11_.v12 + v7))(v11_.v12);
       LABEL_10:
-        result = (__int64)v10;
-        if (v10 == v9) {
+        result = (__int64)v9_.v10;
+        if (v9_.v10 == v9_.v9) {
           v8 = 32;
         }
         else {
-          if (v10 == nullptr) {
+          if (v9_.v10 == nullptr) {
             goto LABEL_15;
           }
           v8 = 40;
         }
-        result = (*(__int64 (**)(void*))(*v10 + v8))(v10);
+        result = (*(__int64 (**)(void*))(*v9_.v10 + v8))(v9_.v10);
       LABEL_15:
         if (atomic_fetch_add((atomic_ullong* volatile)(v6 + 8),
                              0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -2010,9 +2018,12 @@ __int64 ProcPerchScene_15ee740()
   __int64 v10;
   __int64 v11;
   __int64 result;
-  __int64 v13;
-  __int64 v14;
-  __int64 v15;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    __int64 v13;
+    __int64 v14;
+    __int64 v15;
+  } v13_;
   __int64 v16;
 
   v0 = GameData_2131410;
@@ -2021,8 +2032,8 @@ __int64 ProcPerchScene_15ee740()
   v3 = fw_memory_HeapManager_Allocate(*(_QWORD*)fw_memory_g_heap_manager_ptr,
                                       56, 16, 0);
   *(_BYTE*)(v3 + 50) = 0;
-  v14 = 57;
-  v15 = 50;
+  v13_.v14 = 57;
+  v13_.v15 = 50;
   v16 = v3;
   *(_WORD*)(v3 + 48) = -32103;
   *(_QWORD*)(v3 + 16) = 0x83E3A683E3A08AE5LL;
@@ -2031,8 +2042,8 @@ __int64 ProcPerchScene_15ee740()
   *(_QWORD*)(v3 + 40) = 0xE68F95E5AAB3E85FLL;
   *(_QWORD*)v3 = 0x82E3BE81E3A2ADE6LL;
   *(_QWORD*)(v3 + 8) = 0x828FE55FA89CE68ALL;
-  GameRoutine_15f0540(v1, &v14);
-  if ((v14 & 1) != 0 && v16 != 0) {
+  GameRoutine_15f0540(v1, &v13_.v14);
+  if ((v13_.v14 & 1) != 0 && v16 != 0) {
     v4 = 128;
     if (*(_QWORD*)(*v2 + 200LL) == 0) {
       v4 = 56;
@@ -2061,16 +2072,16 @@ __int64 ProcPerchScene_15ee740()
     }
     if (v8 != 0) {
     LABEL_11:
-      BYTE2(v14) = 1;
-      LOWORD(v14) = 257;
-      SceneCharacter_1400a90(v5, &v14);
+      BYTE2(v13_.v14) = 1;
+      LOWORD(v13_.v14) = 257;
+      SceneCharacter_1400a90(v5, &v13_.v14);
     }
   }
 LABEL_12:
   v10 = *v0;
   v11 = fw_memory_HeapManager_Allocate(*v2, 48, 16, 0);
-  v14 = 49;
-  v15 = 41;
+  v13_.v14 = 49;
+  v13_.v15 = 41;
   v16 = v11;
   *(_WORD*)(v11 + 40) = 130;
   *(_QWORD*)(v11 + 16) = 0x9DE9AB83E38783E3LL;
@@ -2078,13 +2089,13 @@ LABEL_12:
   *(_QWORD*)(v11 + 32) = 0x99E68F95E5AAB3E8LL;
   *(_QWORD*)v11 = 0x82E3BE81E3A2ADE6LL;
   *(_QWORD*)(v11 + 8) = 0xA283E35FA89CE68ALL;
-  result = GameRoutine_15f0540(v10, &v14);
-  if ((v14 & 1) != 0 && v16 != 0) {
-    v13 = 128;
+  result = GameRoutine_15f0540(v10, &v13_.v14);
+  if ((v13_.v14 & 1) != 0 && v16 != 0) {
+    v13_.v13 = 128;
     if (*(_QWORD*)(*v2 + 200LL) == 0) {
-      v13 = 56;
+      v13_.v13 = 56;
     }
-    result = nn_mem_StandardAllocator_Free(*v2 + v13, v16);
+    result = nn_mem_StandardAllocator_Free(*v2 + v13_.v13, v16);
   }
   if (GameData_2262ae0 != 0) {
     return LayoutAccessor_155e830(GameData_2262ae0 + 168, 1);
@@ -2100,10 +2111,14 @@ void game_facility_anonymous_ProcPerchScene_SetQuestionCamera()
   __int64 v3;
   __int64 v4;
   __int64 v5;
-  _QWORD v6[4];
-  _QWORD* v7;
-  _QWORD v8[4];
-  _QWORD* v9;
+  struct {
+    _QWORD v6[4];
+    _QWORD* v7;
+  } v6_;
+  struct {
+    _QWORD v8[4];
+    _QWORD* v9;
+  } v8_;
 
   v0 = *(_QWORD*)(GameData_21f4000 + 264);
   if (v0 != 0) {
@@ -2117,32 +2132,32 @@ void game_facility_anonymous_ProcPerchScene_SetQuestionCamera()
       if (v1 == 0) {
         goto LABEL_14;
       }
-      v6[0] = GameData_2060ae8;
-      v7 = v6;
-      v9 = v8;
-      v8[0] = GameData_2060ae8;
-      GameRoutine_14514d0(v8, v1 + 272);
-      if (v9 == v8) {
+      v6_.v6[0] = GameData_2060ae8;
+      v6_.v7 = v6_.v6;
+      v8_.v9 = v8_.v8;
+      v8_.v8[0] = GameData_2060ae8;
+      GameRoutine_14514d0(v8_.v8, v1 + 272);
+      if (v8_.v9 == v8_.v8) {
         v4 = 32;
       }
       else {
-        if (v9 == nullptr) {
+        if (v8_.v9 == nullptr) {
           goto LABEL_9;
         }
         v4 = 40;
       }
-      (*(void (**)(void*))(*v9 + v4))(v9);
+      (*(void (**)(void*))(*v8_.v9 + v4))(v8_.v9);
     LABEL_9:
-      if (v7 == v6) {
+      if (v6_.v7 == v6_.v6) {
         v5 = 32;
       }
       else {
-        if (v7 == nullptr) {
+        if (v6_.v7 == nullptr) {
           goto LABEL_14;
         }
         v5 = 40;
       }
-      (*(void (**)(void*))(*v7 + v5))(v7);
+      (*(void (**)(void*))(*v6_.v7 + v5))(v6_.v7);
     LABEL_14:
       if (atomic_fetch_add((atomic_ullong* volatile)(v3 + 8),
                            0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -2753,7 +2768,7 @@ __int64 ProcPerchScene_15efd40(__int64 a1)
 {
   __int64 result;
 
-  result = GameRoutine_14368c0();
+  result = GameRoutine_14368c0(a1, *(_BYTE*)(a1 + 384));
   *(_BYTE*)(a1 + 384) = 0;
   return result;
 }
@@ -3020,8 +3035,10 @@ void ProcPerchScene_15f0540(__int64 a1, unsigned __int8* a2)
 {
   unsigned __int64 v4;
   bool v5;
-  unsigned __int64 v6;
-  const char* v7;
+  struct {
+    unsigned __int64 v6;
+    const char* v7;
+  } v6_;
   unsigned __int64 v8;
   __int64* v9;
   __int64* v10;
@@ -3031,10 +3048,14 @@ void ProcPerchScene_15f0540(__int64 a1, unsigned __int8* a2)
   unsigned __int64 v14;
   unsigned __int64 v15;
   char* v16;
-  __int64 v17;
-  unsigned __int64 v18;
-  bool v19;
-  unsigned __int64 v20;
+  struct {
+    __int64 v17;
+    unsigned __int64 v18;
+  } v17_;
+  struct {
+    bool v19;
+    unsigned __int64 v20;
+  } v19_;
   const char* v21;
   unsigned __int64 v22;
   __int64* v23;
@@ -3067,20 +3088,20 @@ void ProcPerchScene_15f0540(__int64 a1, unsigned __int8* a2)
   GameRoutine_1a09ce0((__int64)&v43_.v43, "_", 1u);
   v4 = *a2;
   v5 = (v4 & 1) == 0;
-  v6 = v4 >> 1;
+  v6_.v6 = v4 >> 1;
   if (v5) {
-    v7 = (const char*)(a2 + 1);
+    v6_.v7 = (const char*)(a2 + 1);
   }
   else {
-    v7 = *((const char**)a2 + 2);
+    v6_.v7 = *((const char**)a2 + 2);
   }
   if (v5) {
-    v8 = v6;
+    v8 = v6_.v6;
   }
   else {
     v8 = *((_QWORD*)a2 + 1);
   }
-  GameRoutine_1a09ce0((__int64)&v43_.v43, v7, v8);
+  GameRoutine_1a09ce0((__int64)&v43_.v43, v6_.v7, v8);
   v9 = GameRoutine_92b0a0((_QWORD*)(a1 + 56), (unsigned __int8*)&v43_.v43);
   v10 = v9;
   if (v9 != nullptr) {
@@ -3114,16 +3135,16 @@ void ProcPerchScene_15f0540(__int64 a1, unsigned __int8* a2)
   v15 = v14;
   if (v14 >= 0x17) {
     if ((v14 | 7) == 0x17) {
-      v17 = 26;
+      v17_.v17 = 26;
     }
     else {
-      v17 = (v14 | 7) + 1;
+      v17_.v17 = (v14 | 7) + 1;
     }
     v16 = (char*)fw_memory_HeapManager_Allocate_alt1(fw_memory_g_heap_manager,
-                                                     v17, 16, 0);
+                                                     v17_.v17, 16, 0);
     v43_.v44 = v15;
     v43_.v45 = v16;
-    v43_.v43 = v17 | 1;
+    v43_.v43 = v17_.v17 | 1;
     goto LABEL_27;
   }
   LOBYTE(v43_.v43) = 2 * v14;
@@ -3134,17 +3155,17 @@ void ProcPerchScene_15f0540(__int64 a1, unsigned __int8* a2)
   }
   v16[v15] = 0;
   GameRoutine_1a09ce0((__int64)&v43_.v43, "_", 1u);
-  v18 = *a2;
-  v19 = (v18 & 1) == 0;
-  v20 = v18 >> 1;
-  if (v19) {
+  v17_.v18 = *a2;
+  v19_.v19 = (v17_.v18 & 1) == 0;
+  v19_.v20 = v17_.v18 >> 1;
+  if (v19_.v19) {
     v21 = (const char*)(a2 + 1);
   }
   else {
     v21 = *((const char**)a2 + 2);
   }
-  if (v19) {
-    v22 = v20;
+  if (v19_.v19) {
+    v22 = v19_.v20;
   }
   else {
     v22 = *((_QWORD*)a2 + 1);
@@ -3253,14 +3274,14 @@ LABEL_55:
   }
 }
 
-__int64
-
-game_facility_anonymous_ProcPerchScene_SetGreetCamera_closure_Invoke(__int64 a1)
+__attribute__((swiftcall)) void
+game_facility_anonymous_ProcPerchScene_SetGreetCamera_closure_Invoke(
+    PSEUDO_X8 x8_, __int64 a1)
 {
+  void* x8 = (void*)PSEUDO_X8_VALUE(x8_);
   __int64 v1;
   __int64 v2;
   __int64 v3;
-  __int64 result;
   __int64 v5;
   _QWORD v6[2];
   __int64 v7;
@@ -3278,21 +3299,21 @@ game_facility_anonymous_ProcPerchScene_SetGreetCamera_closure_Invoke(__int64 a1)
   *(_QWORD*)(v3 + 30) = 0x8BA7E58B96E95FA8LL;
   *(_QWORD*)v3 = 0x83E3A383E3AD82E3LL;
   *(_QWORD*)(v3 + 8) = 0xE3A183E3AB82E3A9LL;
-  result = GameRoutine_144fca0(v6, v1);
+  GameRoutine_144fca0(x8, (__int64)v6, v1);
   if ((v6[0] & 1) != 0 && v7 != 0) {
     v5 = 128;
     if (*(_QWORD*)(*(_QWORD*)v2 + 200LL) == 0) {
       v5 = 56;
     }
-    return nn_mem_StandardAllocator_Free(*(_QWORD*)v2 + v5, v7);
+    nn_mem_StandardAllocator_Free(*(_QWORD*)v2 + v5, v7);
   }
-  return result;
 }
 
-__int64
-
-game_facility_anonymous_ProcPerchScene_SetQuestionCamera_closure_Invoke()
+__attribute__((swiftcall)) void
+game_facility_anonymous_ProcPerchScene_SetQuestionCamera_closure_Invoke(
+    PSEUDO_X8 x8_)
 {
+  void* x8 = (void*)PSEUDO_X8_VALUE(x8_);
   void* v0;
   unsigned __int64 v1;
   unsigned __int64 v2;
@@ -3306,7 +3327,6 @@ game_facility_anonymous_ProcPerchScene_SetQuestionCamera_closure_Invoke()
   __int64 v10;
   __int64 v11;
   __int64 v12;
-  __int64 result;
   __int64 v14;
   __int64 v15;
   __int64 v16;
@@ -3314,8 +3334,7 @@ game_facility_anonymous_ProcPerchScene_SetQuestionCamera_closure_Invoke()
   __int64 v18;
   _QWORD v19[2];
   char* v20;
-  _QWORD v21[2];
-  char* v22;
+  _QWORD v21[3];
 
   v0 = GameData_2174240;
   v1 = strlen(GameData_2174240);
@@ -3335,7 +3354,7 @@ game_facility_anonymous_ProcPerchScene_SetQuestionCamera_closure_Invoke()
     v4 = (char*)fw_memory_HeapManager_Allocate(
         *(_QWORD*)fw_memory_g_heap_manager_ptr, v5, 16, 0);
     v21[1] = v2;
-    v22 = v4;
+    v21[2] = (_QWORD)(v4);
     v21[0] = v5 | 1;
     goto LABEL_9;
   }
@@ -3383,29 +3402,28 @@ LABEL_19:
   *(_QWORD*)v12 = 0x82E3BE81E3A2ADE6LL;
   *(_QWORD*)(v12 + 8) = 0xA683E35FA89CE68ALL;
   *(_QWORD*)(v12 + 16) = 0x83E38383E38B83E3LL;
-  result = GameRoutine_1451020(v21, v19, v17);
+  GameRoutine_1451020(x8, (__int64)v21, (__int64)v19, (__int64)v17);
   if ((v17[0] & 1) != 0 && v18 != 0) {
     v14 = 128;
     if (*(_QWORD*)(*v3 + 200LL) == 0) {
       v14 = 56;
     }
-    result = nn_mem_StandardAllocator_Free(*v3 + v14, v18);
+    nn_mem_StandardAllocator_Free(*v3 + v14, v18);
   }
   if ((v19[0] & 1) != 0 && v20 != nullptr) {
     v15 = 128;
     if (*(_QWORD*)(*v3 + 200LL) == 0) {
       v15 = 56;
     }
-    result = nn_mem_StandardAllocator_Free(*v3 + v15, v20);
+    nn_mem_StandardAllocator_Free(*v3 + v15, v20);
   }
-  if ((v21[0] & 1) != 0 && v22 != nullptr) {
+  if ((v21[0] & 1) != 0 && ((char*)v21[2]) != nullptr) {
     v16 = 128;
     if (*(_QWORD*)(*v3 + 200LL) == 0) {
       v16 = 56;
     }
-    return nn_mem_StandardAllocator_Free(*v3 + v16, v22);
+    nn_mem_StandardAllocator_Free(*v3 + v16, ((char*)v21[2]));
   }
-  return result;
 }
 
 _QWORD* ProcPerchScene_Destructor(__int64 a1)

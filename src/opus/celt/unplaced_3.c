@@ -401,14 +401,11 @@ __int64 opus_celt_254a0(__int64 a1, unsigned __int8* a2, unsigned int a3,
   __int64 v356;
   _QWORD v357[2];
   _QWORD v358[2];
-  _QWORD v359[2];
-  _QWORD v360[5];
+  _QWORD v359[7];
 
   v7 = *(_QWORD*)a1;
   v8 = *(_DWORD*)(a1 + 12);
-  v359[1] = 0;
-  memset(v360, 0, sizeof(v360));
-  v359[0] = 0;
+  memset(v359, 0, sizeof(v359));
   v9 = *(_DWORD*)(v7 + 32);
   v356 = 0;
   if (v9 < 0) {
@@ -467,7 +464,7 @@ __int64 opus_celt_254a0(__int64 a1, unsigned __int8* a2, unsigned int a3,
     if (v8 >= 8) {
       v34 = 0;
       v35 = v16;
-      v36 = v360;
+      v36 = &v359[2];
       v37 = 8284 - 4 * v314_.v336;
       v38 = v359;
       v39 = -(__int64)((unsigned int)v314_.v335 & 0xFFFFFFF8);
@@ -988,7 +985,7 @@ __int64 opus_celt_254a0(__int64 a1, unsigned __int8* a2, unsigned int a3,
         v166 = v314_.v336;
         v168 = 0;
         v169 = -(__int64)((unsigned int)v314_.v335 & 0xFFFFFFF8);
-        v170 = v360;
+        v170 = &v359[2];
         do {
           memmove_plt(*(v170 - 4), *(v170 - 4) + 4 * v166, v164);
           memmove_plt(*(v170 - 3), *(v170 - 3) + 4 * v166, v164);

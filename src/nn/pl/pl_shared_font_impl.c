@@ -23,7 +23,8 @@ __int64 nn_pl_GetBuiltInFontData_5a27d0(__int64 a1, unsigned int a2,
 __int64 nn_pl_RequestLoadNxFont(void* this_, void* a2);
 __int64 nn_pl_GetBuiltInFontData_5a2b90(__int64 a1, unsigned int a2,
                                         unsigned int a3);
-__int64 nn_pl_GetBuiltInFontDataSet(_DWORD* a1);
+__int64 nn_pl_GetBuiltInFontDataSet(_DWORD* a1, unsigned __int8* a2, __int64 a3,
+                                    int a4, __int64 a5, char a6);
 __int64 pl_shared_font_5a2e10();
 
 __int64 nn_pl_GetBuiltInFontData_5a27d0(__int64 a1, unsigned int a2,
@@ -153,46 +154,59 @@ __int64 nn_pl_GetBuiltInFontData_5a2b90(__int64 a1, unsigned int a2,
   return result;
 }
 
-__int64 nn_pl_GetBuiltInFontDataSet(_DWORD* a1)
+__int64 nn_pl_GetBuiltInFontDataSet(_DWORD* a1, unsigned __int8* a2, __int64 a3,
+                                    int a4, __int64 a5, char a6)
 {
   __int64 result;
-  int v3;
-  __int64 v4;
-  __int64 v5;
-  __int64 v6;
-  __int64 v7;
+  int v7;
   __int64 v8;
   __int64 v9;
   __int64 v10;
-  __int64 v11;
-  __int64 v12;
-  __int64 v13;
-  int v14;
-  int v15;
-  unsigned __int8 v16;
+  unsigned __int64 v11;
+  struct {
+    __int64 v12;
+    __int64 v13;
+  } v12_;
+  struct {
+    void* v14;
+    __int64 v15;
+  } v14_;
+  int v16;
+  int v17;
+  unsigned __int8 v18;
+  // Twelve byte records the service fills, the caller gets 24 byte ones.
+  struct __attribute__((packed)) {
+    unsigned __int64 v19;
+    unsigned int v20;
+  } v19[7];
 
-  v14 = 0;
-  v12 = 0;
-  v13 = 0;
-  v10 = 0;
-  v11 = 0;
-  v8 = 0;
-  v9 = 0;
-  v6 = 0;
-  v7 = 0;
-  v4 = 0;
-  v5 = 0;
-  v16 = 0;
-  v15 = 0;
-  v3 = (*(__int64 (**)(__int64))(*(_QWORD*)SdkData_f65e38 + 40LL))(
-      (__int64)SdkData_f65e38);
-  if (v3 != 0) {
-    nn_diag_detail_AbortImpl_plt_858db0(&v3);
+  v8 = a4 < 7 ? a4 : 7;
+  __builtin_memset(v19, 0, sizeof(v19));
+  v18 = 0;
+  v17 = 0;
+  v14_.v14 = v19;
+  v14_.v15 = v8;
+  v12_.v12 = a3;
+  v12_.v13 = v8;
+  v16 = (*(int (**)(__int64, unsigned __int8*, int*, void*, void*, __int64,
+                    char))(*(_QWORD*)SdkData_f65e38 + 40LL))(
+      SdkData_f65e38, &v18, &v17, &v14_, &v12_, a5, a6);
+  if (v16 != 0) {
+    nn_diag_detail_AbortImpl_plt_858db0(&v16);
     __udf(0);
   }
-  result = v16;
-  if (v16 == 1) {
-    *a1 = v15;
+  result = v18;
+  if (v18 == 1) {
+    v7 = v17;
+    v9 = SdkData_f65e40;
+    for (v10 = 0; v10 < v7; ++v10) {
+      v11 = v19[v10].v19;
+      a2[24 * v10] = v11;
+      a2[24 * v10 + 1] = (v11 & 0x100) != 0;
+      *(_QWORD*)&a2[24 * v10 + 8] = v9 + HIDWORD(v11);
+      *(_QWORD*)&a2[24 * v10 + 16] = v19[v10].v20;
+    }
+    *a1 = v7;
   }
   return result;
 }

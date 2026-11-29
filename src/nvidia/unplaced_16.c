@@ -5016,59 +5016,66 @@ __int64 nvidia_1e27d0(__int64* a1)
   unsigned int v8;
   __int64 v9;
   __int64 v10;
-  int v11;
-  __int64 v12;
-  __int64 v13;
-  int v14;
-  __int64 v15;
-  int v16;
-  int v17;
-  __int64 v18;
-  int v19;
-  int v20;
+  // Packed parameter blocks that open with their size.
+  struct __attribute__((packed, aligned(4))) {
+    int v11;
+    __int64 v12;
+    __int64 v13;
+  } v11_;
+  struct __attribute__((packed, aligned(4))) {
+    int v14;
+    __int64 v15;
+    int v16;
+  } v14_;
+  struct __attribute__((packed, aligned(4))) {
+    int v17;
+    __int64 v18;
+    int v19;
+    int v20;
+  } v17_;
 
-  v16 = 0;
-  v14 = 16;
-  v11 = 20;
+  v14_.v16 = 0;
+  v14_.v14 = 16;
+  v11_.v11 = 20;
   *(_DWORD*)(a1[4233] + 8) = -1;
   if (*((_DWORD*)a1 + 8) != 0) {
     return 1;
   }
   v2 = a1[4233];
   v4 = *(_QWORD*)(v2 + 32);
-  v12 = v2 + 96;
-  v13 = v4;
+  v11_.v12 = v2 + 96;
+  v11_.v13 = v4;
   v5 = CudaDriverData_1422bb0;
   v6 = (*(__int64 (**)(int*))((char*)((_UNKNOWN*)0x1B4LL) +
-                              CudaDriverData_1422bb0 + 4))(&v11);
+                              CudaDriverData_1422bb0 + 4))(&v11_.v11);
   if ((_DWORD)v6 != 0 && (unsigned int)CudaDriverRoutine_1e9390(v6) != 0) {
     *(_QWORD*)(a1[4233] + 96) = 0;
     return 0;
   }
   else {
-    v15 = *(_QWORD*)(a1[4233] + 96);
-    v7 = (*(__int64 (**)(int*))((char*)((char*)0x1B0LL) + v5))(&v14);
+    v14_.v15 = *(_QWORD*)(a1[4233] + 96);
+    v7 = (*(__int64 (**)(int*))((char*)((char*)0x1B0LL) + v5))(&v14_.v14);
     if ((_DWORD)v7 != 0) {
       LODWORD(v7) = CudaDriverRoutine_1e9390(v7);
     }
-    *(_DWORD*)(a1[4233] + 8) = v16;
+    *(_DWORD*)(a1[4233] + 8) = v14_.v16;
     if (*(_DWORD*)(a1[4233] + 8) == -1) {
       return 999;
     }
     else {
       v8 = v7;
-      v19 = 1;
+      v17_.v19 = 1;
       v9 = *a1;
-      v17 = 20;
+      v17_.v17 = 20;
       v10 = *(_QWORD*)(v9 + 8);
       if (*(_BYTE*)(*(_QWORD*)(*(_QWORD*)(*(_QWORD*)(v10 + 64) + 19824LL) +
                                96LL) +
                     4LL) != 0 &&
           (cuda_debugger_api_7cff0() || (cuda_driver_772c0(v10) & 1) != 0 ||
            (unsigned __int8)cuda_driver_1febe0() != 0)) {
-        v18 = *(_QWORD*)(a1[4233] + 32);
-        v20 = -1;
-        (*(void (**)(int*))((char*)((_UNKNOWN*)0x290LL) + v5))(&v17);
+        v17_.v18 = *(_QWORD*)(a1[4233] + 32);
+        v17_.v20 = -1;
+        (*(void (**)(int*))((char*)((_UNKNOWN*)0x290LL) + v5))(&v17_.v17);
       }
       return v8;
     }

@@ -21,25 +21,29 @@ __int64 nvn_cpp_procedures_6514b0(__int64 a1, __int64 a2, __int128* a3,
   __int128 v7;
   __int64 v8;
   __int128 v9;
-  __int128 v11;
-  __int64 v12;
+  struct {
+    __int128 v11;
+    __int64 v12;
+  } v11_;
   __int128 v13;
   __int64 v14;
-  __int128 v15;
-  __int64 v16;
+  struct {
+    __int128 v15;
+    __int64 v16;
+  } v15_;
 
   v5 = *a3;
-  v16 = *((_QWORD*)a3 + 2);
+  v15_.v16 = *((_QWORD*)a3 + 2);
   v6 = *((_QWORD*)a4 + 2);
-  v15 = v5;
+  v15_.v15 = v5;
   v7 = *a4;
   v14 = v6;
   v8 = *((_QWORD*)a5 + 2);
   v13 = v7;
   v9 = *a5;
-  v12 = v8;
-  v11 = v9;
-  return SdkData_1040cf0(a1, a2, &v15, &v13, &v11);
+  v11_.v12 = v8;
+  v11_.v11 = v9;
+  return SdkData_1040cf0(a1, a2, &v15_.v15, &v13, &v11_.v11);
 }
 
 __int64 nvn_cpp_procedures_651520(__int64 a1, __int64 a2, __int128* a3,
@@ -50,25 +54,29 @@ __int64 nvn_cpp_procedures_651520(__int64 a1, __int64 a2, __int128* a3,
   __int128 v7;
   __int64 v8;
   __int128 v9;
-  __int128 v11;
-  __int64 v12;
+  struct {
+    __int128 v11;
+    __int64 v12;
+  } v11_;
   __int128 v13;
   __int64 v14;
-  __int128 v15;
-  __int64 v16;
+  struct {
+    __int128 v15;
+    __int64 v16;
+  } v15_;
 
   v5 = *a3;
-  v16 = *((_QWORD*)a3 + 2);
+  v15_.v16 = *((_QWORD*)a3 + 2);
   v6 = *((_QWORD*)a4 + 2);
-  v15 = v5;
+  v15_.v15 = v5;
   v7 = *a4;
   v14 = v6;
   v8 = *((_QWORD*)a5 + 2);
   v13 = v7;
   v9 = *a5;
-  v12 = v8;
-  v11 = v9;
-  return SdkData_1040cf8(a1, a2, &v15, &v13, &v11);
+  v11_.v12 = v8;
+  v11_.v11 = v9;
+  return SdkData_1040cf8(a1, a2, &v15_.v15, &v13, &v11_.v11);
 }
 
 __int64 nvn_cpp_procedures_652cf0(__int64 a1, __int64 a2, unsigned int a3)
