@@ -3155,8 +3155,8 @@ void game_facility_anonymous_EventMemoryMenu_ACall_closure0_Invoke()
   struct {
     _QWORD v4[2];
     __int64 v5;
+    __int64 v6;
   } v4_;
-  __int64 v6;
 
   v0 = GameData_2260e70;
   if (GameData_2260e70 != 0) {
@@ -3167,7 +3167,7 @@ void game_facility_anonymous_EventMemoryMenu_ACall_closure0_Invoke()
     else {
       v2 = *(_QWORD*)(GameData_2260e70 + 160);
       v4_.v5 = *(_QWORD*)(GameData_2260e70 + 152);
-      v6 = v2;
+      v4_.v6 = v2;
       if (v2 != 0) {
         atomic_fetch_add_explicit((atomic_ullong* volatile)(v2 + 16), 1u,
                                   memory_order_relaxed);
@@ -3178,8 +3178,8 @@ void game_facility_anonymous_EventMemoryMenu_ACall_closure0_Invoke()
       v3[1] = 3;
       *(_QWORD*)(v0 + 168) =
           GameRoutine_173f310(v0, &v4_.v5, 1, v4_.v4, v3, -1.0);
-      if (v6 != 0) {
-        std___1___shared_weak_count___release_weak(v6);
+      if (v4_.v6 != 0) {
+        std___1___shared_weak_count___release_weak(v4_.v6);
       }
     }
   }

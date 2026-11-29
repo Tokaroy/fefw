@@ -79,7 +79,7 @@ __n128 ProcEducateCombat_Unknown23(__int64 a1, __int64 a2, __int64 a3,
   unsigned __int64 v52;
   unsigned __int64 v56;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     char v58;
     unsigned __int64 v59;
     _BYTE v60[15];

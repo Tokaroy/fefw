@@ -71,7 +71,7 @@ void TheaterWatchMenuItem_Unknown73(__int64 a1)
   bool v15;
   __int64 v16;
   int v17;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     _QWORD v18[11];
     char gap88_[4];
     int v19;

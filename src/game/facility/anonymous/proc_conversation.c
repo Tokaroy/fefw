@@ -116,6 +116,7 @@ void game_facility_anonymous_ProcConversation_PlaySpecialTelop()
   struct {
     _QWORD v33[2];
     __int64 v34;
+    char gap24_[22];
   } v33_;
   struct {
     __int64 v35;

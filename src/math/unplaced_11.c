@@ -87,7 +87,7 @@ _QWORD* math_7022a0(_QWORD* a1, _QWORD* a2)
   float v62;
   float v63;
   float v64;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     char v65;
     char gap1_[2915];
     _QWORD v66[364];

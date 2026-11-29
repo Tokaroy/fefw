@@ -1316,7 +1316,7 @@ _QWORD* game_gmap_anonymous_1542460(__int64* a1)
   _QWORD* v30;
   __int64 v31;
   _QWORD* result;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     _QWORD v33[2];
     int v34;
     char gap20_[4];

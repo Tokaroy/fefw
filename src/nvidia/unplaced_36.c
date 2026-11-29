@@ -30,7 +30,7 @@ __int64 nvidia_61dc00(__int64 a1)
   __int64 v20;
   __int64 v21;
   unsigned int v22;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     char gap0_[64];
     _BYTE v23[8];
     unsigned int v24;
@@ -39,8 +39,9 @@ __int64 nvidia_61dc00(__int64 a1)
     __int64 v27;
     __int64 v28;
     __int64 v29;
+    __int64 v30;
+    char gap124_[4];
   } f_;
-  __int64 v30;
 
   v1 = *(_QWORD*)(a1 + 8);
   v3 = *(_QWORD*)(v1 + 40);
@@ -54,7 +55,7 @@ __int64 nvidia_61dc00(__int64 a1)
     if (!nvidia_619fb0((__int64)&f_.v24, v4)) {
       return 11;
     }
-    v3 = v30;
+    v3 = f_.v30;
     v5 = f_.v28;
     v6 = f_.v25;
     v7 = f_.v26;
@@ -82,7 +83,7 @@ __int64 nvidia_61dc00(__int64 a1)
   if (!nvidia_619fb0((__int64)&f_.v24, v10)) {
     return 11;
   }
-  v3 = v30;
+  v3 = f_.v30;
   v11 = f_.v28;
   v12 = f_.v25;
   v13 = f_.v26;
@@ -104,7 +105,7 @@ LABEL_9:
                   *(_DWORD**)(*(_QWORD*)(a1 + 8) + 3360LL), v16 + 64);
     if ((f_.v23[0] & 1) != 0) {
       if (nvidia_619fb0((__int64)&f_.v24, v16)) {
-        v17 = v30;
+        v17 = f_.v30;
         v19 = f_.v28;
         v20 = f_.v25;
         v21 = f_.v26;

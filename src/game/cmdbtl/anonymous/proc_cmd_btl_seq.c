@@ -2769,7 +2769,7 @@ __int64 ProcCmdBtlSeq_Unknown20(__int64 a1, __int64 a2)
 void ProcCmdBtlSeq_Unknown21(__int64 a1, __int64* a2)
 {
   __int64 v2;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     _QWORD v3[6];
     char v4;
     char gap49_[3];
@@ -2841,7 +2841,7 @@ __int64 ProcCmdBtlSeq_Unknown7(__int64 a1, __int64 a2)
 void ProcCmdBtlSeq_Unknown8(__int64 a1, __int64* a2)
 {
   __int64 v2;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     _QWORD v3[6];
     char v4;
     char gap49_[3];

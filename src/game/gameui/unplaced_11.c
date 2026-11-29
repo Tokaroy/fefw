@@ -85,8 +85,11 @@ void game_gameui_158e7e0(__int64 a1, unsigned int* a2, __int64 a3, char a4)
   } f_;
   _QWORD v41[2];
   _QWORD v42[5];
-  __int64 v43;
-  __int64 v44;
+  struct __attribute__((packed, aligned(8))) {
+    __int64 v43;
+    char gap8_[36];
+    __int64 v44;
+  } v43_;
   _QWORD v45[95];
   _QWORD v46[95];
   _QWORD v47[1120];
@@ -157,14 +160,14 @@ void game_gameui_158e7e0(__int64 a1, unsigned int* a2, __int64 a3, char a4)
       *(_QWORD*)((char*)v50 + 6) = 0;
       BattleArea_8b9d00((__int64)&f_.v51);
     }
-    v44 = v22;
+    v43_.v44 = v22;
     if (v22 != 0) {
       v23 = *(_QWORD*)(v22 + 576);
       if (v23 != 0) {
-        v43 = 0;
+        v43_.v43 = 0;
         v24 = *(unsigned __int16*)(v23 + 16);
-        DWORDn(v43, sizeof(v43) / 4 - 1) = 1;
-        LOWORD(v43) = v24;
+        DWORDn(v43_.v43, sizeof(v43_.v43) / 4 - 1) = 1;
+        LOWORD(v43_.v43) = v24;
         if (*(_BYTE*)(*(_QWORD*)(*(_QWORD*)(*GameData_212c878[0] + 64) +
                                  8 * v24) +
                       73LL) == 17) {
@@ -183,8 +186,8 @@ void game_gameui_158e7e0(__int64 a1, unsigned int* a2, __int64 a3, char a4)
           *(_DWORD*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)v25) = v27;
           *(_DWORD*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)v25 + 4) = v29;
           nn_os_UnlockMutex((__int64)&game_g_random_mutex);
-          DWORDn(v43, sizeof(v43) / 4 - 1) =
-              DWORDn(v43, sizeof(v43) / 4 - 1) & 0xFFFFC00F |
+          DWORDn(v43_.v43, sizeof(v43_.v43) / 4 - 1) =
+              DWORDn(v43_.v43, sizeof(v43_.v43) / 4 - 1) & 0xFFFFC00F |
               (16 *
                (((16 * (v29 - 1000 * ((v29 & 0x7FFFFFFFu) / 0x3E8)) + 16) >>
                  4) &

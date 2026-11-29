@@ -201,7 +201,8 @@ __int64 GameHr_28b300(__int64, __int64*);
 __int64 GameManager_a2cab0(__int64 result, __int64, _BYTE*);
 __int64 GameRoutine_55b6c0_alt1(atomic_uint*) __asm__("GameRoutine_55b6c0");
 __int64 GameRoutine_55bbf0_alt1() __asm__("GameRoutine_55bbf0");
-__int64 GameRoutine_55bfc0_alt1(unsigned int) __asm__("GameRoutine_55bfc0");
+__int64 GameRoutine_55bfc0_alt1(unsigned int,
+                                _QWORD) __asm__("GameRoutine_55bfc0");
 __int64 GameRoutine_561000_alt1(__int64, int,
                                 float*) __asm__("GameRoutine_561000");
 __int64 GameRoutine_89b540_alt1(__int64) __asm__("GameRoutine_89b540");
@@ -1065,7 +1066,9 @@ __int64* GameHr_2de840(__int64 a1)
   __int64 _18;
 
   v2 = GameRoutine_55bfb0(*(unsigned int*)(a1 + 1020));
-  result = (__int64*)GameRoutine_55bfc0_alt1(*(_DWORD*)(a1 + 1020));
+  result = (__int64*)GameRoutine_55bfc0_alt1(
+      *(_DWORD*)(a1 + 1020), ((unsigned int)v2 & 0xFF00FFFF) |
+                                 (((unsigned int)v2 + 0x10000) & 0xFF0000));
   if ((*(_QWORD*)&v2 & 0xFF0000LL) == 0) {
     v4 = *(_QWORD*)(a1 + 1024);
     v5 = v4 == GameRoutine_55bbf0_alt1();

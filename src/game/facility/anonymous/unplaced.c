@@ -2967,7 +2967,7 @@ __int64 game_facility_anonymous_1723840(__int64 a1, unsigned int a2, int a3)
     __int64 v236;
     __int64 v237;
   } v236_;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(16))) {
     __int64 v238;
     __int64 v239;
     __int64 v240;
@@ -3820,23 +3820,25 @@ __int64 game_facility_anonymous_196a790(__int64 result, __int64 a2)
   __int64 v7;
   __int64 v8;
   __int64 v9;
-  _QWORD v10[4];
-  int v11;
-  int v12;
-  __int64 v13;
-  __int64 v14;
-  __int64 v15;
-  __int64 v16;
-  __int64 v17;
-  __int64 v18;
-  __int64 v19;
-  __int64 v20;
-  __int64 v21;
-  __int64 v22;
-  __int64 v23;
-  __int64 v24;
-  int v25;
-  int v26;
+  struct {
+    _QWORD v10[4];
+    int v11;
+    int v12;
+    __int64 v13;
+    __int64 v14;
+    __int64 v15;
+    __int64 v16;
+    __int64 v17;
+    __int64 v18;
+    __int64 v19;
+    __int64 v20;
+    __int64 v21;
+    __int64 v22;
+    __int64 v23;
+    __int64 v24;
+    int v25;
+    int v26;
+  } v10_;
 
   if (a2 != 0) {
     v3 = result;
@@ -3844,27 +3846,27 @@ __int64 game_facility_anonymous_196a790(__int64 result, __int64 a2)
     v5 = *msg_MessageManager_instance__ptr[0];
     if (v4 != nullptr && *v4 != 0) {
       v6 = *msg_MessageManager_instance__ptr[0];
-      v13 = -1;
-      v14 = -1;
-      v15 = -1;
-      v16 = -1;
-      v17 = -1;
-      v18 = -1;
-      v19 = -1;
-      v20 = -1;
-      v21 = -1;
-      v22 = -1;
-      v23 = -1;
-      v24 = -1;
-      v10[0] = GameData_212e348 + 2;
-      v10[1] = 0xFFFF0001FFFF0000LL;
-      v10[2] = 0xFFFF0004FFFF0002LL;
-      v10[3] = 0xFFFF0006FFFF0005LL;
-      v25 = 8;
-      v26 = 0;
-      v11 = -65529;
-      v12 = -65528;
-      v7 = GameRoutine_a4dbe0(v6, v4, 0, v10);
+      v10_.v13 = -1;
+      v10_.v14 = -1;
+      v10_.v15 = -1;
+      v10_.v16 = -1;
+      v10_.v17 = -1;
+      v10_.v18 = -1;
+      v10_.v19 = -1;
+      v10_.v20 = -1;
+      v10_.v21 = -1;
+      v10_.v22 = -1;
+      v10_.v23 = -1;
+      v10_.v24 = -1;
+      v10_.v10[0] = GameData_212e348 + 2;
+      v10_.v10[1] = 0xFFFF0001FFFF0000LL;
+      v10_.v10[2] = 0xFFFF0004FFFF0002LL;
+      v10_.v10[3] = 0xFFFF0006FFFF0005LL;
+      v10_.v25 = 8;
+      v10_.v26 = 0;
+      v10_.v11 = -65529;
+      v10_.v12 = -65528;
+      v7 = GameRoutine_a4dbe0(v6, v4, 0, v10_.v10);
     }
     else {
       v7 = GameRoutine_67ed20(*(_QWORD*)(a2 + 40));

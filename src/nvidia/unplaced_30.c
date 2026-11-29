@@ -26,7 +26,7 @@ __int64 nvidia_1099b0(__int64* a1, __int64 a2, __int64 a3, __int64 a4, char a5)
   int v16;
   __int64 v17;
   __int64 v18;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     _QWORD v19[4];
     __int64 v20;
     __int64 v21;

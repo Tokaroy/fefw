@@ -1469,9 +1469,11 @@ __int64 GaugeUtil_174f600(__int64 a1, int a2)
   __int64 v42;
   __int64* v43;
   _QWORD v44[2];
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64* v45;
     __int64 v46;
+    char gap16_[184];
   } v45_;
 
   if (*(_BYTE*)(a1 + 49) != 1) {
@@ -1880,19 +1882,21 @@ __int64 GaugeUtil_1750310(__int64 a1, int a2)
   unsigned __int64 v36;
   __int64 v37;
   _QWORD v38[2];
-  _DWORD v39[50];
-  __int64 v40;
-  __int64 v41;
-  __int64 v42;
-  __int64 v43;
+  struct {
+    _DWORD v39[50];
+    __int64 v40;
+    __int64 v41;
+    __int64 v42;
+    __int64 v43;
+  } v39_;
 
   if (*(_BYTE*)(a1 + 49) != 1) {
     return 0;
   }
-  v40 = v5;
-  v41 = v4;
-  v42 = v2;
-  v43 = v3;
+  v39_.v40 = v5;
+  v39_.v41 = v4;
+  v39_.v42 = v2;
+  v39_.v43 = v3;
   v8 = (**(__int64 (***)(__int64))a1)(a1);
   if (a2 == 0 || (v8 & 1) != 0) {
     if (*(_BYTE*)(a1 + 49) == 1) {
@@ -1947,15 +1951,15 @@ __int64 GaugeUtil_1750310(__int64 a1, int a2)
       v23 = *(float*)(a1 + 16) - v12;
       *(float*)(a1 + 16) = v23;
       if (v22 == 1) {
-        v39[0] = 0;
+        v39_.v39[0] = 0;
         if (!(v23 < 0.0f)) {
-          v21 = (float*)v39;
+          v21 = (float*)v39_.v39;
         }
       }
       else {
-        v39[0] = 0;
+        v39_.v39[0] = 0;
         if (!(v23 > 0.0f)) {
-          v21 = (float*)v39;
+          v21 = (float*)v39_.v39;
         }
       }
       v24 = *(_DWORD*)(a1 + 36);
@@ -2000,9 +2004,10 @@ __int64 GaugeUtil_1750310(__int64 a1, int a2)
       if (v33 != 0) {
         v34 = (v32 & 1) != 0 ? *(_QWORD*)(a1 + 72) : a1 + 57;
         if (v34 != 0) {
-          snd_Fade_Fade_10c830(v39, 0.0f);
-          snd_play_ff2d0((void*)(v38), v34, v34, v39, 0, 65537, 0, 0.0f, 1.0f);
-          snd_Fade_Destroy_Fade(v39);
+          snd_Fade_Fade_10c830(v39_.v39, 0.0f);
+          snd_play_ff2d0((void*)(v38), v34, v34, v39_.v39, 0, 65537, 0, 0.0f,
+                         1.0f);
+          snd_Fade_Destroy_Fade(v39_.v39);
         }
       }
     }
@@ -2020,9 +2025,10 @@ __int64 GaugeUtil_1750310(__int64 a1, int a2)
           v37 = a1 + 105;
         }
         if (v37 != 0) {
-          snd_Fade_Fade_10c830(v39, 0.0f);
-          snd_play_ff2d0((void*)(v38), v37, v37, v39, 0, 65537, 0, 0.0f, 1.0f);
-          snd_Fade_Destroy_Fade(v39);
+          snd_Fade_Fade_10c830(v39_.v39, 0.0f);
+          snd_play_ff2d0((void*)(v38), v37, v37, v39_.v39, 0, 65537, 0, 0.0f,
+                         1.0f);
+          snd_Fade_Destroy_Fade(v39_.v39);
         }
       }
     }
@@ -2677,8 +2683,10 @@ __int64 GaugeUtil_1751050(__int64* a1, __int64* a2, __int64 a3, unsigned int a4,
   __int64 v23;
   __int64 v24;
   __int64 v25;
-  char v26;
-  _BYTE v27[23];
+  struct {
+    char v26;
+    _BYTE v27[23];
+  } v26_;
   struct {
     __int64 v28;
     char gap40_[8];
@@ -2730,17 +2738,17 @@ __int64 GaugeUtil_1751050(__int64* a1, __int64* a2, __int64 a3, unsigned int a4,
             a1, a4, a5, v22, (unsigned int)v17[107]);
         LOWORD(v28_.v28) = 0;
         strcpy((char*)v30, "&SE_SYS_Contribution");
-        v26 = 30;
-        strcpy(v27, "SE_SYS_Level_Up");
-        RelianceExpChange_174e380(a1, v30, &v28_.v28, (__int64*)&v26);
-        if ((v26 & 1) != 0 && *(_QWORD*)&v27[15] != 0) {
+        v26_.v26 = 30;
+        strcpy(v26_.v27, "SE_SYS_Level_Up");
+        RelianceExpChange_174e380(a1, v30, &v28_.v28, (__int64*)&v26_.v26);
+        if ((v26_.v26 & 1) != 0 && *(_QWORD*)&v26_.v27[15] != 0) {
           v23 = 128;
           if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
             v23 = 56;
           }
           nn_mem_StandardAllocator_Free_alt1(
               *(_QWORD*)fw_memory_g_heap_manager_ptr + v23,
-              *(__int64*)&v27[15]);
+              *(__int64*)&v26_.v27[15]);
         }
         if ((v28_.v28 & 1) != 0 && v28_.v29 != 0) {
           v24 = 128;
@@ -2875,9 +2883,11 @@ __int64 GaugeUtil_17512a0(__int64 a1, int a2)
     const char* v112;
     __int64 v113;
   } v112_;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64* v114;
     __int64 v115;
+    char gap16_[184];
   } v114_;
   float v116;
 

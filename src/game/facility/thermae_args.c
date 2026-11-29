@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_196e120(_QWORD, _QWORD);
-__int64 SceneCharacter_14020c0(void);
+__int64 SceneCharacter_14020c0(__int64);
 __int64 SceneManager_138e5e0(_QWORD, _QWORD);
 __int64 SceneTalk_1497520(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 extern __int64 GameData_21f4000;
@@ -38,7 +38,7 @@ __attribute__((swiftcall)) void ThermaeArgs_Destructor(PSEUDO_X8 x8_,
     }
     result = SceneManager_138e5e0(GameData_21f4000, v7);
     if (result != 0) {
-      v8 = SceneCharacter_14020c0();
+      v8 = SceneCharacter_14020c0(result);
       {
         SceneTalk_1497520("Thermae", 7, v8, "m01", 3, 3);
         return;

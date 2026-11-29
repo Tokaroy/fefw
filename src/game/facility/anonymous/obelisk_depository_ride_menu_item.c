@@ -90,13 +90,11 @@ __int64 game_facility_anonymous_ObeliskDepositoryRideMenuItem_ACall(_QWORD* a1)
   __int64 v35;
   _QWORD* v36;
   __int64 v37;
-  _BYTE v38[20];
   struct {
+    _BYTE v38[20];
     __int64 v39;
     _BYTE* v40;
-  } v39_;
-  _QWORD** v41;
-  struct {
+    _QWORD** v41;
     _QWORD* v42;
     __int64 v43;
     __int64 v44;
@@ -104,7 +102,7 @@ __int64 game_facility_anonymous_ObeliskDepositoryRideMenuItem_ACall(_QWORD* a1)
     _BYTE* v46;
     __int64 v47;
     int v48;
-  } v42_;
+  } v38_;
   struct {
     _QWORD v49[4];
     _QWORD* v50;
@@ -172,15 +170,15 @@ __int64 game_facility_anonymous_ObeliskDepositoryRideMenuItem_ACall(_QWORD* a1)
     if (v6 != 0) {
       v6 = __dynamic_cast(v6, GameData_212e030[0], GameData_212e090[0], 0);
     }
-    *(_QWORD*)v38 = GameData_1fb7be8;
-    *(_QWORD*)&v38[8] = a1;
+    *(_QWORD*)v38_.v38 = GameData_1fb7be8;
+    *(_QWORD*)&v38_.v38[8] = a1;
     v51_.v52 = v51_.v51;
     v49_.v50 = v49_.v49;
-    v39_.v40 = v38;
+    v38_.v40 = v38_.v38;
     v51_.v51[0] = GameData_1fb7c68;
     v49_.v49[0] = GameData_1fb7c68;
     v23 = GameRoutine_9d1500(v6, (__int64)"MID_DepositoryMenu_Confirm",
-                             "MID_Shop_Consumption", (__int64)v38,
+                             "MID_Shop_Consumption", (__int64)v38_.v38,
                              (__int64)v51_.v51, (__int64)v49_.v49);
     if (v49_.v50 == v49_.v49) {
       v24 = 32;
@@ -204,16 +202,16 @@ __int64 game_facility_anonymous_ObeliskDepositoryRideMenuItem_ACall(_QWORD* a1)
     }
     (*(void (**)(__int64))(*v51_.v52 + v25))((__int64)v51_.v52);
   LABEL_46:
-    if (v39_.v40 == v38) {
+    if (v38_.v40 == v38_.v38) {
       v26 = 32;
     }
     else {
-      if (v39_.v40 == nullptr) {
+      if (v38_.v40 == nullptr) {
       LABEL_51:
         v27 = (*(__int64 (**)(_QWORD*))(*a1 + 560LL))(a1);
-        *(_DWORD*)v38 = 8;
+        *(_DWORD*)v38_.v38 = 8;
         v28 = game_g_empty_item_ptr;
-        *(_QWORD*)&v38[4] = *game_g_empty_item_ptr;
+        *(_QWORD*)&v38_.v38[4] = *game_g_empty_item_ptr;
         v29 = GameData_212ceb0;
         if (*(_BYTE*)GameData_212ceb0 != 0) {
           v30 = *GameData_212ceb0;
@@ -221,35 +219,36 @@ __int64 game_facility_anonymous_ObeliskDepositoryRideMenuItem_ACall(_QWORD* a1)
         else {
           v30 = 0;
         }
-        *(_QWORD*)&v38[12] = v30;
-        WORD1(v39_.v39) = 0;
-        HIDWORD(v39_.v39) = 0;
-        v42_.v43 = 0;
-        v42_.v44 = 0;
-        v42_.v45 = 0;
-        v42_.v46 = nullptr;
-        v41 = &v42_.v42;
-        v42_.v42 = nullptr;
-        GameRoutine_930b90((__int64)&v39_.v39, v27);
-        v42_.v48 = 0;
-        v42_.v47 = 0x100000000LL;
-        ObeliskDestinyMenuItem_1a06060((_QWORD*)(v23 + 1520), (int*)v38, 0);
-        LODWORD(v39_.v40) = 0;
-        v39_.v39 = 0;
-        if ((v42_.v44 & 1) != 0) {
-          *v42_.v46 = 0;
-          v42_.v45 = 0;
+        *(_QWORD*)&v38_.v38[12] = v30;
+        WORD1(v38_.v39) = 0;
+        HIDWORD(v38_.v39) = 0;
+        v38_.v43 = 0;
+        v38_.v44 = 0;
+        v38_.v45 = 0;
+        v38_.v46 = nullptr;
+        v38_.v41 = &v38_.v42;
+        v38_.v42 = nullptr;
+        GameRoutine_930b90((__int64)&v38_.v39, v27);
+        v38_.v48 = 0;
+        v38_.v47 = 0x100000000LL;
+        ObeliskDestinyMenuItem_1a06060((_QWORD*)(v23 + 1520), (int*)v38_.v38,
+                                       0);
+        LODWORD(v38_.v40) = 0;
+        v38_.v39 = 0;
+        if ((v38_.v44 & 1) != 0) {
+          *v38_.v46 = 0;
+          v38_.v45 = 0;
         }
         else {
-          LOWORD(v42_.v44) = 0;
+          LOWORD(v38_.v44) = 0;
         }
-        GameRoutine_6e3b50((__int64)&v41, v42_.v42);
-        v42_.v42 = nullptr;
-        v42_.v43 = 0;
-        v41 = &v42_.v42;
-        if ((v42_.v44 & 1) != 0) {
-          v31 = v42_.v46;
-          if (v42_.v46 != nullptr) {
+        GameRoutine_6e3b50((__int64)&v38_.v41, v38_.v42);
+        v38_.v42 = nullptr;
+        v38_.v43 = 0;
+        v38_.v41 = &v38_.v42;
+        if ((v38_.v44 & 1) != 0) {
+          v31 = v38_.v46;
+          if (v38_.v46 != nullptr) {
             v32 = 128;
             if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) ==
                 0) {
@@ -257,14 +256,14 @@ __int64 game_facility_anonymous_ObeliskDepositoryRideMenuItem_ACall(_QWORD* a1)
             }
             nn_mem_StandardAllocator_Free(
                 *(_QWORD*)fw_memory_g_heap_manager_ptr + v32,
-                (__int64)v42_.v46);
-            v31 = v42_.v42;
+                (__int64)v38_.v46);
+            v31 = v38_.v42;
           }
         }
         else {
           v31 = nullptr;
         }
-        GameRoutine_6e3b50((__int64)&v41, v31);
+        GameRoutine_6e3b50((__int64)&v38_.v41, v31);
         v33 = *(
             _QWORD*)(*(_QWORD*)(*v13 + 64) +
                      8LL *
@@ -282,44 +281,45 @@ __int64 game_facility_anonymous_ObeliskDepositoryRideMenuItem_ACall(_QWORD* a1)
         else {
           v34 = 0;
         }
-        *(_DWORD*)v38 = 3;
-        *(_QWORD*)&v38[4] = *v28;
+        *(_DWORD*)v38_.v38 = 3;
+        *(_QWORD*)&v38_.v38[4] = *v28;
         if (*(_BYTE*)v29 != 0) {
           v35 = *v29;
         }
         else {
           v35 = 0;
         }
-        *(_QWORD*)&v38[12] = v35;
-        WORD1(v39_.v39) = 0;
-        HIDWORD(v39_.v39) = 0;
-        v42_.v43 = 0;
-        v42_.v44 = 0;
-        v42_.v45 = 0;
-        v42_.v46 = nullptr;
-        v41 = &v42_.v42;
-        v42_.v42 = nullptr;
-        GameRoutine_930b90((__int64)&v39_.v39, (__int64)GameData_212c8b0[0]);
-        LODWORD(v42_.v47) = 0;
-        HIDWORD(v42_.v47) = v34;
-        v42_.v48 = 0;
-        ObeliskDestinyMenuItem_1a06060((_QWORD*)(v23 + 1544), (int*)v38, 0);
-        LODWORD(v39_.v40) = 0;
-        v39_.v39 = 0;
-        if ((v42_.v44 & 1) != 0) {
-          *v42_.v46 = 0;
-          v42_.v45 = 0;
+        *(_QWORD*)&v38_.v38[12] = v35;
+        WORD1(v38_.v39) = 0;
+        HIDWORD(v38_.v39) = 0;
+        v38_.v43 = 0;
+        v38_.v44 = 0;
+        v38_.v45 = 0;
+        v38_.v46 = nullptr;
+        v38_.v41 = &v38_.v42;
+        v38_.v42 = nullptr;
+        GameRoutine_930b90((__int64)&v38_.v39, (__int64)GameData_212c8b0[0]);
+        LODWORD(v38_.v47) = 0;
+        HIDWORD(v38_.v47) = v34;
+        v38_.v48 = 0;
+        ObeliskDestinyMenuItem_1a06060((_QWORD*)(v23 + 1544), (int*)v38_.v38,
+                                       0);
+        LODWORD(v38_.v40) = 0;
+        v38_.v39 = 0;
+        if ((v38_.v44 & 1) != 0) {
+          *v38_.v46 = 0;
+          v38_.v45 = 0;
         }
         else {
-          LOWORD(v42_.v44) = 0;
+          LOWORD(v38_.v44) = 0;
         }
-        GameRoutine_6e3b50((__int64)&v41, v42_.v42);
-        v42_.v42 = nullptr;
-        v42_.v43 = 0;
-        v41 = &v42_.v42;
-        if ((v42_.v44 & 1) != 0) {
-          v36 = v42_.v46;
-          if (v42_.v46 != nullptr) {
+        GameRoutine_6e3b50((__int64)&v38_.v41, v38_.v42);
+        v38_.v42 = nullptr;
+        v38_.v43 = 0;
+        v38_.v41 = &v38_.v42;
+        if ((v38_.v44 & 1) != 0) {
+          v36 = v38_.v46;
+          if (v38_.v46 != nullptr) {
             v37 = 128;
             if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) ==
                 0) {
@@ -327,19 +327,19 @@ __int64 game_facility_anonymous_ObeliskDepositoryRideMenuItem_ACall(_QWORD* a1)
             }
             nn_mem_StandardAllocator_Free(
                 *(_QWORD*)fw_memory_g_heap_manager_ptr + v37,
-                (__int64)v42_.v46);
-            v36 = v42_.v42;
+                (__int64)v38_.v46);
+            v36 = v38_.v42;
           }
         }
         else {
           v36 = nullptr;
         }
-        GameRoutine_6e3b50((__int64)&v41, v36);
+        GameRoutine_6e3b50((__int64)&v38_.v41, v36);
         return 12;
       }
       v26 = 40;
     }
-    (*(void (**)(__int64))(*(_QWORD*)v39_.v40 + v26))((__int64)v39_.v40);
+    (*(void (**)(__int64))(*(_QWORD*)v38_.v40 + v26))((__int64)v38_.v40);
     goto LABEL_51;
   }
   v5 = a1[1];
@@ -354,16 +354,16 @@ LABEL_11:
   v51_.v51[0] = v7;
   v8 = game_menu_Dialog__CreateBind_game_menu_Dialog(v6, (__int64)v51_.v51);
   if (v8 != 0) {
-    v39_.v40 = nullptr;
-    GameRoutine_6680e0(v38, (_QWORD*)(v8 + 1248));
-    if (v39_.v40 == v38) {
+    v38_.v40 = nullptr;
+    GameRoutine_6680e0(v38_.v38, (_QWORD*)(v8 + 1248));
+    if (v38_.v40 == v38_.v38) {
       v9 = 32;
       goto LABEL_16;
     }
-    if (v39_.v40 != nullptr) {
+    if (v38_.v40 != nullptr) {
       v9 = 40;
     LABEL_16:
-      (*(void (**)(__int64))(*(_QWORD*)v39_.v40 + v9))((__int64)v39_.v40);
+      (*(void (**)(__int64))(*(_QWORD*)v38_.v40 + v9))((__int64)v38_.v40);
     }
   }
   return 12;
@@ -463,12 +463,15 @@ game_facility_anonymous_ObeliskDepositoryRideMenuItem_ACall_closure_Invoke(
   int v5;
   __int64 v6;
   __int64 v7;
-  _BYTE v9[8];
+  struct {
+    _BYTE v9[8];
+    char gap8_[141];
+  } v9_;
 
   v1 = *(_QWORD*)(a1 + 8);
   v2 = *game_map_history_g_ride_pool_ptr[0];
   v3 = (unsigned __int8*)(*(__int64 (**)(__int64))(*(_QWORD*)v1 + 560LL))(v1);
-  RidePool_93c6a0((void*)((__int64)v9), *(_QWORD*)(v2 + 16), v3, 0, 1);
+  RidePool_93c6a0((void*)((__int64)v9_.v9), *(_QWORD*)(v2 + 16), v3, 0, 1);
   v4 = *(
       _QWORD*)(*(_QWORD*)(*(_QWORD*)GameData_212cd68_alt1[0] + 64LL) +
                8LL *

@@ -173,8 +173,10 @@ __int64 ProcObeliskDepositoryTransporterMenu_Unknown109(_QWORD* a1)
   int v2;
   __int64 v4;
   __int64 v5;
-  _BYTE v6[32];
-  _BYTE* v7;
+  struct {
+    _BYTE v6[32];
+    _BYTE* v7;
+  } v6_;
   const char* v8;
 
   v2 = GameRoutine_9c0680(a1 + 136);
@@ -182,16 +184,16 @@ __int64 ProcObeliskDepositoryTransporterMenu_Unknown109(_QWORD* a1)
     v8 = "MID_Shop_FullItem_Transport_Message";
     v4 = GameRoutine_667ea0(a1, &v8);
     if (v4 != 0) {
-      v7 = nullptr;
-      GameRoutine_6680e0(v6, v4 + 1248);
-      if (v7 == v6) {
+      v6_.v7 = nullptr;
+      GameRoutine_6680e0(v6_.v6, v4 + 1248);
+      if (v6_.v7 == v6_.v6) {
         v5 = 32;
         goto LABEL_10;
       }
-      if (v7 != nullptr) {
+      if (v6_.v7 != nullptr) {
         v5 = 40;
       LABEL_10:
-        (*(void (**)(void*))(*(_QWORD*)v7 + v5))((void*)v7);
+        (*(void (**)(void*))(*(_QWORD*)v6_.v7 + v5))((void*)v6_.v7);
       }
     }
     return 12;
@@ -328,23 +330,23 @@ __int64 ProcObeliskDepositoryTransporterMenu_Unknown141(__int64 a1)
   struct {
     _QWORD v43[2];
     unsigned __int64 v44;
+    unsigned __int64 v45;
+    int v46;
+    int v47;
+    __int64 v48;
+    __int64 v49;
+    __int64 v50;
+    __int64 v51;
+    __int64 v52;
+    __int64 v53;
+    __int64 v54;
+    __int64 v55;
+    __int64 v56;
+    __int64 v57;
+    __int64 v58;
+    __int64 v59;
+    __int64 v60;
   } v43_;
-  unsigned __int64 v45;
-  int v46;
-  int v47;
-  __int64 v48;
-  __int64 v49;
-  __int64 v50;
-  __int64 v51;
-  __int64 v52;
-  __int64 v53;
-  __int64 v54;
-  __int64 v55;
-  __int64 v56;
-  __int64 v57;
-  __int64 v58;
-  __int64 v59;
-  __int64 v60;
 
   v1 = *(_QWORD*)(a1 + 1104);
   v2 = *(_QWORD*)(a1 + 1096);
@@ -366,27 +368,27 @@ __int64 ProcObeliskDepositoryTransporterMenu_Unknown141(__int64 a1)
   }
   LayoutAccessor_1562cf0(v7, v8);
   v9 = msg_MessageManager_instance__ptr[0];
-  v48 = -1;
-  v49 = -1;
-  v50 = -1;
-  v51 = -1;
+  v43_.v48 = -1;
+  v43_.v49 = -1;
+  v43_.v50 = -1;
+  v43_.v51 = -1;
   v10 = *msg_MessageManager_instance__ptr[0];
-  v52 = -1;
-  v53 = -1;
-  v54 = -1;
-  v55 = -1;
-  v56 = -1;
-  v57 = -1;
-  v58 = -1;
-  v59 = -1;
+  v43_.v52 = -1;
+  v43_.v53 = -1;
+  v43_.v54 = -1;
+  v43_.v55 = -1;
+  v43_.v56 = -1;
+  v43_.v57 = -1;
+  v43_.v58 = -1;
+  v43_.v59 = -1;
   v43_.v44 = 0xFFFF0004FFFF0002LL;
-  v45 = 0xFFFF0006FFFF0005LL;
-  v46 = -65529;
-  v47 = -65528;
+  v43_.v45 = 0xFFFF0006FFFF0005LL;
+  v43_.v46 = -65529;
+  v43_.v47 = -65528;
   v11 = GameData_212e348 + 2;
   v43_.v43[0] = GameData_212e348 + 2;
   v43_.v43[1] = 0xFFFF0001FFFF0000LL;
-  v60 = 8;
+  v43_.v60 = 8;
   v12 = GameRoutine_a4dbe0(v10, "MID_DepositoryMenu_TotalNum", 0, v43_.v43);
   if (v12 != 0) {
     v13 = v12;
@@ -396,25 +398,25 @@ __int64 ProcObeliskDepositoryTransporterMenu_Unknown141(__int64 a1)
     }
   }
   v15 = *v9;
-  v48 = -1;
-  v49 = -1;
-  v50 = -1;
-  v51 = -1;
-  v52 = -1;
-  v53 = -1;
-  v54 = -1;
-  v55 = -1;
-  v56 = -1;
-  v57 = -1;
-  v58 = -1;
-  v59 = -1;
+  v43_.v48 = -1;
+  v43_.v49 = -1;
+  v43_.v50 = -1;
+  v43_.v51 = -1;
+  v43_.v52 = -1;
+  v43_.v53 = -1;
+  v43_.v54 = -1;
+  v43_.v55 = -1;
+  v43_.v56 = -1;
+  v43_.v57 = -1;
+  v43_.v58 = -1;
+  v43_.v59 = -1;
   v43_.v43[0] = v11;
   v43_.v43[1] = 0xFFFF0001FFFF0000LL;
   v43_.v44 = 0xFFFF0004FFFF0002LL;
-  v45 = 0xFFFF0006FFFF0005LL;
-  v60 = 8;
-  v46 = -65529;
-  v47 = -65528;
+  v43_.v45 = 0xFFFF0006FFFF0005LL;
+  v43_.v60 = 8;
+  v43_.v46 = -65529;
+  v43_.v47 = -65528;
   v16 = GameRoutine_a4dbe0(v15, "MID_DepositoryMenu_TotalPrice", 0, v43_.v43);
   if (v16 != 0) {
     v17 = v16;

@@ -43,12 +43,18 @@ __int64 game_facility_929bb0(_QWORD* a1)
   __int64 v15;
   __int64 v16;
   __int64 v17;
-  _QWORD v18[4];
-  _QWORD* v19;
-  _QWORD v20[4];
-  _QWORD* v21;
-  _QWORD v22[4];
-  _QWORD* v23;
+  struct {
+    _QWORD v18[4];
+    _QWORD* v19;
+  } v18_;
+  struct {
+    _QWORD v20[4];
+    _QWORD* v21;
+  } v20_;
+  struct {
+    _QWORD v22[4];
+    _QWORD* v23;
+  } v22_;
   __int64 v24;
   __int64 v25;
 
@@ -82,9 +88,9 @@ __int64 game_facility_929bb0(_QWORD* a1)
   GameData_21d925c[v11] = v12;
   *(_DWORD*)v10 = 2;
   game_GameView_Update();
-  v22[0] = "Facility";
-  v22[1] = 8;
-  ProcRegistry_65a2e0(v6, v22);
+  v22_.v22[0] = "Facility";
+  v22_.v22[1] = 8;
+  ProcRegistry_65a2e0(v6, v22_.v22);
   *(_DWORD*)(v5 + 8) = ((*(_QWORD*)(*(_QWORD*)GameData_212c638 + 32LL) -
                          *(_QWORD*)(*(_QWORD*)GameData_212c638 + 24LL)) >>
                         3) -
@@ -113,46 +119,47 @@ __int64 game_facility_929bb0(_QWORD* a1)
     *(_DWORD*)(v5 + 24) = 17;
     *(_BYTE*)(v5 + 28) = 1;
   }
-  v22[0] = GameData_21198a0;
-  v22[1] = v5;
-  v23 = v22;
-  v20[0] = GameData_2119920;
-  v20[1] = FacilitySceneBase_1958ea0;
-  v19 = v18;
-  v21 = v20;
-  v18[0] = GameData_21199c0;
-  ProcGameUIFade_15e1e60((__int64)v22, (__int64)v20, (__int64)v18);
-  if (v19 == v18) {
+  v22_.v22[0] = GameData_21198a0;
+  v22_.v22[1] = v5;
+  v22_.v23 = v22_.v22;
+  v20_.v20[0] = GameData_2119920;
+  v20_.v20[1] = FacilitySceneBase_1958ea0;
+  v18_.v19 = v18_.v18;
+  v20_.v21 = v20_.v20;
+  v18_.v18[0] = GameData_21199c0;
+  ProcGameUIFade_15e1e60((__int64)v22_.v22, (__int64)v20_.v20,
+                         (__int64)v18_.v18);
+  if (v18_.v19 == v18_.v18) {
     v15 = 32;
   }
   else {
-    if (v19 == nullptr) {
+    if (v18_.v19 == nullptr) {
       goto LABEL_24;
     }
     v15 = 40;
   }
-  (*(void (**)(__int64))(*v19 + v15))((__int64)v19);
+  (*(void (**)(__int64))(*v18_.v19 + v15))((__int64)v18_.v19);
 LABEL_24:
-  if (v21 == v20) {
+  if (v20_.v21 == v20_.v20) {
     v16 = 32;
     goto LABEL_28;
   }
-  if (v21 != nullptr) {
+  if (v20_.v21 != nullptr) {
     v16 = 40;
   LABEL_28:
-    (*(void (**)(__int64))(*v21 + v16))((__int64)v21);
+    (*(void (**)(__int64))(*v20_.v21 + v16))((__int64)v20_.v21);
   }
-  result = (__int64)v23;
-  if (v23 == v22) {
+  result = (__int64)v22_.v23;
+  if (v22_.v23 == v22_.v22) {
     v17 = 32;
   }
   else {
-    if (v23 == nullptr) {
+    if (v22_.v23 == nullptr) {
       return result;
     }
     v17 = 40;
   }
-  return (*(__int64 (**)(__int64))(*v23 + v17))((__int64)v23);
+  return (*(__int64 (**)(__int64))(*v22_.v23 + v17))((__int64)v22_.v23);
 }
 
 __int64 game_facility_146bf40(_QWORD* a1)

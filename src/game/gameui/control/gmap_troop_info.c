@@ -756,16 +756,16 @@ float game_gameui_control_GmapTroopInfo_SetInfoEnemy_lambda0_Invoke(
   __int64 v45;
   unsigned int* v46;
   char v48;
-  float32x4_t v49;
-  __int64 v50;
-  __int64 v51;
-  __int64 v52;
-  __int64 v53;
-  __int64 v54;
   struct {
+    float32x4_t v49;
+    __int64 v51;
+    __int64 v52;
+    __int64 v53;
+    __int64 v54;
     unsigned __int64 v55;
     __int64 v56;
-  } v55_;
+  } v49_;
+  __int64 v50;
   float v57;
   _DWORD v58[2];
 
@@ -775,22 +775,23 @@ float game_gameui_control_GmapTroopInfo_SetInfoEnemy_lambda0_Invoke(
   v11 = game_util_Format((__int64)"L_Type%02d", *a2, (__int64)a3, a4, a5, a6,
                          a7, a8, v48),
   v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(__n128, "v0", "=w"));
-  LayoutAccessor_1560070((void*)(&v49), (__int64*)(v9 + 88), (__int64)v11),
+  LayoutAccessor_1560070((void*)(&v49_.v49), (__int64*)(v9 + 88), (__int64)v11),
       v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(__n128, "v0", "=w"));
-  if (LANES128(v49).n128_u64[1] == 0) {
+  if (LANES128(v49_.v49).n128_u64[1] == 0) {
     return LANES128(v12).n128_f32[0];
   }
-  v13 = std___1___shared_weak_count_lock(LANES128(v49).n128_u64[1]),
+  v13 = std___1___shared_weak_count_lock(LANES128(v49_.v49).n128_u64[1]),
   v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(__n128, "v0", "=w"));
-  v14 = (__int64*)LANES128(v49).n128_u64[0];
+  v14 = (__int64*)LANES128(v49_.v49).n128_u64[0];
   if (v13 != 0) {
-    v15 = LANES128(v49).n128_u64[0];
+    v15 = LANES128(v49_.v49).n128_u64[0];
   }
   else {
     v15 = 0;
   }
-  if (LANES128(v49).n128_u64[1] != 0) {
-    v12 = std___1___shared_weak_count___release_weak(LANES128(v49).n128_u64[1]);
+  if (LANES128(v49_.v49).n128_u64[1] != 0) {
+    v12 = std___1___shared_weak_count___release_weak(
+        LANES128(v49_.v49).n128_u64[1]);
   }
   if (v15 == 0) {
     goto LABEL_13;
@@ -799,16 +800,16 @@ float game_gameui_control_GmapTroopInfo_SetInfoEnemy_lambda0_Invoke(
   if (*(_DWORD*)v8 != 0 || v16 == 0) {
     goto LABEL_13;
   }
-  v55_.v55 = v15;
-  v55_.v56 = v13;
+  v49_.v55 = v15;
+  v49_.v56 = v13;
   if (v13 != 0) {
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v13 + 16), 1u,
                               memory_order_relaxed);
   }
-  GameRoutine_1653f50((_DWORD*)v8, (__int64)&v55_.v55, v12),
+  GameRoutine_1653f50((_DWORD*)v8, (__int64)&v49_.v55, v12),
       v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(__n128, "v0", "=w"));
-  if (v55_.v56 != 0) {
-    std___1___shared_weak_count___release_weak(v55_.v56),
+  if (v49_.v56 != 0) {
+    std___1___shared_weak_count___release_weak(v49_.v56),
         v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(__n128, "v0", "=w"));
   }
   if (**(_BYTE**)(a1 + 16) != 0) {
@@ -866,8 +867,8 @@ float game_gameui_control_GmapTroopInfo_SetInfoEnemy_lambda0_Invoke(
           v33 = (_QWORD*)ui_LayoutAccessor_FindTextBox(v14, (__int64)"T_Txt"),
           v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(__n128, "v0", "=w"));
           if (v33 != nullptr) {
-            GameRoutine_190a0c0((unsigned int*)&v49, (__int64)v58, &v57, v33,
-                                v33[27]),
+            GameRoutine_190a0c0((unsigned int*)&v49_.v49, (__int64)v58, &v57,
+                                v33, v33[27]),
                 v12 = COERCE_AS(__typeof__(v12),
                                 PSEUDO_REGISTER(__n128, "v0", "=w"));
             v34 = v58[0];
@@ -889,8 +890,8 @@ float game_gameui_control_GmapTroopInfo_SetInfoEnemy_lambda0_Invoke(
           v39 = (_QWORD*)ui_LayoutAccessor_FindTextBox(v14, (__int64)"T_NumLv"),
           v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(__n128, "v0", "=w"));
           if (v39 != nullptr) {
-            GameRoutine_190a0c0((unsigned int*)&v49, (__int64)v58, &v57, v39,
-                                v39[27]),
+            GameRoutine_190a0c0((unsigned int*)&v49_.v49, (__int64)v58, &v57,
+                                v39, v39[27]),
                 v12 = COERCE_AS(__typeof__(v12),
                                 PSEUDO_REGISTER(__n128, "v0", "=w"));
             v40 = v58[0];
@@ -927,22 +928,22 @@ float game_gameui_control_GmapTroopInfo_SetInfoEnemy_lambda0_Invoke(
             }
           }
         }
-        v53 = 0;
-        v54 = 0;
-        v51 = 0;
-        v52 = 0;
+        v49_.v53 = 0;
+        v49_.v54 = 0;
+        v49_.v51 = 0;
+        v49_.v52 = 0;
         v50 = 0;
-        LANES128(v49).n128_u64[0] = v30;
-        LANES128(v49).n128_u64[1] =
+        LANES128(v49_.v49).n128_u64[0] = v30;
+        LANES128(v49_.v49).n128_u64[1] =
             ui_LayoutAccessor_FindPane_alt1(v14, (__int64)"N_Enemy"),
         v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(__n128, "v0", "=w"));
-        BYTE1(v54) = 1;
+        BYTE1(v49_.v54) = 1;
         v46 = Pane_58fac0(v30, (__int64)"Margin_Width"),
         v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(__n128, "v0", "=w"));
         if (v46 != nullptr) {
-          *(float*)&v52 = (float)*(int*)((char*)v46 + v46[1]);
+          *(float*)&v49_.v52 = (float)*(int*)((char*)v46 + v46[1]);
         }
-        GameRoutine_156c240(&v49),
+        GameRoutine_156c240(&v49_.v49),
             v12 =
                 COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(__n128, "v0", "=w"));
       }

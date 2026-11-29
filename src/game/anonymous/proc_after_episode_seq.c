@@ -30,7 +30,7 @@ __int64 GameRoutine_19bbae0(_QWORD);
 __int64 GameRoutine_60a020(_QWORD, _QWORD);
 __int64 GameRoutine_a4dbe0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 LayoutAccessor_1562680(_QWORD, _QWORD, float);
-__int64 game_809ba0(float);
+__int64 game_809ba0(__int64, float);
 __int64 game_HashString(_QWORD);
 extern __int64* GameData_212e348;
 extern __int64 GameData_21c99c8;
@@ -132,7 +132,7 @@ __int64 ProcAfterEpisodeSeq_19b8ac0(__int64 a1)
   }
   result = game_ProcFadeView_instance_;
   if (game_ProcFadeView_instance_ != 0) {
-    return game_809ba0(0.5f);
+    return game_809ba0(result, 0.5f);
   }
   return result;
 }
@@ -258,30 +258,32 @@ unsigned __int64 ProcAfterEpisodeSeq_19bac40(unsigned __int64 result)
   __int64* v125;
   unsigned __int64 v126;
   __int64 v127;
-  _QWORD v128[4];
-  int v129;
-  int v130;
-  __int64 v131;
-  __int64 v132;
-  __int64 v133;
-  __int64 v134;
-  __int64 v135;
-  __int64 v136;
-  __int64 v137;
-  __int64 v138;
-  __int64 v139;
-  __int64 v140;
-  __int64 v141;
-  __int64 v142;
-  __int64 v143;
+  struct {
+    _QWORD v128[4];
+    int v129;
+    int v130;
+    __int64 v131;
+    __int64 v132;
+    __int64 v133;
+    __int64 v134;
+    __int64 v135;
+    __int64 v136;
+    __int64 v137;
+    __int64 v138;
+    __int64 v139;
+    __int64 v140;
+    __int64 v141;
+    __int64 v142;
+    __int64 v143;
+  } v128_;
 
   if (*(_QWORD*)result == 0) {
     return result;
   }
   v1 = result;
   v2 = game_GameModeData_instance_;
-  GameRoutine_682bc0(v128, *(_QWORD*)(*(_QWORD*)result + 32LL));
-  result = GameConverge_8e7ca0(*(_QWORD*)(v2 + 176), v128[0]);
+  GameRoutine_682bc0(v128_.v128, *(_QWORD*)(*(_QWORD*)result + 32LL));
+  result = GameConverge_8e7ca0(*(_QWORD*)(v2 + 176), v128_.v128[0]);
   if ((result & 1) != 0 && *(_QWORD*)(v1 + 16) == 0) {
     return result;
   }
@@ -303,26 +305,26 @@ unsigned __int64 ProcAfterEpisodeSeq_19bac40(unsigned __int64 result)
       *(_BYTE*)(msg_MessageManager_instance_ + 14704) = 0;
     }
     *v7 = 0;
-    v131 = -1;
-    v132 = -1;
-    v133 = -1;
-    v134 = -1;
-    v135 = -1;
-    v136 = -1;
-    v137 = -1;
-    v138 = -1;
-    v139 = -1;
-    v140 = -1;
-    v141 = -1;
-    v142 = -1;
-    v128[0] = GameData_212e348 + 2;
-    v128[1] = 0xFFFF0001FFFF0000LL;
-    v128[2] = 0xFFFF0004FFFF0002LL;
-    v128[3] = 0xFFFF0006FFFF0005LL;
-    v143 = 8;
-    v129 = -65529;
-    v130 = -65528;
-    v4 = GameRoutine_a4dbe0(msg_MessageManager_instance_, v4, 0, v128);
+    v128_.v131 = -1;
+    v128_.v132 = -1;
+    v128_.v133 = -1;
+    v128_.v134 = -1;
+    v128_.v135 = -1;
+    v128_.v136 = -1;
+    v128_.v137 = -1;
+    v128_.v138 = -1;
+    v128_.v139 = -1;
+    v128_.v140 = -1;
+    v128_.v141 = -1;
+    v128_.v142 = -1;
+    v128_.v128[0] = GameData_212e348 + 2;
+    v128_.v128[1] = 0xFFFF0001FFFF0000LL;
+    v128_.v128[2] = 0xFFFF0004FFFF0002LL;
+    v128_.v128[3] = 0xFFFF0006FFFF0005LL;
+    v128_.v143 = 8;
+    v128_.v129 = -65529;
+    v128_.v130 = -65528;
+    v4 = GameRoutine_a4dbe0(msg_MessageManager_instance_, v4, 0, v128_.v128);
   }
   if (v5 != 0) {
     v8 = v4;
@@ -1508,9 +1510,11 @@ void ProcAfterEpisodeSeq_Destructor(__int64 a1)
   _QWORD* v27;
   __int64 v28;
   _QWORD* v29;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v30;
     __int64 v31;
+    char gap16_[184];
   } v30_;
   unsigned int v32;
 

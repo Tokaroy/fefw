@@ -590,6 +590,7 @@ __n128 game_character_PhysicsObject_PhysicsObject_lambda0_Invoke(__int64 a1,
   struct {
     unsigned __int64 v33[3];
     int v34;
+    char gap28_[104];
   } v33_;
 
   v14 = COERCE_AS(__typeof__(v14),

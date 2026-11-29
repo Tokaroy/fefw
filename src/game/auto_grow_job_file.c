@@ -480,12 +480,10 @@ void AutoGrowJobFile_12c0bc0(__int64 a1, __int64 a2, char** a3)
   struct {
     __int64 v133;
     unsigned __int64 v134;
-  } v133_;
-  struct {
     _QWORD* v135;
     unsigned __int64 v136;
     float v137;
-  } v135_;
+  } v133_;
 
   *(_QWORD*)(a1 + 24) = 0;
   *(_QWORD*)(a1 + 16) = 0;
@@ -512,8 +510,8 @@ void AutoGrowJobFile_12c0bc0(__int64 a1, __int64 a2, char** a3)
   *(_BYTE*)(a1 + 168) = 0;
   v6 = GameData_212cba0[0];
   v7 = *GameData_212cba0[0];
-  v135_.v135 = nullptr;
-  v135_.v136 = 0;
+  v133_.v135 = nullptr;
+  v133_.v136 = 0;
   v10 = v7 + 64;
   v8 = *(_QWORD*)(v7 + 64);
   v9 = *(_QWORD*)(v10 + 8);
@@ -521,7 +519,7 @@ void AutoGrowJobFile_12c0bc0(__int64 a1, __int64 a2, char** a3)
   v133_.v134 = 0;
   v11 = v9 - v8;
   v12 = v11 >> 3;
-  v135_.v137 = 0x1.0000000000000p+0f;
+  v133_.v137 = 0x1.0000000000000p+0f;
   v132 = (v11 >> 3) & 0x7FFFFFFF;
   v13 = (__int64*)fw_memory_g_heap_manager_ptr;
   if ((int)(v11 >> 3) >= 1) {
@@ -656,8 +654,8 @@ void AutoGrowJobFile_12c0bc0(__int64 a1, __int64 a2, char** a3)
           }
         LABEL_53:
           v36 = fw_memory_HeapManager_Allocate_alt1(*v13, 24, 16, 0);
-          v37 = v135_.v136;
-          v38 = v135_.v137;
+          v37 = v133_.v136;
+          v38 = v133_.v137;
           v39 = v36;
           *(_QWORD*)v36 = 0;
           *(_QWORD*)(v36 + 8) = v17;
@@ -689,7 +687,7 @@ void AutoGrowJobFile_12c0bc0(__int64 a1, __int64 a2, char** a3)
               goto LABEL_65;
             }
             if (v45 < v30) {
-              v47 = vcvtps_u64_f32((float)v135_.v136 / v135_.v137);
+              v47 = vcvtps_u64_f32((float)v133_.v136 / v133_.v137);
               if (v30 < 3 || (v30 & (v30 - 1)) != 0) {
                 v47 = std___1___next_prime_alt1(v47);
               }
@@ -727,10 +725,10 @@ void AutoGrowJobFile_12c0bc0(__int64 a1, __int64 a2, char** a3)
             *v19 = v39;
           }
           else {
-            v28 = v135_.v135;
-            v135_.v135 = (_QWORD*)v39;
+            v28 = v133_.v135;
+            v133_.v135 = (_QWORD*)v39;
             *(_QWORD*)v39 = v28;
-            *(_QWORD*)(v18 + 8 * v3) = &v135_.v135;
+            *(_QWORD*)(v18 + 8 * v3) = &v133_.v135;
             if (*(_QWORD*)v39 != 0) {
               v29 = *(_QWORD*)(*(_QWORD*)v39 + 8LL);
               if ((v30 & (v30 - 1)) != 0) {
@@ -744,7 +742,7 @@ void AutoGrowJobFile_12c0bc0(__int64 a1, __int64 a2, char** a3)
               *(_QWORD*)(v133_.v133 + 8 * v29) = v39;
             }
           }
-          v16 = ++v135_.v136;
+          v16 = ++v133_.v136;
         }
       }
     LABEL_7:
@@ -931,7 +929,7 @@ LABEL_144:
     v98 = 0;
     v99 = 0;
     do {
-      if (v133_.v134 != 0 && v135_.v136 != 0) {
+      if (v133_.v134 != 0 && v133_.v136 != 0) {
         v101 = v133_.v134 - 1;
         if ((v133_.v134 & (v133_.v134 - 1)) != 0) {
           v102 = v98;
@@ -1058,8 +1056,8 @@ LABEL_144:
       ++v98;
     } while (v98 != v132);
   }
-  v124 = v135_.v135;
-  if (v135_.v135 != nullptr) {
+  v124 = v133_.v135;
+  if (v133_.v135 != nullptr) {
     do {
       v125 = (_QWORD*)*v124;
       if (*(_QWORD*)(*v13 + 200) != 0) {

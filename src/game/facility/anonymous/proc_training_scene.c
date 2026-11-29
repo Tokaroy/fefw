@@ -83,7 +83,7 @@ void ProcTrainingScene_Unknown4()
   __int64 v3;
   __int64 v4;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     unsigned __int8 v5;
     unsigned __int64 v6;
     _BYTE v7[15];

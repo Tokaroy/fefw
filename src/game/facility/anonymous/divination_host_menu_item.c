@@ -29,9 +29,12 @@ __int64 DivinationHostMenuItem_Unknown73(__int64 a1)
   __int64 v4;
   unsigned int v5;
   _QWORD v7[7];
-  _BYTE v8[104];
-  __int64 v9;
-  char v10;
+  struct {
+    _BYTE v8[104];
+    __int64 v9;
+    char v10;
+    char gap113_[54];
+  } v8_;
 
   v1 = *(_QWORD*)(a1 + 8);
   if (v1 != 0 && (v2 = __dynamic_cast(*(_QWORD*)(a1 + 8), GameData_212e030[0],
@@ -41,13 +44,13 @@ __int64 DivinationHostMenuItem_Unknown73(__int64 a1)
   else {
     v3 = v1 + 848;
   }
-  v4 = GameRoutine_16ee370(v8, v3, "MID_DivinationMenu_Divination_Help");
+  v4 = GameRoutine_16ee370(v8_.v8, v3, "MID_DivinationMenu_Divination_Help");
   v5 = GameRoutine_94bac0_alt1(v4);
   v7[4] = 0;
-  GameRoutine_15e7650(v8, v5, v7);
-  v10 = 0;
-  v9 = 0x100000006LL;
-  return GameRoutine_16ee520(v8);
+  GameRoutine_15e7650(v8_.v8, v5, v7);
+  v8_.v10 = 0;
+  v8_.v9 = 0x100000006LL;
+  return GameRoutine_16ee520(v8_.v8);
 }
 
 __int64 game_facility_anonymous_DivinationHostMenuItem_ACall_closure_Invoke()

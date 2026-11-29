@@ -890,7 +890,7 @@ unsigned __int64 Dir_70eb90(__int16* a1)
   int v4;
   unsigned int v5;
   unsigned __int64 result;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(4))) {
     __int16 v7[3];
     int v8;
     __int16 v9;

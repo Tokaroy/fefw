@@ -4,7 +4,7 @@
 
 __int64 GameRoutine_1562060(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1562680(_QWORD, _QWORD, float);
-__int64 GameRoutine_15e8430(void);
+__int64 GameRoutine_15e8430(__int64);
 __int64 GameRoutine_178a2c0(void);
 __int64 GameRoutine_18422d0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1929960(_QWORD);
@@ -162,8 +162,10 @@ game_facility_anonymous_ProcTheaterCastingUnitMenu_CreateBind(__int64 a1)
   __int64* v23;
   _BOOL4 v24;
   __int64 v25;
-  _QWORD v26[4];
-  _QWORD* v27;
+  struct {
+    _QWORD v26[4];
+    _QWORD* v27;
+  } v26_;
   __int64 v28;
   __int64 v29;
 
@@ -209,12 +211,12 @@ game_facility_anonymous_ProcTheaterCastingUnitMenu_CreateBind(__int64 a1)
   *(_QWORD*)(v15 + 56) = *(_QWORD*)(v15 + 48);
   ProcInst_657850(v7, GameData_212c730, "ProcTheaterCastingUnitMenu", 1, a1);
   v28 = v7;
-  v26[2] = v4;
-  result = v26;
-  v26[0] = GameData_2113a18;
-  v26[1] = &v28;
+  v26_.v26[2] = v4;
+  result = v26_.v26;
+  v26_.v26[0] = GameData_2113a18;
+  v26_.v26[1] = &v28;
   v19 = *(__int64****)(game_UnitListSet_instance_ + 24);
-  v27 = v26;
+  v26_.v27 = v26_.v26;
   v20 = *v19;
   v21 = v19[1];
   if (*v19 == v21) {
@@ -252,17 +254,17 @@ game_facility_anonymous_ProcTheaterCastingUnitMenu_CreateBind(__int64 a1)
     if (v24) {
     LABEL_20:
       v29 = **v20;
-      if (v27 == nullptr) {
+      if (v26_.v27 == nullptr) {
         GameRoutine_60a310(0);
       }
-      (*(void (**)(_QWORD*, __int64*))(*v27 + 48LL))(v27, &v29);
+      (*(void (**)(_QWORD*, __int64*))(*v26_.v27 + 48LL))(v26_.v27, &v29);
     }
   LABEL_11:
     v20 += 2;
   } while (v20 != v21);
-  result = v27;
-  if (v27 != v26) {
-    if (v27 != nullptr) {
+  result = v26_.v27;
+  if (v26_.v27 != v26_.v26) {
+    if (v26_.v27 != nullptr) {
       v25 = 40;
       return (_QWORD*)(*(__int64 (**)(_QWORD*, __int64, __int64))(
           *result + v25))(result, v16, v17);
@@ -311,7 +313,7 @@ __int64 ProcTheaterCastingUnitMenu_Unknown84(__int64 a1)
   __int64 v33;
   char* v34;
 
-  GameRoutine_15e8430();
+  GameRoutine_15e8430((__int64)a1);
   v2 = game_util_Format("L_Cast%02d/L_IconNum/Img", 0);
   v3 = ui_LayoutAccessor_FindPane(a1 + 848, v2);
   if (v3 != 0) {
@@ -828,22 +830,24 @@ __int64 ProcTheaterCastingUnitMenu_Unknown160(__int64 a1)
   __int64* v1;
   __int64 v2;
   __int64 v3;
-  _QWORD v5[4];
-  int v6;
-  int v7;
-  __int64 v8;
-  __int64 v9;
-  __int64 v10;
-  __int64 v11;
-  __int64 v12;
-  __int64 v13;
-  __int64 v14;
-  __int64 v15;
-  __int64 v16;
-  __int64 v17;
-  __int64 v18;
-  __int64 v19;
-  __int64 v20;
+  struct {
+    _QWORD v5[4];
+    int v6;
+    int v7;
+    __int64 v8;
+    __int64 v9;
+    __int64 v10;
+    __int64 v11;
+    __int64 v12;
+    __int64 v13;
+    __int64 v14;
+    __int64 v15;
+    __int64 v16;
+    __int64 v17;
+    __int64 v18;
+    __int64 v19;
+    __int64 v20;
+  } v5_;
 
   v1 = msg_MessageManager_instance__ptr[0];
   if (*(_BYTE*)(*(_QWORD*)(a1 + 1216) + 72LL) == 3) {
@@ -854,27 +858,27 @@ __int64 ProcTheaterCastingUnitMenu_Unknown160(__int64 a1)
   }
   GameRoutine_a51e10(*msg_MessageManager_instance__ptr[0] + 14704, 0, v2, 0);
   v3 = *v1;
-  v8 = -1;
-  v9 = -1;
-  v10 = -1;
-  v11 = -1;
-  v12 = -1;
-  v13 = -1;
-  v14 = -1;
-  v15 = -1;
-  v16 = -1;
-  v17 = -1;
-  v18 = -1;
-  v19 = -1;
-  v5[0] = GameData_212e348 + 2;
-  v5[1] = 0xFFFF0001FFFF0000LL;
-  v5[2] = 0xFFFF0004FFFF0002LL;
-  v5[3] = 0xFFFF0006FFFF0005LL;
-  v20 = 8;
-  v6 = -65529;
-  v7 = -65528;
+  v5_.v8 = -1;
+  v5_.v9 = -1;
+  v5_.v10 = -1;
+  v5_.v11 = -1;
+  v5_.v12 = -1;
+  v5_.v13 = -1;
+  v5_.v14 = -1;
+  v5_.v15 = -1;
+  v5_.v16 = -1;
+  v5_.v17 = -1;
+  v5_.v18 = -1;
+  v5_.v19 = -1;
+  v5_.v5[0] = GameData_212e348 + 2;
+  v5_.v5[1] = 0xFFFF0001FFFF0000LL;
+  v5_.v5[2] = 0xFFFF0004FFFF0002LL;
+  v5_.v5[3] = 0xFFFF0006FFFF0005LL;
+  v5_.v20 = 8;
+  v5_.v6 = -65529;
+  v5_.v7 = -65528;
   return GameRoutine_a4dbe0(v3, "MID_Menu_PlayerFacility_UnitSelect_Help", 0,
-                            v5);
+                            v5_.v5);
 }
 
 __int64

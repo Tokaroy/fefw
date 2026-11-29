@@ -2995,8 +2995,8 @@ __int64 game_facility_SceneCharacter_SceneCharacter_lambda0_CloneInto_1402af0(
   if (result != 0) {
     if (result == a1 + 224) {
       *(_QWORD*)(a2 + 256) = a2 + 224;
-      return (*(__int64 (**)(_QWORD))(**(_QWORD**)(a1 + 256) + 24LL))(
-          *(_QWORD*)(a1 + 256));
+      return (*(__int64 (**)(_QWORD, __int64))(**(_QWORD**)(a1 + 256) + 24LL))(
+          *(_QWORD*)(a1 + 256), a2 + 224);
     }
     else {
       result = (*(__int64 (**)(__int64))(*(_QWORD*)result + 16LL))(result);
@@ -3686,8 +3686,8 @@ __int64 game_facility_SceneCharacter_SceneCharacter_lambda0_CloneInto_1403570(
   if (result != 0) {
     if (result == a1 + 224) {
       *(_QWORD*)(a2 + 256) = a2 + 224;
-      return (*(__int64 (**)(_QWORD))(**(_QWORD**)(a1 + 256) + 24LL))(
-          *(_QWORD*)(a1 + 256));
+      return (*(__int64 (**)(_QWORD, __int64))(**(_QWORD**)(a1 + 256) + 24LL))(
+          *(_QWORD*)(a1 + 256), a2 + 224);
     }
     else {
       result = (*(__int64 (**)(__int64))(*(_QWORD*)result + 16LL))(result);
@@ -3894,8 +3894,8 @@ game_facility_SceneCharacter_ChangeAppearance_lambda0_CloneInto(_QWORD* result,
   if (v4 != nullptr) {
     if (v4 == result + 6) {
       a2[10] = a2 + 6;
-      return (_QWORD*)(*(__int64 (**)(_QWORD))(*(_QWORD*)result[10] + 24LL))(
-          result[10]);
+      return (_QWORD*)(*(__int64 (**)(_QWORD, void*))(
+          *(_QWORD*)result[10] + 24LL))(result[10], (void*)(a2 + 6));
     }
     else {
       result = X8CALL_X0(

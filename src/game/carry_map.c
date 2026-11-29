@@ -97,8 +97,11 @@ __int64 game_CarryMap_RideMap_Store_closure_Invoke(__int64 result, int* a2)
   unsigned __int64 v63;
   unsigned __int64 v64;
   __int16 v65;
-  _QWORD** v66;
-  _QWORD* v67[2];
+  struct {
+    _QWORD** v66;
+    _QWORD* v67[2];
+    char gap24_[11];
+  } v66_;
 
   v3 = *a2;
   v4 = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)GameData_212cf88[0] + 8LL) + 120LL) +
@@ -107,14 +110,15 @@ __int64 game_CarryMap_RideMap_Store_closure_Invoke(__int64 result, int* a2)
   if (*(_BYTE*)v4 == 0) {
     return result;
   }
-  v67[0] = nullptr;
-  v67[1] = nullptr;
+  v66_.v67[0] = nullptr;
+  v66_.v67[1] = nullptr;
   v6 = *(float**)(result + 8);
-  v66 = v67;
+  v66_.v66 = v66_.v67;
   LOBYTE(v65) = v5;
   HIBYTE(v65) = *(_BYTE*)(v4 + 1);
-  if (&v66 != (_QWORD***)(v4 + 16)) {
-    GameRoutine_6e36c0_alt1(&v66, *(_QWORD**)(v4 + 16), (_QWORD*)(v4 + 24));
+  if (&v66_.v66 != (_QWORD***)(v4 + 16)) {
+    GameRoutine_6e36c0_alt1(&v66_.v66, *(_QWORD**)(v4 + 16),
+                            (_QWORD*)(v4 + 24));
   }
   v7 = *((_QWORD*)v6 + 1);
   if (v7 != 0) {
@@ -137,7 +141,7 @@ __int64 game_CarryMap_RideMap_Store_closure_Invoke(__int64 result, int* a2)
             v12 = v10[1];
             if (v12 == v3) {
               if (*((_DWORD*)v10 + 4) == v3) {
-                return GameRoutine_6e3b50((__int64)&v66, v67[0]);
+                return GameRoutine_6e3b50((__int64)&v66_.v66, v66_.v67[0]);
               }
             }
             else if ((v12 & v8) != v2) {
@@ -153,7 +157,7 @@ __int64 game_CarryMap_RideMap_Store_closure_Invoke(__int64 result, int* a2)
           v11 = v10[1];
           if (v11 == v3) {
             if (*((_DWORD*)v10 + 4) == v3) {
-              return GameRoutine_6e3b50((__int64)&v66, v67[0]);
+              return GameRoutine_6e3b50((__int64)&v66_.v66, v66_.v67[0]);
             }
           }
           else {
@@ -173,7 +177,7 @@ LABEL_25:
   v13 = (__int64*)fw_memory_g_heap_manager_ptr;
   v14 = fw_memory_HeapManager_Allocate(*(_QWORD*)fw_memory_g_heap_manager_ptr,
                                        56, 16, 0);
-  v15 = v66;
+  v15 = v66_.v66;
   *(_QWORD*)(v14 + 40) = 0;
   v16 = (__int64*)(v14 + 40);
   v17 = v14;
@@ -184,7 +188,7 @@ LABEL_25:
   *(_QWORD*)(v14 + 48) = 0;
   *(_QWORD*)(v14 + 32) = v14 + 40;
   *(_WORD*)(v14 + 24) = v65;
-  if (v15 != v67) {
+  if (v15 != v66_.v67) {
     while (1) {
       v25 = *(_QWORD*)(v17 + 40);
       v26 = v16;
@@ -240,7 +244,7 @@ LABEL_25:
         } while (!v39);
       }
       v15 = v38;
-      if (v38 == v67) {
+      if (v38 == v66_.v67) {
         goto LABEL_26;
       }
     }
@@ -493,7 +497,7 @@ LABEL_121:
     }
   }
   ++*((_QWORD*)v6 + 3);
-  return GameRoutine_6e3b50((__int64)&v66, v67[0]);
+  return GameRoutine_6e3b50((__int64)&v66_.v66, v66_.v67[0]);
 }
 
 void game_CarryMap_RideMap_Restore_closure_Invoke(__int64 a1, int* a2)

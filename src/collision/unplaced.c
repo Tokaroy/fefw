@@ -94,7 +94,10 @@ __int64* collision_6704c0(__int64* result, unsigned __int64 a2)
     int v39;
   } v38_;
   __int64 v40[4];
-  char v41;
+  struct {
+    char v41;
+    char gap1_[11];
+  } v41_;
 
   if (a2 > result[2] << 6) {
     if ((a2 & 0x8000000000000000LL) != 0) {
@@ -115,9 +118,9 @@ __int64* collision_6704c0(__int64* result, unsigned __int64 a2)
     v34_.v35 = 0;
     v36_.v37 = v9;
     v36_.v36 = v6 + 8 * (v7 >> 6);
-    result =
-        X8CALL_X0(void*, collision_6706c0_alt1((void*)(v40), &v41, &v38_.v38,
-                                               &v36_.v36, &v34_.v34));
+    result = X8CALL_X0(void*,
+                       collision_6706c0_alt1((void*)(v40), &v41_.v41, &v38_.v38,
+                                             &v36_.v36, &v34_.v34));
     if ((v7 & 0x3F) != 0) {
       v10 = (_QWORD*)(v8 + 8 * (v7 >> 6));
       v11 = v9 ^ 0x3F;

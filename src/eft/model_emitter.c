@@ -240,8 +240,10 @@ void ModelEmitter_Unknown2(__int64 a1, __int64* a2)
     __int64 v88;
     __int64 v89;
     __int64 v90;
+    char gap64_[8];
+    _QWORD v91[4];
+    char gap104_[96];
   } v84_;
-  _QWORD v91[4];
 
   v33 = COERCE_AS(__typeof__(v33), (unsigned long long)(a2));
   v2 = *a2;
@@ -330,7 +332,7 @@ void ModelEmitter_Unknown2(__int64 a1, __int64* a2)
   else {
     v19 = 0;
   }
-  v91[0] = v19;
+  v84_.v91[0] = v19;
   if (*(_BYTE*)(v9 + 165) == 1) {
     v29 = GameRoutine_ad7390_alt1((_QWORD*)v9),
     v33 = COERCE_AS(__typeof__(v33),
@@ -343,13 +345,13 @@ void ModelEmitter_Unknown2(__int64 a1, __int64* a2)
   else {
     v30 = 0;
   }
-  v91[1] = v30;
+  v84_.v91[1] = v30;
   v31 = *v5;
-  v91[2] = *(_QWORD*)(*(_QWORD*)(v9 + 8) + 800LL);
+  v84_.v91[2] = *(_QWORD*)(*(_QWORD*)(v9 + 8) + 800LL);
   v32 = fw_memory_HeapManager_Allocate_alt1(v31, 816, 16, 0),
   v33 = COERCE_AS(__typeof__(v33),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  Model_a61a80(v32, v91),
+  Model_a61a80(v32, v84_.v91),
       v33 = COERCE_AS(__typeof__(v33),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   *v8 = v32;

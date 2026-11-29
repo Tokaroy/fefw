@@ -914,9 +914,12 @@ void game_anonymous_8b34e0(__int64 a1, __int64* a2)
   unsigned int v27;
   int v28;
   __int64 v29;
-  _DWORD v30[2];
-  __int64 v31;
-  unsigned __int64 v32[2];
+  struct {
+    _DWORD v30[2];
+    __int64 v31;
+    unsigned __int64 v32[2];
+    char gap32_[60];
+  } v30_;
 
   v4 = *a2;
   v5 = *((int*)a2 + 2);
@@ -991,9 +994,10 @@ void game_anonymous_8b34e0(__int64 a1, __int64* a2)
       }
     }
     v23 = *(_QWORD*)(v15 + 64);
-    v31 = 0x100000000LL;
-    LOWORD(v31) = *(_WORD*)(v17 + 16);
-    if (*(_BYTE*)(*(_QWORD*)(v23 + 8LL * (unsigned __int16)v31) + 73LL) == 17) {
+    v30_.v31 = 0x100000000LL;
+    LOWORD(v30_.v31) = *(_WORD*)(v17 + 16);
+    if (*(_BYTE*)(*(_QWORD*)(v23 + 8LL * (unsigned __int16)v30_.v31) + 73LL) ==
+        17) {
       nn_os_LockMutex_alt1((__int64)&game_g_random_mutex);
       v24 = game_map_MapRandom_instance__ptr[0];
       v25 = *(_DWORD*)((char*)game_map_MapRandom_instance__ptr[0] +
@@ -1009,23 +1013,23 @@ void game_anonymous_8b34e0(__int64 a1, __int64* a2)
       *(_DWORD*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)v24) = v26;
       *(_DWORD*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)v24 + 4) = v28;
       nn_os_UnlockMutex_alt1((__int64)&game_g_random_mutex);
-      HIDWORD(v31) =
+      HIDWORD(v30_.v31) =
           (16 * ((_WORD)v28 -
                  1000 * (unsigned __int16)((v28 & 0x7FFFFFFFu) / 0x3E8)) +
            16) &
               0x3FF0 |
           1;
     }
-    game_UnitUtil_UniqueMap_Commit_89abc0((void*)((__int64)v30),
+    game_UnitUtil_UniqueMap_Commit_89abc0((void*)((__int64)v30_.v30),
                                           *(_QWORD*)(*(_QWORD*)v11 + 8LL),
-                                          (unsigned __int16*)&v31, 1);
-    if ((v30[1] & 0x80000000) == 0 &&
+                                          (unsigned __int16*)&v30_.v31, 1);
+    if ((v30_.v30[1] & 0x80000000) == 0 &&
         *(_BYTE*)(*(_QWORD*)(*(_QWORD*)(*v14 + 64) +
-                             8LL * (unsigned __int16)v31) +
+                             8LL * (unsigned __int16)v30_.v31) +
                   73LL) == 13) {
-      v32[1] = (unsigned __int64)&GameData_1af1404;
-      v32[0] = game_HashString_alt1((__int64)&GameData_1af1404);
-      GameRoutine_9b11a0_alt1(&GameData_21f61c0, v32, 1);
+      v30_.v32[1] = (unsigned __int64)&GameData_1af1404;
+      v30_.v32[0] = game_HashString_alt1((__int64)&GameData_1af1404);
+      GameRoutine_9b11a0_alt1(&GameData_21f61c0, v30_.v32, 1);
     }
     v29 = *GameData_21309c8[0];
     if (*GameData_21309c8[0] != 0 && *(_BYTE*)(v29 + 8) == 1 &&

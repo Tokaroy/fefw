@@ -2046,6 +2046,7 @@ void GameConverge_8e9840(_QWORD* a1, __int64 a2)
   struct {
     __int64 v93;
     unsigned __int64 v94;
+    char gap16_[8];
   } v93_;
   struct {
     __int64 (**v95)();

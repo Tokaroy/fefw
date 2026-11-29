@@ -156,7 +156,7 @@ __int64 angelscript_angelscript_source_1bc0e0(__int64 a1, __int64 a2, int* a3,
   int v105;
   // One record in the original frame. v106 indices run on into v107, and
   // the callees read v107 up to v113.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(4))) {
     _DWORD v106[4];
     unsigned int v107[80];
     char gap150_[240];

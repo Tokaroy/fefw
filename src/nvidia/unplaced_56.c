@@ -1985,7 +1985,7 @@ __int64 nvidia_1ea300(__int64 a1)
   __int64 v50;
   __int64 v51;
   __int64 v52;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     char gap0_[8];
     __int64 v53;
     char gap16_[4];

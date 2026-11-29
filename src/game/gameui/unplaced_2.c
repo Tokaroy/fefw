@@ -1578,42 +1578,44 @@ float32x4_t* game_gameui_15d7960(_QWORD** a1, __int64* a2, __int64 a3,
     unsigned __int64 v46;
   } v44_;
   unsigned __int64 v47;
-  __int128 v48;
-  __int64 v49;
-  __int64 v50;
-  __int64 v51;
-  __int64 v52;
-  __int64 v53;
-  __int64 v54;
-  __int64 v55;
-  __int64 v56;
-  __int64 v57;
-  __int64 v58;
-  __int64 v59;
+  struct {
+    __int128 v48;
+    __int64 v49;
+    __int64 v50;
+    __int64 v51;
+    __int64 v52;
+    __int64 v53;
+    __int64 v54;
+    __int64 v55;
+    __int64 v56;
+    __int64 v57;
+    __int64 v58;
+    __int64 v59;
+  } v48_;
   float v60;
   _DWORD v61[2];
   msg_TagSelector tag_;
 
   msg_TagSelector_Construct(&tag_, GameData_212e348 + 2);
   LayoutAccessor_1562cf0_alt2((__int64)a2, "Spot");
-  *(_QWORD*)&v48 = -1;
-  *((_QWORD*)&v48 + 1) = -1;
-  v49 = -1;
-  v50 = -1;
+  *(_QWORD*)&v48_.v48 = -1;
+  *((_QWORD*)&v48_.v48 + 1) = -1;
+  v48_.v49 = -1;
+  v48_.v50 = -1;
   v9 = *msg_MessageManager_instance__ptr[0];
-  v51 = -1;
-  v52 = -1;
-  v53 = -1;
-  v54 = -1;
-  v55 = -1;
-  v56 = -1;
-  v57 = -1;
-  v58 = -1;
+  v48_.v51 = -1;
+  v48_.v52 = -1;
+  v48_.v53 = -1;
+  v48_.v54 = -1;
+  v48_.v55 = -1;
+  v48_.v56 = -1;
+  v48_.v57 = -1;
+  v48_.v58 = -1;
   LANES128(v44_.v44).n128_u64[0] = (unsigned __int64)(GameData_212e348 + 2);
   LANES128(v44_.v44).n128_u64[1] = 0xFFFF0001FFFF0000LL;
   v44_.v45 = 0xFFFF0004FFFF0002LL;
   v44_.v46 = 0xFFFF0006FFFF0005LL;
-  v59 = 8;
+  v48_.v59 = 8;
   v47 = 0xFFFF0008FFFF0007LL;
   v10 = GameRoutine_a4dbe0_alt1(v9, "MID_QuestMenu_Destination", 0, &tag_);
   if (v10 != nullptr) {
@@ -1739,16 +1741,16 @@ LABEL_31:
   result = (float32x4_t*)ui_LayoutAccessor_FindPane_alt1(
       a2, (__int64)&GameData_1ac6c8b);
   if (result != nullptr) {
-    *(_QWORD*)((char*)&v48 + 5) = 0;
+    *(_QWORD*)((char*)&v48_.v48 + 5) = 0;
     v47 = 0;
-    *(_QWORD*)&v48 = 0;
+    *(_QWORD*)&v48_.v48 = 0;
     v42 = (__int64)result;
     v44_.v45 = 0;
     v44_.v46 = 0;
     LANES128(v44_.v44).n128_u64[0] = (unsigned __int64)result;
     LANES128(v44_.v44).n128_u64[1] =
         ui_LayoutAccessor_FindPane_alt1(a2, (__int64)"A_Info");
-    WORD4(v48) = 256;
+    WORD4(v48_.v48) = 256;
     LODWORD(v47) = 1105199104;
     v43 = Pane_58fac0_alt1(v42, "Margin_Width");
     if (v43 != nullptr) {

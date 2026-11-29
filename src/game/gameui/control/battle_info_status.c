@@ -143,26 +143,28 @@ __int64* BattleInfoStatus_19ad4e0(__int64 a1)
   __int64 v6;
   __int64 v7;
   __int64 v8;
-  _QWORD v9[4];
-  int v10;
-  int v11;
-  __int64 v12;
-  __int64 v13;
-  __int64 v14;
-  __int64 v15;
-  __int64 v16;
-  __int64 v17;
-  __int64 v18;
-  __int64 v19;
-  __int64 v20;
-  __int64 v21;
-  __int64 v22;
-  __int64 v23;
-  __int64 v24;
+  struct {
+    _QWORD v9[4];
+    int v10;
+    int v11;
+    __int64 v12;
+    __int64 v13;
+    __int64 v14;
+    __int64 v15;
+    __int64 v16;
+    __int64 v17;
+    __int64 v18;
+    __int64 v19;
+    __int64 v20;
+    __int64 v21;
+    __int64 v22;
+    __int64 v23;
+    __int64 v24;
+  } v9_;
 
-  v9[0] = "Num";
-  v9[1] = 3;
-  result = (__int64*)Element_1886290(a1, v9);
+  v9_.v9[0] = "Num";
+  v9_.v9[1] = 3;
+  result = (__int64*)Element_1886290(a1, v9_.v9);
   v3 = result;
   if ((atomic_load_explicit((atomic_uchar* volatile)GameData_2130ea8,
                             memory_order_acquire) &
@@ -188,27 +190,27 @@ __int64* BattleInfoStatus_19ad4e0(__int64 a1)
       if (v6 != 0) {
         *(_DWORD*)(v6 + 12) = v5;
       }
-      v12 = -1;
-      v13 = -1;
-      v14 = -1;
-      v15 = -1;
+      v9_.v12 = -1;
+      v9_.v13 = -1;
+      v9_.v14 = -1;
+      v9_.v15 = -1;
       v7 = *msg_MessageManager_instance__ptr[0];
-      v16 = -1;
-      v17 = -1;
-      v18 = -1;
-      v19 = -1;
-      v20 = -1;
-      v21 = -1;
-      v22 = -1;
-      v23 = -1;
-      v9[0] = GameData_212e348 + 2;
-      v9[1] = 0xFFFF0001FFFF0000LL;
-      v9[2] = 0xFFFF0004FFFF0002LL;
-      v9[3] = 0xFFFF0006FFFF0005LL;
-      v24 = 8;
-      v10 = -65529;
-      v11 = -65528;
-      v8 = GameRoutine_a4dbe0(v7, "MID_Sys_ValueEmpty", 0, v9);
+      v9_.v16 = -1;
+      v9_.v17 = -1;
+      v9_.v18 = -1;
+      v9_.v19 = -1;
+      v9_.v20 = -1;
+      v9_.v21 = -1;
+      v9_.v22 = -1;
+      v9_.v23 = -1;
+      v9_.v9[0] = GameData_212e348 + 2;
+      v9_.v9[1] = 0xFFFF0001FFFF0000LL;
+      v9_.v9[2] = 0xFFFF0004FFFF0002LL;
+      v9_.v9[3] = 0xFFFF0006FFFF0005LL;
+      v9_.v24 = 8;
+      v9_.v10 = -65529;
+      v9_.v11 = -65528;
+      v8 = GameRoutine_a4dbe0(v7, "MID_Sys_ValueEmpty", 0, v9_.v9);
       GameRoutine_156c5d0(v3, v8, 0);
       return (__int64*)LayoutAccessor_1562cf0(a1 + 88, "Caution_Off");
     }
@@ -224,27 +226,29 @@ __int64* BattleInfoStatus_19ad660(__int64 a1, __int64 a2, int a3, char a4)
   __int64 v12;
   int v13;
   const char* v14;
-  _QWORD v15[4];
-  int v16;
-  int v17;
-  __int64 v18;
-  __int64 v19;
-  __int64 v20;
-  __int64 v21;
-  __int64 v22;
-  __int64 v23;
-  __int64 v24;
-  __int64 v25;
-  __int64 v26;
-  __int64 v27;
-  __int64 v28;
-  __int64 v29;
-  __int64 v30;
+  struct {
+    _QWORD v15[4];
+    int v16;
+    int v17;
+    __int64 v18;
+    __int64 v19;
+    __int64 v20;
+    __int64 v21;
+    __int64 v22;
+    __int64 v23;
+    __int64 v24;
+    __int64 v25;
+    __int64 v26;
+    __int64 v27;
+    __int64 v28;
+    __int64 v29;
+    __int64 v30;
+  } v15_;
 
   if (a2 != 0) {
-    v15[0] = "Num";
-    v15[1] = 3;
-    result = (__int64*)Element_1886290(a1, v15);
+    v15_.v15[0] = "Num";
+    v15_.v15[1] = 3;
+    result = (__int64*)Element_1886290(a1, v15_.v15);
     v9 = result;
     if ((atomic_load_explicit((atomic_uchar* volatile)GameData_2130ea8,
                               memory_order_acquire) &
@@ -265,27 +269,27 @@ __int64* BattleInfoStatus_19ad660(__int64 a1, __int64 a2, int a3, char a4)
       } while (result != GameData_2130ea0 && result != nullptr);
       if (result != nullptr) {
       LABEL_11:
-        v18 = -1;
-        v19 = -1;
-        v20 = -1;
-        v21 = -1;
+        v15_.v18 = -1;
+        v15_.v19 = -1;
+        v15_.v20 = -1;
+        v15_.v21 = -1;
         v11 = *msg_MessageManager_instance__ptr[0];
-        v22 = -1;
-        v23 = -1;
-        v24 = -1;
-        v25 = -1;
-        v26 = -1;
-        v27 = -1;
-        v28 = -1;
-        v29 = -1;
-        v15[0] = GameData_212e348 + 2;
-        v15[1] = 0xFFFF0001FFFF0000LL;
-        v15[2] = 0xFFFF0004FFFF0002LL;
-        v15[3] = 0xFFFF0006FFFF0005LL;
-        v30 = 8;
-        v16 = -65529;
-        v17 = -65528;
-        GameRoutine_a4dbe0(v11, "MID_Sys_Percent", 0, v15);
+        v15_.v22 = -1;
+        v15_.v23 = -1;
+        v15_.v24 = -1;
+        v15_.v25 = -1;
+        v15_.v26 = -1;
+        v15_.v27 = -1;
+        v15_.v28 = -1;
+        v15_.v29 = -1;
+        v15_.v15[0] = GameData_212e348 + 2;
+        v15_.v15[1] = 0xFFFF0001FFFF0000LL;
+        v15_.v15[2] = 0xFFFF0004FFFF0002LL;
+        v15_.v15[3] = 0xFFFF0006FFFF0005LL;
+        v15_.v30 = 8;
+        v15_.v16 = -65529;
+        v15_.v17 = -65528;
+        GameRoutine_a4dbe0(v11, "MID_Sys_Percent", 0, v15_.v15);
         result = (__int64*)GameRoutine_156c910(v9, "%d%s", 2,
                                                (const char*)(unsigned int)a3);
       }

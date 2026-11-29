@@ -1455,21 +1455,26 @@ __int64 cuda_driver_entry_points_16a940(__int64 a1, float a2)
 {
   __int64 v5;
   __int64 v6;
-  __int64 v7;
-  float v8;
+  struct {
+    __int64 v7;
+    float v8;
+  } v7_;
   int v9;
   __int64 v10;
-  int v11;
-  __int64 v12;
-  __int64 v13;
-  __int64* v14;
-  unsigned int* v15;
-  char* v16;
-  __int64* v17;
-  __int64 v18;
-  __int64 v19;
-  __int64 v20;
-  int* v21;
+  struct {
+    int v11;
+    __int64 v12;
+    __int64 v13;
+    char gap24_[8];
+    __int64* v14;
+    unsigned int* v15;
+    char* v16;
+    __int64* v17;
+    __int64 v18;
+    __int64 v19;
+    __int64 v20;
+    int* v21;
+  } v11_;
   __int64 v22;
   __int64 v23;
   unsigned int v24;
@@ -1485,35 +1490,35 @@ __int64 cuda_driver_entry_points_16a940(__int64 a1, float a2)
   }
   v10 = 0;
   v9 = 0;
-  v7 = a1;
-  v8 = a2;
-  v11 = 104;
+  v7_.v7 = a1;
+  v7_.v8 = a2;
+  v11_.v11 = 104;
   v5 = v22;
-  v18 = v22;
+  v11_.v18 = v22;
   if (v22 != 0) {
     v5 = *(unsigned int*)(v22 + 56);
   }
-  v12 = v5;
-  v13 = 0;
-  v19 = 0;
-  v14 = &v10;
-  v15 = &v24;
-  v16 = "cuTexRefSetMipmapLevelBias";
-  v17 = &v7;
-  v21 = &v9;
-  v20 = 352;
-  CudaDriverRoutine_20b420_alt1(6, 352, &v11);
+  v11_.v12 = v5;
+  v11_.v13 = 0;
+  v11_.v19 = 0;
+  v11_.v14 = &v10;
+  v11_.v15 = &v24;
+  v11_.v16 = "cuTexRefSetMipmapLevelBias";
+  v11_.v17 = &v7_.v7;
+  v11_.v21 = &v9;
+  v11_.v20 = 352;
+  CudaDriverRoutine_20b420_alt1(6, 352, &v11_.v11);
   if (v9 == 0) {
-    v24 = CudaDriverRoutine_4b540(v7, v8);
+    v24 = CudaDriverRoutine_4b540(v7_.v7, v7_.v8);
   }
   v6 = v22;
-  v18 = v22;
+  v11_.v18 = v22;
   if (v22 != 0) {
     v6 = *(unsigned int*)(v22 + 56);
   }
-  v12 = v6;
-  HIDWORD(v20) = 1;
-  CudaDriverRoutine_20b420_alt1(6, 352, &v11);
+  v11_.v12 = v6;
+  HIDWORD(v11_.v20) = 1;
+  CudaDriverRoutine_20b420_alt1(6, 352, &v11_.v11);
   return v24;
 }
 

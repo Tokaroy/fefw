@@ -1756,10 +1756,14 @@ __int64 CharacterActor_1804600(_QWORD* a1, _QWORD* a2, __int64 a3)
   __int64 v55;
   __int64 v56;
   _QWORD* v57;
-  unsigned __int8 v58[16];
-  __int64 v59;
-  _DWORD v60[8];
-  _DWORD* v61;
+  struct {
+    unsigned __int8 v58[16];
+    __int64 v59;
+  } v58_;
+  struct {
+    _DWORD v60[8];
+    _DWORD* v61;
+  } v60_;
 
   v3 = *(unsigned __int8*)(a3 + 32);
   v4 = a2[1];
@@ -1780,7 +1784,7 @@ __int64 CharacterActor_1804600(_QWORD* a1, _QWORD* a2, __int64 a3)
   v11 = (_QWORD*)fw_memory_g_heap_manager_ptr;
   v12 = fw_memory_HeapManager_Allocate(*(_QWORD*)fw_memory_g_heap_manager_ptr,
                                        80, 16, 0);
-  *(_WORD*)v58 = 0;
+  *(_WORD*)v58_.v58 = 0;
   *(_BYTE*)v12 = 0;
   *(_QWORD*)(v12 + 16) = 0;
   *(_QWORD*)(v12 + 24) = 0;
@@ -1791,29 +1795,30 @@ __int64 CharacterActor_1804600(_QWORD* a1, _QWORD* a2, __int64 a3)
   *(_QWORD*)(v12 + 56) = 0;
   *(_QWORD*)(v12 + 64) = 0;
   *(_QWORD*)(v12 + 72) = 0;
-  v13 = GameRoutine_17fe9d0(v12 + 8, (__int64*)(v10 + 32), v58, v3 == 2);
+  v13 = GameRoutine_17fe9d0(v12 + 8, (__int64*)(v10 + 32), v58_.v58, v3 == 2);
   *(_BYTE*)v12 = v13 & 1;
   if ((v13 & 1) != 0) {
-    v61 = nullptr;
-    if ((GameRoutine_1075d50(v12 + 8, v60) & 1) != 0 && GameData_2235618 != 0) {
+    v60_.v61 = nullptr;
+    if ((GameRoutine_1075d50(v12 + 8, v60_.v60) & 1) != 0 &&
+        GameData_2235618 != 0) {
       GameRoutine_110b040(GameData_2235618, v12 + 16, v12 + 64);
     }
-    if (v61 == v60) {
+    if (v60_.v61 == v60_.v60) {
       v14 = 32;
       goto LABEL_14;
     }
-    if (v61 != nullptr) {
+    if (v60_.v61 != nullptr) {
       v14 = 40;
     LABEL_14:
-      (*(void (**)(void*))(*(_QWORD*)v61 + v14))((void*)v61);
+      (*(void (**)(void*))(*(_QWORD*)v60_.v61 + v14))((void*)v60_.v61);
     }
   }
-  if ((v58[0] & 1) != 0 && v59 != 0) {
+  if ((v58_.v58[0] & 1) != 0 && v58_.v59 != 0) {
     v15 = 128;
     if (*(_QWORD*)(*v11 + 200LL) == 0) {
       v15 = 56;
     }
-    nn_mem_StandardAllocator_Free(*v11 + v15, v59);
+    nn_mem_StandardAllocator_Free(*v11 + v15, v58_.v59);
   }
   v16 = a2[1];
   v57 = a2;
@@ -1836,38 +1841,40 @@ __int64 CharacterActor_1804600(_QWORD* a1, _QWORD* a2, __int64 a3)
   *(_QWORD*)(v20 + 16) = 0;
   *(_QWORD*)(v20 + 24) = 0;
   *(_QWORD*)(v20 + 32) = 0;
-  v58[0] = 10;
+  v58_.v58[0] = 10;
   *(_QWORD*)(v20 + 40) = 0;
   *(_QWORD*)(v20 + 48) = 0;
   *(_QWORD*)(v20 + 56) = 0;
   *(_QWORD*)(v20 + 64) = 0;
   *(_QWORD*)(v20 + 72) = 0;
-  strcpy((char*)&v58[1], "_Face");
+  strcpy((char*)&v58_.v58[1], "_Face");
   *(_DWORD*)(v20 + 8) = -1;
-  v21 = GameRoutine_17fede0(v20 + 8, (__int64*)(v18 + 32), v58, v19, v3 == 2);
+  v21 = GameRoutine_17fede0(v20 + 8, (__int64*)(v18 + 32), v58_.v58, v19,
+                            v3 == 2);
   *(_BYTE*)v20 = v21 & 1;
   if ((v21 & 1) != 0) {
-    v61 = nullptr;
-    if ((GameRoutine_1075d50(v20 + 8, v60) & 1) != 0 && GameData_2235618 != 0) {
+    v60_.v61 = nullptr;
+    if ((GameRoutine_1075d50(v20 + 8, v60_.v60) & 1) != 0 &&
+        GameData_2235618 != 0) {
       GameRoutine_110b040(GameData_2235618, v20 + 16, v20 + 64);
     }
-    v21 = (__int64)v61;
-    if (v61 == v60) {
+    v21 = (__int64)v60_.v61;
+    if (v60_.v61 == v60_.v60) {
       v22 = 32;
       goto LABEL_33;
     }
-    if (v61 != nullptr) {
+    if (v60_.v61 != nullptr) {
       v22 = 40;
     LABEL_33:
-      v21 = (*(__int64 (**)(void*))(*(_QWORD*)v61 + v22))((void*)v61);
+      v21 = (*(__int64 (**)(void*))(*(_QWORD*)v60_.v61 + v22))((void*)v60_.v61);
     }
   }
-  if ((v58[0] & 1) != 0 && v59 != 0) {
+  if ((v58_.v58[0] & 1) != 0 && v58_.v59 != 0) {
     v23 = 128;
     if (*(_QWORD*)(*v11 + 200LL) == 0) {
       v23 = 56;
     }
-    v21 = nn_mem_StandardAllocator_Free(*v11 + v23, v59);
+    v21 = nn_mem_StandardAllocator_Free(*v11 + v23, v58_.v59);
   }
   v24 = v57;
   if (v17 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v17 + 8),
@@ -1996,9 +2003,9 @@ __int64 CharacterActor_1804600(_QWORD* a1, _QWORD* a2, __int64 a3)
   v52 = a1[6];
   v51 = a1[7];
   v53 = a1 + 6;
-  *(float*)v60 = v50;
+  *(float*)v60_.v60 = v50;
   if (v52 == v51 || *(float*)(v51 - 4) <= v50) {
-    result = AnimCtrlModule_a78450(v53, v60);
+    result = AnimCtrlModule_a78450(v53, v60_.v60);
   }
   if (atomic_fetch_add((atomic_ullong* volatile)(v49 + 8),
                        0xFFFFFFFFFFFFFFFFLL) == 0) {

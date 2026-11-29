@@ -1117,8 +1117,10 @@ _QWORD* SpineModel_19160e0(__int64 a1, _QWORD* a2)
   __int64 v30;
   const char* v31;
   __int64 v32;
-  _QWORD v34[2];
-  const char* v35;
+  struct {
+    _QWORD v34[2];
+    const char* v35;
+  } v34_;
   char v36;
 
   if (*(_BYTE*)(a1 + 1041) == 1) {
@@ -1126,10 +1128,10 @@ _QWORD* SpineModel_19160e0(__int64 a1, _QWORD* a2)
     v3 = *(_QWORD*)(a1 + 96);
     v36 = 0;
     v4 = GameData_21322b8[0] + 2;
-    v34[0] = GameData_21322b8[0] + 2;
-    v34[1] = 6;
-    v35 = "Render";
-    v5 = GameRoutine_1efd0(v3, v34);
+    v34_.v34[0] = GameData_21322b8[0] + 2;
+    v34_.v34[1] = 6;
+    v34_.v35 = "Render";
+    v5 = GameRoutine_1efd0(v3, v34_.v34);
     v6 = spine_Slot_getAttachment(v5);
     if (v6 != 0) {
       v7 = v6;
@@ -1212,16 +1214,16 @@ _QWORD* SpineModel_19160e0(__int64 a1, _QWORD* a2)
         }
       }
     }
-    v31 = v35;
-    v34[0] = v4;
-    if (v35 != nullptr && (v36 & 1) != 0) {
+    v31 = v34_.v35;
+    v34_.v34[0] = v4;
+    if (v34_.v35 != nullptr && (v36 & 1) != 0) {
       v32 = GameRoutine_19e10(v6);
       (*(void (**)(__int64, const char*, const char*, __int64))(*(_QWORD*)v32 +
                                                                 40LL))(
           v32, v31, "/Program/Externals/Spine/include\\spine/SpineString.h",
           206);
     }
-    spine_SpineObject_Destroy_SpineObject_4e8a0(v34);
+    spine_SpineObject_Destroy_SpineObject_4e8a0(v34_.v34);
   }
   return a2;
 }
@@ -1522,7 +1524,7 @@ _QWORD* cspine_SpineModel_Draw_lambda0_Clone(_QWORD* a1)
   }
   if (v3 == a1 + 4) {
     v2[8] = v2 + 4;
-    (*(void (**)(_QWORD*))(*v3 + 24LL))(v3);
+    (*(void (**)(_QWORD*, __int64))(*v3 + 24LL))(v3, (__int64)(v2 + 4));
     v4 = (_QWORD*)a1[14];
     if (v4 != nullptr) {
       goto LABEL_6;
@@ -1539,7 +1541,7 @@ _QWORD* cspine_SpineModel_Draw_lambda0_Clone(_QWORD* a1)
 LABEL_6:
   if (v4 == a1 + 10) {
     v2[14] = v2 + 10;
-    (*(void (**)(_QWORD*))(*v4 + 24LL))(v4);
+    (*(void (**)(_QWORD*, __int64))(*v4 + 24LL))(v4, (__int64)(v2 + 10));
   }
   else {
     v2[14] = (*(__int64 (**)(_QWORD*))(*v4 + 16LL))(v4);
@@ -1565,7 +1567,8 @@ __int64 cspine_SpineModel_Draw_lambda0_CloneInto(_QWORD* a1, _QWORD* a2)
   }
   if (v4 == a1 + 4) {
     a2[8] = a2 + 4;
-    (*(void (**)(_QWORD))(*(_QWORD*)a1[8] + 24LL))(a1[8]);
+    (*(void (**)(_QWORD, _QWORD))(*(_QWORD*)a1[8] + 24LL))(a1[8],
+                                                           (_QWORD)(a2 + 4));
     result = a1[14];
     if (result != 0) {
       goto LABEL_6;
@@ -1582,7 +1585,8 @@ __int64 cspine_SpineModel_Draw_lambda0_CloneInto(_QWORD* a1, _QWORD* a2)
 LABEL_6:
   if ((_QWORD*)result == a1 + 10) {
     a2[14] = a2 + 10;
-    return (*(__int64 (**)(_QWORD))(*(_QWORD*)a1[14] + 24LL))(a1[14]);
+    return (*(__int64 (**)(_QWORD, void*))(*(_QWORD*)a1[14] + 24LL))(
+        a1[14], (void*)(a2 + 10));
   }
   else {
     result = (*(__int64 (**)(__int64))(*(_QWORD*)result + 16LL))(result);

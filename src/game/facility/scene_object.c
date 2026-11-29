@@ -1091,7 +1091,8 @@ __int64 game_facility_SceneObject_LoadAssetImpl_lambda0_CloneInto(_QWORD* a1,
 LABEL_3:
   if ((_QWORD*)result == a1 + 8) {
     a2[12] = a2 + 8;
-    return (*(__int64 (**)(_QWORD))(*(_QWORD*)a1[12] + 24LL))(a1[12]);
+    return (*(__int64 (**)(_QWORD, void*))(*(_QWORD*)a1[12] + 24LL))(
+        a1[12], (void*)(a2 + 8));
   }
   else {
     result = (*(__int64 (**)(__int64))(*(_QWORD*)result + 16LL))(result);

@@ -6,7 +6,7 @@ __attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, _QWORD, _QWORD,
                                                _QWORD, _QWORD, _QWORD, _QWORD,
                                                double, float);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 game_facility_SellController_Clear(void);
+__int64 game_facility_SellController_Clear(__int64* a1);
 __int64 snd_Fade_Destroy_Fade(_QWORD);
 __n128 snd_Fade_Fade_10c830(_QWORD, double);
 extern __int64* GameData_212e000[10];
@@ -33,7 +33,7 @@ __int64 EmptyShopMenuItem_Sell_BCall(__int64 a1)
   if (v3 == 0 || (int)((*(_QWORD*)(v3 + 16) - *(_QWORD*)(v3 + 8)) >> 3) < 1) {
     return 3;
   }
-  game_facility_SellController_Clear();
+  game_facility_SellController_Clear((__int64*)v3);
   v4 = __dynamic_cast(*(_QWORD*)(a1 + 8), GameData_212e030[0],
                       GameData_212e000[0], 0);
   (*(void (**)(__int64))(*(_QWORD*)v4 + 1128LL))(v4);

@@ -111,26 +111,28 @@ __int64* UnitName_19ab340(__int64 a1)
   __int64* v2;
   __int64 v4;
   __int64 v5;
-  _QWORD v6[4];
-  int v7;
-  int v8;
-  __int64 v9;
-  __int64 v10;
-  __int64 v11;
-  __int64 v12;
-  __int64 v13;
-  __int64 v14;
-  __int64 v15;
-  __int64 v16;
-  __int64 v17;
-  __int64 v18;
-  __int64 v19;
-  __int64 v20;
-  __int64 v21;
+  struct {
+    _QWORD v6[4];
+    int v7;
+    int v8;
+    __int64 v9;
+    __int64 v10;
+    __int64 v11;
+    __int64 v12;
+    __int64 v13;
+    __int64 v14;
+    __int64 v15;
+    __int64 v16;
+    __int64 v17;
+    __int64 v18;
+    __int64 v19;
+    __int64 v20;
+    __int64 v21;
+  } v6_;
 
-  v6[0] = "Name";
-  v6[1] = 4;
-  result = (__int64*)Element_1886290(a1, v6);
+  v6_.v6[0] = "Name";
+  v6_.v6[1] = 4;
+  result = (__int64*)Element_1886290(a1, v6_.v6);
   v2 = result;
   if ((atomic_load_explicit((atomic_uchar* volatile)GameData_2130ea8,
                             memory_order_acquire) &
@@ -151,27 +153,27 @@ __int64* UnitName_19ab340(__int64 a1)
     } while (result != GameData_2130ea0 && result != nullptr);
     if (result != nullptr) {
     LABEL_10:
-      v9 = -1;
-      v10 = -1;
-      v11 = -1;
-      v12 = -1;
+      v6_.v9 = -1;
+      v6_.v10 = -1;
+      v6_.v11 = -1;
+      v6_.v12 = -1;
       v4 = *msg_MessageManager_instance__ptr[0];
-      v13 = -1;
-      v14 = -1;
-      v15 = -1;
-      v16 = -1;
-      v17 = -1;
-      v18 = -1;
-      v19 = -1;
-      v20 = -1;
-      v6[0] = GameData_212e348 + 2;
-      v6[1] = 0xFFFF0001FFFF0000LL;
-      v6[2] = 0xFFFF0004FFFF0002LL;
-      v6[3] = 0xFFFF0006FFFF0005LL;
-      v21 = 8;
-      v7 = -65529;
-      v8 = -65528;
-      v5 = GameRoutine_a4dbe0(v4, "MID_Sys_ValueEmptyLong", 0, v6);
+      v6_.v13 = -1;
+      v6_.v14 = -1;
+      v6_.v15 = -1;
+      v6_.v16 = -1;
+      v6_.v17 = -1;
+      v6_.v18 = -1;
+      v6_.v19 = -1;
+      v6_.v20 = -1;
+      v6_.v6[0] = GameData_212e348 + 2;
+      v6_.v6[1] = 0xFFFF0001FFFF0000LL;
+      v6_.v6[2] = 0xFFFF0004FFFF0002LL;
+      v6_.v6[3] = 0xFFFF0006FFFF0005LL;
+      v6_.v21 = 8;
+      v6_.v7 = -65529;
+      v6_.v8 = -65528;
+      v5 = GameRoutine_a4dbe0(v4, "MID_Sys_ValueEmptyLong", 0, v6_.v6);
       return (__int64*)GameRoutine_156c5d0(v2, v5, 0);
     }
   }

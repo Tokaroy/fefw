@@ -3793,10 +3793,13 @@ float game_combat_106aff0(__int64 a1)
 
 __int64 game_combat_106b2c0(__int64 a1, float a2)
 {
-  float v5;
+  struct {
+    float v5;
+    char gap4_[4];
+  } v5_;
 
-  GameRoutine_10690a0((void*)((__int64)&v5), *(_QWORD*)(a1 + 8));
-  return GameRoutine_106b140(a1, &v5, a2);
+  GameRoutine_10690a0((void*)((__int64)&v5_.v5), *(_QWORD*)(a1 + 8));
+  return GameRoutine_106b140(a1, &v5_.v5, a2);
 }
 
 void game_combat_106e570(_QWORD* a1)

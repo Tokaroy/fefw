@@ -11,26 +11,28 @@ __int64 StartExploredMenuItem_Unknown25(__int64 a1)
   __int64 v1;
   __int64 v2;
   __int64 v3;
-  _BYTE v5[32];
-  _BYTE* v6;
+  struct {
+    _BYTE v5[32];
+    _BYTE* v6;
+  } v5_;
 
   if (*(_BYTE*)(a1 + 82) != 1 || (*(_BYTE*)(GameData_21c9608 + 328) & 4) == 0 &&
                                      *(int*)(GameData_21c9608 + 308) < 1) {
     return 1;
   }
   v1 = *(_QWORD*)(a1 + 8);
-  v6 = nullptr;
-  v2 = GameRoutine_17859d0(v1, 1, v5);
-  if (v6 == v5) {
+  v5_.v6 = nullptr;
+  v2 = GameRoutine_17859d0(v1, 1, v5_.v5);
+  if (v5_.v6 == v5_.v5) {
     v3 = 32;
   }
   else {
-    if (v6 == nullptr) {
+    if (v5_.v6 == nullptr) {
       goto LABEL_9;
     }
     v3 = 40;
   }
-  (*(void (**)(void*))(*(_QWORD*)v6 + v3))((void*)v6);
+  (*(void (**)(void*))(*(_QWORD*)v5_.v6 + v3))((void*)v5_.v6);
 
 LABEL_9:
   if (v2 != 0) {

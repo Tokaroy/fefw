@@ -180,14 +180,16 @@ __int64 Material_SetFloat(__int64 a1, char* a2, __int64 a3, float a4)
   int v36;
   int v37;
   int v38;
-  char* v39;
-  _QWORD v40[17];
+  struct {
+    char* v39;
+    _QWORD v40[17];
+  } v39_;
 
   v4 = *(_QWORD**)(a1 + 8);
-  v39 = a2;
-  v40[0] = a3;
+  v39_.v39 = a2;
+  v39_.v40[0] = a3;
   if (v4 != nullptr && v4[19] != v4[18] &&
-      (v9 = GameRoutine_adf6e0(v4 + 21, &v39)) != nullptr &&
+      (v9 = GameRoutine_adf6e0(v4 + 21, &v39_.v39)) != nullptr &&
       *((_DWORD*)v9 + 10) == 0) {
     v26 = 1;
     *(float*)(*(_QWORD*)(a1 + 24) + 4LL * *((int*)v9 + 11)) = a4;
@@ -211,18 +213,18 @@ __int64 Material_SetFloat(__int64 a1, char* a2, __int64 a3, float a4)
     *(_DWORD*)(a1 + 60) = v38;
   }
   else {
-    __builtin_memset(v40, 0, 128);
-    v39 = nullptr;
+    __builtin_memset(v39_.v40, 0, 128);
+    v39_.v39 = nullptr;
     if (a3 != 0) {
       if (a2[a3] != 0) {
         if ((unsigned __int64)(a3 - 128) > 0xFFFFFFFFFFFFFF7ELL) {
-          v10 = (char*)v40;
+          v10 = (char*)v39_.v40;
         }
         else {
           v10 = (char*)fw_memory_HeapManager_Allocate(
               *(_QWORD*)fw_memory_g_heap_manager_ptr, a3 + 1, 16, 0);
           memset(v10, 0, a3 + 1);
-          v39 = v10;
+          v39_.v39 = v10;
         }
         strncpy(v10, a2, a3);
         v10[a3] = 0;
@@ -236,7 +238,7 @@ __int64 Material_SetFloat(__int64 a1, char* a2, __int64 a3, float a4)
       v14 = *(__int64**)(a1 + 416);
       v10 = &GameData_1a9f09e;
     }
-    v40[16] = v10;
+    v39_.v40[16] = v10;
     v15 = *v14;
     v16 = *(_QWORD*)(*v14 + 88);
     if (v16 == 0) {
@@ -285,8 +287,8 @@ __int64 Material_SetFloat(__int64 a1, char* a2, __int64 a3, float a4)
       v26 = 1;
       *(float*)(v14[9] + *(unsigned __int16*)(v33 + 18)) = a4;
     }
-    v27 = v39;
-    v39 = nullptr;
+    v27 = v39_.v39;
+    v39_.v39 = nullptr;
     if (v27 != nullptr) {
       v28 = 128;
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
@@ -330,14 +332,16 @@ __int64 Material_SetFloat2(__int64 a1, char* a2, unsigned __int64 a3, double a4)
   __int64 v33;
   __int64 v34;
   unsigned __int64 v35;
-  char* v36;
-  _QWORD v37[17];
+  struct {
+    char* v36;
+    _QWORD v37[17];
+  } v36_;
 
   v4 = *(_QWORD**)(a1 + 8);
-  v36 = a2;
-  v37[0] = a3;
+  v36_.v36 = a2;
+  v36_.v37[0] = a3;
   if (v4 != nullptr && v4[19] != v4[18] &&
-      (v9 = GameRoutine_adf6e0_alt1(v4 + 21, (__int64*)&v36)) != nullptr &&
+      (v9 = GameRoutine_adf6e0_alt1(v4 + 21, (__int64*)&v36_.v36)) != nullptr &&
       *((_DWORD*)v9 + 10) == 1) {
     v10 = 1;
     *(double*)(*(_QWORD*)(a1 + 24) + 4LL * *((int*)v9 + 11)) = a4;
@@ -359,18 +363,18 @@ __int64 Material_SetFloat2(__int64 a1, char* a2, unsigned __int64 a3, double a4)
     *(_DWORD*)(a1 + 60) = v14;
   }
   else {
-    __builtin_memset(v37, 0, 128);
-    v36 = nullptr;
+    __builtin_memset(v36_.v37, 0, 128);
+    v36_.v36 = nullptr;
     if (a3 != 0) {
       if (a2[a3] != 0) {
         if (a3 - 128 > 0xFFFFFFFFFFFFFF7ELL) {
-          v15 = (const char*)v37;
+          v15 = (const char*)v36_.v37;
         }
         else {
           v15 = (const char*)fw_memory_HeapManager_Allocate(
               *(_QWORD*)fw_memory_g_heap_manager_ptr, a3 + 1, 16, 0);
           memset_alt1((__int64)v15, 0, a3 + 1);
-          v36 = v15;
+          v36_.v36 = v15;
         }
         strncpy_alt1((__int64)v15, a2, a3);
         v15[a3] = 0;
@@ -384,7 +388,7 @@ __int64 Material_SetFloat2(__int64 a1, char* a2, unsigned __int64 a3, double a4)
       v16 = *(__int64**)(a1 + 416);
       v15 = &GameData_1a9f09e;
     }
-    v37[16] = v15;
+    v36_.v37[16] = v15;
     v17 = *v16;
     v18 = *(_QWORD*)(*v16 + 88);
     if (v18 == 0) {
@@ -434,8 +438,8 @@ __int64 Material_SetFloat2(__int64 a1, char* a2, unsigned __int64 a3, double a4)
       v10 = 1;
       *(double*)(v16[9] + *(unsigned __int16*)(v34 + 18)) = a4;
     }
-    v28 = (__int64)v36;
-    v36 = nullptr;
+    v28 = (__int64)v36_.v36;
+    v36_.v36 = nullptr;
     if (v28 != 0) {
       v29 = 128;
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
@@ -483,14 +487,16 @@ __int64 Material_SetFloat3(__int64 a1, char* a2, unsigned __int64 a3,
   unsigned __int64 v35;
   __int64 v36;
   __int64 v37;
-  char* v39;
-  _QWORD v40[17];
+  struct {
+    char* v39;
+    _QWORD v40[17];
+  } v39_;
 
   v4 = *(_QWORD**)(a1 + 8);
-  v39 = a2;
-  v40[0] = a3;
+  v39_.v39 = a2;
+  v39_.v40[0] = a3;
   if (v4 != nullptr && v4[19] != v4[18] &&
-      (v8 = GameRoutine_adf6e0_alt1(v4 + 21, (__int64*)&v39)) != nullptr &&
+      (v8 = GameRoutine_adf6e0_alt1(v4 + 21, (__int64*)&v39_.v39)) != nullptr &&
       *((_DWORD*)v8 + 10) == 2) {
     v9 = *(_QWORD*)(a1 + 24) + 4LL * *((int*)v8 + 11);
     *(_QWORD*)v9 = *(_QWORD*)&a4;
@@ -514,18 +520,18 @@ __int64 Material_SetFloat3(__int64 a1, char* a2, unsigned __int64 a3,
     return 1;
   }
   else {
-    __builtin_memset(v40, 0, 128);
-    v39 = nullptr;
+    __builtin_memset(v39_.v40, 0, 128);
+    v39_.v39 = nullptr;
     if (a3 != 0) {
       if (a2[a3] != 0) {
         if (a3 - 128 > 0xFFFFFFFFFFFFFF7ELL) {
-          v15 = (const char*)v40;
+          v15 = (const char*)v39_.v40;
         }
         else {
           v15 = (const char*)fw_memory_HeapManager_Allocate(
               *(_QWORD*)fw_memory_g_heap_manager_ptr, a3 + 1, 16, 0);
           memset_alt1((__int64)v15, 0, a3 + 1);
-          v39 = v15;
+          v39_.v39 = v15;
         }
         strncpy_alt1((__int64)v15, a2, a3);
         v15[a3] = 0;
@@ -539,7 +545,7 @@ __int64 Material_SetFloat3(__int64 a1, char* a2, unsigned __int64 a3,
       v16 = *(__int64**)(a1 + 416);
       v15 = &GameData_1a9f09e;
     }
-    v40[16] = v15;
+    v39_.v40[16] = v15;
     v17 = *v16;
     v18 = *(_QWORD*)(*v16 + 88);
     if (v18 == 0) {
@@ -592,8 +598,8 @@ __int64 Material_SetFloat3(__int64 a1, char* a2, unsigned __int64 a3,
       *(_QWORD*)v37 = *(_QWORD*)&a4;
       *(_DWORD*)(v37 + 8) = DWORD2(a4);
     }
-    v28 = (__int64)v39;
-    v39 = nullptr;
+    v28 = (__int64)v39_.v39;
+    v39_.v39 = nullptr;
     if (v28 != 0) {
       v29 = 128;
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
@@ -641,14 +647,16 @@ __int64 Material_SetVector3(__int64 a1, char* a2, unsigned __int64 a3,
   unsigned __int64 v35;
   __int64 v36;
   __int64 v37;
-  char* v39;
-  _QWORD v40[17];
+  struct {
+    char* v39;
+    _QWORD v40[17];
+  } v39_;
 
   v4 = *(_QWORD**)(a1 + 8);
-  v39 = a2;
-  v40[0] = a3;
+  v39_.v39 = a2;
+  v39_.v40[0] = a3;
   if (v4 != nullptr && v4[19] != v4[18] &&
-      (v8 = GameRoutine_adf6e0_alt1(v4 + 21, (__int64*)&v39)) != nullptr &&
+      (v8 = GameRoutine_adf6e0_alt1(v4 + 21, (__int64*)&v39_.v39)) != nullptr &&
       (v8[5] & 0xFFFFFFFE) == 2) {
     v9 = *(_QWORD*)(a1 + 24) + 4LL * *((int*)v8 + 11);
     *(_QWORD*)v9 = *(_QWORD*)&a4;
@@ -672,18 +680,18 @@ __int64 Material_SetVector3(__int64 a1, char* a2, unsigned __int64 a3,
     return 1;
   }
   else {
-    __builtin_memset(v40, 0, 128);
-    v39 = nullptr;
+    __builtin_memset(v39_.v40, 0, 128);
+    v39_.v39 = nullptr;
     if (a3 != 0) {
       if (a2[a3] != 0) {
         if (a3 - 128 > 0xFFFFFFFFFFFFFF7ELL) {
-          v15 = (const char*)v40;
+          v15 = (const char*)v39_.v40;
         }
         else {
           v15 = (const char*)fw_memory_HeapManager_Allocate(
               *(_QWORD*)fw_memory_g_heap_manager_ptr, a3 + 1, 16, 0);
           memset_alt1((__int64)v15, 0, a3 + 1);
-          v39 = v15;
+          v39_.v39 = v15;
         }
         strncpy_alt1((__int64)v15, a2, a3);
         v15[a3] = 0;
@@ -697,7 +705,7 @@ __int64 Material_SetVector3(__int64 a1, char* a2, unsigned __int64 a3,
       v16 = *(__int64**)(a1 + 416);
       v15 = &GameData_1a9f09e;
     }
-    v40[16] = v15;
+    v39_.v40[16] = v15;
     v17 = *v16;
     v18 = *(_QWORD*)(*v16 + 88);
     if (v18 == 0) {
@@ -750,8 +758,8 @@ __int64 Material_SetVector3(__int64 a1, char* a2, unsigned __int64 a3,
       *(_QWORD*)v37 = *(_QWORD*)&a4;
       *(_DWORD*)(v37 + 8) = DWORD2(a4);
     }
-    v28 = (__int64)v39;
-    v39 = nullptr;
+    v28 = (__int64)v39_.v39;
+    v39_.v39 = nullptr;
     if (v28 != 0) {
       v29 = 128;
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {

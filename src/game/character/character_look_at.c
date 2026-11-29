@@ -118,7 +118,7 @@ __int64 game_character_CharacterLookAt_Startup(__int64 result)
   if ((unsigned int)(v6 - 9) >= 0x1A) {
     v7 = *(_QWORD*)(v2 + 408);
     v24_.v24[0] = GameData_2009378[0];
-    v24_.v24[1] = GameData_2009380[0];
+    v24_.v24[1] = (char*)GameData_2009380;
     v24_.v24[2] = GameData_2009388;
     result = game_109f3c0(v7, v24_.v24, 3);
     if ((result & 1) != 0) {

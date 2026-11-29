@@ -9,7 +9,7 @@ __int64 CharacterObservable_Unknown5(__int64 result);
 __int64 CharacterIllusion_1103820(_QWORD);
 __int64 GameRoutine_10965c0(_QWORD, _QWORD);
 __int64 GameRoutine_10b5e70(__int64 result, int);
-__int64 GameRoutine_809ba0(float);
+__int64 GameRoutine_809ba0(__int64 a1, float a2);
 __int64 GameRoutine_809dc0(_QWORD, _QWORD, long double);
 __int64 GameRoutine_98f140(_QWORD, _QWORD);
 __int64 GameRoutine_a59220(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -258,11 +258,14 @@ void CharacterObservable_10cd4e0(__int64 a1)
   __int64 v5;
   __int64 v6;
   char* v7;
-  _QWORD v8[4];
+  struct {
+    _QWORD v8[4];
+    char gap32_[100];
+  } v8_;
 
   if (*(_BYTE*)(a1 + 416) == 1) {
-    v8[2] = v1;
-    v8[3] = v2;
+    v8_.v8[2] = v1;
+    v8_.v8[3] = v2;
     v3 = *(_QWORD*)(a1 + 32);
     if (v3 == 0 || *(_QWORD*)(v3 + 8) == -1) {
       v4 = nullptr;
@@ -270,7 +273,7 @@ void CharacterObservable_10cd4e0(__int64 a1)
     else {
       v4 = *(__int64**)(a1 + 40);
     }
-    CharacterSound_1095750_alt2((void*)((__int64)v8), v4[17],
+    CharacterSound_1095750_alt2((void*)((__int64)v8_.v8), v4[17],
                                 "SE_FS_<LD/MB>_<FootID>_<Ground>_<Arg>", "Run",
                                 0x1.0000000000000p+0f);
     v5 = v4[49];
@@ -289,7 +292,7 @@ void CharacterObservable_10cd4e0(__int64 a1)
       v7 = *(char**)(v5 + 11728);
     }
     if (v7 != nullptr) {
-      CharacterSound_1095750_alt2((void*)((__int64)v8), v4[17], v7, "Run",
+      CharacterSound_1095750_alt2((void*)((__int64)v8_.v8), v4[17], v7, "Run",
                                   0x1.0000000000000p+0f);
     }
   }
@@ -2051,6 +2054,7 @@ void game_character_CharacterObservable_CharacterObservable_lambda3_Invoke(
     int8x16_t v57;
     char gap112_[8];
     int v58;
+    char gap44_[32];
   } v56_;
   struct {
     int8x16_t v59;
@@ -5478,7 +5482,7 @@ void game_character_CharacterObservable_CharacterObservable_lambda20_Invoke(
   case 2:
   LABEL_10:
     if (game_ProcFadeView_instance_ != 0) {
-      GameRoutine_809ba0(*(float*)&a1);
+      GameRoutine_809ba0(game_ProcFadeView_instance_, *(float*)&a1);
     }
     return;
   case 1:
@@ -6040,11 +6044,13 @@ __int64 game_character_CharacterObservable_CharacterObservable_lambda28_Invoke(
   __int64 i;
   __int64 v33;
   __int64 v34;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 (**v35)();
     char v36;
     char gap9_[23];
     __int64 (***v37)();
+    char gap40_[160];
   } v35_;
 
   v2 = *(_QWORD*)(result + 8);
@@ -6187,7 +6193,8 @@ LABEL_37:
         if (v29 != 0) {
           v30 = *(_QWORD*)(v27 + 16);
           v31 = *(_QWORD*)(v29 + 8) == -1 || v30 == 0;
-          if (!v31 && (*(_WORD*)(v30 + 136) & 1) == 0) {
+          if (!v31 && ((void)*(volatile __int64*)(v29 + 8),
+                       (*(_WORD*)(v30 + 136) & 1) == 0)) {
             ProcInst_657a50(v30, 1);
           }
         }

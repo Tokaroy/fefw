@@ -106,9 +106,7 @@ void game_facility_anonymous_BreedingRideMenuItem_ACall_closure_Invoke(
     char gap20_[4];
     __int64 v7;
     int v8;
-  } v5_;
-  _QWORD** v9;
-  struct {
+    _QWORD** v9;
     _QWORD* v10;
     __int64 v11;
     __int64 v12;
@@ -118,7 +116,7 @@ void game_facility_anonymous_BreedingRideMenuItem_ACall_closure_Invoke(
     char gap92_[4];
     __int64 v16;
     int v17;
-  } v10_;
+  } v5_;
 
   v2 = *a2;
   v5_.v5[0] = 0;
@@ -126,46 +124,46 @@ void game_facility_anonymous_BreedingRideMenuItem_ACall_closure_Invoke(
   v5_.v7 = 0;
   v5_.v6 = -1;
   v5_.v8 = 0;
-  v10_.v11 = 0;
-  v10_.v12 = 0;
-  v10_.v13 = 0;
-  v10_.v14 = nullptr;
-  v10_.v15 = -1;
-  v10_.v16 = 0;
-  v10_.v17 = 0;
-  v9 = &v10_.v10;
-  v10_.v10 = nullptr;
+  v5_.v11 = 0;
+  v5_.v12 = 0;
+  v5_.v13 = 0;
+  v5_.v14 = nullptr;
+  v5_.v15 = -1;
+  v5_.v16 = 0;
+  v5_.v17 = 0;
+  v5_.v9 = &v5_.v10;
+  v5_.v10 = nullptr;
   GameRoutine_1953c40_alt1((__int64)v5_.v5);
   GameRoutine_1954030_alt1(v2, (__int64)v5_.v5);
   v5_.v8 = 0;
   v5_.v7 = 0;
-  if ((v10_.v12 & 1) != 0) {
-    *v10_.v14 = 0;
-    v10_.v13 = 0;
+  if ((v5_.v12 & 1) != 0) {
+    *v5_.v14 = 0;
+    v5_.v13 = 0;
   }
   else {
-    LOWORD(v10_.v12) = 0;
+    LOWORD(v5_.v12) = 0;
   }
-  GameRoutine_6e3b50_alt1((__int64)&v9, v10_.v10);
-  v10_.v10 = nullptr;
-  v10_.v11 = 0;
-  v9 = &v10_.v10;
-  if ((v10_.v12 & 1) != 0) {
-    v3 = v10_.v14;
-    if (v10_.v14 != nullptr) {
+  GameRoutine_6e3b50_alt1((__int64)&v5_.v9, v5_.v10);
+  v5_.v10 = nullptr;
+  v5_.v11 = 0;
+  v5_.v9 = &v5_.v10;
+  if ((v5_.v12 & 1) != 0) {
+    v3 = v5_.v14;
+    if (v5_.v14 != nullptr) {
       v4 = 128;
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
         v4 = 56;
       }
       nn_mem_StandardAllocator_Free_alt1(
-          *(_QWORD*)fw_memory_g_heap_manager_ptr + v4, (__int64)v10_.v14);
-      v3 = v10_.v10;
+          *(_QWORD*)fw_memory_g_heap_manager_ptr + v4, (__int64)v5_.v14);
+      v3 = v5_.v10;
     }
   }
   else {
     v3 = nullptr;
   }
-  GameRoutine_6e3b50_alt1((__int64)&v9, v3);
+  GameRoutine_6e3b50_alt1((__int64)&v5_.v9, v3);
 }
 
 __int64 game_facility_anonymous_BreedingRideMenuItem_ACall_closure0_Invoke(

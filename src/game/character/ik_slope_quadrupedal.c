@@ -92,25 +92,20 @@ void game_character_IKSlopeQuadrupedal_IKSlopeQuadrupedal(__int64 a1,
   struct {
     float32x4_t v39[4];
     unsigned __int8 v40;
-  } v39_;
-  struct {
     float32x4_t v41[3];
     __int64 v42;
     unsigned int v43;
     char gap188_[4];
     unsigned __int8 v44;
-  } v41_;
-  struct {
     float32x4_t v45[4];
     char v46;
-  } v45_;
-  struct {
     float32x4_t v47[3];
     __int64 v48;
     unsigned int v49;
     char gap348_[4];
     char v50;
-  } v47_;
+    char gap305_[55];
+  } v39_;
 
   *(_QWORD*)(a1 + 24) = a2;
   *(_DWORD*)(a1 + 32) = 0;
@@ -180,18 +175,18 @@ void game_character_IKSlopeQuadrupedal_IKSlopeQuadrupedal(__int64 a1,
       v15 -= 16;
     } while (v17 != *v14);
     v18 = *(_QWORD*)(*(_QWORD*)(v15 + 8) + 24LL);
-    game_109f820_alt1((void*)(v47_.v47), v18, "Jnt_L_Arm3");
-    if ((v47_.v50 & 1) == 0) {
-      game_109f820_alt1((void*)(v47_.v47), v18, "Jnt_L_Hand");
+    game_109f820_alt1((void*)(v39_.v47), v18, "Jnt_L_Arm3");
+    if ((v39_.v50 & 1) == 0) {
+      game_109f820_alt1((void*)(v39_.v47), v18, "Jnt_L_Hand");
     }
-    game_109f820_alt1((void*)(v45_.v45), v18, "Jnt_R_Arm3");
-    if ((v45_.v46 & 1) == 0) {
-      game_109f820_alt1((void*)(v45_.v45), v18, "Jnt_R_Hand");
+    game_109f820_alt1((void*)(v39_.v45), v18, "Jnt_R_Arm3");
+    if ((v39_.v46 & 1) == 0) {
+      game_109f820_alt1((void*)(v39_.v45), v18, "Jnt_R_Hand");
     }
-    game_109f820_alt1((void*)(v41_.v41), v18, "Jnt_L_Foot");
-    if ((v41_.v44 & 1) == 0) {
-      LANES128(v41_.v41[0]).n128_u8[0] = 0;
-      v41_.v44 = 0;
+    game_109f820_alt1((void*)(v39_.v41), v18, "Jnt_L_Foot");
+    if ((v39_.v44 & 1) == 0) {
+      LANES128(v39_.v41[0]).n128_u8[0] = 0;
+      v39_.v44 = 0;
     }
     game_109f820_alt1((void*)(v39_.v39), v18, "Jnt_R_Foot");
     v19 = v39_.v40;
@@ -199,18 +194,18 @@ void game_character_IKSlopeQuadrupedal_IKSlopeQuadrupedal(__int64 a1,
       LANES128(v39_.v39[0]).n128_u8[0] = 0;
       v39_.v40 = 0;
     }
-    if (v47_.v50 == 1 && (v45_.v46 & 1) != 0 && (v41_.v44 & v19) != 0) {
-      v20 = v47_.v49;
-      v21 = v45_.v45[3];
-      *(_QWORD*)(a1 + 112) = v47_.v48;
+    if (v39_.v50 == 1 && (v39_.v46 & 1) != 0 && (v39_.v44 & v19) != 0) {
+      v20 = v39_.v49;
+      v21 = v39_.v45[3];
+      *(_QWORD*)(a1 + 112) = v39_.v48;
       *(_QWORD*)(a1 + 128) = LANES128(v21).n128_u64[0];
       v22 = *(_OWORD*)(a1 + 112);
       v23 = *(_OWORD*)(a1 + 128);
       *((_QWORD*)&v22 + 1) = v20;
       *((_QWORD*)&v23 + 1) = LANES128(v21).n128_u32[2];
-      v24 = v41_.v43;
+      v24 = v39_.v43;
       v25 = v39_.v39[3];
-      *(_QWORD*)(a1 + 144) = v41_.v42;
+      *(_QWORD*)(a1 + 144) = v39_.v42;
       *(_QWORD*)(a1 + 160) = LANES128(v25).n128_u64[0];
       *(_OWORD*)(a1 + 112) = v22;
       *(_OWORD*)(a1 + 128) = v23;

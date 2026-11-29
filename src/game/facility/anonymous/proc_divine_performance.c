@@ -671,7 +671,7 @@ void game_facility_anonymous_ProcDivinePerformance_StartPerformance_closure_Invo
     __int64 v5;
   } v2_;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     char v6;
     unsigned __int64 v7;
     char gap9_[11];

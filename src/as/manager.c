@@ -576,9 +576,11 @@ __attribute__((swiftcall)) void Manager_628460(PSEUDO_X8 x8_, __int64 a1,
     __int64 v67;
     unsigned int v68;
   } v67_;
-  __int64 v69;
-  unsigned int v70;
-  char* v71;
+  struct {
+    __int64 v69;
+    unsigned int v70;
+    char* v71;
+  } v69_;
   _QWORD v72[3];
 
   v10 = a4 & 1;
@@ -587,12 +589,12 @@ __attribute__((swiftcall)) void Manager_628460(PSEUDO_X8 x8_, __int64 a1,
      (void*)((_QWORD*)a5));
     return;
   }
-  Manager_629480((void*)(&v69), a2);
-  if ((v69 & 1) != 0) {
-    v12 = v71;
+  Manager_629480((void*)(&v69_.v69), a2);
+  if ((v69_.v69 & 1) != 0) {
+    v12 = v69_.v71;
   }
   else {
-    v12 = (char*)&v69 + 1;
+    v12 = (char*)&v69_.v69 + 1;
   }
   v13 = strlen(v12);
   if (v13 >= 0xFFFFFFFFFFFFFFF7LL) {
@@ -621,15 +623,15 @@ __attribute__((swiftcall)) void Manager_628460(PSEUDO_X8 x8_, __int64 a1,
   }
   memmove(v15, v12, v14);
 LABEL_15:
-  v17 = v69;
+  v17 = v69_.v69;
   v15[v14] = 0;
-  if ((v17 & 1) != 0 && v71 != nullptr) {
+  if ((v17 & 1) != 0 && v69_.v71 != nullptr) {
     v18 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v18 = 56;
     }
     nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr + v18,
-                                  v71);
+                                  v69_.v71);
   }
   v65 = v72[0];
   v66 = ((char*)v72[2]);
@@ -639,13 +641,13 @@ LABEL_15:
   else {
     v19 = (char*)v72 + 1;
   }
-  Manager_629620_alt1((void*)(&v69), a1, v19);
-  if (v70 != 0x2000) {
-    v20 = (char*)&as_g_context_slots_alt1[2 * v70];
+  Manager_629620_alt1((void*)(&v69_.v69), a1, v19);
+  if (v69_.v70 != 0x2000) {
+    v20 = (char*)&as_g_context_slots_alt1[2 * v69_.v70];
     v21 = *((_QWORD*)v20 + 1);
     if (v21 != 0) {
       v22 = *(_QWORD*)v20;
-      if (*(_QWORD*)v20 == v69) {
+      if (*(_QWORD*)v20 == v69_.v69) {
         result = (_QWORD*)strcmp(a2, v21 + 184);
         if ((_DWORD)result == 0) {
           v23 = &fw_memory_g_heap_manager;

@@ -1083,6 +1083,7 @@ void game_ConvergeConst_Depository_Merge_lambda0_Invoke(__int64 a1, __int64 a2)
   struct {
     _BYTE v8[4];
     int v9;
+    char gap8_[84];
   } v8_;
 
   v4 = *(unsigned __int16*)(a2 + 4);
@@ -1152,12 +1153,15 @@ void game_ConvergeConst_Depository_Merge_lambda2_Invoke(__int64 a1,
   _QWORD* v3;
   unsigned int v4;
   char v5;
-  _BYTE v6[8];
+  struct {
+    _BYTE v6[8];
+    char gap8_[141];
+  } v6_;
 
   v3 = *(_QWORD**)(*(_QWORD*)(a1 + 8) + 24LL);
   v4 = RidePool_93cd60_alt1(v3, (__int64)a2);
   if ((v4 & 0x80000000) != 0) {
-    RidePool_93c6a0((void*)((__int64)v6), (__int64)v3, a2, 0, 1);
+    RidePool_93c6a0((void*)((__int64)v6_.v6), (__int64)v3, a2, 0, 1);
   }
   else {
     RidePool_93e420((void*)(&v5), (__int64)v3, v4, (__int64)a2);

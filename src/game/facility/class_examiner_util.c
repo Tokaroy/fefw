@@ -27,31 +27,34 @@ void game_facility_ClassExaminerUtil_AddRelayCallback_lambda1_Invoke(
   __int64 v4;
   __int64 v5;
   __int64 v6;
-  _BYTE v7[32];
-  _BYTE* v8;
-  __int64 v9;
-  __int64 v10;
+  struct {
+    _BYTE v7[32];
+    _BYTE* v8;
+    char gap40_[8];
+    __int64 v9;
+    __int64 v10;
+  } v7_;
   const char* v11;
 
   if (GameData_22478a0 == 1) {
-    v9 = v2;
-    v10 = v3;
+    v7_.v9 = v2;
+    v7_.v10 = v3;
     v4 = *a2;
     v11 = "MID_BtlMenu_BigUnitCantSpace_Message";
     v5 = game_menu_Dialog__CreateBind_game_menu_Dialog(v4, &v11);
     if (v5 != 0) {
-      v8 = nullptr;
-      GameRoutine_6680e0(v7, v5 + 1248);
-      if (v8 == v7) {
+      v7_.v8 = nullptr;
+      GameRoutine_6680e0(v7_.v7, v5 + 1248);
+      if (v7_.v8 == v7_.v7) {
         v6 = 32;
       }
       else {
-        if (v8 == nullptr) {
+        if (v7_.v8 == nullptr) {
           return;
         }
         v6 = 40;
       }
-      (*(void (**)(void*))(*(_QWORD*)v8 + v6))((void*)v8);
+      (*(void (**)(void*))(*(_QWORD*)v7_.v8 + v6))((void*)v7_.v8);
     }
   }
 }

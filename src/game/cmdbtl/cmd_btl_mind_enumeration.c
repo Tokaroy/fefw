@@ -1994,7 +1994,7 @@ __int64 CmdBtlMindEnumeration_ea5760(__int64 a1, char a2, __int64* a3, int a4)
   __int64 v29;
   __int64 v30;
   __int64 v31;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(16))) {
     int v33;
     char gap4_[4];
     __int64 v34;

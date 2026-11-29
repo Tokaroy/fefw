@@ -234,7 +234,7 @@ void game_gameui_157cff0(__int64* a1, const char* a2, int a3, char a4)
     __int64 v15[2];
     const char* v16;
   } v15_;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(16))) {
     char v17;
     char gap1_[3];
     __int64 v18;
@@ -331,7 +331,7 @@ void game_gameui_157d1a0(__int64* a1, const char* a2, int a3)
     __int64 v9[2];
     char* v10;
   } v9_;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(16))) {
     char v11;
     char gap1_[3];
     __int64 v12;

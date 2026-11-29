@@ -81,39 +81,45 @@ _QWORD* game_anonymous_VariableRegister_RegisterSystem_closure_Invoke(
     __int64 a1, unsigned __int8* a2)
 {
   __int64 v2;
-  __int64 v4;
-  __int64 v5;
+  struct {
+    __int64 v4;
+    __int64 v5;
+  } v4_;
 
   v2 = *(_QWORD*)(a1 + 8);
-  v5 = (__int64)*(&GameData_1f9caf8 + *a2);
-  v4 = game_HashString(v5, a2);
-  return GameVariable_827070(v2, 0, &v4, &GameData_21ed0a8, 0, 1);
+  v4_.v5 = (__int64)*(&GameData_1f9caf8 + *a2);
+  v4_.v4 = game_HashString(v4_.v5, a2);
+  return GameVariable_827070(v2, 0, &v4_.v4, &GameData_21ed0a8, 0, 1);
 }
 
 _QWORD* game_anonymous_VariableRegister_RegisterSystem_closure0_Invoke_830d20(
     __int64 a1, unsigned __int8* a2)
 {
   __int64 v2;
-  __int64 v4;
-  __int64 v5;
+  struct {
+    __int64 v4;
+    __int64 v5;
+  } v4_;
 
   v2 = *(_QWORD*)(a1 + 8);
-  v5 = game_hub_kPermitFlags[*a2];
-  v4 = game_HashString(v5, a2);
-  return GameVariable_827070(v2, 0xAu, &v4, &GameData_21ed0a8, 0, 1);
+  v4_.v5 = game_hub_kPermitFlags[*a2];
+  v4_.v4 = game_HashString(v4_.v5, a2);
+  return GameVariable_827070(v2, 0xAu, &v4_.v4, &GameData_21ed0a8, 0, 1);
 }
 
 _QWORD* game_anonymous_VariableRegister_RegisterSystem_closure1_Invoke(
     __int64 a1, unsigned __int8* a2)
 {
   __int64 v2;
-  __int64 v4;
-  __int64 v5;
+  struct {
+    __int64 v4;
+    __int64 v5;
+  } v4_;
 
   v2 = *(_QWORD*)(a1 + 8);
-  v5 = GameData_1f9cbe8[*a2];
-  v4 = game_HashString(v5, a2);
-  return GameVariable_827070(v2, 4u, &v4, &GameData_21ed0a8, 0, 1);
+  v4_.v5 = GameData_1f9cbe8[*a2];
+  v4_.v4 = game_HashString(v4_.v5, a2);
+  return GameVariable_827070(v2, 4u, &v4_.v4, &GameData_21ed0a8, 0, 1);
 }
 
 _QWORD* game_anonymous_VariableRegister_RegisterSystem_closure0_Invoke_831100(
@@ -2572,14 +2578,14 @@ __int64 VariableRegister_833460(__int64 result, __int64 a2, __int64 a3,
     __int64 v72;
     unsigned __int64 v73;
     char* v74;
+    __int64 v75;
+    __int64 v76;
   } v72_;
-  __int64 v75;
-  __int64 v76;
 
   v6 = a3 - 2;
   if (a3 >= 2) {
-    v75 = v4;
-    v76 = v5;
+    v72_.v75 = v4;
+    v72_.v76 = v5;
     v7 = v6 >> 1;
     v8 = a4;
     v9 = result;
@@ -2983,14 +2989,14 @@ __int64 VariableRegister_833860(__int64 result, __int64 a2, __int64 a3,
     __int64 v37;
     unsigned __int64 v38;
     char* v39;
+    __int64 v40;
+    __int64 v41;
   } v37_;
-  __int64 v40;
-  __int64 v41;
 
   v6 = a4 - 2;
   if (a4 >= 2) {
-    v40 = v4;
-    v41 = v5;
+    v37_.v40 = v4;
+    v37_.v41 = v5;
     v7 = v6 >> 1;
     v8 = result;
     v9 = (_QWORD*)(result + 24 * (v6 >> 1));

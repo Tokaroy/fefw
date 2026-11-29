@@ -284,7 +284,7 @@ void ShopMenuItem_Trade_1867b40(__int64 a1, __int64 a2)
   int v83;
   __int64 v84;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     int v87;
     unsigned __int64 v88;
     __int64 v89;

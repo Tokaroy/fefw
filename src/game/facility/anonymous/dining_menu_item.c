@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_143f2e0(_QWORD);
-__int64 GameRoutine_16ed000(void);
+__int64 GameRoutine_16ed000(_QWORD*);
 __int64 GameRoutine_16ed430(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_94eea0(_QWORD, _QWORD);
 __int64 game_HashString(_QWORD, _QWORD);
@@ -41,14 +41,16 @@ __int64 DiningMenuItem_Unknown55(__int64 a1)
   int v9;
   __int64 v10;
   char v11;
-  _QWORD v13[4];
-  _QWORD* v14;
+  struct {
+    _QWORD v13[4];
+    _QWORD* v14;
+  } v13_;
   __int64 v15;
 
-  GameRoutine_16ed000();
-  v2 = v13;
-  v13[0] = GameData_1faf778;
-  v14 = v13;
+  GameRoutine_16ed000(a1);
+  v2 = v13_.v13;
+  v13_.v13[0] = GameData_1faf778;
+  v13_.v14 = v13_.v13;
   v3 = *(_QWORD*)GameData_212c6c0[0];
   if (*(_QWORD*)GameData_212c6c0[0] == 0) {
     v11 = 0;
@@ -74,25 +76,25 @@ __int64 DiningMenuItem_Unknown55(__int64 a1)
       v5 += 368;
       if (v5 == v6) {
         v11 = 0;
-        v2 = v13;
+        v2 = v13_.v13;
         goto LABEL_18;
       }
     }
   }
-  v2 = v13;
+  v2 = v13_.v13;
   v10 = 32;
   v11 = 0;
   if (v5 == v6 || v5 == 0) {
     goto LABEL_18;
   }
   v15 = v5;
-  v11 = GameRoutine_94eea0(v13, &v15);
-  v2 = v14;
-  if (v14 == v13) {
+  v11 = GameRoutine_94eea0(v13_.v13, &v15);
+  v2 = v13_.v14;
+  if (v13_.v14 == v13_.v13) {
     v10 = 32;
     goto LABEL_18;
   }
-  if (v14 != nullptr) {
+  if (v13_.v14 != nullptr) {
     v10 = 40;
   LABEL_18:
     (*(void (**)(_QWORD*))(*v2 + v10))(v2);
@@ -132,6 +134,7 @@ __int64 DiningMenuItem_Unknown73(__int64 a1)
     char gap153_[3];
     int v18;
     int v19;
+    char gap156_[11];
   } v13_;
   struct {
     _QWORD v20[2];

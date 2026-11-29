@@ -3169,19 +3169,19 @@ __int64 fs_63cee0(__int64 a1, __int64 a2)
   __int64 result;
   __int64 v12;
   unsigned __int8* v13;
-  struct {
+  struct __attribute__((packed, aligned(8))) {
     __int64 v14;
     int v15;
     char v16;
+    __int16 v17;
+    char v18;
   } v14_;
-  __int16 v17;
-  char v18;
   _BYTE v19[4];
 
   v8 = COERCE_AS(__typeof__(v8), (unsigned long long)(a2));
   v14_.v14 = 0;
-  v17 = 0;
-  v18 = 0;
+  v14_.v17 = 0;
+  v14_.v18 = 0;
   v14_.v15 = -1;
   v14_.v16 = 32;
   if (**(_BYTE**)(a1 + 16) == 1) {
@@ -3442,20 +3442,20 @@ __int64 fs_63dab0(__int64 a1, __int64 a2, unsigned __int64 a3, __int64 a4)
   __int64 v13;
   __int64 result;
   unsigned __int8* v15;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     __int64 v16;
     int v17;
     char v18;
+    __int16 v19;
+    char v20;
   } v16_;
-  __int16 v19;
-  char v20;
   _BYTE v21[4];
 
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v16_.v16 = 0;
-  v19 = 0;
-  v20 = 0;
+  v16_.v19 = 0;
+  v16_.v20 = 0;
   v16_.v17 = -1;
   v16_.v18 = 32;
   if (**(_BYTE**)(a1 + 16) == 1) {
@@ -4137,19 +4137,19 @@ __int64 fs_63eef0(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
   struct __attribute__((packed, aligned(16))) {
     __int64 v16;
     int v17;
+    char v18;
+    __int16 v19;
+    char v20;
   } v16_;
-  char v18;
-  __int16 v19;
-  char v20;
   _BYTE v21[4];
 
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v16_.v16 = 0;
-  v19 = 0;
-  v20 = 0;
+  v16_.v19 = 0;
+  v16_.v20 = 0;
   v16_.v17 = -1;
-  v18 = 32;
+  v16_.v18 = 32;
   if (**(_BYTE**)(a1 + 16) == 1) {
     v7 = *(unsigned __int8***)a1;
     v8 = GameRoutine_638b90((char*)&v16_.v16, *(unsigned __int8***)a1, 311),

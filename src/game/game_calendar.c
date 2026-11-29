@@ -14,11 +14,11 @@ __int64 GameRoutine_660f80(_QWORD);
 __int64 GameRoutine_6680e0(_QWORD, _QWORD);
 __int64 GameRoutine_67ed20(_QWORD);
 __int64 GameRoutine_876a40(_QWORD, _QWORD);
-__int64 GameRoutine_88cee0(void);
+__int64 GameRoutine_88cee0(__int64);
 __int64 GameRoutine_a4dbe0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 ProcInst_657a50(_QWORD, _QWORD);
 __int64 SpotMgr_132ffa0(_QWORD);
-__int64 TransporterConst_89cc80(_QWORD);
+__int64 TransporterConst_89cc80(_QWORD, __int64);
 __int64 Tutorial_f9a740(_QWORD, _QWORD);
 __int64 __cxa_guard_acquire(_QWORD);
 __int64 __cxa_guard_release(_QWORD);
@@ -96,7 +96,7 @@ _QWORD* GameCalendar_12e0c20(_QWORD* result);
 __int64 GameCalendar_12e0d40(__int64 result);
 __int64
 GameCalendar_12e0da0_alt1(__int64 result) __asm__("GameCalendar_12e0da0");
-__int64 game_GameCalendar_ProcNotifyBirthday_Notify(__int64 a1);
+__int64 game_GameCalendar_ProcNotifyBirthday_Notify(__int64 a1, __int64 a2);
 __int64 game_GameCalendar_ProcNotifyBirthday_Notify_closure_Invoke(__int64 a1);
 __int64 game_GameCalendar_ProcNotify_Notify_closure0_Invoke(__int64 a1,
                                                             __int64* a2);
@@ -1810,7 +1810,7 @@ _QWORD* GameCalendar_12e0c20(_QWORD* result)
       if (game_GameModeData_instance_ != 0) {
         v9 = *(_QWORD*)(game_GameModeData_instance_ + 24);
         if (v9 != 0) {
-          v9 = GameRoutine_88cee0();
+          v9 = GameRoutine_88cee0((__int64)v9);
           if (v9 != 0) {
             v9 = game_gmap_SpotMgr_FindSpot(v9);
           }
@@ -2422,7 +2422,7 @@ void GameCalendar_12e0da0(__int64 a1)
   }
 }
 
-__int64 game_GameCalendar_ProcNotifyBirthday_Notify(__int64 a1)
+__int64 game_GameCalendar_ProcNotifyBirthday_Notify(__int64 a1, __int64 a2)
 {
   __int64 v2;
   int v3;
@@ -2449,32 +2449,41 @@ __int64 game_GameCalendar_ProcNotifyBirthday_Notify(__int64 a1)
   __int64 v25;
   __int64 v26;
   __int64 v27;
-  _QWORD v29[4];
-  _QWORD* v30;
-  _QWORD v31[4];
-  _QWORD* v32;
-  _QWORD v33[4];
-  _QWORD* v34;
-  _QWORD v35[2];
-  unsigned __int64 v36;
-  unsigned __int64 v37;
-  _QWORD* v38;
-  __int64 v39;
-  __int64 v40;
-  __int64 v41;
-  __int64 v42;
-  __int64 v43;
-  __int64 v44;
-  __int64 v45;
-  __int64 v46;
-  __int64 v47;
-  __int64 v48;
-  __int64 v49;
-  __int64 v50;
-  __int64 v51;
+  struct {
+    _QWORD v29[4];
+    _QWORD* v30;
+  } v29_;
+  struct {
+    _QWORD v31[4];
+    _QWORD* v32;
+  } v31_;
+  struct {
+    _QWORD v33[4];
+    _QWORD* v34;
+  } v33_;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    _QWORD v35[2];
+    unsigned __int64 v36;
+    unsigned __int64 v37;
+    _QWORD* v38;
+    __int64 v39;
+    __int64 v40;
+    __int64 v41;
+    __int64 v42;
+    __int64 v43;
+    __int64 v44;
+    __int64 v45;
+    __int64 v46;
+    __int64 v47;
+    __int64 v48;
+    __int64 v49;
+    __int64 v50;
+    __int64 v51;
+  } v35_;
 
   v2 = **(_QWORD**)(a1 + 152);
-  v3 = TransporterConst_89cc80(19);
+  v3 = TransporterConst_89cc80(19, a2);
   if (v2 != 0 && *(_QWORD*)(v2 + 272) != 0) {
     v4 = *(_QWORD*)(v2 + 24);
     if (*(_QWORD*)(v4 + 1472) == 0 || game_GameModeData_instance_ == 0) {
@@ -2493,13 +2502,13 @@ __int64 game_GameCalendar_ProcNotifyBirthday_Notify(__int64 a1)
     v10 = v6 <= 10000 * *v9 + 100 * v9[1] + v9[2];
     if (v3 >= 1 && v10) {
       v11 = GameRoutine_67ed20(v2);
-      v33[0] = GameData_20238a8;
-      v33[1] = a1;
-      v32 = v31;
-      v30 = v29;
-      v34 = v33;
-      v31[0] = GameData_2023928;
-      v29[0] = GameData_20239a8;
+      v33_.v33[0] = GameData_20238a8;
+      v33_.v33[1] = a1;
+      v31_.v32 = v31_.v31;
+      v29_.v30 = v29_.v29;
+      v33_.v34 = v33_.v33;
+      v31_.v31[0] = GameData_2023928;
+      v29_.v29[0] = GameData_20239a8;
       v12 = msg_MessageManager_instance__ptr[0];
       if (v11 != 0) {
         v13 = v11;
@@ -2509,59 +2518,59 @@ __int64 game_GameCalendar_ProcNotifyBirthday_Notify(__int64 a1)
       }
       GameRoutine_60a020(*msg_MessageManager_instance__ptr[0] + 14704, v13);
       v14 = *v12;
-      v39 = -1;
-      v40 = -1;
-      v41 = -1;
-      v42 = -1;
-      v43 = -1;
-      v44 = -1;
-      v45 = -1;
-      v46 = -1;
-      v47 = -1;
-      v48 = -1;
-      v49 = -1;
-      v50 = -1;
-      v35[0] = GameData_212e348 + 2;
-      v35[1] = 0xFFFF0001FFFF0000LL;
-      v36 = 0xFFFF0004FFFF0002LL;
-      v37 = 0xFFFF0006FFFF0005LL;
-      v51 = 8;
-      v38 = (_QWORD*)0xFFFF0008FFFF0007LL;
-      v35[0] =
-          GameRoutine_a4dbe0(v14, "MID_Reminder_BirthSend_Confirm", 0, v35);
-      v15 = GameRoutine_12e1990(a1, v35);
+      v35_.v39 = -1;
+      v35_.v40 = -1;
+      v35_.v41 = -1;
+      v35_.v42 = -1;
+      v35_.v43 = -1;
+      v35_.v44 = -1;
+      v35_.v45 = -1;
+      v35_.v46 = -1;
+      v35_.v47 = -1;
+      v35_.v48 = -1;
+      v35_.v49 = -1;
+      v35_.v50 = -1;
+      v35_.v35[0] = GameData_212e348 + 2;
+      v35_.v35[1] = 0xFFFF0001FFFF0000LL;
+      v35_.v36 = 0xFFFF0004FFFF0002LL;
+      v35_.v37 = 0xFFFF0006FFFF0005LL;
+      v35_.v51 = 8;
+      v35_.v38 = (_QWORD*)0xFFFF0008FFFF0007LL;
+      v35_.v35[0] = GameRoutine_a4dbe0(v14, "MID_Reminder_BirthSend_Confirm", 0,
+                                       v35_.v35);
+      v15 = GameRoutine_12e1990(a1, v35_.v35);
       v16 = (_QWORD*)fw_memory_g_heap_manager_ptr;
       v17 = fw_memory_HeapManager_Allocate(
           *(_QWORD*)fw_memory_g_heap_manager_ptr, 192, 16, 0);
-      GameRoutine_16477d0(v17, "MID_Sys_Yes", v33, v29);
+      GameRoutine_16477d0(v17, "MID_Sys_Yes", v33_.v33, v29_.v29);
       BasicMenuCursor_16e0c00(v15, v17);
       v18 = fw_memory_HeapManager_Allocate(*v16, 192, 16, 0);
-      GameRoutine_16477d0(v18, "MID_Sys_No", v31, v29);
+      GameRoutine_16477d0(v18, "MID_Sys_No", v31_.v31, v29_.v29);
       BasicMenuCursor_16e0c00(v15, v18);
-      if (v30 == v29) {
+      if (v29_.v30 == v29_.v29) {
         v19 = 32;
       }
       else {
-        if (v30 == nullptr) {
+        if (v29_.v30 == nullptr) {
           goto LABEL_32;
         }
         v19 = 40;
       }
-      (*(void (**)(_QWORD*))(*v30 + v19))(v30);
+      (*(void (**)(_QWORD*))(*v29_.v30 + v19))(v29_.v30);
     LABEL_32:
-      if (v32 == v31) {
+      if (v31_.v32 == v31_.v31) {
         v26 = 32;
       }
       else {
-        if (v32 == nullptr) {
+        if (v31_.v32 == nullptr) {
           goto LABEL_37;
         }
         v26 = 40;
       }
-      (*(void (**)(_QWORD*))(*v32 + v26))(v32);
+      (*(void (**)(_QWORD*))(*v31_.v32 + v26))(v31_.v32);
     LABEL_37:
-      v24 = v34;
-      if (v34 == v33) {
+      v24 = v33_.v34;
+      if (v33_.v34 == v33_.v33) {
       LABEL_38:
         v25 = 32;
         goto LABEL_39;
@@ -2586,31 +2595,31 @@ __int64 game_GameCalendar_ProcNotifyBirthday_Notify(__int64 a1)
   }
   GameRoutine_60a020(*msg_MessageManager_instance__ptr[0] + 14704, v22);
   v23 = *v21;
-  v39 = -1;
-  v40 = -1;
-  v41 = -1;
-  v42 = -1;
-  v43 = -1;
-  v44 = -1;
-  v45 = -1;
-  v46 = -1;
-  v47 = -1;
-  v48 = -1;
-  v49 = -1;
-  v50 = -1;
-  v35[0] = GameData_212e348 + 2;
-  v35[1] = 0xFFFF0001FFFF0000LL;
-  v36 = 0xFFFF0004FFFF0002LL;
-  v37 = 0xFFFF0006FFFF0005LL;
-  v51 = 8;
-  v38 = (_QWORD*)0xFFFF0008FFFF0007LL;
-  v35[0] = GameRoutine_a4dbe0(v23, "MID_Reminder_BirthSend_NotPresent_Message",
-                              0, v35);
-  v15 = GameRoutine_12e1990(a1, v35);
-  v38 = nullptr;
-  GameRoutine_6680e0(v35, v15 + 1248);
-  v24 = v38;
-  if (v38 == v35) {
+  v35_.v39 = -1;
+  v35_.v40 = -1;
+  v35_.v41 = -1;
+  v35_.v42 = -1;
+  v35_.v43 = -1;
+  v35_.v44 = -1;
+  v35_.v45 = -1;
+  v35_.v46 = -1;
+  v35_.v47 = -1;
+  v35_.v48 = -1;
+  v35_.v49 = -1;
+  v35_.v50 = -1;
+  v35_.v35[0] = GameData_212e348 + 2;
+  v35_.v35[1] = 0xFFFF0001FFFF0000LL;
+  v35_.v36 = 0xFFFF0004FFFF0002LL;
+  v35_.v37 = 0xFFFF0006FFFF0005LL;
+  v35_.v51 = 8;
+  v35_.v38 = (_QWORD*)0xFFFF0008FFFF0007LL;
+  v35_.v35[0] = GameRoutine_a4dbe0(
+      v23, "MID_Reminder_BirthSend_NotPresent_Message", 0, v35_.v35);
+  v15 = GameRoutine_12e1990(a1, v35_.v35);
+  v35_.v38 = nullptr;
+  GameRoutine_6680e0(v35_.v35, v15 + 1248);
+  v24 = v35_.v38;
+  if (v35_.v38 == v35_.v35) {
     goto LABEL_38;
   }
   goto LABEL_28;
@@ -2647,27 +2656,29 @@ __int64 game_GameCalendar_ProcNotify_Notify_closure0_Invoke(__int64 a1,
   __int64 v2;
   __int64 result;
   __int64 v4;
-  _BYTE v5[32];
-  _BYTE* v6;
+  struct {
+    _BYTE v5[32];
+    _BYTE* v6;
+  } v5_;
   const char* v7;
 
   v2 = *a2;
   v7 = "MID_Reminder_MiddleDay_Caution";
   result = game_menu_Dialog__CreateBind_game_menu_Dialog(v2, &v7);
   if (result != 0) {
-    v6 = nullptr;
-    GameRoutine_6680e0(v5, result + 1248);
-    result = (__int64)v6;
-    if (v6 == v5) {
+    v5_.v6 = nullptr;
+    GameRoutine_6680e0(v5_.v5, result + 1248);
+    result = (__int64)v5_.v6;
+    if (v5_.v6 == v5_.v5) {
       v4 = 32;
     }
     else {
-      if (v6 == nullptr) {
+      if (v5_.v6 == nullptr) {
         return result;
       }
       v4 = 40;
     }
-    return (*(__int64 (**)(void*))(*(_QWORD*)v6 + v4))((void*)v6);
+    return (*(__int64 (**)(void*))(*(_QWORD*)v5_.v6 + v4))((void*)v5_.v6);
   }
   return result;
 }

@@ -1,7 +1,9 @@
 #include "decomp/pseudo_helpers.h"
+#include "msg/tag_selector.h"
 
 #pragma GCC visibility push(hidden)
 
+extern __int64 (*GameData_210fe18[])();
 struct PseudoSret {
   _QWORD words[3];
 };
@@ -13,7 +15,7 @@ __int64 GameRoutine_156c5d0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_15e0640(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1605a10(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_16e0c00(_QWORD, _QWORD);
-__int64 GameRoutine_16e1a00(void);
+__int64 GameRoutine_16e1a00(unsigned __int64*);
 __int64 GameRoutine_18a30a0(_QWORD, _QWORD);
 __int64 GameRoutine_67ed20(_QWORD);
 __int64 GameRoutine_906c90(_QWORD, _QWORD);
@@ -173,10 +175,10 @@ void GameRoutine_16b5120(__int64);
 void GameRoutine_18ae960(_QWORD*, char);
 __int64 ClassChangeJobMenu_16b4cc0(__int64* a1);
 __int64 ClassChangeJobMenu_16b6cc0(_QWORD* a1);
-__int64 GameRoutine_6c3980_alt1(__int64 result,
-                                __int64) __asm__("GameRoutine_6c3980");
-void game_facility_ClassChangeJobMenu_CopyUnitAndPergeSkill(__int64 a1,
-                                                            __int64 a2);
+__int64 GameRoutine_6c3980_alt1(__int64 result, __int64, __int64, __int64,
+                                __int64, __int64) __asm__("GameRoutine_6c3980");
+void game_facility_ClassChangeJobMenu_CopyUnitAndPergeSkill(
+    __int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6);
 __attribute__((swiftcall)) void GameRoutine_fa73c0(PSEUDO_X8, __int64*,
                                                    _QWORD*);
 __int64 GameHr_189d910(__int64 result, __int64, int, int, int, char);
@@ -197,7 +199,7 @@ __int64
 ui_LayoutAccessor_FindPane_alt1(__int64*,
                                 __int64) __asm__("ui_LayoutAccessor_FindPane");
 bool GameRoutine_1468270();
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 extern __int64 (*msg_TagSelector_vtable[])();
 extern __int64* GameData_212d670[3];
 extern __int64 GameData_212d690;
@@ -209,8 +211,8 @@ void snd_Fade_Fade_10c830_alt1(__int64, float) __asm__("snd_Fade_Fade_10c830");
 void ClassChangeJobMenu_16b5120(__int64 a1);
 __int64 ClassChangeJobMenu_Unknown88(__int64* a1);
 
-void game_facility_ClassChangeJobMenu_CopyUnitAndPergeSkill(__int64 a1,
-                                                            __int64 a2)
+void game_facility_ClassChangeJobMenu_CopyUnitAndPergeSkill(
+    __int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
 {
   __int64 v3;
   _QWORD* v4;
@@ -227,7 +229,7 @@ void game_facility_ClassChangeJobMenu_CopyUnitAndPergeSkill(__int64 a1,
     __int64 v12;
   } v10_;
 
-  GameRoutine_6c3980_alt1(a1 + 1072, a2);
+  GameRoutine_6c3980_alt1(a1 + 1072, a2, a3, a4, a5, a6);
   v10_.v11 = nullptr;
   v10_.v12 = 0;
   v10_.v10 = nullptr;
@@ -1085,7 +1087,7 @@ void ClassChangeJobMenu_16b5120(__int64 a1)
       v15_.v33 = 8;
       v15_.v19 = -65529;
       v15_.v20 = -65528;
-      v6 = GameRoutine_a4dbe0(msg_MessageManager_instance_, v5, 0);
+      v6 = GameRoutine_a4dbe0(msg_MessageManager_instance_, v5, 0, &v15_.v15);
       if (v6 != nullptr) {
         v7 = (__int64)v6;
         v8 = ui_LayoutAccessor_FindTextBox_alt1(v3, (__int64)"T_Title");
@@ -1137,7 +1139,7 @@ LABEL_19:
     v15_.v33 = 8;
     v15_.v19 = -65529;
     v15_.v20 = -65528;
-    v12 = GameRoutine_a4dbe0(msg_MessageManager_instance_, v11, 0);
+    v12 = GameRoutine_a4dbe0(msg_MessageManager_instance_, v11, 0, &v15_.v15);
     if (v12 != nullptr) {
       v13 = (__int64)v12;
       v14 = ui_LayoutAccessor_FindTextBox_alt1(v10, (__int64)"T_Title");
@@ -1795,16 +1797,22 @@ __int64 ClassChangeJobMenu_Unknown100(__int64 a1)
   char* v50;
   __int64 v51;
   __int64 v52;
-  _QWORD v53[4];
-  _QWORD* v54;
+  struct {
+    _QWORD v53[4];
+    _QWORD* v54;
+    char gap40_[24];
+    __int64 v56;
+    __int64 v57;
+  } v53_;
   __int64 (*v55[2])();
-  __int64 v56;
-  __int64 v57;
   __int64 (**v58)();
-  const char* v59;
+  struct {
+    const char* v59;
+    char gap8_[16];
+    __int64 v61;
+    __int64 v62;
+  } v59_;
   __int64 (*v60[2])();
-  __int64 v61;
-  __int64 v62;
   __int64 (**v63)();
 
   v2 = *(_QWORD*)(a1 + 336);
@@ -1828,24 +1836,24 @@ __int64 ClassChangeJobMenu_Unknown100(__int64 a1)
   if (v7 != 2) {
     if (v7 == 1) {
       v8 = *(_QWORD*)(v3 + 1064);
-      v59 = "MID_ClassChangeMenu_Confirm";
+      v59_.v59 = "MID_ClassChangeMenu_Confirm";
       v60[0] = (__int64 (*)())GameData_208c128;
       v63 = v60;
       v55[0] = (__int64 (*)())GameData_208c1a8;
       v58 = v55;
-      v53[0] = GameData_208c1a8;
-      v54 = v53;
-      v9 = GameRoutine_13fa790(v3, &v59, v60, v55, v53);
-      if (v54 == v53) {
+      v53_.v53[0] = GameData_208c1a8;
+      v53_.v54 = v53_.v53;
+      v9 = GameRoutine_13fa790(v3, &v59_.v59, v60, v55, v53_.v53);
+      if (v53_.v54 == v53_.v53) {
         v10 = 32;
       }
       else {
-        if (v54 == nullptr) {
+        if (v53_.v54 == nullptr) {
           goto LABEL_17;
         }
         v10 = 40;
       }
-      (*(void (**)(__int64))(*v54 + v10))((__int64)v54);
+      (*(void (**)(__int64))(*v53_.v54 + v10))((__int64)v53_.v54);
     LABEL_17:
       if (v58 == v55) {
         v16 = 32;
@@ -1934,14 +1942,14 @@ __int64 ClassChangeJobMenu_Unknown100(__int64 a1)
           }
           GameRoutine_60a020(v9 + 1496, v45);
           v46 = GameData_208c228;
-          v56 = v6;
-          v57 = v40;
-          v61 = v6;
+          v53_.v56 = v6;
+          v53_.v57 = v40;
+          v59_.v61 = v6;
           v55[0] = (__int64 (*)())GameData_208c228;
           v55[1] = (__int64 (*)())v8;
           v47 = v9 + 1520;
           v58 = v55;
-          v62 = v40;
+          v59_.v62 = v40;
           v63 = v60;
           goto LABEL_99;
         }
@@ -1955,24 +1963,24 @@ __int64 ClassChangeJobMenu_Unknown100(__int64 a1)
   v8 = *(_QWORD*)(v3 + 1064);
   v12 = v3;
   v13 = game_Unit_GetJob(v8);
-  v59 = "MID_ClassRecycleMenu_Change_Confirm";
+  v59_.v59 = "MID_ClassRecycleMenu_Change_Confirm";
   v60[0] = (__int64 (*)())GameData_208c2a8;
-  v54 = v53;
+  v53_.v54 = v53_.v53;
   v63 = v60;
   v58 = v55;
   v55[0] = (__int64 (*)())GameData_208c328;
-  v53[0] = GameData_208c328;
-  v14 = GameRoutine_13fa790(v12, &v59, v60, v55, v53);
-  if (v54 == v53) {
+  v53_.v53[0] = GameData_208c328;
+  v14 = GameRoutine_13fa790(v12, &v59_.v59, v60, v55, v53_.v53);
+  if (v53_.v54 == v53_.v53) {
     v15 = 32;
   }
   else {
-    if (v54 == nullptr) {
+    if (v53_.v54 == nullptr) {
       goto LABEL_42;
     }
     v15 = 40;
   }
-  (*(void (**)(__int64))(*v54 + v15))((__int64)v54);
+  (*(void (**)(__int64))(*v53_.v54 + v15))((__int64)v53_.v54);
 LABEL_42:
   if (v58 == v55) {
     v21 = 32;
@@ -2110,14 +2118,14 @@ LABEL_62:
   }
   GameRoutine_60a020(v14 + 1496, v50);
   v46 = GameData_208c3a8;
-  v56 = v6;
-  v57 = v13;
-  v61 = v6;
+  v53_.v56 = v6;
+  v53_.v57 = v13;
+  v59_.v61 = v6;
   v55[0] = (__int64 (*)())GameData_208c3a8;
   v55[1] = (__int64 (*)())v8;
   v47 = v14 + 1520;
   v58 = v55;
-  v62 = v13;
+  v59_.v62 = v13;
   v63 = v60;
 LABEL_99:
   v60[0] = (__int64 (*)())v46;
@@ -2150,7 +2158,7 @@ __int64 ClassChangeJobMenu_16b6670(__int64 a1)
 {
   __int64 result;
 
-  result = GameRoutine_16e1a00();
+  result = GameRoutine_16e1a00((unsigned __int64*)a1);
   if ((_DWORD)result == 13) {
     *(_BYTE*)(a1 + 5528) = 1;
   }
@@ -2330,11 +2338,13 @@ __int64 ClassChangeJobMenu_16b6f70(__int64 a1)
   const char* v15;
   __int64 v16;
   const char* v17;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64* v18;
     __int64 v19;
     char gap32_[16];
     __int64** v20;
+    char gap40_[160];
   } v18_;
 
   v1 = a1;

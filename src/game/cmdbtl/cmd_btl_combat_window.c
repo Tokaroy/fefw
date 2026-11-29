@@ -1286,6 +1286,7 @@ void CmdBtlCombatWindow_17c2ec0(__int64 a1, char a2)
   struct {
     _QWORD v43[3];
     __int64 v44;
+    char gap32_[728];
   } v43_;
   int v45;
   int v46;
@@ -1983,6 +1984,7 @@ void CmdBtlCombatWindow_17c3cd0(__int64 a1, char a2)
   struct {
     _QWORD v21[3];
     __int64 v22;
+    char gap32_[728];
   } v21_;
 
   v2 = *(_QWORD*)(*GameData_212d448[0] + 8);

@@ -1526,7 +1526,10 @@ __int64* InstanceModel_Unknown4(__int64* result, _DWORD* a2, _QWORD* a3,
   __int64* v169;
   __int64 v170;
   int v171;
-  __int64 v172;
+  struct {
+    __int64 v172;
+    char gap8_[12];
+  } v172_;
   int v173;
   int v174;
   int v175;
@@ -2233,16 +2236,16 @@ __int64* InstanceModel_Unknown4(__int64* result, _DWORD* a2, _QWORD* a3,
               v175 = v34;
               v176_.v178 = v37;
               v176_.v179 = v39;
-              *((float*)&v172 + 1) = v35;
+              *((float*)&v172_.v172 + 1) = v35;
               v176_.v176 = GameData_211d4a8;
               v176_.v177 = (__int64)v8;
               v176_.v182 = &v176_.v176;
               v173 = 0;
               v174 = v39;
               v176_.v181 = v166;
-              LODWORD(v172) = LANES128(v8[2]).n128_u32[1];
+              LODWORD(v172_.v172) = LANES128(v8[2]).n128_u32[1];
               ElementRenderer_a74470_alt1((__int64)v176_.v183,
-                                          (__int64)&v176_.v176, &v172);
+                                          (__int64)&v176_.v176, &v172_.v172);
               if (v176_.v182 != &v176_.v176) {
                 v23 = v168;
                 if (v176_.v182 != nullptr) {

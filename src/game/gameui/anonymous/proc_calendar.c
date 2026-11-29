@@ -1,4 +1,5 @@
 #include "decomp/pseudo_helpers.h"
+#include "msg/tag_selector.h"
 
 #pragma GCC visibility push(hidden)
 
@@ -155,8 +156,6 @@ void nn_mem_StandardAllocator_Free_alt2(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
 void ProcCalendar_Unknown139(__int64 a1, __int64* a2);
 __attribute__((swiftcall)) void
-    GameRoutine_171aa40_alt1(PSEUDO_X8) __asm__("GameRoutine_171aa40");
-__attribute__((swiftcall)) void
 LayoutAccessor_1560070_alt2(PSEUDO_X8, __int64*,
                             const char*) __asm__("LayoutAccessor_1560070");
 __attribute__((swiftcall)) void
@@ -223,8 +222,8 @@ char* GameHr_12d9500(unsigned __int8*);
 char* GameHr_12d9a60(unsigned __int8*);
 char* GameHr_67ed20(_QWORD*);
 char* GameRoutine_60a020_alt1(char*, const char*) __asm__("GameRoutine_60a020");
-char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 char* game_util_Format_alt1(const char*, ...) __asm__("game_util_Format");
 float LayoutAccessor_15638b0_alt1(__int64*, const char*,
                                   char) __asm__("LayoutAccessor_15638b0");
@@ -245,9 +244,6 @@ void snd_Fade_Fade_10c830_alt1(__int64, float) __asm__("snd_Fade_Fade_10c830");
 __int64 ProcCalendar_Unknown112(__int16* a1);
 void ProcCalendar_1718a60(__int64 a1);
 __int64 ProcCalendar_171b110(__int64 result, char a2, char a3);
-__attribute__((swiftcall)) void
-GameRoutine_171aa40_alt2(PSEUDO_X8, unsigned __int64,
-                         __int64) __asm__("GameRoutine_171aa40");
 __int64 Alignment_56b600(__int64 result);
 __int64 ControlCreator_13633c0(__int64 result);
 __int64 GameHr_1562680_alt1(__int64 result, unsigned int*,
@@ -271,8 +267,8 @@ __int64 ui_LayoutAccessor_FindTextBox_alt2(__int64*, const char*) __asm__(
 __int64 ui_LayoutAccessor_SetPaneVisible_alt2(
     __int64 result, const char*,
     char) __asm__("ui_LayoutAccessor_SetPaneVisible");
-char* GameRoutine_a4dbe0_alt2(__int64, const char*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt2(__int64, const char*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 extern __int64 (*game_gameui_ScheduleMainQuest_vtable[])();
 extern __int64 (*game_gameui_ScheduleQuest_vtable[])();
 extern __int64 GameData_21ca000;
@@ -318,17 +314,18 @@ __int64 ProcCalendar_Unknown3(__int64 result)
   struct {
     __int64 v16;
     __int64 v17;
+    __int64 v18;
+    char gap24_[8];
+    __int64 v19;
+    __int64 v20;
   } v16_;
-  __int64 v18;
-  __int64 v19;
-  __int64 v20;
 
   if (*(_BYTE*)(result + 1082) != 1) {
     return result;
   }
-  v18 = v3;
-  v19 = v1;
-  v20 = v2;
+  v16_.v18 = v3;
+  v16_.v19 = v1;
+  v16_.v20 = v2;
   v4 = result;
   GameRoutine_1560070((void*)&v16_.v16, result + 848, "L_SelectDaily");
   result = v16_.v17;
@@ -671,7 +668,7 @@ void ProcCalendar_Unknown85(__int64 a1)
               v70_.v87 = 8;
               v70_.v88 = 0;
               v70_.v74 = 0xFFFF0008FFFF0007LL;
-              v26 = GameRoutine_a4dbe0_alt2(v25, v24, 0);
+              v26 = GameRoutine_a4dbe0_alt2(v25, v24, 0, &v70_.v70);
               if (v26 == nullptr) {
                 goto LABEL_51;
               }
@@ -866,8 +863,7 @@ LABEL_102:
       v61 = *v1;
       v62 = v60;
       if (v61 != 0) {
-        GameRoutine_171aa40_alt2((void*)((__int64*)&v70_.v70), v61,
-                                 (__int64)&v69);
+        GameRoutine_171aa40((void*)((__int64*)&v70_.v70), v61, (__int64)&v69);
       }
       if (atomic_fetch_add((atomic_ullong* volatile)(v62 + 8),
                            0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -997,9 +993,11 @@ __int64 ProcCalendar_Unknown112(__int16* a1)
   __int64 v29;
   __int64 v30;
   const char* v31;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v32;
     __int64 v33;
+    char gap16_[184];
   } v32_;
 
   v2 = GameData_212c6c0[0];
@@ -1432,8 +1430,11 @@ __int64 ProcCalendar_Unknown142(__int64 a1, char a2)
   __int16 v6;
   __int16 v7;
   __int64 v8;
-  __int64 v10;
-  int v11;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(4))) {
+    __int64 v10;
+    int v11;
+  } v10_;
 
   v2 = a1 + 176;
   if ((**(unsigned int (***)(__int64))(a1 + 176))(a1 + 176) == 0 &&
@@ -1459,13 +1460,13 @@ __int64 ProcCalendar_Unknown142(__int64 a1, char a2)
       (((unsigned __int8)v6 << 8) | (*(unsigned __int16*)(a1 + 1070) << 16) |
        (unsigned __int8)v7)) {
   LABEL_11:
-    LOWORD(v10) = *(_WORD*)(a1 + 1070);
-    WORD1(v10) = v6;
-    v11 = 0;
-    HIDWORD(v10) = (unsigned __int16)(v7 + 1);
-    Dir_70d7a0(&v10);
-    *(_QWORD*)(a1 + 1070) = v10;
-    *(_DWORD*)(a1 + 1078) = v11;
+    LOWORD(v10_.v10) = *(_WORD*)(a1 + 1070);
+    WORD1(v10_.v10) = v6;
+    v10_.v11 = 0;
+    HIDWORD(v10_.v10) = (unsigned __int16)(v7 + 1);
+    Dir_70d7a0(&v10_.v10);
+    *(_QWORD*)(a1 + 1070) = v10_.v10;
+    *(_DWORD*)(a1 + 1078) = v10_.v11;
     GameRoutine_171b820(a1, 0);
     return v5;
   }
@@ -1482,8 +1483,11 @@ __int64 ProcCalendar_Unknown143(__int64 a1, char a2)
   __int16 v6;
   __int16 v7;
   __int64 v8;
-  __int64 v10;
-  int v11;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(4))) {
+    __int64 v10;
+    int v11;
+  } v10_;
 
   v2 = a1 + 176;
   if ((**(unsigned int (***)(__int64))(a1 + 176))(a1 + 176) == 0 &&
@@ -1509,13 +1513,13 @@ __int64 ProcCalendar_Unknown143(__int64 a1, char a2)
       (((unsigned __int8)v6 << 8) | (*(unsigned __int16*)(a1 + 1070) << 16) |
        (unsigned __int8)v7)) {
   LABEL_11:
-    LOWORD(v10) = *(_WORD*)(a1 + 1070);
-    WORD1(v10) = v6;
-    v11 = 0;
-    HIDWORD(v10) = (unsigned __int16)(v7 - 1);
-    Dir_70d7a0(&v10);
-    *(_QWORD*)(a1 + 1070) = v10;
-    *(_DWORD*)(a1 + 1078) = v11;
+    LOWORD(v10_.v10) = *(_WORD*)(a1 + 1070);
+    WORD1(v10_.v10) = v6;
+    v10_.v11 = 0;
+    HIDWORD(v10_.v10) = (unsigned __int16)(v7 - 1);
+    Dir_70d7a0(&v10_.v10);
+    *(_QWORD*)(a1 + 1070) = v10_.v10;
+    *(_DWORD*)(a1 + 1078) = v10_.v11;
     GameRoutine_171b820(a1, 1);
     return v5;
   }
@@ -2451,7 +2455,7 @@ LABEL_212:
     v227_.v230 = (int*)0xFFFF0006FFFF0005LL;
     v227_.v244 = 8;
     v227_.v231 = (__int64**)0xFFFF0008FFFF0007LL;
-    v132 = GameRoutine_a4dbe0_alt2(v131, v130, 0);
+    v132 = GameRoutine_a4dbe0_alt2(v131, v130, 0, &v227_.v227);
     if (v132 != nullptr) {
       v133 = (__int64)v132;
       v134 = ui_LayoutAccessor_FindTextBox_alt2(v223, "L_Temple00/T_Txt");
@@ -2473,7 +2477,8 @@ LABEL_212:
   v137 = *v223;
   v138 = v136;
   if (*v223 != 0) {
-    GameRoutine_171aa40_alt1((void*)((__int64*)&v227_.v227));
+    GameRoutine_171aa40((void*)((__int64*)&v227_.v227), v137,
+                        (_QWORD)&v224_.v224);
   }
   if (atomic_fetch_add((atomic_ullong* volatile)(v138 + 8),
                        0xFFFFFFFFFFFFFFFFLL) == 0) {

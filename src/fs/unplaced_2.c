@@ -1224,18 +1224,18 @@ __int64 fs_638a60(__int64 a1, char a2)
   __int64 result;
   __int64 v8;
   unsigned __int8* v10;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     __int64 v11;
     int v12;
     char v13;
+    __int16 v14;
+    char v15;
   } v11_;
-  __int16 v14;
-  char v15;
   unsigned __int128 v16;
 
   v11_.v11 = 0;
-  v14 = 0;
-  v15 = 0;
+  v11_.v14 = 0;
+  v11_.v15 = 0;
   v11_.v12 = -1;
   v11_.v13 = 32;
   if ((**(_BYTE**)(a1 + 16) & 1) == 0) {

@@ -102,7 +102,7 @@ void CmdbtlUnitSelectMenu_1637cf0(__int64 a1)
     __int64 v11;
   } v10_;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     _QWORD v12[2];
     char v13;
     char gap11_[3];

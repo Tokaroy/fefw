@@ -1100,7 +1100,7 @@ void ProcClassExaminerScene_146dd50()
   _QWORD* v0;
   __int64 v1;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     unsigned __int8 v2;
     unsigned __int64 v3;
     _BYTE v4[15];
@@ -2020,7 +2020,7 @@ void game_facility_anonymous_ProcClassExaminerScene_OnBeginTrialScene_closure0_I
   __int64 v7;
   __int64 v8;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     char v9;
     __int64 v10;
     _BYTE v11[15];
@@ -2466,7 +2466,7 @@ void game_facility_anonymous_ProcClassExaminerScene_ChangeJobSelectCharacterAppe
   __int64 v62;
   __int64 v63;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     _QWORD v64[2];
     char* v65;
     __int64 (**v66)();

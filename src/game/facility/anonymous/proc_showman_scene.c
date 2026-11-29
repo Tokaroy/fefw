@@ -368,7 +368,7 @@ void ProcShowmanScene_StartFade()
   __int64 v0;
   __int64 v1;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     _BYTE v2[16];
     char v3;
     unsigned __int64 v4;

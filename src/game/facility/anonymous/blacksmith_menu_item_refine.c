@@ -409,7 +409,7 @@ __int64 BlacksmithMenuItem_Refine_Unknown83(__int64 a1, __int64 a2)
   __int64 v44;
   __int64 v46;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     int v47;
     unsigned __int64 v48;
     __int64 v49;

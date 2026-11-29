@@ -55,7 +55,7 @@ __int64 NamingRideMenuItem_Unknown25(__int64 a1)
     unsigned __int64 v25;
     char* v26;
   } v24_;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     _QWORD v27[2];
     __int64 v28;
     __int64 v29;

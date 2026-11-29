@@ -554,7 +554,7 @@ void game_cutscene_180db80(__int64* a1, __int64 a2, unsigned __int8* a3)
     char* v482;
   } v481_;
   // One object in the original frame, reused as a std::function.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(16))) {
     __int64 v437;
     unsigned __int64 v438;
     char* v439;

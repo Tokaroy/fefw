@@ -30385,7 +30385,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 734570,1104,verified,src/math/matrix.cpp,_ZN4nerd14linear_algebraplIffLl9ELl9ENS0_11LMatrixType5DenseILb1EEES4_EEDaRKNS0_7LMatrixIT_XT1_EXT2_ET3_EERKNS5_IT0_XT1_EXT2_ET4_EE
 7349c0,624,verified,src/nn/unnamed/s005_0.c,SdkHr_7349c0
 734c60,472,verified,src/nn/unnamed/s005_0.c,SdkHr_734c60
-734e60,1268,verified,src/math/unplaced_11.c,math_734e60
+734e60,1260,verified,src/math/unplaced_11.c,math_734e60
 735c60,864,verified,src/math/unplaced_16.c,math_735c60
 735fc0,356,verified,src/nerd/gyro_pointing/gyro_pointing_state_detector.cpp,_ZN4nerd13gyro_pointing25GyroPointingStateDetectorC2ENS_4Unit12BaseQuantityIfNSt3__15ratioILln2ELl1EEEJNS5_ILl1ELl1EEENS5_ILl0ELl1EEES6_S8_EEENS3_IfS8_JS8_S8_NS5_ILln1ELl1EEES8_EEE
 736170,248,verified,src/nerd/gyro_pointing/gyro_pointing_state_detector.cpp,_ZN4nerd13gyro_pointing25GyroPointingStateDetector9AddSampleERKNS0_7ImuDataE
@@ -34751,8 +34751,11 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 853d90,144,verified,src/compiler-rt-18.1.8/lib/builtins/comparetf2.c,__netf2
 853e30,124,verified,src/compiler-rt-18.1.8/lib/builtins/comparetf2.c,__gttf2
 853ec0,76,verified,src/compiler-rt-18.1.8/lib/builtins/comparetf2.c,__unordtf2
+853f10,1196,verified,src/compiler-rt-18.1.8/lib/builtins/divtf3.c,__divtf3
 854560,164,verified,src/compiler-rt-18.1.8/lib/builtins/extenddftf2.c,__extenddftf2
 854610,88,verified,src/compiler-rt-18.1.8/lib/builtins/extendsftf2.c,__extendsftf2
+8546b0,132,verified,src/compiler-rt-18.1.8/lib/builtins/fixtfdi.c,__fixtfdi
+854740,68,verified,src/compiler-rt-18.1.8/lib/builtins/fixtfsi.c,__fixtfsi
 8547d0,120,verified,src/compiler-rt-18.1.8/lib/builtins/fixunstfsi.c,__fixunstfsi
 854850,96,verified,src/compiler-rt-18.1.8/lib/builtins/floatditf.c,__floatditf
 8548b0,100,verified,src/compiler-rt-18.1.8/lib/builtins/floatsitf.c,__floatsitf

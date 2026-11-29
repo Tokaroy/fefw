@@ -1312,7 +1312,7 @@ void SceneCameraWorkUpdater_14531a0(__int64 a1, __int64 a2)
   float v55;
   float32x4_t v56;
   float32x4_t v57;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     float32x4_t v58;
     char gap16_[8];
     float32x4_t v60;

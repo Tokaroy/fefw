@@ -420,7 +420,7 @@ __int64 game_facility_16b3920(__int64 a1, char a2)
   bool v13;
   __int64 v14;
   int v15;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     _QWORD v17[11];
     char gap88_[4];
     int v18;

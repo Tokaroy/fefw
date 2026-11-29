@@ -48,7 +48,7 @@ __int64 GameRoutine_1347b30(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1536e70(_QWORD);
 __int64 SpotMgr_1334160(_QWORD, _QWORD);
 __int64 TelopParts_17cc7d0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 TroopMgr_13485a0(void);
+__int64 TroopMgr_13485a0(__int64);
 __int64 game_VariableManager_SetFlag(_QWORD, _QWORD);
 __int64 game_gmap_SpotMgr_GetCurrentSpot(_QWORD, _QWORD);
 extern _UNKNOWN GameData_1aa2459;
@@ -1351,7 +1351,7 @@ __int64 BladeResonance_14b7d00(__int64 result)
         if (**(_QWORD**)v8 == v4) {
           v10 = *(_QWORD*)(*(_QWORD*)v8 + 96LL);
           if (v10 != 0 && *(_BYTE*)(v10 + 32) == 1) {
-            TroopMgr_13485a0();
+            TroopMgr_13485a0(*(_QWORD*)v8);
             break;
           }
         }

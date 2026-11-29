@@ -32,7 +32,7 @@ __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
 __int64 ui_LayoutAccessor_SetPaneVisible(__int64 result, __int64, char);
 bool GameRoutine_8f9870(__int64);
 char* GameRoutine_19bb850(_QWORD*);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 extern _UNKNOWN GameData_1abbaec;
 extern _UNKNOWN GameData_1af6361;
 extern __int64* GameData_212d670[3];
@@ -2876,10 +2876,11 @@ __int64 game_anonymous_19bccb0(__int64 result, unsigned int a2, __int64* a3)
     __int64 v122;
     __int64 v123;
     __int64 v124;
+    char gap144_[112];
+    char v125[4];
+    char v126[16];
+    char v127[212];
   } v106_;
-  char v125[4];
-  char v126[16];
-  char v127[212];
 
   if (*a3 == 0) {
     return result;
@@ -2915,7 +2916,7 @@ __int64 game_anonymous_19bccb0(__int64 result, unsigned int a2, __int64* a3)
   v106_.v106 = (unsigned __int64*)(GameData_212e348 + 2);
   v106_.v107 = 0xFFFF0001FFFF0000LL;
   v106_.v124 = 8;
-  v9 = GameRoutine_a4dbe0(v7, "MID_AfterEp_Scout", 0);
+  v9 = GameRoutine_a4dbe0(v7, "MID_AfterEp_Scout", 0, &v106_.v106);
   if (v9 != nullptr) {
     v10 = (__int64)v9;
     v11 = a2 != 0 ? "T_Scout01" : "T_Scout00";
@@ -2944,7 +2945,7 @@ __int64 game_anonymous_19bccb0(__int64 result, unsigned int a2, __int64* a3)
   v106_.v106 = v8;
   v106_.v107 = 0xFFFF0001FFFF0000LL;
   v106_.v124 = 8;
-  v14 = GameRoutine_a4dbe0(v13, "MID_AfterEp_Battle", 0);
+  v14 = GameRoutine_a4dbe0(v13, "MID_AfterEp_Battle", 0, &v106_.v106);
   if (v14 != nullptr) {
     v15 = (__int64)v14;
     v16 = a2 != 0 ? "T_Btl_00" : "T_Btl";
@@ -2975,7 +2976,7 @@ __int64 game_anonymous_19bccb0(__int64 result, unsigned int a2, __int64* a3)
   v106_.v124 = 8;
   v106_.v110 = -65529;
   v106_.v111 = -65528;
-  v21 = GameRoutine_a4dbe0(v19, "MID_AfterEp_CmdBtl", 0);
+  v21 = GameRoutine_a4dbe0(v19, "MID_AfterEp_CmdBtl", 0, &v106_.v106);
   if (v21 != nullptr) {
     v22 = (__int64)v21;
     v23 = a2 != 0 ? "T_CmdBtl_00" : "T_CmdBtl";
@@ -3018,7 +3019,7 @@ __int64 game_anonymous_19bccb0(__int64 result, unsigned int a2, __int64* a3)
     v106_.v124 = 8;
     v106_.v110 = -65529;
     v106_.v111 = -65528;
-    v25 = GameRoutine_a4dbe0(v30, v29, 0);
+    v25 = GameRoutine_a4dbe0(v30, v29, 0, &v106_.v106);
   }
   if (v26 != nullptr) {
     v31 = (__int64)v25;
@@ -3066,7 +3067,7 @@ __int64 game_anonymous_19bccb0(__int64 result, unsigned int a2, __int64* a3)
   v106_.v107 = 0xFFFF0001FFFF0000LL;
   v106_.v108 = 0xFFFF0004FFFF0002LL;
   v106_.v109 = 0xFFFF0006FFFF0005LL;
-  v37 = GameRoutine_a4dbe0(v36, "MID_AfterEp_Count", 0);
+  v37 = GameRoutine_a4dbe0(v36, "MID_AfterEp_Count", 0, &v106_.v106);
   ProcAfterEpisodeSeq_19bd810((__int64)v4, a2, "T_NumScout", (__int64)v37);
   GameHr_a51e10(*v18 + 14704, 0, *((_DWORD*)a3 + 19), 0);
   v38 = *v18;
@@ -3089,7 +3090,7 @@ __int64 game_anonymous_19bccb0(__int64 result, unsigned int a2, __int64* a3)
   v106_.v107 = 0xFFFF0001FFFF0000LL;
   v106_.v108 = 0xFFFF0004FFFF0002LL;
   v106_.v109 = 0xFFFF0006FFFF0005LL;
-  v39 = GameRoutine_a4dbe0(v38, "MID_AfterEp_BattleCount", 0);
+  v39 = GameRoutine_a4dbe0(v38, "MID_AfterEp_BattleCount", 0, &v106_.v106);
   ProcAfterEpisodeSeq_19bd810((__int64)v4, a2, "T_NumBtl", (__int64)v39);
   GameHr_a51e10(*v18 + 14704, 0, *((_DWORD*)a3 + 20), 0);
   v40 = *v18;
@@ -3112,7 +3113,7 @@ __int64 game_anonymous_19bccb0(__int64 result, unsigned int a2, __int64* a3)
   v106_.v107 = 0xFFFF0001FFFF0000LL;
   v106_.v108 = 0xFFFF0004FFFF0002LL;
   v106_.v109 = 0xFFFF0006FFFF0005LL;
-  v41 = GameRoutine_a4dbe0(v40, "MID_AfterEp_KillCount", 0);
+  v41 = GameRoutine_a4dbe0(v40, "MID_AfterEp_KillCount", 0, &v106_.v106);
   ProcAfterEpisodeSeq_19bd810((__int64)v4, a2, "T_NumWin", (__int64)v41);
   GameHr_a51e10(*v18 + 14704, 0, *((_DWORD*)a3 + 21), 0);
   v42 = *v18;
@@ -3135,7 +3136,7 @@ __int64 game_anonymous_19bccb0(__int64 result, unsigned int a2, __int64* a3)
   v106_.v107 = 0xFFFF0001FFFF0000LL;
   v106_.v108 = 0xFFFF0004FFFF0002LL;
   v106_.v109 = 0xFFFF0006FFFF0005LL;
-  v43 = GameRoutine_a4dbe0(v42, "MID_AfterEp_Count", 0);
+  v43 = GameRoutine_a4dbe0(v42, "MID_AfterEp_Count", 0, &v106_.v106);
   ProcAfterEpisodeSeq_19bd810((__int64)v4, a2, "T_NumCmdBtl", (__int64)v43);
   if (a2 != 0) {
     v44 = "N_Scout01";
@@ -3337,8 +3338,8 @@ LABEL_88:
             v80 = (unsigned __int8*)GameRoutine_714e40();
             if (v80[32] != 0) {
               GameHr_179c320((__int64)&v106_.v106, v80);
-              game_191b920(*v65, v125, v127);
-              game_191ba20(*v65, v126);
+              game_191b920(*v65, v106_.v125, v106_.v127);
+              game_191ba20(*v65, v106_.v126);
               TrickEntity_7d1480((__int64)&v106_.v106);
             }
           }

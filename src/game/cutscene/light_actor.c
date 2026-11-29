@@ -1368,7 +1368,7 @@ __int64 LightActor_Unknown4(float32x4_t* a1, double a2, float a3)
   float32x4_t v161;
   float v162;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     __int64 v163;
     float v164;
     float v165;

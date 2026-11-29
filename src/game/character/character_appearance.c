@@ -1555,6 +1555,7 @@ __int64 CharacterAppearance_10743e0(__int64 a1)
   struct {
     _BYTE v42[8];
     unsigned int v43;
+    char gapC_[12];
   } v42_;
 
   v1 = *(unsigned __int8*)(a1 + 472);
@@ -1761,8 +1762,10 @@ __int64 game_character_CharacterAppearance_LoadAsync(__int64 a1)
   _QWORD* v28;
   _QWORD* v29;
   _QWORD* v30;
-  _QWORD v31[4];
-  _QWORD* v32;
+  struct {
+    _QWORD v31[4];
+    _QWORD* v32;
+  } v31_;
 
   v2 = (_QWORD*)fw_memory_g_heap_manager_ptr;
   v3 = (_QWORD*)fw_memory_HeapManager_Allocate(
@@ -1824,19 +1827,19 @@ __int64 game_character_CharacterAppearance_LoadAsync(__int64 a1)
   atomic_store(v11, v12);
   v14[1] = v6;
   *((_DWORD*)v14 + 4) = v11;
-  v31[0] = GameData_2006540;
-  v31[1] = 17;
-  v32 = v31;
-  v31[2] = v27;
-  fw_world_SwapCallables(v31, v14 + 4);
-  if (v32 == v31) {
+  v31_.v31[0] = GameData_2006540;
+  v31_.v31[1] = 17;
+  v31_.v32 = v31_.v31;
+  v31_.v31[2] = v27;
+  fw_world_SwapCallables(v31_.v31, v14 + 4);
+  if (v31_.v32 == v31_.v31) {
     v17 = 32;
     goto LABEL_13;
   }
-  if (v32 != nullptr) {
+  if (v31_.v32 != nullptr) {
     v17 = 40;
   LABEL_13:
-    (*(void (**)(__int64))(*v32 + v17))((__int64)v32);
+    (*(void (**)(__int64))(*v31_.v32 + v17))((__int64)v31_.v32);
   }
   fw_world_JobQueue_Submit(*(_QWORD*)(v6 + 16), v11);
   fw_world_JobContext_Wait(*v4, v11);
@@ -2717,15 +2720,18 @@ __int64 game_character_CharacterAppearance_LoadAsync_lambda0_Invoke(
   __int64 v24;
   __int64 v25;
   atomic_uint* v26;
-  _QWORD v27[4];
-  _QWORD* v28;
-  __int64 v29;
-  __int64 v30;
+  struct {
+    _QWORD v27[4];
+    _QWORD* v28;
+    char gap40_[8];
+    __int64 v29;
+    __int64 v30;
+  } v27_;
 
   v5 = *(_DWORD*)(result + 8);
   if (v5 >= 1) {
-    v29 = v3;
-    v30 = v4;
+    v27_.v29 = v3;
+    v27_.v30 = v4;
     v6 = result;
     v26 = a3;
     v7 = v5 / (int)((((*(_QWORD*)(*(_QWORD*)GameData_21323e8[0] + 2088LL) -
@@ -2777,28 +2783,28 @@ __int64 game_character_CharacterAppearance_LoadAsync_lambda0_Invoke(
       if (v19 == 0) {
         goto LABEL_15;
       }
-      v28 = nullptr;
-      v20 = GameRoutine_1075d50(v17 + 176, v27);
-      if (v28 == v27) {
+      v27_.v28 = nullptr;
+      v20 = GameRoutine_1075d50(v17 + 176, v27_.v27);
+      if (v27_.v28 == v27_.v27) {
         v21 = 32;
       }
       else {
-        if (v28 == nullptr) {
+        if (v27_.v28 == nullptr) {
           goto LABEL_25;
         }
         v21 = 40;
       }
-      (*(void (**)(void*))(*v28 + v21))(v28);
+      (*(void (**)(void*))(*v27_.v28 + v21))(v27_.v28);
     LABEL_25:
       if ((v20 & 1) != 0) {
-        v27[0] = GameData_20065c0;
-        v27[1] = v14 + v16 + 176;
-        v22 = v27;
+        v27_.v27[0] = GameData_20065c0;
+        v27_.v27[1] = v14 + v16 + 176;
+        v22 = v27_.v27;
       }
       else {
         v22 = nullptr;
       }
-      v28 = v22;
+      v27_.v28 = v22;
       v23 = *(_QWORD*)v15[1] + v13;
       result = *(_QWORD*)(v23 + 32);
       *(_QWORD*)(v23 + 32) = 0;
@@ -2813,26 +2819,26 @@ __int64 game_character_CharacterAppearance_LoadAsync_lambda0_Invoke(
       }
       result = (*(__int64 (**)(void*))(*(_QWORD*)result + v24))((void*)result);
     LABEL_33:
-      if (v28 != nullptr) {
-        if (v28 != v27) {
-          *(_QWORD*)(v23 + 32) = v28;
+      if (v27_.v28 != nullptr) {
+        if (v27_.v28 != v27_.v27) {
+          *(_QWORD*)(v23 + 32) = v27_.v28;
           goto LABEL_15;
         }
         *(_QWORD*)(v23 + 32) = v23;
-        (*(void (**)(_QWORD*, __int64))(*v28 + 24LL))(v28, v23);
+        (*(void (**)(_QWORD*, __int64))(*v27_.v28 + 24LL))(v27_.v28, v23);
       }
       else {
         *(_QWORD*)(v23 + 32) = 0;
       }
-      result = (__int64)v28;
-      if (v28 == v27) {
+      result = (__int64)v27_.v28;
+      if (v27_.v28 == v27_.v27) {
         v25 = 32;
         goto LABEL_41;
       }
-      if (v28 != nullptr) {
+      if (v27_.v28 != nullptr) {
         v25 = 40;
       LABEL_41:
-        result = (*(__int64 (**)(void*))(*v28 + v25))(v28);
+        result = (*(__int64 (**)(void*))(*v27_.v28 + v25))(v27_.v28);
       }
     LABEL_15:
       ++v11;

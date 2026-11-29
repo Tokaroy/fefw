@@ -96,8 +96,8 @@ __int64 ui_LayoutAccessor_FindPane_alt1(__int64*, const char*) __asm__(
     "ui_LayoutAccessor_FindPane");
 __int64 ui_LayoutAccessor_FindTextBox_alt1(__int64*, const char*) __asm__(
     "ui_LayoutAccessor_FindTextBox");
-char* GameRoutine_a4dbe0_alt1(__int64, const char*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, const char*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 char* game_util_Format_alt1(const char*, ...) __asm__("game_util_Format");
 double ui_LayoutAccessor_GetTranslate(__int64*);
 extern _UNKNOWN* GameData_212da30;
@@ -482,7 +482,8 @@ __int64 GmapBanquetMenu_Unknown39(__int64 a1)
     v75_.v93 = 8;
     v75_.v79 = -65529;
     v75_.v80 = -65528;
-    v23 = GameRoutine_a4dbe0_alt1(v21, "MID_BanquetMenu_Required", 0),
+    v23 =
+        GameRoutine_a4dbe0_alt1(v21, "MID_BanquetMenu_Required", 0, &v75_.v75),
     v30 = COERCE_AS(__typeof__(v30), PSEUDO_REGISTER(float, "s1", "=w")),
     v32 = COERCE_AS(__typeof__(v32), PSEUDO_REGISTER(float, "s2", "=w"));
     if (v23 != nullptr) {
@@ -574,7 +575,8 @@ __int64 GmapBanquetMenu_Unknown39(__int64 a1)
       v75_.v93 = 8;
       v75_.v79 = -65529;
       v75_.v80 = -65528;
-      v37 = GameRoutine_a4dbe0_alt1(v36, "MID_BanquetMenu_Optional", 0),
+      v37 = GameRoutine_a4dbe0_alt1(v36, "MID_BanquetMenu_Optional", 0,
+                                    &v75_.v75),
       v30 = COERCE_AS(__typeof__(v30), PSEUDO_REGISTER(float, "s1", "=w")),
       v32 = COERCE_AS(__typeof__(v32), PSEUDO_REGISTER(float, "s2", "=w"));
       if (v37 != nullptr) {
@@ -2095,7 +2097,7 @@ __int64 GmapBanquetMenu_1642910(__int64 a1, const char* a2, int a3)
       v15_.v33 = 8;
       v15_.v19 = -65529;
       v15_.v20 = -65528;
-      v10 = GameRoutine_a4dbe0_alt1(v9, "MID_Sys_Plus", 0);
+      v10 = GameRoutine_a4dbe0_alt1(v9, "MID_Sys_Plus", 0, &v15_.v15);
       v11 = game_util_Format_alt1("%s%d", v10, a3);
       if (a2 == nullptr) {
         goto LABEL_17;

@@ -6,8 +6,9 @@ __int64 Crc32List_11ec20(_QWORD, _QWORD, _QWORD);
 __int64 snd_Fade_Destroy_Fade(_QWORD);
 __int64 snd_fnd_WeakHandle_get(_QWORD, long double);
 __int64 snd_fnd_WeakHandle_isValid(_QWORD);
-__int64 snd_play_ff3e0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
-                       double, float);
+__attribute__((swiftcall)) void snd_play_ff3e0(PSEUDO_X8, _QWORD, _QWORD,
+                                               _QWORD, _QWORD, _QWORD, _QWORD,
+                                               _QWORD, double, float);
 __n128 snd_Fade_Fade_10c830(_QWORD, double);
 __n128 std___1___shared_weak_count___release_weak(_QWORD);
 extern _DWORD* GameData_212d168;
@@ -19,14 +20,16 @@ extern int GameData_2235720;
 __int64
 CharacterSound_Unknown7_alt1(__int64 result,
                              long double a2) __asm__("CharacterSound_Unknown7");
-__int64 CharacterSound_1096020(__int64 a1, _BYTE* a2, float a3);
+__attribute__((swiftcall)) void
+CharacterSound_1096020(PSEUDO_X8 x8_, __int64 a1, _BYTE* a2, float a3);
 __n128
 CharacterSound_Destructor_alt1(_QWORD* a1) __asm__("CharacterSound_Destructor");
 __attribute__((swiftcall)) void
     CharacterSound_1095a00_alt1(PSEUDO_X8, _QWORD, _QWORD, _QWORD,
                                 _QWORD) __asm__("CharacterSound_1095a00");
-__int64 CharacterSound_1096020_alt1(_QWORD, _QWORD,
-                                    float) __asm__("CharacterSound_1096020");
+__attribute__((swiftcall)) void
+CharacterSound_1096020_alt1(PSEUDO_X8, _QWORD, _QWORD,
+                            float) __asm__("CharacterSound_1096020");
 __int64 GameRoutine_109e190(_QWORD, _QWORD);
 __int64 GameRoutine_1a09ce0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_60a020(_QWORD);
@@ -65,8 +68,9 @@ __attribute__((swiftcall)) void CharacterSound_10962d0_alt1(
 __attribute__((swiftcall)) void
 CharacterSound_1095a00_alt3(PSEUDO_X8, __int64, const char*, const char*,
                             __int64) __asm__("CharacterSound_1095a00");
-__int64 CharacterSound_1096020_alt2(_QWORD*, _BYTE*,
-                                    float) __asm__("CharacterSound_1096020");
+__attribute__((swiftcall)) void
+CharacterSound_1096020_alt2(PSEUDO_X8, _QWORD*, _BYTE*,
+                            float) __asm__("CharacterSound_1096020");
 __int64 Crc32List_11ec20_alt1(__int64, __int64,
                               unsigned int) __asm__("Crc32List_11ec20");
 __int64 GameRoutine_109e190_alt1(float32x4_t*,
@@ -117,8 +121,10 @@ __attribute__((swiftcall)) void CharacterSound_10962d0(PSEUDO_X8 x8_,
                                                        __int64 a1, __int64 a2,
                                                        unsigned __int64 a3);
 __int64 CharacterSound_Destructor(_QWORD* a1);
-__int64 snd_playAt_ff4e0(__int64, __int64, __int64, unsigned int, unsigned int,
-                         int, float, float, float, float, float);
+__attribute__((swiftcall)) void snd_playAt_ff4e0(PSEUDO_X8, __int64, __int64,
+                                                 __int64, unsigned int,
+                                                 unsigned int, int, float,
+                                                 float, float, float, float);
 __attribute__((swiftcall)) void CharacterSound_1096110(PSEUDO_X8 x8_,
                                                        __int64 a1, char* a2,
                                                        const char* a3,
@@ -370,7 +376,7 @@ LABEL_43:
     v26 = a2;
   }
 LABEL_49:
-  CharacterSound_1096020_alt2(v20, v26, v9);
+  CharacterSound_1096020_alt2(x8_, v20, v26, v9);
   if ((v31_.v30 & 1) != 0 && v31_.v33 != nullptr) {
     v29 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
@@ -737,7 +743,8 @@ CharacterSound_1095a00(PSEUDO_X8 x8_, __int64 a1, const char* a2,
   }
 }
 
-__int64 CharacterSound_1096020(__int64 a1, _BYTE* a2, float a3)
+__attribute__((swiftcall)) void
+CharacterSound_1096020(PSEUDO_X8 x8_, __int64 a1, _BYTE* a2, float a3)
 {
   __int64 v6;
   __int64 v7;
@@ -768,8 +775,8 @@ __int64 CharacterSound_1096020(__int64 a1, _BYTE* a2, float a3)
   snd_Fade_Fade_10c830(v12, 0.0f);
   v10 = a1 + 88;
 LABEL_14:
-  snd_play_ff3e0(&GameData_1a9f09e, a2, v10, v12, 0, 0, 0, 0.0f, a3);
-  return snd_Fade_Destroy_Fade(v12);
+  snd_play_ff3e0(x8_, &GameData_1a9f09e, a2, v10, v12, 0, 0, 0, 0.0f, a3);
+  snd_Fade_Destroy_Fade(v12);
 }
 
 __attribute__((swiftcall)) void CharacterSound_1096110(PSEUDO_X8 x8_,
@@ -849,8 +856,9 @@ __attribute__((swiftcall)) void CharacterSound_1096110(PSEUDO_X8 x8_,
       v16 = v21;
     }
     snd_Fade_Fade_10c830_alt1((__int64)v24, 0x0.0p+0f);
-    snd_playAt_ff4e0((__int64)&GameData_1a9f09e, (__int64)v16, (__int64)v24, 0,
-                     0x10001u, 0, *(float*)&v23, v19, v20, 0x0.0p+0f, v7);
+    snd_playAt_ff4e0(x8_, (__int64)&GameData_1a9f09e, (__int64)v16,
+                     (__int64)v24, 0, 0x10001u, 0, *(float*)&v23, v19, v20,
+                     0x0.0p+0f, v7);
     snd_Fade_Destroy_Fade_alt1(v24);
     if ((v25_.v25 & 1) != 0 && v25_.v27 != nullptr) {
       v22 = 128;

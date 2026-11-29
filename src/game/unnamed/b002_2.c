@@ -122,7 +122,7 @@ __int64 GameRoutine_1a09fe0(_QWORD);
 
 __int64 GameRoutine_1a0a040(_QWORD, _QWORD, _QWORD);
 
-__int64 GameRoutine_1a0a050(_QWORD);
+__int64 GameRoutine_1a0a050(_QWORD, _QWORD);
 
 __int64 GameRoutine_1a0a070(_QWORD, _QWORD);
 
@@ -4227,9 +4227,9 @@ __int64 GameHr_55bf60()
   }
 }
 
-__int64 GameHr_55bfc0(unsigned int a1)
+__int64 GameHr_55bfc0(unsigned int a1, __int64 a2)
 {
-  GameRoutine_1a0a050(a1);
+  GameRoutine_1a0a050(a1, a2);
   return 1;
 }
 

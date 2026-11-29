@@ -445,36 +445,38 @@ __int64 nvidia_1eaed0(__int64 result, __int64 a2, __int64 a3, int a4)
   __int64 v5;
   __int64 (*v6)(__int64);
   __int64 v7;
-  struct {
+  struct __attribute__((packed, aligned(4))) {
     int v8;
     __int64 v9;
     __int64 v10;
     int v11;
+  } v8_;
+  struct __attribute__((packed, aligned(4))) {
     int v12;
     __int64 v13;
     __int64 v14;
-  } f_;
-  int v15;
+    int v15;
+  } v12_;
 
   if ((*((_BYTE*)((_UNKNOWN*)0x1D58LL) + (_QWORD)CudaDriverData_1422118 + 2) &
        1) == 0) {
     v4 = **(_QWORD**)(result + 208);
     v5 = *(_QWORD*)(result + 104) + a2;
-    f_.v8 = 24;
+    v8_.v8 = 24;
     LODWORD(v4) = *(_DWORD*)(v4 + 4);
-    f_.v13 = v5;
-    f_.v14 = a3;
-    f_.v9 = v5;
-    f_.v10 = a3;
-    f_.v11 = v4;
-    f_.v12 = 24;
-    v15 = v4;
+    v12_.v13 = v5;
+    v12_.v14 = a3;
+    v8_.v9 = v5;
+    v8_.v10 = a3;
+    v8_.v11 = v4;
+    v12_.v12 = 24;
+    v12_.v15 = v4;
     __builtin_arm_dmb(0xEu);
     switch (a4) {
     case 2:
       v7 = CudaDriverData_1422bb0;
       (*(void (**)(__int64))((char*)((_UNKNOWN*)0x248LL) +
-                             CudaDriverData_1422bb0))((__int64)&f_.v8);
+                             CudaDriverData_1422bb0))((__int64)&v8_.v8);
       v6 = *(__int64 (**)(__int64))((char*)((_UNKNOWN*)0x250LL) + v7);
       break;
     case 1:
@@ -483,11 +485,11 @@ __int64 nvidia_1eaed0(__int64 result, __int64 a2, __int64 a3, int a4)
     case 0:
       return (*(__int64 (**)(__int64))((char*)((_UNKNOWN*)0x248LL) +
                                        CudaDriverData_1422bb0))(
-          (__int64)&f_.v8);
+          (__int64)&v8_.v8);
     default:
       return result;
     }
-    return v6((__int64)&f_.v12);
+    return v6((__int64)&v12_.v12);
   }
   return result;
 }
@@ -496,7 +498,7 @@ __int64 nvidia_20bb00(__int64 a1, unsigned int* a2)
 {
   unsigned int v2;
   __int64 result;
-  struct {
+  struct __attribute__((packed, aligned(4))) {
     unsigned int v5;
     __int128 v6;
     __int128 v7;
@@ -506,8 +508,8 @@ __int64 nvidia_20bb00(__int64 a1, unsigned int* a2)
     __int128 v11;
     __int128 v12;
     __int128 v13;
+    _DWORD v14[7];
   } f_;
-  _DWORD v14[7];
 
   if (a1 == 0) {
     return 201;
@@ -516,7 +518,7 @@ __int64 nvidia_20bb00(__int64 a1, unsigned int* a2)
     return 1;
   }
   v2 = *a2;
-  memset(v14, 0, sizeof(v14));
+  memset(f_.v14, 0, sizeof(f_.v14));
   f_.v13 = (__typeof__(f_.v13)){0};
   f_.v12 = (__typeof__(f_.v12)){0};
   f_.v11 = (__typeof__(f_.v11)){0};

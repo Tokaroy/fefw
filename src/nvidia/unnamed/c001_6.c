@@ -1971,8 +1971,10 @@ LABEL_28:
               (*(_BYTE*)(v37 + 91) != 0 || *(_BYTE*)(v37 + 92) != 0) &&
               *(_BYTE*)(v37 + 95) == 0) {
             v62 = 0;
-            v139 = (__int64*)(*(__int64 (**)(__int64*, __int64, __int64))(
-                *(_QWORD*)(v6 + 64) + 18632LL))(v139, v46, v37 + 184),
+            v139 = (__int64*)(*(__int64 (**)(__int64*, __int64, __int64,
+                                             unsigned __int8, unsigned __int8))(
+                *(_QWORD*)(v6 + 64) + 18632LL))(
+                v139, v46, v37 + 184, *(_BYTE*)(v37 + 91), *(_BYTE*)(v37 + 92)),
             v60 = COERCE_AS(__typeof__(v60),
                             PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
             if ((_BYTE)a6 != 0) {

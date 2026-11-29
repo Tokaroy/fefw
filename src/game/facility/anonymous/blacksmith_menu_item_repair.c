@@ -181,7 +181,7 @@ __int64 BlacksmithMenuItem_Repair_Unknown81(__int64 a1)
   __int64 v19;
   __int64 v20;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     int v22;
     __int64 v23;
     __int64 v24;
@@ -353,7 +353,7 @@ void BlacksmithMenuItem_Repair_Unknown82(__int64 a1, __int64 a2)
   _QWORD* v26;
   __int64 v27;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     int v28;
     unsigned __int64 v29;
     __int64 v30;

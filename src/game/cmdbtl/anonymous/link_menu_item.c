@@ -1005,7 +1005,7 @@ void game_cmdbtl_anonymous_LinkMenuItem_CreateSubMenu_closure_Invoke(
     unsigned __int64 v37;
     const char* v38;
   } v36_;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     __int64* v39;
     _WORD v40[8];
     __int64 v41;

@@ -124,7 +124,7 @@ __int64 game_gameui_158ebe0(__int64 a1, _DWORD* a2, __int64 a3, __int64 a4)
     int v61;
     bool v62;
   } f_;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(16))) {
     _QWORD v37[2];
     _QWORD v38[5];
     int v39;

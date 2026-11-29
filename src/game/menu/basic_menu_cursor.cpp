@@ -48,7 +48,7 @@ BasicMenuItem* BasicMenu::SavedCursor::GetItem() const {
 
 void BasicMenu::Unknown16dd9a0() {
   int first = 0;
-  if (GetItemCount() >= 2 && row_height_ != 0.0f) {
+  if (GetItemCount() >= 2 && __builtin_islessgreater(row_height_, 0.0f)) {
     int rows = static_cast<int>(unknown_22c_ / row_height_);
     first = InputUnknown02() * rows;
   }

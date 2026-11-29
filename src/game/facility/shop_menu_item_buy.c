@@ -1570,7 +1570,7 @@ void game_facility_ShopMenuItem_Buy_OnOpenDialog_lambda0_Invoke(__int64 a1,
   _QWORD* v6;
   __int64 v7;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     int v8;
     __int64 v9;
     __int64 v10;

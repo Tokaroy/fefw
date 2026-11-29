@@ -2752,7 +2752,7 @@ void game_facility_141ff70()
 {
   __int64 v0;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     _BYTE v1[16];
     char v2;
     unsigned __int64 v3;
