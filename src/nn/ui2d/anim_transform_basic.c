@@ -4,10 +4,10 @@
 
 __int64 GameRoutine_5714e0(_QWORD, _QWORD);
 __int64 GameRoutine_571930(_QWORD, _QWORD);
-__int64 GameRoutine_571cd0(_QWORD);
+void GameRoutine_571cd0(__int64, int, int);
 __int64 GameRoutine_579180(_QWORD);
 __int64 GameRoutine_5791a0(__int64);
-__int64 GameRoutine_59f2e0(_QWORD, float, float);
+float GameRoutine_59f2e0(_QWORD, float, float);
 __int64 LayoutEx_57b5c0(_QWORD);
 __int64 Pane_58fa40(_QWORD);
 __int64 Pane_58fa70(_QWORD);
@@ -982,6 +982,9 @@ void AnimTransformBasic_56f760(__int64 a1, float* a2, __int64 a3)
   __int64 v110;
   __int64 v111;
   __int64 v112;
+  __int64 v113;
+  __int64 v114;
+  __int64 v115;
 
   v103 = COERCE_AS(__typeof__(v103), PSEUDO_REGISTER(float, "s0", "=w")),
   v19 = COERCE_AS(__typeof__(v19), PSEUDO_REGISTER(float, "s0", "=w")),
@@ -1017,19 +1020,20 @@ void AnimTransformBasic_56f760(__int64 a1, float* a2, __int64 a3)
                   v86 = v11 + *(unsigned int*)(v13 + 4 * v82);
                   v87 = *(unsigned int*)(v86 + 8);
                   if (*(_BYTE*)(v86 + 2) == 3) {
-                    (*(void (**)(float*, _QWORD))(*(_QWORD*)a2 + 48LL))(
-                        a2, *(unsigned __int8*)(v86 + 1)),
-                        v103 = COERCE_AS(__typeof__(v103),
-                                         PSEUDO_REGISTER(float, "s0", "=w")),
-                        v19 = COERCE_AS(__typeof__(v19),
-                                        PSEUDO_REGISTER(float, "s0", "=w")),
-                        v25 = COERCE_AS(__typeof__(v25),
-                                        PSEUDO_REGISTER(float, "s0", "=w")),
-                        v84 = COERCE_AS(__typeof__(v84),
-                                        PSEUDO_REGISTER(float, "s0", "=w")),
-                        v95 = COERCE_AS(__typeof__(v95),
-                                        PSEUDO_REGISTER(float, "s0", "=w"));
-                    nn_ui2d_59f2e0((_WORD*)(v86 + v87), v83),
+                    v113 = (*(__int64 (**)(float*, _QWORD))(
+                        *(_QWORD*)a2 + 48LL))(a2, *(unsigned __int8*)(v86 + 1)),
+                    v103 = COERCE_AS(__typeof__(v103),
+                                     PSEUDO_REGISTER(float, "s0", "=w")),
+                    v19 = COERCE_AS(__typeof__(v19),
+                                    PSEUDO_REGISTER(float, "s0", "=w")),
+                    v25 = COERCE_AS(__typeof__(v25),
+                                    PSEUDO_REGISTER(float, "s0", "=w")),
+                    v84 = COERCE_AS(__typeof__(v84),
+                                    PSEUDO_REGISTER(float, "s0", "=w")),
+                    v95 = COERCE_AS(__typeof__(v95),
+                                    PSEUDO_REGISTER(float, "s0", "=w"));
+                    nn_ui2d_59f2e0_alt1((_WORD*)(v86 + v87), v83,
+                                        (float)(unsigned __int8)v113),
                         v103 = COERCE_AS(__typeof__(v103),
                                          PSEUDO_REGISTER(float, "s0", "=w")),
                         v19 = COERCE_AS(__typeof__(v19),
@@ -1505,18 +1509,23 @@ void AnimTransformBasic_56f760(__int64 a1, float* a2, __int64 a3)
               v90 = v11 + *(unsigned int*)(v13 + 4 * v88);
               v91 = *(unsigned int*)(v90 + 8);
               if (*(_BYTE*)(v90 + 2) == 3) {
-                LayoutEx_58d5b0_alt1((__int64)a2, 6),
-                    v103 = COERCE_AS(__typeof__(v103),
-                                     PSEUDO_REGISTER(float, "s0", "=w")),
-                    v19 = COERCE_AS(__typeof__(v19),
-                                    PSEUDO_REGISTER(float, "s0", "=w")),
-                    v25 = COERCE_AS(__typeof__(v25),
-                                    PSEUDO_REGISTER(float, "s0", "=w")),
-                    v84 = COERCE_AS(__typeof__(v84),
-                                    PSEUDO_REGISTER(float, "s0", "=w")),
-                    v95 = COERCE_AS(__typeof__(v95),
-                                    PSEUDO_REGISTER(float, "s0", "=w"));
-                nn_ui2d_59f2e0_alt1((_WORD*)(v90 + v91), v89, v85),
+                v114 = LayoutEx_58d5b0_alt1((__int64)a2, 6),
+                v103 = COERCE_AS(__typeof__(v103),
+                                 PSEUDO_REGISTER(float, "s0", "=w")),
+                v19 = COERCE_AS(__typeof__(v19),
+                                PSEUDO_REGISTER(float, "s0", "=w")),
+                v25 = COERCE_AS(__typeof__(v25),
+                                PSEUDO_REGISTER(float, "s0", "=w")),
+                v84 = COERCE_AS(__typeof__(v84),
+                                PSEUDO_REGISTER(float, "s0", "=w")),
+                v95 = COERCE_AS(__typeof__(v95),
+                                PSEUDO_REGISTER(float, "s0", "=w"));
+                nn_ui2d_59f2e0_alt1(
+                    (_WORD*)(v90 + v91), v89,
+                    v114 != 0
+                        ? *(float*)(v114 + 4LL * *(unsigned __int8*)(v90 + 1) +
+                                    28)
+                        : 0.0f),
                     v103 = COERCE_AS(__typeof__(v103),
                                      PSEUDO_REGISTER(float, "s0", "=w")),
                     v19 = COERCE_AS(__typeof__(v19),
@@ -1601,7 +1610,7 @@ void AnimTransformBasic_56f760(__int64 a1, float* a2, __int64 a3)
                                       PSEUDO_REGISTER(float, "s0", "=w")),
                       v95 = COERCE_AS(__typeof__(v95),
                                       PSEUDO_REGISTER(float, "s0", "=w"));
-                  nn_ui2d_59f2e0((_WORD*)(v104 + v105), v102),
+                  nn_ui2d_59f2e0_alt1((_WORD*)(v104 + v105), v102, v103),
                       v103 = COERCE_AS(__typeof__(v103),
                                        PSEUDO_REGISTER(float, "s0", "=w")),
                       v19 = COERCE_AS(__typeof__(v19),
@@ -1683,19 +1692,21 @@ void AnimTransformBasic_56f760(__int64 a1, float* a2, __int64 a3)
                 goto LABEL_10;
               }
             }
-            LayoutEx_58d5b0_alt1((__int64)a2, 3),
-                v103 = COERCE_AS(__typeof__(v103),
-                                 PSEUDO_REGISTER(float, "s0", "=w")),
-                v19 = COERCE_AS(__typeof__(v19),
-                                PSEUDO_REGISTER(float, "s0", "=w")),
-                v25 = COERCE_AS(__typeof__(v25),
-                                PSEUDO_REGISTER(float, "s0", "=w")),
-                v84 = COERCE_AS(__typeof__(v84),
-                                PSEUDO_REGISTER(float, "s0", "=w")),
-                v95 = COERCE_AS(__typeof__(v95),
-                                PSEUDO_REGISTER(float, "s0", "=w"));
+            v115 = LayoutEx_58d5b0_alt1((__int64)a2, 3),
+            v103 =
+                COERCE_AS(__typeof__(v103), PSEUDO_REGISTER(float, "s0", "=w")),
+            v19 =
+                COERCE_AS(__typeof__(v19), PSEUDO_REGISTER(float, "s0", "=w")),
+            v25 =
+                COERCE_AS(__typeof__(v25), PSEUDO_REGISTER(float, "s0", "=w")),
+            v84 =
+                COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(float, "s0", "=w")),
+            v95 =
+                COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(float, "s0", "=w"));
             v13 = v11 + 8;
-            nn_ui2d_59f2e0((_WORD*)(v16 + v17), v15),
+            nn_ui2d_59f2e0_alt1(
+                (_WORD*)(v16 + v17), v15,
+                *(float*)(v115 + 4LL * *(unsigned __int8*)(v16 + 1) + 24)),
                 v103 = COERCE_AS(__typeof__(v103),
                                  PSEUDO_REGISTER(float, "s0", "=w")),
                 v19 = COERCE_AS(__typeof__(v19),
@@ -1882,7 +1893,7 @@ void AnimTransformBasic_570120(__int64 a1, __int64 a2, __int64 a3)
                 v41 = (unsigned __int8*)(v8 + *(unsigned int*)(v10 + 4 * v38));
                 v42 = *((unsigned int*)v41 + 2);
                 if (v41[2] == 3) {
-                  GameRoutine_59f2e0(
+                  v40 = GameRoutine_59f2e0(
                       &v41[v42], v39,
                       *(float*)(*(_QWORD*)(a2 + 24) +
                                 16LL * (*(_DWORD*)(a2 + 16) & 3) + 20LL * *v41 +
@@ -2082,7 +2093,7 @@ void AnimTransformBasic_570120(__int64 a1, __int64 a2, __int64 a3)
         v69 = *(unsigned int*)(v68 + 8);
         if (*(_BYTE*)(v68 + 2) == 3) {
           v70 = GameRoutine_571930(a2, *(unsigned __int8*)(v68 + 1));
-          GameRoutine_59f2e0(v68 + v69, v67, (float)v70);
+          v71 = GameRoutine_59f2e0(v68 + v69, v67, (float)v70);
           v72 = *(unsigned __int8*)(v68 + 1);
           v73 = v72 - 28;
           if (v72 > 0x1C) {
@@ -2118,7 +2129,14 @@ void AnimTransformBasic_570120(__int64 a1, __int64 a2, __int64 a3)
             goto LABEL_81;
           }
         }
-        GameRoutine_571cd0(a2);
+        v71 += 0.5f;
+        if (v71 < 0.0f) {
+          v71 = 0.0f;
+        }
+        if (v71 > 255.0f) {
+          v71 = 255.0f;
+        }
+        GameRoutine_571cd0(a2, v72, (int)v71);
       LABEL_81:
         if (++v66 >= (unsigned __int64)*(unsigned __int8*)(v8 + 4)) {
           goto LABEL_10;
