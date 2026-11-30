@@ -38,7 +38,6 @@ __attribute__((swiftcall)) void LayoutAccessor_1560070(PSEUDO_X8, _QWORD,
 __attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, _QWORD, _QWORD,
                                                _QWORD, _QWORD, _QWORD, _QWORD,
                                                double, float);
-__int64 GameRoutine_14a3920_alt1(long double) __asm__("GameRoutine_14a3920");
 __int64 GameRoutine_156c910(_QWORD, const char*, ...);
 __int64 GameRoutine_93eed0(_QWORD);
 __int64 GameRoutine_93f040(_QWORD, _QWORD, _QWORD);
@@ -2514,7 +2513,7 @@ void TelopLevelUp_1749970(__int64 a1, long double a2)
                   }
                 }
               }
-              GameRoutine_14a3920_alt1(v89);
+              game_14a3920((__int64)v90);
               v95 = ui_LayoutAccessor_FindPane(v139, "Lct_Eff");
               v72 = COERCE_AS(__n128, GameData_1a82fb0);
               if (v95 != 0) {

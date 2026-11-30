@@ -52,7 +52,7 @@ __int64 GameRoutine_60a060(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_6d36d0(_QWORD, long double);
 bool GameRoutine_930ee0(_QWORD, _QWORD);
 __int64 GameRoutine_930fd0(_QWORD, _QWORD);
-__int64 GameRoutine_975940(long double);
+__int64 GameRoutine_975940(__int64);
 bool GameSituation_906560(_QWORD, _QWORD, long double);
 __int64 LayoutAccessor_155fbe0(_QWORD, _QWORD);
 __int64 LayoutAccessor_1562060(_QWORD, _QWORD, _QWORD);
@@ -128,7 +128,6 @@ void game_menu_anonymous_ProcScountInfo_OnInit(__int64* a1)
   __int64 v39;
   __int64 v40;
   char* v41;
-  long double v42;
   __int64 v43;
   __int64 v44;
   __int64 v45;
@@ -462,7 +461,8 @@ LABEL_67:
     }
     goto LABEL_79;
   }
-  if (*(_QWORD*)(v37 + 288) == 0 || (v38 = GameRoutine_975940(v35)) == 0 ||
+  if (*(_QWORD*)(v37 + 288) == 0 ||
+      (v38 = GameRoutine_975940(*(_QWORD*)(v37 + 288))) == 0 ||
       (v39 = *(_QWORD*)(v38 + 88)) == 0) {
     v41 = &GameData_1a9f09e;
     goto LABEL_77;
@@ -493,7 +493,7 @@ LABEL_67:
 LABEL_79:
   v44 = *(_QWORD*)(a1[133] + 392);
   if (v44 != 0 && *(_QWORD*)(v44 + 288) != 0) {
-    v45 = GameRoutine_975940(v42);
+    v45 = GameRoutine_975940(*(_QWORD*)(v44 + 288));
     if (v45 != 0) {
       LayoutAccessor_1562060(v1, "L_List/T_Like", *(_QWORD*)(v45 + 144));
     }

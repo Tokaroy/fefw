@@ -14,7 +14,6 @@ __int64 ControlCreator_13633c0(__int64 result);
 __int64 GameRoutine_156bee0(__int64 result, __int64, __int64, __int64, char,
                             float, float);
 __int64 GameRoutine_165aa40(__int64 result, int, long double);
-__int64 std___1___shared_weak_count_lock(long double);
 __int64 ui_LayoutAccessor_FindAlignment(__int64*, __int64, long double);
 __int64 ui_LayoutAccessor_FindPane(__int64*, __int64, long double);
 __int64 ui_LayoutAccessor_SetPaneVisible(__int64 result, __int64, char,
@@ -224,7 +223,7 @@ void GmapSpotInfoSetterForList_Unknown6(__int64 a1, long double a2)
                       v4 = COERCE_AS(__typeof__(v4),
                                      PSEUDO_REGISTER(__n128, "v0", "=w"));
                   if (v30[1] != 0) {
-                    v32 = std___1___shared_weak_count_lock(v10),
+                    v32 = std___1___shared_weak_count_lock_alt1(v30[1]),
                     v4 = COERCE_AS(__typeof__(v4),
                                    PSEUDO_REGISTER(__n128, "v0", "=w"));
                     if (v32 != 0) {
@@ -262,7 +261,7 @@ void GmapSpotInfoSetterForList_Unknown6(__int64 a1, long double a2)
               v4 = COERCE_AS(__typeof__(v4),
                              PSEUDO_REGISTER(__n128, "v0", "=w"));
           if (v34[1] != 0) {
-            v36 = std___1___shared_weak_count_lock(v10),
+            v36 = std___1___shared_weak_count_lock_alt1(v34[1]),
             v4 = COERCE_AS(__typeof__(v4), PSEUDO_REGISTER(__n128, "v0", "=w"));
             if (v36 != 0) {
               v37 = v36;
@@ -325,12 +324,15 @@ __int64 GmapSpotInfoSetterForList_Unknown9(__int64 a1, __int64* a2, int a3)
   __int64 v17;
   __int64 v18;
   __int64 v19;
-  float32x4_t v20;
-  __int64 v21;
-  __int64 v22;
-  __int64 v23;
-  __int64 v24;
-  __int64 v25;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    float32x4_t v20;
+    __int64 v21;
+    __int64 v22;
+    __int64 v23;
+    __int64 v24;
+    __int64 v25;
+  } v20_;
 
   result = a2[1];
   if (result != 0) {
@@ -374,14 +376,14 @@ __int64 GmapSpotInfoSetterForList_Unknown9(__int64 a1, __int64* a2, int a3)
           }
           goto LABEL_22;
         }
-        v24 = 0;
-        v25 = 0;
-        v22 = 0;
-        v23 = 0;
-        v21 = 0;
+        v20_.v24 = 0;
+        v20_.v25 = 0;
+        v20_.v22 = 0;
+        v20_.v23 = 0;
+        v20_.v21 = 0;
         v19 = ui_LayoutAccessor_FindPane_alt1(v9, "Gauge00");
         v16 = "A_ItemL";
-        LANES128(v20).n128_u64[0] = v19;
+        LANES128(v20_.v20).n128_u64[0] = v19;
       }
       else {
         if (v8 == 0) {
@@ -394,16 +396,16 @@ __int64 GmapSpotInfoSetterForList_Unknown9(__int64 a1, __int64* a2, int a3)
         if (v11 != 0) {
           v12 = v11;
           if (v9 != nullptr) {
-            v24 = 0;
-            v25 = 16777472;
-            v22 = 0;
-            v23 = 0;
-            v21 = 0;
-            LANES128(v20).n128_u64[0] =
+            v20_.v24 = 0;
+            v20_.v25 = 16777472;
+            v20_.v22 = 0;
+            v20_.v23 = 0;
+            v20_.v21 = 0;
+            LANES128(v20_.v20).n128_u64[0] =
                 ui_LayoutAccessor_FindPane_alt1(v9, "Gauge01_L");
-            LANES128(v20).n128_u64[1] =
+            LANES128(v20_.v20).n128_u64[1] =
                 ui_LayoutAccessor_FindPane_alt1(v9, "A_ItemL");
-            GameRoutine_156c240(&v20);
+            GameRoutine_156c240(&v20_.v20);
           }
           if (atomic_fetch_add((atomic_ullong* volatile)(v12 + 8),
                                0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -428,19 +430,19 @@ __int64 GmapSpotInfoSetterForList_Unknown9(__int64 a1, __int64* a2, int a3)
         if (v9 == nullptr) {
           goto LABEL_20;
         }
-        v24 = 0;
-        v25 = 0;
-        v22 = 0;
-        v23 = 0;
-        v21 = 0;
-        LANES128(v20).n128_u64[0] =
+        v20_.v24 = 0;
+        v20_.v25 = 0;
+        v20_.v22 = 0;
+        v20_.v23 = 0;
+        v20_.v21 = 0;
+        LANES128(v20_.v20).n128_u64[0] =
             ui_LayoutAccessor_FindPane_alt1(v9, "Gauge01_R");
         v16 = "A_ItemR";
       }
-      LANES128(v20).n128_u64[1] = ui_LayoutAccessor_FindPane_alt1(v9, v16);
-      BYTE1(v25) = 1;
-      BYTE3(v25) = 1;
-      GameRoutine_156c240(&v20);
+      LANES128(v20_.v20).n128_u64[1] = ui_LayoutAccessor_FindPane_alt1(v9, v16);
+      BYTE1(v20_.v25) = 1;
+      BYTE3(v20_.v25) = 1;
+      GameRoutine_156c240(&v20_.v20);
       goto LABEL_20;
     }
   }
