@@ -470,21 +470,21 @@ __int64 MassMeshData_f445e0(__int64 a1, int a2, unsigned int a3,
             .n64_u64[0];
     *(int8x8_t*)&LANES128(v54.val[0]).n128_i8[8] =
         vqtbl2_s8(v53, COERCE_AS(int8x8_t, 0xF0E0D0C0B0A0908LL));
-    v25 = vmlaq_laneq_f32(
-        vmlaq_lane_f32(vmulq_n_f32(v36, LANES128(v45).n128_f32[0]), v55.val[0],
+    v25 = vfmaq_laneq_f32(
+        vfmaq_lane_f32(vmulq_n_f32(v36, LANES128(v45).n128_f32[0]), v55.val[0],
                        COERCE_AS(float32x2_t, LANES128(v45).n128_u64[0]), 1),
         v54.val[0], v45, 2);
-    v26 = vmlaq_laneq_f32(
-        vmlaq_lane_f32(vmulq_n_f32(v36, LANES128(v46).n128_f32[0]), v55.val[0],
+    v26 = vfmaq_laneq_f32(
+        vfmaq_lane_f32(vmulq_n_f32(v36, LANES128(v46).n128_f32[0]), v55.val[0],
                        COERCE_AS(float32x2_t, LANES128(v46).n128_u64[0]), 1),
         v54.val[0], v46, 2);
-    v28 = vmlaq_laneq_f32(
-        vmlaq_lane_f32(vmulq_n_f32(v36, LANES128(v47).n128_f32[0]), v55.val[0],
+    v28 = vfmaq_laneq_f32(
+        vfmaq_lane_f32(vmulq_n_f32(v36, LANES128(v47).n128_f32[0]), v55.val[0],
                        COERCE_AS(float32x2_t, LANES128(v47).n128_u64[0]), 1),
         v54.val[0], v47, 2);
     v27 = vaddq_f32(
-        vmlaq_laneq_f32(
-            vmlaq_lane_f32(
+        vfmaq_laneq_f32(
+            vfmaq_lane_f32(
                 vmulq_n_f32(v36, LANES128(v48).n128_f32[0]), v55.val[0],
                 COERCE_AS(float32x2_t, LANES128(v48).n128_u64[0]), 1),
             v54.val[0], v48, 2),

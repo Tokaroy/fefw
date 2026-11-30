@@ -273,7 +273,7 @@ void game_gmap_SpotAttachmentFort_OnStartPhase(__int64 a1, double a2,
     __int64* v28;
     __int64 v29;
   } v27_;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     _QWORD v30[2];
     int v31;
     char gap20_[4];

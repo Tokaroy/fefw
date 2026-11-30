@@ -275,12 +275,14 @@ unsigned __int64*
 
 game_RecallIgnoreFile_OnBuild_lambda0_Invoke(__int64 a1, unsigned __int8* a2)
 {
-  __int64 v3;
-  __int64 v4;
+  struct {
+    __int64 v3;
+    __int64 v4;
+  } v3_;
 
-  v4 = (__int64)*(&GameData_1f9caf8 + *a2);
-  v3 = game_HashString(v4);
-  return RecallLabelFile_9e91e0((unsigned __int64*)&v3);
+  v3_.v4 = (__int64)*(&GameData_1f9caf8 + *a2);
+  v3_.v3 = game_HashString(v3_.v4);
+  return RecallLabelFile_9e91e0((unsigned __int64*)&v3_.v3);
 }
 
 #pragma GCC visibility pop

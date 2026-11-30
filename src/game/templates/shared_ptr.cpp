@@ -70,7 +70,9 @@ struct ProcWarRecordSeq {
 
 namespace character {
 
-struct CharacterAppearance {};
+struct CharacterAppearance {
+  ~CharacterAppearance();
+};
 struct SignalCallback {};
 
 }

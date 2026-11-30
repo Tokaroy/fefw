@@ -231,8 +231,8 @@ __int64 TaskMirage_b6dbe0(__int64 a1, _QWORD* a2, _QWORD* a3, _QWORD* a4,
                          PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   PSEUDO_LOW_LANE64(v16, n64_u32, *((_DWORD*)a5 + 4));
   v20 = vaddq_f32(
-      v19, vmlsq_lane_f32(vmlaq_f32(vmulq_f32(v15, COERCE_AS(float32x4_t, 0LL)),
-                                    COERCE_AS(float32x4_t, 0LL), v17),
+      v19, vfmsq_lane_f32(vfmaq_f32(vmulq_f32(v15, COERCE_AS(float32x4_t, 0LL)),
+                                    v17, COERCE_AS(float32x4_t, 0LL)),
                           v18, v16, 0));
   *(float*)(v14 + 4) =
       vmuls_lane_f32(0x1.0000000000000p+0f / LANES128(v20).n128_f32[3], v20, 2);
@@ -252,8 +252,8 @@ __int64 TaskMirage_b6dbe0(__int64 a1, _QWORD* a2, _QWORD* a3, _QWORD* a4,
                          PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   PSEUDO_LOW_LANE64(v22, n64_f32, *((float*)a5 + 4) + *((float*)a5 + 5));
   v26 = vaddq_f32(
-      v25, vmlsq_lane_f32(vmlaq_f32(vmulq_f32(v21, COERCE_AS(float32x4_t, 0)),
-                                    COERCE_AS(float32x4_t, 0), v23),
+      v25, vfmsq_lane_f32(vfmaq_f32(vmulq_f32(v21, COERCE_AS(float32x4_t, 0)),
+                                    v23, COERCE_AS(float32x4_t, 0)),
                           v24, v22, 0));
   *(float*)(v14 + 8) =
       vmuls_lane_f32(0x1.0000000000000p+0f / LANES128(v26).n128_f32[3], v26, 2);

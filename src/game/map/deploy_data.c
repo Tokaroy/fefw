@@ -4222,7 +4222,7 @@ __int64 game_map_DeployData_TargetEnumerate_lambda1_Invoke(__int64 a1, int* a2,
   _QWORD* v14;
   __int64* v15;
   __int64 v16;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(4))) {
     char v17;
     char v18;
     char v19;

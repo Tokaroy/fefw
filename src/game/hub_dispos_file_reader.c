@@ -52,7 +52,7 @@ __int64 game_HubDisposFileReader_CalcGroupNames(__int64 a1, __int64 a2,
 bool game_HubDisposFileReader_CalcGroupNames_lambda0_Invoke(__int64 a1,
                                                             __int64 a2);
 __int64 GameRoutine_c9c1d0(_QWORD);
-__int64 GameRoutine_c9c650(void);
+__int64 GameRoutine_c9c650(__int64, __int64);
 __int64 fw_memory_HeapManager_Allocate_alt1(
     __int64, __int64, __int64,
     unsigned int) __asm__("fw_memory_HeapManager_Allocate");
@@ -1021,7 +1021,7 @@ __int64 game_HubDisposFileReader_CalcGroupNames(__int64 a1, __int64 a2,
   __int64 (*v402)();
   _QWORD* v403;
   _QWORD v408[3];
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     __int64 v420;
     unsigned __int64 v421;
     char* v422;
@@ -3516,7 +3516,7 @@ __attribute__((swiftcall)) void HubDisposFileReader_c9bf60(PSEUDO_X8 x8_,
           result = GameRoutine_c9c440(a4, v25);
         }
         else {
-          result = GameRoutine_c9c650() + 144;
+          result = GameRoutine_c9c650(a4[1], v25) + 144;
         }
         a4[1] = result;
       }

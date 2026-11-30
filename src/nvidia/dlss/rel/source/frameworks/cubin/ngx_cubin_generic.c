@@ -191,12 +191,12 @@ __int64 ngx_cubin_generic_a4110(_QWORD* a1)
   __int64 v53;
   __int64 v54;
 
-  if (a1[86] == 0 ||
-      (_DWORD)(result = (*(__int64 (**)(_QWORD*))(*a1 + 176LL))(a1)) == 0) {
+  if (a1[86] == 0 || (_DWORD)(result = (*(__int64 (**)(_QWORD*, __int64))(
+                                  *a1 + 176LL))(a1, a1[86])) == 0) {
     v3 = a1[99];
     a1[86] = 0;
-    if (v3 == 0 ||
-        (_DWORD)(result = (*(__int64 (**)(_QWORD*))(*a1 + 176LL))(a1)) == 0) {
+    if (v3 == 0 || (_DWORD)(result = (*(__int64 (**)(_QWORD*, __int64))(
+                                *a1 + 176LL))(a1, v3)) == 0) {
       v4 = a1[38];
       a1[99] = 0;
       PushToDestroy_alt1(a1, v4);
@@ -1445,7 +1445,7 @@ __int64 CollectGarbage(__int64 a1, double a2)
         atomic_fetch_add(v6, -v16);
         if (v2[2] != 0) {
         LABEL_18:
-          (*(void (**)(__int64))(*(_QWORD*)a1 + 584LL))(a1),
+          (*(void (**)(__int64, __int64))(*(_QWORD*)a1 + 584LL))(a1, v2[2]),
               v7 = COERCE_AS(__typeof__(v7),
                              PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
               v8 = COERCE_AS(__typeof__(v8),
@@ -1470,7 +1470,7 @@ __int64 CollectGarbage(__int64 a1, double a2)
         }
       }
       if (v2[3] != 0) {
-        (*(void (**)(__int64))(*(_QWORD*)a1 + 592LL))(a1),
+        (*(void (**)(__int64, __int64))(*(_QWORD*)a1 + 592LL))(a1, v2[3]),
             v7 = COERCE_AS(__typeof__(v7),
                            PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
             v8 = COERCE_AS(__typeof__(v8),

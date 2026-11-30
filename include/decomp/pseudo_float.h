@@ -18,6 +18,15 @@
     rounded_; \
   })
 
+// A vector multiply that keeps a as Vn. Clang commutes fmul, and when both
+// lanes are NaN the Vn payload is the one that survives.
+#define PSEUDO_FMULQ(a, b) \
+  ({ \
+    float32x4_t fmul_; \
+    __asm__("fmul %0.4s, %1.4s, %2.4s" : "=w"(fmul_) : "w"(a), "w"(b)); \
+    fmul_; \
+  })
+
 // A scalar written to the low lane of a vector register clears the others.
 #define PSEUDO_LOW_LANE128(v, member, x) \
   ({ \

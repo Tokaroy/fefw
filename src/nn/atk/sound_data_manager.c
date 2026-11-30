@@ -283,8 +283,8 @@ __int64 SoundDataManager_27bbc0(__int64 a1, __int64 a2)
         v6_.v7 == 0) {
       break;
     }
-    (*(void (**)(__int64, _QWORD))(*(_QWORD*)a1 + 24LL))(a1,
-                                                         (unsigned int)v6_.v6);
+    (*(void (**)(__int64, _QWORD, __int64))(*(_QWORD*)a1 + 24LL))(
+        a1, (unsigned int)v6_.v6, v6_.v7);
     if (v3 == ++v4) {
       return 1;
     }

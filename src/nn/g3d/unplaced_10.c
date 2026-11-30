@@ -96,8 +96,8 @@ double nn_g3d_5f5260(__int64 a1, __int64 a2, __int64 a3)
       vdup_lane_s32(COERCE_AS(int32x2_t, LANES128(v22).n128_u64[0]), 1);
   *(int8x8_t*)&LANES128(v12).n128_i8[8] =
       vqtbl1_s8(v22, COERCE_AS(int8x8_t, 0x30201000F0E0D0CLL));
-  v20 = vmlaq_f32(vmulq_f32(v22, v15), COERCE_AS(float32x4_t, GameData_1a83800),
-                  vmulq_f32(v17, v12));
+  v20 = vfmaq_f32(vmulq_f32(v22, v15), vmulq_f32(v17, v12),
+                  COERCE_AS(float32x4_t, GameData_1a83800));
   LANES128(v17).n128_u64[0] =
       LANES64_OF(vqtbl1_s8(v16, COERCE_AS(int8x8_t, 0xB0A090807060504LL)))
           .n64_u64[0];

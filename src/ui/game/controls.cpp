@@ -1,6 +1,24 @@
 #include "ui/game/controls.hpp"
 
+#include <string_view>
+#include <vector>
+
+#include "game/menu/page_tab.hpp"
+
 namespace game::gameui::control {
+
+KeyIcon::KeyIcon(const KeyIcon& source, nn::ui2d::Layout* layout)
+  : Element(source, layout) {
+  unknown_404_ = source.unknown_404_;
+  unknown_408_ = source.unknown_408_;
+  unknown_40c_ = 0;
+  unknown_410_ = source.unknown_410_;
+  ui::Manager::instance_->AddEventListener(this);
+}
+
+GmapTroopInfo::GmapTroopInfo(const GmapTroopInfo& source,
+  nn::ui2d::Layout* layout)
+  : KeyIcon(source, layout) {}
 
 std::shared_ptr<ui::ILayoutControl> KeyIcon::CreateControl(
   const nn::ui2d::ControlSrc& source, nn::ui2d::Layout* layout,
@@ -30,6 +48,11 @@ KeySort::KeySort(const nn::ui2d::ControlSrc& source,
   GetRootPane()->SetVisible(false);
 }
 
+KeySort::KeySort(const KeySort& source, nn::ui2d::Layout* layout)
+  : KeyIcon(source, layout) {
+  GetRootPane()->SetVisible(false);
+}
+
 std::shared_ptr<ui::ILayoutControl> KeySort::CreateControl(
   const nn::ui2d::ControlSrc& source, nn::ui2d::Layout* layout,
   ui::Layout* owner) {
@@ -39,6 +62,27 @@ std::shared_ptr<ui::ILayoutControl> KeySort::CreateControl(
 std::shared_ptr<ui::ILayoutControl> KeySort::Clone(
   nn::ui2d::Layout* layout) const {
   return Create<KeySort>(*this, layout);
+}
+
+KeyArrow::KeyArrow(const nn::ui2d::ControlSrc& source,
+  nn::ui2d::Layout* layout, ui::Layout* owner)
+  : KeyIcon(source, layout, owner) {
+  std::vector<std::string_view> animations = {"Wait"};
+  for (const std::string_view& name : animations) {
+    if (const char* found = source.FindFunctionalAnimName(name.data())) {
+      anim_names_.emplace(name, found);
+    }
+  }
+  PlayAnimation("Wait", false);
+  style_ = accessor_.GetColorUserData();
+  accessor_.PlayAnimation(menu::kTabAnimations[style_][0], 1.0f);
+}
+
+KeyArrow::KeyArrow(const KeyArrow& source, nn::ui2d::Layout* layout)
+  : KeyIcon(source, layout), style_(source.style_) {
+  PlayAnimation("Wait", false);
+  style_ = accessor_.GetColorUserData();
+  accessor_.PlayAnimation(menu::kTabAnimations[style_][0], 1.0f);
 }
 
 std::shared_ptr<ui::ILayoutControl> KeyArrow::CreateControl(

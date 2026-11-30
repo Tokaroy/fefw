@@ -1701,7 +1701,10 @@ __int64 ProcGuideMenu_Unknown88(__int64 result)
   _QWORD v53[2];
   float v54;
   _DWORD v55[2];
-  float v56;
+  struct {
+    float v56;
+    char gap4_[4];
+  } v56_;
 
   v1 = *(_QWORD*)(result + 336);
   if (v1 != 0 &&
@@ -1802,7 +1805,7 @@ __int64 ProcGuideMenu_Unknown88(__int64 result)
             v24 = v23;
             v25 = (_QWORD*)ui_LayoutAccessor_FindTextBox(v5, "T_TurnNum_00");
             if (v25 != nullptr) {
-              GameRoutine_190a0c0(&v56, (__int64)v55, &v54, v25, v25[27]);
+              GameRoutine_190a0c0(&v56_.v56, (__int64)v55, &v54, v25, v25[27]);
               v26 = v55[0];
               v27 = v55[1];
             }
@@ -1820,7 +1823,7 @@ __int64 ProcGuideMenu_Unknown88(__int64 result)
             v30 = v29;
             v31 = (_QWORD*)ui_LayoutAccessor_FindTextBox(v5, "T_TurnNum_01");
             if (v31 != nullptr) {
-              GameRoutine_190a0c0(&v56, (__int64)v55, &v54, v31, v31[27]);
+              GameRoutine_190a0c0(&v56_.v56, (__int64)v55, &v54, v31, v31[27]);
               v32 = v55[0];
               v33 = v55[1];
             }

@@ -221,8 +221,8 @@ void VectorGraphicsLayer_Unknown6(__int64 a1, __int64 a2, float32x4_t* a3,
       *(_QWORD*)&v18 = (unsigned int)DWORD3(*(_OWORD*)LANES64(v13[4]).n64_u64);
       v19 = vaddq_f32(
           *(float32x4_t*)(&v14 - 1),
-          vmlaq_laneq_f32(
-              vmlaq_lane_f32(
+          vfmaq_laneq_f32(
+              vfmaq_lane_f32(
                   vmulq_n_f32(v27_.v27,
                               COERCE_FLOAT(*(_OWORD*)LANES64(*(v13)).n64_u64)),
                   v27_.v28, COERCE_AS(float32x2_t, LANES64(*(v13)).n64_u64[0]),
@@ -233,16 +233,16 @@ void VectorGraphicsLayer_Unknown6(__int64 a1, __int64 a2, float32x4_t* a3,
       v20 = DWORD3(*(_OWORD*)LANES64(v13[2]).n64_u64);
       v21 = vaddq_f32(
           *(float32x4_t*)((char*)&v18 + 4),
-          vmlaq_laneq_f32(
-              vmlaq_lane_f32(
+          vfmaq_laneq_f32(
+              vfmaq_lane_f32(
                   vmulq_n_f32(v27_.v27,
                               COERCE_FLOAT(*(_OWORD*)LANES64(v13[2]).n64_u64)),
                   v27_.v28, v13[2], 1),
               v27_.v29, *(float32x4_t*)LANES64(v13[2]).n64_u64, 2));
       v22 = vaddq_f32(
           *(float32x4_t*)&v15,
-          vmlaq_laneq_f32(
-              vmlaq_lane_f32(
+          vfmaq_laneq_f32(
+              vfmaq_lane_f32(
                   vmulq_n_f32(v27_.v27,
                               COERCE_FLOAT(*(_OWORD*)LANES64(v13[4]).n64_u64)),
                   v27_.v28, v13[4], 1),

@@ -1246,8 +1246,8 @@ double Voice_1446e0(__int64 a1)
     return 0x0.0p+0;
   }
   else {
-    return (*(double (**)(__int64))(*(_QWORD*)snd_s_target + 536LL))(
-        snd_s_target);
+    return (*(double (**)(__int64, int))(*(_QWORD*)snd_s_target + 536LL))(
+        snd_s_target, *(int*)(v1 + 424));
   }
 }
 

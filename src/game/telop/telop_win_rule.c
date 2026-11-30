@@ -74,7 +74,7 @@ void game_telop_TelopWinRule_OnBuild(__int64 a1)
     char v24[15];
     __int64 v25;
   } v24_;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     char v26;
     int v27;
     char gap5_[11];

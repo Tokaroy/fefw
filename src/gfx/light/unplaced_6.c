@@ -52,8 +52,8 @@ float gfx_light_c547f0(__int64 a1, __int64 a2)
       if (v7 != 0) {
         *(_OWORD*)(*(_QWORD*)(v3 + 32) + 16LL) = *(_OWORD*)(v5 + 48);
         v9 = vsubq_f32(
-            vmlaq_f32(vmulq_f32(*(float32x4_t*)v5, COERCE_AS(float32x4_t, 0)),
-                      COERCE_AS(float32x4_t, 0), *(float32x4_t*)(v5 + 16)),
+            vfmaq_f32(vmulq_f32(*(float32x4_t*)v5, COERCE_AS(float32x4_t, 0)),
+                      *(float32x4_t*)(v5 + 16), COERCE_AS(float32x4_t, 0)),
             *(float32x4_t*)(v5 + 32));
         v10 = vmulq_f32(v9, v9);
         LANES128(v10).n128_u64[0] =

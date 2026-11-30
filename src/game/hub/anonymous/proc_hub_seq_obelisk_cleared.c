@@ -275,11 +275,14 @@ game_hub_anonymous_ProcHubSeqObeliskCleared_CallAchievementDialog_closure0_Invok
     __int64 a1, __int64* a2)
 {
   __int64 v2;
-  char v4;
+  struct {
+    char v4;
+    char gap1_[7];
+  } v4_;
 
   v2 = *a2;
-  GameRoutine_887920(&v4, &GameData_1abccc0);
-  return GameRoutine_162aea0(v2, &v4);
+  GameRoutine_887920(&v4_.v4, &GameData_1abccc0);
+  return GameRoutine_162aea0(v2, &v4_.v4);
 }
 
 void ProcHubSeqObeliskCleared_Destructor(__int64 a1)

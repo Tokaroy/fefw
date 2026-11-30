@@ -6315,7 +6315,7 @@ __int64 GameHr_11945e0(__int64 a1, const char* a2, __int64* a3)
       if (v19 != -1) {
         v20 = GameData_2014fb0[(unsigned int)v19];
         v36 = v16 + v17;
-        ((void (*)(__int64*))v20)(&v36);
+        ((void (*)(__int64*, __int64))v20)(&v36, v10 + v17);
         *(_DWORD*)(v18 + 24) = v19;
       }
       v17 += 32;

@@ -4723,16 +4723,16 @@ __int64 hub_character_PreTalkEvent(__int64 result)
   struct __attribute__((packed, aligned(8))) {
     char v18[16];
     __int64 v19;
+    __int64 v20;
+    __int64 v21;
   } v18_;
-  __int64 v20;
-  __int64 v21;
 
   v3 = *(unsigned int*)(result + 16);
   if ((_DWORD)v3 == 0x4000) {
     return result;
   }
-  v20 = v1;
-  v21 = v2;
+  v18_.v20 = v1;
+  v18_.v21 = v2;
   v4 = util_g_handle_slots_ptr[0];
   v5 = (_QWORD*)(util_g_handle_slots_ptr[0][*(unsigned int*)(result + 20)] +
                  16 * v3);
@@ -5205,6 +5205,7 @@ _QWORD* hub_character_IsDirectTalkCameraFacility(__int64 a1, __int64 a2)
   struct {
     __int64 v40;
     __int64 v41;
+    char gap16_[8];
   } v40_;
   struct {
     __int64* v42[2];

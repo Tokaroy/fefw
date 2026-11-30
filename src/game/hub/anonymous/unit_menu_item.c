@@ -40,7 +40,7 @@ __int64 ui_LayoutAccessor_SetPaneSize(__int64 result, const char*, float,
                                       float);
 __int64 ui_LayoutAccessor_SetPaneVisible(__int64 result, __int64, char);
 char* GameHr_67ed20(_QWORD*);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* game_util_Format(const char*, ...);
 const char* Pane_58fac0(__int64, const char*);
 extern _DWORD* game_g_shared_system_skills_ptr;
@@ -421,7 +421,10 @@ __int64 UnitMenuItem_DrawText_169c810(_QWORD* a1)
     char gap152_[4];
     float v195;
   } v176_;
-  float v196;
+  struct {
+    float v196;
+    char gap4_[4];
+  } v196_;
 
   v164 = COERCE_AS(__typeof__(v164), PSEUDO_REGISTER(float, "s1", "=w"));
   game_menu_GameMenuItem_DrawText(a1),
@@ -1198,7 +1201,8 @@ LABEL_174:
     v176_.v194 = 8;
     v176_.v180 = -65529;
     v176_.v181 = -65528;
-    v145 = GameRoutine_a4dbe0(v144, "MID_FastTravelMenu_CanScout", 0),
+    v145 =
+        GameRoutine_a4dbe0(v144, "MID_FastTravelMenu_CanScout", 0, &v176_.v176),
     v164 = COERCE_AS(__typeof__(v164), PSEUDO_REGISTER(float, "s1", "=w"));
     if (v145 != nullptr) {
       v146 = (__int64)v145;
@@ -1261,7 +1265,7 @@ LABEL_224:
   v176_.v194 = 8;
   v176_.v180 = -65529;
   v176_.v181 = -65528;
-  v161 = GameRoutine_a4dbe0(v160, v153, 0),
+  v161 = GameRoutine_a4dbe0(v160, v153, 0, &v176_.v176),
   v164 = COERCE_AS(__typeof__(v164), PSEUDO_REGISTER(float, "s1", "=w"));
   if (v161 != nullptr) {
     v162 = (__int64)v161;
@@ -1285,11 +1289,11 @@ LABEL_228:
     v166 = (_QWORD*)ui_LayoutAccessor_FindTextBox(v143, (__int64)"T_TxtState"),
     v164 = COERCE_AS(__typeof__(v164), PSEUDO_REGISTER(float, "s1", "=w"));
     if (v166 != nullptr) {
-      ui_text_190a0c0((float*)&v176_.v176, (__int64)&v196, &v176_.v195, v166,
-                      v166[27]),
+      ui_text_190a0c0((float*)&v176_.v176, (__int64)&v196_.v196, &v176_.v195,
+                      v166, v166[27]),
           v164 =
               COERCE_AS(__typeof__(v164), PSEUDO_REGISTER(float, "s1", "=w"));
-      v167 = v196;
+      v167 = v196_.v196;
     }
     else {
       v167 = 0x0.0p+0f;

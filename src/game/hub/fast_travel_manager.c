@@ -2934,8 +2934,10 @@ void game_hub_FastTravelManager_RefreshTravelList_lambda2_Invoke(__int64 a1,
   char* v59;
   __int64 v60;
   __int64 v61;
-  __int128 v62;
-  __int128 v63;
+  struct {
+    __int128 v62;
+    __int128 v63;
+  } v62_;
 
   v5 = *a2;
   v4 = a2[1];
@@ -2958,32 +2960,34 @@ void game_hub_FastTravelManager_RefreshTravelList_lambda2_Invoke(__int64 a1,
     v12 = *GameData_212ebb0[0];
     *((double*)&v11 + 1) = a4;
     v13 = *GameData_212ebb0[0];
-    v63 = v11;
-    v14 = GameRoutine_f71d40(v13, (__int64)&v63, v5 + 856);
+    v62_.v63 = v11;
+    v14 = GameRoutine_f71d40(v13, (__int64)&v62_.v63, v5 + 856);
     if ((GameRoutine_f71cb0(v14, v14) & 1) != 0 &&
-        ((unsigned int)game_hub_f71fc0(v12, (__int64)&v63, v5 + 856) == 0 ||
+        ((unsigned int)game_hub_f71fc0(v12, (__int64)&v62_.v63, v5 + 856) ==
+             0 ||
          (*(_DWORD*)(v12 + 32) & 2) != 0) &&
         *(_BYTE*)(v7 + 80) == 1) {
       *(_QWORD*)&v16 = *v9;
       LODWORD(v15) = *(_DWORD*)(v5 + 268);
       v17 = *v10;
       *((_QWORD*)&v16 + 1) = v15;
-      v63 = v16;
-      v18 = GameRoutine_f71d40(v17, (__int64)&v63, v5 + 856);
+      v62_.v63 = v16;
+      v18 = GameRoutine_f71d40(v17, (__int64)&v62_.v63, v5 + 856);
       *(_QWORD*)&v19 = *v9;
       LODWORD(v20) = *(_DWORD*)(v5 + 268);
       v21 = v18;
       v22 = *v10;
       *((_QWORD*)&v19 + 1) = v20;
-      v63 = v19;
-      v23 = game_hub_f71fc0(v22, (__int64)&v63, v5 + 856);
+      v62_.v63 = v19;
+      v23 = game_hub_f71fc0(v22, (__int64)&v62_.v63, v5 + 856);
       *(_QWORD*)&v24 = *v9;
       LODWORD(v25) = *(_DWORD*)(v5 + 268);
       *((_QWORD*)&v24 + 1) = v25;
-      v62 = v24;
-      FastTravelManager_ee05e0_alt1((void*)(&v63), v23, &v62, v5 + 1216, v21,
-                                    (unsigned int)v23, v6 + 16, 1);
-      if ((_QWORD)v63 != 0) {
+      v62_.v62 = v24;
+      FastTravelManager_ee05e0_alt1((void*)(&v62_.v63), v23, &v62_.v62,
+                                    v5 + 1216, v21, (unsigned int)v23, v6 + 16,
+                                    1);
+      if ((_QWORD)v62_.v63 != 0) {
         if ((*(_BYTE*)(v7 + 80) & 1) == 0) {
           GameRoutine_8123d0();
         }
@@ -2997,7 +3001,7 @@ void game_hub_FastTravelManager_RefreshTravelList_lambda2_Invoke(__int64 a1,
             if (v30 != 0) {
               atomic_fetch_add_explicit((atomic_ullong* volatile)(v30 + 8), 1u,
                                         memory_order_relaxed);
-              v31 = v63;
+              v31 = v62_.v63;
               v32 = v29[1];
               if (atomic_fetch_add((atomic_ullong* volatile)(v30 + 8),
                                    0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -3008,7 +3012,7 @@ void game_hub_FastTravelManager_RefreshTravelList_lambda2_Invoke(__int64 a1,
                 goto LABEL_22;
               }
             }
-            else if (v29[1] == (_QWORD)v63) {
+            else if (v29[1] == (_QWORD)v62_.v63) {
               goto LABEL_22;
             }
             v27 += 2;
@@ -3071,10 +3075,10 @@ void game_hub_FastTravelManager_RefreshTravelList_lambda2_Invoke(__int64 a1,
         *(_DWORD*)(v41 + 64) = 0;
         *(_QWORD*)(v41 + 32) = game_hub_FastTravelFacilityData_vtable;
         v42 = v41 + 32;
-        v43 = v63;
-        if (*((_QWORD*)&v63 + 1) != 0) {
+        v43 = v62_.v63;
+        if (*((_QWORD*)&v62_.v63 + 1) != 0) {
           atomic_fetch_add_explicit(
-              (atomic_ullong* volatile)(*((_QWORD*)&v63 + 1) + 8LL), 1u,
+              (atomic_ullong* volatile)(*((_QWORD*)&v62_.v63 + 1) + 8LL), 1u,
               memory_order_relaxed);
         }
         *(_OWORD*)(v41 + 40) = v43;
@@ -3139,10 +3143,10 @@ void game_hub_FastTravelManager_RefreshTravelList_lambda2_Invoke(__int64 a1,
           std___1___shared_weak_count___release_weak_alt2(v41);
         }
       }
-      v61 = *((_QWORD*)&v63 + 1);
-      if (*((_QWORD*)&v63 + 1) != 0 &&
+      v61 = *((_QWORD*)&v62_.v63 + 1);
+      if (*((_QWORD*)&v62_.v63 + 1) != 0 &&
           atomic_fetch_add(
-              (atomic_ullong* volatile)(*((_QWORD*)&v63 + 1) + 8LL),
+              (atomic_ullong* volatile)(*((_QWORD*)&v62_.v63 + 1) + 8LL),
               0xFFFFFFFFFFFFFFFFLL) == 0) {
         (*(void (**)(__int64))(*(_QWORD*)v61 + 16LL))(v61);
         std___1___shared_weak_count___release_weak_alt2(v61);

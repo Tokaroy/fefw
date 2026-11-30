@@ -66,7 +66,10 @@ __int64 UnitItemMenu_Unknown75(__int64 a1, int a2)
 {
   __int64 v2;
   const char* v4;
-  __int64 v5;
+  struct {
+    __int64 v5;
+    char gap8_[4];
+  } v5_;
   _BYTE v6[200];
 
   if (a2 == 13) {
@@ -81,7 +84,7 @@ __int64 UnitItemMenu_Unknown75(__int64 a1, int a2)
     snd_Fade_Fade_10c830(v6, 0.0f);
     v4 = "SE_SYS_NG";
   }
-  snd_play_ff2d0((void*)(&v5), v4, v4, v6, 0, 65537, 0, 0.0f, 1.0f);
+  snd_play_ff2d0((void*)(&v5_.v5), v4, v4, v6, 0, 65537, 0, 0.0f, 1.0f);
   return snd_Fade_Destroy_Fade(v6);
 }
 

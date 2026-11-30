@@ -568,8 +568,8 @@ LABEL_8:
       if (v25 == 0) {
         goto LABEL_21;
       }
-      v26 = v25 -
-            (*(__int64 (**)(void*))(*(_QWORD*)(a1 + 64) + 18864LL))((void*)a1);
+      v26 = v25 - (*(__int64 (**)(void*, __int64))(*(_QWORD*)(a1 + 64) +
+                                                   18864LL))((void*)a1, v22);
     LABEL_22:
       v27 = *(_DWORD*)(v22 + 980);
       v28 = *(_DWORD*)(a2 + 364);

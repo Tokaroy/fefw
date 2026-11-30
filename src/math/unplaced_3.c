@@ -2500,7 +2500,7 @@ __attribute__((swiftcall)) void math_6222e0(PSEUDO_X8 x8_, float32x4_t* a1,
           .n64_u64[0];
   *(int8x8_t*)&LANES128(v12).n128_i8[8] =
       vqtbl1_s8(v9, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
-  v13 = vmlsq_f32(vmulq_f32(v8, v10), v12, v11);
+  v13 = vfmsq_f32(vmulq_f32(v8, v10), v11, v12);
   v14 = vmulq_f32(v13, v13);
   LANES128(v14).n128_u64[0] =
       LANES64_OF(
@@ -2528,7 +2528,7 @@ __attribute__((swiftcall)) void math_6222e0(PSEUDO_X8 x8_, float32x4_t* a1,
       vqtbl1_s8(v17, COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
   *(int8x8_t*)&LANES128(v6).n128_i8[8] =
       vqtbl1_s8(v17, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
-  v19 = vmlsq_f32(vmulq_f32(v12, v18), v6, v10);
+  v19 = vfmsq_f32(vmulq_f32(v12, v18), v10, v6);
   v20 = vmulq_f32(v17, v5);
   LANES128(v20).n128_u64[0] =
       LANES64_OF(

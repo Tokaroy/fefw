@@ -5,7 +5,7 @@
 __int64 GameRoutine_d9eb80(_QWORD);
 __int64 GameRoutine_d9fe20(_QWORD);
 __int64 GameRoutine_d9fe20_alt1(_QWORD*) __asm__("GameRoutine_d9fe20");
-__int64 GameRoutine_f482e0(void);
+__int64 GameRoutine_f482e0(__int64);
 __int64 game_GameVariableTable_Find(_QWORD, _QWORD);
 __int64 game_HashString(_QWORD);
 __int64 game_VariableManager_SetFlag(_QWORD, _QWORD);
@@ -498,7 +498,7 @@ __int64 ScheduleManager_d9efa0(__int64 result)
     v4 = 2;
   }
   *(_DWORD*)(v3 + 232) = v4;
-  GameRoutine_f482e0();
+  GameRoutine_f482e0(v3);
   result = GameRoutine_d9fe20(v1);
   if (*(_BYTE*)(v1 + 116) == 1) {
   LABEL_11:
@@ -597,7 +597,8 @@ __attribute__((swiftcall)) void ScheduleManager_d9f100(PSEUDO_X8 x8_,
   }
   if (v12 == a2 + 24) {
     *(_QWORD*)(v8 + 112) = v8 + 80;
-    (*(void (**)(__int16*))(*(_QWORD*)v12 + 24LL))(v12);
+    (*(void (**)(__int16*, _QWORD))(*(_QWORD*)v12 + 24LL))(v12,
+                                                           (_QWORD)(v8 + 80));
   }
   else {
     *(_QWORD*)(v8 + 112) =
@@ -1177,17 +1178,25 @@ __int64 game_hub_ScheduleManager_SetDateChangeEvent(_QWORD* a1)
   __int64 result;
   __int64 v25;
   __int64 v26;
-  __int64 v27;
-  int v28;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v27;
+    int v28;
+  } v27_;
   __int64 v29;
   __int64 v30;
   __int64 v31;
-  _BYTE v32[32];
-  _BYTE* v33;
-  int v34;
-  char v35;
-  __int64 v36;
-  int v37;
+  struct {
+    _BYTE v32[32];
+    _BYTE* v33;
+    char gap40_[8];
+    int v34;
+    char v35;
+  } v32_;
+  struct {
+    __int64 v36;
+    int v37;
+  } v36_;
   __int64 (**v38)();
   _QWORD* v39;
   __int64* v40;
@@ -1291,22 +1300,22 @@ LABEL_31:
   }
   v17 = *(_DWORD*)v16;
   v18 = *(_WORD*)(v16 + 4);
-  v37 = 0;
-  LODWORD(v36) = v17;
-  HIDWORD(v36) = (unsigned __int16)(v18 + 1);
-  Dir_70d7a0(&v36);
+  v36_.v37 = 0;
+  LODWORD(v36_.v36) = v17;
+  HIDWORD(v36_.v36) = (unsigned __int16)(v18 + 1);
+  Dir_70d7a0(&v36_.v36);
   v29 = 0;
   v30 = 0;
   v31 = 0;
-  v33 = nullptr;
-  v34 = 0;
-  v35 = 0;
+  v32_.v33 = nullptr;
+  v32_.v34 = 0;
+  v32_.v35 = 0;
   v40 = (__int64*)&v38;
-  v27 = v36;
-  v28 = v37;
+  v27_.v27 = v36_.v36;
+  v27_.v28 = v36_.v37;
   v38 = GameData_1fdefc0;
   v39 = a1;
-  GameRoutine_654050(&v38, v32);
+  GameRoutine_654050(&v38, v32_.v32);
   if (v40 == (__int64*)&v38) {
     v20 = 32;
   }
@@ -1318,9 +1327,9 @@ LABEL_31:
   }
   (*(void (**)(__int64*, __int64))(*v40 + v20))(v40, v19);
 LABEL_39:
-  v34 = 0;
+  v32_.v34 = 0;
   v21 = X8CALL_V0(__n128, ScheduleManager_d9f100_alt1((void*)((__int64*)&v38),
-                                                      a1, (__int16*)&v27));
+                                                      a1, (__int16*)&v27_.v27));
   v22 = v39;
   v23 = a1[7];
   a1[6] = v38;
@@ -1328,15 +1337,16 @@ LABEL_39:
   if (v23 != 0) {
     v21 = std___1___shared_weak_count___release_weak(v23);
   }
-  result = (__int64)v33;
-  if (v33 == v32) {
+  result = (__int64)v32_.v33;
+  if (v32_.v33 == v32_.v32) {
     v25 = 32;
     goto LABEL_45;
   }
-  if (v33 != nullptr) {
+  if (v32_.v33 != nullptr) {
     v25 = 40;
   LABEL_45:
-    result = (*(__int64 (**)(void*))(*(_QWORD*)v33 + v25))((void*)v33);
+    result =
+        (*(__int64 (**)(void*))(*(_QWORD*)v32_.v33 + v25))((void*)v32_.v33);
   }
   if ((v29 & 1) != 0 && v31 != 0) {
     v26 = 128;
@@ -2275,7 +2285,7 @@ __int64 game_hub_ScheduleManager_SetDateChangeEvent_lambda0_Invoke(__int64 a1)
     v3 = 2;
   }
   *(_DWORD*)(v2 + 232) = v3;
-  GameRoutine_f482e0();
+  GameRoutine_f482e0(v2);
   return GameRoutine_d9fe20_alt1(v1);
 }
 

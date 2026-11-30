@@ -142,8 +142,8 @@ __n128 gfx_light_c53c90(float32x4_t* a1, float32x4_t* a2)
           v8));
   if (a2 != nullptr) {
     v23 =
-        vaddq_f32(vmlaq_laneq_f32(
-                      vmlaq_lane_f32(
+        vaddq_f32(vfmaq_laneq_f32(
+                      vfmaq_lane_f32(
                           vmulq_n_f32(*a2, LANES128(v23).n128_f32[0]), a2[1],
                           COERCE_AS(float32x2_t, LANES128(v23).n128_u64[0]), 1),
                       a2[2], v23, 2),
@@ -163,8 +163,8 @@ __n128 gfx_light_c53e50(float32x4_t* a1, float32x4_t* a2)
   v2 = a1[1];
   if (a2 != nullptr) {
     v2 = vaddq_f32(
-        vmlaq_laneq_f32(
-            vmlaq_lane_f32(vmulq_n_f32(*a2, LANES128(v2).n128_f32[0]), a2[1],
+        vfmaq_laneq_f32(
+            vfmaq_lane_f32(vmulq_n_f32(*a2, LANES128(v2).n128_f32[0]), a2[1],
                            COERCE_AS(float32x2_t, LANES128(v2).n128_u64[0]), 1),
             a2[2], v2, 2),
         a2[3]);

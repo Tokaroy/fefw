@@ -67,8 +67,8 @@ __int64 MapUnitCommandAttackMenu_161eec0(__int64 a1)
     __int16 v28;
     char gap50_[2];
     int v29;
+    __int64 v30[3];
   } v23_;
-  __int64 v30[3];
 
   v1 = *(_QWORD*)(a1 + 336);
   if (v1 == 0) {
@@ -123,16 +123,16 @@ __int64 MapUnitCommandAttackMenu_161eec0(__int64 a1)
       }
       v15 = *v14;
       v23_.v24 = 1;
-      strcpy((char*)v30, ",CommandAttackMenu_Base");
+      strcpy((char*)v23_.v30, ",CommandAttackMenu_Base");
       v23_.v23[1] = v15;
       GameRoutine_f09ca0_alt1(v11, (__int64)v23_.v23);
-      if ((v30[0] & 1) != 0 && v30[2] != 0) {
+      if ((v23_.v30[0] & 1) != 0 && v23_.v30[2] != 0) {
         v16 = 128;
         if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
           v16 = 56;
         }
         nn_mem_StandardAllocator_Free_alt1(
-            *(_QWORD*)fw_memory_g_heap_manager_ptr + v16, v30[2]);
+            *(_QWORD*)fw_memory_g_heap_manager_ptr + v16, v23_.v30[2]);
       }
     }
     v1 = *(_QWORD*)(a1 + 336);

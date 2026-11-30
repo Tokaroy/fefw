@@ -900,7 +900,7 @@ void game_telop_TelopSubquestResult_CreateBind_lambda0_Invoke(__int64 a1,
   __int64 v43;
   int v44;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     int v45;
     unsigned __int64 v46;
     __int64 v47;

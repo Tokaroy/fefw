@@ -11,7 +11,7 @@ __int64 GameRoutine_28f1f0(float);
 __int64 GameRoutine_28f690(float);
 __int64 GameRoutine_28f770(float);
 __int64 GameRoutine_28f850(float);
-__int64 GameRoutine_28fcd0(void);
+__int64 GameRoutine_28fcd0(__int64, unsigned int);
 __int64 GameRoutine_293dd0(void);
 __int64 GameRoutine_294020(__int64);
 __int64 GameRoutine_294a00(_QWORD, _QWORD);
@@ -65,14 +65,13 @@ __int64 SequenceSoundPlayer_28f780(__int64 result, unsigned int a2, float a3);
 __int64 SequenceSoundPlayer_28f940(__int64 result, int a2, float a3);
 __int64 SequenceSoundPlayer_Unknown8(__int64 result, unsigned __int64 a2,
                                      unsigned __int64 a3);
-__int64 SequenceSoundPlayer_Unknown11(__int64 result);
-__int64 GameRoutine_28fcd0_alt1(_QWORD) __asm__("GameRoutine_28fcd0");
+__int64 SequenceSoundPlayer_Unknown11(__int64 result, unsigned int a2);
 __int64
 SequenceSoundPlayer_28f940_alt1(_QWORD, _QWORD,
                                 float) __asm__("SequenceSoundPlayer_28f940");
 __int64 SequenceSoundPlayer_28f860(__int64 result, unsigned int a2,
                                    unsigned int a3, float a4);
-__int64 SequenceSoundPlayer_Unknown3_290ff0(__int64 result);
+__int64 SequenceSoundPlayer_Unknown3_290ff0(__int64 result, unsigned int a2);
 __int64 SequenceSoundPlayer_Unknown4(__int64 a1);
 __attribute__((swiftcall)) void nn_atk_detail_294f30(PSEUDO_X8, __int64 result,
                                                      int);
@@ -1676,18 +1675,18 @@ float SequenceSoundPlayer_290500(__int64 a1, int a2)
   return result;
 }
 
-__int64 SequenceSoundPlayer_Unknown11(__int64 result)
+__int64 SequenceSoundPlayer_Unknown11(__int64 result, unsigned int a2)
 {
   if (*(_DWORD*)(result + 936) == 0) {
-    return GameRoutine_28fcd0();
+    return GameRoutine_28fcd0(result, a2);
   }
   return result;
 }
 
-__int64 SequenceSoundPlayer_Unknown3_290ff0(__int64 result)
+__int64 SequenceSoundPlayer_Unknown3_290ff0(__int64 result, unsigned int a2)
 {
   if (*(_DWORD*)(result + 712) == 0) {
-    return GameRoutine_28fcd0_alt1(result - 224);
+    return GameRoutine_28fcd0(result - 224, a2);
   }
   return result;
 }

@@ -2057,13 +2057,16 @@ void game_hub_e02d20(__int64 a1, __int64* a2)
   _WORD v38[8];
   __int64 v39;
   __int16 v40;
-  __int64 v41;
-  int v42;
-  char v43;
-  __int64 v44;
-  int v45;
-  __int64 v46;
-  __int64 v47;
+  struct __attribute__((packed, aligned(8))) {
+    __int64 v41;
+    int v42;
+    char v43;
+    char gap13_[3];
+    __int64 v44;
+    int v45;
+    __int64 v46;
+    __int64 v47;
+  } v41_;
   _QWORD v48[2];
   char v49;
   __int64 v50;
@@ -2095,17 +2098,17 @@ void game_hub_e02d20(__int64 a1, __int64* a2)
       v54_.v55 = 0;
       v38[0] = 0;
       v40 = 0;
-      v42 = 0;
-      v43 = 0;
-      v44 = 0;
+      v41_.v42 = 0;
+      v41_.v43 = 0;
+      v41_.v44 = 0;
       v49 = 0;
       v50 = 0;
       v51 = 0;
       v52 = 0;
-      v45 = 1065353216;
+      v41_.v45 = 1065353216;
       v53 = (__typeof__(v53)){0};
-      v46 = 0;
-      v47 = 0;
+      v41_.v46 = 0;
+      v41_.v47 = 0;
       v48[0] = 0;
       *(_QWORD*)((char*)v48 + 5) = 0;
       if (v8 == 0) {
@@ -2224,14 +2227,14 @@ void game_hub_e02d20(__int64 a1, __int64* a2)
               nn_mem_StandardAllocator_Free(
                   *(_QWORD*)fw_memory_g_heap_manager_ptr + v15, v52);
             }
-            if ((v40 & 1) != 0 && v41 != 0) {
+            if ((v40 & 1) != 0 && v41_.v41 != 0) {
               v16 = 128;
               if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) ==
                   0) {
                 v16 = 56;
               }
               nn_mem_StandardAllocator_Free(
-                  *(_QWORD*)fw_memory_g_heap_manager_ptr + v16, v41);
+                  *(_QWORD*)fw_memory_g_heap_manager_ptr + v16, v41_.v41);
             }
             if ((v38[0] & 1) != 0 && v39 != 0) {
               v17 = 128;

@@ -6,11 +6,11 @@ __int64 AssetTableFile_7e73c0(_QWORD);
 __int64 GameRoutine_60a020(_QWORD, _QWORD);
 __int64 GameRoutine_693d40(_QWORD, _QWORD);
 __int64 GameRoutine_9f0d60(_QWORD, _QWORD);
-__int64 GameRoutine_9f15a0(_QWORD);
+__int64 GameRoutine_9f15a0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_9f6120(_QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_HashString(_QWORD);
-__int64 game_util_Format(_QWORD, _QWORD);
+__int64 game_util_Format(_QWORD, ...);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 extern __int64 GameData_212cdc0[15];
 extern __int64 GameData_21f8f20;
@@ -230,8 +230,10 @@ void RecallLabelFile_Unknown4()
   __int64 v196;
   __int64 v197;
   __int64 v198;
-  __int64 v199;
-  __int64 v200;
+  struct {
+    __int64 v199;
+    __int64 v200;
+  } v199_;
 
   v0 = *(_QWORD*)GameData_212cdc0[0];
   v1 = *(__int64**)(*(_QWORD*)GameData_212cdc0[0] + 64LL);
@@ -286,7 +288,7 @@ void RecallLabelFile_Unknown4()
             }
             LODWORD(i) = i + 1;
           }
-          v14 = game_util_Format("%s_%d", *(_QWORD*)(v12 + 8));
+          v14 = game_util_Format("%s_%d", *(_QWORD*)(v12 + 8), *(_DWORD*)v9);
           GameRoutine_60a020(v9 + 104, v14);
           v15 =
               (*(_BYTE*)(v9 + 104) & 1) != 0 ? *(_QWORD*)(v9 + 120) : v9 + 105;
@@ -467,9 +469,9 @@ void RecallLabelFile_Unknown4()
             if (*(_WORD*)(v197 + 136) != 0) {
               for (k = 0; k != v61; ++k) {
                 v64 = *(_QWORD*)(v197 + 144);
-                v200 = *(_QWORD*)(v64 + 8 * k);
-                v199 = game_HashString(v200);
-                if ((GameRoutine_9f0d60(v9, &v199) & 1) != 0) {
+                v199_.v200 = *(_QWORD*)(v64 + 8 * k);
+                v199_.v199 = game_HashString(v199_.v200);
+                if ((GameRoutine_9f0d60(v9, &v199_.v199) & 1) != 0) {
                   v65 = *(_QWORD*)(v64 + 8 * k);
                   v36 = game_HashString(v65);
                   v67 = *(__int64**)(v9 + 160);
@@ -960,7 +962,7 @@ void RecallLabelFile_Unknown4()
         v168 = *v157;
         v166[2] = *v157;
         v166[1] = v168;
-        v36 = GameRoutine_9f15a0(&GameData_21f8f20);
+        v36 = GameRoutine_9f15a0(&GameData_21f8f20, v168, v166 + 2);
         if (v36 != 0) {
           v169 = 128;
           if (*(_QWORD*)(*v154 + 200LL) == 0) {

@@ -68,33 +68,36 @@ __n128 game_telop_1764a60(__int64 a1, __int64 a2)
   __int64 v27;
   __int64 v28;
   char v29;
-  __int64* v30;
-  void* v31;
-  unsigned __int64 v32;
-  unsigned __int64 v33;
-  int v34;
-  int v35;
-  __int64 v36;
-  __int64 v37;
-  __int64 v38;
-  __int64 v39;
-  __int64 v40;
-  __int64 v41;
-  __int64 v42;
-  __int64 v43;
-  __int64 v44;
-  __int64 v45;
-  __int64 v46;
-  __int64 v47;
-  __int64 v48;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64* v30;
+    void* v31;
+    unsigned __int64 v32;
+    unsigned __int64 v33;
+    int v34;
+    int v35;
+    __int64 v36;
+    __int64 v37;
+    __int64 v38;
+    __int64 v39;
+    __int64 v40;
+    __int64 v41;
+    __int64 v42;
+    __int64 v43;
+    __int64 v44;
+    __int64 v45;
+    __int64 v46;
+    __int64 v47;
+    __int64 v48;
+  } v30_;
 
   v2 = *(_DWORD*)(a2 + 108);
-  v31 = &GameData_1ac1a12;
-  v30 = (__int64*)game_HashString(&GameData_1ac1a12);
+  v30_.v31 = &GameData_1ac1a12;
+  v30_.v30 = (__int64*)game_HashString(&GameData_1ac1a12);
   v5 = game_GameModeData_instance_;
   if (game_GameModeData_instance_ != 0) {
     v6 = game_GameVariableTable_Find(
-        *(_QWORD*)(game_GameModeData_instance_ + 48), &v30);
+        *(_QWORD*)(game_GameModeData_instance_ + 48), &v30_.v30);
     if (v6 != 0) {
       v5 = *(_DWORD*)(v6 + 32);
     }
@@ -102,33 +105,33 @@ __n128 game_telop_1764a60(__int64 a1, __int64 a2)
       v5 = 0;
     }
   }
-  v36 = -1;
-  v37 = -1;
+  v30_.v36 = -1;
+  v30_.v37 = -1;
   if (v2 >= v5) {
     v7 = "MID_Sys_Result_Msg_Reliance_EXP_Up_Big_Perch";
   }
   else {
     v7 = "MID_Sys_Result_Msg_Reliance_EXP_Up_Perch";
   }
-  v38 = -1;
-  v39 = -1;
+  v30_.v38 = -1;
+  v30_.v39 = -1;
   v8 = *msg_MessageManager_instance__ptr[0];
-  v40 = -1;
-  v41 = -1;
-  v42 = -1;
-  v43 = -1;
-  v44 = -1;
-  v45 = -1;
-  v46 = -1;
-  v47 = -1;
-  v30 = GameData_212e348 + 2;
-  v31 = (void*)0xFFFF0001FFFF0000LL;
-  v32 = 0xFFFF0004FFFF0002LL;
-  v33 = 0xFFFF0006FFFF0005LL;
-  v48 = 8;
-  v34 = -65529;
-  v35 = -65528;
-  v9 = GameRoutine_a4dbe0(v8, v7, 0, &v30);
+  v30_.v40 = -1;
+  v30_.v41 = -1;
+  v30_.v42 = -1;
+  v30_.v43 = -1;
+  v30_.v44 = -1;
+  v30_.v45 = -1;
+  v30_.v46 = -1;
+  v30_.v47 = -1;
+  v30_.v30 = GameData_212e348 + 2;
+  v30_.v31 = (void*)0xFFFF0001FFFF0000LL;
+  v30_.v32 = 0xFFFF0004FFFF0002LL;
+  v30_.v33 = 0xFFFF0006FFFF0005LL;
+  v30_.v48 = 8;
+  v30_.v34 = -65529;
+  v30_.v35 = -65528;
+  v9 = GameRoutine_a4dbe0(v8, v7, 0, &v30_.v30);
   if (v9 != 0) {
     v11 = v9;
     v12 = ui_LayoutAccessor_FindTextBox(a1, "T_Txt");
@@ -423,67 +426,79 @@ __int64 game_telop_17cc240(__int64 a1, __int64 a2, __int64 a3, int a4, char a5,
   __int64 v21;
   _QWORD v23[3];
   _QWORD v24[3];
-  int v25;
-  __int64 v26;
-  __int64 v27;
-  int v28;
-  __int64 v29;
-  __int64 v30;
-  __int16 v31;
-  __int64 v32;
-  __int64 v33;
-  __int64 v34;
-  int v35;
-  char v36;
-  char v37;
-  char v38;
-  __int16 v39;
-  __int16 v40;
-  __int64 v41;
-  __int64 v42;
-  __int64 v43;
-  __int64 v44;
-  __int64 v45;
-  _BYTE v46[11];
-  int v47;
-  __int16 v48;
-  int v49;
-  _WORD v50[12];
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    int v25;
+    char gap4_[4];
+    __int64 v26;
+    __int64 v27;
+    int v28;
+    char gap1c_[4];
+    __int64 v29;
+    __int64 v30;
+    __int16 v31;
+    char gap32_[6];
+    __int64 v32;
+    __int64 v33;
+    __int64 v34;
+    int v35;
+    char v36;
+    char v37;
+    char v38;
+    char gap57_[1];
+    __int16 v39;
+    char gap5a_[22];
+    __int16 v40;
+    char gap72_[22];
+    __int64 v41;
+    __int64 v42;
+    __int64 v43;
+    __int64 v44;
+    __int64 v45;
+    _BYTE v46[11];
+    char gapbb_[1];
+    int v47;
+    __int16 v48;
+    char gapc2_[22];
+    int v49;
+    char gap220_[4];
+    _WORD v50[12];
+  } v25_;
 
-  v29 = a2;
-  v30 = a3;
-  v28 = 0;
-  v26 = 0;
-  v27 = 0;
-  v31 = 15;
-  v25 = 3;
+  v25_.v29 = a2;
+  v25_.v30 = a3;
+  v25_.v28 = 0;
+  v25_.v26 = 0;
+  v25_.v27 = 0;
+  v25_.v31 = 15;
+  v25_.v25 = 3;
   if ((a5 & 1) != 0) {
     v12 = "SE_SYS_Heart_Up_H";
   }
   else {
     v12 = "SE_SYS_Heart_Up";
   }
-  v47 = -1;
-  v39 = 0;
-  v40 = 0;
-  v32 = 0;
-  v33 = 0;
-  v38 = 0;
-  v41 = 0;
-  v42 = 0;
-  v43 = 0;
-  v44 = 0;
-  v45 = 0;
-  *(_QWORD*)v46 = 0;
-  *(_DWORD*)&v46[7] = 0x10000;
-  v48 = 0;
-  v49 = 0;
-  v50[0] = 0;
-  v36 = a5;
-  v37 = a6;
-  v35 = a4;
-  GameRoutine_60a020(v50, v12);
-  v34 = 0;
+  v25_.v47 = -1;
+  v25_.v39 = 0;
+  v25_.v40 = 0;
+  v25_.v32 = 0;
+  v25_.v33 = 0;
+  v25_.v38 = 0;
+  v25_.v41 = 0;
+  v25_.v42 = 0;
+  v25_.v43 = 0;
+  v25_.v44 = 0;
+  v25_.v45 = 0;
+  *(_QWORD*)v25_.v46 = 0;
+  *(_DWORD*)&v25_.v46[7] = 0x10000;
+  v25_.v48 = 0;
+  v25_.v49 = 0;
+  v25_.v50[0] = 0;
+  v25_.v36 = a5;
+  v25_.v37 = a6;
+  v25_.v35 = a4;
+  GameRoutine_60a020(v25_.v50, v12);
+  v25_.v34 = 0;
   v24[0] = 0;
   v24[1] = a2;
   if (a2 != 0) {
@@ -519,13 +534,13 @@ __int64 game_telop_17cc240(__int64 a1, __int64 a2, __int64 a3, int a4, char a5,
   LABEL_15:
     v18 = *((unsigned __int16*)v15 + 6);
     if ((a7 & 1) != 0) {
-      LODWORD(v34) = *((unsigned __int16*)v15 + 6);
-      HIDWORD(v34) = v18;
-      v35 = 0;
+      LODWORD(v25_.v34) = *((unsigned __int16*)v15 + 6);
+      HIDWORD(v25_.v34) = v18;
+      v25_.v35 = 0;
     }
     else {
-      LODWORD(v34) = v18 - a4;
-      HIDWORD(v34) = v18 - a4;
+      LODWORD(v25_.v34) = v18 - a4;
+      HIDWORD(v25_.v34) = v18 - a4;
     }
     goto LABEL_18;
   }
@@ -536,14 +551,14 @@ __int64 game_telop_17cc240(__int64 a1, __int64 a2, __int64 a3, int a4, char a5,
 LABEL_18:
   v19 = *(_QWORD*)(a1 + 1648);
   if (v19 >= *(_QWORD*)(a1 + 1656)) {
-    v21 = TelopParts_17cd840(a1 + 1640, &v25);
+    v21 = TelopParts_17cd840(a1 + 1640, &v25_.v25);
   }
   else {
-    TelopParts_17cdaa0(*(_QWORD*)(a1 + 1648), &v25);
+    TelopParts_17cdaa0(*(_QWORD*)(a1 + 1648), &v25_.v25);
     v21 = v19 + 248;
   }
   *(_QWORD*)(a1 + 1648) = v21;
-  return TelopParts_17cbd60(&v25, v20);
+  return TelopParts_17cbd60(&v25_.v25, v20);
 }
 
 #pragma GCC visibility pop

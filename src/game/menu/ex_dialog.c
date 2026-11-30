@@ -43,8 +43,10 @@ __int64 ExDialog_1669470(__int64 result, int a2, char a3)
   __int64 v23;
   __int64 v24;
   __int64 v25;
-  _QWORD v26[2];
-  char* v27;
+  struct {
+    _QWORD v26[2];
+    char* v27;
+  } v26_;
   _QWORD v28[3];
   _BYTE v30[32];
 
@@ -113,13 +115,13 @@ __int64 ExDialog_1669470(__int64 result, int a2, char a3)
             }
             v20 = (char*)fw_memory_HeapManager_Allocate(
                 fw_memory_g_heap_manager, v21, 16, 0);
-            v26[1] = v19;
-            v27 = v20;
-            v26[0] = v21 | 1;
+            v26_.v26[1] = v19;
+            v26_.v27 = v20;
+            v26_.v26[0] = v21 | 1;
           }
           else {
-            LOBYTE(v26[0]) = 2 * v18;
-            v20 = (char*)v26 + 1;
+            LOBYTE(v26_.v26[0]) = 2 * v18;
+            v20 = (char*)v26_.v26 + 1;
             if (v18 == 0) {
               goto LABEL_31;
             }
@@ -127,11 +129,11 @@ __int64 ExDialog_1669470(__int64 result, int a2, char a3)
           memmove(v20, v17, v19);
         LABEL_31:
           v20[v19] = 0;
-          if ((v26[0] & 1) != 0) {
-            v22 = v27;
+          if ((v26_.v26[0] & 1) != 0) {
+            v22 = v26_.v27;
           }
           else {
-            v22 = (char*)v26 + 1;
+            v22 = (char*)v26_.v26 + 1;
           }
           result = GameRoutine_1562060(v7 + 848, "T_Text", v22);
           if ((a3 & 1) != 0) {
@@ -145,14 +147,14 @@ __int64 ExDialog_1669470(__int64 result, int a2, char a3)
             }
             *(_QWORD*)(v7 + 1208) = result;
           }
-          if ((v26[0] & 1) != 0 && v27 != nullptr) {
+          if ((v26_.v26[0] & 1) != 0 && v26_.v27 != nullptr) {
             v24 = 128;
             if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) ==
                 0) {
               v24 = 56;
             }
             result = nn_mem_StandardAllocator_Free(
-                *(_QWORD*)fw_memory_g_heap_manager_ptr + v24, v27);
+                *(_QWORD*)fw_memory_g_heap_manager_ptr + v24, v26_.v27);
           }
           if ((v28[0] & 1) != 0 && ((char*)v28[2]) != nullptr) {
             v25 = 128;

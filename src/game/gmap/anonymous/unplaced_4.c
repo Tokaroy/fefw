@@ -422,7 +422,7 @@ __int64* game_gmap_anonymous_168a340(__int64**** a1, _QWORD* a2, float a3)
                 v67 = *((_DWORD*)*v60 + 4320);
                 *(int8x8_t*)&LANES128(v63).n128_i8[8] =
                     vqtbl1_s8(v58, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
-                v68 = vmlsq_f32(vmulq_f32(v63, v23), v21, v61);
+                v68 = vfmsq_f32(vmulq_f32(v63, v23), v61, v21);
                 v69 = vmulq_f32(v68, v68);
                 LANES128(v69).n128_u64[0] =
                     LANES64_OF(
@@ -577,7 +577,7 @@ __int64* game_gmap_anonymous_168a340(__int64**** a1, _QWORD* a2, float a3)
                       .n64_u64[0];
               *(int8x8_t*)&LANES128(v120).n128_i8[8] =
                   vqtbl1_s8(v111, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
-              v121 = vmlsq_f32(vmulq_f32(v22, v120), v21, v116);
+              v121 = vfmsq_f32(vmulq_f32(v22, v120), v116, v21);
               v122 = vmulq_f32(v121, v121);
               LANES128(v122).n128_u64[0] =
                   LANES64_OF(

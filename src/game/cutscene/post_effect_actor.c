@@ -10148,8 +10148,8 @@ __int64 PostEffectActor_Unknown5(__int64 result, float a2)
                               (__int64)&v63_.v63, (__int64*)(v7 + 120),
                               COERCE_LONG_DOUBLE(vaddq_f32(
                                   v42,
-                                  vmlaq_laneq_f32(
-                                      vmlaq_lane_f32(
+                                  vfmaq_laneq_f32(
+                                      vfmaq_lane_f32(
                                           vmulq_n_f32(v39, LANES128(v51_.v54)
                                                                .n128_f32[0]),
                                           v40,

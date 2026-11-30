@@ -36,15 +36,17 @@ __int64 game_talk_Facility_TickBefore(__int64 result)
   unsigned int v11;
   bool v12;
   int v13;
-  _QWORD v15[4];
-  _QWORD* v16;
+  struct {
+    _QWORD v15[4];
+    _QWORD* v16;
+  } v15_;
 
   v1 = result;
   if (*(_QWORD*)GameData_212dce8 != 0) {
     v2 = *(unsigned __int8*)(result + 968);
     v3 = *(_QWORD*)(result + 984);
     v4 = result + 992;
-    v16 = v15;
+    v15_.v16 = v15_.v15;
     v5 = (v2 & 1) == 0;
     v6 = v2 >> 1;
     if (v5) {
@@ -59,20 +61,20 @@ __int64 game_talk_Facility_TickBefore(__int64 result)
     else {
       v8 = *(_QWORD*)(v1 + 976);
     }
-    v15[0] = GameData_2043250;
-    v15[1] = v1 + 944;
-    GameRoutine_140bb40(v4, v7, v8, v15);
-    result = (__int64)v16;
-    if (v16 == v15) {
+    v15_.v15[0] = GameData_2043250;
+    v15_.v15[1] = v1 + 944;
+    GameRoutine_140bb40(v4, v7, v8, v15_.v15);
+    result = (__int64)v15_.v16;
+    if (v15_.v16 == v15_.v15) {
       v9 = 32;
     }
     else {
-      if (v16 == nullptr) {
+      if (v15_.v16 == nullptr) {
         goto LABEL_13;
       }
       v9 = 40;
     }
-    result = (*(__int64 (**)(__int64))(*v16 + v9))((__int64)v16);
+    result = (*(__int64 (**)(__int64))(*v15_.v16 + v9))((__int64)v15_.v16);
   }
 LABEL_13:
   v10 = *(unsigned __int8**)(v1 + 16);
@@ -104,6 +106,7 @@ void game_talk_Facility_TickBefore_lambda0_Invoke(__int64 a1, __int64* a2)
   struct {
     unsigned __int8 v15[16];
     __int64 v16;
+    char gap24_[22];
   } v15_;
 
   v3 = *(unsigned __int8**)(a1 + 8);

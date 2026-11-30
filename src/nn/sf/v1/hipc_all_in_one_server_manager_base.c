@@ -129,10 +129,12 @@ nn_sf_hipc_server_v1_detail_HipcAllInOneServerManagerBase_DoRegisterServerSessio
     _QWORD* a1, __int64 a2)
 {
   _QWORD* v4;
+  __int64 v5;
 
-  if (*(_QWORD*)(a2 + 80) != 0) {
+  v5 = *(_QWORD*)(a2 + 80);
+  if (v5 != 0) {
     *(_QWORD*)(a2 + 80) = 0;
-    (*(void (**)(_QWORD*))(*a1 + 80LL))(a1);
+    (*(void (**)(_QWORD*, __int64))(*a1 + 80LL))(a1, v5);
   }
   nn_os_SetMultiWaitHolderUserData_plt(a2, 1);
   nn_os_SdkMutexType_Lock_plt(a1 + 43);

@@ -2265,8 +2265,8 @@ _QWORD* game_map_anonymous_TargetEnumerator_AssistSkill_closure_CloneInto(
   if (v3 != nullptr) {
     if (v3 == result + 4) {
       *(_QWORD*)(a2 + 64) = a2 + 32;
-      return (_QWORD*)(*(__int64 (**)(_QWORD))(*(_QWORD*)result[8] + 24LL))(
-          result[8]);
+      return (_QWORD*)(*(__int64 (**)(_QWORD, void*))(
+          *(_QWORD*)result[8] + 24LL))(result[8], (void*)(a2 + 32));
     }
     else {
       result = X8CALL_X0(
@@ -2355,10 +2355,10 @@ __int64 TargetEnumerator_77f800(__int64 a1, unsigned __int8 a2, __int64 a3,
     __int16 v44;
     char v45;
     __int16 v46;
+    char v47;
+    __int16 v48;
+    int v49;
   } v44_;
-  char v47;
-  __int16 v48;
-  int v49;
 
   v4 = (_BYTE*)(a1 + 8);
   if (*(_BYTE*)(a1 + 8) != 0) {
@@ -2432,13 +2432,14 @@ __int64 TargetEnumerator_77f800(__int64 a1, unsigned __int8 a2, __int64 a3,
                   if (((*(__int64 (**)(__int64, __int64*))(*(_QWORD*)v36 +
                                                            608LL))(v36, v37) &
                        1) != 0) {
-                    v49 = 0;
-                    v47 = 0;
+                    v44_.v49 = 0;
+                    v44_.v47 = 0;
                     v44_.v44 = -256;
                     v44_.v45 = -1;
-                    v48 = -1;
+                    v44_.v48 = -1;
                     v44_.v46 = 9;
-                    v48 = (*(__int64 (**)(__int64))(*(_QWORD*)v36 + 32LL))(v36);
+                    v44_.v48 =
+                        (*(__int64 (**)(__int64))(*(_QWORD*)v36 + 32LL))(v36);
                     (*(void (**)(__int64))(*(_QWORD*)v36 + 56LL))(v36);
                     (*(void (**)(__int64))(*(_QWORD*)v36 + 64LL))(v36);
                     HIBYTE(v44_.v44) = v10;
@@ -2519,11 +2520,13 @@ __int64 TargetEnumerator_77fb20(__int64 a1, int a2, __int64 a3)
   int v19;
   __int64 v20;
   __int64 v22;
-  _BYTE v24[3];
-  __int16 v25;
-  char v26;
-  __int16 v27;
-  int v28;
+  struct __attribute__((packed, aligned(4))) {
+    _BYTE v24[3];
+    __int16 v25;
+    char v26;
+    __int16 v27;
+    int v28;
+  } v24_;
 
   v5 = *(unsigned __int8*)(a1 + 8);
   v4 = (_BYTE*)(a1 + 8);
@@ -2551,18 +2554,18 @@ __int64 TargetEnumerator_77fb20(__int64 a1, int a2, __int64 a3)
            1) != 0) {
         v18 = v17[22];
         v19 = v17[24];
-        v24[0] = 0;
-        v28 = 0;
-        v26 = 0;
-        v27 = -1;
-        v25 = 9;
-        v24[1] = v18;
-        v24[2] = v19;
+        v24_.v24[0] = 0;
+        v24_.v28 = 0;
+        v24_.v26 = 0;
+        v24_.v27 = -1;
+        v24_.v25 = 9;
+        v24_.v24[1] = v18;
+        v24_.v24[2] = v19;
         v20 = *(_QWORD*)(a3 + 32);
         if (v20 == 0) {
           GameRoutine_60a310_alt1();
         }
-        (*(void (**)(__int64, _BYTE*))(*(_QWORD*)v20 + 48LL))(v20, v24);
+        (*(void (**)(__int64, _BYTE*))(*(_QWORD*)v20 + 48LL))(v20, v24_.v24);
         v14 = 1;
       }
       v13 += 8;

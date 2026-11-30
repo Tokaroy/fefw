@@ -281,8 +281,8 @@ __attribute__((swiftcall)) void CharacterTrailVertex_d35680(PSEUDO_X8 x8_,
   v12 = vmulq_f32(v4, v7);
   v13 = a1[1];
   v14 = *(int8x16_t*)(a2[1] + 336LL);
-  v15 = vmlaq_laneq_f32(
-      vmlaq_lane_f32(vmulq_n_f32(*a3, LANES128(v12).n128_f32[0]), a3[1],
+  v15 = vfmaq_laneq_f32(
+      vfmaq_lane_f32(vmulq_n_f32(*a3, LANES128(v12).n128_f32[0]), a3[1],
                      COERCE_AS(float32x2_t, LANES128(v12).n128_u64[0]), 1),
       a3[2], v12, 2);
   LANES128(v12).n128_u64[0] =
@@ -309,8 +309,8 @@ __attribute__((swiftcall)) void CharacterTrailVertex_d35680(PSEUDO_X8 x8_,
   *(_OWORD*)a4 = v20;
   *(int32x2_t*)&LANES128(v18).n128_i8[8] =
       vdup_lane_s32(COERCE_AS(int32x2_t, LANES128(v13).n128_u64[0]), 1);
-  v21 = vmlaq_f32(vmulq_f32(v13, v17), COERCE_AS(float32x4_t, GameData_1a83800),
-                  vmulq_f32(v19, v12));
+  v21 = vfmaq_f32(vmulq_f32(v13, v17), vmulq_f32(v19, v12),
+                  COERCE_AS(float32x4_t, GameData_1a83800));
   LANES128(v22).n128_u64[0] =
       LANES64_OF(vqtbl1_s8(v14, COERCE_AS(int8x8_t, 0xB0A090807060504LL)))
           .n64_u64[0];

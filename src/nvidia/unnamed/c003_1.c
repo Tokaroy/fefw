@@ -11560,7 +11560,8 @@ __int64 CudaDriverHr_1c0a40(__int64 a1, _QWORD* a2)
   *a2 = 0;
   v2 = *(_QWORD*)(a1 + 1976);
   if (v2 != 0 && *(_QWORD*)(v2 + 224) != 0) {
-    *a2 = (*(__int64 (**)(void*))(*(_QWORD*)(a1 + 64) + 18864LL))((void*)a1);
+    *a2 = (*(__int64 (**)(void*, __int64))(*(_QWORD*)(a1 + 64) + 18864LL))(
+        (void*)a1, *(_QWORD*)(v2 + 224));
   }
   return 0;
 }

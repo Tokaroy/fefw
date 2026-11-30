@@ -264,7 +264,7 @@ __n128 game_character_IKSlopeCrawling_IKSlopeCrawling_lambda0_Invoke(
         if (v14 > 0x0.0p+0f) {
           v15 = 0x1.0000000000000p+0f - exp2f(v14 * -0x1.df851e0000000p+4f);
         }
-        v16 = vmlaq_n_f32(*(float32x4_t*)(v4 + 112),
+        v16 = vfmaq_n_f32(*(float32x4_t*)(v4 + 112),
                           vsubq_f32(v76, *(float32x4_t*)(v4 + 112)), v15);
         v17 = vmulq_f32(v16, v16);
         LANES128(v17).n128_u64[0] =
@@ -346,7 +346,7 @@ __n128 game_character_IKSlopeCrawling_IKSlopeCrawling_lambda0_Invoke(
                       powf(0x1.cccccc0000000p-1f, v36 * 0x1.df851e0000000p+4f);
                 }
                 v65 =
-                    vmlaq_n_f32(*(float32x4_t*)(v4 + 112),
+                    vfmaq_n_f32(*(float32x4_t*)(v4 + 112),
                                 vsubq_f32(v68, *(float32x4_t*)(v4 + 112)), v37);
                 IKSlopeCrawling_10fd7d0((void*)(&v66), &v65);
                 game_character_10fd340(v67, &v66);
@@ -501,18 +501,18 @@ __n128 game_character_IKSlopeCrawling_IKSlopeCrawling_lambda0_Invoke(
                 .n64_u64[0];
         v78.val[1] = *(int8x16_t*)(v45 + 32);
         LANES128(result).n128_u64[1] = LANES128(v77.val[1]).n128_u64[0];
-        v77.val[1] = vmlaq_laneq_f32(
-            vmlaq_lane_f32(
+        v77.val[1] = vfmaq_laneq_f32(
+            vfmaq_lane_f32(
                 vmulq_n_f32(v79.val[0], COERCE_FLOAT(*(_OWORD*)(v45 + 16))),
                 v79.val[1], *(float32x2_t*)(v45 + 16), 1),
             result, *(float32x4_t*)(v45 + 16), 2);
-        *(float32x4_t*)v45 = vmlaq_laneq_f32(
-            vmlaq_lane_f32(vmulq_n_f32(v79.val[0], COERCE_FLOAT(*(_OWORD*)v45)),
+        *(float32x4_t*)v45 = vfmaq_laneq_f32(
+            vfmaq_lane_f32(vmulq_n_f32(v79.val[0], COERCE_FLOAT(*(_OWORD*)v45)),
                            v79.val[1], *(float32x2_t*)v45, 1),
             result, *(float32x4_t*)v45, 2);
         *(int8x16_t*)(v45 + 16) = v77.val[1];
-        *(float32x4_t*)(v45 + 32) = vmlaq_laneq_f32(
-            vmlaq_lane_f32(
+        *(float32x4_t*)(v45 + 32) = vfmaq_laneq_f32(
+            vfmaq_lane_f32(
                 vmulq_n_f32(v79.val[0], LANES128(v78.val[1]).n128_f32[0]),
                 v79.val[1],
                 COERCE_AS(float32x2_t, LANES128(v78.val[1]).n128_u64[0]), 1),

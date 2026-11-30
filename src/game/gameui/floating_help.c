@@ -983,8 +983,10 @@ __int64 FloatingHelp_18acc00(__int64 a1, _QWORD* a2)
   __int64 v8;
   __int64 v9;
   __int64 v10;
-  __int64 v11;
-  __int64 v12;
+  struct {
+    __int64 v11;
+    __int64 v12;
+  } v11_;
 
   v2 = *a2;
   if (*a2 != 0) {
@@ -1012,16 +1014,16 @@ __int64 FloatingHelp_18acc00(__int64 a1, _QWORD* a2)
       }
       v9 = GameData_220b680;
       v10 = a2[1];
-      v11 = *a2;
-      v12 = v10;
+      v11_.v11 = *a2;
+      v11_.v12 = v10;
       if (v10 != 0) {
         atomic_fetch_add_explicit((atomic_ullong* volatile)(v10 + 16), 1u,
                                   memory_order_relaxed);
       }
-      GameRoutine_c8b000(v9, &v11, 1);
-      result = v12;
-      if (v12 != 0) {
-        result = std___1___shared_weak_count___release_weak(v12);
+      GameRoutine_c8b000(v9, &v11_.v11, 1);
+      result = v11_.v12;
+      if (v11_.v12 != 0) {
+        result = std___1___shared_weak_count___release_weak(v11_.v12);
       }
       if (v6 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v6 + 8),
                                       0xFFFFFFFFFFFFFFFFLL) == 0) {

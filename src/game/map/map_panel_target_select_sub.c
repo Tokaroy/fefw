@@ -136,6 +136,7 @@ void game_map_MapPanelTargetSelectSub_UpdateTarget(__int64 a1)
     __int64 v64;
     char gap184_[40];
     float32x4_t v65;
+    char gap192_[52];
   } v59_;
   __int64* v66;
   struct {

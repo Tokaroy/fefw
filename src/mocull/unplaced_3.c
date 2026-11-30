@@ -319,8 +319,10 @@ __int64 mocull_193d0e0(__int64 result, double a2, double a3, double a4,
   _QWORD v310[194];
   _QWORD v311[2];
   _QWORD v312[30];
-  int v313;
-  int v314;
+  struct {
+    int v313;
+    int v314;
+  } v313_;
   _BYTE v315[12];
 
   v282 = a12 / 3;
@@ -630,7 +632,7 @@ __int64 mocull_193d0e0(__int64 result, double a2, double a3, double a4,
         goto LABEL_148;
       }
       v88 = 0;
-      v313 = 0;
+      v313_.v313 = 0;
       v89 = v73;
       if ((v36 & 1) != 0) {
         LANES128(v32).n128_u32[0] = LANES128(a15[9]).n128_u32[0];
@@ -647,9 +649,9 @@ __int64 mocull_193d0e0(__int64 result, double a2, double a3, double a4,
               ~vaddvq_s32(vandq_s8(vcgezq_s32(v94),
                                    COERCE_AS(int8x16_t, GameData_1a830a0)));
         v89 = v73 & ~LANES128(v32).n128_u32[0];
-        v313 = v88;
+        v313_.v313 = v88;
       }
-      v314 = 0;
+      v313_.v314 = 0;
       if ((v36 & 2) != 0) {
         v96 = vaddq_f32(v24, v27);
         v97 = vaddq_f32(v28, v31);
@@ -662,7 +664,7 @@ __int64 mocull_193d0e0(__int64 result, double a2, double a3, double a4,
         v95 = ~LANES128(v32).n128_u32[0] &
               ~vaddvq_s32(vandq_s8(vcgezq_s32(v99),
                                    COERCE_AS(int8x16_t, GameData_1a830a0)));
-        v314 = v95;
+        v313_.v314 = v95;
       }
       else {
         v95 = 0;
@@ -817,7 +819,8 @@ __int64 mocull_193d0e0(__int64 result, double a2, double a3, double a4,
             v121 = 3;
             v312[3] = LANES128(v32).n128_u64[0];
             do {
-              if ((*(&v313 + v117) & v120) == 0 || ((v36 >> v117) & 1) == 0) {
+              if ((*(&v313_.v313 + v117) & v120) == 0 ||
+                  ((v36 >> v117) & 1) == 0) {
                 goto LABEL_64;
               }
               v124 = v118 ^ 1;

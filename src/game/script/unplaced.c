@@ -1466,6 +1466,7 @@ __int64 game_script_e0d060(unsigned __int64 a1, __int64 a2, __int64 a3,
     __int64 v91;
     __int64* v92;
     __int64* v93;
+    char gap72_[8];
   } v85_;
 
   v5 = *GameData_212eec0[0];

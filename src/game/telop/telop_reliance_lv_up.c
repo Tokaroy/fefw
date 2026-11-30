@@ -77,7 +77,7 @@ __int64 ui_LayoutAccessor_FindPane(__int64*, __int64);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
 __int64 ui_LayoutAccessor_SetPaneVisible(__int64 result, __int64, char);
 char* GameHr_67ed20(_QWORD*);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* game_util_Format(const char*, ...);
 extern __int64 (***GameData_212dae8)();
 extern __int64* GameData_212d670[3];
@@ -439,7 +439,8 @@ LABEL_19:
   v54_.v56 = (__int64*)0xFFFF0006FFFF0005LL;
   v54_.v70 = 8;
   v54_.v57 = (__int64*)0xFFFF0008FFFF0007LL;
-  v27 = GameRoutine_a4dbe0(v26, "MID_Sys_Reliance_Notification_LvUp_Units", 0),
+  v27 = GameRoutine_a4dbe0(v26, "MID_Sys_Reliance_Notification_LvUp_Units", 0,
+                           v54_.v54),
   v10 = COERCE_AS(__typeof__(v10),
                   PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
   if (v27 != nullptr) {
@@ -878,11 +879,14 @@ __int64 game_telop_TelopRelianceLvUp_CreateBind_lambda1_Invoke(__int64 a1,
                                                                __int64* a2)
 {
   __int64 v2;
-  char v4;
+  struct {
+    char v4;
+    char gap1_[7];
+  } v4_;
 
   v2 = *a2;
-  GameRoutine_887920(&v4, &GameData_1a86e00);
-  return GameRoutine_162aea0(v2, &v4);
+  GameRoutine_887920(&v4_.v4, &GameData_1a86e00);
+  return GameRoutine_162aea0(v2, &v4_.v4);
 }
 
 #pragma GCC visibility pop

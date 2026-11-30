@@ -63,7 +63,10 @@ void game_156c5d0(__int64 a1, __int64 a2, char a3)
   } v22_;
   float v38;
   _BYTE v39[8];
-  float v40;
+  struct {
+    float v40;
+    char gap4_[4];
+  } v40_;
 
   v21 = 0;
   v22_.v28 = -1;
@@ -127,7 +130,7 @@ void game_156c5d0(__int64 a1, __int64 a2, char a3)
     *(_QWORD*)(a1 + 264) = v8;
   }
   Registration_a48280(*GameData_212eb78[0], a1);
-  size = ui_text_190a0c0(&v40, (__int64)v39, &v38, (_QWORD*)a1,
+  size = ui_text_190a0c0(&v40_.v40, (__int64)v39, &v38, (_QWORD*)a1,
                          *(_QWORD*)(a1 + 216));
   v12 = size.f[0];
   v13 = size.f[1];

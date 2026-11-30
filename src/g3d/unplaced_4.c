@@ -157,8 +157,8 @@ float32x4_t g3d_a6c520(float32x4_t* a1, __int64 a2, int32x4_t* a3, char a4)
   v28 = vsubq_f32(vmulq_f32(v22, v5), vmulq_f32(v12, v26));
   v29 = vsubq_f32(vmulq_f32(v23, v5), vmulq_f32(v25, v26));
   v30 = vsubq_f32(vmulq_f32(v23, v12), vmulq_f32(v25, v22));
-  v31 = vmlsq_f32(vmulq_f32(v20, v28), v29, v10);
-  v32 = vmlsq_f32(vmulq_f32(v13, v28), v29, v17);
+  v31 = vfmsq_f32(vmulq_f32(v20, v28), v10, v29);
+  v32 = vfmsq_f32(vmulq_f32(v13, v28), v17, v29);
   LANES128(v29).n128_u64[0] = 0xBF800000BF800000LL;
   LANES128(v29).n128_u64[1] = 0xBF800000BF800000LL;
   v33 = vmlaq_f32(v31, v30, v21);
@@ -175,8 +175,8 @@ float32x4_t g3d_a6c520(float32x4_t* a1, __int64 a2, int32x4_t* a3, char a4)
                              LANES128_OF(vextq_s8(v40, v40, 8u)).n128_u64[0]),
                    COERCE_AS(float32x2_t, LANES128(v40).n128_u64[0])))
           .n64_u64[0];
-  v41 = vmlaq_f32(vmlsq_f32(vmulq_f32(v23, v36), v37, v22), v38, v26);
-  v42 = vmlaq_f32(vmlsq_f32(vmulq_f32(v25, v36), v37, v12), v38, v5);
+  v41 = vmlaq_f32(vfmsq_f32(vmulq_f32(v23, v36), v22, v37), v38, v26);
+  v42 = vmlaq_f32(vfmsq_f32(vmulq_f32(v25, v36), v12, v37), v38, v5);
   {
     v43 = *(int8x16_t*)(a2 + 16);
     __asm__ volatile("" ::"w"(v43));
@@ -207,7 +207,7 @@ float32x4_t g3d_a6c520(float32x4_t* a1, __int64 a2, int32x4_t* a3, char a4)
   *(int8x8_t*)&LANES128(v45).n128_i8[8] =
       vqtbl1_s8(v43, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
   v54 = vaddq_f32(
-      v51, vmlaq_laneq_f32(vmlaq_n_f32(v53, v49,
+      v51, vfmaq_laneq_f32(vfmaq_n_f32(v53, v49,
                                        (float)(0x1.0000000000000p+1f *
                                                LANES128(v4).n128_f32[1]) +
                                            -0x1.0000000000000p+0f),
@@ -276,20 +276,20 @@ float32x4_t g3d_a6c520(float32x4_t* a1, __int64 a2, int32x4_t* a3, char a4)
       vqtbl1_s8(v65, COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
   *(int8x8_t*)&LANES128(v45).n128_i8[8] =
       vqtbl1_s8(v67, COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
-  v69 = vmulq_f32(v61, vmlsq_f32(vmulq_f32(v39, v43), v66, v68));
-  v70 = vmulq_f32(v61, vmlsq_f32(vmulq_f32(v68, v45), v43, v10));
-  v71 = vmulq_f32(v61, vmlsq_f32(vmulq_f32(v66, v10), v45, v39));
+  v69 = vmulq_f32(v61, vfmsq_f32(vmulq_f32(v39, v43), v68, v66));
+  v70 = vmulq_f32(v61, vfmsq_f32(vmulq_f32(v68, v45), v10, v43));
+  v71 = vmulq_f32(v61, vfmsq_f32(vmulq_f32(v66, v10), v39, v45));
   v72 = vceqzq_f32(v58);
   return vaddq_f32(
-      vmlaq_laneq_f32(
-          vmlaq_lane_f32(
+      vfmaq_laneq_f32(
+          vfmaq_lane_f32(
               vmulq_n_f32(vbicq_s8(v69, v72), LANES128(v56).n128_f32[0]),
               vbicq_s8(v70, v72),
               COERCE_AS(float32x2_t, LANES128(v56).n128_u64[0]), 1),
           vbicq_s8(v71, v72), v56, 2),
       vbicq_s8(
-          vmlsq_laneq_f32(
-              vmlsq_lane_f32(vmulq_n_f32(vnegq_f32(v69),
+          vfmsq_laneq_f32(
+              vfmsq_lane_f32(vmulq_n_f32(vnegq_f32(v69),
                                          COERCE_FLOAT(*(_OWORD*)(a2 + 48))),
                              v70, *(float32x2_t*)(a2 + 48), 1),
               v71, *(float32x4_t*)(a2 + 48), 2),

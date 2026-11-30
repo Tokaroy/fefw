@@ -732,8 +732,10 @@ void game_telop_1761ec0(__int64 a1, int a2, int a3, char a4)
     _QWORD v29[2];
     char* v30;
   } v29_;
-  __int128 v31;
-  __int64 v32;
+  struct {
+    __int128 v31;
+    __int64 v32;
+  } v31_;
   struct {
     _QWORD v33[2];
     char* v34;
@@ -745,40 +747,42 @@ void game_telop_1761ec0(__int64 a1, int a2, int a3, char a4)
     char v38[15];
     __int64 v39;
   } v35_;
-  __int128 v40;
-  __int64 v41;
+  struct {
+    __int128 v40;
+    __int64 v41;
+  } v40_;
 
-  v41 = 0;
-  v40 = (__typeof__(v40)){0};
+  v40_.v41 = 0;
+  v40_.v40 = (__typeof__(v40_.v40)){0};
   if (a3 == 2) {
-    LOBYTE(v40) = 18;
-    BYTE9(v40) = 104;
+    LOBYTE(v40_.v40) = 18;
+    BYTE9(v40_.v40) = 104;
     v7 = "Pos_Perch";
   }
   else if (a3 == 1) {
-    LOBYTE(v40) = 22;
-    DWORD2(v40) = 1717981035;
+    LOBYTE(v40_.v40) = 22;
+    DWORD2(v40_.v40) = 1717981035;
     v7 = "Pos_TalkOff";
   }
   else {
-    LOBYTE(v40) = 20;
-    *(_WORD*)((char*)&v40 + 9) = 28239;
+    LOBYTE(v40_.v40) = 20;
+    *(_WORD*)((char*)&v40_.v40 + 9) = 28239;
     v7 = "Pos_TalkOn";
   }
-  v8 = (char*)&v31 + 12;
-  *(_QWORD*)((char*)&v40 + 1) = *(_QWORD*)v7;
-  LayoutAccessor_1562cf0(a1 + 168, (const char*)&v40 + 1);
-  if ((v40 & 1) != 0 && v41 != 0) {
+  v8 = (char*)&v31_.v31 + 12;
+  *(_QWORD*)((char*)&v40_.v40 + 1) = *(_QWORD*)v7;
+  LayoutAccessor_1562cf0(a1 + 168, (const char*)&v40_.v40 + 1);
+  if ((v40_.v40 & 1) != 0 && v40_.v41 != 0) {
     v9 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v9 = 56;
     }
     nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr + v9,
-                                  v41);
+                                  v40_.v41);
   }
   LayoutAccessor_1562cf0(a1 + 168, "Type_TitleOn");
-  *((_QWORD*)&v40 + 1) = 27392;
-  v41 = 0;
+  *((_QWORD*)&v40_.v40 + 1) = 27392;
+  v40_.v41 = 0;
   v35_.v38[12] = 0;
   *(_WORD*)&v35_.v38[13] = 0;
   v35_.v39 = 0;
@@ -788,11 +792,11 @@ void game_telop_1761ec0(__int64 a1, int a2, int a3, char a4)
   v35_.v35[0] = 0;
   v33_.v33[0] = 0;
   v33_.v33[1] = 0;
-  v32 = 0;
-  v31 = (__typeof__(v31)){0};
-  LOBYTE(v40) = 18;
+  v31_.v32 = 0;
+  v31_.v31 = (__typeof__(v31_.v31)){0};
+  LOBYTE(v40_.v40) = 18;
   v35_.v37 = 22;
-  *(_QWORD*)((char*)&v40 + 1) = *(_QWORD*)"Title_Ank";
+  *(_QWORD*)((char*)&v40_.v40 + 1) = *(_QWORD*)"Title_Ank";
   strcpy(v35_.v38, "T_Title_Ank");
   if (a2 <= 1) {
     if (a2 != 0) {
@@ -801,22 +805,22 @@ void game_telop_1761ec0(__int64 a1, int a2, int a3, char a4)
         v11 = 0;
         LOWORD(v35_.v35[0]) = 0;
         LOWORD(v33_.v33[0]) = 0;
-        v8 = (char*)&v31 + 1;
+        v8 = (char*)&v31_.v31 + 1;
         goto LABEL_23;
       }
       LOBYTE(v35_.v35[0]) = 24;
       strcpy((char*)v35_.v35 + 1, "Type_Judge01");
       GameRoutine_60a020((__int64)v33_.v33, "MID_Sys_Result_Headline_Good");
-      DWORD2(v31) = 825255271;
-      LOBYTE(v31) = 22;
+      DWORD2(v31_.v31) = 825255271;
+      LOBYTE(v31_.v31) = 22;
       v10 = "In_Judege01";
     }
     else {
       LOBYTE(v35_.v35[0]) = 24;
       strcpy((char*)v35_.v35 + 1, "Type_Judge00");
       GameRoutine_60a020((__int64)v33_.v33, "MID_Sys_Result_Headline_Bad");
-      DWORD2(v31) = 808478055;
-      LOBYTE(v31) = 22;
+      DWORD2(v31_.v31) = 808478055;
+      LOBYTE(v31_.v31) = 22;
       v10 = "In_Judege00";
     }
   }
@@ -824,8 +828,8 @@ void game_telop_1761ec0(__int64 a1, int a2, int a3, char a4)
     LOBYTE(v35_.v35[0]) = 24;
     strcpy((char*)v35_.v35 + 1, "Type_Judge02");
     GameRoutine_60a020((__int64)v33_.v33, "MID_Sys_Result_Headline_Great");
-    DWORD2(v31) = 842032487;
-    LOBYTE(v31) = 22;
+    DWORD2(v31_.v31) = 842032487;
+    LOBYTE(v31_.v31) = 22;
     v10 = "In_Judege02";
   }
   else {
@@ -835,24 +839,24 @@ void game_telop_1761ec0(__int64 a1, int a2, int a3, char a4)
     LOBYTE(v35_.v35[0]) = 24;
     strcpy((char*)v35_.v35 + 1, "Type_Judge03");
     GameRoutine_60a020((__int64)v33_.v33, "MID_Sys_Result_Headline_Perfect");
-    DWORD2(v31) = 858809703;
-    LOBYTE(v31) = 22;
+    DWORD2(v31_.v31) = 858809703;
+    LOBYTE(v31_.v31) = 22;
     v10 = "In_Judege03";
   }
   v11 = 11;
-  *(_QWORD*)((char*)&v31 + 1) = *(_QWORD*)v10;
+  *(_QWORD*)((char*)&v31_.v31 + 1) = *(_QWORD*)v10;
 LABEL_23:
   v12 = (__int64*)(a1 + 960);
   *v8 = 0;
-  if ((__int128*)(a1 + 960) != &v31) {
+  if ((__int128*)(a1 + 960) != &v31_.v31) {
     if ((*(_BYTE*)v12 & 1) != 0) {
-      SpineModel_64dde0(v12, (__int64)&v31 + 1, v11);
+      SpineModel_64dde0(v12, (__int64)&v31_.v31 + 1, v11);
     }
     else {
-      v13 = *((_QWORD*)&v31 + 1);
-      *v12 = v31;
+      v13 = *((_QWORD*)&v31_.v31 + 1);
+      *v12 = v31_.v31;
       *(_QWORD*)(a1 + 968) = v13;
-      *(_QWORD*)(a1 + 976) = v32;
+      *(_QWORD*)(a1 + 976) = v31_.v32;
     }
   }
   v14 = LayoutAccessor_155fbe0((__int64*)(a1 + 168), "L_Title");
@@ -865,7 +869,7 @@ LABEL_23:
   }
   LayoutAccessor_1562060((char*)v14, (__int64)v35_.v38, v16);
   LayoutAccessor_1562cf0(v15, (const char*)v35_.v35 + 1);
-  LayoutAccessor_1562cf0(v15, (const char*)&v40 + 1);
+  LayoutAccessor_1562cf0(v15, (const char*)&v40_.v40 + 1);
   if ((a4 & 1) == 0) {
     if (a2 == 4) {
       LOBYTE(v29_.v29[0]) = 24;
@@ -923,13 +927,13 @@ LABEL_23:
     goto LABEL_42;
   }
 LABEL_50:
-  if ((v31 & 1) != 0 && v32 != 0) {
+  if ((v31_.v31 & 1) != 0 && v31_.v32 != 0) {
     v24 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v24 = 56;
     }
     nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr + v24,
-                                  v32);
+                                  v31_.v32);
   }
   if ((v33_.v33[0] & 1) != 0 && v33_.v34 != nullptr) {
     v25 = 128;
@@ -955,13 +959,13 @@ LABEL_50:
     nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr + v27,
                                   v35_.v39);
   }
-  if ((v40 & 1) != 0 && v41 != 0) {
+  if ((v40_.v40 & 1) != 0 && v40_.v41 != 0) {
     v28 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v28 = 56;
     }
     nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr + v28,
-                                  v41);
+                                  v40_.v41);
   }
 }
 

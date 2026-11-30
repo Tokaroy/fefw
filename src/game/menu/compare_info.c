@@ -86,6 +86,7 @@ float game_menu_CompareInfo_Build(__int64 a1)
   struct {
     __int64 v29;
     __int64 v30;
+    char gap16_[2200];
   } v29_;
 
   if (*(_QWORD*)(a1 + 240) != 0) {

@@ -10,7 +10,7 @@ _QWORD* TutorialFile_980100(__int64 a1);
 __int64 Format_7a7fc0(const char**);
 __int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 GameRoutine_60a020(_QWORD, _QWORD);
-__int64 GameRoutine_6ed1a0(void);
+__int64 GameRoutine_6ed1a0(_QWORD);
 __int64 GameRoutine_6fbd80(_QWORD, _QWORD);
 __int64 GameRoutine_7a7e90(_QWORD, _QWORD);
 __int64 GameRoutine_a4dbe0(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -60,8 +60,8 @@ __attribute__((swiftcall)) void TutorialFile_97fb60(PSEUDO_X8 x8_, __int64 a1,
 __int64* TutorialFile_980b00();
 __int64 GameRoutine_1a09ce0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_67ed20(_QWORD);
-__int64 GameRoutine_6ed030(void);
-__int64 HistoryLogInfo_6fb810(void);
+__int64 GameRoutine_6ed030(_QWORD);
+__int64 HistoryLogInfo_6fb810(_QWORD);
 __int64 Registration_a4db40(_QWORD, _QWORD);
 __int64 Registration_a51f10(_QWORD, _QWORD, _QWORD);
 __int64 Registration_a51f40(_QWORD);
@@ -316,7 +316,7 @@ __attribute__((swiftcall)) void TutorialFile_97f5e0(PSEUDO_X8 x8_, __int64 a1,
           if (v26[2] == v11) {
           LABEL_61:
             if (v26[3] != 0) {
-              v34 = GameRoutine_6ed030();
+              v34 = GameRoutine_6ed030(v26[3]);
               if (v34 != 0) {
                 v20 = (char*)v34;
               }
@@ -481,7 +481,7 @@ LABEL_56:
   if (v22[3] == 0) {
     goto LABEL_65;
   }
-  v29 = HistoryLogInfo_6fb810();
+  v29 = HistoryLogInfo_6fb810(v22[3]);
   result = strlen(v29);
   if (result >= 0xFFFFFFFFFFFFFFF7LL) {
     goto LABEL_114;
@@ -720,7 +720,7 @@ __attribute__((swiftcall)) void TutorialFile_97fb60(PSEUDO_X8 x8_, __int64 a1,
                   if (v36[2] == v11) {
                   LABEL_73:
                     if (v36[3] != 0) {
-                      v40 = GameRoutine_6ed1a0();
+                      v40 = GameRoutine_6ed1a0(v36[3]);
                       goto LABEL_75;
                     }
                     goto LABEL_78;

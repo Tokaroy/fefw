@@ -60,7 +60,6 @@ __int64 strnlen_plt(_QWORD, _QWORD);
 __int64 strtol_plt(_QWORD, _QWORD, _QWORD);
 extern __int64 SdkData_e88330;
 extern __int64 SdkData_e88420;
-extern __int64 SdkData_e885a8;
 extern __int64 SdkData_e88a08;
 extern char SdkData_e69c70[];
 extern char SdkData_e69d60[];
@@ -83,8 +82,6 @@ extern void (*SdkData_e889b0[286])();
 extern void (*SdkData_e889b8[285])();
 void SdkRoutine_85c8b0(void*);
 void __attribute__((noreturn)) nn_fs_dc4d0(void);
-__int64 nandroid_libstagefright_4deaa0(_QWORD* a1);
-__int64 nandroid_libstagefright_4deb80(__int64 result);
 __int64 nandroid_libstagefright_4df7e0(__int64 result, __int64 a2);
 __int64 nandroid_libstagefright_4dfa30(__int64* a1, __int64 a2,
                                        unsigned __int64 a3);
@@ -105,80 +102,6 @@ __int64 nn_fs_dc120(_QWORD, _QWORD);
 __int64* std___1___tree___emplace_unique_key_args_4df880(__int64** a1,
                                                          unsigned __int8* a2,
                                                          __int64* a3);
-
-__int64 nandroid_libstagefright_4deaa0(_QWORD* a1)
-{
-  __int64 v2;
-  atomic_uchar* v3;
-  unsigned __int8 explicit;
-  void(__attribute__((noreturn)) * v5)();
-  _QWORD* v6;
-  _QWORD* v7;
-
-  *a1 = SdkData_e885a8 + 16;
-  nandroid_libstagefright_4deb80((__int64)a1);
-  v2 = a1[1];
-  v3 = (atomic_uchar*)SdkData_e88330;
-  explicit = atomic_load_explicit((atomic_uchar* volatile)SdkData_e88330,
-                                  memory_order_acquire);
-  v5 = SdkData_e88338[0];
-  if ((explicit & 1) == 0 &&
-      (unsigned int)__cxa_guard_acquire_plt(SdkData_e88330) != 0) {
-    *(_DWORD*)v5 = 0;
-    *((_BYTE*)((__int64*)0x4LL) + (_QWORD)v5) = 1;
-    __cxa_guard_release_plt(SdkData_e88330);
-  }
-  v6 = (_QWORD*)nn_os_GetTlsValue_plt(*(unsigned int*)v5);
-  nn_movie_detail_FreeMemory(v2, v6);
-  if ((atomic_load_explicit(v3, memory_order_acquire) & 1) == 0 &&
-      (unsigned int)__cxa_guard_acquire_plt(SdkData_e88330) != 0) {
-    *(_DWORD*)v5 = 0;
-    *((_BYTE*)((__int64*)0x4LL) + (_QWORD)v5) = 1;
-    __cxa_guard_release_plt(SdkData_e88330);
-  }
-  v7 = (_QWORD*)nn_os_GetTlsValue_plt(*(unsigned int*)v5);
-  return nn_movie_detail_FreeMemory((__int64)a1, v7);
-}
-
-__int64 nandroid_libstagefright_4deb80(__int64 result)
-{
-  __int64 v1;
-  __int64 v2;
-  __int64 v3;
-  atomic_uchar* v4;
-  void(__attribute__((noreturn)) * v5)();
-  __int64 v6;
-  __int64 v7;
-  _QWORD* v8;
-
-  v1 = *(_QWORD*)(result + 8);
-  v2 = result;
-  v3 = *(_QWORD*)(v1 + 24);
-  if (v3 != v1) {
-    v4 = (atomic_uchar*)SdkData_e88330;
-    v5 = SdkData_e88338[0];
-    do {
-      v6 = *(_QWORD*)(v3 + 8);
-      v7 = *(_QWORD*)(v3 + 24);
-      if (v6 != 0) {
-        nandroid_RefBase_decStrong_plt(v6, v3 + 8);
-      }
-      if ((atomic_load_explicit(v4, memory_order_acquire) & 1) == 0 &&
-          (unsigned int)__cxa_guard_acquire_plt(v4) != 0) {
-        *(_DWORD*)v5 = 0;
-        *((_BYTE*)((__int64*)0x4LL) + (_QWORD)v5) = 1;
-        __cxa_guard_release_plt(v4);
-      }
-      v8 = (_QWORD*)nn_os_GetTlsValue_plt(*(unsigned int*)v5);
-      result = nn_movie_detail_FreeMemory(v3, v8);
-      v1 = *(_QWORD*)(v2 + 8);
-      v3 = v7;
-    } while (v7 != v1);
-  }
-  *(_QWORD*)(v1 + 16) = v1;
-  *(_QWORD*)(*(_QWORD*)(v2 + 8) + 24LL) = *(_QWORD*)(v2 + 8);
-  return result;
-}
 
 __int64 nandroid_libstagefright_4df7e0(__int64 result, __int64 a2)
 {
@@ -1089,17 +1012,17 @@ __int64 nandroid_deserializeAudioPresentations(__int64 a1, __int64* a2)
   unsigned int v81;
   unsigned int v82;
   unsigned int v83;
-  __int64 v84;
-  __int64 v85;
-  __int64* v86;
   struct {
+    __int64 v84;
+    __int64 v85;
+    __int64* v86;
     __int64 v87;
     _QWORD** v88;
     __int64 v89;
     __int64 v90;
     unsigned __int64 v91;
-  } v87_;
-  __int128 v92;
+    __int128 v92;
+  } v84_;
   int v93;
   unsigned int v94[3];
 
@@ -1120,15 +1043,15 @@ __int64 nandroid_deserializeAudioPresentations(__int64 a1, __int64* a2)
     if (v93 != 1) {
       return 4294967258LL;
     }
-    v84 = 0xFFFFFFFF00000000LL;
-    v85 = 0xFFFFFFFFLL;
-    v92 = (__typeof__(v92)){0};
-    v87_.v90 = 0;
-    v87_.v91 = 0;
-    v87_.v88 = nullptr;
-    v87_.v89 = 0;
-    v86 = nullptr;
-    v87_.v87 = 0;
+    v84_.v84 = 0xFFFFFFFF00000000LL;
+    v84_.v85 = 0xFFFFFFFFLL;
+    v84_.v92 = (__typeof__(v84_.v92)){0};
+    v84_.v90 = 0;
+    v84_.v91 = 0;
+    v84_.v88 = nullptr;
+    v84_.v89 = 0;
+    v84_.v86 = nullptr;
+    v84_.v87 = 0;
     if ((atomic_load_explicit(v5, memory_order_acquire) & 1) == 0 &&
         (unsigned int)__cxa_guard_acquire_plt(v5) != 0) {
       *(_DWORD*)v6 = 0;
@@ -1136,17 +1059,17 @@ __int64 nandroid_deserializeAudioPresentations(__int64 a1, __int64* a2)
       __cxa_guard_release_plt(v5);
     }
     v72 = v4;
-    v87_.v88 = (_QWORD**)nn_os_GetTlsValue_plt(*(unsigned int*)v6);
-    v87_.v89 = 0;
-    v87_.v90 = 0;
-    v87_.v91 = 0;
-    *(_QWORD*)&v92 = 0;
-    *(_QWORD*)((char*)&v92 + 7) = 0;
-    v86 = &v87_.v87;
-    v87_.v87 = 0;
-    LODWORD(v84) = 1;
-    SdkRoutine_8718d0(v3, (char*)&v84 + 4, 4);
-    SdkRoutine_8718d0(v3, &v85, 4);
+    v84_.v88 = (_QWORD**)nn_os_GetTlsValue_plt(*(unsigned int*)v6);
+    v84_.v89 = 0;
+    v84_.v90 = 0;
+    v84_.v91 = 0;
+    *(_QWORD*)&v84_.v92 = 0;
+    *(_QWORD*)((char*)&v84_.v92 + 7) = 0;
+    v84_.v86 = &v84_.v87;
+    v84_.v87 = 0;
+    LODWORD(v84_.v84) = 1;
+    SdkRoutine_8718d0(v3, (char*)&v84_.v84 + 4, 4);
+    SdkRoutine_8718d0(v3, &v84_.v85, 4);
     v83 = 0;
     SdkRoutine_8718d0(v3, &v83, 4);
     if (v83 != 0) {
@@ -1234,10 +1157,10 @@ __int64 nandroid_deserializeAudioPresentations(__int64 a1, __int64* a2)
         v19 = (char*)&v75_.v75 + 1;
         LOBYTE(v75_.v75) = 2 * v18;
         if ((_DWORD)v18 == 0) {
-          v20 = v87_.v87;
-          v21 = &v87_.v87;
+          v20 = v84_.v87;
+          v21 = &v84_.v87;
           *((_BYTE*)&v75_.v75 + v18 + 1) = 0;
-          v22 = &v87_.v87;
+          v22 = &v84_.v87;
           if (v20 == 0) {
             goto LABEL_59;
           }
@@ -1310,15 +1233,15 @@ __int64 nandroid_deserializeAudioPresentations(__int64 a1, __int64* a2)
         }
       LABEL_32:
         memmove_plt(v19, v14, v18);
-        v20 = v87_.v87;
-        v21 = &v87_.v87;
+        v20 = v84_.v87;
+        v21 = &v84_.v87;
         v19[v18] = 0;
-        v22 = &v87_.v87;
+        v22 = &v84_.v87;
         if (v20 != 0) {
           goto LABEL_33;
         }
       LABEL_59:
-        v35 = nn_movie_detail_AllocateMemory(80, v87_.v88);
+        v35 = nn_movie_detail_AllocateMemory(80, v84_.v88);
         v36 = v78_.v78;
         v37 = v78_.v79;
         v78_.v78 = 0;
@@ -1341,12 +1264,12 @@ __int64 nandroid_deserializeAudioPresentations(__int64 a1, __int64* a2)
         *(_QWORD*)(v35 + 64) = v40;
         *(_QWORD*)(v35 + 72) = v41;
         *v22 = v35;
-        if (*v86 != 0) {
-          v86 = (__int64*)*v86;
+        if (*v84_.v86 != 0) {
+          v84_.v86 = (__int64*)*v84_.v86;
           v35 = *v22;
         }
-        v42 = v87_.v87;
-        *(_BYTE*)(v35 + 24) = v35 == v87_.v87;
+        v42 = v84_.v87;
+        *(_BYTE*)(v35 + 24) = v35 == v84_.v87;
         if (v35 != v42) {
           do {
             v43 = *(__int64**)(v35 + 16);
@@ -1466,7 +1389,7 @@ __int64 nandroid_deserializeAudioPresentations(__int64 a1, __int64* a2)
             *((_BYTE*)v45 + 24) = 1;
           } while (v44 != v42);
         }
-        ++v87_.v89;
+        ++v84_.v89;
       LABEL_98:
         if ((v75_.v75 & 1) != 0) {
           SdkRoutine_857220(v75_.v77, v75_.v75 & 0xFFFFFFFFFFFFFFFELL);
@@ -1536,66 +1459,66 @@ __int64 nandroid_deserializeAudioPresentations(__int64 a1, __int64* a2)
       LOBYTE(v78_.v78) = 2 * v75_.v75;
       if ((_DWORD)v75_.v75 == 0) {
         BYTE1(v78_.v78) = 0;
-        if ((v87_.v90 & 1) == 0) {
+        if ((v84_.v90 & 1) == 0) {
           goto LABEL_122;
         }
       LABEL_121:
-        SdkRoutine_857220(v92, v87_.v90 & 0xFFFFFFFFFFFFFFFELL);
+        SdkRoutine_857220(v84_.v92, v84_.v90 & 0xFFFFFFFFFFFFFFFELL);
         goto LABEL_122;
       }
     }
     memmove_plt(v60, v57, v59);
-    v67 = v87_.v90;
+    v67 = v84_.v90;
     v60[v59] = 0;
     if ((v67 & 1) != 0) {
       goto LABEL_121;
     }
   LABEL_122:
-    v87_.v90 = v78_.v78;
-    v87_.v91 = v78_.v79;
-    *(_QWORD*)&v92 = v78_.v80;
-    SdkRoutine_8718d0(v3, (char*)&v92 + 8, 4);
-    SdkRoutine_8718d0(v3, (char*)&v92 + 12, 1);
-    SdkRoutine_8718d0(v3, (char*)&v92 + 13, 1);
-    SdkRoutine_8718d0(v3, (char*)&v92 + 14, 1);
+    v84_.v90 = v78_.v78;
+    v84_.v91 = v78_.v79;
+    *(_QWORD*)&v84_.v92 = v78_.v80;
+    SdkRoutine_8718d0(v3, (char*)&v84_.v92 + 8, 4);
+    SdkRoutine_8718d0(v3, (char*)&v84_.v92 + 12, 1);
+    SdkRoutine_8718d0(v3, (char*)&v84_.v92 + 13, 1);
+    SdkRoutine_8718d0(v3, (char*)&v84_.v92 + 14, 1);
     v61 = v71[1];
     v5 = (atomic_uchar*)SdkData_e88330;
     if (v61 >= v71[2]) {
-      v71[1] = nandroid_extractors_mp4_4f4780(v71, &v84);
+      v71[1] = nandroid_extractors_mp4_4f4780(v71, &v84_.v84);
       if (v57 == nullptr) {
         goto LABEL_136;
       }
     }
     else {
-      v62 = v84;
-      *(_DWORD*)(v61 + 8) = v85;
+      v62 = v84_.v84;
+      *(_DWORD*)(v61 + 8) = v84_.v85;
       *(_QWORD*)v61 = v62;
-      *(_QWORD*)(v61 + 16) = v86;
-      v63 = v87_.v87;
-      *(_QWORD*)(v61 + 24) = v87_.v87;
+      *(_QWORD*)(v61 + 16) = v84_.v86;
+      v63 = v84_.v87;
+      *(_QWORD*)(v61 + 24) = v84_.v87;
       v64 = v61 + 24;
-      *(_QWORD*)(v61 + 32) = v87_.v88;
-      v65 = v87_.v89;
-      *(_QWORD*)(v61 + 40) = v87_.v89;
+      *(_QWORD*)(v61 + 32) = v84_.v88;
+      v65 = v84_.v89;
+      *(_QWORD*)(v61 + 40) = v84_.v89;
       if (v65 != 0) {
         *(_QWORD*)(v63 + 16) = v64;
-        v87_.v89 = 0;
-        v86 = &v87_.v87;
-        v87_.v87 = 0;
+        v84_.v89 = 0;
+        v84_.v86 = &v84_.v87;
+        v84_.v87 = 0;
       }
       else {
         *(_QWORD*)(v61 + 16) = v64;
       }
-      v68 = v87_.v90;
-      v69 = v92;
-      *(_QWORD*)(v61 + 56) = v87_.v91;
+      v68 = v84_.v90;
+      v69 = v84_.v92;
+      *(_QWORD*)(v61 + 56) = v84_.v91;
       *(_QWORD*)(v61 + 64) = v69;
       *(_QWORD*)(v61 + 48) = v68;
-      v87_.v91 = 0;
-      *(_QWORD*)&v92 = 0;
-      v87_.v90 = 0;
-      LODWORD(v68) = *(_DWORD*)((char*)&v92 + 11);
-      *(_DWORD*)(v61 + 72) = DWORD2(v92);
+      v84_.v91 = 0;
+      *(_QWORD*)&v84_.v92 = 0;
+      v84_.v90 = 0;
+      LODWORD(v68) = *(_DWORD*)((char*)&v84_.v92 + 11);
+      *(_DWORD*)(v61 + 72) = DWORD2(v84_.v92);
       *(_DWORD*)(v61 + 75) = v68;
       v71[1] = v61 + 80;
       if (v57 == nullptr) {
@@ -1604,10 +1527,10 @@ __int64 nandroid_deserializeAudioPresentations(__int64 a1, __int64* a2)
     }
     nn_movie_detail_FreeMemory((__int64)v57, v56);
   LABEL_136:
-    if ((v87_.v90 & 1) != 0) {
-      SdkRoutine_857220(v92, v87_.v90 & 0xFFFFFFFFFFFFFFFELL);
+    if ((v84_.v90 & 1) != 0) {
+      SdkRoutine_857220(v84_.v92, v84_.v90 & 0xFFFFFFFFFFFFFFFELL);
     }
-    nandroid_extractors_mp4_4f4ab0((__int64)&v86, v87_.v87);
+    nandroid_extractors_mp4_4f4ab0((__int64)&v84_.v86, v84_.v87);
     v4 = v72 + 1;
     v6 = SdkData_e88338[0];
     if (v72 + 1 >= v94[0]) {

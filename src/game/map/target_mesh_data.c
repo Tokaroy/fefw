@@ -289,7 +289,7 @@ LABEL_15:
   if (!v12) {
     v13 = v11;
   }
-  v14 = vmlaq_n_f32(v7, v9, v13);
+  v14 = vfmaq_n_f32(v7, v9, v13);
   *(_QWORD*)(a1 + 320) = LANES128(v14).n128_u64[0];
   v15 = *(_OWORD*)(a1 + 320);
   *((_QWORD*)&v15 + 1) = LANES128(v14).n128_u32[2];
@@ -540,9 +540,8 @@ LABEL_60:
     LANES128(v64).n128_u64[1] = LANES128(v67).n128_u64[0];
     *(int8x8_t*)&LANES128(v68).n128_i8[8] =
         vqtbl1_s8(v65, COERCE_AS(int8x8_t, 0x30201000F0E0D0CLL));
-    v69 =
-        vmlaq_f32(vmulq_f32(v65, v66), COERCE_AS(float32x4_t, GameData_1a83800),
-                  vmulq_f32(v64, v68));
+    v69 = vfmaq_f32(vmulq_f32(v65, v66), vmulq_f32(v64, v68),
+                    COERCE_AS(float32x4_t, GameData_1a83800));
     LANES128(v64).n128_u64[0] =
         LANES64_OF(vqtbl1_s8(v156, COERCE_AS(int8x8_t, 0xB0A090807060504LL)))
             .n64_u64[0];
@@ -580,9 +579,8 @@ LABEL_60:
         vqtbl1_s8(v72, COERCE_AS(int8x8_t, 0x30201000F0E0D0CLL));
     *(int32x2_t*)&LANES128(v74).n128_i8[8] =
         vdup_lane_s32(COERCE_AS(int32x2_t, LANES128(v72).n128_u64[0]), 1);
-    v75 =
-        vmlaq_f32(vmulq_f32(v65, v72), COERCE_AS(float32x4_t, GameData_1a83800),
-                  vmulq_f32(v64, v73));
+    v75 = vfmaq_f32(vmulq_f32(v65, v72), vmulq_f32(v64, v73),
+                    COERCE_AS(float32x4_t, GameData_1a83800));
     LANES128(v73).n128_u64[0] =
         LANES64_OF(vqtbl1_s8(v172, COERCE_AS(int8x8_t, 0xB0A090807060504LL)))
             .n64_u64[0];
@@ -790,7 +788,7 @@ LABEL_60:
       LODWORD(v119) = 0;
       *((float*)&v119 + 1) = v148 * v117;
       v170 = vaddq_f32(COERCE_AS(float32x4_t, v119),
-                       vmlaq_n_f32(v165, v163, v118));
+                       vfmaq_n_f32(v165, v163, v118));
       v120 = sinf(v115 * 0x1.921fb60000000p+1f);
       v121 = powf(fabsf(v120), 0x1.99999a0000000p-1f);
       v122 = powf(v115, 0x1.3333340000000p+0f);
@@ -800,7 +798,7 @@ LABEL_60:
       v171[1] = v124;
       *((float*)&v123 + 1) = v148 * v121;
       v125 = vaddq_f32(COERCE_AS(float32x4_t, v123),
-                       vmlaq_n_f32(v165, v163, v122));
+                       vfmaq_n_f32(v165, v163, v122));
       v160 = v125;
       v126 = (float)(0x1.0000000000000p+0f -
                      fabsf((float)(v107 * 0x1.0000000000000p+1f) +

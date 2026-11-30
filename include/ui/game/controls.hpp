@@ -109,7 +109,10 @@ protected:
   KeyIcon(const KeyIcon& source, nn::ui2d::Layout* layout);
 
 private:
-  uint8_t unknown_408_[0x10];
+  int32_t unknown_404_;
+  int32_t unknown_408_;
+  int32_t unknown_40c_;
+  bool unknown_410_;
 };
 
 class GmapTroopInfo : public KeyIcon {
@@ -156,6 +159,10 @@ protected:
   KeyArrow(const nn::ui2d::ControlSrc& source, nn::ui2d::Layout* layout,
     ui::Layout* owner);
   KeyArrow(const KeyArrow& source, nn::ui2d::Layout* layout);
+
+private:
+  // Row of menu::kTabAnimations, from the Color user data of the layout.
+  uint8_t style_ = 0;
 };
 
 class InfoDetails : public ui::control::Element {
@@ -235,6 +242,7 @@ protected:
   HelpGroup(const HelpGroup& source, nn::ui2d::Layout* layout);
 
 private:
+  uint8_t unknown_404_[0x4];
   uint8_t unknown_408_[0x8];
 };
 
@@ -267,6 +275,9 @@ protected:
   BlnPopup(const nn::ui2d::ControlSrc& source, nn::ui2d::Layout* layout,
     ui::Layout* owner);
   BlnPopup(const BlnPopup& source, nn::ui2d::Layout* layout);
+
+private:
+  float unknown_404_;
 };
 
 class InfoTitle : public ui::control::Element {
@@ -331,6 +342,7 @@ protected:
   FloatingHelp(const FloatingHelp& source, nn::ui2d::Layout* layout);
 
 private:
+  uint8_t unknown_404_[0x4];
   uint8_t unknown_408_[0x48];
 };
 

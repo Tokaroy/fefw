@@ -191,7 +191,7 @@ __int64 game_character_10fd8d0(_QWORD* a1, float32x4_t* a2, float32x4_t* a3,
             .n64_u64[0];
     *(int8x8_t*)&LANES128(v24).n128_i8[8] =
         vqtbl1_s8(v18, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
-    v25 = vmlsq_f32(vmulq_f32(v21, v22), v24, v23);
+    v25 = vfmsq_f32(vmulq_f32(v21, v22), v23, v24);
     if (LANES128(v20).n128_f32[0] != 0x0.0p+0f) {
       LANES128(v20).n128_u64[1] = LANES128(v20).n128_u64[0];
       v26 = vrsqrteq_f32(v20);

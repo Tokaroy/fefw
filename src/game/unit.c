@@ -7564,8 +7564,10 @@ __int64 game_Unit_AutoGrowMasteryLevel(__int64 a1, __int64* a2)
     _BYTE* v117;
     __int64 (***v118)();
   } v114_;
-  __int64* v119;
-  __int64 v120;
+  struct {
+    __int64* v119;
+    __int64 v120;
+  } v119_;
   _BYTE* v121;
   int v122;
 
@@ -7786,7 +7788,7 @@ LABEL_34:
   }
   v114_.v117 = a2 + 2;
   v114_.v118 = (__int64 (***)())(a2 + 5);
-  v119 = a2 + 8;
+  v119_.v119 = a2 + 8;
   *(_QWORD*)(a1 + 468) = 0;
   *(_QWORD*)(a1 + 476) = 0;
   *(_QWORD*)(a1 + 482) = 0;
@@ -7991,8 +7993,8 @@ LABEL_115:
   *(_QWORD*)(a1 + 1912) = 0;
   *(_QWORD*)(a1 + 1904) = 0;
   v114_.v118 = nullptr;
-  v119 = nullptr;
-  v120 = 0;
+  v119_.v119 = nullptr;
+  v119_.v120 = 0;
   v121 = nullptr;
   v114_.v114 = nullptr;
   LODWORD(v114_.v115) = 0;
@@ -8016,18 +8018,18 @@ LABEL_115:
   UnitHeroes_6d2b90(a1, &v114_.v114);
   LODWORD(v114_.v115) = 0;
   v114_.v114 = nullptr;
-  if (((unsigned __int8)v119 & 1) != 0) {
+  if (((unsigned __int8)v119_.v119 & 1) != 0) {
     *v121 = 0;
-    v120 = 0;
+    v119_.v120 = 0;
   }
   else {
-    LOWORD(v119) = 0;
+    LOWORD(v119_.v119) = 0;
   }
   GameRoutine_6e3b50(&v114_.v116, v114_.v117);
   v114_.v117 = nullptr;
   v114_.v118 = nullptr;
   v114_.v116 = (int*)&v114_.v117;
-  if (((unsigned __int8)v119 & 1) != 0) {
+  if (((unsigned __int8)v119_.v119 & 1) != 0) {
     v72 = v121;
     if (v121 != nullptr) {
       v73 = 128;
@@ -11210,8 +11212,8 @@ void Unit_6db740(__int64 a1, char a2, char a3)
     __int64 v149;
     __int64 v150;
   } v148_;
-  __int64 v151;
   struct {
+    __int64 v151;
     __int64 v152;
     __int64 v153;
     __int64 v154;
@@ -11225,7 +11227,7 @@ void Unit_6db740(__int64 a1, char a2, char a3)
     __int64 v161;
     __int64 v162;
     __int64 v163;
-  } v152_;
+  } v151_;
   struct {
     __int64* v164;
     void* v165;
@@ -11246,20 +11248,20 @@ void Unit_6db740(__int64 a1, char a2, char a3)
   } v164_;
 
   v6 = a1 + 828;
-  v151 = a1;
-  v152_.v152 = 0;
-  v152_.v153 = 0;
-  v152_.v154 = 0;
-  v152_.v155 = 0;
-  v152_.v156 = 0;
-  v152_.v157 = 0;
-  v152_.v158 = 0;
-  v152_.v159 = 0;
-  v152_.v160 = 0;
-  v152_.v161 = 0;
-  v152_.v162 = 0;
-  v152_.v163 = 0;
-  GameHr_84cf20((__int64)&v152_.v152, a1 + 1072, 1);
+  v151_.v151 = a1;
+  v151_.v152 = 0;
+  v151_.v153 = 0;
+  v151_.v154 = 0;
+  v151_.v155 = 0;
+  v151_.v156 = 0;
+  v151_.v157 = 0;
+  v151_.v158 = 0;
+  v151_.v159 = 0;
+  v151_.v160 = 0;
+  v151_.v161 = 0;
+  v151_.v162 = 0;
+  v151_.v163 = 0;
+  GameHr_84cf20((__int64)&v151_.v152, a1 + 1072, 1);
   if ((a2 & 1) != 0) {
     if (*(_WORD*)v6 != 0) {
       *(_QWORD*)v6 = 0;
@@ -12105,7 +12107,7 @@ LABEL_109:
   }
 LABEL_251:
   game_Unit_Unknown6c4610_alt1(a1);
-  game_UnitAutoGrowSkillUpdater_Update_alt2(&v151);
+  game_UnitAutoGrowSkillUpdater_Update_alt2(&v151_.v151);
   v124 = 0;
   while (1) {
     v125 = a1 + v124;
@@ -12170,32 +12172,32 @@ LABEL_251:
   if (v132 != *(__int16*)(a1 + 492)) {
     *(_WORD*)(a1 + 492) = v132;
   }
-  if (v152_.v159 != 0) {
-    v152_.v160 = v152_.v159;
+  if (v151_.v159 != 0) {
+    v151_.v160 = v151_.v159;
     v133 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v133 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v133, v152_.v159);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v133, v151_.v159);
   }
-  if (v152_.v156 != 0) {
-    v152_.v157 = v152_.v156;
+  if (v151_.v156 != 0) {
+    v151_.v157 = v151_.v156;
     v134 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v134 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v134, v152_.v156);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v134, v151_.v156);
   }
-  if (v152_.v152 != 0) {
-    v152_.v153 = v152_.v152;
+  if (v151_.v152 != 0) {
+    v151_.v153 = v151_.v152;
     v135 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v135 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v135, v152_.v152);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v135, v151_.v152);
   }
 }
 

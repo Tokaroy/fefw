@@ -178,8 +178,8 @@ _QWORD* UnitInfoMenuItem_1606250(_QWORD* result)
   struct {
     _QWORD* v81;
     __int64 v82;
+    int v83;
   } v81_;
-  int v83;
   struct {
     _QWORD* v84;
     __int64 v85;
@@ -550,10 +550,10 @@ _QWORD* UnitInfoMenuItem_1606250(_QWORD* result)
       if (v84_.v84 != nullptr) {
         UnitInfoMenuItem_1606c80((__int64)&v81_.v81, v2[4],
                                  *((_DWORD*)v2 + 15));
-        v69 = (unsigned int)game_SkillKey_GetRemainingUses(&v83) == 0;
+        v69 = (unsigned int)game_SkillKey_GetRemainingUses(&v81_.v83) == 0;
         MenuItemSkill_1899480(v59, 2u, 0, v69);
         v70 = *(_BYTE*)(v59 + 1080);
-        v71 = v83;
+        v71 = v81_.v83;
         *(_BYTE*)(v59 + 1108) = 1;
         if ((v70 & 1) == 0) {
           *(_BYTE*)(v59 + 1080) = 1;

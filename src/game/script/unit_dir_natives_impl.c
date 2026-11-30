@@ -235,7 +235,7 @@ __int64 unit_dir_SetByPos_117e020(__int64 result, int a2, int a3)
               *(int8x8_t*)&LANES128(v17).n128_i8[8] =
                   vqtbl1_s8(COERCE_AS(int8x16_t, GameData_1a83090),
                             COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
-              if (LANES128_OF(vmlsq_f32(vmulq_f32(v14, v15), v16, v17))
+              if (LANES128_OF(vfmsq_f32(vmulq_f32(v14, v15), v17, v16))
                       .n128_f32[1] < 0x0.0p+0f) {
                 v12 = -v12;
               }
@@ -407,7 +407,7 @@ unsigned __int64 unit_dir_SetByPos_117e1c0(__int64 a1, int a2, int a3)
               *(int8x8_t*)&LANES128(v27).n128_i8[8] =
                   vqtbl1_s8(COERCE_AS(int8x16_t, GameData_1a83090),
                             COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
-              if (LANES128_OF(vmlsq_f32(vmulq_f32(v24, v25), v26, v27))
+              if (LANES128_OF(vfmsq_f32(vmulq_f32(v24, v25), v27, v26))
                       .n128_f32[1] < 0x0.0p+0f) {
                 v22 = -v22;
               }

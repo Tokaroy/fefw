@@ -153,8 +153,8 @@ _QWORD* game_menu_ItemDiscardDialog_CreateBind_lambda0_CloneInto(_QWORD* result,
   if (v4 != nullptr) {
     if (v4 == result + 4) {
       *(_QWORD*)(a2 + 64) = a2 + 32;
-      return (_QWORD*)(*(__int64 (**)(_QWORD))(*(_QWORD*)result[8] + 24LL))(
-          result[8]);
+      return (_QWORD*)(*(__int64 (**)(_QWORD, void*))(
+          *(_QWORD*)result[8] + 24LL))(result[8], (void*)(a2 + 32));
     }
     else {
       result = X8CALL_X0(
@@ -261,7 +261,10 @@ __int64 game_menu_ItemDiscardDialog_CreateBind_lambda0_Invoke(__int64 a1)
 __int64 game_menu_ItemDiscardDialog_CreateBind_lambda2_Invoke(__int64 a1)
 {
   const char* v1;
-  __int64 v3;
+  struct {
+    __int64 v3;
+    char gap8_[4];
+  } v3_;
   _BYTE v4[200];
 
   if (*(_BYTE*)(a1 + 8) == 1) {
@@ -272,7 +275,7 @@ __int64 game_menu_ItemDiscardDialog_CreateBind_lambda2_Invoke(__int64 a1)
     snd_Fade_Fade_10c830(v4, 0.0f);
     v1 = "SE_SYS_Decide_M";
   }
-  snd_play_ff2d0((void*)(&v3), v1, v1, v4, 0, 65537, 0, 0.0f, 1.0f);
+  snd_play_ff2d0((void*)(&v3_.v3), v1, v1, v4, 0, 65537, 0, 0.0f, 1.0f);
   return snd_Fade_Destroy_Fade(v4);
 }
 

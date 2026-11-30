@@ -717,7 +717,7 @@ void ProcUnitMove_Unknown2(__int64 a1)
         *(int8x8_t*)&LANES128(v46).n128_i8[8] =
             vqtbl1_s8(COERCE_AS(int8x16_t, GameData_1a83090),
                       COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
-        if (LANES128_OF(vmlsq_f32(vmulq_f32(v43, v44), v45, v46)).n128_f32[1] <
+        if (LANES128_OF(vfmsq_f32(vmulq_f32(v43, v44), v46, v45)).n128_f32[1] <
             0x0.0p+0f) {
           v41 = -v41;
         }

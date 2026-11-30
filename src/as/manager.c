@@ -5,6 +5,8 @@
 _QWORD* VariableAssign_62dbb0(_QWORD*, __int64, unsigned __int64);
 __int64 GameRoutine_627e70(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
+_QWORD* GameRoutine_d9e780(__int64, _QWORD*);
+__int64 GameRoutine_1a0b950(_QWORD, _QWORD, _QWORD);
 __int64* VariableAssign_62da90(__int64*, __int64, unsigned __int64);
 extern _UNKNOWN as_g_context_slots;
 extern __int64 (*GameData_1f8e750[])();
@@ -3161,6 +3163,142 @@ __attribute__((swiftcall)) void Manager_d9ae80(PSEUDO_X8 x8_, __int64 a1,
     }
     nn_mem_StandardAllocator_Free_alt2(
         *(_QWORD*)fw_memory_g_heap_manager_ptr + v9, v11_.v12);
+  }
+}
+
+// Builds the declaration of a script function, "<ret> <name>(<types>)". The
+// name is replaced by its alias in the table of the context when it has one.
+// Argument types are 0 u32, 1 u64, 2 s32, 3 float, 4 and 5 string, 6 bool.
+// The key and the text live in separate blocks so they share stack bytes,
+// as in the original.
+__attribute__((swiftcall)) void
+Manager_d9b060(PSEUDO_X8 x8_, __int64 a1, const char* ret, __int64 ret_size,
+               const char* name, __int64 name_size, __int64* args, int context)
+{
+  _QWORD* out = (_QWORD*)PSEUDO_X8_VALUE(x8_);
+  unsigned __int64 size;
+  unsigned __int64 capacity;
+  char* data;
+
+  {
+    _QWORD key[3];
+    _QWORD* found;
+    __int64 pool;
+
+    size = strlen(name);
+    if (size >= 0xFFFFFFFFFFFFFFF7LL) {
+      String_60a1d0();
+    }
+    if (size >= 0x17) {
+      capacity = (size | 7) == 0x17 ? 26 : (size | 7) + 1;
+      data = (char*)fw_memory_HeapManager_Allocate(fw_memory_g_heap_manager,
+                                                   capacity, 16, 0);
+      key[1] = size;
+      key[2] = (_QWORD)data;
+      key[0] = capacity | 1;
+    }
+    else {
+      LOBYTE(key[0]) = 2 * size;
+      data = (char*)key + 1;
+      if (size == 0) {
+        goto LABEL_KEY;
+      }
+    }
+    memmove(data, name, size);
+  LABEL_KEY:
+    data[size] = 0;
+    found = GameRoutine_d9e780(a1 + 40LL * context + 160, key);
+    if ((key[0] & 1) != 0 && key[2] != 0) {
+      pool = 128;
+      if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
+        pool = 56;
+      }
+      nn_mem_StandardAllocator_Free(
+          *(_QWORD*)fw_memory_g_heap_manager_ptr + pool, key[2]);
+    }
+    if (found != nullptr) {
+      name = (*(_BYTE*)(found + 5) & 1) != 0 ? (const char*)found[7]
+                                             : (const char*)found + 41;
+    }
+  }
+
+  {
+    char text[256];
+    __int64 begin;
+    unsigned __int64 bytes;
+    int count;
+    __int64 remaining;
+    __int64 left;
+    int* type;
+
+    sprintf(text, "%s %s(", ret, name);
+    begin = args[0];
+    bytes = args[1] - args[0];
+    count = (int)(bytes >> 5);
+    remaining = (unsigned int)(count - 1);
+    if (count >= 1) {
+      if (begin != 0) {
+        left = (bytes >> 5) & 0x7FFFFFFF;
+        type = (int*)(begin + 24);
+        do {
+          switch (*type) {
+          case 0:
+            __builtin_memcpy(text + strlen(text), "u32", 4);
+            break;
+          case 1:
+            __builtin_memcpy(text + strlen(text), "u64", 4);
+            break;
+          case 2:
+            __builtin_memcpy(text + strlen(text), "s32", 4);
+            break;
+          case 3:
+            __builtin_memcpy(text + strlen(text), "float", 6);
+            break;
+          case 4:
+          case 5:
+            __builtin_memcpy(text + strlen(text), "string", 7);
+            break;
+          case 6:
+            __builtin_memcpy(text + strlen(text), "bool", 5);
+            break;
+          }
+          if (remaining != 0) {
+            __builtin_memcpy(text + strlen(text), ",", 2);
+          }
+          type += 8;
+          --remaining;
+        } while (--left != 0);
+      }
+      else {
+        for (; (int)remaining != 0; --remaining) {
+          __builtin_memcpy(text + strlen(text), ",", 2);
+        }
+      }
+    }
+    __builtin_memcpy(text + strlen(text), ")", 2);
+
+    size = strlen(text);
+    if (size >= 0xFFFFFFFFFFFFFFF7LL) {
+      String_60a1d0();
+    }
+    if (size >= 0x17) {
+      capacity = (size | 7) == 0x17 ? 26 : (size | 7) + 1;
+      data = (char*)fw_memory_HeapManager_Allocate(fw_memory_g_heap_manager,
+                                                   capacity, 16, 0);
+      out[1] = size;
+      out[2] = (_QWORD)data;
+      out[0] = capacity | 1;
+    }
+    else {
+      *(_BYTE*)out = 2 * size;
+      data = (char*)out + 1;
+      if (size == 0) {
+        goto LABEL_OUT;
+      }
+    }
+    GameRoutine_1a0b950(data, text, size);
+  LABEL_OUT:
+    data[size] = 0;
   }
 }
 

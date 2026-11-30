@@ -81,22 +81,24 @@ __int64 TelopScoutSuccessResult_Unknown57(__int64 a1)
   __int64 v16;
   _QWORD* v17;
   _BYTE* v18;
-  _QWORD v19[4];
-  int v20;
-  int v21;
-  __int64 v22;
-  __int64 v23;
-  __int64 v24;
-  __int64 v25;
-  __int64 v26;
-  __int64 v27;
-  __int64 v28;
-  __int64 v29;
-  __int64 v30;
-  __int64 v31;
-  __int64 v32;
-  __int64 v33;
-  __int64 v34;
+  struct {
+    _QWORD v19[4];
+    int v20;
+    int v21;
+    __int64 v22;
+    __int64 v23;
+    __int64 v24;
+    __int64 v25;
+    __int64 v26;
+    __int64 v27;
+    __int64 v28;
+    __int64 v29;
+    __int64 v30;
+    __int64 v31;
+    __int64 v32;
+    __int64 v33;
+    __int64 v34;
+  } v19_;
 
   v2 = GameRoutine_1760e40(a1, 0xEu);
   v3 = msg_MessageManager_instance__ptr[0];
@@ -124,26 +126,26 @@ __int64 TelopScoutSuccessResult_Unknown57(__int64 a1)
     }
   }
   v8 = *v3;
-  v22 = -1;
-  v23 = -1;
-  v24 = -1;
-  v25 = -1;
-  v26 = -1;
-  v27 = -1;
-  v28 = -1;
-  v29 = -1;
-  v30 = -1;
-  v31 = -1;
-  v32 = -1;
-  v33 = -1;
-  v19[0] = GameData_212e348 + 2;
-  v19[1] = 0xFFFF0001FFFF0000LL;
-  v19[2] = 0xFFFF0004FFFF0002LL;
-  v19[3] = 0xFFFF0006FFFF0005LL;
-  v34 = 8;
-  v20 = -65529;
-  v21 = -65528;
-  v9 = GameRoutine_a4dbe0(v8, v7, 0, v19);
+  v19_.v22 = -1;
+  v19_.v23 = -1;
+  v19_.v24 = -1;
+  v19_.v25 = -1;
+  v19_.v26 = -1;
+  v19_.v27 = -1;
+  v19_.v28 = -1;
+  v19_.v29 = -1;
+  v19_.v30 = -1;
+  v19_.v31 = -1;
+  v19_.v32 = -1;
+  v19_.v33 = -1;
+  v19_.v19[0] = GameData_212e348 + 2;
+  v19_.v19[1] = 0xFFFF0001FFFF0000LL;
+  v19_.v19[2] = 0xFFFF0004FFFF0002LL;
+  v19_.v19[3] = 0xFFFF0006FFFF0005LL;
+  v19_.v34 = 8;
+  v19_.v20 = -65529;
+  v19_.v21 = -65528;
+  v9 = GameRoutine_a4dbe0(v8, v7, 0, v19_.v19);
   if (v9 != 0) {
     v10 = v9;
     v11 = ui_LayoutAccessor_FindTextBox(v2, "T_Txt");
@@ -441,11 +443,14 @@ game_telop_TelopScoutSuccessResult_CreateBind_lambda1_Invoke(__int64 a1,
                                                              __int64* a2)
 {
   __int64 v2;
-  char v4;
+  struct {
+    char v4;
+    char gap1_[7];
+  } v4_;
 
   v2 = *a2;
-  GameRoutine_887920(&v4, &GameData_1ab1fcb);
-  return GameRoutine_162aea0(v2, &v4);
+  GameRoutine_887920(&v4_.v4, &GameData_1ab1fcb);
+  return GameRoutine_162aea0(v2, &v4_.v4);
 }
 
 #pragma GCC visibility pop

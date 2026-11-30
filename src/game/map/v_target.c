@@ -2635,13 +2635,13 @@ __int64 game_map_VTarget_EnumerateSubTarget_77aca0(__int64 a1, __int16 a2,
     _QWORD v52[4];
     _QWORD* v53;
   } v52_;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(4))) {
     char v54[3];
     __int16 v55;
     char v56;
+    __int16 v57;
+    int v58;
   } v54_;
-  __int16 v57;
-  int v58;
 
   v3 = *(_QWORD*)(a1 + 12360);
   v4 = a3;
@@ -2812,14 +2812,14 @@ LABEL_24:
   }
   *(_DWORD*)(a1 + 37080) = 0;
   v54_.v54[0] = 0;
-  v58 = 0;
+  v54_.v58 = 0;
   v54_.v56 = 0;
   v54_.v54[1] = v5;
   v54_.v54[2] = v4;
   v52_.v52[0] = GameData_1f98110;
   v52_.v52[1] = a1;
   v52_.v53 = v52_.v52;
-  v57 = -1;
+  v54_.v57 = -1;
   v54_.v55 = 9;
   ITarget_775580_alt1((__int64 (**)(void))a1, v54_.v54, v52_.v52);
   if (v52_.v53 == v52_.v52) {

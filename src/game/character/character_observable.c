@@ -1672,8 +1672,8 @@ void game_character_CharacterObservable_CharacterObservable_lambda2_Invoke(
                   (LANES64(v31).n64_u8[2] & 1) != 0 ||
                   (LANES64(v31).n64_u8[4] & 1) != 0) {
                 v32 = vmulq_f32(v27, COERCE_AS(float32x4_t, 0));
-                v33 = vmlaq_laneq_f32(
-                    vmlaq_lane_f32(
+                v33 = vfmaq_laneq_f32(
+                    vfmaq_lane_f32(
                         vmulq_n_f32(v27, LANES128(v26).n128_f32[0]), v28,
                         COERCE_AS(float32x2_t, LANES128(v26).n128_u64[0]), 1),
                     v29, v26, 2);
@@ -1725,22 +1725,22 @@ void game_character_CharacterObservable_CharacterObservable_lambda2_Invoke(
                 v98 = v30;
                 v106[0] = vmulq_f32(v25, vdupq_n_s32(0x3C8EFA35u));
                 math_Mtx43_MakeRotation((void*)(&v107_.v107), v106);
-                v29 = vmlaq_laneq_f32(
-                    vmlaq_lane_f32(
+                v29 = vfmaq_laneq_f32(
+                    vfmaq_lane_f32(
                         vmulq_n_f32(v86, LANES128(v107_.v109).n128_f32[0]), v89,
                         COERCE_AS(float32x2_t,
                                   LANES128(v107_.v109).n128_u64[0]),
                         1),
                     v93, v107_.v109, 2);
-                v28 = vmlaq_laneq_f32(
-                    vmlaq_lane_f32(
+                v28 = vfmaq_laneq_f32(
+                    vfmaq_lane_f32(
                         vmulq_n_f32(v86, LANES128(v107_.v108).n128_f32[0]), v89,
                         COERCE_AS(float32x2_t,
                                   LANES128(v107_.v108).n128_u64[0]),
                         1),
                     v93, v107_.v108, 2);
-                v27 = vmlaq_laneq_f32(
-                    vmlaq_lane_f32(
+                v27 = vfmaq_laneq_f32(
+                    vfmaq_lane_f32(
                         vmulq_n_f32(v86, LANES128(v107_.v107).n128_f32[0]), v89,
                         COERCE_AS(float32x2_t,
                                   LANES128(v107_.v107).n128_u64[0]),
@@ -1748,8 +1748,8 @@ void game_character_CharacterObservable_CharacterObservable_lambda2_Invoke(
                     v93, v107_.v107, 2);
                 v24 = vaddq_f32(
                     v98,
-                    vmlaq_laneq_f32(
-                        vmlaq_lane_f32(
+                    vfmaq_laneq_f32(
+                        vfmaq_lane_f32(
                             vmulq_n_f32(v86, LANES128(v107_.v110).n128_f32[0]),
                             v89,
                             COERCE_AS(float32x2_t,
@@ -2261,13 +2261,13 @@ void game_character_CharacterObservable_CharacterObservable_lambda3_Invoke(
               else {
                 v43 = v54_.v54;
               }
-              v44 = vmlaq_laneq_f32(
-                  vmlaq_lane_f32(
+              v44 = vfmaq_laneq_f32(
+                  vfmaq_lane_f32(
                       v42, v38,
                       COERCE_AS(float32x2_t, LANES128(v41).n128_u64[0]), 1),
                   *(float32x4_t*)&v40, v41, 2);
-              v45 = vmlaq_laneq_f32(
-                  vmlaq_lane_f32(
+              v45 = vfmaq_laneq_f32(
+                  vfmaq_lane_f32(
                       vmulq_n_f32(v37, COERCE_FLOAT(*(_OWORD*)(v39 + 464))),
                       v38, *(float32x2_t*)(v39 + 464), 1),
                   *(float32x4_t*)&v40, *(float32x4_t*)(v39 + 464), 2);
@@ -2589,7 +2589,7 @@ _QWORD* game_character_CharacterObservable_CharacterObservable_lambda4_Invoke(
         LANES128(v25).n128_u64[1] = LANES128(v25).n128_u64[0];
         v27 = vaddq_f32(v25, v16);
         v28 = vsqrtq_f32(vaddq_f32(v27, v27));
-        v29 = vdivq_f32(vmlsq_f32(vmulq_f32(v19, v21), v23, v26), v28);
+        v29 = vdivq_f32(vfmsq_f32(vmulq_f32(v19, v21), v26, v23), v28);
         LANES128(v19).n128_u64[0] = 0x3F0000003F000000LL;
         LANES128(v19).n128_u64[1] = 0x3F0000003F000000LL;
         LANES128(v29).n128_u32[3] =
@@ -2840,7 +2840,7 @@ _QWORD* game_character_CharacterObservable_CharacterObservable_lambda4_Invoke(
         LANES128(v48).n128_u64[1] = LANES128(v48).n128_u64[0];
         v50 = vaddq_f32(v48, v176);
         v51 = vsqrtq_f32(vaddq_f32(v50, v50));
-        v52 = vdivq_f32(vmlsq_f32(vmulq_f32(v42, v44), v46, v49), v51);
+        v52 = vdivq_f32(vfmsq_f32(vmulq_f32(v42, v44), v49, v46), v51);
         LANES128(v42).n128_u64[0] = 0x3F0000003F000000LL;
         LANES128(v42).n128_u64[1] = 0x3F0000003F000000LL;
         LANES128(v52).n128_u32[3] =

@@ -2,10 +2,13 @@
 
 #include <cstdint>
 #include <memory>
+#include <string>
 #include <string_view>
+#include <unordered_map>
 
 #include "ui/event_listener.hpp"
 #include "ui/layout.hpp"
+#include "ui/layout_accessor.hpp"
 #include "ui/layout_control.hpp"
 
 namespace ui::control {
@@ -71,18 +74,23 @@ protected:
   Element(const Element& source, nn::ui2d::Layout* layout);
 
   nn::ui2d::Pane* FindPane(const std::string_view& name);
+  // Plays the layout animation registered under the name, and with to_end
+  // jumps to its last frame and stops there.
+  bool PlayAnimation(const std::string_view& name, bool to_end);
 
   Layout* owner_;
-  uint8_t unknown_58_[0x68];
+  LayoutAccessor accessor_;
   nn::ui2d::Pane* size_pane_;
-  uint8_t unknown_c8_[0x58];
+  uint8_t unknown_c8_[0x8];
+  // Functional pane and animation names of the control source, by role.
+  std::unordered_map<std::string, std::string> pane_names_;
+  std::unordered_map<std::string, std::string> anim_names_;
   uint64_t flag_ : 1;
   uint64_t unknown_flags_1_ : 31;
   uint64_t unknown_flag_32_ : 1;
   uint64_t unknown_flag_33_ : 1;
   uint64_t unknown_flags_34_ : 30;
   uint8_t unknown_128_[0x2dc];
-  float unknown_404_;
 };
 
 #pragma GCC visibility pop

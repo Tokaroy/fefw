@@ -1498,7 +1498,7 @@ __int64 ProcHubSeqEnter_916950(__int64 result)
     __int64 v24;
   } v23_;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(16))) {
     float v25;
     char v26;
     char gap5_[11];

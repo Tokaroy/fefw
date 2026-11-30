@@ -568,7 +568,7 @@ LABEL_14:
       if (v24 != -1) {
         v25 = GameData_1fedbe8[(unsigned int)v24];
         v31 = v21 + v22;
-        ((void (*)(__int64*))v25)(&v31);
+        ((void (*)(__int64*, __int64))v25)(&v31, v17 + v22);
         *(_DWORD*)(v23 + 24) = v24;
       }
       v22 += 32;

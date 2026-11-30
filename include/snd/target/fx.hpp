@@ -421,8 +421,8 @@ public:
   void setParam(const void* param, float scale) override;
 
 private:
-  size_t workBufferSize_;
-  void* buffer2_;
+  size_t workBufferSize_ = 0;
+  void* buffer2_ = nullptr;
 };
 
 class FxI3dl2ReverbNX : public fx::FxI3dl2Reverb {
@@ -451,8 +451,8 @@ public:
   void setParam(const void* param, float scale) override;
 
 private:
-  size_t workBufferSize_;
-  void* buffer2_;
+  size_t workBufferSize_ = 0;
+  void* buffer2_ = nullptr;
 };
 
 class FxDelayNX : public fx::FxDelay {
@@ -481,8 +481,8 @@ public:
   void setParam(const void* param, float scale) override;
 
 private:
-  size_t workBufferSize_;
-  void* buffer2_;
+  size_t workBufferSize_ = 0;
+  void* buffer2_ = nullptr;
 };
 
 class FxLightLimiterNX : public fx::FxLightLimiter {
@@ -511,8 +511,8 @@ public:
   void setParam(const void* param, float scale) override;
 
 private:
-  size_t workBufferSize_;
-  void* buffer2_;
+  size_t workBufferSize_ = 0;
+  void* buffer2_ = nullptr;
 };
 
 class FxCompressorNX : public fx::FxCompressor {
@@ -827,10 +827,15 @@ public:
     uint32_t channels, uint32_t count);
   ~FxMultiBridgeNX() override;
 
+  // The first two branch to the ones of FxMultiBridge.
+  void mainUnlocked() override;
+  void updateFx(float ms) override;
   void enable() override;
   void disable() override;
   bool isRemovable() const override;
   void** getRegistry() override;
+  void unknown24() override;
+  void unknown25() override;
 
 private:
   uint8_t unknown_1630_[0x38];

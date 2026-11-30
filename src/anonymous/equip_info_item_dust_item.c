@@ -339,10 +339,14 @@ EquipInfoItem_DustItem_16d4e60(PSEUDO_X8 x8_, __int64 a1, __int64 a2,
   __int64 v50;
   __int64 v51;
   __int64 v52;
-  __int64 v53;
-  __int64 v54;
-  __int64 v55;
-  __int64 v56;
+  struct {
+    __int64 v53;
+    __int64 v54;
+  } v53_;
+  struct {
+    __int64 v55;
+    __int64 v56;
+  } v55_;
 
   v7 = *(_QWORD*)(a2 + 8);
   if (v7 == 0) {
@@ -422,29 +426,30 @@ LABEL_24:
     }
   }
   (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, _QWORD*, _QWORD*))(
-      *v13 + 16LL))((void*)&v53, v13, v28);
-  if (v53 != 0 && (v33 = __dynamic_cast(v53, GameData_212dfc0[0],
-                                        GameData_2131a28[0], 0)) != 0) {
-    v55 = v33;
-    v56 = v54;
-    v34 = &v53;
+      *v13 + 16LL))((void*)&v53_.v53, v13, v28);
+  if (v53_.v53 != 0 && (v33 = __dynamic_cast(v53_.v53, GameData_212dfc0[0],
+                                             GameData_2131a28[0], 0)) != 0) {
+    v55_.v55 = v33;
+    v55_.v56 = v53_.v54;
+    v34 = &v53_.v53;
   }
   else {
-    v34 = &v55;
+    v34 = &v55_.v55;
   }
   *v34 = 0;
   v34[1] = 0;
-  v35 = v54;
-  if (v54 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v54 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) == 0) {
+  v35 = v53_.v54;
+  if (v53_.v54 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v53_.v54 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v35 + 16LL))(v35);
     result = std___1___shared_weak_count___release_weak(v35);
   }
-  v36 = v55;
-  if (v55 == 0) {
-    v44 = v56;
-    if (v56 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v56 + 8),
-                                     0xFFFFFFFFFFFFFFFFLL) == 0) {
+  v36 = v55_.v55;
+  if (v55_.v55 == 0) {
+    v44 = v55_.v56;
+    if (v55_.v56 != 0 &&
+        atomic_fetch_add((atomic_ullong* volatile)(v55_.v56 + 8),
+                         0xFFFFFFFFFFFFFFFFLL) == 0) {
       (*(void (**)(__int64, long double))(*(_QWORD*)v44 + 16LL))(
           v44, *(long double*)&result);
       result = std___1___shared_weak_count___release_weak(v44);
@@ -471,11 +476,11 @@ LABEL_24:
     v43 = 0;
     goto LABEL_61;
   }
-  v37 = v56;
-  v53 = v55;
-  v54 = v56;
-  if (v56 != 0) {
-    atomic_fetch_add_explicit((atomic_ullong* volatile)(v56 + 8), 1u,
+  v37 = v55_.v56;
+  v53_.v53 = v55_.v55;
+  v53_.v54 = v55_.v56;
+  if (v55_.v56 != 0) {
+    atomic_fetch_add_explicit((atomic_ullong* volatile)(v55_.v56 + 8), 1u,
                               memory_order_relaxed);
   }
   v38 = *(_QWORD*)(a1 + 2280);
@@ -505,16 +510,16 @@ LABEL_24:
     *(_QWORD*)(v41 + 8) = v40;
     *(_QWORD*)(a1 + 2272) = v40;
     ++*(_QWORD*)(a1 + 2288);
-    (*(void (**)(__int64, __int64*))(*(_QWORD*)v36 + 128LL))(v36, &v53);
-    v37 = v54;
+    (*(void (**)(__int64, __int64*))(*(_QWORD*)v36 + 128LL))(v36, &v53_.v53);
+    v37 = v53_.v54;
   }
   if (v37 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v37 + 8),
                                    0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v37 + 16LL))(v37);
     result = std___1___shared_weak_count___release_weak(v37);
   }
-  v42 = v56;
-  *a5 = v55;
+  v42 = v55_.v56;
+  *a5 = v55_.v55;
   a5[1] = v42;
   if (v42 != 0) {
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v42 + 16), 1u,

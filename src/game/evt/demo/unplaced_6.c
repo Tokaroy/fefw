@@ -2817,7 +2817,7 @@ void game_evt_demo_11c5ae0(__int64 a1)
           vdup_lane_s32(COERCE_AS(int32x2_t, LANES128(v13).n128_u64[0]), 1);
       *(int8x8_t*)&LANES128(v14).n128_i8[8] =
           vqtbl1_s8(v13, COERCE_AS(int8x8_t, 0x30201000F0E0D0CLL));
-      v17 = vmlaq_f32(vmulq_f32(v12, v13), vmulq_f32(v8, v14),
+      v17 = vfmaq_f32(vmulq_f32(v12, v13), vmulq_f32(v8, v14),
                       COERCE_AS(float32x4_t, GameData_1a83800));
       LANES128(v8).n128_u64[0] =
           LANES64_OF(vqtbl1_s8(v74, COERCE_AS(int8x8_t, 0xB0A090807060504LL)))
@@ -2860,7 +2860,7 @@ void game_evt_demo_11c5ae0(__int64 a1)
       LANES128(v20).n128_u64[1] = LANES128(v13).n128_u64[0];
       *(int32x2_t*)&LANES128(v25).n128_i8[8] =
           vdup_lane_s32(COERCE_AS(int32x2_t, LANES128(v19).n128_u64[0]), 1);
-      v26 = vmlaq_f32(vmlaq_f32(vmulq_f32(v22, v19), vmulq_f32(v21, v24),
+      v26 = vmlaq_f32(vfmaq_f32(vmulq_f32(v22, v19), vmulq_f32(v21, v24),
                                 COERCE_AS(float32x4_t, GameData_1a83800)),
                       vmulq_f32(v20, v25),
                       COERCE_AS(float32x4_t, GameData_1a83800));
@@ -3180,9 +3180,8 @@ void game_evt_demo_11ca3a0(__int64 a1)
     v21 = LANES128(v23).n128_u64[0];
     LANES128(v23).n128_u64[1] = v13;
     v24 =
-        vmlsq_f32(vmlaq_f32(vmlaq_f32(vmulq_f32(v14, v16),
-                                      COERCE_AS(float32x4_t, GameData_1a83800),
-                                      vmulq_f32(v11, v17)),
+        vmlsq_f32(vmlaq_f32(vfmaq_f32(vmulq_f32(v14, v16), vmulq_f32(v11, v17),
+                                      COERCE_AS(float32x4_t, GameData_1a83800)),
                             COERCE_AS(float32x4_t, GameData_1a83800),
                             vmulq_f32(v19, v20)),
                   v22, v18);
@@ -3216,9 +3215,8 @@ void game_evt_demo_11ca3a0(__int64 a1)
     *(int8x8_t*)&LANES128(v15).n128_i8[8] =
         vqtbl1_s8(v24, COERCE_AS(int8x8_t, 0xB0A090803020100LL));
     v28 =
-        vmlsq_f32(vmlaq_f32(vmlaq_f32(vmulq_f32(v25, v24),
-                                      COERCE_AS(float32x4_t, GameData_1a83800),
-                                      vmulq_f32(v18, v16)),
+        vmlsq_f32(vmlaq_f32(vfmaq_f32(vmulq_f32(v25, v24), vmulq_f32(v18, v16),
+                                      COERCE_AS(float32x4_t, GameData_1a83800)),
                             COERCE_AS(float32x4_t, GameData_1a83800),
                             vmulq_f32(v23, v27)),
                   v15, v26);

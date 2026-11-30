@@ -28,7 +28,6 @@ __int64 GameRoutine_5877b0(_QWORD*, __int64, __int64);
 __int64 GameRoutine_8b7e00(_QWORD, _QWORD, __int64);
 __int64 GameRoutine_96de20(__int64);
 __int64 GameRoutine_d23060(__int64);
-__attribute__((swiftcall)) void game_map_79ca50(PSEUDO_X8, __int64);
 __int64 EffectConst_962ce0(__int64, _QWORD*, __int128*, __int128*, char);
 extern __int64 (*GameData_21a4418)(void);
 extern __int64* GameData_212c878[6];
@@ -37,7 +36,6 @@ extern __int64 GameData_21cd158;
 extern __int64 game_ProcGameSkipView_instance_;
 extern __int64 game_g_empty_item;
 float Height_7c4d10(__int64, float, float);
-__int64 GameHr_6068b0(__int64 a1, unsigned int a2);
 void GameHr_7afdf0(__int64 a1, __n128 a2);
 
 __int64 GameHr_576bf0(__int64 result)
@@ -414,15 +412,6 @@ __int64 GameHr_606870(__int64 result)
   *(_QWORD*)(result + 8) = 0;
   *(_QWORD*)(result + 16) = 0;
   return result;
-}
-
-__int64 GameHr_6068b0(__int64 a1, unsigned int a2)
-{
-
-#pragma clang fp contract(on)
-
-  // SetFormat forwarder, the format in w1 passes through.
-  return ((__int64 (*)(__int64, unsigned int))GameData_21a4418)(a1, a2);
 }
 
 __int64 GameHr_606990() { return GameData_2137ba8; }

@@ -48,47 +48,49 @@ __int64 TelopRelianceKnow_Unknown33(__int64 a1)
   __int64 v20;
   __int64 v21;
   _QWORD v22[2];
-  __int64* v23;
-  unsigned __int64 v24;
-  unsigned __int64 v25;
-  unsigned __int64 v26;
-  int v27;
-  int v28;
-  __int64 v29;
-  __int64 v30;
-  __int64 v31;
-  __int64 v32;
-  __int64 v33;
-  __int64 v34;
-  __int64 v35;
-  __int64 v36;
-  __int64 v37;
-  __int64 v38;
-  __int64 v39;
-  __int64 v40;
-  __int64 v41;
+  struct {
+    __int64* v23;
+    unsigned __int64 v24;
+    unsigned __int64 v25;
+    unsigned __int64 v26;
+    int v27;
+    int v28;
+    __int64 v29;
+    __int64 v30;
+    __int64 v31;
+    __int64 v32;
+    __int64 v33;
+    __int64 v34;
+    __int64 v35;
+    __int64 v36;
+    __int64 v37;
+    __int64 v38;
+    __int64 v39;
+    __int64 v40;
+    __int64 v41;
+  } v23_;
 
-  v29 = -1;
-  v30 = -1;
-  v31 = -1;
-  v32 = -1;
+  v23_.v29 = -1;
+  v23_.v30 = -1;
+  v23_.v31 = -1;
+  v23_.v32 = -1;
   v2 = *msg_MessageManager_instance__ptr[0];
-  v33 = -1;
-  v34 = -1;
-  v35 = -1;
-  v36 = -1;
-  v37 = -1;
-  v38 = -1;
-  v39 = -1;
-  v40 = -1;
-  v23 = GameData_212e348 + 2;
-  v24 = 0xFFFF0001FFFF0000LL;
-  v25 = 0xFFFF0004FFFF0002LL;
-  v26 = 0xFFFF0006FFFF0005LL;
-  v41 = 8;
-  v27 = -65529;
-  v28 = -65528;
-  v3 = GameRoutine_a4dbe0(v2, "MID_Sys_Known_NewBond", 0, &v23);
+  v23_.v33 = -1;
+  v23_.v34 = -1;
+  v23_.v35 = -1;
+  v23_.v36 = -1;
+  v23_.v37 = -1;
+  v23_.v38 = -1;
+  v23_.v39 = -1;
+  v23_.v40 = -1;
+  v23_.v23 = GameData_212e348 + 2;
+  v23_.v24 = 0xFFFF0001FFFF0000LL;
+  v23_.v25 = 0xFFFF0004FFFF0002LL;
+  v23_.v26 = 0xFFFF0006FFFF0005LL;
+  v23_.v41 = 8;
+  v23_.v27 = -65529;
+  v23_.v28 = -65528;
+  v3 = GameRoutine_a4dbe0(v2, "MID_Sys_Known_NewBond", 0, &v23_.v23);
   if (v3 != 0) {
     v4 = v3;
     v5 = ui_LayoutAccessor_FindTextBox(a1 + 168, "T_Title");
@@ -118,15 +120,16 @@ __int64 TelopRelianceKnow_Unknown33(__int64 a1)
   v9 = *(_QWORD*)(a1 + 824);
   v22[0] = 0;
   v22[1] = v9;
-  GameSituation_906320((void*)(&v23), game_GameModeData_instance_ + 136, v22);
-  if ((v31 & 0x19E) == 0 &&
-      (v30 == 0 || (v31 & 0x60) == 0 || (*(_BYTE*)(v30 + 36) & 2) == 0)) {
-    game_telop_1376180((void*)(&v23), (const char***)(a1 + 832), a1 + 168);
-    if (v24 != 0) {
-      v17 = std___1___shared_weak_count_lock(v24);
-      v18 = v23;
-      if (v24 != 0) {
-        std___1___shared_weak_count___release_weak(v24);
+  GameSituation_906320((void*)(&v23_.v23), game_GameModeData_instance_ + 136,
+                       v22);
+  if ((v23_.v31 & 0x19E) == 0 && (v23_.v30 == 0 || (v23_.v31 & 0x60) == 0 ||
+                                  (*(_BYTE*)(v23_.v30 + 36) & 2) == 0)) {
+    game_telop_1376180((void*)(&v23_.v23), (const char***)(a1 + 832), a1 + 168);
+    if (v23_.v24 != 0) {
+      v17 = std___1___shared_weak_count_lock(v23_.v24);
+      v18 = v23_.v23;
+      if (v23_.v24 != 0) {
+        std___1___shared_weak_count___release_weak(v23_.v24);
       }
       if (v17 != 0 && v18 != nullptr) {
         TextBoxEx_188ab20(v18, "MID_Sys_Known_Unlock_Scout");
@@ -145,16 +148,17 @@ LABEL_12:
   v10 = *(_QWORD*)(a1 + 824);
   if ((*(_BYTE*)(v10 + 49) & 4) != 0) {
     v11 = *(_QWORD*)(v10 + 24);
-    LODWORD(v23) = *(_DWORD*)((_BYTE*)((_UNKNOWN*)0x1BCLL) +
-                              game_g_shared_system_skills_ptr) &
-                   0xFFF;
-    if ((game_HasSkill(v11, &v23) & 1) == 0) {
-      game_telop_1376180((void*)(&v23), (const char***)(a1 + 832), a1 + 168);
-      if (v24 != 0) {
-        v12 = std___1___shared_weak_count_lock(v24);
-        v13 = v23;
-        if (v24 != 0) {
-          std___1___shared_weak_count___release_weak(v24);
+    LODWORD(v23_.v23) = *(_DWORD*)((_BYTE*)((_UNKNOWN*)0x1BCLL) +
+                                   game_g_shared_system_skills_ptr) &
+                        0xFFF;
+    if ((game_HasSkill(v11, &v23_.v23) & 1) == 0) {
+      game_telop_1376180((void*)(&v23_.v23), (const char***)(a1 + 832),
+                         a1 + 168);
+      if (v23_.v24 != 0) {
+        v12 = std___1___shared_weak_count_lock(v23_.v24);
+        v13 = v23_.v23;
+        if (v23_.v24 != 0) {
+          std___1___shared_weak_count___release_weak(v23_.v24);
         }
         if (v12 != 0 && v13 != nullptr) {
           v14 = game_821090(11);

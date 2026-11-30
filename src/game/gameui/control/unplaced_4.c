@@ -28,7 +28,7 @@ __int64 ui_LayoutAccessor_GetPartsLayout(__int64*, const char*);
 __int64 ui_LayoutAccessor_SetPaneVisible(__int64 result, __int64, char);
 char* GameHr_6fb960(__int64, __int64);
 char* GameHr_6fbd80(__int64, int);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* LayoutAccessor_1562060(char* result, __int64, const char*);
 extern _UNKNOWN* GameData_212c8a8;
 extern _UNKNOWN* GameData_212dfd0;
@@ -362,7 +362,7 @@ void game_gameui_control_18a7ae0(__int64 a1, unsigned int* a2, _QWORD* a3,
     v50_.v67 = 8;
     v50_.v53 = -65529;
     v50_.v54 = -65528;
-    v25 = GameRoutine_a4dbe0(v26, "MID_Sys_ValueEmptyLong", 0);
+    v25 = GameRoutine_a4dbe0(v26, "MID_Sys_ValueEmptyLong", 0, v50_.v50);
     if (v25 == nullptr) {
       goto LABEL_22;
     }
@@ -489,7 +489,7 @@ LABEL_22:
   v50_.v67 = 8;
   v50_.v53 = -65529;
   v50_.v54 = -65528;
-  v43 = GameRoutine_a4dbe0(v42, "MID_Sys_Multiply", 0);
+  v43 = GameRoutine_a4dbe0(v42, "MID_Sys_Multiply", 0, v50_.v50);
   v44 = ui_LayoutAccessor_FindPane((__int64*)(a1 + 88), (__int64)"T_Cost");
   if (v44 != 0) {
     v45 = __dynamic_cast(v44, GameData_212d670[0], GameData_212d690, 0);
@@ -536,7 +536,10 @@ void game_gameui_control_18a8b50(__int64 a1, int a2)
   __int64 v28[3];
   float v29;
   _DWORD v30[2];
-  float v31;
+  struct {
+    float v31;
+    char gap4_[4];
+  } v31_;
 
   ui_LayoutAccessor_SetPaneVisible(a1 + 88, (__int64)"L_Efficacy00", 0);
   ui_LayoutAccessor_SetPaneVisible(a1 + 88, (__int64)"L_Efficacy01", 0);
@@ -700,7 +703,7 @@ void game_gameui_control_18a8b50(__int64 a1, int a2)
     v23 = (_QWORD*)ui_LayoutAccessor_FindTextBox((__int64*)(a1 + 88),
                                                  (__int64)"L_InfoTxt/T_Txt");
     if (v23 != nullptr) {
-      ui_text_190a0c0(&v31, (__int64)v30, &v29, v23, v23[27]);
+      ui_text_190a0c0(&v31_.v31, (__int64)v30, &v29, v23, v23[27]);
       v24 = v30[0];
       v25 = v30[1];
     }

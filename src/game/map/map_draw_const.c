@@ -881,8 +881,8 @@ _QWORD* MapDrawConst_fcc4f0(__int64 a1, _QWORD* a2, int a3, float32x4_t* a4,
   v27 = v8;
   v29 = vaddq_f32(
       v8,
-      vmlaq_laneq_f32(
-          vmlaq_lane_f32(vmulq_n_f32(COERCE_AS(float32x4_t, GameData_1a82dd0),
+      vfmaq_laneq_f32(
+          vfmaq_lane_f32(vmulq_n_f32(COERCE_AS(float32x4_t, GameData_1a82dd0),
                                      COERCE_FLOAT(*(_OWORD*)(v7 + 16))),
                          COERCE_AS(float32x4_t, GameData_1a83610),
                          *(float32x2_t*)(v7 + 16), 1),
@@ -890,20 +890,20 @@ _QWORD* MapDrawConst_fcc4f0(__int64 a1, _QWORD* a2, int a3, float32x4_t* a4,
           2));
   v14 = vaddq_f32(
       v8,
-      vmlaq_laneq_f32(
-          vmlaq_lane_f32(vmulq_n_f32(COERCE_AS(float32x4_t, GameData_1a82dd0),
+      vfmaq_laneq_f32(
+          vfmaq_lane_f32(vmulq_n_f32(COERCE_AS(float32x4_t, GameData_1a82dd0),
                                      COERCE_FLOAT(*(_OWORD*)(v7 + 80))),
                          COERCE_AS(float32x4_t, GameData_1a83610),
                          *(float32x2_t*)(v7 + 80), 1),
           COERCE_AS(float32x4_t, GameData_1a83090), *(float32x4_t*)(v7 + 80),
           2));
-  v15 = vmlaq_laneq_f32(
-      vmlaq_lane_f32(vmulq_n_f32(COERCE_AS(float32x4_t, GameData_1a82dd0),
+  v15 = vfmaq_laneq_f32(
+      vfmaq_lane_f32(vmulq_n_f32(COERCE_AS(float32x4_t, GameData_1a82dd0),
                                  COERCE_FLOAT(*(_OWORD*)(v7 + 144))),
                      COERCE_AS(float32x4_t, GameData_1a83610),
                      *(float32x2_t*)(v7 + 144), 1),
       COERCE_AS(float32x4_t, GameData_1a83090), *(float32x4_t*)(v7 + 144), 2);
-  v16 = vmlaq_lane_f32(vmulq_n_f32(COERCE_AS(float32x4_t, GameData_1a82dd0),
+  v16 = vfmaq_lane_f32(vmulq_n_f32(COERCE_AS(float32x4_t, GameData_1a82dd0),
                                    LANES128(v13).n128_f32[0]),
                        COERCE_AS(float32x4_t, GameData_1a83610),
                        COERCE_AS(float32x2_t, LANES128(v13).n128_u64[0]), 1);
@@ -923,7 +923,7 @@ _QWORD* MapDrawConst_fcc4f0(__int64 a1, _QWORD* a2, int a3, float32x4_t* a4,
     v16 = v25;
     v8 = v27;
   }
-  v18 = vmlaq_laneq_f32(v16, v12, v13, 2);
+  v18 = vfmaq_laneq_f32(v16, v12, v13, 2);
   v19 = vaddq_f32(v8, v15);
   if ((a7 & 0x10) != 0) {
     v30_.v30[0] = a3;

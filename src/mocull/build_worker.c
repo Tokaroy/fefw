@@ -88,8 +88,10 @@ __int64 BuildWorker_Unknown4(__int64 result)
   __int64 v13;
   __int64 v14;
   int v15;
-  _BYTE v16[12];
-  __int128 v17;
+  struct __attribute__((packed, aligned(4))) {
+    _BYTE v16[12];
+    __int128 v17;
+  } v16_;
   _DWORD v18[10];
 
   v1 = *(_DWORD*)(result + 12);
@@ -106,12 +108,12 @@ __int64 BuildWorker_Unknown4(__int64 result)
       if ((v8 & 1) != 0) {
         break;
       }
-      GameRoutine_1942920(v16, v3, v4);
+      GameRoutine_1942920(v16_.v16, v3, v4);
       memset(v18, 0, sizeof(v18));
-      v17 = 0u;
-      *(_QWORD*)&v16[4] = 0;
+      v16_.v17 = 0u;
+      *(_QWORD*)&v16_.v16[4] = 0;
       *(_QWORD*)(v5 + 548) = 0x43800000780LL;
-      v9 = *(_QWORD*)v16;
+      v9 = *(_QWORD*)v16_.v16;
       *(_QWORD*)v4 = 0;
       *(_QWORD*)(v4 + 8) = 0;
       *(_QWORD*)(v4 + 16) = 0;

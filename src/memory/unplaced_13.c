@@ -23,7 +23,10 @@ void memory_1909fd0(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
   bool v15;
   float v16;
   _BYTE v17[8];
-  float v18;
+  struct {
+    float v18;
+    char gap4_[4];
+  } v18_;
   unsigned __int64 v19;
 
   if (a2 != 0) {
@@ -38,7 +41,7 @@ void memory_1909fd0(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5)
           vcvts_n_u64_f32(*(float*)(a5 + 248), 6u) & 0x7FFF |
           ((vcvts_n_u64_f32(*(float*)(a5 + 252), 6u) & 0x7FFF) << 15);
     GameRoutine_58dbb0(a5, &v19);
-    size = ui_text_190a0c0(&v18, (__int64)v17, &v16, (_QWORD*)a5,
+    size = ui_text_190a0c0(&v18_.v18, (__int64)v17, &v16, (_QWORD*)a5,
                            *(_QWORD*)(a5 + 216));
     v6 = size.f[0];
     v9 = size.f[1];

@@ -137,13 +137,15 @@ __int64 nn_sf_17ec50(__int64 a1)
   __int64 v3;
   __int64 v4;
   __int64 v5;
+  __int64 v6;
 
   v1 = *(_QWORD**)a1;
   v2 = *(_QWORD*)(a1 + 8);
-  if (**(_QWORD**)a1 != 0) {
+  v6 = **(_QWORD**)a1;
+  if (v6 != 0) {
     v3 = *(_QWORD*)(v2 + 16);
     *v1 = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v3 + 80LL))(v3);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v3 + 80LL))(v3, v6);
   }
   if (*(_BYTE*)(v2 + 240) == 1) {
     nn_os_UnlinkMultiWaitHolder_plt(v2 + 176);

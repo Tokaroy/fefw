@@ -279,7 +279,7 @@ __n128 Sound3DListenerNX_Unknown11(float32x4_t* a1, __int64 a2)
           .n64_u64[0];
   *(int8x8_t*)&LANES128(v10).n128_i8[8] =
       vqtbl1_s8(v11, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
-  v15 = vmlsq_f32(vmulq_f32(v12, v13), v10, v14);
+  v15 = vfmsq_f32(vmulq_f32(v12, v13), v14, v10);
   v16 = vmulq_f32(v15, v15);
   LANES128(v16).n128_u64[0] =
       LANES64_OF(
@@ -307,7 +307,7 @@ __n128 Sound3DListenerNX_Unknown11(float32x4_t* a1, __int64 a2)
       vqtbl1_s8(v19, COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
   *(int8x8_t*)&LANES128(v8).n128_i8[8] =
       vqtbl1_s8(v19, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
-  v21 = vmlsq_f32(vmulq_f32(v10, v20), v8, v13);
+  v21 = vfmsq_f32(vmulq_f32(v10, v20), v13, v8);
   v22 = vmulq_f32(v19, v7);
   LANES128(v22).n128_u64[0] =
       LANES64_OF(

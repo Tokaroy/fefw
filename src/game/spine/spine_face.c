@@ -150,18 +150,20 @@ void SpineFace_1027910(__int64 a1)
     __int64 v43;
     __int64 v44;
   } v28_;
-  __int64* v45;
-  __int64 v46;
-  __int64 v47;
-  __int64 v48;
-  char v49;
-  int v50;
+  struct __attribute__((packed, aligned(8))) {
+    __int64* v45;
+    __int64 v46;
+    __int64 v47;
+    __int64 v48;
+    char v49;
+    int v50;
+  } v45_;
 
   v2 = GameData_212dea8;
   v3 = *(_DWORD*)(a1 + 216);
-  v47 = 0;
-  v48 = 0;
-  v50 = 0;
+  v45_.v47 = 0;
+  v45_.v48 = 0;
+  v45_.v50 = 0;
   v28_.v28[25] = 0;
   v28_.v28[27] = 0;
   memset(v28_.v28, 0, 192);
@@ -182,16 +184,16 @@ void SpineFace_1027910(__int64 a1)
   v28_.v42 = 0;
   v28_.v43 = 0;
   v28_.v44 = 0;
-  v45 = GameData_212dea8 + 2;
-  v46 = 0;
+  v45_.v45 = GameData_212dea8 + 2;
+  v45_.v46 = 0;
   if (v3 != 0) {
     v4 = 2;
   }
   else {
     v4 = 1;
   }
-  v49 = v4;
-  AssetTableFile_7e9d00((__int64)v28_.v28, (__int64)&v45,
+  v45_.v49 = v4;
+  AssetTableFile_7e9d00((__int64)v28_.v28, (__int64)&v45_.v45,
                         game_vstring_kEmpty_ptr[0]);
   v5 = fw_memory_g_heap_manager_ptr;
   v6 = fw_memory_HeapManager_Allocate(*(_QWORD*)fw_memory_g_heap_manager_ptr,
@@ -217,7 +219,7 @@ void SpineFace_1027910(__int64 a1)
   *(_QWORD*)(v6 + 96) = 0;
   *(_QWORD*)(v6 + 24) = v9;
   v10 = v6 + 24;
-  game_191f160(&v20_.v20, (unsigned __int8*)&v45);
+  game_191f160(&v20_.v20, (unsigned __int8*)&v45_.v45);
   GameRoutine_191c240(v10, (__int64*)&v20_.v20);
   (*(void (**)(__int64, __int64))(*(_QWORD*)v10 + 64LL))(v10, v28_.v29);
   v20_.v21 = 0;
@@ -278,13 +280,13 @@ void SpineFace_1027910(__int64 a1)
     std___1___shared_weak_count___release_weak_alt1(v8);
   }
   TrickEntity_7d1480_alt1((__int64)v28_.v28);
-  v45 = v2 + 2;
-  if ((v46 & 1) != 0 && v48 != 0) {
+  v45_.v45 = v2 + 2;
+  if ((v45_.v46 & 1) != 0 && v45_.v48 != 0) {
     v17 = 128;
     if (*(_QWORD*)(*(_QWORD*)v5 + 200LL) == 0) {
       v17 = 56;
     }
-    nn_mem_StandardAllocator_Free_alt1(*(_QWORD*)v5 + v17, v48);
+    nn_mem_StandardAllocator_Free_alt1(*(_QWORD*)v5 + v17, v45_.v48);
   }
 }
 

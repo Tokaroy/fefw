@@ -5947,8 +5947,10 @@ __attribute__((swiftcall)) void game_hub_d6fba0(PSEUDO_X8 x8_, __int64 a1,
   __int128 v99;
   __int128 v100;
   _QWORD v101[3];
-  _QWORD v103[2];
-  char* v104;
+  struct {
+    _QWORD v103[2];
+    char* v104;
+  } v103_;
   unsigned __int64 v105;
 
   v6 = *(unsigned __int8*)(a1 + 112);
@@ -6048,11 +6050,11 @@ LABEL_32:
   v28 = v26[1];
   *v26 = 0;
   v26[1] = 0;
-  v103[0] = v27;
-  v103[1] = v28;
+  v103_.v103[0] = v27;
+  v103_.v103[1] = v28;
   v29 = (char*)v26[2];
   v26[2] = 0;
-  v104 = v29;
+  v103_.v104 = v29;
   if ((v101[0] & 1) != 0 && ((char*)v101[2]) != nullptr) {
     v30 = 128;
     if (*(_QWORD*)(*v22 + 200LL) == 0) {
@@ -6060,13 +6062,13 @@ LABEL_32:
     }
     nn_mem_StandardAllocator_Free_alt2(*v22 + v30, ((char*)v101[2]));
   }
-  v31 = v103[0];
-  v32 = v104;
-  if ((v103[0] & 1) != 0) {
-    v33 = v104;
+  v31 = v103_.v103[0];
+  v32 = v103_.v104;
+  if ((v103_.v103[0] & 1) != 0) {
+    v33 = v103_.v104;
   }
   else {
-    v33 = (char*)v103 + 1;
+    v33 = (char*)v103_.v103 + 1;
   }
   result = game_HashString(v33);
   v34 = result;

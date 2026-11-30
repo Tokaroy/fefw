@@ -36,8 +36,8 @@ __attribute__((swiftcall)) void Quat_624bc0(PSEUDO_X8 x8_, __int64 a1)
   v5 = LANES128(v4).n128_u32[1];
   LANES128(v6).n128_u64[0] = 0x3F8000003F800000LL;
   LANES128(v6).n128_u64[1] = 0x3F8000003F800000LL;
-  v7 = vmlaq_laneq_f32(
-      vmlaq_lane_f32(vmulq_n_f32(COERCE_AS(float32x4_t, GameData_1a83520),
+  v7 = vfmaq_laneq_f32(
+      vfmaq_lane_f32(vmulq_n_f32(COERCE_AS(float32x4_t, GameData_1a83520),
                                  COERCE_FLOAT(*(_OWORD*)a1)),
                      vnegq_f64(v3),
                      COERCE_AS(float32x2_t, LANES128(v2).n128_u64[0]), 1),
@@ -141,8 +141,8 @@ __n128 math_Quat_opMulAssign(int8x16_t* a1, int8x16_t* a2)
       vdup_lane_s32(COERCE_AS(int32x2_t, LANES128(*(a2)).n128_u64[0]), 1);
   *(int8x8_t*)&LANES128(v4).n128_i8[8] =
       vqtbl1_s8(*a2, COERCE_AS(int8x8_t, 0x30201000F0E0D0CLL));
-  v7 = vmlaq_f32(vmulq_f32(*a2, v3), COERCE_AS(float32x4_t, GameData_1a83800),
-                 vmulq_f32(v2, v4));
+  v7 = vfmaq_f32(vmulq_f32(*a2, v3), vmulq_f32(v2, v4),
+                 COERCE_AS(float32x4_t, GameData_1a83800));
   LANES128(v2).n128_u64[0] =
       LANES64_OF(vqtbl1_s8(*a1, COERCE_AS(int8x8_t, 0xB0A090807060504LL)))
           .n64_u64[0];

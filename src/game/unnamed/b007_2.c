@@ -928,7 +928,7 @@ __int64 GameRoutine_1a0a4e0(_QWORD, _QWORD);
 __int64 GameRoutine_1a0a6b0(_QWORD, _QWORD, const char*, ...);
 __int64 GameRoutine_1a0b940(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1a0b950(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_1a0ba50(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
+__int64 GameRoutine_1a0ba50(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_2b0(_QWORD, __int64, __int64);
 void __attribute__((noreturn)) GameRoutine_60a210(_QWORD);
 __int64 GameRoutine_60a270(_QWORD, _QWORD, _QWORD);
@@ -4808,7 +4808,7 @@ __int64 GameHr_918ce0(__int64* a1, __int64 a2)
       if (v20 != -1) {
         v21 = GameData_1fad860[(unsigned int)v20];
         v26 = v17 + v18;
-        ((void (*)(__int64*))v21)(&v26);
+        ((void (*)(__int64*, __int64))v21)(&v26, v2 + v18);
         *(_DWORD*)(v19 + 24) = v20;
       }
       v18 += 32;
@@ -5212,8 +5212,8 @@ LABEL_107:
   }
   v17 = HIBYTE(GameData_21759e0) != 0;
 LABEL_87:
-  GameRoutine_91b820((void*)(__int64)v17);
-  return 0;
+  // The original tail calls this, so its x0 is the result.
+  return X8CALL_X0(__int64, GameRoutine_91b820((void*)(__int64)v17));
 }
 
 __int64 GameHr_91b950(__int64 result)
@@ -7460,7 +7460,7 @@ __int64 GameHr_932160(__int64 a1, __int64 a2)
   if (v13 >= v10) {
     v13 = v10;
   }
-  if (v10 >= *(_DWORD*)GameData_21d9988) {
+  if (v10 >= *(int*)GameData_21d9988) {
     v14 = v13;
   }
   else {
@@ -7554,7 +7554,7 @@ __int64 GameHr_932240(__int64 a1, __int64 a2)
     if (v13 >= v10) {
       v13 = v10;
     }
-    if (v10 >= *(_DWORD*)GameData_21d9988) {
+    if (v10 >= *(int*)GameData_21d9988) {
       v14 = v13;
     }
     else {
@@ -7658,7 +7658,7 @@ void* GameHr_932360(unsigned __int8* a1, __int64* a2)
     if (v11 >= (int)v2) {
       v11 = v2;
     }
-    if ((int)v2 >= *(_DWORD*)GameData_21d9988) {
+    if ((int)v2 >= *(int*)GameData_21d9988) {
       v12 = v11;
     }
     else {
@@ -7751,7 +7751,7 @@ _DWORD* GameHr_932460(unsigned __int8* a1, __int64* a2)
     if (v12 >= (int)v2) {
       v12 = v2;
     }
-    if ((int)v2 >= *(_DWORD*)GameData_21d9988) {
+    if ((int)v2 >= *(int*)GameData_21d9988) {
       v13 = v12;
     }
     else {
@@ -8294,7 +8294,7 @@ __int64 GameHr_936620(__int64 a1, char a2)
   v7 = v6 + 2400;
   *(_QWORD*)(a1 + 48) = v6;
   *(_QWORD*)(a1 + 64) = v6 + 2400;
-  result = GameRoutine_1a0ba50(v6, 0, 2400, v8, v9, v10);
+  result = GameRoutine_1a0ba50(v6, 0, 2400);
   v12 = -2400;
   *(_QWORD*)(a1 + 56) = v7;
   *(_BYTE*)(a1 + 76) = a2;

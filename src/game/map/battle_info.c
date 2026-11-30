@@ -569,17 +569,17 @@ __int64 BattleInfo_790a40(__int64 a1, char a2, char a3)
     _BYTE v6[3];
     __int16 v7;
     char v8;
+    __int16 v9;
+    int v10;
   } v6_;
-  __int16 v9;
-  int v10;
 
   v3 = a1 + 0x2000;
   v6_.v6[0] = 0;
-  v10 = 0;
+  v6_.v10 = 0;
   v6_.v8 = 0;
   v6_.v6[1] = a2;
   v6_.v6[2] = a3;
-  v9 = -1;
+  v6_.v9 = -1;
   v6_.v7 = 9;
   if (*(_BYTE*)(a1 + 11273) != 0) {
     GameRoutine_7992e0_alt1(a1 + 16);

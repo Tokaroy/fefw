@@ -190,8 +190,10 @@ _QWORD* SpecialSeqProcs_fe14a0(_QWORD* result, __int64 a2)
   __int64 v8;
   __int64 v9;
   __int16 v10;
-  _QWORD v11[4];
-  _QWORD* v12;
+  struct {
+    _QWORD v11[4];
+    _QWORD* v12;
+  } v11_;
   char v13;
 
   v2 = result;
@@ -204,11 +206,11 @@ _QWORD* SpecialSeqProcs_fe14a0(_QWORD* result, __int64 a2)
     }
     return result;
   }
-  result = v11;
+  result = v11_.v11;
   v13 = 0;
-  v11[0] = GameData_1fff8d8;
-  v11[1] = &v13;
-  v12 = v11;
+  v11_.v11[0] = GameData_1fff8d8;
+  v11_.v11[1] = &v13;
+  v11_.v12 = v11_.v11;
   v5 = *(_QWORD*)(game_TransporterConst_List_instance_ + 8);
   v6 = *(unsigned int*)(v5 + 80);
   if ((int)v6 < 1) {
@@ -219,20 +221,20 @@ _QWORD* SpecialSeqProcs_fe14a0(_QWORD* result, __int64 a2)
   do {
     a2 = *(_QWORD*)(v5 + 8) + v7;
     if (*(_WORD*)(a2 + 2) != 0) {
-      if (v12 == nullptr) {
+      if (v11_.v12 == nullptr) {
         GameRoutine_60a310(0, a2);
       }
-      (*(void (**)(_QWORD*))(*v12 + 48LL))(v12);
+      (*(void (**)(_QWORD*, __int64))(*v11_.v12 + 48LL))(v11_.v12, (__int64)a2);
     }
     v7 += 12;
   } while (v8 != v7);
-  result = v12;
-  if (v12 == v11) {
+  result = v11_.v12;
+  if (v11_.v12 == v11_.v11) {
   LABEL_13:
     v9 = 32;
   }
   else {
-    if (v12 == nullptr) {
+    if (v11_.v12 == nullptr) {
       goto LABEL_15;
     }
     v9 = 40;
@@ -272,26 +274,28 @@ __int64 SpecialSeqProcs_fe1600(__int64 a1)
 {
   __int64 result;
   __int64 v2;
-  _BYTE v3[32];
-  _BYTE* v4;
+  struct {
+    _BYTE v3[32];
+    _BYTE* v4;
+  } v3_;
   const char* v5;
 
   v5 = "MID_LGV_Scout_Negotiation_SP_ItemChoice_Fab_m01_001";
   result = GameRoutine_667ea0(a1, &v5);
   if (result != 0) {
-    v4 = nullptr;
-    GameRoutine_6680e0(v3, result + 1248);
-    result = (__int64)v4;
-    if (v4 == v3) {
+    v3_.v4 = nullptr;
+    GameRoutine_6680e0(v3_.v3, result + 1248);
+    result = (__int64)v3_.v4;
+    if (v3_.v4 == v3_.v3) {
       v2 = 32;
     }
     else {
-      if (v4 == nullptr) {
+      if (v3_.v4 == nullptr) {
         return result;
       }
       v2 = 40;
     }
-    return (*(__int64 (**)(void*))(*(_QWORD*)v4 + v2))((void*)v4);
+    return (*(__int64 (**)(void*))(*(_QWORD*)v3_.v4 + v2))((void*)v3_.v4);
   }
   return result;
 }
@@ -369,26 +373,28 @@ __int64 SpecialSeqProcs_fe2ba0(__int64 a1)
 {
   __int64 result;
   __int64 v2;
-  _BYTE v3[32];
-  _BYTE* v4;
+  struct {
+    _BYTE v3[32];
+    _BYTE* v4;
+  } v3_;
   const char* v5;
 
   v5 = "MID_LGV_Scout_Negotiation_SP_ItemChoice_Tob_m01_001";
   result = GameRoutine_667ea0(a1, &v5);
   if (result != 0) {
-    v4 = nullptr;
-    GameRoutine_6680e0(v3, result + 1248);
-    result = (__int64)v4;
-    if (v4 == v3) {
+    v3_.v4 = nullptr;
+    GameRoutine_6680e0(v3_.v3, result + 1248);
+    result = (__int64)v3_.v4;
+    if (v3_.v4 == v3_.v3) {
       v2 = 32;
     }
     else {
-      if (v4 == nullptr) {
+      if (v3_.v4 == nullptr) {
         return result;
       }
       v2 = 40;
     }
-    return (*(__int64 (**)(void*))(*(_QWORD*)v4 + v2))((void*)v4);
+    return (*(__int64 (**)(void*))(*(_QWORD*)v3_.v4 + v2))((void*)v3_.v4);
   }
   return result;
 }

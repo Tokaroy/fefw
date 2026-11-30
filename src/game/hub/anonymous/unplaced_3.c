@@ -26,15 +26,17 @@ __int64 game_hub_anonymous_d8b3a0()
   __int64 result;
   __int64 v6;
   char v7;
-  unsigned __int8 v8;
-  char v9[23];
+  struct {
+    unsigned __int8 v8;
+    char v9[23];
+  } v8_;
 
   v0 = (__int64*)GameData_212dbb8[0];
   v1 = *(_QWORD*)GameData_212dbb8[0];
   if (*(_QWORD*)GameData_212dbb8[0] != 0) {
-    v8 = 20;
-    strcpy(v9, "HugeMemory");
-    LocatorDispos_db2560(v1 + 64, &v8);
+    v8_.v8 = 20;
+    strcpy(v8_.v9, "HugeMemory");
+    LocatorDispos_db2560(v1 + 64, &v8_.v8);
   }
   v2 = *GameData_212ebc0[0];
   if (*GameData_212ebc0[0] != 0) {
@@ -66,9 +68,9 @@ __int64 game_hub_anonymous_d8b3a0()
   }
   v6 = *v0;
   if (*v0 != 0) {
-    v8 = 20;
-    strcpy(v9, "HugeMemory");
-    v7 = LocatorDispos_db2560(v6 + 64, &v8);
+    v8_.v8 = 20;
+    strcpy(v8_.v9, "HugeMemory");
+    v7 = LocatorDispos_db2560(v6 + 64, &v8_.v8);
     result = Manager_d54850(*v0, v7 & ~*(_BYTE*)(v6 + 768) & 1);
   }
   if (*(_QWORD*)GameData_212ebf8[0] != 0) {

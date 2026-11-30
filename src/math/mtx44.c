@@ -115,8 +115,8 @@ bool math_Mtx44_Inverse(int32x4_t* a1)
   v24 = vsubq_f32(vmulq_f32(v18, v21), vmulq_f32(v7, v22));
   v25 = vsubq_f32(vmulq_f32(v19, v21), vmulq_f32(v20, v22));
   v26 = vsubq_f32(vmulq_f32(v19, v7), vmulq_f32(v20, v18));
-  v27 = vmlsq_f32(vmulq_f32(v16, v24), v25, v5);
-  v28 = vmlsq_f32(vmulq_f32(v8, v24), v25, v13);
+  v27 = vfmsq_f32(vmulq_f32(v16, v24), v5, v25);
+  v28 = vfmsq_f32(vmulq_f32(v8, v24), v13, v25);
   LANES128(v25).n128_u64[0] = 0xBF800000BF800000LL;
   LANES128(v25).n128_u64[1] = 0xBF800000BF800000LL;
   v29 = vmlaq_f32(v27, v26, v17);
@@ -133,12 +133,12 @@ bool math_Mtx44_Inverse(int32x4_t* a1)
                              LANES128_OF(vextq_s8(v36, v36, 8u)).n128_u64[0]),
                    COERCE_AS(float32x2_t, LANES128(v36).n128_u64[0])))
           .n64_u64[0];
-  v37 = vmlaq_f32(vmlsq_f32(vmulq_f32(v20, v32), v33, v7), v34, v21);
+  v37 = vmlaq_f32(vfmsq_f32(vmulq_f32(v20, v32), v7, v33), v34, v21);
   LANES128(v36).n128_u64[0] =
       LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v36).n128_u64[0]),
                            COERCE_AS(float32x2_t, LANES128(v36).n128_u64[0])))
           .n64_u64[0];
-  v38 = vmulq_f32(vmlaq_f32(vmlsq_f32(vmulq_f32(v19, v32), v33, v18), v34, v22),
+  v38 = vmulq_f32(vmlaq_f32(vfmsq_f32(vmulq_f32(v19, v32), v18, v33), v34, v22),
                   v31);
   v39 = LANES128(v36).n128_f32[0] == 0x0.0p+0f;
   LANES128(v36).n128_u64[1] = LANES128(v36).n128_u64[0];
@@ -275,8 +275,8 @@ bool math_Mtx44_InverseTranspose(int32x4_t* a1)
   v24 = vsubq_f32(vmulq_f32(v18, v1), vmulq_f32(v7, v22));
   v25 = vsubq_f32(vmulq_f32(v19, v1), vmulq_f32(v21, v22));
   v26 = vsubq_f32(vmulq_f32(v19, v7), vmulq_f32(v21, v18));
-  v27 = vmlsq_f32(vmulq_f32(v16, v24), v25, v5);
-  v28 = vmlsq_f32(vmulq_f32(v8, v24), v25, v13);
+  v27 = vfmsq_f32(vmulq_f32(v16, v24), v5, v25);
+  v28 = vfmsq_f32(vmulq_f32(v8, v24), v13, v25);
   LANES128(v25).n128_u64[0] = 0xBF800000BF800000LL;
   LANES128(v25).n128_u64[1] = 0xBF800000BF800000LL;
   v29 = vmlaq_f32(v27, v26, v17);
@@ -293,12 +293,12 @@ bool math_Mtx44_InverseTranspose(int32x4_t* a1)
                              LANES128_OF(vextq_s8(v36, v36, 8u)).n128_u64[0]),
                    COERCE_AS(float32x2_t, LANES128(v36).n128_u64[0])))
           .n64_u64[0];
-  v37 = vmlaq_f32(vmlsq_f32(vmulq_f32(v21, v32), v33, v7), v34, v1);
+  v37 = vmlaq_f32(vfmsq_f32(vmulq_f32(v21, v32), v7, v33), v34, v1);
   LANES64(v38).n64_u64[0] =
       LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v36).n128_u64[0]),
                            COERCE_AS(float32x2_t, LANES128(v36).n128_u64[0])))
           .n64_u64[0];
-  v39 = vmulq_f32(vmlaq_f32(vmlsq_f32(vmulq_f32(v19, v32), v33, v18), v34, v22),
+  v39 = vmulq_f32(vmlaq_f32(vfmsq_f32(vmulq_f32(v19, v32), v18, v33), v34, v22),
                   v31);
   LANES128(v33).n128_u64[0] = LANES64(v38).n64_u64[0];
   *(float32x2_t*)&LANES128(v33).n128_i8[8] = v38;

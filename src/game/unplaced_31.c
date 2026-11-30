@@ -1140,18 +1140,20 @@ __int64 game_e6a9b0(__int64 result)
     __int64* v39;
     __int64 v40;
   } f_;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     _QWORD v22[2];
     _QWORD v23[5];
+    int v24;
+    __int64 v25;
+    char gap68_[4];
+    __int64 v26;
+    char gap80_[8];
+    int v27;
+    int v28;
+    int v29;
+    int v30;
+    int v31;
   } v22_;
-  int v24;
-  __int64 v25;
-  __int64 v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
   struct {
     _QWORD v34[95];
     _QWORD v35[1120];
@@ -1193,12 +1195,12 @@ __int64 game_e6a9b0(__int64 result)
       v8 = *(char*)(v4 + 585);
       v9 = *(_DWORD*)(v4 + 592);
       v22_.v23[3] = v4;
-      v24 = v6;
-      v28 = v8;
-      v29 = v7;
-      v30 = v8;
-      v31 = v9;
-      v27 = v7;
+      v22_.v24 = v6;
+      v22_.v28 = v8;
+      v22_.v29 = v7;
+      v22_.v30 = v8;
+      v22_.v31 = v9;
+      v22_.v27 = v7;
       BattleInfo_790680((__int64)v22_.v22, v3);
       if (HIBYTE(v37) != 0) {
         GameRoutine_7992e0((__int64)v22_.v23);
@@ -1211,14 +1213,14 @@ __int64 game_e6a9b0(__int64 result)
         *(_QWORD*)((char*)v38 + 6) = 0;
         BattleArea_8b9d00((__int64)&f_.v39);
       }
-      v26 = v5;
+      v22_.v26 = v5;
       if (v5 != 0) {
         v10 = *(_QWORD*)(v5 + 576);
         if (v10 != 0) {
-          v25 = 0;
+          v22_.v25 = 0;
           v11 = *(unsigned __int16*)(v10 + 16);
-          DWORDn(v25, sizeof(v25) / 4 - 1) = 1;
-          LOWORD(v25) = v11;
+          DWORDn(v22_.v25, sizeof(v22_.v25) / 4 - 1) = 1;
+          LOWORD(v22_.v25) = v11;
           if (*(_BYTE*)(*(_QWORD*)(*(_QWORD*)(*GameData_212c878[0] + 64) +
                                    8 * v11) +
                         73LL) == 17) {
@@ -1237,8 +1239,8 @@ __int64 game_e6a9b0(__int64 result)
             *(_DWORD*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)v12) = v14;
             *(_DWORD*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)v12 + 4) = v16;
             nn_os_UnlockMutex((__int64)&game_g_random_mutex);
-            DWORDn(v25, sizeof(v25) / 4 - 1) =
-                DWORDn(v25, sizeof(v25) / 4 - 1) & 0xFFFFC00F |
+            DWORDn(v22_.v25, sizeof(v22_.v25) / 4 - 1) =
+                DWORDn(v22_.v25, sizeof(v22_.v25) / 4 - 1) & 0xFFFFC00F |
                 (16 *
                  (((16 * (v16 - 1000 * ((v16 & 0x7FFFFFFFu) / 0x3E8)) + 16) >>
                    4) &

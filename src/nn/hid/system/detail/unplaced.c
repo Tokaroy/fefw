@@ -2,7 +2,6 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64
     nn_hid_detail_NmouseTransferMemoryAccessor_NmouseTransferMemoryAccessor_plt(
         _QWORD);
@@ -27,7 +26,6 @@ __int64 nn_hid_utility_GetAppletResourceUserId_plt_alt1(_QWORD) __asm__(
 __int64 nn_os_SdkMutexType_Lock_plt(_QWORD);
 __int64 nn_os_SdkMutexType_Unlock_plt(_QWORD);
 extern _UNKNOWN SdkData_1046f9c;
-extern _UNKNOWN SdkData_1046fc0;
 extern _UNKNOWN SdkData_e7a968;
 extern __int64 SdkData_1046fa0;
 extern __int64 SdkData_1046fb8;
@@ -46,13 +44,10 @@ __int64 nn_hid_system_detail_6ea6e0(__int64 a1);
 __int64 nn_hid_system_detail_InitializeMainUnitFunctionPolicy(void* this_);
 __int64 nn_hid_system_detail_FinalizeMainUnitFunctionPolicy(void* this_);
 __int64 nn_hid_system_detail_FetchSelectorUiPresentationPolicy(_BYTE* a1);
-__int64 nn_hid_system_detail_6eb930();
 __int64 nn_hid_system_detail_6ebf20(__int64 a1, __int64 a2);
 __int64 nn_hid_system_detail_6ebfb0(__int64 a1);
 __int64 nn_hid_system_detail_6ed360(__int64 a1, __int64 a2);
 __int64 nn_hid_system_detail_6ed3f0(__int64 a1);
-extern _UNKNOWN* SdkData_e4c300;
-extern __int64 SdkData_e89120;
 
 __int64 nn_hid_system_detail_6d9530(__int64 a1, __int64 a2)
 {
@@ -434,14 +429,6 @@ __int64 nn_hid_system_detail_FetchSelectorUiPresentationPolicy(_BYTE* a1)
     return 0;
   }
   return result;
-}
-
-__int64 nn_hid_system_detail_6eb930()
-{
-  nn_hid_detail_NmouseTransferMemoryAccessor_NmouseTransferMemoryAccessor_plt(
-      &SdkData_1046fc0);
-  return fw_rtld_RegisterCrtDestructor(
-      SdkData_e89120, (__int64)&SdkData_1046fc0, (__int64)&SdkData_e4c300);
 }
 
 __int64 nn_hid_system_detail_6ebf20(__int64 a1, __int64 a2)

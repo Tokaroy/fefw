@@ -160,15 +160,15 @@ nn_ui2d_mtx34 nn_ui2d_56d270(float32x4_t* a1)
           (float)(v21 * LANES128(v4).n128_f32[3]);
     result.m[0] =
         vaddq_f32(vsetq_lane_f32(v24, vdupq_n_f32(0.0f), 3),
-                  vmlaq_n_f32(vmlaq_n_f32(vmulq_n_f32(a1[7], v14), a1[8], v13),
+                  vfmaq_n_f32(vfmaq_n_f32(vmulq_n_f32(a1[7], v14), a1[8], v13),
                               a1[9], v15));
     result.m[1] =
         vaddq_f32(vsetq_lane_f32(v22, vdupq_n_f32(0.0f), 3),
-                  vmlaq_n_f32(vmlaq_n_f32(vmulq_n_f32(a1[7], v16), a1[8], v17),
+                  vfmaq_n_f32(vfmaq_n_f32(vmulq_n_f32(a1[7], v16), a1[8], v17),
                               a1[9], v18));
     result.m[2] =
         vaddq_f32(vsetq_lane_f32(v23, vdupq_n_f32(0.0f), 3),
-                  vmlaq_n_f32(vmlaq_n_f32(vmulq_n_f32(a1[7], v19), a1[8], v20),
+                  vfmaq_n_f32(vfmaq_n_f32(vmulq_n_f32(a1[7], v19), a1[8], v20),
                               a1[9], v21));
   }
   else {

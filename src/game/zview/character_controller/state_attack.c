@@ -272,23 +272,27 @@ _QWORD* StateAttack_d45080(_QWORD* result)
   __int64 v10;
   __int64 v11;
   __int64 v12;
-  __int64 v13;
-  __int64 v14;
+  // The shared pointer, its object then its control block.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v13;
+    __int64 v14;
+  } v13_;
 
   v1 = result;
   if (result[39] != 0) {
     v2 = result[40];
     v3 = *(_QWORD*)(result[1] + 456LL);
-    v13 = result[39];
-    v14 = v2;
+    v13_.v13 = result[39];
+    v13_.v14 = v2;
     if (v2 != 0) {
       atomic_fetch_add_explicit((atomic_ullong* volatile)(v2 + 8), 1u,
                                 memory_order_relaxed);
     }
-    result = (_QWORD*)GameRoutine_d477c0(v3 + 8, &v13);
-    v4 = v14;
-    if (v14 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v14 + 8),
-                                     0xFFFFFFFFFFFFFFFFLL) == 0) {
+    result = (_QWORD*)GameRoutine_d477c0(v3 + 8, &v13_.v13);
+    v4 = v13_.v14;
+    if (v13_.v14 != 0 &&
+        atomic_fetch_add((atomic_ullong* volatile)(v13_.v14 + 8),
+                         0xFFFFFFFFFFFFFFFFLL) == 0) {
       (*(void (**)(__int64))(*(_QWORD*)v4 + 16LL))(v4);
       result = (_QWORD*)std___1___shared_weak_count___release_weak(v4);
     }
@@ -469,20 +473,27 @@ void StateAttack_d45f20(__int64 a1, __int64** a2)
   _WORD v21[8];
   __int64 v22;
   __int16 v23;
-  __int64 v24;
-  int v25;
-  char v26;
-  __int64 v27;
-  int v28;
-  __int64 v29;
-  __int64 v30;
-  _QWORD v31[2];
-  char v32;
+  struct __attribute__((packed, aligned(8))) {
+    __int64 v24;
+    int v25;
+    char v26;
+    char gap13_[3];
+    __int64 v27;
+    int v28;
+    __int64 v29;
+    __int64 v30;
+    _QWORD v31[2];
+    char gap60_[4];
+    char v32;
+  } v24_;
   __int64 v33;
   __int64 v34;
-  __int64 v35;
-  __int64 v36;
-  __int64 v37;
+  struct {
+    __int64 v35;
+    char gap8_[8];
+    __int64 v36;
+    __int64 v37;
+  } v35_;
 
   *(_DWORD*)(a1 + 344) = 0;
   *(_BYTE*)(a1 + 348) = 1;
@@ -503,19 +514,19 @@ void StateAttack_d45f20(__int64 a1, __int64** a2)
   GameRoutine_60a060_alt1((char*)(v5 + 360), v8, v7);
   v9 = *(_DWORD*)(v5 + 352);
   v23 = 0;
-  v25 = 0;
-  v26 = 0;
-  v27 = 0;
-  v32 = 0;
+  v24_.v25 = 0;
+  v24_.v26 = 0;
+  v24_.v27 = 0;
+  v24_.v32 = 0;
   v33 = 0;
   v34 = 0;
-  v35 = 0;
-  v36 = 0;
-  v37 = 0;
-  v29 = 0;
-  v30 = 0;
-  v28 = 1065353216;
-  memset(v31, 0, 13);
+  v35_.v35 = 0;
+  v35_.v36 = 0;
+  v35_.v37 = 0;
+  v24_.v29 = 0;
+  v24_.v30 = 0;
+  v24_.v28 = 1065353216;
+  memset(v24_.v31, 0, 13);
   v21[0] = 0;
   *(_DWORD*)(v5 + 356) = v9;
   v10 = *a2;
@@ -552,8 +563,8 @@ LABEL_13:
   std___1___shared_weak_count___release_weak_alt1(v11);
   if ((v2 & 1) != 0) {
     v15 = *(_QWORD*)(a1 + 8);
-    v16 = v31[1];
-    if (*(float*)(v15 + 820) >= *(float*)&v31[1]) {
+    v16 = v24_.v31[1];
+    if (*(float*)(v15 + 820) >= *(float*)&v24_.v31[1]) {
       v16 = *(_DWORD*)(v15 + 820);
     }
     *(_DWORD*)(v15 + 820) = v16;
@@ -565,21 +576,21 @@ LABEL_19:
     game_edea70(*(_QWORD*)(GameData_21f3cb0 + 912), 0x1.89374c0000000p-5f,
                 0x1.47ae140000000p-4f);
   }
-  if ((v33 & 1) != 0 && v35 != 0) {
+  if ((v33 & 1) != 0 && v35_.v35 != 0) {
     v18 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v18 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v18, v35);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v18, v35_.v35);
   }
-  if ((v23 & 1) != 0 && v24 != 0) {
+  if ((v23 & 1) != 0 && v24_.v24 != 0) {
     v19 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v19 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v19, v24);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v19, v24_.v24);
   }
   if ((v21[0] & 1) != 0 && v22 != 0) {
     v20 = 128;

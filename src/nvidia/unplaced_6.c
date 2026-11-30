@@ -176,7 +176,7 @@ __int64 nvidia_637280(__int64 a1, _QWORD* a2, __int64 a3);
 __int64 nvidia_637340(__int64 a1, _QWORD* a2, __int64 a3);
 __int64 nvidia_637400(__int64 a1, __int64 a2, __int64* a3);
 __int64 nvidia_6374d0(__int64 a1, __int64 a2, __int64* a3);
-__int64 nvidia_6375a0(__int64 a1, __int64 a2);
+__int64 nvidia_6375a0(__int64 a1, __int64 a2, __int64 a3, __int64 a4);
 __int64 nvidia_6375c0(__int64 a1, __int64 a2, __int64 a3, __int64* a4);
 __int64 nvidia_6376a0(__int64 a1);
 __int64 nvidia_637800(__int64 a1);
@@ -3237,10 +3237,11 @@ __int64 nvidia_6374d0(__int64 a1, __int64 a2, __int64* a3)
   return result;
 }
 
-__int64 nvidia_6375a0(__int64 a1, __int64 a2)
+__int64 nvidia_6375a0(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
 {
   if (*(_QWORD*)(a2 + 64) != 0) {
-    return (*(__int64 (**)(__int64))(*(_QWORD*)a1 + 232LL))(a1);
+    return (*(__int64 (**)(__int64, __int64, __int64, __int64))(
+        *(_QWORD*)a1 + 232LL))(a1, *(_QWORD*)(a2 + 64), a3, a4);
   }
   else {
     return 11;

@@ -217,8 +217,10 @@ __int64 ProcDialogList_Unknown2(__int64 result)
   bool v23;
   int v24;
   bool v25;
-  _BYTE v26[32];
-  _BYTE* v27;
+  struct {
+    _BYTE v26[32];
+    _BYTE* v27;
+  } v26_;
   char* v28;
 
   v1 = *(_QWORD*)(result + 152);
@@ -264,7 +266,7 @@ __int64 ProcDialogList_Unknown2(__int64 result)
     v25 = (v14 & 1) == 0;
     v16 = v4[1];
     v17 = (char*)v4[2];
-    v27 = nullptr;
+    v26_.v27 = nullptr;
     if (v25) {
       v16 = v15;
       v18 = (char*)v4 + 1;
@@ -279,20 +281,21 @@ __int64 ProcDialogList_Unknown2(__int64 result)
       v19 = nullptr;
     }
     v28 = v19;
-    GameRoutine_164aaf0(v3, &v28, v26);
-    result = (__int64)v27;
-    if (v27 == v26) {
+    GameRoutine_164aaf0(v3, &v28, v26_.v26);
+    result = (__int64)v26_.v27;
+    if (v26_.v27 == v26_.v26) {
       v20 = 32;
     }
     else {
-      if (v27 == nullptr) {
+      if (v26_.v27 == nullptr) {
       LABEL_32:
         ++*(_DWORD*)(v3 + 176);
         return result;
       }
       v20 = 40;
     }
-    result = (*(__int64 (**)(void*))(*(_QWORD*)v27 + v20))((void*)v27);
+    result =
+        (*(__int64 (**)(void*))(*(_QWORD*)v26_.v27 + v20))((void*)v26_.v27);
     goto LABEL_32;
   }
   v21 = *(unsigned __int8**)(result + 16);

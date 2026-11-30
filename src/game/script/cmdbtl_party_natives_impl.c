@@ -786,21 +786,23 @@ __int64 CmdbtlPartyNatives_e77d30(__int64 result, int a2)
   int v5;
   __int64 v6;
   unsigned int v7;
-  __int64 v8;
-  void* v9;
-  __int64 v10;
-  __int64 v11;
+  struct {
+    __int64 v8;
+    void* v9;
+    __int64 v10;
+    __int64 v11;
+  } v8_;
 
   if (*(_DWORD*)(result + 8) == 0 &&
       (*(_BYTE*)(GameData_21f4cc0 + 12) & 1) == 0) {
-    v10 = v2;
-    v11 = v3;
-    v9 = &GameData_1ad7123;
-    v8 = game_HashString(&GameData_1ad7123);
+    v8_.v10 = v2;
+    v8_.v11 = v3;
+    v8_.v9 = &GameData_1ad7123;
+    v8_.v8 = game_HashString(&GameData_1ad7123);
     v5 = game_GameModeData_instance_;
     if (game_GameModeData_instance_ != 0) {
       v6 = game_GameVariableTable_Find(
-          *(_QWORD*)(game_GameModeData_instance_ + 48), &v8);
+          *(_QWORD*)(game_GameModeData_instance_ + 48), &v8_.v8);
       if (v6 != 0) {
         v5 = *(_DWORD*)(v6 + 32);
       }
@@ -811,15 +813,15 @@ __int64 CmdbtlPartyNatives_e77d30(__int64 result, int a2)
     if (v5 >= a2) {
       v5 = a2;
     }
-    v9 = &GameData_1af5ec9;
+    v8_.v9 = &GameData_1af5ec9;
     if (a2 >= 0) {
       v7 = v5;
     }
     else {
       v7 = 0;
     }
-    v8 = game_HashString(&GameData_1af5ec9);
-    return game_VariableManager_SetFlag(&v8, v7);
+    v8_.v8 = game_HashString(&GameData_1af5ec9);
+    return game_VariableManager_SetFlag(&v8_.v8, v7);
   }
   return result;
 }

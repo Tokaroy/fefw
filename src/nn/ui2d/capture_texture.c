@@ -722,7 +722,7 @@ __int64 CaptureTexture_581e00(_QWORD* a1, __int64 a2, __int64 a3)
       LANES128_OF(
           vaddq_f32(
               vzip2q_s32(v22, v24),
-              vmlaq_n_f32(vmlaq_lane_f32(vmulq_n_f32(vzip1q_s32(v21, v23),
+              vfmaq_n_f32(vfmaq_lane_f32(vmulq_n_f32(vzip1q_s32(v21, v23),
                                                      LANES64(v13).n64_f32[0]),
                                          vzip2q_s32(v21, v23), v13, 1),
                           vzip1q_s32(v22, v24), v14)))

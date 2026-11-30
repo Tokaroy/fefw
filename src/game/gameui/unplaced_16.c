@@ -33,8 +33,9 @@ bool game_gameui_157b780(_BOOL8 result, _DWORD* a2)
   struct {
     _BYTE v17[400];
     __int64 v18;
+    char gap408_[1432];
+    _QWORD v19[48];
   } v17_;
-  _QWORD v19[48];
 
   if (!result) {
     return result;
@@ -67,7 +68,7 @@ bool game_gameui_157b780(_BOOL8 result, _DWORD* a2)
                  ? (v10 = 0)
                  : (v10 = (*(_DWORD*)a2 >> 19) & 0x1F),
              v10 - ((*(_DWORD*)a2 >> 12) & 0x7F) + v9 >= 1)) {
-          if (GameRoutine_6fc7a0(v6, v19)) {
+          if (GameRoutine_6fc7a0(v6, v17_.v19)) {
             game_Unit_Destroy_Unit((__int64)v17_.v17);
             return true;
           }

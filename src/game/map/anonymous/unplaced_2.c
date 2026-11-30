@@ -522,7 +522,7 @@ LABEL_30:
                   .n64_u64[0];
           *(int8x8_t*)&LANES128(v42).n128_i8[8] =
               vqtbl1_s8(v55, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
-          if (LANES128_OF(vmlsq_f32(vmulq_f32(v39, v40), v42, v41))
+          if (LANES128_OF(vfmsq_f32(vmulq_f32(v39, v40), v41, v42))
                   .n128_f32[1] < 0x0.0p+0f) {
             *((float*)&v31 + 1) = -v38;
           }
@@ -873,7 +873,7 @@ LABEL_30:
                   .n64_u64[0];
           *(int8x8_t*)&LANES128(v39).n128_i8[8] =
               vqtbl1_s8(v52, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
-          if (LANES128_OF(vmlsq_f32(vmulq_f32(v36, v37), v39, v38))
+          if (LANES128_OF(vfmsq_f32(vmulq_f32(v36, v37), v38, v39))
                   .n128_f32[1] < 0x0.0p+0f) {
             *((float*)&v28 + 1) = -v35;
           }

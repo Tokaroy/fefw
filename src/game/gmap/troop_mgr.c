@@ -9706,7 +9706,7 @@ __int64 TroopMgr_1355080(__int64 result, __int64** a2, __n128 a3,
   bool v83;
   unsigned __int64 v84;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(16))) {
     __int64 v85;
     unsigned __int64 v86;
     _QWORD* v87;

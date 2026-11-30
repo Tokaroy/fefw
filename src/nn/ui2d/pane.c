@@ -825,8 +825,8 @@ void Pane_58e740(__int64 a1, __int64 a2, __int64 a3, char a4, long double a5)
     LANES128(v13).n128_u32[3] = DWORD3(*(_OWORD*)LANES64(v14[4]).n64_u64);
     v18 = vaddq_f32(
         v12,
-        vmlaq_laneq_f32(
-            vmlaq_lane_f32(
+        vfmaq_laneq_f32(
+            vfmaq_lane_f32(
                 vmulq_n_f32(*v15,
                             COERCE_FLOAT(*(_OWORD*)LANES64(*(v14)).n64_u64)),
                 v16, COERCE_AS(float32x2_t, LANES64(*(v14)).n64_u64[0]), 1),
@@ -835,15 +835,15 @@ void Pane_58e740(__int64 a1, __int64 a2, __int64 a3, char a4, long double a5)
     LANES128(v19).n128_u32[2] = 0;
     LANES128(v19).n128_u32[3] = DWORD3(*(_OWORD*)LANES64(v14[2]).n64_u64);
     v20 = vaddq_f32(
-        v19, vmlaq_laneq_f32(
-                 vmlaq_lane_f32(
+        v19, vfmaq_laneq_f32(
+                 vfmaq_lane_f32(
                      vmulq_n_f32(
                          *v15, COERCE_FLOAT(*(_OWORD*)LANES64(v14[2]).n64_u64)),
                      v16, v14[2], 1),
                  v17, *(float32x4_t*)LANES64(v14[2]).n64_u64, 2));
     a5 = COERCE_LONG_DOUBLE(vaddq_f32(
-        v13, vmlaq_laneq_f32(
-                 vmlaq_lane_f32(
+        v13, vfmaq_laneq_f32(
+                 vfmaq_lane_f32(
                      vmulq_n_f32(
                          *v15, COERCE_FLOAT(*(_OWORD*)LANES64(v14[4]).n64_u64)),
                      v16, v14[4], 1),

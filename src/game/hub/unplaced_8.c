@@ -2,10 +2,13 @@
 
 #pragma GCC visibility push(hidden)
 
-__attribute__((swiftcall)) void GameRoutine_d9b060(PSEUDO_X8);
+__attribute__((swiftcall)) void GameRoutine_d9b060(PSEUDO_X8, _QWORD*,
+                                                   const char*, __int64,
+                                                   __int64, __int64, __int64*,
+                                                   int);
 __attribute__((swiftcall)) void Manager_d9b420(PSEUDO_X8, _QWORD*,
                                                unsigned __int8*);
-__attribute__((swiftcall)) void game_hub_d99f80(PSEUDO_X8);
+__attribute__((swiftcall)) void game_hub_d99f80(PSEUDO_X8, __int64);
 __attribute__((swiftcall)) void game_hub_fb48a0(PSEUDO_X8, _QWORD, _QWORD);
 __int64 HubCharacterNatives_cabfc0(__int64 result, char);
 __int64 as_627e70(__int64, __int64, char, __int64, char);
@@ -84,7 +87,7 @@ void game_hub_d99d20(__int64 a1)
     unsigned __int8* v29;
   } v28_;
 
-  game_hub_d99f80((void*)((__int64*)&v28_.v28));
+  game_hub_d99f80((void*)((__int64*)&v28_.v28), (__int64)a1);
   v2 = v28_.v28;
   v3 = v28_.v29;
   if (v28_.v28 != v28_.v29) {
@@ -245,7 +248,7 @@ void game_hub_d9a500(_QWORD* a1, __int64 a2, __int64 a3)
   v22_.v23 = 0;
   v22_.v24 = 0;
   v22_.v22 = 0;
-  GameRoutine_d9b060((void*)(v25_.v25));
+  GameRoutine_d9b060((void*)(v25_.v25), a1, "void", 4, a2, a3, &v22_.v22, 0);
   Manager_d9b420((void*)(&v19_.v19), a1, (unsigned __int8*)v25_.v25);
   v7 = v19_.v19;
   v6 = v19_.v20;
@@ -358,7 +361,7 @@ void game_hub_d9a760(_QWORD* a1)
     unsigned __int8* v29;
   } v28_;
 
-  game_hub_d99f80((void*)((__int64*)&v28_.v28));
+  game_hub_d99f80((void*)((__int64*)&v28_.v28), (__int64)a1);
   v2 = v28_.v28;
   v3 = v28_.v29;
   if (v28_.v28 != v28_.v29) {
@@ -519,7 +522,7 @@ void game_hub_d9a9c0(_QWORD* a1)
     unsigned __int8* v29;
   } v28_;
 
-  game_hub_d99f80((void*)((__int64*)&v28_.v28));
+  game_hub_d99f80((void*)((__int64*)&v28_.v28), (__int64)a1);
   v2 = v28_.v28;
   v3 = v28_.v29;
   if (v28_.v28 != v28_.v29) {
@@ -680,7 +683,7 @@ void game_hub_d9ac20(_QWORD* a1)
     unsigned __int8* v29;
   } v28_;
 
-  game_hub_d99f80((void*)((__int64*)&v28_.v28));
+  game_hub_d99f80((void*)((__int64*)&v28_.v28), (__int64)a1);
   v2 = v28_.v28;
   v3 = v28_.v29;
   if (v28_.v28 != v28_.v29) {

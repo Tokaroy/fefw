@@ -281,8 +281,8 @@ _QWORD* wld_ClothColliderModule_ClothColliderModule_lambda0_Invoke(__int64 a1)
       v13 = v10[2];
       v14 = (float*)(v4 + v5);
       v5 += 112;
-      v15 = vmlaq_laneq_f32(
-          vmlaq_lane_f32(vmulq_n_f32(v11, LANES128(v9).n128_f32[0]), v12,
+      v15 = vfmaq_laneq_f32(
+          vfmaq_lane_f32(vmulq_n_f32(v11, LANES128(v9).n128_f32[0]), v12,
                          COERCE_AS(float32x2_t, LANES128(v9).n128_u64[0]), 1),
           v13, v9, 2);
       v16 = *((_OWORD*)v14 - 2);

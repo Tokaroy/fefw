@@ -763,17 +763,17 @@ float32x4_t game_character_CharacterLookAt_Startup_lambda0_Invoke(__int64 a1,
     v25.val[1] = *(int8x16_t*)(v7 + 32);
     *(int8x8_t*)&LANES128(v25.val[0]).n128_i8[8] =
         vqtbl2_s8(v24, COERCE_AS(int8x8_t, 0xF0E0D0C0B0A0908LL));
-    result = vmlaq_laneq_f32(
-        vmlaq_lane_f32(vmulq_n_f32(v15, COERCE_FLOAT(*(_OWORD*)(v7 + 16))),
+    result = vfmaq_laneq_f32(
+        vfmaq_lane_f32(vmulq_n_f32(v15, COERCE_FLOAT(*(_OWORD*)(v7 + 16))),
                        v26.val[0], *(float32x2_t*)(v7 + 16), 1),
         v25.val[0], *(float32x4_t*)(v7 + 16), 2);
-    *(float32x4_t*)v7 = vmlaq_laneq_f32(
-        vmlaq_lane_f32(vmulq_n_f32(v15, COERCE_FLOAT(*(_OWORD*)v7)), v26.val[0],
+    *(float32x4_t*)v7 = vfmaq_laneq_f32(
+        vfmaq_lane_f32(vmulq_n_f32(v15, COERCE_FLOAT(*(_OWORD*)v7)), v26.val[0],
                        *(float32x2_t*)v7, 1),
         v25.val[0], *(float32x4_t*)v7, 2);
     *(float32x4_t*)(v7 + 16) = result;
-    *(float32x4_t*)(v7 + 32) = vmlaq_laneq_f32(
-        vmlaq_lane_f32(
+    *(float32x4_t*)(v7 + 32) = vfmaq_laneq_f32(
+        vfmaq_lane_f32(
             vmulq_n_f32(v15, LANES128(v25.val[1]).n128_f32[0]), v26.val[0],
             COERCE_AS(float32x2_t, LANES128(v25.val[1]).n128_u64[0]), 1),
         v25.val[0], v25.val[1], 2);

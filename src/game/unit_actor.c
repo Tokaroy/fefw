@@ -3769,12 +3769,12 @@ __attribute__((swiftcall)) void UnitActor_81d0c0(PSEUDO_X8 x8_, __int64 a1,
             .n64_u64[0];
     *(int8x8_t*)&LANES128(v10).n128_i8[8] =
         vqtbl1_s8(v14, COERCE_AS(int8x8_t, 0xB0A090803020100LL));
-    v18 = vmlsq_f32(
-        vmlaq_f32(vmlaq_f32(vmulq_f32(v14, v9),
-                            COERCE_AS(float32x4_t, GameData_1a83800), v17),
-                  COERCE_AS(float32x4_t, GameData_1a83800),
-                  vmulq_f32(v12, v13)),
-        v10, v16);
+    v18 =
+        vmlsq_f32(vmlaq_f32(vfmaq_f32(vmulq_f32(v14, v9), v17,
+                                      COERCE_AS(float32x4_t, GameData_1a83800)),
+                            COERCE_AS(float32x4_t, GameData_1a83800),
+                            vmulq_f32(v12, v13)),
+                  v10, v16);
     LANES128(v10).n128_u64[0] =
         LANES64_OF(vqtbl1_s8(v8, COERCE_AS(int8x8_t, 0xF0E0D0C0F0E0D0CLL)))
             .n64_u64[0];

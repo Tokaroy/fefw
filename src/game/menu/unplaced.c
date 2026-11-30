@@ -225,7 +225,8 @@ _QWORD* LayoutAccessor_1560520_alt1(__int64*, const char*, const char*,
 __attribute__((swiftcall)) void
 LayoutAccessor_1560070_alt2(PSEUDO_X8, __int64*,
                             const char*) __asm__("LayoutAccessor_1560070");
-__int64 GameRoutine_2b0_alt1() __asm__("GameRoutine_2b0");
+__int64 GameRoutine_2b0_alt1(__int64, __int64,
+                             __int64) __asm__("GameRoutine_2b0");
 __int64 LayoutAccessor_155e830_alt2(__int64 result,
                                     char) __asm__("LayoutAccessor_155e830");
 __int64
@@ -1724,10 +1725,10 @@ _QWORD* game_menu_16f60e0(__int64 a1, __int64 a2, int a3, __int64 a4,
   int v32;
   __int64 v33;
   __int64 v34;
-  _BYTE v36[20];
-  _QWORD v37[2];
-  _QWORD** v38;
   struct {
+    _BYTE v36[20];
+    _QWORD v37[2];
+    _QWORD** v38;
     _QWORD* v39;
     __int64 v40;
     __int64 v41;
@@ -1735,10 +1736,10 @@ _QWORD* game_menu_16f60e0(__int64 a1, __int64 a2, int a3, __int64 a4,
     _BYTE* v43;
     __int64 v44;
     int v45;
-  } v39_;
+  } v36_;
 
-  *(_QWORD*)v36 = a2;
-  v6 = GameRoutine_16f63f0(a1, (__int64)v36, a4, a5, a5);
+  *(_QWORD*)v36_.v36 = a2;
+  v6 = GameRoutine_16f63f0(a1, (__int64)v36_.v36, a4, a5, a5);
   *((_DWORD*)v6 + 393) = a3;
   v7 = v6;
   v8 = GameData_212ceb0;
@@ -1750,9 +1751,9 @@ _QWORD* game_menu_16f60e0(__int64 a1, __int64 a2, int a3, __int64 a4,
   }
   v10 = *((_DWORD*)v9 + 1);
   if (v10 != 0 && *GameData_212c780 != 0) {
-    *(_QWORD*)v36 = v10;
-    *(_QWORD*)&v36[8] = &GameData_1a9f09e;
-    v12 = SpotMgr_132ffa0((unsigned int*)v36);
+    *(_QWORD*)v36_.v36 = v10;
+    *(_QWORD*)&v36_.v36[8] = &GameData_1a9f09e;
+    v12 = SpotMgr_132ffa0((unsigned int*)v36_.v36);
     if (v12 != 0) {
       v13 = v12;
       v14 = *(_QWORD*)(v12 + 280);
@@ -1812,44 +1813,44 @@ _QWORD* game_menu_16f60e0(__int64 a1, __int64 a2, int a3, __int64 a4,
                 else {
                   v22 = 0;
                 }
-                *(_QWORD*)&v36[4] = v21 | v22;
+                *(_QWORD*)&v36_.v36[4] = v21 | v22;
                 v32 = *(unsigned __int8*)v8;
-                *(_DWORD*)v36 = 8;
+                *(_DWORD*)v36_.v36 = 8;
                 if (v32 != 0) {
                   v33 = *v8;
                 }
                 else {
                   v33 = 0;
                 }
-                *(_QWORD*)&v36[12] = v33;
-                WORD1(v37[0]) = 0;
-                HIDWORD(v37[0]) = 0;
-                v39_.v39 = nullptr;
-                v39_.v40 = 0;
-                v38 = &v39_.v39;
-                v39_.v41 = 0;
-                v39_.v42 = 0;
-                v39_.v43 = nullptr;
-                GameRoutine_930b90((__int64)v37, (__int64)v19);
-                v39_.v44 = 0x100000000LL;
-                v39_.v45 = -1;
-                ObeliskDestinyMenuItem_1a06060(v7 + 193, (int*)v36, 0);
-                LODWORD(v37[1]) = 0;
-                v37[0] = 0;
-                if ((v39_.v41 & 1) != 0) {
-                  *v39_.v43 = 0;
-                  v39_.v42 = 0;
+                *(_QWORD*)&v36_.v36[12] = v33;
+                WORD1(v36_.v37[0]) = 0;
+                HIDWORD(v36_.v37[0]) = 0;
+                v36_.v39 = nullptr;
+                v36_.v40 = 0;
+                v36_.v38 = &v36_.v39;
+                v36_.v41 = 0;
+                v36_.v42 = 0;
+                v36_.v43 = nullptr;
+                GameRoutine_930b90((__int64)v36_.v37, (__int64)v19);
+                v36_.v44 = 0x100000000LL;
+                v36_.v45 = -1;
+                ObeliskDestinyMenuItem_1a06060(v7 + 193, (int*)v36_.v36, 0);
+                LODWORD(v36_.v37[1]) = 0;
+                v36_.v37[0] = 0;
+                if ((v36_.v41 & 1) != 0) {
+                  *v36_.v43 = 0;
+                  v36_.v42 = 0;
                 }
                 else {
-                  LOWORD(v39_.v41) = 0;
+                  LOWORD(v36_.v41) = 0;
                 }
-                GameRoutine_6e3b50_alt2((__int64)&v38, v39_.v39);
-                v39_.v39 = nullptr;
-                v39_.v40 = 0;
-                v38 = &v39_.v39;
-                if ((v39_.v41 & 1) != 0) {
-                  v20 = v39_.v43;
-                  if (v39_.v43 != nullptr) {
+                GameRoutine_6e3b50_alt2((__int64)&v36_.v38, v36_.v39);
+                v36_.v39 = nullptr;
+                v36_.v40 = 0;
+                v36_.v38 = &v36_.v39;
+                if ((v36_.v41 & 1) != 0) {
+                  v20 = v36_.v43;
+                  if (v36_.v43 != nullptr) {
                     v34 = 128;
                     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr +
                                    200LL) == 0) {
@@ -1857,14 +1858,14 @@ _QWORD* game_menu_16f60e0(__int64 a1, __int64 a2, int a3, __int64 a4,
                     }
                     nn_mem_StandardAllocator_Free_alt2(
                         *(_QWORD*)fw_memory_g_heap_manager_ptr + v34,
-                        (__int64)v39_.v43);
-                    v20 = v39_.v39;
+                        (__int64)v36_.v43);
+                    v20 = v36_.v39;
                   }
                 }
                 else {
                   v20 = nullptr;
                 }
-                GameRoutine_6e3b50_alt2((__int64)&v38, v20);
+                GameRoutine_6e3b50_alt2((__int64)&v36_.v38, v20);
                 ++v17;
               } while (v17 != v18);
             }
@@ -1912,10 +1913,10 @@ _QWORD* game_menu_16f64c0(__int64 a1, const char* a2, int a3, __int64 a4,
   int v40;
   __int64 v41;
   __int64 v42;
-  _BYTE v44[20];
-  _QWORD v45[2];
-  _QWORD** v46;
   struct {
+    _BYTE v44[20];
+    _QWORD v45[2];
+    _QWORD** v46;
     _QWORD* v47;
     __int64 v48;
     __int64 v49;
@@ -1923,7 +1924,7 @@ _QWORD* game_menu_16f64c0(__int64 a1, const char* a2, int a3, __int64 a4,
     _BYTE* v51;
     __int64 v52;
     int v53;
-  } v47_;
+  } v44_;
   const char* v54;
 
   v9 = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)GameData_212cf80[0] + 8LL) + 48LL);
@@ -1937,9 +1938,9 @@ _QWORD* game_menu_16f64c0(__int64 a1, const char* a2, int a3, __int64 a4,
     v12 = GameData_212ceb0;
   }
   v13 = *((_DWORD*)v12 + 1);
-  *(_QWORD*)&v44[8] = &GameData_1a9f09e;
-  *(_QWORD*)v44 = v13;
-  v14 = *(_QWORD*)(SpotMgr_132ffa0((unsigned int*)v44) + 120);
+  *(_QWORD*)&v44_.v44[8] = &GameData_1a9f09e;
+  *(_QWORD*)v44_.v44 = v13;
+  v14 = *(_QWORD*)(SpotMgr_132ffa0((unsigned int*)v44_.v44) + 120);
   if (v14 != 0) {
     v15 = GameHr_adf970(v14, 0);
   }
@@ -1951,9 +1952,9 @@ _QWORD* game_menu_16f64c0(__int64 a1, const char* a2, int a3, __int64 a4,
   v17 = v16;
   v18 = *((_DWORD*)v12 + 1);
   if (v18 != 0 && *GameData_212c780 != 0) {
-    *(_QWORD*)&v44[8] = &GameData_1a9f09e;
-    *(_QWORD*)v44 = v18;
-    v20 = SpotMgr_132ffa0((unsigned int*)v44);
+    *(_QWORD*)&v44_.v44[8] = &GameData_1a9f09e;
+    *(_QWORD*)v44_.v44 = v18;
+    v20 = SpotMgr_132ffa0((unsigned int*)v44_.v44);
     if (v20 != 0) {
       v21 = v20;
       v22 = *(_QWORD*)(v20 + 280);
@@ -2013,44 +2014,44 @@ _QWORD* game_menu_16f64c0(__int64 a1, const char* a2, int a3, __int64 a4,
                 else {
                   v30 = 0;
                 }
-                *(_QWORD*)&v44[4] = v29 | v30;
+                *(_QWORD*)&v44_.v44[4] = v29 | v30;
                 v40 = *(unsigned __int8*)v10;
-                *(_DWORD*)v44 = 8;
+                *(_DWORD*)v44_.v44 = 8;
                 if (v40 != 0) {
                   v41 = *v10;
                 }
                 else {
                   v41 = 0;
                 }
-                *(_QWORD*)&v44[12] = v41;
-                WORD1(v45[0]) = 0;
-                HIDWORD(v45[0]) = 0;
-                v47_.v47 = nullptr;
-                v47_.v48 = 0;
-                v46 = &v47_.v47;
-                v47_.v49 = 0;
-                v47_.v50 = 0;
-                v47_.v51 = nullptr;
-                GameRoutine_930b90((__int64)v45, (__int64)v27);
-                v47_.v52 = 0x100000000LL;
-                v47_.v53 = -1;
-                ObeliskDestinyMenuItem_1a06060(v17 + 193, (int*)v44, 0);
-                LODWORD(v45[1]) = 0;
-                v45[0] = 0;
-                if ((v47_.v49 & 1) != 0) {
-                  *v47_.v51 = 0;
-                  v47_.v50 = 0;
+                *(_QWORD*)&v44_.v44[12] = v41;
+                WORD1(v44_.v45[0]) = 0;
+                HIDWORD(v44_.v45[0]) = 0;
+                v44_.v47 = nullptr;
+                v44_.v48 = 0;
+                v44_.v46 = &v44_.v47;
+                v44_.v49 = 0;
+                v44_.v50 = 0;
+                v44_.v51 = nullptr;
+                GameRoutine_930b90((__int64)v44_.v45, (__int64)v27);
+                v44_.v52 = 0x100000000LL;
+                v44_.v53 = -1;
+                ObeliskDestinyMenuItem_1a06060(v17 + 193, (int*)v44_.v44, 0);
+                LODWORD(v44_.v45[1]) = 0;
+                v44_.v45[0] = 0;
+                if ((v44_.v49 & 1) != 0) {
+                  *v44_.v51 = 0;
+                  v44_.v50 = 0;
                 }
                 else {
-                  LOWORD(v47_.v49) = 0;
+                  LOWORD(v44_.v49) = 0;
                 }
-                GameRoutine_6e3b50_alt2((__int64)&v46, v47_.v47);
-                v47_.v47 = nullptr;
-                v47_.v48 = 0;
-                v46 = &v47_.v47;
-                if ((v47_.v49 & 1) != 0) {
-                  v28 = v47_.v51;
-                  if (v47_.v51 != nullptr) {
+                GameRoutine_6e3b50_alt2((__int64)&v44_.v46, v44_.v47);
+                v44_.v47 = nullptr;
+                v44_.v48 = 0;
+                v44_.v46 = &v44_.v47;
+                if ((v44_.v49 & 1) != 0) {
+                  v28 = v44_.v51;
+                  if (v44_.v51 != nullptr) {
                     v42 = 128;
                     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr +
                                    200LL) == 0) {
@@ -2058,14 +2059,14 @@ _QWORD* game_menu_16f64c0(__int64 a1, const char* a2, int a3, __int64 a4,
                     }
                     nn_mem_StandardAllocator_Free_alt2(
                         *(_QWORD*)fw_memory_g_heap_manager_ptr + v42,
-                        (__int64)v47_.v51);
-                    v28 = v47_.v47;
+                        (__int64)v44_.v51);
+                    v28 = v44_.v47;
                   }
                 }
                 else {
                   v28 = nullptr;
                 }
-                GameRoutine_6e3b50_alt2((__int64)&v46, v28);
+                GameRoutine_6e3b50_alt2((__int64)&v44_.v46, v28);
                 ++v25;
               } while (v25 != v26);
             }
@@ -2112,10 +2113,10 @@ _QWORD* game_menu_16f69a0(__int64 a1, __int64 a2, int a3, __int64 a4,
   int v39;
   __int64 v40;
   __int64 v41;
-  _BYTE v43[20];
-  _QWORD v44[2];
-  _QWORD** v45;
   struct {
+    _BYTE v43[20];
+    _QWORD v44[2];
+    _QWORD** v45;
     _QWORD* v46;
     __int64 v47;
     __int64 v48;
@@ -2123,11 +2124,11 @@ _QWORD* game_menu_16f69a0(__int64 a1, __int64 a2, int a3, __int64 a4,
     _BYTE* v50;
     __int64 v51;
     int v52;
-  } v46_;
+  } v43_;
 
   v9 = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)GameData_212cf80[0] + 8LL) + 48LL);
   v10 = GameData_212ceb0;
-  *(_QWORD*)v43 = a2;
+  *(_QWORD*)v43_.v43 = a2;
   v11 = (__int64*)(v9 + 8LL * (unsigned int)a3);
   if (a3 >= 0) {
     v12 = v11;
@@ -2151,14 +2152,14 @@ _QWORD* game_menu_16f69a0(__int64 a1, __int64 a2, int a3, __int64 a4,
   }
   v14 = GameHr_67ed20((_QWORD*)v13[49]);
 LABEL_9:
-  v15 = GameHr_16f6810(a1, (const char**)v43, v14, a4, a5, a5);
+  v15 = GameHr_16f6810(a1, (const char**)v43_.v43, v14, a4, a5, a5);
   *((_DWORD*)v15 + 393) = a3;
   v16 = v15;
   v17 = *((_DWORD*)v12 + 1);
   if (v17 != 0 && *GameData_212c780 != 0) {
-    *(_QWORD*)v43 = v17;
-    *(_QWORD*)&v43[8] = &GameData_1a9f09e;
-    v19 = SpotMgr_132ffa0((unsigned int*)v43);
+    *(_QWORD*)v43_.v43 = v17;
+    *(_QWORD*)&v43_.v43[8] = &GameData_1a9f09e;
+    v19 = SpotMgr_132ffa0((unsigned int*)v43_.v43);
     if (v19 != 0) {
       v20 = v19;
       v21 = *(_QWORD*)(v19 + 280);
@@ -2218,44 +2219,44 @@ LABEL_9:
                 else {
                   v29 = 0;
                 }
-                *(_QWORD*)&v43[4] = v28 | v29;
+                *(_QWORD*)&v43_.v43[4] = v28 | v29;
                 v39 = *(unsigned __int8*)v10;
-                *(_DWORD*)v43 = 8;
+                *(_DWORD*)v43_.v43 = 8;
                 if (v39 != 0) {
                   v40 = *v10;
                 }
                 else {
                   v40 = 0;
                 }
-                *(_QWORD*)&v43[12] = v40;
-                WORD1(v44[0]) = 0;
-                HIDWORD(v44[0]) = 0;
-                v46_.v46 = nullptr;
-                v46_.v47 = 0;
-                v45 = &v46_.v46;
-                v46_.v48 = 0;
-                v46_.v49 = 0;
-                v46_.v50 = nullptr;
-                GameRoutine_930b90((__int64)v44, (__int64)v26);
-                v46_.v51 = 0x100000000LL;
-                v46_.v52 = -1;
-                ObeliskDestinyMenuItem_1a06060(v16 + 193, (int*)v43, 0);
-                LODWORD(v44[1]) = 0;
-                v44[0] = 0;
-                if ((v46_.v48 & 1) != 0) {
-                  *v46_.v50 = 0;
-                  v46_.v49 = 0;
+                *(_QWORD*)&v43_.v43[12] = v40;
+                WORD1(v43_.v44[0]) = 0;
+                HIDWORD(v43_.v44[0]) = 0;
+                v43_.v46 = nullptr;
+                v43_.v47 = 0;
+                v43_.v45 = &v43_.v46;
+                v43_.v48 = 0;
+                v43_.v49 = 0;
+                v43_.v50 = nullptr;
+                GameRoutine_930b90((__int64)v43_.v44, (__int64)v26);
+                v43_.v51 = 0x100000000LL;
+                v43_.v52 = -1;
+                ObeliskDestinyMenuItem_1a06060(v16 + 193, (int*)v43_.v43, 0);
+                LODWORD(v43_.v44[1]) = 0;
+                v43_.v44[0] = 0;
+                if ((v43_.v48 & 1) != 0) {
+                  *v43_.v50 = 0;
+                  v43_.v49 = 0;
                 }
                 else {
-                  LOWORD(v46_.v48) = 0;
+                  LOWORD(v43_.v48) = 0;
                 }
-                GameRoutine_6e3b50_alt2((__int64)&v45, v46_.v46);
-                v46_.v46 = nullptr;
-                v46_.v47 = 0;
-                v45 = &v46_.v46;
-                if ((v46_.v48 & 1) != 0) {
-                  v27 = v46_.v50;
-                  if (v46_.v50 != nullptr) {
+                GameRoutine_6e3b50_alt2((__int64)&v43_.v45, v43_.v46);
+                v43_.v46 = nullptr;
+                v43_.v47 = 0;
+                v43_.v45 = &v43_.v46;
+                if ((v43_.v48 & 1) != 0) {
+                  v27 = v43_.v50;
+                  if (v43_.v50 != nullptr) {
                     v41 = 128;
                     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr +
                                    200LL) == 0) {
@@ -2263,14 +2264,14 @@ LABEL_9:
                     }
                     nn_mem_StandardAllocator_Free_alt2(
                         *(_QWORD*)fw_memory_g_heap_manager_ptr + v41,
-                        (__int64)v46_.v50);
-                    v27 = v46_.v46;
+                        (__int64)v43_.v50);
+                    v27 = v43_.v46;
                   }
                 }
                 else {
                   v27 = nullptr;
                 }
-                GameRoutine_6e3b50_alt2((__int64)&v45, v27);
+                GameRoutine_6e3b50_alt2((__int64)&v43_.v45, v27);
                 ++v24;
               } while (v24 != v25);
             }
@@ -2287,18 +2288,24 @@ __int64 game_menu_178ce60(__int64 a1, int a2)
   __int64 v2;
   __int64 v3;
   __int64 result;
-  __int64 v5;
-  _BYTE v6[200];
-  __int64 v7;
-  __int64 v8;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    __int64 v5;
+    char gap8_[8];
+  } v5_;
+  struct {
+    _BYTE v6[200];
+    __int64 v7;
+    __int64 v8;
+  } v6_;
 
   if (a2 == 1) {
-    v7 = v2;
-    v8 = v3;
-    snd_Fade_Fade_10c830(v6, 0.0f);
-    snd_play_ff2d0((void*)(&v5), "SE_SYS_NG", "SE_SYS_NG", v6, 0, 65537, 0,
-                   0.0f, 1.0f);
-    return snd_Fade_Destroy_Fade(v6);
+    v6_.v7 = v2;
+    v6_.v8 = v3;
+    snd_Fade_Fade_10c830(v6_.v6, 0.0f);
+    snd_play_ff2d0((void*)(&v5_.v5), "SE_SYS_NG", "SE_SYS_NG", v6_.v6, 0, 65537,
+                   0, 0.0f, 1.0f);
+    return snd_Fade_Destroy_Fade(v6_.v6);
   }
   return result;
 }
@@ -2710,1056 +2717,790 @@ __int64 game_menu_1820a00()
   __int64 v125;
   __int64 v126;
   __int64 v127;
-  struct {
-    _QWORD v129[4];
-    _QWORD* v130;
-  } v129_;
-  struct {
-    _QWORD v131[4];
-    _QWORD* v132;
-    char gap408_[8];
-    __int64 v133;
-  } v131_;
-  struct {
-    _QWORD v134[4];
-    _QWORD* v135;
-  } v134_;
-  struct {
-    _QWORD v136[4];
-    _QWORD* v137;
-    char gap520_[8];
-    __int64 v138;
-  } v136_;
-  struct {
-    _QWORD v139[4];
-    _QWORD* v140;
-  } v139_;
-  struct {
-    _QWORD v141[4];
-    _QWORD* v142;
-    char gap632_[8];
-    __int64 v143;
-  } v141_;
-  struct {
-    _QWORD v144[4];
-    _QWORD* v145;
-  } v144_;
-  struct {
-    _QWORD v146[4];
-    _QWORD* v147;
-    char gap744_[8];
-    __int64 v148;
-  } v146_;
-  struct {
-    _QWORD v149[4];
-    _QWORD* v150;
-  } v149_;
-  struct {
-    _QWORD v151[4];
-    _QWORD* v152;
-    char gap856_[8];
-    __int64 v153;
-  } v151_;
-  struct {
-    _QWORD v154[4];
-    _QWORD* v155;
-  } v154_;
-  struct {
-    _QWORD v156[4];
-    _QWORD* v157;
-    char gap968_[8];
-    __int64 v158;
-  } v156_;
-  struct {
-    _QWORD v159[4];
-    _QWORD* v160;
-  } v159_;
-  struct {
-    _QWORD v161[4];
-    _QWORD* v162;
-    char gap1080_[8];
-    __int64 v163;
-  } v161_;
-  struct {
-    _QWORD v164[4];
-    _QWORD* v165;
-  } v164_;
-  struct {
-    _QWORD v166[4];
-    _QWORD* v167;
-    char gap1192_[8];
-    __int64 v168;
-  } v166_;
-  struct {
-    _QWORD v169[4];
-    _QWORD* v170;
-  } v169_;
-  struct {
-    _QWORD v171[4];
-    _QWORD* v172;
-    char gap1304_[8];
-    __int64 v173;
-  } v171_;
-  struct {
-    _QWORD v174[4];
-    _QWORD* v175;
-  } v174_;
-  struct {
-    _QWORD v176[4];
-    _QWORD* v177;
-    char gap1416_[8];
-    __int64 v178;
-  } v176_;
-  struct {
-    _QWORD v179[4];
-    _QWORD* v180;
-  } v179_;
-  struct {
-    _QWORD v181[4];
-    _QWORD* v182;
-    char gap1528_[8];
-    __int64 v183;
-  } v181_;
-  struct {
-    _QWORD v184[4];
-    _QWORD* v185;
-  } v184_;
-  struct {
-    _QWORD v186[4];
-    _QWORD* v187;
-    char gap1640_[8];
-    __int64 v188;
-  } v186_;
-  struct {
-    _QWORD v189[4];
-    _QWORD* v190;
-  } v189_;
-  struct {
-    _QWORD v191[4];
-    _QWORD* v192;
-    char gap1752_[8];
-    __int64 v193;
-  } v191_;
-  struct {
-    _QWORD v194[4];
-    _QWORD* v195;
-  } v194_;
-  struct {
-    _QWORD v196[4];
-    _QWORD* v197;
-    char gap1864_[8];
-    __int64 v198;
-  } v196_;
-  struct {
-    _QWORD v199[4];
-    _QWORD* v200;
-  } v199_;
-  struct {
-    _QWORD v201[4];
-    _QWORD* v202;
-    char gap1976_[8];
-    __int64 v203;
-  } v201_;
-  struct {
-    _QWORD v204[4];
-    _QWORD* v205;
-  } v204_;
-  struct {
-    _QWORD v206[4];
-    _QWORD* v207;
-    char gap2088_[8];
-    __int64 v208;
-  } v206_;
-  struct {
-    _QWORD v209[4];
-    _QWORD* v210;
-  } v209_;
-  struct {
-    _QWORD v211[4];
-    _QWORD* v212;
-    char gap2200_[8];
-    __int64 v213;
-  } v211_;
-  struct {
-    _QWORD v214[4];
-    _QWORD* v215;
-  } v214_;
-  struct {
-    _QWORD v216[4];
-    _QWORD* v217;
-    char gap2312_[8];
-    __int64 v218;
-  } v216_;
-  struct {
-    _QWORD v219[4];
-    _QWORD* v220;
-  } v219_;
-  struct {
-    _QWORD v221[4];
-    _QWORD* v222;
-    char gap2424_[8];
-    __int64 v223;
-  } v221_;
-  struct {
-    _QWORD v224[4];
-    _QWORD* v225;
-  } v224_;
-  struct {
-    _QWORD v226[4];
-    _QWORD* v227;
-    char gap2536_[8];
-    __int64 v228;
-  } v226_;
-  struct {
-    _QWORD v229[4];
-    _QWORD* v230;
-  } v229_;
-  struct {
-    _QWORD v231[4];
-    _QWORD* v232;
-    char gap2648_[8];
-    __int64 v233;
-  } v231_;
-  struct {
-    _QWORD v234[4];
-    _QWORD* v235;
-  } v234_;
-  struct {
-    _QWORD v236[4];
-    _QWORD* v237;
-    char gap2760_[8];
-    __int64 v238;
-  } v236_;
-  struct {
-    _QWORD v239[4];
-    _QWORD* v240;
-  } v239_;
-  struct {
-    _QWORD v241[4];
-    _QWORD* v242;
-    char gap2872_[8];
-    __int64 v243;
-  } v241_;
-  struct {
-    _QWORD v244[4];
-    _QWORD* v245;
-  } v244_;
-  struct {
-    _QWORD v246[4];
-    _QWORD* v247;
-    char gap2984_[8];
-    __int64 v248;
-  } v246_;
-  struct {
-    _QWORD v249[4];
-    _QWORD* v250;
-  } v249_;
-  struct {
-    _QWORD v251[4];
-    _QWORD* v252;
-    char gap3096_[8];
-    __int64 v253;
-  } v251_;
-  struct {
-    _QWORD v254[4];
-    _QWORD* v255;
-  } v254_;
-  struct {
-    _QWORD v256[4];
-    _QWORD* v257;
-    char gap3208_[8];
-    __int64 v258;
-  } v256_;
-  struct {
-    _QWORD v259[4];
-    _QWORD* v260;
-  } v259_;
-  struct {
-    _QWORD v261[4];
-    _QWORD* v262;
-    char gap3320_[8];
-    __int64 v263;
-  } v261_;
-  struct {
-    _QWORD v264[4];
-    _QWORD* v265;
-  } v264_;
-  struct {
-    _QWORD v266[4];
-    _QWORD* v267;
-    char gap3432_[8];
-    __int64 v268;
-  } v266_;
-  struct {
-    _QWORD v269[4];
-    _QWORD* v270;
-  } v269_;
-  struct {
-    _QWORD v271[4];
-    _QWORD* v272;
-    char gap3544_[8];
-    __int64 v273;
-  } v271_;
-  struct {
-    _QWORD v274[4];
-    _QWORD* v275;
-  } v274_;
-  struct {
-    _QWORD v276[4];
-    _QWORD* v277;
-    char gap3656_[8];
-    __int64 v278;
-  } v276_;
-  struct {
-    _QWORD v279[4];
-    _QWORD* v280;
-  } v279_;
-  struct {
-    _QWORD v281[4];
-    _QWORD* v282;
-    char gap3768_[8];
-    __int64 v283;
-  } v281_;
-  struct {
-    _QWORD v284[4];
-    _QWORD* v285;
-  } v284_;
-  struct {
-    _QWORD v286[4];
-    _QWORD* v287;
-    char gap3880_[8];
-    __int64 v288;
-  } v286_;
-  struct {
-    _QWORD v289[4];
-    _QWORD* v290;
-  } v289_;
-  struct {
-    _QWORD v291[4];
-    _QWORD* v292;
-    char gap3992_[8];
-    __int64 v293;
-  } v291_;
-  struct {
-    _QWORD v294[4];
-    _QWORD* v295;
-  } v294_;
-  struct {
-    _QWORD v296[4];
-    _QWORD* v297;
-    char gap4104_[8];
-    __int64 v298;
-  } v296_;
-  struct {
-    _QWORD v299[4];
-    _QWORD* v300;
-  } v299_;
-  struct {
-    _QWORD v301[4];
-    _QWORD* v302;
-    char gap4216_[8];
-    __int64 v303;
-  } v301_;
-  struct {
-    _QWORD v304[4];
-    _QWORD* v305;
-  } v304_;
-  struct {
-    _QWORD v306[4];
-    _QWORD* v307;
-    char gap4328_[8];
-    __int64 v308;
-  } v306_;
-  struct {
-    _QWORD v309[4];
-    _QWORD* v310;
-  } v309_;
-  struct {
-    _QWORD v311[4];
-    _QWORD* v312;
-    char gap4440_[8];
-    __int64 v313;
-  } v311_;
-  struct {
-    _QWORD v314[4];
-    _QWORD* v315;
-  } v314_;
-  struct {
-    _QWORD v316[4];
-    _QWORD* v317;
-    char gap4552_[8];
-    __int64 v318;
-  } v316_;
-  struct {
-    _QWORD v319[4];
-    _QWORD v320[2];
-  } v319_;
-  struct {
-    _QWORD v321[4];
-    _QWORD v322[4];
-  } v321_;
-  _DWORD v323[4];
-  _QWORD v324[6];
-  struct {
-    _QWORD v325[8];
-    int v326;
-  } v325_;
-  _QWORD v327[6];
-  struct {
-    _QWORD v328[8];
-    int v329;
-  } v328_;
-  _QWORD v330[6];
-  struct {
-    _QWORD v331[8];
-    int v332;
-  } v331_;
-  _QWORD v333[6];
-  struct {
-    _QWORD v334[8];
-    int v335;
-  } v334_;
-  _QWORD v336[6];
-  struct {
-    _QWORD v337[8];
-    int v338;
-  } v337_;
-  _QWORD v339[6];
-  struct {
-    _QWORD v340[8];
-    int v341;
-  } v340_;
-  _QWORD v342[6];
-  struct {
-    _QWORD v343[8];
-    int v344;
-  } v343_;
-  _QWORD v345[6];
-  struct {
-    _QWORD v346[8];
-    int v347;
-  } v346_;
-  _QWORD v348[6];
-  struct {
-    _QWORD v349[8];
-    int v350;
-  } v349_;
-  _QWORD v351[6];
-  struct {
-    _QWORD v352[8];
-    int v353;
-  } v352_;
-  _QWORD v354[6];
-  struct {
-    _QWORD v355[8];
-    int v356;
-  } v355_;
-  _QWORD v357[6];
-  struct {
-    _QWORD v358[8];
-    int v359;
-  } v358_;
-  _QWORD v360[6];
-  struct {
-    _QWORD v361[8];
-    int v362;
-  } v361_;
-  _QWORD v363[6];
-  struct {
-    _QWORD v364[8];
-    int v365;
-  } v364_;
-  _QWORD v366[6];
-  struct {
-    _QWORD v367[8];
-    int v368;
-  } v367_;
-  _QWORD v369[6];
-  struct {
-    _QWORD v370[8];
-    int v371;
-  } v370_;
-  _QWORD v372[6];
-  struct {
-    _QWORD v373[8];
-    int v374;
-  } v373_;
-  _QWORD v375[6];
-  struct {
-    _QWORD v376[8];
-    int v377;
-  } v376_;
-  _QWORD v378[6];
-  struct {
-    _QWORD v379[8];
-    int v380;
-  } v379_;
-  _QWORD v381[6];
-  struct {
-    _QWORD v382[8];
-    int v383;
-  } v382_;
-  _QWORD v384[6];
-  struct {
-    _QWORD v385[8];
-    int v386;
-  } v385_;
-  _QWORD v387[6];
-  struct {
-    _QWORD v388[8];
-    int v389;
-  } v388_;
-  _QWORD v390[6];
-  struct {
-    _QWORD v391[8];
-    int v392;
-  } v391_;
-  _QWORD v393[6];
-  struct {
-    _QWORD v394[8];
-    int v395;
-  } v394_;
-  _QWORD v396[6];
-  struct {
-    _QWORD v397[8];
-    int v398;
-  } v397_;
-  _QWORD v399[6];
-  struct {
-    _QWORD v400[8];
-    int v401;
-  } v400_;
-  _QWORD v402[6];
-  struct {
-    _QWORD v403[8];
-    int v404;
-  } v403_;
-  _QWORD v405[6];
-  struct {
-    _QWORD v406[8];
-    int v407;
-  } v406_;
-  _QWORD v408[6];
-  struct {
-    _QWORD v409[8];
-    int v410;
-  } v409_;
-  _QWORD v411[6];
-  struct {
-    _QWORD v412[8];
-    int v413;
-  } v412_;
-  _QWORD v414[6];
-  struct {
-    _QWORD v415[8];
-    int v416;
-  } v415_;
-  _QWORD v417[6];
-  struct {
-    _QWORD v418[8];
-    int v419;
-  } v418_;
-  _QWORD v420[6];
-  struct {
-    _QWORD v421[8];
-    int v422;
-  } v421_;
-  _QWORD v423[6];
-  struct {
-    _QWORD v424[8];
-    int v425;
-  } v424_;
-  _QWORD v426[6];
-  struct {
-    _QWORD v427[8];
-    int v428;
-  } v427_;
-  _QWORD v429[6];
-  struct {
-    _QWORD v430[8];
-    int v431;
-  } v430_;
-  _QWORD v432[6];
-  struct {
-    _QWORD v433[8];
-    int v434;
-  } v433_;
-  _QWORD v435[6];
-  struct {
-    _QWORD v436[8];
-    int v437;
-  } v436_;
-  _QWORD v438[6];
-  _QWORD v439[10];
+  // The original keeps every local below in one frame, and the code
+  // walks some of them as one table, so each stays at its offset.
+  _BYTE frame_[0x25e0] __attribute__((aligned(16)));
+
+#define v129 ((_QWORD*)(frame_ + 0x140))
+#define v130 (*(_QWORD**)(frame_ + 0x160))
+#define v131 ((_QWORD*)(frame_ + 0x170))
+#define v132 (*(_QWORD**)(frame_ + 0x190))
+#define v133 (*(__int64*)(frame_ + 0x1a0))
+#define v134 ((_QWORD*)(frame_ + 0x1b0))
+#define v135 (*(_QWORD**)(frame_ + 0x1d0))
+#define v136 ((_QWORD*)(frame_ + 0x1e0))
+#define v137 (*(_QWORD**)(frame_ + 0x200))
+#define v138 (*(__int64*)(frame_ + 0x210))
+#define v139 ((_QWORD*)(frame_ + 0x220))
+#define v140 (*(_QWORD**)(frame_ + 0x240))
+#define v141 ((_QWORD*)(frame_ + 0x250))
+#define v142 (*(_QWORD**)(frame_ + 0x270))
+#define v143 (*(__int64*)(frame_ + 0x280))
+#define v144 ((_QWORD*)(frame_ + 0x290))
+#define v145 (*(_QWORD**)(frame_ + 0x2b0))
+#define v146 ((_QWORD*)(frame_ + 0x2c0))
+#define v147 (*(_QWORD**)(frame_ + 0x2e0))
+#define v148 (*(__int64*)(frame_ + 0x2f0))
+#define v149 ((_QWORD*)(frame_ + 0x300))
+#define v150 (*(_QWORD**)(frame_ + 0x320))
+#define v151 ((_QWORD*)(frame_ + 0x330))
+#define v152 (*(_QWORD**)(frame_ + 0x350))
+#define v153 (*(__int64*)(frame_ + 0x360))
+#define v154 ((_QWORD*)(frame_ + 0x370))
+#define v155 (*(_QWORD**)(frame_ + 0x390))
+#define v156 ((_QWORD*)(frame_ + 0x3a0))
+#define v157 (*(_QWORD**)(frame_ + 0x3c0))
+#define v158 (*(__int64*)(frame_ + 0x3d0))
+#define v159 ((_QWORD*)(frame_ + 0x3e0))
+#define v160 (*(_QWORD**)(frame_ + 0x400))
+#define v161 ((_QWORD*)(frame_ + 0x410))
+#define v162 (*(_QWORD**)(frame_ + 0x430))
+#define v163 (*(__int64*)(frame_ + 0x440))
+#define v164 ((_QWORD*)(frame_ + 0x450))
+#define v165 (*(_QWORD**)(frame_ + 0x470))
+#define v166 ((_QWORD*)(frame_ + 0x480))
+#define v167 (*(_QWORD**)(frame_ + 0x4a0))
+#define v168 (*(__int64*)(frame_ + 0x4b0))
+#define v169 ((_QWORD*)(frame_ + 0x4c0))
+#define v170 (*(_QWORD**)(frame_ + 0x4e0))
+#define v171 ((_QWORD*)(frame_ + 0x4f0))
+#define v172 (*(_QWORD**)(frame_ + 0x510))
+#define v173 (*(__int64*)(frame_ + 0x520))
+#define v174 ((_QWORD*)(frame_ + 0x530))
+#define v175 (*(_QWORD**)(frame_ + 0x550))
+#define v176 ((_QWORD*)(frame_ + 0x560))
+#define v177 (*(_QWORD**)(frame_ + 0x580))
+#define v178 (*(__int64*)(frame_ + 0x590))
+#define v179 ((_QWORD*)(frame_ + 0x5a0))
+#define v180 (*(_QWORD**)(frame_ + 0x5c0))
+#define v181 ((_QWORD*)(frame_ + 0x5d0))
+#define v182 (*(_QWORD**)(frame_ + 0x5f0))
+#define v183 (*(__int64*)(frame_ + 0x600))
+#define v184 ((_QWORD*)(frame_ + 0x610))
+#define v185 (*(_QWORD**)(frame_ + 0x630))
+#define v186 ((_QWORD*)(frame_ + 0x640))
+#define v187 (*(_QWORD**)(frame_ + 0x660))
+#define v188 (*(__int64*)(frame_ + 0x670))
+#define v189 ((_QWORD*)(frame_ + 0x680))
+#define v190 (*(_QWORD**)(frame_ + 0x6a0))
+#define v191 ((_QWORD*)(frame_ + 0x6b0))
+#define v192 (*(_QWORD**)(frame_ + 0x6d0))
+#define v193 (*(__int64*)(frame_ + 0x6e0))
+#define v194 ((_QWORD*)(frame_ + 0x6f0))
+#define v195 (*(_QWORD**)(frame_ + 0x710))
+#define v196 ((_QWORD*)(frame_ + 0x720))
+#define v197 (*(_QWORD**)(frame_ + 0x740))
+#define v198 (*(__int64*)(frame_ + 0x750))
+#define v199 ((_QWORD*)(frame_ + 0x760))
+#define v200 (*(_QWORD**)(frame_ + 0x780))
+#define v201 ((_QWORD*)(frame_ + 0x790))
+#define v202 (*(_QWORD**)(frame_ + 0x7b0))
+#define v203 (*(__int64*)(frame_ + 0x7c0))
+#define v204 ((_QWORD*)(frame_ + 0x7d0))
+#define v205 (*(_QWORD**)(frame_ + 0x7f0))
+#define v206 ((_QWORD*)(frame_ + 0x800))
+#define v207 (*(_QWORD**)(frame_ + 0x820))
+#define v208 (*(__int64*)(frame_ + 0x830))
+#define v209 ((_QWORD*)(frame_ + 0x840))
+#define v210 (*(_QWORD**)(frame_ + 0x860))
+#define v211 ((_QWORD*)(frame_ + 0x870))
+#define v212 (*(_QWORD**)(frame_ + 0x890))
+#define v213 (*(__int64*)(frame_ + 0x8a0))
+#define v214 ((_QWORD*)(frame_ + 0x8b0))
+#define v215 (*(_QWORD**)(frame_ + 0x8d0))
+#define v216 ((_QWORD*)(frame_ + 0x8e0))
+#define v217 (*(_QWORD**)(frame_ + 0x900))
+#define v218 (*(__int64*)(frame_ + 0x910))
+#define v219 ((_QWORD*)(frame_ + 0x920))
+#define v220 (*(_QWORD**)(frame_ + 0x940))
+#define v221 ((_QWORD*)(frame_ + 0x950))
+#define v222 (*(_QWORD**)(frame_ + 0x970))
+#define v223 (*(__int64*)(frame_ + 0x980))
+#define v224 ((_QWORD*)(frame_ + 0x990))
+#define v225 (*(_QWORD**)(frame_ + 0x9b0))
+#define v226 ((_QWORD*)(frame_ + 0x9c0))
+#define v227 (*(_QWORD**)(frame_ + 0x9e0))
+#define v228 (*(__int64*)(frame_ + 0x9f0))
+#define v229 ((_QWORD*)(frame_ + 0xa00))
+#define v230 (*(_QWORD**)(frame_ + 0xa20))
+#define v231 ((_QWORD*)(frame_ + 0xa30))
+#define v232 (*(_QWORD**)(frame_ + 0xa50))
+#define v233 (*(__int64*)(frame_ + 0xa60))
+#define v234 ((_QWORD*)(frame_ + 0xa70))
+#define v235 (*(_QWORD**)(frame_ + 0xa90))
+#define v236 ((_QWORD*)(frame_ + 0xaa0))
+#define v237 (*(_QWORD**)(frame_ + 0xac0))
+#define v238 (*(__int64*)(frame_ + 0xad0))
+#define v239 ((_QWORD*)(frame_ + 0xae0))
+#define v240 (*(_QWORD**)(frame_ + 0xb00))
+#define v241 ((_QWORD*)(frame_ + 0xb10))
+#define v242 (*(_QWORD**)(frame_ + 0xb30))
+#define v243 (*(__int64*)(frame_ + 0xb40))
+#define v244 ((_QWORD*)(frame_ + 0xb50))
+#define v245 (*(_QWORD**)(frame_ + 0xb70))
+#define v246 ((_QWORD*)(frame_ + 0xb80))
+#define v247 (*(_QWORD**)(frame_ + 0xba0))
+#define v248 (*(__int64*)(frame_ + 0xbb0))
+#define v249 ((_QWORD*)(frame_ + 0xbc0))
+#define v250 (*(_QWORD**)(frame_ + 0xbe0))
+#define v251 ((_QWORD*)(frame_ + 0xbf0))
+#define v252 (*(_QWORD**)(frame_ + 0xc10))
+#define v253 (*(__int64*)(frame_ + 0xc20))
+#define v254 ((_QWORD*)(frame_ + 0xc30))
+#define v255 (*(_QWORD**)(frame_ + 0xc50))
+#define v256 ((_QWORD*)(frame_ + 0xc60))
+#define v257 (*(_QWORD**)(frame_ + 0xc80))
+#define v258 (*(__int64*)(frame_ + 0xc90))
+#define v259 ((_QWORD*)(frame_ + 0xca0))
+#define v260 (*(_QWORD**)(frame_ + 0xcc0))
+#define v261 ((_QWORD*)(frame_ + 0xcd0))
+#define v262 (*(_QWORD**)(frame_ + 0xcf0))
+#define v263 (*(__int64*)(frame_ + 0xd00))
+#define v264 ((_QWORD*)(frame_ + 0xd10))
+#define v265 (*(_QWORD**)(frame_ + 0xd30))
+#define v266 ((_QWORD*)(frame_ + 0xd40))
+#define v267 (*(_QWORD**)(frame_ + 0xd60))
+#define v268 (*(__int64*)(frame_ + 0xd70))
+#define v269 ((_QWORD*)(frame_ + 0xd80))
+#define v270 (*(_QWORD**)(frame_ + 0xda0))
+#define v271 ((_QWORD*)(frame_ + 0xdb0))
+#define v272 (*(_QWORD**)(frame_ + 0xdd0))
+#define v273 (*(__int64*)(frame_ + 0xde0))
+#define v274 ((_QWORD*)(frame_ + 0xdf0))
+#define v275 (*(_QWORD**)(frame_ + 0xe10))
+#define v276 ((_QWORD*)(frame_ + 0xe20))
+#define v277 (*(_QWORD**)(frame_ + 0xe40))
+#define v278 (*(__int64*)(frame_ + 0xe50))
+#define v279 ((_QWORD*)(frame_ + 0xe60))
+#define v280 (*(_QWORD**)(frame_ + 0xe80))
+#define v281 ((_QWORD*)(frame_ + 0xe90))
+#define v282 (*(_QWORD**)(frame_ + 0xeb0))
+#define v283 (*(__int64*)(frame_ + 0xec0))
+#define v284 ((_QWORD*)(frame_ + 0xed0))
+#define v285 (*(_QWORD**)(frame_ + 0xef0))
+#define v286 ((_QWORD*)(frame_ + 0xf00))
+#define v287 (*(_QWORD**)(frame_ + 0xf20))
+#define v288 (*(__int64*)(frame_ + 0xf30))
+#define v289 ((_QWORD*)(frame_ + 0xf40))
+#define v290 (*(_QWORD**)(frame_ + 0xf60))
+#define v291 ((_QWORD*)(frame_ + 0xf70))
+#define v292 (*(_QWORD**)(frame_ + 0xf90))
+#define v293 (*(__int64*)(frame_ + 0xfa0))
+#define v294 ((_QWORD*)(frame_ + 0xfb0))
+#define v295 (*(_QWORD**)(frame_ + 0xfd0))
+#define v296 ((_QWORD*)(frame_ + 0xfe0))
+#define v297 (*(_QWORD**)(frame_ + 0x1000))
+#define v298 (*(__int64*)(frame_ + 0x1010))
+#define v299 ((_QWORD*)(frame_ + 0x1020))
+#define v300 (*(_QWORD**)(frame_ + 0x1040))
+#define v301 ((_QWORD*)(frame_ + 0x1050))
+#define v302 (*(_QWORD**)(frame_ + 0x1070))
+#define v303 (*(__int64*)(frame_ + 0x1080))
+#define v304 ((_QWORD*)(frame_ + 0x1090))
+#define v305 (*(_QWORD**)(frame_ + 0x10b0))
+#define v306 ((_QWORD*)(frame_ + 0x10c0))
+#define v307 (*(_QWORD**)(frame_ + 0x10e0))
+#define v308 (*(__int64*)(frame_ + 0x10f0))
+#define v309 ((_QWORD*)(frame_ + 0x1100))
+#define v310 (*(_QWORD**)(frame_ + 0x1120))
+#define v311 ((_QWORD*)(frame_ + 0x1130))
+#define v312 (*(_QWORD**)(frame_ + 0x1150))
+#define v313 (*(__int64*)(frame_ + 0x1160))
+#define v314 ((_QWORD*)(frame_ + 0x1170))
+#define v315 (*(_QWORD**)(frame_ + 0x1190))
+#define v316 ((_QWORD*)(frame_ + 0x11a0))
+#define v317 (*(_QWORD**)(frame_ + 0x11c0))
+#define v318 (*(__int64*)(frame_ + 0x11d0))
+#define v319 ((_QWORD*)(frame_ + 0x11e0))
+#define v320 ((_QWORD*)(frame_ + 0x1200))
+#define v321 ((_QWORD*)(frame_ + 0x1210))
+#define v322 ((_QWORD*)(frame_ + 0x1230))
+#define v323 ((_DWORD*)(frame_ + 0x1250))
+#define v324 ((_QWORD*)(frame_ + 0x1260))
+#define v325 ((_QWORD*)(frame_ + 0x1290))
+#define v326 (*(int*)(frame_ + 0x12d0))
+#define v327 ((_QWORD*)(frame_ + 0x12e0))
+#define v328 ((_QWORD*)(frame_ + 0x1310))
+#define v329 (*(int*)(frame_ + 0x1350))
+#define v330 ((_QWORD*)(frame_ + 0x1360))
+#define v331 ((_QWORD*)(frame_ + 0x1390))
+#define v332 (*(int*)(frame_ + 0x13d0))
+#define v333 ((_QWORD*)(frame_ + 0x13e0))
+#define v334 ((_QWORD*)(frame_ + 0x1410))
+#define v335 (*(int*)(frame_ + 0x1450))
+#define v336 ((_QWORD*)(frame_ + 0x1460))
+#define v337 ((_QWORD*)(frame_ + 0x1490))
+#define v338 (*(int*)(frame_ + 0x14d0))
+#define v339 ((_QWORD*)(frame_ + 0x14e0))
+#define v340 ((_QWORD*)(frame_ + 0x1510))
+#define v341 (*(int*)(frame_ + 0x1550))
+#define v342 ((_QWORD*)(frame_ + 0x1560))
+#define v343 ((_QWORD*)(frame_ + 0x1590))
+#define v344 (*(int*)(frame_ + 0x15d0))
+#define v345 ((_QWORD*)(frame_ + 0x15e0))
+#define v346 ((_QWORD*)(frame_ + 0x1610))
+#define v347 (*(int*)(frame_ + 0x1650))
+#define v348 ((_QWORD*)(frame_ + 0x1660))
+#define v349 ((_QWORD*)(frame_ + 0x1690))
+#define v350 (*(int*)(frame_ + 0x16d0))
+#define v351 ((_QWORD*)(frame_ + 0x16e0))
+#define v352 ((_QWORD*)(frame_ + 0x1710))
+#define v353 (*(int*)(frame_ + 0x1750))
+#define v354 ((_QWORD*)(frame_ + 0x1760))
+#define v355 ((_QWORD*)(frame_ + 0x1790))
+#define v356 (*(int*)(frame_ + 0x17d0))
+#define v357 ((_QWORD*)(frame_ + 0x17e0))
+#define v358 ((_QWORD*)(frame_ + 0x1810))
+#define v359 (*(int*)(frame_ + 0x1850))
+#define v360 ((_QWORD*)(frame_ + 0x1860))
+#define v361 ((_QWORD*)(frame_ + 0x1890))
+#define v362 (*(int*)(frame_ + 0x18d0))
+#define v363 ((_QWORD*)(frame_ + 0x18e0))
+#define v364 ((_QWORD*)(frame_ + 0x1910))
+#define v365 (*(int*)(frame_ + 0x1950))
+#define v366 ((_QWORD*)(frame_ + 0x1960))
+#define v367 ((_QWORD*)(frame_ + 0x1990))
+#define v368 (*(int*)(frame_ + 0x19d0))
+#define v369 ((_QWORD*)(frame_ + 0x19e0))
+#define v370 ((_QWORD*)(frame_ + 0x1a10))
+#define v371 (*(int*)(frame_ + 0x1a50))
+#define v372 ((_QWORD*)(frame_ + 0x1a60))
+#define v373 ((_QWORD*)(frame_ + 0x1a90))
+#define v374 (*(int*)(frame_ + 0x1ad0))
+#define v375 ((_QWORD*)(frame_ + 0x1ae0))
+#define v376 ((_QWORD*)(frame_ + 0x1b10))
+#define v377 (*(int*)(frame_ + 0x1b50))
+#define v378 ((_QWORD*)(frame_ + 0x1b60))
+#define v379 ((_QWORD*)(frame_ + 0x1b90))
+#define v380 (*(int*)(frame_ + 0x1bd0))
+#define v381 ((_QWORD*)(frame_ + 0x1be0))
+#define v382 ((_QWORD*)(frame_ + 0x1c10))
+#define v383 (*(int*)(frame_ + 0x1c50))
+#define v384 ((_QWORD*)(frame_ + 0x1c60))
+#define v385 ((_QWORD*)(frame_ + 0x1c90))
+#define v386 (*(int*)(frame_ + 0x1cd0))
+#define v387 ((_QWORD*)(frame_ + 0x1ce0))
+#define v388 ((_QWORD*)(frame_ + 0x1d10))
+#define v389 (*(int*)(frame_ + 0x1d50))
+#define v390 ((_QWORD*)(frame_ + 0x1d60))
+#define v391 ((_QWORD*)(frame_ + 0x1d90))
+#define v392 (*(int*)(frame_ + 0x1dd0))
+#define v393 ((_QWORD*)(frame_ + 0x1de0))
+#define v394 ((_QWORD*)(frame_ + 0x1e10))
+#define v395 (*(int*)(frame_ + 0x1e50))
+#define v396 ((_QWORD*)(frame_ + 0x1e60))
+#define v397 ((_QWORD*)(frame_ + 0x1e90))
+#define v398 (*(int*)(frame_ + 0x1ed0))
+#define v399 ((_QWORD*)(frame_ + 0x1ee0))
+#define v400 ((_QWORD*)(frame_ + 0x1f10))
+#define v401 (*(int*)(frame_ + 0x1f50))
+#define v402 ((_QWORD*)(frame_ + 0x1f60))
+#define v403 ((_QWORD*)(frame_ + 0x1f90))
+#define v404 (*(int*)(frame_ + 0x1fd0))
+#define v405 ((_QWORD*)(frame_ + 0x1fe0))
+#define v406 ((_QWORD*)(frame_ + 0x2010))
+#define v407 (*(int*)(frame_ + 0x2050))
+#define v408 ((_QWORD*)(frame_ + 0x2060))
+#define v409 ((_QWORD*)(frame_ + 0x2090))
+#define v410 (*(int*)(frame_ + 0x20d0))
+#define v411 ((_QWORD*)(frame_ + 0x20e0))
+#define v412 ((_QWORD*)(frame_ + 0x2110))
+#define v413 (*(int*)(frame_ + 0x2150))
+#define v414 ((_QWORD*)(frame_ + 0x2160))
+#define v415 ((_QWORD*)(frame_ + 0x2190))
+#define v416 (*(int*)(frame_ + 0x21d0))
+#define v417 ((_QWORD*)(frame_ + 0x21e0))
+#define v418 ((_QWORD*)(frame_ + 0x2210))
+#define v419 (*(int*)(frame_ + 0x2250))
+#define v420 ((_QWORD*)(frame_ + 0x2260))
+#define v421 ((_QWORD*)(frame_ + 0x2290))
+#define v422 (*(int*)(frame_ + 0x22d0))
+#define v423 ((_QWORD*)(frame_ + 0x22e0))
+#define v424 ((_QWORD*)(frame_ + 0x2310))
+#define v425 (*(int*)(frame_ + 0x2350))
+#define v426 ((_QWORD*)(frame_ + 0x2360))
+#define v427 ((_QWORD*)(frame_ + 0x2390))
+#define v428 (*(int*)(frame_ + 0x23d0))
+#define v429 ((_QWORD*)(frame_ + 0x23e0))
+#define v430 ((_QWORD*)(frame_ + 0x2410))
+#define v431 (*(int*)(frame_ + 0x2450))
+#define v432 ((_QWORD*)(frame_ + 0x2460))
+#define v433 ((_QWORD*)(frame_ + 0x2490))
+#define v434 (*(int*)(frame_ + 0x24d0))
+#define v435 ((_QWORD*)(frame_ + 0x24e0))
+#define v436 ((_QWORD*)(frame_ + 0x2510))
+#define v437 (*(int*)(frame_ + 0x2550))
+#define v438 ((_QWORD*)(frame_ + 0x2560))
+#define v439 ((_QWORD*)(frame_ + 0x2590))
 
   v0 = 0;
-  v319_.v319[1] = GameRoutine_181b5b0;
+  v319[1] = GameRoutine_181b5b0;
   v324[1] = GameRoutine_181b5b0;
-  v314_.v314[1] = GameRoutine_181b6b0;
+  v314[1] = GameRoutine_181b6b0;
   v327[1] = GameRoutine_181b6b0;
-  v319_.v319[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v321_.v321[0] = GameData_20df5b8;
+  v319[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v321[0] = GameData_20df5b8;
   v324[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v325_.v325[0] = GameData_20df5b8;
-  v314_.v314[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v316_.v316[0] = GameData_20df5b8;
-  v316_.v316[1] = GameRoutine_181b750;
+  v325[0] = GameData_20df5b8;
+  v314[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v316[0] = GameData_20df5b8;
+  v316[1] = GameRoutine_181b750;
   v327[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v328_.v328[0] = GameData_20df5b8;
-  v328_.v328[1] = GameRoutine_181b750;
-  v325_.v325[4] = v325_.v325;
+  v328[0] = GameData_20df5b8;
+  v328[1] = GameRoutine_181b750;
+  v325[4] = v325;
   v327[4] = v327;
-  v328_.v328[4] = v328_.v328;
+  v328[4] = v328;
   v324[4] = v324;
-  v314_.v315 = v314_.v314;
-  v325_.v326 = 2;
-  v309_.v309[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v309_.v310 = v309_.v309;
-  v311_.v311[0] = GameData_20df5b8;
-  v309_.v309[1] = Signal_Shoot_Destructor_ptr[0];
-  v328_.v329 = 3;
+  v315 = v314;
+  v326 = 2;
+  v309[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v310 = v309;
+  v311[0] = GameData_20df5b8;
+  v309[1] = Signal_Shoot_Destructor_ptr[0];
+  v329 = 3;
   v330[0] = game_ProcInst_Unknown04_1820750_ptr;
   v330[1] = Signal_Shoot_Destructor_ptr[0];
-  v331_.v331[0] = GameData_20df5b8;
+  v331[0] = GameData_20df5b8;
   v330[4] = v330;
-  v311_.v311[1] = Signal_Shoot_Unknown5_ptr[0];
-  v331_.v331[4] = v331_.v331;
-  v331_.v331[1] = Signal_Shoot_Unknown5_ptr[0];
-  v304_.v304[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v306_.v306[0] = GameData_20df5b8;
-  v304_.v305 = v304_.v304;
-  v304_.v304[1] = Signal_Shoot_DeletingDestructor_ptr[0];
+  v311[1] = Signal_Shoot_Unknown5_ptr[0];
+  v331[4] = v331;
+  v331[1] = Signal_Shoot_Unknown5_ptr[0];
+  v304[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v306[0] = GameData_20df5b8;
+  v305 = v304;
+  v304[1] = Signal_Shoot_DeletingDestructor_ptr[0];
   v333[1] = Signal_Shoot_DeletingDestructor_ptr[0];
-  v331_.v332 = 4;
+  v332 = 4;
   v333[0] = game_ProcInst_Unknown04_1820750_ptr;
   v333[4] = v333;
-  v334_.v334[0] = GameData_20df5b8;
-  v334_.v334[4] = v334_.v334;
-  v306_.v306[1] = Signal_Shoot_Unknown6_ptr[0];
-  v334_.v334[1] = Signal_Shoot_Unknown6_ptr[0];
-  v299_.v299[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v301_.v301[0] = GameData_20df5b8;
-  v299_.v300 = v299_.v299;
-  v299_.v299[1] = Signal_Shoot_Unknown2_ptr[0];
+  v334[0] = GameData_20df5b8;
+  v334[4] = v334;
+  v306[1] = Signal_Shoot_Unknown6_ptr[0];
+  v334[1] = Signal_Shoot_Unknown6_ptr[0];
+  v299[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v301[0] = GameData_20df5b8;
+  v300 = v299;
+  v299[1] = Signal_Shoot_Unknown2_ptr[0];
   v336[1] = Signal_Shoot_Unknown2_ptr[0];
-  v334_.v335 = 5;
+  v335 = 5;
   v336[4] = v336;
   v336[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v337_.v337[0] = GameData_20df5b8;
-  v337_.v337[4] = v337_.v337;
-  v301_.v301[1] = Signal_Shoot_Unknown7_ptr[0];
-  v337_.v337[1] = Signal_Shoot_Unknown7_ptr[0];
-  v337_.v338 = 6;
-  v346_.v347 = 9;
-  v294_.v294[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v296_.v296[0] = GameData_20df5b8;
+  v337[0] = GameData_20df5b8;
+  v337[4] = v337;
+  v301[1] = Signal_Shoot_Unknown7_ptr[0];
+  v337[1] = Signal_Shoot_Unknown7_ptr[0];
+  v338 = 6;
+  v347 = 9;
+  v294[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v296[0] = GameData_20df5b8;
   v339[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v340_.v340[0] = GameData_20df5b8;
+  v340[0] = GameData_20df5b8;
   v339[4] = v339;
   v348[4] = v348;
-  v279_.v280 = v279_.v279;
-  v281_.v281[0] = GameData_20df8d8;
-  v349_.v349[0] = GameData_20df8d8;
-  v294_.v294[1] = Signal_Shoot_Unknown3_ptr[0];
+  v280 = v279;
+  v281[0] = GameData_20df8d8;
+  v349[0] = GameData_20df8d8;
+  v294[1] = Signal_Shoot_Unknown3_ptr[0];
   v339[1] = Signal_Shoot_Unknown3_ptr[0];
-  v340_.v340[4] = v340_.v340;
-  v340_.v341 = 7;
+  v340[4] = v340;
+  v341 = 7;
   v342[4] = v342;
-  v343_.v343[4] = v343_.v343;
-  v343_.v344 = 8;
+  v343[4] = v343;
+  v344 = 8;
   v345[4] = v345;
-  v346_.v346[4] = v346_.v346;
-  v279_.v279[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v346[4] = v346;
+  v279[0] = game_ProcInst_Unknown04_1820750_ptr;
   v348[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v349_.v349[4] = v349_.v349;
-  v274_.v274[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v349[4] = v349;
+  v274[0] = game_ProcInst_Unknown04_1820750_ptr;
   v351[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v264_.v264[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v264[0] = game_ProcInst_Unknown04_1820750_ptr;
   v357[0] = game_ProcInst_Unknown04_1820750_ptr;
   v351[4] = v351;
-  v276_.v276[0] = GameData_20df5b8;
-  v352_.v352[0] = GameData_20df5b8;
-  v266_.v266[0] = GameData_20df5b8;
-  v358_.v358[0] = GameData_20df5b8;
-  v251_.v253 = 4;
-  v367_.v367[6] = 4;
-  v246_.v248 = 4;
-  v370_.v370[6] = 4;
-  v196_.v198 = 10;
-  v186_.v188 = 2;
-  v171_.v173 = 2;
-  v166_.v168 = 2;
-  v191_.v193 = 10;
-  v176_.v178 = 5;
-  v181_.v183 = 10;
-  v161_.v163 = 1;
-  v156_.v158 = 1;
-  v261_.v263 = 1;
-  v361_.v361[6] = 1;
-  v256_.v258 = 10;
-  v364_.v364[6] = 10;
-  v358_.v358[6] = 1;
-  v266_.v268 = 1;
-  v355_.v355[6] = 1;
-  v271_.v273 = 1;
-  v358_.v358[4] = v358_.v358;
-  v355_.v356 = 12;
-  v259_.v260 = v259_.v259;
-  v370_.v371 = 17;
-  v415_.v416 = 32;
-  v409_.v410 = 30;
-  v259_.v259[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v276[0] = GameData_20df5b8;
+  v352[0] = GameData_20df5b8;
+  v266[0] = GameData_20df5b8;
+  v358[0] = GameData_20df5b8;
+  v253 = 4;
+  v367[6] = 4;
+  v248 = 4;
+  v370[6] = 4;
+  v198 = 10;
+  v188 = 2;
+  v173 = 2;
+  v168 = 2;
+  v193 = 10;
+  v178 = 5;
+  v183 = 10;
+  v163 = 1;
+  v158 = 1;
+  v263 = 1;
+  v361[6] = 1;
+  v258 = 10;
+  v364[6] = 10;
+  v358[6] = 1;
+  v268 = 1;
+  v355[6] = 1;
+  v273 = 1;
+  v358[4] = v358;
+  v356 = 12;
+  v260 = v259;
+  v371 = 17;
+  v416 = 32;
+  v410 = 30;
+  v259[0] = game_ProcInst_Unknown04_1820750_ptr;
   v360[0] = game_ProcInst_Unknown04_1820750_ptr;
   v357[4] = v357;
   v372[4] = v372;
   v417[4] = v417;
   v411[4] = v411;
-  v361_.v361[4] = v361_.v361;
-  v261_.v261[0] = GameData_20dfad8;
-  v361_.v361[0] = GameData_20dfad8;
-  v373_.v374 = 18;
-  v166_.v166[0] = GameData_20e0dd8;
-  v418_.v418[0] = GameData_20e0dd8;
-  v412_.v412[4] = v412_.v412;
-  v261_.v262 = v261_.v261;
-  v254_.v254[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v361[4] = v361;
+  v261[0] = GameData_20dfad8;
+  v361[0] = GameData_20dfad8;
+  v374 = 18;
+  v166[0] = GameData_20e0dd8;
+  v418[0] = GameData_20e0dd8;
+  v412[4] = v412;
+  v262 = v261;
+  v254[0] = game_ProcInst_Unknown04_1820750_ptr;
   v363[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v274_.v274[1] = Signal_Shoot_Unknown4_ptr[0];
+  v274[1] = Signal_Shoot_Unknown4_ptr[0];
   v351[1] = Signal_Shoot_Unknown4_ptr[0];
-  v254_.v255 = v254_.v254;
+  v255 = v254;
   v375[4] = v375;
-  v364_.v364[4] = v364_.v364;
-  v352_.v352[4] = v352_.v352;
-  v376_.v377 = 19;
-  v249_.v249[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v364[4] = v364;
+  v352[4] = v352;
+  v377 = 19;
+  v249[0] = game_ProcInst_Unknown04_1820750_ptr;
   v366[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v352_.v353 = 11;
+  v353 = 11;
   v378[4] = v378;
-  v367_.v367[4] = v367_.v367;
+  v367[4] = v367;
   v354[4] = v354;
-  v379_.v380 = 20;
-  v418_.v418[6] = 2;
-  v412_.v412[6] = 5;
-  v244_.v244[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v380 = 20;
+  v418[6] = 2;
+  v412[6] = 5;
+  v244[0] = game_ProcInst_Unknown04_1820750_ptr;
   v369[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v355_.v355[4] = v355_.v355;
+  v355[4] = v355;
   v381[4] = v381;
-  v418_.v419 = 33;
-  v370_.v370[4] = v370_.v370;
-  v264_.v264[1] = GameRoutine_181b7b0;
+  v419 = 33;
+  v370[4] = v370;
+  v264[1] = GameRoutine_181b7b0;
   v357[1] = GameRoutine_181b7b0;
-  v382_.v383 = 21;
-  v169_.v169[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v383 = 21;
+  v169[0] = game_ProcInst_Unknown04_1820750_ptr;
   v414[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v415_.v415[4] = v415_.v415;
-  v239_.v239[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v415[4] = v415;
+  v239[0] = game_ProcInst_Unknown04_1820750_ptr;
   v372[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v358_.v359 = 13;
+  v359 = 13;
   v384[4] = v384;
   v420[4] = v420;
-  v373_.v373[4] = v373_.v373;
+  v373[4] = v373;
   v360[4] = v360;
-  v385_.v386 = 22;
-  v159_.v159[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v386 = 22;
+  v159[0] = game_ProcInst_Unknown04_1820750_ptr;
   v420[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v234_.v234[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v234[0] = game_ProcInst_Unknown04_1820750_ptr;
   v375[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v256_.v257 = v256_.v256;
-  v256_.v256[0] = GameData_20dfbd8;
-  v364_.v364[0] = GameData_20dfbd8;
+  v257 = v256;
+  v256[0] = GameData_20dfbd8;
+  v364[0] = GameData_20dfbd8;
   v387[4] = v387;
-  v376_.v376[4] = v376_.v376;
-  v361_.v362 = 14;
-  v249_.v250 = v249_.v249;
-  v388_.v389 = 23;
-  v421_.v421[4] = v421_.v421;
-  v415_.v415[6] = 2;
-  v229_.v229[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v376[4] = v376;
+  v362 = 14;
+  v250 = v249;
+  v389 = 23;
+  v421[4] = v421;
+  v415[6] = 2;
+  v229[0] = game_ProcInst_Unknown04_1820750_ptr;
   v378[0] = game_ProcInst_Unknown04_1820750_ptr;
   v363[4] = v363;
   v390[4] = v390;
-  v161_.v161[0] = GameData_20e0ed8;
-  v421_.v421[0] = GameData_20e0ed8;
-  v164_.v164[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v161[0] = GameData_20e0ed8;
+  v421[0] = GameData_20e0ed8;
+  v164[0] = game_ProcInst_Unknown04_1820750_ptr;
   v417[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v379_.v379[4] = v379_.v379;
-  v251_.v252 = v251_.v251;
-  v251_.v251[0] = GameData_20dfcd8;
-  v367_.v367[0] = GameData_20dfcd8;
-  v391_.v392 = 24;
-  v418_.v418[4] = v418_.v418;
-  v224_.v224[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v379[4] = v379;
+  v252 = v251;
+  v251[0] = GameData_20dfcd8;
+  v367[0] = GameData_20dfcd8;
+  v392 = 24;
+  v418[4] = v418;
+  v224[0] = game_ProcInst_Unknown04_1820750_ptr;
   v381[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v364_.v365 = 15;
-  v244_.v245 = v244_.v244;
+  v365 = 15;
+  v245 = v244;
   v393[4] = v393;
-  v159_.v160 = v159_.v159;
-  v382_.v382[4] = v382_.v382;
+  v160 = v159;
+  v382[4] = v382;
   v366[4] = v366;
-  v394_.v395 = 25;
-  v219_.v219[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v395 = 25;
+  v219[0] = game_ProcInst_Unknown04_1820750_ptr;
   v384[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v246_.v246[0] = GameData_20dfdd8;
-  v370_.v370[0] = GameData_20dfdd8;
-  v385_.v385[4] = v385_.v385;
-  v239_.v240 = v239_.v239;
+  v246[0] = GameData_20dfdd8;
+  v370[0] = GameData_20dfdd8;
+  v385[4] = v385;
+  v240 = v239;
   v396[4] = v396;
-  v397_.v398 = 26;
-  v246_.v247 = v246_.v246;
-  v421_.v421[6] = 1;
-  v367_.v368 = 16;
-  v421_.v422 = 34;
-  v214_.v214[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v398 = 26;
+  v247 = v246;
+  v421[6] = 1;
+  v368 = 16;
+  v422 = 34;
+  v214[0] = game_ProcInst_Unknown04_1820750_ptr;
   v387[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v241_.v241[0] = GameData_20dfed8;
-  v373_.v373[0] = GameData_20dfed8;
-  v388_.v388[4] = v388_.v388;
-  v234_.v235 = v234_.v234;
+  v241[0] = GameData_20dfed8;
+  v373[0] = GameData_20dfed8;
+  v388[4] = v388;
+  v235 = v234;
   v399[4] = v399;
-  v400_.v401 = 27;
+  v401 = 27;
   v369[4] = v369;
   v423[4] = v423;
-  v209_.v209[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v209[0] = game_ProcInst_Unknown04_1820750_ptr;
   v390[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v236_.v236[0] = GameData_20dffd8;
-  v376_.v376[0] = GameData_20dffd8;
-  v391_.v391[4] = v391_.v391;
-  v229_.v230 = v229_.v229;
+  v236[0] = GameData_20dffd8;
+  v376[0] = GameData_20dffd8;
+  v391[4] = v391;
+  v230 = v229;
   v402[4] = v402;
-  v403_.v404 = 28;
-  v358_.v358[1] = GameRoutine_181b7d0;
-  v266_.v266[1] = GameRoutine_181b7d0;
-  v424_.v425 = 35;
-  v204_.v204[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v404 = 28;
+  v358[1] = GameRoutine_181b7d0;
+  v266[1] = GameRoutine_181b7d0;
+  v425 = 35;
+  v204[0] = game_ProcInst_Unknown04_1820750_ptr;
   v393[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v231_.v231[0] = GameData_20e00d8;
-  v379_.v379[0] = GameData_20e00d8;
-  v394_.v394[4] = v394_.v394;
-  v224_.v225 = v224_.v224;
+  v231[0] = GameData_20e00d8;
+  v379[0] = GameData_20e00d8;
+  v394[4] = v394;
+  v225 = v224;
   v405[4] = v405;
-  v406_.v407 = 29;
+  v407 = 29;
   v426[4] = v426;
-  v199_.v199[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v199[0] = game_ProcInst_Unknown04_1820750_ptr;
   v396[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v226_.v226[0] = GameData_20e01d8;
-  v382_.v382[0] = GameData_20e01d8;
-  v397_.v397[4] = v397_.v397;
-  v219_.v220 = v219_.v219;
+  v226[0] = GameData_20e01d8;
+  v382[0] = GameData_20e01d8;
+  v397[4] = v397;
+  v220 = v219;
   v408[4] = v408;
   v354[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v269_.v269[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v194_.v194[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v269[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v194[0] = game_ProcInst_Unknown04_1820750_ptr;
   v399[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v221_.v221[0] = GameData_20e02d8;
-  v385_.v385[0] = GameData_20e02d8;
-  v400_.v400[4] = v400_.v400;
-  v214_.v215 = v214_.v214;
-  v424_.v424[4] = v424_.v424;
+  v221[0] = GameData_20e02d8;
+  v385[0] = GameData_20e02d8;
+  v400[4] = v400;
+  v215 = v214;
+  v424[4] = v424;
   v423[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v154_.v154[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v216_.v216[0] = GameData_20e03d8;
-  v388_.v388[0] = GameData_20e03d8;
-  v209_.v210 = v209_.v209;
-  v156_.v156[0] = GameData_20e0fd8;
-  v424_.v424[0] = GameData_20e0fd8;
-  v211_.v211[0] = GameData_20e04d8;
-  v391_.v391[0] = GameData_20e04d8;
-  v400_.v400[6] = 10;
-  v204_.v205 = v204_.v204;
-  v189_.v189[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v154[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v216[0] = GameData_20e03d8;
+  v388[0] = GameData_20e03d8;
+  v210 = v209;
+  v156[0] = GameData_20e0fd8;
+  v424[0] = GameData_20e0fd8;
+  v211[0] = GameData_20e04d8;
+  v391[0] = GameData_20e04d8;
+  v400[6] = 10;
+  v205 = v204;
+  v189[0] = game_ProcInst_Unknown04_1820750_ptr;
   v402[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v206_.v206[0] = GameData_20e05d8;
-  v394_.v394[0] = GameData_20e05d8;
-  v403_.v403[4] = v403_.v403;
-  v199_.v200 = v199_.v199;
-  v424_.v424[6] = 1;
-  v264_.v265 = v264_.v264;
-  v201_.v201[0] = GameData_20e06d8;
-  v397_.v397[0] = GameData_20e06d8;
-  v194_.v195 = v194_.v194;
-  v266_.v267 = v266_.v266;
-  v355_.v355[0] = GameData_20df9d8;
-  v271_.v271[0] = GameData_20df9d8;
-  v196_.v196[0] = GameData_20e07d8;
-  v400_.v400[0] = GameData_20e07d8;
-  v403_.v403[6] = 10;
-  v189_.v190 = v189_.v189;
-  v184_.v184[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v206[0] = GameData_20e05d8;
+  v394[0] = GameData_20e05d8;
+  v403[4] = v403;
+  v200 = v199;
+  v424[6] = 1;
+  v265 = v264;
+  v201[0] = GameData_20e06d8;
+  v397[0] = GameData_20e06d8;
+  v195 = v194;
+  v267 = v266;
+  v355[0] = GameData_20df9d8;
+  v271[0] = GameData_20df9d8;
+  v196[0] = GameData_20e07d8;
+  v400[0] = GameData_20e07d8;
+  v403[6] = 10;
+  v190 = v189;
+  v184[0] = game_ProcInst_Unknown04_1820750_ptr;
   v405[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v191_.v191[0] = GameData_20e08d8;
-  v403_.v403[0] = GameData_20e08d8;
-  v1 = (unsigned __int64)v186_.v186;
-  v406_.v406[4] = v406_.v406;
-  v184_.v185 = v184_.v184;
-  v186_.v186[0] = GameData_20e09d8;
-  v406_.v406[0] = GameData_20e09d8;
-  v179_.v180 = v179_.v179;
-  v181_.v181[0] = GameData_20e0ad8;
-  v409_.v409[0] = GameData_20e0ad8;
-  v406_.v406[6] = 2;
-  v174_.v175 = v174_.v174;
-  v179_.v179[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v191[0] = GameData_20e08d8;
+  v403[0] = GameData_20e08d8;
+  v1 = (unsigned __int64)v186;
+  v406[4] = v406;
+  v185 = v184;
+  v186[0] = GameData_20e09d8;
+  v406[0] = GameData_20e09d8;
+  v180 = v179;
+  v181[0] = GameData_20e0ad8;
+  v409[0] = GameData_20e0ad8;
+  v406[6] = 2;
+  v175 = v174;
+  v179[0] = game_ProcInst_Unknown04_1820750_ptr;
   v408[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v176_.v176[0] = GameData_20e0bd8;
-  v412_.v412[0] = GameData_20e0bd8;
-  v409_.v409[4] = v409_.v409;
-  v409_.v409[6] = 10;
-  v174_.v174[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v176[0] = GameData_20e0bd8;
+  v412[0] = GameData_20e0bd8;
+  v409[4] = v409;
+  v409[6] = 10;
+  v174[0] = game_ProcInst_Unknown04_1820750_ptr;
   v411[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v169_.v170 = v169_.v169;
-  v412_.v413 = 31;
+  v170 = v169;
+  v413 = 31;
   v414[4] = v414;
-  v171_.v171[0] = GameData_20e0cd8;
-  v415_.v415[0] = GameData_20e0cd8;
-  v164_.v165 = v164_.v164;
-  v154_.v155 = v154_.v154;
-  v269_.v270 = v269_.v269;
-  v271_.v272 = v271_.v271;
-  v149_.v150 = v149_.v149;
-  v149_.v149[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v171[0] = GameData_20e0cd8;
+  v415[0] = GameData_20e0cd8;
+  v165 = v164;
+  v155 = v154;
+  v270 = v269;
+  v272 = v271;
+  v150 = v149;
+  v149[0] = game_ProcInst_Unknown04_1820750_ptr;
   v426[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v427_.v427[4] = v427_.v427;
-  v151_.v153 = 1;
-  v151_.v151[0] = GameData_20e10d8;
-  v427_.v427[0] = GameData_20e10d8;
-  v146_.v148 = 1;
-  v141_.v143 = 10;
-  v281_.v282 = v281_.v281;
+  v427[4] = v427;
+  v153 = 1;
+  v151[0] = GameData_20e10d8;
+  v427[0] = GameData_20e10d8;
+  v148 = 1;
+  v143 = 10;
+  v282 = v281;
   v345[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v284_.v284[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v352_.v352[6] = 10;
-  v276_.v278 = 10;
-  v349_.v350 = 10;
-  v349_.v349[6] = 1;
-  v281_.v283 = 1;
-  v346_.v346[6] = 1;
-  v286_.v288 = 1;
-  v343_.v343[6] = 1;
+  v284[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v352[6] = 10;
+  v278 = 10;
+  v350 = 10;
+  v349[6] = 1;
+  v283 = 1;
+  v346[6] = 1;
+  v288 = 1;
+  v343[6] = 1;
   v342[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v289_.v289[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v291_.v293 = 1;
-  v352_.v352[1] = Signal_Shoot_Unknown9_ptr;
-  v276_.v276[1] = Signal_Shoot_Unknown9_ptr;
-  v427_.v428 = 36;
-  v427_.v427[6] = 1;
-  v274_.v275 = v274_.v274;
+  v289[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v293 = 1;
+  v352[1] = Signal_Shoot_Unknown9_ptr;
+  v276[1] = Signal_Shoot_Unknown9_ptr;
+  v428 = 36;
+  v427[6] = 1;
+  v275 = v274;
   v429[4] = v429;
-  v276_.v277 = v276_.v276;
-  v144_.v145 = v144_.v144;
-  v430_.v430[4] = v430_.v430;
+  v277 = v276;
+  v145 = v144;
+  v430[4] = v430;
   v429[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v144_.v144[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v144[0] = game_ProcInst_Unknown04_1820750_ptr;
   v432[4] = v432;
-  v146_.v146[0] = GameData_20e11d8;
-  v430_.v430[0] = GameData_20e11d8;
-  v284_.v285 = v284_.v284;
-  v286_.v287 = v286_.v286;
-  v139_.v140 = v139_.v139;
-  v430_.v430[6] = 1;
-  v433_.v433[4] = v433_.v433;
-  v430_.v431 = 37;
-  v289_.v290 = v289_.v289;
-  v346_.v346[0] = GameData_20df7d8;
-  v286_.v286[0] = GameData_20df7d8;
-  v291_.v292 = v291_.v291;
-  v139_.v139[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v146[0] = GameData_20e11d8;
+  v430[0] = GameData_20e11d8;
+  v285 = v284;
+  v287 = v286;
+  v140 = v139;
+  v430[6] = 1;
+  v433[4] = v433;
+  v431 = 37;
+  v290 = v289;
+  v346[0] = GameData_20df7d8;
+  v286[0] = GameData_20df7d8;
+  v292 = v291;
+  v139[0] = game_ProcInst_Unknown04_1820750_ptr;
   v432[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v343_.v343[0] = GameData_20df6d8;
-  v291_.v291[0] = GameData_20df6d8;
-  v141_.v141[0] = GameData_20e12d8;
-  v433_.v433[0] = GameData_20e12d8;
-  v433_.v433[6] = 10;
-  v433_.v434 = 38;
-  v340_.v340[6] = 10;
-  v296_.v298 = 10;
-  v337_.v337[6] = 10;
-  v136_.v138 = 10;
-  v321_.v322[2] = 10;
-  v325_.v325[6] = 10;
-  v316_.v318 = 10;
-  v328_.v328[6] = 10;
-  v311_.v313 = 10;
-  v331_.v331[6] = 10;
-  v306_.v308 = 10;
-  v301_.v303 = 10;
-  v334_.v334[6] = 10;
-  v131_.v133 = 10;
+  v343[0] = GameData_20df6d8;
+  v291[0] = GameData_20df6d8;
+  v141[0] = GameData_20e12d8;
+  v433[0] = GameData_20e12d8;
+  v433[6] = 10;
+  v434 = 38;
+  v340[6] = 10;
+  v298 = 10;
+  v337[6] = 10;
+  v138 = 10;
+  v322[2] = 10;
+  v325[6] = 10;
+  v318 = 10;
+  v328[6] = 10;
+  v313 = 10;
+  v331[6] = 10;
+  v308 = 10;
+  v303 = 10;
+  v334[6] = 10;
+  v133 = 10;
   v435[4] = v435;
-  v301_.v302 = v301_.v301;
-  v201_.v202 = v201_.v201;
-  v191_.v192 = v191_.v191;
-  v181_.v182 = v181_.v181;
+  v302 = v301;
+  v202 = v201;
+  v192 = v191;
+  v182 = v181;
   v323[0] = 1;
-  v306_.v307 = v306_.v306;
-  v241_.v242 = v241_.v241;
-  v241_.v243 = 1;
-  v373_.v373[6] = 1;
-  v236_.v237 = v236_.v236;
-  v236_.v238 = 1;
-  v376_.v376[6] = 1;
-  v231_.v232 = v231_.v231;
-  v231_.v233 = 1;
-  v379_.v379[6] = 1;
-  v226_.v227 = v226_.v226;
-  v226_.v228 = 1;
-  v382_.v382[6] = 1;
-  v221_.v222 = v221_.v221;
-  v221_.v223 = 1;
-  v385_.v385[6] = 1;
-  v216_.v217 = v216_.v216;
-  v216_.v218 = 1;
-  v388_.v388[6] = 1;
-  v211_.v212 = v211_.v211;
-  v211_.v213 = 1;
-  v391_.v391[6] = 1;
-  v206_.v207 = v206_.v206;
-  v206_.v208 = 1;
-  v394_.v394[6] = 1;
-  v201_.v203 = 1;
-  v397_.v397[6] = 1;
-  v196_.v197 = v196_.v196;
-  v186_.v187 = v186_.v186;
-  v176_.v177 = v176_.v176;
-  v171_.v172 = v171_.v171;
-  v166_.v167 = v166_.v166;
-  v161_.v162 = v161_.v161;
-  v156_.v157 = v156_.v156;
-  v151_.v152 = v151_.v151;
-  v146_.v147 = v146_.v146;
-  v141_.v142 = v141_.v141;
-  v436_.v437 = 39;
-  v294_.v295 = v294_.v294;
-  v296_.v297 = v296_.v296;
+  v307 = v306;
+  v242 = v241;
+  v243 = 1;
+  v373[6] = 1;
+  v237 = v236;
+  v238 = 1;
+  v376[6] = 1;
+  v232 = v231;
+  v233 = 1;
+  v379[6] = 1;
+  v227 = v226;
+  v228 = 1;
+  v382[6] = 1;
+  v222 = v221;
+  v223 = 1;
+  v385[6] = 1;
+  v217 = v216;
+  v218 = 1;
+  v388[6] = 1;
+  v212 = v211;
+  v213 = 1;
+  v391[6] = 1;
+  v207 = v206;
+  v208 = 1;
+  v394[6] = 1;
+  v203 = 1;
+  v397[6] = 1;
+  v197 = v196;
+  v187 = v186;
+  v177 = v176;
+  v172 = v171;
+  v167 = v166;
+  v162 = v161;
+  v157 = v156;
+  v152 = v151;
+  v147 = v146;
+  v142 = v141;
+  v437 = 39;
+  v295 = v294;
+  v297 = v296;
   GameData_226b228 = 0;
   GameData_226b230 = 0;
   GameData_226b218 = 0;
   GameData_226b220 = 0;
   v438[4] = v438;
-  v340_.v340[1] = Signal_Shoot_Unknown8_ptr[0];
-  v296_.v296[1] = Signal_Shoot_Unknown8_ptr[0];
+  v340[1] = Signal_Shoot_Unknown8_ptr[0];
+  v296[1] = Signal_Shoot_Unknown8_ptr[0];
   v439[4] = v439;
   v435[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v134_.v134[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v134[0] = game_ProcInst_Unknown04_1820750_ptr;
   v438[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v129_.v129[0] = game_ProcInst_Unknown04_1820750_ptr;
-  v436_.v436[4] = v436_.v436;
-  v131_.v131[0] = GameData_20e14d8;
+  v129[0] = game_ProcInst_Unknown04_1820750_ptr;
+  v436[4] = v436;
+  v131[0] = GameData_20e14d8;
   v439[0] = GameData_20e14d8;
-  v134_.v135 = v134_.v134;
-  v136_.v136[0] = GameData_20e13d8;
-  v436_.v436[0] = GameData_20e13d8;
-  v136_.v137 = v136_.v136;
+  v135 = v134;
+  v136[0] = GameData_20e13d8;
+  v436[0] = GameData_20e13d8;
+  v137 = v136;
   v439[6] = 10;
   GameData_226b238 = 1065353216;
-  v436_.v436[6] = 10;
-  v129_.v130 = v129_.v129;
-  v319_.v320[0] = v319_.v319;
-  v325_.v325[1] = GameRoutine_181b650;
-  v321_.v321[1] = GameRoutine_181b650;
-  v131_.v132 = v131_.v131;
-  v321_.v322[0] = v321_.v321;
-  v316_.v317 = v316_.v316;
-  v311_.v312 = v311_.v311;
+  v436[6] = 10;
+  v130 = v129;
+  v320[0] = v319;
+  v325[1] = GameRoutine_181b650;
+  v321[1] = GameRoutine_181b650;
+  v132 = v131;
+  v322[0] = v321;
+  v317 = v316;
+  v312 = v311;
   do {
     v2 = GameData_226b220;
     v3 = &v323[v0];
@@ -3826,13 +3567,14 @@ __int64 game_menu_1820a00()
     if (v11 != nullptr) {
       if (v11 == v3 + 2) {
         *(_QWORD*)(v10 + 64) = v10 + 32;
-        (*(void (**)(_QWORD*))(*v11 + 24LL))(v11);
+        (*(void (**)(_QWORD*, __int64))(*v11 + 24LL))(v11, (__int64)(v10 + 32));
         v12 = (_QWORD*)v3[12];
         if (v12 != nullptr) {
         LABEL_27:
           if (v12 == v3 + 8) {
             *(_QWORD*)(v10 + 112) = v10 + 80;
-            (*(void (**)(_QWORD*))(*v12 + 24LL))(v12);
+            (*(void (**)(_QWORD*, __int64))(*v12 + 24LL))(v12,
+                                                          (__int64)(v10 + 80));
           }
           else {
             *(_QWORD*)(v10 + 112) =
@@ -4068,8 +3810,8 @@ __int64 game_menu_1820a00()
     v0 += 32;
   } while (v0 != 1248);
   for (i = 624; i != 0; i -= 16) {
-    v47 = (_QWORD*)v321_.v322[i];
-    if (&v321_.v321[i] == v47) {
+    v47 = (_QWORD*)v322[i];
+    if (&v321[i] == v47) {
       v48 = 32;
     }
     else {
@@ -4080,8 +3822,8 @@ __int64 game_menu_1820a00()
     }
     (*(void (**)(__int64))(*v47 + v48))((__int64)v47);
   LABEL_117:
-    v49 = (_QWORD*)v319_.v320[i];
-    if (&v319_.v319[i] == v49) {
+    v49 = (_QWORD*)v320[i];
+    if (&v319[i] == v49) {
       v46 = 32;
     LABEL_110:
       (*(void (**)(__int64))(*v49 + v46))((__int64)v49);
@@ -4092,717 +3834,1031 @@ __int64 game_menu_1820a00()
       goto LABEL_110;
     }
   }
-  if (v131_.v132 == v131_.v131) {
+  if (v132 == v131) {
     v50 = 32;
   LABEL_124:
-    (*(void (**)(__int64))(*v131_.v132 + v50))((__int64)v131_.v132);
+    (*(void (**)(__int64))(*v132 + v50))((__int64)v132);
   }
-  else if (v131_.v132 != nullptr) {
+  else if (v132 != nullptr) {
     v50 = 40;
     goto LABEL_124;
   }
-  if (v129_.v130 == v129_.v129) {
+  if (v130 == v129) {
     v51 = 32;
   LABEL_129:
-    (*(void (**)(__int64))(*v129_.v130 + v51))((__int64)v129_.v130);
+    (*(void (**)(__int64))(*v130 + v51))((__int64)v130);
   }
-  else if (v129_.v130 != nullptr) {
+  else if (v130 != nullptr) {
     v51 = 40;
     goto LABEL_129;
   }
-  if (v136_.v137 == v136_.v136) {
+  if (v137 == v136) {
     v52 = 32;
   LABEL_134:
-    (*(void (**)(__int64))(*v136_.v137 + v52))((__int64)v136_.v137);
+    (*(void (**)(__int64))(*v137 + v52))((__int64)v137);
   }
-  else if (v136_.v137 != nullptr) {
+  else if (v137 != nullptr) {
     v52 = 40;
     goto LABEL_134;
   }
-  if (v134_.v135 == v134_.v134) {
+  if (v135 == v134) {
     v53 = 32;
   LABEL_139:
-    (*(void (**)(__int64))(*v134_.v135 + v53))((__int64)v134_.v135);
+    (*(void (**)(__int64))(*v135 + v53))((__int64)v135);
   }
-  else if (v134_.v135 != nullptr) {
+  else if (v135 != nullptr) {
     v53 = 40;
     goto LABEL_139;
   }
-  if (v141_.v142 == v141_.v141) {
+  if (v142 == v141) {
     v54 = 32;
   LABEL_144:
-    (*(void (**)(__int64))(*v141_.v142 + v54))((__int64)v141_.v142);
+    (*(void (**)(__int64))(*v142 + v54))((__int64)v142);
   }
-  else if (v141_.v142 != nullptr) {
+  else if (v142 != nullptr) {
     v54 = 40;
     goto LABEL_144;
   }
-  if (v139_.v140 == v139_.v139) {
+  if (v140 == v139) {
     v55 = 32;
   LABEL_149:
-    (*(void (**)(__int64))(*v139_.v140 + v55))((__int64)v139_.v140);
+    (*(void (**)(__int64))(*v140 + v55))((__int64)v140);
   }
-  else if (v139_.v140 != nullptr) {
+  else if (v140 != nullptr) {
     v55 = 40;
     goto LABEL_149;
   }
-  if (v146_.v147 == v146_.v146) {
+  if (v147 == v146) {
     v56 = 32;
   LABEL_154:
-    (*(void (**)(__int64))(*v146_.v147 + v56))((__int64)v146_.v147);
+    (*(void (**)(__int64))(*v147 + v56))((__int64)v147);
   }
-  else if (v146_.v147 != nullptr) {
+  else if (v147 != nullptr) {
     v56 = 40;
     goto LABEL_154;
   }
-  if (v144_.v145 == v144_.v144) {
+  if (v145 == v144) {
     v57 = 32;
   LABEL_159:
-    (*(void (**)(__int64))(*v144_.v145 + v57))((__int64)v144_.v145);
+    (*(void (**)(__int64))(*v145 + v57))((__int64)v145);
   }
-  else if (v144_.v145 != nullptr) {
+  else if (v145 != nullptr) {
     v57 = 40;
     goto LABEL_159;
   }
-  if (v151_.v152 == v151_.v151) {
+  if (v152 == v151) {
     v58 = 32;
   LABEL_164:
-    (*(void (**)(__int64))(*v151_.v152 + v58))((__int64)v151_.v152);
+    (*(void (**)(__int64))(*v152 + v58))((__int64)v152);
   }
-  else if (v151_.v152 != nullptr) {
+  else if (v152 != nullptr) {
     v58 = 40;
     goto LABEL_164;
   }
-  if (v149_.v150 == v149_.v149) {
+  if (v150 == v149) {
     v59 = 32;
   LABEL_169:
-    (*(void (**)(__int64))(*v149_.v150 + v59))((__int64)v149_.v150);
+    (*(void (**)(__int64))(*v150 + v59))((__int64)v150);
   }
-  else if (v149_.v150 != nullptr) {
+  else if (v150 != nullptr) {
     v59 = 40;
     goto LABEL_169;
   }
-  if (v156_.v157 == v156_.v156) {
+  if (v157 == v156) {
     v60 = 32;
   LABEL_174:
-    (*(void (**)(__int64))(*v156_.v157 + v60))((__int64)v156_.v157);
+    (*(void (**)(__int64))(*v157 + v60))((__int64)v157);
   }
-  else if (v156_.v157 != nullptr) {
+  else if (v157 != nullptr) {
     v60 = 40;
     goto LABEL_174;
   }
-  if (v154_.v155 == v154_.v154) {
+  if (v155 == v154) {
     v61 = 32;
   LABEL_179:
-    (*(void (**)(__int64))(*v154_.v155 + v61))((__int64)v154_.v155);
+    (*(void (**)(__int64))(*v155 + v61))((__int64)v155);
   }
-  else if (v154_.v155 != nullptr) {
+  else if (v155 != nullptr) {
     v61 = 40;
     goto LABEL_179;
   }
-  if (v161_.v162 == v161_.v161) {
+  if (v162 == v161) {
     v62 = 32;
   LABEL_184:
-    (*(void (**)(__int64))(*v161_.v162 + v62))((__int64)v161_.v162);
+    (*(void (**)(__int64))(*v162 + v62))((__int64)v162);
   }
-  else if (v161_.v162 != nullptr) {
+  else if (v162 != nullptr) {
     v62 = 40;
     goto LABEL_184;
   }
-  if (v159_.v160 == v159_.v159) {
+  if (v160 == v159) {
     v63 = 32;
   LABEL_189:
-    (*(void (**)(__int64))(*v159_.v160 + v63))((__int64)v159_.v160);
+    (*(void (**)(__int64))(*v160 + v63))((__int64)v160);
   }
-  else if (v159_.v160 != nullptr) {
+  else if (v160 != nullptr) {
     v63 = 40;
     goto LABEL_189;
   }
-  if (v166_.v167 == v166_.v166) {
+  if (v167 == v166) {
     v64 = 32;
   LABEL_194:
-    (*(void (**)(__int64))(*v166_.v167 + v64))((__int64)v166_.v167);
+    (*(void (**)(__int64))(*v167 + v64))((__int64)v167);
   }
-  else if (v166_.v167 != nullptr) {
+  else if (v167 != nullptr) {
     v64 = 40;
     goto LABEL_194;
   }
-  if (v164_.v165 == v164_.v164) {
+  if (v165 == v164) {
     v65 = 32;
   LABEL_199:
-    (*(void (**)(__int64))(*v164_.v165 + v65))((__int64)v164_.v165);
+    (*(void (**)(__int64))(*v165 + v65))((__int64)v165);
   }
-  else if (v164_.v165 != nullptr) {
+  else if (v165 != nullptr) {
     v65 = 40;
     goto LABEL_199;
   }
-  if (v171_.v172 == v171_.v171) {
+  if (v172 == v171) {
     v66 = 32;
   LABEL_204:
-    (*(void (**)(__int64))(*v171_.v172 + v66))((__int64)v171_.v172);
+    (*(void (**)(__int64))(*v172 + v66))((__int64)v172);
   }
-  else if (v171_.v172 != nullptr) {
+  else if (v172 != nullptr) {
     v66 = 40;
     goto LABEL_204;
   }
-  if (v169_.v170 == v169_.v169) {
+  if (v170 == v169) {
     v67 = 32;
   LABEL_209:
-    (*(void (**)(__int64))(*v169_.v170 + v67))((__int64)v169_.v170);
+    (*(void (**)(__int64))(*v170 + v67))((__int64)v170);
   }
-  else if (v169_.v170 != nullptr) {
+  else if (v170 != nullptr) {
     v67 = 40;
     goto LABEL_209;
   }
-  if (v176_.v177 == v176_.v176) {
+  if (v177 == v176) {
     v68 = 32;
   LABEL_214:
-    (*(void (**)(__int64))(*v176_.v177 + v68))((__int64)v176_.v177);
+    (*(void (**)(__int64))(*v177 + v68))((__int64)v177);
   }
-  else if (v176_.v177 != nullptr) {
+  else if (v177 != nullptr) {
     v68 = 40;
     goto LABEL_214;
   }
-  if (v174_.v175 == v174_.v174) {
+  if (v175 == v174) {
     v69 = 32;
   LABEL_219:
-    (*(void (**)(__int64))(*v174_.v175 + v69))((__int64)v174_.v175);
+    (*(void (**)(__int64))(*v175 + v69))((__int64)v175);
   }
-  else if (v174_.v175 != nullptr) {
+  else if (v175 != nullptr) {
     v69 = 40;
     goto LABEL_219;
   }
-  if (v181_.v182 == v181_.v181) {
+  if (v182 == v181) {
     v70 = 32;
   LABEL_224:
-    (*(void (**)(__int64))(*v181_.v182 + v70))((__int64)v181_.v182);
+    (*(void (**)(__int64))(*v182 + v70))((__int64)v182);
   }
-  else if (v181_.v182 != nullptr) {
+  else if (v182 != nullptr) {
     v70 = 40;
     goto LABEL_224;
   }
-  if (v179_.v180 == v179_.v179) {
+  if (v180 == v179) {
     v71 = 32;
   LABEL_229:
-    (*(void (**)(__int64))(*v179_.v180 + v71))((__int64)v179_.v180);
+    (*(void (**)(__int64))(*v180 + v71))((__int64)v180);
   }
-  else if (v179_.v180 != nullptr) {
+  else if (v180 != nullptr) {
     v71 = 40;
     goto LABEL_229;
   }
-  if (v186_.v187 == v186_.v186) {
+  if (v187 == v186) {
     v72 = 32;
   LABEL_234:
-    (*(void (**)(__int64))(*v186_.v187 + v72))((__int64)v186_.v187);
+    (*(void (**)(__int64))(*v187 + v72))((__int64)v187);
   }
-  else if (v186_.v187 != nullptr) {
+  else if (v187 != nullptr) {
     v72 = 40;
     goto LABEL_234;
   }
-  if (v184_.v185 == v184_.v184) {
+  if (v185 == v184) {
     v73 = 32;
   LABEL_239:
-    (*(void (**)(__int64))(*v184_.v185 + v73))((__int64)v184_.v185);
+    (*(void (**)(__int64))(*v185 + v73))((__int64)v185);
   }
-  else if (v184_.v185 != nullptr) {
+  else if (v185 != nullptr) {
     v73 = 40;
     goto LABEL_239;
   }
-  if (v191_.v192 == v191_.v191) {
+  if (v192 == v191) {
     v74 = 32;
   LABEL_244:
-    (*(void (**)(__int64))(*v191_.v192 + v74))((__int64)v191_.v192);
+    (*(void (**)(__int64))(*v192 + v74))((__int64)v192);
   }
-  else if (v191_.v192 != nullptr) {
+  else if (v192 != nullptr) {
     v74 = 40;
     goto LABEL_244;
   }
-  if (v189_.v190 == v189_.v189) {
+  if (v190 == v189) {
     v75 = 32;
   LABEL_249:
-    (*(void (**)(__int64))(*v189_.v190 + v75))((__int64)v189_.v190);
+    (*(void (**)(__int64))(*v190 + v75))((__int64)v190);
   }
-  else if (v189_.v190 != nullptr) {
+  else if (v190 != nullptr) {
     v75 = 40;
     goto LABEL_249;
   }
-  if (v196_.v197 == v196_.v196) {
+  if (v197 == v196) {
     v76 = 32;
   LABEL_254:
-    (*(void (**)(__int64))(*v196_.v197 + v76))((__int64)v196_.v197);
+    (*(void (**)(__int64))(*v197 + v76))((__int64)v197);
   }
-  else if (v196_.v197 != nullptr) {
+  else if (v197 != nullptr) {
     v76 = 40;
     goto LABEL_254;
   }
-  if (v194_.v195 == v194_.v194) {
+  if (v195 == v194) {
     v77 = 32;
   LABEL_259:
-    (*(void (**)(__int64))(*v194_.v195 + v77))((__int64)v194_.v195);
+    (*(void (**)(__int64))(*v195 + v77))((__int64)v195);
   }
-  else if (v194_.v195 != nullptr) {
+  else if (v195 != nullptr) {
     v77 = 40;
     goto LABEL_259;
   }
-  if (v201_.v202 == v201_.v201) {
+  if (v202 == v201) {
     v78 = 32;
   LABEL_264:
-    (*(void (**)(__int64))(*v201_.v202 + v78))((__int64)v201_.v202);
+    (*(void (**)(__int64))(*v202 + v78))((__int64)v202);
   }
-  else if (v201_.v202 != nullptr) {
+  else if (v202 != nullptr) {
     v78 = 40;
     goto LABEL_264;
   }
-  if (v199_.v200 == v199_.v199) {
+  if (v200 == v199) {
     v79 = 32;
   LABEL_269:
-    (*(void (**)(__int64))(*v199_.v200 + v79))((__int64)v199_.v200);
+    (*(void (**)(__int64))(*v200 + v79))((__int64)v200);
   }
-  else if (v199_.v200 != nullptr) {
+  else if (v200 != nullptr) {
     v79 = 40;
     goto LABEL_269;
   }
-  if (v206_.v207 == v206_.v206) {
+  if (v207 == v206) {
     v80 = 32;
   LABEL_274:
-    (*(void (**)(__int64))(*v206_.v207 + v80))((__int64)v206_.v207);
+    (*(void (**)(__int64))(*v207 + v80))((__int64)v207);
   }
-  else if (v206_.v207 != nullptr) {
+  else if (v207 != nullptr) {
     v80 = 40;
     goto LABEL_274;
   }
-  if (v204_.v205 == v204_.v204) {
+  if (v205 == v204) {
     v81 = 32;
   LABEL_279:
-    (*(void (**)(__int64))(*v204_.v205 + v81))((__int64)v204_.v205);
+    (*(void (**)(__int64))(*v205 + v81))((__int64)v205);
   }
-  else if (v204_.v205 != nullptr) {
+  else if (v205 != nullptr) {
     v81 = 40;
     goto LABEL_279;
   }
-  if (v211_.v212 == v211_.v211) {
+  if (v212 == v211) {
     v82 = 32;
   LABEL_284:
-    (*(void (**)(__int64))(*v211_.v212 + v82))((__int64)v211_.v212);
+    (*(void (**)(__int64))(*v212 + v82))((__int64)v212);
   }
-  else if (v211_.v212 != nullptr) {
+  else if (v212 != nullptr) {
     v82 = 40;
     goto LABEL_284;
   }
-  if (v209_.v210 == v209_.v209) {
+  if (v210 == v209) {
     v83 = 32;
   LABEL_289:
-    (*(void (**)(__int64))(*v209_.v210 + v83))((__int64)v209_.v210);
+    (*(void (**)(__int64))(*v210 + v83))((__int64)v210);
   }
-  else if (v209_.v210 != nullptr) {
+  else if (v210 != nullptr) {
     v83 = 40;
     goto LABEL_289;
   }
-  if (v216_.v217 == v216_.v216) {
+  if (v217 == v216) {
     v84 = 32;
   LABEL_294:
-    (*(void (**)(__int64))(*v216_.v217 + v84))((__int64)v216_.v217);
+    (*(void (**)(__int64))(*v217 + v84))((__int64)v217);
   }
-  else if (v216_.v217 != nullptr) {
+  else if (v217 != nullptr) {
     v84 = 40;
     goto LABEL_294;
   }
-  if (v214_.v215 == v214_.v214) {
+  if (v215 == v214) {
     v85 = 32;
   LABEL_299:
-    (*(void (**)(__int64))(*v214_.v215 + v85))((__int64)v214_.v215);
+    (*(void (**)(__int64))(*v215 + v85))((__int64)v215);
   }
-  else if (v214_.v215 != nullptr) {
+  else if (v215 != nullptr) {
     v85 = 40;
     goto LABEL_299;
   }
-  if (v221_.v222 == v221_.v221) {
+  if (v222 == v221) {
     v86 = 32;
   LABEL_304:
-    (*(void (**)(__int64))(*v221_.v222 + v86))((__int64)v221_.v222);
+    (*(void (**)(__int64))(*v222 + v86))((__int64)v222);
   }
-  else if (v221_.v222 != nullptr) {
+  else if (v222 != nullptr) {
     v86 = 40;
     goto LABEL_304;
   }
-  if (v219_.v220 == v219_.v219) {
+  if (v220 == v219) {
     v87 = 32;
   LABEL_309:
-    (*(void (**)(__int64))(*v219_.v220 + v87))((__int64)v219_.v220);
+    (*(void (**)(__int64))(*v220 + v87))((__int64)v220);
   }
-  else if (v219_.v220 != nullptr) {
+  else if (v220 != nullptr) {
     v87 = 40;
     goto LABEL_309;
   }
-  if (v226_.v227 == v226_.v226) {
+  if (v227 == v226) {
     v88 = 32;
   LABEL_314:
-    (*(void (**)(__int64))(*v226_.v227 + v88))((__int64)v226_.v227);
+    (*(void (**)(__int64))(*v227 + v88))((__int64)v227);
   }
-  else if (v226_.v227 != nullptr) {
+  else if (v227 != nullptr) {
     v88 = 40;
     goto LABEL_314;
   }
-  if (v224_.v225 == v224_.v224) {
+  if (v225 == v224) {
     v89 = 32;
   LABEL_319:
-    (*(void (**)(__int64))(*v224_.v225 + v89))((__int64)v224_.v225);
+    (*(void (**)(__int64))(*v225 + v89))((__int64)v225);
   }
-  else if (v224_.v225 != nullptr) {
+  else if (v225 != nullptr) {
     v89 = 40;
     goto LABEL_319;
   }
-  if (v231_.v232 == v231_.v231) {
+  if (v232 == v231) {
     v90 = 32;
   LABEL_324:
-    (*(void (**)(__int64))(*v231_.v232 + v90))((__int64)v231_.v232);
+    (*(void (**)(__int64))(*v232 + v90))((__int64)v232);
   }
-  else if (v231_.v232 != nullptr) {
+  else if (v232 != nullptr) {
     v90 = 40;
     goto LABEL_324;
   }
-  if (v229_.v230 == v229_.v229) {
+  if (v230 == v229) {
     v91 = 32;
   LABEL_329:
-    (*(void (**)(__int64))(*v229_.v230 + v91))((__int64)v229_.v230);
+    (*(void (**)(__int64))(*v230 + v91))((__int64)v230);
   }
-  else if (v229_.v230 != nullptr) {
+  else if (v230 != nullptr) {
     v91 = 40;
     goto LABEL_329;
   }
-  if (v236_.v237 == v236_.v236) {
+  if (v237 == v236) {
     v92 = 32;
   LABEL_334:
-    (*(void (**)(__int64))(*v236_.v237 + v92))((__int64)v236_.v237);
+    (*(void (**)(__int64))(*v237 + v92))((__int64)v237);
   }
-  else if (v236_.v237 != nullptr) {
+  else if (v237 != nullptr) {
     v92 = 40;
     goto LABEL_334;
   }
-  if (v234_.v235 == v234_.v234) {
+  if (v235 == v234) {
     v93 = 32;
   LABEL_339:
-    (*(void (**)(__int64))(*v234_.v235 + v93))((__int64)v234_.v235);
+    (*(void (**)(__int64))(*v235 + v93))((__int64)v235);
   }
-  else if (v234_.v235 != nullptr) {
+  else if (v235 != nullptr) {
     v93 = 40;
     goto LABEL_339;
   }
-  if (v241_.v242 == v241_.v241) {
+  if (v242 == v241) {
     v94 = 32;
   LABEL_344:
-    (*(void (**)(__int64))(*v241_.v242 + v94))((__int64)v241_.v242);
+    (*(void (**)(__int64))(*v242 + v94))((__int64)v242);
   }
-  else if (v241_.v242 != nullptr) {
+  else if (v242 != nullptr) {
     v94 = 40;
     goto LABEL_344;
   }
-  if (v239_.v240 == v239_.v239) {
+  if (v240 == v239) {
     v95 = 32;
   LABEL_349:
-    (*(void (**)(__int64))(*v239_.v240 + v95))((__int64)v239_.v240);
+    (*(void (**)(__int64))(*v240 + v95))((__int64)v240);
   }
-  else if (v239_.v240 != nullptr) {
+  else if (v240 != nullptr) {
     v95 = 40;
     goto LABEL_349;
   }
-  if (v246_.v247 == v246_.v246) {
+  if (v247 == v246) {
     v96 = 32;
   LABEL_354:
-    (*(void (**)(__int64))(*v246_.v247 + v96))((__int64)v246_.v247);
+    (*(void (**)(__int64))(*v247 + v96))((__int64)v247);
   }
-  else if (v246_.v247 != nullptr) {
+  else if (v247 != nullptr) {
     v96 = 40;
     goto LABEL_354;
   }
-  if (v244_.v245 == v244_.v244) {
+  if (v245 == v244) {
     v97 = 32;
   LABEL_359:
-    (*(void (**)(__int64))(*v244_.v245 + v97))((__int64)v244_.v245);
+    (*(void (**)(__int64))(*v245 + v97))((__int64)v245);
   }
-  else if (v244_.v245 != nullptr) {
+  else if (v245 != nullptr) {
     v97 = 40;
     goto LABEL_359;
   }
-  if (v251_.v252 == v251_.v251) {
+  if (v252 == v251) {
     v98 = 32;
   LABEL_364:
-    (*(void (**)(__int64))(*v251_.v252 + v98))((__int64)v251_.v252);
+    (*(void (**)(__int64))(*v252 + v98))((__int64)v252);
   }
-  else if (v251_.v252 != nullptr) {
+  else if (v252 != nullptr) {
     v98 = 40;
     goto LABEL_364;
   }
-  if (v249_.v250 == v249_.v249) {
+  if (v250 == v249) {
     v99 = 32;
   LABEL_369:
-    (*(void (**)(__int64))(*v249_.v250 + v99))((__int64)v249_.v250);
+    (*(void (**)(__int64))(*v250 + v99))((__int64)v250);
   }
-  else if (v249_.v250 != nullptr) {
+  else if (v250 != nullptr) {
     v99 = 40;
     goto LABEL_369;
   }
-  if (v256_.v257 == v256_.v256) {
+  if (v257 == v256) {
     v100 = 32;
   LABEL_374:
-    (*(void (**)(__int64))(*v256_.v257 + v100))((__int64)v256_.v257);
+    (*(void (**)(__int64))(*v257 + v100))((__int64)v257);
   }
-  else if (v256_.v257 != nullptr) {
+  else if (v257 != nullptr) {
     v100 = 40;
     goto LABEL_374;
   }
-  if (v254_.v255 == v254_.v254) {
+  if (v255 == v254) {
     v101 = 32;
   LABEL_379:
-    (*(void (**)(__int64))(*v254_.v255 + v101))((__int64)v254_.v255);
+    (*(void (**)(__int64))(*v255 + v101))((__int64)v255);
   }
-  else if (v254_.v255 != nullptr) {
+  else if (v255 != nullptr) {
     v101 = 40;
     goto LABEL_379;
   }
-  if (v261_.v262 == v261_.v261) {
+  if (v262 == v261) {
     v102 = 32;
   LABEL_384:
-    (*(void (**)(__int64))(*v261_.v262 + v102))((__int64)v261_.v262);
+    (*(void (**)(__int64))(*v262 + v102))((__int64)v262);
   }
-  else if (v261_.v262 != nullptr) {
+  else if (v262 != nullptr) {
     v102 = 40;
     goto LABEL_384;
   }
-  if (v259_.v260 == v259_.v259) {
+  if (v260 == v259) {
     v103 = 32;
   LABEL_389:
-    (*(void (**)(__int64))(*v259_.v260 + v103))((__int64)v259_.v260);
+    (*(void (**)(__int64))(*v260 + v103))((__int64)v260);
   }
-  else if (v259_.v260 != nullptr) {
+  else if (v260 != nullptr) {
     v103 = 40;
     goto LABEL_389;
   }
-  if (v266_.v267 == v266_.v266) {
+  if (v267 == v266) {
     v104 = 32;
   LABEL_394:
-    (*(void (**)(__int64))(*v266_.v267 + v104))((__int64)v266_.v267);
+    (*(void (**)(__int64))(*v267 + v104))((__int64)v267);
   }
-  else if (v266_.v267 != nullptr) {
+  else if (v267 != nullptr) {
     v104 = 40;
     goto LABEL_394;
   }
-  if (v264_.v265 == v264_.v264) {
+  if (v265 == v264) {
     v105 = 32;
   LABEL_399:
-    (*(void (**)(__int64))(*v264_.v265 + v105))((__int64)v264_.v265);
+    (*(void (**)(__int64))(*v265 + v105))((__int64)v265);
   }
-  else if (v264_.v265 != nullptr) {
+  else if (v265 != nullptr) {
     v105 = 40;
     goto LABEL_399;
   }
-  if (v271_.v272 == v271_.v271) {
+  if (v272 == v271) {
     v106 = 32;
   LABEL_404:
-    (*(void (**)(__int64))(*v271_.v272 + v106))((__int64)v271_.v272);
+    (*(void (**)(__int64))(*v272 + v106))((__int64)v272);
   }
-  else if (v271_.v272 != nullptr) {
+  else if (v272 != nullptr) {
     v106 = 40;
     goto LABEL_404;
   }
-  if (v269_.v270 == v269_.v269) {
+  if (v270 == v269) {
     v107 = 32;
   LABEL_409:
-    (*(void (**)(__int64))(*v269_.v270 + v107))((__int64)v269_.v270);
+    (*(void (**)(__int64))(*v270 + v107))((__int64)v270);
   }
-  else if (v269_.v270 != nullptr) {
+  else if (v270 != nullptr) {
     v107 = 40;
     goto LABEL_409;
   }
-  if (v276_.v277 == v276_.v276) {
+  if (v277 == v276) {
     v108 = 32;
   LABEL_414:
-    (*(void (**)(__int64))(*v276_.v277 + v108))((__int64)v276_.v277);
+    (*(void (**)(__int64))(*v277 + v108))((__int64)v277);
   }
-  else if (v276_.v277 != nullptr) {
+  else if (v277 != nullptr) {
     v108 = 40;
     goto LABEL_414;
   }
-  if (v274_.v275 == v274_.v274) {
+  if (v275 == v274) {
     v109 = 32;
   LABEL_419:
-    (*(void (**)(__int64))(*v274_.v275 + v109))((__int64)v274_.v275);
+    (*(void (**)(__int64))(*v275 + v109))((__int64)v275);
   }
-  else if (v274_.v275 != nullptr) {
+  else if (v275 != nullptr) {
     v109 = 40;
     goto LABEL_419;
   }
-  if (v281_.v282 == v281_.v281) {
+  if (v282 == v281) {
     v110 = 32;
   LABEL_424:
-    (*(void (**)(__int64))(*v281_.v282 + v110))((__int64)v281_.v282);
+    (*(void (**)(__int64))(*v282 + v110))((__int64)v282);
   }
-  else if (v281_.v282 != nullptr) {
+  else if (v282 != nullptr) {
     v110 = 40;
     goto LABEL_424;
   }
-  if (v279_.v280 == v279_.v279) {
+  if (v280 == v279) {
     v111 = 32;
   LABEL_429:
-    (*(void (**)(__int64))(*v279_.v280 + v111))((__int64)v279_.v280);
+    (*(void (**)(__int64))(*v280 + v111))((__int64)v280);
   }
-  else if (v279_.v280 != nullptr) {
+  else if (v280 != nullptr) {
     v111 = 40;
     goto LABEL_429;
   }
-  if (v286_.v287 == v286_.v286) {
+  if (v287 == v286) {
     v112 = 32;
   LABEL_434:
-    (*(void (**)(__int64))(*v286_.v287 + v112))((__int64)v286_.v287);
+    (*(void (**)(__int64))(*v287 + v112))((__int64)v287);
   }
-  else if (v286_.v287 != nullptr) {
+  else if (v287 != nullptr) {
     v112 = 40;
     goto LABEL_434;
   }
-  if (v284_.v285 == v284_.v284) {
+  if (v285 == v284) {
     v113 = 32;
   LABEL_439:
-    (*(void (**)(__int64))(*v284_.v285 + v113))((__int64)v284_.v285);
+    (*(void (**)(__int64))(*v285 + v113))((__int64)v285);
   }
-  else if (v284_.v285 != nullptr) {
+  else if (v285 != nullptr) {
     v113 = 40;
     goto LABEL_439;
   }
-  if (v291_.v292 == v291_.v291) {
+  if (v292 == v291) {
     v114 = 32;
   LABEL_444:
-    (*(void (**)(__int64))(*v291_.v292 + v114))((__int64)v291_.v292);
+    (*(void (**)(__int64))(*v292 + v114))((__int64)v292);
   }
-  else if (v291_.v292 != nullptr) {
+  else if (v292 != nullptr) {
     v114 = 40;
     goto LABEL_444;
   }
-  if (v289_.v290 == v289_.v289) {
+  if (v290 == v289) {
     v115 = 32;
   LABEL_449:
-    (*(void (**)(__int64))(*v289_.v290 + v115))((__int64)v289_.v290);
+    (*(void (**)(__int64))(*v290 + v115))((__int64)v290);
   }
-  else if (v289_.v290 != nullptr) {
+  else if (v290 != nullptr) {
     v115 = 40;
     goto LABEL_449;
   }
-  if (v296_.v297 == v296_.v296) {
+  if (v297 == v296) {
     v116 = 32;
   LABEL_454:
-    (*(void (**)(__int64))(*v296_.v297 + v116))((__int64)v296_.v297);
+    (*(void (**)(__int64))(*v297 + v116))((__int64)v297);
   }
-  else if (v296_.v297 != nullptr) {
+  else if (v297 != nullptr) {
     v116 = 40;
     goto LABEL_454;
   }
-  if (v294_.v295 == v294_.v294) {
+  if (v295 == v294) {
     v117 = 32;
   LABEL_459:
-    (*(void (**)(__int64))(*v294_.v295 + v117))((__int64)v294_.v295);
+    (*(void (**)(__int64))(*v295 + v117))((__int64)v295);
   }
-  else if (v294_.v295 != nullptr) {
+  else if (v295 != nullptr) {
     v117 = 40;
     goto LABEL_459;
   }
-  if (v301_.v302 == v301_.v301) {
+  if (v302 == v301) {
     v118 = 32;
   LABEL_464:
-    (*(void (**)(__int64))(*v301_.v302 + v118))((__int64)v301_.v302);
+    (*(void (**)(__int64))(*v302 + v118))((__int64)v302);
   }
-  else if (v301_.v302 != nullptr) {
+  else if (v302 != nullptr) {
     v118 = 40;
     goto LABEL_464;
   }
-  if (v299_.v300 == v299_.v299) {
+  if (v300 == v299) {
     v119 = 32;
   LABEL_469:
-    (*(void (**)(__int64))(*v299_.v300 + v119))((__int64)v299_.v300);
+    (*(void (**)(__int64))(*v300 + v119))((__int64)v300);
   }
-  else if (v299_.v300 != nullptr) {
+  else if (v300 != nullptr) {
     v119 = 40;
     goto LABEL_469;
   }
-  if (v306_.v307 == v306_.v306) {
+  if (v307 == v306) {
     v120 = 32;
   LABEL_474:
-    (*(void (**)(__int64))(*v306_.v307 + v120))((__int64)v306_.v307);
+    (*(void (**)(__int64))(*v307 + v120))((__int64)v307);
   }
-  else if (v306_.v307 != nullptr) {
+  else if (v307 != nullptr) {
     v120 = 40;
     goto LABEL_474;
   }
-  if (v304_.v305 == v304_.v304) {
+  if (v305 == v304) {
     v121 = 32;
   LABEL_479:
-    (*(void (**)(__int64))(*v304_.v305 + v121))((__int64)v304_.v305);
+    (*(void (**)(__int64))(*v305 + v121))((__int64)v305);
   }
-  else if (v304_.v305 != nullptr) {
+  else if (v305 != nullptr) {
     v121 = 40;
     goto LABEL_479;
   }
-  if (v311_.v312 == v311_.v311) {
+  if (v312 == v311) {
     v122 = 32;
   LABEL_484:
-    (*(void (**)(__int64))(*v311_.v312 + v122))((__int64)v311_.v312);
+    (*(void (**)(__int64))(*v312 + v122))((__int64)v312);
   }
-  else if (v311_.v312 != nullptr) {
+  else if (v312 != nullptr) {
     v122 = 40;
     goto LABEL_484;
   }
-  if (v309_.v310 == v309_.v309) {
+  if (v310 == v309) {
     v123 = 32;
   LABEL_489:
-    (*(void (**)(__int64))(*v309_.v310 + v123))((__int64)v309_.v310);
+    (*(void (**)(__int64))(*v310 + v123))((__int64)v310);
   }
-  else if (v309_.v310 != nullptr) {
+  else if (v310 != nullptr) {
     v123 = 40;
     goto LABEL_489;
   }
-  if (v316_.v317 == v316_.v316) {
+  if (v317 == v316) {
     v124 = 32;
   LABEL_494:
-    (*(void (**)(__int64))(*v316_.v317 + v124))((__int64)v316_.v317);
+    (*(void (**)(__int64))(*v317 + v124))((__int64)v317);
   }
-  else if (v316_.v317 != nullptr) {
+  else if (v317 != nullptr) {
     v124 = 40;
     goto LABEL_494;
   }
-  if (v314_.v315 == v314_.v314) {
+  if (v315 == v314) {
     v125 = 32;
   LABEL_499:
-    (*(void (**)(__int64))(*v314_.v315 + v125))((__int64)v314_.v315);
+    (*(void (**)(__int64))(*v315 + v125))((__int64)v315);
   }
-  else if (v314_.v315 != nullptr) {
+  else if (v315 != nullptr) {
     v125 = 40;
     goto LABEL_499;
   }
-  if ((_QWORD*)v321_.v322[0] == v321_.v321) {
+  if ((_QWORD*)v322[0] == v321) {
     v126 = 32;
   LABEL_504:
-    (*(void (**)(__int64))(*(_QWORD*)v321_.v322[0] + v126))(
-        (__int64)v321_.v322[0]);
+    (*(void (**)(__int64))(*(_QWORD*)v322[0] + v126))((__int64)v322[0]);
   }
-  else if (v321_.v322[0] != 0) {
+  else if (v322[0] != 0) {
     v126 = 40;
     goto LABEL_504;
   }
-  if ((_QWORD*)v319_.v320[0] == v319_.v319) {
+  if ((_QWORD*)v320[0] == v319) {
     v127 = 32;
   LABEL_509:
-    (*(void (**)(__int64))(*(_QWORD*)v319_.v320[0] + v127))(
-        (__int64)v319_.v320[0]);
+    (*(void (**)(__int64))(*(_QWORD*)v320[0] + v127))((__int64)v320[0]);
   }
-  else if (v319_.v320[0] != 0) {
+  else if (v320[0] != 0) {
     v127 = 40;
     goto LABEL_509;
   }
-  return GameRoutine_2b0_alt1();
+  return GameRoutine_2b0_alt1((__int64)GameRoutine_181b800,
+                              (__int64)&GameData_226b218,
+                              (__int64)&GameData_1f50948);
+#undef v129
+#undef v130
+#undef v131
+#undef v132
+#undef v133
+#undef v134
+#undef v135
+#undef v136
+#undef v137
+#undef v138
+#undef v139
+#undef v140
+#undef v141
+#undef v142
+#undef v143
+#undef v144
+#undef v145
+#undef v146
+#undef v147
+#undef v148
+#undef v149
+#undef v150
+#undef v151
+#undef v152
+#undef v153
+#undef v154
+#undef v155
+#undef v156
+#undef v157
+#undef v158
+#undef v159
+#undef v160
+#undef v161
+#undef v162
+#undef v163
+#undef v164
+#undef v165
+#undef v166
+#undef v167
+#undef v168
+#undef v169
+#undef v170
+#undef v171
+#undef v172
+#undef v173
+#undef v174
+#undef v175
+#undef v176
+#undef v177
+#undef v178
+#undef v179
+#undef v180
+#undef v181
+#undef v182
+#undef v183
+#undef v184
+#undef v185
+#undef v186
+#undef v187
+#undef v188
+#undef v189
+#undef v190
+#undef v191
+#undef v192
+#undef v193
+#undef v194
+#undef v195
+#undef v196
+#undef v197
+#undef v198
+#undef v199
+#undef v200
+#undef v201
+#undef v202
+#undef v203
+#undef v204
+#undef v205
+#undef v206
+#undef v207
+#undef v208
+#undef v209
+#undef v210
+#undef v211
+#undef v212
+#undef v213
+#undef v214
+#undef v215
+#undef v216
+#undef v217
+#undef v218
+#undef v219
+#undef v220
+#undef v221
+#undef v222
+#undef v223
+#undef v224
+#undef v225
+#undef v226
+#undef v227
+#undef v228
+#undef v229
+#undef v230
+#undef v231
+#undef v232
+#undef v233
+#undef v234
+#undef v235
+#undef v236
+#undef v237
+#undef v238
+#undef v239
+#undef v240
+#undef v241
+#undef v242
+#undef v243
+#undef v244
+#undef v245
+#undef v246
+#undef v247
+#undef v248
+#undef v249
+#undef v250
+#undef v251
+#undef v252
+#undef v253
+#undef v254
+#undef v255
+#undef v256
+#undef v257
+#undef v258
+#undef v259
+#undef v260
+#undef v261
+#undef v262
+#undef v263
+#undef v264
+#undef v265
+#undef v266
+#undef v267
+#undef v268
+#undef v269
+#undef v270
+#undef v271
+#undef v272
+#undef v273
+#undef v274
+#undef v275
+#undef v276
+#undef v277
+#undef v278
+#undef v279
+#undef v280
+#undef v281
+#undef v282
+#undef v283
+#undef v284
+#undef v285
+#undef v286
+#undef v287
+#undef v288
+#undef v289
+#undef v290
+#undef v291
+#undef v292
+#undef v293
+#undef v294
+#undef v295
+#undef v296
+#undef v297
+#undef v298
+#undef v299
+#undef v300
+#undef v301
+#undef v302
+#undef v303
+#undef v304
+#undef v305
+#undef v306
+#undef v307
+#undef v308
+#undef v309
+#undef v310
+#undef v311
+#undef v312
+#undef v313
+#undef v314
+#undef v315
+#undef v316
+#undef v317
+#undef v318
+#undef v319
+#undef v320
+#undef v321
+#undef v322
+#undef v323
+#undef v324
+#undef v325
+#undef v326
+#undef v327
+#undef v328
+#undef v329
+#undef v330
+#undef v331
+#undef v332
+#undef v333
+#undef v334
+#undef v335
+#undef v336
+#undef v337
+#undef v338
+#undef v339
+#undef v340
+#undef v341
+#undef v342
+#undef v343
+#undef v344
+#undef v345
+#undef v346
+#undef v347
+#undef v348
+#undef v349
+#undef v350
+#undef v351
+#undef v352
+#undef v353
+#undef v354
+#undef v355
+#undef v356
+#undef v357
+#undef v358
+#undef v359
+#undef v360
+#undef v361
+#undef v362
+#undef v363
+#undef v364
+#undef v365
+#undef v366
+#undef v367
+#undef v368
+#undef v369
+#undef v370
+#undef v371
+#undef v372
+#undef v373
+#undef v374
+#undef v375
+#undef v376
+#undef v377
+#undef v378
+#undef v379
+#undef v380
+#undef v381
+#undef v382
+#undef v383
+#undef v384
+#undef v385
+#undef v386
+#undef v387
+#undef v388
+#undef v389
+#undef v390
+#undef v391
+#undef v392
+#undef v393
+#undef v394
+#undef v395
+#undef v396
+#undef v397
+#undef v398
+#undef v399
+#undef v400
+#undef v401
+#undef v402
+#undef v403
+#undef v404
+#undef v405
+#undef v406
+#undef v407
+#undef v408
+#undef v409
+#undef v410
+#undef v411
+#undef v412
+#undef v413
+#undef v414
+#undef v415
+#undef v416
+#undef v417
+#undef v418
+#undef v419
+#undef v420
+#undef v421
+#undef v422
+#undef v423
+#undef v424
+#undef v425
+#undef v426
+#undef v427
+#undef v428
+#undef v429
+#undef v430
+#undef v431
+#undef v432
+#undef v433
+#undef v434
+#undef v435
+#undef v436
+#undef v437
+#undef v438
+#undef v439
 }
 
 __int64 game_menu_1860c20(__int64 a1)
 {
   const char* v1;
-  __int64 v3;
+  struct {
+    __int64 v3;
+    char gap8_[4];
+  } v3_;
   _BYTE v4[200];
 
   if (((*(__int64 (**)(__int64))(*(_QWORD*)a1 + 568LL))(a1) & 1) != 0) {
@@ -4812,7 +4868,7 @@ __int64 game_menu_1860c20(__int64 a1)
     v1 = "SE_SYS_Equip";
   }
   snd_Fade_Fade_10c830(v4, 0.0f);
-  snd_play_ff2d0((void*)(&v3), v1, v1, v4, 0, 65537, 0, 0.0f, 1.0f);
+  snd_play_ff2d0((void*)(&v3_.v3), v1, v1, v4, 0, 65537, 0, 0.0f, 1.0f);
   return snd_Fade_Destroy_Fade(v4);
 }
 
@@ -4828,9 +4884,12 @@ void game_menu_1a06650(_QWORD* a1, __int64 a2, int a3)
   __int64 v12;
   _QWORD* v13;
   __int64 v14;
-  int v15;
-  unsigned __int64 v16;
-  __int64 v17;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    int v15;
+    unsigned __int64 v16;
+    __int64 v17;
+  } v15_;
   struct {
     __int64 v18;
     int v19;
@@ -4883,15 +4942,15 @@ void game_menu_1a06650(_QWORD* a1, __int64 a2, int a3)
     v11 = 0;
     LODWORD(v5) = 0;
   }
-  v15 = 8;
-  v16 = v11 | (unsigned int)v5;
+  v15_.v15 = 8;
+  v15_.v16 = v11 | (unsigned int)v5;
   if ((_BYTE)GameData_21caa2c != 0) {
     v12 = GameData_21caa2c;
   }
   else {
     v12 = 0;
   }
-  v17 = v12;
+  v15_.v17 = v12;
   WORD1(v18_.v18) = 0;
   HIDWORD(v18_.v18) = 0;
   v21_.v22 = 0;
@@ -4904,7 +4963,7 @@ void game_menu_1a06650(_QWORD* a1, __int64 a2, int a3)
   v21_.v26 = 0;
   v21_.v27 = a3;
   v21_.v28 = -1;
-  ObeliskDestinyMenuItem_1a06060(a1, &v15, 0);
+  ObeliskDestinyMenuItem_1a06060(a1, &v15_.v15, 0);
   v18_.v19 = 0;
   v18_.v18 = 0;
   if ((v21_.v23 & 1) != 0) {
@@ -4948,9 +5007,12 @@ void game_menu_1a06840(_QWORD* a1, __int64 a2, int a3, int a4)
   __int64 v14;
   _QWORD* v15;
   __int64 v16;
-  int v17;
-  unsigned __int64 v18;
-  __int64 v19;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    int v17;
+    unsigned __int64 v18;
+    __int64 v19;
+  } v17_;
   struct {
     __int64 v20;
     int v21;
@@ -5003,15 +5065,15 @@ void game_menu_1a06840(_QWORD* a1, __int64 a2, int a3, int a4)
     v13 = 0;
     LODWORD(v7) = 0;
   }
-  v17 = 8;
-  v18 = v13 | (unsigned int)v7;
+  v17_.v17 = 8;
+  v17_.v18 = v13 | (unsigned int)v7;
   if ((_BYTE)GameData_21caa2c != 0) {
     v14 = GameData_21caa2c;
   }
   else {
     v14 = 0;
   }
-  v19 = v14;
+  v17_.v19 = v14;
   WORD1(v20_.v20) = 0;
   HIDWORD(v20_.v20) = 0;
   v23_.v24 = 0;
@@ -5024,7 +5086,7 @@ void game_menu_1a06840(_QWORD* a1, __int64 a2, int a3, int a4)
   v23_.v28 = 0;
   v23_.v29 = a3;
   v23_.v30 = a4;
-  ObeliskDestinyMenuItem_1a06060(a1, &v17, 1);
+  ObeliskDestinyMenuItem_1a06060(a1, &v17_.v17, 1);
   v20_.v21 = 0;
   v20_.v20 = 0;
   if ((v23_.v25 & 1) != 0) {

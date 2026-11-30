@@ -2,7 +2,6 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 fw_rtld_RegisterCrtDestructor(__int64, __int64, __int64);
 __int64 nn_album_ConvertCapsrvResult_plt(_QWORD);
 __int64 nn_album__1c2650(__int64, __int64, char);
 __int64 nn_am_GetApplicationFunctions_plt(_QWORD);
@@ -21,10 +20,6 @@ extern __int64 SdkData_ebc0f8;
 extern char SdkData_ea1b88;
 __int64 nn_album_1c3300(__int64* a1);
 __int64 nn_album_1c35c0(__int64 a1);
-__int64 nn_album_1c4930();
-extern _UNKNOWN* SdkData_e4c300;
-extern __int64 SdkData_efd008;
-__int64 SdkRoutine_e03d0();
 
 __int64 nn_album_1c3300(__int64* a1)
 {
@@ -169,13 +164,6 @@ __int64 nn_album_1c35c0(__int64 a1)
   result = nn_os_SdkRecursiveMutexType_Unlock_plt(*(void**)a1);
   *(_BYTE*)(a1 + 8) = 0;
   return result;
-}
-
-__int64 nn_album_1c4930()
-{
-  return fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_e03d0,
-                                       (__int64)&SdkData_efd008,
-                                       (__int64)&SdkData_e4c300);
 }
 
 #pragma GCC visibility pop

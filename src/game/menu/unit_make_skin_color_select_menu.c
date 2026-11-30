@@ -72,7 +72,7 @@ void UnitMakeSkinColorSelectMenu_Unknown84(__int64 a1)
     __int64 v23;
   } v22_;
   _BYTE v24[480];
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(16))) {
     __int64* v25;
     __int64 v26;
     __int64 v27;

@@ -253,11 +253,14 @@ game_menu_anonymous_AcceptMenuItem_Yes_ACall_closure0_Invoke(__int64 a1,
                                                              __int64* a2)
 {
   __int64 v2;
-  char v4;
+  struct {
+    char v4;
+    char gap1_[7];
+  } v4_;
 
   v2 = *a2;
-  GameRoutine_887920(&v4, &GameData_1aebe59);
-  return GameRoutine_162aea0(v2, &v4);
+  GameRoutine_887920(&v4_.v4, &GameData_1aebe59);
+  return GameRoutine_162aea0(v2, &v4_.v4);
 }
 
 __int64
@@ -309,11 +312,14 @@ game_menu_anonymous_AcceptMenuItem_Yes_ACall_closure2_Invoke(__int64 a1,
                                                              __int64* a2)
 {
   __int64 v2;
-  char v4;
+  struct {
+    char v4;
+    char gap1_[7];
+  } v4_;
 
   v2 = *a2;
-  GameRoutine_887920(&v4, &GameData_1ad0ee4);
-  return GameRoutine_162aea0(v2, &v4);
+  GameRoutine_887920(&v4_.v4, &GameData_1ad0ee4);
+  return GameRoutine_162aea0(v2, &v4_.v4);
 }
 
 __int64
@@ -322,11 +328,14 @@ game_menu_anonymous_AcceptMenuItem_Yes_ACall_closure3_Invoke(__int64 a1,
                                                              __int64* a2)
 {
   __int64 v2;
-  char v4;
+  struct {
+    char v4;
+    char gap1_[7];
+  } v4_;
 
   v2 = *a2;
-  GameRoutine_887920(&v4, &GameData_1aebe59);
-  return GameRoutine_162aea0(v2, &v4);
+  GameRoutine_887920(&v4_.v4, &GameData_1aebe59);
+  return GameRoutine_162aea0(v2, &v4_.v4);
 }
 
 __int64 game_menu_anonymous_AcceptMenuItem_Yes_ACall(__int64 result,

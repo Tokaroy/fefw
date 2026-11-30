@@ -999,8 +999,6 @@ void ProcGmapMap_1687d40(__int64 a1, char** a2)
     __int64 v31;
     char gap8_[8];
     long double v32;
-  } v31_;
-  struct {
     int v33;
     bool v34;
     char gap37_[3];
@@ -1010,7 +1008,7 @@ void ProcGmapMap_1687d40(__int64 a1, char** a2)
     __int64 v38;
     __int64 v39;
     __int64 v40;
-  } v33_;
+  } v31_;
 
   v3 = *(_QWORD*)(a1 + 192);
   v4 = *(_QWORD*)(a1 + 200);
@@ -1105,30 +1103,30 @@ void ProcGmapMap_1687d40(__int64 a1, char** a2)
       LABEL_53:
         if (v18 != v17) {
         LABEL_54:
-          v33_.v39 = 0;
-          v33_.v40 = 0;
-          v33_.v37 = 0;
-          v33_.v38 = 0;
-          v33_.v35 = 0;
-          v33_.v36 = 0;
+          v31_.v39 = 0;
+          v31_.v40 = 0;
+          v31_.v37 = 0;
+          v31_.v38 = 0;
+          v31_.v35 = 0;
+          v31_.v36 = 0;
           v31_.v31 = v16;
-          v33_.v34 = true;
-          v31_.v32 = ProcGmapMap_1689c20(a1, v16, &v33_.v33);
+          v31_.v34 = true;
+          v31_.v32 = ProcGmapMap_1689c20(a1, v16, &v31_.v33);
         LABEL_55:
           ProcGmapCarriageList_168a000_alt1(v2, &v31_.v31);
-          if ((v33_.v38 & 1) != 0 && v33_.v40 != 0) {
+          if ((v31_.v38 & 1) != 0 && v31_.v40 != 0) {
             v28 = 128;
             if (*(_QWORD*)(*(_QWORD*)i + 200LL) == 0) {
               v28 = 56;
             }
-            nn_mem_StandardAllocator_Free_alt2(*(_QWORD*)i + v28, v33_.v40);
+            nn_mem_StandardAllocator_Free_alt2(*(_QWORD*)i + v28, v31_.v40);
           }
-          if ((v33_.v35 & 1) != 0 && v33_.v37 != 0) {
+          if ((v31_.v35 & 1) != 0 && v31_.v37 != 0) {
             v29 = 128;
             if (*(_QWORD*)(*(_QWORD*)i + 200LL) == 0) {
               v29 = 56;
             }
-            nn_mem_StandardAllocator_Free_alt2(*(_QWORD*)i + v29, v33_.v37);
+            nn_mem_StandardAllocator_Free_alt2(*(_QWORD*)i + v29, v31_.v37);
           }
         }
       }
@@ -1137,14 +1135,14 @@ void ProcGmapMap_1687d40(__int64 a1, char** a2)
         return;
       }
     }
-    v33_.v39 = 0;
-    v33_.v40 = 0;
-    v33_.v37 = 0;
-    v33_.v38 = 0;
-    v33_.v35 = 0;
-    v33_.v36 = 0;
+    v31_.v39 = 0;
+    v31_.v40 = 0;
+    v31_.v37 = 0;
+    v31_.v38 = 0;
+    v31_.v35 = 0;
+    v31_.v36 = 0;
     v31_.v31 = v16;
-    v22 = ProcGmapMap_1689c20(a1, v16, &v33_.v33);
+    v22 = ProcGmapMap_1689c20(a1, v16, &v31_.v33);
     v23 = *(unsigned __int8*)(a1 + 224);
     v31_.v32 = v22;
     if (v23 == 1) {
@@ -1195,10 +1193,10 @@ void ProcGmapMap_1687d40(__int64 a1, char** a2)
         }
       }
     LABEL_49:
-      v33_.v34 = v25 != v24;
+      v31_.v34 = v25 != v24;
     }
     else {
-      v33_.v34 = false;
+      v31_.v34 = false;
     }
     goto LABEL_55;
   }

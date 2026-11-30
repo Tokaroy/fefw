@@ -1,7 +1,9 @@
 #include "decomp/pseudo_helpers.h"
+#include "msg/tag_selector.h"
 
 #pragma GCC visibility push(hidden)
 
+extern __int64 (*GameData_210fe18[])();
 __int64 GameRoutine_1566d90(_QWORD, _QWORD);
 __int64 GameRoutine_1567000(_QWORD, _QWORD);
 __int64 GameRoutine_1567980(_QWORD);
@@ -10,7 +12,7 @@ __int64 GameRoutine_654050(_QWORD, _QWORD);
 __int64 GameRoutine_667ea0(_QWORD);
 __int64 GameRoutine_6680e0(_QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 game_menu_BasicMenu_Unknown96(void);
+__int64 game_menu_BasicMenu_Unknown96(__int64);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 extern __int64 (*GameData_20d0e78[])();
@@ -35,7 +37,7 @@ __int64 LayoutAccessor_155fbe0(_QWORD, _QWORD);
 __int64 LayoutAccessor_1562680(_QWORD, _QWORD, long double);
 __int64 LayoutAccessor_1566d90(_QWORD, _QWORD);
 __int64 LayoutAccessor_1567000(_QWORD, _QWORD);
-__int64 game_HashString(void);
+__int64 game_HashString(__int64);
 __int64 std___1___shared_weak_count___release_weak();
 __int64 std___1___shared_weak_count_lock(_QWORD);
 extern _UNKNOWN GameData_1ab18ee;
@@ -111,8 +113,8 @@ ui_LayoutAccessor_FindPane_alt1(__int64*,
                                 __int64) __asm__("ui_LayoutAccessor_FindPane");
 __int64 ui_LayoutAccessor_SetPaneVisible_alt1(
     __int64 result, __int64, char) __asm__("ui_LayoutAccessor_SetPaneVisible");
-char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 unsigned __int64 strlen_alt1(const char*) __asm__("strlen");
 void LayoutAccessor_1562060_alt1(__int64*, __int64,
                                  __int64) __asm__("LayoutAccessor_1562060");
@@ -199,12 +201,16 @@ __int64 ProcMouseGuide_Unknown96(__int64 a1)
   _QWORD* v3;
   __int64 v4;
   __int64 v5;
-  _QWORD v7[4];
-  _QWORD* v8;
-  _QWORD v9[4];
-  _QWORD* v10;
+  struct {
+    _QWORD v7[4];
+    _QWORD* v8;
+  } v7_;
+  struct {
+    _QWORD v9[4];
+    _QWORD* v10;
+  } v9_;
 
-  game_menu_BasicMenu_Unknown96();
+  game_menu_BasicMenu_Unknown96(a1);
   if ((*(unsigned int (**)(__int64))(*(_QWORD*)a1 + 168LL))(a1)-8 <=
       0xFFFFFFF9) {
     (*(void (**)(__int64))(*(_QWORD*)(a1 + 1056) + 96LL))(a1 + 1056);
@@ -212,36 +218,36 @@ __int64 ProcMouseGuide_Unknown96(__int64 a1)
   if ((*(_BYTE*)(a1 + 1065) & 1) == 0) {
     GameRoutine_1567980(100);
   }
-  v3 = v7;
-  v7[0] = GameData_20d0e78;
-  v7[1] = a1;
-  v8 = v7;
+  v3 = v7_.v7;
+  v7_.v7[0] = GameData_20d0e78;
+  v7_.v7[1] = a1;
+  v7_.v8 = v7_.v7;
   if (game_gameui_Footer_instance_ == 0) {
     goto LABEL_14;
   }
-  v9[0] = GameData_20d0e78;
-  v9[1] = a1;
-  v10 = v9;
-  GameRoutine_654050(v9, game_gameui_Footer_instance_ + 448);
-  if (v10 == v9) {
+  v9_.v9[0] = GameData_20d0e78;
+  v9_.v9[1] = a1;
+  v9_.v10 = v9_.v9;
+  GameRoutine_654050(v9_.v9, game_gameui_Footer_instance_ + 448);
+  if (v9_.v10 == v9_.v9) {
     v4 = 32;
   }
   else {
-    if (v10 == nullptr) {
+    if (v9_.v10 == nullptr) {
       goto LABEL_11;
     }
     v4 = 40;
   }
-  (*(void (**)(_QWORD*, __int64))(*v10 + v4))(v10, v2);
+  (*(void (**)(_QWORD*, __int64))(*v9_.v10 + v4))(v9_.v10, v2);
 
 LABEL_11:
-  v3 = v8;
-  if (v8 == v7) {
+  v3 = v7_.v8;
+  if (v7_.v8 == v7_.v7) {
   LABEL_14:
     v5 = 32;
     goto LABEL_15;
   }
-  if (v8 != nullptr) {
+  if (v7_.v8 != nullptr) {
     v5 = 40;
   LABEL_15:
     (*(void (**)(_QWORD*, __int64))(*v3 + v5))(v3, v2);
@@ -933,10 +939,13 @@ game_menu_anonymous_ProcMouseGuide_OnInit_closure_Invoke(PSEUDO_X8 x8_,
   __int64 v7;
   __int64 v8;
   __int64 v9;
+  msg_TagSelector tag_;
 
+  msg_TagSelector_Construct(&tag_, GameData_210fe18);
   v3 = GameData_20d0e40[*a1];
   if (*v3 != 0) {
-    v4 = GameRoutine_a4dbe0_alt1(*msg_MessageManager_instance__ptr[0], v3, 0);
+    v4 = GameRoutine_a4dbe0_alt1(*msg_MessageManager_instance__ptr[0], v3, 0,
+                                 &tag_);
   }
   else {
     v4 = msg_MessageManager_empty_text_;
@@ -992,8 +1001,7 @@ void ProcMouseGuide_17a8800(__int64 a1, const char* a2, int a3, __int64 a4)
     __int64 v16;
     __int64 v17;
   } v16_;
-  _QWORD v18[2];
-  char* v19;
+  _QWORD v18[3];
 
   v6 = game_util_Format("%s%02d", a2, a3);
   v7 = strlen(v6);
@@ -1011,7 +1019,7 @@ void ProcMouseGuide_17a8800(__int64 a1, const char* a2, int a3, __int64 a4)
     v9 = (char*)fw_memory_HeapManager_Allocate(fw_memory_g_heap_manager, v10,
                                                16, 0);
     v18[1] = v8;
-    v19 = v9;
+    v18[2] = (_QWORD)(v9);
     v18[0] = v10 | 1;
     goto LABEL_9;
   }
@@ -1023,7 +1031,7 @@ void ProcMouseGuide_17a8800(__int64 a1, const char* a2, int a3, __int64 a4)
   }
   v9[v8] = 0;
   if ((v18[0] & 1) != 0) {
-    v11 = v19;
+    v11 = ((char*)v18[2]);
   }
   else {
     v11 = (char*)v18 + 1;
@@ -1056,13 +1064,14 @@ LABEL_21:
     return;
   }
 LABEL_22:
-  if (v19 != nullptr) {
+  if (((char*)v18[2]) != nullptr) {
     v15 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v15 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(*(_QWORD*)fw_memory_g_heap_manager_ptr +
-                                       v15, (_QWORD)(v19));
+                                           v15,
+                                       (_QWORD)(((char*)v18[2])));
   }
   return;
 }
@@ -1075,7 +1084,7 @@ __int64 game_menu_anonymous_ProcMouseGuide_StickRCall_closure_Invoke()
   v0 = GameData_2258178;
   if (GameData_2258178 != 0) {
     v2[1] = &GameData_1ab18ee;
-    v2[0] = game_HashString();
+    v2[0] = game_HashString((__int64)&GameData_1ab18ee);
     GameRoutine_717fc0(v2, 0);
     *(_DWORD*)(v0 + 564) = 0;
   }

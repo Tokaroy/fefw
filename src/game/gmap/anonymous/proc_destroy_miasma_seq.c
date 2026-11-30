@@ -568,26 +568,28 @@ __int64 ProcDestroyMiasmaSeq_14ac580(__int64 a1)
 {
   __int64 result;
   __int64 v2;
-  _BYTE v3[32];
-  _BYTE* v4;
+  struct {
+    _BYTE v3[32];
+    _BYTE* v4;
+  } v3_;
   const char* v5;
 
   v5 = "MID_Gmap_ShowHellGate_Message";
   result = game_menu_Dialog__CreateBind_game_menu_Dialog(a1, &v5);
   if (result != 0) {
-    v4 = nullptr;
-    GameRoutine_6680e0(v3, result + 1248);
-    result = (__int64)v4;
-    if (v4 == v3) {
+    v3_.v4 = nullptr;
+    GameRoutine_6680e0(v3_.v3, result + 1248);
+    result = (__int64)v3_.v4;
+    if (v3_.v4 == v3_.v3) {
       v2 = 32;
     }
     else {
-      if (v4 == nullptr) {
+      if (v3_.v4 == nullptr) {
         return result;
       }
       v2 = 40;
     }
-    return (*(__int64 (**)(void*))(*(_QWORD*)v4 + v2))((void*)v4);
+    return (*(__int64 (**)(void*))(*(_QWORD*)v3_.v4 + v2))((void*)v3_.v4);
   }
   return result;
 }

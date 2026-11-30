@@ -157,7 +157,6 @@ __int64 game_HashString(__int64 result);
 __int64 game_ProcInst_Register(__int64);
 __int64 game_ProcInst_Register_alt1(void) __asm__("game_ProcInst_Register");
 __int64 game_UnitPool_Get_alt1(_QWORD) __asm__("game_UnitPool_Get");
-__int64 game_Unit_GetParam_alt1(__int64) __asm__("game_Unit_GetParam");
 __int64 game_VariableManager_SetFlag(__int64 result, int);
 __int64 game_map_anonymous_7b1e60();
 __int64 game_map_anonymous_7b1f40();
@@ -2206,7 +2205,8 @@ __int64 game_map_BattleUtil_EachFactorSkill_7a8c20(__int64 result, __int64 a2,
     if (v11 != nullptr) {
       if (v11 == v17_.v17) {
         v12[8] = v12 + 4;
-        (*(void (**)(_BYTE*))(*(_QWORD*)v11 + 24LL))(v11);
+        (*(void (**)(_BYTE*, _QWORD))(*(_QWORD*)v11 + 24LL))(v11,
+                                                             (_QWORD)(v12 + 4));
       }
       else {
         v12[8] = (*(__int64 (**)(_BYTE*))(*(_QWORD*)v11 + 16LL))(v11);
@@ -2319,7 +2319,8 @@ __int64 game_map_BattleUtil_EachFactorSkill_7a8e00(__int64 result, __int64 a2,
   if (v9 != nullptr) {
     if (v9 == v36_.v36) {
       v11[8] = v11 + 4;
-      (*(void (**)(_BYTE*))(*(_QWORD*)v9 + 24LL))(v9);
+      (*(void (**)(_BYTE*, _QWORD))(*(_QWORD*)v9 + 24LL))(v9,
+                                                          (_QWORD)(v11 + 4));
       if ((*(_BYTE*)(v5 + 88) & 2) == 0) {
         goto LABEL_19;
       }
@@ -2427,7 +2428,7 @@ LABEL_24:
     goto LABEL_41;
   }
   v23[8] = v23 + 4;
-  (*(void (**)(_BYTE*))(*(_QWORD*)v22 + 24LL))(v22);
+  (*(void (**)(_BYTE*, _BYTE*))(*(_QWORD*)v22 + 24LL))(v22, (_BYTE*)(v23 + 4));
   if ((*(_BYTE*)(v5 + 88) & 4) != 0) {
     goto LABEL_36;
   }
@@ -2524,7 +2525,7 @@ __int64 game_map_BattleUtil_GetHealPower(__int64 result, __int64 a2,
                               88LL) >>
           ((*((_BYTE*)a3 + 3) & 8) != 0);
       LOBYTE(v34) = 2;
-      v13 = game_Unit_GetParam_alt1(result);
+      v13 = game_Unit_GetParam(result, (_QWORD) & (unsigned char){2}, 1);
       a6 = v11;
       v9 = v13 / 3 + v12;
       goto LABEL_12;
@@ -2538,7 +2539,7 @@ __int64 game_map_BattleUtil_GetHealPower(__int64 result, __int64 a2,
           if (a2 != 0) {
             LOBYTE(v34) = 0;
             v14 = a6;
-            v15 = game_Unit_GetParam_alt1(a2);
+            v15 = game_Unit_GetParam(a2, (_QWORD) & (unsigned char){0}, 1);
             a6 = v14;
             v9 = (v15 * v9 + 99) / 100;
             goto LABEL_12;
@@ -2578,7 +2579,7 @@ __int64 game_map_BattleUtil_GetHealPower(__int64 result, __int64 a2,
     if (v17 != nullptr) {
       if (v17 == v30_.v30) {
         v18[6] = v20;
-        (*(void (**)(_BYTE*))(*(_QWORD*)v17 + 24LL))(v17);
+        (*(void (**)(_BYTE*, _QWORD))(*(_QWORD*)v17 + 24LL))(v17, (_QWORD)v20);
       }
       else {
         v18[6] =
@@ -3162,8 +3163,10 @@ __int64 game_map_BattleUtil_GetRevengeSkill(__int64 result, __int64 a2,
   __int64* v9;
   __int64 v10;
   __int64 v11;
-  _QWORD v12[4];
-  _QWORD* v13;
+  struct {
+    _QWORD v12[4];
+    _QWORD* v13;
+  } v12_;
   __int64 v14;
   __int64 v15;
 
@@ -3173,13 +3176,13 @@ __int64 game_map_BattleUtil_GetRevengeSkill(__int64 result, __int64 a2,
     if ((*(_WORD*)(result + 1536) & 0x10) == 0) {
       return 0;
     }
-    v4 = v12;
+    v4 = v12_.v12;
     v14 = 0;
-    v12[0] = GameData_1f991c8;
-    v12[1] = &v15;
+    v12_.v12[0] = GameData_1f991c8;
+    v12_.v12[1] = &v15;
     v5 = *(_QWORD*)(v3 + 1496);
-    v13 = v12;
-    v12[2] = &v14;
+    v12_.v13 = v12_.v12;
+    v12_.v12[2] = &v14;
     v6 = *(_QWORD*)(v3 + 1488);
     if ((int)((unsigned __int64)(v5 - v6) >> 2) < 1) {
       goto LABEL_14;
@@ -3192,10 +3195,10 @@ __int64 game_map_BattleUtil_GetRevengeSkill(__int64 result, __int64 a2,
       if (*(_BYTE*)(*(_QWORD*)(*(_QWORD*)(v10 + 64) +
                                8LL * (*(_DWORD*)(v6 + v7) & 0xFFF)) +
                     104LL) == 4) {
-        if (v13 == nullptr) {
+        if (v12_.v13 == nullptr) {
           GameRoutine_60a310(0, a2, a3);
         }
-        (*(void (**)(_QWORD*, __int64))(*v13 + 48LL))(v13, v6 + v7);
+        (*(void (**)(_QWORD*, __int64))(*v12_.v13 + 48LL))(v12_.v13, v6 + v7);
         v10 = *v9;
         v5 = *(_QWORD*)(v3 + 1496);
         v6 = *(_QWORD*)(v3 + 1488);
@@ -3203,13 +3206,13 @@ __int64 game_map_BattleUtil_GetRevengeSkill(__int64 result, __int64 a2,
       ++v8;
       v7 += 4;
     } while (v8 < (int)((unsigned __int64)(v5 - v6) >> 2));
-    v4 = v13;
-    if (v13 == v12) {
+    v4 = v12_.v13;
+    if (v12_.v13 == v12_.v12) {
     LABEL_14:
       v11 = 32;
     }
     else {
-      if (v13 == nullptr) {
+      if (v12_.v13 == nullptr) {
         return v14;
       }
       v11 = 40;
@@ -3373,8 +3376,8 @@ game_map_BattleUtil_EachFactorSkill_lambda0_CloneInto_7ab420(_QWORD* result,
   if (v4 != nullptr) {
     if (v4 == result + 4) {
       a2[8] = a2 + 4;
-      return (_QWORD*)(*(__int64 (**)(_QWORD))(*(_QWORD*)result[8] + 24LL))(
-          result[8]);
+      return (_QWORD*)(*(__int64 (**)(_QWORD, void*))(
+          *(_QWORD*)result[8] + 24LL))(result[8], (void*)(a2 + 4));
     }
     else {
       result = X8CALL_X0(
@@ -3459,8 +3462,8 @@ game_map_BattleUtil_EachFactorSkill_lambda0_CloneInto_7ab710(_QWORD* result,
   if (v4 != nullptr) {
     if (v4 == result + 4) {
       a2[8] = a2 + 4;
-      return (_QWORD*)(*(__int64 (**)(_QWORD))(*(_QWORD*)result[8] + 24LL))(
-          result[8]);
+      return (_QWORD*)(*(__int64 (**)(_QWORD, void*))(
+          *(_QWORD*)result[8] + 24LL))(result[8], (void*)(a2 + 4));
     }
     else {
       result = X8CALL_X0(
@@ -3524,8 +3527,8 @@ _QWORD* game_map_BattleUtil_EachFactorSkill_lambda1_CloneInto(_QWORD* result,
   if (v4 != nullptr) {
     if (v4 == result + 4) {
       a2[8] = a2 + 4;
-      return (_QWORD*)(*(__int64 (**)(_QWORD))(*(_QWORD*)result[8] + 24LL))(
-          result[8]);
+      return (_QWORD*)(*(__int64 (**)(_QWORD, void*))(
+          *(_QWORD*)result[8] + 24LL))(result[8], (void*)(a2 + 4));
     }
     else {
       result = X8CALL_X0(
@@ -3643,7 +3646,8 @@ __int64 game_map_BattleUtil_GetHealPower_lambda0_CloneInto(_QWORD* a1,
   if (result != 0) {
     if ((_QWORD*)result == a1 + 2) {
       a2[6] = v4;
-      result = (*(__int64 (**)(_QWORD))(*(_QWORD*)a1[6] + 24LL))(a1[6]);
+      result = (*(__int64 (**)(_QWORD, _QWORD))(*(_QWORD*)a1[6] + 24LL))(
+          a1[6], (_QWORD)(v4));
     }
     else {
       result = (*(__int64 (**)(__int64, _QWORD*))(*(_QWORD*)result + 16LL))(

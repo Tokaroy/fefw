@@ -513,16 +513,14 @@ void MenuItemItem_189f620(__int64 a1)
     const char* v17;
     __int64 v18;
     __int64 v19;
-  } v17_;
-  __int64* v20;
-  __int64 v21[2];
-  struct {
+    __int64* v20;
+    __int64 v21[2];
     __int64 v22[4];
     int v23;
     char gap92_[4];
     __int64 v24;
     __int64 v25;
-  } v22_;
+  } v17_;
   _QWORD v26[2];
 
   v17_.v17 = "Icon";
@@ -559,18 +557,18 @@ void MenuItemItem_189f620(__int64 a1)
         v8 = 0;
       }
       v12 = v2[29];
-      v21[0] = 0;
-      v21[1] = 0;
+      v17_.v21[0] = 0;
+      v17_.v21[1] = 0;
       v17_.v17 = nullptr;
       v17_.v18 = 0;
-      memset(v22_.v22, 0, sizeof(v22_.v22));
-      v22_.v24 = 0;
-      v22_.v25 = 0;
+      memset(v17_.v22, 0, sizeof(v17_.v22));
+      v17_.v24 = 0;
+      v17_.v25 = 0;
       v26[0] = v7;
       v26[1] = v8;
       v17_.v19 = 0;
-      v20 = v21;
-      v22_.v23 = 1065353216;
+      v17_.v20 = v17_.v21;
+      v17_.v23 = 1065353216;
       if (v8 == 0) {
         ui_LayoutAccessor_Setup_155dea0_alt1(&v17_.v17, v26, v12);
         goto LABEL_32;
@@ -611,15 +609,15 @@ void MenuItemItem_189f620(__int64 a1)
       }
       *((_BYTE*)v2 + 88) |= 1u;
       LayoutAccessor_155e140_alt1((__int64*)&v17_.v17);
-      v16 = v22_.v25;
-      if (v22_.v25 != 0 &&
-          atomic_fetch_add((atomic_ullong* volatile)(v22_.v25 + 8),
+      v16 = v17_.v25;
+      if (v17_.v25 != 0 &&
+          atomic_fetch_add((atomic_ullong* volatile)(v17_.v25 + 8),
                            0xFFFFFFFFFFFFFFFFLL) == 0) {
         (*(void (**)(__int64))(*(_QWORD*)v16 + 16LL))(v16);
         std___1___shared_weak_count___release_weak_alt1(v16);
       }
-      GameRoutine_1564060_alt1(v22_.v22);
-      GameRoutine_1563f90_alt1((__int64)&v20, v21[0]);
+      GameRoutine_1564060_alt1(v17_.v22);
+      GameRoutine_1563f90_alt1((__int64)&v17_.v20, v17_.v21[0]);
       if (v17_.v18 != 0) {
         std___1___shared_weak_count___release_weak_alt1(v17_.v18);
       }

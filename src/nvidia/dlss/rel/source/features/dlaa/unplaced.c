@@ -320,19 +320,24 @@ __int64 nvidia_dlss_rel_source_features_dlaa_60200(_QWORD* a1)
 
   v2 = a1[1];
   if (v2 != 0) {
-    if (a1[44] == 0 || ((*(void (**)(__int64))(*(_QWORD*)v2 + 184LL))(v2),
-                        v2 = a1[1], a1[44] = 0, v2 != 0)) {
-      if (a1[45] == 0 || ((*(void (**)(__int64))(*(_QWORD*)v2 + 184LL))(v2),
-                          v2 = a1[1], a1[45] = 0, v2 != 0)) {
-        if (a1[46] == 0 || ((*(void (**)(__int64))(*(_QWORD*)v2 + 184LL))(v2),
-                            v2 = a1[1], a1[46] = 0, v2 != 0)) {
-          if (a1[47] == 0 || ((*(void (**)(__int64))(*(_QWORD*)v2 + 184LL))(v2),
+    if (a1[44] == 0 ||
+        ((*(void (**)(__int64, __int64))(*(_QWORD*)v2 + 184LL))(v2, a1[44]),
+         v2 = a1[1], a1[44] = 0, v2 != 0)) {
+      if (a1[45] == 0 ||
+          ((*(void (**)(__int64, __int64))(*(_QWORD*)v2 + 184LL))(v2, a1[45]),
+           v2 = a1[1], a1[45] = 0, v2 != 0)) {
+        if (a1[46] == 0 ||
+            ((*(void (**)(__int64, __int64))(*(_QWORD*)v2 + 184LL))(v2, a1[46]),
+             v2 = a1[1], a1[46] = 0, v2 != 0)) {
+          if (a1[47] == 0 || ((*(void (**)(__int64, __int64))(
+                                  *(_QWORD*)v2 + 184LL))(v2, a1[47]),
                               v2 = a1[1], a1[47] = 0, v2 != 0)) {
-            if (a1[48] == 0 ||
-                ((*(void (**)(__int64))(*(_QWORD*)v2 + 184LL))(v2), v2 = a1[1],
-                 a1[48] = 0, v2 != 0)) {
+            if (a1[48] == 0 || ((*(void (**)(__int64, __int64))(
+                                    *(_QWORD*)v2 + 184LL))(v2, a1[48]),
+                                v2 = a1[1], a1[48] = 0, v2 != 0)) {
               if (a1[49] != 0) {
-                (*(void (**)(__int64))(*(_QWORD*)v2 + 184LL))(v2);
+                (*(void (**)(__int64, __int64))(*(_QWORD*)v2 + 184LL))(v2,
+                                                                       a1[49]);
                 a1[49] = 0;
               }
             }
@@ -2321,29 +2326,33 @@ __int64 nvidia_dlss_rel_source_features_dlaa_75280(__int64 a1)
   result = *(_QWORD*)(a1 + 8);
   if (result != 0) {
     if (*(_QWORD*)a1 != 0) {
-      result = (*(__int64 (**)(__int64))(*(_QWORD*)result + 184LL))(result);
+      result = (*(__int64 (**)(__int64, __int64))(*(_QWORD*)result + 184LL))(
+          result, *(_QWORD*)a1);
       *(_QWORD*)a1 = 0;
     }
     if (*(_QWORD*)(a1 + 16) != 0) {
       if (*(_BYTE*)(a1 + 96) != 1 || *(_QWORD*)(a1 + 32) == 0) {
-        result = (*(__int64 (**)(_QWORD))(**(_QWORD**)(a1 + 8) + 184LL))(
-            *(_QWORD*)(a1 + 8));
+        result =
+            (*(__int64 (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 8) + 184LL))(
+                *(_QWORD*)(a1 + 8), *(_QWORD*)(a1 + 16));
       }
       *(_QWORD*)(a1 + 16) = 0;
       *(_QWORD*)(a1 + 32) = 0;
     }
     if (*(_QWORD*)(a1 + 104) != 0) {
       if (*(_BYTE*)(a1 + 184) != 1 || *(_QWORD*)(a1 + 120) == 0) {
-        result = (*(__int64 (**)(_QWORD))(**(_QWORD**)(a1 + 8) + 184LL))(
-            *(_QWORD*)(a1 + 8));
+        result =
+            (*(__int64 (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 8) + 184LL))(
+                *(_QWORD*)(a1 + 8), *(_QWORD*)(a1 + 104));
       }
       *(_QWORD*)(a1 + 104) = 0;
       *(_QWORD*)(a1 + 120) = 0;
     }
     if (*(_QWORD*)(a1 + 192) != 0) {
       if (*(_BYTE*)(a1 + 272) != 1 || *(_QWORD*)(a1 + 208) == 0) {
-        result = (*(__int64 (**)(_QWORD))(**(_QWORD**)(a1 + 8) + 184LL))(
-            *(_QWORD*)(a1 + 8));
+        result =
+            (*(__int64 (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 8) + 184LL))(
+                *(_QWORD*)(a1 + 8), *(_QWORD*)(a1 + 192));
       }
       *(_QWORD*)(a1 + 192) = 0;
       *(_QWORD*)(a1 + 208) = 0;

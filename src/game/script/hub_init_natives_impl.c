@@ -78,28 +78,37 @@ void hub_init_OverrideInitLocator(unsigned __int8* a1)
   __int64 v31;
   __int64 v32;
   __int64 v33;
-  char* v34;
-  __int64 v35;
-  __int64 v36;
-  __int64 v37;
-  __int64 v38;
-  __int64 v39;
-  int v40;
-  __int64 v41;
-  __int64 v42;
-  __int64 v43;
-  _DWORD v44[6];
-  __int64 v45;
-  char v46;
-  char v47;
-  char v48;
-  __int64 v49;
-  unsigned __int64 v50;
-  char* v51;
-  __int64 v52;
-  __int64 v53;
-  __int64 v54;
-  char v55;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    char* v34;
+    __int64 v35;
+    __int64 v36;
+    __int64 v37;
+    __int64 v38;
+    __int64 v39;
+    int v40;
+    char gap34_[4];
+    __int64 v41;
+    __int64 v42;
+    __int64 v43;
+    _DWORD v44[6];
+    __int64 v45;
+    char gap112_[480];
+    char v46;
+    char gap593_[15];
+    char v47;
+    char gap609_[31];
+    char v48;
+    char gap641_[15];
+    __int64 v49;
+    unsigned __int64 v50;
+    char* v51;
+    __int64 v52;
+    __int64 v53;
+    __int64 v54;
+    char gap704_[48];
+    char v55;
+  } v34_;
   struct {
     __int64 v56;
     unsigned __int64 v57;
@@ -180,31 +189,31 @@ LABEL_9:
   else {
     v15 = *((_QWORD*)a1 + 1);
   }
-  v35 = 0;
-  v36 = 0;
-  v34 = nullptr;
+  v34_.v35 = 0;
+  v34_.v36 = 0;
+  v34_.v34 = nullptr;
   game_hub_LocatorDispos_CreateExternalDataImpl(
-      (void*)(&v59_.v59), *(_QWORD*)GameData_212ec00, (__int64)v11, v9, &v34,
-      v14, v15);
+      (void*)(&v59_.v59), *(_QWORD*)GameData_212ec00, (__int64)v11, v9,
+      &v34_.v34, v14, v15);
   v16 = v59_.v59;
   if (v59_.v60 != v59_.v59) {
     LocatorDispos_db2180((void*)(&v56_.v56), (unsigned __int8*)&v61_.v61,
                          v59_.v59);
     if (*(_BYTE*)(GameData_21f3d10 + 9) == 1) {
-      LOBYTE(v34) = 0;
-      v46 = 0;
-      v47 = 0;
-      v48 = 0;
-      v55 = 0;
-      v49 = 0;
-      v50 = 0;
-      v51 = nullptr;
-      v52 = 0;
-      LOBYTE(v53) = 0;
-      HubNatives_ccba40(&v34, v59_.v59 + 24);
-      LODWORD(v52) = 0;
-      v46 = 1;
-      if ((v49 & 1) != 0) {
+      LOBYTE(v34_.v34) = 0;
+      v34_.v46 = 0;
+      v34_.v47 = 0;
+      v34_.v48 = 0;
+      v34_.v55 = 0;
+      v34_.v49 = 0;
+      v34_.v50 = 0;
+      v34_.v51 = nullptr;
+      v34_.v52 = 0;
+      LOBYTE(v34_.v53) = 0;
+      HubNatives_ccba40(&v34_.v34, v59_.v59 + 24);
+      LODWORD(v34_.v52) = 0;
+      v34_.v46 = 1;
+      if ((v34_.v49 & 1) != 0) {
         if ((v56_.v56 & 1) != 0) {
           v23 = v56_.v58;
         }
@@ -217,87 +226,87 @@ LABEL_9:
         else {
           v24 = (unsigned __int64)(unsigned __int8)v56_.v56 >> 1;
         }
-        SpineModel_64dde0(&v49, v23, v24);
+        SpineModel_64dde0(&v34_.v49, v23, v24);
       }
       else if ((v56_.v56 & 1) != 0) {
-        GameRoutine_64df20(&v49, v56_.v58, v56_.v57);
+        GameRoutine_64df20(&v34_.v49, v56_.v58, v56_.v57);
       }
       else {
-        v49 = v56_.v56;
-        v50 = v56_.v57;
-        v51 = v56_.v58;
+        v34_.v49 = v56_.v56;
+        v34_.v50 = v56_.v57;
+        v34_.v51 = v56_.v58;
       }
-      if ((GameRoutine_d85ce0(&v34) & 1) != 0) {
+      if ((GameRoutine_d85ce0(&v34_.v34) & 1) != 0) {
         *(_BYTE*)(*(_QWORD*)GameData_212dbd8[0] + 8LL) = 1;
       }
-      if (v55 == 1 && v53 != 0) {
-        v54 = v53;
+      if (v34_.v55 == 1 && v34_.v53 != 0) {
+        v34_.v54 = v34_.v53;
         v25 = 128;
         if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
           v25 = 56;
         }
         nn_mem_StandardAllocator_Free(
-            *(_QWORD*)fw_memory_g_heap_manager_ptr + v25, v53);
+            *(_QWORD*)fw_memory_g_heap_manager_ptr + v25, v34_.v53);
       }
-      if ((v49 & 1) != 0 && v51 != nullptr) {
+      if ((v34_.v49 & 1) != 0 && v34_.v51 != nullptr) {
         v26 = 128;
         if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
           v26 = 56;
         }
         nn_mem_StandardAllocator_Free(
-            *(_QWORD*)fw_memory_g_heap_manager_ptr + v26, v51);
+            *(_QWORD*)fw_memory_g_heap_manager_ptr + v26, v34_.v51);
       }
-      if (v46 == 1) {
-        HubNatives_ccbf80(&v34);
+      if (v34_.v46 == 1) {
+        HubNatives_ccbf80(&v34_.v34);
       }
     }
     else {
       v17 = v59_.v59;
-      v34 = nullptr;
-      v35 = 0;
-      v36 = 0;
-      v37 = 0;
-      v38 = 0;
-      v39 = 0;
-      v40 = 0;
+      v34_.v34 = nullptr;
+      v34_.v35 = 0;
+      v34_.v36 = 0;
+      v34_.v37 = 0;
+      v34_.v38 = 0;
+      v34_.v39 = 0;
+      v34_.v40 = 0;
       v18 = *(_QWORD*)GameData_212c6a0[0];
-      v41 = 0;
-      v42 = 0;
-      v43 = 0;
-      memset(v44, 0, 21);
-      v45 = 0;
-      GameRoutine_dbced0((__int64*)&v34, v59_.v59 + 376);
+      v34_.v41 = 0;
+      v34_.v42 = 0;
+      v34_.v43 = 0;
+      memset(v34_.v44, 0, 21);
+      v34_.v45 = 0;
+      GameRoutine_dbced0((__int64*)&v34_.v34, v59_.v59 + 376);
       *(_QWORD*)&v19 = *((_QWORD*)v17 + 20);
-      v40 = 2;
-      *(_QWORD*)v44 = v19;
+      v34_.v40 = 2;
+      *(_QWORD*)v34_.v44 = v19;
       *((_QWORD*)&v19 + 1) = *((unsigned int*)v17 + 42);
-      *(_OWORD*)v44 = v19;
-      v44[4] = *((_DWORD*)v17 + 43);
+      *(_OWORD*)v34_.v44 = v19;
+      v34_.v44[4] = *((_DWORD*)v17 + 43);
       *(_BYTE*)(v18 + 40) = 1;
-      GameRoutine_d5d770(v18 + 48, &v34);
-      if ((v41 & 1) != 0 && v43 != 0) {
+      GameRoutine_d5d770(v18 + 48, &v34_.v34);
+      if ((v34_.v41 & 1) != 0 && v34_.v43 != 0) {
         v20 = 128;
         if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
           v20 = 56;
         }
         nn_mem_StandardAllocator_Free(
-            *(_QWORD*)fw_memory_g_heap_manager_ptr + v20, v43);
+            *(_QWORD*)fw_memory_g_heap_manager_ptr + v20, v34_.v43);
       }
-      if ((v37 & 1) != 0 && v39 != 0) {
+      if ((v34_.v37 & 1) != 0 && v34_.v39 != 0) {
         v21 = 128;
         if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
           v21 = 56;
         }
         nn_mem_StandardAllocator_Free(
-            *(_QWORD*)fw_memory_g_heap_manager_ptr + v21, v39);
+            *(_QWORD*)fw_memory_g_heap_manager_ptr + v21, v34_.v39);
       }
-      if (((unsigned __int8)v34 & 1) != 0 && v36 != 0) {
+      if (((unsigned __int8)v34_.v34 & 1) != 0 && v34_.v36 != 0) {
         v22 = 128;
         if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
           v22 = 56;
         }
         nn_mem_StandardAllocator_Free(
-            *(_QWORD*)fw_memory_g_heap_manager_ptr + v22, v36);
+            *(_QWORD*)fw_memory_g_heap_manager_ptr + v22, v34_.v36);
       }
     }
     if ((v56_.v56 & 1) != 0 && v56_.v58 != nullptr) {

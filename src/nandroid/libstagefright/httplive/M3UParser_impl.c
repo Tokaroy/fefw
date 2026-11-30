@@ -58,12 +58,9 @@ __int64 nandroid_RefBase_incStrong_plt(_QWORD, _QWORD);
 __int64 nandroid_SortedVectorImpl_Destroy_SortedVectorImpl_plt(_QWORD);
 __int64 nandroid_SortedVectorImpl_indexOf_plt(_QWORD, _QWORD);
 __int64 nandroid_VectorImpl_Destroy_VectorImpl_plt(_QWORD);
-__int64 nandroid_VectorImpl_clear_plt(_QWORD);
 __int64 nandroid_VectorImpl_editItemLocation_plt(_QWORD, _QWORD);
 __int64 nandroid_VectorImpl_finish_vector_plt(_QWORD);
-__int64 nandroid_VectorImpl_insertAt_plt(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 nandroid_VectorImpl_push_plt_86e780(_QWORD);
-__int64 nandroid_VectorImpl_setCapacity_plt(_QWORD, _QWORD);
 __int64 nandroid_sp_report_race_plt(_QWORD);
 __int64 nn_movie_detail_FreeMemory(__int64 result, _QWORD*);
 __int64 nn_os_GetTlsValue_plt(_QWORD);
@@ -85,10 +82,6 @@ __int64 nandroid_M3UParser_getAacAudioObjectType(void* this_, __int64 a2,
                                                  const char* a3);
 __int64 M3UParser_528a40(void* a1, _BYTE* a2, __int64 a3);
 __int64 nandroid_M3UParser_parse(void* this_, _BYTE* a2, unsigned __int64 a3);
-bool nandroid_M3UParser_groupAt(__int64 a1, unsigned __int64 a2, int* a3,
-                                __int64 a4, __int64 a5);
-bool nandroid_M3UParser_getGroupWithName(__int64 a1, __int64 a2, int* a3,
-                                         __int64 a4);
 bool nandroid_M3UParser_hasTypeBasedOnCodecsOnly(void* this_,
                                                  unsigned __int64 a2,
                                                  const char* a3);
@@ -813,164 +806,6 @@ __int64 nandroid_M3UParser_parse(void* this_, _BYTE* a2, unsigned __int64 a3)
     goto LABEL_135;
   }
   return v12;
-}
-
-bool nandroid_M3UParser_groupAt(__int64 a1, unsigned __int64 a2, int* a3,
-                                __int64 a4, __int64 a5)
-{
-  unsigned __int64 v5;
-  __int64 v10;
-  int* v11;
-  int v12;
-  int v13;
-  int v14;
-  __int64 v15;
-  unsigned __int64 v16;
-  __int64 v17;
-  __int64 v19;
-  __int64 v20;
-
-  v5 = *(_QWORD*)(a1 + 208);
-  if (a2 < v5) {
-    v10 = *(_QWORD*)(*(_QWORD*)(a1 + 200) + 32 * a2 + 24);
-    v20 = v10;
-    if (v10 != 0) {
-      v11 = a3;
-      nandroid_RefBase_incStrong_plt(v10, &v20);
-      a3 = v11;
-    }
-    if (a3 != nullptr) {
-      v12 = *(_DWORD*)(v20 + 40);
-      if (v12 != 0) {
-        if (v12 == 2) {
-          v13 = 4;
-        }
-        else {
-          v13 = 0;
-        }
-        if (v12 == 1) {
-          v14 = 1;
-        }
-        else {
-          v14 = v13;
-        }
-      }
-      else {
-        v14 = 2;
-      }
-      *a3 = v14;
-    }
-    if (a4 != 0) {
-      nandroid_AString_clear_plt(a4);
-      SdkRoutine_86e160(a4, v20 + 16);
-    }
-    if (a5 != 0) {
-      nandroid_VectorImpl_clear_plt(a5);
-      nandroid_VectorImpl_setCapacity_plt(a5, *(_QWORD*)(v20 + 64));
-      v15 = v20;
-      if (*(_QWORD*)(v20 + 64) != 0) {
-        v16 = 0;
-        do {
-          v17 = nandroid_AString_c_str_plt(a1 + 40);
-          *(struct PseudoSret*)(&v19) =
-              nandroid_M3UParser_MediaGroup_getTrackInfo_plt(v15, v16, v17);
-          nandroid_VectorImpl_insertAt_plt(a5, &v19, *(_QWORD*)(a5 + 16), 1);
-          if (v19 != 0) {
-            nandroid_RefBase_decStrong_plt(v19, &v19);
-          }
-          v15 = v20;
-          ++v16;
-        } while (v16 < *(_QWORD*)(v20 + 64));
-      }
-      goto LABEL_23;
-    }
-    v15 = v20;
-    if (v20 != 0) {
-    LABEL_23:
-      nandroid_RefBase_decStrong_plt(v15, &v20);
-    }
-  }
-  return a2 < v5;
-}
-
-bool nandroid_M3UParser_getGroupWithName(__int64 a1, __int64 a2, int* a3,
-                                         __int64 a4)
-{
-  __int64 v7;
-  __int64 v8;
-  int v9;
-  int v10;
-  int v11;
-  __int64 v12;
-  unsigned __int64 v13;
-  __int64 v14;
-  _QWORD v16[3];
-  _QWORD v17[3];
-  __int64 v18;
-
-  nandroid_AString_AString_plt_86da90(v16, a2);
-  nandroid_AString_AString_plt_86dba0(v17, v16);
-  v18 = 0;
-  v7 = nandroid_SortedVectorImpl_indexOf_plt(a1 + 192, v17);
-  if (v18 != 0) {
-    nandroid_RefBase_decStrong_plt(v18, &v18);
-  }
-  nandroid_AString_Destroy_AString_plt(v17);
-  nandroid_AString_Destroy_AString_plt(v16);
-  if ((v7 & 0x8000000000000000LL) == 0) {
-    v8 = *(_QWORD*)(*(_QWORD*)(a1 + 200) + 32 * v7 + 24);
-    v17[0] = v8;
-    if (v8 != 0) {
-      nandroid_RefBase_incStrong_plt(v8, v17);
-    }
-    if (a3 != nullptr) {
-      v9 = *(_DWORD*)(v17[0] + 40LL);
-      if (v9 != 0) {
-        if (v9 == 2) {
-          v10 = 4;
-        }
-        else {
-          v10 = 0;
-        }
-        if (v9 == 1) {
-          v11 = 1;
-        }
-        else {
-          v11 = v10;
-        }
-      }
-      else {
-        v11 = 2;
-      }
-      *a3 = v11;
-    }
-    if (a4 != 0) {
-      nandroid_VectorImpl_clear_plt(a4);
-      nandroid_VectorImpl_setCapacity_plt(a4, *(_QWORD*)(v17[0] + 64LL));
-      v12 = v17[0];
-      if (*(_QWORD*)(v17[0] + 64LL) != 0) {
-        v13 = 0;
-        do {
-          v14 = nandroid_AString_c_str_plt(a1 + 40);
-          *(struct PseudoSret*)(v16) =
-              nandroid_M3UParser_MediaGroup_getTrackInfo_plt(v12, v13, v14);
-          nandroid_VectorImpl_insertAt_plt(a4, v16, *(_QWORD*)(a4 + 16), 1);
-          if (v16[0] != 0) {
-            nandroid_RefBase_decStrong_plt(v16[0], v16);
-          }
-          v12 = v17[0];
-          ++v13;
-        } while (v13 < *(_QWORD*)(v17[0] + 64LL));
-      }
-      goto LABEL_23;
-    }
-    v12 = v17[0];
-    if (v17[0] != 0) {
-    LABEL_23:
-      nandroid_RefBase_decStrong_plt(v12, v17);
-    }
-  }
-  return v7 >= 0;
 }
 
 bool nandroid_M3UParser_hasTypeBasedOnCodecsOnly(void* this_,

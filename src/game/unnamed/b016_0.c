@@ -7053,7 +7053,7 @@ __int64* GameHr_1140d20(__int64 a1, int a2, __int64* a3)
     v12_.v13 = -1;
     v10 = *(_DWORD*)(v8 + 24);
     if (v10 != -1) {
-      v11 = (void (*)(__int64, __int64))GameData_2012a68[v10];
+      v11 = (void (*)(__int64, __int64))GameData_2012a68[(unsigned int)v10];
       v14 = v12_.v12;
       v11((__int64)&v14, v8);
       v12_.v13 = v10;
@@ -7123,7 +7123,7 @@ _QWORD* GameHr_1141380(_QWORD* result, __int64* a2)
       *((_DWORD*)v9 + 6) = -1;
       v10 = *(_DWORD*)(v6 + 24);
       if (v10 != -1) {
-        v11 = GameData_2012a68[v10];
+        v11 = GameData_2012a68[(unsigned int)v10];
         v16 = v9;
         result = (_QWORD*)((__int64 (*)(_QWORD**, __int64))v11)(&v16, v6);
         *((_DWORD*)v9 + 6) = v10;

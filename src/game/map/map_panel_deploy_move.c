@@ -291,6 +291,7 @@ void game_map_MapPanelDeployMove_UpdateMesh(__int64 a1)
     char gap464_[8];
     __int64 v179;
     __int64 v180;
+    char gap136_[108];
   } v176_;
   struct {
     _QWORD v181[4];

@@ -64,7 +64,7 @@ __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
 __int64 ui_LayoutAccessor_SetPaneVisible_alt1(
     __int64 result, const char*,
     char) __asm__("ui_LayoutAccessor_SetPaneVisible");
-char* GameRoutine_a4dbe0(__int64, _BYTE*, char);
+char* GameRoutine_a4dbe0(__int64, _BYTE*, char, void*);
 char* LayoutAccessor_1562060(char* result, __int64, _BYTE*);
 char* game_util_Format(const char*, ...);
 extern __int64* GameData_212c9a0[147];
@@ -136,7 +136,10 @@ __int64 TelopHonorLvUP_Unknown33(__int64 a1)
   __int64 v45;
   __int64 v46;
   float v48;
-  float v49;
+  struct {
+    float v49;
+    char gap4_[4];
+  } v49_;
   struct {
     unsigned __int64* v50;
     unsigned __int64* v51;
@@ -174,8 +177,9 @@ __int64 TelopHonorLvUP_Unknown33(__int64 a1)
       v7 = (_QWORD*)ui_LayoutAccessor_FindTextBox((__int64*)(a1 + 168),
                                                   (__int64)"T_Title_00");
       if (v7 != nullptr) {
-        GameRoutine_190a0c0((float*)&v50_.v50, (__int64)&v49, &v48, v7, v7[27]);
-        v8 = v49;
+        GameRoutine_190a0c0((float*)&v50_.v50, (__int64)&v49_.v49, &v48, v7,
+                            v7[27]);
+        v8 = v49_.v49;
       }
       else {
         v8 = 0x0.0p+0f;
@@ -209,7 +213,7 @@ __int64 TelopHonorLvUP_Unknown33(__int64 a1)
   v50_.v53 = 0xFFFF0006FFFF0005LL;
   v50_.v67 = 8;
   v50_.v54 = 0xFFFF0008FFFF0007LL;
-  v11 = GameRoutine_a4dbe0(v10, v9, 0);
+  v11 = GameRoutine_a4dbe0(v10, v9, 0, &v50_.v50);
   if (v11 != nullptr) {
     v12 = (__int64)v11;
     v13 = ui_LayoutAccessor_FindTextBox((__int64*)(a1 + 168),

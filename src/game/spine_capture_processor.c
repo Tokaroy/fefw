@@ -417,18 +417,22 @@ void SpineCaptureProcessor_1920da0(__int64 a1)
     __int64 v97;
   } v96_;
   // The shared pointer, its object then its control block.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(16))) {
     __int64 v98;
     unsigned __int64 v99;
     __int16 v100;
     char v101;
     char gap19_[13];
+    __int16 v102;
+    char gap34_[22];
+    __int16 v103;
+    char gap58_[22];
+    __int16 v104;
+    char gap82_[22];
+    int v105;
+    char gap108_[4];
+    _QWORD* v106;
   } v98_;
-  __int16 v102;
-  __int16 v103;
-  __int16 v104;
-  int v105;
-  _QWORD* v106;
   _QWORD* v107;
   struct {
     _QWORD v108[2];
@@ -787,12 +791,12 @@ void SpineCaptureProcessor_1920da0(__int64 a1)
             GameRoutine_191c250(v63 + 3, &v98_.v98);
             (*(void (**)(_QWORD*, __int64))(*v66 + 40LL))(v66, v25 + 192);
             LOWORD(v98_.v99) = 0;
-            v102 = 0;
-            v103 = 0;
-            v104 = 0;
-            v106 = nullptr;
+            v98_.v102 = 0;
+            v98_.v103 = 0;
+            v98_.v104 = 0;
+            v98_.v106 = nullptr;
             v107 = nullptr;
-            v105 = 1065353216;
+            v98_.v105 = 1065353216;
             v98_.v98 = (__int64)v94;
             v68 = (char*)v108_.v108 + 1;
             if ((v108_.v108[0] & 1) != 0) {
@@ -805,11 +809,11 @@ void SpineCaptureProcessor_1920da0(__int64 a1)
               v69 = &GameData_1a9f09e;
             }
             GameRoutine_60a020(&v98_.v99, v69);
-            v105 = *(_DWORD*)(v25 + 152);
+            v98_.v105 = *(_DWORD*)(v25 + 152);
             atomic_fetch_add_explicit(v64, 1u, memory_order_relaxed);
             atomic_fetch_add_explicit(v64, 1u, memory_order_relaxed);
             v70 = v107;
-            v106 = v66;
+            v98_.v106 = v66;
             v107 = v65;
             if (v70 != nullptr &&
                 atomic_fetch_add((atomic_ullong* volatile)(v70 + 1),

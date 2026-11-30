@@ -143,11 +143,11 @@ __int64 ViewVolumeCulling_Unknown2(__int64 a1, __int64 a2)
       vqtbl1_s8(v26, COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
   *(int8x8_t*)&LANES128(v13).n128_i8[8] =
       vqtbl1_s8(v28, COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
-  v34 = vmulq_f32(v22, vmlsq_f32(vmulq_f32(v29, v12), v27, v30));
-  v35 = vmulq_f32(v22, vmlsq_f32(vmulq_f32(v30, v13), v12, v31));
-  v36 = vmulq_f32(v22, vmlsq_f32(vmulq_f32(v27, v31), v13, v29));
-  v38 = vmlsq_laneq_f32(
-      vmlsq_lane_f32(vmulq_n_f32(vnegq_f32(v34), LANES128(v37).n128_f32[0]),
+  v34 = vmulq_f32(v22, vfmsq_f32(vmulq_f32(v29, v12), v30, v27));
+  v35 = vmulq_f32(v22, vfmsq_f32(vmulq_f32(v30, v13), v31, v12));
+  v36 = vmulq_f32(v22, vfmsq_f32(vmulq_f32(v27, v31), v29, v13));
+  v38 = vfmsq_laneq_f32(
+      vfmsq_lane_f32(vmulq_n_f32(vnegq_f32(v34), LANES128(v37).n128_f32[0]),
                      v35, COERCE_AS(float32x2_t, LANES128(v37).n128_u64[0]), 1),
       v36, v37, 2);
   v39 = vceqzq_f32(v19);

@@ -13,7 +13,7 @@ __int64 DeleteTransportMenu_Unknown101(__int64 a1);
 __int64 DeleteTransportMenu_Unknown144(__int64 a1, __int64* a2);
 __int64 GameHr_1700840(__int64 a1, __int64 a2);
 _QWORD* BasicMenuCursor_16e0c00(_QWORD* result, __int64);
-__int64 GameRoutine_170af90(void);
+__int64 GameRoutine_170af90(__int64);
 __int64 GameRoutine_6680e0(_QWORD, _QWORD);
 __int64 UnitUtil_1212820(_QWORD);
 __int64 game_menu_Dialog__CreateBind_game_menu_Dialog(_QWORD, _QWORD);
@@ -150,7 +150,8 @@ LABEL_7:
   }
   if (v17 == v21_.v21) {
     *(_QWORD*)(v16 + 64) = v16 + 32;
-    (*(void (**)(_BYTE*))(*(_QWORD*)v17 + 24LL))(v17);
+    (*(void (**)(_BYTE*, _BYTE*))(*(_QWORD*)v17 + 24LL))(v17,
+                                                         (_BYTE*)(v16 + 32));
     v18 = v23_.v24;
     if (v23_.v24 != nullptr) {
       goto LABEL_22;
@@ -167,7 +168,8 @@ LABEL_7:
 LABEL_22:
   if (v18 == v23_.v23) {
     *(_QWORD*)(v16 + 112) = v16 + 80;
-    (*(void (**)(_BYTE*))(*(_QWORD*)v18 + 24LL))(v18);
+    (*(void (**)(_BYTE*, _BYTE*))(*(_QWORD*)v18 + 24LL))(v18,
+                                                         (_BYTE*)(v16 + 80));
   }
   else {
     *(_QWORD*)(v16 + 112) =
@@ -409,27 +411,29 @@ __int64 game_menu_DeleteTransportMenu_CreateBind_lambda0_Invoke(__int64 a1,
   __int64 v2;
   __int64 result;
   __int64 v4;
-  _BYTE v5[32];
-  _BYTE* v6;
+  struct {
+    _BYTE v5[32];
+    _BYTE* v6;
+  } v5_;
   const char* v7;
 
   v2 = *a2;
   v7 = "MID_DeleteTransportMenu_ItemFull_Message";
   result = game_menu_Dialog__CreateBind_game_menu_Dialog(v2, &v7);
   if (result != 0) {
-    v6 = nullptr;
-    GameRoutine_6680e0(v5, result + 1248);
-    result = (__int64)v6;
-    if (v6 == v5) {
+    v5_.v6 = nullptr;
+    GameRoutine_6680e0(v5_.v5, result + 1248);
+    result = (__int64)v5_.v6;
+    if (v5_.v6 == v5_.v5) {
       v4 = 32;
     }
     else {
-      if (v6 == nullptr) {
+      if (v5_.v6 == nullptr) {
         return result;
       }
       v4 = 40;
     }
-    return (*(__int64 (**)(void*))(*(_QWORD*)v6 + v4))((void*)v6);
+    return (*(__int64 (**)(void*))(*(_QWORD*)v5_.v6 + v4))((void*)v5_.v6);
   }
   return result;
 }
@@ -534,7 +538,8 @@ __int64 game_menu_DeleteTransportMenu_CreateBind_lambda1_Clone(__int64 a1)
   }
   if (v3 == a1 + 32) {
     *(_QWORD*)(v2 + 64) = v2 + 32;
-    (*(void (**)(__int64))(*(_QWORD*)v3 + 24LL))(v3);
+    (*(void (**)(_QWORD*, __int64))(*(_QWORD*)v3 + 24LL))(v3,
+                                                          (__int64)(v2 + 32));
     v4 = *(_QWORD*)(a1 + 112);
     if (v4 != 0) {
       goto LABEL_6;
@@ -551,7 +556,8 @@ __int64 game_menu_DeleteTransportMenu_CreateBind_lambda1_Clone(__int64 a1)
 LABEL_6:
   if (v4 == a1 + 80) {
     *(_QWORD*)(v2 + 112) = v2 + 80;
-    (*(void (**)(__int64))(*(_QWORD*)v4 + 24LL))(v4);
+    (*(void (**)(_QWORD*, __int64))(*(_QWORD*)v4 + 24LL))(v4,
+                                                          (__int64)(v2 + 80));
   }
   else {
     *(_QWORD*)(v2 + 112) = (*(__int64 (**)(__int64))(*(_QWORD*)v4 + 16LL))(v4);
@@ -580,7 +586,8 @@ __int64 game_menu_DeleteTransportMenu_CreateBind_lambda1_CloneInto(__int64 a1,
   }
   if (v4 == a1 + 32) {
     *(_QWORD*)(a2 + 64) = a2 + 32;
-    (*(void (**)(_QWORD))(**(_QWORD**)(a1 + 64) + 24LL))(*(_QWORD*)(a1 + 64));
+    (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 64) + 24LL))(
+        *(_QWORD*)(a1 + 64), (_QWORD)(a2 + 32));
     result = *(_QWORD*)(a1 + 112);
     if (result != 0) {
       goto LABEL_6;
@@ -597,8 +604,8 @@ __int64 game_menu_DeleteTransportMenu_CreateBind_lambda1_CloneInto(__int64 a1,
 LABEL_6:
   if (result == a1 + 80) {
     *(_QWORD*)(a2 + 112) = a2 + 80;
-    result = (*(__int64 (**)(_QWORD))(**(_QWORD**)(a1 + 112) + 24LL))(
-        *(_QWORD*)(a1 + 112));
+    result = (*(__int64 (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 112) + 24LL))(
+        *(_QWORD*)(a1 + 112), (_QWORD)(a2 + 80));
   }
   else {
     result = (*(__int64 (**)(__int64))(*(_QWORD*)result + 16LL))(result);
@@ -672,7 +679,7 @@ _QWORD* game_menu_DeleteTransportMenu_AddItemList_lambda0_Invoke(__int64 a1,
   *(_DWORD*)(v4 + 40) = v3;
   *(_QWORD*)v4 = game_menu_TransportMenuItem_vtable;
   *(_QWORD*)(v4 + 8) = 0;
-  v6 = (unsigned __int16*)GameRoutine_170af90();
+  v6 = (unsigned __int16*)GameRoutine_170af90(v4);
   v7 = *v6;
   if (*v6 != 0) {
     LOBYTE(v7) =

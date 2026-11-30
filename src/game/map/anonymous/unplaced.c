@@ -483,7 +483,7 @@ void game_map_anonymous_73e2a0(__int64* a1, __int64* a2, unsigned __int16 a3,
   } v199_;
   __int128 v202;
   // One record in the original frame, a std::function self pointer at +0x20.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     _QWORD v203[17];
     int v204;
     char v205;

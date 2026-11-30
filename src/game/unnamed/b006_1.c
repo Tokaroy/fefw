@@ -1960,7 +1960,7 @@ __int64 GameHr_7e74e0(__int64 a1)
   return v4;
 }
 
-__int64 GameHr_7f7450(__int64 a1)
+__int64 CharacterAppearance_Destructor(__int64 a1)
 {
   _QWORD* v1;
   __int64 v2;
@@ -1987,7 +1987,7 @@ __int64 GameHr_7f7450(__int64 a1)
   __int64 v23;
   _QWORD* v24;
 
-  v1 = (_QWORD*)(a1 + 24);
+  v1 = (_QWORD*)a1;
   v2 = v1[1460];
   v3 = v1;
   v4 = GameData_212bf68;

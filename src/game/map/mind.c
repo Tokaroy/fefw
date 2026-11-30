@@ -1821,7 +1821,7 @@ void game_map_Mind_UpdateSubTarget(__int64 a1)
     _QWORD* v27;
   } v26_;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     __int64 (*v28)();
     char v29;
     char gap9_[3];

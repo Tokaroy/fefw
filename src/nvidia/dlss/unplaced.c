@@ -967,15 +967,12 @@ _QWORD* nvidia_dlss_a9a30(_QWORD* a1, _QWORD* a2, _QWORD* a3)
   __int64 v4;
 
   if (a1[10] == 0) {
-    return X8CALL_X0(_QWORD*, (*(__attribute__((swiftcall)) void (**)(
-                                  PSEUDO_X8, _QWORD*, _QWORD))(*a2 + 216LL))(
-                                  (void*)a2, a2, a1[8]));
+    return (*(_QWORD * (**)(_QWORD*, _QWORD, _QWORD*))(*a2 + 216LL))(a2, a1[8],
+                                                                     a3);
   }
   v4 = a1[8];
   *a3 = a1[3];
-  return X8CALL_X0(_QWORD*, (*(__attribute__((swiftcall)) void (**)(
-                                PSEUDO_X8, _QWORD*, __int64))(*a2 + 232LL))(
-                                (void*)a2, a2, v4));
+  return (*(_QWORD * (**)(_QWORD*, __int64))(*a2 + 232LL))(a2, v4);
 }
 
 __int64 nvidia_dlss_a9a70(_QWORD* a1, __int64 a2, unsigned int a3, __int64 a4)
@@ -1008,15 +1005,12 @@ _QWORD* nvidia_dlss_a9b20(_QWORD* a1, _QWORD* a2, _QWORD* a3)
   __int64 v4;
 
   if (a1[10] == 0) {
-    return X8CALL_X0(_QWORD*, (*(__attribute__((swiftcall)) void (**)(
-                                  PSEUDO_X8, _QWORD*, _QWORD))(*a2 + 208LL))(
-                                  (void*)a2, a2, a1[8]));
+    return (*(_QWORD * (**)(_QWORD*, _QWORD, _QWORD*))(*a2 + 208LL))(a2, a1[8],
+                                                                     a3);
   }
   v4 = a1[8];
   *a3 = a1[3];
-  return X8CALL_X0(_QWORD*, (*(__attribute__((swiftcall)) void (**)(
-                                PSEUDO_X8, _QWORD*, __int64))(*a2 + 224LL))(
-                                (void*)a2, a2, v4));
+  return (*(_QWORD * (**)(_QWORD*, __int64))(*a2 + 224LL))(a2, v4);
 }
 
 __int64 nvidia_dlss_a9b70(__int64 a1, __int64 a2)

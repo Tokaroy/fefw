@@ -1355,14 +1355,12 @@ __int64 GameRecord_99e5e0(__int64 a1, __int64* a2)
     __int64 v139;
     __int64 v140;
     __int64 v141;
-  } v136_;
-  struct {
     __int64* v142;
     __int64 v143;
     unsigned __int64 v144;
     __int64 v145[2];
     __int16 v146;
-  } v142_;
+  } v136_;
 
   v2 = (__int64*)(a1 + 16);
   v3 = *(_QWORD*)(a1 + 16);
@@ -1471,18 +1469,18 @@ __int64 GameRecord_99e5e0(__int64 a1, __int64* a2)
         do {
           v32 = *((int*)a2 + 5);
           v33 = a2[1];
-          v142_.v142 = v31;
+          v136_.v142 = v31;
           v136_.v138 = 0;
           v136_.v139 = 0;
           v136_.v140 = 0;
           v136_.v141 = 0;
-          v142_.v146 = 0;
+          v136_.v146 = 0;
           v136_.v136 = 0;
           LOWORD(v136_.v137) = 0;
-          v142_.v143 = 0;
-          v142_.v144 = 0;
-          v142_.v145[0] = 0;
-          *(__int64*)((char*)v142_.v145 + 5) = 0;
+          v136_.v143 = 0;
+          v136_.v144 = 0;
+          v136_.v145[0] = 0;
+          *(__int64*)((char*)v136_.v145 + 5) = 0;
           *((_DWORD*)a2 + 5) = v32 + 1;
           LOBYTE(v136_.v136) = *(_BYTE*)(v33 + v32);
           v34 = v32 + 2;
@@ -1503,7 +1501,7 @@ __int64 GameRecord_99e5e0(__int64 a1, __int64* a2)
             v136_.v140 = GameRoutine_99cc60_alt1((__int64)a2);
             v136_.v141 = GameRoutine_99cda0_alt1((__int64)a2);
             if (v27 >= 7) {
-              GameRoutine_97b9e0_alt1((__int64)&v142_.v142, (__int64)a2);
+              GameRoutine_97b9e0_alt1((__int64)&v136_.v142, (__int64)a2);
             }
           }
           else {
@@ -1526,9 +1524,9 @@ __int64 GameRecord_99e5e0(__int64 a1, __int64* a2)
           *((_DWORD*)a2 + 5) = v38 + 4;
           BYTE1(v136_.v137) = *(_BYTE*)(v39 + v38 + 3);
           *((_DWORD*)a2 + 5) = v38 + 5;
-          LOBYTE(v142_.v146) = *(_BYTE*)(v39 + v38 + 4);
+          LOBYTE(v136_.v146) = *(_BYTE*)(v39 + v38 + 4);
           *((_DWORD*)a2 + 5) = v38 + 6;
-          HIBYTE(v142_.v146) = *(_BYTE*)(v39 + v38 + 5);
+          HIBYTE(v136_.v146) = *(_BYTE*)(v39 + v38 + 5);
           if (v27 <= 3) {
             *((_DWORD*)a2 + 5) = v38 + 16;
           }
@@ -1549,28 +1547,28 @@ __int64 GameRecord_99e5e0(__int64 a1, __int64* a2)
               *(_QWORD*)(v41 + 32) = v44;
               *(_QWORD*)(v41 + 40) = v45;
               *(_QWORD*)(v41 + 48) = v30 + 2;
-              if ((v142_.v143 & 1) != 0) {
+              if ((v136_.v143 & 1) != 0) {
                 fw_text_String_CopyTerminated_alt2((__int64*)(v41 + 56),
-                                                   v142_.v145[0], v142_.v144);
+                                                   v136_.v145[0], v136_.v144);
               }
               else {
-                v46 = v142_.v143;
-                v47 = v142_.v145[0];
-                *(_QWORD*)(v41 + 64) = v142_.v144;
+                v46 = v136_.v143;
+                v47 = v136_.v145[0];
+                *(_QWORD*)(v41 + 64) = v136_.v144;
                 *(_QWORD*)(v41 + 72) = v47;
                 *(_QWORD*)(v41 + 56) = v46;
               }
-              v49 = v142_.v145[1];
+              v49 = v136_.v145[1];
               v48 = v41 + 96;
-              *(_BYTE*)(v41 + 84) = BYTE4(v142_.v145[1]);
+              *(_BYTE*)(v41 + 84) = BYTE4(v136_.v145[1]);
               *(_DWORD*)(v41 + 80) = v49;
-              *(_WORD*)(v41 + 88) = v142_.v146;
+              *(_WORD*)(v41 + 88) = v136_.v146;
             }
             v27 = v134;
             *(_QWORD*)(a1 + 24) = v48;
           }
-          v142_.v142 = v30 + 2;
-          if ((v142_.v143 & 1) != 0 && v142_.v145[0] != 0) {
+          v136_.v142 = v30 + 2;
+          if ((v136_.v143 & 1) != 0 && v136_.v145[0] != 0) {
             if (*(_QWORD*)(fw_memory_g_heap_manager + 200) != 0) {
               v50 = 128;
             }
@@ -1578,7 +1576,7 @@ __int64 GameRecord_99e5e0(__int64 a1, __int64* a2)
               v50 = 56;
             }
             nn_mem_StandardAllocator_Free_alt2(fw_memory_g_heap_manager + v50,
-                                               v142_.v145[0]);
+                                               v136_.v145[0]);
           }
           --v29;
         } while (v29 != 0);

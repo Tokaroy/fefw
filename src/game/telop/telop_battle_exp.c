@@ -13,7 +13,7 @@ __int64 GameRoutine_7fbb60(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_931c00(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_9a58b0(_QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
-__int64 std___1___shared_weak_count___release_weak();
+__int64 std___1___shared_weak_count___release_weak(_QWORD);
 __int64 strcmp(_QWORD, _QWORD);
 extern __int64 (*game_gameui_GaugeUtil_ExpChange_vtable[])();
 extern __int64 (*game_telop_TelopBattleExp_vtable[])();
@@ -83,7 +83,7 @@ __int64 ui_LayoutAccessor_FindTextBox(_QWORD, _QWORD);
 __n128 ProcPopup_1736c50(int, __int64*, __int64, int*);
 __n128 game_ProcInst_Register(_QWORD);
 __n128 snd_Fade_Fade_10c830(_QWORD, double);
-__n128 std___1___shared_weak_count___release_weak_alt1() __asm__(
+__n128 std___1___shared_weak_count___release_weak_alt1(_QWORD) __asm__(
     "std___1___shared_weak_count___release_weak");
 __n128 ui_LayoutAccessor_SetPaneVisible(_QWORD, _QWORD, _QWORD);
 extern _UNKNOWN* GameData_212c540;
@@ -615,9 +615,11 @@ void TelopBattleExp_1743280(__int64 a1)
     __int64* v158;
     __int64 v159;
   } v158_;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v160;
     __int64 v161;
+    char gap16_[184];
   } v160_;
 
   v2 = *(_QWORD*)(a1 + 824);
@@ -1648,7 +1650,11 @@ __int64 TelopBattleExp_Unknown2(__int64 a1)
   int v46;
   int v47;
   __int16 v48;
-  __int64 v49;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    __int64 v49;
+    char gap8_[8];
+  } v49_;
   _QWORD v50[25];
 
   if (*(_BYTE*)(a1 + 920) == 1) {
@@ -1680,8 +1686,8 @@ __int64 TelopBattleExp_Unknown2(__int64 a1)
       }
     }
     snd_Fade_Fade_10c830(v50, 0.0f);
-    snd_play_ff2d0((void*)(&v49), "SE_SYS_EXP", "SE_SYS_EXP", v50, 0, 65537, 0,
-                   0.0f, 1.0f);
+    snd_play_ff2d0((void*)(&v49_.v49), "SE_SYS_EXP", "SE_SYS_EXP", v50, 0,
+                   65537, 0, 0.0f, 1.0f);
     snd_Fade_Destroy_Fade(v50);
     v13 = LayoutAccessor_155fbe0(a1 + 168, "L_Lv");
     v14 = *(_DWORD*)(*(_QWORD*)game_g_game_setting_ptr + 944LL);
@@ -2378,8 +2384,7 @@ __int64 TelopBattleExp_1745000(__int64* a1, int a2)
     __int64 v51;
   } v44_;
 
-  v19 = COERCE_AS(__typeof__(v19),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v19 = COERCE_AS(__typeof__(v19), (unsigned long long)(a2));
   result = (__int64)LayoutAccessor_155fbe0_alt1(a1 + 21, "L_Lv"),
   v19 = COERCE_AS(__typeof__(v19),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -2643,42 +2648,47 @@ __n128 TelopBattleExp_17453e0(__int64 a1, __int64 a2)
   unsigned int v23;
   __n128* v24;
   __int64 v25;
-  _DWORD* v26;
-  __int64 v27;
-  _QWORD v28[3];
-  int v29;
-  __int64 v30;
-  __int64 v31;
-  __int64 v32;
-  __int64 v33;
-  __int64 v34;
-  __int64 v35;
+  struct {
+    _DWORD* v26;
+    __int64 v27;
+  } v26_;
+  struct {
+    _QWORD v28[3];
+    int v29;
+    __int64 v30;
+    __int64 v31;
+    __int64 v32;
+    __int64 v33;
+    __int64 v34;
+    __int64 v35;
+  } v28_;
 
   v4 = ui_LayoutAccessor_FindPane(a1 + 168, a2);
   if (v4 == 0) {
     return result;
   }
   v6 = (int32x2_t*)v4;
-  v28[0] = 0;
-  v28[1] = 0;
+  v28_.v28[0] = 0;
+  v28_.v28[1] = 0;
   v8 = *(_QWORD*)GameData_212c540;
   v7 = *((_QWORD*)GameData_212c540 + 1);
   LODWORD(GameData_224b6d8) = GameData_224b6d8 + 1;
   v10 = *(_QWORD*)GameData_212c548;
   v9 = *((_QWORD*)GameData_212c548 + 1);
-  v30 = v8;
-  v31 = v7;
-  v34 = v8;
-  v35 = v7;
-  v29 = 9;
-  v32 = v10;
-  v33 = v9;
-  v28[2] = "UI_Deco_StatusUP";
-  v11 = Manager_bc6460(*eft_g_effectSystem_ptr[0], v28, 0);
-  GameRoutine_14a10d0(&v26, v11, v12, &GameData_1a9f09e);
+  v28_.v30 = v8;
+  v28_.v31 = v7;
+  v28_.v34 = v8;
+  v28_.v35 = v7;
+  v28_.v29 = 9;
+  v28_.v32 = v10;
+  v28_.v33 = v9;
+  v28_.v28[2] = "UI_Deco_StatusUP";
+  v11 = Manager_bc6460(*eft_g_effectSystem_ptr[0], v28_.v28, 0);
+  GameRoutine_14a10d0(&v26_.v26, v11, v12, &GameData_1a9f09e);
   LODWORD(GameData_224b6d8) = GameData_224b6d8 - 1;
-  v13 = v26;
-  if (*(_QWORD*)v26 != 0 && *(_DWORD*)(*(_QWORD*)v26 + 16LL) == v26[2]) {
+  v13 = v26_.v26;
+  if (*(_QWORD*)v26_.v26 != 0 &&
+      *(_DWORD*)(*(_QWORD*)v26_.v26 + 16LL) == v26_.v26[2]) {
     v14 = *(_QWORD*)(a1 + 176);
     if (v14 != 0) {
       v15 = std___1___shared_weak_count_lock(v14);
@@ -2695,7 +2705,7 @@ __n128 TelopBattleExp_17453e0(__int64 a1, __int64 a2)
         }
         else {
           (*(void (**)(__int64))(*(_QWORD*)v15 + 16LL))(v15);
-          result = std___1___shared_weak_count___release_weak_alt1();
+          result = std___1___shared_weak_count___release_weak_alt1(v15);
           if (v16 != 0) {
           LABEL_10:
             v17 = *(_QWORD*)v13;
@@ -2711,8 +2721,8 @@ __n128 TelopBattleExp_17453e0(__int64 a1, __int64 a2)
     v17 = *(_QWORD*)v13;
     if (*(_QWORD*)v13 == 0) {
     LABEL_20:
-      v21 = *(_QWORD*)v26;
-      if (*(_QWORD*)v26 != 0 && *(_DWORD*)(v21 + 16) == v26[2]) {
+      v21 = *(_QWORD*)v26_.v26;
+      if (*(_QWORD*)v26_.v26 != 0 && *(_DWORD*)(v21 + 16) == v26_.v26[2]) {
         v22 = *(_DWORD*)(v21 + 36);
         if (v22 != 0) {
           v23 = 0;
@@ -2749,11 +2759,11 @@ __n128 TelopBattleExp_17453e0(__int64 a1, __int64 a2)
     goto LABEL_20;
   }
 LABEL_28:
-  v25 = v27;
-  if (v27 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v27 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) == 0) {
+  v25 = v26_.v27;
+  if (v26_.v27 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v26_.v27 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v25 + 16LL))(v25);
-    return std___1___shared_weak_count___release_weak_alt1();
+    return std___1___shared_weak_count___release_weak_alt1(v25);
   }
   return result;
 }

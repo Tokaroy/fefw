@@ -4,17 +4,13 @@
 #include <cstdint>
 #include <type_traits>
 
+#include "nn/util/vector.hpp"
+
 namespace nn::util {
 
 struct Float2 {
   float x;
   float y;
-};
-
-struct Float3 {
-  float x;
-  float y;
-  float z;
 };
 
 }
@@ -26,7 +22,11 @@ struct Size {
   float height;
 };
 
-class ControlSrc;
+class ControlSrc {
+public:
+  const char* FindFunctionalPaneName(const char* name) const;
+  const char* FindFunctionalAnimName(const char* name) const;
+};
 
 namespace detail {
 

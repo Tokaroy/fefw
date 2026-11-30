@@ -150,7 +150,7 @@ _QWORD* game_zview_CharacterInputPlayer_CharacterInputPlayer(__int64 a1,
     if (v35_.v36 != nullptr) {
       if (v35_.v36 == v35_.v35) {
         v8[6] = (__int64)v9;
-        (*(void (**)(_QWORD*))(*v10 + 24LL))(v10);
+        (*(void (**)(_QWORD*, void*))(*v10 + 24LL))(v10, (void*)v9);
       }
       else {
         v8[6] =
@@ -192,7 +192,7 @@ LABEL_17:
     if (v33_.v34 != nullptr) {
       if (v33_.v34 == v33_.v33) {
         v17[6] = (__int64)(v17 + 2);
-        (*(void (**)(_QWORD*))(*v18 + 24LL))(v18);
+        (*(void (**)(_QWORD*, _QWORD*))(*v18 + 24LL))(v18, (_QWORD*)(v17 + 2));
       }
       else {
         v17[6] =
@@ -234,7 +234,7 @@ LABEL_30:
     if (v31_.v32 != nullptr) {
       if (v31_.v32 == v31_.v31) {
         v25[6] = (__int64)(v25 + 2);
-        (*(void (**)(_QWORD*))(*v26 + 24LL))(v26);
+        (*(void (**)(_QWORD*, _QWORD*))(*v26 + 24LL))(v26, (_QWORD*)(v25 + 2));
       }
       else {
         v25[6] = (*(__int64 (**)(_QWORD*))(*v31_.v32 + 16LL))(v31_.v32);

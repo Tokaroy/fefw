@@ -288,6 +288,8 @@ __int64 game_unnamed_150b90(_QWORD* a1)
   __int64 v3;
   __int64 v4;
   __int64 v5;
+  __int64 v6;
+  __int64 v7;
 
   v2 = GameData_2134878[0];
   v3 = a1[703];
@@ -300,15 +302,17 @@ __int64 game_unnamed_150b90(_QWORD* a1)
     (*(void (**)(_QWORD, __int64))(**(_QWORD**)snd_g_memory_ptr[0] + 24LL))(
         *snd_g_memory_ptr[0], v3);
   }
-  if (a1[708] != 0) {
+  v6 = a1[708];
+  if (v6 != 0) {
     v4 = snd_target_s_platform;
     a1[708] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v4 + 360LL))(v4);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v4 + 360LL))(v4, v6);
   }
-  if (a1[711] != 0) {
+  v7 = a1[711];
+  if (v7 != 0) {
     v5 = snd_target_s_platform;
     a1[711] = 0;
-    (*(void (**)(__int64))(*(_QWORD*)v5 + 360LL))(v5);
+    (*(void (**)(__int64, __int64))(*(_QWORD*)v5 + 360LL))(v5, v7);
   }
   return FxBase_1679b0(a1);
 }

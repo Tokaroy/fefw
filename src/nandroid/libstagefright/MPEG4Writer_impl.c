@@ -44,8 +44,6 @@ __int64 nandroid_MPEG4Writer_Track_trackProgressStatus_plt(_QWORD, _QWORD);
 __int64 nandroid_MPEG4Writer_Track_updateDriftTime_plt(_QWORD, _QWORD);
 __int64 nandroid_MPEG4Writer_addSample_l_plt(_QWORD, _QWORD, _QWORD, _QWORD,
                                              _QWORD);
-__int64 nandroid_MPEG4Writer_beginBox_plt_86f8e0(_QWORD, _QWORD);
-__int64 nandroid_MPEG4Writer_endBox_plt(_QWORD);
 __int64 nandroid_MPEG4Writer_estimateFileLevelMetaSize_plt(_QWORD, _QWORD);
 __int64 nandroid_MPEG4Writer_startTracks_plt(_QWORD, _QWORD);
 __int64 nandroid_MPEG4Writer_startWriterThread_plt(_QWORD);
@@ -58,10 +56,6 @@ __int64 nandroid_MetaDataBase_setInt32_plt(_QWORD, _QWORD, _QWORD);
 __int64 nandroid_MetaData_MetaData_plt_86f4f0(_QWORD, _QWORD);
 __int64 nandroid_RefBase_decStrong_plt(_QWORD, _QWORD);
 __int64 nandroid_RefBase_incStrong_plt(_QWORD, _QWORD);
-__int64 nandroid_String8_Destroy_String8_plt(_QWORD);
-__int64 nandroid_String8_String8_plt_86d870(_QWORD);
-__int64 nandroid_String8_append_plt(_QWORD, _QWORD);
-__int64 nandroid_String8_length_plt(_QWORD);
 __int64 nandroid_VectorImpl_Destroy_VectorImpl_plt(_QWORD);
 __int64 nandroid_VectorImpl_finish_vector_plt(_QWORD);
 __int64 nandroid_extractors_mp4_4f61b0(unsigned __int64*, __int64,
@@ -89,10 +83,8 @@ __int64 nn_os_LockMutex_plt(_QWORD);
 __int64 nn_os_SetThreadName_plt(_QWORD, _QWORD);
 __int64 nn_os_StartThread_plt(_QWORD);
 __int64 nn_os_UnlockMutex_plt(_QWORD);
-__int64 snprintf_plt(_QWORD, _QWORD, const char*, ...);
 __int64 strlen_plt(_QWORD);
 __int64 systemTime_plt(_QWORD);
-__int64 write_plt(_QWORD, _QWORD, _QWORD);
 extern _UNKNOWN SdkData_c57830;
 extern _UNKNOWN SdkData_f4cd88;
 extern __int64 SdkData_e88330;
@@ -117,8 +109,6 @@ void __attribute__((noreturn)) nn_fs_dc4d0_alt1(_QWORD,
 __int64 MPEG4Writer_5044a0(_QWORD* a1);
 __int64 MPEG4Writer_5045e0(_QWORD* a1);
 __int64 MPEG4Writer_504700(_QWORD* a1);
-__int64 nandroid_MPEG4Writer_Track_dump(__int64 a1, unsigned int a2);
-const char* nandroid_MPEG4Writer_Track_getTrackType(void* this_);
 __int64 nandroid_MPEG4Writer_start(void* this_, void* a2);
 __int64 nandroid_MPEG4Writer_startWriterThread(void* this_);
 __int64 MPEG4Writer_5096b0(__int64 result, _DWORD* a2);
@@ -133,7 +123,6 @@ __int64 nandroid_MPEG4Writer_Track_dumpTimeStamps(__int64 this_);
 __int64 MPEG4Writer_50d980(__int64 a1);
 _QWORD* MPEG4Writer_50d9e0(__int64* a1, __int64* a2);
 _QWORD* MPEG4Writer_50dda0(_QWORD* a1, __int64 a2);
-__int64 nandroid_MPEG4Writer_Track_writeHdlrBox(void* this_);
 __int64 MPEG4Writer_512980(_QWORD* a1);
 unsigned __int64* MPEG4Writer_5130c0(unsigned __int64* a1, __int64 a2);
 __int64 MPEG4Writer_5133f0(_QWORD* a1);
@@ -277,67 +266,6 @@ __int64 MPEG4Writer_504700(_QWORD* a1)
   }
   v9 = (_QWORD*)nn_os_GetTlsValue_plt(*(unsigned int*)v5);
   return nn_movie_detail_FreeMemory(v8, v9);
-}
-
-__int64 nandroid_MPEG4Writer_Track_dump(__int64 a1, unsigned int a2)
-{
-  const char* v4;
-  const char* v5;
-  __int64 v6;
-  __int64 v7;
-  _QWORD v9[32];
-  __int64 v10;
-
-  memset(v9, 0, sizeof(v9));
-  v10 = 0;
-  nandroid_String8_String8_plt_86d870(&v10);
-  if ((*(_BYTE*)(a1 + 30) & 1) != 0) {
-    v4 = "Audio";
-  }
-  else if ((*(_BYTE*)(a1 + 31) & 1) != 0) {
-    v4 = "Video";
-  }
-  else if (*(_BYTE*)(a1 + 32) != 0) {
-    v4 = "Image";
-  }
-  else {
-    v4 = "Metadata";
-  }
-  snprintf_plt(v9, 256, "     %s track\n", v4);
-  nandroid_String8_append_plt(&v10, v9);
-  if (*(_BYTE*)(a1 + 306) != 0) {
-    v5 = "true";
-  }
-  else {
-    v5 = "false";
-  }
-  snprintf_plt(v9, 256, "       reached EOS: %s\n", v5);
-  nandroid_String8_append_plt(&v10, v9);
-  snprintf_plt(v9, 256, "       frames encoded : %d\n",
-               *(_DWORD*)(*(_QWORD*)(a1 + 136) + 4LL));
-  nandroid_String8_append_plt(&v10, v9);
-  snprintf_plt(v9, 256, "       duration encoded : %ld us\n",
-               *(_QWORD*)(a1 + 40));
-  nandroid_String8_append_plt(&v10, v9);
-  v6 = v10;
-  v7 = nandroid_String8_length_plt(&v10);
-  write_plt(a2, v6, v7);
-  nandroid_String8_Destroy_String8_plt(&v10);
-  return 0;
-}
-
-const char* nandroid_MPEG4Writer_Track_getTrackType(void* this_)
-{
-  if ((*((_BYTE*)this_ + 30) & 1) != 0) {
-    return "Audio";
-  }
-  if ((*((_BYTE*)this_ + 31) & 1) != 0) {
-    return "Video";
-  }
-  if (*((_BYTE*)this_ + 32) != 0) {
-    return "Image";
-  }
-  return "Metadata";
 }
 
 __int64 nandroid_MPEG4Writer_start(void* this_, void* a2)
@@ -1314,11 +1242,9 @@ __int64 nandroid_MPEG4Writer_Track_threadEntry(void* this_)
   struct {
     __int64 v180;
     __int64 v181;
-  } v180_;
-  struct {
     unsigned __int64 v182[2];
     __int64 v183;
-  } v182_;
+  } v180_;
   int v184;
   __int64 v185;
   int v186;
@@ -1738,10 +1664,10 @@ __int64 nandroid_MPEG4Writer_Track_threadEntry(void* this_)
   LABEL_112:
     v170 = v82;
     v90 = v171 + 1;
-    v182_.v182[1] = 0;
-    v182_.v183 = 0;
+    v180_.v182[1] = 0;
+    v180_.v183 = 0;
     v180_.v181 = 0;
-    v182_.v182[0] = 0;
+    v180_.v182[0] = 0;
     v189 = v80 - v82;
     v180_.v180 = v80 - v82;
     if (v80 - v82 < 0) {
@@ -1793,7 +1719,7 @@ __int64 nandroid_MPEG4Writer_Track_threadEntry(void* this_)
       else {
         v115 = "Non-Key frame";
       }
-      MPEG4Writer_5130c0(v182_.v182, (__int64)v115);
+      MPEG4Writer_5130c0(v180_.v182, (__int64)v115);
       if (*((_QWORD*)this_ + 30) >= 0xAu) {
         MPEG4Writer_50d980((__int64)this_ + 224);
       }
@@ -1912,11 +1838,11 @@ __int64 nandroid_MPEG4Writer_Track_threadEntry(void* this_)
         v91 = 0;
         v174 = v123;
         v160 = v128;
-        if ((v182_.v182[0] & 1) == 0) {
+        if ((v180_.v182[0] & 1) == 0) {
           goto LABEL_115;
         }
       LABEL_114:
-        SdkRoutine_857220(v182_.v183, v182_.v182[0] & 0xFFFFFFFFFFFFFFFELL);
+        SdkRoutine_857220(v180_.v183, v180_.v182[0] & 0xFFFFFFFFFFFFFFFELL);
         goto LABEL_115;
       }
     }
@@ -1927,7 +1853,7 @@ __int64 nandroid_MPEG4Writer_Track_threadEntry(void* this_)
     v91 = 1;
     v92 = 0;
     *((_BYTE*)this_ + 35) = 1;
-    if ((v182_.v182[0] & 1) != 0) {
+    if ((v180_.v182[0] & 1) != 0) {
       goto LABEL_114;
     }
   LABEL_115:
@@ -2692,66 +2618,6 @@ _QWORD* MPEG4Writer_50dda0(_QWORD* a1, __int64 a2)
     *(_QWORD*)(v9 + 8) = result;
   }
   return result;
-}
-
-__int64 nandroid_MPEG4Writer_Track_writeHdlrBox(void* this_)
-{
-  __int64 v2;
-  int v3;
-  __int64 v4;
-  const char* v5;
-  const char* v6;
-  __int64 v7;
-  __int64 v8;
-  __int64 v9;
-  const char* v10;
-  const char* v11;
-  int v13;
-
-  nandroid_MPEG4Writer_beginBox_plt_86f8e0(*(_QWORD*)this_, "hdlr");
-  v2 = *(_QWORD*)this_;
-  v3 = htonl_plt_alt1(0);
-  v13 = v3;
-  nandroid_MPEG4Writer_write_506f80(v2, (__int64)&v13, 1, 4);
-  v4 = *(_QWORD*)this_;
-  v13 = v3;
-  nandroid_MPEG4Writer_write_506f80(v4, (__int64)&v13, 1, 4);
-  if (*((_BYTE*)this_ + 31) != 0) {
-    v5 = "vide";
-  }
-  else {
-    v5 = "meta";
-  }
-  if (*((_BYTE*)this_ + 30) != 0) {
-    v6 = "soun";
-  }
-  else {
-    v6 = v5;
-  }
-  nandroid_MPEG4Writer_write_506f80(*(_QWORD*)this_, (__int64)v6, 1, 4);
-  v7 = *(_QWORD*)this_;
-  v13 = v3;
-  nandroid_MPEG4Writer_write_506f80(v7, (__int64)&v13, 1, 4);
-  v8 = *(_QWORD*)this_;
-  v13 = v3;
-  nandroid_MPEG4Writer_write_506f80(v8, (__int64)&v13, 1, 4);
-  v9 = *(_QWORD*)this_;
-  v13 = v3;
-  nandroid_MPEG4Writer_write_506f80(v9, (__int64)&v13, 1, 4);
-  if (*((_BYTE*)this_ + 31) != 0) {
-    v10 = "VideoHandle";
-  }
-  else {
-    v10 = "MetadHandle";
-  }
-  if (*((_BYTE*)this_ + 30) != 0) {
-    v11 = "SoundHandle";
-  }
-  else {
-    v11 = v10;
-  }
-  nandroid_MPEG4Writer_write_506f80(*(_QWORD*)this_, (__int64)v11, 1, 12);
-  return nandroid_MPEG4Writer_endBox_plt(*(_QWORD*)this_);
 }
 
 __int64 MPEG4Writer_512980(_QWORD* a1)

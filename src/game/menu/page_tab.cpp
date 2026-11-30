@@ -17,8 +17,6 @@ void PlayPageTabArrow(ui::LayoutAccessor* part, bool left);
 
 namespace game::menu {
 
-// Rows of the default, current and third animation of a tab per style.
-[[gnu::visibility("hidden")]] extern const char* const kTabAnimations[][3];
 const char* const kTabAnimations[][3] = {
   {"Default", "Select", "Decide"},
   {"Default_Ex", "Select_Ex", "Decide_Ex"},

@@ -1877,19 +1877,21 @@ void Manager_130fb60(__int64 a1)
   __int64 v7;
   _BYTE* v8;
   const char* v9;
-  char v10;
+  struct {
+    char v10;
+    char v12;
+    char v13;
+    char v14;
+  } v10_;
   char v11;
-  char v12;
-  char v13;
-  char v14;
   struct {
     char gap16_[5];
     _BYTE v15[251];
     const char* v16;
   } v15_;
 
-  v10 = 0;
-  v15_.v16 = &v10;
+  v10_.v10 = 0;
+  v15_.v16 = &v10_.v10;
   if ((unsigned int)nn_prepo_PlayReport_SetEventId_alt1(a1, "material") == 0) {
     *(_BYTE*)(a1 + 88) = 1;
   }
@@ -1909,30 +1911,30 @@ void Manager_130fb60(__int64 a1)
           v8 = *(_BYTE**)(v7 + 32);
           if (v8 != nullptr && *v8 != 0) {
             nn_prepo_Struct_Clear_alt1(a1 + 96);
-            v9 = &v10;
+            v9 = &v10_.v10;
             strncpy_alt1(
-                (__int64)&v10,
+                (__int64)&v10_.v10,
                 *(const char**)(*(_QWORD*)(*(_QWORD*)(GameData_21c99b8 + 64) +
                                            8LL * *(unsigned __int16*)(v6 + 4)) +
                                 32LL),
                 0x100u);
             v15_.v15[250] = 0;
-            v15_.v16 = &v10;
-            if (v10 != 0) {
+            v15_.v16 = &v10_.v10;
+            if (v10_.v10 != 0) {
               v15_.v16 = &v11;
               v9 = &v11;
               if (v11 != 0) {
-                v15_.v16 = &v12;
-                v9 = &v12;
-                if (v12 != 0) {
-                  v15_.v16 = &v13;
-                  v9 = &v13;
-                  if (v13 != 0) {
-                    if (v14 != 0) {
+                v15_.v16 = &v10_.v12;
+                v9 = &v10_.v12;
+                if (v10_.v12 != 0) {
+                  v15_.v16 = &v10_.v13;
+                  v9 = &v10_.v13;
+                  if (v10_.v13 != 0) {
+                    if (v10_.v14 != 0) {
                       v9 = v15_.v15;
                     }
                     else {
-                      v9 = &v14;
+                      v9 = &v10_.v14;
                     }
                     v15_.v16 = v9;
                   }
@@ -2030,10 +2032,12 @@ __int64 Manager_130fdc0(__int64 a1)
   int v62;
   int v63;
   int v64;
-  char v65;
-  char v66;
-  char v67;
-  char v68;
+  struct {
+    char v65;
+    char v66;
+    char v67;
+    char v68;
+  } v65_;
   char v69;
   struct {
     char gap64_[5];
@@ -2043,8 +2047,8 @@ __int64 Manager_130fdc0(__int64 a1)
   } v70_;
 
   v62 = Manager_130dee0();
-  v65 = 0;
-  v70_.v72 = &v65;
+  v65_.v65 = 0;
+  v70_.v72 = &v65_.v65;
   v64 = 241;
   result = game_UnitPool_GetFirst_alt1(&v64);
   if (result == 0) {
@@ -2165,20 +2169,20 @@ __int64 Manager_130fdc0(__int64 a1)
     nn_prepo_Struct_Add_1a0aeb0(a1 + 96, "MasteryExp", a1 + 216);
     v20 = game_Unit_GetJob(v4);
     if (v20 != 0) {
-      strncpy(&v65, *(_QWORD*)(v20 + 32), 256);
-      v21 = &v65;
+      strncpy(&v65_.v65, *(_QWORD*)(v20 + 32), 256);
+      v21 = &v65_.v65;
       v70_.v71 = 0;
-      v70_.v72 = &v65;
-      if (v65 != 0) {
-        v70_.v72 = &v66;
-        v21 = &v66;
-        if (v66 != 0) {
-          v21 = &v67;
-          v70_.v72 = &v67;
-          if (v67 != 0) {
-            v21 = &v68;
-            v70_.v72 = &v68;
-            if (v68 != 0) {
+      v70_.v72 = &v65_.v65;
+      if (v65_.v65 != 0) {
+        v70_.v72 = &v65_.v66;
+        v21 = &v65_.v66;
+        if (v65_.v66 != 0) {
+          v21 = &v65_.v67;
+          v70_.v72 = &v65_.v67;
+          if (v65_.v67 != 0) {
+            v21 = &v65_.v68;
+            v70_.v72 = &v65_.v68;
+            if (v65_.v68 != 0) {
               if (v69 != 0) {
                 v21 = v70_.v70;
               }
@@ -2220,20 +2224,20 @@ __int64 Manager_130fdc0(__int64 a1)
                        (unsigned __int64)((*(_QWORD*)(v4 + 568) - v27) >> 1)) &&
                   (*(_WORD*)(v27 + 2 * v28) & 0x400) != 0) {
           LABEL_49:
-            v29 = &v65;
-            strncpy(&v65, *(_QWORD*)(v25 + 32), 256);
+            v29 = &v65_.v65;
+            strncpy(&v65_.v65, *(_QWORD*)(v25 + 32), 256);
             v70_.v71 = 0;
-            v70_.v72 = &v65;
-            if (v65 != 0) {
-              v70_.v72 = &v66;
-              v29 = &v66;
-              if (v66 != 0) {
-                v29 = &v67;
-                v70_.v72 = &v67;
-                if (v67 != 0) {
-                  v29 = &v68;
-                  v70_.v72 = &v68;
-                  if (v68 != 0) {
+            v70_.v72 = &v65_.v65;
+            if (v65_.v65 != 0) {
+              v70_.v72 = &v65_.v66;
+              v29 = &v65_.v66;
+              if (v65_.v66 != 0) {
+                v29 = &v65_.v67;
+                v70_.v72 = &v65_.v67;
+                if (v65_.v67 != 0) {
+                  v29 = &v65_.v68;
+                  v70_.v72 = &v65_.v68;
+                  if (v65_.v68 != 0) {
                     if (v69 != 0) {
                       v29 = v70_.v70;
                     }

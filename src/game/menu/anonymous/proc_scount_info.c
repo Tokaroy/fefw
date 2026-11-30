@@ -261,23 +261,23 @@ void game_menu_anonymous_ProcScountInfo_OnInit(__int64* a1)
   struct {
     __int64* v158;
     unsigned __int64 v159;
+    unsigned __int64 v160;
+    unsigned __int64 v161;
+    __int64** v162;
+    __int64 v163;
+    __int64 v164;
+    __int64 v165;
+    __int64 v166;
+    __int64 v167;
+    __int64 v168;
+    __int64 v169;
+    __int64 v170;
+    __int64 v171;
+    __int64 v172;
+    __int64 v173;
+    __int64 v174;
+    __int64 v175;
   } v158_;
-  unsigned __int64 v160;
-  unsigned __int64 v161;
-  __int64** v162;
-  __int64 v163;
-  __int64 v164;
-  __int64 v165;
-  __int64 v166;
-  __int64 v167;
-  __int64 v168;
-  __int64 v169;
-  __int64 v170;
-  __int64 v171;
-  __int64 v172;
-  __int64 v173;
-  __int64 v174;
-  __int64 v175;
 
   v1 = a1 + 106;
   *((_BYTE*)a1 + 361) = 1;
@@ -435,19 +435,19 @@ LABEL_62:
   LayoutAccessor_1560070((void*)(&v145_.v145), v1, "L_List/L_PageTab");
   v158_.v158 = (__int64*)GameData_20a1518;
   v33 = *a1;
-  v162 = &v158_.v158;
+  v158_.v162 = &v158_.v158;
   v34 = (*(__int64 (**)(__int64*))(v33 + 192))(a1);
   game_menu_PageTab_SetupLabel(a1 + 134, &v145_.v145, &v158_.v158, v34, 14, 15);
-  if (v162 == &v158_.v158) {
+  if (v158_.v162 == &v158_.v158) {
     v36 = 4;
   }
   else {
-    if (v162 == nullptr) {
+    if (v158_.v162 == nullptr) {
       goto LABEL_67;
     }
     v36 = 5;
   }
-  ((void (*)(void*))(*v162)[v36])(v162);
+  ((void (*)(void*))(*v158_.v162)[v36])(v158_.v162);
 LABEL_67:
   if (v145_.v146 != 0) {
     *(__n128*)&v35 = std___1___shared_weak_count___release_weak(v145_.v146);
@@ -467,25 +467,25 @@ LABEL_67:
     v41 = &GameData_1a9f09e;
     goto LABEL_77;
   }
-  v163 = -1;
-  v164 = -1;
-  v165 = -1;
-  v166 = -1;
+  v158_.v163 = -1;
+  v158_.v164 = -1;
+  v158_.v165 = -1;
+  v158_.v166 = -1;
   v40 = *msg_MessageManager_instance__ptr[0];
-  v167 = -1;
-  v168 = -1;
-  v169 = -1;
-  v170 = -1;
-  v171 = -1;
-  v172 = -1;
-  v173 = -1;
-  v174 = -1;
+  v158_.v167 = -1;
+  v158_.v168 = -1;
+  v158_.v169 = -1;
+  v158_.v170 = -1;
+  v158_.v171 = -1;
+  v158_.v172 = -1;
+  v158_.v173 = -1;
+  v158_.v174 = -1;
   v158_.v158 = GameData_212e348 + 2;
   v158_.v159 = 0xFFFF0001FFFF0000LL;
-  v160 = 0xFFFF0004FFFF0002LL;
-  v161 = 0xFFFF0006FFFF0005LL;
-  v175 = 8;
-  v162 = (__int64**)0xFFFF0008FFFF0007LL;
+  v158_.v160 = 0xFFFF0004FFFF0002LL;
+  v158_.v161 = 0xFFFF0006FFFF0005LL;
+  v158_.v175 = 8;
+  v158_.v162 = (__int64**)0xFFFF0008FFFF0007LL;
   v41 = (char*)GameRoutine_a4dbe0(v40, v39, 0, &v158_.v158);
   if (v41 != nullptr) {
     goto LABEL_77;
@@ -568,7 +568,7 @@ LABEL_99:
         }
       }
       GameRoutine_60a060(v53 + 110, "L_UnitInfo/L_UnitInfoDetail", 27);
-      v160 = 0;
+      v158_.v160 = 0;
       v158_.v158 = GameData_212d890[0] + 2;
       LODWORD(v158_.v159) = 20;
       (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64*, __int64**))(

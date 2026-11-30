@@ -366,7 +366,7 @@ __int64 game_map_ProcSummon_CreateUnit_closure_Invoke(__int64 a1, __int64* a2,
           *(int8x8_t*)&LANES128(v18).n128_i8[8] =
               vqtbl1_s8(COERCE_AS(int8x16_t, GameData_1a83090),
                         COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
-          if (LANES128_OF(vmlsq_f32(vmulq_f32(v15, v16), v17, v18))
+          if (LANES128_OF(vfmsq_f32(vmulq_f32(v15, v16), v18, v17))
                   .n128_f32[1] < 0x0.0p+0f) {
             v13 = -v13;
           }

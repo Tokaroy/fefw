@@ -521,8 +521,8 @@ game_character_CharacterAim_Start_lambda0_Invoke(float32x4_t* result,
               .n64_u64[0];
       *(int32x2_t*)&LANES128(v43).n128_i8[8] =
           vdup_lane_s32(COERCE_AS(int32x2_t, LANES128(v48).n128_u64[0]), 1);
-      v53 = vmlaq_f32(vmulq_f32(v49, v48),
-                      COERCE_AS(float32x4_t, GameData_1a83800), v52);
+      v53 = vfmaq_f32(vmulq_f32(v49, v48), v52,
+                      COERCE_AS(float32x4_t, GameData_1a83800));
       LANES128(v52).n128_u64[0] =
           LANES64_OF(vqtbl1_s8(COERCE_AS(int8x16_t, GameData_21a61a0),
                                COERCE_AS(int8x8_t, 0xB0A090807060504LL)))
@@ -552,9 +552,8 @@ game_character_CharacterAim_Start_lambda0_Invoke(float32x4_t* result,
       LANES128(v46).n128_u64[1] = v44;
       *(int8x8_t*)&LANES128(v48).n128_i8[8] =
           vqtbl1_s8(v55, COERCE_AS(int8x8_t, 0x30201000F0E0D0CLL));
-      v56 = vmlaq_f32(vmulq_f32(v50, v55),
-                      COERCE_AS(float32x4_t, GameData_1a83800),
-                      vmulq_f32(v47, v48));
+      v56 = vfmaq_f32(vmulq_f32(v50, v55), vmulq_f32(v47, v48),
+                      COERCE_AS(float32x4_t, GameData_1a83800));
       LANES128(v48).n128_u64[0] =
           LANES64_OF(vqtbl1_s8(v55, COERCE_AS(int8x8_t, 0x30201000B0A0908LL)))
               .n64_u64[0];
@@ -707,19 +706,19 @@ game_character_CharacterAim_Start_lambda0_Invoke(float32x4_t* result,
         v88.val[1] = v34[2];
         *(int8x8_t*)&LANES128(v88.val[0]).n128_i8[8] =
             vqtbl2_s8(v87, COERCE_AS(int8x8_t, 0xF0E0D0C0B0A0908LL));
-        v87.val[0] = vmlaq_laneq_f32(
-            vmlaq_lane_f32(
+        v87.val[0] = vfmaq_laneq_f32(
+            vfmaq_lane_f32(
                 vmulq_n_f32(v79, COERCE_FLOAT(*(_OWORD*)&v34[1])), v89.val[0],
                 COERCE_AS(float32x2_t, LANES128(v34[1]).n128_u64[0]), 1),
             v88.val[0], v34[1], 2);
-        *v34 = vmlaq_laneq_f32(
-            vmlaq_lane_f32(vmulq_n_f32(v79, COERCE_FLOAT(*v34)), v89.val[0],
+        *v34 = vfmaq_laneq_f32(
+            vfmaq_lane_f32(vmulq_n_f32(v79, COERCE_FLOAT(*v34)), v89.val[0],
                            COERCE_AS(float32x2_t, LANES128(*(v34)).n128_u64[0]),
                            1),
             v88.val[0], *v34, 2);
         v34[1] = v87.val[0];
-        v34[2] = vmlaq_laneq_f32(
-            vmlaq_lane_f32(
+        v34[2] = vfmaq_laneq_f32(
+            vfmaq_lane_f32(
                 vmulq_n_f32(v79, LANES128(v88.val[1]).n128_f32[0]), v89.val[0],
                 COERCE_AS(float32x2_t, LANES128(v88.val[1]).n128_u64[0]), 1),
             v88.val[0], v88.val[1], 2);
@@ -1094,19 +1093,19 @@ game_character_CharacterAim_Start_lambda1_Invoke(float32x4_t* result,
         v70.val[1] = v34[2];
         *(int8x8_t*)&LANES128(v70.val[0]).n128_i8[8] =
             vqtbl2_s8(v69, COERCE_AS(int8x8_t, 0xF0E0D0C0B0A0908LL));
-        v69.val[0] = vmlaq_laneq_f32(
-            vmlaq_lane_f32(
+        v69.val[0] = vfmaq_laneq_f32(
+            vfmaq_lane_f32(
                 vmulq_n_f32(v63, COERCE_FLOAT(*(_OWORD*)&v34[1])), v71.val[0],
                 COERCE_AS(float32x2_t, LANES128(v34[1]).n128_u64[0]), 1),
             v70.val[0], v34[1], 2);
-        *v34 = vmlaq_laneq_f32(
-            vmlaq_lane_f32(vmulq_n_f32(v63, COERCE_FLOAT(*v34)), v71.val[0],
+        *v34 = vfmaq_laneq_f32(
+            vfmaq_lane_f32(vmulq_n_f32(v63, COERCE_FLOAT(*v34)), v71.val[0],
                            COERCE_AS(float32x2_t, LANES128(*(v34)).n128_u64[0]),
                            1),
             v70.val[0], *v34, 2);
         v34[1] = v69.val[0];
-        v34[2] = vmlaq_laneq_f32(
-            vmlaq_lane_f32(
+        v34[2] = vfmaq_laneq_f32(
+            vfmaq_lane_f32(
                 vmulq_n_f32(v63, LANES128(v70.val[1]).n128_f32[0]), v71.val[0],
                 COERCE_AS(float32x2_t, LANES128(v70.val[1]).n128_u64[0]), 1),
             v70.val[0], v70.val[1], 2);
@@ -1319,8 +1318,8 @@ game_character_CharacterAim_Start_lambda2_Invoke(float32x4_t* result,
     if (v32 || !(v29 >= 0x1.47ae160000000p-9f)) {
     LABEL_41:
       v34 = *(int8x16_t*)(v3 + 112);
-      v35 = vmlaq_laneq_f32(
-          vmlaq_lane_f32(
+      v35 = vfmaq_laneq_f32(
+          vfmaq_lane_f32(
               vmulq_n_f32(*(float32x4_t*)(*(_QWORD*)(v3 + 8) + 432LL),
                           COERCE_FLOAT(*(_OWORD*)(v3 + 96))),
               *(float32x4_t*)(*(_QWORD*)(v3 + 8) + 448LL),
@@ -1474,20 +1473,20 @@ game_character_CharacterAim_Start_lambda2_Invoke(float32x4_t* result,
         v70.val[1] = (*v47)[2];
         *(int8x8_t*)&LANES128(v70.val[0]).n128_i8[8] =
             vqtbl2_s8(v69, COERCE_AS(int8x8_t, 0xF0E0D0C0B0A0908LL));
-        v69.val[0] = vmlaq_laneq_f32(
-            vmlaq_lane_f32(
+        v69.val[0] = vfmaq_laneq_f32(
+            vfmaq_lane_f32(
                 vmulq_n_f32(v61, COERCE_FLOAT(*(_OWORD*)&(*v47)[1])),
                 v71.val[0],
                 COERCE_AS(float32x2_t, LANES128((*v47)[1]).n128_u64[0]), 1),
             v70.val[0], (*v47)[1], 2);
-        *v54 = vmlaq_laneq_f32(
-            vmlaq_lane_f32(
+        *v54 = vfmaq_laneq_f32(
+            vfmaq_lane_f32(
                 vmulq_n_f32(v61, COERCE_FLOAT(**v47)), v71.val[0],
                 COERCE_AS(float32x2_t, LANES128(*((*v47))).n128_u64[0]), 1),
             v70.val[0], **v47, 2);
         v54[1] = v69.val[0];
-        v54[2] = vmlaq_laneq_f32(
-            vmlaq_lane_f32(
+        v54[2] = vfmaq_laneq_f32(
+            vfmaq_lane_f32(
                 vmulq_n_f32(v61, LANES128(v70.val[1]).n128_f32[0]), v71.val[0],
                 COERCE_AS(float32x2_t, LANES128(v70.val[1]).n128_u64[0]), 1),
             v70.val[0], v70.val[1], 2);

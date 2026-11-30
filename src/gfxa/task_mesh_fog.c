@@ -200,8 +200,8 @@ __int64 gfxa_TaskMeshFog_Impl_Execute(_DWORD* a1, _QWORD* a2, _QWORD* a3,
   v35 = vsubq_f32(vmulq_f32(v29, v13), vmulq_f32(v17, v33));
   v36 = vsubq_f32(vmulq_f32(v30, v13), vmulq_f32(v32, v33));
   v37 = vsubq_f32(vmulq_f32(v30, v17), vmulq_f32(v32, v29));
-  v38 = vmlsq_f32(vmulq_f32(v27, v35), v36, v15);
-  v39 = vmlsq_f32(vmulq_f32(v18, v35), v36, v23);
+  v38 = vfmsq_f32(vmulq_f32(v27, v35), v15, v36);
+  v39 = vfmsq_f32(vmulq_f32(v18, v35), v23, v36);
   LANES128(v36).n128_u64[0] = 0xBF800000BF800000LL;
   LANES128(v36).n128_u64[1] = 0xBF800000BF800000LL;
   v40 = vmlaq_f32(v38, v37, v28);
@@ -212,14 +212,14 @@ __int64 gfxa_TaskMeshFog_Impl_Execute(_DWORD* a1, _QWORD* a2, _QWORD* a3,
   v45 = vsubq_f32(vmulq_f32(v18, v15), vmulq_f32(v23, v27));
   v46 = vmulq_f32(v40, v34);
   v47 = vmulq_f32(v20, v46);
-  v48 = vmlaq_f32(vmlsq_f32(vmulq_f32(v32, v43), v44, v17), v45, v13);
+  v48 = vmlaq_f32(vfmsq_f32(vmulq_f32(v32, v43), v17, v44), v45, v13);
   LANES128(v47).n128_u64[0] =
       LANES64_OF(
           vadd_f32(COERCE_AS(float32x2_t,
                              LANES128_OF(vextq_s8(v47, v47, 8u)).n128_u64[0]),
                    COERCE_AS(float32x2_t, LANES128(v47).n128_u64[0])))
           .n64_u64[0];
-  v49 = vmulq_f32(vmlaq_f32(vmlsq_f32(vmulq_f32(v30, v43), v44, v29), v45, v33),
+  v49 = vmulq_f32(vmlaq_f32(vfmsq_f32(vmulq_f32(v30, v43), v29, v44), v45, v33),
                   v42);
   LANES128(v47).n128_u64[0] =
       LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v47).n128_u64[0]),

@@ -385,7 +385,9 @@ void ProcMapSeqBattle_7b0220(__int64 a1)
   __int64 v48;
   unsigned int v49;
   __int128 v50;
-  int v51;
+  struct {
+    int v51;
+  } v51_;
 
   v2 = *(_QWORD*)(a1 + 168);
   if (*(_BYTE*)(v2 + 24) == 4) {
@@ -529,9 +531,9 @@ void ProcMapSeqBattle_7b0220(__int64 a1)
     if (v24 != nullptr) {
       v25 = (__int64)v24;
       GameHr_961420(a1, (const char**)(v20 + 784), (__int64)v24);
-      v51 = *(_WORD*)(v20 + 16) & 0xFFF;
-      game_90e4c0((void*)((__int64)&v50), &v51, v23, v25, -1, 0xFFFFFFFF, -1,
-                  -1);
+      v51_.v51 = *(_WORD*)(v20 + 16) & 0xFFF;
+      game_90e4c0((void*)((__int64)&v50), &v51_.v51, v23, v25, -1, 0xFFFFFFFF,
+                  -1, -1);
       v26 = BYTE5(v50);
       if ((unsigned __int8)v50 == BYTE4(v50) && BYTE1(v50) == BYTE5(v50)) {
         if (BYTE8(v50) == BYTE12(v50) && BYTE9(v50) == BYTE13(v50)) {
@@ -3466,8 +3468,10 @@ game_map_anonymous_ProcMapSeqBattle_TryNotice_closure0_Invoke(__int64 a1,
   __int64 v11;
   __int64 result;
   __int64 v13;
-  _BYTE v14[32];
-  _BYTE* v15;
+  struct {
+    _BYTE v14[32];
+    _BYTE* v15;
+  } v14_;
 
   v2 = *a2;
   v4 = msg_MessageManager_instance__ptr[0];
@@ -3508,19 +3512,19 @@ LABEL_9:
   if (result == 0) {
     return result;
   }
-  v15 = nullptr;
-  GameRoutine_6680e0(v14, result + 1248);
-  result = (__int64)v15;
-  if (v15 == v14) {
+  v14_.v15 = nullptr;
+  GameRoutine_6680e0(v14_.v14, result + 1248);
+  result = (__int64)v14_.v15;
+  if (v14_.v15 == v14_.v14) {
     v13 = 32;
   }
   else {
-    if (v15 == nullptr) {
+    if (v14_.v15 == nullptr) {
       return result;
     }
     v13 = 40;
   }
-  return (*(__int64 (**)(void*))(*(_QWORD*)v15 + v13))((void*)v15);
+  return (*(__int64 (**)(void*))(*(_QWORD*)v14_.v15 + v13))((void*)v14_.v15);
 }
 
 __int64 ProcMapSeqBattle_Destructor(__int64 a1)

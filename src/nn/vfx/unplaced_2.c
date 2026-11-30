@@ -276,8 +276,8 @@ bool nn_vfx_5d39a0(__int64 a1, __int64* a2, int* a3, float32x4_t* a4, int a5,
     LABEL_18:
       v29 = vaddq_f32(
           v27,
-          vmlaq_n_f32(
-              vmlaq_lane_f32(
+          vfmaq_n_f32(
+              vfmaq_lane_f32(
                   vmulq_n_f32(v24, COERCE_FLOAT(
                                        *(_QWORD*)(LANES128(*(v11)).n128_u64[0] +
                                                   v22 - 8))),

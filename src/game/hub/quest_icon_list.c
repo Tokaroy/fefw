@@ -142,12 +142,13 @@ __int64 QuestIconList_Unknown2(__int64 a1, __int64* a2)
   struct {
     __int64 v29;
     __int64 v30;
+    __int64 v31;
+    __int64 v32;
+    __int64 v33;
+    char gap40_[8];
+    __int64 v34;
+    __int64 v35;
   } v29_;
-  __int64 v31;
-  __int64 v32;
-  __int64 v33;
-  __int64 v34;
-  __int64 v35;
   _BYTE v36[264];
 
   v3 = *(_QWORD*)(a1 + 24);
@@ -202,17 +203,17 @@ __int64 QuestIconList_Unknown2(__int64 a1, __int64* a2)
                                     memory_order_relaxed);
           v29_.v29 = v15;
           v29_.v30 = 0;
-          v31 = v14;
-          v32 = v13;
+          v29_.v31 = v14;
+          v29_.v32 = v13;
           atomic_fetch_add_explicit((atomic_ullong* volatile)(v13 + 16), 1u,
                                     memory_order_relaxed);
-          v33 = 0;
-          v34 = 0;
-          v35 = 0;
+          v29_.v33 = 0;
+          v29_.v34 = 0;
+          v29_.v35 = 0;
           v16 = *(__int64**)(a1 + 32);
           if ((unsigned __int64)v16 >= *(_QWORD*)(a1 + 40)) {
             v19 = GameRoutine_1038880(i, &v29_.v29);
-            v20 = v32;
+            v20 = v29_.v32;
             *(_QWORD*)(a1 + 32) = v19;
             if (v20 != 0) {
               std___1___shared_weak_count___release_weak(v20);
@@ -225,10 +226,10 @@ __int64 QuestIconList_Unknown2(__int64 a1, __int64* a2)
             *v16 = v17;
             v16[1] = v29_.v30;
             v16[2] = v14;
-            v31 = 0;
-            v32 = 0;
-            v16[6] = v34;
-            v16[7] = v35;
+            v29_.v31 = 0;
+            v29_.v32 = 0;
+            v16[6] = v29_.v34;
+            v16[7] = v29_.v35;
             *(_QWORD*)(a1 + 32) = v16 + 8;
           }
           result = std___1___shared_weak_count___release_weak(v13);
@@ -263,17 +264,17 @@ __int64 QuestIconList_Unknown2(__int64 a1, __int64* a2)
                                         memory_order_relaxed);
               v29_.v29 = v24;
               v29_.v30 = 0;
-              v31 = v23;
-              v32 = v22;
+              v29_.v31 = v23;
+              v29_.v32 = v22;
               atomic_fetch_add_explicit((atomic_ullong* volatile)(v22 + 16), 1u,
                                         memory_order_relaxed);
-              v33 = 0;
-              v34 = 0;
-              v35 = 0;
+              v29_.v33 = 0;
+              v29_.v34 = 0;
+              v29_.v35 = 0;
               v25 = *(__int64**)(a1 + 32);
               if ((unsigned __int64)v25 >= *(_QWORD*)(a1 + 40)) {
                 v27 = GameRoutine_1038880(i, &v29_.v29);
-                v28 = v32;
+                v28 = v29_.v32;
                 *(_QWORD*)(a1 + 32) = v27;
                 if (v28 != 0) {
                   std___1___shared_weak_count___release_weak(v28);
@@ -286,10 +287,10 @@ __int64 QuestIconList_Unknown2(__int64 a1, __int64* a2)
                 *v25 = v26;
                 v25[1] = v29_.v30;
                 v25[2] = v23;
-                v31 = 0;
-                v32 = 0;
-                v25[6] = v34;
-                v25[7] = v35;
+                v29_.v31 = 0;
+                v29_.v32 = 0;
+                v25[6] = v29_.v34;
+                v25[7] = v29_.v35;
                 *(_QWORD*)(a1 + 32) = v25 + 8;
               }
               result = std___1___shared_weak_count___release_weak(v22);

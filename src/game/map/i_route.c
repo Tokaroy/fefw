@@ -2981,8 +2981,8 @@ __int64 game_map_IRoute_TryGetEncountPos_lambda0_Invoke(__int64 result, int* a2,
     char gap4_[4];
     char* v26;
     char* v27;
+    __int64 v28;
   } v25_;
-  __int64 v28;
 
   if ((**(_DWORD**)(result + 16) & 0x80000000) == 0) {
     return result;
@@ -3039,7 +3039,7 @@ __int64 game_map_IRoute_TryGetEncountPos_lambda0_Invoke(__int64 result, int* a2,
     v25_.v25 = 0;
     v25_.v26 = nullptr;
     v25_.v27 = nullptr;
-    v28 = 0;
+    v25_.v28 = 0;
     result = (__int64)GameRoutine_74d660((__int64)&v25_.v25, v8, v4, v5);
     if (v25_.v26 != v25_.v27) {
       v9 = v25_.v26;

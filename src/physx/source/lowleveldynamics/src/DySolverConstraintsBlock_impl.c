@@ -339,11 +339,11 @@ LABEL_30:
   v42 = v13[8];
   v41 = v13[9];
   v43 = v13[7];
-  v44 = vsubq_f32(v23, vmlsq_f32(vmulq_f32(v22, v42), v21, v41));
-  v45 = vsubq_f32(v24, vmlsq_f32(vmulq_f32(v20, v41), v22, v43));
-  v46 = vsubq_f32(v25, vmlsq_f32(vmulq_f32(v21, v43), v20, v42));
-  v47 = vmlaq_f32(vmlaq_f32(vmulq_f32(v44, v44), v45, v45), v46, v46);
-  v48 = vmlaq_f32(vmlaq_f32(vmulq_f32(v20, v20), v21, v21), v22, v22);
+  v44 = vsubq_f32(v23, vfmsq_f32(vmulq_f32(v22, v42), v41, v21));
+  v45 = vsubq_f32(v24, vfmsq_f32(vmulq_f32(v20, v41), v43, v22));
+  v46 = vsubq_f32(v25, vfmsq_f32(vmulq_f32(v21, v43), v42, v20));
+  v47 = vmlaq_f32(vfmaq_f32(vmulq_f32(v44, v44), v45, v45), v46, v46);
+  v48 = vmlaq_f32(vfmaq_f32(vmulq_f32(v20, v20), v21, v21), v22, v22);
   v49 = vrsqrteq_f32(v48);
   v50 = vmulq_f32(v49, vrsqrtsq_f32(vmulq_f32(v49, v49), v48));
   v51 = vmulq_f32(v50, vrsqrtsq_f32(vmulq_f32(v50, v50), v48));

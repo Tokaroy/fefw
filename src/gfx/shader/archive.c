@@ -146,8 +146,10 @@ gfx_shader_Archive_CreateShader(PSEUDO_X8 x8_, __int64 a1, __int64 a2,
   char* v63;
   __int64 v64;
   __int64 v65;
-  _QWORD v66[2];
-  char* v67;
+  struct {
+    _QWORD v66[2];
+    char* v67;
+  } v66_;
   struct {
     __int64 v68;
     char gap8_[8];
@@ -204,13 +206,13 @@ gfx_shader_Archive_CreateShader(PSEUDO_X8 x8_, __int64 a1, __int64 a2,
     }
     v15 = (char*)fw_memory_HeapManager_Allocate(fw_memory_g_heap_manager, v16,
                                                 16, 0);
-    v66[1] = a5;
-    v67 = v15;
-    v66[0] = v16 | 1;
+    v66_.v66[1] = a5;
+    v66_.v67 = v15;
+    v66_.v66[0] = v16 | 1;
     goto LABEL_18;
   }
-  LOBYTE(v66[0]) = 2 * a5;
-  v15 = (char*)v66 + 1;
+  LOBYTE(v66_.v66[0]) = 2 * a5;
+  v15 = (char*)v66_.v66 + 1;
   if (a5 != 0) {
   LABEL_18:
     memmove(v15, a4, a5);
@@ -220,7 +222,7 @@ gfx_shader_Archive_CreateShader(PSEUDO_X8 x8_, __int64 a1, __int64 a2,
   if (result == 0) {
     *a6 = 0;
     a6[1] = 0;
-    if ((v66[0] & 1) == 0) {
+    if ((v66_.v66[0] & 1) == 0) {
       goto LABEL_43;
     }
     goto LABEL_39;
@@ -228,11 +230,11 @@ gfx_shader_Archive_CreateShader(PSEUDO_X8 x8_, __int64 a1, __int64 a2,
   v19 = *(__int64**)(result + 40);
   v20 = result;
   v21 = v19[3];
-  if ((v66[0] & 1) != 0) {
-    v22 = v67;
+  if ((v66_.v66[0] & 1) != 0) {
+    v22 = v66_.v67;
   }
   else {
-    v22 = (char*)v66 + 1;
+    v22 = (char*)v66_.v66 + 1;
   }
   if (v21 != 0) {
     if (v22 != nullptr) {
@@ -400,9 +402,9 @@ gfx_shader_Archive_CreateShader(PSEUDO_X8 x8_, __int64 a1, __int64 a2,
             atomic_fetch_add_explicit(v50, 1u, memory_order_relaxed);
           }
           v9[23] = v51;
-          if ((v66[0] & 1) != 0) {
+          if ((v66_.v66[0] & 1) != 0) {
           LABEL_39:
-            if (v67 != nullptr) {
+            if (v66_.v67 != nullptr) {
               v32 = 128;
               if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) ==
                   0) {
@@ -410,7 +412,8 @@ gfx_shader_Archive_CreateShader(PSEUDO_X8 x8_, __int64 a1, __int64 a2,
               }
               result = ((__int64 (*)(
                   __int64, __int64))nn_mem_StandardAllocator_Free_alt1)(
-                  *(_QWORD*)fw_memory_g_heap_manager_ptr + v32, (__int64)v67);
+                  *(_QWORD*)fw_memory_g_heap_manager_ptr + v32,
+                  (__int64)v66_.v67);
             }
           }
         LABEL_43:
@@ -438,7 +441,7 @@ gfx_shader_Archive_CreateShader(PSEUDO_X8 x8_, __int64 a1, __int64 a2,
   }
   *a6 = 0;
   a6[1] = 0;
-  if ((v66[0] & 1) == 0) {
+  if ((v66_.v66[0] & 1) == 0) {
     goto LABEL_43;
   }
   goto LABEL_39;

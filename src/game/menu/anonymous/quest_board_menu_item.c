@@ -1,7 +1,9 @@
 #include "decomp/pseudo_helpers.h"
+#include "msg/tag_selector.h"
 
 #pragma GCC visibility push(hidden)
 
+extern __int64 (*GameData_210fe18[])();
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 extern __int64 (*game_menu_BasicMenuItem_vtable[])();
@@ -63,6 +65,7 @@ __attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, _QWORD, _QWORD,
                                                double, float);
 __int64 GameRoutine_173eee0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1849a70(_QWORD);
+__int64 GameRoutine_184a010(__int64);
 __int64 ProcList_9bd480(_QWORD);
 __int64 game_ProcList_Call_9bcfa0(_QWORD, _QWORD);
 __int64 snd_Fade_Destroy_Fade(_QWORD);
@@ -110,7 +113,7 @@ __int64
 game_ProcList_Call_9bcfa0_alt1(__int64,
                                __int64) __asm__("game_ProcList_Call_9bcfa0");
 __int64 game_menu_1a06650(__int64, __int64, int);
-char* GameRoutine_a4dbe0(__int64, _BYTE*, char);
+char* GameRoutine_a4dbe0(__int64, _BYTE*, char, void*);
 extern _UNKNOWN* GameData_2130b28;
 extern __int64 (*GameData_20e5df0[])();
 extern __int64 (*GameData_20e6070[])();
@@ -328,7 +331,7 @@ game_menu_anonymous_QuestBoardMenuItem_ACall_18492f0(unsigned __int64 a1)
     v29_.v32 = 0xFFFF0006FFFF0005LL;
     v29_.v46 = 8;
     v29_.v33 = (__int64 (***)(void))0xFFFF0008FFFF0007LL;
-    v13 = GameRoutine_a4dbe0(v12, v11, 0);
+    v13 = GameRoutine_a4dbe0(v12, v11, 0, &v29_.v29);
   }
   else {
     v13 = msg_MessageManager_empty_text_;
@@ -388,9 +391,16 @@ __int64 game_menu_anonymous_QuestBoardMenuItem_ACall_closure_Invoke(__int64 a1)
   __int64 v5;
   __int64 v6;
   __int64 v7;
-  __int64 v9;
-  _QWORD v10[4];
-  _QWORD* v11;
+  struct {
+    __int64 v9;
+    char gap8_[4];
+  } v9_;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
+  struct {
+    _QWORD v10[4];
+    _QWORD* v11;
+    char gap40_[160];
+  } v10_;
 
   v1 = *(_QWORD*)(a1 + 8);
   v2 = ProcList_9bd480(*(_QWORD*)(v1 + 8));
@@ -398,67 +408,67 @@ __int64 game_menu_anonymous_QuestBoardMenuItem_ACall_closure_Invoke(__int64 a1)
     goto LABEL_22;
   }
   v3 = v2;
-  v10[0] = GameData_20e5e60;
-  v10[1] = v1;
-  v11 = v10;
-  game_ProcList_Call_9bcfa0(v2, v10);
-  if (v11 == v10) {
+  v10_.v10[0] = GameData_20e5e60;
+  v10_.v10[1] = v1;
+  v10_.v11 = v10_.v10;
+  game_ProcList_Call_9bcfa0(v2, v10_.v10);
+  if (v10_.v11 == v10_.v10) {
     v4 = 32;
   }
   else {
-    if (v11 == nullptr) {
+    if (v10_.v11 == nullptr) {
       goto LABEL_7;
     }
     v4 = 40;
   }
-  (*(void (**)(__int64))(*v11 + v4))((__int64)v11);
+  (*(void (**)(__int64))(*v10_.v11 + v4))((__int64)v10_.v11);
 LABEL_7:
-  v10[0] = GameData_20e5ee0;
-  v10[1] = v1;
-  v11 = v10;
-  game_ProcList_Call_9bcfa0(v3, v10);
-  if (v11 == v10) {
+  v10_.v10[0] = GameData_20e5ee0;
+  v10_.v10[1] = v1;
+  v10_.v11 = v10_.v10;
+  game_ProcList_Call_9bcfa0(v3, v10_.v10);
+  if (v10_.v11 == v10_.v10) {
     v5 = 32;
   }
   else {
-    if (v11 == nullptr) {
+    if (v10_.v11 == nullptr) {
       goto LABEL_12;
     }
     v5 = 40;
   }
-  (*(void (**)(__int64))(*v11 + v5))((__int64)v11);
+  (*(void (**)(__int64))(*v10_.v11 + v5))((__int64)v10_.v11);
 LABEL_12:
-  v10[0] = GameData_20e5f60;
-  v10[1] = v1;
-  v11 = v10;
-  game_ProcList_Call_9bcfa0(v3, v10);
-  if (v11 == v10) {
+  v10_.v10[0] = GameData_20e5f60;
+  v10_.v10[1] = v1;
+  v10_.v11 = v10_.v10;
+  game_ProcList_Call_9bcfa0(v3, v10_.v10);
+  if (v10_.v11 == v10_.v10) {
     v6 = 32;
     goto LABEL_16;
   }
-  if (v11 != nullptr) {
+  if (v10_.v11 != nullptr) {
     v6 = 40;
   LABEL_16:
-    (*(void (**)(__int64))(*v11 + v6))((__int64)v11);
+    (*(void (**)(__int64))(*v10_.v11 + v6))((__int64)v10_.v11);
   }
-  v10[0] = GameData_20e5fe0;
-  v10[1] = v1;
-  v11 = v10;
-  game_ProcList_Call_9bcfa0(v3, v10);
-  if (v11 == v10) {
+  v10_.v10[0] = GameData_20e5fe0;
+  v10_.v10[1] = v1;
+  v10_.v11 = v10_.v10;
+  game_ProcList_Call_9bcfa0(v3, v10_.v10);
+  if (v10_.v11 == v10_.v10) {
     v7 = 32;
     goto LABEL_21;
   }
-  if (v11 != nullptr) {
+  if (v10_.v11 != nullptr) {
     v7 = 40;
   LABEL_21:
-    (*(void (**)(__int64))(*v11 + v7))((__int64)v11);
+    (*(void (**)(__int64))(*v10_.v11 + v7))((__int64)v10_.v11);
   }
 LABEL_22:
-  snd_Fade_Fade_10c830(v10, 0.0f);
-  snd_play_ff2d0((void*)(&v9), "SE_SYS_Stamp", "SE_SYS_Stamp", v10, 0, 65537, 0,
-                 0.0f, 1.0f);
-  snd_Fade_Destroy_Fade(v10);
+  snd_Fade_Fade_10c830(v10_.v10, 0.0f);
+  snd_play_ff2d0((void*)(&v9_.v9), "SE_SYS_Stamp", "SE_SYS_Stamp", v10_.v10, 0,
+                 65537, 0, 0.0f, 1.0f);
+  snd_Fade_Destroy_Fade(v10_.v10);
   return 2;
 }
 
@@ -554,95 +564,66 @@ __int64 game_menu_anonymous_QuestBoardMenuItem_ACall_closure_Invoke_1849da0(
   __int64 v4;
   __int64 v5;
   __int64 v6;
-  _BYTE v7[32];
-  _BYTE* v8;
-  __int64 v9;
-  __int64 v10;
-  __int64 v11;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    _BYTE v7[32];
+    _BYTE* v8;
+  } v7_;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v9;
+    __int64 v10;
+    __int64 v11;
+  } v9_;
   _BYTE v12[4];
 
   v2 = *a2;
   v3 = *(_BYTE**)(*(_QWORD*)(result + 8) + 152LL);
-  v10 = 0;
-  v11 = 0;
-  v8 = nullptr;
-  v9 = 0;
+  v9_.v10 = 0;
+  v9_.v11 = 0;
+  v7_.v8 = nullptr;
+  v9_.v9 = 0;
   if (v3[9] == 3) {
     v3[9] = 4;
     v12[0] = 1;
     if ((*(_BYTE*)(*(_QWORD*)v3 + 161LL) & 4) != 0) {
-      GameSubquestData_1267be0(v3, &v9, v7, v12);
+      GameSubquestData_1267be0(v3, &v9_.v9, v7_.v7, v12);
     }
     else {
       v4 = fw_memory_HeapManager_Allocate(
           *(_QWORD*)fw_memory_g_heap_manager_ptr, 288, 16, 0);
-      GameSubquestData_1267cf0(v4, v3, &v9, v7, v12);
+      GameSubquestData_1267cf0(v4, v3, &v9_.v9, v7_.v7, v12);
       ProcInst_657850(v4, GameData_2130b30, "ProcReward", 1, v2);
     }
-    result = (__int64)v8;
-    if (v8 == v7) {
+    result = (__int64)v7_.v8;
+    if (v7_.v8 == v7_.v7) {
       v5 = 32;
     }
     else {
-      if (v8 == nullptr) {
+      if (v7_.v8 == nullptr) {
         goto LABEL_10;
       }
       v5 = 40;
     }
-    result = (*(__int64 (**)(void*))(*(_QWORD*)v8 + v5))((void*)v8);
+    result = (*(__int64 (**)(void*))(*(_QWORD*)v7_.v8 + v5))((void*)v7_.v8);
   }
 LABEL_10:
-  if (v9 != 0) {
-    v10 = v9;
+  if (v9_.v9 != 0) {
+    v9_.v10 = v9_.v9;
     v6 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v6 = 56;
     }
     return nn_mem_StandardAllocator_Free(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v6, v9);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v6, v9_.v9);
   }
   return result;
 }
 
 __int64
-
 game_menu_anonymous_QuestBoardMenuItem_ACall_closure_Invoke_1849fd0(__int64 a1)
 {
-  __int64 result;
-  __int64 v2;
-  __int64 v3;
-  __int64 v4;
-  __int64 v5;
-  __int64 v6;
-  __int64 v7;
-  __int64 v8;
-
-  result = *(_QWORD*)(*(_QWORD*)(a1 + 8) + 8LL);
-  if (result != 0) {
-    result = __dynamic_cast(result, GameData_212e030[0], &GameData_20e5958, 0);
-    if (result != 0) {
-      v2 = result;
-      v3 = *(_QWORD*)(result + 336);
-      if (v3 != 0) {
-        v4 = __dynamic_cast(v3, GameData_212e008[0], &GameData_20e4358, 0);
-        if (v4 != 0) {
-          v5 = v4;
-          v6 = LayoutAccessor_155fbe0(v2 + 952, "L_Info");
-          v7 = (*(__int64 (**)(__int64))(*(_QWORD*)v5 + 560LL))(v5);
-          HelpQuestInfo_15d4830(v6, v7);
-        }
-      }
-      result = (*(__int64 (**)(__int64))(*(_QWORD*)v2 + 1152LL))(v2);
-      if ((result & 1) != 0) {
-        v8 = GameData_225e7a0;
-        if (GameData_225e7a0 != 0) {
-          GameRoutine_16824c0(GameData_225e7a0);
-          return GameRoutine_1683020(*(_QWORD*)(v8 + 168));
-        }
-      }
-    }
-  }
-  return result;
+  return GameRoutine_184a010(*(_QWORD*)(*(_QWORD*)(a1 + 8) + 8LL));
 }
 
 __int64 game_menu_anonymous_QuestBoardMenuItem_ACall_closure1_Invoke_184a290(
@@ -859,11 +840,14 @@ __int64 game_menu_anonymous_QuestBoardMenuItem_ACall_closure1_Invoke_184a720(
     __int64 a1, __int64* a2)
 {
   __int64 v2;
-  char v4;
+  struct {
+    char v4;
+    char gap1_[7];
+  } v4_;
 
   v2 = *a2;
-  GameRoutine_887920(&v4, &GameData_1aebe59);
-  return GameRoutine_162aea0(v2, &v4);
+  GameRoutine_887920(&v4_.v4, &GameData_1aebe59);
+  return GameRoutine_162aea0(v2, &v4_.v4);
 }
 
 __int64 game_menu_anonymous_QuestBoardMenuItem_ACall_closure1_Invoke_184a830(
@@ -872,32 +856,36 @@ __int64 game_menu_anonymous_QuestBoardMenuItem_ACall_closure1_Invoke_184a830(
   __int64 v2;
   __int64 result;
   __int64 v4;
-  __int64 v5;
-  __int64 v6;
-  __int64* v7;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v5;
+    __int64 v6;
+    char gap10_[16];
+    __int64* v7;
+  } v5_;
   const char* v8;
 
   v2 = *a2;
   v8 = "LGV_XXX_Notice_Unlock_Quest_001";
-  v6 = *(_QWORD*)(GameRoutine_821090(37) + 8);
-  v5 = game_HashString(v6);
-  result = GameRoutine_717fc0(&v5, 1);
+  v5_.v6 = *(_QWORD*)(GameRoutine_821090(37) + 8);
+  v5_.v5 = game_HashString(v5_.v6);
+  result = GameRoutine_717fc0(&v5_.v5, 1);
   if ((result & 1) != 0) {
     result = game_menu_Dialog__CreateBind_game_menu_Dialog(v2, &v8);
     if (result != 0) {
-      v7 = nullptr;
-      GameRoutine_6680e0(&v5, result + 1248);
-      result = (__int64)v7;
-      if (v7 == &v5) {
+      v5_.v7 = nullptr;
+      GameRoutine_6680e0(&v5_.v5, result + 1248);
+      result = (__int64)v5_.v7;
+      if (v5_.v7 == &v5_.v5) {
         v4 = 32;
       }
       else {
-        if (v7 == nullptr) {
+        if (v5_.v7 == nullptr) {
           return result;
         }
         v4 = 40;
       }
-      return (*(__int64 (**)(void*))(*v7 + v4))(v7);
+      return (*(__int64 (**)(void*))(*v5_.v7 + v4))(v5_.v7);
     }
   }
   return result;
@@ -907,11 +895,14 @@ __int64 game_menu_anonymous_QuestBoardMenuItem_ACall_closure1_Invoke_184a9b0(
     __int64 a1, __int64* a2)
 {
   __int64 v2;
-  char v4;
+  struct {
+    char v4;
+    char gap1_[7];
+  } v4_;
 
   v2 = *a2;
-  GameRoutine_887920(&v4, &GameData_1ad0ee4);
-  return GameRoutine_162aea0(v2, &v4);
+  GameRoutine_887920(&v4_.v4, &GameData_1ad0ee4);
+  return GameRoutine_162aea0(v2, &v4_.v4);
 }
 
 __int64 game_menu_anonymous_QuestBoardMenuItem_ACall_184aae0(__int64 result,
@@ -1005,18 +996,22 @@ game_menu_anonymous_QuestBoardMenuItem_ACall_closure1_Invoke(__int64 result,
   __int64 v4;
   __int64 v5;
   _QWORD v6[2];
-  __int64 v7;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
+  struct {
+    __int64 v7;
+    char gap8_[192];
+  } v7_;
   __int64 v8;
 
   v2 = *(_QWORD*)(result + 8);
   if (*(_BYTE*)(v2 + 160) == 1) {
     v3 = *a2;
-    LayoutAccessor_1560070((void*)(&v7), *(_QWORD*)(v2 + 8) + 848LL,
+    LayoutAccessor_1560070((void*)(&v7_.v7), *(_QWORD*)(v2 + 8) + 848LL,
                            "L_Info/L_Stamp");
     if (v8 != 0) {
       v4 = std___1___shared_weak_count_lock(v8);
       if (v4 != 0) {
-        v5 = v7;
+        v5 = v7_.v7;
       }
       else {
         v5 = 0;
@@ -1025,7 +1020,7 @@ game_menu_anonymous_QuestBoardMenuItem_ACall_closure1_Invoke(__int64 result,
         std___1___shared_weak_count___release_weak(v8);
       }
       if (v5 != 0) {
-        v7 = v5;
+        v7_.v7 = v5;
         v8 = v4;
         if (v4 != 0) {
           atomic_fetch_add_explicit((atomic_ullong* volatile)(v4 + 16), 1u,
@@ -1033,7 +1028,7 @@ game_menu_anonymous_QuestBoardMenuItem_ACall_closure1_Invoke(__int64 result,
         }
         v6[0] = "In";
         v6[1] = 2;
-        GameRoutine_173eee0(v3, &v7, v6);
+        GameRoutine_173eee0(v3, &v7_.v7, v6);
         if (v8 != 0) {
           std___1___shared_weak_count___release_weak(v8);
         }
@@ -1045,10 +1040,10 @@ game_menu_anonymous_QuestBoardMenuItem_ACall_closure1_Invoke(__int64 result,
       }
     }
     GameRoutine_1849a70(v2);
-    snd_Fade_Fade_10c830(&v7, 0.0f);
-    snd_play_ff2d0((void*)(v6), "SE_SYS_Stamp", "SE_SYS_Stamp", &v7, 0, 65537,
-                   0, 0.0f, 1.0f);
-    return snd_Fade_Destroy_Fade(&v7);
+    snd_Fade_Fade_10c830(&v7_.v7, 0.0f);
+    snd_play_ff2d0((void*)(v6), "SE_SYS_Stamp", "SE_SYS_Stamp", &v7_.v7, 0,
+                   65537, 0, 0.0f, 1.0f);
+    return snd_Fade_Destroy_Fade(&v7_.v7);
   }
   return result;
 }

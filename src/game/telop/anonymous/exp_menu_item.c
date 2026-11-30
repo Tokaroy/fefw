@@ -938,6 +938,7 @@ __int64 ExpMenuItem_1756280(__int64 result)
     __int64 v37;
     __int64 v38;
   } v37_;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     _QWORD v39[3];
     int v40;
@@ -948,6 +949,7 @@ __int64 ExpMenuItem_1756280(__int64 result)
     __int64 v44;
     __int64 v45;
     __int64 v46;
+    char gap80_[120];
   } v39_;
   __int64 v49;
 
@@ -1197,9 +1199,12 @@ void ExpMenuItem_17565c0(__int64 a1, int a2)
   __int64* v31;
   __int64* v32;
   _QWORD v33[2];
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64* v34;
     __int64 v35;
+    char gap16_[184];
+    char gapC8_[8];
   } v34_;
 
   v3 = (unsigned __int64)(GameData_21d9970 - GameData_21d9968) >> 2;

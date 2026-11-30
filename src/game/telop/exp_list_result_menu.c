@@ -73,8 +73,8 @@ _DWORD* ExpListResultMenu_Unknown138(__int64 a1, char a2)
     __int64 v22;
     __int64 v23;
     __int64 v24;
+    _BYTE v25[11];
   } v15_;
-  _BYTE v25[11];
 
   if ((a2 & 1) != 0 && *(_QWORD*)(a1 + 336) != 0) {
     v2 = (_QWORD*)a1;
@@ -118,7 +118,7 @@ _DWORD* ExpListResultMenu_Unknown138(__int64 a1, char a2)
         }
       }
       v15_.v24 = 0;
-      memset(v25, 0, sizeof(v25));
+      memset(v15_.v25, 0, sizeof(v15_.v25));
       v15_.v22 = 0;
       v15_.v23 = 0;
       v15_.v20 = 0;
@@ -144,7 +144,7 @@ _DWORD* ExpListResultMenu_Unknown138(__int64 a1, char a2)
       else {
         v11 = 1;
       }
-      v25[10] = v11;
+      v15_.v25[10] = v11;
       game_UnitGrow_Clamp((__int64)&v15_.v15);
       if (v15_.v15 != 0 &&
           (HIDWORD(v15_.v23) |

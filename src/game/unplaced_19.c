@@ -876,8 +876,8 @@ __int64 game_5dbbc0(__int64 result, float32x4_t* a2)
             v67 = *(int*)((char*)((_UNKNOWN**)0x8LL) + v358 + 4);
             v357 = vaddq_f32(
                 v49,
-                vmlaq_laneq_f32(
-                    vmlaq_lane_f32(
+                vfmaq_laneq_f32(
+                    vfmaq_lane_f32(
                         vmulq_n_f32(v46, LANES128(v34).n128_f32[0]), v47,
                         COERCE_AS(float32x2_t, LANES128(v34).n128_u64[0]), 1),
                     v48, v34, 2));
@@ -932,8 +932,8 @@ __int64 game_5dbbc0(__int64 result, float32x4_t* a2)
           LABEL_57:
             v355 = vaddq_f32(
                 v76,
-                vmlaq_laneq_f32(
-                    vmlaq_lane_f32(
+                vfmaq_laneq_f32(
+                    vfmaq_lane_f32(
                         vmulq_n_f32(v73, LANES128(v68).n128_f32[0]), v74,
                         COERCE_AS(float32x2_t, LANES128(v68).n128_u64[0]), 1),
                     v75, v68, 2));
@@ -999,8 +999,8 @@ __int64 game_5dbbc0(__int64 result, float32x4_t* a2)
                   v102 = a2[55];
                 LABEL_81:
                   v112 = v345;
-                  v113 = vmlaq_laneq_f32(
-                      vmlaq_lane_f32(
+                  v113 = vfmaq_laneq_f32(
+                      vfmaq_lane_f32(
                           vmulq_n_f32(v99, LANES128(v92).n128_f32[0]), v100,
                           COERCE_AS(float32x2_t, LANES128(v92).n128_u64[0]), 1),
                       v101, v92, 2);
@@ -1157,8 +1157,8 @@ __int64 game_5dbbc0(__int64 result, float32x4_t* a2)
                     LABEL_126:
                       v29 = v154 + 1;
                       v175 = *(int*)(v358 + 8 * (v154 + 1) + 4);
-                      v176 = vmlaq_laneq_f32(
-                          vmlaq_lane_f32(
+                      v176 = vfmaq_laneq_f32(
+                          vfmaq_lane_f32(
                               vmulq_n_f32(v170, LANES128(v159).n128_f32[0]),
                               v171,
                               COERCE_AS(float32x2_t,
@@ -1215,8 +1215,8 @@ __int64 game_5dbbc0(__int64 result, float32x4_t* a2)
                     LABEL_137:
                       v355 = vaddq_f32(
                           v186,
-                          vmlaq_laneq_f32(
-                              vmlaq_lane_f32(
+                          vfmaq_laneq_f32(
+                              vfmaq_lane_f32(
                                   vmulq_n_f32(v183, LANES128(v178).n128_f32[0]),
                                   v184,
                                   COERCE_AS(float32x2_t,
@@ -1298,8 +1298,8 @@ __int64 game_5dbbc0(__int64 result, float32x4_t* a2)
                           LABEL_165:
                             v233 = vaddq_f32(
                                 v220,
-                                vmlaq_laneq_f32(
-                                    vmlaq_lane_f32(
+                                vfmaq_laneq_f32(
+                                    vfmaq_lane_f32(
                                         vmulq_n_f32(v217,
                                                     LANES128(v208).n128_f32[0]),
                                         v218,
@@ -1357,8 +1357,8 @@ __int64 game_5dbbc0(__int64 result, float32x4_t* a2)
                           LABEL_174:
                             v355 = vaddq_f32(
                                 v242,
-                                vmlaq_laneq_f32(
-                                    vmlaq_lane_f32(
+                                vfmaq_laneq_f32(
+                                    vfmaq_lane_f32(
                                         vmulq_n_f32(v239,
                                                     LANES128(v234).n128_f32[0]),
                                         v240,
@@ -1497,8 +1497,8 @@ __int64 game_5dbbc0(__int64 result, float32x4_t* a2)
                             LABEL_202:
                               v280 = vaddq_f32(
                                   v260,
-                                  vmlaq_laneq_f32(
-                                      vmlaq_lane_f32(
+                                  vfmaq_laneq_f32(
+                                      vfmaq_lane_f32(
                                           vmulq_n_f32(
                                               v257, LANES128(v247).n128_f32[0]),
                                           v258,
@@ -1514,8 +1514,8 @@ __int64 game_5dbbc0(__int64 result, float32x4_t* a2)
                                   vsubq_f32(
                                       vaddq_f32(
                                           v278,
-                                          vmlaq_laneq_f32(
-                                              vmlaq_lane_f32(
+                                          vfmaq_laneq_f32(
+                                              vfmaq_lane_f32(
                                                   vmulq_n_f32(v275,
                                                               LANES128(v262)
                                                                   .n128_f32[0]),
@@ -1587,8 +1587,8 @@ __int64 game_5dbbc0(__int64 result, float32x4_t* a2)
                             v205 = a2[55];
                           LABEL_191:
                             v153 = v348;
-                            v268 = vmlaq_laneq_f32(
-                                vmlaq_lane_f32(
+                            v268 = vfmaq_laneq_f32(
+                                vfmaq_lane_f32(
                                     vmulq_n_f32(v202,
                                                 LANES128(v195).n128_f32[0]),
                                     v203,
@@ -1679,8 +1679,8 @@ __int64 game_5dbbc0(__int64 result, float32x4_t* a2)
                       v231 = a2[55];
                     LABEL_185:
                       v153 = v348;
-                      v264 = vmlaq_laneq_f32(
-                          vmlaq_lane_f32(
+                      v264 = vfmaq_laneq_f32(
+                          vfmaq_lane_f32(
                               vmulq_n_f32(v228, LANES128(v221).n128_f32[0]),
                               v229,
                               COERCE_AS(float32x2_t,
@@ -1881,8 +1881,8 @@ __int64 game_5dbbc0(__int64 result, float32x4_t* a2)
                   LANES128(v320).n128_u64[1] = v321;
                 LABEL_225:
                   v322 = v24 * LANES128(v308).n128_f32[0];
-                  v10 = COERCE_LONG_DOUBLE(vmlaq_laneq_f32(
-                      vmlaq_lane_f32(
+                  v10 = COERCE_LONG_DOUBLE(vfmaq_laneq_f32(
+                      vfmaq_lane_f32(
                           vmulq_n_f32(v317, LANES128(v306).n128_f32[0]), v318,
                           COERCE_AS(float32x2_t, LANES128(v306).n128_u64[0]),
                           1),
@@ -1951,8 +1951,8 @@ __int64 game_5dbbc0(__int64 result, float32x4_t* a2)
                           v323,
                           vaddq_f32(
                               v333,
-                              vmlaq_laneq_f32(
-                                  vmlaq_lane_f32(
+                              vfmaq_laneq_f32(
+                                  vfmaq_lane_f32(
                                       vmulq_n_f32(v330,
                                                   LANES128(v324).n128_f32[0]),
                                       v331,
@@ -2038,8 +2038,8 @@ __int64 game_5dbbc0(__int64 result, float32x4_t* a2)
                 v110 = a2[55];
               LABEL_91:
                 v112 = v345;
-                v120 = vmlaq_laneq_f32(
-                    vmlaq_lane_f32(
+                v120 = vfmaq_laneq_f32(
+                    vfmaq_lane_f32(
                         vmulq_n_f32(v107, LANES128(v92).n128_f32[0]), v108,
                         COERCE_AS(float32x2_t, LANES128(v92).n128_u64[0]), 1),
                     v109, v92, 2);
@@ -2128,8 +2128,8 @@ __int64 game_5dbbc0(__int64 result, float32x4_t* a2)
     LABEL_85:
       v117 = *(int*)((char*)((_UNKNOWN**)0x8LL) + v358 + 4);
       v355 = vaddq_f32(
-          v64, vmlaq_laneq_f32(
-                   vmlaq_lane_f32(
+          v64, vfmaq_laneq_f32(
+                   vfmaq_lane_f32(
                        vmulq_n_f32(v61, LANES128(v50).n128_f32[0]), v62,
                        COERCE_AS(float32x2_t, LANES128(v50).n128_u64[0]), 1),
                    v63, v50, 2));
@@ -2203,8 +2203,8 @@ __int64 game_5dbbc0(__int64 result, float32x4_t* a2)
         LABEL_104:
           v139 = vaddq_f32(
               v137,
-              vmlaq_laneq_f32(
-                  vmlaq_lane_f32(
+              vfmaq_laneq_f32(
+                  vfmaq_lane_f32(
                       vmulq_n_f32(v127, LANES128(v129).n128_f32[0]), v135,
                       COERCE_AS(float32x2_t, LANES128(v129).n128_u64[0]), 1),
                   v136, v129, 2));

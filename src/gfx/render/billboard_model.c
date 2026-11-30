@@ -439,31 +439,31 @@ __int64 BillboardModel_Unknown2(__int64 a1)
             vqtbl1_s8(v31, COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
         *(int8x8_t*)&LANES128(v30).n128_i8[8] =
             vqtbl1_s8(v29, COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
-        v36 = vmlsq_f32(vmulq_f32(v32, v18), v30, v33);
+        v36 = vfmsq_f32(vmulq_f32(v32, v18), v33, v30);
         v37 = vmulq_f32(v30, v34);
-        v38 = vmlsq_f32(vmulq_f32(v33, v17), v18, v34);
+        v38 = vfmsq_f32(vmulq_f32(v33, v17), v34, v18);
         v39 = vceqzq_f32(v23);
         v40 = vbicq_s8(vmulq_f32(v26, v36), v39);
         v41 = vbicq_s8(vmulq_f32(v26, v38), v39);
         v42 = vbicq_s8(vmulq_f32(v26, vmlsq_f32(v37, v17, v32)), v39);
-        v8 = vmlaq_laneq_f32(
-            vmlaq_lane_f32(vmulq_n_f32(v40, LANES128(v46).n128_f32[0]), v41,
+        v8 = vfmaq_laneq_f32(
+            vfmaq_lane_f32(vmulq_n_f32(v40, LANES128(v46).n128_f32[0]), v41,
                            COERCE_AS(float32x2_t, LANES128(v46).n128_u64[0]),
                            1),
             v42, v46, 2);
-        v9 = vmlaq_laneq_f32(
-            vmlaq_lane_f32(vmulq_n_f32(v40, LANES128(v48).n128_f32[0]), v41,
+        v9 = vfmaq_laneq_f32(
+            vfmaq_lane_f32(vmulq_n_f32(v40, LANES128(v48).n128_f32[0]), v41,
                            COERCE_AS(float32x2_t, LANES128(v48).n128_u64[0]),
                            1),
             v42, v48, 2);
-        v11 = vmlaq_laneq_f32(
-            vmlaq_lane_f32(vmulq_n_f32(v40, LANES128(v50).n128_f32[0]), v41,
+        v11 = vfmaq_laneq_f32(
+            vfmaq_lane_f32(vmulq_n_f32(v40, LANES128(v50).n128_f32[0]), v41,
                            COERCE_AS(float32x2_t, LANES128(v50).n128_u64[0]),
                            1),
             v42, v50, 2);
         v10 = vaddq_f32(
-            vmlaq_laneq_f32(
-                vmlaq_lane_f32(
+            vfmaq_laneq_f32(
+                vfmaq_lane_f32(
                     vmulq_n_f32(v40, LANES128(v52).n128_f32[0]), v41,
                     COERCE_AS(float32x2_t, LANES128(v52).n128_u64[0]), 1),
                 v42, v52, 2),

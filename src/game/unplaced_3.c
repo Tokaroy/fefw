@@ -5856,9 +5856,11 @@ game_d90540(PSEUDO_X8 x8_, unsigned __int8* result, unsigned __int8** a2)
   unsigned __int8* v21;
   char* v22;
   unsigned __int64 v23;
-  __int64 v24;
-  unsigned __int64 v25;
-  unsigned __int8* v26;
+  struct {
+    __int64 v24;
+    unsigned __int64 v25;
+    unsigned __int8* v26;
+  } v24_;
 
   v3 = *result;
   v5 = *((_QWORD*)result + 1);
@@ -5913,23 +5915,23 @@ game_d90540(PSEUDO_X8 x8_, unsigned __int8* result, unsigned __int8** a2)
               }
               result = (unsigned __int8*)fw_memory_HeapManager_Allocate(
                   fw_memory_g_heap_manager, v20, 16, 0);
-              v25 = v17 + 5;
-              v26 = result;
-              v24 = v20 | 1;
+              v24_.v25 = v17 + 5;
+              v24_.v26 = result;
+              v24_.v24 = v20 | 1;
               v19 = v20 | 1;
             }
             else {
               v19 = 2 * v18;
               result = nullptr;
-              v25 = 0;
-              v26 = nullptr;
-              v24 = (unsigned __int8)(2 * v18);
+              v24_.v25 = 0;
+              v24_.v26 = nullptr;
+              v24_.v24 = (unsigned __int8)(2 * v18);
             }
             if ((v19 & 1) != 0) {
               v21 = result;
             }
             else {
-              v21 = (unsigned __int8*)&v24 + 1;
+              v21 = (unsigned __int8*)&v24_.v24 + 1;
             }
             v21[4] = 95;
             *(_DWORD*)v21 = 1145655635;
@@ -5937,16 +5939,16 @@ game_d90540(PSEUDO_X8 x8_, unsigned __int8* result, unsigned __int8** a2)
               v22 = (char*)(result + 5);
             }
             else {
-              v22 = (char*)&v24 + 6;
+              v22 = (char*)&v24_.v24 + 6;
             }
             if (v17 != 0) {
               result = (unsigned __int8*)memmove(v22, v16, v17);
             }
             v22[v17] = 0;
-            v23 = v25;
-            *(_QWORD*)a3 = v24;
+            v23 = v24_.v25;
+            *(_QWORD*)a3 = v24_.v24;
             *(_QWORD*)(a3 + 8) = v23;
-            *(_QWORD*)(a3 + 16) = v26;
+            *(_QWORD*)(a3 + 16) = v24_.v26;
             *(_QWORD*)(a3 + 24) = 0;
             LOBYTE(v5) = 1;
             goto LABEL_39;
@@ -10826,7 +10828,7 @@ void game_e84360(__int64 a1, _DWORD* a2)
   __int64 v25;
   __int64 v26;
   // One record in the original frame.
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(16))) {
     _QWORD v27[10];
     __int64 v28;
     __int64 v29;
@@ -10869,16 +10871,16 @@ void game_e84360(__int64 a1, _DWORD* a2)
     __int64 v64;
     __int64 v65;
     __int64 v66;
+    __int64 v67;
+    __int64 v68;
   } v27_;
-  __int64 v67;
-  __int64 v68;
 
   v27_.v28 = 1065353216;
   v27_.v29 = 0x100000000LL;
   v27_.v33 = 0;
   v27_.v38 = 0;
   v27_.v66 = 0;
-  v67 = 0;
+  v27_.v67 = 0;
   v27_.v63 = 0;
   v27_.v64 = 0;
   v27_.v30 = 0x4248000041D80000LL;
@@ -10945,7 +10947,7 @@ void game_e84360(__int64 a1, _DWORD* a2)
   v27_.v27[0] = GameData_212e438 + 16;
   v27_.v27[1] = 0;
   v27_.v34 = 0x469C40003DCCCCCDLL;
-  v68 = 1023;
+  v27_.v68 = 1023;
   v27_.v64 = 1023;
   v27_.v65 = 0;
   wld_a7fda0((__int64)v27_.v27, a2);

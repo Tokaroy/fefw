@@ -536,13 +536,13 @@ void* SpotAttachmentBase_14d4e10(__int64 a1)
   __int16 v15;
   __int16 v16;
   __int16 v17;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     __int16 v18;
     int v19;
     __int16 v20;
     int v21;
   } v18_;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(4))) {
     __int16 v22;
     int v23;
     __int16 v24;

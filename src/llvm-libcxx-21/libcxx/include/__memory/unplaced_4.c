@@ -726,7 +726,9 @@ void llvm_libcxx_21_libcxx_include___memory_198ad80(__int64 a1, int a2,
     GameRoutine_1a0ba50(v18, 0, 8 * v19);
   }
   if ((a4 & 0x3F) != 0) {
-    *(_QWORD*)(v20 + 8 * v19) &= ~(0xFFFFFFFFFFFFFFFFLL >> -(a4 & 0x3F));
+    // lsr takes the amount mod 64, a negative shift in C is undefined.
+    *(_QWORD*)(v20 + 8 * v19) &=
+        ~(0xFFFFFFFFFFFFFFFFLL >> (-(a4 & 0x3F) & 0x3F));
   }
   v21 = a4 & 0x3F;
   if ((a4 & 0x3F) != 0) {

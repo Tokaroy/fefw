@@ -376,7 +376,7 @@ LABEL_21:
       *(int8x8_t*)&LANES128(v25).n128_i8[8] =
           vqtbl1_s8(COERCE_AS(int8x16_t, GameData_1a83090),
                     COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
-      if (LANES128_OF(vmlsq_f32(vmulq_f32(v24, v25), v24, v25)).n128_f32[1] <
+      if (LANES128_OF(vfmsq_f32(vmulq_f32(v24, v25), v25, v24)).n128_f32[1] <
           0x0.0p+0f) {
         v23 = -v23;
       }

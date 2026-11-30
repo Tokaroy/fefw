@@ -828,7 +828,7 @@ bool sweepBox_ConvexGeom_414880(__int64 a1, __int64 a2, int8x16_t* a3,
         if (LANES64(v102).n64_f32[0] > 0x1.0000000000000p+0f) {
           return v63 != -1;
         }
-        v103 = vmlaq_n_f32(*a6, *a7, LANES64(v102).n64_f32[0]);
+        v103 = vfmaq_n_f32(*a6, *a7, LANES64(v102).n64_f32[0]);
         v248 = LANES64(v102).n64_u64[0];
         v104 = *(float32x4_t**)(a2 + 8);
         LANES128(v103).n128_u64[1] =
@@ -942,7 +942,7 @@ bool sweepBox_ConvexGeom_414880(__int64 a1, __int64 a2, int8x16_t* a3,
           LANES64_OF(vmul_f32(v126, vrecps_f32(v121, v126))).n64_u64[0];
       LANES64(v128).n64_u64[0] =
           LANES64_OF(vmul_f32(v127, vrecps_f32(v121, v127))).n64_u64[0];
-      v91 = vmlaq_n_f32(
+      v91 = vfmaq_n_f32(
           v255_.v261, v119,
           LANES64_OF(
               vmax_f32(
@@ -963,30 +963,30 @@ bool sweepBox_ConvexGeom_414880(__int64 a1, __int64 a2, int8x16_t* a3,
     v255_.v264 = 3;
     LANES64(v132).n64_u64[0] =
         LANES64_OF(
-            vmls_f32(
+            vfms_f32(
                 vmul_f32(
                     COERCE_AS(float32x2_t, LANES128(v129).n128_u64[0]),
                     COERCE_AS(
                         float32x2_t,
                         LANES128_OF(vextq_s8(v130, v130, 4u)).n128_u64[0])),
+                COERCE_AS(float32x2_t, LANES128(v130).n128_u64[0]),
                 COERCE_AS(float32x2_t,
-                          LANES128_OF(vextq_s8(v129, v129, 4u)).n128_u64[0]),
-                COERCE_AS(float32x2_t, LANES128(v130).n128_u64[0])))
+                          LANES128_OF(vextq_s8(v129, v129, 4u)).n128_u64[0])))
             .n64_u64[0];
     LANES128(v131).n128_u64[0] =
         LANES64_OF(
             vext_s8(
                 v132,
-                vmls_f32(
+                vfms_f32(
                     vmul_f32(
                         COERCE_AS(
                             float32x2_t,
                             LANES128_OF(vextq_s8(v129, v129, 8u)).n128_u64[0]),
                         COERCE_AS(float32x2_t, LANES128(v130).n128_u64[0])),
-                    COERCE_AS(float32x2_t, LANES128(v129).n128_u64[0]),
                     COERCE_AS(
                         float32x2_t,
-                        LANES128_OF(vextq_s8(v130, v130, 8u)).n128_u64[0])),
+                        LANES128_OF(vextq_s8(v130, v130, 8u)).n128_u64[0]),
+                    COERCE_AS(float32x2_t, LANES128(v129).n128_u64[0])),
                 4u))
             .n64_u64[0];
     LANES64(v132).n64_u32[1] = 0;
@@ -1035,7 +1035,7 @@ bool sweepBox_ConvexGeom_414880(__int64 a1, __int64 a2, int8x16_t* a3,
           LANES64_OF(vmul_f32(v178, vrecps_f32(v173, v178))).n64_u64[0];
       LANES64(v180).n64_u64[0] =
           LANES64_OF(vmul_f32(v179, vrecps_f32(v173, v179))).n64_u64[0];
-      v91 = vmlaq_n_f32(
+      v91 = vfmaq_n_f32(
           v255_.v261, v129,
           LANES64_OF(
               vmax_f32(
@@ -1066,38 +1066,38 @@ bool sweepBox_ConvexGeom_414880(__int64 a1, __int64 a2, int8x16_t* a3,
         LANES128_OF(vextq_s8(v255_.v261, v255_.v261, 4u)).n128_u64[0];
     LANES64(v140).n64_u64[0] =
         LANES64_OF(
-            vmls_f32(
+            vfms_f32(
                 vmul_f32(
                     COERCE_AS(float32x2_t, LANES128(v255_.v262).n128_u64[0]),
                     v136),
-                v138,
-                COERCE_AS(float32x2_t, LANES128(v255_.v263[0]).n128_u64[0])))
+                COERCE_AS(float32x2_t, LANES128(v255_.v263[0]).n128_u64[0]),
+                v138))
             .n64_u64[0];
     LANES64(v141).n64_u64[0] =
         LANES64_OF(
-            vmls_f32(
+            vfms_f32(
                 vmul_f32(v139, COERCE_AS(float32x2_t,
                                          LANES128(v255_.v263[0]).n128_u64[0])),
-                v136, COERCE_AS(float32x2_t, LANES128(v255_.v261).n128_u64[0])))
+                COERCE_AS(float32x2_t, LANES128(v255_.v261).n128_u64[0]), v136))
             .n64_u64[0];
     LANES64(v142).n64_u64[0] =
         LANES64_OF(
-            vmls_f32(vmul_f32(COERCE_AS(float32x2_t,
+            vfms_f32(vmul_f32(COERCE_AS(float32x2_t,
                                         LANES128(v255_.v261).n128_u64[0]),
                               v138),
-                     v139,
-                     COERCE_AS(float32x2_t, LANES128(v255_.v262).n128_u64[0])))
+                     COERCE_AS(float32x2_t, LANES128(v255_.v262).n128_u64[0]),
+                     v139))
             .n64_u64[0];
     LANES128(v143).n128_u64[0] =
         LANES64_OF(
             vext_s8(
                 v140,
-                vmls_f32(
+                vfms_f32(
                     vmul_f32(v135,
                              COERCE_AS(float32x2_t,
                                        LANES128(v255_.v263[0]).n128_u64[0])),
-                    COERCE_AS(float32x2_t, LANES128(v255_.v262).n128_u64[0]),
-                    v137),
+                    v137,
+                    COERCE_AS(float32x2_t, LANES128(v255_.v262).n128_u64[0])),
                 4u))
             .n64_u64[0];
     LANES128(v143).n128_u64[1] = LANES64(v140).n64_u32[0];
@@ -1107,20 +1107,20 @@ bool sweepBox_ConvexGeom_414880(__int64 a1, __int64 a2, int8x16_t* a3,
         LANES64_OF(
             vext_s8(
                 v141,
-                vmls_f32(
-                    vmul_f32(COERCE_AS(float32x2_t,
-                                       LANES128(v255_.v261).n128_u64[0]),
-                             v137),
-                    COERCE_AS(float32x2_t, LANES128(v255_.v263[0]).n128_u64[0]),
-                    v144),
+                vfms_f32(vmul_f32(COERCE_AS(float32x2_t,
+                                            LANES128(v255_.v261).n128_u64[0]),
+                                  v137),
+                         v144,
+                         COERCE_AS(float32x2_t,
+                                   LANES128(v255_.v263[0]).n128_u64[0])),
                 4u))
             .n64_u64[0];
     LANES64(v146).n64_u64[0] =
         LANES64_OF(
-            vmls_f32(
+            vfms_f32(
                 vmul_f32(v144, COERCE_AS(float32x2_t,
                                          LANES128(v255_.v262).n128_u64[0])),
-                COERCE_AS(float32x2_t, LANES128(v255_.v261).n128_u64[0]), v135))
+                v135, COERCE_AS(float32x2_t, LANES128(v255_.v261).n128_u64[0])))
             .n64_u64[0];
     v147 = vmulq_f32(v143, v131);
     LANES128(v145).n128_u64[1] = LANES64(v141).n64_u32[0];
@@ -1222,7 +1222,7 @@ bool sweepBox_ConvexGeom_414880(__int64 a1, __int64 a2, int8x16_t* a3,
           LANES64_OF(vmul_f32(v193, vrecps_f32(v187, v193))).n64_u64[0];
       LANES64(v195).n64_u64[0] =
           LANES64_OF(vmul_f32(v194, vrecps_f32(v187, v194))).n64_u64[0];
-      v91 = vmlaq_n_f32(
+      v91 = vfmaq_n_f32(
           v255_.v261, v129,
           LANES64_OF(
               vmul_f32(v158, vbsl_s8(vcgt_f32(vabd_f32(v158, v159),
@@ -1282,7 +1282,7 @@ bool sweepBox_ConvexGeom_414880(__int64 a1, __int64 a2, int8x16_t* a3,
             LANES64_OF(vmul_f32(v200, vrecps_f32(v197, v200))).n64_u64[0];
         LANES64(v202).n64_u64[0] =
             LANES64_OF(vmul_f32(v201, vrecps_f32(v197, v201))).n64_u64[0];
-        v203 = vmlaq_n_f32(
+        v203 = vfmaq_n_f32(
             v255_.v262, vsubq_f32(v255_.v263[0], v255_.v262),
             LANES64_OF(
                 vmul_f32(v196,
@@ -1362,7 +1362,7 @@ bool sweepBox_ConvexGeom_414880(__int64 a1, __int64 a2, int8x16_t* a3,
             LANES64_OF(vmul_f32(v208, vrecps_f32(v204, v208))).n64_u64[0];
         LANES64(v210).n64_u64[0] =
             LANES64_OF(vmul_f32(v209, vrecps_f32(v204, v209))).n64_u64[0];
-        v91 = vmlaq_n_f32(
+        v91 = vfmaq_n_f32(
             v255_.v261, v130,
             LANES64_OF(
                 vmul_f32(
@@ -1532,7 +1532,7 @@ bool sweepBox_ConvexGeom_414880(__int64 a1, __int64 a2, int8x16_t* a3,
                                            &v255_.v266);
     v231 = v249;
     v229 = v253;
-    v232 = vmlaq_n_f32(v255_.v258, vsubq_f32(v255_.v259, v255_.v258),
+    v232 = vfmaq_n_f32(v255_.v258, vsubq_f32(v255_.v259, v255_.v258),
                        LANES64(v255_.v266).n64_f32[0]);
     LANES128(v45).n128_u32[1] = 0;
     LANES128(v232).n128_u64[1] =
@@ -1545,7 +1545,7 @@ bool sweepBox_ConvexGeom_414880(__int64 a1, __int64 a2, int8x16_t* a3,
     }
   }
   LANES128(v45).n128_u32[0] = *(_DWORD*)(*(_QWORD*)(a1 + 8) + 16LL);
-  v235 = vmlsq_lane_f32(v232, v231,
+  v235 = vfmsq_lane_f32(v232, v231,
                         COERCE_AS(float32x2_t, LANES128(v45).n128_u64[0]), 0);
   LANES128(v235).n128_u64[1] =
       LANES128_OF(vextq_s8(v235, v235, 8u)).n128_u32[0];
@@ -2204,7 +2204,7 @@ bool physx_Gu_gjkRaycast(float32x4_t* a1, __int64 a2, int8x16_t* a3,
         if (LANES64(v115).n64_f32[0] > 0x1.0000000000000p+0f) {
           return v69 != -1;
         }
-        v116 = vmlaq_n_f32(*a6, *a7, LANES64(v115).n64_f32[0]);
+        v116 = vfmaq_n_f32(*a6, *a7, LANES64(v115).n64_f32[0]);
         v261 = LANES64(v115).n64_u64[0];
         v117 = *(float32x4_t**)(a2 + 8);
         LANES128(v116).n128_u64[1] =
@@ -2318,7 +2318,7 @@ bool physx_Gu_gjkRaycast(float32x4_t* a1, __int64 a2, int8x16_t* a3,
           LANES64_OF(vmul_f32(v139, vrecps_f32(v134, v139))).n64_u64[0];
       LANES64(v141).n64_u64[0] =
           LANES64_OF(vmul_f32(v140, vrecps_f32(v134, v140))).n64_u64[0];
-      v104 = vmlaq_n_f32(
+      v104 = vfmaq_n_f32(
           v268_.v274, v132,
           LANES64_OF(
               vmax_f32(
@@ -2339,30 +2339,30 @@ bool physx_Gu_gjkRaycast(float32x4_t* a1, __int64 a2, int8x16_t* a3,
     v268_.v277 = 3;
     LANES64(v145).n64_u64[0] =
         LANES64_OF(
-            vmls_f32(
+            vfms_f32(
                 vmul_f32(
                     COERCE_AS(float32x2_t, LANES128(v142).n128_u64[0]),
                     COERCE_AS(
                         float32x2_t,
                         LANES128_OF(vextq_s8(v143, v143, 4u)).n128_u64[0])),
+                COERCE_AS(float32x2_t, LANES128(v143).n128_u64[0]),
                 COERCE_AS(float32x2_t,
-                          LANES128_OF(vextq_s8(v142, v142, 4u)).n128_u64[0]),
-                COERCE_AS(float32x2_t, LANES128(v143).n128_u64[0])))
+                          LANES128_OF(vextq_s8(v142, v142, 4u)).n128_u64[0])))
             .n64_u64[0];
     LANES128(v144).n128_u64[0] =
         LANES64_OF(
             vext_s8(
                 v145,
-                vmls_f32(
+                vfms_f32(
                     vmul_f32(
                         COERCE_AS(
                             float32x2_t,
                             LANES128_OF(vextq_s8(v142, v142, 8u)).n128_u64[0]),
                         COERCE_AS(float32x2_t, LANES128(v143).n128_u64[0])),
-                    COERCE_AS(float32x2_t, LANES128(v142).n128_u64[0]),
                     COERCE_AS(
                         float32x2_t,
-                        LANES128_OF(vextq_s8(v143, v143, 8u)).n128_u64[0])),
+                        LANES128_OF(vextq_s8(v143, v143, 8u)).n128_u64[0]),
+                    COERCE_AS(float32x2_t, LANES128(v142).n128_u64[0])),
                 4u))
             .n64_u64[0];
     LANES64(v145).n64_u32[1] = 0;
@@ -2411,7 +2411,7 @@ bool physx_Gu_gjkRaycast(float32x4_t* a1, __int64 a2, int8x16_t* a3,
           LANES64_OF(vmul_f32(v191, vrecps_f32(v186, v191))).n64_u64[0];
       LANES64(v193).n64_u64[0] =
           LANES64_OF(vmul_f32(v192, vrecps_f32(v186, v192))).n64_u64[0];
-      v104 = vmlaq_n_f32(
+      v104 = vfmaq_n_f32(
           v268_.v274, v142,
           LANES64_OF(
               vmax_f32(
@@ -2442,38 +2442,38 @@ bool physx_Gu_gjkRaycast(float32x4_t* a1, __int64 a2, int8x16_t* a3,
         LANES128_OF(vextq_s8(v268_.v274, v268_.v274, 4u)).n128_u64[0];
     LANES64(v153).n64_u64[0] =
         LANES64_OF(
-            vmls_f32(
+            vfms_f32(
                 vmul_f32(
                     COERCE_AS(float32x2_t, LANES128(v268_.v275).n128_u64[0]),
                     v149),
-                v151,
-                COERCE_AS(float32x2_t, LANES128(v268_.v276[0]).n128_u64[0])))
+                COERCE_AS(float32x2_t, LANES128(v268_.v276[0]).n128_u64[0]),
+                v151))
             .n64_u64[0];
     LANES64(v154).n64_u64[0] =
         LANES64_OF(
-            vmls_f32(
+            vfms_f32(
                 vmul_f32(v152, COERCE_AS(float32x2_t,
                                          LANES128(v268_.v276[0]).n128_u64[0])),
-                v149, COERCE_AS(float32x2_t, LANES128(v268_.v274).n128_u64[0])))
+                COERCE_AS(float32x2_t, LANES128(v268_.v274).n128_u64[0]), v149))
             .n64_u64[0];
     LANES64(v155).n64_u64[0] =
         LANES64_OF(
-            vmls_f32(vmul_f32(COERCE_AS(float32x2_t,
+            vfms_f32(vmul_f32(COERCE_AS(float32x2_t,
                                         LANES128(v268_.v274).n128_u64[0]),
                               v151),
-                     v152,
-                     COERCE_AS(float32x2_t, LANES128(v268_.v275).n128_u64[0])))
+                     COERCE_AS(float32x2_t, LANES128(v268_.v275).n128_u64[0]),
+                     v152))
             .n64_u64[0];
     LANES128(v156).n128_u64[0] =
         LANES64_OF(
             vext_s8(
                 v153,
-                vmls_f32(
+                vfms_f32(
                     vmul_f32(v148,
                              COERCE_AS(float32x2_t,
                                        LANES128(v268_.v276[0]).n128_u64[0])),
-                    COERCE_AS(float32x2_t, LANES128(v268_.v275).n128_u64[0]),
-                    v150),
+                    v150,
+                    COERCE_AS(float32x2_t, LANES128(v268_.v275).n128_u64[0])),
                 4u))
             .n64_u64[0];
     LANES128(v156).n128_u64[1] = LANES64(v153).n64_u32[0];
@@ -2483,20 +2483,20 @@ bool physx_Gu_gjkRaycast(float32x4_t* a1, __int64 a2, int8x16_t* a3,
         LANES64_OF(
             vext_s8(
                 v154,
-                vmls_f32(
-                    vmul_f32(COERCE_AS(float32x2_t,
-                                       LANES128(v268_.v274).n128_u64[0]),
-                             v150),
-                    COERCE_AS(float32x2_t, LANES128(v268_.v276[0]).n128_u64[0]),
-                    v157),
+                vfms_f32(vmul_f32(COERCE_AS(float32x2_t,
+                                            LANES128(v268_.v274).n128_u64[0]),
+                                  v150),
+                         v157,
+                         COERCE_AS(float32x2_t,
+                                   LANES128(v268_.v276[0]).n128_u64[0])),
                 4u))
             .n64_u64[0];
     LANES64(v159).n64_u64[0] =
         LANES64_OF(
-            vmls_f32(
+            vfms_f32(
                 vmul_f32(v157, COERCE_AS(float32x2_t,
                                          LANES128(v268_.v275).n128_u64[0])),
-                COERCE_AS(float32x2_t, LANES128(v268_.v274).n128_u64[0]), v148))
+                v148, COERCE_AS(float32x2_t, LANES128(v268_.v274).n128_u64[0])))
             .n64_u64[0];
     v160 = vmulq_f32(v156, v144);
     LANES128(v158).n128_u64[1] = LANES64(v154).n64_u32[0];
@@ -2598,7 +2598,7 @@ bool physx_Gu_gjkRaycast(float32x4_t* a1, __int64 a2, int8x16_t* a3,
           LANES64_OF(vmul_f32(v206, vrecps_f32(v200, v206))).n64_u64[0];
       LANES64(v208).n64_u64[0] =
           LANES64_OF(vmul_f32(v207, vrecps_f32(v200, v207))).n64_u64[0];
-      v104 = vmlaq_n_f32(
+      v104 = vfmaq_n_f32(
           v268_.v274, v142,
           LANES64_OF(
               vmul_f32(v171, vbsl_s8(vcgt_f32(vabd_f32(v171, v172),
@@ -2658,7 +2658,7 @@ bool physx_Gu_gjkRaycast(float32x4_t* a1, __int64 a2, int8x16_t* a3,
             LANES64_OF(vmul_f32(v213, vrecps_f32(v210, v213))).n64_u64[0];
         LANES64(v215).n64_u64[0] =
             LANES64_OF(vmul_f32(v214, vrecps_f32(v210, v214))).n64_u64[0];
-        v216 = vmlaq_n_f32(
+        v216 = vfmaq_n_f32(
             v268_.v275, vsubq_f32(v268_.v276[0], v268_.v275),
             LANES64_OF(
                 vmul_f32(v209,
@@ -2738,7 +2738,7 @@ bool physx_Gu_gjkRaycast(float32x4_t* a1, __int64 a2, int8x16_t* a3,
             LANES64_OF(vmul_f32(v221, vrecps_f32(v217, v221))).n64_u64[0];
         LANES64(v223).n64_u64[0] =
             LANES64_OF(vmul_f32(v222, vrecps_f32(v217, v222))).n64_u64[0];
-        v104 = vmlaq_n_f32(
+        v104 = vfmaq_n_f32(
             v268_.v274, v143,
             LANES64_OF(
                 vmul_f32(
@@ -2908,7 +2908,7 @@ bool physx_Gu_gjkRaycast(float32x4_t* a1, __int64 a2, int8x16_t* a3,
                                            &v268_.v279);
     v244 = v262;
     v242 = v266;
-    v245 = vmlaq_n_f32(v268_.v271, vsubq_f32(v268_.v272, v268_.v271),
+    v245 = vfmaq_n_f32(v268_.v271, vsubq_f32(v268_.v272, v268_.v271),
                        LANES64(v268_.v279).n64_f32[0]);
     LANES128(v52).n128_u32[1] = 0;
     LANES128(v245).n128_u64[1] =
@@ -2921,7 +2921,7 @@ bool physx_Gu_gjkRaycast(float32x4_t* a1, __int64 a2, int8x16_t* a3,
     }
   }
   LANES128(v52).n128_u32[0] = *(_DWORD*)(LANES128(*(a1)).n128_u64[1] + 16);
-  v248 = vmlsq_lane_f32(v245, v244,
+  v248 = vfmsq_lane_f32(v245, v244,
                         COERCE_AS(float32x2_t, LANES128(v52).n128_u64[0]), 0);
   LANES128(v248).n128_u64[1] =
       LANES128_OF(vextq_s8(v248, v248, 8u)).n128_u32[0];

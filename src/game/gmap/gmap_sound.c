@@ -436,8 +436,8 @@ __int64 GmapSound_1530b00(__int64 result, __int64 a2)
   struct {
     _QWORD v11[2];
     int v12;
+    _QWORD v13[25];
   } v11_;
-  _QWORD v13[25];
 
   if (game_GameModeData_instance_ != 0 && a2 != 0 &&
       *(_DWORD*)(game_GameModeData_instance_ + 60) == 3) {
@@ -470,11 +470,11 @@ __int64 GmapSound_1530b00(__int64 result, __int64 a2)
         v11_.v11[1] = v8[0];
         v11_.v12 = v8[1];
         v11_.v11[0] = GameData_212d1e0[0] + 2;
-        snd_Fade_Fade_10c830_alt1((__int64)v13, 0x0.0p+0f);
+        snd_Fade_Fade_10c830_alt1((__int64)v11_.v13, 0x0.0p+0f);
         snd_playAt_ff5f0_alt1((void*)(handle), v7, v7, (__int64)v11_.v11,
-                              (__int64)v13, 0, 0x10001u, 0, 0x0.0p+0f,
+                              (__int64)v11_.v13, 0, 0x10001u, 0, 0x0.0p+0f,
                               0x1.0000000000000p+0f);
-        snd_Fade_Destroy_Fade_alt1(v13);
+        snd_Fade_Destroy_Fade_alt1(v11_.v13);
       }
       else {
         v9_.v9 = 0;
@@ -596,16 +596,16 @@ __int64 GmapSound_1530ef0(__int64 a1, __int64 a2)
   struct {
     _QWORD v12[2];
     int v13;
+    _QWORD v14[25];
   } v12_;
-  _QWORD v14[25];
 
   GameRoutine_60a020_alt2(a1 + 16, "SE_SYS_GMAP_AttentionSign");
   if ((snd_fnd_WeakHandle_isValid_alt1((__int64*)a1) & 1) != 0) {
     v4 = snd_fnd_WeakHandle_get_alt1(a1);
-    snd_Fade_Fade_10c830_alt1((__int64)v14, 0x0.0p+0f);
+    snd_Fade_Fade_10c830_alt1((__int64)v12_.v14, 0x0.0p+0f);
     (*(void (**)(__int64, _QWORD*, _QWORD, double))(
-        *(_QWORD*)(v4 - 5592) + 248LL))(v4 - 5592, v14, 0, 0x0.0p+0);
-    snd_Fade_Destroy_Fade_alt1(v14);
+        *(_QWORD*)(v4 - 5592) + 248LL))(v4 - 5592, v12_.v14, 0, 0x0.0p+0);
+    snd_Fade_Destroy_Fade_alt1(v12_.v14);
   }
   v5 = *(_OWORD*)(a2 + 32);
   v6 = *(_QWORD*)(a1 + 32);
@@ -620,11 +620,11 @@ __int64 GmapSound_1530ef0(__int64 a1, __int64 a2)
   v12_.v13 = DWORD2(v5);
   v12_.v12[0] = snd_Vec3_vtable;
   if (v8 != 0) {
-    snd_Fade_Fade_10c830_alt1((__int64)v14, 0x0.0p+0f);
+    snd_Fade_Fade_10c830_alt1((__int64)v12_.v14, 0x0.0p+0f);
     snd_playAt_ff5f0_alt1((void*)(handle), v8, v8, (__int64)v12_.v12,
-                          (__int64)v14, 0, 0x10001u, 0, 0x0.0p+0f,
+                          (__int64)v12_.v14, 0, 0x10001u, 0, 0x0.0p+0f,
                           0x1.0000000000000p+0f);
-    snd_Fade_Destroy_Fade_alt1(v14);
+    snd_Fade_Destroy_Fade_alt1(v12_.v14);
   }
   else {
     v10_.v10 = 0;
@@ -679,8 +679,8 @@ __int64 GmapSound_1531110(__int64 a1, __int64 a2)
   struct {
     _QWORD v14[2];
     int v15;
+    _QWORD v16[25];
   } v14_;
-  _QWORD v16[25];
 
   v2 = *(_BYTE*)(a1 + 16);
   *(_QWORD*)(a1 + 48) = a2;
@@ -695,10 +695,10 @@ __int64 GmapSound_1531110(__int64 a1, __int64 a2)
   strcpy(v5, "SE_FS_LD_Ship_lp");
   if ((snd_fnd_WeakHandle_isValid_alt1((__int64*)a1) & 1) != 0) {
     v6 = snd_fnd_WeakHandle_get_alt1(a1);
-    snd_Fade_Fade_10c830_alt1((__int64)v16, 0x0.0p+0f);
+    snd_Fade_Fade_10c830_alt1((__int64)v14_.v16, 0x0.0p+0f);
     (*(void (**)(__int64, _QWORD*, _QWORD, double))(
-        *(_QWORD*)(v6 - 5592) + 248LL))(v6 - 5592, v16, 0, 0x0.0p+0);
-    snd_Fade_Destroy_Fade_alt1(v16);
+        *(_QWORD*)(v6 - 5592) + 248LL))(v6 - 5592, v14_.v16, 0, 0x0.0p+0);
+    snd_Fade_Destroy_Fade_alt1(v14_.v16);
   }
   v7 = *(_OWORD*)(a2 + 48);
   v8 = *(_QWORD*)(a1 + 32);
@@ -713,11 +713,11 @@ __int64 GmapSound_1531110(__int64 a1, __int64 a2)
   v14_.v15 = DWORD2(v7);
   v14_.v14[0] = snd_Vec3_vtable;
   if (v10 != 0) {
-    snd_Fade_Fade_10c830_alt1((__int64)v16, 0x0.0p+0f);
+    snd_Fade_Fade_10c830_alt1((__int64)v14_.v16, 0x0.0p+0f);
     snd_playAt_ff5f0_alt1((void*)(handle), v10, v10, (__int64)v14_.v14,
-                          (__int64)v16, 0, 0x10001u, 0, 0x0.0p+0f,
+                          (__int64)v14_.v16, 0, 0x10001u, 0, 0x0.0p+0f,
                           0x1.0000000000000p+0f);
-    snd_Fade_Destroy_Fade_alt1(v16);
+    snd_Fade_Destroy_Fade_alt1(v14_.v16);
   }
   else {
     v12_.v12 = 0;
@@ -809,9 +809,11 @@ void game_gmap_GmapSound_Impl_HadesAtmos_getBgmVolumeTarget(__int64 a1)
   float v26;
   double v27;
   float v28;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     _QWORD v29[4];
     _QWORD* v30;
+    char gap40_[160];
   } v29_;
   float32x4_t* v31;
 

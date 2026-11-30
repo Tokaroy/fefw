@@ -85,13 +85,11 @@ __int64 game_gmap_anonymous_ReconstructionMenuItem_ACall(_QWORD* a1)
   int v44;
   __int64 v45;
   __int64 v46;
-  _QWORD v47[3];
   struct {
+    _QWORD v47[3];
     __int64 v48;
     _QWORD* v49;
-  } v48_;
-  _QWORD** v50;
-  struct {
+    _QWORD** v50;
     _QWORD* v51;
     __int64 v52;
     __int64 v53;
@@ -100,7 +98,7 @@ __int64 game_gmap_anonymous_ReconstructionMenuItem_ACall(_QWORD* a1)
     int v56;
     int v57;
     int v58;
-  } v51_;
+  } v47_;
   struct {
     _QWORD v59[4];
     _QWORD* v60;
@@ -161,14 +159,15 @@ LABEL_9:
   v15 = v14;
   v16 = a1[1];
   v63 = "MID_Gmap_Reconstruction_Confirm";
-  v48_.v49 = v47;
+  v47_.v49 = v47_.v47;
   v59_.v60 = v59_.v59;
-  v47[0] = GameData_2027df0;
+  v47_.v47[0] = GameData_2027df0;
   v61_.v62 = v61_.v61;
   v61_.v61[0] = GameData_2027e70;
   v59_.v59[0] = GameData_2027e70;
   v17 = ProcObeliskDepositoryRideMenu_9d0620_alt1(
-      v16, (__int64)&v63, (__int64)v47, (__int64)v61_.v61, (__int64)v59_.v59);
+      v16, (__int64)&v63, (__int64)v47_.v47, (__int64)v61_.v61,
+      (__int64)v59_.v59);
   if (v59_.v60 == v59_.v59) {
     v18 = 32;
   }
@@ -191,14 +190,14 @@ LABEL_23:
   }
   (*(void (**)(__int64))(*v61_.v62 + v20))((__int64)v61_.v62);
 LABEL_28:
-  if (v48_.v49 == v47) {
+  if (v47_.v49 == v47_.v47) {
     v21 = 32;
     goto LABEL_32;
   }
-  if (v48_.v49 != nullptr) {
+  if (v47_.v49 != nullptr) {
     v21 = 40;
   LABEL_32:
-    (*(void (**)(__int64))(*v48_.v49 + v21))((__int64)v48_.v49);
+    (*(void (**)(__int64))(*v47_.v49 + v21))((__int64)v47_.v49);
   }
   if (*(_WORD*)(v15 + 32) == 0) {
     return 12;
@@ -313,57 +312,58 @@ LABEL_28:
     v36 = 0;
   LABEL_66:
     v44 = *(unsigned __int8*)(*(_QWORD*)(v15 + 56) + v22);
-    LODWORD(v47[0]) = 8;
-    *(_QWORD*)((char*)v47 + 4) = v36 | v35;
+    LODWORD(v47_.v47[0]) = 8;
+    *(_QWORD*)((char*)v47_.v47 + 4) = v36 | v35;
     if (*(_BYTE*)v23 != 0) {
       v45 = *v23;
     }
     else {
       v45 = 0;
     }
-    *(_QWORD*)((char*)&v47[1] + 4) = v45;
-    WORD1(v48_.v48) = 0;
-    HIDWORD(v48_.v48) = 0;
-    v51_.v51 = nullptr;
-    v51_.v52 = 0;
-    v50 = &v51_.v51;
-    v51_.v53 = 0;
-    v51_.v54 = 0;
-    v51_.v55 = nullptr;
-    GameRoutine_930b90_alt1((__int64)&v48_.v48, (__int64)v24);
-    v51_.v56 = 0;
-    v51_.v57 = v44;
-    v51_.v58 = -1;
-    ObeliskDestinyMenuItem_1a06060_alt1((_QWORD*)(v17 + 1496), (int*)v47, 0);
-    LODWORD(v48_.v49) = 0;
-    v48_.v48 = 0;
-    if ((v51_.v53 & 1) != 0) {
-      *v51_.v55 = 0;
-      v51_.v54 = 0;
+    *(_QWORD*)((char*)&v47_.v47[1] + 4) = v45;
+    WORD1(v47_.v48) = 0;
+    HIDWORD(v47_.v48) = 0;
+    v47_.v51 = nullptr;
+    v47_.v52 = 0;
+    v47_.v50 = &v47_.v51;
+    v47_.v53 = 0;
+    v47_.v54 = 0;
+    v47_.v55 = nullptr;
+    GameRoutine_930b90_alt1((__int64)&v47_.v48, (__int64)v24);
+    v47_.v56 = 0;
+    v47_.v57 = v44;
+    v47_.v58 = -1;
+    ObeliskDestinyMenuItem_1a06060_alt1((_QWORD*)(v17 + 1496), (int*)v47_.v47,
+                                        0);
+    LODWORD(v47_.v49) = 0;
+    v47_.v48 = 0;
+    if ((v47_.v53 & 1) != 0) {
+      *v47_.v55 = 0;
+      v47_.v54 = 0;
     }
     else {
-      LOWORD(v51_.v53) = 0;
+      LOWORD(v47_.v53) = 0;
     }
-    GameRoutine_6e3b50_alt1((__int64)&v50, v51_.v51);
-    v51_.v51 = nullptr;
-    v51_.v52 = 0;
-    v50 = &v51_.v51;
-    if ((v51_.v53 & 1) != 0) {
-      v25 = v51_.v55;
-      if (v51_.v55 != nullptr) {
+    GameRoutine_6e3b50_alt1((__int64)&v47_.v50, v47_.v51);
+    v47_.v51 = nullptr;
+    v47_.v52 = 0;
+    v47_.v50 = &v47_.v51;
+    if ((v47_.v53 & 1) != 0) {
+      v25 = v47_.v55;
+      if (v47_.v55 != nullptr) {
         v46 = 128;
         if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
           v46 = 56;
         }
         nn_mem_StandardAllocator_Free_alt1(
-            *(_QWORD*)fw_memory_g_heap_manager_ptr + v46, (__int64)v51_.v55);
-        v25 = v51_.v51;
+            *(_QWORD*)fw_memory_g_heap_manager_ptr + v46, (__int64)v47_.v55);
+        v25 = v47_.v51;
       }
     }
     else {
       v25 = nullptr;
     }
-    GameRoutine_6e3b50_alt1((__int64)&v50, v25);
+    GameRoutine_6e3b50_alt1((__int64)&v47_.v50, v25);
     if (++v22 < (unsigned __int64)*(unsigned __int16*)(v15 + 32)) {
       continue;
     }

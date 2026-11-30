@@ -54,8 +54,8 @@ __int64 ui_LayoutAccessor_FindTextBox_alt1(__int64*, const char*) __asm__(
 __int64 ui_LayoutAccessor_SetPaneVisible_alt1(
     __int64 result, const char*,
     char) __asm__("ui_LayoutAccessor_SetPaneVisible");
-char* GameRoutine_a4dbe0_alt1(__int64, const char*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, const char*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 unsigned __int64 GameHr_1562680(unsigned __int64 result, char*, float);
 void GameRoutine_156c5d0_alt1(__int64, __int64,
                               char) __asm__("GameRoutine_156c5d0");
@@ -66,17 +66,19 @@ __int64 ListResultMenuBase_1753b90(__int64 a1, __int64* a2)
   __int64 v4;
   _QWORD v6[2];
   _QWORD v7[2];
-  __int64 v8[2];
+  struct {
+    __int64 v8[2];
+  } v8_;
 
   game_menu_BasicMenu_Unknown57(a1, a2);
-  LayoutAccessor_1560070_alt1((void*)(v8), (__int64*)(a1 + 848), "L_Title");
+  LayoutAccessor_1560070_alt1((void*)(v8_.v8), (__int64*)(a1 + 848), "L_Title");
   v7[0] = "In_Judege01";
   v7[1] = 11;
   v6[0] = "Out";
   v6[1] = 3;
-  v3 = GameRoutine_173f310(a1, v8, 0, (__int64)v7, (__int64)v6,
+  v3 = GameRoutine_173f310(a1, v8_.v8, 0, (__int64)v7, (__int64)v6,
                            -0x1.0000000000000p+0f);
-  v4 = v8[1];
+  v4 = v8_.v8[1];
   *(_QWORD*)(a1 + 1064) = v3;
   if (v4 != 0) {
     std___1___shared_weak_count___release_weak_alt1(v4);
@@ -192,7 +194,8 @@ __int64 ListResultMenuBase_1753ea0(__int64 a1)
       v33_.v51 = 8;
       v33_.v37 = -65529;
       v33_.v38 = -65528;
-      v7 = GameRoutine_a4dbe0_alt1(v6, "MID_Sys_Result_Headline_Result", 0);
+      v7 = GameRoutine_a4dbe0_alt1(v6, "MID_Sys_Result_Headline_Result", 0,
+                                   &v33_.v33);
       if (v7 != nullptr) {
         v8 = (__int64)v7;
         v9 = "T_Title_Ank";
@@ -227,7 +230,7 @@ __int64 ListResultMenuBase_1753ea0(__int64 a1)
   v33_.v51 = 8;
   v33_.v37 = -65529;
   v33_.v38 = -65528;
-  v12 = GameRoutine_a4dbe0_alt1(v11, v10, 0);
+  v12 = GameRoutine_a4dbe0_alt1(v11, v10, 0, &v33_.v33);
   if (v12 != nullptr) {
     v9 = "T_Title";
     v8 = (__int64)v12;
@@ -297,7 +300,7 @@ LABEL_29:
     v33_.v51 = 8;
     v33_.v37 = -65529;
     v33_.v38 = -65528;
-    v22 = GameRoutine_a4dbe0_alt1(v21, v15, 0);
+    v22 = GameRoutine_a4dbe0_alt1(v21, v15, 0, &v33_.v33);
     if (v22 != nullptr) {
       v23 = (__int64)v22;
       v24 = ui_LayoutAccessor_FindTextBox_alt1((__int64*)(a1 + 848), "T_Txt");

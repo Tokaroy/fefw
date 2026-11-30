@@ -116,7 +116,7 @@ bool nn_ui2d_59ee50(__int64 a1, float32x2_t* a2)
             vaddq_f32(
                 vzip2q_s32(v26, v28),
                 vmlaq_f32(
-                    vmlaq_lane_f32(
+                    vfmaq_lane_f32(
                         vmulq_n_f32(vzip1q_s32(v21, v29),
                                     COERCE_FLOAT(LANES64(*(a2)).n64_u64[0])),
                         vzip2q_s32(v21, v29),

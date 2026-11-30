@@ -20,7 +20,6 @@ void __attribute__((noreturn))
 GameRoutine_60a310_alt1() __asm__("GameRoutine_60a310");
 __int64 BattleScenes_7a7a20(__int64 a1, unsigned __int8* a2, __int64 a3);
 __int64 BattleInfo_7a3000_alt1(__int64) __asm__("BattleInfo_7a3000");
-__int64 BattleInfo_7a3110_alt1() __asm__("BattleInfo_7a3110");
 __int64 BattleInfo_7a3110_alt2(__int64) __asm__("BattleInfo_7a3110");
 void* BattleScenes_7a7840(__int64 a1, char a2, _BYTE* a3, _BYTE* a4);
 
@@ -82,7 +81,7 @@ void* BattleScenes_7a7840(__int64 a1, char a2, _BYTE* a3, _BYTE* a4)
   *v12 = *(_DWORD*)(v10 + 112);
   v12[3] = *(_DWORD*)(v10 + 120);
   v12[4] = BattleInfo_7a3000_alt1((*(_QWORD*)(a1 + 8208)) + 16);
-  v12[5] = BattleInfo_7a3110_alt1();
+  v12[5] = BattleInfo_7a3110_alt2((*(_QWORD*)(a1 + 8208)) + 16);
   v14 = *(_QWORD*)(a1 + 8208);
   v15 = (__int16*)(v9 + 12LL * *(unsigned __int8*)(v14 + 792));
   v16 = *v15;

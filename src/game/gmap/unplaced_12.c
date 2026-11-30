@@ -772,7 +772,7 @@ __int64 game_gmap_13412c0(float32x4_t* a1, __int64 a2, float a3)
         *(int8x8_t*)&LANES128(v29).n128_i8[8] =
             vqtbl1_s8(COERCE_AS(int8x16_t, GameData_1a83090),
                       COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
-        if (LANES128_OF(vmlsq_f32(vmulq_f32(v26, v27), v28, v29)).n128_f32[1] <
+        if (LANES128_OF(vfmsq_f32(vmulq_f32(v26, v27), v29, v28)).n128_f32[1] <
             0x0.0p+0f) {
           v24 = -v24;
         }

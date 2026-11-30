@@ -354,7 +354,7 @@ __int64 Trick_7ca860(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
     _QWORD v102[4];
     _QWORD* v103;
   } v102_;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     char* v104;
     __int64 v105;
     __int64 v106;
@@ -381,18 +381,18 @@ __int64 Trick_7ca860(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
   struct {
     _QWORD v122[4];
     _QWORD* v123;
+    __int64 v124;
+    __int64 v125;
+    __int64 v126;
+    __int64 v127;
+    __int64 v128;
+    __int64 v129;
+    __int64 v130;
+    __int64 v131;
+    __int64 v132;
+    __int64 v133;
+    __int64 v134;
   } v122_;
-  __int64 v124;
-  __int64 v125;
-  __int64 v126;
-  __int64 v127;
-  __int64 v128;
-  __int64 v129;
-  __int64 v130;
-  __int64 v131;
-  __int64 v132;
-  __int64 v133;
-  __int64 v134;
   int v135;
   int v136[3];
 
@@ -416,18 +416,18 @@ __int64 Trick_7ca860(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
       GameData_21ca120 - GameData_21ca118 != 2048) {
     goto LABEL_12;
   }
-  v133 = 0;
-  v134 = 0;
-  v131 = 0;
-  v132 = 0;
-  v129 = 0;
-  v130 = 0;
-  v127 = 0;
-  v128 = 0;
-  v125 = 0;
-  v126 = 0;
+  v122_.v133 = 0;
+  v122_.v134 = 0;
+  v122_.v131 = 0;
+  v122_.v132 = 0;
+  v122_.v129 = 0;
+  v122_.v130 = 0;
+  v122_.v127 = 0;
+  v122_.v128 = 0;
+  v122_.v125 = 0;
+  v122_.v126 = 0;
   v122_.v123 = nullptr;
-  v124 = 0;
+  v122_.v124 = 0;
   v18 = v10[29];
   v19 = v10[31];
   v20 = v10[28];
@@ -1486,23 +1486,25 @@ __int64 game_map_Trick_Impl_UpdateMap_closure_Invoke_7d2990(__int64 a1,
   __int64 v3;
   __int64 result;
   __int64 v6;
-  _QWORD v7[2];
-  char v8;
-  __int64 v9;
+  struct {
+    _QWORD v7[2];
+    char v8;
+    __int64 v9;
+  } v7_;
   _QWORD* v10;
 
   v2 = *a2;
   v3 = *(_QWORD*)(a1 + 8);
   result = (*(__int64 (**)(_QWORD))(*(_QWORD*)*a2 + 48LL))(*a2);
   if (*(unsigned __int8*)(a1 + 16) == (unsigned __int8)result) {
-    v8 = result;
-    v7[0] = GameData_1f9b218;
-    v7[1] = v3;
-    v9 = v2;
-    v10 = v7;
-    (*(void (**)(__int64, _QWORD*))(*(_QWORD*)v2 + 744LL))(v2, v7);
+    v7_.v8 = result;
+    v7_.v7[0] = GameData_1f9b218;
+    v7_.v7[1] = v3;
+    v7_.v9 = v2;
+    v10 = v7_.v7;
+    (*(void (**)(__int64, _QWORD*))(*(_QWORD*)v2 + 744LL))(v2, v7_.v7);
     result = (__int64)v10;
-    if (v10 == v7) {
+    if (v10 == v7_.v7) {
       v6 = 32;
     }
     else {

@@ -218,7 +218,7 @@ __int64 gfxa_MainPassEffect_SetupLightingPass(__int64 a1, __int64 a2,
   }
   if (v72_.v75 == &v72_.v72) {
     *(_QWORD*)(v7 + 304) = v7 + 272;
-    ((void (*)(__int64 (***)(void)))(*v10)[3])(v10);
+    ((void (*)(__int64 (***)(void), __int64))(*v10)[3])(v10, v7 + 272);
     v11 = v70_.v71;
     if (v70_.v71 != nullptr) {
       goto LABEL_6;
@@ -236,7 +236,7 @@ __int64 gfxa_MainPassEffect_SetupLightingPass(__int64 a1, __int64 a2,
 LABEL_6:
   if (v11 == v70_.v70) {
     *(_QWORD*)(v7 + 352) = v7 + 320;
-    (*(void (**)(_QWORD*))(*v11 + 24LL))(v11);
+    (*(void (**)(_QWORD*, __int64))(*v11 + 24LL))(v11, (__int64)(v7 + 320));
   }
   else {
     *(_QWORD*)(v7 + 352) = (*(__int64 (**)(_QWORD*))(*v11 + 16LL))(v11);
@@ -1222,7 +1222,7 @@ __int64 MainPassEffect_b90e00(__int64 a1, __int64 a2)
   }
   if (v8 == v28_.v28) {
     *(_QWORD*)(v5 + 128) = v5 + 96;
-    (*(void (**)(_QWORD*))(*v8 + 24LL))(v8);
+    (*(void (**)(_QWORD*, __int64))(*v8 + 24LL))(v8, (__int64)(v5 + 96));
     v9 = v26_.v27;
     if (v26_.v27 != nullptr) {
       goto LABEL_6;
@@ -1239,7 +1239,7 @@ __int64 MainPassEffect_b90e00(__int64 a1, __int64 a2)
 LABEL_6:
   if (v9 == v26_.v26) {
     *(_QWORD*)(v5 + 176) = v5 + 144;
-    (*(void (**)(_QWORD*))(*v9 + 24LL))(v9);
+    (*(void (**)(_QWORD*, __int64))(*v9 + 24LL))(v9, (__int64)(v5 + 144));
   }
   else {
     *(_QWORD*)(v5 + 176) = (*(__int64 (**)(_QWORD*))(*v9 + 16LL))(v9);
@@ -1431,7 +1431,7 @@ __int64 gfxa_MainPassEffect_SetupLightingPass_lambda1_Invoke(__int64 a1,
   float v104;
   int v105;
   float v106;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     char gap0_[4];
     int v108;
     int v109;

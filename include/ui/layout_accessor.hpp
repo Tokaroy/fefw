@@ -54,6 +54,8 @@ public:
   LayoutAccessor& FindPart(const char* name);
 
   bool IsVisible();
+  // The Color integer user data of the root pane, 0 without a layout.
+  uint32_t GetColorUserData();
   void SetPriority(int priority);
   nn::ui2d::Layout* FindPartsLayout(const char* name);
   nn::ui2d::Layout* GetPartsLayout(const char* name);

@@ -927,233 +927,306 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
   __int64* v371;
   __int64 v372[2];
   __int64 v373[2];
-  __int64* v374;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
+    __int64* v374;
     __int64 v375;
     __int64 v376;
     unsigned __int64 v377;
     __int64 v378;
     __int64 v379;
     __int64 v380;
-  } v375_;
-  __int64 v381;
-  __int64 v382[3];
-  char v383;
-  __int64 v384;
-  __int64 v385;
-  __int64 v386;
-  __int64 v387;
-  int v388;
-  __int64 v389;
-  __int64 v390[3];
-  char v391;
-  __int64 v392;
-  __int64 v393;
-  __int64 v394;
-  __int64 v395;
-  int v396;
-  __int64 v397;
-  __int64 v398[3];
-  char v399;
-  __int64 v400;
-  __int64 v401;
-  __int64 v402;
-  __int64 v403;
-  int v404;
-  __int64 v405;
-  __int64 v406[3];
-  char v407;
-  __int64 v408;
-  __int64 v409;
-  __int64 v410;
-  __int64 v411;
-  int v412;
-  __int64 v413;
-  __int64 v414[3];
-  char v415;
-  __int64 v416;
-  __int64 v417;
-  __int64 v418;
-  __int64 v419;
-  int v420;
-  __int64 v421;
-  __int64 v422[3];
-  char v423;
-  __int64 v424;
-  __int64 v425;
-  __int64 v426;
-  __int64 v427;
-  int v428;
-  __int64 v429;
-  __int64 v430[3];
-  char v431;
-  __int64 v432;
-  __int64 v433;
-  __int64 v434;
-  __int64 v435;
-  int v436;
-  __int64* v437;
-  __int64 v438[3];
-  char v439;
-  __int64 v440;
-  __int64 v441;
-  __int64 v442;
-  __int64 v443;
-  __int64 v444;
-  __int64 v445;
-  __int64 v446;
-  __int64 v447;
-  __int64 v448;
-  __int64 v449;
-  __int64 v450[3];
-  char v451;
-  __int64 v452;
-  __int64 v453;
-  __int64 v454;
-  __int64 v455;
-  int v456;
-  __int64* v457;
-  __int64 v458[3];
-  char v459;
-  __int64 v460;
-  __int64 v461;
-  __int64 v462;
-  __int64 v463;
-  __int64 v464;
-  __int64 v465;
-  __int64 v466;
-  __int64 v467;
-  __int64 v468;
-  __int64 v469;
-  __int64 v470[3];
-  char v471;
-  __int64 v472;
-  __int64 v473;
-  __int64 v474;
-  __int64 v475;
-  int v476;
-  __int64* v477;
-  __int64 v478[3];
-  char v479;
-  __int64 v480;
-  __int64 v481;
-  __int64 v482;
-  __int64 v483;
-  __int64 v484;
-  __int64 v485;
-  __int64 v486;
-  __int64 v487;
-  __int64 v488;
-  __int64 v489;
-  __int64 v490[3];
-  char v491;
-  __int64 v492;
-  __int64 v493;
-  __int64 v494;
-  __int64 v495;
-  int v496;
-  __int64* v497;
-  __int64 v498[3];
-  char v499;
-  __int16 v500;
-  __int64 v501;
-  __int64 v502;
-  __int64 v503;
-  char v504;
-  __int64 v505;
-  __int64 v506[3];
-  char v507;
-  __int64 v508;
-  __int64 v509;
-  __int64 v510;
-  __int64 v511;
-  int v512;
-  __int64 v513;
-  __int64 v514[3];
-  char v515;
-  __int64 v516;
-  __int64 v517;
-  __int64 v518;
-  __int64 v519;
-  int v520;
-  __int64 v521;
-  __int64 v522[3];
-  char v523;
-  __int64 v524;
-  __int64 v525;
-  __int64 v526;
-  __int64 v527;
-  int v528;
-  __int64 v529;
-  __int64 v530[3];
-  char v531;
-  __int64 v532;
-  __int64 v533;
-  __int64 v534;
-  __int64 v535;
-  int v536;
-  __int64 v537;
-  __int64 v538[3];
-  char v539;
-  __int64 v540;
-  __int64 v541;
-  __int64 v542;
-  __int64 v543;
-  int v544;
-  __int64 v545;
-  __int64 v546[3];
-  char v547;
-  __int64 v548;
-  __int64 v549;
-  __int64 v550;
-  __int64 v551;
-  int v552;
-  __int64 v553;
-  __int64 v554[3];
-  char v555;
-  __int64 v556;
-  __int64 v557;
-  __int64 v558;
-  __int64 v559;
-  int v560;
-  __int64 v561;
-  __int64 v562[3];
-  char v563;
-  __int64 v564;
-  __int64 v565;
-  __int64 v566;
-  __int64 v567;
-  int v568;
-  __int64 v569;
-  __int64 v570[3];
-  char v571;
-  __int64 v572;
-  __int64 v573;
-  __int64 v574;
-  __int64 v575;
-  int v576;
-  __int64 v577;
-  __int64 v578[3];
-  char v579;
-  __int64 v580;
-  __int64 v581;
-  __int64 v582;
-  __int64 v583;
-  int v584;
-  __int64 v585;
-  __int64 v586[3];
-  char v587;
-  __int64 v588;
-  __int64 v589;
-  __int64 v590;
-  __int64 v591;
-  int v592;
-  __int64 v593;
-  __int64 v594[3];
-  char v595;
-  __int64 v596;
-  __int64 v597;
-  __int64 v598;
+    __int64 v381;
+    __int64 v382[3];
+    char v383;
+    char gap89_[3];
+    __int64 v384;
+    char gap100_[4];
+    __int64 v385;
+    __int64 v386;
+    __int64 v387;
+    int v388;
+    char gap132_[4];
+    __int64 v389;
+    __int64 v390[3];
+    char v391;
+    char gap169_[3];
+    __int64 v392;
+    char gap180_[4];
+    __int64 v393;
+    __int64 v394;
+    __int64 v395;
+    int v396;
+    char gap212_[4];
+    __int64 v397;
+    __int64 v398[3];
+    char v399;
+    char gap249_[3];
+    __int64 v400;
+    char gap260_[4];
+    __int64 v401;
+    __int64 v402;
+    __int64 v403;
+    int v404;
+    char gap292_[4];
+    __int64 v405;
+    __int64 v406[3];
+    char v407;
+    char gap329_[3];
+    __int64 v408;
+    char gap340_[4];
+    __int64 v409;
+    __int64 v410;
+    __int64 v411;
+    int v412;
+    char gap372_[4];
+    __int64 v413;
+    __int64 v414[3];
+    char v415;
+    char gap409_[3];
+    __int64 v416;
+    char gap420_[4];
+    __int64 v417;
+    __int64 v418;
+    __int64 v419;
+    int v420;
+    char gap452_[4];
+    __int64 v421;
+    __int64 v422[3];
+    char v423;
+    char gap489_[3];
+    __int64 v424;
+    char gap500_[4];
+    __int64 v425;
+    __int64 v426;
+    __int64 v427;
+    int v428;
+    char gap532_[4];
+    __int64 v429;
+    __int64 v430[3];
+    char v431;
+    char gap569_[3];
+    __int64 v432;
+    char gap580_[4];
+    __int64 v433;
+    __int64 v434;
+    __int64 v435;
+    int v436;
+    char gap612_[12];
+    __int64* v437;
+    __int64 v438[3];
+    char v439;
+    char gap657_[15];
+    __int64 v440;
+    __int64 v441;
+    __int64 v442;
+    __int64 v443;
+    __int64 v444;
+    __int64 v445;
+    __int64 v446;
+    char gap728_[8];
+    __int64 v447;
+    __int64 v448;
+    __int64 v449;
+    __int64 v450[3];
+    char v451;
+    char gap785_[3];
+    __int64 v452;
+    char gap796_[4];
+    __int64 v453;
+    __int64 v454;
+    __int64 v455;
+    int v456;
+    char gap828_[4];
+    __int64* v457;
+    __int64 v458[3];
+    char v459;
+    char gap865_[15];
+    __int64 v460;
+    __int64 v461;
+    __int64 v462;
+    __int64 v463;
+    __int64 v464;
+    __int64 v465;
+    __int64 v466;
+    char gap936_[8];
+    __int64 v467;
+    __int64 v468;
+    __int64 v469;
+    __int64 v470[3];
+    char v471;
+    char gap993_[3];
+    __int64 v472;
+    char gap1004_[4];
+    __int64 v473;
+    __int64 v474;
+    __int64 v475;
+    int v476;
+    char gap1036_[4];
+    __int64* v477;
+    __int64 v478[3];
+    char v479;
+    char gap1073_[15];
+    __int64 v480;
+    __int64 v481;
+    __int64 v482;
+    __int64 v483;
+    __int64 v484;
+    __int64 v485;
+    __int64 v486;
+    char gap1144_[8];
+    __int64 v487;
+    __int64 v488;
+    __int64 v489;
+    __int64 v490[3];
+    char v491;
+    char gap1201_[3];
+    __int64 v492;
+    char gap1212_[4];
+    __int64 v493;
+    __int64 v494;
+    __int64 v495;
+    int v496;
+    char gap1244_[4];
+    __int64* v497;
+    __int64 v498[3];
+    char v499;
+    __int16 v500;
+    char gap1283_[5];
+    __int64 v501;
+    __int64 v502;
+    __int64 v503;
+    char v504;
+    char gap1313_[7];
+    __int64 v505;
+    __int64 v506[3];
+    char v507;
+    char gap1353_[3];
+    __int64 v508;
+    char gap1364_[4];
+    __int64 v509;
+    __int64 v510;
+    __int64 v511;
+    int v512;
+    char gap1396_[4];
+    __int64 v513;
+    __int64 v514[3];
+    char v515;
+    char gap1433_[3];
+    __int64 v516;
+    char gap1444_[4];
+    __int64 v517;
+    __int64 v518;
+    __int64 v519;
+    int v520;
+    char gap1476_[4];
+    __int64 v521;
+    __int64 v522[3];
+    char v523;
+    char gap1513_[3];
+    __int64 v524;
+    char gap1524_[4];
+    __int64 v525;
+    __int64 v526;
+    __int64 v527;
+    int v528;
+    char gap1556_[4];
+    __int64 v529;
+    __int64 v530[3];
+    char v531;
+    char gap1593_[3];
+    __int64 v532;
+    char gap1604_[4];
+    __int64 v533;
+    __int64 v534;
+    __int64 v535;
+    int v536;
+    char gap1636_[4];
+    __int64 v537;
+    __int64 v538[3];
+    char v539;
+    char gap1673_[3];
+    __int64 v540;
+    char gap1684_[4];
+    __int64 v541;
+    __int64 v542;
+    __int64 v543;
+    int v544;
+    char gap1716_[4];
+    __int64 v545;
+    __int64 v546[3];
+    char v547;
+    char gap1753_[3];
+    __int64 v548;
+    char gap1764_[4];
+    __int64 v549;
+    __int64 v550;
+    __int64 v551;
+    int v552;
+    char gap1796_[4];
+    __int64 v553;
+    __int64 v554[3];
+    char v555;
+    char gap1833_[3];
+    __int64 v556;
+    char gap1844_[4];
+    __int64 v557;
+    __int64 v558;
+    __int64 v559;
+    int v560;
+    char gap1876_[4];
+    __int64 v561;
+    __int64 v562[3];
+    char v563;
+    char gap1913_[3];
+    __int64 v564;
+    char gap1924_[4];
+    __int64 v565;
+    __int64 v566;
+    __int64 v567;
+    int v568;
+    char gap1956_[4];
+    __int64 v569;
+    __int64 v570[3];
+    char v571;
+    char gap1993_[3];
+    __int64 v572;
+    char gap2004_[4];
+    __int64 v573;
+    __int64 v574;
+    __int64 v575;
+    int v576;
+    char gap2036_[4];
+    __int64 v577;
+    __int64 v578[3];
+    char v579;
+    char gap2073_[3];
+    __int64 v580;
+    char gap2084_[4];
+    __int64 v581;
+    __int64 v582;
+    __int64 v583;
+    int v584;
+    char gap2116_[4];
+    __int64 v585;
+    __int64 v586[3];
+    char v587;
+    char gap2153_[3];
+    __int64 v588;
+    char gap2164_[4];
+    __int64 v589;
+    __int64 v590;
+    __int64 v591;
+    int v592;
+    char gap2196_[4];
+    __int64 v593;
+    __int64 v594[3];
+    char v595;
+    char gap2233_[3];
+    __int64 v596;
+    char gap2244_[4];
+    __int64 v597;
+    __int64 v598;
+  } v374_;
   __int64 v599;
   int v600;
 
@@ -1194,11 +1267,11 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
           if (v281 != 0) {
           LABEL_209:
             v282 = *(_QWORD*)(v3 + 80);
-            v374 = v6;
-            LODWORD(v375_.v375) = v7;
-            v375_.v377 = __PAIR64__(v11, v281);
-            v375_.v376 = v282;
-            result = TaskSkyCloud_b77550(v12, a2, (__int64)&v374),
+            v374_.v374 = v6;
+            LODWORD(v374_.v375) = v7;
+            v374_.v377 = __PAIR64__(v11, v281);
+            v374_.v376 = v282;
+            result = TaskSkyCloud_b77550(v12, a2, (__int64)&v374_.v374),
             v306 = COERCE_AS(__typeof__(v306),
                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
             v319 = COERCE_AS(__typeof__(v319),
@@ -1227,12 +1300,12 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                  v287 >= 1) &&
                     v287 >= v286) {
               v288 = *(_QWORD*)(v3 + 40);
-              v374 = *(__int64**)(v3 + 32);
-              v375_.v375 = v288;
+              v374_.v374 = *(__int64**)(v3 + 32);
+              v374_.v375 = v288;
               if (v288 != 0) {
                 atomic_fetch_add_explicit((atomic_ullong* volatile)(v288 + 8),
                                           1u, memory_order_relaxed);
-                result = GameHr_b3a120(v3, (__int64)a2, (__int64*)&v374,
+                result = GameHr_b3a120(v3, (__int64)a2, (__int64*)&v374_.v374,
                                        *(_QWORD*)(v3 + 96), 0, 0),
                 v306 =
                     COERCE_AS(__typeof__(v306),
@@ -1295,7 +1368,7 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                 }
               }
               else {
-                result = GameHr_b3a120(v3, (__int64)a2, (__int64*)&v374,
+                result = GameHr_b3a120(v3, (__int64)a2, (__int64*)&v374_.v374,
                                        *(_QWORD*)(v3 + 96), 0, 0),
                 v306 =
                     COERCE_AS(__typeof__(v306),
@@ -2509,9 +2582,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
             if (v17 != 0) {
             LABEL_32:
               v20 = *(_QWORD*)(*(_QWORD*)(v17 + 8) + 120LL);
-              v374 = GameData_212e548[0] + 2;
+              v374_.v374 = GameData_212e548[0] + 2;
               if ((*(_BYTE*)(v20 + 8) & 1) != 0) {
-                fw_text_String_CopyTerminated(&v375_.v375, *(_QWORD*)(v20 + 24),
+                fw_text_String_CopyTerminated(&v374_.v375, *(_QWORD*)(v20 + 24),
                                               *(_QWORD*)(v20 + 16)),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -2535,13 +2608,13 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
               else {
                 v21 = *(_QWORD*)(v20 + 8);
                 v22 = *(_QWORD*)(v20 + 24);
-                v375_.v376 = *(_QWORD*)(v20 + 16);
-                v375_.v377 = v22;
-                v375_.v375 = v21;
+                v374_.v376 = *(_QWORD*)(v20 + 16);
+                v374_.v377 = v22;
+                v374_.v375 = v21;
               }
-              v375_.v379 = 0;
-              v375_.v380 = 0;
-              v375_.v378 = 0;
+              v374_.v379 = 0;
+              v374_.v380 = 0;
+              v374_.v378 = 0;
               v24 = *(_QWORD*)(v20 + 32);
               v23 = *(_QWORD*)(v20 + 40);
               v25 = v23 - v24;
@@ -2588,9 +2661,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     COERCE_AS(__typeof__(v367),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 v27 = v26 + v25;
-                v375_.v378 = v26;
-                v375_.v379 = v26;
-                v375_.v380 = v26 + v25;
+                v374_.v378 = v26;
+                v374_.v379 = v26;
+                v374_.v380 = v26 + v25;
                 memcpy(v26, v24, v25),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -2610,15 +2683,15 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     v367 = COERCE_AS(
                         __typeof__(v367),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                v375_.v379 = v27;
+                v374_.v379 = v27;
               }
               v28 = GameData_212e530[0];
               v370 = v19;
-              v381 = GameData_212e530[0] + 16;
+              v374_.v381 = GameData_212e530[0] + 16;
               v29 = *(_BYTE*)(v20 + 64);
-              v374 = GameData_212e590[0] + 2;
+              v374_.v374 = GameData_212e590[0] + 2;
               if ((v29 & 1) != 0) {
-                fw_text_String_CopyTerminated(v382, *(_QWORD*)(v20 + 80),
+                fw_text_String_CopyTerminated(v374_.v382, *(_QWORD*)(v20 + 80),
                                               *(_QWORD*)(v20 + 72)),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -2640,18 +2713,18 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
               }
               else {
-                v382[1] = *(_QWORD*)(v20 + 72);
+                v374_.v382[1] = *(_QWORD*)(v20 + 72);
                 v30 = *(_QWORD*)(v20 + 64);
-                v382[2] = *(_QWORD*)(v20 + 80);
-                v382[0] = v30;
+                v374_.v382[2] = *(_QWORD*)(v20 + 80);
+                v374_.v382[0] = v30;
               }
-              v383 = *(_BYTE*)(v20 + 88);
-              v381 = GameData_212e528[0] + 16;
+              v374_.v383 = *(_BYTE*)(v20 + 88);
+              v374_.v381 = GameData_212e528[0] + 16;
               v31 = *(_QWORD*)(v20 + 92);
-              v386 = 0;
-              v387 = 0;
-              v385 = 0;
-              v384 = v31;
+              v374_.v386 = 0;
+              v374_.v387 = 0;
+              v374_.v385 = 0;
+              v374_.v384 = v31;
               v33 = *(_QWORD*)(v20 + 104);
               v32 = *(_QWORD*)(v20 + 112);
               v34 = v32 - v33;
@@ -2681,9 +2754,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     COERCE_AS(__typeof__(v367),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 v36 = v35 + v34;
-                v385 = v35;
-                v386 = v35;
-                v387 = v35 + v34;
+                v374_.v385 = v35;
+                v374_.v386 = v35;
+                v374_.v387 = v35 + v34;
                 memcpy(v35, v33, v34),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -2703,16 +2776,16 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     v367 = COERCE_AS(
                         __typeof__(v367),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                v386 = v36;
+                v374_.v386 = v36;
               }
               v37 = *(_BYTE*)(v20 + 144);
               v371 = v6;
-              v388 = *(_DWORD*)(v20 + 128);
+              v374_.v388 = *(_DWORD*)(v20 + 128);
               v38 = GameData_212e520[0];
-              v381 = GameData_212e520[0] + 16;
-              v389 = v28 + 16;
+              v374_.v381 = GameData_212e520[0] + 16;
+              v374_.v389 = v28 + 16;
               if ((v37 & 1) != 0) {
-                fw_text_String_CopyTerminated(v390, *(_QWORD*)(v20 + 160),
+                fw_text_String_CopyTerminated(v374_.v390, *(_QWORD*)(v20 + 160),
                                               *(_QWORD*)(v20 + 152)),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -2734,18 +2807,18 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
               }
               else {
-                v390[1] = *(_QWORD*)(v20 + 152);
+                v374_.v390[1] = *(_QWORD*)(v20 + 152);
                 v39 = *(_QWORD*)(v20 + 144);
-                v390[2] = *(_QWORD*)(v20 + 160);
-                v390[0] = v39;
+                v374_.v390[2] = *(_QWORD*)(v20 + 160);
+                v374_.v390[0] = v39;
               }
-              v391 = *(_BYTE*)(v20 + 168);
-              v389 = GameData_212e528[0] + 16;
+              v374_.v391 = *(_BYTE*)(v20 + 168);
+              v374_.v389 = GameData_212e528[0] + 16;
               v40 = *(_QWORD*)(v20 + 172);
-              v394 = 0;
-              v395 = 0;
-              v393 = 0;
-              v392 = v40;
+              v374_.v394 = 0;
+              v374_.v395 = 0;
+              v374_.v393 = 0;
+              v374_.v392 = v40;
               v42 = *(_QWORD*)(v20 + 184);
               v41 = *(_QWORD*)(v20 + 192);
               v43 = v41 - v42;
@@ -2775,9 +2848,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     COERCE_AS(__typeof__(v367),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 v45 = v44 + v43;
-                v393 = v44;
-                v394 = v44;
-                v395 = v44 + v43;
+                v374_.v393 = v44;
+                v374_.v394 = v44;
+                v374_.v395 = v44 + v43;
                 memcpy(v44, v42, v43),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -2797,15 +2870,15 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     v367 = COERCE_AS(
                         __typeof__(v367),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                v394 = v45;
+                v374_.v394 = v45;
               }
               v46 = *(_BYTE*)(v20 + 224);
               v47 = *(_DWORD*)(v20 + 208);
-              v389 = v38 + 16;
-              v397 = v28 + 16;
-              v396 = v47;
+              v374_.v389 = v38 + 16;
+              v374_.v397 = v28 + 16;
+              v374_.v396 = v47;
               if ((v46 & 1) != 0) {
-                fw_text_String_CopyTerminated(v398, *(_QWORD*)(v20 + 240),
+                fw_text_String_CopyTerminated(v374_.v398, *(_QWORD*)(v20 + 240),
                                               *(_QWORD*)(v20 + 232)),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -2827,18 +2900,18 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
               }
               else {
-                v398[1] = *(_QWORD*)(v20 + 232);
+                v374_.v398[1] = *(_QWORD*)(v20 + 232);
                 v48 = *(_QWORD*)(v20 + 224);
-                v398[2] = *(_QWORD*)(v20 + 240);
-                v398[0] = v48;
+                v374_.v398[2] = *(_QWORD*)(v20 + 240);
+                v374_.v398[0] = v48;
               }
-              v399 = *(_BYTE*)(v20 + 248);
-              v397 = GameData_212e528[0] + 16;
+              v374_.v399 = *(_BYTE*)(v20 + 248);
+              v374_.v397 = GameData_212e528[0] + 16;
               v49 = *(_QWORD*)(v20 + 252);
-              v402 = 0;
-              v403 = 0;
-              v401 = 0;
-              v400 = v49;
+              v374_.v402 = 0;
+              v374_.v403 = 0;
+              v374_.v401 = 0;
+              v374_.v400 = v49;
               v51 = *(_QWORD*)(v20 + 264);
               v50 = *(_QWORD*)(v20 + 272);
               v52 = v50 - v51;
@@ -2868,9 +2941,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     COERCE_AS(__typeof__(v367),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 v54 = v53 + v52;
-                v401 = v53;
-                v402 = v53;
-                v403 = v53 + v52;
+                v374_.v401 = v53;
+                v374_.v402 = v53;
+                v374_.v403 = v53 + v52;
                 memcpy(v53, v51, v52),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -2890,15 +2963,15 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     v367 = COERCE_AS(
                         __typeof__(v367),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                v402 = v54;
+                v374_.v402 = v54;
               }
               v55 = *(_DWORD*)(v20 + 288);
               v56 = *(_BYTE*)(v20 + 304);
-              v397 = v38 + 16;
-              v405 = v28 + 16;
-              v404 = v55;
+              v374_.v397 = v38 + 16;
+              v374_.v405 = v28 + 16;
+              v374_.v404 = v55;
               if ((v56 & 1) != 0) {
-                fw_text_String_CopyTerminated(v406, *(_QWORD*)(v20 + 320),
+                fw_text_String_CopyTerminated(v374_.v406, *(_QWORD*)(v20 + 320),
                                               *(_QWORD*)(v20 + 312)),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -2920,18 +2993,18 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
               }
               else {
-                v406[1] = *(_QWORD*)(v20 + 312);
+                v374_.v406[1] = *(_QWORD*)(v20 + 312);
                 v57 = *(_QWORD*)(v20 + 304);
-                v406[2] = *(_QWORD*)(v20 + 320);
-                v406[0] = v57;
+                v374_.v406[2] = *(_QWORD*)(v20 + 320);
+                v374_.v406[0] = v57;
               }
-              v407 = *(_BYTE*)(v20 + 328);
-              v405 = GameData_212e528[0] + 16;
+              v374_.v407 = *(_BYTE*)(v20 + 328);
+              v374_.v405 = GameData_212e528[0] + 16;
               v58 = *(_QWORD*)(v20 + 332);
-              v410 = 0;
-              v411 = 0;
-              v409 = 0;
-              v408 = v58;
+              v374_.v410 = 0;
+              v374_.v411 = 0;
+              v374_.v409 = 0;
+              v374_.v408 = v58;
               v60 = *(_QWORD*)(v20 + 344);
               v59 = *(_QWORD*)(v20 + 352);
               v61 = v59 - v60;
@@ -2961,9 +3034,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     COERCE_AS(__typeof__(v367),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 v63 = v62 + v61;
-                v409 = v62;
-                v410 = v62;
-                v411 = v62 + v61;
+                v374_.v409 = v62;
+                v374_.v410 = v62;
+                v374_.v411 = v62 + v61;
                 memcpy(v62, v60, v61),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -2983,15 +3056,15 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     v367 = COERCE_AS(
                         __typeof__(v367),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                v410 = v63;
+                v374_.v410 = v63;
               }
               v64 = *(_DWORD*)(v20 + 368);
               v65 = *(_BYTE*)(v20 + 384);
-              v405 = v38 + 16;
-              v413 = v28 + 16;
-              v412 = v64;
+              v374_.v405 = v38 + 16;
+              v374_.v413 = v28 + 16;
+              v374_.v412 = v64;
               if ((v65 & 1) != 0) {
-                fw_text_String_CopyTerminated(v414, *(_QWORD*)(v20 + 400),
+                fw_text_String_CopyTerminated(v374_.v414, *(_QWORD*)(v20 + 400),
                                               *(_QWORD*)(v20 + 392)),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -3013,18 +3086,18 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
               }
               else {
-                v414[1] = *(_QWORD*)(v20 + 392);
+                v374_.v414[1] = *(_QWORD*)(v20 + 392);
                 v66 = *(_QWORD*)(v20 + 384);
-                v414[2] = *(_QWORD*)(v20 + 400);
-                v414[0] = v66;
+                v374_.v414[2] = *(_QWORD*)(v20 + 400);
+                v374_.v414[0] = v66;
               }
-              v415 = *(_BYTE*)(v20 + 408);
-              v413 = GameData_212e528[0] + 16;
+              v374_.v415 = *(_BYTE*)(v20 + 408);
+              v374_.v413 = GameData_212e528[0] + 16;
               v67 = *(_QWORD*)(v20 + 412);
-              v418 = 0;
-              v419 = 0;
-              v417 = 0;
-              v416 = v67;
+              v374_.v418 = 0;
+              v374_.v419 = 0;
+              v374_.v417 = 0;
+              v374_.v416 = v67;
               v69 = *(_QWORD*)(v20 + 424);
               v68 = *(_QWORD*)(v20 + 432);
               v70 = v68 - v69;
@@ -3054,9 +3127,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     COERCE_AS(__typeof__(v367),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 v72 = v71 + v70;
-                v417 = v71;
-                v418 = v71;
-                v419 = v71 + v70;
+                v374_.v417 = v71;
+                v374_.v418 = v71;
+                v374_.v419 = v71 + v70;
                 memcpy(v71, v69, v70),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -3076,15 +3149,15 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     v367 = COERCE_AS(
                         __typeof__(v367),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                v418 = v72;
+                v374_.v418 = v72;
               }
               v73 = *(_DWORD*)(v20 + 448);
               v74 = *(_BYTE*)(v20 + 464);
-              v413 = v38 + 16;
-              v421 = v28 + 16;
-              v420 = v73;
+              v374_.v413 = v38 + 16;
+              v374_.v421 = v28 + 16;
+              v374_.v420 = v73;
               if ((v74 & 1) != 0) {
-                fw_text_String_CopyTerminated(v422, *(_QWORD*)(v20 + 480),
+                fw_text_String_CopyTerminated(v374_.v422, *(_QWORD*)(v20 + 480),
                                               *(_QWORD*)(v20 + 472)),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -3106,18 +3179,18 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
               }
               else {
-                v422[1] = *(_QWORD*)(v20 + 472);
+                v374_.v422[1] = *(_QWORD*)(v20 + 472);
                 v75 = *(_QWORD*)(v20 + 464);
-                v422[2] = *(_QWORD*)(v20 + 480);
-                v422[0] = v75;
+                v374_.v422[2] = *(_QWORD*)(v20 + 480);
+                v374_.v422[0] = v75;
               }
-              v423 = *(_BYTE*)(v20 + 488);
-              v421 = GameData_212e528[0] + 16;
+              v374_.v423 = *(_BYTE*)(v20 + 488);
+              v374_.v421 = GameData_212e528[0] + 16;
               v76 = *(_QWORD*)(v20 + 492);
-              v427 = 0;
-              v425 = 0;
-              v426 = 0;
-              v424 = v76;
+              v374_.v427 = 0;
+              v374_.v425 = 0;
+              v374_.v426 = 0;
+              v374_.v424 = v76;
               v78 = *(_QWORD*)(v20 + 504);
               v77 = *(_QWORD*)(v20 + 512);
               v79 = v77 - v78;
@@ -3147,9 +3220,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     COERCE_AS(__typeof__(v367),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 v81 = v80 + v79;
-                v425 = v80;
-                v426 = v80;
-                v427 = v80 + v79;
+                v374_.v425 = v80;
+                v374_.v426 = v80;
+                v374_.v427 = v80 + v79;
                 memcpy(v80, v78, v79),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -3169,15 +3242,15 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     v367 = COERCE_AS(
                         __typeof__(v367),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                v426 = v81;
+                v374_.v426 = v81;
               }
               v82 = *(_DWORD*)(v20 + 528);
-              v421 = v38 + 16;
-              v429 = v28 + 16;
+              v374_.v421 = v38 + 16;
+              v374_.v429 = v28 + 16;
               v83 = *(_BYTE*)(v20 + 544);
-              v428 = v82;
+              v374_.v428 = v82;
               if ((v83 & 1) != 0) {
-                fw_text_String_CopyTerminated(v430, *(_QWORD*)(v20 + 560),
+                fw_text_String_CopyTerminated(v374_.v430, *(_QWORD*)(v20 + 560),
                                               *(_QWORD*)(v20 + 552)),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -3199,19 +3272,19 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
               }
               else {
-                v430[1] = *(_QWORD*)(v20 + 552);
+                v374_.v430[1] = *(_QWORD*)(v20 + 552);
                 v84 = *(_QWORD*)(v20 + 544);
-                v430[2] = *(_QWORD*)(v20 + 560);
-                v430[0] = v84;
+                v374_.v430[2] = *(_QWORD*)(v20 + 560);
+                v374_.v430[0] = v84;
               }
-              v431 = *(_BYTE*)(v20 + 568);
-              v429 = GameData_212e528[0] + 16;
+              v374_.v431 = *(_BYTE*)(v20 + 568);
+              v374_.v429 = GameData_212e528[0] + 16;
               v85 = *(_QWORD*)(v20 + 572);
-              v433 = 0;
-              v435 = 0;
-              v434 = 0;
+              v374_.v433 = 0;
+              v374_.v435 = 0;
+              v374_.v434 = 0;
               v86 = *(_QWORD*)(v20 + 584);
-              v432 = v85;
+              v374_.v432 = v85;
               v87 = *(_QWORD*)(v20 + 592);
               v88 = v87 - v86;
               if (v87 != v86) {
@@ -3240,9 +3313,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     COERCE_AS(__typeof__(v367),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 v90 = v89 + v88;
-                v433 = v89;
-                v434 = v89;
-                v435 = v89 + v88;
+                v374_.v433 = v89;
+                v374_.v434 = v89;
+                v374_.v435 = v89 + v88;
                 memcpy(v89, v86, v88),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -3262,15 +3335,15 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     v367 = COERCE_AS(
                         __typeof__(v367),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                v434 = v90;
+                v374_.v434 = v90;
               }
               v91 = *(_DWORD*)(v20 + 608);
-              v429 = v38 + 16;
-              v437 = (__int64*)(v28 + 16);
+              v374_.v429 = v38 + 16;
+              v374_.v437 = (__int64*)(v28 + 16);
               v92 = *(_BYTE*)(v20 + 632);
-              v436 = v91;
+              v374_.v436 = v91;
               if ((v92 & 1) != 0) {
-                fw_text_String_CopyTerminated(v438, *(_QWORD*)(v20 + 648),
+                fw_text_String_CopyTerminated(v374_.v438, *(_QWORD*)(v20 + 648),
                                               *(_QWORD*)(v20 + 640)),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -3294,24 +3367,24 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
               else {
                 v93 = *(_QWORD*)(v20 + 632);
                 v94 = *(_QWORD*)(v20 + 648);
-                v438[1] = *(_QWORD*)(v20 + 640);
-                v438[2] = v94;
-                v438[0] = v93;
+                v374_.v438[1] = *(_QWORD*)(v20 + 640);
+                v374_.v438[2] = v94;
+                v374_.v438[0] = v93;
               }
               v95 = *(_QWORD*)(v20 + 680);
               v96 = *(_QWORD*)(v20 + 696);
-              v439 = *(_BYTE*)(v20 + 656);
+              v374_.v439 = *(_BYTE*)(v20 + 656);
               v97 = *(_QWORD*)(v20 + 688);
-              v437 = GameData_212e578[0] + 2;
+              v374_.v437 = GameData_212e578[0] + 2;
               v98 = *(_QWORD*)(v20 + 672);
-              v444 = 0;
-              v446 = 0;
-              v445 = 0;
-              v443 = v96;
-              v441 = v95;
+              v374_.v444 = 0;
+              v374_.v446 = 0;
+              v374_.v445 = 0;
+              v374_.v443 = v96;
+              v374_.v441 = v95;
               v99 = *(_QWORD*)(v20 + 704);
-              v442 = v97;
-              v440 = v98;
+              v374_.v442 = v97;
+              v374_.v440 = v98;
               v100 = *(_QWORD*)(v20 + 712);
               v101 = v100 - v99;
               if (v100 != v99) {
@@ -3340,9 +3413,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     COERCE_AS(__typeof__(v367),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 v103 = v102 + v101;
-                v444 = v102;
-                v445 = v102;
-                v446 = v102 + v101;
+                v374_.v444 = v102;
+                v374_.v445 = v102;
+                v374_.v446 = v102 + v101;
                 memcpy(v102, v99, v101),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -3362,14 +3435,14 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     v367 = COERCE_AS(
                         __typeof__(v367),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                v445 = v103;
+                v374_.v445 = v103;
               }
-              v448 = *(_QWORD*)(v20 + 744);
-              v447 = *(_QWORD*)(v20 + 736);
-              v437 = GameData_212e570[0] + 2;
-              v449 = v28 + 16;
+              v374_.v448 = *(_QWORD*)(v20 + 744);
+              v374_.v447 = *(_QWORD*)(v20 + 736);
+              v374_.v437 = GameData_212e570[0] + 2;
+              v374_.v449 = v28 + 16;
               if ((*(_BYTE*)(v20 + 760) & 1) != 0) {
-                fw_text_String_CopyTerminated(v450, *(_QWORD*)(v20 + 776),
+                fw_text_String_CopyTerminated(v374_.v450, *(_QWORD*)(v20 + 776),
                                               *(_QWORD*)(v20 + 768)),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -3393,18 +3466,18 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
               else {
                 v104 = *(_QWORD*)(v20 + 760);
                 v105 = *(_QWORD*)(v20 + 776);
-                v450[1] = *(_QWORD*)(v20 + 768);
-                v450[2] = v105;
-                v450[0] = v104;
+                v374_.v450[1] = *(_QWORD*)(v20 + 768);
+                v374_.v450[2] = v105;
+                v374_.v450[0] = v104;
               }
-              v451 = *(_BYTE*)(v20 + 784);
-              v449 = GameData_212e528[0] + 16;
+              v374_.v451 = *(_BYTE*)(v20 + 784);
+              v374_.v449 = GameData_212e528[0] + 16;
               v106 = *(_QWORD*)(v20 + 788);
-              v453 = 0;
-              v455 = 0;
-              v454 = 0;
+              v374_.v453 = 0;
+              v374_.v455 = 0;
+              v374_.v454 = 0;
               v107 = *(_QWORD*)(v20 + 800);
-              v452 = v106;
+              v374_.v452 = v106;
               v108 = *(_QWORD*)(v20 + 808);
               v109 = v108 - v107;
               if (v108 != v107) {
@@ -3433,9 +3506,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     COERCE_AS(__typeof__(v367),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 v111 = v110 + v109;
-                v453 = v110;
-                v454 = v110;
-                v455 = v110 + v109;
+                v374_.v453 = v110;
+                v374_.v454 = v110;
+                v374_.v455 = v110 + v109;
                 memcpy(v110, v107, v109),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -3455,15 +3528,15 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     v367 = COERCE_AS(
                         __typeof__(v367),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                v454 = v111;
+                v374_.v454 = v111;
               }
               v112 = *(_DWORD*)(v20 + 824);
-              v449 = v38 + 16;
-              v457 = (__int64*)(v28 + 16);
+              v374_.v449 = v38 + 16;
+              v374_.v457 = (__int64*)(v28 + 16);
               v113 = *(_BYTE*)(v20 + 840);
-              v456 = v112;
+              v374_.v456 = v112;
               if ((v113 & 1) != 0) {
-                fw_text_String_CopyTerminated(v458, *(_QWORD*)(v20 + 856),
+                fw_text_String_CopyTerminated(v374_.v458, *(_QWORD*)(v20 + 856),
                                               *(_QWORD*)(v20 + 848)),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -3487,24 +3560,24 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
               else {
                 v114 = *(_QWORD*)(v20 + 840);
                 v115 = *(_QWORD*)(v20 + 856);
-                v458[1] = *(_QWORD*)(v20 + 848);
-                v458[2] = v115;
-                v458[0] = v114;
+                v374_.v458[1] = *(_QWORD*)(v20 + 848);
+                v374_.v458[2] = v115;
+                v374_.v458[0] = v114;
               }
-              v459 = *(_BYTE*)(v20 + 864);
+              v374_.v459 = *(_BYTE*)(v20 + 864);
               v116 = *(_QWORD*)(v20 + 904);
               v117 = *(_QWORD*)(v20 + 880);
               v118 = *(_QWORD*)(v20 + 896);
-              v457 = GameData_212e578[0] + 2;
+              v374_.v457 = GameData_212e578[0] + 2;
               v119 = *(_QWORD*)(v20 + 888);
-              v464 = 0;
-              v466 = 0;
-              v465 = 0;
-              v462 = v118;
-              v460 = v117;
-              v463 = v116;
+              v374_.v464 = 0;
+              v374_.v466 = 0;
+              v374_.v465 = 0;
+              v374_.v462 = v118;
+              v374_.v460 = v117;
+              v374_.v463 = v116;
               v120 = *(_QWORD*)(v20 + 912);
-              v461 = v119;
+              v374_.v461 = v119;
               v121 = *(_QWORD*)(v20 + 920);
               v122 = v121 - v120;
               if (v121 != v120) {
@@ -3533,9 +3606,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     COERCE_AS(__typeof__(v367),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 v124 = v123 + v122;
-                v464 = v123;
-                v465 = v123;
-                v466 = v123 + v122;
+                v374_.v464 = v123;
+                v374_.v465 = v123;
+                v374_.v466 = v123 + v122;
                 memcpy(v123, v120, v122),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -3555,14 +3628,14 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     v367 = COERCE_AS(
                         __typeof__(v367),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                v465 = v124;
+                v374_.v465 = v124;
               }
-              v468 = *(_QWORD*)(v20 + 952);
-              v467 = *(_QWORD*)(v20 + 944);
-              v457 = GameData_212e570[0] + 2;
-              v469 = v28 + 16;
+              v374_.v468 = *(_QWORD*)(v20 + 952);
+              v374_.v467 = *(_QWORD*)(v20 + 944);
+              v374_.v457 = GameData_212e570[0] + 2;
+              v374_.v469 = v28 + 16;
               if ((*(_BYTE*)(v20 + 968) & 1) != 0) {
-                fw_text_String_CopyTerminated(v470, *(_QWORD*)(v20 + 984),
+                fw_text_String_CopyTerminated(v374_.v470, *(_QWORD*)(v20 + 984),
                                               *(_QWORD*)(v20 + 976)),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -3586,18 +3659,18 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
               else {
                 v125 = *(_QWORD*)(v20 + 968);
                 v126 = *(_QWORD*)(v20 + 984);
-                v470[1] = *(_QWORD*)(v20 + 976);
-                v470[2] = v126;
-                v470[0] = v125;
+                v374_.v470[1] = *(_QWORD*)(v20 + 976);
+                v374_.v470[2] = v126;
+                v374_.v470[0] = v125;
               }
-              v471 = *(_BYTE*)(v20 + 992);
-              v469 = GameData_212e528[0] + 16;
+              v374_.v471 = *(_BYTE*)(v20 + 992);
+              v374_.v469 = GameData_212e528[0] + 16;
               v127 = *(_QWORD*)(v20 + 996);
-              v473 = 0;
-              v475 = 0;
-              v474 = 0;
+              v374_.v473 = 0;
+              v374_.v475 = 0;
+              v374_.v474 = 0;
               v128 = *(_QWORD*)(v20 + 1008);
-              v472 = v127;
+              v374_.v472 = v127;
               v129 = *(_QWORD*)(v20 + 1016);
               v130 = v129 - v128;
               if (v129 != v128) {
@@ -3626,9 +3699,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     COERCE_AS(__typeof__(v367),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 v132 = v131 + v130;
-                v473 = v131;
-                v474 = v131;
-                v475 = v131 + v130;
+                v374_.v473 = v131;
+                v374_.v474 = v131;
+                v374_.v475 = v131 + v130;
                 memcpy(v131, v128, v130),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -3648,16 +3721,16 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     v367 = COERCE_AS(
                         __typeof__(v367),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                v474 = v132;
+                v374_.v474 = v132;
               }
               v133 = *(_DWORD*)(v20 + 1032);
-              v469 = v38 + 16;
-              v477 = (__int64*)(v28 + 16);
+              v374_.v469 = v38 + 16;
+              v374_.v477 = (__int64*)(v28 + 16);
               v134 = *(_BYTE*)(v20 + 1048);
-              v476 = v133;
+              v374_.v476 = v133;
               if ((v134 & 1) != 0) {
-                fw_text_String_CopyTerminated(v478, *(_QWORD*)(v20 + 1064),
-                                              *(_QWORD*)(v20 + 1056)),
+                fw_text_String_CopyTerminated(
+                    v374_.v478, *(_QWORD*)(v20 + 1064), *(_QWORD*)(v20 + 1056)),
                     v306 = COERCE_AS(
                         __typeof__(v306),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -3680,34 +3753,35 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
               else {
                 v135 = *(_QWORD*)(v20 + 1048);
                 v136 = *(_QWORD*)(v20 + 1064);
-                v478[1] = *(_QWORD*)(v20 + 1056);
-                v478[2] = v136;
-                v478[0] = v135;
+                v374_.v478[1] = *(_QWORD*)(v20 + 1056);
+                v374_.v478[2] = v136;
+                v374_.v478[0] = v135;
               }
-              v479 = *(_BYTE*)(v20 + 1072);
+              v374_.v479 = *(_BYTE*)(v20 + 1072);
               v137 = *(_QWORD*)(v20 + 1112);
               v138 = *(_QWORD*)(v20 + 1088);
               v139 = *(_QWORD*)(v20 + 1104);
-              v477 = GameData_212e578[0] + 2;
+              v374_.v477 = GameData_212e578[0] + 2;
               v140 = *(_QWORD*)(v20 + 1096);
-              v484 = 0;
-              v486 = 0;
-              v485 = 0;
-              v482 = v139;
-              v480 = v138;
-              v483 = v137;
+              v374_.v484 = 0;
+              v374_.v486 = 0;
+              v374_.v485 = 0;
+              v374_.v482 = v139;
+              v374_.v480 = v138;
+              v374_.v483 = v137;
               v141 = *(_QWORD*)(v20 + 1120);
-              v481 = v140;
+              v374_.v481 = v140;
               v142 = *(_QWORD*)(v20 + 1128);
               v143 = v142 - v141;
               if (v142 == v141) {
               LABEL_110:
-                v488 = *(_QWORD*)(v20 + 1160);
-                v487 = *(_QWORD*)(v20 + 1152);
-                v477 = GameData_212e570[0] + 2;
-                v489 = v28 + 16;
+                v374_.v488 = *(_QWORD*)(v20 + 1160);
+                v374_.v487 = *(_QWORD*)(v20 + 1152);
+                v374_.v477 = GameData_212e570[0] + 2;
+                v374_.v489 = v28 + 16;
                 if ((*(_BYTE*)(v20 + 1176) & 1) != 0) {
-                  fw_text_String_CopyTerminated(v490, *(_QWORD*)(v20 + 1192),
+                  fw_text_String_CopyTerminated(v374_.v490,
+                                                *(_QWORD*)(v20 + 1192),
                                                 *(_QWORD*)(v20 + 1184)),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -3731,18 +3805,18 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                 else {
                   v146 = *(_QWORD*)(v20 + 1176);
                   v147 = *(_QWORD*)(v20 + 1192);
-                  v490[1] = *(_QWORD*)(v20 + 1184);
-                  v490[2] = v147;
-                  v490[0] = v146;
+                  v374_.v490[1] = *(_QWORD*)(v20 + 1184);
+                  v374_.v490[2] = v147;
+                  v374_.v490[0] = v146;
                 }
-                v491 = *(_BYTE*)(v20 + 1200);
-                v489 = GameData_212e528[0] + 16;
+                v374_.v491 = *(_BYTE*)(v20 + 1200);
+                v374_.v489 = GameData_212e528[0] + 16;
                 v148 = *(_QWORD*)(v20 + 1204);
-                v493 = 0;
-                v495 = 0;
-                v494 = 0;
+                v374_.v493 = 0;
+                v374_.v495 = 0;
+                v374_.v494 = 0;
                 v149 = *(_QWORD*)(v20 + 1216);
-                v492 = v148;
+                v374_.v492 = v148;
                 v150 = *(_QWORD*)(v20 + 1224);
                 v151 = v150 - v149;
                 if (v150 != v149) {
@@ -3771,9 +3845,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       __typeof__(v367),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                   v153 = v152 + v151;
-                  v493 = v152;
-                  v494 = v152;
-                  v495 = v152 + v151;
+                  v374_.v493 = v152;
+                  v374_.v494 = v152;
+                  v374_.v495 = v152 + v151;
                   memcpy(v152, v149, v151),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -3793,15 +3867,16 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       v367 = COERCE_AS(
                           __typeof__(v367),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                  v494 = v153;
+                  v374_.v494 = v153;
                 }
                 v154 = *(_DWORD*)(v20 + 1240);
-                v489 = v38 + 16;
-                v497 = (__int64*)(v28 + 16);
+                v374_.v489 = v38 + 16;
+                v374_.v497 = (__int64*)(v28 + 16);
                 v155 = *(_BYTE*)(v20 + 1256);
-                v496 = v154;
+                v374_.v496 = v154;
                 if ((v155 & 1) != 0) {
-                  fw_text_String_CopyTerminated(v498, *(_QWORD*)(v20 + 1272),
+                  fw_text_String_CopyTerminated(v374_.v498,
+                                                *(_QWORD*)(v20 + 1272),
                                                 *(_QWORD*)(v20 + 1264)),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -3825,18 +3900,18 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                 else {
                   v156 = *(_QWORD*)(v20 + 1256);
                   v157 = *(_QWORD*)(v20 + 1272);
-                  v498[1] = *(_QWORD*)(v20 + 1264);
-                  v498[2] = v157;
-                  v498[0] = v156;
+                  v374_.v498[1] = *(_QWORD*)(v20 + 1264);
+                  v374_.v498[2] = v157;
+                  v374_.v498[0] = v156;
                 }
-                v499 = *(_BYTE*)(v20 + 1280);
-                v497 = GameData_212e568[0] + 2;
+                v374_.v499 = *(_BYTE*)(v20 + 1280);
+                v374_.v497 = GameData_212e568[0] + 2;
                 v158 = *(_WORD*)(v20 + 1281);
-                v501 = 0;
-                v503 = 0;
-                v502 = 0;
+                v374_.v501 = 0;
+                v374_.v503 = 0;
+                v374_.v502 = 0;
                 v159 = *(_QWORD*)(v20 + 1288);
-                v500 = v158;
+                v374_.v500 = v158;
                 v160 = *(_QWORD*)(v20 + 1296);
                 v161 = v160 - v159;
                 if (v160 != v159) {
@@ -3883,9 +3958,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       __typeof__(v367),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                   v163 = v162 + v161;
-                  v501 = v162;
-                  v502 = v162;
-                  v503 = v162 + v161;
+                  v374_.v501 = v162;
+                  v374_.v502 = v162;
+                  v374_.v503 = v162 + v161;
                   memcpy(v162, v159, v161 - 2),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -3905,13 +3980,14 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       v367 = COERCE_AS(
                           __typeof__(v367),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                  v502 = v163;
+                  v374_.v502 = v163;
                 }
-                v504 = *(_BYTE*)(v20 + 1312);
-                v497 = GameData_212e560[0] + 2;
-                v505 = v28 + 16;
+                v374_.v504 = *(_BYTE*)(v20 + 1312);
+                v374_.v497 = GameData_212e560[0] + 2;
+                v374_.v505 = v28 + 16;
                 if ((*(_BYTE*)(v20 + 1328) & 1) != 0) {
-                  fw_text_String_CopyTerminated(v506, *(_QWORD*)(v20 + 1344),
+                  fw_text_String_CopyTerminated(v374_.v506,
+                                                *(_QWORD*)(v20 + 1344),
                                                 *(_QWORD*)(v20 + 1336)),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -3933,19 +4009,19 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 }
                 else {
-                  v506[1] = *(_QWORD*)(v20 + 1336);
+                  v374_.v506[1] = *(_QWORD*)(v20 + 1336);
                   v164 = *(_QWORD*)(v20 + 1328);
-                  v506[2] = *(_QWORD*)(v20 + 1344);
-                  v506[0] = v164;
+                  v374_.v506[2] = *(_QWORD*)(v20 + 1344);
+                  v374_.v506[0] = v164;
                 }
-                v507 = *(_BYTE*)(v20 + 1352);
-                v505 = GameData_212e528[0] + 16;
+                v374_.v507 = *(_BYTE*)(v20 + 1352);
+                v374_.v505 = GameData_212e528[0] + 16;
                 v165 = *(_QWORD*)(v20 + 1356);
-                v509 = 0;
-                v511 = 0;
-                v510 = 0;
+                v374_.v509 = 0;
+                v374_.v511 = 0;
+                v374_.v510 = 0;
                 v166 = *(_QWORD*)(v20 + 1368);
-                v508 = v165;
+                v374_.v508 = v165;
                 v167 = *(_QWORD*)(v20 + 1376);
                 v168 = v167 - v166;
                 if (v167 != v166) {
@@ -3974,9 +4050,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       __typeof__(v367),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                   v170 = v169 + v168;
-                  v509 = v169;
-                  v510 = v169;
-                  v511 = v169 + v168;
+                  v374_.v509 = v169;
+                  v374_.v510 = v169;
+                  v374_.v511 = v169 + v168;
                   memcpy(v169, v166, v168),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -3996,15 +4072,16 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       v367 = COERCE_AS(
                           __typeof__(v367),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                  v510 = v170;
+                  v374_.v510 = v170;
                 }
                 v171 = *(_DWORD*)(v20 + 1392);
-                v505 = v38 + 16;
-                v513 = v28 + 16;
+                v374_.v505 = v38 + 16;
+                v374_.v513 = v28 + 16;
                 v172 = *(_BYTE*)(v20 + 1408);
-                v512 = v171;
+                v374_.v512 = v171;
                 if ((v172 & 1) != 0) {
-                  fw_text_String_CopyTerminated(v514, *(_QWORD*)(v20 + 1424),
+                  fw_text_String_CopyTerminated(v374_.v514,
+                                                *(_QWORD*)(v20 + 1424),
                                                 *(_QWORD*)(v20 + 1416)),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -4026,19 +4103,19 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 }
                 else {
-                  v514[1] = *(_QWORD*)(v20 + 1416);
+                  v374_.v514[1] = *(_QWORD*)(v20 + 1416);
                   v173 = *(_QWORD*)(v20 + 1408);
-                  v514[2] = *(_QWORD*)(v20 + 1424);
-                  v514[0] = v173;
+                  v374_.v514[2] = *(_QWORD*)(v20 + 1424);
+                  v374_.v514[0] = v173;
                 }
-                v515 = *(_BYTE*)(v20 + 1432);
-                v513 = GameData_212e528[0] + 16;
+                v374_.v515 = *(_BYTE*)(v20 + 1432);
+                v374_.v513 = GameData_212e528[0] + 16;
                 v174 = *(_QWORD*)(v20 + 1436);
-                v517 = 0;
-                v519 = 0;
-                v518 = 0;
+                v374_.v517 = 0;
+                v374_.v519 = 0;
+                v374_.v518 = 0;
                 v175 = *(_QWORD*)(v20 + 1448);
-                v516 = v174;
+                v374_.v516 = v174;
                 v176 = *(_QWORD*)(v20 + 1456);
                 v177 = v176 - v175;
                 if (v176 != v175) {
@@ -4067,9 +4144,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       __typeof__(v367),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                   v179 = v178 + v177;
-                  v517 = v178;
-                  v518 = v178;
-                  v519 = v178 + v177;
+                  v374_.v517 = v178;
+                  v374_.v518 = v178;
+                  v374_.v519 = v178 + v177;
                   memcpy(v178, v175, v177),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -4089,15 +4166,16 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       v367 = COERCE_AS(
                           __typeof__(v367),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                  v518 = v179;
+                  v374_.v518 = v179;
                 }
                 v180 = *(_DWORD*)(v20 + 1472);
-                v513 = v38 + 16;
-                v521 = v28 + 16;
+                v374_.v513 = v38 + 16;
+                v374_.v521 = v28 + 16;
                 v181 = *(_BYTE*)(v20 + 1488);
-                v520 = v180;
+                v374_.v520 = v180;
                 if ((v181 & 1) != 0) {
-                  fw_text_String_CopyTerminated(v522, *(_QWORD*)(v20 + 1504),
+                  fw_text_String_CopyTerminated(v374_.v522,
+                                                *(_QWORD*)(v20 + 1504),
                                                 *(_QWORD*)(v20 + 1496)),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -4119,19 +4197,19 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 }
                 else {
-                  v522[1] = *(_QWORD*)(v20 + 1496);
+                  v374_.v522[1] = *(_QWORD*)(v20 + 1496);
                   v182 = *(_QWORD*)(v20 + 1488);
-                  v522[2] = *(_QWORD*)(v20 + 1504);
-                  v522[0] = v182;
+                  v374_.v522[2] = *(_QWORD*)(v20 + 1504);
+                  v374_.v522[0] = v182;
                 }
-                v523 = *(_BYTE*)(v20 + 1512);
-                v521 = GameData_212e528[0] + 16;
+                v374_.v523 = *(_BYTE*)(v20 + 1512);
+                v374_.v521 = GameData_212e528[0] + 16;
                 v183 = *(_QWORD*)(v20 + 1516);
-                v525 = 0;
-                v527 = 0;
-                v526 = 0;
+                v374_.v525 = 0;
+                v374_.v527 = 0;
+                v374_.v526 = 0;
                 v184 = *(_QWORD*)(v20 + 1528);
-                v524 = v183;
+                v374_.v524 = v183;
                 v185 = *(_QWORD*)(v20 + 1536);
                 v186 = v185 - v184;
                 if (v185 != v184) {
@@ -4160,9 +4238,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       __typeof__(v367),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                   v188 = v187 + v186;
-                  v525 = v187;
-                  v526 = v187;
-                  v527 = v187 + v186;
+                  v374_.v525 = v187;
+                  v374_.v526 = v187;
+                  v374_.v527 = v187 + v186;
                   memcpy(v187, v184, v186),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -4182,15 +4260,16 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       v367 = COERCE_AS(
                           __typeof__(v367),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                  v526 = v188;
+                  v374_.v526 = v188;
                 }
                 v189 = *(_DWORD*)(v20 + 1552);
-                v521 = v38 + 16;
-                v529 = v28 + 16;
+                v374_.v521 = v38 + 16;
+                v374_.v529 = v28 + 16;
                 v190 = *(_BYTE*)(v20 + 1568);
-                v528 = v189;
+                v374_.v528 = v189;
                 if ((v190 & 1) != 0) {
-                  fw_text_String_CopyTerminated(v530, *(_QWORD*)(v20 + 1584),
+                  fw_text_String_CopyTerminated(v374_.v530,
+                                                *(_QWORD*)(v20 + 1584),
                                                 *(_QWORD*)(v20 + 1576)),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -4212,19 +4291,19 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 }
                 else {
-                  v530[1] = *(_QWORD*)(v20 + 1576);
+                  v374_.v530[1] = *(_QWORD*)(v20 + 1576);
                   v191 = *(_QWORD*)(v20 + 1568);
-                  v530[2] = *(_QWORD*)(v20 + 1584);
-                  v530[0] = v191;
+                  v374_.v530[2] = *(_QWORD*)(v20 + 1584);
+                  v374_.v530[0] = v191;
                 }
-                v531 = *(_BYTE*)(v20 + 1592);
-                v529 = GameData_212e528[0] + 16;
+                v374_.v531 = *(_BYTE*)(v20 + 1592);
+                v374_.v529 = GameData_212e528[0] + 16;
                 v192 = *(_QWORD*)(v20 + 1596);
-                v533 = 0;
-                v535 = 0;
-                v534 = 0;
+                v374_.v533 = 0;
+                v374_.v535 = 0;
+                v374_.v534 = 0;
                 v193 = *(_QWORD*)(v20 + 1608);
-                v532 = v192;
+                v374_.v532 = v192;
                 v194 = *(_QWORD*)(v20 + 1616);
                 v195 = v194 - v193;
                 if (v194 != v193) {
@@ -4253,9 +4332,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       __typeof__(v367),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                   v197 = v196 + v195;
-                  v533 = v196;
-                  v534 = v196;
-                  v535 = v196 + v195;
+                  v374_.v533 = v196;
+                  v374_.v534 = v196;
+                  v374_.v535 = v196 + v195;
                   memcpy(v196, v193, v195),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -4275,15 +4354,16 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       v367 = COERCE_AS(
                           __typeof__(v367),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                  v534 = v197;
+                  v374_.v534 = v197;
                 }
                 v198 = *(_DWORD*)(v20 + 1632);
-                v529 = v38 + 16;
-                v537 = v28 + 16;
+                v374_.v529 = v38 + 16;
+                v374_.v537 = v28 + 16;
                 v199 = *(_BYTE*)(v20 + 1648);
-                v536 = v198;
+                v374_.v536 = v198;
                 if ((v199 & 1) != 0) {
-                  fw_text_String_CopyTerminated(v538, *(_QWORD*)(v20 + 1664),
+                  fw_text_String_CopyTerminated(v374_.v538,
+                                                *(_QWORD*)(v20 + 1664),
                                                 *(_QWORD*)(v20 + 1656)),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -4305,19 +4385,19 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 }
                 else {
-                  v538[1] = *(_QWORD*)(v20 + 1656);
+                  v374_.v538[1] = *(_QWORD*)(v20 + 1656);
                   v200 = *(_QWORD*)(v20 + 1648);
-                  v538[2] = *(_QWORD*)(v20 + 1664);
-                  v538[0] = v200;
+                  v374_.v538[2] = *(_QWORD*)(v20 + 1664);
+                  v374_.v538[0] = v200;
                 }
-                v539 = *(_BYTE*)(v20 + 1672);
-                v537 = GameData_212e528[0] + 16;
+                v374_.v539 = *(_BYTE*)(v20 + 1672);
+                v374_.v537 = GameData_212e528[0] + 16;
                 v201 = *(_QWORD*)(v20 + 1676);
-                v541 = 0;
-                v543 = 0;
-                v542 = 0;
+                v374_.v541 = 0;
+                v374_.v543 = 0;
+                v374_.v542 = 0;
                 v202 = *(_QWORD*)(v20 + 1688);
-                v540 = v201;
+                v374_.v540 = v201;
                 v203 = *(_QWORD*)(v20 + 1696);
                 v204 = v203 - v202;
                 if (v203 != v202) {
@@ -4346,9 +4426,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       __typeof__(v367),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                   v206 = v205 + v204;
-                  v541 = v205;
-                  v542 = v205;
-                  v543 = v205 + v204;
+                  v374_.v541 = v205;
+                  v374_.v542 = v205;
+                  v374_.v543 = v205 + v204;
                   memcpy(v205, v202, v204),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -4368,15 +4448,16 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       v367 = COERCE_AS(
                           __typeof__(v367),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                  v542 = v206;
+                  v374_.v542 = v206;
                 }
                 v207 = *(_DWORD*)(v20 + 1712);
-                v537 = v38 + 16;
-                v545 = v28 + 16;
+                v374_.v537 = v38 + 16;
+                v374_.v545 = v28 + 16;
                 v208 = *(_BYTE*)(v20 + 1728);
-                v544 = v207;
+                v374_.v544 = v207;
                 if ((v208 & 1) != 0) {
-                  fw_text_String_CopyTerminated(v546, *(_QWORD*)(v20 + 1744),
+                  fw_text_String_CopyTerminated(v374_.v546,
+                                                *(_QWORD*)(v20 + 1744),
                                                 *(_QWORD*)(v20 + 1736)),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -4398,19 +4479,19 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 }
                 else {
-                  v546[1] = *(_QWORD*)(v20 + 1736);
+                  v374_.v546[1] = *(_QWORD*)(v20 + 1736);
                   v209 = *(_QWORD*)(v20 + 1728);
-                  v546[2] = *(_QWORD*)(v20 + 1744);
-                  v546[0] = v209;
+                  v374_.v546[2] = *(_QWORD*)(v20 + 1744);
+                  v374_.v546[0] = v209;
                 }
-                v547 = *(_BYTE*)(v20 + 1752);
-                v545 = GameData_212e528[0] + 16;
+                v374_.v547 = *(_BYTE*)(v20 + 1752);
+                v374_.v545 = GameData_212e528[0] + 16;
                 v210 = *(_QWORD*)(v20 + 1756);
-                v549 = 0;
-                v551 = 0;
-                v550 = 0;
+                v374_.v549 = 0;
+                v374_.v551 = 0;
+                v374_.v550 = 0;
                 v211 = *(_QWORD*)(v20 + 1768);
-                v548 = v210;
+                v374_.v548 = v210;
                 v212 = *(_QWORD*)(v20 + 1776);
                 v213 = v212 - v211;
                 if (v212 != v211) {
@@ -4439,9 +4520,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       __typeof__(v367),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                   v215 = v214 + v213;
-                  v549 = v214;
-                  v550 = v214;
-                  v551 = v214 + v213;
+                  v374_.v549 = v214;
+                  v374_.v550 = v214;
+                  v374_.v551 = v214 + v213;
                   memcpy(v214, v211, v213),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -4461,15 +4542,16 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       v367 = COERCE_AS(
                           __typeof__(v367),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                  v550 = v215;
+                  v374_.v550 = v215;
                 }
                 v216 = *(_DWORD*)(v20 + 1792);
-                v545 = v38 + 16;
-                v553 = v28 + 16;
+                v374_.v545 = v38 + 16;
+                v374_.v553 = v28 + 16;
                 v217 = *(_BYTE*)(v20 + 1808);
-                v552 = v216;
+                v374_.v552 = v216;
                 if ((v217 & 1) != 0) {
-                  fw_text_String_CopyTerminated(v554, *(_QWORD*)(v20 + 1824),
+                  fw_text_String_CopyTerminated(v374_.v554,
+                                                *(_QWORD*)(v20 + 1824),
                                                 *(_QWORD*)(v20 + 1816)),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -4491,19 +4573,19 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 }
                 else {
-                  v554[1] = *(_QWORD*)(v20 + 1816);
+                  v374_.v554[1] = *(_QWORD*)(v20 + 1816);
                   v218 = *(_QWORD*)(v20 + 1808);
-                  v554[2] = *(_QWORD*)(v20 + 1824);
-                  v554[0] = v218;
+                  v374_.v554[2] = *(_QWORD*)(v20 + 1824);
+                  v374_.v554[0] = v218;
                 }
-                v555 = *(_BYTE*)(v20 + 1832);
-                v553 = GameData_212e528[0] + 16;
+                v374_.v555 = *(_BYTE*)(v20 + 1832);
+                v374_.v553 = GameData_212e528[0] + 16;
                 v219 = *(_QWORD*)(v20 + 1836);
-                v557 = 0;
-                v559 = 0;
-                v558 = 0;
+                v374_.v557 = 0;
+                v374_.v559 = 0;
+                v374_.v558 = 0;
                 v220 = *(_QWORD*)(v20 + 1848);
-                v556 = v219;
+                v374_.v556 = v219;
                 v221 = *(_QWORD*)(v20 + 1856);
                 v222 = v221 - v220;
                 if (v221 != v220) {
@@ -4532,9 +4614,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       __typeof__(v367),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                   v224 = v223 + v222;
-                  v557 = v223;
-                  v558 = v223;
-                  v559 = v223 + v222;
+                  v374_.v557 = v223;
+                  v374_.v558 = v223;
+                  v374_.v559 = v223 + v222;
                   memcpy(v223, v220, v222),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -4554,15 +4636,16 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       v367 = COERCE_AS(
                           __typeof__(v367),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                  v558 = v224;
+                  v374_.v558 = v224;
                 }
                 v225 = *(_DWORD*)(v20 + 1872);
-                v553 = v38 + 16;
-                v561 = v28 + 16;
+                v374_.v553 = v38 + 16;
+                v374_.v561 = v28 + 16;
                 v226 = *(_BYTE*)(v20 + 1888);
-                v560 = v225;
+                v374_.v560 = v225;
                 if ((v226 & 1) != 0) {
-                  fw_text_String_CopyTerminated(v562, *(_QWORD*)(v20 + 1904),
+                  fw_text_String_CopyTerminated(v374_.v562,
+                                                *(_QWORD*)(v20 + 1904),
                                                 *(_QWORD*)(v20 + 1896)),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -4584,19 +4667,19 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 }
                 else {
-                  v562[1] = *(_QWORD*)(v20 + 1896);
+                  v374_.v562[1] = *(_QWORD*)(v20 + 1896);
                   v227 = *(_QWORD*)(v20 + 1888);
-                  v562[2] = *(_QWORD*)(v20 + 1904);
-                  v562[0] = v227;
+                  v374_.v562[2] = *(_QWORD*)(v20 + 1904);
+                  v374_.v562[0] = v227;
                 }
-                v563 = *(_BYTE*)(v20 + 1912);
-                v561 = GameData_212e528[0] + 16;
+                v374_.v563 = *(_BYTE*)(v20 + 1912);
+                v374_.v561 = GameData_212e528[0] + 16;
                 v228 = *(_QWORD*)(v20 + 1916);
-                v565 = 0;
-                v567 = 0;
-                v566 = 0;
+                v374_.v565 = 0;
+                v374_.v567 = 0;
+                v374_.v566 = 0;
                 v229 = *(_QWORD*)(v20 + 1928);
-                v564 = v228;
+                v374_.v564 = v228;
                 v230 = *(_QWORD*)(v20 + 1936);
                 v231 = v230 - v229;
                 if (v230 != v229) {
@@ -4625,9 +4708,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       __typeof__(v367),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                   v233 = v232 + v231;
-                  v565 = v232;
-                  v566 = v232;
-                  v567 = v232 + v231;
+                  v374_.v565 = v232;
+                  v374_.v566 = v232;
+                  v374_.v567 = v232 + v231;
                   memcpy(v232, v229, v231),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -4647,15 +4730,16 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       v367 = COERCE_AS(
                           __typeof__(v367),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                  v566 = v233;
+                  v374_.v566 = v233;
                 }
                 v234 = *(_DWORD*)(v20 + 1952);
-                v561 = v38 + 16;
-                v569 = v28 + 16;
+                v374_.v561 = v38 + 16;
+                v374_.v569 = v28 + 16;
                 v235 = *(_BYTE*)(v20 + 1968);
-                v568 = v234;
+                v374_.v568 = v234;
                 if ((v235 & 1) != 0) {
-                  fw_text_String_CopyTerminated(v570, *(_QWORD*)(v20 + 1984),
+                  fw_text_String_CopyTerminated(v374_.v570,
+                                                *(_QWORD*)(v20 + 1984),
                                                 *(_QWORD*)(v20 + 1976)),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -4677,19 +4761,19 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 }
                 else {
-                  v570[1] = *(_QWORD*)(v20 + 1976);
+                  v374_.v570[1] = *(_QWORD*)(v20 + 1976);
                   v236 = *(_QWORD*)(v20 + 1968);
-                  v570[2] = *(_QWORD*)(v20 + 1984);
-                  v570[0] = v236;
+                  v374_.v570[2] = *(_QWORD*)(v20 + 1984);
+                  v374_.v570[0] = v236;
                 }
-                v571 = *(_BYTE*)(v20 + 1992);
-                v569 = GameData_212e528[0] + 16;
+                v374_.v571 = *(_BYTE*)(v20 + 1992);
+                v374_.v569 = GameData_212e528[0] + 16;
                 v237 = *(_QWORD*)(v20 + 1996);
-                v573 = 0;
-                v575 = 0;
-                v574 = 0;
+                v374_.v573 = 0;
+                v374_.v575 = 0;
+                v374_.v574 = 0;
                 v238 = *(_QWORD*)(v20 + 2008);
-                v572 = v237;
+                v374_.v572 = v237;
                 v239 = *(_QWORD*)(v20 + 2016);
                 v240 = v239 - v238;
                 if (v239 != v238) {
@@ -4718,9 +4802,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       __typeof__(v367),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                   v242 = v241 + v240;
-                  v573 = v241;
-                  v574 = v241;
-                  v575 = v241 + v240;
+                  v374_.v573 = v241;
+                  v374_.v574 = v241;
+                  v374_.v575 = v241 + v240;
                   memcpy(v241, v238, v240),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -4740,15 +4824,16 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       v367 = COERCE_AS(
                           __typeof__(v367),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                  v574 = v242;
+                  v374_.v574 = v242;
                 }
                 v243 = *(_DWORD*)(v20 + 2032);
-                v569 = v38 + 16;
-                v577 = v28 + 16;
+                v374_.v569 = v38 + 16;
+                v374_.v577 = v28 + 16;
                 v244 = *(_BYTE*)(v20 + 2048);
-                v576 = v243;
+                v374_.v576 = v243;
                 if ((v244 & 1) != 0) {
-                  fw_text_String_CopyTerminated(v578, *(_QWORD*)(v20 + 2064),
+                  fw_text_String_CopyTerminated(v374_.v578,
+                                                *(_QWORD*)(v20 + 2064),
                                                 *(_QWORD*)(v20 + 2056)),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -4770,19 +4855,19 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 }
                 else {
-                  v578[1] = *(_QWORD*)(v20 + 2056);
+                  v374_.v578[1] = *(_QWORD*)(v20 + 2056);
                   v245 = *(_QWORD*)(v20 + 2048);
-                  v578[2] = *(_QWORD*)(v20 + 2064);
-                  v578[0] = v245;
+                  v374_.v578[2] = *(_QWORD*)(v20 + 2064);
+                  v374_.v578[0] = v245;
                 }
-                v579 = *(_BYTE*)(v20 + 2072);
-                v577 = GameData_212e528[0] + 16;
+                v374_.v579 = *(_BYTE*)(v20 + 2072);
+                v374_.v577 = GameData_212e528[0] + 16;
                 v246 = *(_QWORD*)(v20 + 2076);
-                v581 = 0;
-                v583 = 0;
-                v582 = 0;
+                v374_.v581 = 0;
+                v374_.v583 = 0;
+                v374_.v582 = 0;
                 v247 = *(_QWORD*)(v20 + 2088);
-                v580 = v246;
+                v374_.v580 = v246;
                 v248 = *(_QWORD*)(v20 + 2096);
                 v249 = v248 - v247;
                 if (v248 != v247) {
@@ -4811,9 +4896,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       __typeof__(v367),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                   v251 = v250 + v249;
-                  v581 = v250;
-                  v582 = v250;
-                  v583 = v250 + v249;
+                  v374_.v581 = v250;
+                  v374_.v582 = v250;
+                  v374_.v583 = v250 + v249;
                   memcpy(v250, v247, v249),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -4833,15 +4918,16 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       v367 = COERCE_AS(
                           __typeof__(v367),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                  v582 = v251;
+                  v374_.v582 = v251;
                 }
                 v252 = *(_DWORD*)(v20 + 2112);
-                v577 = v38 + 16;
-                v585 = v28 + 16;
+                v374_.v577 = v38 + 16;
+                v374_.v585 = v28 + 16;
                 v253 = *(_BYTE*)(v20 + 2128);
-                v584 = v252;
+                v374_.v584 = v252;
                 if ((v253 & 1) != 0) {
-                  fw_text_String_CopyTerminated(v586, *(_QWORD*)(v20 + 2144),
+                  fw_text_String_CopyTerminated(v374_.v586,
+                                                *(_QWORD*)(v20 + 2144),
                                                 *(_QWORD*)(v20 + 2136)),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -4863,19 +4949,19 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 }
                 else {
-                  v586[1] = *(_QWORD*)(v20 + 2136);
+                  v374_.v586[1] = *(_QWORD*)(v20 + 2136);
                   v254 = *(_QWORD*)(v20 + 2128);
-                  v586[2] = *(_QWORD*)(v20 + 2144);
-                  v586[0] = v254;
+                  v374_.v586[2] = *(_QWORD*)(v20 + 2144);
+                  v374_.v586[0] = v254;
                 }
-                v587 = *(_BYTE*)(v20 + 2152);
-                v585 = GameData_212e528[0] + 16;
+                v374_.v587 = *(_BYTE*)(v20 + 2152);
+                v374_.v585 = GameData_212e528[0] + 16;
                 v255 = *(_QWORD*)(v20 + 2156);
-                v589 = 0;
-                v591 = 0;
-                v590 = 0;
+                v374_.v589 = 0;
+                v374_.v591 = 0;
+                v374_.v590 = 0;
                 v256 = *(_QWORD*)(v20 + 2168);
-                v588 = v255;
+                v374_.v588 = v255;
                 v257 = *(_QWORD*)(v20 + 2176);
                 v258 = v257 - v256;
                 if (v257 != v256) {
@@ -4904,9 +4990,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       __typeof__(v367),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                   v260 = v259 + v258;
-                  v589 = v259;
-                  v590 = v259;
-                  v591 = v259 + v258;
+                  v374_.v589 = v259;
+                  v374_.v590 = v259;
+                  v374_.v591 = v259 + v258;
                   memcpy(v259, v256, v258),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -4926,15 +5012,16 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       v367 = COERCE_AS(
                           __typeof__(v367),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                  v590 = v260;
+                  v374_.v590 = v260;
                 }
                 v261 = *(_DWORD*)(v20 + 2192);
-                v585 = v38 + 16;
-                v593 = v28 + 16;
+                v374_.v585 = v38 + 16;
+                v374_.v593 = v28 + 16;
                 v262 = *(_BYTE*)(v20 + 2208);
-                v592 = v261;
+                v374_.v592 = v261;
                 if ((v262 & 1) != 0) {
-                  fw_text_String_CopyTerminated(v594, *(_QWORD*)(v20 + 2224),
+                  fw_text_String_CopyTerminated(v374_.v594,
+                                                *(_QWORD*)(v20 + 2224),
                                                 *(_QWORD*)(v20 + 2216)),
                       v306 = COERCE_AS(
                           __typeof__(v306),
@@ -4956,20 +5043,20 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 }
                 else {
-                  v594[1] = *(_QWORD*)(v20 + 2216);
+                  v374_.v594[1] = *(_QWORD*)(v20 + 2216);
                   v263 = *(_QWORD*)(v20 + 2208);
-                  v594[2] = *(_QWORD*)(v20 + 2224);
-                  v594[0] = v263;
+                  v374_.v594[2] = *(_QWORD*)(v20 + 2224);
+                  v374_.v594[0] = v263;
                 }
-                v595 = *(_BYTE*)(v20 + 2232);
+                v374_.v595 = *(_BYTE*)(v20 + 2232);
                 v6 = v371;
-                v593 = GameData_212e528[0] + 16;
+                v374_.v593 = GameData_212e528[0] + 16;
                 v264 = *(_QWORD*)(v20 + 2236);
-                v597 = 0;
+                v374_.v597 = 0;
                 v599 = 0;
-                v598 = 0;
+                v374_.v598 = 0;
                 v265 = *(_QWORD*)(v20 + 2248);
-                v596 = v264;
+                v374_.v596 = v264;
                 v266 = *(_QWORD*)(v20 + 2256);
                 v267 = v266 - v265;
                 if (v266 == v265) {
@@ -4998,8 +5085,8 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       __typeof__(v367),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                   v269 = v268 + v267;
-                  v597 = v268;
-                  v598 = v268;
+                  v374_.v597 = v268;
+                  v374_.v598 = v268;
                   v599 = v268 + v267;
                   memcpy(v268, v265, v267),
                       v306 = COERCE_AS(
@@ -5020,11 +5107,11 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                       v367 = COERCE_AS(
                           __typeof__(v367),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                  v598 = v269;
+                  v374_.v598 = v269;
                 LABEL_194:
                   v270 = *(_DWORD*)(v20 + 2272);
                   v271 = *(_QWORD*)(v3 + 16);
-                  v593 = v38 + 16;
+                  v374_.v593 = v38 + 16;
                   v600 = v270;
                   v272 = GameRoutine_b3f6c0(
                       (_QWORD*)(*(_QWORD*)(v271 + 288) + 592LL),
@@ -5083,24 +5170,25 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                   *(float32x4_t*)(*(_QWORD*)(v3 + 120) + 208LL) =
                       vsubq_f32(COERCE_AS(float32x4_t, 0), v273);
                   *(_DWORD*)(*(_QWORD*)(v3 + 120) + 224LL) =
-                      BYTE4(v384) != 0 ? (unsigned int)v384 : v388;
-                  if ((_BYTE)v442 != 0) {
-                    *(_QWORD*)&v279 = v440;
-                    v275 = (unsigned int)v441;
+                      BYTE4(v374_.v384) != 0 ? (unsigned int)v374_.v384
+                                             : v374_.v388;
+                  if ((_BYTE)v374_.v442 != 0) {
+                    *(_QWORD*)&v279 = v374_.v440;
+                    v275 = (unsigned int)v374_.v441;
                   }
                   else {
-                    *(_QWORD*)&v279 = v447;
-                    v275 = (unsigned int)v448;
+                    *(_QWORD*)&v279 = v374_.v447;
+                    v275 = (unsigned int)v374_.v448;
                   }
-                  v278 = BYTE4(v452) != 0 ? (unsigned int)v452
-                                          : (unsigned int)v456;
+                  v278 = BYTE4(v374_.v452) != 0 ? (unsigned int)v374_.v452
+                                                : (unsigned int)v374_.v456;
                   *((_QWORD*)&v279 + 1) =
                       v275 | ((unsigned __int64)v278 << 32);
                   *(_OWORD*)(*(_QWORD*)(v3 + 120) + 240LL) = v279;
                   v280 = *(_QWORD*)(v3 + 120);
                   *(_QWORD*)(v280 + 280) = v371;
                   *(_DWORD*)(v280 + 288) = v7;
-                  CloudSetting_Destructor(&v374),
+                  CloudSetting_Destructor(&v374_.v374),
                       v306 = COERCE_AS(
                           __typeof__(v306),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -5209,9 +5297,9 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     COERCE_AS(__typeof__(v367),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
                 v145 = v144 + v143;
-                v484 = v144;
-                v485 = v144;
-                v486 = v144 + v143;
+                v374_.v484 = v144;
+                v374_.v485 = v144;
+                v374_.v486 = v144 + v143;
                 memcpy(v144, v141, v143),
                     v306 = COERCE_AS(
                         __typeof__(v306),
@@ -5231,7 +5319,7 @@ __int64 GlobalEnvTask_Unknown3(__int64 result, _QWORD* a2)
                     v367 = COERCE_AS(
                         __typeof__(v367),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                v485 = v145;
+                v374_.v485 = v145;
                 goto LABEL_110;
               }
             LABEL_238:

@@ -241,6 +241,7 @@ void TelopLevelUp_Unknown33(__int64 a1)
   struct {
     __int64 v98;
     __int64 v99;
+    char gap16_[6];
   } v98_;
 
   GameRoutine_1735a70((__int64*)(a1 + 168), (__int64)"T_Title",
@@ -643,6 +644,7 @@ __int64 TelopLevelUp_Unknown35(__int64 a1)
     __int64 v28;
     __int64 v29;
   } v28_;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     _QWORD v30[3];
     int v31;
@@ -653,6 +655,7 @@ __int64 TelopLevelUp_Unknown35(__int64 a1)
     __int64 v35;
     __int64 v36;
     __int64 v37;
+    char gap80_[120];
   } v30_;
 
   v7 = COERCE_AS(__typeof__(v7),
@@ -2099,33 +2102,43 @@ void TelopLevelUp_1749970(__int64 a1, long double a2)
   __int64 v139;
   __int64 v140;
   __int64 v141;
-  const char* v142;
-  __int64 v143;
-  __int64 v144;
-  __int64 v145;
-  const char* v146;
-  int v147;
-  __int64 v148;
-  __int64 v149;
-  __int64 v150;
-  __int64 v151;
-  __int64 v152;
-  __int64 v153;
-  __int64 v154;
-  __int64 v155;
-  __int64 v156;
-  __int64 v157;
-  __int64 v158;
-  __int64 v159;
-  __int64 v160;
-  __int64 v161;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    const char* v142;
+    __int64 v143;
+  } v142_;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v144;
+    __int64 v145;
+    const char* v146;
+    int v147;
+    char gap1c_[4];
+    __int64 v148;
+    __int64 v149;
+    __int64 v150;
+    __int64 v151;
+    __int64 v152;
+    __int64 v153;
+    char gap50_[120];
+    char gap200_[8];
+    __int64 v154;
+    __int64 v155;
+    __int64 v156;
+    __int64 v157;
+    char gap240_[32];
+    __int64 v158;
+    __int64 v159;
+    __int64 v160;
+    __int64 v161;
+  } v144_;
 
   v5 = *(_DWORD*)(a1 + 16);
   if (v5 > 2) {
     if (v5 == 3) {
-      v158 = v4;
-      v159 = v2;
-      v160 = v3;
+      v144_.v158 = v4;
+      v144_.v159 = v2;
+      v144_.v160 = v3;
       v25 = *(_QWORD*)(a1 + 8);
       if (v25 != 0) {
         v26 = LODWORD(a2);
@@ -2178,16 +2191,16 @@ void TelopLevelUp_1749970(__int64 a1, long double a2)
     if (v5 != 4) {
       return;
     }
-    v154 = v4;
-    v156 = v2;
-    v157 = v3;
+    v144_.v154 = v4;
+    v144_.v156 = v2;
+    v144_.v157 = v3;
     v34 = *(float*)&a2;
     v35 = GameData_20b94b0;
     v36 = 52;
     v138 = 0;
     v141 = a1 + 52;
     v38 = 212;
-    v155 = a1 + 92;
+    v144_.v155 = a1 + 92;
     v140 = a1 + 212;
     while (1) {
       v39 = *(_DWORD*)(a1 + v36);
@@ -2230,12 +2243,12 @@ void TelopLevelUp_1749970(__int64 a1, long double a2)
       else {
         v46 = ui_LayoutAccessor_empty__ptr[0];
       }
-      LayoutAccessor_1560070((void*)(&v144), v46, *v35);
-      if (v145 != 0) {
-        v48 = std___1___shared_weak_count_lock(v145);
-        v49 = v144;
-        if (v145 != 0) {
-          std___1___shared_weak_count___release_weak_alt1(v145);
+      LayoutAccessor_1560070((void*)(&v144_.v144), v46, *v35);
+      if (v144_.v145 != 0) {
+        v48 = std___1___shared_weak_count_lock(v144_.v145);
+        v49 = v144_.v144;
+        if (v144_.v145 != 0) {
+          std___1___shared_weak_count___release_weak_alt1(v144_.v145);
         }
         if (v48 != 0 && v49 != 0) {
           break;
@@ -2255,9 +2268,9 @@ void TelopLevelUp_1749970(__int64 a1, long double a2)
             if ((int)v50 > 9) {
               goto LABEL_222;
             }
-            v51 = *(_DWORD*)(v155 + 4 * v50);
+            v51 = *(_DWORD*)(v144_.v155 + 4 * v50);
             if (*(int*)(v141 + 4 * v50) <= v51) {
-              v52 = *(_DWORD*)(v155 + 4 * v50);
+              v52 = *(_DWORD*)(v144_.v155 + 4 * v50);
             }
             else {
               v52 = *(_DWORD*)(v141 + 4 * v50);
@@ -2312,17 +2325,17 @@ void TelopLevelUp_1749970(__int64 a1, long double a2)
             else {
               v60 = ui_LayoutAccessor_empty__ptr[0];
             }
-            LayoutAccessor_1560070((void*)(&v144), v60,
+            LayoutAccessor_1560070((void*)(&v144_.v144), v60,
                                    GameData_20b94b0[5 * (int)v50]);
-            if (v145 == 0) {
+            if (v144_.v145 == 0) {
               v67 = 0;
               goto LABEL_221;
             }
-            v62 = std___1___shared_weak_count_lock(v145);
-            v139 = v144;
-            if (v145 != 0) {
+            v62 = std___1___shared_weak_count_lock(v144_.v145);
+            v139 = v144_.v144;
+            if (v144_.v145 != 0) {
               *(__n128*)&v63 =
-                  std___1___shared_weak_count___release_weak_alt1(v145);
+                  std___1___shared_weak_count___release_weak_alt1(v144_.v145);
             }
             if (v62 != 0 && v139 != 0) {
               break;
@@ -2362,32 +2375,32 @@ void TelopLevelUp_1749970(__int64 a1, long double a2)
           v65 = v139;
           LayoutAccessor_1562680(v139, v64, v63);
           if ((v54 & 1) != 0) {
-            snd_Fade_Fade_10c830(&v144, 0.0);
-            snd_play_ff2d0((void*)(&v142), "SE_SYS_Parameter_Down",
-                           "SE_SYS_Parameter_Down", &v144, 0, 65537, 0, 0.0,
-                           0x1.0000000000000p+0);
-            snd_Fade_Destroy_Fade(&v144);
+            snd_Fade_Fade_10c830(&v144_.v144, 0.0);
+            snd_play_ff2d0((void*)(&v142_.v142), "SE_SYS_Parameter_Down",
+                           "SE_SYS_Parameter_Down", &v144_.v144, 0, 65537, 0,
+                           0.0, 0x1.0000000000000p+0);
+            snd_Fade_Destroy_Fade(&v144_.v144);
             goto LABEL_197;
           }
-          v144 = 0;
-          v145 = 0;
+          v144_.v144 = 0;
+          v144_.v145 = 0;
           v68 = *((_QWORD*)GameData_212c540 + 1);
-          v148 = *(_QWORD*)GameData_212c540;
-          v149 = v68;
-          v152 = v148;
-          v153 = v68;
-          v147 = 9;
-          v146 = "UI_Deco_StatusUP";
+          v144_.v148 = *(_QWORD*)GameData_212c540;
+          v144_.v149 = v68;
+          v144_.v152 = v144_.v148;
+          v144_.v153 = v68;
+          v144_.v147 = 9;
+          v144_.v146 = "UI_Deco_StatusUP";
           v69 = *((_QWORD*)GameData_212c548 + 1);
-          v150 = *(_QWORD*)GameData_212c548;
-          v151 = v69;
-          v70 = Manager_bc6460(*eft_g_effectSystem_ptr[0], &v144, 0);
-          GameRoutine_14a10d0(&v142, v70, v71, &GameData_1a9f09e);
-          v73 = v142;
-          v74 = v143;
-          if (v143 != 0) {
-            atomic_fetch_add_explicit((atomic_ullong* volatile)(v143 + 8), 1u,
-                                      memory_order_relaxed);
+          v144_.v150 = *(_QWORD*)GameData_212c548;
+          v144_.v151 = v69;
+          v70 = Manager_bc6460(*eft_g_effectSystem_ptr[0], &v144_.v144, 0);
+          GameRoutine_14a10d0(&v142_.v142, v70, v71, &GameData_1a9f09e);
+          v73 = v142_.v142;
+          v74 = v142_.v143;
+          if (v142_.v143 != 0) {
+            atomic_fetch_add_explicit((atomic_ullong* volatile)(v142_.v143 + 8),
+                                      1u, memory_order_relaxed);
           }
           v75 = (const char**)(a1 + 224 + 16 * v50);
           v76 = v75[1];
@@ -2410,9 +2423,10 @@ void TelopLevelUp_1749970(__int64 a1, long double a2)
               v72 = std___1___shared_weak_count___release_weak_alt1(v74);
             }
           }
-          v77 = v142;
-          if (*(_QWORD*)v142 == 0 ||
-              *(_DWORD*)(*(_QWORD*)v142 + 16LL) != *((_DWORD*)v142 + 2)) {
+          v77 = v142_.v142;
+          if (*(_QWORD*)v142_.v142 == 0 ||
+              *(_DWORD*)(*(_QWORD*)v142_.v142 + 16LL) !=
+                  *((_DWORD*)v142_.v142 + 2)) {
             goto LABEL_194;
           }
           v78 = *(_QWORD*)(a1 + 8);
@@ -2482,10 +2496,10 @@ void TelopLevelUp_1749970(__int64 a1, long double a2)
               else {
                 *(_OWORD*)&v89 = (__typeof__(*(_OWORD*)&v89)){0};
               }
-              v90 = v142;
-              v91 = *(_QWORD*)v142;
-              if (*(_QWORD*)v142 != 0 &&
-                  *(_DWORD*)(v91 + 16) == *((_DWORD*)v142 + 2)) {
+              v90 = v142_.v142;
+              v91 = *(_QWORD*)v142_.v142;
+              if (*(_QWORD*)v142_.v142 != 0 &&
+                  *(_DWORD*)(v91 + 16) == *((_DWORD*)v142_.v142 + 2)) {
                 v92 = *(_DWORD*)(v91 + 36);
                 if (v92 != 0) {
                   for (j = 0; j < v92; ++j) {
@@ -2524,9 +2538,9 @@ void TelopLevelUp_1749970(__int64 a1, long double a2)
                 }
               }
             LABEL_194:
-              v100 = v143;
-              if (v143 != 0 &&
-                  atomic_fetch_add((atomic_ullong* volatile)(v143 + 8),
+              v100 = v142_.v143;
+              if (v142_.v143 != 0 &&
+                  atomic_fetch_add((atomic_ullong* volatile)(v142_.v143 + 8),
                                    0xFFFFFFFFFFFFFFFFLL) == 0) {
                 (*(void (**)(__int64, long double))(*(_QWORD*)v100 + 16LL))(
                     v100, *(long double*)&v72);
@@ -2541,19 +2555,20 @@ void TelopLevelUp_1749970(__int64 a1, long double a2)
                   GameRoutine_156c910(v102, "%d", 1);
                 }
               }
-              v142 = "L_NumStatus";
-              v143 = 11;
-              GameRoutine_9d5180((void*)(&v144), v65, &v142);
-              if (v145 != 0) {
-                v103 = std___1___shared_weak_count_lock(v145);
-                v104 = v144;
-                if (v145 != 0) {
+              v142_.v142 = "L_NumStatus";
+              v142_.v143 = 11;
+              GameRoutine_9d5180((void*)(&v144_.v144), v65, &v142_.v142);
+              if (v144_.v145 != 0) {
+                v103 = std___1___shared_weak_count_lock(v144_.v145);
+                v104 = v144_.v144;
+                if (v144_.v145 != 0) {
                   *(__n128*)&v63 =
-                      std___1___shared_weak_count___release_weak_alt1(v145);
+                      std___1___shared_weak_count___release_weak_alt1(
+                          v144_.v145);
                 }
                 v66 = v62;
                 if (v103 != 0 && v104 != 0) {
-                  v105 = *(unsigned int*)(v155 + 4 * v50);
+                  v105 = *(unsigned int*)(v144_.v155 + 4 * v50);
                   v106 = *(unsigned int*)(a1 + 132 + 4 * v50);
                   if (*(_DWORD*)(a1 + 388) > 1u) {
                     StatusNum_1890220(v104, v53, v105, v106, 1, 0, v53);
@@ -2609,7 +2624,7 @@ void TelopLevelUp_1749970(__int64 a1, long double a2)
         v107 = 52;
         v108 = 212;
         v109 = GameData_20b94b0;
-        LODWORD(v155) = 0;
+        LODWORD(v144_.v155) = 0;
         while (2) {
           v110 = *(_DWORD*)(a1 + v107);
           v111 = *(_DWORD*)(a1 + v107 + 40);
@@ -2650,21 +2665,21 @@ void TelopLevelUp_1749970(__int64 a1, long double a2)
             else {
               v117 = ui_LayoutAccessor_empty__ptr[0];
             }
-            LayoutAccessor_1560070((void*)(&v144), v117, *v109);
-            if (v145 != 0) {
-              v119 = std___1___shared_weak_count_lock(v145);
-              v120 = v144;
-              if (v145 != 0) {
-                std___1___shared_weak_count___release_weak_alt1(v145);
+            LayoutAccessor_1560070((void*)(&v144_.v144), v117, *v109);
+            if (v144_.v145 != 0) {
+              v119 = std___1___shared_weak_count_lock(v144_.v145);
+              v120 = v144_.v144;
+              if (v144_.v145 != 0) {
+                std___1___shared_weak_count___release_weak_alt1(v144_.v145);
               }
               if (v119 != 0 && v120 != 0) {
                 v121 = LayoutAccessor_1563280(v120, v113, 1);
                 if (atomic_fetch_add((atomic_ullong* volatile)(v119 + 8),
                                      0xFFFFFFFFFFFFFFFFLL) != 0) {
                   if ((v121 & 1) != 0) {
-                    LODWORD(v155) = 1;
+                    LODWORD(v144_.v155) = 1;
                   LABEL_255:
-                    if (*(_DWORD*)(a1 + 48) != 10 || (v155 & 1) != 0) {
+                    if (*(_DWORD*)(a1 + 48) != 10 || (v144_.v155 & 1) != 0) {
                       return;
                     }
                     v123 = GameData_20b94b0;
@@ -2710,14 +2725,15 @@ void TelopLevelUp_1749970(__int64 a1, long double a2)
                         else {
                           v133 = ui_LayoutAccessor_empty__ptr[0];
                         }
-                        LayoutAccessor_1560070((void*)(&v144), v133, *v123);
-                        if (v145 != 0) {
-                          v135 = std___1___shared_weak_count_lock(v145);
-                          v137 = v144;
-                          if (v145 != 0) {
+                        LayoutAccessor_1560070((void*)(&v144_.v144), v133,
+                                               *v123);
+                        if (v144_.v145 != 0) {
+                          v135 = std___1___shared_weak_count_lock(v144_.v145);
+                          v137 = v144_.v144;
+                          if (v144_.v145 != 0) {
                             *(__n128*)&v136 =
                                 std___1___shared_weak_count___release_weak_alt1(
-                                    v145);
+                                    v144_.v145);
                           }
                           if (v135 != 0 && v137 != 0) {
                             LODWORD(v136) = COERCE_UNSIGNED_INT((float)(1.0));
@@ -2750,7 +2766,7 @@ void TelopLevelUp_1749970(__int64 a1, long double a2)
                 }
                 else {
                   v122 = v121 ^ 1;
-                  LODWORD(v155) = v121 | v155;
+                  LODWORD(v144_.v155) = v121 | v144_.v155;
                 LABEL_252:
                   (*(void (**)(__int64))(*(_QWORD*)v119 + 16LL))(v119);
                   std___1___shared_weak_count___release_weak_alt1(v119);
@@ -2791,9 +2807,9 @@ void TelopLevelUp_1749970(__int64 a1, long double a2)
     goto LABEL_70;
   }
   if (v5 == 1) {
-    v158 = v4;
-    v159 = v2;
-    v160 = v3;
+    v144_.v158 = v4;
+    v144_.v159 = v2;
+    v144_.v160 = v3;
     v12 = *(_QWORD*)(a1 + 8);
     if (v12 != 0) {
       v13 = LODWORD(a2);
@@ -2873,8 +2889,8 @@ void TelopLevelUp_1749970(__int64 a1, long double a2)
       *(_DWORD*)(a1 + 16) = 3;
       v6 = *(_QWORD*)(a1 + 8);
       if (v6 != 0) {
-        v160 = v2;
-        v161 = v3;
+        v144_.v160 = v2;
+        v144_.v161 = v3;
         v8 = std___1___shared_weak_count_lock(v6);
         v9 = &ui_LayoutAccessor_empty_;
         if (v8 != 0) {

@@ -342,8 +342,8 @@ __attribute__((swiftcall)) void task_618220(PSEUDO_X8 x8_, float* a1, float a3)
   v18 = vmulq_n_f32(v14[4], v15);
   LANES128(v19).n128_u64[0] = LANES128(*(v14)).n128_u64[0];
   v20 = vaddq_f32(
-      vmlaq_n_f32(
-          vmlaq_n_f32(vmulq_n_f32(COERCE_AS(float32x4_t, GameData_1a82a40),
+      vfmaq_n_f32(
+          vfmaq_n_f32(vmulq_n_f32(COERCE_AS(float32x4_t, GameData_1a82a40),
                                   v16 * (float)(v16 * v16)),
                       COERCE_AS(float32x4_t, GameData_1a831b0), v16 * v16),
           COERCE_AS(float32x4_t, GameData_1a83090), v16),
@@ -355,9 +355,9 @@ __attribute__((swiftcall)) void task_618220(PSEUDO_X8 x8_, float* a1, float a3)
   LANES128(v22).n128_u64[1] = LANES128(v17).n128_u32[2];
   LANES128(v17).n128_u64[0] = LANES128(v18).n128_u64[0];
   LANES128(v17).n128_u64[1] = LANES128(v18).n128_u32[2];
-  v23 = vmlaq_laneq_f32(
-      vmlaq_laneq_f32(
-          vmlaq_lane_f32(vmulq_n_f32(v19, LANES128(v20).n128_f32[0]), v21,
+  v23 = vfmaq_laneq_f32(
+      vfmaq_laneq_f32(
+          vfmaq_lane_f32(vmulq_n_f32(v19, LANES128(v20).n128_f32[0]), v21,
                          COERCE_AS(float32x2_t, LANES128(v20).n128_u64[0]), 1),
           v22, v20, 2),
       v17, v20, 3);
@@ -438,7 +438,7 @@ __attribute__((swiftcall)) void task_618380(PSEUDO_X8 x8_, float* a1, float a3)
   v17 = vmulq_n_f32(v14[1], v15);
   v18 = vmulq_n_f32(v14[4], v15);
   LANES128(v19).n128_u64[0] = LANES128(*(v14)).n128_u64[0];
-  v20 = vaddq_f32(vmlaq_n_f32(vmlaq_n_f32(vmulq_n_f32(COERCE_AS(float32x4_t, 0),
+  v20 = vaddq_f32(vfmaq_n_f32(vfmaq_n_f32(vmulq_n_f32(COERCE_AS(float32x4_t, 0),
                                                       v16 * (float)(v16 * v16)),
                                           COERCE_AS(float32x4_t, 0), v16 * v16),
                               COERCE_AS(float32x4_t, GameData_1a83220), v16),
@@ -450,9 +450,9 @@ __attribute__((swiftcall)) void task_618380(PSEUDO_X8 x8_, float* a1, float a3)
   LANES128(v22).n128_u64[1] = LANES128(v17).n128_u32[2];
   LANES128(v17).n128_u64[0] = LANES128(v18).n128_u64[0];
   LANES128(v17).n128_u64[1] = LANES128(v18).n128_u32[2];
-  v23 = vmlaq_laneq_f32(
-      vmlaq_laneq_f32(
-          vmlaq_lane_f32(vmulq_n_f32(v19, LANES128(v20).n128_f32[0]), v21,
+  v23 = vfmaq_laneq_f32(
+      vfmaq_laneq_f32(
+          vfmaq_lane_f32(vmulq_n_f32(v19, LANES128(v20).n128_f32[0]), v21,
                          COERCE_AS(float32x2_t, LANES128(v20).n128_u64[0]), 1),
           v22, v20, 2),
       v17, v20, 3);
@@ -534,7 +534,7 @@ __attribute__((swiftcall)) void task_6184e0(PSEUDO_X8 x8_, float* a1, float a3)
   v18 = vmulq_n_f32(v14[4], v15);
   LANES128(v19).n128_u64[0] = LANES128(*(v14)).n128_u64[0];
   v20 = vaddq_f32(
-      vmlaq_n_f32(vmlaq_n_f32(vmulq_n_f32(COERCE_AS(float32x4_t, 0),
+      vfmaq_n_f32(vfmaq_n_f32(vmulq_n_f32(COERCE_AS(float32x4_t, 0),
                                           v16 * (float)(v16 * v16)),
                               COERCE_AS(float32x4_t, GameData_1a83450),
                               v16 * v16),
@@ -547,9 +547,9 @@ __attribute__((swiftcall)) void task_6184e0(PSEUDO_X8 x8_, float* a1, float a3)
   LANES128(v22).n128_u64[1] = LANES128(v17).n128_u32[2];
   LANES128(v17).n128_u64[0] = LANES128(v18).n128_u64[0];
   LANES128(v17).n128_u64[1] = LANES128(v18).n128_u32[2];
-  v23 = vmlaq_laneq_f32(
-      vmlaq_laneq_f32(
-          vmlaq_lane_f32(vmulq_n_f32(v19, LANES128(v20).n128_f32[0]), v21,
+  v23 = vfmaq_laneq_f32(
+      vfmaq_laneq_f32(
+          vfmaq_lane_f32(vmulq_n_f32(v19, LANES128(v20).n128_f32[0]), v21,
                          COERCE_AS(float32x2_t, LANES128(v20).n128_u64[0]), 1),
           v22, v20, 2),
       v17, v20, 3);

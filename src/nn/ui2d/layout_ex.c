@@ -4,7 +4,7 @@
 
 _QWORD* GameRoutine_579200(_QWORD* result);
 _QWORD* GameRoutine_584070(__int64, __int64);
-__int64 AnimTransformBasic_56e6e0(void);
+__int64 AnimTransformBasic_56e6e0(__int64 result);
 __int64 AnimTransformBasic_570de0(_QWORD, _QWORD);
 __int64 AnimTransformBasic_570f40(_QWORD);
 __int64 AnimTransformBasic_570f60(_QWORD);
@@ -135,8 +135,6 @@ __int64 LayoutEx_5842c0(__int64 result, char a2);
 __int64 LayoutEx_Unknown27(__int64 result, __int64 a2);
 _QWORD* LayoutEx_584420(_QWORD* a1, __int64 a2, const char* a3, char a4);
 __int64 LayoutEx_Unknown26(__int64 result);
-__int64 AnimTransformBasic_56e6e0_alt1(__int64 result) __asm__(
-    "AnimTransformBasic_56e6e0");
 __int64
 AnimTransformBasic_570f40_alt1(__int64) __asm__("AnimTransformBasic_570f40");
 __int64
@@ -817,6 +815,7 @@ __int64 LayoutEx_57b150(_QWORD* a1, __int64 a2, _QWORD* a3, __int64 a4,
                         __int64 a5)
 {
   __int64 v10;
+  char* v11;
   struct {
     _QWORD v12[2];
     __int64 v13;
@@ -827,16 +826,15 @@ __int64 LayoutEx_57b150(_QWORD* a1, __int64 a2, _QWORD* a3, __int64 a4,
 
   v10 = 48LL * *GameData_2136218[0] + 8LL * *GameData_2136230[0] +
         24LL * *GameData_2136220[0] + 104LL * *GameData_2136228[0];
-  memset_alt1((__int64)v12_.v12 - ((v10 + 79) & 0xFFFFFFFFFFFFFFF0LL), 0,
-              v10 + 64);
+  v11 = (char*)__builtin_alloca((v10 + 79) & 0xFFFFFFFFFFFFFFF0LL);
+  memset_alt1((__int64)v11, 0, v10 + 64);
   v12_.v15 = 0;
   v12_.v16 = 0;
   v12_.v13 = 0;
   v12_.v14 = 0;
   v12_.v12[0] = 0;
   v12_.v12[1] = 0;
-  Layout_57dd20((__int64)v12_.v12,
-                (__int64)v12_.v12 - ((v10 + 79) & 0xFFFFFFFFFFFFFFF0LL));
+  Layout_57dd20((__int64)v12_.v12, (__int64)v11);
   Layout_57b280(a1, a2, a3, a4, a5, (__int64)v12_.v12);
   if (v12_.v15 != 0) {
     LayoutEx_579620((__int64)v12_.v12, a2);
@@ -863,7 +861,7 @@ __int64 LayoutEx_57b5c0(__int64 a1)
       64, 4, *GameData_2136210);
   if (result != 0) {
     v3 = result;
-    AnimTransformBasic_56e6e0();
+    AnimTransformBasic_56e6e0(result);
     v4 = *(_QWORD*)(v3 + 8);
     v6 = *(_QWORD*)(a1 + 8);
     v5 = a1 + 8;
@@ -1360,7 +1358,7 @@ __int64 LayoutEx_Unknown8(__int64 a1, __int64 a2, __int64* a3)
       (v5 = (*(__int64 (**)(__int64, __int64, _QWORD))GameData_2130eb0[0])(
            64, 4, *GameData_2136210)) != 0) {
     v6 = (_QWORD*)v5;
-    AnimTransformBasic_56e6e0_alt1(v5);
+    AnimTransformBasic_56e6e0(v5);
     v7 = v6[1];
     v6[1] = *(_QWORD*)(a1 + 8);
     *(_QWORD*)(v7 + 8) = a1 + 8;

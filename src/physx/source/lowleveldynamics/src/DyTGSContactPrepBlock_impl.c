@@ -1675,34 +1675,36 @@ int32x4_t physx_Dy_solve1DStep4(int32x4_t** a1, __int64 a2, __int64 a3,
       v315 = v107;
       v316 = v101;
       v115 = vmlaq_f32(v51, v113, v113);
-      v116 = vmlaq_f32(vmulq_f32(v105, v111), v106,
-                       vmlsq_f32(vmulq_f32(v108, v67), v104, v109));
-      v117 = vmlaq_f32(vmulq_f32(v104, v111), v106,
-                       vmlsq_f32(vmulq_f32(v109, v105), v67, v100));
-      v118 = vmlaq_f32(vmulq_f32(v111, v67), v106,
-                       vmlsq_f32(vmulq_f32(v100, v104), v105, v108));
+      v116 = vfmaq_f32(vmulq_f32(v105, v111),
+                       vfmsq_f32(vmulq_f32(v108, v67), v109, v104), v106);
+      v117 = vfmaq_f32(vmulq_f32(v104, v111),
+                       vfmsq_f32(vmulq_f32(v109, v105), v100, v67), v106);
+      v118 = vfmaq_f32(vmulq_f32(v111, v67),
+                       vfmsq_f32(vmulq_f32(v100, v104), v108, v105), v106);
       v119 = vzip2q_s32(v325, v322);
       v120 = v5[14];
       v121 = v5[15];
-      v122 = vmlaq_f32(vmlaq_f32(vmulq_f32(v100, v105), v104, v108), v67, v109);
+      v122 = vmlaq_f32(vfmaq_f32(vmulq_f32(v100, v105), v108, v104), v67, v109);
       v123 = vmlaq_f32(v117, v122, v108);
       v124 = vmlaq_f32(v116, v122, v100);
       v125 = vmlaq_f32(v118, v122, v109);
       v126 = *(int32x4_t*)(v52 + 40);
-      v127 = vmlaq_f32(vmulq_f32(v115, v121), v113,
-                       vmlsq_f32(vmulq_f32(v112, v120), v66, v119));
+      v127 = vfmaq_f32(vmulq_f32(v115, v121),
+                       vfmsq_f32(vmulq_f32(v112, v120), v119, v66), v113);
       v128 = *(int32x4_t*)(v56 + 28);
       v129 = vaddq_f32(v124, v124);
       v130 = vaddq_f32(v123, v123);
       v294 = vaddq_f32(v125, v125);
       v298 = v129;
       v296 = v130;
-      v131 = vmlaq_f32(vmlaq_f32(vmulq_f32(v112, v66), v120, v119), v121, v114);
-      v132 = vmlaq_f32(vmlaq_f32(vmulq_f32(v115, v66), v113,
-                                 vmlsq_f32(vmulq_f32(v119, v121), v120, v114)),
+      v131 = vmlaq_f32(vfmaq_f32(vmulq_f32(v112, v66), v119, v120), v121, v114);
+      v132 = vmlaq_f32(vfmaq_f32(vmulq_f32(v115, v66),
+                                 vfmsq_f32(vmulq_f32(v119, v121), v114, v120),
+                                 v113),
                        v131, v112);
-      v133 = vmlaq_f32(vmlaq_f32(vmulq_f32(v115, v120), v113,
-                                 vmlsq_f32(vmulq_f32(v114, v66), v121, v112)),
+      v133 = vmlaq_f32(vfmaq_f32(vmulq_f32(v115, v120),
+                                 vfmsq_f32(vmulq_f32(v114, v66), v112, v121),
+                                 v113),
                        v131, v119);
       v134 = *(int32x4_t*)(v53 + 28);
       v135 = vmlaq_f32(v127, v131, v114);
@@ -1799,15 +1801,15 @@ int32x4_t physx_Dy_solve1DStep4(int32x4_t** a1, __int64 a2, __int64 a3,
       v287 = vsubq_f32(v177, v121);
       v286 = vaddq_f32(
           v5[37],
-          vsubq_f32(vmlaq_f32(vmlaq_f32(vmulq_f32(v317, v5[22]), v99, v5[19]),
+          vsubq_f32(vmlaq_f32(vfmaq_f32(vmulq_f32(v317, v5[22]), v5[19], v99),
                               v98, v5[16]),
-                    vmlaq_f32(vmlaq_f32(vmulq_f32(v107, v5[31]), v101, v5[28]),
+                    vmlaq_f32(vfmaq_f32(vmulq_f32(v107, v5[31]), v5[28], v101),
                               v320, v5[25])));
       v285 = vaddq_f32(
           v5[38],
-          vsubq_f32(vmlaq_f32(vmlaq_f32(vmulq_f32(v317, v5[23]), v99, v5[20]),
+          vsubq_f32(vmlaq_f32(vfmaq_f32(vmulq_f32(v317, v5[23]), v5[20], v99),
                               v98, v5[17]),
-                    vmlaq_f32(vmlaq_f32(vmulq_f32(v107, v5[32]), v101, v5[29]),
+                    vmlaq_f32(vfmaq_f32(vmulq_f32(v107, v5[32]), v5[29], v101),
                               v320, v5[26])));
       v279 = v5[6];
       v280 = v5[5];
@@ -1819,9 +1821,9 @@ int32x4_t physx_Dy_solve1DStep4(int32x4_t** a1, __int64 a2, __int64 a3,
       v283 = v179;
       v284 = vaddq_f32(
           v5[39],
-          vsubq_f32(vmlaq_f32(vmlaq_f32(vmulq_f32(v317, v5[24]), v99, v5[21]),
+          vsubq_f32(vmlaq_f32(vfmaq_f32(vmulq_f32(v317, v5[24]), v5[21], v99),
                               v98, v5[18]),
-                    vmlaq_f32(vmlaq_f32(vmulq_f32(v107, v5[33]), v101, v5[30]),
+                    vmlaq_f32(vfmaq_f32(vmulq_f32(v107, v5[33]), v5[30], v101),
                               v320, v5[27])));
       LANES128(v179).n128_u32[0] = *(_DWORD*)(v58 + 60);
       v180 = vnegq_f32(v294);
@@ -1862,40 +1864,40 @@ int32x4_t physx_Dy_solve1DStep4(int32x4_t** a1, __int64 a2, __int64 a3,
         v330 = v178[2];
         v194 = v5[24];
         v193 = v5[25];
-        v195 = vaddq_f32(v178[8], vmlaq_f32(vmulq_f32(v296, v330), v328, v277));
+        v195 = vaddq_f32(v178[8], vfmaq_f32(vmulq_f32(v296, v330), v277, v328));
         v196 =
-            vaddq_f32(v178[9], vmlaq_f32(vmulq_f32(v294, *v178), v330, v276));
+            vaddq_f32(v178[9], vfmaq_f32(vmulq_f32(v294, *v178), v276, v330));
         v197 = v5[20];
         v198 = v5[21];
         v323 = v178[5];
         v199 =
-            vaddq_f32(v178[10], vmlaq_f32(vmulq_f32(v298, v328), *v178, v275));
+            vaddq_f32(v178[10], vfmaq_f32(vmulq_f32(v298, v328), v275, *v178));
         v200 = v178[6];
         v321 = v178[4];
         v201 =
-            vaddq_f32(v178[12], vmlaq_f32(vmulq_f32(v290, v200), v323, v274));
+            vaddq_f32(v178[12], vfmaq_f32(vmulq_f32(v290, v200), v274, v323));
         v202 =
-            vaddq_f32(v178[13], vmlaq_f32(vmulq_f32(v288, v321), v200, v273));
+            vaddq_f32(v178[13], vfmaq_f32(vmulq_f32(v288, v321), v273, v200));
         v203 = v5[28];
         v204 = v5[29];
         v205 =
-            vaddq_f32(v178[14], vmlaq_f32(vmulq_f32(v292, v323), v321, v272));
+            vaddq_f32(v178[14], vfmaq_f32(vmulq_f32(v292, v323), v272, v321));
         v206 = v178[21];
         LANES128(v207).n128_u64[0] = 0x1000000010LL;
         LANES128(v207).n128_u64[1] = 0x1000000010LL;
         v208 = vbicq_s8(v186, vceqzq_s32(vandq_s8(v206, v207)));
         v209 =
-            vmlaq_f32(vmlaq_f32(vmulq_f32(v314, v195), v196, v313), v199, v312);
+            vmlaq_f32(vfmaq_f32(vmulq_f32(v314, v195), v313, v196), v199, v312);
         v210 =
-            vmlaq_f32(vmlaq_f32(vmulq_f32(v311, v195), v196, v310), v199, v309);
+            vmlaq_f32(vfmaq_f32(vmulq_f32(v311, v195), v310, v196), v199, v309);
         v211 =
-            vmlaq_f32(vmlaq_f32(vmulq_f32(v308, v195), v196, v307), v199, v283);
+            vmlaq_f32(vfmaq_f32(vmulq_f32(v308, v195), v307, v196), v199, v283);
         v212 =
-            vmlaq_f32(vmlaq_f32(vmulq_f32(v306, v201), v202, v305), v205, v304);
+            vmlaq_f32(vfmaq_f32(vmulq_f32(v306, v201), v305, v202), v205, v304);
         v213 =
-            vmlaq_f32(vmlaq_f32(vmulq_f32(v303, v201), v202, v302), v205, v301);
+            vmlaq_f32(vfmaq_f32(vmulq_f32(v303, v201), v302, v202), v205, v301);
         v214 =
-            vmlaq_f32(vmlaq_f32(vmulq_f32(v300, v201), v202, v299), v205, v282);
+            vmlaq_f32(vfmaq_f32(vmulq_f32(v300, v201), v299, v202), v205, v282);
         v215 = v5[30];
         v216 = v5[31];
         v218 = v5[26];
@@ -1903,8 +1905,8 @@ int32x4_t physx_Dy_solve1DStep4(int32x4_t** a1, __int64 a2, __int64 a3,
         v219 = vmulq_f32(
             v5[34],
             vmlaq_f32(
-                vmlaq_f32(vmlaq_f32(vmlaq_f32(vmlaq_f32(vmulq_f32(v214, v216),
-                                                        v213, v203),
+                vmlaq_f32(vmlaq_f32(vmlaq_f32(vfmaq_f32(vmulq_f32(v214, v216),
+                                                        v203, v213),
                                               v212, v193),
                                     v211, v187),
                           v210, v189),
@@ -1914,8 +1916,8 @@ int32x4_t physx_Dy_solve1DStep4(int32x4_t** a1, __int64 a2, __int64 a3,
         v222 = vmulq_f32(
             v5[35],
             vmlaq_f32(
-                vmlaq_f32(vmlaq_f32(vmlaq_f32(vmlaq_f32(vmulq_f32(v214, v220),
-                                                        v213, v204),
+                vmlaq_f32(vmlaq_f32(vmlaq_f32(vfmaq_f32(vmulq_f32(v214, v220),
+                                                        v204, v213),
                                               v212, v218),
                                     v211, v188),
                           v210, v197),
@@ -1923,60 +1925,60 @@ int32x4_t physx_Dy_solve1DStep4(int32x4_t** a1, __int64 a2, __int64 a3,
         v223 = vmulq_f32(
             v5[36],
             vmlaq_f32(
-                vmlaq_f32(vmlaq_f32(vmlaq_f32(vmlaq_f32(vmulq_f32(v214, v221),
-                                                        v213, v215),
+                vmlaq_f32(vmlaq_f32(vmlaq_f32(vfmaq_f32(vmulq_f32(v214, v221),
+                                                        v215, v213),
                                               v212, v217),
                                     v211, v194),
                           v210, v198),
                 v209, v190));
-        v224 = vmlaq_f32(vmulq_f32(v217, v223), v222, v218);
+        v224 = vfmaq_f32(vmulq_f32(v217, v223), v218, v222);
         v225 = *v178;
         v226 = vmlsq_f32(v212, v208, vmlaq_f32(v224, v219, v193));
         v227 = vmlsq_f32(v213, v208,
-                         vmlaq_f32(vmlaq_f32(vmulq_f32(v215, v223), v222, v204),
+                         vmlaq_f32(vfmaq_f32(vmulq_f32(v215, v223), v204, v222),
                                    v219, v203));
         v228 = vmlsq_f32(v211, v208,
-                         vmlaq_f32(vmlaq_f32(vmulq_f32(v194, v223), v222, v188),
+                         vmlaq_f32(vfmaq_f32(vmulq_f32(v194, v223), v188, v222),
                                    v219, v187));
         v229 = vmlsq_f32(v210, v208,
-                         vmlaq_f32(vmlaq_f32(vmulq_f32(v198, v223), v222, v197),
+                         vmlaq_f32(vfmaq_f32(vmulq_f32(v198, v223), v197, v222),
                                    v219, v189));
         v230 = vmlsq_f32(v209, v208,
-                         vmlaq_f32(vmlaq_f32(vmulq_f32(v190, v223), v222, v192),
+                         vmlaq_f32(vfmaq_f32(vmulq_f32(v190, v223), v192, v222),
                                    v219, v191));
         v231 = vmlsq_f32(v214, v208,
-                         vmlaq_f32(vmlaq_f32(vmulq_f32(v221, v223), v222, v220),
+                         vmlaq_f32(vfmaq_f32(vmulq_f32(v221, v223), v220, v222),
                                    v219, v216));
-        v232 = vmlaq_f32(vmulq_f32(v284, v223), v222, v285);
+        v232 = vfmaq_f32(vmulq_f32(v284, v223), v285, v222);
         v233 =
-            vmlaq_f32(vmlaq_f32(vmulq_f32(v287, v200), v289, v323), v291, v321);
+            vmlaq_f32(vfmaq_f32(vmulq_f32(v287, v200), v323, v289), v291, v321);
         LANES128(v200).n128_u64[0] = 0x2000000020LL;
         LANES128(v200).n128_u64[1] = 0x2000000020LL;
         v234 = vaddq_f32(
-            vsubq_f32(vmlaq_f32(vmlaq_f32(vmulq_f32(v293, v330), v295, v328),
+            vsubq_f32(vmlaq_f32(vfmaq_f32(vmulq_f32(v293, v330), v328, v295),
                                 v297, *v178),
                       v233),
             vmulq_f32(
                 v178[20],
                 vsubq_f32(
-                    vmlaq_f32(vmlaq_f32(vmulq_f32(v317, v228), v318, v229),
+                    vmlaq_f32(vfmaq_f32(vmulq_f32(v317, v228), v229, v318),
                               v319, v230),
-                    vmlaq_f32(vmlaq_f32(vmulq_f32(v315, v231), v316, v227),
+                    vmlaq_f32(vfmaq_f32(vmulq_f32(v315, v231), v227, v316),
                               v320, v226))));
         v235 = vaddq_f32(
-            vmlaq_f32(vmulq_f32(v280, vmlaq_f32(vmlaq_f32(vmulq_f32(v228, v228),
+            vfmaq_f32(vmulq_f32(v280, vmlaq_f32(vfmaq_f32(vmulq_f32(v228, v228),
                                                           v229, v229),
                                                 v230, v230)),
-                      vmlaq_f32(vmlaq_f32(vmulq_f32(v330, v330), v328, v328),
-                                v225, v225),
-                      v278),
-            vmlaq_f32(
-                vmulq_f32(v279, vmlaq_f32(vmlaq_f32(vmulq_f32(v231, v231), v227,
+                      v278,
+                      vmlaq_f32(vfmaq_f32(vmulq_f32(v330, v330), v328, v328),
+                                v225, v225)),
+            vfmaq_f32(
+                vmulq_f32(v279, vmlaq_f32(vfmaq_f32(vmulq_f32(v231, v231), v227,
                                                     v227),
                                           v226, v226)),
-                vmlaq_f32(vmlaq_f32(vmulq_f32(v178[6], v178[6]), v323, v323),
-                          v321, v321),
-                v339));
+                v339,
+                vmlaq_f32(vfmaq_f32(vmulq_f32(v178[6], v178[6]), v323, v323),
+                          v321, v321)));
         v236 = vrecpeq_f32(v235);
         v237 = vmulq_f32(v236, vrecpsq_f32(v236, v235));
         v238 = vmulq_f32(v237, vrecpsq_f32(v237, v235));
@@ -2013,17 +2015,17 @@ int32x4_t physx_Dy_solve1DStep4(int32x4_t** a1, __int64 a2, __int64 a3,
                     vmlaq_f32(
                         vbslq_s8(v241, vmulq_f32(v240, v245), v245),
                         vaddq_f32(
-                            vsubq_f32(vmlaq_f32(vmlaq_f32(vmulq_f32(v348, v330),
-                                                          v352, v328),
+                            vsubq_f32(vmlaq_f32(vfmaq_f32(vmulq_f32(v348, v330),
+                                                          v328, v352),
                                                 v350, *v178),
-                                      vmlaq_f32(vmlaq_f32(vmulq_f32(v341, v244),
-                                                          v351, v323),
+                                      vmlaq_f32(vfmaq_f32(vmulq_f32(v341, v244),
+                                                          v323, v351),
                                                 v335, v321)),
-                            vsubq_f32(vmlaq_f32(vmlaq_f32(vmulq_f32(v343, v228),
-                                                          v337, v229),
+                            vsubq_f32(vmlaq_f32(vfmaq_f32(vmulq_f32(v343, v228),
+                                                          v229, v337),
                                                 v333, v230),
-                                      vmlaq_f32(vmlaq_f32(vmulq_f32(v345, v231),
-                                                          v349, v227),
+                                      vmlaq_f32(vfmaq_f32(vmulq_f32(v345, v231),
+                                                          v227, v349),
                                                 v347, v226))),
                         v242)),
                 v178[17]),

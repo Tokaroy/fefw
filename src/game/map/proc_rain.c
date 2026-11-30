@@ -69,18 +69,20 @@ __int64 ProcRain_Unknown2(__int64 result)
 
 __int64 ProcRain_Unknown18(float a1)
 {
-  char v3;
-  char v4[23];
+  struct {
+    char v3;
+    char v4[23];
+  } v3_;
 
   if (a1 <= 0.0) {
-    v3 = 12;
-    strcpy(v4, "Normal");
+    v3_.v3 = 12;
+    strcpy(v3_.v4, "Normal");
   }
   else {
-    v3 = 8;
-    strcpy(v4, "Rain");
+    v3_.v3 = 8;
+    strcpy(v3_.v4, "Rain");
   }
-  GameRoutine_9a4d20(2, &v3);
+  GameRoutine_9a4d20(2, &v3_.v3);
   return Situation_763930(1u, a1);
 }
 

@@ -88,7 +88,10 @@ void game_gameui_control_18aa140(__int64 a1, __int64 a2)
   char v18;
   float v19;
   _DWORD v20[2];
-  int v21;
+  struct {
+    int v21;
+    char gap4_[4];
+  } v21_;
 
   ui_LayoutAccessor_SetPaneVisible_alt1(a1 + 88, (__int64)"L_Efficacy00", 0);
   ui_LayoutAccessor_SetPaneVisible_alt1(a1 + 88, (__int64)"L_Efficacy01", 0);
@@ -106,22 +109,24 @@ void game_gameui_control_18aa140(__int64 a1, __int64 a2)
   }
   else {
     v8 = game_g_shared_system_skills_ptr;
-    v21 = *(_DWORD*)((_BYTE*)((_UNKNOWN*)0x17CLL) +
-                     game_g_shared_system_skills_ptr) &
-          0xFFF;
-    if ((game_HasSkill_alt1((_QWORD*)(a2 + 1744), (unsigned int*)&v21) & 1) !=
-        0) {
+    v21_.v21 = *(_DWORD*)((_BYTE*)((_UNKNOWN*)0x17CLL) +
+                          game_g_shared_system_skills_ptr) &
+               0xFFF;
+    if ((game_HasSkill_alt1((_QWORD*)(a2 + 1744), (unsigned int*)&v21_.v21) &
+         1) != 0) {
       v9 = 3;
     }
     else {
-      v21 = *(_DWORD*)((_BYTE*)((_UNKNOWN*)0x180LL) + v8) & 0xFFF;
-      if ((game_HasSkill_alt1((_QWORD*)(a2 + 1744), (unsigned int*)&v21) & 1) !=
-          0) {
+      v21_.v21 = *(_DWORD*)((_BYTE*)((_UNKNOWN*)0x180LL) + v8) & 0xFFF;
+      if ((game_HasSkill_alt1((_QWORD*)(a2 + 1744), (unsigned int*)&v21_.v21) &
+           1) != 0) {
         v9 = 2;
       }
       else {
-        v21 = *(_DWORD*)((_BYTE*)((_UNKNOWN*)0x178LL) + v8) & 0xFFF;
-        v9 = game_HasSkill_alt1((_QWORD*)(a2 + 1744), (unsigned int*)&v21) & 1;
+        v21_.v21 = *(_DWORD*)((_BYTE*)((_UNKNOWN*)0x178LL) + v8) & 0xFFF;
+        v9 =
+            game_HasSkill_alt1((_QWORD*)(a2 + 1744), (unsigned int*)&v21_.v21) &
+            1;
       }
     }
     LayoutAccessor_1562cf0_alt1(a1 + 88, "Icon");
@@ -146,7 +151,7 @@ void game_gameui_control_18aa140(__int64 a1, __int64 a2)
       v15 = (_QWORD*)ui_LayoutAccessor_FindTextBox_alt1(
           (__int64*)(a1 + 88), (__int64)"L_InfoTxt/T_Txt");
       if (v15 != nullptr) {
-        GameRoutine_190a0c0_alt1((float*)&v21, (__int64)v20, &v19, v15,
+        GameRoutine_190a0c0_alt1((float*)&v21_.v21, (__int64)v20, &v19, v15,
                                  v15[27]);
         v16 = v20[0];
         v17 = v20[1];

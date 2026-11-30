@@ -183,8 +183,8 @@ float32x4_t SpotLightActor_Unknown2(_QWORD* a1)
                   .n64_u64[0];
           *(int8x8_t*)&LANES128(v28.val[1]).n128_i8[8] =
               vqtbl2_s8(v27, COERCE_AS(int8x8_t, 0xF0E0D0C0B0A0908LL));
-          return vmlaq_f32(vmlaq_f32(vmulq_n_f32(v24, 0x1.0000000000000p+0f),
-                                     COERCE_AS(float32x4_t, 0), v28.val[0]),
+          return vmlaq_f32(vfmaq_f32(vmulq_n_f32(v24, 0x1.0000000000000p+0f),
+                                     v28.val[0], COERCE_AS(float32x4_t, 0)),
                            COERCE_AS(float32x4_t, 0), v28.val[1]);
         }
       }

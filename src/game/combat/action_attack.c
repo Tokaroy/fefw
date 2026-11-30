@@ -2677,8 +2677,8 @@ void game_combat_ActionAttack_OnEnter_lambda1_Invoke(__int64 a1, int8x16_t** a2,
     *((_QWORD*)&v9 + 1) = LODWORD(v8);
     v12 = v9;
     (void)*(volatile __int64*)(*(_QWORD*)(*(_QWORD*)(v4 + 8) + 80LL) + 8);
-    a3 = COERCE_LONG_DOUBLE(vmlaq_n_f32(
-        vmlaq_lane_f32(vmulq_n_f32(*(float32x4_t*)(*(_QWORD*)(v7 + 8) + 432LL),
+    a3 = COERCE_LONG_DOUBLE(vfmaq_n_f32(
+        vfmaq_lane_f32(vmulq_n_f32(*(float32x4_t*)(*(_QWORD*)(v7 + 8) + 432LL),
                                    LANES128(v6).n128_f32[0]),
                        *(float32x4_t*)(*(_QWORD*)(v7 + 8) + 448LL),
                        COERCE_AS(float32x2_t, LANES128(v6).n128_u64[0]), 1),

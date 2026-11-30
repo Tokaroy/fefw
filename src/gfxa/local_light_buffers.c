@@ -1737,7 +1737,7 @@ __int64 gfxa_LocalLightBuffers_updateLightBuffer(__int64 result, __int64 a2,
                             *v159, COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
                         *(int8x8_t*)&LANES128(v165).n128_i8[8] = vqtbl1_s8(
                             v164, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
-                        v168 = vmlsq_f32(vmulq_f32(v163, v166), v165, v167);
+                        v168 = vfmsq_f32(vmulq_f32(v163, v166), v167, v165);
                         v169 = vmulq_f32(v168, v168);
                         LANES128(v169).n128_u64[0] =
                             LANES64_OF(
@@ -1783,7 +1783,7 @@ __int64 gfxa_LocalLightBuffers_updateLightBuffer(__int64 result, __int64 a2,
                             v172, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
                         v174 = vnegq_f32(v158);
                         v175 = vmulq_f32(v172, v174);
-                        v176 = vmlsq_f32(vmulq_f32(v165, v168), v173, v166);
+                        v176 = vfmsq_f32(vmulq_f32(v165, v168), v166, v173);
                         LANES128(v175).n128_u64[0] =
                             LANES64_OF(
                                 vadd_f32(COERCE_AS(float32x2_t,
@@ -1905,12 +1905,12 @@ __int64 gfxa_LocalLightBuffers_updateLightBuffer(__int64 result, __int64 a2,
                             (float)(v219 * 0x1.47ae140000000p-7f) * v224;
                         LANES128(v228).n128_u64[0] = 0;
                         LANES128(v228).n128_u64[1] = v227;
-                        v291.val[0] = vmlaq_n_f32(
-                            vmlaq_n_f32(v226, COERCE_AS(float32x4_t, v222),
+                        v291.val[0] = vfmaq_n_f32(
+                            vfmaq_n_f32(v226, COERCE_AS(float32x4_t, v222),
                                         LANES128(v176).n128_f32[0]),
                             v221, LANES128(v164).n128_f32[0]);
-                        v291.val[1] = vmlaq_lane_f32(
-                            vmlaq_lane_f32(
+                        v291.val[1] = vfmaq_lane_f32(
+                            vfmaq_lane_f32(
                                 vmulq_lane_f32(
                                     COERCE_AS(float32x4_t, v225),
                                     COERCE_AS(float32x2_t,
@@ -1923,16 +1923,16 @@ __int64 gfxa_LocalLightBuffers_updateLightBuffer(__int64 result, __int64 a2,
                             v221,
                             COERCE_AS(float32x2_t, LANES128(v164).n128_u64[0]),
                             1);
-                        v291.val[2] = vmlaq_laneq_f32(
-                            vmlaq_laneq_f32(
+                        v291.val[2] = vfmaq_laneq_f32(
+                            vfmaq_laneq_f32(
                                 vmulq_laneq_f32(COERCE_AS(float32x4_t, v225),
                                                 v172, 2),
                                 COERCE_AS(float32x4_t, v222), v176, 2),
                             v221, v164, 2);
                         v291.val[3] = vaddq_f32(
                             v228,
-                            vmlaq_lane_f32(
-                                vmlaq_lane_f32(
+                            vfmaq_lane_f32(
+                                vfmaq_lane_f32(
                                     vmulq_lane_f32(COERCE_AS(float32x4_t, v225),
                                                    v179, 1),
                                     COERCE_AS(float32x4_t, v222), v180, 1),
@@ -2148,8 +2148,8 @@ __int64 gfxa_LocalLightBuffers_updateLightBuffer(__int64 result, __int64 a2,
                 *(_DWORD*)(v56 + 144) = v143;
                 *(_DWORD*)(v56 + 148) = 0;
                 v293.val[0] = vaddq_f32(
-                    vmlaq_laneq_f32(
-                        vmlaq_lane_f32(
+                    vfmaq_laneq_f32(
+                        vfmaq_lane_f32(
                             vmulq_n_f32(v287_.v287,
                                         COERCE_FLOAT(*(_OWORD*)(v51 + 16))),
                             v287_.v288, *(float32x2_t*)(v51 + 16), 1),
@@ -2272,7 +2272,7 @@ __int64 gfxa_LocalLightBuffers_updateLightBuffer(__int64 result, __int64 a2,
                               .n64_u64[0];
                       *(int8x8_t*)&LANES128(v193).n128_i8[8] = vqtbl1_s8(
                           v196, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
-                      v199 = vmlsq_f32(vmulq_f32(v192, v197), v193, v198);
+                      v199 = vfmsq_f32(vmulq_f32(v192, v197), v198, v193);
                       v200 = vmulq_f32(v199, v199);
                       LANES128(v200).n128_u64[0] =
                           LANES64_OF(
@@ -2316,7 +2316,7 @@ __int64 gfxa_LocalLightBuffers_updateLightBuffer(__int64 result, __int64 a2,
                           v203, COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
                       *(int8x8_t*)&LANES128(v195).n128_i8[8] = vqtbl1_s8(
                           v203, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
-                      v205 = vmlsq_f32(vmulq_f32(v193, v204), v195, v197);
+                      v205 = vfmsq_f32(vmulq_f32(v193, v204), v197, v195);
                       v206 = vmulq_f32(v203, v191);
                       LANES128(v206).n128_u64[0] =
                           LANES64_OF(
@@ -2361,14 +2361,14 @@ __int64 gfxa_LocalLightBuffers_updateLightBuffer(__int64 result, __int64 a2,
                                   0x1.47ae140000000p-7f) *
                           LANES128(v197).n128_f32[0];
                       LANES128(v197).n128_u64[0] = 0;
-                      v295.val[0] = vmlaq_n_f32(
-                          vmlaq_n_f32(
+                      v295.val[0] = vfmaq_n_f32(
+                          vfmaq_n_f32(
                               vmulq_n_f32(v267, LANES128(v203).n128_f32[0]),
                               v266, LANES128(v205).n128_f32[0]),
                           v200, LANES128(v196).n128_f32[0]);
                       LANES128(v197).n128_u64[1] = LANES128(v204).n128_u32[0];
-                      v295.val[1] = vmlaq_lane_f32(
-                          vmlaq_lane_f32(
+                      v295.val[1] = vfmaq_lane_f32(
+                          vfmaq_lane_f32(
                               vmulq_lane_f32(
                                   v267,
                                   COERCE_AS(float32x2_t,
@@ -2381,14 +2381,14 @@ __int64 gfxa_LocalLightBuffers_updateLightBuffer(__int64 result, __int64 a2,
                           v200,
                           COERCE_AS(float32x2_t, LANES128(v196).n128_u64[0]),
                           1);
-                      v295.val[2] = vmlaq_laneq_f32(
-                          vmlaq_laneq_f32(vmulq_laneq_f32(v267, v203, 2), v266,
+                      v295.val[2] = vfmaq_laneq_f32(
+                          vfmaq_laneq_f32(vmulq_laneq_f32(v267, v203, 2), v266,
                                           v205, 2),
                           v200, v196, 2);
                       v295.val[3] = vaddq_f32(
                           v197,
-                          vmlaq_lane_f32(
-                              vmlaq_lane_f32(
+                          vfmaq_lane_f32(
+                              vfmaq_lane_f32(
                                   vmulq_lane_f32(
                                       v267,
                                       vpadd_f32(
@@ -2597,8 +2597,8 @@ __int64 gfxa_LocalLightBuffers_updateLightBuffer(__int64 result, __int64 a2,
                 *(_DWORD*)(v56 + 144) = v155;
                 *(_DWORD*)(v56 + 148) = 0;
                 v294.val[0] = vaddq_f32(
-                    vmlaq_laneq_f32(
-                        vmlaq_lane_f32(
+                    vfmaq_laneq_f32(
+                        vfmaq_lane_f32(
                             vmulq_n_f32(v287_.v287,
                                         COERCE_FLOAT(*(_OWORD*)(v51 + 16))),
                             v287_.v288, *(float32x2_t*)(v51 + 16), 1),
@@ -2764,18 +2764,18 @@ __int64 gfxa_LocalLightBuffers_updateLightBuffer(__int64 result, __int64 a2,
                 *(int8x8_t*)&LANES128(v92).n128_i8[8] =
                     vqtbl1_s8(v242, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
                 v94 = vmlsq_f32(v93, v92, v91);
-                v95 = vmlaq_laneq_f32(
-                    vmlaq_lane_f32(
+                v95 = vfmaq_laneq_f32(
+                    vfmaq_lane_f32(
                         vmulq_n_f32(v252, LANES128(v242).n128_f32[0]), v243,
                         COERCE_AS(float32x2_t, LANES128(v242).n128_u64[0]), 1),
                     v250, v242, 2);
-                v96 = vmlaq_laneq_f32(
-                    vmlaq_lane_f32(
+                v96 = vfmaq_laneq_f32(
+                    vfmaq_lane_f32(
                         vmulq_n_f32(v252, LANES128(v94).n128_f32[0]), v243,
                         COERCE_AS(float32x2_t, LANES128(v94).n128_u64[0]), 1),
                     v250, v94, 2);
-                v97 = vmlaq_laneq_f32(
-                    vmlaq_lane_f32(vmulq_n_f32(v252, *(float*)&v89), v243,
+                v97 = vfmaq_laneq_f32(
+                    vfmaq_lane_f32(vmulq_n_f32(v252, *(float*)&v89), v243,
                                    *(float32x2_t*)&v89, 1),
                     v250, *(float32x4_t*)&v89, 2);
                 LANES128(v94).n128_u64[0] =
@@ -2853,7 +2853,7 @@ __int64 gfxa_LocalLightBuffers_updateLightBuffer(__int64 result, __int64 a2,
                 *(int8x8_t*)&LANES128(v110).n128_i8[8] =
                     vqtbl1_s8(v109, COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
                 v115 = vmulq_f32(v105,
-                                 vmlsq_f32(vmulq_f32(v112, v96), v110, v113));
+                                 vfmsq_f32(vmulq_f32(v112, v96), v113, v110));
                 *(int8x8_t*)&LANES128(v106).n128_i8[8] =
                     vqtbl1_s8(v111, COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
                 v116 = vmulq_f32(v113, v106);
@@ -2865,9 +2865,9 @@ __int64 gfxa_LocalLightBuffers_updateLightBuffer(__int64 result, __int64 a2,
                     vqtbl1_s8(v111, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
                 v117 = vmulq_f32(v105, vmlsq_f32(v116, v96, v113));
                 v118 = vmulq_f32(v105,
-                                 vmlsq_f32(vmulq_f32(v110, v113), v106, v112));
-                v119 = vmlsq_laneq_f32(
-                    vmlsq_lane_f32(
+                                 vfmsq_f32(vmulq_f32(v110, v113), v112, v106));
+                v119 = vfmsq_laneq_f32(
+                    vfmsq_lane_f32(
                         vmulq_n_f32(vnegq_f32(v115),
                                     COERCE_FLOAT(*(_OWORD*)(v51 + 16))),
                         v117, *(float32x2_t*)(v51 + 16), 1),

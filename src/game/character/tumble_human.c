@@ -369,8 +369,8 @@ LABEL_6:
   LANES128(v46).n128_u64[1] = LANES128(v37).n128_u64[0];
   *(int8x8_t*)&LANES128(v40).n128_i8[8] =
       vqtbl1_s8(v45, COERCE_AS(int8x8_t, 0x30201000F0E0D0CLL));
-  v48 = vmlaq_f32(vmulq_f32(v45, v41), COERCE_AS(float32x4_t, GameData_1a83800),
-                  vmulq_f32(v46, v40));
+  v48 = vfmaq_f32(vmulq_f32(v45, v41), vmulq_f32(v46, v40),
+                  COERCE_AS(float32x4_t, GameData_1a83800));
   LANES128(v40).n128_u64[0] =
       LANES64_OF(vqtbl1_s8(v44, COERCE_AS(int8x8_t, 0xB0A090807060504LL)))
           .n64_u64[0];

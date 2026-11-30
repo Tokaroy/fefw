@@ -465,6 +465,7 @@ void game_map_MapPanelDanger_UpdateMeshDanger(__int64 a1)
     float v334;
     float v335;
     float v336;
+    char gap32_[8];
   } v329_;
   struct {
     _QWORD v337[4];

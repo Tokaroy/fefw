@@ -243,38 +243,38 @@ __int64 gfx_flow_b6bf20(__int64 a1, __int64 a2)
                              PSEUDO_REGISTER(__n128, "v3", "=w"));
       v8 += 3;
       v15 = 16 * v9++;
-      v17 = vmlaq_lane_f32(vmulq_n_f32(v14, *(float*)&v10), v16,
+      v17 = vfmaq_lane_f32(vmulq_n_f32(v14, *(float*)&v10), v16,
                            COERCE_AS(float32x2_t, (v10 | (v11 << 32))), 1);
-      v18 = vmlaq_lane_f32(
+      v18 = vfmaq_lane_f32(
           vmulq_n_f32(v14, v12), v16,
           COERCE_AS(float32x2_t, (LODWORD(v12) |
                                   ((unsigned __int64)(unsigned int)v11 << 32))),
           1);
-      v21 = vaddq_f32(v20, vmlaq_n_f32(v18, v19, v101));
-      v22 = vmlaq_lane_f32(
+      v21 = vaddq_f32(v20, vfmaq_n_f32(v18, v19, v101));
+      v22 = vfmaq_lane_f32(
           vmulq_n_f32(v14, v12), v16,
           COERCE_AS(float32x2_t, (LODWORD(v12) |
                                   ((unsigned __int64)(unsigned int)v13 << 32))),
           1);
-      v23 = vaddq_f32(v20, vmlaq_n_f32(v22, v19, v101));
+      v23 = vaddq_f32(v20, vfmaq_n_f32(v22, v19, v101));
       v24 = vminq_f32(vminq_f32(v21, COERCE_AS(float32x4_t, GameData_1a82f20)),
                       v23);
       v25 = vmaxq_f32(vmaxq_f32(v21, COERCE_AS(float32x4_t, GameData_1a82ea0)),
                       v23);
-      v26 = vaddq_f32(v20, vmlaq_n_f32(v17, v19, v101));
-      v27 = vmlaq_lane_f32(vmulq_n_f32(v14, *(float*)&v10), v16,
+      v26 = vaddq_f32(v20, vfmaq_n_f32(v17, v19, v101));
+      v27 = vfmaq_lane_f32(vmulq_n_f32(v14, *(float*)&v10), v16,
                            COERCE_AS(float32x2_t, (v10 | (v13 << 32))), 1);
-      v28 = vaddq_f32(v20, vmlaq_n_f32(v27, v19, v102));
-      v29 = vaddq_f32(v20, vmlaq_n_f32(v27, v19, v101));
+      v28 = vaddq_f32(v20, vfmaq_n_f32(v27, v19, v102));
+      v29 = vaddq_f32(v20, vfmaq_n_f32(v27, v19, v101));
       v30 = vminq_f32(vminq_f32(v24, v26), v29);
       v31 = vmaxq_f32(vmaxq_f32(v25, v26), v29);
-      v32 = vaddq_f32(v20, vmlaq_n_f32(v18, v19, v102));
+      v32 = vaddq_f32(v20, vfmaq_n_f32(v18, v19, v102));
       v33 = vminq_f32(v30, v32);
       v34 = vmaxq_f32(v31, v32);
-      v35 = vaddq_f32(v20, vmlaq_n_f32(v22, v19, v102));
+      v35 = vaddq_f32(v20, vfmaq_n_f32(v22, v19, v102));
       v36 = vminq_f32(v33, v35);
       v37 = vmaxq_f32(v34, v35);
-      v38 = vaddq_f32(v20, vmlaq_n_f32(v17, v19, v102));
+      v38 = vaddq_f32(v20, vfmaq_n_f32(v17, v19, v102));
       v39 = vminq_f32(vminq_f32(v36, v38), v28);
       v40 = vmaxq_f32(vmaxq_f32(v37, v38), v28);
       LANES128(v37).n128_u64[0] = LANES128(v39).n128_u64[0];
@@ -364,8 +364,8 @@ __int64 gfx_flow_b6bf20(__int64 a1, __int64 a2)
   v67 = vsubq_f32(vmulq_f32(v61, v46), vmulq_f32(v50, v65));
   v68 = vsubq_f32(vmulq_f32(v62, v46), vmulq_f32(v64, v65));
   v69 = vsubq_f32(vmulq_f32(v62, v50), vmulq_f32(v61, v64));
-  v70 = vmlsq_f32(vmulq_f32(v59, v67), v68, v48);
-  v71 = vmlsq_f32(vmulq_f32(v51, v67), v68, v56);
+  v70 = vfmsq_f32(vmulq_f32(v59, v67), v48, v68);
+  v71 = vfmsq_f32(vmulq_f32(v51, v67), v56, v68);
   LANES128(v68).n128_u64[0] = 0xBF800000BF800000LL;
   LANES128(v68).n128_u64[1] = 0xBF800000BF800000LL;
   v72 = vmlaq_f32(v70, v69, v60);
@@ -376,14 +376,14 @@ __int64 gfx_flow_b6bf20(__int64 a1, __int64 a2)
   v77 = vsubq_f32(vmulq_f32(v51, v48), vmulq_f32(v56, v59));
   v78 = vmulq_f32(v72, v66);
   v79 = vmulq_f32(v53, v78);
-  v80 = vmlaq_f32(vmlsq_f32(vmulq_f32(v64, v75), v76, v50), v77, v46);
+  v80 = vmlaq_f32(vfmsq_f32(vmulq_f32(v64, v75), v50, v76), v77, v46);
   LANES128(v79).n128_u64[0] =
       LANES64_OF(
           vadd_f32(COERCE_AS(float32x2_t,
                              LANES128_OF(vextq_s8(v79, v79, 8u)).n128_u64[0]),
                    COERCE_AS(float32x2_t, LANES128(v79).n128_u64[0])))
           .n64_u64[0];
-  v81 = vmulq_f32(vmlaq_f32(vmlsq_f32(vmulq_f32(v62, v75), v76, v61), v77, v65),
+  v81 = vmulq_f32(vmlaq_f32(vfmsq_f32(vmulq_f32(v62, v75), v61, v76), v77, v65),
                   v74);
   LANES128(v79).n128_u64[0] =
       LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v79).n128_u64[0]),

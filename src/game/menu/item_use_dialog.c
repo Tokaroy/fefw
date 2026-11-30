@@ -165,8 +165,8 @@ _QWORD* game_menu_ItemUseDialog_CreateBind_lambda0_CloneInto(_QWORD* result,
   if (v6 != nullptr) {
     if (v6 == result + 6) {
       a2[10] = a2 + 6;
-      return (_QWORD*)(*(__int64 (**)(_QWORD))(*(_QWORD*)result[10] + 24LL))(
-          result[10]);
+      return (_QWORD*)(*(__int64 (**)(_QWORD, void*))(
+          *(_QWORD*)result[10] + 24LL))(result[10], (void*)(a2 + 6));
     }
     else {
       result = X8CALL_X0(
@@ -251,7 +251,7 @@ LABEL_7:
     if (v9 != nullptr) {
       if (v9 == v15_.v15) {
         v10[6] = v12;
-        (*(void (**)(_BYTE*))(*(_QWORD*)v9 + 24LL))(v9);
+        (*(void (**)(_BYTE*, _QWORD))(*(_QWORD*)v9 + 24LL))(v9, (_QWORD)v12);
       }
       else {
         v10[6] =
@@ -299,26 +299,29 @@ __int64 ItemUseDialog_166b3a0(__int64 a1, __int64* a2)
   __int64 v5;
   __int64 result;
   __int64 v7;
-  _BYTE v8[32];
-  _BYTE* v9;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    _BYTE v8[32];
+    _BYTE* v9;
+  } v8_;
 
   v2 = *a2;
   v3 = *(_QWORD*)(a1 + 8);
   v4 = *(unsigned int*)(a1 + 16);
   v5 = *(_QWORD*)(a1 + 24);
-  v9 = nullptr;
-  GameRoutine_8b0040(v2, v3, v4, v5, v8);
-  result = (__int64)v9;
-  if (v9 == v8) {
+  v8_.v9 = nullptr;
+  GameRoutine_8b0040(v2, v3, v4, v5, v8_.v8);
+  result = (__int64)v8_.v9;
+  if (v8_.v9 == v8_.v8) {
     v7 = 32;
   }
   else {
-    if (v9 == nullptr) {
+    if (v8_.v9 == nullptr) {
       return result;
     }
     v7 = 40;
   }
-  return (*(__int64 (**)(void*))(*(_QWORD*)v9 + v7))((void*)v9);
+  return (*(__int64 (**)(void*))(*(_QWORD*)v8_.v9 + v7))((void*)v8_.v9);
 }
 
 _QWORD* ItemUseDialog_166b510(__int64 a1)

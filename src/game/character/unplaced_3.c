@@ -904,8 +904,8 @@ void game_character_10b4f00(__int64 a1, __int64 a2, __int64 a3)
                           LANES128(v51).n128_u64[1] =
                               *(unsigned int*)(v47 + 64);
                           v45 = vaddq_f32(
-                              vmlaq_laneq_f32(
-                                  vmlaq_lane_f32(
+                              vfmaq_laneq_f32(
+                                  vfmaq_lane_f32(
                                       vmulq_n_f32(COERCE_AS(float32x4_t,
                                                             (unsigned int)v50),
                                                   LANES128(v45).n128_f32[0]),
@@ -932,8 +932,8 @@ void game_character_10b4f00(__int64 a1, __int64 a2, __int64 a3)
                         math_6221a0((void*)(v64), v65);
                         v45 = vaddq_f32(
                             v64[3],
-                            vmlaq_laneq_f32(
-                                vmlaq_lane_f32(
+                            vfmaq_laneq_f32(
+                                vfmaq_lane_f32(
                                     vmulq_n_f32(v64[0],
                                                 LANES128(v60).n128_f32[0]),
                                     v64[1],
@@ -947,8 +947,8 @@ void game_character_10b4f00(__int64 a1, __int64 a2, __int64 a3)
                           LANES128(v53).n128_u64[1] =
                               *(unsigned int*)(v47 + 92);
                           v45 = vaddq_f32(
-                              vmlaq_laneq_f32(
-                                  vmlaq_lane_f32(
+                              vfmaq_laneq_f32(
+                                  vfmaq_lane_f32(
                                       vmulq_n_f32(COERCE_AS(float32x4_t,
                                                             GameData_1a82dd0),
                                                   LANES128(v45).n128_f32[0]),

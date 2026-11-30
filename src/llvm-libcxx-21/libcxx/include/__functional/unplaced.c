@@ -3127,7 +3127,7 @@ float llvm_libcxx_21_libcxx_include___functional_10a92a0(float32x4_t* a1,
         vqtbl1_s8(v57, COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
     *(int8x8_t*)&LANES128(v60).n128_i8[8] =
         vqtbl1_s8(v57, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
-    v61 = vmlsq_f32(vmulq_f32(v58, v56), v60, v59);
+    v61 = vfmsq_f32(vmulq_f32(v58, v56), v59, v60);
     v62 = vmulq_f32(v61, v61);
     LANES128(v62).n128_u64[0] =
         LANES64_OF(

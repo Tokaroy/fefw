@@ -67,8 +67,8 @@ __int64 game_map_anonymous_7807a0(__int64 a1, _WORD* a2, int a3, int a4,
     __int16 v47;
     char v48;
     __int16 v49;
+    int v50;
   } f_;
-  int v50;
 
   if ((*a2 & 0xFFF) == 0) {
     if ((MapUtil_753570(a3, a4) & 1) == 0) {
@@ -76,7 +76,7 @@ __int64 game_map_anonymous_7807a0(__int64 a1, _WORD* a2, int a3, int a4,
     }
     v23 = *(__int64**)(a5 + 32);
     f_.v44 = 0;
-    v50 = 0;
+    f_.v50 = 0;
     f_.v48 = 0;
     f_.v45 = a3;
     f_.v46 = a4;

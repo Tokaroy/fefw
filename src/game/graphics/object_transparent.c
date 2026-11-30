@@ -10,7 +10,7 @@ extern __int64 GameData_21c9758;
 extern __int64 fw_memory_g_heap_manager_ptr;
 extern int GameData_2221120;
 _QWORD* ObjectTransparent_Destructor(_QWORD* result);
-__int64 GameRoutine_654050(_QWORD);
+__int64 GameRoutine_654050(_QWORD, _QWORD);
 __int64 GameRoutine_66b000(_QWORD, _QWORD);
 __int64 GameRoutine_66b160(_QWORD);
 __int64 GameRoutine_f38900(__int64, __int64);
@@ -179,7 +179,6 @@ __attribute__((swiftcall)) void
 collision_671400_alt1(PSEUDO_X8, float32x4_t* result, float32x4_t*,
                       __int64) __asm__("collision_671400");
 __int64 GameRoutine_14a0820_alt1(_QWORD*) __asm__("GameRoutine_14a0820");
-__int64 GameRoutine_2b0_alt1() __asm__("GameRoutine_2b0");
 __int64 fw_world_JobContext_Drain_alt1(unsigned int*) __asm__(
     "fw_world_JobContext_Drain");
 __int64
@@ -223,10 +222,14 @@ float game_graphics_ObjectTransparent_ObjectTransparent(__int64 a1)
   __int64 v7;
   float result;
   int v9;
-  __int64 v10;
-  __int64 v11;
-  _QWORD v12[4];
-  _QWORD* v13;
+  struct {
+    __int64 v10;
+    __int64 v11;
+  } v10_;
+  struct {
+    _QWORD v12[4];
+    _QWORD* v13;
+  } v12_;
 
   if (*(_QWORD*)GameData_212c7d8[0] == 0) {
     *(_QWORD*)GameData_212c7d8[0] = a1;
@@ -268,45 +271,45 @@ float game_graphics_ObjectTransparent_ObjectTransparent(__int64 a1)
   v3[8] = 0;
   *(_QWORD*)(a1 + 24) = v3 + 4;
   *(_QWORD*)(a1 + 32) = v3;
-  v13 = v12;
+  v12_.v13 = v12_.v12;
   *v3 = v4 + 2;
   v3[1] = 0;
-  v12[0] = GameData_1ff4658;
-  v12[1] = a1;
-  GameRoutine_654050(v12);
-  if (v13 == v12) {
+  v12_.v12[0] = GameData_1ff4658;
+  v12_.v12[1] = a1;
+  GameRoutine_654050(v12_.v12, v3 + 4);
+  if (v12_.v13 == v12_.v12) {
     v5 = 32;
   }
   else {
-    if (v13 == nullptr) {
+    if (v12_.v13 == nullptr) {
       goto LABEL_8;
     }
     v5 = 40;
   }
-  (*(void (**)(__int64))(*v13 + v5))((__int64)v13);
+  (*(void (**)(__int64))(*v12_.v13 + v5))((__int64)v12_.v13);
 LABEL_8:
   v6 = *(_QWORD*)(a1 + 24);
   v7 = *(_QWORD*)(a1 + 32);
-  v10 = v6;
-  v11 = v7;
+  v10_.v10 = v6;
+  v10_.v11 = v7;
   if (v7 != 0) {
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v7 + 16), 1u,
                               memory_order_relaxed);
-    v12[0] = v6;
-    v12[1] = v7;
+    v12_.v12[0] = v6;
+    v12_.v12[1] = v7;
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v7 + 16), 1u,
                               memory_order_relaxed);
-    GameRoutine_66b160(v12);
+    GameRoutine_66b160(v12_.v12);
     std___1___shared_weak_count___release_weak(v7);
   }
   else {
-    v12[0] = v6;
-    v12[1] = 0;
-    GameRoutine_66b160(v12);
+    v12_.v12[0] = v6;
+    v12_.v12[1] = 0;
+    GameRoutine_66b160(v12_.v12);
   }
-  GameRoutine_66b000(&GameData_21c9680, &v10);
-  if (v11 != 0) {
-    std___1___shared_weak_count___release_weak(v11);
+  GameRoutine_66b000(&GameData_21c9680, &v10_.v10);
+  if (v10_.v11 != 0) {
+    std___1___shared_weak_count___release_weak(v10_.v11);
   }
   result = *(float*)(a1 + 8);
   v9 = *(_DWORD*)(a1 + 12);
@@ -1790,8 +1793,10 @@ void game_graphics_ObjectTransparent_Run(float32x4_t* a1, char a2)
   char v117;
   __int64 v118;
   float32x4_t v119;
-  __int128 v120;
-  __int64* v121;
+  struct {
+    __int128 v120;
+    __int64* v121;
+  } v120_;
   unsigned __int32* v122;
   struct {
     __int64 v123;
@@ -2020,11 +2025,11 @@ LABEL_56:
   v118 = GameData_212e368[0] + 16;
   do {
     if (LANES128(*(v40)).n128_u64[1] - LANES128(*(v40)).n128_u64[0] >= 0x121) {
-      LOWORD(v120) = 0;
-      *(_QWORD*)((char*)&v120 + 4) = 0;
-      v121 = nullptr;
+      LOWORD(v120_.v120) = 0;
+      *(_QWORD*)((char*)&v120_.v120 + 4) = 0;
+      v120_.v121 = nullptr;
       LODWORD(v122) = 0;
-      nn_os_InitializeMutex_alt1((__int64)&v120, false, 0);
+      nn_os_InitializeMutex_alt1((__int64)&v120_.v120, false, 0);
       fw_world_JobContext_Drain_alt1(*j);
       v43 = *j;
       v44 = j;
@@ -2066,7 +2071,7 @@ LABEL_56:
       v55[4] = (__int64 (**)(void))a1;
       v133_.v137 = v55;
       *v55 = GameData_1ff46d8;
-      v55[1] = (__int64 (**)(void))&v120;
+      v55[1] = (__int64 (**)(void))&v120_.v120;
       v55[2] = (__int64 (**)(void))&v126_.v126;
       v55[3] = (__int64 (**)(void))v40;
       fw_world_SwapCallables_alt1(&v133_.v133, v52 + 4);
@@ -2080,7 +2085,7 @@ LABEL_56:
         LABEL_78:
           fw_world_JobQueue_Submit_alt1(*((_QWORD*)v43 + 2), v54);
           fw_world_JobContext_Wait_alt1((__int64)*j, v54);
-          nn_os_FinalizeMutex_alt1((__int64)&v120);
+          nn_os_FinalizeMutex_alt1((__int64)&v120_.v120);
           goto LABEL_58;
         }
         v56 = 5;
@@ -2104,7 +2109,7 @@ LABEL_56:
       *((_BYTE*)((char*)0x40LL) + (_QWORD)v60) = 0;
       *((_BYTE*)((_UNKNOWN*)0x44LL) + (_QWORD)v60) = 0;
       GameRoutine_14a0820_alt1(v60);
-      GameRoutine_2b0_alt1();
+      GameRoutine_2b0(GameData_212c848[0], GameData_212c838, &GameData_1f50948);
       __cxa_guard_release_alt1((__int64)GameData_212c840);
     }
     v57 = *(_QWORD**)(*GameData_212c838 + 32);
@@ -2295,7 +2300,8 @@ LABEL_56:
           *((_BYTE*)((char*)0x40LL) + (_QWORD)v114) = 0;
           *((_BYTE*)((_UNKNOWN*)0x44LL) + (_QWORD)v114) = 0;
           GameRoutine_14a0820_alt1(v114);
-          GameRoutine_2b0_alt1();
+          GameRoutine_2b0(GameData_212c848[0], GameData_212c838,
+                          &GameData_1f50948);
           __cxa_guard_release_alt1((__int64)GameData_212c840);
         }
         v93 = *(_QWORD**)(*GameData_212c838 + 32);
@@ -2321,9 +2327,9 @@ LABEL_56:
 LABEL_123:
   v96 = *j;
   v97 = (__int64 (**)(void))&v3[3 * (int)v19];
-  *(_QWORD*)&v120 = &v126_.v126;
-  *((_QWORD*)&v120 + 1) = a1;
-  v121 = &v123_.v123;
+  *(_QWORD*)&v120_.v120 = &v126_.v126;
+  *((_QWORD*)&v120_.v120 + 1) = a1;
+  v120_.v121 = &v123_.v123;
   v122 = &v129_.v129;
   fw_world_JobContext_Drain_alt1(v96);
   v98 = *j;
@@ -2360,7 +2366,7 @@ LABEL_123:
   *((_DWORD*)v106 + 4) = v103;
   v133_.v133 = GameData_1ff4758;
   v133_.v134 = v97;
-  v133_.v135 = &v120;
+  v133_.v135 = &v120_.v120;
   v133_.v137 = &v133_.v133;
   fw_world_SwapCallables_alt1(&v133_.v133, v106 + 4);
   if (v133_.v137 == &v133_.v133) {

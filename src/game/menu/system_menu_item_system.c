@@ -52,8 +52,10 @@ __int64 SystemMenuItem_System_Unknown25(__int64 a1)
   __int64 v24;
   bool v25;
   __int64 v26;
-  __int64 v27;
-  _QWORD v28[2];
+  struct {
+    __int64 v27;
+    _QWORD v28[2];
+  } v27_;
 
   v1 = *(unsigned __int8*)(a1 + 82);
   result = 1;
@@ -61,14 +63,14 @@ __int64 SystemMenuItem_System_Unknown25(__int64 a1)
     return result;
   }
   v4 = *(_QWORD*)(a1 + 8);
-  v27 = a1;
-  LODWORD(v28[0]) = 1;
+  v27_.v27 = a1;
+  LODWORD(v27_.v28[0]) = 1;
   v5 = *(_QWORD*)(v4 + 152);
-  *(_QWORD*)((char*)v28 + 4) = 0;
+  *(_QWORD*)((char*)v27_.v28 + 4) = 0;
   if (v5 != 0) {
     v4 = v5;
   }
-  v6 = GameRoutine_16eb960(v4, &v27);
+  v6 = GameRoutine_16eb960(v4, &v27_.v27);
   v7 = (_QWORD*)fw_memory_g_heap_manager_ptr;
   v8 = fw_memory_HeapManager_Allocate(*(_QWORD*)fw_memory_g_heap_manager_ptr,
                                       160, 16, 0);
@@ -123,11 +125,11 @@ __int64 SystemMenuItem_System_Unknown25(__int64 a1)
   *(_BYTE*)(v11 + 144) = 0;
   *(_QWORD*)v11 = game_menu_anonymous_SystemMenuItem_Restart_vtable;
   *(_QWORD*)(v11 + 8) = 0;
-  v28[0] = &GameData_1ad2a61;
-  v27 = game_HashString(&GameData_1ad2a61);
+  v27_.v28[0] = &GameData_1ad2a61;
+  v27_.v27 = game_HashString(&GameData_1ad2a61);
   if (game_GameModeData_instance_ == 0 ||
       (v13 = game_GameVariableTable_Find(
-           *(_QWORD*)(game_GameModeData_instance_ + 48), &v27)) == 0 ||
+           *(_QWORD*)(game_GameModeData_instance_ + 48), &v27_.v27)) == 0 ||
       *(_DWORD*)(v13 + 32) == 0) {
     v14 = game_GameModeData_instance_;
     if (game_GameModeData_instance_ == 0) {

@@ -1200,8 +1200,8 @@ __int64 llvm_libcxx_21_libcxx_include___vector_1938d60(__int64 a1,
         if (LANES64(v12[3]).n64_u8[0] == 1) {
           v13 = *(_QWORD*)(a1 + 208);
           v14 = vaddq_f32(
-              vmlaq_n_f32(
-                  vmlaq_lane_f32(
+              vfmaq_n_f32(
+                  vfmaq_lane_f32(
                       vmulq_n_f32(*a2,
                                   COERCE_FLOAT(LANES64(v12[10]).n64_u64[0])),
                       a2[1], v12[10], 1),

@@ -6,7 +6,6 @@ __attribute__((swiftcall)) void GameRoutine_1560070(PSEUDO_X8, _QWORD, _QWORD);
 __int64 BasicMenuItem_16e5110(_QWORD, _QWORD);
 __int64 BasicMenuItem_16e5340(_QWORD, _QWORD);
 __int64 GameRoutine_1553220(_QWORD);
-__int64 GameRoutine_162b5f0(_QWORD, _QWORD);
 __int64 GameRoutine_16dbb80(__int64*);
 __int64 GameRoutine_16dc3e0(__int64);
 __int64 GameRoutine_16df380(_QWORD);
@@ -51,7 +50,6 @@ extern __int64 GameData_21c6840;
 extern __int64 GameData_21c6850;
 extern __int64 GameData_21c6860;
 extern __int64 fw_memory_g_heap_manager_ptr;
-extern __int64 game_gameui_MenuAnimator_instance_;
 extern __int64* GameData_21319e8[10];
 extern char GameData_21c67a8;
 extern char GameData_21c67e8;
@@ -69,13 +67,10 @@ _QWORD* BasicMenuCursor_16ddbe0(_QWORD* result);
 __int64 BasicMenuCursor_16ddf80(_QWORD* a1);
 __int64 BasicMenuCursor_16de1f0_alt1(_DWORD* a1, int a2,
                                      int a3) __asm__("BasicMenuCursor_16de1f0");
-__int64
-BasicMenuCursor_16de600_alt1(__int64 result) __asm__("BasicMenuCursor_16de600");
 __int64 BasicMenuCursor_16df5e0(__int64 a1);
 __int64 BasicMenuCursor_16e0520(__int64 a1);
 _QWORD* BasicMenuCursor_16e0c00(_QWORD* result, __int64 a2);
 __int64 BasicMenuCursor_16e0e00(_QWORD* a1);
-__int64 BasicMenuCursor_16e14a0(_QWORD* a1);
 __attribute__((swiftcall)) void LayoutAccessor_1560070(PSEUDO_X8, __int64*,
                                                        const char*);
 __int64 BasicMenuItem_16e5110_alt1(__int64,
@@ -1140,51 +1135,6 @@ __int64 BasicMenuCursor_16e0e00(_QWORD* a1)
     return v10;
   }
   return result;
-}
-
-__int64 BasicMenuCursor_16e14a0(_QWORD* a1)
-{
-  __int64 v3;
-  __int64 v4;
-  __int64 i;
-  __int64 v6;
-  bool v7;
-  _BOOL4 v8;
-
-  if (((*(__int64 (**)(_QWORD*))(*a1 + 472LL))(a1) & 1) != 0) {
-    return 0;
-  }
-  v3 = a1[74];
-  v4 = a1[75];
-  if (v3 != v4) {
-    for (i = v3 + 8;; i += 8) {
-      v6 = *(_QWORD*)(i - 8);
-      v7 = v6 == -1 || game_gameui_MenuAnimator_instance_ == 0;
-      if (v7) {
-        v8 = false;
-      }
-      else {
-        v8 = v6 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 272) ||
-             v6 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 504) ||
-             v6 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 736) ||
-             v6 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 968) ||
-             v6 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 1200) ||
-             v6 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 1432) ||
-             v6 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 1664) ||
-             v6 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 1896) ||
-             v6 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 2128) ||
-             v6 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 2360);
-        if (v8) {
-          return !v8;
-        }
-      }
-      v7 = i == v4;
-      if (v7) {
-        return !v8;
-      }
-    }
-  }
-  return 1;
 }
 
 #pragma GCC visibility pop

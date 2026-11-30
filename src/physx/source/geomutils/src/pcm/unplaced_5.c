@@ -353,33 +353,33 @@ bool physx_source_geomutils_src_pcm_4dce40(
           .n64_u64[0];
   LANES64(v31).n64_u64[0] =
       LANES64_OF(
-          vmls_f32(
+          vfms_f32(
               vmul_f32(v29, COERCE_AS(float32x2_t, LANES128(v26).n128_u64[0])),
-              COERCE_AS(float32x2_t, LANES128(v17).n128_u64[0]),
               COERCE_AS(float32x2_t,
-                        LANES128_OF(vextq_s8(v26, v26, 8u)).n128_u64[0])))
+                        LANES128_OF(vextq_s8(v26, v26, 8u)).n128_u64[0]),
+              COERCE_AS(float32x2_t, LANES128(v17).n128_u64[0])))
           .n64_u64[0];
   LANES64(v32).n64_u64[0] =
       LANES64_OF(
-          vmls_f32(
+          vfms_f32(
               vmul_f32(
                   COERCE_AS(float32x2_t, LANES128(v17).n128_u64[0]),
                   COERCE_AS(float32x2_t,
                             LANES128_OF(vextq_s8(v26, v26, 4u)).n128_u64[0])),
-              v30, COERCE_AS(float32x2_t, LANES128(v26).n128_u64[0])))
+              COERCE_AS(float32x2_t, LANES128(v26).n128_u64[0]), v30))
           .n64_u64[0];
   v33 = vmulq_f32(v24, v26);
   LANES128(v33).n128_u64[0] = LANES128_OF(vpaddq_f32(v33, v33)).n128_u64[0];
   LANES128(v34).n128_u64[0] = LANES64_OF(vext_s8(v32, v31, 4u)).n64_u64[0];
   LANES128(v34).n128_u64[1] = LANES64(v32).n64_u32[0];
-  v35 = vmlaq_laneq_f32(v28, v34, v15, 3);
+  v35 = vfmaq_laneq_f32(v28, v34, v15, 3);
   v36 = vaddq_f32(v25, vmulq_laneq_f32(v18, v15, 3));
   LANES128(v35).n128_u64[1] = LANES128_OF(vextq_s8(v35, v35, 8u)).n128_u32[0];
   LANES128(v34).n128_u64[0] =
       LANES64_OF(
           vext_s8(COERCE_AS(int8x8_t, LANES128(v17).n128_u64[0]), v27, 4u))
           .n64_u64[0];
-  v37 = vmlaq_n_f32(
+  v37 = vfmaq_n_f32(
       v35, v24,
       LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v33).n128_u64[0]),
                            COERCE_AS(float32x2_t, LANES128(v33).n128_u64[0])))
@@ -388,10 +388,10 @@ bool physx_source_geomutils_src_pcm_4dce40(
   v41 = vaddq_f32(v37, v37);
   LANES64(v38).n64_u64[0] =
       LANES64_OF(
-          vmls_f32(
+          vfms_f32(
               vmul_f32(COERCE_AS(float32x2_t, LANES128(v18).n128_u64[0]), v27),
-              COERCE_AS(float32x2_t, LANES128(v17).n128_u64[0]),
-              COERCE_AS(float32x2_t, LANES128(v24).n128_u64[0])))
+              COERCE_AS(float32x2_t, LANES128(v24).n128_u64[0]),
+              COERCE_AS(float32x2_t, LANES128(v17).n128_u64[0])))
           .n64_u64[0];
   LANES64(v39).n64_u64[0] =
       LANES64_OF(
@@ -402,13 +402,13 @@ bool physx_source_geomutils_src_pcm_4dce40(
   LANES128(v41).n128_u32[3] = 0;
   LANES128(v37).n128_u64[0] =
       LANES64_OF(
-          vmls_f32(
+          vfms_f32(
               vmul_f32(vext_s8(COERCE_AS(int8x8_t, LANES128(v18).n128_u64[0]),
                                COERCE_AS(int8x8_t, LANES128(v24).n128_u64[0]),
                                4u),
                        COERCE_AS(float32x2_t, LANES128(v17).n128_u64[0])),
-              COERCE_AS(float32x2_t, LANES128(v34).n128_u64[0]),
-              COERCE_AS(float32x2_t, LANES128(v18).n128_u64[0])))
+              COERCE_AS(float32x2_t, LANES128(v18).n128_u64[0]),
+              COERCE_AS(float32x2_t, LANES128(v34).n128_u64[0])))
           .n64_u64[0];
   LANES128(v18).n128_u32[3] = 0;
   v42 = vabdq_f32(v41, *(float32x4_t*)(v21 + 16));
@@ -1474,30 +1474,30 @@ __int64 physx_source_geomutils_src_pcm_4f70c0(__int64 a1, double a2,
           .n64_u64[0];
   LANES64(v18).n64_u64[0] =
       LANES64_OF(
-          vmls_f32(
+          vfms_f32(
               vmul_f32(v15, COERCE_AS(float32x2_t, LANES128(v14).n128_u64[0])),
-              COERCE_AS(float32x2_t, LANES128(*(a6)).n128_u64[0]),
               COERCE_AS(float32x2_t,
-                        LANES128_OF(vextq_s8(v14, v14, 8u)).n128_u64[0])))
+                        LANES128_OF(vextq_s8(v14, v14, 8u)).n128_u64[0]),
+              COERCE_AS(float32x2_t, LANES128(*(a6)).n128_u64[0])))
           .n64_u64[0];
   LANES64(v19).n64_u64[0] =
       LANES64_OF(
-          vmls_f32(
+          vfms_f32(
               vmul_f32(
                   COERCE_AS(float32x2_t, LANES128(*(a6)).n128_u64[0]),
                   COERCE_AS(float32x2_t,
                             LANES128_OF(vextq_s8(v14, v14, 4u)).n128_u64[0])),
-              v17, COERCE_AS(float32x2_t, LANES128(v14).n128_u64[0])))
+              COERCE_AS(float32x2_t, LANES128(v14).n128_u64[0]), v17))
           .n64_u64[0];
   v20 = vmulq_f32(v13, v14);
   LANES128(v20).n128_u64[0] = LANES128_OF(vpaddq_f32(v20, v20)).n128_u64[0];
   LANES128(v21).n128_u64[0] = LANES64_OF(vext_s8(v19, v18, 4u)).n64_u64[0];
   LANES128(v21).n128_u64[1] = LANES64(v19).n64_u32[0];
-  v22 = vmlsq_laneq_f32(v16, v21, *a6, 3);
+  v22 = vfmsq_laneq_f32(v16, v21, *a6, 3);
   LANES128(v22).n128_u64[1] = LANES128_OF(vextq_s8(v22, v22, 8u)).n128_u32[0];
   LANES128(v22).n128_u64[0] =
       LANES128_OF(
-          vmlaq_n_f32(
+          vfmaq_n_f32(
               v22, v13,
               LANES64_OF(
                   vpadd_f32(COERCE_AS(float32x2_t, LANES128(v20).n128_u64[0]),
@@ -1545,13 +1545,13 @@ __int64 physx_source_geomutils_src_pcm_4f70c0(__int64 a1, double a2,
         LANES64_OF(vneg_f32(vdup_lane_s32(
                        COERCE_AS(int32x2_t, LANES128(v9).n128_u64[0]), 1)))
             .n64_u32[0];
-    v30 = vmlaq_n_f32(v27, v29, v25);
+    v30 = vfmaq_n_f32(v27, v29, v25);
     LANES128(v30).n128_u64[1] = LANES128_OF(vextq_s8(v30, v30, 8u)).n128_u32[0];
     LANES128(v30).n128_u32[0] =
         LANES64_OF(vadd_f32(COERCE_AS(float32x2_t, LANES128(v30).n128_u64[0]),
                             COERCE_AS(float32x2_t, 0xBF800000BF800000LL)))
             .n64_u32[0];
-    v31 = vmlsq_lane_f32(v11, v30, a3, 0);
+    v31 = vfmsq_lane_f32(v11, v30, a3, 0);
     LANES128(v31).n128_u64[1] = LANES128_OF(vextq_s8(v31, v31, 8u)).n128_u32[0];
     *v28 = v30;
     v28[1] = v31;

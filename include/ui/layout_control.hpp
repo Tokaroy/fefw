@@ -27,9 +27,11 @@ public:
       : T(std::forward<Args>(args)...) {}
   };
 
+  // Each control has one call site, so link time optimization always inlined
+  // the allocation and the constructor chain behind it.
   template <class T, class... Args>
-  static std::shared_ptr<T> Create(Args&&... args) {
-    return std::allocate_shared<CreateHelper<T>>(
+  [[gnu::always_inline]] static std::shared_ptr<T> Create(Args&&... args) {
+    [[clang::always_inline]] return std::allocate_shared<CreateHelper<T>>(
       LayoutAllocator<CreateHelper<T>>(), std::forward<Args>(args)...);
   }
 

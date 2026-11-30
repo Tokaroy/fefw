@@ -115,17 +115,15 @@ __int64 game_gmap_anonymous_EnterMenuItem_ACall_closure1_Invoke(__int64 a1)
     __int64 v34;
     __int64 v35;
     __int64 v36;
-  } v27_;
-  struct {
     _BYTE v37[13];
     char gap133_[3];
     __int64 v38;
-  } v37_;
+  } v27_;
 
   v1 = *(_QWORD*)(a1 + 8);
-  v37_.v38 = 0;
+  v27_.v38 = 0;
   v27_.v36 = 0;
-  memset(v37_.v37, 0, sizeof(v37_.v37));
+  memset(v27_.v37, 0, sizeof(v27_.v37));
   v2 = *(const char**)(v1 + 88);
   v27_.v27[0] = 0;
   v27_.v27[1] = 0;

@@ -44,8 +44,6 @@ __int64 nn_fs_QuerySaveDataTotalSize_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_fs_SaveDataFilter_Make_plt_85b3d0(_QWORD, _QWORD, _QWORD, _QWORD,
                                              _QWORD, _QWORD);
 __int64 nn_fs__1019e0(_QWORD);
-__int64 nn_fs__119020();
-__int64 nn_fs__119040();
 __int64 nn_fs_detail_Allocate_plt(_QWORD);
 __int64 nn_fs_detail_CreateBcatSaveData_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_fs_detail_CreateCacheStorage_plt(_QWORD, _QWORD, _QWORD, _QWORD,
@@ -99,7 +97,6 @@ __int64 nn_os_FinalizeReaderWriterLock_plt(_QWORD);
 __int64 nn_os_GetSystemTick_plt(_QWORD);
 __int64 nn_os_InitializeReaderWriterLock_plt(_QWORD);
 __int64 nn_os_ReleaseWriteLock_plt(_QWORD);
-__int64 nn_os_SdkAllocateTlsSlot_plt(_QWORD, _QWORD);
 __int64 nn_os_SdkMutexType_Lock_plt(_QWORD);
 __int64 nn_os_SdkMutexType_Unlock_plt(_QWORD);
 __int64 std___1___shared_weak_count___release_weak_plt(_QWORD);
@@ -114,10 +111,7 @@ extern __int64 SdkData_e86db8;
 extern __int64 SdkData_e86dc0;
 extern __int64 SdkData_e86e10;
 extern __int64 SdkData_e86e18;
-extern __int64 SdkData_eafa60;
-extern __int64 SdkData_eafa68;
 extern int SdkData_eafa2c;
-extern int SdkData_eafa58;
 void __attribute__((noreturn)) nn_fs_dc4f0(const char*);
 void fs_path_based_file_data_cache_api_1304d0();
 __int64 nn_fs_1021a0(_QWORD* a1);
@@ -135,7 +129,6 @@ bool nn_fs_10d5d0(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
                   __int64 a6, __int64 a7, __int64 a8, __int64 a9);
 void __attribute__((noreturn)) nn_fs_10de70();
 __int64 nn_fs_118da0(__int64 a1);
-__int64 nn_fs_1190f0();
 __int64 nn_fs_11cc60(__int64 a1, _QWORD* a2, __int64 a3, __int64 a4,
                      __int64 a5);
 _QWORD* nn_fs_121050(_QWORD* result);
@@ -187,7 +180,6 @@ __int64 nn_fs_4640c0(_QWORD* a1, __int64 a2, __int64 a3, __int64 a4,
                      __int64 a5);
 extern _UNKNOWN* SdkData_e4c300;
 extern __int64 SdkData_e86e20;
-__int64 SdkRoutine_acfa0(unsigned int*);
 
 __int64 nn_fs_1021a0(_QWORD* a1)
 {
@@ -681,24 +673,6 @@ __int64 nn_fs_118da0(__int64 a1)
       __udf(0);
     }
   }
-  return result;
-}
-
-__int64 nn_fs_1190f0()
-{
-  __int64 result;
-  int v1;
-
-  v1 = nn_os_SdkAllocateTlsSlot_plt(&SdkData_eafa58, 0);
-  if (v1 != 0) {
-    nn_diag_detail_AbortImpl_plt_858db0(&v1);
-    __udf(0);
-  }
-  result = fw_rtld_RegisterCrtDestructor((__int64)SdkRoutine_acfa0,
-                                         (__int64)&SdkData_eafa58,
-                                         (__int64)&SdkData_e4c300);
-  SdkData_eafa60 = (__int64)nn_fs__119020;
-  SdkData_eafa68 = (__int64)nn_fs__119040;
   return result;
 }
 

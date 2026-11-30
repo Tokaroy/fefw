@@ -381,24 +381,26 @@ __int64 game_menu_UnitTroopListMenu_SortAndFilter_lambda0_Invoke(__int64 a1,
   _BYTE* v50;
   __int64* v51;
   _BYTE v52[4];
-  __int64 v53;
-  _QWORD* v54;
-  __int64* v55;
+  struct {
+    __int64 v53;
+    _QWORD* v54;
+    __int64* v55;
+  } v53_;
   __int64 v56;
   _QWORD* v57;
 
   v3 = *(_QWORD*)(a1 + 8);
   v4 = *a2;
   v5 = *a3;
-  v55 = &v56;
+  v53_.v55 = &v56;
   v56 = v5;
   v57 = v4;
-  v53 = v3;
-  v54 = &v57;
+  v53_.v53 = v3;
+  v53_.v54 = &v57;
   if (GameData_2263c40 != 0) {
     v52[0] = GameData_2263c40 == 2;
     v50 = v52;
-    v51 = &v53;
+    v51 = &v53_.v53;
     v48[0] = &v49;
     v48[1] = &v57;
     v48[2] = &v56;
@@ -462,7 +464,7 @@ __int64 game_menu_UnitTroopListMenu_SortAndFilter_lambda0_Invoke(__int64 a1,
     case 4:
       v30 = v4[11];
       v23 = v52;
-      v24 = &v53;
+      v24 = &v53_.v53;
       v31 = *(_DWORD*)(v30 + 504) +
             10000 * (unsigned int)*(unsigned __int8*)(v30 + 498);
       v22 = *(_DWORD*)(*(_QWORD*)(v5 + 88) + 504LL) +
@@ -473,7 +475,7 @@ __int64 game_menu_UnitTroopListMenu_SortAndFilter_lambda0_Invoke(__int64 a1,
       v20 = UnitTroopListMenu_1792860_alt1(v4[11]);
       v22 = (unsigned int)UnitTroopListMenu_1792860_alt1(*(_QWORD*)(v5 + 88));
       v23 = v52;
-      v24 = &v53;
+      v24 = &v53_.v53;
       goto LABEL_73;
     case 6:
       GameRoutine_1792940(v47, v4[11]);
@@ -645,19 +647,19 @@ __int64 game_menu_UnitTroopListMenu_SortAndFilter_lambda0_Invoke(__int64 a1,
       v17 = UnitTroopListMenu_1792760_alt1(v23, v24, v31, v22);
       break;
     default:
-      v17 = UnitTroopListMenu_17923f0_alt1(&v53);
+      v17 = UnitTroopListMenu_17923f0_alt1(&v53_.v53);
       goto LABEL_75;
     }
     goto LABEL_75;
   }
   v10 = (*(__int64 (**)(_QWORD*))(*v4 + 464LL))(v4);
-  v16 = (*(__int64 (**)(__int64))(*(_QWORD*)*v55 + 464LL))(*v55);
+  v16 = (*(__int64 (**)(__int64))(*(_QWORD*)*v53_.v55 + 464LL))(*v53_.v55);
   if (((*(__int64 (**)(__int64))(*(_QWORD*)v3 + 1312LL))(v3) & 1) != 0) {
-    v10 |= (*(__int64 (**)(_QWORD))(*(_QWORD*)*v54 + 576LL))(*v54);
-    v16 |= (*(__int64 (**)(__int64))(*(_QWORD*)*v55 + 576LL))(*v55);
+    v10 |= (*(__int64 (**)(_QWORD))(*(_QWORD*)*v53_.v54 + 576LL))(*v53_.v54);
+    v16 |= (*(__int64 (**)(__int64))(*(_QWORD*)*v53_.v55 + 576LL))(*v53_.v55);
   }
   if (((v10 ^ v16) & 1) == 0) {
-    v17 = GameRoutine_15b75f0(*v54, *v55);
+    v17 = GameRoutine_15b75f0(*v53_.v54, *v53_.v55);
   LABEL_75:
     LOBYTE(v10) = v17;
   }

@@ -103,13 +103,13 @@ float game_map_anonymous_ProcMapSeqTargetSelect_UpdateFocus_closure_Invoke(
     **(_DWORD**)(a1 + 24) = a2[9];
     **(_DWORD**)(a1 + 32) = a2[10];
     v3 = **(_DWORD**)(a1 + 32);
-    v4 = (float)(v3 + 2 * **(_DWORD**)(a1 + 16)) * 2.5;
-    v5 = (float)(v3 + 2 * **(_DWORD**)(a1 + 24)) * 2.5;
+    v4 = (float)(v3 + 2 * **(int**)(a1 + 16)) * 2.5;
+    v5 = (float)(v3 + 2 * **(int**)(a1 + 24)) * 2.5;
     if (GameData_21ca2e8 != 0) {
-      v10 = (float)(v3 + 2 * **(_DWORD**)(a1 + 24)) * 2.5;
+      v10 = (float)(v3 + 2 * **(int**)(a1 + 24)) * 2.5;
       v6 = a1;
       v7 = Height_7c4d10(*(_QWORD*)(GameData_21ca2e8 + 61456),
-                         (float)(v3 + 2 * **(_DWORD**)(a1 + 16)) * 2.5, v10);
+                         (float)(v3 + 2 * **(int**)(a1 + 16)) * 2.5, v10);
       v5 = v10;
       a1 = v6;
     }
@@ -617,7 +617,10 @@ __int64 ProcMapSeqTargetSelect_78ece0(__int64 a1, long double a2)
   __int64 v13;
   __int64 v14;
   __int64 v15;
-  __int64 v17;
+  struct {
+    __int64 v17;
+    char gap8_[4];
+  } v17_;
   _BYTE v18[200];
 
   v3 = GameData_212cff0[0];
@@ -628,7 +631,7 @@ __int64 ProcMapSeqTargetSelect_78ece0(__int64 a1, long double a2)
         *(_QWORD*)(a1 + 22936) - *(_QWORD*)(a1 + 22928) < 0x11u;
     GameRoutine_78e5d0(a1, a2);
     snd_Fade_Fade_10c830(v18, 0.0);
-    snd_play_ff2d0((void*)(&v17), "SE_SYS_Cursor_Target",
+    snd_play_ff2d0((void*)(&v17_.v17), "SE_SYS_Cursor_Target",
                    "SE_SYS_Cursor_Target", v18, 0, 65537, 0, 0.0, 1.0);
     snd_Fade_Destroy_Fade(v18);
     return 1;

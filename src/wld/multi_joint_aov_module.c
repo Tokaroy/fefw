@@ -1011,19 +1011,19 @@ __int64 MultiJointAOVModule_Unknown6(__int64 result)
           v29 = *(float32x4_t*)(v28 + 16);
           v30 = *(float32x4_t*)(v28 + 32);
           v31 = *(float32x4_t*)(v28 + 48);
-          v32 = vmlaq_n_f32(
-              vmlaq_lane_f32(
+          v32 = vfmaq_n_f32(
+              vfmaq_lane_f32(
                   vmulq_n_f32(*(float32x4_t*)v28, LANES128(v23).n128_f32[0]),
                   v29, COERCE_AS(float32x2_t, LANES128(v23).n128_u64[0]), 1),
               v30, *(float*)&v26);
-          v33 = vmlaq_n_f32(
-              vmlaq_lane_f32(
+          v33 = vfmaq_n_f32(
+              vfmaq_lane_f32(
                   vmulq_n_f32(*(float32x4_t*)v28,
                               LANES128(v44.val[0]).n128_f32[0]),
                   v29, COERCE_AS(float32x2_t, LANES128(v44.val[0]).n128_u64[0]),
                   1),
               v30, LANES128(v45.val[0]).n128_f32[0]);
-          v45.val[0] = vmlaq_lane_f32(
+          v45.val[0] = vfmaq_lane_f32(
               vmulq_n_f32(*(float32x4_t*)v28, LANES128(v45.val[1]).n128_f32[0]),
               v29, COERCE_AS(float32x2_t, LANES128(v45.val[1]).n128_u64[0]), 1);
           v45.val[1] =
@@ -1031,10 +1031,10 @@ __int64 MultiJointAOVModule_Unknown6(__int64 result)
           v27[1] = v32;
           v27[2] = v33;
           v27[3] =
-              vmlaq_n_f32(v45.val[0], v30, LANES128(v46.val[0]).n128_f32[0]);
+              vfmaq_n_f32(v45.val[0], v30, LANES128(v46.val[0]).n128_f32[0]);
           v27[4] = vaddq_f32(
-              vmlaq_laneq_f32(
-                  vmlaq_lane_f32(
+              vfmaq_laneq_f32(
+                  vfmaq_lane_f32(
                       v45.val[1], v29,
                       COERCE_AS(float32x2_t, LANES128(v44.val[1]).n128_u64[0]),
                       1),

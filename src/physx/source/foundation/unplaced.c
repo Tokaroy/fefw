@@ -57,7 +57,6 @@ void physx_source_foundation_55b330(__int64 a1)
 {
   int v1;
   __int64 v2;
-  __int64 v3;
 
   *(_DWORD*)(a1 + 152) = 0;
   *(_QWORD*)a1 = &GameData_1f8a4c0;
@@ -68,11 +67,8 @@ void physx_source_foundation_55b330(__int64 a1)
       *(_BYTE*)(a1 + 136) = 0;
     }
     else if (v2 != 0) {
-      v3 = a1;
-      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
-          *(_QWORD*)(GameData_21a3678 + 24) + 24LL))(
-          (void*)(GameData_21a3678 + 24), GameData_21a3678 + 24);
-      a1 = v3;
+      (*(void (**)(__int64, __int64))(*(_QWORD*)(GameData_21a3678 + 24) +
+                                      24LL))(GameData_21a3678 + 24, v2);
     }
   }
   GameRoutine_651250(a1);
@@ -91,8 +87,8 @@ __int64 physx_source_foundation_55b3c0(__int64 result)
       *(_BYTE*)(result + 136) = 0;
     }
     else if (v2 != 0) {
-      return (*(__int64 (**)(__int64))(*(_QWORD*)(GameData_21a3678 + 24) +
-                                       24LL))(GameData_21a3678 + 24);
+      return (*(__int64 (**)(__int64, __int64))(
+          *(_QWORD*)(GameData_21a3678 + 24) + 24LL))(GameData_21a3678 + 24, v2);
     }
   }
   return result;

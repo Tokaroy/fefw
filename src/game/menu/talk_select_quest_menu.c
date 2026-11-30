@@ -206,37 +206,39 @@ __int64 game_menu_TalkSelectQuestMenu_CreateBindNoChoice_lambda0_Invoke(
   __int64 v5;
   __int64 v6;
   __int64 v7;
-  _BYTE v8[32];
-  _BYTE* v9;
+  struct {
+    _BYTE v8[32];
+    _BYTE* v9;
+  } v8_;
   _BYTE v10[4];
 
   v3 = *a3;
-  v9 = nullptr;
+  v8_.v9 = nullptr;
   v4 = *a2;
   if (v3[9] == 3) {
     v3[9] = 4;
     v10[0] = 1;
     if ((*(_BYTE*)(*(_QWORD*)v3 + 161LL) & 4) != 0) {
-      GameSubquestData_1267be0(v3, result + 8, v8, v10);
+      GameSubquestData_1267be0(v3, result + 8, v8_.v8, v10);
     }
     else {
       v5 = result;
       v6 = fw_memory_HeapManager_Allocate(
           *(_QWORD*)fw_memory_g_heap_manager_ptr, 288, 16, 0);
-      GameSubquestData_1267cf0(v6, v3, v5 + 8, v8, v10);
+      GameSubquestData_1267cf0(v6, v3, v5 + 8, v8_.v8, v10);
       ProcInst_657850(v6, GameData_2130b30, "ProcReward", 1, v4);
     }
-    result = (__int64)v9;
-    if (v9 == v8) {
+    result = (__int64)v8_.v9;
+    if (v8_.v9 == v8_.v8) {
       v7 = 32;
     }
     else {
-      if (v9 == nullptr) {
+      if (v8_.v9 == nullptr) {
         return result;
       }
       v7 = 40;
     }
-    return (*(__int64 (**)(void*))(*(_QWORD*)v9 + v7))((void*)v9);
+    return (*(__int64 (**)(void*))(*(_QWORD*)v8_.v9 + v7))((void*)v8_.v9);
   }
   return result;
 }

@@ -794,7 +794,7 @@ __int64 RelianceSelectMenu_Unknown84(__int64 a1)
   __int64* v12;
   __int64 v13;
   __int64 v14;
-  struct __attribute__((packed)) {
+  struct __attribute__((packed, aligned(8))) {
     _QWORD v15[2];
     char v16;
     char gap17_[3];

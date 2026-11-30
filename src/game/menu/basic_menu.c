@@ -2,19 +2,18 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_16e3a80(_QWORD);
+__int64 GameRoutine_16e3a80(__int64 result, __int64* a2, __int64 a3,
+                            __int64 a4, char a5);
 __int64 GameRoutine_6e5a40(_QWORD, _QWORD, _QWORD);
 __int64 _ZN4game4menu9BasicMenu13Unknown16dea40Ebbb(__int64 result, char,
                                                     unsigned __int8,
                                                     unsigned __int8);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
 extern __int64 GameData_2131c30[52];
-extern __int64 game_gameui_MenuAnimator_instance_;
 extern __int64* GameData_212d638[10];
 __int64 BasicMenu_16dd8b0(__int64 a1, int a2, int a3);
 __int64 BasicMenu_16df280(__int64 a1, __int64 a2, unsigned __int8 a3,
                           unsigned __int8 a4, char a5);
-__int64 BasicMenu_16e17e0(_QWORD* a1);
 __int64 BasicMenu_16e1e50(__int64 a1, __int64 a2);
 __int64 BasicMenu_16e2280(__int64 a1, int a2, char a3, char a4);
 __int64 BasicMenu_16e2460(_QWORD* a1, char a2, char a3);
@@ -34,7 +33,6 @@ extern __int64 game_ProcFadeView_instance_;
 void __attribute__((noreturn)) GameRoutine_60a210();
 void __attribute__((noreturn)) GameRoutine_60a310();
 void __attribute__((noreturn)) GameRoutine_9c2e00();
-__int64 BasicMenu_16dc800_alt1(__int64 a1) __asm__("BasicMenu_16dc800");
 __int64 BasicMenu_16dd280(_QWORD* a1);
 __int64 BasicMenu_16e1f40_alt1(__int64 result, __int64 a2,
                                __int64 a3) __asm__("BasicMenu_16e1f40");
@@ -78,7 +76,6 @@ __int64 BasicMenu_16dea40(__int64 result, char a2, unsigned __int8 a3,
 __int64 BasicMenu_16df7a0(__int64 result);
 __int64 game_menu_BasicMenu_StickRCall(__int64 a1);
 __int64 BasicMenu_16e1a00(unsigned __int64* a1);
-__int64 memcpy_alt1(__int64, __int64, unsigned __int64) __asm__("memcpy");
 void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
 void BasicMenu_16dc800(__int64 a1);
@@ -1508,7 +1505,8 @@ __int64 game_menu_BasicMenu_StickRCall(__int64 a1)
             }
             if (v20 == &v32_.v32) {
               *(_QWORD*)(v10 + 128) = v10 + 96;
-              ((void (*)(__int64 (***)(void)))(*v20)[3])(v20);
+              ((void (*)(__int64 (***)(void), __int64))(*v20)[3])(v20,
+                                                                  v10 + 96);
             }
             else {
               *(_QWORD*)(v10 + 128) =
@@ -1612,51 +1610,6 @@ __int64 game_menu_BasicMenu_StickRCall(__int64 a1)
   return result;
 }
 
-__int64 BasicMenu_16e17e0(_QWORD* a1)
-{
-  __int64 v3;
-  __int64 v4;
-  __int64 i;
-  __int64 v6;
-  bool v7;
-  _BOOL4 v8;
-
-  if (((*(__int64 (**)(_QWORD*))(*a1 + 472LL))(a1) & 1) != 0) {
-    return 0;
-  }
-  v3 = a1[74];
-  v4 = a1[75];
-  if (v3 != v4) {
-    for (i = v3 + 8;; i += 8) {
-      v6 = *(_QWORD*)(i - 8);
-      v7 = v6 == -1 || game_gameui_MenuAnimator_instance_ == 0;
-      if (v7) {
-        v8 = false;
-      }
-      else {
-        v8 = v6 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 272) ||
-             v6 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 504) ||
-             v6 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 736) ||
-             v6 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 968) ||
-             v6 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 1200) ||
-             v6 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 1432) ||
-             v6 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 1664) ||
-             v6 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 1896) ||
-             v6 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 2128) ||
-             v6 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 2360);
-        if (v8) {
-          return !v8;
-        }
-      }
-      v7 = i == v4;
-      if (v7) {
-        return !v8;
-      }
-    }
-  }
-  return 1;
-}
-
 __int64 BasicMenu_16e1a00(unsigned __int64* a1)
 {
   __int64 v2;
@@ -1733,8 +1686,10 @@ __int64 BasicMenu_16e1e50(__int64 a1, __int64 a2)
   __int64 v4;
   __int64 v5;
   __int64 v6;
-  _BYTE v7[32];
-  _BYTE* v8;
+  struct {
+    _BYTE v7[32];
+    _BYTE* v8;
+  } v7_;
 
   result = *(_QWORD*)(a2 + 32);
   if (result == 0) {
@@ -1746,30 +1701,32 @@ __int64 BasicMenu_16e1e50(__int64 a1, __int64 a2)
     return result;
   }
   if (result == a2) {
-    v8 = v7;
-    (*(void (**)(__int64, _BYTE*))(*(_QWORD*)result + 24LL))(result, v7);
+    v7_.v8 = v7_.v7;
+    (*(void (**)(__int64, _BYTE*))(*(_QWORD*)result + 24LL))(result, v7_.v7);
     if (v5 == v4) {
       goto LABEL_6;
     }
     goto LABEL_5;
   }
-  v8 = (_BYTE*)(*(__int64 (**)(__int64))(*(_QWORD*)result + 16LL))(result);
+  v7_.v8 = (_BYTE*)(*(__int64 (**)(__int64))(*(_QWORD*)result + 16LL))(result);
   if (v5 != v4) {
   LABEL_5:
-    GameRoutine_16e3a80(v5);
+    GameRoutine_16e3a80(v5, (__int64*)v4, (__int64)v7_.v7,
+                        (2 * __clz((unsigned __int64)((v4 - v5) >> 3))) ^ 0x7E,
+                        1);
   }
 LABEL_6:
-  result = (__int64)v8;
-  if (v8 == v7) {
+  result = (__int64)v7_.v8;
+  if (v7_.v8 == v7_.v7) {
     v6 = 32;
   }
   else {
-    if (v8 == nullptr) {
+    if (v7_.v8 == nullptr) {
       return result;
     }
     v6 = 40;
   }
-  return (*(__int64 (**)(void*))(*(_QWORD*)v8 + v6))((void*)v8);
+  return (*(__int64 (**)(void*))(*(_QWORD*)v7_.v8 + v6))((void*)v7_.v8);
 }
 
 void BasicMenu_16e1f40(_QWORD* a1, __int64 a2, __int64 a3)

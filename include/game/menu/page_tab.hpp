@@ -18,6 +18,9 @@ class Picture;
 
 namespace game::menu {
 
+// Rows of the default, current and third animation of a tab per style.
+[[gnu::visibility("hidden")]] extern const char* const kTabAnimations[][3];
+
 // Page tabs switched with the shoulder buttons, with their arrow parts.
 class PageTab {
 public:

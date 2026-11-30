@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 BasicMenuCursor_16e0c00(_QWORD, _QWORD);
-__int64 CmdBtlSkillMenuItem_Unknown71(void);
+__int64 CmdBtlSkillMenuItem_Unknown71(__int64 a1);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 extern __int64 (*game_map_anonymous_CmdBtlSkillMenuItem_vtable[])();
 extern __int64 GameData_21c99b0;
@@ -66,7 +66,7 @@ __int64 SkillMenuItem_15bfb50(__int64 a1, int* a2)
                                             8LL * (v6 & 0xFFF)) +
                                  249LL) &
                        1;
-  *(_BYTE*)(v4 + 90) = CmdBtlSkillMenuItem_Unknown71() & 1;
+  *(_BYTE*)(v4 + 90) = CmdBtlSkillMenuItem_Unknown71(v4) & 1;
   v7 = *(_DWORD**)(a1 + 16);
   v8 = (*v7)++;
   *(_DWORD*)(v4 + 40) = v8;

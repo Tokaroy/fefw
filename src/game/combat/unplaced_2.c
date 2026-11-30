@@ -1784,8 +1784,8 @@ LABEL_144:
       v170 = *(float*)(*(_QWORD*)(v167 + 11792) + 44LL) * *(float*)(v167 + 32);
       (void)*(volatile __int64*)(*(_QWORD*)(v169 + 80) + 8);
       v171 = *(float32x4_t**)(*(_QWORD*)(v169 + 88) + 8LL);
-      v172 = vmlaq_laneq_f32(
-          vmlaq_lane_f32(
+      v172 = vfmaq_laneq_f32(
+          vfmaq_lane_f32(
               vmulq_n_f32(v171[27],
                           COERCE_FLOAT(*(_OWORD*)LANES64(v161[8]).n64_u64)),
               v171[28], v161[8], 1),
@@ -1816,8 +1816,8 @@ LABEL_144:
             *(float*)(*(_QWORD*)(v179 + 11792) + 44LL) * *(float*)(v179 + 32);
         (void)*(volatile __int64*)(*(_QWORD*)(v180 + 80) + 8);
         v182 = *(float32x4_t**)(*(_QWORD*)(v180 + 88) + 8LL);
-        v183 = vmlaq_laneq_f32(
-            vmlaq_lane_f32(
+        v183 = vfmaq_laneq_f32(
+            vfmaq_lane_f32(
                 vmulq_n_f32(v182[27],
                             COERCE_FLOAT(*(_OWORD*)LANES64(v178[8]).n64_u64)),
                 v182[28], v178[8], 1),
@@ -1852,8 +1852,8 @@ LABEL_144:
             *(float*)(*(_QWORD*)(v189 + 11792) + 44LL) * *(float*)(v189 + 32);
         (void)*(volatile __int64*)(*(_QWORD*)(v190 + 80) + 8);
         v192 = *(float32x4_t**)(*(_QWORD*)(v190 + 88) + 8LL);
-        v193 = vmlaq_laneq_f32(
-            vmlaq_lane_f32(
+        v193 = vfmaq_laneq_f32(
+            vfmaq_lane_f32(
                 vmulq_n_f32(v192[27],
                             COERCE_FLOAT(*(_OWORD*)LANES64(v188[8]).n64_u64)),
                 v192[28], v188[8], 1),
@@ -1929,8 +1929,8 @@ LABEL_144:
       v241 = *(float*)(*(_QWORD*)(v238 + 11792) + 44LL) * *(float*)(v238 + 32);
       (void)*(volatile __int64*)(*(_QWORD*)(v240 + 80) + 8);
       v242 = *(float32x4_t**)(*(_QWORD*)(v240 + 88) + 8LL);
-      v243 = vmlaq_laneq_f32(
-          vmlaq_lane_f32(
+      v243 = vfmaq_laneq_f32(
+          vfmaq_lane_f32(
               vmulq_n_f32(v242[27],
                           COERCE_FLOAT(*(_OWORD*)LANES64(v232[8]).n64_u64)),
               v242[28], v232[8], 1),
@@ -1961,8 +1961,8 @@ LABEL_144:
             *(float*)(*(_QWORD*)(v250 + 11792) + 44LL) * *(float*)(v250 + 32);
         (void)*(volatile __int64*)(*(_QWORD*)(v251 + 80) + 8);
         v253 = *(float32x4_t**)(*(_QWORD*)(v251 + 88) + 8LL);
-        v254 = vmlaq_laneq_f32(
-            vmlaq_lane_f32(
+        v254 = vfmaq_laneq_f32(
+            vfmaq_lane_f32(
                 vmulq_n_f32(v253[27],
                             COERCE_FLOAT(*(_OWORD*)LANES64(v249[8]).n64_u64)),
                 v253[28], v249[8], 1),
@@ -1997,8 +1997,8 @@ LABEL_144:
             *(float*)(*(_QWORD*)(v260 + 11792) + 44LL) * *(float*)(v260 + 32);
         (void)*(volatile __int64*)(*(_QWORD*)(v261 + 80) + 8);
         v263 = *(float32x4_t**)(*(_QWORD*)(v261 + 88) + 8LL);
-        v264 = vmlaq_laneq_f32(
-            vmlaq_lane_f32(
+        v264 = vfmaq_laneq_f32(
+            vfmaq_lane_f32(
                 vmulq_n_f32(v263[27],
                             COERCE_FLOAT(*(_OWORD*)LANES64(v259[8]).n64_u64)),
                 v263[28], v259[8], 1),
@@ -2078,8 +2078,8 @@ LABEL_144:
       v99 = *(float*)(*(_QWORD*)(v96 + 11792) + 44LL) * *(float*)(v96 + 32);
       (void)*(volatile __int64*)(*(_QWORD*)(v98 + 80) + 8);
       v100 = *(float32x4_t**)(*(_QWORD*)(v98 + 88) + 8LL);
-      v101 = vmlaq_laneq_f32(
-          vmlaq_lane_f32(
+      v101 = vfmaq_laneq_f32(
+          vfmaq_lane_f32(
               vmulq_n_f32(v100[27],
                           COERCE_FLOAT(*(_OWORD*)LANES64(v90[8]).n64_u64)),
               v100[28], v90[8], 1),
@@ -2110,8 +2110,8 @@ LABEL_144:
               *(float*)(*(_QWORD*)(v108 + 11792) + 44LL) * *(float*)(v108 + 32);
           (void)*(volatile __int64*)(*(_QWORD*)(v109 + 80) + 8);
           v111 = *(float32x4_t**)(*(_QWORD*)(v109 + 88) + 8LL);
-          v112 = vmlaq_laneq_f32(
-              vmlaq_lane_f32(
+          v112 = vfmaq_laneq_f32(
+              vfmaq_lane_f32(
                   vmulq_n_f32(v111[27],
                               COERCE_FLOAT(*(_OWORD*)LANES64(v107[8]).n64_u64)),
                   v111[28], v107[8], 1),
@@ -2141,8 +2141,8 @@ LABEL_144:
                      *(float*)(v118 + 32);
               (void)*(volatile __int64*)(*(_QWORD*)(v119 + 80) + 8);
               v121 = *(float32x4_t**)(*(_QWORD*)(v119 + 88) + 8LL);
-              v122 = vmlaq_laneq_f32(
-                  vmlaq_lane_f32(
+              v122 = vfmaq_laneq_f32(
+                  vfmaq_lane_f32(
                       vmulq_n_f32(
                           v121[27],
                           COERCE_FLOAT(*(_OWORD*)LANES64(v117[8]).n64_u64)),
@@ -2226,8 +2226,8 @@ LABEL_144:
     v208 = *(float*)(*(_QWORD*)(v205 + 11792) + 44LL) * *(float*)(v205 + 32);
     (void)*(volatile __int64*)(*(_QWORD*)(v207 + 80) + 8);
     v209 = *(float32x4_t**)(*(_QWORD*)(v207 + 88) + 8LL);
-    v210 = vmlaq_laneq_f32(
-        vmlaq_lane_f32(
+    v210 = vfmaq_laneq_f32(
+        vfmaq_lane_f32(
             vmulq_n_f32(v209[27],
                         COERCE_FLOAT(*(_OWORD*)LANES64(v199[8]).n64_u64)),
             v209[28], v199[8], 1),
@@ -2256,8 +2256,8 @@ LABEL_144:
             *(float*)(*(_QWORD*)(v216 + 11792) + 44LL) * *(float*)(v216 + 32);
         (void)*(volatile __int64*)(*(_QWORD*)(v217 + 80) + 8);
         v219 = *(float32x4_t**)(*(_QWORD*)(v217 + 88) + 8LL);
-        v220 = vmlaq_laneq_f32(
-            vmlaq_lane_f32(
+        v220 = vfmaq_laneq_f32(
+            vfmaq_lane_f32(
                 vmulq_n_f32(v219[27],
                             COERCE_FLOAT(*(_OWORD*)LANES64(v215[8]).n64_u64)),
                 v219[28], v215[8], 1),
@@ -2287,8 +2287,8 @@ LABEL_144:
                    *(float*)(v226 + 32);
             (void)*(volatile __int64*)(*(_QWORD*)(v227 + 80) + 8);
             v229 = *(float32x4_t**)(*(_QWORD*)(v227 + 88) + 8LL);
-            v230 = vmlaq_laneq_f32(
-                vmlaq_lane_f32(
+            v230 = vfmaq_laneq_f32(
+                vfmaq_lane_f32(
                     vmulq_n_f32(
                         v229[27],
                         COERCE_FLOAT(*(_OWORD*)LANES64(v225[8]).n64_u64)),
@@ -2373,8 +2373,8 @@ LABEL_144:
   v134 = *(float*)(*(_QWORD*)(v131 + 11792) + 44LL) * *(float*)(v131 + 32);
   (void)*(volatile __int64*)(*(_QWORD*)(v133 + 80) + 8);
   v135 = *(float32x4_t**)(*(_QWORD*)(v133 + 88) + 8LL);
-  v136 = vmlaq_laneq_f32(
-      vmlaq_lane_f32(
+  v136 = vfmaq_laneq_f32(
+      vfmaq_lane_f32(
           vmulq_n_f32(v135[27],
                       COERCE_FLOAT(*(_OWORD*)LANES64(v125[8]).n64_u64)),
           v135[28], v125[8], 1),
@@ -2406,8 +2406,8 @@ LABEL_144:
     v145 = *(float*)(*(_QWORD*)(v143 + 11792) + 44LL) * *(float*)(v143 + 32);
     (void)*(volatile __int64*)(*(_QWORD*)(v144 + 80) + 8);
     v146 = *(float32x4_t**)(*(_QWORD*)(v144 + 88) + 8LL);
-    v147 = vmlaq_laneq_f32(
-        vmlaq_lane_f32(
+    v147 = vfmaq_laneq_f32(
+        vfmaq_lane_f32(
             vmulq_n_f32(v146[27],
                         COERCE_FLOAT(*(_OWORD*)LANES64(v142[8]).n64_u64)),
             v146[28], v142[8], 1),
@@ -2436,8 +2436,8 @@ LABEL_144:
             *(float*)(*(_QWORD*)(v153 + 11792) + 44LL) * *(float*)(v153 + 32);
         (void)*(volatile __int64*)(*(_QWORD*)(v154 + 80) + 8);
         v156 = *(float32x4_t**)(*(_QWORD*)(v154 + 88) + 8LL);
-        v157 = vmlaq_laneq_f32(
-            vmlaq_lane_f32(
+        v157 = vfmaq_laneq_f32(
+            vfmaq_lane_f32(
                 vmulq_n_f32(v156[27],
                             COERCE_FLOAT(*(_OWORD*)LANES64(v152[8]).n64_u64)),
                 v156[28], v152[8], 1),
