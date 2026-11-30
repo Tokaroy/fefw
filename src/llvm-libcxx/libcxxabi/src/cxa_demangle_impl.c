@@ -427,34 +427,29 @@ __int64 __cxa_demangle(__int64 a1, __int64 a2, unsigned __int64* a3, int* a4)
     _QWORD* v50;
     _QWORD* v51;
     __int64* v52;
-  } v48_;
-  _QWORD v53[32];
-  __int64 v54[3];
-  _QWORD v55[32];
-  __int64 v56[3];
-  _QWORD v57[8];
-  __int64 v58[3];
-  _QWORD v59[4];
-  struct {
+    _QWORD v53[32];
+    __int64 v54[3];
+    _QWORD v55[32];
+    __int64 v56[3];
+    _QWORD v57[8];
+    __int64 v58[3];
+    _QWORD v59[4];
     _QWORD* v60;
     _QWORD* v61;
     __int16* v62;
-  } v60_;
-  _QWORD v63[4];
-  struct {
+    _QWORD v63[4];
     __int16 v64;
     char v65;
     char gap859_[5];
     __int64 v66;
     __int64 v67;
     int v68;
-  } v64_;
-  struct {
+    char gap804_[12];
     __int64 v69;
     __int64 v70;
     char gap912_[4080];
     __int64* v71;
-  } v69_;
+  } v48_;
 
   if (a1 == 0 || a2 != 0 && a3 == nullptr) {
     v7 = 0;
@@ -466,34 +461,34 @@ __int64 __cxa_demangle(__int64 a1, __int64 a2, unsigned __int64* a3, int* a4)
   v9 = strlen_plt_alt1((const char*)a1);
   v48_.v48 = (unsigned __int8*)a1;
   v48_.v49 = (unsigned __int8*)(a1 + v9);
-  v48_.v52 = v54;
-  memset(v53, 0, sizeof(v53));
-  v48_.v50 = v53;
-  v48_.v51 = v53;
-  v54[0] = (__int64)v55;
-  memset(v55, 0, sizeof(v55));
-  v54[1] = (__int64)v55;
-  v54[2] = (__int64)v56;
-  v56[2] = (__int64)v58;
-  v56[0] = (__int64)v57;
-  v58[2] = (__int64)&v60_.v60;
-  v56[1] = (__int64)v57;
-  memset(v57, 0, sizeof(v57));
-  v58[0] = (__int64)v59;
-  v60_.v62 = &v64_.v64;
-  v58[1] = (__int64)v59;
-  memset(v59, 0, sizeof(v59));
-  v60_.v60 = v63;
-  v60_.v61 = v63;
-  v64_.v64 = 1;
-  memset(v63, 0, sizeof(v63));
-  v64_.v65 = 0;
-  v64_.v67 = 0;
-  v64_.v68 = 0;
-  v69_.v69 = 0;
-  v69_.v70 = 0;
-  v69_.v71 = &v69_.v69;
-  v64_.v66 = -1;
+  v48_.v52 = v48_.v54;
+  memset(v48_.v53, 0, sizeof(v48_.v53));
+  v48_.v50 = v48_.v53;
+  v48_.v51 = v48_.v53;
+  v48_.v54[0] = (__int64)v48_.v55;
+  memset(v48_.v55, 0, sizeof(v48_.v55));
+  v48_.v54[1] = (__int64)v48_.v55;
+  v48_.v54[2] = (__int64)v48_.v56;
+  v48_.v56[2] = (__int64)v48_.v58;
+  v48_.v56[0] = (__int64)v48_.v57;
+  v48_.v58[2] = (__int64)&v48_.v60;
+  v48_.v56[1] = (__int64)v48_.v57;
+  memset(v48_.v57, 0, sizeof(v48_.v57));
+  v48_.v58[0] = (__int64)v48_.v59;
+  v48_.v62 = &v48_.v64;
+  v48_.v58[1] = (__int64)v48_.v59;
+  memset(v48_.v59, 0, sizeof(v48_.v59));
+  v48_.v60 = v48_.v63;
+  v48_.v61 = v48_.v63;
+  v48_.v64 = 1;
+  memset(v48_.v63, 0, sizeof(v48_.v63));
+  v48_.v65 = 0;
+  v48_.v67 = 0;
+  v48_.v68 = 0;
+  v48_.v69 = 0;
+  v48_.v70 = 0;
+  v48_.v71 = &v48_.v69;
+  v48_.v66 = -1;
   if (v9 >= 2) {
     if (*(_WORD*)a1 == 23135) {
       v16 = 2;
@@ -589,10 +584,10 @@ __int64 __cxa_demangle(__int64 a1, __int64 a2, unsigned __int64* a3, int* a4)
         goto LABEL_22;
       }
       if (*v48_.v48 == 46) {
-        v26 = v69_.v71;
-        v27 = v69_.v71[1];
+        v26 = v48_.v71;
+        v27 = v48_.v71[1];
         if ((unsigned __int64)(v27 - 4032) <= 0xFFFFFFFFFFFFF00FLL) {
-          v40 = v69_.v71;
+          v40 = v48_.v71;
           v41 = v48_.v49 - v48_.v48;
           v28 = (__int64*)malloc_plt_alt1(0x1000u);
           if (v28 == nullptr) {
@@ -601,7 +596,7 @@ __int64 __cxa_demangle(__int64 a1, __int64 a2, unsigned __int64* a3, int* a4)
           v25 = v41;
           v27 = 0;
           v26 = v28;
-          v69_.v71 = v28;
+          v48_.v71 = v28;
           *v28 = (__int64)v40;
           v28[1] = 0;
         }
@@ -631,7 +626,7 @@ __int64 __cxa_demangle(__int64 a1, __int64 a2, unsigned __int64* a3, int* a4)
         v42_.v42 = SdkData_e82998;
         v42_.v43 = a2;
         v42_.v47 = 1;
-        if (v60_.v60 != v60_.v61) {
+        if (v48_.v60 != v48_.v61) {
           SdkRoutine_84c1f0_alt1((__int64)"libc++abi: ");
         }
         (*(void (**)(__int64, __int64 (***)(void)))(*(_QWORD*)v14 + 64LL))(
@@ -690,11 +685,11 @@ LABEL_39:
     *a4 = v13;
   }
 LABEL_41:
-  for (i = (__int64**)v69_.v71; v69_.v71 != nullptr; i = (__int64**)v69_.v71) {
+  for (i = (__int64**)v48_.v71; v48_.v71 != nullptr; i = (__int64**)v48_.v71) {
     while (1) {
       v22 = *i;
-      v69_.v71 = *i;
-      if (i != (__int64**)&v69_.v69) {
+      v48_.v71 = *i;
+      if (i != (__int64**)&v48_.v69) {
         break;
       }
       i = (__int64**)v22;
@@ -705,22 +700,22 @@ LABEL_41:
     free_plt_alt1((__int64)i);
   }
 LABEL_46:
-  v69_.v69 = 0;
-  v69_.v70 = 0;
-  v69_.v71 = &v69_.v69;
-  if (v60_.v60 != v63) {
-    free_plt_alt1((__int64)v60_.v60);
+  v48_.v69 = 0;
+  v48_.v70 = 0;
+  v48_.v71 = &v48_.v69;
+  if (v48_.v60 != v48_.v63) {
+    free_plt_alt1((__int64)v48_.v60);
   }
-  if ((_QWORD*)v58[0] != v59) {
-    free_plt_alt1(v58[0]);
+  if ((_QWORD*)v48_.v58[0] != v48_.v59) {
+    free_plt_alt1(v48_.v58[0]);
   }
-  if ((_QWORD*)v56[0] != v57) {
-    free_plt_alt1(v56[0]);
+  if ((_QWORD*)v48_.v56[0] != v48_.v57) {
+    free_plt_alt1(v48_.v56[0]);
   }
-  if ((_QWORD*)v54[0] != v55) {
-    free_plt_alt1(v54[0]);
+  if ((_QWORD*)v48_.v54[0] != v48_.v55) {
+    free_plt_alt1(v48_.v54[0]);
   }
-  if (v48_.v50 != v53) {
+  if (v48_.v50 != v48_.v53) {
     free_plt_alt1((__int64)v48_.v50);
   }
   return v7;

@@ -100,8 +100,10 @@ __int64 nandroid_extractors_mp4_4f4780(__int64* a1, __int64* a2)
   __int64 v20;
   __int64 v21;
   __int64 v22;
-  __int64 v24;
-  __int64 v25;
+  struct {
+    __int64 v24;
+    __int64 v25;
+  } v24_;
   __int64 v26;
   unsigned __int64 v27;
   _QWORD* v28;
@@ -136,8 +138,8 @@ __int64 nandroid_extractors_mp4_4f4780(__int64* a1, __int64* a2)
   v11 = v10 + v3;
   v12 = a2[4];
   v13 = a2[5];
-  v24 = v10;
-  v25 = v10 + v3;
+  v24_.v24 = v10;
+  v24_.v25 = v10 + v3;
   v26 = 0;
   v27 = v10 + 80 * v9;
   v14 = *a2;
@@ -170,9 +172,9 @@ __int64 nandroid_extractors_mp4_4f4780(__int64* a1, __int64* a2)
   *(_DWORD*)(v11 + 72) = *((_DWORD*)a2 + 18);
   *(_DWORD*)(v11 + 75) = *(_DWORD*)((char*)a2 + 75);
   v26 = v11 + 80;
-  nandroid_extractors_mp4_4f4940_alt1(a1, &v24);
+  nandroid_extractors_mp4_4f4940_alt1(a1, &v24_.v24);
   v20 = a1[1];
-  v21 = v25;
+  v21 = v24_.v25;
   while (1) {
     v22 = v26;
     if (v21 == v26) {
@@ -185,8 +187,8 @@ __int64 nandroid_extractors_mp4_4f4780(__int64* a1, __int64* a2)
     }
     nandroid_extractors_mp4_4f4ab0_alt1(v22 - 64, *(_QWORD*)(v22 - 56));
   }
-  if (v24 != 0) {
-    SdkRoutine_857220(v24, v27 - v24);
+  if (v24_.v24 != 0) {
+    SdkRoutine_857220(v24_.v24, v27 - v24_.v24);
   }
   return v20;
 }

@@ -407,6 +407,7 @@ __int64 GameHr_f40b80(__int64 a1)
   struct __attribute__((packed, aligned(8))) {
     __int64 v16;
     __int64 v17;
+    char gap16_[148];
   } v16_;
 
   GameRoutine_10c830(&v16_.v16, 0.0f);

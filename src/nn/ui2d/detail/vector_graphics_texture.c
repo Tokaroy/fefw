@@ -128,8 +128,10 @@ __int64 VectorGraphicsTexture_Unknown4(__int64 a1, __int64 a2, __int64* a3)
     __int64 v12;
     __int64 v13;
   } v10_;
-  _QWORD v14[3];
-  _QWORD v15[5];
+  struct {
+    _QWORD v14[3];
+    _QWORD v15[5];
+  } v14_;
   struct {
     _QWORD v16[3];
     __int64* v17;
@@ -138,21 +140,21 @@ __int64 VectorGraphicsTexture_Unknown4(__int64 a1, __int64 a2, __int64* a3)
 
   v3 = *a3;
   v4 = a3[1];
-  memset(v15, 0, sizeof(v15));
-  memset(v14, 0, sizeof(v14));
+  memset(v14_.v15, 0, sizeof(v14_.v15));
+  memset(v14_.v14, 0, sizeof(v14_.v14));
   v16_.v16[0] = v3;
   v16_.v16[1] = v4;
   v16_.v16[2] = a3[2];
   v16_.v17 = nullptr;
   v16_.v18 = a3[4];
   if (*(_QWORD*)(a1 + 448) != 0) {
-    GameRoutine_5fc280_alt1((__int64)v14);
-    BYTE2(v14[0]) = 0;
-    WORD2(v14[0]) |= 0xEu;
-    GameRoutine_5fc260_alt1((__int64)v15);
+    GameRoutine_5fc280_alt1((__int64)v14_.v14);
+    BYTE2(v14_.v14[0]) = 0;
+    WORD2(v14_.v14[0]) |= 0xEu;
+    GameRoutine_5fc260_alt1((__int64)v14_.v15);
     v7 = *(_DWORD*)(a1 + 340);
-    v16_.v16[0] = v14;
-    LOBYTE(v15[0]) = v7;
+    v16_.v16[0] = v14_.v14;
+    LOBYTE(v14_.v15[0]) = v7;
   }
   v10_.v12 = 0;
   v10_.v13 = 0;

@@ -150,18 +150,20 @@ __int64 am_service_proxy_1d5aac(__int64 a1, __int64* a2, __int64 a3, __int64 a4)
 {
   __int64 v4;
   unsigned int v9;
-  __int64 v11;
-  __int64* v12;
+  struct {
+    __int64 v11;
+    __int64* v12;
+  } v11_;
   __int64 v13;
 
   v4 = *(_QWORD*)(a1 + 48);
   v13 = 0;
-  v11 = v4;
-  v12 = &v13;
-  am_service_proxy_1d5b50_alt1(&v11);
-  if (v12 != nullptr) {
-    v11 = *a2;
-    v9 = SdkRoutine_1d554c(a1 + 8, &v11, a3, a4, 310, &v13);
+  v11_.v11 = v4;
+  v11_.v12 = &v13;
+  am_service_proxy_1d5b50_alt1(&v11_.v11);
+  if (v11_.v12 != nullptr) {
+    v11_.v11 = *a2;
+    v9 = SdkRoutine_1d554c(a1 + 8, &v11_.v11, a3, a4, 310, &v13);
   }
   else {
     v9 = 5642;
@@ -221,18 +223,20 @@ __int64 am_service_proxy_1d6488(__int64 a1, __int64* a2, __int64 a3, __int64 a4)
 {
   __int64 v4;
   unsigned int v9;
-  __int64 v11;
-  __int64* v12;
+  struct {
+    __int64 v11;
+    __int64* v12;
+  } v11_;
   __int64 v13;
 
   v4 = *(_QWORD*)(a1 + 48);
   v13 = 0;
-  v11 = v4;
-  v12 = &v13;
-  am_service_proxy_1d652c_alt1(&v11);
-  if (v12 != nullptr) {
-    v11 = *a2;
-    v9 = SdkRoutine_1d554c(a1 + 8, &v11, a3, a4, 500, &v13);
+  v11_.v11 = v4;
+  v11_.v12 = &v13;
+  am_service_proxy_1d652c_alt1(&v11_.v11);
+  if (v11_.v12 != nullptr) {
+    v11_.v11 = *a2;
+    v9 = SdkRoutine_1d554c(a1 + 8, &v11_.v11, a3, a4, 500, &v13);
   }
   else {
     v9 = 5642;

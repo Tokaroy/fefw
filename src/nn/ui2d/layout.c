@@ -19,7 +19,6 @@ __int64 LayoutPaneFactory_5814d0(_QWORD, _QWORD);
 __int64 LayoutPaneFactory_59fb80(_QWORD, _QWORD);
 __int64 Layout_57d2e0(_QWORD, _QWORD);
 __int64 Pane_58f850(_QWORD);
-__int64 Pane_58f850_alt1(void) __asm__("Pane_58f850");
 __int64 VectorGraphicsTexture_5ad600(_QWORD, _QWORD);
 __int64 VectorGraphicsTexture_5ad670(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 __cxa_guard_acquire(_QWORD);
@@ -949,7 +948,7 @@ __int64 Layout_57c870(__int64 a1, __int64 a2)
 
   result = (*(__int64 (**)(__int64))(*(_QWORD*)a2 + 64LL))(a2);
   if (result != 0) {
-    result = Pane_58f850_alt1();
+    result = Pane_58f850(result);
     if (result != 0) {
       v4 = *(_QWORD*)(result + 8);
       if (v4 != 0 && (*(_BYTE*)(result + 552) & 4) == 0 &&

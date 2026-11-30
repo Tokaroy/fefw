@@ -187,8 +187,10 @@ __int64 physx_source_geomutils_src_41bf20(__int64 a1, int32x4_t* a2, __int64 a3,
     _QWORD v166[2];
     __int64 v167;
   } v166_;
-  _QWORD v168[3];
-  int v169;
+  struct {
+    _QWORD v168[3];
+    int v169;
+  } v168_;
   struct {
     __int64 v170;
     __int64 v171;
@@ -245,11 +247,12 @@ __int64 physx_source_geomutils_src_41bf20(__int64 a1, int32x4_t* a2, __int64 a3,
   while (1) {
     v162 = v12;
     LODWORD(v170_.v171) = 0;
-    v169 = v6;
-    v168[0] = LANES128(v11).n128_u64[0];
-    v168[1] = LANES128_OF(vzip2q_s32(v11, vuzp1q_s32(v11, v10))).n128_u64[0];
-    v168[2] = LANES128_OF(vextq_s8(v10, v10, 4u)).n128_u64[0];
-    physx_Gu_computeBoxAroundCapsule((float*)v168, (float*)&v181_.v181);
+    v168_.v169 = v6;
+    v168_.v168[0] = LANES128(v11).n128_u64[0];
+    v168_.v168[1] =
+        LANES128_OF(vzip2q_s32(v11, vuzp1q_s32(v11, v10))).n128_u64[0];
+    v168_.v168[2] = LANES128_OF(vextq_s8(v10, v10, 4u)).n128_u64[0];
+    physx_Gu_computeBoxAroundCapsule((float*)v168_.v168, (float*)&v181_.v181);
     v17 = *(_QWORD*)(a1 + 40);
     v18 = physx_Gu_computeVertexSpaceOBB(
         (__int64)v166_.v166, (__int64)&v181_.v181, (__int64)a2, v152);

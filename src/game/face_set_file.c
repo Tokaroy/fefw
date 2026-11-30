@@ -146,7 +146,7 @@ unsigned __int64 FaceSetFile_10acb20(unsigned __int64 result, _BYTE* a2)
     __int64 v119;
     unsigned __int64 v120;
     char* v121;
-    char gap136_[8];
+    __int64 v122;
     __int64 v123;
     unsigned __int64 v124;
     char* v125;
@@ -157,7 +157,6 @@ unsigned __int64 FaceSetFile_10acb20(unsigned __int64 result, _BYTE* a2)
     unsigned __int64 v130;
     _BYTE* v131;
   } f_;
-  __int64 v122;
   __int64 v129s[3];
   _QWORD* v132;
 
@@ -263,7 +262,7 @@ unsigned __int64 FaceSetFile_10acb20(unsigned __int64 result, _BYTE* a2)
                   f_.v119 = (__int64)a2;
                   f_.v120 = strlen(a2);
                   f_.v121 = v26;
-                  v122 = strlen(v26);
+                  f_.v122 = strlen(v26);
                   result = X8CALL_X0(
                       __int64, GameRoutine_109ea80((void*)v129s,
                                                    (__int64)&f_.v119, 2));
@@ -831,7 +830,7 @@ unsigned __int64 FaceSetFile_10acb20(unsigned __int64 result, _BYTE* a2)
                 }
                 f_.v120 = v84;
                 f_.v121 = v85;
-                v122 = strlen(v85);
+                f_.v122 = strlen(v85);
                 GameRoutine_109ea80((void*)v129s, (__int64)&f_.v119, 2);
                 f_.v129 = v129s[0];
                 f_.v130 = v129s[1];
@@ -897,7 +896,7 @@ unsigned __int64 FaceSetFile_10acb20(unsigned __int64 result, _BYTE* a2)
                   f_.v119 = (__int64)a2;
                   f_.v120 = strlen(a2);
                   f_.v121 = v103;
-                  v122 = strlen(v103);
+                  f_.v122 = strlen(v103);
                   result = X8CALL_X0(
                       __int64, GameRoutine_109ea80((void*)v129s,
                                                    (__int64)&f_.v119, 2));
@@ -928,7 +927,7 @@ unsigned __int64 FaceSetFile_10acb20(unsigned __int64 result, _BYTE* a2)
                   f_.v119 = (__int64)a2;
                   f_.v120 = strlen(a2);
                   f_.v121 = v106;
-                  v122 = strlen(v106);
+                  f_.v122 = strlen(v106);
                   result = X8CALL_X0(
                       __int64, GameRoutine_109ea80((void*)v129s,
                                                    (__int64)&f_.v119, 2));
@@ -959,7 +958,7 @@ unsigned __int64 FaceSetFile_10acb20(unsigned __int64 result, _BYTE* a2)
                   f_.v119 = (__int64)a2;
                   f_.v120 = strlen(a2);
                   f_.v121 = v109;
-                  v122 = strlen(v109);
+                  f_.v122 = strlen(v109);
                   result = X8CALL_X0(
                       __int64, GameRoutine_109ea80((void*)v129s,
                                                    (__int64)&f_.v119, 2));

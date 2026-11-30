@@ -88,7 +88,10 @@ __int64 musl_math_7b2bc0(long double* a1, long double a2)
   long double v50;
   long double v51;
   double v52[3];
-  double v53[5];
+  struct {
+    double v53[5];
+    char gap40_[24];
+  } v53_;
 
   v3 = HIWORD(*((_QWORD*)&a2 + 1));
   v4 = HIWORD(*((_QWORD*)&a2 + 1)) & 0x7FFFLL;
@@ -156,33 +159,33 @@ __int64 musl_math_7b2bc0(long double* a1, long double a2)
     *((_QWORD*)&v51 + 1) =
         *((_QWORD*)&a2 + 1) & 0xFFFFFFFFFFFFLL | 0x4016000000000000LL;
     v18 = SdkRoutine_854740();
-    v53[0] = (double)v18;
+    v53_.v53[0] = (double)v18;
     __floatsitf(v18);
     v19 = __subtf3_alt1(v51);
     v41 = SdkRoutine_854fd0(v19, *(long double*)&SdkData_bb11a0);
     v20 = SdkRoutine_854740();
-    v53[1] = (double)v20;
+    v53_.v53[1] = (double)v20;
     __floatsitf(v20);
     v21 = __subtf3_alt1(v41);
     v42 = SdkRoutine_854fd0(v21, *(long double*)&SdkData_bb11a0);
     v22 = SdkRoutine_854740();
-    v53[2] = (double)v22;
+    v53_.v53[2] = (double)v22;
     __floatsitf(v22);
     v23 = __subtf3_alt1(v42);
     v43 = SdkRoutine_854fd0(v23, *(long double*)&SdkData_bb11a0);
     v24 = SdkRoutine_854740();
-    v53[3] = (double)v24;
+    v53_.v53[3] = (double)v24;
     __floatsitf(v24);
     v25 = __subtf3_alt1(v43);
     SdkRoutine_854fd0(v25, *(long double*)&SdkData_bb11a0);
     v26 = __trunctfdf2();
     v29 = 4;
-    v53[4] = v26;
+    v53_.v53[4] = v26;
     do {
-      v30 = v53[v29--];
+      v30 = v53_.v53[v29--];
     } while (v30 == 0x0.0p+0);
-    v7 = __rem_pio2_large((__int64)v53, v52, (int)v4 - 16406, (int)v29 + 2, 3,
-                          v30);
+    v7 = __rem_pio2_large((__int64)v53_.v53, v52, (int)v4 - 16406, (int)v29 + 2,
+                          3, v30);
     v47 = __extenddftf2(v52[1]);
     v31 = __extenddftf2(v52[2]);
     v48 = __addtf3(v47, v31);

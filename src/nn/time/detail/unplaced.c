@@ -2,15 +2,13 @@
 
 #pragma GCC visibility push(hidden)
 
-struct PseudoSret {
-  _QWORD words[3];
-};
 __int64 memcpy_plt(_QWORD, _QWORD, _QWORD);
 __int64
     nn_time_ClockSnapshot_GetStandardUserSystemClockCalendarTime_plt(_QWORD);
 __int64 nn_time_GetElapsedSecondsBetween_plt(_QWORD, _QWORD, _QWORD);
 __int64 nn_time_detail_GetSfClockSnapshotPtr_plt_874e00(_QWORD);
-struct PseudoSret nn_time_GetStandardSteadyClockTimePoint_plt(_QWORD);
+__attribute__((swiftcall)) void
+    nn_time_GetStandardSteadyClockTimePoint_plt(PSEUDO_X8, _QWORD);
 __int64 nn_time_detail_5d84c0(__int64 a1, __int64 a2, __int64* a3);
 
 __int64 nn_time_detail_5d84c0(__int64 a1, __int64 a2, __int64* a3)
@@ -28,8 +26,7 @@ __int64 nn_time_detail_5d84c0(__int64 a1, __int64 a2, __int64* a3)
           0 &&
       *(_OWORD*)(a1 + 424) != 0) {
     v14 = 0;
-    *(struct PseudoSret*)(v13) =
-        nn_time_GetStandardSteadyClockTimePoint_plt(a2);
+    nn_time_GetStandardSteadyClockTimePoint_plt((void*)(v13), a2);
     if ((unsigned int)nn_time_GetElapsedSecondsBetween_plt(&v14, v13,
                                                            a1 + 416) == 0 &&
         v14 > 0) {

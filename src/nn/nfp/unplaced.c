@@ -150,26 +150,28 @@ __int64 nn_nfp_585040(__int64 a1, __int64* a2)
 {
   unsigned int v4;
   __int64 v5;
-  __int64 v7;
-  __int64* v8;
-  __int64 v9;
+  struct {
+    __int64 v7;
+    __int64* v8;
+    __int64 v9;
+  } v7_;
 
-  v9 = 0;
-  v7 = 0;
-  v8 = &v9;
-  nn_nfp_5850d0(&v7);
-  if (v8 == nullptr) {
+  v7_.v9 = 0;
+  v7_.v7 = 0;
+  v7_.v8 = &v7_.v9;
+  nn_nfp_5850d0(&v7_.v7);
+  if (v7_.v8 == nullptr) {
     v4 = 5642;
-    v5 = v9;
-    if (v9 == 0) {
+    v5 = v7_.v9;
+    if (v7_.v9 == 0) {
       return v4;
     }
     goto LABEL_3;
   }
-  v7 = *a2;
-  v4 = SdkRoutine_e3b70(a1 + 8, &v7, 0, &v9);
-  v5 = v9;
-  if (v9 != 0) {
+  v7_.v7 = *a2;
+  v4 = SdkRoutine_e3b70(a1 + 8, &v7_.v7, 0, &v7_.v9);
+  v5 = v7_.v9;
+  if (v7_.v9 != 0) {
   LABEL_3:
     (*(void (**)(__int64))(*(_QWORD*)v5 + 8LL))(v5);
   }

@@ -521,7 +521,10 @@ __int64 SdkHr_6641b0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   __int64 v6;
   __int64 result;
   int v12;
-  _BYTE v13[56];
+  struct {
+    _BYTE v13[56];
+    char gap56_[16];
+  } v13_;
 
   v6 = a4 + 4095;
   *(_BYTE*)(a1 + 256) = 0;
@@ -537,14 +540,14 @@ __int64 SdkHr_6641b0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
       return result;
     }
   }
-  SdkRoutine_65cf50((__int64)v13);
-  SdkRoutine_65cf40(v13, a2);
-  SdkRoutine_65cf70(v13, *(_QWORD*)(a1 + 264), v6 & 0xFFFFFFFFFFFFF000LL);
-  SdkRoutine_65d040(v13, a5);
+  SdkRoutine_65cf50((__int64)v13_.v13);
+  SdkRoutine_65cf40(v13_.v13, a2);
+  SdkRoutine_65cf70(v13_.v13, *(_QWORD*)(a1 + 264), v6 & 0xFFFFFFFFFFFFF000LL);
+  SdkRoutine_65d040(v13_.v13, a5);
   if (a6 != 0) {
-    (*(void (**)(_QWORD, _BYTE*))(a6 + 8))(*(_QWORD*)a6, v13);
+    (*(void (**)(_QWORD, _BYTE*))(a6 + 8))(*(_QWORD*)a6, v13_.v13);
   }
-  v12 = (unsigned __int8)SdkRoutine_65d0a0((_OWORD*)a1, (__int64)v13);
+  v12 = (unsigned __int8)SdkRoutine_65d0a0((_OWORD*)a1, (__int64)v13_.v13);
   result = v12 != 0;
   if (v12 != 0) {
     *(_DWORD*)(a1 + 16) |= 0x10000000u;

@@ -17,11 +17,11 @@ extern _DWORD GameData_1b0b9f0[4];
 extern _DWORD GameData_1b0ba00[7];
 extern _UNKNOWN** GameData_212bff8;
 extern _UNKNOWN** GameData_2134d10;
-void angelscript_angelscript_source_264300(
-    _OWORD*, int*, int,
-    long double (*)(long double, long double, long double, long double,
-                    long double, long double, long double, long double),
-    __int64, _QWORD*);
+void nn_atk_264300(_OWORD*, int*, int,
+                   long double (*)(long double, long double, long double,
+                                   long double, long double, long double,
+                                   long double, long double),
+                   __int64, _QWORD*);
 void nn_atk_2639a0(_OWORD*, int*, int,
                    long double (*)(long double, long double, long double,
                                    long double, long double, long double,
@@ -612,8 +612,7 @@ LABEL_78:
     goto LABEL_97;
   case 3:
   case 5:
-    angelscript_angelscript_source_264300(v106_.v107, v106_.v113, 4 * v70, v94,
-                                          (__int64)a5, a6),
+    nn_atk_264300(v106_.v107, v106_.v113, 4 * v70, v94, (__int64)a5, a6),
         v81 = COERCE_AS(__typeof__(v81),
                         PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
     v82 = v98;

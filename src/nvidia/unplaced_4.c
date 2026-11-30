@@ -1738,10 +1738,12 @@ __int64 nvidia_629610(__int64 a1)
   __int64 (*v2)(__int64);
   __int64 (*v3)(__int64);
   __int64 result;
-  unsigned int v5;
-  char v6;
+  struct {
+    unsigned int v5;
+    char v6;
+  } v5_;
 
-  v5 = 0;
+  v5_.v5 = 0;
   v2 = (__int64 (*)(__int64))nvidia_62a370_alt1();
   v3 = (__int64 (*)(__int64))nvidia_638de0();
   nvidia_629980_alt1(a1 + 32, 0);
@@ -1752,9 +1754,9 @@ __int64 nvidia_629610(__int64 a1)
     *(_DWORD*)(a1 + 56) = 2000;
     result = v3(a1 + 64);
     if ((_DWORD)result == 0) {
-      v6 = 1;
-      nvrm_gpu_lib_629420(a1, (int*)&v5);
-      return v5;
+      v5_.v6 = 1;
+      nvrm_gpu_lib_629420(a1, (int*)&v5_.v5);
+      return v5_.v5;
     }
   }
   return result;

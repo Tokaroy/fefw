@@ -13589,7 +13589,7 @@ __int64 game_1282980(__int64 a1)
   struct __attribute__((packed, aligned(16))) {
     __int64 v75;
     int v76;
-    char gap12_[8];
+    unsigned __int64 v77;
     __int64 v78;
     char gap28_[4];
     _DWORD v79[3074];
@@ -13600,7 +13600,6 @@ __int64 game_1282980(__int64 a1)
     char gap24856_[8];
     int v84;
   } v75_;
-  unsigned __int64 v77;
   int v85;
   struct {
     _QWORD v86[4];
@@ -13665,7 +13664,7 @@ __int64 game_1282980(__int64 a1)
     BYTE5(v75_.v78) = 0;
     v75_.v76 = 2;
     v13 = *(_DWORD*)(a1 + 2248);
-    v77 = __PAIR64__(v11, v10);
+    v75_.v77 = __PAIR64__(v11, v10);
     LODWORD(v75_.v78) = v12;
     BYTE4(v75_.v78) = (v13 & 0x20000) != 0;
     AIThink_1223580(&v75_.v75);
@@ -13674,7 +13673,7 @@ __int64 game_1282980(__int64 a1)
   GameRoutine_844ee0((__int64)v75_.v79);
   v75_.v76 = 0;
   v75_.v79[3073] = 0;
-  v77 = -1;
+  v75_.v77 = -1;
   v75_.v78 = -1;
   v14 = fw_memory_g_heap_manager_ptr;
   if (v75_.v83 != 0) {
@@ -13859,8 +13858,8 @@ LABEL_68:
     v43 = *GameData_212cfd0[0];
     *(_QWORD*)(v43 + 12) = v75_.v78;
     *(_BYTE*)(v43 + 20) = 8;
-    v44 = BYTE4(v77);
-    *(_BYTE*)(v43 + 313) = v77;
+    v44 = BYTE4(v75_.v77);
+    *(_BYTE*)(v43 + 313) = v75_.v77;
     *(_BYTE*)(v43 + 314) = v44;
     game_map_Mind_SetTargetList(v43, v75_.v79);
     if (v75_.v75 != 0) {

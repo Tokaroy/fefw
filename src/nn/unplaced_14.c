@@ -58,11 +58,10 @@ __int64 nn_69b6e0(__int64 a1, int a2, __int64 a3)
     __int64 v41;
     char gap32_[8];
     __int64 v42;
-    char gap48_[1792];
+    _QWORD v43[224];
     _QWORD v44[4];
     _QWORD* v45;
   } f_;
-  _QWORD v43[224];
 
   v33 = COERCE_AS(__typeof__(v33),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -129,7 +128,7 @@ __int64 nn_69b6e0(__int64 a1, int a2, __int64 a3)
             f_.v44[1] = v15;
             f_.v45 = f_.v44;
           LABEL_54:
-            v28 = nn_65fa80((__int64)v43, (__int64)v27, 0),
+            v28 = nn_65fa80((__int64)f_.v43, (__int64)v27, 0),
             v33 = COERCE_AS(__typeof__(v33),
                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
             v34 = COERCE_AS(__typeof__(v34),
@@ -140,13 +139,13 @@ __int64 nn_69b6e0(__int64 a1, int a2, __int64 a3)
                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
             v34 = COERCE_AS(__typeof__(v34),
                             PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
-            v30 = *(_OWORD*)&v43[215];
+            v30 = *(_OWORD*)&f_.v43[215];
             v31 = v29;
             {
               v32 = **(_QWORD**)(a1 + 120) + 88LL * v29;
               __asm__ volatile("" ::"r"(v32));
             }
-            *(_OWORD*)(v32 + 16) = *(_OWORD*)&v43[213];
+            *(_OWORD*)(v32 + 16) = *(_OWORD*)&f_.v43[213];
             *(_OWORD*)(v32 + 32) = v30;
             *(_QWORD*)v32 = a1;
             *(_DWORD*)(v32 + 8) = SdkRoutine_6a0c00(v29),

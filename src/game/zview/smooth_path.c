@@ -57,6 +57,9 @@ extern __int64* GameData_212f038[3];
 extern __int64* GameData_212f040[2];
 unsigned int* game_6b7f00(unsigned int*, unsigned __int64, unsigned int*,
                           __int64, _QWORD*);
+unsigned __int128 game_6b7f00_pair(unsigned int*, unsigned __int64,
+                                   unsigned int*, __int64,
+                                   _QWORD*) __asm__("game_6b7f00");
 void GameRoutine_c47a00(_QWORD*, __int64*);
 __int64 SmoothPath_Unknown5_alt1(__int64 a1,
                                  __int64 a2) __asm__("SmoothPath_Unknown5");
@@ -2285,7 +2288,7 @@ void SmoothPath_Unknown5(__int64 a1, __int64 a2)
     __int64 v132;
     __int64 v133;
     __int64 v134;
-    char gap136_[16];
+    __int64 v135[2];
     __int64 v136;
     __int64 v137;
     __int64 v138;
@@ -2308,7 +2311,6 @@ void SmoothPath_Unknown5(__int64 a1, __int64 a2)
     __int64 v152;
     char* v153;
   } f_;
-  __int64 v135[2];
   __int64 v154[3];
 
   v10 = COERCE_AS(__typeof__(v10),
@@ -2337,7 +2339,7 @@ void SmoothPath_Unknown5(__int64 a1, __int64 a2)
   LANES128(f_.v129).n128_u64[1] = 256;
   f_.v130 = 2048;
   f_.v131 = 16;
-  GameRoutine_6b4ef0_alt2(v135, f_.v141, &f_.v129),
+  GameRoutine_6b4ef0_alt2(f_.v135, f_.v141, &f_.v129),
       v10 = COERCE_AS(__typeof__(v10),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v48 = COERCE_AS(__typeof__(v48),
@@ -2350,7 +2352,7 @@ void SmoothPath_Unknown5(__int64 a1, __int64 a2)
   }
   f_.v150 = 0x706F6F4C73690CLL;
   f_.v153 = (char*)&f_.v146;
-  GfxLoader_c48320_alt1(v135, &f_.v150),
+  GfxLoader_c48320_alt1(f_.v135, &f_.v150),
       v10 = COERCE_AS(__typeof__(v10),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v48 = COERCE_AS(__typeof__(v48),
@@ -2370,7 +2372,7 @@ void SmoothPath_Unknown5(__int64 a1, __int64 a2)
   f_.v153 = (char*)&f_.v146 + 1;
   f_.v150 = 0x5265646F4D736914LL;
   f_.v151 = 7105647;
-  GfxLoader_c48320_alt1(v135, &f_.v150),
+  GfxLoader_c48320_alt1(f_.v135, &f_.v150),
       v10 = COERCE_AS(__typeof__(v10),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v48 = COERCE_AS(__typeof__(v48),
@@ -2399,7 +2401,12 @@ void SmoothPath_Unknown5(__int64 a1, __int64 a2)
   if ((*(_BYTE*)v6 & 0x7F) == 8 &&
       (v7 = strlen_alt1((const char*)&f_.v150 + 1),
        v8 = *(unsigned int**)(v6 + 1), v154[0] = (__int64)&f_.v150 + 1,
-       v154[1] = v7, v9 = game_6b7f00_alt1(v8, 0, v8, v8[1], v154),
+       v154[1] = v7,
+       v9 = ({
+         unsigned __int128 r_ = game_6b7f00_pair(v8, 0, v8, v8[1], v154);
+         v10 = COERCE_AS(__typeof__(v10), (unsigned long long)(r_ >> 64));
+         (__typeof__(v9))(unsigned long long)r_;
+       }),
        v10 != v8[1])) {
     v12 = *v9;
     if (v10 >= v12) {
@@ -2563,7 +2570,12 @@ LABEL_42:
       if ((*(_BYTE*)v43 & 0x7F) == 8 &&
           (v45 = strlen_alt1((const char*)&f_.v150 + 1),
            v46 = *(unsigned int**)(v43 + 1), v154[0] = (__int64)&f_.v150 + 1,
-           v154[1] = v45, v47 = game_6b7f00_alt1(v46, 0, v46, v46[1], v154),
+           v154[1] = v45,
+           v47 = ({
+             unsigned __int128 r_ = game_6b7f00_pair(v46, 0, v46, v46[1], v154);
+             v48 = COERCE_AS(__typeof__(v48), (unsigned long long)(r_ >> 64));
+             (__typeof__(v47))(unsigned long long)r_;
+           }),
            v48 != v46[1])) {
         v50 = *v47;
         if (v48 >= v50) {
@@ -2645,7 +2657,7 @@ LABEL_42:
             LOWORD(f_.v150) = 0;
             f_.v153 = v59;
             ++f_.v140;
-            GameRoutine_c47a00(v135, &f_.v150),
+            GameRoutine_c47a00(f_.v135, &f_.v150),
                 v10 =
                     COERCE_AS(__typeof__(v10),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -2984,7 +2996,7 @@ LABEL_101:
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v48 = COERCE_AS(__typeof__(v48),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  GameRoutine_6b50a0_alt2(v135),
+  GameRoutine_6b50a0_alt2(f_.v135),
       v10 = COERCE_AS(__typeof__(v10),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v48 = COERCE_AS(__typeof__(v48),

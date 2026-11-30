@@ -2647,7 +2647,8 @@ void CharacterController_StateActionRoot_Unknown4(__int64 a1)
   v2 = *(_QWORD*)(a1 + 8);
   v3 = *(_QWORD*)(*(_QWORD*)(v2 + 8) + 32LL);
   v4 = *(_QWORD*)(v3 + 16);
-  if (!(*(float*)(*(_QWORD*)(*(_QWORD*)(v4 + 8) + 8LL) + 228LL) > 0x0.0p+0f)) {
+  if (!(!(*(float*)(*(_QWORD*)(*(_QWORD*)(v4 + 8) + 8LL) + 228LL) <=
+          0x0.0p+0f))) {
     v6 = 0;
     v5 = 0;
   }
@@ -2712,7 +2713,7 @@ void CharacterController_StateActionRoot_Unknown4(__int64 a1)
       v27 = (float)(PSEUDO_UNFUSED(*((float*)&v7 + 1) * *((float*)&v7 + 1))) +
             (float)(*(float*)&v7 * *(float*)&v7);
       v28 = 0x0.0p+0f;
-      if (!(v27 <= 0x0.0p+0f)) {
+      if (!(!(v27 > 0x0.0p+0f))) {
         if (*(float*)&v7 == 0x0.0p+0f && *((float*)&v7 + 1) == 0x0.0p+0f) {
           v30 = *((float*)&v7 + 1);
           v29 = *(float*)&v7;
@@ -2767,7 +2768,7 @@ void CharacterController_StateActionRoot_Unknown4(__int64 a1)
           0x0.0p+0f)) {
       v11 = *(float*)(*(_QWORD*)(v9 + 8) + 228LL) + *(float*)(a1 + 44);
       *(float*)(a1 + 44) = v11;
-      if (v11 > 0x1.3333340000000p-2f) {
+      if (!(v11 <= 0x1.3333340000000p-2f)) {
         *(_DWORD*)(a1 + 44) = 0;
         *(_DWORD*)(a1 + 72) = 1;
       }
@@ -2825,7 +2826,8 @@ void CharacterController_StateActionRoot_Unknown4(__int64 a1)
   v17 = 0;
   v18 = v16[4];
   v19 = *(_QWORD*)(v18 + 16);
-  if (*(float*)(*(_QWORD*)(*(_QWORD*)(v19 + 8) + 8LL) + 228LL) > 0x0.0p+0f &&
+  if (!(*(float*)(*(_QWORD*)(*(_QWORD*)(v19 + 8) + 8LL) + 228LL) <=
+        0x0.0p+0f) &&
       !(*(float*)(*(_QWORD*)(v19 + 504) + 80LL) > 0x0.0p+0f) &&
       !(*(float*)(v19 + 820) > 0x0.0p+0f) &&
       !(*(float*)(v18 + 384) > 0x0.0p+0f)) {
@@ -3143,7 +3145,7 @@ LABEL_121:
     if ((*(_BYTE*)(v65 + 128) & 0x80) != 0) {
       v70 = 0x1.0000000000000p+0f;
     }
-    if (!(v70 < 0x1.99999a0000000p-1f)) {
+    if (!(!(v70 >= 0x1.99999a0000000p-1f))) {
       v72 = (float)(v70 + -0x1.99999a0000000p-1f) / 0x1.9999980000000p-3f;
       if (!(v72 > 0x1.0000000000000p+0f)) {
         v71 = v72;
@@ -4741,11 +4743,11 @@ __int64 CharacterController_d40860(__int64 a1, __int64 a2, __int64 a3,
   float v48;
   float v49;
   float v50;
-  struct {
+  struct __attribute__((packed, aligned(8))) {
     _QWORD v52[2];
     __int64 v53;
+    __int128 v54;
   } v52_;
-  __int128 v54;
 
   v4 = *(float**)(a1 + 8);
   v9 = v4[157];
@@ -4773,18 +4775,18 @@ __int64 CharacterController_d40860(__int64 a1, __int64 a2, __int64 a3,
   if (v9 < -0.8f || v11 > 0.8f || v11 < -0.8f) {
   LABEL_19:
     v16 = v4[73];
-    *((_QWORD*)&v54 + 1) = 0;
+    *((_QWORD*)&v52_.v54 + 1) = 0;
     v52_.v52[0] = 0x4020000040200000LL;
     v52_.v52[1] = 0;
     v52_.v53 = 0x40A0000040A00000LL;
     v17 = (int)(float)((float)(v16 + 1280.0f) * 0.2f);
     v18 = v17 - 256;
     v19 = (int)(float)((float)(v4[74] + 1280.0f) * 0.2f);
-    LODWORD(v54) = v17 - 256;
-    *(_QWORD*)((char*)&v54 + 4) = (unsigned int)(v19 - 256);
+    LODWORD(v52_.v54) = v17 - 256;
+    *(_QWORD*)((char*)&v52_.v54 + 4) = (unsigned int)(v19 - 256);
     if (((v17 - 256) | (v19 - 256)) != 0) {
-      DWORD2(v54) = v17 - 256;
-      DWORD3(v54) = v19 - 256;
+      DWORD2(v52_.v54) = v17 - 256;
+      DWORD3(v52_.v54) = v19 - 256;
       v25 = (float)((float)((float)v17 * 5.0f) + 2.5f) + -1280.0f;
       v23 = v25 + 2.5f;
       v20 = (float)((float)((float)v19 * 5.0f) + 2.5f) + -1280.0f;
@@ -4830,7 +4832,7 @@ __int64 CharacterController_d40860(__int64 a1, __int64 a2, __int64 a3,
               *(float*)(a2 + 20) = v22;
               v33 = 0.0f;
               v34 = 0.0f;
-              v35 = *((_QWORD*)&v54 + 1);
+              v35 = *((_QWORD*)&v52_.v54 + 1);
               v36 = v10 == 3;
               if (v10 == 2) {
                 v36 = -1;
@@ -4842,7 +4844,7 @@ __int64 CharacterController_d40860(__int64 a1, __int64 a2, __int64 a3,
               if (v10 == 0) {
                 v39 = -1;
               }
-              *(_QWORD*)(a2 + 24) = v54;
+              *(_QWORD*)(a2 + 24) = v52_.v54;
               *(_QWORD*)(a2 + 32) = v35;
               v41 = v18 + v36;
               v42 = v19 - 256 + v39;

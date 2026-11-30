@@ -35,7 +35,7 @@ __int64 GameRoutine_11e9180(__int64, __int64);
 __int64 GameRoutine_12e2b00(__int64*);
 __int64 GameRoutine_14a17c0(__int64*, long double);
 __int64 GameRoutine_1a09d20(unsigned __int64, __int64);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 GameRoutine_5b6900(__int64 result, int);
 __int64 GameRoutine_6c3980(__int64 result, __int64);
 __int64 GameRoutine_6c6da0(__int64);
@@ -66,7 +66,7 @@ __int64 game_7408a0(__int64 result, __int64*, __int64, __int64*, __int64);
 __int64 game_HasSkill(_QWORD*, unsigned int*);
 __int64 game_UnitPool_GetFirst(int*);
 __int64 game_Unit_GetJob(__int64);
-__int64 game_Unit_GetParam(__int64);
+__int64 game_Unit_GetParam(_QWORD, _QWORD, _QWORD);
 __int64 game_Unit_ResetMount(__int64);
 __int64 game_zview_cf22c0(__int64, __int64, char);
 __int64 memcpy(__int64, __int64, unsigned __int64);
@@ -101,7 +101,7 @@ extern __int64 (*GameData_1f9b1a8[])();
 extern __int64 (*GameData_1f9b2a8[])();
 extern __int64 (*GameData_2011fa8[3])();
 extern __int64 (*GameData_20196c8[])();
-extern __int64 (*decltype_c81af0_ptr[6])();
+extern __int64 (*GameData_2011f90[6])();
 extern __int64 (*game_map_MapContactEventBase_vtable[])();
 extern __int64 (*game_map_MapTreasureboxEvent_vtable[])();
 extern __int64* GameData_212c790;
@@ -204,6 +204,8 @@ __attribute__((swiftcall)) void game_map_1a01550(PSEUDO_X8 x8_,
                                                  __int64 a1, char a2, char a3);
 __attribute__((swiftcall)) void game_map_1140e80(PSEUDO_X8, _DWORD*);
 extern __int64 (*decltype_c81af0_ptr_2012a50[6])();
+extern _UNKNOWN* GameData_1f50948;
+extern __int64 (*GameData_212e358[2])();
 
 _QWORD* game_map_73aac0()
 {
@@ -322,6 +324,7 @@ _QWORD* game_map_73aac0()
   struct {
     __int64 (*v111)();
     __int64 (*v112)();
+    char gap16_[8];
   } v111_;
   struct {
     __int64 v113;
@@ -1160,9 +1163,10 @@ LABEL_40:
             v44 = (__int64)a2[5];
             if (v44 != 0) {
               LOBYTE(v65_.v65) = 0;
-              LODWORD(v30) =
-                  (int)(game_Unit_GetParam(v44) * (unsigned __int8)a2[7][63]) /
-                  100;
+              LODWORD(v30) = (int)(game_Unit_GetParam(
+                                       v44, (_QWORD) & (unsigned char){0}, 1) *
+                                   (unsigned __int8)a2[7][63]) /
+                             100;
               if ((int)v30 <= 1) {
                 LOBYTE(v30) = 1;
               }
@@ -1488,10 +1492,8 @@ void game_map_965220(__int64 a1, unsigned int a2, unsigned int a3,
     char v142;
   } v135_;
 
-  v114 = COERCE_AS(__typeof__(v114),
-                   PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v56 = COERCE_AS(__typeof__(v56),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v114 = COERCE_AS(__typeof__(v114), (unsigned long long)(a1)),
+  v56 = COERCE_AS(__typeof__(v56), (unsigned long long)(a2));
   v6 = a1 + 73728;
   if (*(int*)(a1 + 73888) < 1 || *a5 == 0) {
     return;
@@ -1821,7 +1823,8 @@ LABEL_28:
                            PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
           v56 = COERCE_AS(__typeof__(v56),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      GameRoutine_2b0(),
+      GameRoutine_2b0((__int64)GameData_212e358[0], (__int64)&GameData_21fdd90,
+                      (__int64)&GameData_1f50948),
           v114 = COERCE_AS(__typeof__(v114),
                            PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
           v56 = COERCE_AS(__typeof__(v56),
@@ -2062,7 +2065,8 @@ LABEL_28:
                            PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
           v56 = COERCE_AS(__typeof__(v56),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      GameRoutine_2b0(),
+      GameRoutine_2b0((__int64)GameData_212e358[0], (__int64)&GameData_21fdd90,
+                      (__int64)&GameData_1f50948),
           v114 = COERCE_AS(__typeof__(v114),
                            PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
           v56 = COERCE_AS(__typeof__(v56),
@@ -2547,6 +2551,7 @@ __int64 game_map_fb01c0(__int64 a1)
   __int64 v60;
   __int64 v61;
   __int64 v62[3];
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v63;
     __int64 v64;
@@ -2556,6 +2561,7 @@ __int64 game_map_fb01c0(__int64 a1)
     __int64 v68;
     __int64 v69;
     char v70;
+    char gap57_[143];
   } v63_;
 
   // The original branches on b.ls, a NaN takes the second path.
@@ -3013,8 +3019,8 @@ void game_map_11404a0(__int64 a1, int a2, __int64* a3)
     }
     GameRoutine_eaec10((__int64*)(a1 + 64), (__int64)v17_.v17);
     if (v17_.v18 != -1) {
-      ((void (*)(_BYTE**, _BYTE*))decltype_c81af0_ptr[v17_.v18])(&v19,
-                                                                 v17_.v17);
+      ((void (*)(_BYTE**, _BYTE*))GameData_2011f90[(unsigned int)v17_.v18])(
+          &v19, v17_.v17);
     }
   }
   *(_DWORD*)(a1 + 104) = *((_DWORD*)a3 + 12);

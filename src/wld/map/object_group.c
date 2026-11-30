@@ -2,8 +2,8 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_14a1460(void);
-__int64 GameRoutine_14a15e0(void);
+__int64 GameRoutine_14a1460(_DWORD*);
+__int64 GameRoutine_14a15e0(_DWORD*);
 __int64 GameRoutine_14a16a0(_QWORD, _QWORD, float);
 __int64 snd_fnd_WeakHandle_isValid(_QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
@@ -341,12 +341,14 @@ __int64 ObjectGroup_c25d60(__int64 a1, __int64 a2)
   __int64 v5;
   __int64 v6;
   __int64 v7;
-  _DWORD* v9;
-  __int64 v10;
+  struct {
+    _DWORD* v9;
+    __int64 v10;
+  } v9_;
 
   v2 = *(_QWORD*)(a2 + 8);
-  v9 = *(_DWORD**)a2;
-  v10 = v2;
+  v9_.v9 = *(_DWORD**)a2;
+  v9_.v10 = v2;
   if (v2 != 0) {
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v2 + 8), 1u,
                               memory_order_relaxed);
@@ -355,7 +357,7 @@ __int64 ObjectGroup_c25d60(__int64 a1, __int64 a2)
   if (v4 == 0) {
     GameRoutine_60a310(0);
   }
-  v5 = (*(__int64 (**)(__int64, _DWORD**))(*(_QWORD*)v4 + 48LL))(v4, &v9);
+  v5 = (*(__int64 (**)(__int64, _DWORD**))(*(_QWORD*)v4 + 48LL))(v4, &v9_.v9);
   if ((v5 & 1) != 0) {
     v6 = *(_QWORD*)(a2 + 48);
     if (v6 != 0) {
@@ -363,25 +365,26 @@ __int64 ObjectGroup_c25d60(__int64 a1, __int64 a2)
     }
     if (fabsf(*((float*)&v5 + 1)) >= 0x1p-23f) {
       if (*((float*)&v5 + 1) > 0.0f) {
-        GameRoutine_14a16a0(&v9, 1, *((float*)&v5 + 1));
+        GameRoutine_14a16a0(&v9_.v9, 1, *((float*)&v5 + 1));
         goto LABEL_18;
       }
-      if (*((float*)&v5 + 1) < 0.0f && *(_QWORD*)v9 != 0 &&
-          *(_DWORD*)(*(_QWORD*)v9 + 16LL) == v9[2]) {
-        GameRoutine_14a15e0();
+      if (*((float*)&v5 + 1) < 0.0f && *(_QWORD*)v9_.v9 != 0 &&
+          *(_DWORD*)(*(_QWORD*)v9_.v9 + 16LL) == v9_.v9[2]) {
+        GameRoutine_14a15e0(v9_.v9);
         goto LABEL_11;
       }
     }
-    else if (*(_QWORD*)v9 != 0 && *(_DWORD*)(*(_QWORD*)v9 + 16LL) == v9[2]) {
-      GameRoutine_14a1460();
+    else if (*(_QWORD*)v9_.v9 != 0 &&
+             *(_DWORD*)(*(_QWORD*)v9_.v9 + 16LL) == v9_.v9[2]) {
+      GameRoutine_14a1460(v9_.v9);
     LABEL_11:
-      snd_fnd_WeakHandle_isValid(v9 + 4);
+      snd_fnd_WeakHandle_isValid(v9_.v9 + 4);
     }
   }
 LABEL_18:
-  v7 = v10;
-  if (v10 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v10 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) == 0) {
+  v7 = v9_.v10;
+  if (v9_.v10 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v9_.v10 + 8),
+                                       0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v7 + 16LL))(v7);
     std___1___shared_weak_count___release_weak(v7);
   }

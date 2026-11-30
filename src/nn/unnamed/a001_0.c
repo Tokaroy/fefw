@@ -2,15 +2,12 @@
 
 #pragma GCC visibility push(hidden)
 
-struct PseudoSret {
-  _QWORD words[3];
-};
 
 extern __int64 (*SdkData_e76690[])();
 
 extern _UNKNOWN* SdkData_e89ba0;
 
-struct PseudoSret SdkRoutine_61cee0(__int64);
+__attribute__((swiftcall)) void SdkRoutine_61cee0(PSEUDO_X8, __int64);
 
 __int64 SdkRoutine_6496b0(_QWORD, _QWORD);
 
@@ -60,7 +57,7 @@ __int64 SdkHr_61b980(__int64 a1, __int64 a2)
     char v10;
   } v7_;
 
-  *(struct PseudoSret*)(&v7_.v7) = SdkRoutine_61cee0(a1);
+  SdkRoutine_61cee0((void*)(&v7_.v7), a1);
   if ((v7_.v7 & 1) == 0) {
     return HIDWORD(v7_.v7);
   }

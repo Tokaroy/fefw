@@ -6640,6 +6640,7 @@ __int64 GameHr_12948a0(__int64 a1, __int64 a2, __int64 a3)
     __int64 v74;
     char gap12336_[8];
     _QWORD* v75;
+    char gap12352_[20];
   } v73_;
   struct {
     __int64 v76;
@@ -6654,13 +6655,12 @@ __int64 GameHr_12948a0(__int64 a1, __int64 a2, __int64 a3)
     unsigned int v82;
     char gap12428_[4];
     __int64 v83;
-  } v82_;
-  struct {
     _BYTE v84[12328];
     __int64 v85;
     char gap24776_[8];
     _QWORD* v86;
-  } v84_;
+    char gap12368_[20];
+  } v82_;
   unsigned int v87[3];
 
   if (!game_11f44e0(*(_QWORD*)(a1 + 8), 0) ||
@@ -6677,7 +6677,7 @@ __int64 GameHr_12948a0(__int64 a1, __int64 a2, __int64 a3)
                           -1, v87);
     v82_.v82 = 0;
     v82_.v83 = 0;
-    GameHr_12a1580((__int64)v84_.v84);
+    GameHr_12a1580((__int64)v82_.v84);
     v76_.v79 = 0;
     v76_.v78 = 0;
     v76_.v77 = nullptr;
@@ -6827,7 +6827,7 @@ __int64 GameHr_12948a0(__int64 a1, __int64 a2, __int64 a3)
                 v82_.v82 = v73_.v73[2];
                 v82_.v83 =
                     *(_QWORD*)(*(_QWORD*)(v60 + 64) + 8LL * (*v46 & 0xFFF));
-                GameRoutine_12a16f0_alt1((__int64)v84_.v84, (__int64)v73_.v73);
+                GameRoutine_12a16f0_alt1((__int64)v82_.v84, (__int64)v73_.v73);
               LABEL_90:
                 if (v82_.v83 != 0) {
                   GameRoutine_1290c20_alt1(a1, (__int64)&v82_.v82, v5);
@@ -6865,8 +6865,8 @@ __int64 GameHr_12948a0(__int64 a1, __int64 a2, __int64 a3)
                   }
                   nn_mem_StandardAllocator_Free(*(_QWORD*)v8 + v67, v66);
                 }
-                v68 = v84_.v86;
-                if (v84_.v86 != nullptr) {
+                v68 = v82_.v86;
+                if (v82_.v86 != nullptr) {
                   do {
                     v69 = (_QWORD*)*v68;
                     if (*(_QWORD*)(*(_QWORD*)v8 + 200LL) != 0) {
@@ -6880,8 +6880,8 @@ __int64 GameHr_12948a0(__int64 a1, __int64 a2, __int64 a3)
                     v68 = v69;
                   } while (v69 != nullptr);
                 }
-                v71 = v84_.v85;
-                v84_.v85 = 0;
+                v71 = v82_.v85;
+                v82_.v85 = 0;
                 if (v71 != 0) {
                   v72 = 128;
                   if (*(_QWORD*)(*(_QWORD*)v8 + 200LL) == 0) {
@@ -7059,6 +7059,7 @@ __int64 GameHr_12962a0(__int64 a1, __int64 a2, __int64 a3)
     __int64 v81;
     char gap12336_[8];
     _QWORD* v82;
+    char gap12352_[20];
   } v80_;
   struct {
     __int64 v83;
@@ -7068,18 +7069,18 @@ __int64 GameHr_12962a0(__int64 a1, __int64 a2, __int64 a3)
     char gap12401_[3];
     int v87;
     __int64 v88;
+    char gap40_[8];
   } v83_;
   struct {
     unsigned int v89;
     char gap12428_[4];
     __int64 v90;
-  } v89_;
-  struct {
     _BYTE v91[12328];
     __int64 v92;
     char gap24776_[8];
     _QWORD* v93;
-  } v91_;
+    char gap12368_[20];
+  } v89_;
   unsigned int v94[3];
 
   if (!game_11f44e0(*(_QWORD*)(a1 + 8), 1)) {
@@ -7145,7 +7146,7 @@ LABEL_20:
                         v94);
   v89_.v89 = 0;
   v89_.v90 = 0;
-  GameHr_12a1580((__int64)v91_.v91);
+  GameHr_12a1580((__int64)v89_.v91);
   v83_.v86 = 0;
   v83_.v85 = 0;
   v83_.v84 = nullptr;
@@ -7344,7 +7345,7 @@ LABEL_84:
   v67 = *v39;
   v89_.v89 = v80_.v80[2];
   v89_.v90 = *(_QWORD*)(*(_QWORD*)(v67 + 64) + 8LL * (*v56 & 0xFFF));
-  GameRoutine_12a16f0_alt1((__int64)v91_.v91, (__int64)v80_.v80);
+  GameRoutine_12a16f0_alt1((__int64)v89_.v91, (__int64)v80_.v80);
 LABEL_85:
   if (v89_.v90 != 0) {
     GameRoutine_1290c20_alt1(a1, (__int64)&v89_.v89, v21);
@@ -7381,8 +7382,8 @@ LABEL_85:
     }
     nn_mem_StandardAllocator_Free(*v24 + v74, v73);
   }
-  v75 = v91_.v93;
-  if (v91_.v93 != nullptr) {
+  v75 = v89_.v93;
+  if (v89_.v93 != nullptr) {
     do {
       v76 = (_QWORD*)*v75;
       if (*(_QWORD*)(*v24 + 200) != 0) {
@@ -7395,8 +7396,8 @@ LABEL_85:
       v75 = v76;
     } while (v76 != nullptr);
   }
-  v78 = v91_.v92;
-  v91_.v92 = 0;
+  v78 = v89_.v92;
+  v89_.v92 = 0;
   if (v78 != 0) {
     v79 = 128;
     if (*(_QWORD*)(*v24 + 200) == 0) {

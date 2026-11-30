@@ -4363,9 +4363,9 @@ void game_character_10fbc10(float32x4_t* a1)
   int8x16_t v147;
   int8x16_t v148;
   float32x4_t v149;
+  // game_character_1085da0 writes 32 bytes, d14 is saved right above.
   struct {
     float32x4_t v150[2];
-    char gap32_[40];
   } v150_;
   float v151;
   float v152;

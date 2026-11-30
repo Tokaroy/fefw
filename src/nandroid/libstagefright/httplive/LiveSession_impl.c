@@ -2,9 +2,6 @@
 
 #pragma GCC visibility push(hidden)
 
-struct PseudoSret {
-  _QWORD words[3];
-};
 __attribute__((swiftcall)) void
     nandroid_AnotherPacketSource_getLatestDequeuedMeta_plt(PSEUDO_X8, _QWORD);
 __attribute__((swiftcall)) void
@@ -105,7 +102,7 @@ extern __int64 SdkData_e88aa0;
 extern __int64 SdkData_e88aa8;
 extern __int64 SdkData_e88ab0;
 extern void (*SdkData_e88338[493])();
-struct PseudoSret nandroid_AMessage_dup_plt(_QWORD);
+__attribute__((swiftcall)) void nandroid_AMessage_dup_plt(PSEUDO_X8, _QWORD);
 __int64 LiveSession_51fee0(__int64 a1, int* a2);
 __int64 nandroid_LiveSession_onConnect(__int64 a1, _QWORD* a2);
 __int64 nandroid_LiveSession_finishDisconnect(void* this_);
@@ -765,7 +762,7 @@ __int64 nandroid_LiveSession_onMasterPlaylistFetched(__int64 a1, _QWORD* a2)
     else {
       v19 = *(_QWORD*)(a1 + 360);
       v48_.v48 = 0;
-      *(struct PseudoSret*)(&v48_.v48) = nandroid_AMessage_dup_plt(v19);
+      nandroid_AMessage_dup_plt((void*)(&v48_.v48), v19);
       v20 = v48_.v48;
       ++*(_DWORD*)(a1 + 388);
       *(_DWORD*)(a1 + 392) = -1;

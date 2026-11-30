@@ -29,6 +29,7 @@ unsigned __int128 ui_15623e0(__int64* a1, char* a2)
   struct {
     char* v15;
     unsigned __int64 v16;
+    char gap16_[16];
   } v15_;
 
   v14 = 0;

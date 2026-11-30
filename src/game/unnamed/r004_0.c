@@ -530,18 +530,18 @@ void GameHr_d1aa20(float* a1, unsigned int a2, __int64 a3, __int64 a4)
     __int64* v106;
     unsigned __int64 v107;
   } v105_;
+  // The x8 result of CharacterModel_d1b660 stops at the saved d8.
   struct {
     __int64* v108;
     __int64* v109;
     int v110;
-    char gap92_[12];
-    float* v111;
   } v108_;
+  float* v111;
 
   v61 = COERCE_AS(__typeof__(v61),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v4 = *(_QWORD*)a1;
-  v108_.v111 = a1;
+  v111 = a1;
   v100 = v4;
   v5 = v4 + 88LL * a2;
   __asm__ volatile("" ::"r"(*(_QWORD*)(v5 + 168)));
@@ -569,7 +569,7 @@ void GameHr_d1aa20(float* a1, unsigned int a2, __int64 a3, __int64 a4)
       v17 = GameRoutine_d2c6a0_alt1((unsigned int)v108_.v108),
       v61 = COERCE_AS(__typeof__(v61),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      v18 = (__int64*)game_1070860(*((_QWORD*)v108_.v111 + 2), v17),
+      v18 = (__int64*)game_1070860(*((_QWORD*)v111 + 2), v17),
       v61 = COERCE_AS(__typeof__(v61),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
       if (v18 != nullptr) {
@@ -693,7 +693,7 @@ void GameHr_d1aa20(float* a1, unsigned int a2, __int64 a3, __int64 a4)
     v41 = GameRoutine_d2c6a0_alt1((unsigned int)v108_.v108),
     v61 = COERCE_AS(__typeof__(v61),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v42 = (__int64*)GameHr_1070320(*((_QWORD*)v108_.v111 + 2), v41),
+    v42 = (__int64*)GameHr_1070320(*((_QWORD*)v111 + 2), v41),
     v61 = COERCE_AS(__typeof__(v61),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     if (v42 != nullptr) {
@@ -803,7 +803,7 @@ void GameHr_d1aa20(float* a1, unsigned int a2, __int64 a3, __int64 a4)
 LABEL_57:
   if (v9 != v105_.v105) {
     GameRoutine_d2a680_alt1(*(_QWORD*)(v101 + 32) + 72LL, (__int64*)&v105_.v105,
-                            v108_.v111[2]),
+                            v111[2]),
         v61 = COERCE_AS(__typeof__(v61),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     v62 = *(_QWORD*)(v101 + 32);
@@ -873,7 +873,7 @@ LABEL_57:
           if (v78 != 0) {
             *(float*)v78 =
                 (*(float (**)(_QWORD, float, float, float))(v78 + 16))(
-                    *(_QWORD*)(v78 + 24), v108_.v111[3] * 0x1.e000000000000p+5f,
+                    *(_QWORD*)(v78 + 24), v111[3] * 0x1.e000000000000p+5f,
                     *(float*)(v78 + 4), *(float*)(v78 + 8)),
             v61 = COERCE_AS(__typeof__(v61),
                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));

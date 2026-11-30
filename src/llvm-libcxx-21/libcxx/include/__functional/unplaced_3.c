@@ -6,9 +6,6 @@
 #pragma GCC visibility push(hidden)
 
 extern __int64 (*GameData_210fe18[])();
-struct PseudoSret {
-  _QWORD words[3];
-};
 _QWORD* game_map_Trick_Impl_UpdateLink(_QWORD*);
 _QWORD* game_menu_UnitCommandMenu_SetFirstItemVisibleAndEnable(__int64,
                                                                __int64);
@@ -386,7 +383,8 @@ float scene_652ba0(float32x4_t*, float, float);
 int GameRoutine_1a09d30(const char*, const char*);
 long double GameRoutine_1a09fb0(float);
 long double GameRoutine_1a09fc0(float);
-struct PseudoSret llvm_libcxx_21_libcxx_include___functional_c4d1c0(_QWORD);
+__attribute__((swiftcall)) void
+    llvm_libcxx_21_libcxx_include___functional_c4d1c0(PSEUDO_X8, _QWORD);
 unsigned __int64 GameRoutine_1a09c70_alt1(const char*);
 void AIBattleSimulator_11fbe50(__int64, int);
 void BattleSide_Destructor(_QWORD*);
@@ -3068,8 +3066,7 @@ __int64 llvm_libcxx_21_libcxx_include___functional_a96c40()
   } v25_;
 
   v0 = GameRoutine_193bea0(11);
-  *(struct PseudoSret*)(&v25_) =
-      llvm_libcxx_21_libcxx_include___functional_c4d1c0(v0);
+  llvm_libcxx_21_libcxx_include___functional_c4d1c0((void*)(&v25_), v0);
   v1 = 32;
   v2 = (_QWORD*)GameData_2132398[0];
   v3 = (_QWORD*)GameData_21323a0[0];

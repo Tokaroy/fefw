@@ -92,13 +92,13 @@ __int64 nn_fs_detail_FileAccessor_ReadWithCacheAccessLog(__int64 a1, _QWORD* a2,
   struct {
     __int64* v51;
     int* v52;
+    __int64* v53;
+    __int64* v54;
+    __int64* v55;
+    unsigned __int64* v56;
+    _QWORD* v57;
+    __int64* v58;
   } v51_;
-  __int64* v53;
-  __int64* v54;
-  __int64* v55;
-  unsigned __int64* v56;
-  _QWORD* v57;
-  __int64* v58;
   __int64 v59;
   __int64 v60;
   int v61;
@@ -315,12 +315,12 @@ LABEL_3:
     if ((int)v62_.v62 > 1) {
       v51_.v51 = &v80;
       v51_.v52 = &v61;
-      v53 = &v60;
-      v54 = &v59;
-      v55 = &v82;
-      v56 = &v81;
-      v57 = &v83;
-      v58 = &v62_.v62;
+      v51_.v53 = &v60;
+      v51_.v54 = &v59;
+      v51_.v55 = &v82;
+      v51_.v56 = &v81;
+      v51_.v57 = &v83;
+      v51_.v58 = &v62_.v62;
       if ((_DWORD)v62_.v62 == 2) {
         return (unsigned int)fs_file_accessor_c3680_alt1(&v51_.v51);
       }
@@ -331,22 +331,22 @@ LABEL_3:
     if ((_DWORD)v62_.v62 == 0) {
       v51_.v51 = &v80;
       v51_.v52 = &v61;
-      v53 = &v60;
-      v54 = &v59;
-      v55 = &v82;
-      v56 = &v81;
-      v57 = &v83;
+      v51_.v53 = &v60;
+      v51_.v54 = &v59;
+      v51_.v55 = &v82;
+      v51_.v56 = &v81;
+      v51_.v57 = &v83;
       return (unsigned int)fs_file_accessor_c3500_alt1(&v51_.v51);
     }
     if ((_DWORD)v62_.v62 == 1) {
       v51_.v51 = &v80;
       v51_.v52 = &v61;
-      v53 = &v60;
-      v54 = &v59;
-      v55 = &v82;
-      v56 = &v81;
-      v57 = &v83;
-      v58 = &v62_.v62;
+      v51_.v53 = &v60;
+      v51_.v54 = &v59;
+      v51_.v55 = &v82;
+      v51_.v56 = &v81;
+      v51_.v57 = &v83;
+      v51_.v58 = &v62_.v62;
       return (unsigned int)fs_file_accessor_c35c0_alt1(&v51_.v51);
     }
   }
@@ -354,12 +354,12 @@ LABEL_3:
     if ((int)v62_.v62 <= 5) {
       v51_.v51 = &v80;
       v51_.v52 = &v61;
-      v53 = &v60;
-      v54 = &v59;
-      v55 = &v82;
-      v56 = &v81;
-      v57 = &v83;
-      v58 = &v62_.v62;
+      v51_.v53 = &v60;
+      v51_.v54 = &v59;
+      v51_.v55 = &v82;
+      v51_.v56 = &v81;
+      v51_.v57 = &v83;
+      v51_.v58 = &v62_.v62;
       if ((_DWORD)v62_.v62 == 4) {
         return (unsigned int)fs_file_accessor_c3820_alt1(&v51_.v51);
       }
@@ -371,32 +371,32 @@ LABEL_3:
     case 6:
       v51_.v51 = &v80;
       v51_.v52 = &v61;
-      v53 = &v60;
-      v54 = &v59;
-      v55 = &v82;
-      v56 = &v81;
-      v57 = &v83;
-      v58 = &v62_.v62;
+      v51_.v53 = &v60;
+      v51_.v54 = &v59;
+      v51_.v55 = &v82;
+      v51_.v56 = &v81;
+      v51_.v57 = &v83;
+      v51_.v58 = &v62_.v62;
       return (unsigned int)fs_file_accessor_c39e0_alt1(&v51_.v51);
     case 7:
       v51_.v51 = &v80;
       v51_.v52 = &v61;
-      v53 = &v60;
-      v54 = &v59;
-      v55 = &v82;
-      v56 = &v81;
-      v57 = &v83;
-      v58 = &v62_.v62;
+      v51_.v53 = &v60;
+      v51_.v54 = &v59;
+      v51_.v55 = &v82;
+      v51_.v56 = &v81;
+      v51_.v57 = &v83;
+      v51_.v58 = &v62_.v62;
       return (unsigned int)fs_file_accessor_c3ad0_alt1(&v51_.v51);
     case 8:
       v51_.v51 = &v80;
       v51_.v52 = &v61;
-      v53 = &v60;
-      v54 = &v59;
-      v55 = &v82;
-      v56 = &v81;
-      v57 = &v83;
-      v58 = &v62_.v62;
+      v51_.v53 = &v60;
+      v51_.v54 = &v59;
+      v51_.v55 = &v82;
+      v51_.v56 = &v81;
+      v51_.v57 = &v83;
+      v51_.v58 = &v62_.v62;
       return (unsigned int)fs_file_accessor_c3bd0_alt1(&v51_.v51);
     default:
       break;

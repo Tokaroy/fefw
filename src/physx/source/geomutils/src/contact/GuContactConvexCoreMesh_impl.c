@@ -209,48 +209,64 @@ bool physx_Gu_contactConvexCoreHeightfield(__int64 a1, __int64 a2, __int64 a3,
     float v189;
     float v190;
   } v188_;
-  float* v191;
-  __int64 v192;
-  float v193;
-  float v194;
-  float v195;
-  float v196;
-  float v197;
-  float v198;
-  float v199;
-  _BYTE v200[48];
-  int v201;
-  int v202;
-  unsigned int v203;
-  unsigned int v204;
-  float v205;
-  float v206;
-  float v207;
-  float v208[12];
-  __int64 v209;
-  unsigned int v210;
-  int v211;
-  float v212;
-  float v213;
-  float v214;
-  __int16 v215;
-  char v216;
-  float v217;
-  float v218;
-  float v219;
-  float v220;
-  __int16 v221;
-  char v222;
-  float* v223;
-  __int64 v224;
-  int v225;
-  _DWORD v226[9];
-  _BYTE v227[7];
-  float v228;
-  float v229;
-  float v230;
-  _OWORD v231[2];
-  _BYTE v232[376];
+  struct {
+    float* v191;
+    __int64 v192;
+    float v193;
+    float v194;
+    float v195;
+    float v196;
+    float v197;
+    float v198;
+    char gap40_[8];
+    float v199;
+    char gap52_[8];
+    _BYTE v200[48];
+    int v201;
+    char gap112_[20];
+    int v202;
+    char gap136_[20];
+    unsigned int v203;
+    unsigned int v204;
+    float v205;
+    float v206;
+    float v207;
+    float v208[12];
+    __int64 v209;
+    char gap232_[1052];
+    unsigned int v210;
+    int v211;
+    float v212;
+    float v213;
+    float v214;
+    __int16 v215;
+    char v216;
+    float v217;
+    float v218;
+    float v219;
+    float v220;
+    __int16 v221;
+    char v222;
+    char gap1327_[5];
+  } v191_;
+  struct {
+    float* v223;
+    __int64 v224;
+    int v225;
+    char gap20_[8];
+    _DWORD v226[9];
+    char gap64_[1];
+    _BYTE v227[7];
+    char gap72_[36];
+    float v228;
+    float v229;
+    float v230;
+    char gap120_[288];
+  } v223_;
+  struct {
+    _OWORD v231[2];
+    _BYTE v232[376];
+  } v231_;
   float v233;
   float v234;
 
@@ -287,18 +303,19 @@ bool physx_Gu_contactConvexCoreHeightfield(__int64 a1, __int64 a2, __int64 a3,
   physx_Gu_makeConvexShape(a2, (__int64)v184, (__int64)v178_.v178),
       v73 = COERCE_AS(__typeof__(v73), PSEUDO_REGISTER(float, "s0", "=w"));
   v26 = v20 + (float)(v181_.v182 + v178_.v179);
-  GameRoutine_400af0((int**)&v191, (int*)v181_.v181, v183),
+  GameRoutine_400af0((int**)&v191_.v191, (int*)v181_.v181, v183),
       v73 = COERCE_AS(__typeof__(v73), PSEUDO_REGISTER(float, "s0", "=w"));
-  GameRoutine_400af0((int**)v231, (int*)v178_.v178, v180),
+  GameRoutine_400af0((int**)v231_.v231, (int*)v178_.v178, v180),
       v73 = COERCE_AS(__typeof__(v73), PSEUDO_REGISTER(float, "s0", "=w"));
-  GameRoutine_400c80((__int64)&v223, (__int64)&v191, (__int64)v231),
+  GameRoutine_400c80((__int64)&v223_.v223, (__int64)&v191_.v191,
+                     (__int64)v231_.v231),
       v73 = COERCE_AS(__typeof__(v73), PSEUDO_REGISTER(float, "s0", "=w"));
-  v27 = v223[101];
-  if (v27 >= *(float*)(v224 + 404)) {
-    v27 = *(float*)(v224 + 404);
+  v27 = v223_.v223[101];
+  if (v27 >= *(float*)(v223_.v224 + 404)) {
+    v27 = *(float*)(v223_.v224 + 404);
   }
   v28 = v27 * 0x1.47ae140000000p-7f;
-  GameRoutine_400df0((__int64)&v223),
+  GameRoutine_400df0((__int64)&v223_.v223),
       v73 = COERCE_AS(__typeof__(v73), PSEUDO_REGISTER(float, "s0", "=w"));
   v31 = sqrtf(),
   v73 = COERCE_AS(__typeof__(v73), PSEUDO_REGISTER(float, "s0", "=w"));
@@ -313,19 +330,19 @@ bool physx_Gu_contactConvexCoreHeightfield(__int64 a1, __int64 a2, __int64 a3,
       v33 = 0x0.0p+0f;
       v34 = 0x0.0p+0f;
       v35 = 0x0.0p+0f;
-      if ((float)((float)((float)(PSEUDO_UNFUSED(v229 * v229)) +
-                          (float)(v228 * v228)) +
-                  (float)(v230 * v230)) > 0x0.0p+0f) {
+      if ((float)((float)((float)(PSEUDO_UNFUSED(v223_.v229 * v223_.v229)) +
+                          (float)(v223_.v228 * v223_.v228)) +
+                  (float)(v223_.v230 * v223_.v230)) > 0x0.0p+0f) {
         v36 = 0x1.0000000000000p+0f / sqrtf(),
         v73 = COERCE_AS(__typeof__(v73), PSEUDO_REGISTER(float, "s0", "=w"));
-        v34 = v228 * v36;
-        v33 = v36 * v229;
-        v35 = v36 * v230;
+        v34 = v223_.v228 * v36;
+        v33 = v36 * v223_.v229;
+        v35 = v36 * v223_.v230;
       }
       v188_.v188 = -v34;
       v188_.v189 = -v33;
       v188_.v190 = -v35;
-      v37 = GameRoutine_401960((__int64)&v223, &v188_.v188),
+      v37 = GameRoutine_401960((__int64)&v223_.v223, &v188_.v188),
       v73 = COERCE_AS(__typeof__(v73), PSEUDO_REGISTER(float, "s0", "=w"));
       if (v37 >= (float)(v32 - v28)) {
         break;
@@ -334,7 +351,7 @@ bool physx_Gu_contactConvexCoreHeightfield(__int64 a1, __int64 a2, __int64 a3,
         v32 = 0x1.fffffe0000000p+127f;
         goto LABEL_71;
       }
-      GameRoutine_400df0((__int64)&v223),
+      GameRoutine_400df0((__int64)&v223_.v223),
           v73 = COERCE_AS(__typeof__(v73), PSEUDO_REGISTER(float, "s0", "=w"));
       v32 = sqrtf(),
       v73 = COERCE_AS(__typeof__(v73), PSEUDO_REGISTER(float, "s0", "=w"));
@@ -342,7 +359,7 @@ bool physx_Gu_contactConvexCoreHeightfield(__int64 a1, __int64 a2, __int64 a3,
         goto LABEL_10;
       }
     }
-    if (v225 == 0) {
+    if (v223_.v225 == 0) {
       v22 = 0x0.0p+0f;
       v8 = 0x0.0p+0f;
       v26 = 0x0.0p+0f;
@@ -351,9 +368,9 @@ bool physx_Gu_contactConvexCoreHeightfield(__int64 a1, __int64 a2, __int64 a3,
       v21 = 0x0.0p+0f;
       goto LABEL_70;
     }
-    v74 = (int*)(v223 + 4);
-    v75 = v224 + 16;
-    if (v225 == 1) {
+    v74 = (int*)(v223_.v223 + 4);
+    v75 = v223_.v224 + 16;
+    if (v223_.v225 == 1) {
       v76 = 0;
       v21 = 0x0.0p+0f;
       v7 = 0x0.0p+0f;
@@ -365,7 +382,7 @@ bool physx_Gu_contactConvexCoreHeightfield(__int64 a1, __int64 a2, __int64 a3,
     else {
       v21 = 0x0.0p+0f;
       v7 = 0x0.0p+0f;
-      v77 = v227;
+      v77 = v223_.v227;
       v78 = 0;
       v28 = 0x0.0p+0f;
       v26 = 0x0.0p+0f;
@@ -402,9 +419,9 @@ bool physx_Gu_contactConvexCoreHeightfield(__int64 a1, __int64 a2, __int64 a3,
         v22 = (float)(v22 + v92) + (float)(PSEUDO_UNFUSED(v95 * *v100));
         v8 = (float)(v8 + v93) + (float)(PSEUDO_UNFUSED(v95 * v100[1]));
         v26 = (float)(v26 + v94) + (float)(PSEUDO_UNFUSED(v95 * v100[2]));
-      } while (-(__int64)(v225 & 0xFFFFFFFE) != v78);
+      } while (-(__int64)(v223_.v225 & 0xFFFFFFFE) != v78);
       v76 = -v78;
-      if ((v225 & 1) == 0) {
+      if ((v223_.v225 & 1) == 0) {
       LABEL_70:
         v233 = -v188_.v188;
         v177 = -v188_.v189;
@@ -415,7 +432,7 @@ bool physx_Gu_contactConvexCoreHeightfield(__int64 a1, __int64 a2, __int64 a3,
         goto LABEL_10;
       }
     }
-    v101 = (float*)&v226[5 * v76];
+    v101 = (float*)&v223_.v226[5 * v76];
     v102 = v101[3];
     v103 = (float*)&v74[3 * *((unsigned __int8*)v101 + 16)];
     v104 = (float*)(v75 + 12LL * *((unsigned __int8*)v101 + 17));
@@ -428,17 +445,18 @@ bool physx_Gu_contactConvexCoreHeightfield(__int64 a1, __int64 a2, __int64 a3,
     goto LABEL_70;
   }
 LABEL_10:
-  GameRoutine_400af0((int**)v231, (int*)v181_.v181, v183),
+  GameRoutine_400af0((int**)v231_.v231, (int*)v181_.v181, v183),
       v73 = COERCE_AS(__typeof__(v73), PSEUDO_REGISTER(float, "s0", "=w"));
-  GameRoutine_400af0((int**)&v223, (int*)v178_.v178, v180),
+  GameRoutine_400af0((int**)&v223_.v223, (int*)v178_.v178, v180),
       v73 = COERCE_AS(__typeof__(v73), PSEUDO_REGISTER(float, "s0", "=w"));
-  GameRoutine_461810((__int64)&v191, (__int64)v231, (__int64)&v223),
+  GameRoutine_461810((__int64)&v191_.v191, (__int64)v231_.v231,
+                     (__int64)&v223_.v223),
       v73 = COERCE_AS(__typeof__(v73), PSEUDO_REGISTER(float, "s0", "=w"));
-  v39 = v210;
-  if (v210 != 0) {
-    v40 = v191[101];
-    if (v40 >= *(float*)(v192 + 404)) {
-      v40 = *(float*)(v192 + 404);
+  v39 = v191_.v210;
+  if (v191_.v210 != 0) {
+    v40 = v191_.v191[101];
+    if (v40 >= *(float*)(v191_.v192 + 404)) {
+      v40 = *(float*)(v191_.v192 + 404);
     }
     v41 = v40 * 0x1.47ae140000000p-7f;
   LABEL_14:
@@ -446,7 +464,7 @@ LABEL_10:
       v42 = -1;
       v43 = 0;
       v44 = -0x1.fffffe0000000p+127f;
-      v45 = (float*)&v202;
+      v45 = (float*)&v191_.v202;
       do {
         v46 = *(v45 - 10);
         v47 = v46 <= v44;
@@ -521,7 +539,7 @@ LABEL_10:
     }
     v62 = v39 & 7;
     if ((v39 & 7) != 0) {
-      v63 = (float*)&v200[20 * v43 + 32];
+      v63 = (float*)&v191_.v200[20 * v43 + 32];
       do {
         v64 = *v63;
         v63 += 5;
@@ -535,41 +553,41 @@ LABEL_10:
       } while (v62 != 0);
     }
     for (i = v42;; i = -1) {
-      v67 = (float*)&v200[20 * i + 20];
+      v67 = (float*)&v191_.v200[20 * i + 20];
       v68 = *v67;
       v69 = v67[1];
-      v211 = *(_DWORD*)v67;
-      v212 = v69;
+      v191_.v211 = *(_DWORD*)v67;
+      v191_.v212 = v69;
       v70 = v67[2];
       v71 = v67[3];
-      v213 = v70;
-      v214 = v71;
+      v191_.v213 = v70;
+      v191_.v214 = v71;
       v72 = *((_BYTE*)v67 + 18);
       LOWORD(v67) = *((_WORD*)v67 + 8);
-      v216 = v72;
-      v215 = (__int16)v67;
+      v191_.v216 = v72;
+      v191_.v215 = (__int16)v67;
       if (v39 == 2) {
-        v217 = v68;
-        v218 = v69;
-        v219 = v70;
-        v220 = v71;
-        v221 = v215;
-        v222 = v216;
+        v191_.v217 = v68;
+        v191_.v218 = v69;
+        v191_.v219 = v70;
+        v191_.v220 = v71;
+        v191_.v221 = v191_.v215;
+        v191_.v222 = v191_.v216;
       }
       v188_.v188 = v68;
       v188_.v189 = v69;
       v188_.v190 = v70;
-      GameRoutine_461ae0((__int64)&v191, &v188_.v188),
+      GameRoutine_461ae0((__int64)&v191_.v191, &v188_.v188),
           v73 = COERCE_AS(__typeof__(v73), PSEUDO_REGISTER(float, "s0", "=w"));
       if (v73 >= (float)(v71 - v41)) {
         break;
       }
-      v39 = v210;
-      if (v210 != 0) {
+      v39 = v191_.v210;
+      if (v191_.v210 != 0) {
         goto LABEL_14;
       }
     }
-    GameRoutine_461fa0((__int64)&v191, v187, v186),
+    GameRoutine_461fa0((__int64)&v191_.v191, v187, v186),
         v73 = COERCE_AS(__typeof__(v73), PSEUDO_REGISTER(float, "s0", "=w"));
     v28 = v187[0];
     v7 = v187[1];
@@ -577,10 +595,10 @@ LABEL_10:
     v22 = v186[0];
     v8 = v186[1];
     v26 = v186[2];
-    v32 = v220;
-    v23 = -v219;
-    v233 = -v217;
-    v177 = -v218;
+    v32 = v191_.v220;
+    v23 = -v191_.v219;
+    v233 = -v191_.v217;
+    v177 = -v191_.v218;
   }
   else {
     v32 = 0x1.fffffe0000000p+127f;
@@ -592,51 +610,57 @@ LABEL_71:
               (float)(v23 * 0x0.0p+0f)) < -0x1.4f8b580000000p-17f) {
     return *(_DWORD*)(a7 + 20480) != 0;
   }
-  v195 = v233;
-  v196 = v177;
-  v197 = v23;
-  *(float*)&v191 = v28 - (float)(PSEUDO_UNFUSED(v233 * v181_.v182));
-  *((float*)&v191 + 1) = v7 - (float)(PSEUDO_UNFUSED(v177 * v181_.v182));
-  *(float*)&v192 = v21 - (float)(PSEUDO_UNFUSED(v23 * v181_.v182));
-  *((float*)&v192 + 1) = v22 + (float)(PSEUDO_UNFUSED(v233 * v178_.v179));
-  v193 = v8 + (float)(PSEUDO_UNFUSED(v177 * v178_.v179));
-  *(float*)&v224 = -v23;
-  *((float*)&v223 + 1) = -v177;
-  v194 = v26 + (float)(PSEUDO_UNFUSED(v23 * v178_.v179));
-  *(float*)&v223 = -v233;
-  v203 = physx_Gu_ConvexShape_contactFace(v181_.v181, (float*)&v223,
-                                          (float*)&v191, &v198, (__int64)v200),
+  v191_.v195 = v233;
+  v191_.v196 = v177;
+  v191_.v197 = v23;
+  *(float*)&v191_.v191 = v28 - (float)(PSEUDO_UNFUSED(v233 * v181_.v182));
+  *((float*)&v191_.v191 + 1) = v7 - (float)(PSEUDO_UNFUSED(v177 * v181_.v182));
+  *(float*)&v191_.v192 = v21 - (float)(PSEUDO_UNFUSED(v23 * v181_.v182));
+  *((float*)&v191_.v192 + 1) = v22 + (float)(PSEUDO_UNFUSED(v233 * v178_.v179));
+  v191_.v193 = v8 + (float)(PSEUDO_UNFUSED(v177 * v178_.v179));
+  *(float*)&v223_.v224 = -v23;
+  *((float*)&v223_.v223 + 1) = -v177;
+  v191_.v194 = v26 + (float)(PSEUDO_UNFUSED(v23 * v178_.v179));
+  *(float*)&v223_.v223 = -v233;
+  v191_.v203 = physx_Gu_ConvexShape_contactFace(
+      v181_.v181, (float*)&v223_.v223, (float*)&v191_.v191, &v191_.v198,
+      (__int64)v191_.v200),
   v73 = COERCE_AS(__typeof__(v73), PSEUDO_REGISTER(float, "s0", "=w"));
-  v105 = physx_Gu_ConvexShape_contactFace(v178_.v178, &v195, (float*)&v192 + 1,
-                                          &v199, (__int64)&v201),
+  v105 = physx_Gu_ConvexShape_contactFace(v178_.v178, &v191_.v195,
+                                          (float*)&v191_.v192 + 1, &v191_.v199,
+                                          (__int64)&v191_.v201),
   v73 = COERCE_AS(__typeof__(v73), PSEUDO_REGISTER(float, "s0", "=w"));
-  v204 = v105;
-  if (v105 < 2 || v203 <= 1) {
-    HIDWORD(v209) = 1;
-    v205 =
-        (float)(*(float*)&v191 + *((float*)&v192 + 1)) * 0x1.0000000000000p-1f;
-    v206 = (float)(*((float*)&v191 + 1) + v193) * 0x1.0000000000000p-1f;
-    v207 = (float)(*(float*)&v192 + v194) * 0x1.0000000000000p-1f;
-    v208[0] = (float)((float)(PSEUDO_UNFUSED(
-                          (float)(*((float*)&v191 + 1) - v193) * v196)) +
-                      (float)(v195 *
-                              (float)(*(float*)&v191 - *((float*)&v192 + 1)))) +
-              (float)(v197 * (float)(*(float*)&v192 - v194));
+  v191_.v204 = v105;
+  if (v105 < 2 || v191_.v203 <= 1) {
+    HIDWORD(v191_.v209) = 1;
+    v191_.v205 = (float)(*(float*)&v191_.v191 + *((float*)&v191_.v192 + 1)) *
+                 0x1.0000000000000p-1f;
+    v191_.v206 = (float)(*((float*)&v191_.v191 + 1) + v191_.v193) *
+                 0x1.0000000000000p-1f;
+    v191_.v207 =
+        (float)(*(float*)&v191_.v192 + v191_.v194) * 0x1.0000000000000p-1f;
+    v191_.v208[0] =
+        (float)((float)(PSEUDO_UNFUSED(
+                    (float)(*((float*)&v191_.v191 + 1) - v191_.v193) *
+                    v191_.v196)) +
+                (float)(v191_.v195 * (float)(*(float*)&v191_.v191 -
+                                             *((float*)&v191_.v192 + 1)))) +
+        (float)(v191_.v197 * (float)(*(float*)&v191_.v192 - v191_.v194));
     v106 = 1;
   }
-  else if (v105 == 2 && v203 == 2) {
-    physx_Gu_FaceClipper_clip2x2((__int64)&v191),
+  else if (v105 == 2 && v191_.v203 == 2) {
+    physx_Gu_FaceClipper_clip2x2((__int64)&v191_.v191),
         v73 = COERCE_AS(__typeof__(v73), PSEUDO_REGISTER(float, "s0", "=w"));
-    v106 = HIDWORD(v209);
-    if (HIDWORD(v209) == 0) {
+    v106 = HIDWORD(v191_.v209);
+    if (HIDWORD(v191_.v209) == 0) {
       return *(_DWORD*)(a7 + 20480) != 0;
     }
   }
   else {
-    physx_Gu_FaceClipper_clipNxN((__int64)&v191),
+    physx_Gu_FaceClipper_clipNxN((__int64)&v191_.v191),
         v73 = COERCE_AS(__typeof__(v73), PSEUDO_REGISTER(float, "s0", "=w"));
-    v106 = HIDWORD(v209);
-    if (HIDWORD(v209) == 0) {
+    v106 = HIDWORD(v191_.v209);
+    if (HIDWORD(v191_.v209) == 0) {
       return *(_DWORD*)(a7 + 20480) != 0;
     }
   }
@@ -649,8 +673,8 @@ LABEL_71:
     goto LABEL_87;
   }
   v109 = 0;
-  v110 = &v209;
-  v111 = v232;
+  v110 = &v191_.v209;
+  v111 = v231_.v232;
   do {
     v112 = *((_DWORD*)v110 - 13);
     v113 = *((_DWORD*)v110 - 10);
@@ -680,8 +704,8 @@ LABEL_71:
   v108 = -v109;
   if ((v106 & 3) != 0) {
   LABEL_87:
-    v121 = &v208[4 * v108];
-    v122 = (char*)&v231[v108] + 8;
+    v121 = &v191_.v208[4 * v108];
+    v122 = (char*)&v231_.v231[v108] + 8;
     do {
       v123 = *((_DWORD*)v121 - 3);
       --v107;
@@ -694,15 +718,15 @@ LABEL_71:
     } while (v107 != 0);
   }
 LABEL_89:
-  v125 = v195;
-  v126 = v196;
-  v127 = v197;
+  v125 = v191_.v195;
+  v126 = v191_.v196;
+  v127 = v191_.v197;
   v128 = v106 & 3;
   if (v106 >= 4) {
     v130 = 0;
-    v131 = v232;
-    v132 = &v224;
-    v133 = &v195;
+    v131 = v231_.v232;
+    v132 = &v223_.v224;
+    v133 = &v191_.v195;
     do {
       v134 = *((_DWORD*)v131 - 6);
       v135 = *((_DWORD*)v131 - 5);
@@ -741,9 +765,9 @@ LABEL_89:
   v129 = 0;
   if ((v106 & 3) != 0) {
   LABEL_95:
-    v145 = (_DWORD*)&v223 + v129;
-    v146 = (_DWORD*)&v231[v129] + 2;
-    v147 = (char*)&v191 + 12 * v129 + 4;
+    v145 = (_DWORD*)&v223_.v223 + v129;
+    v146 = (_DWORD*)&v231_.v231[v129] + 2;
+    v147 = (char*)&v191_.v191 + 12 * v129 + 4;
     do {
       v148 = *((_QWORD*)v146 - 1);
       v149 = *v146;
@@ -764,8 +788,8 @@ LABEL_97:
   }
   else {
     v154 = 0;
-    v155 = (int*)&v223 + 1;
-    v156 = (float*)&v192 + 1;
+    v155 = (int*)&v223_.v223 + 1;
+    v156 = (float*)&v191_.v192 + 1;
     do {
       if (v152 <= 0xFF) {
         v158 = *(v156 - 2);
@@ -806,8 +830,8 @@ LABEL_97:
     v153 = -v154;
   }
   if ((v106 & 1) != 0 && v152 <= 0xFF) {
-    v167 = *((_DWORD*)&v223 + v153);
-    v168 = (float*)&v191 + 3 * v153;
+    v167 = *((_DWORD*)&v223_.v223 + v153);
+    v168 = (float*)&v191_.v191 + 3 * v153;
     *v151 = v152 + 1;
     v169 = a7 + 80 * v152;
     *(float*)v169 = v125;

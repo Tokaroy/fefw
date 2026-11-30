@@ -2725,13 +2725,12 @@ _QWORD* ProcPerchSceneGaze_CameraStateShoulder_Unknown4()
   struct {
     __int64 v29;
     __int64 v30;
-    char gap16_[16];
+    __int64 v31[2];
     _QWORD* v32;
     __int64 v33;
     _QWORD v34[4];
     _QWORD* v35;
   } f_;
-  __int64 v31[2];
 
   ProcPerchSceneGaze_1439890(&f_.v32, GameData_1af2af7_alt1);
   v0 = (__int64*)GameData_212dce8;
@@ -2739,13 +2738,13 @@ _QWORD* ProcPerchSceneGaze_CameraStateShoulder_Unknown4()
     goto LABEL_46;
   }
   v1 = f_.v33;
-  v31[0] = (__int64)f_.v32;
-  v31[1] = f_.v33;
+  f_.v31[0] = (__int64)f_.v32;
+  f_.v31[1] = f_.v33;
   if (f_.v33 != 0) {
     atomic_fetch_add_explicit((atomic_ullong* volatile)(f_.v33 + 8), 1u,
                               memory_order_relaxed);
     game_facility_anonymous_ProcPerchSceneGaze_CameraStateBase_AddGazeCameraWorkSe(
-        v31);
+        f_.v31);
     if (atomic_fetch_add((atomic_ullong* volatile)(v1 + 8),
                          0xFFFFFFFFFFFFFFFFLL) == 0) {
       (*(void (**)(__int64))(*(_QWORD*)v1 + 16LL))(v1);
@@ -2754,7 +2753,7 @@ _QWORD* ProcPerchSceneGaze_CameraStateShoulder_Unknown4()
   }
   else {
     game_facility_anonymous_ProcPerchSceneGaze_CameraStateBase_AddGazeCameraWorkSe(
-        v31);
+        f_.v31);
   }
   ProcPerchSceneGaze_1439bb0_alt2(&f_.v29);
   v2 = f_.v32[10];

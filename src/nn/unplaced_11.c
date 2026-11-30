@@ -603,6 +603,7 @@ unsigned __int64 nn_669a20(__int64 a1, unsigned __int64* a2)
   struct {
     unsigned __int16 v23[8];
     unsigned __int64 v24;
+    char gap24_[19];
   } v23_;
   __int64 v25;
 

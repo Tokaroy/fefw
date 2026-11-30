@@ -7086,26 +7086,28 @@ __int64 GameHr_18f9ef0(__int64 a1)
   __int64 v1;
   __int64 v2;
   __int64 v3;
-  _BYTE v5[32];
-  _BYTE* v6;
+  struct {
+    _BYTE v5[32];
+    _BYTE* v6;
+  } v5_;
 
   if ((*(_BYTE*)(GameData_21c9608 + 328) & 4) == 0 &&
       *(int*)(GameData_21c9608 + 308) < 1) {
     return 1;
   }
   v1 = *(unsigned __int8*)(a1 + 1072);
-  v6 = nullptr;
-  v2 = GameRoutine_17859d0(a1, v1, v5);
-  if (v6 == v5) {
+  v5_.v6 = nullptr;
+  v2 = GameRoutine_17859d0(a1, v1, v5_.v5);
+  if (v5_.v6 == v5_.v5) {
     v3 = 32;
   }
   else {
-    if (v6 == nullptr) {
+    if (v5_.v6 == nullptr) {
       goto LABEL_8;
     }
     v3 = 40;
   }
-  (*(void (**)(void*))(*(_QWORD*)v6 + v3))((void*)v6);
+  (*(void (**)(void*))(*(_QWORD*)v5_.v6 + v3))((void*)v5_.v6);
 LABEL_8:
   if (v2 != 0) {
     return 12;

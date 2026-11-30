@@ -5393,15 +5393,15 @@ __int64 GameHr_15c1ea0(__int64 a1)
   struct {
     __int64 v10;
     __int64 v11;
+    __int64 v12;
+    __int64 v13;
   } v10_;
-  __int64 v12;
-  __int64 v13;
 
   if (*(_BYTE*)(a1 + 96) != 1) {
     return 1;
   }
-  v12 = v1;
-  v13 = v2;
+  v10_.v12 = v1;
+  v10_.v13 = v2;
   v4 = GameRoutine_651b90(*(_QWORD*)GameData_212bf68, 1136, 16, 0);
   v10_.v10 = 0;
   v10_.v11 = 0;

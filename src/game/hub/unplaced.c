@@ -2852,12 +2852,11 @@ __attribute__((swiftcall)) void game_hub_cb9480(PSEUDO_X8 x8_, __int64 a1,
     char gap0_[24];
     float32x4_t* v61;
     __int64 v62;
-    char gap40_[112];
+    _QWORD v63[14];
     __int64 v64;
     char gap160_[744];
     float32x4_t** v65;
   } f_;
-  _QWORD v63[14];
 
   result = game_hub_cb9a30(a1);
   v7 = *(_QWORD*)(a1 + 80);
@@ -2985,9 +2984,9 @@ __attribute__((swiftcall)) void game_hub_cb9480(PSEUDO_X8 x8_, __int64 a1,
       LABEL_32:
         v26 = 0;
       }
-      game_hub_cb8620_alt1((void*)(v63), v16, a2);
+      game_hub_cb8620_alt1((void*)(f_.v63), v16, a2);
       GameRoutine_60a020_alt1((__int64)&f_.v64, (__int64)&GameData_1a9180c);
-      game_hub_cb8930((void*)(&f_.v61), (_QWORD*)a1, (__int64)v63,
+      game_hub_cb8930((void*)(&f_.v61), (_QWORD*)a1, (__int64)f_.v63,
                       0x100000000LL);
       v39 = f_.v62;
       if (f_.v62 != 0) {
@@ -3083,7 +3082,7 @@ __attribute__((swiftcall)) void game_hub_cb9480(PSEUDO_X8 x8_, __int64 a1,
       else {
         HubCharacterNatives_cb83a0(a1, v60);
       }
-      Character_ca9280((__int64)v63);
+      Character_ca9280((__int64)f_.v63);
       if (*(_BYTE*)(a1 + 208) == 1) {
         if (v33 != 0) {
           atomic_fetch_add_explicit((atomic_ullong* volatile)(v33 + 16), 1u,

@@ -20,9 +20,6 @@ typedef struct {
   __int64 off;
 } std_fpos;
 
-struct PseudoSret {
-  _QWORD words[3];
-};
 __attribute__((swiftcall)) void SdkRoutine_81ba70(PSEUDO_X8, __int64, __int64);
 __attribute__((swiftcall)) void SdkRoutine_87cb90(PSEUDO_X8, _QWORD);
 __attribute__((swiftcall)) void std___1_ios_base_getloc_plt(PSEUDO_X8, _QWORD);
@@ -554,8 +551,8 @@ extern void (*SdkData_e896b0[59])();
 extern void (*SdkData_e896b8[58])();
 extern void (*SdkData_e896c0[57])();
 extern void (*SdkData_e896c8[56])();
-struct PseudoSret std___1_ios_base_getloc_plt_alt1(_QWORD) __asm__(
-    "std___1_ios_base_getloc_plt");
+__attribute__((swiftcall)) void std___1_ios_base_getloc_plt_alt1(
+    PSEUDO_X8, _QWORD) __asm__("std___1_ios_base_getloc_plt");
 unsigned __int64* llvmlibcxx_libcxx_7d5b60(unsigned __int64* result);
 unsigned __int64 SdkRoutine_812ef0(unsigned __int64*, __int64);
 unsigned __int8* SdkRoutine_7f8a00(_QWORD**, _QWORD*, unsigned __int8*,
@@ -5625,7 +5622,7 @@ __int64 locale_802c2c(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   }
   v40 = (char*)&v47;
 LABEL_60:
-  *(struct PseudoSret*)(&v42) = std___1_ios_base_getloc_plt_alt1(v18);
+  std___1_ios_base_getloc_plt_alt1((void*)(&v42), v18);
   SdkRoutine_87d080(&v46, v40, v27, v45, &v44, &v43, &v42);
   std___1_locale_Destroy_locale_plt(&v42);
   return SdkRoutine_810f00(v20, (int)v45, v44, v43, v18, (void*)v16);

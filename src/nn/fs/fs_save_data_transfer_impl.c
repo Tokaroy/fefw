@@ -2,9 +2,6 @@
 
 #pragma GCC visibility push(hidden)
 
-struct PseudoSret {
-  _QWORD words[3];
-};
 __int64 nn_diag_detail_AbortImpl_plt_858db0(_QWORD);
 __int64 nn_fs_detail_Allocate_plt(_QWORD);
 __int64 nn_fs_detail_Deallocate_plt(_QWORD, _QWORD);
@@ -15,7 +12,8 @@ extern __int64 SdkData_e86dd8;
 extern __int64 SdkData_e86de0;
 extern __int64 SdkData_e86de8;
 extern __int64 SdkData_e86df0;
-struct PseudoSret nn_fs_detail_GetFileSystemProxyServiceObject_plt(void);
+__attribute__((swiftcall)) void
+    nn_fs_detail_GetFileSystemProxyServiceObject_plt(PSEUDO_X8);
 __int64 fs_save_data_transfer_127450(_QWORD* a1);
 __int64 SetDivisionCount(__int64 a1);
 __int64 fs_save_data_transfer_127540(__int64 a1, _QWORD** a2);
@@ -1066,8 +1064,7 @@ __int64 fs_save_data_transfer_128c50(__int64 a1, __int64 a2, __int64 a3)
   v10 = v6;
   *v6 = 0;
   v12 = 0;
-  *(struct PseudoSret*)(&v12) =
-      nn_fs_detail_GetFileSystemProxyServiceObject_plt();
+  nn_fs_detail_GetFileSystemProxyServiceObject_plt((void*)(&v12));
   v13[0] = v10;
   v11 = (*(__int64 (**)(__int64, _QWORD*, _QWORD))(*(_QWORD*)v12 + 488LL))(
       v12, v13, v9);

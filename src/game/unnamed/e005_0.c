@@ -331,7 +331,8 @@ __int64 GameRoutine_10cff0(_QWORD);
 __int64 GameRoutine_112180(_QWORD, _QWORD);
 __int64 GameRoutine_125ea20(_QWORD);
 __int64 GameRoutine_12b3d60(_QWORD);
-struct PseudoSret GameRoutine_12dd620(_QWORD, _QWORD, _QWORD, _QWORD);
+__attribute__((swiftcall)) void GameRoutine_12dd620(PSEUDO_X8, _QWORD, _QWORD,
+                                                    _QWORD, _QWORD);
 __int64 GameRoutine_1373e60(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1567000(_QWORD, _QWORD);
 __int64 GameRoutine_1647b80(_QWORD, _QWORD);
@@ -371,7 +372,7 @@ void __attribute__((noreturn)) GameRoutine_8123d0(void);
 __int64 GameRoutine_81d740(_QWORD);
 __int64 GameRoutine_828dc0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_8e17a0(_QWORD, _QWORD, _QWORD);
-struct PseudoSret GameRoutine_906320(_QWORD, _QWORD);
+__attribute__((swiftcall)) void GameRoutine_906320(PSEUDO_X8, _QWORD, _QWORD);
 __int64 GameRoutine_96bae0(_QWORD);
 __int64 GameRoutine_975520(_QWORD, _QWORD);
 __int64 GameRoutine_975940(__int64 a1);
@@ -2831,7 +2832,7 @@ __int64 GameHr_f6e720(__int64 a1)
   v4 = *v1;
   v6[0] = 0;
   v6[1] = v4;
-  *(struct PseudoSret*)(v7) = GameRoutine_906320(GameData_21caab0 + 136, v6);
+  GameRoutine_906320((void*)(v7), GameData_21caab0 + 136, v6);
   v5 = *(unsigned __int8*)(v7[6] + 72LL);
   if (v5 > 2) {
     if (v5 == 3) {
@@ -3706,9 +3707,9 @@ LABEL_3:
     else {
       v5 = (__int16*)GameData_212cf60;
     }
-    *(struct PseudoSret*)(v21) =
-        GameRoutine_12dd620(*(_QWORD*)GameData_212c6c0[0], (unsigned int)*v5,
-                            (unsigned int)v5[1], (unsigned int)v5[2]);
+    GameRoutine_12dd620((void*)(v21), *(_QWORD*)GameData_212c6c0[0],
+                        (unsigned int)*v5, (unsigned int)v5[1],
+                        (unsigned int)v5[2]);
     result = GameRoutine_717fc0(v4, (unsigned int)(10000 * SLOWORD(v21[0]) +
                                                    100 * SWORD1(v21[0]) +
                                                    SWORD2(v21[0])));

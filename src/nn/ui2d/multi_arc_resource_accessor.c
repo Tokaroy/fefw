@@ -62,7 +62,7 @@ __int64 MultiArcResourceAccessor_Unknown10(__int64 a1, unsigned int a2,
                                            __int64 a3);
 __int64 MultiArcResourceAccessor_Unknown11(__int64 a1, unsigned int a2,
                                            __int64 a3);
-__int64 GameRoutine_55ea10(void);
+__int64 GameRoutine_55ea10(__int64);
 __int64 LayoutEx_579180(__int64);
 __int64 LayoutEx_5791a0(__int64);
 __int64 ResFont_55eae0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
@@ -891,7 +891,7 @@ __int64 MultiArcResourceAccessor_Unknown20(__int64* a1, __int64 a2, __int64 a3)
     return result;
   }
   v9 = result;
-  GameRoutine_55ea10();
+  GameRoutine_55ea10(result);
   if ((ResFont_55eae0(v9, a2, v7, 0, 0, 0) & 1) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v9 + 8LL))(v9);
     LayoutEx_5791a0(v9);

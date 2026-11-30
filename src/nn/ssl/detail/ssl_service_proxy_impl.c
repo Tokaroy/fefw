@@ -16,16 +16,18 @@ __int64 ssl_service_proxy_5cbc00(__int64 a1, __int64* a2, unsigned int a3,
   __int64 v4;
   unsigned int v9;
   __int64 v10;
-  __int64 v12;
-  __int64* v13;
+  struct {
+    __int64 v12;
+    __int64* v13;
+  } v12_;
   __int64 v14;
 
   v4 = *(_QWORD*)(a1 + 48);
   v14 = 0;
-  v12 = v4;
-  v13 = &v14;
-  cmif_client_buffer_message_5ce3a0(&v12, 0);
-  if (v13 == nullptr) {
+  v12_.v12 = v4;
+  v12_.v13 = &v14;
+  cmif_client_buffer_message_5ce3a0(&v12_.v12, 0);
+  if (v12_.v13 == nullptr) {
     v9 = 5642;
     v10 = v14;
     if (v14 == 0) {
@@ -33,8 +35,8 @@ __int64 ssl_service_proxy_5cbc00(__int64 a1, __int64* a2, unsigned int a3,
     }
     goto LABEL_3;
   }
-  v12 = *a2;
-  v9 = SdkRoutine_5cbd20(a1 + 8, &v12, a3, a4, 100, &v14);
+  v12_.v12 = *a2;
+  v9 = SdkRoutine_5cbd20(a1 + 8, &v12_.v12, a3, a4, 100, &v14);
   v10 = v14;
   if (v14 != 0) {
   LABEL_3:

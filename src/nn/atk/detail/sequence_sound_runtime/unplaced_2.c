@@ -51,7 +51,7 @@ __int64 nn_atk_detail_sequence_sound_runtime_292970(__int64* a1, _QWORD* a2,
     __int64 v38;
     unsigned int v39;
     int v40;
-    char gap120_[16];
+    _QWORD v41[2];
     __int64 v42;
     __int64 v43;
     __int64 v44;
@@ -76,33 +76,34 @@ __int64 nn_atk_detail_sequence_sound_runtime_292970(__int64* a1, _QWORD* a2,
     __int64 v36;
     int v37;
   } v34_;
-  _QWORD v41[2];
-  unsigned int v59;
-  __int64 v60;
-  __int64 v61;
-  int v62;
-  int v63;
+  struct __attribute__((packed, aligned(16))) {
+    unsigned int v59;
+    __int64 v60;
+    __int64 v61;
+    int v62;
+    int v63;
+  } v59_;
 
   v7 = a2[2];
   v8 = *(_DWORD**)(a6 + 32);
-  v59 = 0;
-  v62 = 0;
-  v63 = 0;
-  v60 = -1;
-  v61 = -1;
-  v13 = BaseNx_2789b0(v7, (__int64)&v59, a3);
+  v59_.v59 = 0;
+  v59_.v62 = 0;
+  v59_.v63 = 0;
+  v59_.v60 = -1;
+  v59_.v61 = -1;
+  v13 = BaseNx_2789b0(v7, (__int64)&v59_.v59, a3);
   if (v8 != nullptr && (v13 & 1) != 0) {
     if (v8[4] != -1) {
-      LODWORD(v60) = v8[4];
+      LODWORD(v59_.v60) = v8[4];
     }
     if (v8[5] != -1) {
-      DWORDn(v60, sizeof(v60) / 4 - 1) = v8[5];
+      DWORDn(v59_.v60, sizeof(v59_.v60) / 4 - 1) = v8[5];
     }
     if (v8[6] != -1) {
-      LODWORD(v61) = v8[6];
+      LODWORD(v59_.v61) = v8[6];
     }
     if (v8[7] != -1) {
-      DWORDn(v61, sizeof(v61) / 4 - 1) = v8[7];
+      DWORDn(v59_.v61, sizeof(v59_.v61) / 4 - 1) = v8[7];
     }
   }
   if ((v13 & 1) == 0) {
@@ -134,24 +135,24 @@ __int64 nn_atk_detail_sequence_sound_runtime_292970(__int64* a1, _QWORD* a2,
   LODWORD(v14) = *(_DWORD*)(v14 + 72);
   f_.v45 = 0;
   f_.v43 = 0;
-  v41[1] = 0;
+  f_.v41[1] = 0;
   f_.v42 = 0xFFFFFFFFLL;
   f_.v44 = 0xFFFFFFFFLL;
   LODWORD(f_.v46) = -1;
-  f_.v39 = v59;
-  f_.v40 = v62;
-  v41[0] = 0xFFFFFFFFLL;
+  f_.v39 = v59_.v59;
+  f_.v40 = v59_.v62;
+  f_.v41[0] = 0xFFFFFFFFLL;
   f_.v38 = 0;
   *(_WORD*)&f_.v57[12] = (_DWORD)v14 != 0;
   result = SequenceSoundRuntime_292c10((__int64)a1, (__int64)&f_.v38, a4, v15,
                                        v16, a5, v17);
   if ((_DWORD)result == 0) {
-    result =
-        SequenceNoteOnCallback_292d90((__int64)a1, (__int64)&f_.v38, a4, &v59,
-                                      a2, *(unsigned int**)(a6 + 32));
+    result = SequenceNoteOnCallback_292d90((__int64)a1, (__int64)&f_.v38, a4,
+                                           &v59_.v59, a2,
+                                           *(unsigned int**)(a6 + 32));
     if ((_DWORD)result == 0) {
-      SequenceSound_28d5b0(a4, a1[17], f_.v40, (__int64)(a1 + 24), v63,
-                           SBYTE1(v63), a1[26], a1[27]);
+      SequenceSound_28d5b0(a4, a1[17], f_.v40, (__int64)(a1 + 24), v59_.v63,
+                           SBYTE1(v59_.v63), a1[26], a1[27]);
       v19 = *(_DWORD*)(a6 + 4);
       if (*(_DWORD*)a6 != 0) {
         if (*(_DWORD*)a6 != 1) {
@@ -179,7 +180,7 @@ __int64 nn_atk_detail_sequence_sound_runtime_292970(__int64* a1, _QWORD* a2,
         f_.v27 = 0;
         f_.v25[0] = 0;
         f_.v25[1] = 0;
-        GameRoutine_290a60(f_.v25, v22, v23, (__int64)v41, (__int64)&f_.v42,
+        GameRoutine_290a60(f_.v25, v22, v23, (__int64)f_.v41, (__int64)&f_.v42,
                            v24);
         SequenceSound_28d8e0(a4, f_.v25, &v34_.v34);
       }

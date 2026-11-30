@@ -168,6 +168,7 @@ __int64 GameHr_a49540(_QWORD* a1, _QWORD* a2, __int64 a3)
     __int64 v28;
     unsigned __int64 v29;
     char* v30;
+    char gap24_[1];
   } v28_;
   __int64 v31;
 

@@ -222,6 +222,7 @@ __int64 std___1_basic_istream_sync_7ec040(_QWORD* a1)
 {
   __int64 v2;
   unsigned int v3;
+  __int64 v4;
   _BYTE v5[4];
 
   SdkRoutine_87ce90(v5, a1, 1);
@@ -238,7 +239,8 @@ __int64 std___1_basic_istream_sync_7ec040(_QWORD* a1)
   else {
     v3 = 0;
   }
-  std___1_ios_base_clear_plt();
+  v4 = (__int64)a1 + *(_QWORD*)(*a1 - 24LL);
+  std___1_ios_base_clear_plt_alt1(v4, *(unsigned int*)(v4 + 32) | (v3 == -1));
   return v3;
 }
 
@@ -544,6 +546,7 @@ __int64 std___1_basic_istream_sync_7f16c0(_QWORD* a1)
 {
   __int64 v2;
   unsigned int v3;
+  __int64 v4;
   _BYTE v5[4];
 
   SdkRoutine_87cf50(v5, a1, 1);
@@ -560,7 +563,8 @@ __int64 std___1_basic_istream_sync_7f16c0(_QWORD* a1)
   else {
     v3 = 0;
   }
-  std___1_ios_base_clear_plt();
+  v4 = (__int64)a1 + *(_QWORD*)(*a1 - 24LL);
+  std___1_ios_base_clear_plt_alt1(v4, *(unsigned int*)(v4 + 32) | (v3 == -1));
   return v3;
 }
 

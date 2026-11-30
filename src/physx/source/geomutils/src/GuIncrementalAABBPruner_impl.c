@@ -32,14 +32,14 @@ __int64 physx_Gu_IncrementalAABBPruner_fullRebuildAABBTree(__int64 result)
     __int64 v12;
     __int64 v13;
     __int64 v14;
+    int v15;
+    __int64 v16;
+    __int64 v17;
   } v12_;
-  int v15;
-  __int64 v16;
-  __int64 v17;
 
   if (*(_QWORD*)(result + 8) == 0) {
-    v16 = v1;
-    v17 = v2;
+    v12_.v16 = v1;
+    v12_.v17 = v2;
     v3 = *(_DWORD*)(result + 16);
     if (v3 != 0) {
       v4 = result;
@@ -66,7 +66,7 @@ __int64 physx_Gu_IncrementalAABBPruner_fullRebuildAABBTree(__int64 result)
                                     319);
       physx_Gu_IncrementalAABBTree_IncrementalAABBTree();
       *(_QWORD*)(v4 + 8) = v9;
-      v15 = 0;
+      v12_.v15 = 0;
       LODWORD(v12_.v12) = 4;
       HIDWORD(v12_.v12) = v3;
       v12_.v13 = v4 + 24;

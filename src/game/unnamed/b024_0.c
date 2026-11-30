@@ -3479,8 +3479,10 @@ __int64 GameHr_17baac0(__int64 result)
     __int16 v36;
     __int16 v37;
   } v33_;
-  __int64 v38;
-  int v39;
+  struct {
+    __int64 v38;
+    int v39;
+  } v38_;
 
   v1 = result;
   if ((*(_BYTE*)(*(_QWORD*)GameData_212c470 + 952LL) & 0x83) != 0) {
@@ -3523,27 +3525,27 @@ __int64 GameHr_17baac0(__int64 result)
       v13 = *(_DWORD*)(v1 + 204);
       v14 = *(_WORD*)(v1 + 160);
       v15 = *(_WORD*)(v1 + 164);
-      HIWORD(v38) = v14;
-      HIWORD(v39) = v15;
+      HIWORD(v38_.v38) = v14;
+      HIWORD(v38_.v39) = v15;
       v16 = v13 + (int)(float)((float)(v12 * (float)v8) + 0.0);
-      LOWORD(v38) = *(_WORD*)(v1 + 154);
-      *(_DWORD*)((char*)&v38 + 2) = *(_DWORD*)(v1 + 156);
+      LOWORD(v38_.v38) = *(_WORD*)(v1 + 154);
+      *(_DWORD*)((char*)&v38_.v38 + 2) = *(_DWORD*)(v1 + 156);
       v17 = *(_WORD*)(v1 + 162);
-      LOWORD(v39) = v17;
+      LOWORD(v38_.v39) = v17;
       if (v16 != 0) {
-        HIWORD(v38) = v14 + v16 / 60;
-        v39 = (unsigned __int16)(v17 + v16 % 60);
-        GameRoutine_70d7a0(&v38);
+        HIWORD(v38_.v38) = v14 + v16 / 60;
+        v38_.v39 = (unsigned __int16)(v17 + v16 % 60);
+        GameRoutine_70d7a0(&v38_.v38);
       }
       v18 = GameRoutine_155fbe0(*v6 + 168LL, "L_Clock");
-      v19 = GameRoutine_70df40(v1 + 178, &v38);
-      GameRoutine_17c0070(v18, v19, &v38);
+      v19 = GameRoutine_70df40(v1 + 178, &v38_.v38);
+      GameRoutine_17c0070(v18, v19, &v38_.v38);
       v20 = GameRoutine_155fbe0(*v6 + 168LL, "L_Task");
-      GameRoutine_17c0750(v20, &v38, *v6 + 280LL);
+      GameRoutine_17c0750(v20, &v38_.v38, *v6 + 280LL);
       v21 = *(_DWORD*)(v1 + 196);
       v22 = *v6 + 168LL;
-      *(_QWORD*)(v1 + 178) = v38;
-      *(_DWORD*)(v1 + 186) = v39;
+      *(_QWORD*)(v1 + 178) = v38_.v38;
+      *(_DWORD*)(v1 + 186) = v38_.v39;
       v23 = GameRoutine_155fbe0(v22, "L_Clock");
       v24 = GameRoutine_155f480(v23, "N_Curve");
       v25 = 0.0;

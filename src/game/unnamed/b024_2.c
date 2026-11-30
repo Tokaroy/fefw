@@ -279,6 +279,7 @@ void GameHr_17d2c80(__int64 a1, __int64* a2)
     char v55;
     char v56;
     char v57;
+    char gap280_[200];
   } v45_;
   __int128 v58;
   __int128 v59;
@@ -2611,6 +2612,7 @@ __int64 GameHr_1840a20(__int64 a1, unsigned int a2, __int64* a3,
     __int64 v35;
     __int64 v36;
     __int64 v37;
+    char gap464_[16];
   } v20_;
   __int64 v38[3];
 
@@ -4153,8 +4155,8 @@ __int64 GameHr_1843b80(__int64 a1, char a2)
   struct {
     __int64* v30;
     __int64* v31;
+    __int64 v32;
   } v30_;
-  __int64 v32;
 
   v4 = (__int64*)GameData_212bf68;
   v5 = GameRoutine_651b90(*(_QWORD*)GameData_212bf68, 1104, 16, 0);
@@ -4218,7 +4220,7 @@ __int64 GameHr_1843b80(__int64 a1, char a2)
     }
   }
   v30_.v31 = nullptr;
-  v32 = 0;
+  v30_.v32 = 0;
   v30_.v30 = nullptr;
   GameRoutine_12b51c0(*(_QWORD*)GameData_212c7b8[0], &v30_.v30);
   if (v30_.v30 == v30_.v31) {
@@ -4264,7 +4266,7 @@ LABEL_29:
     if (v18 == v19) {
     LABEL_33:
       v30_.v31 = nullptr;
-      v32 = 0;
+      v30_.v32 = 0;
       v30_.v30 = nullptr;
       GameRoutine_125a300(*(_QWORD*)GameData_212c7b0[0], &v30_.v30, 1);
       if (v30_.v30 == v30_.v31) {

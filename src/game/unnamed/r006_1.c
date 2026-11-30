@@ -81,6 +81,7 @@ __int64 GameHr_112e3e0(__int64 a1, _BYTE* a2, __int64** a3, _BYTE* a4)
   struct {
     _BYTE v39[336];
     __int64 v40;
+    char gap344_[136];
   } v39_;
 
   if (a4 == nullptr || *a4 == 0) {

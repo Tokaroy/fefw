@@ -206,28 +206,28 @@ __int64 Sound3DEngine_277550(__int64* a1, __int64 a2, __int64 a3,
 {
   char v4;
   __int64 v5;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     _QWORD v7[2];
     __int64 v8;
+    unsigned __int64 v9;
+    int v10;
+    __int64 v11;
+    __int64 v12;
+    int v13;
+    __int64 v14;
   } v7_;
-  unsigned __int64 v9;
-  int v10;
-  __int64 v11;
-  __int64 v12;
-  int v13;
-  __int64 v14;
 
   v4 = *(_DWORD*)(a3 + 32);
-  v14 = 0;
-  v11 = 0;
+  v7_.v14 = 0;
+  v7_.v11 = 0;
   v7_.v7[0] = 0x3F8000003F800000LL;
   v7_.v7[1] = 0;
   v7_.v8 = 0xFFFFFFFFLL;
-  v9 = 0xFFFFFFFF00000000LL;
-  v10 = 1065353216;
+  v7_.v9 = 0xFFFFFFFF00000000LL;
+  v7_.v10 = 1065353216;
   v5 = *a1;
-  v12 = 0;
-  v13 = 0;
+  v7_.v12 = 0;
+  v7_.v13 = 0;
   (*(void (**)(__int64*, _QWORD*, __int64, __int64, _QWORD, _QWORD))(v5 + 32))(
       a1, v7_.v7, a2, a3, a4, v4 & 2 | 0x1000000u);
   return HIDWORD(v7_.v8);
@@ -248,8 +248,8 @@ float Sound3DEngine_2776b0(float* a1, float* a2, __int64 a3, float32x4_t* a4,
   v8 = a6[1];
   v9 = a6[2];
   v12 = vaddq_f32(
-      vmlaq_laneq_f32(
-          vmlaq_lane_f32(
+      vfmaq_laneq_f32(
+          vfmaq_lane_f32(
               vmulq_n_f32(*a4, COERCE_FLOAT(*(_OWORD*)LANES64(*(a5)).n64_u64)),
               a4[1], COERCE_AS(float32x2_t, LANES64(*(a5)).n64_u64[0]), 1),
           a4[2], *(float32x4_t*)LANES64(*(a5)).n64_u64, 2),
@@ -292,7 +292,7 @@ float* Sound3DEngine_277730(float* result, __int64 a2, float32x4_t* a3,
   if (v6 == 0x0.0p+0f) {
     goto LABEL_2;
   }
-  if (a6 <= 0x0.0p+0f) {
+  if (!(a6 > 0x0.0p+0f)) {
     v14 = vmulq_f32(a4[1], a4[1]);
     LANES128(v14).n128_u64[0] =
         LANES64_OF(
@@ -318,7 +318,7 @@ float* Sound3DEngine_277730(float* result, __int64 a2, float32x4_t* a3,
               .n64_f32[0] *
           v12;
     v7 = 0x0.0p+0f;
-    if (v13 <= v6) {
+    if (!(v13 > v6)) {
       goto LABEL_7;
     }
   LABEL_2:
@@ -355,7 +355,7 @@ float* Sound3DEngine_277730(float* result, __int64 a2, float32x4_t* a3,
   }
 LABEL_7:
   v16 = v11 * v12;
-  if (v16 >= v6) {
+  if (!(v16 < v6)) {
     *result = 0x1.fffe000000000p+15f;
   }
   else {

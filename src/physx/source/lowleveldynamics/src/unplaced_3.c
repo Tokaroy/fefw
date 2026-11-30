@@ -230,12 +230,16 @@ int8x16_t physx_source_lowleveldynamics_src_343420(__int64 a1, int32x2_t* a2)
   int8x16_t v214;
   int8x16_t result;
   unsigned __int64 v216;
-  __int128 v218;
-  int v219;
-  float v220;
-  float v221;
-  float v222;
-  int v223;
+  struct {
+    __int128 v218;
+    char gap16_[20];
+    int v219;
+    char gap40_[4];
+    float v220;
+    float v221;
+    float v222;
+    int v223;
+  } v218_;
   float v224[30];
 
   {
@@ -447,16 +451,17 @@ int8x16_t physx_source_lowleveldynamics_src_343420(__int64 a1, int32x2_t* a2)
         v15 = v12[2];
         __asm__ volatile("" ::"w"(v15));
       }
-      LODWORD(v218) = 0;
-      v219 = 0;
-      v223 = 0;
-      v220 = v13;
-      v221 = v14;
-      *((float*)&v218 + 1) = v15;
-      *((float*)&v218 + 2) = -v14;
-      v222 = -v13;
-      *((float*)&v218 + 3) = -v15;
-      physx_Dy_FeatherstoneArticulation_translateInertia(&v218, (__int64)v224);
+      LODWORD(v218_.v218) = 0;
+      v218_.v219 = 0;
+      v218_.v223 = 0;
+      v218_.v220 = v13;
+      v218_.v221 = v14;
+      *((float*)&v218_.v218 + 1) = v15;
+      *((float*)&v218_.v218 + 2) = -v14;
+      v218_.v222 = -v13;
+      *((float*)&v218_.v218 + 3) = -v15;
+      physx_Dy_FeatherstoneArticulation_translateInertia(&v218_.v218,
+                                                         (__int64)v224);
       --v4;
       {
         v16 = (float*)(v3 + 112LL * *(unsigned int*)(v11 + 32));

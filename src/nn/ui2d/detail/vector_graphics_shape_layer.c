@@ -1900,9 +1900,11 @@ void VectorGraphicsShapeLayer_5ab720(__int64 a1, __int64 a2, float32x2_t* a3,
   int v108;
   __int64 v109;
   unsigned __int64 v110;
-  unsigned __int64 v111[2];
-  _QWORD v112[2];
-  _QWORD* v113[2];
+  struct {
+    unsigned __int64 v111[2];
+    _QWORD v112[2];
+    _QWORD* v113[2];
+  } v111_;
   struct {
     _DWORD* v114[2];
     __int64 v115;
@@ -1961,17 +1963,18 @@ void VectorGraphicsShapeLayer_5ab720(__int64 a1, __int64 a2, float32x2_t* a3,
       v91 = COERCE_AS(__typeof__(v91), PSEUDO_REGISTER(float, "s0", "=w"));
   if ((HIDWORD(v117) | v116[1]) != 0) {
     v114_.v115 = 0;
-    GameRoutine_5a3a90(v111, a2, SHIDWORD(v117), v117, v116[1], v116[0], v8),
+    GameRoutine_5a3a90(v111_.v111, a2, SHIDWORD(v117), v117, v116[1], v116[0],
+                       v8),
         v60 = COERCE_AS(__typeof__(v60), PSEUDO_REGISTER(float, "s0", "=w")),
         v74 = COERCE_AS(__typeof__(v74), PSEUDO_REGISTER(float, "s0", "=w")),
         v91 = COERCE_AS(__typeof__(v91), PSEUDO_REGISTER(float, "s0", "=w"));
-    v18 = v111[1];
+    v18 = v111_.v111[1];
     *(_QWORD*)(v6 + 204) = 0;
     v19 = v6 + 204;
-    v20 = v112[1];
+    v20 = v111_.v112[1];
     *(_QWORD*)(v6 + 232) = 0;
     *(_QWORD*)(v6 + 216) = v18;
-    v21 = v113[1];
+    v21 = v111_.v113[1];
     *(_QWORD*)(v6 + 224) = v20;
     v22 = v114_.v114[1];
     *(_QWORD*)(v6 + 240) = v21;
@@ -2337,7 +2340,7 @@ void VectorGraphicsShapeLayer_5ab720(__int64 a1, __int64 a2, float32x2_t* a3,
                                     PSEUDO_REGISTER(float, "s0", "=w"));
                 v36 = (*(__int64 (**)(__int64*, unsigned __int64*, __int64,
                                       _QWORD*, __int64, __int64))(*v33 + 104))(
-                    v33, v111, v19, v112, v19 + 4, v114_.v115),
+                    v33, v111_.v111, v19, v111_.v112, v19 + 4, v114_.v115),
                 v60 = COERCE_AS(__typeof__(v60),
                                 PSEUDO_REGISTER(float, "s0", "=w")),
                 v74 = COERCE_AS(__typeof__(v74),
@@ -2378,8 +2381,8 @@ void VectorGraphicsShapeLayer_5ab720(__int64 a1, __int64 a2, float32x2_t* a3,
                         }
                         v6 = v109;
                         VectorGraphicsShapeLayer_5aaae0(
-                            v109, v105, v113, v114_.v114, (_QWORD*)(v101 + v38),
-                            v100, v106, v92 & 1, a4),
+                            v109, v105, v111_.v113, v114_.v114,
+                            (_QWORD*)(v101 + v38), v100, v106, v92 & 1, a4),
                             v60 = COERCE_AS(__typeof__(v60),
                                             PSEUDO_REGISTER(float, "s0", "=w")),
                             v74 = COERCE_AS(__typeof__(v74),

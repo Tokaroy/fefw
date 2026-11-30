@@ -283,13 +283,17 @@ __int64 Window_Unknown26(__int64 a1, _QWORD* a2, __int64 a3, char a4)
   unsigned __int64* v32;
   unsigned __int64* v33;
   unsigned __int64* v34;
-  __int128 v35;
-  __int128 v36;
-  __int128 v37;
-  __int128 v38;
-  __int128 v39;
-  __int128 v40;
-  __int128 v41;
+  struct {
+    __int128 v35;
+    __int128 v36;
+    __int128 v37;
+  } v35_;
+  struct {
+    __int128 v38;
+    __int128 v39;
+    __int128 v40;
+    __int128 v41;
+  } v38_;
 
   GameRoutine_58e740(a1, (__int64)a2, a3, a4);
   (*(void (**)(__int64, _QWORD*))(*(_QWORD*)a1 + 248LL))(a1, a2);
@@ -330,33 +334,33 @@ __int64 Window_Unknown26(__int64 a1, _QWORD* a2, __int64 a3, char a4)
           }
         LABEL_21:
           GameRoutine_58ffc0(a1, a2);
-          v41 = 0u;
-          v40 = 0u;
-          v39 = 0u;
-          v38 = 0u;
-          Pane_58fef0(a1, &v38);
-          v37 = 0u;
-          v36 = 0u;
-          v35 = 0u;
-          result = GameRoutine_58fe20(a1, &v35, a2);
+          v38_.v41 = 0u;
+          v38_.v40 = 0u;
+          v38_.v39 = 0u;
+          v38_.v38 = 0u;
+          Pane_58fef0(a1, &v38_.v38);
+          v35_.v37 = 0u;
+          v35_.v36 = 0u;
+          v35_.v35 = 0u;
+          result = GameRoutine_58fe20(a1, &v35_.v35, a2);
           if (*(char*)(a1 + 265) >= 1) {
             v11 = 8;
             v12 = 0;
             do {
               result = GameRoutine_5892c0(
                   *(_QWORD*)(*(_QWORD*)(a1 + 272) + v11), a2);
-              v13 = v39;
-              v14 = v40;
-              v15 = v41;
+              v13 = v38_.v39;
+              v14 = v38_.v40;
+              v15 = v38_.v41;
               ++v12;
               v11 += 16;
-              *(_OWORD*)result = v38;
+              *(_OWORD*)result = v38_.v38;
               *(_OWORD*)(result + 16) = v13;
               *(_OWORD*)(result + 32) = v14;
               *(_OWORD*)(result + 48) = v15;
-              v16 = v36;
-              v17 = v37;
-              *(_OWORD*)(result + 64) = v35;
+              v16 = v35_.v36;
+              v17 = v35_.v37;
+              *(_OWORD*)(result + 64) = v35_.v35;
               *(_OWORD*)(result + 80) = v16;
               *(_OWORD*)(result + 96) = v17;
             } while (v12 < *(char*)(a1 + 265));
@@ -364,19 +368,19 @@ __int64 Window_Unknown26(__int64 a1, _QWORD* a2, __int64 a3, char a4)
           if (*(_DWORD*)(a1 + 296) != 0) {
             v18 = 0;
             do {
-              v19 = v39;
+              v19 = v38_.v39;
               v20 = *(unsigned int*)(*(_QWORD*)(a1 + 288) + 4 * v18);
-              v21 = v40;
-              v22 = v41;
+              v21 = v38_.v40;
+              v22 = v38_.v41;
               ++v18;
               v23 = (_OWORD*)(*(_QWORD*)(a2[25] + 56LL) + v20);
-              *v23 = v38;
+              *v23 = v38_.v38;
               v23[1] = v19;
               v23[2] = v21;
               v23[3] = v22;
-              v24 = v36;
-              v25 = v37;
-              v23[4] = v35;
+              v24 = v35_.v36;
+              v25 = v35_.v37;
+              v23[4] = v35_.v35;
               v23[5] = v24;
               v23[6] = v25;
             } while (v18 < *(unsigned int*)(a1 + 296));

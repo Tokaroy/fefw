@@ -185,19 +185,27 @@ __int64 GameHr_717c70(__int64 result, __int64* a2)
   __int64 v9;
   __int64 v10;
   __int64 v11;
-  unsigned __int8 v12[4];
-  __int64 v13;
-  unsigned __int8 v14;
-  __int128 v15;
-  _DWORD v16[6];
-  _QWORD v17[2];
-  int v18;
-  char v19;
-  int v20;
-  int v21;
-  __int16 v22;
-  __int64 v23;
-  char v24;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    unsigned __int8 v12[4];
+    __int64 v13;
+    unsigned __int8 v14;
+    char gap9_[1];
+    __int128 v15;
+    _DWORD v16[6];
+    char gap32_[2];
+    _QWORD v17[2];
+    int v18;
+    char v19;
+    char gap49_[1];
+    int v20;
+    char gap4e_[2];
+    int v21;
+    __int16 v22;
+    char gap56_[6];
+    __int64 v23;
+    char v24;
+  } v12_;
   struct {
     _QWORD v25[4];
     _QWORD* v26;
@@ -205,30 +213,30 @@ __int64 GameHr_717c70(__int64 result, __int64* a2)
 
   v2 = game_GameModeData_instance_;
   if (game_GameModeData_instance_ != 0) {
-    *(_WORD*)v12 = 0;
-    v14 = 0;
-    v15 = (__typeof__(v15)){0};
-    *(_QWORD*)v16 = 0;
-    *(_DWORD*)((char*)&v16[1] + 3) = 0;
-    *(_QWORD*)&v16[3] = 0;
-    v16[5] = 0;
-    v13 = 0x10000000000LL;
-    v18 = 0;
-    v19 = 0;
-    v20 = 0;
-    v21 = 0;
-    v22 = 0;
-    v23 = 0;
-    v24 = 0;
-    v17[0] = 0;
-    *(_QWORD*)((char*)v17 + 7) = 0;
-    if (GameRoutine_876070_alt1(v12, result)) {
-      v4 = HIBYTE(v13);
-      *(_BYTE*)(v2 + 15) = BYTE6(v13);
-      v5 = v14;
+    *(_WORD*)v12_.v12 = 0;
+    v12_.v14 = 0;
+    v12_.v15 = (__typeof__(v12_.v15)){0};
+    *(_QWORD*)v12_.v16 = 0;
+    *(_DWORD*)((char*)&v12_.v16[1] + 3) = 0;
+    *(_QWORD*)&v12_.v16[3] = 0;
+    v12_.v16[5] = 0;
+    v12_.v13 = 0x10000000000LL;
+    v12_.v18 = 0;
+    v12_.v19 = 0;
+    v12_.v20 = 0;
+    v12_.v21 = 0;
+    v12_.v22 = 0;
+    v12_.v23 = 0;
+    v12_.v24 = 0;
+    v12_.v17[0] = 0;
+    *(_QWORD*)((char*)v12_.v17 + 7) = 0;
+    if (GameRoutine_876070_alt1(v12_.v12, result)) {
+      v4 = HIBYTE(v12_.v13);
+      *(_BYTE*)(v2 + 15) = BYTE6(v12_.v13);
+      v5 = v12_.v14;
       *(_DWORD*)(v2 + 60) = v4;
       *(_DWORD*)(v2 + 64) = v5;
-      *(_QWORD*)(v2 + 24) = *(_QWORD*)((char*)&v15 + 2);
+      *(_QWORD*)(v2 + 24) = *(_QWORD*)((char*)&v12_.v15 + 2);
       Impl_71e5c0(v2);
     }
     v6 = (const char*)(*(__int64 (**)(__int64))(*(_QWORD*)v2 + 24LL))(v2);
@@ -359,11 +367,15 @@ __int64 GameHr_75bac0(__int64 a1)
   __int64 v8;
   __int64 result;
   __int64 v10;
-  _QWORD v11[4];
-  _QWORD* v12;
+  struct {
+    _QWORD v11[4];
+    _QWORD* v12;
+  } v11_;
   int v13;
-  _QWORD v14[4];
-  _QWORD* v15;
+  struct {
+    _QWORD v14[4];
+    _QWORD* v15;
+  } v14_;
 
   v2 = *(_QWORD*)(a1 + 152);
   v3 = *(_QWORD*)(a1 + 160);
@@ -373,40 +385,40 @@ __int64 GameHr_75bac0(__int64 a1)
   v4 = *(char*)(v2 + 584);
   v5 = *(char*)(v2 + 585);
   v13 = v3;
-  v11[0] = GameData_1f95620;
-  v11[1] = a1;
-  v15 = v14;
-  v12 = v11;
-  v14[0] = GameData_1f955a0;
-  v14[1] = v11;
-  GameRoutine_757f60(v2, &v13, v4, v5, (__int64)v14);
-  if (v15 == v14) {
+  v11_.v11[0] = GameData_1f95620;
+  v11_.v11[1] = a1;
+  v14_.v15 = v14_.v14;
+  v11_.v12 = v11_.v11;
+  v14_.v14[0] = GameData_1f955a0;
+  v14_.v14[1] = v11_.v11;
+  GameRoutine_757f60(v2, &v13, v4, v5, (__int64)v14_.v14);
+  if (v14_.v15 == v14_.v14) {
     v6 = 32;
   }
   else {
-    if (v15 == nullptr) {
+    if (v14_.v15 == nullptr) {
       goto LABEL_8;
     }
     v6 = 40;
   }
-  (*(void (**)(__int64))(*v15 + v6))((__int64)v15);
+  (*(void (**)(__int64))(*v14_.v15 + v6))((__int64)v14_.v15);
 LABEL_8:
   v7 = GameData_21ca300;
   v8 = *(_QWORD*)(GameData_21ca300 + 96);
   GameRoutine_72b4a0(v8);
   GameRoutine_72b6c0(v8);
   GameRoutine_72a260(*(_QWORD*)(v7 + 152));
-  result = (__int64)v12;
-  if (v12 == v11) {
+  result = (__int64)v11_.v12;
+  if (v11_.v12 == v11_.v11) {
     v10 = 32;
   }
   else {
-    if (v12 == nullptr) {
+    if (v11_.v12 == nullptr) {
       return result;
     }
     v10 = 40;
   }
-  return (*(__int64 (**)(__int64))(*v12 + v10))((__int64)v12);
+  return (*(__int64 (**)(__int64))(*v11_.v12 + v10))((__int64)v11_.v12);
 }
 
 #pragma GCC visibility pop

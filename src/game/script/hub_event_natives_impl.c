@@ -2,9 +2,6 @@
 
 #pragma GCC visibility push(hidden)
 
-struct PseudoSret {
-  _QWORD words[3];
-};
 _QWORD* HandlePtr_d5bf40(_QWORD* result, __int64, __int64*);
 __int64 GameRoutine_60a020(_QWORD, _QWORD);
 __int64 GameRoutine_60a060(_QWORD, _QWORD, _QWORD);
@@ -73,7 +70,8 @@ __attribute__((swiftcall)) void EventDispos_d82a40(PSEUDO_X8, _QWORD, _QWORD,
 __attribute__((swiftcall)) void EventManager_cbc0c0(PSEUDO_X8, _QWORD, _QWORD,
                                                     _QWORD, _QWORD, _QWORD);
 __attribute__((swiftcall)) void game_hub_d6abb0(PSEUDO_X8, __int64, float);
-__attribute__((swiftcall)) void game_hub_d6ae60(PSEUDO_X8, float*, float*);
+__attribute__((swiftcall)) void game_hub_d6ae60(PSEUDO_X8, float*, float*,
+                                                float);
 __int64* GameRoutine_d6d880(__int64*, __int64);
 __int64* HandlePtr_d5bf40_alt1(__int64* result, __int64,
                                __int64*) __asm__("HandlePtr_d5bf40");
@@ -180,8 +178,6 @@ void __attribute__((noreturn))
 GameRoutine_919020_alt1() __asm__("GameRoutine_919020");
 __int64 HubEventNatives_d64dc0(__int64 result, __int64 a2, _BYTE* a3,
                                _QWORD* a4);
-struct PseudoSret game_hub_d6abb0_alt1(_QWORD, float);
-struct PseudoSret game_hub_d6ae60_alt1(_QWORD, _QWORD, float);
 void __attribute__((noreturn)) GameRoutine_60a210_alt1(_QWORD);
 void __attribute__((noreturn)) GameRoutine_cdcc10_alt1(_QWORD);
 __attribute__((swiftcall)) void hub_event_GetCharaExitPosNearest(
@@ -689,9 +685,11 @@ __attribute__((swiftcall)) void hub_event_GetCharaExitPosNearest(
   __int64 v100;
   float v101;
   __int64 v102;
-  float32x4_t* v103;
-  float32x4_t* v104;
-  __int64 v105;
+  struct {
+    float32x4_t* v103;
+    float32x4_t* v104;
+    __int64 v105;
+  } v103_;
   __int128 v106;
   __int128 v107;
   char v108;
@@ -741,12 +739,13 @@ __attribute__((swiftcall)) void hub_event_GetCharaExitPosNearest(
     v16 = nullptr;
     v17 = 0;
     do {
-      v19 = (*(struct PseudoSret*)(&v106) = game_hub_d6ae60_alt1(
-                 *(_QWORD*)(v12[*(unsigned int*)(a1 + 20)] +
-                            16LL * *(unsigned int*)(a1 + 16) + 8) +
-                     16LL,
-                 a2, v14),
-             (void*)(&v106));
+      game_hub_d6ae60(
+          (void*)&v106,
+          (float*)(*(_QWORD*)(v12[*(unsigned int*)(a1 + 20)] +
+                              16LL * *(unsigned int*)(a1 + 16) + 8) +
+                   16LL),
+          (float*)a2, v14);
+      v19 = (_QWORD*)&v106;
       if ((unsigned __int64)v16 >= v17) {
         v21 = (char*)(v16 - v15);
         v22 = (v16 - v15) >> 4;
@@ -797,15 +796,15 @@ __attribute__((swiftcall)) void hub_event_GetCharaExitPosNearest(
         *(_OWORD*)v16 = v106;
         v20 = v16 + 16;
       }
-      v19 = (*(struct PseudoSret*)(&v103) = game_hub_d6abb0_alt1(
-                 *(_QWORD*)(v12[*(unsigned int*)(a1 + 20)] +
-                            16LL * *(unsigned int*)(a1 + 16) + 8) +
-                     16LL,
-                 v14),
-             (void*)(&v103));
+      game_hub_d6abb0((void*)&v103_.v103,
+                      *(_QWORD*)(v12[*(unsigned int*)(a1 + 20)] +
+                                 16LL * *(unsigned int*)(a1 + 16) + 8) +
+                          16LL,
+                      v14);
+      v19 = (_QWORD*)&v103_.v103;
       if ((unsigned __int64)v20 < v17) {
-        v18 = v104;
-        *(_QWORD*)v20 = v103;
+        v18 = v103_.v104;
+        *(_QWORD*)v20 = v103_.v103;
         *((_QWORD*)v20 + 1) = v18;
         v16 = v20 + 16;
       }
@@ -832,10 +831,10 @@ __attribute__((swiftcall)) void hub_event_GetCharaExitPosNearest(
         }
         v35 = fw_memory_HeapManager_Allocate(
             *(_QWORD*)fw_memory_g_heap_manager_ptr, 16 * v34, 16, 0);
-        v36 = v104;
+        v36 = v103_.v104;
         v37 = (float32x4_t**)&v31[v35];
         v38 = (__int64)&v31[v35 + -16 * v32];
-        *v37 = v103;
+        *v37 = v103_.v103;
         v37[1] = v36;
         if (v15 != v20) {
           v39 = v15;
@@ -881,12 +880,12 @@ __attribute__((swiftcall)) void hub_event_GetCharaExitPosNearest(
     v110 = v46;
     v111 = 0x13E99999ALL;
     v112 = 1;
-    result = (__int64)(*(struct PseudoSret*)(v115) = game_hub_d6abb0_alt1(
-                           *(_QWORD*)(v12[*(unsigned int*)(a1 + 20)] +
-                                      16LL * *(unsigned int*)(a1 + 16) + 8) +
-                               16LL,
-                           4.0f),
-                       (void*)(v115));
+    game_hub_d6abb0((void*)v115,
+                    *(_QWORD*)(v12[*(unsigned int*)(a1 + 20)] +
+                               16LL * *(unsigned int*)(a1 + 16) + 8) +
+                        16LL,
+                    4.0f);
+    result = (__int64)v115;
     if (v15 != v16) {
       v47 = v15;
       v48 = GameData_212ee30[0];
@@ -897,12 +896,12 @@ __attribute__((swiftcall)) void hub_event_GetCharaExitPosNearest(
         v51 = *(_QWORD**)(*v48 + 64);
         LODWORD(v107) = *(_DWORD*)v47;
         v53 = *((_DWORD*)v47 + 1);
-        v103 = nullptr;
+        v103_.v103 = nullptr;
         DWORD1(v107) = v53;
         *(_QWORD*)&v54 = v107;
         DWORD2(v54) = *((_DWORD*)v47 + 2);
-        v104 = nullptr;
-        v105 = 0;
+        v103_.v104 = nullptr;
+        v103_.v105 = 0;
         *((_QWORD*)&v54 + 1) = DWORD2(v54);
         v107 = v54;
         if (v52 != v51) {
@@ -920,26 +919,26 @@ __attribute__((swiftcall)) void hub_event_GetCharaExitPosNearest(
         if ((result & 1) != 0 &&
             ((v114 & 0x100) != 0 || *(_QWORD*)(v50 + 8) != v55)) {
           result = (*(__int64 (**)(__int64, __int128*, float32x4_t**))(
-              *(_QWORD*)v55 + 24LL))(v55, &v106, &v103);
+              *(_QWORD*)v55 + 24LL))(v55, &v106, &v103_.v103);
           if ((result & 1) != 0) {
             break;
           }
         }
         if (++v52 == v51) {
-          v56 = v103;
+          v56 = v103_.v103;
           goto LABEL_67;
         }
       }
-      v56 = v103;
+      v56 = v103_.v103;
       v58 = 0.0f;
-      v59 = (char*)v104 - (char*)v103;
-      if (v104 != v103) {
+      v59 = (char*)v103_.v104 - (char*)v103_.v103;
+      if (v103_.v104 != v103_.v103) {
         v60 = v59 >> 4;
         v61 = (v59 >> 4) - 1;
         if (v61 != 0) {
-          v62 = *v103;
+          v62 = *v103_.v103;
           if ((unsigned __int64)(v60 - 2) >= 7) {
-            v65 = v103 + 4;
+            v65 = v103_.v103 + 4;
             v66 = 0;
             do {
               v67 = v65[-3];
@@ -1071,7 +1070,7 @@ __attribute__((swiftcall)) void hub_event_GetCharaExitPosNearest(
               goto LABEL_82;
             }
           }
-          v94 = &v103[v63 + 1];
+          v94 = &v103_.v103[v63 + 1];
           do {
             v95 = *v94++;
             --v64;
@@ -1103,7 +1102,7 @@ __attribute__((swiftcall)) void hub_event_GetCharaExitPosNearest(
       }
     LABEL_67:
       if (v56 != nullptr) {
-        v104 = v56;
+        v103_.v104 = v56;
         if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) != 0) {
           v57 = 128;
         }

@@ -1068,11 +1068,15 @@ __int64 GameHr_86c6a0(__int64 a1)
   __int64 v43;
   unsigned int v44;
   __int64* v45;
-  _QWORD v47[2];
-  char v48;
-  __int64 v49;
-  char v50;
-  __int64 v51;
+  struct __attribute__((packed, aligned(8))) {
+    _QWORD v47[2];
+    char v48;
+    char gap17_[3];
+    __int64 v49;
+    char v50;
+    char gap29_[3];
+    __int64 v51;
+  } v47_;
   struct {
     __int64 v52;
     __int64 v53;
@@ -1091,8 +1095,8 @@ __int64 GameHr_86c6a0(__int64 a1)
     v3 = (_DWORD*)game_g_shared_system_skills_ptr;
     while (1) {
       v6 = (_QWORD*)v2[54];
-      LODWORD(v47[0]) = *v3 & 0xFFF;
-      if ((game_HasSkill(v2 + 218, (unsigned int*)v47) & 1) != 0) {
+      LODWORD(v47_.v47[0]) = *v3 & 0xFFF;
+      if ((game_HasSkill(v2 + 218, (unsigned int*)v47_.v47) & 1) != 0) {
         v7 = v2[55];
         v4 = v7 != 0 ? *(_BYTE*)(v7 + 16) : 9;
         v5 = 1;
@@ -1180,8 +1184,8 @@ __int64 GameHr_86c6a0(__int64 a1)
   if (game_GameModeData_instance_ != 0) {
     v24 = *(_QWORD*)(game_GameModeData_instance_ + 24);
     if (v24 != 0) {
-      LOBYTE(v47[0]) = *(_BYTE*)(*(_QWORD*)(v24 + 24) + 33LL);
-      GameRoutine_1592690_alt1(a1 + 848, v47, (_BYTE*)(v24 + 88),
+      LOBYTE(v47_.v47[0]) = *(_BYTE*)(*(_QWORD*)(v24 + 24) + 33LL);
+      GameRoutine_1592690_alt1(a1 + 848, v47_.v47, (_BYTE*)(v24 + 88),
                                (char*)(v24 + 89));
     }
   }
@@ -1299,13 +1303,13 @@ LABEL_45:
   }
   LayoutAccessor_1562cf0(a1 + 848, "Hint_Off");
   v45 = LayoutAccessor_155fbe0((__int64*)(a1 + 848), "L_KeyHelp01");
-  v50 = 0;
-  v51 = 0;
-  v47[0] = "StatusChange";
-  v47[1] = "MID_KeyHelp_StatusChange";
-  v48 = 1;
-  v49 = 0x700000002LL;
-  return GameRoutine_1593d90_alt1(v45, (__int64)v47);
+  v47_.v50 = 0;
+  v47_.v51 = 0;
+  v47_.v47[0] = "StatusChange";
+  v47_.v47[1] = "MID_KeyHelp_StatusChange";
+  v47_.v48 = 1;
+  v47_.v49 = 0x700000002LL;
+  return GameRoutine_1593d90_alt1(v45, (__int64)v47_.v47);
 }
 
 void GameHr_86e660(_QWORD* a1)
@@ -1890,8 +1894,10 @@ __int64 GameHr_86f080(__int64 a1)
 {
   __int64 result;
   __int64 v3;
-  _BYTE v4[32];
-  _BYTE* v5;
+  struct {
+    _BYTE v4[32];
+    _BYTE* v5;
+  } v4_;
   const char* v6;
 
   result = GameRoutine_73c460();
@@ -1899,19 +1905,19 @@ __int64 GameHr_86f080(__int64 a1)
     v6 = "MID_BtlMenu_BigUnitCantSpace_Message";
     result = GameRoutine_667ea0(a1, &v6);
     if (result != 0) {
-      v5 = nullptr;
-      GameRoutine_6680e0(v4, result + 1248);
-      result = (__int64)v5;
-      if (v5 == v4) {
+      v4_.v5 = nullptr;
+      GameRoutine_6680e0(v4_.v4, result + 1248);
+      result = (__int64)v4_.v5;
+      if (v4_.v5 == v4_.v4) {
         v3 = 32;
       }
       else {
-        if (v5 == nullptr) {
+        if (v4_.v5 == nullptr) {
           return result;
         }
         v3 = 40;
       }
-      return (*(__int64 (**)(void*))(*(_QWORD*)v5 + v3))((void*)v5);
+      return (*(__int64 (**)(void*))(*(_QWORD*)v4_.v5 + v3))((void*)v4_.v5);
     }
   }
   return result;

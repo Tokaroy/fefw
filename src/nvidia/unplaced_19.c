@@ -300,17 +300,20 @@ __int64 nvidia_64d950(__int64 a1)
   __int64 result;
   _OWORD* v4;
   int v5;
-  _BYTE v6[56];
+  struct {
+    _BYTE v6[56];
+    char gap56_[16];
+  } v6_;
 
   v2 = SdkData_e89bd8;
   result = (*(__int64 (**)(__int64))SdkData_e89bd8)(256);
   if (result != 0) {
     v4 = (_OWORD*)result;
-    SdkRoutine_65cf50((__int64)v6);
-    SdkRoutine_65cf40(v6, *(_QWORD*)(a1 + 16));
-    SdkRoutine_65cf70((__int64)v6, 0, 0x20000);
-    SdkRoutine_65d040(v6, 33);
-    v5 = (unsigned __int8)nn_65d0a0(v4, (__int64)v6);
+    SdkRoutine_65cf50((__int64)v6_.v6);
+    SdkRoutine_65cf40(v6_.v6, *(_QWORD*)(a1 + 16));
+    SdkRoutine_65cf70((__int64)v6_.v6, 0, 0x20000);
+    SdkRoutine_65d040(v6_.v6, 33);
+    v5 = (unsigned __int8)nn_65d0a0(v4, (__int64)v6_.v6);
     result = v5 != 0;
     if (v5 != 0) {
       *(_QWORD*)(a1 + 11464) = v4;

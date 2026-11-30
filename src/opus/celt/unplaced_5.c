@@ -114,6 +114,7 @@ __int64 opus_celt_2e37c0(__int64 a1, _WORD* a2, int a3, int a4, unsigned int a5)
     __int64 v106;
     __int64 v107;
     int v108;
+    char gap20_[12];
   } v106_;
 
   {

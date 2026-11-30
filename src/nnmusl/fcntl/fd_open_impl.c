@@ -28,8 +28,10 @@ __int64 fd_open_b17e0(__int64 a1, unsigned int* a2)
   int v13;
   unsigned int v14;
   unsigned int v15;
-  _QWORD v17[2];
-  __int16 v18;
+  struct {
+    _QWORD v17[2];
+    __int16 v18;
+  } v17_;
   int v19;
   __int16 v20;
 
@@ -79,12 +81,12 @@ __int64 fd_open_b17e0(__int64 a1, unsigned int* a2)
   v15 = __nnmusl_fd_install(v14, v9);
   if ((v15 & 0x80000000) != 0) {
     nn_os_SdkMutexType_Lock_plt(&SdkData_eaa42c);
-    v17[0] = &SdkData_ea1028[(unsigned __int16)v9];
-    v17[1] = v11 + ((int)(v7 >> 16) >> 16) * (__int16)(v9 - v7);
-    v18 = (2 * v9) | 1;
+    v17_.v17[0] = &SdkData_ea1028[(unsigned __int16)v9];
+    v17_.v17[1] = v11 + ((int)(v7 >> 16) >> 16) * (__int16)(v9 - v7);
+    v17_.v18 = (2 * v9) | 1;
     v19 = 0;
     v20 = 0;
-    __nnmusl_slot_close(v17);
+    __nnmusl_slot_close(v17_.v17);
     goto LABEL_11;
   }
   return v15;

@@ -8,7 +8,7 @@ __int64 GameRoutine_14e360(_QWORD, _QWORD);
 __int64 GameRoutine_1a0a150(_QWORD);
 __int64 GameRoutine_1a0b310(_QWORD, _QWORD);
 __int64 GameRoutine_1a0c460(_QWORD, _QWORD);
-unsigned __int64 GameRoutine_27dc10();
+unsigned __int128 GameRoutine_27dc10();
 __int64 GameRoutine_27f6e0(__int64, __int64);
 __int64 GameRoutine_282480(_QWORD*, __int64, __int64);
 __int64 GameRoutine_282aa0(_QWORD, _QWORD, float);
@@ -59,7 +59,7 @@ __int64 GameRoutine_2909c0(__int64, __int64*, __int64*);
 void* GameRoutine_2910d0();
 __int64 GameRoutine_291150(__int64 result, __int64);
 __int64 GameRoutine_291170(__int64 result, __int64);
-_QWORD* GameRoutine_2911a0();
+_QWORD* GameRoutine_2911a0(__int64, __int64, __int64);
 __int64 GameRoutine_294ee0(__int64, int, __int16);
 __int64 GameRoutine_295250(__int64, __int64);
 __int64 GameRoutine_298260(__int64, __int64);
@@ -229,11 +229,9 @@ __int64 GameHr_29ecc0(_QWORD* a1, int a2, __int64* a3, __int64 a4, __int64 a5)
 {
   __int64 v5;
   __int64 v6;
-  int v13;
   __int64 v14;
   __int64 v15;
   __int64 v16;
-  int v17;
   __int64 v18;
   __int64 v19;
   __int64 v20;
@@ -245,27 +243,33 @@ __int64 GameHr_29ecc0(_QWORD* a1, int a2, __int64* a3, __int64 a4, __int64 a5)
   __int64 v26;
   _QWORD* i;
   __int64 v28;
-  unsigned __int64 v29;
-  int v30;
-  __int64 v31;
-  __int64 v32;
+  // The 12-byte value 27dc10 returns in x0 and w1, the callees read it whole.
+  struct {
+    unsigned __int64 v29;
+    int v30;
+    __int64 v31;
+    __int64 v32;
+  } v29_;
+  unsigned __int128 r_;
 
   if ((a5 & 0x3F) != 0) {
     return 0;
   }
-  v31 = v5;
-  v32 = v6;
-  v29 = GameRoutine_27dc10();
-  v30 = v13;
-  v14 = GameRoutine_2832c0((unsigned int*)&v29, 1);
-  v15 = v14 + GameRoutine_2832c0((unsigned int*)&v29, 0) + 73120;
+  v29_.v31 = v5;
+  v29_.v32 = v6;
+  r_ = GameRoutine_27dc10();
+  v29_.v29 = (unsigned __int64)r_;
+  v29_.v30 = (int)(r_ >> 64);
+  v14 = GameRoutine_2832c0((unsigned int*)&v29_, 1);
+  v15 = v14 + GameRoutine_2832c0((unsigned int*)&v29_, 0) + 73120;
   if (v14 == 0) {
     v15 = 73024;
   }
   v16 = v15 * a2 + 63;
-  v29 = GameRoutine_27dc10();
-  v30 = v17;
-  v18 = GameRoutine_29ef20(a1, a5, v16 & 0xFFFFFFFFFFFFFFC0LL, &v29);
+  r_ = GameRoutine_27dc10();
+  v29_.v29 = (unsigned __int64)r_;
+  v29_.v30 = (int)(r_ >> 64);
+  v18 = GameRoutine_29ef20(a1, a5, v16 & 0xFFFFFFFFFFFFFFC0LL, &v29_);
   v19 = *a3;
   if ((*a3 & 0x3F) != 0) {
     return 0;
@@ -464,8 +468,7 @@ unsigned __int64 GameHr_29f560(__int64 a1, int a2)
     int v10;
   } v9_;
 
-  v5 = COERCE_AS(__typeof__(v5),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v5 = COERCE_AS(__typeof__(v5), (unsigned long long)(a2));
   v2 = *(int*)(a1 + 8);
   v9_.v9 = ({
     unsigned __int128 r_ = SoundArchivePlayer_27dc10_pair();
@@ -588,7 +591,7 @@ void GameHr_2a0f40(__int64* a1)
 
 #pragma clang fp contract(off)
   __int64* i;
-  void (*v2)(void);
+  void (*v2)(__int64, __int64, unsigned int, __int64, __int64);
   _BYTE* v3;
   int v4;
   void* v5;
@@ -945,8 +948,7 @@ void GameHr_2a0f40(__int64* a1)
                                  *((float*)i + 9));
         continue;
       case 0x43:
-        SequenceSoundPlayer_2910d0();
-        GameRoutine_2911a0();
+        GameRoutine_2911a0((__int64)SequenceSoundPlayer_2910d0(), i[3], i[4]);
         continue;
       case 0x44:
         v9 = SequenceSoundPlayer_2910d0();
@@ -957,16 +959,18 @@ void GameHr_2a0f40(__int64* a1)
         SequenceSoundPlayer_291170((__int64)v17, i[3]);
         continue;
       case 0x46:
-        v2 = *(void (**)(void))(*(_QWORD*)i[7] + 104LL);
+        v2 = *(void (**)(__int64, __int64, unsigned int, __int64, __int64))(
+            *(_QWORD*)i[7] + 104LL);
         goto LABEL_4;
       case 0x47:
-        v2 = *(void (**)(void))(*(_QWORD*)i[7] + 112LL);
+        v2 = *(void (**)(__int64, __int64, unsigned int, __int64, __int64))(
+            *(_QWORD*)i[7] + 112LL);
         goto LABEL_4;
       case 0x48:
-        v2 = *(void (**)(void))(*(_QWORD*)i[7] + 120LL);
+        v2 = *(void (**)(__int64, __int64, unsigned int, __int64, __int64))(
+            *(_QWORD*)i[7] + 120LL);
       LABEL_4:
-        ((void (*)(__int64, __int64, unsigned int, __int64, __int64))v2)(
-            i[7], i[4], *((_DWORD*)i + 6), i[5], i[6]);
+        v2(i[7], i[4], *((_DWORD*)i + 6), i[5], i[6]);
         continue;
       case 0x49:
         GameHr_2b60e0((_QWORD*)i[7], (__int64*)i[4], *((_DWORD*)i + 6));

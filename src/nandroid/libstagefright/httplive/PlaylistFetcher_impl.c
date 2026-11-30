@@ -2,9 +2,6 @@
 
 #pragma GCC visibility push(hidden)
 
-struct PseudoSret {
-  _QWORD words[3];
-};
 __attribute__((swiftcall)) void
     nandroid_ABuffer_CreateAsCopy_plt(PSEUDO_X8, _QWORD, _QWORD);
 __attribute__((swiftcall)) void nandroid_ABuffer_meta_plt(PSEUDO_X8, _QWORD);
@@ -110,9 +107,10 @@ extern __int64 SdkData_e88330;
 extern __int64 SdkData_e88af0;
 extern __int64 SdkData_e88b00;
 extern void (*SdkData_e88338[493])();
-struct PseudoSret nandroid_AMessage_dup_plt(_QWORD);
-struct PseudoSret nandroid_HTTPDownloader_fetchPlaylist_plt(_QWORD, _QWORD,
-                                                            _QWORD, _QWORD);
+__attribute__((swiftcall)) void nandroid_AMessage_dup_plt(PSEUDO_X8, _QWORD);
+__attribute__((swiftcall)) void
+    nandroid_HTTPDownloader_fetchPlaylist_plt(PSEUDO_X8, _QWORD, _QWORD, _QWORD,
+                                              _QWORD);
 __int64 nandroid_PlaylistFetcher_decryptBuffer(__int64 a1, __int64 a2,
                                                __int64 a3, char a4);
 __int64 PlaylistFetcher_52f310(__int64 a1, __int64 a2, __int64* a3);
@@ -559,7 +557,7 @@ __int64 nandroid_PlaylistFetcher_onMessageReceived(__int64 a1, _QWORD* a2)
         nandroid_PlaylistFetcher_onStop_plt(a1, a2);
         v11 = *(_QWORD*)(a1 + 88);
         v19 = 0;
-        *(struct PseudoSret*)(&v19) = nandroid_AMessage_dup_plt(v11);
+        nandroid_AMessage_dup_plt((void*)(&v19), v11);
         v7 = v19;
         v8 = "what";
         v9 = 2;
@@ -571,7 +569,7 @@ __int64 nandroid_PlaylistFetcher_onMessageReceived(__int64 a1, _QWORD* a2)
         nandroid_PlaylistFetcher_onStart_plt(a1, a2);
         v6 = *(_QWORD*)(a1 + 88);
         v19 = 0;
-        *(struct PseudoSret*)(&v19) = nandroid_AMessage_dup_plt(v6);
+        nandroid_AMessage_dup_plt((void*)(&v19), v6);
         nandroid_AMessage_setInt32_plt(v19, "what", 0);
         v7 = v19;
         v8 = "err";
@@ -593,7 +591,7 @@ __int64 nandroid_PlaylistFetcher_onMessageReceived(__int64 a1, _QWORD* a2)
       nandroid_HTTPDownloader_reconnect_plt(*(_QWORD*)(a1 + 104));
       v10 = *(_QWORD*)(a1 + 88);
       v19 = 0;
-      *(struct PseudoSret*)(&v19) = nandroid_AMessage_dup_plt(v10);
+      nandroid_AMessage_dup_plt((void*)(&v19), v10);
       nandroid_AMessage_setInt32_plt(v19, "what", 1);
       v7 = v19;
       v8 = "seekMode";
@@ -614,11 +612,11 @@ __int64 nandroid_PlaylistFetcher_onMessageReceived(__int64 a1, _QWORD* a2)
       v18[0] = 0;
       v19 = 0;
       v13 = nandroid_AString_c_str_plt(a1 + 120);
-      *(struct PseudoSret*)(&v19) =
-          nandroid_HTTPDownloader_fetchPlaylist_plt(v12, v13, 0, v18);
+      nandroid_HTTPDownloader_fetchPlaylist_plt((void*)(&v19), v12, v13, 0,
+                                                v18);
       v14 = *(_QWORD*)(a1 + 88);
       v17 = 0;
-      *(struct PseudoSret*)(&v17) = nandroid_AMessage_dup_plt(v14);
+      nandroid_AMessage_dup_plt((void*)(&v17), v14);
       nandroid_AMessage_setInt32_plt(v17, "what", 10);
       v15 = v17;
       v16 = v19;

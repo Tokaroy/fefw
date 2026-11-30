@@ -214,7 +214,7 @@ __int64 game_map_ProcMapSeqZoomViewer_ViewerZoomIn(__int64 a1)
     char gap184_[4];
     __int64 v39;
     __int64 v40;
-    char gap408_[8];
+    __int64 v41;
     __int64 v42;
     __int64 v43;
     __int64 v44;
@@ -223,7 +223,6 @@ __int64 game_map_ProcMapSeqZoomViewer_ViewerZoomIn(__int64 a1)
     __int64 v47;
     char gap464_[16];
   } v37_;
-  __int64 v41;
 
   v2 = *(_QWORD*)GameData_212d0d0[0];
   if (*(_QWORD*)GameData_212d0d0[0] != 0 && *(_BYTE*)(v2 + 152) != 0) {
@@ -334,7 +333,7 @@ __int64 game_map_ProcMapSeqZoomViewer_ViewerZoomIn(__int64 a1)
   memset(&v37_.v37[43], 0, 40);
   v37_.v39 = 0;
   v37_.v40 = 0;
-  v41 = 0;
+  v37_.v41 = 0;
   v37_.v42 = 0;
   v37_.v43 = 0;
   v37_.v44 = 0;

@@ -264,6 +264,7 @@ __int64 game_zview_RouteAStarSpace_ConnectNodes(__int64 result)
   } v70_;
   float32x4_t v72;
   float32x4_t v73;
+  // The x8 result of game_zview_d16620 stops at the saved d14.
   struct {
     _QWORD v74[4];
     float* v75;
@@ -271,9 +272,9 @@ __int64 game_zview_RouteAStarSpace_ConnectNodes(__int64 result)
     float v76;
     char gap280_[24];
     char v77;
-    char gap305_[39];
-    __int64 v78;
+    char gap305_[31];
   } v74_;
+  __int64 v78;
 
   if (*(_DWORD*)(GameData_21d96b8 + 8) == 1) {
     v1 = *(_QWORD*)(result + 88);
@@ -343,7 +344,7 @@ __int64 game_zview_RouteAStarSpace_ConnectNodes(__int64 result)
               (float)((float)((float)(v7 | 0x100u) * 0x1.4000000000000p+2f) +
                       0x1.4000000000000p+1f) +
               -0x1.4000000000000p+10f);
-          v74_.v78 = v17;
+          v78 = v17;
           *((float*)&v18 + 1) = v58;
           *((float*)&v18 + 2) =
               (float)((float)((float)(v8 | 0x100u) * 0x1.4000000000000p+2f) +
@@ -457,7 +458,7 @@ __int64 game_zview_RouteAStarSpace_ConnectNodes(__int64 result)
           if (*(_QWORD*)(*i + 200) != 0) {
             v11 = 128;
           }
-          nn_mem_StandardAllocator_Free_alt3(*i + v11, v74_.v78);
+          nn_mem_StandardAllocator_Free_alt3(*i + v11, v78);
         }
         ++v8;
       } while (v8 != 32);
@@ -570,8 +571,10 @@ __int64 RouteAStarSpace_d72de0(__int64 a1)
   __int64 v16;
   unsigned __int64 v17;
   __int64 v18;
-  _QWORD v20[4];
-  _QWORD* v21;
+  struct {
+    _QWORD v20[4];
+    _QWORD* v21;
+  } v20_;
 
   v2 = *(_QWORD*)(a1 + 88);
   v1 = *(_QWORD*)(a1 + 96);
@@ -610,22 +613,22 @@ __int64 RouteAStarSpace_d72de0(__int64 a1)
     (*(void (**)(unsigned __int64))(*(_QWORD*)v17 + 8LL))(v17);
   }
   atomic_store(v11, v12);
-  v20[2] = v13;
-  v20[3] = a1;
+  v20_.v20[2] = v13;
+  v20_.v20[3] = a1;
   v15[1] = v5;
   *((_DWORD*)v15 + 4) = v11;
-  v20[0] = GameData_1fdd530;
-  v20[1] = v2;
-  v21 = v20;
-  fw_world_SwapCallables(v20, v15 + 4);
-  if (v21 == v20) {
+  v20_.v20[0] = GameData_1fdd530;
+  v20_.v20[1] = v2;
+  v20_.v21 = v20_.v20;
+  fw_world_SwapCallables(v20_.v20, v15 + 4);
+  if (v20_.v21 == v20_.v20) {
     v18 = 32;
     goto LABEL_13;
   }
-  if (v21 != nullptr) {
+  if (v20_.v21 != nullptr) {
     v18 = 40;
   LABEL_13:
-    (*(void (**)(__int64))(*v21 + v18))((__int64)v21);
+    (*(void (**)(__int64))(*v20_.v21 + v18))((__int64)v20_.v21);
   }
   fw_world_JobQueue_Submit(*(_QWORD*)(v5 + 16), v11);
   return fw_world_JobContext_Wait(*v4, v11);

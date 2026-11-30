@@ -1960,6 +1960,9 @@ __int64 GameHr_7e74e0(__int64 a1)
   return v4;
 }
 
+// game::character::CharacterAppearance::~CharacterAppearance.
+__int64 CharacterAppearance_Destructor(__int64 a1) __asm__(
+    "_ZN4game9character19CharacterAppearanceD1Ev");
 __int64 CharacterAppearance_Destructor(__int64 a1)
 {
   _QWORD* v1;

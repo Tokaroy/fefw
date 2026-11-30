@@ -1602,12 +1602,11 @@ __int64 cuda_driver_b7c30(__int64 a1, _QWORD* a2, _QWORD* a3)
     __int128 v46;
     __int128 v47;
     __int128 v48;
-    char gap320_[16];
+    __int128 v49;
     __int128 v50;
     __int128 v51;
     __int128 v52;
   } f_;
-  __int128 v49;
   __int64 v53;
 
   v3 = a2[1];
@@ -1652,7 +1651,7 @@ __int64 cuda_driver_b7c30(__int64 a1, _QWORD* a2, _QWORD* a3)
   f_.v46 = (__typeof__(f_.v46)){0};
   f_.v47 = (__typeof__(f_.v47)){0};
   f_.v48 = (__typeof__(f_.v48)){0};
-  v49 = (__typeof__(v49)){0};
+  f_.v49 = (__typeof__(f_.v49)){0};
   f_.v50 = (__typeof__(f_.v50)){0};
   f_.v51 = (__typeof__(f_.v51)){0};
   f_.v52 = (__typeof__(f_.v52)){0};
@@ -1681,7 +1680,7 @@ __int64 cuda_driver_b7c30(__int64 a1, _QWORD* a2, _QWORD* a3)
   v21 = (unsigned int)*v14 / *(_DWORD*)(a1 + 148);
   v22 = *(_QWORD*)(*(_QWORD*)(a1 + 16) + 8LL * v21);
   if (v22 != 0) {
-    v23 = &v49;
+    v23 = &f_.v49;
     memcpy_plt((__int64)&f_.v28, v22 + 240, 0x180u);
     *((_QWORD*)&f_.v48 + 1) = v22;
     v24 = v20 + *(_QWORD*)(a1 + 128) - *(_QWORD*)(v22 + 88);
@@ -1692,7 +1691,7 @@ __int64 cuda_driver_b7c30(__int64 a1, _QWORD* a2, _QWORD* a3)
     v25 = cuda_driver_checks_1033a0(a1 + 104, v21);
     *((_QWORD*)&f_.v45 + 1) =
         *(_QWORD*)(a1 + 128) + ((unsigned __int64)v25 << 29);
-    *((_QWORD*)&v49 + 1) = *(_QWORD*)(*(_QWORD*)(a1 + 184) + 8LL * v25);
+    *((_QWORD*)&f_.v49 + 1) = *(_QWORD*)(*(_QWORD*)(a1 + 184) + 8LL * v25);
     v24 = *v14 & 0x1FFFFFFF;
   }
   *(_QWORD*)v23 = v24;

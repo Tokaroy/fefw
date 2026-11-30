@@ -795,6 +795,7 @@ __int64 nvidia_64f9e0(__int64 a1, int* a2, __int64* a3, int* a4, __int64* a5)
     _BYTE v20[12];
     int v21;
     int v22;
+    char gap20_[56];
   } v20_;
   struct {
     _BYTE v23[12];

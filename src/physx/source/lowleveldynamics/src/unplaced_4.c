@@ -150,11 +150,10 @@ __int64 physx_source_lowleveldynamics_src_36f220(__int64 a1, _DWORD* a2,
   struct {
     _BYTE v145[4];
     _BYTE v146[12];
-    char gap16_[112];
+    _BYTE v147[112];
     _DWORD v148[1];
     _BYTE v149[12];
   } f_;
-  _BYTE v147[112];
   __int64 v150;
 
   GameRoutine_1a0ba50((__int64)f_.v148, 0, 0x80u);
@@ -713,7 +712,7 @@ LABEL_161:
     if (v112 >= 8) {
       v117 = 0;
       v115 = 0;
-      v118 = v147;
+      v118 = f_.v147;
       do {
         v117 -= 8;
         if (*(v118 - 4) != 0) {
@@ -773,7 +772,7 @@ LABEL_161:
       v128 = 0;
       v127 = 0;
       v126 = 0;
-      v129 = v147;
+      v129 = f_.v147;
       v130 = &v150;
       do {
         v128 -= 8;

@@ -6,7 +6,7 @@
 
 _QWORD* GameRoutine_be6480(_QWORD* result, __int64, unsigned __int64, float);
 __int64 GameRoutine_60a060(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_634d80(_QWORD);
+__int64 GameRoutine_634d80(_QWORD, _QWORD);
 __int64 GameRoutine_bea200(_QWORD);
 __int64 GameRoutine_bea360(_QWORD);
 __int64 GameRoutine_beb940(_QWORD);
@@ -38,12 +38,6 @@ __int64 GameRoutine_7910(_QWORD, _QWORD);
 __int64 GameRoutine_be9640(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_bea560(_QWORD, _QWORD);
 __int64 GameRoutine_bea820(_QWORD, _QWORD);
-__int64
-    MaterialAnimModule_beaa40_alt1(_QWORD) __asm__("MaterialAnimModule_beaa40");
-__int64
-    MaterialAnimModule_beaf80_alt1(_QWORD) __asm__("MaterialAnimModule_beaf80");
-__int64
-    MaterialAnimModule_beb370_alt1(_QWORD) __asm__("MaterialAnimModule_beb370");
 __int64
     MaterialAnimModule_beb520_alt1(_QWORD) __asm__("MaterialAnimModule_beb520");
 __int64 SpineModel_64dde0(_QWORD, _QWORD, _QWORD);
@@ -706,7 +700,8 @@ __int64 wld_MaterialAnimModule_LoadAnimAsync(_QWORD* a1, const char* a2,
           v18 = v13;
           v19 = v17;
           v17[8] = v17 + 4;
-          (*(void (**)(_BYTE*))(*(_QWORD*)v10 + 24LL))(v10);
+          (*(void (**)(_BYTE*, _BYTE*))(*(_QWORD*)v10 + 24LL))(
+              v10, (_BYTE*)(v17 + 4));
           v20 = v47_.v48;
           *(_QWORD*)(v16 + 64) = v19;
           if (v20 == v47_.v47) {
@@ -5879,12 +5874,10 @@ __int64 wld_MaterialAnimModule_LoadAnimAsync_lambda0_Invoke(__int64 a1,
     char* v377;
     __int64 v378;
     char v379;
-  } v375_;
-  struct {
     __int64* v380;
     __int64 v381;
     __int64 v382;
-  } v380_;
+  } v375_;
   struct {
     __int64 v383;
     const char* v384;
@@ -6124,9 +6117,9 @@ __int64 wld_MaterialAnimModule_LoadAnimAsync_lambda0_Invoke(__int64 a1,
       v375_.v379 = 1;
       v44 = *v35;
       v45 = (const char*)v35[1];
-      v380_.v380 = nullptr;
-      v380_.v381 = 0;
-      v380_.v382 = 0;
+      v375_.v380 = nullptr;
+      v375_.v381 = 0;
+      v375_.v382 = 0;
       v383_.v383 = v44;
       v383_.v384 = v45;
       v46 = *(_QWORD*)(v334 + 128) - *(_QWORD*)(v334 + 120);
@@ -6134,12 +6127,12 @@ __int64 wld_MaterialAnimModule_LoadAnimAsync_lambda0_Invoke(__int64 a1,
       v383_.v385 = v35[2];
       v383_.v386 = v47;
       if (v46 != 0) {
-        GameRoutine_bea560_alt1((__int64*)&v380_.v380,
+        GameRoutine_bea560_alt1((__int64*)&v375_.v380,
                                 0xAAAAAAAAAAAAAAABLL * (v46 >> 4)),
             v21 = COERCE_AS(__typeof__(v21),
                             PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
-        v48 = (__int64)v380_.v380;
-        if ((__int64*)v380_.v381 != v380_.v380) {
+        v48 = (__int64)v375_.v380;
+        if ((__int64*)v375_.v381 != v375_.v380) {
           v49 = 0;
           v50 = 0;
           do {
@@ -6183,11 +6176,11 @@ __int64 wld_MaterialAnimModule_LoadAnimAsync_lambda0_Invoke(__int64 a1,
                 *v56 = v58;
               }
             }
-            v48 = (__int64)v380_.v380;
+            v48 = (__int64)v375_.v380;
             ++v50;
             v49 += 48;
           } while (v50 < 0xAAAAAAAAAAAAAAABLL *
-                             ((v380_.v381 - (__int64)v380_.v380) >> 4));
+                             ((v375_.v381 - (__int64)v375_.v380) >> 4));
         }
       }
       else {
@@ -6200,8 +6193,8 @@ __int64 wld_MaterialAnimModule_LoadAnimAsync_lambda0_Invoke(__int64 a1,
       v41 = 1;
       if (v48 != 0) {
       LABEL_521:
-        v303 = v380_.v381;
-        if (v48 == v380_.v381) {
+        v303 = v375_.v381;
+        if (v48 == v375_.v381) {
           goto LABEL_555;
         }
         v337 = v41;
@@ -6300,9 +6293,9 @@ __int64 wld_MaterialAnimModule_LoadAnimAsync_lambda0_Invoke(__int64 a1,
           }
         } while (v48 != v303);
         v41 = v337;
-        v380_.v381 = v48;
-        v48 = (__int64)v380_.v380;
-        if (v380_.v380 != nullptr) {
+        v375_.v381 = v48;
+        v48 = (__int64)v375_.v380;
+        if (v375_.v380 != nullptr) {
         LABEL_555:
           v322 = 56;
           if (*(_QWORD*)(*v39 + 200) != 0) {
@@ -7549,9 +7542,9 @@ __int64 wld_MaterialAnimModule_LoadAnimAsync_lambda0_Invoke(__int64 a1,
                             continue;
                           }
                         LABEL_459:
-                          v280 = v380_.v380;
-                          v279 = (__int64*)v380_.v381;
-                          if (v380_.v380 != (__int64*)v380_.v381) {
+                          v280 = v375_.v380;
+                          v279 = (__int64*)v375_.v381;
+                          if (v375_.v380 != (__int64*)v375_.v381) {
                             v281 = v41;
                             if ((v369_.v369 & 1) != 0) {
                               v282 = v369_.v370;
@@ -7997,8 +7990,8 @@ __int64 wld_MaterialAnimModule_LoadAnimAsync_lambda0_Invoke(__int64 a1,
                   v21 = COERCE_AS(
                       __typeof__(v21),
                       PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
-              v48 = (__int64)v380_.v380;
-              if (v380_.v380 != nullptr) {
+              v48 = (__int64)v375_.v380;
+              if (v375_.v380 != nullptr) {
                 goto LABEL_521;
               }
               goto LABEL_558;

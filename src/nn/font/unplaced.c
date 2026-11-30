@@ -554,14 +554,14 @@ __int64 nn_font_5665e0(__int64 a1, float* a2, unsigned __int64* a3, int a4)
   float v85;
   __int64 v86;
   float v87;
+  // The record stops at the saved d12.
   struct {
     unsigned __int64 v88;
     __int64 (*v89)(__int64);
     __int64 v90;
     _QWORD v91[7];
-    char gap272_[8];
-    unsigned __int64* v92;
   } v88_;
+  unsigned __int64* v92;
 
   v66 = COERCE_AS(__typeof__(v66), PSEUDO_REGISTER(float, "s0", "=w"));
   v4 = *a3;
@@ -598,7 +598,7 @@ __int64 nn_font_5665e0(__int64 a1, float* a2, unsigned __int64* a3, int a4)
                                      v18, 0x0.0p+0, v17),
       v66 = COERCE_AS(__typeof__(v66), PSEUDO_REGISTER(float, "s0", "=w"));
   v19 = v88_.v89;
-  v88_.v92 = a3;
+  v92 = a3;
   v20 = (unsigned __int64*)((char*)&v88_.v88 + (v88_.v90 >> 1));
   if ((v88_.v90 & 1) != 0) {
     v19 = *(__int64 (**)(__int64))((char*)v88_.v89 + *v20),
@@ -894,7 +894,7 @@ __int64 nn_font_5665e0(__int64 a1, float* a2, unsigned __int64* a3, int a4)
           break;
         case 4:
           v24 = 0;
-          *v88_.v92 += v69;
+          *v92 += v69;
           return v24 & 1;
         case 3:
           goto LABEL_5;
@@ -938,7 +938,7 @@ LABEL_5:
   }
 LABEL_7:
   v28 = *a2;
-  v29 = v88_.v92;
+  v29 = v92;
   if (v25 < *a2) {
     v28 = v25;
   }

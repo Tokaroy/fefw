@@ -1262,14 +1262,16 @@ _QWORD* MapAnimModule_c08ee0(__int64 a1, __int64 a2, __int64 a3, int a4)
   __int64 v15;
   __int64 v16;
   __int64 v17;
-  __int64 v18;
-  __int64 v19;
+  struct {
+    __int64 v18;
+    __int64 v19;
+  } v18_;
 
   v4 = *(unsigned __int8*)(a1 + 21);
-  v18 = a2;
-  v19 = a3;
+  v18_.v18 = a2;
+  v18_.v19 = a3;
   if (v4 == 1) {
-    result = (_QWORD*)GameRoutine_c0b080(a1 + 64, &v18);
+    result = (_QWORD*)GameRoutine_c0b080(a1 + 64, &v18_.v18);
     if (result == nullptr) {
       return result;
     }
@@ -1294,10 +1296,10 @@ _QWORD* MapAnimModule_c08ee0(__int64 a1, __int64 a2, __int64 a3, int a4)
             if (v15 != 0) {
               v16 = *(_QWORD*)(*(_QWORD*)(v15 + 72) + 104LL * a4);
               if (v16 != 0) {
-                v17 = v19;
+                v17 = v18_.v19;
                 if (v17 == strlen(v16 + 104)) {
-                  return (_QWORD*)((unsigned int)memcmp(v18, v16 + 104, v17) ==
-                                   0);
+                  return (_QWORD*)((unsigned int)memcmp(v18_.v18, v16 + 104,
+                                                        v17) == 0);
                 }
               }
             }

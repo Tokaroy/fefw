@@ -60,14 +60,16 @@ __int64 cookConvexMeshInternal(__int64 a1, __int64* a2, __int64 a3, __int64 a4,
   const char* v37;
   unsigned int v38;
   __int64 v39;
-  __int64 v41;
-  __int64 v42;
-  __int64 v43;
-  __int64 v44;
-  __int64 v45;
-  __int64 v46;
-  __int16 v47;
-  _BYTE v48[14];
+  struct {
+    __int64 v41;
+    __int64 v42;
+    __int64 v43;
+    __int64 v44;
+    __int64 v45;
+    __int64 v46;
+    __int16 v47;
+    _BYTE v48[14];
+  } v41_;
 
   if (a5 != nullptr) {
     *a5 = 3;
@@ -150,33 +152,33 @@ LABEL_23:
                                v38, v37);
   }
   v19 = a2[3];
-  v43 = a2[2];
-  v44 = v19;
+  v41_.v43 = a2[2];
+  v41_.v44 = v19;
   v20 = a2[5];
-  v45 = a2[4];
-  v46 = v20;
+  v41_.v45 = a2[4];
+  v41_.v46 = v20;
   v21 = a2[1];
-  v41 = *a2;
-  v42 = v21;
+  v41_.v41 = *a2;
+  v41_.v42 = v21;
   v22 = *((_WORD*)a2 + 24);
-  *(_QWORD*)&v48[6] = *(__int64*)((char*)v8 + 6);
+  *(_QWORD*)&v41_.v48[6] = *(__int64*)((char*)v8 + 6);
   v23 = *v8;
-  v47 = v22;
-  *(_QWORD*)v48 = v23;
+  v41_.v47 = v22;
+  *(_QWORD*)v41_.v48 = v23;
   if ((v22 & 2) != 0) {
-    v45 = 0;
-    v46 = 0;
-    v43 = 0;
-    v44 = 0;
+    v41_.v45 = 0;
+    v41_.v46 = 0;
+    v41_.v43 = 0;
+    v41_.v44 = 0;
     v25 = a1;
     v26 = a3;
     v27 = a5;
     v28 = a4;
-    v47 = v22 & 0xFFFE;
+    v41_.v47 = v22 & 0xFFFE;
     v29 = (*(__int64 (**)(__int64))(*(_QWORD*)a4 + 16LL))(a4);
     if ((v29 | 2) == 2) {
       v24 = v29 == 2;
-      (*(void (**)(__int64, __int64*))(*(_QWORD*)v28 + 24LL))(v28, &v41);
+      (*(void (**)(__int64, __int64*))(*(_QWORD*)v28 + 24LL))(v28, &v41_.v41);
       a4 = v28;
       a5 = v27;
       a3 = v26;
@@ -208,8 +210,8 @@ LABEL_23:
   else {
     v24 = false;
   }
-  if (HIDWORD(v42) < 0x100) {
-    if (HIDWORD(v44) >= 0x100) {
+  if (HIDWORD(v41_.v42) < 0x100) {
+    if (HIDWORD(v41_.v44) >= 0x100) {
       v30 = GameRoutine_5340f0(101,
                                "Cooking::cookConvexMesh: user-provided hull "
                                "must have less than 256 faces!",
@@ -217,7 +219,7 @@ LABEL_23:
       return v30 & 1;
     }
     if (*(_BYTE*)(a1 + 14) == 1) {
-      if (HIDWORD(v42) >= 0x41) {
+      if (HIDWORD(v41_.v42) >= 0x41) {
         v30 = GameRoutine_5340f0(
             106,
             "Cooking::cookConvexMesh: GPU-compatible user-provided hull must "
@@ -225,7 +227,7 @@ LABEL_23:
             a3, a4, a5);
         return v30 & 1;
       }
-      if (HIDWORD(v44) >= 0x41) {
+      if (HIDWORD(v41_.v44) >= 0x41) {
         v30 = GameRoutine_5340f0(
             109,
             "Cooking::cookConvexMesh: GPU-compatible user-provided hull must "
@@ -237,8 +239,8 @@ LABEL_23:
     v31 = a5;
     v32 = a1;
     v33 = a3;
-    if ((physx_ConvexMeshBuilder_build(a3, &v41, *(unsigned int*)(a1 + 56), 0,
-                                       a4) &
+    if ((physx_ConvexMeshBuilder_build(a3, &v41_.v41, *(unsigned int*)(a1 + 56),
+                                       0, a4) &
          1) != 0) {
       if (v24) {
         v34 = 2;

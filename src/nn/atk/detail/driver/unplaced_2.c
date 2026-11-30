@@ -113,7 +113,7 @@ __int64 nn_atk_detail_driver_294440(__int64 result, double a2, double a3,
   float v94;
   float v95;
   float v96;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     char gap0_[8];
     float v98;
     float v99;

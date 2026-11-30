@@ -157,6 +157,7 @@ __int64 GameHr_1292300(__int64 a1, int a2, __int64 a3)
     char gap3030_[8];
     _QWORD* v78;
     char gap3040_[8];
+    char gap12360_[12];
   } v70_;
   struct {
     __int64 v79;
@@ -167,27 +168,24 @@ __int64 GameHr_1292300(__int64 a1, int a2, __int64 a3)
     int v83;
     __int64 v84;
   } v79_;
-  struct {
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
     int v85;
     char gap12460_[4];
     __int64 v86;
-  } v85_;
-  // One record in the original frame.
-  struct __attribute__((packed, aligned(16))) {
     int v87;
     __int64 v88;
     int v89;
     int v90;
     int v91;
     __int64 v92;
-  } v87_;
-  struct {
     __int64 v93;
     char gap12512_[12288];
     __int64 v94;
     char gap24808_[8];
     _QWORD* v95;
-  } v93_;
+    char gap12368_[20];
+  } v85_;
   unsigned int v96[3];
 
   if (!game_11f44e0(*(_QWORD*)(a1 + 8), 0) ||
@@ -205,7 +203,7 @@ __int64 GameHr_1292300(__int64 a1, int a2, __int64 a3)
                           -1, v96);
     v85_.v85 = 0;
     v85_.v86 = 0;
-    GameHr_12a1580((__int64)&v87_.v87);
+    GameHr_12a1580((__int64)&v85_.v87);
     v79_.v82 = 0;
     v79_.v81 = 0;
     v79_.v80 = nullptr;
@@ -391,14 +389,14 @@ __int64 GameHr_1292300(__int64 a1, int a2, __int64 a3)
               v52 = *v15;
               v85_.v85 = HIDWORD(v70_.v71);
               v53 = *(_QWORD*)(*(_QWORD*)(v52 + 64) + 8LL * (*v35 & 0xFFF));
-              v87_.v89 = v70_.v72;
+              v85_.v89 = v70_.v72;
               v85_.v86 = v53;
-              v87_.v87 = v70_.v70;
-              v87_.v88 = v70_.v71;
-              v87_.v92 = v70_.v75;
-              v87_.v90 = v70_.v73;
-              GameHr_1226120((__int64)&v70_.v76, (__int64)&v93_.v93);
-              v87_.v91 = v70_.v74;
+              v85_.v87 = v70_.v70;
+              v85_.v88 = v70_.v71;
+              v85_.v92 = v70_.v75;
+              v85_.v90 = v70_.v73;
+              GameHr_1226120((__int64)&v70_.v76, (__int64)&v85_.v93);
+              v85_.v91 = v70_.v74;
             LABEL_92:
               if (v85_.v86 != 0) {
                 GameRoutine_1290c20_alt1(a1, (__int64)&v85_.v85, v66);
@@ -436,8 +434,8 @@ __int64 GameHr_1292300(__int64 a1, int a2, __int64 a3)
                 }
                 nn_mem_StandardAllocator_Free(*(_QWORD*)v8 + v60, v59);
               }
-              v61 = v93_.v95;
-              if (v93_.v95 != nullptr) {
+              v61 = v85_.v95;
+              if (v85_.v95 != nullptr) {
                 do {
                   v62 = (_QWORD*)*v61;
                   if (*(_QWORD*)(*(_QWORD*)v8 + 200LL) != 0) {
@@ -451,8 +449,8 @@ __int64 GameHr_1292300(__int64 a1, int a2, __int64 a3)
                   v61 = v62;
                 } while (v62 != nullptr);
               }
-              v64 = v93_.v94;
-              v93_.v94 = 0;
+              v64 = v85_.v94;
+              v85_.v94 = 0;
               if (v64 != 0) {
                 v65 = 128;
                 if (*(_QWORD*)(*(_QWORD*)v8 + 200LL) == 0) {
@@ -555,6 +553,7 @@ __int64 GameHr_1294280(__int64 a1, __int64 a2, __int64 a3)
     char gap3030_[8];
     _QWORD* v67;
     char gap3040_[8];
+    char gap12360_[12];
   } v59_;
   struct {
     _QWORD* v68;
@@ -569,22 +568,19 @@ __int64 GameHr_1294280(__int64 a1, __int64 a2, __int64 a3)
     unsigned int v74;
     char gap12444_[4];
     __int64 v75;
-  } v74_;
-  struct {
     __int64 v76;
     unsigned int v77;
     int v78;
     int v79;
     int v80;
     __int64 v81;
-  } v76_;
-  struct {
     __int64 v82;
     char gap12496_[12288];
     __int64 v83;
     char gap24792_[8];
     _QWORD* v84;
-  } v82_;
+    char gap12368_[20];
+  } v74_;
   unsigned int v85[3];
 
   if (!game_11f44e0(*(_QWORD*)(a1 + 8), 0) ||
@@ -601,7 +597,7 @@ __int64 GameHr_1294280(__int64 a1, __int64 a2, __int64 a3)
                           -1, v85);
     v74_.v74 = 0;
     v74_.v75 = 0;
-    GameHr_12a1580((__int64)&v76_.v76);
+    GameHr_12a1580((__int64)&v74_.v76);
     v68_.v71 = 0;
     v68_.v70 = 0;
     v68_.v69 = nullptr;
@@ -735,21 +731,21 @@ __int64 GameHr_1294280(__int64 a1, __int64 a2, __int64 a3)
                 }
                 LODWORD(v68_.v70) = v42;
                 if (game_128f6c0_alt1((__int64)&v68_.v68, (int*)&v59_.v59) &&
-                    (v74_.v75 == 0 || v74_.v74 < v59_.v60 || v76_.v78 < 0 ||
+                    (v74_.v75 == 0 || v74_.v74 < v59_.v60 || v74_.v78 < 0 ||
                      v74_.v74 <= v59_.v60 &&
-                         (v76_.v78 | (v76_.v79 << 16)) >
+                         (v74_.v78 | (v74_.v79 << 16)) >
                              (v59_.v61 | (v59_.v62 << 16)))) {
                   v43 = *v12;
                   v74_.v74 = v59_.v60;
                   v44 = *(_QWORD*)(*(_QWORD*)(v43 + 64) + 8LL * (*v27 & 0xFFF));
-                  v76_.v77 = v59_.v60;
-                  v76_.v78 = v59_.v61;
-                  v76_.v79 = v59_.v62;
+                  v74_.v77 = v59_.v60;
+                  v74_.v78 = v59_.v61;
+                  v74_.v79 = v59_.v62;
                   v74_.v75 = v44;
-                  v76_.v76 = v59_.v59;
-                  v76_.v81 = v59_.v64;
-                  GameHr_1226120((__int64)&v59_.v65, (__int64)&v82_.v82);
-                  v76_.v80 = v59_.v63;
+                  v74_.v76 = v59_.v59;
+                  v74_.v81 = v59_.v64;
+                  GameHr_1226120((__int64)&v59_.v65, (__int64)&v74_.v82);
+                  v74_.v80 = v59_.v63;
                   if (v10 != 26 && v9 < 4) {
                   LABEL_79:
                     ++v9;
@@ -794,8 +790,8 @@ __int64 GameHr_1294280(__int64 a1, __int64 a2, __int64 a3)
                     }
                     nn_mem_StandardAllocator_Free(*(_QWORD*)v7 + v52, v51);
                   }
-                  v53 = v82_.v84;
-                  if (v82_.v84 != nullptr) {
+                  v53 = v74_.v84;
+                  if (v74_.v84 != nullptr) {
                     do {
                       v54 = (_QWORD*)*v53;
                       if (*(_QWORD*)(*(_QWORD*)v7 + 200LL) != 0) {
@@ -809,8 +805,8 @@ __int64 GameHr_1294280(__int64 a1, __int64 a2, __int64 a3)
                       v53 = v54;
                     } while (v54 != nullptr);
                   }
-                  v56 = v82_.v83;
-                  v82_.v83 = 0;
+                  v56 = v74_.v83;
+                  v74_.v83 = 0;
                   if (v56 != 0) {
                     v57 = 128;
                     if (*(_QWORD*)(*(_QWORD*)v7 + 200LL) == 0) {
@@ -929,6 +925,7 @@ __int64 GameHr_1298700(__int64 a1, __int64 a2, __int64 a3)
     char gap3030_[8];
     _QWORD* v64;
     char gap3040_[8];
+    char gap12360_[12];
   } v56_;
   struct {
     __int64 v65;
@@ -943,18 +940,15 @@ __int64 GameHr_1298700(__int64 a1, __int64 a2, __int64 a3)
     unsigned int v71;
     char gap12428_[4];
     __int64 v72;
-  } v71_;
-  struct {
     _DWORD v73[6];
     __int64 v74;
-  } v73_;
-  struct {
     __int64 v75;
     char gap12480_[12288];
     __int64 v76;
     char gap24776_[8];
     _QWORD* v77;
-  } v75_;
+    char gap12368_[20];
+  } v71_;
   unsigned int v78[3];
 
   if (!game_11f44e0(*(_QWORD*)(a1 + 8), 0) ||
@@ -971,7 +965,7 @@ __int64 GameHr_1298700(__int64 a1, __int64 a2, __int64 a3)
                           -1, v78);
     v71_.v71 = 0;
     v71_.v72 = 0;
-    GameHr_12a1580((__int64)v73_.v73);
+    GameHr_12a1580((__int64)v71_.v73);
     v65_.v68 = 0;
     v65_.v67 = 0;
     v65_.v66 = nullptr;
@@ -1115,15 +1109,15 @@ __int64 GameHr_1298700(__int64 a1, __int64 a2, __int64 a3)
                 v42 = *v11;
                 v71_.v71 = v56_.v57;
                 v43 = *(_QWORD*)(*(_QWORD*)(v42 + 64) + 8LL * (*v28 & 0xFFF));
-                v73_.v73[2] = v56_.v57;
+                v71_.v73[2] = v56_.v57;
                 v71_.v72 = v43;
-                v73_.v73[0] = v56_.v56[0];
-                v73_.v73[1] = v56_.v56[1];
-                v73_.v74 = v56_.v61;
-                v73_.v73[3] = v56_.v58;
-                v73_.v73[4] = v56_.v59;
-                GameHr_1226120((__int64)&v56_.v62, (__int64)&v75_.v75);
-                v73_.v73[5] = v56_.v60;
+                v71_.v73[0] = v56_.v56[0];
+                v71_.v73[1] = v56_.v56[1];
+                v71_.v74 = v56_.v61;
+                v71_.v73[3] = v56_.v58;
+                v71_.v73[4] = v56_.v59;
+                GameHr_1226120((__int64)&v56_.v62, (__int64)&v71_.v75);
+                v71_.v73[5] = v56_.v60;
               }
               goto LABEL_11;
             }
@@ -1185,8 +1179,8 @@ __int64 GameHr_1298700(__int64 a1, __int64 a2, __int64 a3)
           }
           nn_mem_StandardAllocator_Free(*(_QWORD*)v7 + v50, v49);
         }
-        v51 = v75_.v77;
-        if (v75_.v77 != nullptr) {
+        v51 = v71_.v77;
+        if (v71_.v77 != nullptr) {
           do {
             v52 = (_QWORD*)*v51;
             if (*(_QWORD*)(*(_QWORD*)v7 + 200LL) != 0) {
@@ -1199,8 +1193,8 @@ __int64 GameHr_1298700(__int64 a1, __int64 a2, __int64 a3)
             v51 = v52;
           } while (v52 != nullptr);
         }
-        v54 = v75_.v76;
-        v75_.v76 = 0;
+        v54 = v71_.v76;
+        v71_.v76 = 0;
         if (v54 != 0) {
           v55 = 128;
           if (*(_QWORD*)(*(_QWORD*)v7 + 200LL) == 0) {
@@ -1291,18 +1285,18 @@ __int64* GameHr_12b3420(__int64* result, __int64 a2)
   struct __attribute__((packed, aligned(8))) {
     __int64 v75;
     unsigned __int64 v76;
+    _QWORD* v77;
+    __int64 v78;
+    int v79;
   } v75_;
-  _QWORD* v77;
-  __int64 v78;
-  int v79;
 
   v2 = *(_QWORD*)(a2 + 8);
-  v77 = nullptr;
-  v78 = 0;
+  v75_.v77 = nullptr;
+  v75_.v78 = 0;
   v75_.v75 = 0;
   v75_.v76 = 0;
   v4 = result;
-  v79 = 1065353216;
+  v75_.v79 = 1065353216;
   v5 = *(int*)(a2 + 20);
   *(_DWORD*)(a2 + 20) = v5 + 1;
   v6 = *(unsigned __int8*)(v2 + v5);
@@ -1369,7 +1363,7 @@ LABEL_12:
       v26 = v24 | (v25 << 48) |
             ((unsigned __int64)*(unsigned __int8*)(v18 + v17 + 7) << 56);
       v74 = v26;
-      if (v75_.v76 != 0 && v78 != 0) {
+      if (v75_.v76 != 0 && v75_.v78 != 0) {
         v27 = v75_.v76 - 1;
         if ((v75_.v76 & (v75_.v76 - 1)) != 0) {
           v28 = v26;
@@ -1631,8 +1625,8 @@ LABEL_84:
     v4[1] = (__int64)v46;
   }
 LABEL_118:
-  v69 = v77;
-  if (v77 != nullptr) {
+  v69 = v75_.v77;
+  if (v75_.v77 != nullptr) {
     do {
       v70 = (_QWORD*)*v69;
       if (*(_QWORD*)(*v49 + 200) != 0) {

@@ -139,7 +139,7 @@ extern __int64* GameData_212d1e8;
 extern __int64* game_g_empty_item_ptr;
 extern __int64* msg_MessageManager_instance__ptr[2];
 extern char** msg_MessageManager_empty_text__ptr;
-struct PseudoSret GameRoutine_79ca50(_QWORD);
+__attribute__((swiftcall)) void GameRoutine_79ca50(PSEUDO_X8, _QWORD);
 void __attribute__((noreturn))
 GameRoutine_60a210_alt1(void) __asm__("GameRoutine_60a210");
 void __attribute__((noreturn)) GameRoutine_60a310(_QWORD, _QWORD, _QWORD);
@@ -1672,7 +1672,7 @@ __int64 ProcMapSeqBattle_7b6e10(__int64 result, unsigned int a2)
            ? (v4 = 2)
            : (v4 = 3),
        (v4 & v3) != 0)) {
-    *(struct PseudoSret*)(v5) = GameRoutine_79ca50(result);
+    GameRoutine_79ca50((void*)(v5), result);
     return GameRoutine_10a4c70(v5, 0, a2);
   }
   return result;

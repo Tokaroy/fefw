@@ -71,6 +71,7 @@ __int64 nn_diag_detail_PrintDebugStringLogObserver(__int64 a1, __int64 a2)
   __int64 v22;
   unsigned __int64 v23;
   unsigned __int64 v24;
+  const char* v25;
 
   nn_os_LockMutex_plt(&SdkData_ea1860);
   v4 = *(unsigned int*)(a1 + 32);
@@ -144,12 +145,16 @@ LABEL_9:
   else {
     v24 = v23;
   }
-  if (v20 != 0) {
-    v24 -= *(unsigned __int8*)(*(_QWORD*)a2 + v20 - 1) == 10;
+  // A last newline moves past the reset of the color.
+  v25 = &SdkData_bbbd5c;
+  if (v20 != 0 && *(unsigned __int8*)(*(_QWORD*)a2 + v20 - 1) == 10) {
+    v24--;
+    v25 = "\n";
   }
-  v9 =
-      nn_util_SNPrintf_plt((char*)&SdkData_eae1a0 + v19, v21, "%.*s%s%s", v24) +
-      v19;
+  v9 = nn_util_SNPrintf_plt((char*)&SdkData_eae1a0 + v19, v21, "%.*s%s%s",
+                            (int)v24, *(const char**)a2,
+                            v5 != nullptr ? "\x1b[0m" : &SdkData_bbbd5c, v25) +
+       v19;
 LABEL_26:
   nn_diag_detail_PrintDebugString_plt(v8, v9);
   return nn_os_UnlockMutex_plt(&SdkData_ea1860);
@@ -186,30 +191,32 @@ __int64 nn_diag_baba0(__int64 a1, char** a2)
   char v4;
   int v5;
   char* v6;
-  __int64 v8;
-  __int64 v9;
-  __int64 v10;
-  __int64 v11;
-  __int64 v12;
-  __int64 v13;
-  __int64 v14;
+  struct {
+    __int64 v8;
+    __int64 v9;
+    __int64 v10;
+    __int64 v11;
+    __int64 v12;
+    __int64 v13;
+    __int64 v14;
+  } v8_;
   _BYTE* v15;
 
-  v14 = 0;
-  v8 = 0;
-  v9 = 0x737F648B6C189868LL;
-  v10 = 0x647071D67128D7E5LL;
-  v11 = 0x6C696E8B720E8F7CLL;
-  v12 = 0x747A67D56638DDFBLL;
-  v13 = 0;
-  nn_diag_bac90_alt1(&v8, a1);
+  v8_.v14 = 0;
+  v8_.v8 = 0;
+  v8_.v9 = 0x737F648B6C189868LL;
+  v8_.v10 = 0x647071D67128D7E5LL;
+  v8_.v11 = 0x6C696E8B720E8F7CLL;
+  v8_.v12 = 0x747A67D56638DDFBLL;
+  v8_.v13 = 0;
+  nn_diag_bac90_alt1(&v8_.v8, a1);
   v3 = *a2;
   if (*a2 != nullptr) {
     v4 = *v3;
     if (*v3 != 0) {
       do {
         LOBYTE(v15) = v4;
-        nn_diag_bade0_alt1(&v8, &v15, 1);
+        nn_diag_bade0_alt1(&v8_.v8, &v15, 1);
         v5 = (unsigned __int8)*++v3;
         v4 = v5;
       } while (v5 != 0);
@@ -219,39 +226,42 @@ __int64 nn_diag_baba0(__int64 a1, char** a2)
       v6 = *a2;
     }
     v15 = (_BYTE*)(v3 - v6);
-    nn_diag_bade0_alt1(&v8, &v15, 8);
+    nn_diag_bade0_alt1(&v8_.v8, &v15, 8);
   }
-  nn_diag_bb320_alt1(&v8);
-  return v10 ^ v9 ^ v11 ^ v12;
+  nn_diag_bb320_alt1(&v8_.v8);
+  return v8_.v10 ^ v8_.v9 ^ v8_.v11 ^ v8_.v12;
 }
 
 __int64 nn_diag_bac90(__int64 a1, _BYTE* a2)
 {
   _BYTE v5[8];
-  _BYTE v6[4];
+  struct {
+    _BYTE v6[4];
+    char gap4_[4];
+  } v6_;
 
-  v6[0] = *a2;
-  nn_diag_bade0_alt1(a1, v6, 1);
-  v6[0] = a2[1];
-  nn_diag_bade0_alt1(a1, v6, 1);
-  v6[0] = a2[2];
-  nn_diag_bade0_alt1(a1, v6, 1);
-  v6[0] = a2[3];
-  nn_diag_bade0_alt1(a1, v6, 1);
-  v6[0] = a2[4];
-  nn_diag_bade0_alt1(a1, v6, 1);
-  v6[0] = a2[5];
-  nn_diag_bade0_alt1(a1, v6, 1);
-  v6[0] = a2[6];
-  nn_diag_bade0_alt1(a1, v6, 1);
-  v6[0] = a2[7];
-  nn_diag_bade0_alt1(a1, v6, 1);
-  v6[0] = a2[8];
-  nn_diag_bade0_alt1(a1, v6, 1);
-  v6[0] = a2[9];
-  nn_diag_bade0_alt1(a1, v6, 1);
-  v6[0] = a2[10];
-  nn_diag_bade0_alt1(a1, v6, 1);
+  v6_.v6[0] = *a2;
+  nn_diag_bade0_alt1(a1, v6_.v6, 1);
+  v6_.v6[0] = a2[1];
+  nn_diag_bade0_alt1(a1, v6_.v6, 1);
+  v6_.v6[0] = a2[2];
+  nn_diag_bade0_alt1(a1, v6_.v6, 1);
+  v6_.v6[0] = a2[3];
+  nn_diag_bade0_alt1(a1, v6_.v6, 1);
+  v6_.v6[0] = a2[4];
+  nn_diag_bade0_alt1(a1, v6_.v6, 1);
+  v6_.v6[0] = a2[5];
+  nn_diag_bade0_alt1(a1, v6_.v6, 1);
+  v6_.v6[0] = a2[6];
+  nn_diag_bade0_alt1(a1, v6_.v6, 1);
+  v6_.v6[0] = a2[7];
+  nn_diag_bade0_alt1(a1, v6_.v6, 1);
+  v6_.v6[0] = a2[8];
+  nn_diag_bade0_alt1(a1, v6_.v6, 1);
+  v6_.v6[0] = a2[9];
+  nn_diag_bade0_alt1(a1, v6_.v6, 1);
+  v6_.v6[0] = a2[10];
+  nn_diag_bade0_alt1(a1, v6_.v6, 1);
   memset(&v5[1], 0, 7);
   v5[0] = 11;
   return nn_diag_bade0_alt1(a1, v5, 8);

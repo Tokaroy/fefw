@@ -12247,8 +12247,8 @@ __int64 nn_688b60(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
   struct {
     _QWORD v21[4];
     __int128 v22;
+    _QWORD v23[8];
   } v21_;
-  _QWORD v23[8];
   _DWORD v24[68];
 
   if ((((unsigned __int8)(a3 | a2) | (unsigned __int8)a4) & 0xF) != 0) {
@@ -12300,7 +12300,7 @@ __int64 nn_688b60(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
   v24[4] = v11;
   v12 = *(_QWORD*)(a1 + 16);
   v21_.v22 = (__typeof__(v21_.v22)){0};
-  memset(v23, 0, sizeof(v23));
+  memset(v21_.v23, 0, sizeof(v21_.v23));
   v13 = v12 + 40LL * v8;
   v14 = *(_DWORD*)(v13 + 2600);
   v15 = *(_OWORD*)(v13 + 2568);
@@ -12309,11 +12309,11 @@ __int64 nn_688b60(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
   *((_QWORD*)&v19_.v19 + 1) = a3;
   LOBYTE(v21_.v22) = 2;
   v19_.v20 = a4;
-  LODWORD(v23[1]) = v14;
+  LODWORD(v21_.v23[1]) = v14;
   *(_OWORD*)v21_.v21 = v15;
   *(_OWORD*)&v21_.v21[2] = v16;
-  HIDWORD(v23[2]) = 1;
-  *(_QWORD*)((char*)&v23[1] + 4) = 0x100000020LL;
+  HIDWORD(v21_.v23[2]) = 1;
+  *(_QWORD*)((char*)&v21_.v23[1] + 4) = 0x100000020LL;
   result = SdkRoutine_688090(a1, (__int64)v21_.v21, v24, v14, 0, 1);
   v18 = *(_WORD*)(a1 + 360);
   if ((v18 & 0x200) != 0) {

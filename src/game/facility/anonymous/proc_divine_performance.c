@@ -674,18 +674,17 @@ void game_facility_anonymous_ProcDivinePerformance_StartPerformance_closure_Invo
   struct __attribute__((packed, aligned(8))) {
     char v6;
     unsigned __int64 v7;
-    char gap9_[11];
+    _BYTE v8[11];
     char v9;
     char gap21_[3];
   } v6_;
-  _BYTE v8[11];
   __int64 v10_[2];
 
   v6_.v9 = 0;
   v2_.v4 = 0;
   v6_.v6 = 38;
-  *(_DWORD*)&v8[7] = -1699813958;
-  *(_QWORD*)v8 = 0xBAA2E79C9EE690B5LL;
+  *(_DWORD*)&v6_.v8[7] = -1699813958;
+  *(_QWORD*)v6_.v8 = 0xBAA2E79C9EE690B5LL;
   v6_.v7 = 0xE75F8481E3A08DE5LL;
   v2_.v2 = 26;
   *(_QWORD*)v2_.v3 = 0xE75F8481E3A08DE5LL;

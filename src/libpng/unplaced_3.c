@@ -10,8 +10,10 @@ __int64 libpng_6c4e0(__int64 a1, char* a2);
 __int64 libpng_6c4e0(__int64 a1, char* a2)
 {
   unsigned __int64 v3;
-  char v5;
-  __int64 v6;
+  struct __attribute__((packed, aligned(2))) {
+    char v5;
+    __int64 v6;
+  } v5_;
   __int64 v7;
   __int64 v8;
   __int64 v9;
@@ -70,9 +72,9 @@ __int64 libpng_6c4e0(__int64 a1, char* a2)
   v9 = 0;
   v8 = 0;
   v7 = 0;
-  v6 = 0;
-  png_format_buffer(v3, &v5, (__int64)a2);
-  return nndetailImagePng_png_warning_plt(a1, (__int64)&v5);
+  v5_.v6 = 0;
+  png_format_buffer(v3, &v5_.v5, (__int64)a2);
+  return nndetailImagePng_png_warning_plt(a1, (__int64)&v5_.v5);
 }
 
 #pragma GCC visibility pop

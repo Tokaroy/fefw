@@ -2,15 +2,13 @@
 
 #pragma GCC visibility push(hidden)
 
-struct PseudoSret {
-  _QWORD words[3];
-};
 __int64 SdkRoutine_879ee0(_QWORD, _QWORD);
 __int64 memset_plt(void* this_, void*, int, unsigned __int64);
 __int64 nn_diag_detail_AbortImpl_plt_856170(_QWORD);
 extern __int64 (*SdkData_ea8dd0)();
 extern void (*SdkData_ea8dd8)();
-struct PseudoSret SdkRoutine_702080(_QWORD, _QWORD, _QWORD);
+__attribute__((swiftcall)) void SdkRoutine_702080(PSEUDO_X8, _QWORD, _QWORD,
+                                                  _QWORD);
 __int64 nerd_gyro_pointing_6ff380(__int64 result, unsigned __int64 a2,
                                   __int64 a3, unsigned __int64 a4);
 __int64 (*nerd_SetAssertionFailedCallback(__int64 (*a1)()))();
@@ -465,8 +463,8 @@ __int64 nerd_gyro_pointing_CompareBitwise(__int64 a1, __int64 a2)
   v22[2] = v17 + 2;
   v22[4] = v18 + 1;
   v22[5] = v18 + 2;
-  *(struct PseudoSret*)(v21) = SdkRoutine_702080(a1 + 176, v32, v32);
-  *(struct PseudoSret*)(v20) = SdkRoutine_702080(a2 + 176, v22, v22);
+  SdkRoutine_702080((void*)(v21), a1 + 176, v32, v32);
+  SdkRoutine_702080((void*)(v20), a2 + 176, v22, v22);
   return v3 & (unsigned int)SdkRoutine_879ee0(v21, v20);
 }
 

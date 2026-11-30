@@ -2,9 +2,6 @@
 
 #pragma GCC visibility push(hidden)
 
-struct PseudoSret {
-  _QWORD words[3];
-};
 extern _UNKNOWN GameData_1a9c738;
 extern _UNKNOWN GameData_1ab7bc4;
 extern _UNKNOWN GameData_1ad29ae;
@@ -76,7 +73,7 @@ __int64 GameRoutine_7a86e0(_QWORD, _QWORD);
 void __attribute__((noreturn)) GameRoutine_8123d0(_QWORD);
 __int64 GameRoutine_869280(_QWORD, _QWORD);
 __int16* GameRoutine_8697c0(__int16* result, char, float);
-struct PseudoSret GameRoutine_86bbc0(_QWORD);
+__attribute__((swiftcall)) void GameRoutine_86bbc0(PSEUDO_X8, _QWORD);
 __int64 GameRoutine_cac250(_QWORD);
 __int64 GameRoutine_ceca80(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_cf12a0(_QWORD*);
@@ -364,8 +361,10 @@ __int64 GameHr_86a320(__int64 a1, __int16* a2)
   __int64 v40;
   __int16 v41;
   __int16 v42;
-  __int64 v43;
-  void* v44;
+  struct {
+    __int64 v43;
+    void* v44;
+  } v43_;
   __int64 v45;
 
   v2 = *a2;
@@ -417,8 +416,8 @@ __int64 GameHr_86a320(__int64 a1, __int16* a2)
   v22 = v7;
   v23 = v8;
   if (GameData_21ee268 != 0) {
-    *(struct PseudoSret*)(&v43) = GameRoutine_86bbc0(GameData_21ee268);
-    v24 = v43;
+    GameRoutine_86bbc0((void*)(&v43_.v43), GameData_21ee268);
+    v24 = v43_.v43;
     *(_WORD*)(v21 + 164) = v20;
     *(_WORD*)(v21 + 166) = v3;
     *(_WORD*)(v21 + 168) = v4;
@@ -427,7 +426,7 @@ __int64 GameHr_86a320(__int64 a1, __int16* a2)
     *(_WORD*)(v21 + 174) = v8;
     *(_DWORD*)(v21 + 180) = 0;
     *(_QWORD*)(v21 + 152) = v24;
-    *(_DWORD*)(v21 + 160) = (_DWORD)v44;
+    *(_DWORD*)(v21 + 160) = (_DWORD)v43_.v44;
   }
   else {
     v26 = v11;
@@ -497,11 +496,11 @@ __int64 GameHr_86a320(__int64 a1, __int16* a2)
       v33 = *(float*)(v30 + 44);
     }
     GameRoutine_8697c0(v32, 0, v33);
-    v44 = &GameData_1ad29ae;
+    v43_.v44 = &GameData_1ad29ae;
     v35 = 0.0f;
-    v43 = GameRoutine_7a86e0(&GameData_1ad29ae, v34);
+    v43_.v43 = GameRoutine_7a86e0(&GameData_1ad29ae, v34);
     if (GameData_21caab0 != 0) {
-      v36 = GameRoutine_65c580(*(_QWORD*)(GameData_21caab0 + 48), &v43);
+      v36 = GameRoutine_65c580(*(_QWORD*)(GameData_21caab0 + 48), &v43_.v43);
       if (v36 != 0) {
         v35 = (float)(int)(float)((float)*(int*)(v36 + 32) * 0.06f);
       }

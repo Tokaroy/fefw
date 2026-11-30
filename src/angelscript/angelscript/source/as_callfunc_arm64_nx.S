@@ -748,6 +748,187 @@ L(2642a0):
   br x30
 end nn_atk_2640d0
 
+begin nn_atk_264300
+  stur x9, [sp, #-8]
+  stur x10, [sp, #-0x10]
+  stur x11, [sp, #-0x18]
+  stur x12, [sp, #-0x20]
+  stur x13, [sp, #-0x28]
+  stur x15, [sp, #-0x38]
+  stur x19, [sp, #-0x58]
+  stur x20, [sp, #-0x60]
+  stur x30, [sp, #-0x68]
+  stur x5, [sp, #-0x70]
+  sub sp, sp, #0x80
+  mov x9, x0
+  mov x20, x0
+  mov x10, x1
+  mov x11, x2
+  mov x12, x3
+  mov x8, x4
+  add x13, x20, #0x240
+  mov x19, #0
+  ldur q0, [x13]
+  ldur q1, [x13, #0x10]
+  ldur q2, [x13, #0x20]
+  ldur q3, [x13, #0x30]
+  ldur q4, [x13, #0x40]
+  ldur q5, [x13, #0x50]
+  ldur q6, [x13, #0x60]
+  ldur q7, [x13, #0x70]
+  cmp w11, #0
+  b.eq L(264498)
+  ldr w15, [x10]
+  cmp w15, #1
+  b.eq L(264388)
+  b.gt L(264390)
+  b L(264498)
+L(264388):
+  ldr w0, [x9]
+  b L(264394)
+L(264390):
+  ldr x0, [x9]
+L(264394):
+  add x10, x10, #4
+  ldr w15, [x10]
+  cmp w15, #1
+  b.eq L(2643ac)
+  b.gt L(2643b4)
+  b L(264498)
+L(2643ac):
+  ldr w1, [x9, #8]
+  b L(2643b8)
+L(2643b4):
+  ldr x1, [x9, #8]
+L(2643b8):
+  add x10, x10, #4
+  ldr w15, [x10]
+  cmp w15, #1
+  b.eq L(2643d0)
+  b.gt L(2643d8)
+  b L(264498)
+L(2643d0):
+  ldr w2, [x9, #0x10]
+  b L(2643dc)
+L(2643d8):
+  ldr x2, [x9, #0x10]
+L(2643dc):
+  add x10, x10, #4
+  ldr w15, [x10]
+  cmp w15, #1
+  b.eq L(2643f4)
+  b.gt L(2643fc)
+  b L(264498)
+L(2643f4):
+  ldr w3, [x9, #0x18]
+  b L(264400)
+L(2643fc):
+  ldr x3, [x9, #0x18]
+L(264400):
+  add x10, x10, #4
+  ldr w15, [x10]
+  cmp w15, #1
+  b.eq L(264418)
+  b.gt L(264420)
+  b L(264498)
+L(264418):
+  ldr w4, [x9, #0x20]
+  b L(264424)
+L(264420):
+  ldr x4, [x9, #0x20]
+L(264424):
+  add x10, x10, #4
+  ldr w15, [x10]
+  cmp w15, #1
+  b.eq L(26443c)
+  b.gt L(264444)
+  b L(264498)
+L(26443c):
+  ldr w5, [x9, #0x28]
+  b L(264448)
+L(264444):
+  ldr x5, [x9, #0x28]
+L(264448):
+  add x10, x10, #4
+  ldr w15, [x10]
+  cmp w15, #1
+  b.eq L(264460)
+  b.gt L(264468)
+  b L(264498)
+L(264460):
+  ldr w6, [x9, #0x30]
+  b L(26446c)
+L(264468):
+  ldr x6, [x9, #0x30]
+L(26446c):
+  add x10, x10, #4
+  ldr w15, [x10]
+  cmp w15, #1
+  b.eq L(264484)
+  b.gt L(264490)
+  b L(264498)
+L(264484):
+  ldr w7, [x9, #0x38]
+  add x10, x10, #4
+  b L(264498)
+L(264490):
+  ldr x7, [x9, #0x38]
+  add x10, x10, #4
+L(264498):
+  ldr w15, [x10]
+  cmp w15, #0
+  b.eq L(2644f4)
+  add x11, x9, #0x238
+  ldr x19, [x11]
+  sub sp, sp, x19
+  mov x11, sp
+  add x9, x9, #0x40
+L(2644b8):
+  ldr w15, [x10]
+  cmp w15, #0
+  cmp w15, #1
+  b.eq L(2644d0)
+  b.gt L(2644dc)
+  b L(2644f4)
+L(2644d0):
+  ldr w15, [x9]
+  str w15, [x11]
+  b L(2644e4)
+L(2644dc):
+  ldr x15, [x9]
+  str x15, [x11]
+L(2644e4):
+  add x10, x10, #4
+  add x9, x9, #8
+  add x11, x11, #8
+  b L(2644b8)
+L(2644f4):
+  blr x12
+  add sp, sp, x19
+  add x13, x20, #0x240
+  stur q0, [x13]
+  stur q1, [x13, #0x10]
+  stur q2, [x13, #0x20]
+  stur q3, [x13, #0x30]
+  stur q4, [x13, #0x40]
+  stur q5, [x13, #0x50]
+  stur q6, [x13, #0x60]
+  stur q7, [x13, #0x70]
+  add sp, sp, #0x80
+  ldur x9, [sp, #-0x70]
+  str x1, [x9]
+  ldur x9, [sp, #-8]
+  ldur x10, [sp, #-0x10]
+  ldur x11, [sp, #-0x18]
+  ldur x12, [sp, #-0x20]
+  ldur x13, [sp, #-0x28]
+  ldur x15, [sp, #-0x38]
+  ldur x19, [sp, #-0x58]
+  ldur x20, [sp, #-0x60]
+  ldur x30, [sp, #-0x68]
+  br x30
+end nn_atk_264300
+
 begin nn_atk_264560
   stur x9, [sp, #-8]
   stur x10, [sp, #-0x10]

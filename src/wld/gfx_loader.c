@@ -3347,7 +3347,7 @@ LABEL_37:
     if (v28 == v44_.v54) {
       v27[6] = v29;
       v32 = v27;
-      (*(void (**)(_BYTE*))(*(_QWORD*)v28 + 24LL))(v28);
+      (*(void (**)(_BYTE*, void*))(*(_QWORD*)v28 + 24LL))(v28, (void*)v29);
       v27 = v32;
     }
     else {

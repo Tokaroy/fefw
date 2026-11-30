@@ -2663,6 +2663,7 @@ __int64 GameHr_12169e0(__int64 a1, int a2)
     __int64 v16;
     char gap3038_[8];
     _QWORD* v17;
+    char gap12360_[20];
   } v13_;
 
   v4 = 0;

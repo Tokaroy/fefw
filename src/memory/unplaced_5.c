@@ -2374,7 +2374,7 @@ __int64 memory_a91f40(_QWORD* a1, __int64 a2, __int64 a3)
     char gap0_[48];
     __int64 v118;
     __int64 v119;
-    char gap64_[8];
+    __int64 v120;
     __int64 (**v121)();
     _QWORD* v122;
     int v123;
@@ -2385,7 +2385,6 @@ __int64 memory_a91f40(_QWORD* a1, __int64 a2, __int64 a3)
     char gap116_[12];
     __int64 (***v127)();
   } f_;
-  __int64 v120;
 
   v3 = a1[5];
   v4 = (_QWORD*)a1[6];
@@ -2635,10 +2634,10 @@ LABEL_34:
     ((__int64 (*)(__int64))(*f_.v127)[v65])((__int64)f_.v127);
     goto LABEL_57;
   }
-  v120 = a3;
+  f_.v120 = a3;
   v66 = *(const char**)(a2 + 16);
   v67 = GameRoutine_1a09c70(v66);
-  v68 = g3d_a6c880(&v120, (__int64)v66, v67);
+  v68 = g3d_a6c880(&f_.v120, (__int64)v66, v67);
   if (v68 != 0) {
     v69 = *(unsigned int*)(v68 + 144);
     v70 = *(__int64 (***)(void))(*(_QWORD*)(v68 + 128) + 8LL);
@@ -2961,6 +2960,7 @@ __int64 memory_c04c40(__int64 a1)
   int v120;
   __int64 v121;
   __int64 v122;
+  // The frame block stops at the saved d14.
   struct {
     __int64 v123;
     __int64 v124;
@@ -2969,9 +2969,8 @@ __int64 memory_c04c40(__int64 a1)
     char gap96_[8];
     __int64 v127;
     __int64 v128;
-    char gap120_[16];
-    __int64 v129;
   } f_;
+  __int64 v129;
   float v130;
   float v131;
   float v132;
@@ -3155,7 +3154,7 @@ LABEL_30:
   if (v43 != v44) {
     v46 = f_.v127;
     v47 = *(_DWORD*)(*(_QWORD*)(a1 + 8) + 284LL);
-    f_.v129 = a1 + 256;
+    v129 = a1 + 256;
     if (v47 == 1) {
       v48 = 64;
     }
@@ -3211,7 +3210,7 @@ LABEL_30:
                                     LANES128(v43[3]).n128_f32[0]));
       }
       v58 = *(_DWORD*)(a1 + 248);
-      v59 = f_.v129;
+      v59 = v129;
       if ((v58 & 0x80000000) == 0) {
         v59 = *(_QWORD*)(v46 + 32) + 56LL * v58 + 24;
       }

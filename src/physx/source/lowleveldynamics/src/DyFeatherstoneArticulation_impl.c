@@ -750,6 +750,7 @@ float physx_Dy_setupComplexLimit(unsigned __int64 a1, __int64 a2,
     float v44;
     float v45;
     float v46;
+    char gap28_[4];
   } v43_;
   struct {
     float32x4_t v47;

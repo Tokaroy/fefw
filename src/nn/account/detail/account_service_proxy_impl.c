@@ -579,26 +579,29 @@ __int64 account_service_proxy_1bc4b0(__int64 a1, __int64* a2, __int64 a3)
 {
   unsigned int v6;
   __int64 v7;
-  __int64 v9;
-  __int64* v10;
-  __int64 v11;
+  struct {
+    __int64 v9;
+    __int64* v10;
+    char gap16_[24];
+    __int64 v11;
+  } v9_;
 
-  v11 = 0;
-  v9 = 0;
-  v10 = &v11;
-  nn_sf_cmif_client_1bf230(&v9);
-  if (v10 == nullptr) {
+  v9_.v11 = 0;
+  v9_.v9 = 0;
+  v9_.v10 = &v9_.v11;
+  nn_sf_cmif_client_1bf230(&v9_.v9);
+  if (v9_.v10 == nullptr) {
     v6 = 5642;
-    v7 = v11;
-    if (v11 == 0) {
+    v7 = v9_.v11;
+    if (v9_.v11 == 0) {
       return v6;
     }
     goto LABEL_3;
   }
-  v9 = *a2;
-  v6 = SdkRoutine_1adad0(a1 + 8, &v9, a3, 292, &v11);
-  v7 = v11;
-  if (v11 != 0) {
+  v9_.v9 = *a2;
+  v6 = SdkRoutine_1adad0(a1 + 8, &v9_.v9, a3, 292, &v9_.v11);
+  v7 = v9_.v11;
+  if (v9_.v11 != 0) {
   LABEL_3:
     (*(void (**)(__int64))(*(_QWORD*)v7 + 8LL))(v7);
   }

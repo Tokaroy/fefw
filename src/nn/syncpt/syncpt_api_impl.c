@@ -244,21 +244,23 @@ __int64 syncpt_api_5d2720(__int64 a1, _QWORD* a2, _BYTE* a3, int a4)
   __int64 v5;
   __int64 v6;
   __int64 result;
-  _BYTE v9[4];
-  __int64 v10;
+  struct __attribute__((packed, aligned(4))) {
+    _BYTE v9[4];
+    __int64 v10;
+  } v9_;
 
   v6 = *(_QWORD*)(a1 + 176);
   v5 = *(_QWORD*)(a1 + 184);
-  v10 = 0;
-  v9[0] = 0;
-  result = syncpt_api_5d27a0(&v10, v9, v5, v6, (unsigned int)~a4);
+  v9_.v10 = 0;
+  v9_.v9[0] = 0;
+  result = syncpt_api_5d27a0(&v9_.v10, v9_.v9, v5, v6, (unsigned int)~a4);
   if ((_DWORD)result == 0) {
-    *a2 = v10;
-    if (v9[0] >= 2u) {
+    *a2 = v9_.v10;
+    if (v9_.v9[0] >= 2u) {
       nn_detail_UnexpectedDefaultImpl_plt_857150(result);
       __udf(0);
     }
-    *a3 = v9[0];
+    *a3 = v9_.v9[0];
   }
   return result;
 }

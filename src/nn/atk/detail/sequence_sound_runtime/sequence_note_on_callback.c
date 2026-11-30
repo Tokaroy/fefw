@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 BasicSound_2827d0(_QWORD*, __int64*);
-__int64 GameRoutine_278690(__int64);
+__int64 GameRoutine_278690(__int64, __int64);
 __int64 GameRoutine_278700(_QWORD, _QWORD);
 __int64 GameRoutine_278d70(__int64, __int64, unsigned int);
 __int64 GameRoutine_27ba20(_QWORD, _QWORD);
@@ -15,7 +15,7 @@ __int64 GameRoutine_2860e0(_QWORD*);
 __int64 GameRoutine_28d460(__int64, __int64);
 __int64 GameRoutine_291440(__int64);
 __int64 GameRoutine_293880(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_293ae0(_QWORD);
+__int64 GameRoutine_293ae0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_293bb0(_QWORD);
 __int64 GameRoutine_293bc0(_QWORD);
 __int64 GameRoutine_293bd0(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -268,7 +268,7 @@ __int64 SequenceNoteOnCallback_292500(__int64 a1, int a2, _QWORD* a3,
   if ((__int64)(v5 - a4) > 0) {
     return 0;
   }
-  GameRoutine_293ae0(a1 + 144);
+  GameRoutine_293ae0(a1 + 144, *a3, (624LL * a2 + 63) & 0xFFFFFFFFFFFFFFC0LL);
   *a3 = v5;
   return 1;
 }
@@ -299,8 +299,7 @@ __int64 SequenceNoteOnCallback_2925c0(int* a1, int a2)
     int v10;
   } v9_;
 
-  v5 = COERCE_AS(__typeof__(v5),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v5 = COERCE_AS(__typeof__(v5), (unsigned long long)(a2));
   v2 = *a1;
   v9_.v9 = ({
     unsigned __int128 r_ = SoundArchivePlayer_27dc10_pair();
@@ -557,7 +556,7 @@ __int64 SequenceNoteOnCallback_292d90(__int64 a1, __int64 a2, __int64 a3,
   v15 = *v12;
   if (*v12 != -1 &&
       ((*(__int64 (**)(__int64))(*(_QWORD*)v13 + 48LL))(*v10) & 1) != 0) {
-    v16 = GameRoutine_278690(v13);
+    v16 = GameRoutine_278690(v13, v15);
     v17 = GameRoutine_278700(*a5, v16);
     if (v17 != -1) {
       v13 = *a5;
@@ -615,7 +614,7 @@ LABEL_26:
     v15 = *v22;
     if (*v22 != -1 &&
         ((*(__int64 (**)(__int64))(*(_QWORD*)v23 + 48LL))(*v10) & 1) != 0) {
-      v25 = GameRoutine_278690(v23);
+      v25 = GameRoutine_278690(v23, v15);
       v26 = GameRoutine_278700(*a5, v25);
       if (v26 != -1) {
         v23 = *a5;
@@ -676,7 +675,7 @@ LABEL_48:
   v15 = *v29;
   if (*v29 != -1 &&
       ((*(__int64 (**)(__int64))(*(_QWORD*)v30 + 48LL))(*v10) & 1) != 0) {
-    v32 = GameRoutine_278690(v30);
+    v32 = GameRoutine_278690(v30, v15);
     v33 = GameRoutine_278700(*a5, v32);
     if (v33 != -1) {
       v30 = *a5;
@@ -721,7 +720,7 @@ LABEL_48:
       v15 = *v36;
       if (*v36 != -1 &&
           ((*(__int64 (**)(__int64))(*(_QWORD*)v37 + 48LL))(v37) & 1) != 0) {
-        v39 = GameRoutine_278690(v37);
+        v39 = GameRoutine_278690(v37, v15);
         v40 = GameRoutine_278700(*a5, v39);
         if (v40 != -1) {
           v37 = *a5;
@@ -838,7 +837,7 @@ __int64 SequenceNoteOnCallback_2933d0(__int64 a1, __int64 a2, __int64 a3,
   __int64 v26;
   _BYTE* v27;
 
-  result = GameRoutine_278690(a4);
+  result = GameRoutine_278690(a4, *(unsigned int*)(a3 + 280));
   if (result == 0) {
     return result;
   }
