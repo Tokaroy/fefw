@@ -10177,7 +10177,7 @@ __int64 GameHr_5c71a0(_QWORD* a1, _QWORD* a2, __int64 a3)
     v12 = v9 + 8;
     v13 = v12 + 16 * v11;
     v14 = *(_DWORD*)v13;
-    if (*(_DWORD*)v12 < v14) {
+    if (*(int*)v12 < v14) {
       do {
         v15 = (__int64)v14 >> 3;
         if (v10 > v15) {
