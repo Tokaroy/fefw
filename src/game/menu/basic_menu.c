@@ -26,6 +26,7 @@ __int64 game_menu_TutorialInfo_CreateBind(__int64, __int64**);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
 __int64 memmove(_QWORD, _QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD);
+__int64 ControlCreator_13633c0(__int64);
 __int64 std___1___shared_weak_count_lock(_QWORD);
 __n128 std___1___shared_weak_count___release_weak(_QWORD);
 extern __int64 fw_memory_g_heap_manager_ptr;
@@ -2550,6 +2551,123 @@ __int64 game_menu_BasicMenu_StickRCall_lambda0_Invoke(__int64 a1, _QWORD* a2)
   v3[50] = *(_DWORD*)(v2 + 40);
   (*(void (**)(_DWORD*))(*(_QWORD*)v3 + 352LL))(v3);
   return 2;
+}
+
+void BasicMenu_16e2ca0(_QWORD* a1)
+{
+#pragma clang fp contract(off)
+  _QWORD* v2;
+  _QWORD* v3;
+  __int64 v4;
+  __int64 v5;
+  __int64 v6;
+  __int64 v7;
+  __int64 v8;
+  __int64 v9;
+  __int64 v10;
+  __int64 v11;
+  long double v12;
+  __int64 v13;
+  __int64 v14;
+  _BOOL4 v15;
+  __int64 v16;
+  __int64 v17;
+
+  (*(void (**)(_QWORD*))(*a1 + 712LL))(a1);
+  v2 = (_QWORD*)a1[29];
+  v3 = (_QWORD*)a1[30];
+  while (v2 != v3) {
+    v4 = *v2;
+    if (((*(__int64 (**)(_QWORD))(*(_QWORD*)*v2 + 48LL))(*v2) & 1) != 0) {
+      (*(void (**)(__int64))(*(_QWORD*)v4 + 144LL))(v4);
+    }
+    ++v2;
+  }
+  (*(void (**)(_QWORD*))(*a1 + 720LL))(a1);
+  v5 = a1[107];
+  if (v5 == 0) {
+    goto LABEL_11;
+  }
+  v6 = std___1___shared_weak_count_lock(v5);
+  if (v6 == 0) {
+    goto LABEL_11;
+  }
+  v7 = v6;
+  v8 = a1[106];
+  if (v8 != 0) {
+    ControlCreator_13633c0(v8);
+  }
+  if (atomic_fetch_add((atomic_ullong* volatile)(v7 + 8),
+                       0xFFFFFFFFFFFFFFFFLL) == 0) {
+    (*(void (**)(__int64))(*(_QWORD*)v7 + 16LL))(v7);
+    std___1___shared_weak_count___release_weak_alt1(v7);
+    if (a1[108] == 0) {
+      goto LABEL_30;
+    }
+  }
+  else {
+  LABEL_11:
+    if (a1[108] == 0) {
+      goto LABEL_30;
+    }
+  }
+  v9 = a1[107];
+  if (v9 == 0) {
+    goto LABEL_30;
+  }
+  v10 = a1[42];
+  v11 = std___1___shared_weak_count_lock(v9);
+  if (v11 == 0) {
+    goto LABEL_26;
+  }
+  v13 = a1[106];
+  if (v13 != 0) {
+    LODWORD(v3) = *(unsigned __int8*)(v13 + 24);
+    v14 = v13 + 152;
+    if ((_DWORD)v3 == 0) {
+      v14 = 0;
+    }
+    v15 = v14 != a1[108];
+  }
+  else {
+    v15 = true;
+  }
+  if (atomic_fetch_add((atomic_ullong* volatile)(v11 + 8),
+                       0xFFFFFFFFFFFFFFFFLL) != 0) {
+    if (!v15) {
+      goto LABEL_23;
+    }
+    goto LABEL_26;
+  }
+  v16 = v11;
+  (*(void (**)(__int64))(*(_QWORD*)v11 + 16LL))(v11);
+  std___1___shared_weak_count___release_weak_alt1(v16);
+  if (v15) {
+  LABEL_26:
+    v17 = a1[107];
+    if (v17 != 0) {
+      LOBYTE(v3) = *(_QWORD*)(v17 + 8) != -1;
+      *(_QWORD*)&v12 = 0;
+      if (v10 == 0) {
+        return;
+      }
+      goto LABEL_28;
+    }
+  LABEL_30:
+    *(_QWORD*)&v12 = 0;
+    return;
+  }
+LABEL_23:
+  *(_QWORD*)&v12 = 0;
+  if (v10 != 0) {
+  LABEL_28:
+    if (((unsigned __int8)v3 & 1) != 0) {
+      (*(void (**)(__int64, _QWORD, double, double, double))(
+          *(_QWORD*)v10 + 72LL))(v10, a1[72], *(double*)&v12, 0x0.0p+0,
+                                 0x0.0p+0);
+    }
+  }
+  return;
 }
 
 #pragma GCC visibility pop

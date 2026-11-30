@@ -15,7 +15,8 @@ extern _UNKNOWN* GameData_2131900;
 extern __int64* GameData_212dfc8;
 extern __int64* GameData_21318f8;
 extern __int64* ui_LayoutAccessor_empty__ptr[3];
-__int64 GameMenuItem_16eacc0(_QWORD* a1);
+__int64 GameMenuItem_UpdateStateAnimation(_QWORD* a1) __asm__(
+    "_ZN4game4menu12GameMenuItem20UpdateStateAnimationEv");
 __int64* nn_ui2d_Pane_GetRuntimeTypeInfoStatic_alt1() __asm__(
     "nn_ui2d_Pane_GetRuntimeTypeInfoStatic");
 __int64 memchr_alt1(__int64, int, unsigned __int64) __asm__("memchr");
@@ -29,7 +30,9 @@ int __cxa_guard_acquire_alt1(__int64) __asm__("__cxa_guard_acquire");
 unsigned __int64 strlen_alt1(const char*) __asm__("strlen");
 void __cxa_guard_release_alt1(__int64) __asm__("__cxa_guard_release");
 
-__int64 GameMenuItem_16eacc0(_QWORD* a1)
+// game::menu::GameMenuItem::UpdateStateAnimation, called by name from
+// game_menu_item.cpp.
+__int64 GameMenuItem_UpdateStateAnimation(_QWORD* a1)
 {
   __int64 result;
   __int64* v3;
@@ -166,5 +169,9 @@ __int64 GameMenuItem_16eacc0(_QWORD* a1)
   }
   return result;
 }
+
+// The C name the other menu files call.
+__int64 GameMenuItem_16eacc0(_QWORD* a1) __attribute__((
+    alias("_ZN4game4menu12GameMenuItem20UpdateStateAnimationEv")));
 
 #pragma GCC visibility pop
