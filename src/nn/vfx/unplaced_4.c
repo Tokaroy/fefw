@@ -23,12 +23,13 @@ extern __int64 fw_memory_g_heap_manager_ptr;
 void nn_mem_StandardAllocator_Free(__int64, __int64);
 __int64 nn_vfx_5c65e0(__int64 result, __int64 a2);
 __int64 nn_vfx_5c6e20(__int64 a1, __int64 a2, __int64* a3);
-long double nn_vfx_5cfd20(long double result, __int64 a2, __int64 a3,
-                          __int64 a4, __int64 a5, __int64 a6);
+void nn_vfx_5cfd20(float a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
+                   __int64 a6);
 void nn_vfx_bc6f60(__int64 a1, __int64 a2);
 
-long double nn_vfx_5cfd20(long double result, __int64 a2, __int64 a3,
-                          __int64 a4, __int64 a5, __int64 a6)
+// Nothing is returned, the caller reloads s0 before it reads it.
+void nn_vfx_5cfd20(float a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
+                   __int64 a6)
 {
   __int64 v6;
   int v7;
@@ -124,11 +125,12 @@ long double nn_vfx_5cfd20(long double result, __int64 a2, __int64 a3,
     float v96;
     float v97;
   } v93_;
+  long double v98;
 
   v6 = *(unsigned int*)(a4 + 112);
   if ((int)v6 <= 1) {
     *(_DWORD*)(a4 + 120) = 0;
-    return result;
+    return;
   }
   v7 = *(_DWORD*)(a6 + 88);
   v8 = 0x0.0p+0f;
@@ -147,11 +149,8 @@ long double nn_vfx_5cfd20(long double result, __int64 a2, __int64 a3,
         v17 = vsubq_f32(v14, *(float32x4_t*)*((_QWORD*)v16 + 1));
         v18 = vmulq_f32(v17, v17);
         LANES128(v18).n128_u64[0] =
-            LANES64_OF(
-                vadd_f32(
-                    COERCE_AS(float32x2_t,
-                              LANES128_OF(vextq_s8(v18, v18, 8u)).n128_u64[0]),
-                    COERCE_AS(float32x2_t, LANES128(v18).n128_u64[0])))
+            LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v18)),
+                                vget_low_f32(COERCE_AS(float32x4_t, v18))))
                 .n64_u64[0];
         v19 = *v15;
         v21 = &LANES128(v15[5]).n128_i8[8];
@@ -164,11 +163,8 @@ long double nn_vfx_5cfd20(long double result, __int64 a2, __int64 a3,
                            COERCE_AS(float32x2_t, LANES128(v18).n128_u64[0]))))
                        .n64_f32[0];
         LANES128(v23).n128_u64[0] =
-            LANES64_OF(
-                vadd_f32(
-                    COERCE_AS(float32x2_t,
-                              LANES128_OF(vextq_s8(v23, v23, 8u)).n128_u64[0]),
-                    COERCE_AS(float32x2_t, LANES128(v23).n128_u64[0])))
+            LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v23)),
+                                vget_low_f32(COERCE_AS(float32x4_t, v23))))
                 .n64_u64[0];
         v25 = *v20;
         v26 = &LANES128(v20[5]).n128_i8[8];
@@ -176,11 +172,8 @@ long double nn_vfx_5cfd20(long double result, __int64 a2, __int64 a3,
         v27 = vsubq_f32(v25, *(float32x4_t*)*((_QWORD*)v26 + 1));
         v28 = vmulq_f32(v27, v27);
         LANES128(v28).n128_u64[0] =
-            LANES64_OF(
-                vadd_f32(
-                    COERCE_AS(float32x2_t,
-                              LANES128_OF(vextq_s8(v28, v28, 8u)).n128_u64[0]),
-                    COERCE_AS(float32x2_t, LANES128(v28).n128_u64[0])))
+            LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v28)),
+                                vget_low_f32(COERCE_AS(float32x4_t, v28))))
                 .n64_u64[0];
         v29 =
             (float)(v24 +
@@ -197,11 +190,8 @@ long double nn_vfx_5cfd20(long double result, __int64 a2, __int64 a3,
             vsubq_f32(*(float32x4_t*)v11, *(float32x4_t*)*(_QWORD*)(v11 + 96));
         v31 = vmulq_f32(v30, v30);
         LANES128(v31).n128_u64[0] =
-            LANES64_OF(
-                vadd_f32(
-                    COERCE_AS(float32x2_t,
-                              LANES128_OF(vextq_s8(v31, v31, 8u)).n128_u64[0]),
-                    COERCE_AS(float32x2_t, LANES128(v31).n128_u64[0])))
+            LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v31)),
+                                vget_low_f32(COERCE_AS(float32x4_t, v31))))
                 .n64_u64[0];
         v8 = v29 +
              LANES64_OF(vsqrt_f32(vpadd_f32(
@@ -224,11 +214,8 @@ long double nn_vfx_5cfd20(long double result, __int64 a2, __int64 a3,
       v32 = vsubq_f32(*(float32x4_t*)v11, *(float32x4_t*)*(_QWORD*)(v11 + 96));
       v33 = vmulq_f32(v32, v32);
       LANES128(v33).n128_u64[0] =
-          LANES64_OF(
-              vadd_f32(
-                  COERCE_AS(float32x2_t,
-                            LANES128_OF(vextq_s8(v33, v33, 8u)).n128_u64[0]),
-                  COERCE_AS(float32x2_t, LANES128(v33).n128_u64[0])))
+          LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v33)),
+                              vget_low_f32(COERCE_AS(float32x4_t, v33))))
               .n64_u64[0];
     }
     v8 = 0x1.0000000000000p+0f / v8;
@@ -244,8 +231,7 @@ long double nn_vfx_5cfd20(long double result, __int64 a2, __int64 a3,
   if (v38 != 0) {
     v34 = v34 * *(float*)(a5 + 112);
   }
-  *(float*)&result = *(float*)&result +
-                     (float)(*(float*)(a4 + 128) - floorf(*(float*)(a4 + 128)));
+  a1 = a1 + (float)(*(float*)(a4 + 128) - floorf(*(float*)(a4 + 128)));
   v39 = (float)(unsigned int)(v6 - 1);
   if (v7 != 0) {
     if (v7 != 1) {
@@ -261,8 +247,7 @@ long double nn_vfx_5cfd20(long double result, __int64 a2, __int64 a3,
     v93_.v97 = v40 * 0x1.99999a0000000p-4f;
   }
   else {
-    v41 = (float)(*(float*)&result + 0x0.0p+0f) /
-          (float)((int)*(float*)(a6 + 24) - 1);
+    v41 = (float)(a1 + 0x0.0p+0f) / (float)((int)*(float*)(a6 + 24) - 1);
     *(float*)&v93_.v93 = 0x0.0p+0f / v39;
     *((float*)&v93_.v93 + 1) = 0x0.0p+0f / v39;
     if (v41 <= 0x1.0000000000000p+0f) {
@@ -321,11 +306,8 @@ LABEL_23:
       v56 = vsubq_f32(*(float32x4_t*)*(_QWORD*)(v9 + 96), *(float32x4_t*)v9);
       v57 = vmulq_f32(v56, v56);
       LANES128(v57).n128_u64[0] =
-          LANES64_OF(
-              vadd_f32(
-                  COERCE_AS(float32x2_t,
-                            LANES128_OF(vextq_s8(v57, v57, 8u)).n128_u64[0]),
-                  COERCE_AS(float32x2_t, LANES128(v57).n128_u64[0])))
+          LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v57)),
+                              vget_low_f32(COERCE_AS(float32x4_t, v57))))
               .n64_u64[0];
       v58 = *(float*)(v55 - 112);
       v59 = *(float*)(v55 - 108);
@@ -351,7 +333,7 @@ LABEL_23:
       goto LABEL_29;
     }
     if (v72 == 0) {
-      v73 = (float)(*(float*)&result + (float)(unsigned int)v52) /
+      v73 = (float)(a1 + (float)(unsigned int)v52) /
             (float)((int)*(float*)(a6 + 24) - 1);
       *(float*)&v93_.v93 = (float)(unsigned int)v52 / v39;
       *((float*)&v93_.v93 + 1) = *(float*)&v93_.v93;
@@ -438,8 +420,8 @@ LABEL_23:
         v90 = *(_OWORD*)(v74 + 64);
         *(_QWORD*)(v81 + 544) = v90;
         *(_DWORD*)(v81 + 552) = DWORD2(v90);
-        result = *(long double*)(v74 + 64);
-        *(long double*)(v81 + 624) = result;
+        v98 = *(long double*)(v74 + 64);
+        *(long double*)(v81 + 624) = v98;
       } while (v79 != v78);
     }
     else {
@@ -453,13 +435,12 @@ LABEL_23:
         v92 = *(_OWORD*)(v74 + 64);
         *(_QWORD*)(v91 - 88) = v92;
         *(_DWORD*)(v91 - 80) = DWORD2(v92);
-        result = *(long double*)(v74 + 64);
-        *(long double*)(v91 - 8) = result;
+        v98 = *(long double*)(v74 + 64);
+        *(long double*)(v91 - 8) = v98;
         v91 += 160;
       } while (v76 != 0);
     }
   }
-  return result;
 }
 
 void nn_vfx_bc6f60(__int64 a1, __int64 a2)

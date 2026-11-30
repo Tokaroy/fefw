@@ -770,8 +770,14 @@ __int64 game_gmap_TroopActor_SetIsSilhouette(float32x4_t* a1, long double a2,
   _QWORD v155_x8[2];
   void* v156;
   __int64 (***v157)();
-  int v158;
-  char v159;
+  // The 0x58 byte result collision_670c60 writes through x8.
+  struct {
+    _QWORD gap0_[5];
+    int v158;
+    char gap2c_[36];
+    char v159;
+    char gap51_[7];
+  } v158_;
   __int64 v160;
 
   v9 = LANES128(a1[7]).n128_f32[2] + 3.0;
@@ -1466,12 +1472,12 @@ LABEL_235:
     v115 = *(float32x4_t*)(*(_QWORD*)(*GameData_212d708 + 16) + 80LL);
     v153 = vaddq_f32(v115, COERCE_AS(float32x4_t, GameData_1a83880));
     v154 = vaddq_f32(v115, COERCE_AS(float32x4_t, GameData_1a832a0));
-    collision_670c60((void*)(&v155), &v154, &v153, 0x10000);
+    collision_670c60((void*)(&v158_), &v154, &v153, 0x10000);
     v116 = *(_QWORD*)(*GameData_212ca80[0] + 64);
     v117 = *(_QWORD*)(*GameData_212ca80[0] + 72);
     if (v116 != v117) {
-      while (v159 == 0 ||
-             v158 !=
+      while (v158_.v159 == 0 ||
+             v158_.v158 !=
                  ((*(unsigned __int8*)(*(_QWORD*)v116 + 41LL) << 16) |
                   (*(unsigned __int8*)(*(_QWORD*)v116 + 40LL) << 24) |
                   (*(unsigned __int8*)(*(_QWORD*)v116 + 42LL) << 8) | 0xFF)) {
