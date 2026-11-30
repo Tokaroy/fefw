@@ -47153,7 +47153,7 @@ f608a0,716,verified,src/game/hub/dungeon_route_report.c,DungeonRouteReport_f608a
 f60b80,376,verified,src/game/hub/unplaced_13.c,game_hub_f60b80
 f60d00,300,verified,src/game/templates/vector.cpp,_ZNSt3__16vectorINS_10shared_ptrIN4game11UnrecoveredILj9EEEEENS_9allocatorIS5_EEE9push_backB8nn210108EOS5_
 f60e40,280,verified,src/game/hub/dungeon_route_report.c,DungeonRouteReport_f60e40
-f60f80,92,verified,src/game/hub/unplaced_20.c,game_hub_f60f80
+f60f80,2288,verified,src/game/hub/unplaced_20.c,game_hub_f60f80
 f618c0,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
 f618e0,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
 f61900,2352,verified,src/game/unnamed/r005_0.c,GameHr_f61900
@@ -79971,7 +79971,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1806fc0,864,verified,src/game/cutscene/prop_actor.c,PropActor_1806fc0
 18073a0,1724,verified,src/game/cutscene/prop_actor.c,PropActor_Unknown2
 1807a80,212,verified,src/game/cutscene/prop_actor.c,PropActor_1807a80
-1807b60,972,verified,src/game/cutscene/prop_actor.c,PropActor_1807b60
+1807b60,968,verified,src/game/cutscene/prop_actor.c,PropActor_1807b60
 1807f40,16,verified,src/game/cutscene/prop_actor.c,PropActor_Unknown3
 1807f60,1788,verified,src/game/cutscene/prop_actor.c,PropActor_Unknown4
 18086a0,988,verified,src/game/cutscene/prop_actor.c,PropActor_Unknown7

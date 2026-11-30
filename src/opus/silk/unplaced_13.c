@@ -135,7 +135,7 @@ __int64 opus_silk_46260(_BYTE* a1, __int64 a2, __int64 a3, __int64 a4,
   int v123;
   unsigned int v124;
   __int64 result;
-  struct {
+  struct __attribute__((packed, aligned(16))) {
     char gap0_[96];
     __int64 v131;
     _QWORD v132[10];
@@ -910,13 +910,13 @@ __int64 opus_silk_477a0(int* a1, _DWORD* a2, __int64 a3, __int64 a4, __int64 a5,
   v23 = *((__int16*)MovieData_c09f0 + 2 * (v20 >> 1) + v19);
   v24 = a1[1146] + v21;
   v25 = 4LL * v24;
-  v26 = (char*)&v199_.v199 - ((v25 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+  v26 = (char*)__builtin_alloca((v25 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt((__int64)v26, 0, v25);
   v27 = 2LL * v24;
-  v28 = (char*)&v199_.v199 - ((v27 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+  v28 = (char*)__builtin_alloca((v27 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt((__int64)v28, 0, v27);
   v29 = 4LL * v18[1147];
-  v30 = (char*)&v199_.v199 - ((v29 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+  v30 = (char*)__builtin_alloca((v29 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   memset_plt((__int64)v30, 0, v29);
   a2[1084] = v21;
   a2[1083] = v21;
@@ -1209,7 +1209,7 @@ __int64 opus_silk_477a0(int* a1, _DWORD* a2, __int64 a3, __int64 a4, __int64 a5,
         v118 = v112;
       }
       if (v117 >= 1) {
-        v119 = a2[1084] - v117;
+        v119 = (int)(a2[1084] - v117);
         do {
           v37[v119] = (unsigned __int64)((int)v37[v119] * (__int64)v118) >> 16;
           ++v119;
@@ -1591,9 +1591,9 @@ __int64 opus_silk_477a0(int* a1, _DWORD* a2, __int64 a3, __int64 a4, __int64 a5,
     } while (v34 < v31);
   }
   a2[1082] = *(_DWORD*)(v199_.v217 + 4 * v31 - 4);
-  memmove_plt((__int64)a2, (__int64)a2 + 2 * v18[1146], 2LL * v18[1148]);
-  return memmove_plt((__int64)(a2 + 320), (__int64)&a2[v18[1146] + 320],
-                     4LL * v18[1148]);
+  memmove_plt((__int64)a2, (__int64)a2 + 2LL * v18[1146], 2LL * v18[1148]);
+  return memmove_plt((__int64)(a2 + 320),
+                     (__int64)&a2[320 + (__int64)v18[1146]], 4LL * v18[1148]);
 }
 
 #pragma GCC visibility pop

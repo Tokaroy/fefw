@@ -165,7 +165,8 @@ void game_hub_f60f80(__int64 a1)
     bool v106;
     char gap57_[7];
     unsigned __int64* v107;
-    char gap40_[160];
+    // game_edf510 writes 240 bytes and the whole block is copied.
+    char gap40_[200];
   } v103_;
 
   v3 = COERCE_AS(__typeof__(v3), PSEUDO_REGISTER(__n128, "v0", "=w"));
@@ -352,7 +353,7 @@ LABEL_28:
         (v35 = game_GameVariableTable_Find(
              *(_QWORD**)(game_GameModeData_instance_ + 48),
              (unsigned __int64*)&v103_.v103)) != 0 &&
-        *(_DWORD*)(v35 + 32) > 0,
+        *(int*)(v35 + 32) > 0,
   v3 = COERCE_AS(__typeof__(v3), PSEUDO_REGISTER(__n128, "v0", "=w"));
   v37 = GameRoutine_d8d3a0(*(_QWORD*)GameData_212dbc8[0], 4),
   v3 = COERCE_AS(__typeof__(v3), PSEUDO_REGISTER(__n128, "v0", "=w"));

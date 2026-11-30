@@ -1108,11 +1108,6 @@ __int64 opus_encode_float(int* a1, __int64 a2, signed int a3, _BYTE* a4, int a5)
 {
 
 #pragma clang fp contract(off)
-  __int64 v5;
-  __int64 v6;
-  __int64 v7;
-  __int64 v8;
-  __int64 v9;
   int v10;
   __int64 result;
   unsigned int v12;
@@ -1132,7 +1127,6 @@ __int64 opus_encode_float(int* a1, __int64 a2, signed int a3, _BYTE* a4, int a5)
   char* v37;
   __int64 v38;
   __int64 v39;
-  _QWORD v40[5];
 
   {
     v10 = a1[36];
@@ -1141,11 +1135,6 @@ __int64 opus_encode_float(int* a1, __int64 a2, signed int a3, _BYTE* a4, int a5)
   if (a3 < v10 / 400) {
     return 0xFFFFFFFFLL;
   }
-  v40[0] = v9;
-  v40[1] = v8;
-  v40[2] = v7;
-  v40[3] = v5;
-  v40[4] = v6;
   {
     v12 = a1[39];
     __asm__ volatile("" ::"r"(v12));
@@ -1186,11 +1175,13 @@ __int64 opus_encode_float(int* a1, __int64 a2, signed int a3, _BYTE* a4, int a5)
     __asm__ volatile("" ::"r"(v32));
   }
   v36 = 2LL * (int)(v32 * v15);
-  v37 = (char*)v40 - ((v36 + 15) & 0xFFFFFFFFFFFFFFF0LL);
+  v37 = (char*)__builtin_alloca((v36 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   v38 = memset_plt_alt1((__int64)v37, 0, v36);
   if ((int)(v32 * v15) >= 1) {
     v39 = 0;
     do {
+      // Keeps the index form, a stepped pointer costs the original's x28.
+      __asm__("" : "+r"(v39));
       v38 = lrint_plt(
           v38, fminf(fmaxf(*(float*)(a2 + 4 * v39) * 0x1.0000000000000p+15f,
                            -0x1.0000000000000p+15f),
