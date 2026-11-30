@@ -22,7 +22,7 @@ __int64 spine_Skeleton_sortBone(__int64 result, __int64);
 __int64 spine_Skeleton_sortIkConstraint(__int64 result, __int64);
 __int64 spine_Skeleton_sortPathConstraint(__int64 result, __int64);
 __int64 spine_Skeleton_sortTransformConstraint(__int64 result, __int64);
-__int64 spine_Skin_getBones(void);
+__int64 spine_Skin_getBones(__int64);
 __int64 spine_TransformConstraint_getData(_QWORD);
 __int64 spine_cpp_src_spine_1d560(_QWORD* a1);
 __int64 spine_cpp_src_spine_1ed60(__int64 result);
@@ -104,7 +104,7 @@ __int64 spine_cpp_src_spine_1d560(_QWORD* a1)
 LABEL_5:
   result = a1[30];
   if (result != 0) {
-    result = spine_Skin_getBones();
+    result = spine_Skin_getBones(result);
     v7 = *(_QWORD*)(result + 8);
     if (v7 != 0) {
       v8 = result;
