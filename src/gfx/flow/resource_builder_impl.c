@@ -4407,9 +4407,11 @@ __int64 ResourceBuilder_b5fa20(__int64 result, _QWORD* a2, __int64* a3, int a4)
   __int64 v15;
   __int64 v16;
   _QWORD v17[3];
-  __int64 v18;
-  __int64 v19;
-  __int64 v20;
+  struct {
+    __int64 v18;
+    __int64 v19;
+    __int64 v20;
+  } v18_;
 
   v4 = eft_g_effectSystem;
   if (*(_QWORD*)(*(_QWORD*)(eft_g_effectSystem + 296) - 16LL) !=
@@ -4442,19 +4444,19 @@ __int64 ResourceBuilder_b5fa20(__int64 result, _QWORD* a2, __int64* a3, int a4)
         goto LABEL_3;
       }
     }
-    LODWORD(v19) = 0;
-    v18 = 0;
-    HIDWORD(v19) = (*(__int64 (**)(_QWORD))GameData_212e778[0])(*a2);
+    LODWORD(v18_.v19) = 0;
+    v18_.v18 = 0;
+    HIDWORD(v18_.v19) = (*(__int64 (**)(_QWORD))GameData_212e778[0])(*a2);
     v14 = ((__int64 (*)(_QWORD))*GameData_212e780)(*a2);
     v15 = *a2;
     v16 = *a3;
-    v20 = v14 | 0x100000000LL;
+    v18_.v20 = v14 | 0x100000000LL;
     v17[0] = 0;
-    v17[1] = v19;
-    v17[2] = v20;
+    v17[1] = v18_.v19;
+    v17[2] = v18_.v20;
     return ((__int64 (*)(__int64, __int64, _QWORD, __int64*, __int64, _QWORD,
                          _QWORD*, _QWORD))GameData_2178500)(
-        v5 + 8, v15, 0, &v18, v16, 0, v17, 0);
+        v5 + 8, v15, 0, &v18_.v18, v16, 0, v17, 0);
   }
   return result;
 }
