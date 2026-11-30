@@ -53,7 +53,6 @@ __int64 GameRoutine_d0c0f0(__int64 result, __int64*, __int64);
 __int64 GameRoutine_d0e1a0(_QWORD*);
 __int64 GameRoutine_d1cf60(__int64, int);
 __int64 GameRoutine_d23780(_QWORD, _QWORD, _QWORD, _QWORD, float);
-__int64 GameRoutine_d24440(float);
 __int64 GameRoutine_d2cec0(int);
 __int64 GameRoutine_d47300(_QWORD);
 __int64 GameRoutine_d4c8c0(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -123,6 +122,9 @@ bool GameRoutine_d1cdc0(__int64, unsigned int);
 bool GameRoutine_d24440_alt1(float, __int64, __int64, float32x4_t*,
                              float32x4_t*,
                              __int64) __asm__("GameRoutine_d24440");
+__int64 GameRoutine_d24440_alt2(float, __int64, __int64, float32x4_t*,
+                                float32x4_t*,
+                                __int64) __asm__("GameRoutine_d24440");
 bool GameRoutine_d26f50(__int64, int);
 char* StateAttack_d45200(__int64, __int64, unsigned __int64, _DWORD*, __int64,
                          __int64);
@@ -3287,7 +3289,14 @@ LABEL_6:
   else {
     v22 = v21 - v20;
     v23 = 8 * v20;
-    while (*(_QWORD*)(*v19 + v23) == 0 || (GameRoutine_d24440(1.0f) & 1) == 0) {
+    while (
+        *(_QWORD*)(*v19 + v23) == 0 ||
+        (GameRoutine_d24440_alt1(
+             1.0f,
+             COERCE_AS(__int64,
+                       PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
+             *(_QWORD*)(*(_QWORD*)a1 + 8), &v25, &v25, *(_QWORD*)(*v19 + v23)) &
+         1) == 0) {
       --v22;
       v23 += 8;
       if (v22 == 0) {
@@ -7773,7 +7782,7 @@ __int64 game_zview_d24980(__int64 a1, __int64 a2, float32x4_t* a3,
         v22 = *v20++;
         v21 = v22;
         if (v22 != 0) {
-          LOBYTE(a1) = GameRoutine_d24440_alt1(v18, a1, a2, a3, a4, v21);
+          a1 = GameRoutine_d24440_alt2(v18, a1, a2, a3, a4, v21);
           if ((a1 & 1) != 0) {
             break;
           }
