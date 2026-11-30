@@ -3756,50 +3756,46 @@ void llvm_libcxx_21_libcxx_include___functional_e93140(__int64 a1)
   __int64 v223;
   __int64 v224;
   __int64 v225;
+  // The source copy, one object with its vector, two functions and a set.
   struct {
     __int64* v228;
     __int64 v229;
     __int64 v230;
-  } v228_;
-  struct {
+    char gap18_[8];
     __int64 v231;
-    char gap56_[24];
+    char gap28_[24];
     __int64* v232;
-  } v231_;
-  struct {
+    char gap48_[8];
     __int64 v233;
-    char gap104_[16];
+    char gap58_[16];
     __int64 v234;
     __int64 v235;
-  } v233_;
-  struct {
+    char gap78_[8];
     __int64 v236;
-    char gap152_[24];
+    char gap88_[24];
     __int64* v237;
-  } v236_;
+  } v228_;
   __int64 v238;
   struct {
     __int64* v239;
     __int64 v240;
   } v239_;
+  // The second copy has the same layout.
   struct {
     __int64 (**v241)();
     __int64* v242;
     __int64 v243;
-  } v241_;
-  struct {
+    char gap18_[8];
     _QWORD v244[4];
     _QWORD* v245;
-  } v244_;
-  struct {
+    char gap48_[8];
     _BYTE v246[24];
     __int64 v247;
     __int64 v248;
-  } v246_;
-  struct {
+    char gap78_[8];
     _BYTE v249[32];
     _BYTE* v250;
-  } v249_;
+  } v241_;
 
   if (*(_QWORD*)GameData_212d750 == 0) {
     v24 = game_script_hub_talk_g_select_menu;
@@ -4145,23 +4141,23 @@ void llvm_libcxx_21_libcxx_include___functional_e93140(__int64 a1)
                       (__int64*)(game_script_hub_talk_g_select_menu + 208));
                   GmapTalkCommandMenu_e94ee0((_QWORD*)(v192 + 1072),
                                              (__int64*)&v241_.v241);
-                  if (v249_.v250 == v249_.v249) {
+                  if (v241_.v250 == v241_.v249) {
                     v193 = 32;
                   LABEL_348:
-                    (*(void (**)(__int64))(*(_QWORD*)v249_.v250 + v193))(
-                        (__int64)v249_.v250);
+                    (*(void (**)(__int64))(*(_QWORD*)v241_.v250 + v193))(
+                        (__int64)v241_.v250);
                   }
-                  else if (v249_.v250 != nullptr) {
+                  else if (v241_.v250 != nullptr) {
                     v193 = 40;
                     goto LABEL_348;
                   }
-                  v194 = v246_.v247;
-                  if (v246_.v247 != 0) {
-                    v195 = v246_.v248;
-                    if (v246_.v247 == v246_.v248) {
+                  v194 = v241_.v247;
+                  if (v241_.v247 != 0) {
+                    v195 = v241_.v248;
+                    if (v241_.v247 == v241_.v248) {
                       goto LABEL_360;
                     }
-                    v196 = v246_.v248;
+                    v196 = v241_.v248;
                     do {
                       v197 = *(_BYTE*)(v196 - 24);
                       v196 -= 24;
@@ -4180,9 +4176,9 @@ void llvm_libcxx_21_libcxx_include___functional_e93140(__int64 a1)
                       }
                       v195 = v196;
                     } while (v196 != v194);
-                    v246_.v248 = v194;
-                    v194 = v246_.v247;
-                    if (v246_.v247 != 0) {
+                    v241_.v248 = v194;
+                    v194 = v241_.v247;
+                    if (v241_.v247 != 0) {
                     LABEL_360:
                       v200 = 128;
                       if (*(_QWORD*)(*(_QWORD*)v191 + 200LL) == 0) {
@@ -4192,15 +4188,15 @@ void llvm_libcxx_21_libcxx_include___functional_e93140(__int64 a1)
                                                     v194);
                     }
                   }
-                  v228_.v228 = (__int64*)v246_.v246;
+                  v228_.v228 = (__int64*)v241_.v246;
                   util_cb2640(&v228_.v228);
-                  if (v244_.v245 == v244_.v244) {
+                  if (v241_.v245 == v241_.v244) {
                     v201 = 32;
                   LABEL_367:
-                    (*(void (**)(__int64))(*v244_.v245 + v201))(
-                        (__int64)v244_.v245);
+                    (*(void (**)(__int64))(*v241_.v245 + v201))(
+                        (__int64)v241_.v245);
                   }
-                  else if (v244_.v245 != nullptr) {
+                  else if (v241_.v245 != nullptr) {
                     v201 = 40;
                     goto LABEL_367;
                   }
@@ -4968,22 +4964,22 @@ LABEL_161:
   GmapTalkCommandMenu_e94ee0(&v228_.v228, (__int64*)(v1 + 208));
   GmapTalkCommandMenu_e94ee0(&v241_.v241, (__int64*)&v228_.v228);
   GmapTalkCommandMenu_e94ee0((_QWORD*)(v103 + 1136), (__int64*)&v241_.v241);
-  if (v249_.v250 == v249_.v249) {
+  if (v241_.v250 == v241_.v249) {
     v104 = 32;
     goto LABEL_169;
   }
-  if (v249_.v250 != nullptr) {
+  if (v241_.v250 != nullptr) {
     v104 = 40;
   LABEL_169:
-    (*(void (**)(__int64))(*(_QWORD*)v249_.v250 + v104))((__int64)v249_.v250);
+    (*(void (**)(__int64))(*(_QWORD*)v241_.v250 + v104))((__int64)v241_.v250);
   }
-  v105 = v246_.v247;
-  if (v246_.v247 != 0) {
-    v106 = v246_.v248;
-    if (v246_.v247 == v246_.v248) {
+  v105 = v241_.v247;
+  if (v241_.v247 != 0) {
+    v106 = v241_.v248;
+    if (v241_.v247 == v241_.v248) {
       goto LABEL_181;
     }
-    v107 = v246_.v248;
+    v107 = v241_.v248;
     do {
       v108 = *(_BYTE*)(v107 - 24);
       v107 -= 24;
@@ -5002,9 +4998,9 @@ LABEL_161:
       }
       v106 = v107;
     } while (v107 != v105);
-    v246_.v248 = v105;
-    v105 = v246_.v247;
-    if (v246_.v247 != 0) {
+    v241_.v248 = v105;
+    v105 = v241_.v247;
+    if (v241_.v247 != 0) {
     LABEL_181:
       v111 = 128;
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
@@ -5014,18 +5010,18 @@ LABEL_161:
           *(_QWORD*)fw_memory_g_heap_manager_ptr + v111, v105);
     }
   }
-  v239_.v239 = (__int64*)v246_.v246;
+  v239_.v239 = (__int64*)v241_.v246;
   util_cb2640(&v239_.v239);
-  if (v244_.v245 == v244_.v244) {
+  if (v241_.v245 == v241_.v244) {
     v112 = 32;
   }
   else {
-    if (v244_.v245 == nullptr) {
+    if (v241_.v245 == nullptr) {
       goto LABEL_189;
     }
     v112 = 40;
   }
-  (*(void (**)(__int64))(*v244_.v245 + v112))((__int64)v244_.v245);
+  (*(void (**)(__int64))(*v241_.v245 + v112))((__int64)v241_.v245);
 LABEL_189:
   if (v241_.v242 != nullptr) {
     v241_.v243 = (__int64)v241_.v242;
@@ -5059,22 +5055,22 @@ LABEL_189:
   *(_QWORD*)(v103 + 1328) = GmapTalkCommandMenu_Destructor_e966b0_ptr;
   ProcInst_657850(v103, (__int64)GameData_212c730,
                   (__int64)"GmapTalkCommandMenu", 1, a1);
-  if (v236_.v237 == &v236_.v236) {
+  if (v228_.v237 == &v228_.v236) {
     v116 = 32;
     goto LABEL_200;
   }
-  if (v236_.v237 != nullptr) {
+  if (v228_.v237 != nullptr) {
     v116 = 40;
   LABEL_200:
-    (*(void (**)(__int64))(*v236_.v237 + v116))((__int64)v236_.v237);
+    (*(void (**)(__int64))(*v228_.v237 + v116))((__int64)v228_.v237);
   }
-  v117 = v233_.v234;
-  if (v233_.v234 != 0) {
-    v118 = v233_.v235;
-    if (v233_.v234 == v233_.v235) {
+  v117 = v228_.v234;
+  if (v228_.v234 != 0) {
+    v118 = v228_.v235;
+    if (v228_.v234 == v228_.v235) {
       goto LABEL_212;
     }
-    v119 = v233_.v235;
+    v119 = v228_.v235;
     do {
       v120 = *(_BYTE*)(v119 - 24);
       v119 -= 24;
@@ -5093,9 +5089,9 @@ LABEL_189:
       }
       v118 = v119;
     } while (v119 != v117);
-    v233_.v235 = v117;
-    v117 = v233_.v234;
-    if (v233_.v234 != 0) {
+    v228_.v235 = v117;
+    v117 = v228_.v234;
+    if (v228_.v234 != 0) {
     LABEL_212:
       v123 = 128;
       if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
@@ -5105,18 +5101,18 @@ LABEL_189:
           *(_QWORD*)fw_memory_g_heap_manager_ptr + v123, v117);
     }
   }
-  v241_.v241 = (__int64 (**)(void))&v233_.v233;
+  v241_.v241 = (__int64 (**)(void))&v228_.v233;
   util_cb2640((__int64**)&v241_.v241);
-  if (v231_.v232 == &v231_.v231) {
+  if (v228_.v232 == &v228_.v231) {
     v124 = 32;
   }
   else {
-    if (v231_.v232 == nullptr) {
+    if (v228_.v232 == nullptr) {
       goto LABEL_220;
     }
     v124 = 40;
   }
-  (*(void (**)(__int64))(*v231_.v232 + v124))((__int64)v231_.v232);
+  (*(void (**)(__int64))(*v228_.v232 + v124))((__int64)v228_.v232);
 LABEL_220:
   v125 = v101 >> 3;
   if (v228_.v229 != 0) {
@@ -5196,7 +5192,7 @@ LABEL_220:
   v139 = &v241_.v241;
   v241_.v241 = GameData_1feaf90;
   v241_.v242 = &v238;
-  v244_.v244[0] = &v241_.v241;
+  v241_.v244[0] = &v241_.v241;
   if (v137 == v138) {
     goto LABEL_270;
   }
@@ -5211,11 +5207,11 @@ LABEL_220:
         goto LABEL_248;
       }
       v239_.v239 = v144;
-      if (v244_.v244[0] == 0) {
+      if (v241_.v244[0] == 0) {
         GameRoutine_60a310();
       }
-      if (((*(__int64 (**)(_QWORD, __int64**))(*(_QWORD*)v244_.v244[0] + 48LL))(
-               v244_.v244[0], &v239_.v239) &
+      if (((*(__int64 (**)(_QWORD, __int64**))(*(_QWORD*)v241_.v244[0] + 48LL))(
+               v241_.v244[0], &v239_.v239) &
            1) != 0) {
         break;
       }
@@ -5225,9 +5221,9 @@ LABEL_220:
   LABEL_248:
     ++v140;
   } while (v140 < (v137 - v138) >> 3);
-  v139 = (__int64 (***)(void))v244_.v244[0];
-  if ((__int64 (***)(void))v244_.v244[0] != &v241_.v241) {
-    if (v244_.v244[0] != 0) {
+  v139 = (__int64 (***)(void))v241_.v244[0];
+  if ((__int64 (***)(void))v241_.v244[0] != &v241_.v241) {
+    if (v241_.v244[0] != 0) {
       v145 = 5;
       goto LABEL_271;
     }

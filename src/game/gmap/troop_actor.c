@@ -34,10 +34,8 @@ TroopActor_Unknown4_alt1(PSEUDO_X8 x8_, __int64 a1, __int64 a2,
                          float a4) __asm__("TroopActor_Unknown4");
 __attribute__((swiftcall)) void collision_670c60(PSEUDO_X8, _QWORD, _QWORD,
                                                  _QWORD);
-__attribute__((swiftcall)) void game_gmap_13408e0(PSEUDO_X8, long double,
-                                                  long double, long double,
-                                                  long double, long double,
-                                                  long double, long double);
+__attribute__((swiftcall)) void game_gmap_13408e0(PSEUDO_X8, __int64, double,
+                                                  float);
 __int64 CharacterBuilder_1083e90(_QWORD, _QWORD);
 __int64 GameRoutine_100d7e0(_QWORD, float);
 __int64 GameRoutine_100e280(__int64, __int64, float);
@@ -768,6 +766,8 @@ __int64 game_gmap_TroopActor_SetIsSilhouette(float32x4_t* a1, long double a2,
   float32x4_t v153;
   float32x4_t v154;
   __int64 (**v155)();
+  // 13408e0 stores its whole 16 byte result through x8.
+  _QWORD v155_x8[2];
   void* v156;
   __int64 (***v157)();
   int v158;
@@ -944,8 +944,8 @@ LABEL_51:
         goto LABEL_65;
       }
     }
-    game_gmap_13408e0((void*)(&v155), a2, v33, a4, a5, a6, a7, a8);
-    LODWORD(a2) = HIDWORD(v155);
+    game_gmap_13408e0((void*)v155_x8, (__int64)v34, 0.0, *(float*)&v33);
+    LODWORD(a2) = HIDWORD(v155_x8[0]);
   }
 LABEL_65:
   LODWORD(a4) = COERCE_UNSIGNED_INT((float)(0x1.0000000000000p-1));

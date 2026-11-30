@@ -735,7 +735,10 @@ LABEL_57:
   return v16;
 }
 
-__int64 TroopMgr_13460a0(__int64 a1)
+// game::gmap::TroopMgr::EachPlayerTroop, called by name from troop_mgr.cpp.
+__int64 TroopMgr_EachPlayerTroop(__int64 a1) __asm__(
+    "_ZN4game4gmap8TroopMgr15EachPlayerTroopERKNSt3__18functionIFvPNS0_5TroopEEEE");
+__int64 TroopMgr_EachPlayerTroop(__int64 a1)
 {
   __int64 result;
   char v3;
@@ -797,6 +800,10 @@ __int64 TroopMgr_13460a0(__int64 a1)
   }
   return result;
 }
+
+// The C name the other gmap files call.
+__int64 TroopMgr_13460a0(__int64 a1)
+    __attribute__((alias("_ZN4game4gmap8TroopMgr15EachPlayerTroopERKNSt3__18functionIFvPNS0_5TroopEEEE")));
 
 __int64 TroopMgr_13461e0()
 {
@@ -5680,25 +5687,35 @@ __int64 TroopMgr_134d2e0(__int64 a1)
     __int64 v180;
     __int64 v181;
   } v179_;
-  __int64 v182;
-  __int64 v183;
-  __int64 v184;
-  _QWORD* v185;
-  _QWORD* v186;
-  __int64 v187;
-  __int64 v188;
-  __int64 v189;
-  __int64 v190;
-  char* v191;
-  char* v192;
-  __int64 v193;
+  // The four vectors the lambda fills, each one record.
+  struct {
+    __int64 v182;
+    __int64 v183;
+    __int64 v184;
+  } v182_;
+  struct {
+    _QWORD* v185;
+    _QWORD* v186;
+    __int64 v187;
+  } v185_;
+  struct {
+    __int64 v188;
+    __int64 v189;
+    __int64 v190;
+  } v188_;
+  struct {
+    char* v191;
+    char* v192;
+    __int64 v193;
+  } v191_;
   unsigned __int8 v194;
+  // The function buffer keeps its third capture at +16.
   struct {
     _QWORD v195[2];
-    char gap16_[16];
+    __int64 (**v196)();
+    char gap24_[8];
     _QWORD* v197;
   } v195_;
-  __int64 (**v196)();
   __int64 (***v198)();
   int v199;
   __int64 (***v200)();
@@ -5716,7 +5733,7 @@ __int64 TroopMgr_134d2e0(__int64 a1)
   v6 = nullptr;
   v7 = 0;
   v8 = (_QWORD*)fw_memory_g_heap_manager_ptr;
-  v9 = &v196;
+  v9 = &v195_.v196;
   do {
     v10 = **v2;
     v11 = v5;
@@ -5823,24 +5840,24 @@ __int64 TroopMgr_134d2e0(__int64 a1)
       v170 = v7;
     }
     v24 = *v8;
-    v192 = nullptr;
-    v193 = 0;
-    v190 = 0;
-    v191 = nullptr;
-    v188 = 0;
-    v189 = 0;
-    v186 = nullptr;
-    v187 = 0;
-    v184 = 0;
-    v185 = nullptr;
-    v182 = 0;
-    v183 = 0;
+    v191_.v192 = nullptr;
+    v191_.v193 = 0;
+    v188_.v190 = 0;
+    v191_.v191 = nullptr;
+    v188_.v188 = 0;
+    v188_.v189 = 0;
+    v185_.v186 = nullptr;
+    v185_.v187 = 0;
+    v182_.v184 = 0;
+    v185_.v185 = nullptr;
+    v182_.v182 = 0;
+    v182_.v183 = 0;
     v25 = (__int64 (***)())fw_memory_HeapManager_Allocate(v24, 48, 16, 0);
     *v25 = GameData_202cc88;
-    v25[1] = (__int64 (**)())&v191;
-    v25[2] = (__int64 (**)())&v188;
-    v25[3] = (__int64 (**)())&v185;
-    v25[4] = (__int64 (**)())&v182;
+    v25[1] = (__int64 (**)())&v191_.v191;
+    v25[2] = (__int64 (**)())&v188_.v188;
+    v25[3] = (__int64 (**)())&v185_.v185;
+    v25[4] = (__int64 (**)())&v182_.v182;
     v25[5] = v15;
     if (v15 != nullptr &&
         (v26 = v15, v27 = *(_QWORD*)(*GameData_212c790 + 8),
@@ -5860,9 +5877,9 @@ __int64 TroopMgr_134d2e0(__int64 a1)
     }
     ((void (*)(__int64 (***)()))v30[5])(v25);
     v195_.v195[0] = GameData_202cd08;
-    v195_.v195[1] = &v191;
+    v195_.v195[1] = &v191_.v191;
     v195_.v197 = v195_.v195;
-    v196 = v173;
+    v195_.v196 = v173;
     TroopMgr_13460a0_alt1(v195_.v195);
     v32 = (__int64)v195_.v197;
     if (v195_.v197 == v195_.v195) {
@@ -5874,13 +5891,13 @@ __int64 TroopMgr_134d2e0(__int64 a1)
       v33 = 40;
       goto LABEL_50;
     }
-    v35 = v188;
-    v34 = v189;
+    v35 = v188_.v188;
+    v34 = v188_.v189;
     v171 = v5;
-    if (v189 != v188) {
-      v37 = v185;
-      v36 = v186;
-      if (v186 != v185) {
+    if (v188_.v189 != v188_.v188) {
+      v37 = v185_.v185;
+      v36 = v185_.v186;
+      if (v185_.v186 != v185_.v185) {
         v38 = *(_QWORD*)(v4 + 16);
         do {
           v39 = *(_QWORD*)(v4 + 8);
@@ -5923,9 +5940,9 @@ __int64 TroopMgr_134d2e0(__int64 a1)
         LABEL_55:
           ++v37;
         } while (v37 != v36);
-        v186 = v185;
-        v35 = v188;
-        v34 = v189;
+        v185_.v186 = v185_.v185;
+        v35 = v188_.v188;
+        v34 = v188_.v189;
       }
     }
     v46 = v34 - v35;
@@ -5957,12 +5974,12 @@ __int64 TroopMgr_134d2e0(__int64 a1)
     }
     v32 = nn_mem_StandardAllocator_Free(v50 + v51, (_QWORD)(v49));
   LABEL_76:
-    v52 = v185;
+    v52 = v185_.v185;
     v176_.v177 = 0;
     v176_.v178 = 0;
-    v53 = (char*)v186 - (char*)v185;
+    v53 = (char*)v185_.v186 - (char*)v185_.v185;
     v176_.v176 = 0;
-    if (v186 == v185) {
+    if (v185_.v186 == v185_.v185) {
       TroopMgr_1355080_alt1(v195_.v195, &v176_.v176);
       goto LABEL_82;
     }
@@ -5970,7 +5987,7 @@ __int64 TroopMgr_134d2e0(__int64 a1)
     LABEL_298:
       GameRoutine_888610_alt1(v32);
     }
-    v54 = fw_memory_HeapManager_Allocate(*v8, (char*)v186 - (char*)v185, 16, 0);
+    v54 = fw_memory_HeapManager_Allocate(*v8, (char*)v185_.v186 - (char*)v185_.v185, 16, 0);
     v55 = v54 + v53;
     v56 = v54;
     v176_.v176 = v54;
@@ -5986,10 +6003,10 @@ __int64 TroopMgr_134d2e0(__int64 a1)
     }
     nn_mem_StandardAllocator_Free(v57 + v58, (_QWORD)(v56));
   LABEL_82:
-    v61 = v185;
-    v62 = v186;
+    v61 = v185_.v185;
+    v62 = v185_.v186;
     while (v61 != v62) {
-      if (v183 != v182) {
+      if (v182_.v183 != v182_.v182) {
         v63 = *v61;
         v59 = Impl_13261c0(v173);
         if (v64 == 6) {
@@ -6001,10 +6018,10 @@ __int64 TroopMgr_134d2e0(__int64 a1)
     if ((*(_BYTE*)(v4 + 60) & 1) == 0) {
       v65 = v3[342];
       if (v65 == 0 || (*(_BYTE*)(v65 + 92) & 2) == 0) {
-        v66 = v191;
+        v66 = v191_.v191;
         v67 = false;
-        a1 = v192 - v191;
-        if (v192 == v191) {
+        a1 = v191_.v192 - v191_.v191;
+        if (v191_.v192 == v191_.v191) {
           goto LABEL_275;
         }
       LABEL_124:
@@ -6178,7 +6195,7 @@ __int64 TroopMgr_134d2e0(__int64 a1)
               v198 = v9;
               v174_.v174[0] = GameData_202cd88;
               v195_.v195[0] = &v199;
-              v196 = GameData_202cd88;
+              v195_.v196 = GameData_202cd88;
               v121 = (__int64 (***)())fw_memory_HeapManager_Allocate(v120, 80,
                                                                      16, 0);
               v122 = v173;
@@ -6244,12 +6261,12 @@ __int64 TroopMgr_134d2e0(__int64 a1)
                   (v145 = v3[342]) != 0 && (*(_BYTE*)(v145 + 92) & 2) != 0 ||
                   v173 !=
                       (__int64 (**)())game_gmap_SpotMgr_GetCurrentSpot(v143)) {
-                v146 = *(_QWORD*)&v191[8 * v111];
+                v146 = *(_QWORD*)&v191_.v191[8 * v111];
                 goto LABEL_235;
               }
               if ((*(_BYTE*)(*(_QWORD*)(*GameData_212d708 + 16) + 170LL) & 1) ==
                   0) {
-                v146 = *(_QWORD*)&v191[8 * v111];
+                v146 = *(_QWORD*)&v191_.v191[8 * v111];
                 goto LABEL_270;
               }
               v149 = *(_QWORD*)(*GameData_212c790 + 8);
@@ -6282,7 +6299,7 @@ __int64 TroopMgr_134d2e0(__int64 a1)
                 }
               }
             LABEL_269:
-              v146 = *(_QWORD*)&v191[8 * v111];
+              v146 = *(_QWORD*)&v191_.v191[8 * v111];
               if (v153 == v146) {
               LABEL_235:
                 v147 = 1;
@@ -6292,7 +6309,7 @@ __int64 TroopMgr_134d2e0(__int64 a1)
                 v147 = 0;
               }
               a1 = game_gmap_13402f0(v146, 4, v147, v139, v140);
-              if (((*(unsigned __int8*)(*(_QWORD*)&v191[8 * v111] + 546LL) ^
+              if (((*(unsigned __int8*)(*(_QWORD*)&v191_.v191[8 * v111] + 546LL) ^
                     v119) &
                    0x10) != 0) {
               LABEL_259:
@@ -6300,8 +6317,8 @@ __int64 TroopMgr_134d2e0(__int64 a1)
               }
             }
           LABEL_183:
-            v66 = v191;
-            if (++v111 >= (unsigned __int64)((v192 - v191) >> 3)) {
+            v66 = v191_.v191;
+            if (++v111 >= (unsigned __int64)((v191_.v192 - v191_.v191) >> 3)) {
               goto LABEL_275;
             }
             continue;
@@ -6425,9 +6442,9 @@ __int64 TroopMgr_134d2e0(__int64 a1)
           if (v137 == v112) {
             v155 = *(_QWORD*)v113;
             v156 = game_gmap_SpotMgr_GetCurrentSpot(v113);
-            v66 = v191;
+            v66 = v191_.v191;
             if (v155 == v156) {
-              v113 = *(_QWORD*)&v191[8 * v111];
+              v113 = *(_QWORD*)&v191_.v191[8 * v111];
               goto LABEL_205;
             }
           }
@@ -6458,13 +6475,13 @@ __int64 TroopMgr_134d2e0(__int64 a1)
     }
     v71 = 0;
   LABEL_100:
-    v66 = v191;
-    v73 = v191;
-    if (v191 != v192) {
-      v74 = v191;
-      v75 = v192 - v191 - 8;
+    v66 = v191_.v191;
+    v73 = v191_.v191;
+    if (v191_.v191 != v191_.v192) {
+      v74 = v191_.v191;
+      v75 = v191_.v192 - v191_.v191 - 8;
       if ((~(_BYTE)v75 & 0x18) != 0) {
-        v74 = v191;
+        v74 = v191_.v191;
         v76 = ((unsigned __int8)((unsigned int)v75 >> 3) + 1) & 3;
         while (*(_QWORD*)v74 != v71) {
           v74 += 8;
@@ -6476,7 +6493,7 @@ __int64 TroopMgr_134d2e0(__int64 a1)
       }
       else {
       LABEL_105:
-        v73 = v192;
+        v73 = v191_.v192;
         if (v75 >= 0x18) {
           v73 = v74 + 16;
           while (1) {
@@ -6496,8 +6513,8 @@ __int64 TroopMgr_134d2e0(__int64 a1)
             }
             v77 = v73 + 16;
             v73 += 32;
-            if (v77 == v192) {
-              v73 = v192;
+            if (v77 == v191_.v192) {
+              v73 = v191_.v192;
               goto LABEL_123;
             }
           }
@@ -6506,48 +6523,48 @@ __int64 TroopMgr_134d2e0(__int64 a1)
       }
     }
   LABEL_123:
-    v67 = v73 != v192;
-    a1 = v192 - v191;
-    if (v192 != v191) {
+    v67 = v73 != v191_.v192;
+    a1 = v191_.v192 - v191_.v191;
+    if (v191_.v192 != v191_.v191) {
       goto LABEL_124;
     }
   LABEL_275:
-    if (v182 != 0) {
+    if (v182_.v182 != 0) {
       v157 = *v8;
-      v183 = v182;
+      v182_.v183 = v182_.v182;
       v158 = 128;
       if (*(_QWORD*)(v157 + 200) == 0) {
         v158 = 56;
       }
-      a1 = nn_mem_StandardAllocator_Free(v157 + v158, (_QWORD)(v182));
+      a1 = nn_mem_StandardAllocator_Free(v157 + v158, (_QWORD)(v182_.v182));
     }
     v5 = v171;
-    if (v185 != nullptr) {
+    if (v185_.v185 != nullptr) {
       v159 = *v8;
-      v186 = v185;
+      v185_.v186 = v185_.v185;
       v160 = 128;
       if (*(_QWORD*)(v159 + 200) == 0) {
         v160 = 56;
       }
-      a1 = nn_mem_StandardAllocator_Free(v159 + v160, (_QWORD)(v185));
+      a1 = nn_mem_StandardAllocator_Free(v159 + v160, (_QWORD)(v185_.v185));
     }
-    if (v188 != 0) {
+    if (v188_.v188 != 0) {
       v161 = *v8;
-      v189 = v188;
+      v188_.v189 = v188_.v188;
       v162 = 128;
       if (*(_QWORD*)(v161 + 200) == 0) {
         v162 = 56;
       }
-      a1 = nn_mem_StandardAllocator_Free(v161 + v162, (_QWORD)(v188));
+      a1 = nn_mem_StandardAllocator_Free(v161 + v162, (_QWORD)(v188_.v188));
     }
-    if (v191 != nullptr) {
+    if (v191_.v191 != nullptr) {
       v163 = *v8;
-      v192 = v191;
+      v191_.v192 = v191_.v191;
       v164 = 128;
       if (*(_QWORD*)(v163 + 200) == 0) {
         v164 = 56;
       }
-      a1 = nn_mem_StandardAllocator_Free(v163 + v164, (_QWORD)(v191));
+      a1 = nn_mem_StandardAllocator_Free(v163 + v164, (_QWORD)(v191_.v191));
     }
     v2 = v172;
     v6 = (char*)v169;

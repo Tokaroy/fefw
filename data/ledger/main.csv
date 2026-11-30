@@ -44452,7 +44452,7 @@ e92fe0,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"st
 e93000,256,verified,src/game/menu/talk_select_gift_menu.c,game_menu_TalkSelectGiftMenu_HasListItem_lambda0_Invoke
 e93110,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::menu::TalkSelectGiftMenu::HasListItem(std::__1::vector<game::ItemData const*, std::__1::allocator<game::ItemData const*>> const&)::$_0, void (int)>::target(std::type_info const&)"
 e93130,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::menu::TalkSelectGiftMenu::HasListItem(std::__1::vector<game::ItemData const*, std::__1::allocator<game::ItemData const*>> const&)::$_0, void (int)>::target_type()"
-e93140,3752,disputed,src/llvm-libcxx-21/libcxx/include/__functional/unplaced_3.c,llvm_libcxx_21_libcxx_include___functional_e93140
+e93140,5568,verified,src/llvm-libcxx-21/libcxx/include/__functional/unplaced_3.c,llvm_libcxx_21_libcxx_include___functional_e93140
 e94b60,348,verified,src/game/menu/anonymous/gmap_talk_command_menu.c,GmapTalkCommandMenu_e94b60
 e94ce0,500,verified,src/game/unnamed/b012_2.c,GameHr_e94ce0
 e94ee0,608,verified,src/game/menu/anonymous/gmap_talk_command_menu.c,GmapTalkCommandMenu_e94ee0
@@ -59245,7 +59245,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1317ea0,112,verified,src/game/gmap/cursor.cpp,_ZN4game4gmap6Cursor8FinalizeEv
 1317f10,768,verified,src/game/gmap/unplaced_9.c,game_gmap_1317f10
 1318260,480,verified,src/game/gmap/unplaced.c,game_gmap_1318260
-1318480,2736,verified,src/game/gmap/troop_actor.c,game_gmap_TroopActor_SetIsSilhouette
+1318480,2796,verified,src/game/gmap/troop_actor.c,game_gmap_TroopActor_SetIsSilhouette
 1319640,8,verified,src/game/gmap/cursor.cpp,_ZNK4game4gmap6Cursor10GetVersionEv
 1319650,8,verified,src/game/gmap/enter_menu_item.cpp,_ZN4game4gmap12_GLOBAL__N_119DestroyHellGateItem9Unknown71Ev
 1319660,436,verified,src/game/gmap/cursor.c,Cursor_Unknown6
@@ -60129,7 +60129,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1345be0,260,verified,src/game/gmap/troop_mgr.c,TroopMgr_1345be0
 1345d00,104,verified,src/game/gmap/troop_mgr.c,TroopMgr_1345d00
 1345d80,284,verified,src/game/gmap/troop_mgr.c,game_gmap_TroopMgr_GetAroundTroop
-13460a0,296,verified,src/game/gmap/troop_mgr.c,TroopMgr_13460a0
+13460a0,296,verified,src/game/gmap/troop_mgr.c,_ZN4game4gmap8TroopMgr15EachPlayerTroopERKNSt3__18functionIFvPNS0_5TroopEEEE
 13461e0,344,verified,src/game/gmap/troop_mgr.c,TroopMgr_13461e0
 1346380,112,verified,src/game/gmap/troop_mgr.c,TroopMgr_1346380
 13463f0,196,verified,src/game/gmap/troop_mgr.c,TroopMgr_13463f0

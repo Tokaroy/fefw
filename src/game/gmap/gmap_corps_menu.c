@@ -25,7 +25,7 @@ extern __int64* GameData_212e008[9];
 void __attribute__((noreturn)) GameRoutine_60a310(_QWORD, _QWORD, _QWORD);
 __int64 GmapCorpsMenu_Unknown38(__int64 a1);
 __int64 GmapCorpsMenu_Unknown41(__int64 result);
-__int64 GmapCorpsMenu_172a480(__int64 a1, char a2, __int64 a3);
+unsigned __int128 GmapCorpsMenu_172a480(__int64 a1, char a2, __int64 a3);
 __int64 GmapCorpsMenu_172b6e0(__int64 a1, __int64 a2);
 __int64 GameRoutine_172aa00(__int64, char, _QWORD*, _QWORD*, char);
 __int64 GameRoutine_972290(_QWORD);
@@ -211,8 +211,7 @@ bool game_gmap_GmapCorpsMenu_IsOppositeEmpty(__int64 a1, char a2)
   int v17;
   __int64 v18;
 
-  v4 = COERCE_AS(__typeof__(v4),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v4 = COERCE_AS(__typeof__(v4), (unsigned long long)(a2));
   if ((a2 & 1) != 0) {
     v2 = *(_QWORD*)(a1 + 312);
     if (v2 == 0) {
@@ -521,7 +520,7 @@ __int64 GmapCorpsMenu_Unknown41(__int64 result)
   return result;
 }
 
-__int64 GmapCorpsMenu_172a480(__int64 a1, char a2, __int64 a3)
+unsigned __int128 GmapCorpsMenu_172a480(__int64 a1, char a2, __int64 a3)
 {
   int v3;
   __int64 v6;
@@ -548,7 +547,9 @@ __int64 GmapCorpsMenu_172a480(__int64 a1, char a2, __int64 a3)
   v8 = *(_DWORD*)(*(_QWORD*)(a1 + 8LL * *(unsigned int*)(a1 + 352) + 304) +
                   1064LL) != 0;
   (*(void (**)(__int64, _BOOL4))(*(_QWORD*)v7 + 240LL))(v7, v8);
-  return (*(__int64 (**)(__int64, _BOOL4))(*(_QWORD*)v7 + 248LL))(v7, v8);
+  // The tail call hands back both result registers.
+  return (*(unsigned __int128 (**)(__int64, _BOOL4))(*(_QWORD*)v7 + 248LL))(v7,
+                                                                            v8);
 }
 
 __int64 (**game_gmap_GmapCorpsMenu_ExchangeImpl(__int64 a1, char a2, _QWORD* a3,
@@ -660,12 +661,14 @@ __int64 (**game_gmap_GmapCorpsMenu_ExchangeImpl(__int64 a1, char a2, _QWORD* a3,
   _BYTE v112[4];
   int v113;
   _QWORD v114[2];
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 (**v115)();
     int* v116;
     _BYTE* v117;
     char gap56_[8];
     unsigned __int64* v118;
+    char gap40_[160];
   } v115_;
 
   if ((*(__int64 (**)(_QWORD*))(*a3 + 560LL))(a3) == 0 &&
@@ -3471,8 +3474,10 @@ __int64 GmapCorpsMenu_1734260(__int64 a1, _QWORD* a2)
   int v12;
   __int64 v13;
   __int64 v14;
-  _QWORD v15[4];
-  _QWORD* v16;
+  struct {
+    _QWORD v15[4];
+    _QWORD* v16;
+  } v15_;
 
   v3 = *(_QWORD*)(a1 + 16);
   v4 = (*(__int64 (**)(_QWORD))(*(_QWORD*)*a2 + 560LL))(*a2);
@@ -3491,20 +3496,20 @@ __int64 GmapCorpsMenu_1734260(__int64 a1, _QWORD* a2)
         v12 = -1;
       }
       if (v12 == (_DWORD)v13) {
-        v15[0] = GameData_1fb0db0;
-        v15[1] = v11;
-        v16 = v15;
-        game_CorpsManager_EachUnit(v13, v15);
-        if (v16 == v15) {
+        v15_.v15[0] = GameData_1fb0db0;
+        v15_.v15[1] = v11;
+        v15_.v16 = v15_.v15;
+        game_CorpsManager_EachUnit(v13, v15_.v15);
+        if (v15_.v16 == v15_.v15) {
           v14 = 32;
         }
         else {
-          if (v16 == nullptr) {
+          if (v15_.v16 == nullptr) {
             goto LABEL_3;
           }
           v14 = 40;
         }
-        (*(void (**)(void*))(*v16 + v14))(v16);
+        (*(void (**)(void*))(*v15_.v16 + v14))(v15_.v16);
       }
     }
   }
