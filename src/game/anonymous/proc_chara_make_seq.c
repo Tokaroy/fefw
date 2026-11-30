@@ -322,8 +322,10 @@ __int64 game_anonymous_ProcCharaMakeSeq_CreateCharacter(__int64 a1)
     _QWORD* v20;
   } v19_;
   _BYTE v21[480];
-  _QWORD* v22;
-  _QWORD* v23;
+  struct {
+    _QWORD* v22;
+    _QWORD* v23;
+  } v22_;
 
   GameRoutine_179c0a0(v21, a1 + 152, 0);
   v2 = v19_.v19;
@@ -341,11 +343,11 @@ __int64 game_anonymous_ProcCharaMakeSeq_CreateCharacter(__int64 a1)
   *v9 = GameData_212d3c8[0] + 2;
   v9[1] = 0;
   CharacterAppearance_10735d0(v9 + 3);
-  v22 = v10;
-  v23 = v11;
+  v22_.v22 = v10;
+  v22_.v23 = v11;
   GameRoutine_1072580(v10, v21);
-  v12 = GameRoutine_10784f0(&v22, 0, v19_.v19);
-  v13 = v23;
+  v12 = GameRoutine_10784f0(&v22_.v22, 0, v19_.v19);
+  v13 = v22_.v23;
   *(_QWORD*)(a1 + 240) = v12;
   if (v13 != nullptr && atomic_fetch_add((atomic_ullong* volatile)(v13 + 1),
                                          0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -383,11 +385,11 @@ LABEL_4:
   *v14 = GameData_212d3c8[0] + 2;
   v14[1] = 0;
   CharacterAppearance_10735d0(v14 + 3);
-  v22 = v15;
-  v23 = v16;
+  v22_.v22 = v15;
+  v22_.v23 = v16;
   GameRoutine_1072580(v15, v21);
-  v17 = GameRoutine_10784f0(&v22, 0, v19_.v19);
-  v18 = v23;
+  v17 = GameRoutine_10784f0(&v22_.v22, 0, v19_.v19);
+  v18 = v22_.v23;
   *(_QWORD*)(a1 + 256) = v17;
   if (v18 != nullptr && atomic_fetch_add((atomic_ullong* volatile)(v18 + 1),
                                          0xFFFFFFFFFFFFFFFFLL) == 0) {
