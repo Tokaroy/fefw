@@ -28409,10 +28409,11 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 97bb30,48,verified,src/game/unplaced_2.c,game_97bb30
 97bb70,664,verified,src/game/unnamed/b008_0.c,GameHr_97bb70
 97be30,20,verified,src/game/unnamed/v000_1.c,GameHr_97be30
+97be50,900,verified,src/game/anonymous/proc_chara_make_seq.c,ProcCharaMakeSeq_97be50
 97c1f0,528,verified,src/game/anonymous/proc_chara_make_seq.c,game_anonymous_ProcCharaMakeSeq_CreateCharacter
 97c420,564,verified,src/game/anonymous/proc_chara_make_seq.c,ProcCharaMakeSeq_97c420
 97c660,4,verified,src/game/game_trivial.cpp,_Z15GameStub_97c660v
-97c670,540,verified,src/game/anonymous/proc_chara_make_seq.c,game_anonymous_ProcCharaMakeSeq_CreateMenu
+97c670,516,verified,src/game/anonymous/proc_chara_make_seq.c,game_anonymous_ProcCharaMakeSeq_CreateMenu
 97c900,76,verified,src/game/anonymous/proc_chara_make_seq.c,ProcCharaMakeSeq_97c900
 97c950,96,verified,src/game/anonymous/proc_chara_make_seq.c,ProcCharaMakeSeq_97c950
 97c9b0,56,verified,src/game/anonymous/proc_chara_make_seq.c,ProcCharaMakeSeq_97c9b0
