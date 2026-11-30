@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_634d80(_QWORD);
+__int64 GameRoutine_634d80(_QWORD, _QWORD);
 __int64 GameRoutine_a934d0(_QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
@@ -45,10 +45,15 @@ __int64 wld_HadesMaskLoader_HadesMaskLoader(__int64 a1, __int64 a2, __int64 a3,
   __int64 v17;
   __int64 v18;
   __int64 result;
-  __int64 v20;
-  __int64 v21;
-  _QWORD v22[4];
-  _QWORD* v23;
+  // The weak pointer the loader slot copies.
+  struct {
+    __int64 v20;
+    __int64 v21;
+  } v20_;
+  struct {
+    _QWORD v22[4];
+    _QWORD* v23;
+  } v22_;
 
   *(_QWORD*)a1 = a2;
   *(_QWORD*)(a1 + 16) = 0;
@@ -69,22 +74,22 @@ __int64 wld_HadesMaskLoader_HadesMaskLoader(__int64 a1, __int64 a2, __int64 a3,
     v12[8] = 0;
     *(_QWORD*)(a1 + 16) = v12 + 4;
     *(_QWORD*)(a1 + 24) = v12;
-    v23 = v22;
+    v22_.v23 = v22_.v22;
     *v12 = v13 + 2;
     v12[1] = 0;
-    v22[0] = GameData_1fd2ca0;
-    v22[1] = a1;
-    GameRoutine_a934d0(v22, v12 + 4);
-    if (v23 == v22) {
+    v22_.v22[0] = GameData_1fd2ca0;
+    v22_.v22[1] = a1;
+    GameRoutine_a934d0(v22_.v22, v12 + 4);
+    if (v22_.v23 == v22_.v22) {
       v14 = 32;
     }
     else {
-      if (v23 == nullptr) {
+      if (v22_.v23 == nullptr) {
         goto LABEL_7;
       }
       v14 = 40;
     }
-    (*(void (**)(__int64))(*v23 + v14))((__int64)v23);
+    (*(void (**)(__int64))(*v22_.v23 + v14))((__int64)v22_.v23);
   }
 LABEL_7:
   v15 = a4 < 0xB || *(_QWORD*)(a3 + a4 - 11) != 0x622E6B73614D5F30LL ||
@@ -92,18 +97,18 @@ LABEL_7:
   *(_BYTE*)(a1 + 48) = v15;
   v17 = *(_QWORD*)(game_g_frame_clock + 13432);
   v18 = *(_QWORD*)(a1 + 24);
-  v20 = *(_QWORD*)(a1 + 16);
-  v21 = v18;
+  v20_.v20 = *(_QWORD*)(a1 + 16);
+  v20_.v21 = v18;
   if (v18 != 0) {
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v18 + 16), 1u,
                               memory_order_relaxed);
   }
   *(_QWORD*)(a1 + 8) =
       (*(__int64 (**)(__int64, __int64, unsigned __int64, __int64*))(
-          *(_QWORD*)v17 + 40LL))(v17, a3, a4, &v20);
-  result = v21;
-  if (v21 != 0) {
-    return std___1___shared_weak_count___release_weak(v21);
+          *(_QWORD*)v17 + 40LL))(v17, a3, a4, &v20_.v20);
+  result = v20_.v21;
+  if (v20_.v21 != 0) {
+    return std___1___shared_weak_count___release_weak(v20_.v21);
   }
   return result;
 }
@@ -165,7 +170,7 @@ _QWORD* HadesMaskLoader_c73b90(_QWORD* result)
   }
   v6 = v2[1];
   if (v6 != 0) {
-    result = (_QWORD*)GameRoutine_634d80(*(_QWORD*)(v6 + 8));
+    result = (_QWORD*)GameRoutine_634d80(*(_QWORD*)(v6 + 8), v6);
     v2[1] = 0;
   }
   v7 = v2[8];
@@ -212,6 +217,7 @@ __int64 wld_HadesMaskLoader_HadesMaskLoader_lambda0_Invoke(__int64 a1,
   struct {
     __int64 v16;
     __int64 v17;
+    char gap16_[8];
   } v16_;
 
   v2 = *(_QWORD*)(a1 + 8);

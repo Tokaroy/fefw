@@ -3343,8 +3343,11 @@ __n128 GameHr_fca040(__n128 result)
   __int64 v11;
   __int64 v12;
   __int64 v13;
-  __int64 v14;
-  __int64 v15;
+  // A pointer argument keeps both of its words together.
+  struct {
+    __int64 v14;
+    __int64 v15;
+  } v14_;
 
   v1 = *(__int64**)(GameData_21ec7c0 + 24);
   v2 = *(__int64**)(GameData_21ec7c0 + 32);
@@ -3377,14 +3380,14 @@ __n128 GameHr_fca040(__n128 result)
       v12 = GameRoutine_1a0a0c0(v11);
       result = GameRoutine_1a09c50(v10);
       if (v12 != 0) {
-        v14 = v3;
-        v15 = v12;
+        v14_.v14 = v3;
+        v14_.v15 = v12;
         v13 = *(_QWORD*)GameData_212dbf0[0];
         atomic_fetch_add_explicit((atomic_ullong* volatile)(v12 + 16), 1u,
                                   memory_order_relaxed);
-        GameRoutine_efc3b0(v13, &v14, 0, 0);
-        if (v15 != 0) {
-          result = GameRoutine_1a09c50(v15);
+        GameRoutine_efc3b0(v13, &v14_.v14, 0, 0);
+        if (v14_.v15 != 0) {
+          result = GameRoutine_1a09c50(v14_.v15);
         }
         if (atomic_fetch_add((atomic_ullong* volatile)(v12 + 8),
                              0xFFFFFFFFFFFFFFFFLL) == 0) {

@@ -142,8 +142,11 @@ void* NgxHr_66c80(__int64 a1, __int64 a2, unsigned int a3, __int64* a4,
   _QWORD* v61;
   int v62;
   __int64 v63;
-  __int64 v64;
-  __int64 v65;
+  // A pointer argument keeps both of its words together.
+  struct {
+    __int64 v64;
+    __int64 v65;
+  } v64_;
   _QWORD v66[3];
 
   v16 = a3;
@@ -187,8 +190,8 @@ void* NgxHr_66c80(__int64 a1, __int64 a2, unsigned int a3, __int64* a4,
     v22[v21] = 0;
     v23 = a11;
     v24 = a4[1];
-    v64 = *a4;
-    v65 = v24;
+    v64_.v64 = *a4;
+    v64_.v65 = v24;
     if (v24 == 0) {
       goto LABEL_9;
     }
@@ -202,18 +205,18 @@ void* NgxHr_66c80(__int64 a1, __int64 a2, unsigned int a3, __int64* a4,
   BYTE1(v66[0]) = 0;
   v23 = a11;
   v24 = a4[1];
-  v64 = *a4;
-  v65 = v24;
+  v64_.v64 = *a4;
+  v64_.v65 = v24;
   if (v24 != 0) {
   LABEL_8:
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v24 + 8), 1u,
                               memory_order_relaxed);
   }
 LABEL_9:
-  NgxRoutine_70310(a1, v63, v66, &v64, a5, a6, a8, a9, 0, v23);
-  v25 = v65;
-  if (v65 == 0 || atomic_fetch_add((atomic_ullong* volatile)(v65 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) != 0) {
+  NgxRoutine_70310(a1, v63, v66, &v64_.v64, a5, a6, a8, a9, 0, v23);
+  v25 = v64_.v65;
+  if (v64_.v65 == 0 || atomic_fetch_add((atomic_ullong* volatile)(v64_.v65 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) != 0) {
     if ((v66[0] & 1) == 0) {
       goto LABEL_13;
     }

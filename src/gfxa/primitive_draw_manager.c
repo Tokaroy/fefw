@@ -1773,8 +1773,11 @@ __int64 gfxa_PrimitiveDrawManager_Impl_LoadTextureBntx(__int64 result,
   __int64 v67;
   __int64 v68;
   __int64 v69;
-  __int64 v70;
-  __int64 v71;
+  // A pointer argument keeps both of its words together.
+  struct {
+    __int64 v70;
+    __int64 v71;
+  } v70_;
   struct {
     __int64 v72;
     unsigned __int64 v73;
@@ -2090,19 +2093,19 @@ LABEL_13:
   else {
     v67 = *(_QWORD*)(v13 + 48);
   }
-  v70 = *(_QWORD*)(v13 + 8);
+  v70_.v70 = *(_QWORD*)(v13 + 8);
   v68 = *(_QWORD*)(v13 + 16);
-  v71 = v68;
+  v70_.v71 = v68;
   if (v68 != 0) {
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v68 + 16), 1u,
                               memory_order_relaxed);
   }
   *(_QWORD*)v13 =
       (*(__int64 (**)(__int64, __int64, unsigned __int64, __int64*))(
-          *(_QWORD*)v62 + 40LL))(v62, v67, v66, &v70);
-  result = v71;
-  if (v71 != 0) {
-    result = std___1___shared_weak_count___release_weak(v71);
+          *(_QWORD*)v62 + 40LL))(v62, v67, v66, &v70_.v70);
+  result = v70_.v71;
+  if (v70_.v71 != 0) {
+    result = std___1___shared_weak_count___release_weak(v70_.v71);
   }
   ++*(_DWORD*)(v13 + 80);
   return result;

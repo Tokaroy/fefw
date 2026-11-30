@@ -1578,8 +1578,11 @@ __int64 game_cmdbtl_CmdBtlMindEnumeration_CalcWholeMind_SkillMind(__int64 a1,
   } v62_;
   __int64 v64;
   __int64 v65;
-  __int64 v66;
-  __int64 v67;
+  // A pointer argument keeps both of its words together.
+  struct {
+    __int64 v66;
+    __int64 v67;
+  } v66_;
   _QWORD v68[2];
   struct {
     _QWORD v69[2];
@@ -1744,16 +1747,16 @@ __int64 game_cmdbtl_CmdBtlMindEnumeration_CalcWholeMind_SkillMind(__int64 a1,
     return result;
   }
   v24 = a2[1];
-  v66 = *a2;
-  v67 = v24;
+  v66_.v66 = *a2;
+  v66_.v67 = v24;
   if (v24 != 0) {
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v24 + 8), 1u,
                               memory_order_relaxed);
   }
-  v25 = GameRoutine_e76d20(v4 + 672, &v66);
-  v26 = v67;
-  if (v67 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v67 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) == 0) {
+  v25 = GameRoutine_e76d20(v4 + 672, &v66_.v66);
+  v26 = v66_.v67;
+  if (v66_.v67 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v66_.v67 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
     v27 = v25;
     (*(void (**)(__int64))(*(_QWORD*)v26 + 16LL))(v26);
     std___1___shared_weak_count___release_weak(v26);

@@ -581,8 +581,11 @@ __int64 IndividualMenu_Unknown35(__int64 a1)
   _QWORD* v22;
   _QWORD* v23;
   __int64 v24;
-  __int64 (**v26)();
-  __int64 v27;
+  // A pointer argument keeps both of its words together.
+  struct {
+    __int64 (**v26)();
+    __int64 v27;
+  } v26_;
   __int64 (***v28)();
   __int64 v29;
 
@@ -599,22 +602,22 @@ __int64 IndividualMenu_Unknown35(__int64 a1)
                               memory_order_relaxed);
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v7 + 8), 1u,
                               memory_order_relaxed);
-    v26 = v6;
-    v27 = v7;
+    v26_.v26 = v6;
+    v26_.v27 = v7;
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v7 + 8), 1u,
                               memory_order_relaxed);
   }
   else {
     v8 = ui_LayoutAccessor_FindPartsLayout(a1 + 200, "L_List");
     v7 = 0;
-    v26 = nullptr;
-    v27 = 0;
+    v26_.v26 = nullptr;
+    v26_.v27 = 0;
     v9 = 1;
   }
-  GameRoutine_16dcd30(v2, "IndividualListMenu", &v26, v8);
-  v10 = v27;
-  if (v27 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v27 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) == 0) {
+  GameRoutine_16dcd30(v2, "IndividualListMenu", &v26_.v26, v8);
+  v10 = v26_.v27;
+  if (v26_.v27 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v26_.v27 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v10 + 16LL))(v10);
     std___1___shared_weak_count___release_weak(v10);
   }
@@ -648,7 +651,7 @@ __int64 IndividualMenu_Unknown35(__int64 a1)
     }
   }
   *(_QWORD*)v2 = game_facility_anonymous_IndividualListMenu_vtable;
-  v12 = &v26;
+  v12 = &v26_.v26;
   *(_QWORD*)(v2 + 176) =
       (__int64)((char*)game_facility_anonymous_IndividualListMenu_vtable +
                 1328);
@@ -662,9 +665,9 @@ __int64 IndividualMenu_Unknown35(__int64 a1)
   *(_QWORD*)(v13 + 36) = -1;
   *(_QWORD*)(v13 + 56) = v14;
   *(_QWORD*)(v13 + 80) = *(_QWORD*)(v13 + 72);
-  v26 = GameData_2117538;
+  v26_.v26 = GameData_2117538;
   v15 = *(__int64****)(game_UnitListSet_instance_ + 8);
-  v28 = &v26;
+  v28 = &v26_.v26;
   v16 = *v15;
   v17 = v15[1];
   if (*v15 == v17) {
@@ -711,7 +714,7 @@ __int64 IndividualMenu_Unknown35(__int64 a1)
     v16 += 2;
   } while (v16 != v17);
   v12 = v28;
-  if (v28 != &v26) {
+  if (v28 != &v26_.v26) {
     if (v28 != nullptr) {
       v21 = 5;
       goto LABEL_34;

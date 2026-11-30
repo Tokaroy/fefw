@@ -195,8 +195,11 @@ __int64 StateFollow_Unknown5(__int64 a1)
   __int64 v12;
   __int64 v13;
   __int64 result;
-  __int64 v15;
-  __int64 v16;
+  // A pointer argument keeps both of its words together.
+  struct {
+    __int64 v15;
+    __int64 v16;
+  } v15_;
 
   v1 = *(_QWORD*)(a1 + 8);
   v3 = *(_QWORD*)(v1 + 24);
@@ -237,8 +240,8 @@ __int64 StateFollow_Unknown5(__int64 a1)
       v11 = 0;
       atomic_fetch_add_explicit((atomic_ullong* volatile)(v12 + 16), 1u,
                                 memory_order_relaxed);
-      v15 = v10;
-      v16 = v12;
+      v15_.v15 = v10;
+      v15_.v16 = v12;
       atomic_fetch_add_explicit((atomic_ullong* volatile)(v12 + 16), 1u,
                                 memory_order_relaxed);
       goto LABEL_14;
@@ -246,13 +249,13 @@ __int64 StateFollow_Unknown5(__int64 a1)
   }
   v11 = 1;
   v12 = 0;
-  v15 = v10;
-  v16 = 0;
+  v15_.v15 = v10;
+  v15_.v16 = 0;
 
 LABEL_14:
-  GameRoutine_cb22c0(v4, &v15);
-  if (v16 != 0) {
-    std___1___shared_weak_count___release_weak(v16);
+  GameRoutine_cb22c0(v4, &v15_.v15);
+  if (v15_.v16 != 0) {
+    std___1___shared_weak_count___release_weak(v15_.v16);
   }
   if ((v11 & 1) == 0) {
     std___1___shared_weak_count___release_weak(v12);

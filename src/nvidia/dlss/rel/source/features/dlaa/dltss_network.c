@@ -2396,8 +2396,11 @@ __int64 dltss_network_69850(__int64 a1, __int64 a2, __int64* a3, __int64* a4,
   __int64 v42;
   unsigned int v43;
   __int64 v44;
-  __int64 v45;
-  __int64 v46;
+  // A pointer argument keeps both of its words together.
+  struct {
+    __int64 v45;
+    __int64 v46;
+  } v45_;
   _QWORD v47[3];
 
   v12 = a3[3];
@@ -2433,8 +2436,8 @@ __int64 dltss_network_69850(__int64 a1, __int64 a2, __int64* a3, __int64* a4,
     v23[v22] = 0;
     v24 = a12;
     v25 = a4[1];
-    v45 = *a4;
-    v46 = v25;
+    v45_.v45 = *a4;
+    v45_.v46 = v25;
     if (v25 == 0) {
       goto LABEL_6;
     }
@@ -2448,18 +2451,18 @@ __int64 dltss_network_69850(__int64 a1, __int64 a2, __int64* a3, __int64* a4,
   BYTE1(v47[0]) = 0;
   v24 = a12;
   v25 = a4[1];
-  v45 = *a4;
-  v46 = v25;
+  v45_.v45 = *a4;
+  v45_.v46 = v25;
   if (v25 != 0) {
   LABEL_5:
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v25 + 8), 1u,
                               memory_order_relaxed);
   }
 LABEL_6:
-  NgxRoutine_70310(a1, v44, v47, &v45, a5, a6, a9, a10, 0, v24);
-  v26 = v46;
-  if (v46 == 0 || atomic_fetch_add((atomic_ullong* volatile)(v46 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) != 0) {
+  NgxRoutine_70310(a1, v44, v47, &v45_.v45, a5, a6, a9, a10, 0, v24);
+  v26 = v45_.v46;
+  if (v45_.v46 == 0 || atomic_fetch_add((atomic_ullong* volatile)(v45_.v46 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) != 0) {
     if ((v47[0] & 1) == 0) {
       goto LABEL_10;
     }
@@ -2924,8 +2927,11 @@ __int64 dltss_network_6a650(__int64 a1, __int64 a2, _QWORD* a3, __int64* a4,
   __int64 v56;
   unsigned int v57;
   __int64 v58;
-  __int64 v59;
-  __int64 v60;
+  // A pointer argument keeps both of its words together.
+  struct {
+    __int64 v59;
+    __int64 v60;
+  } v59_;
   _QWORD v61[3];
 
   v16 = a3[1];
@@ -2962,8 +2968,8 @@ __int64 dltss_network_6a650(__int64 a1, __int64 a2, _QWORD* a3, __int64* a4,
     v28 = a14;
     v29 = a12;
     v30 = a4[1];
-    v59 = *a4;
-    v60 = v30;
+    v59_.v59 = *a4;
+    v59_.v60 = v30;
     if (v30 == 0) {
       goto LABEL_6;
     }
@@ -2978,18 +2984,18 @@ __int64 dltss_network_6a650(__int64 a1, __int64 a2, _QWORD* a3, __int64* a4,
   v28 = a14;
   v29 = a12;
   v30 = a4[1];
-  v59 = *a4;
-  v60 = v30;
+  v59_.v59 = *a4;
+  v59_.v60 = v30;
   if (v30 != 0) {
   LABEL_5:
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v30 + 8), 1u,
                               memory_order_relaxed);
   }
 LABEL_6:
-  NgxRoutine_70310(a1, v58, v61, &v59, a5, a6, a10, a11, v29 & 1, v28);
-  v31 = v60;
-  if (v60 == 0 || atomic_fetch_add((atomic_ullong* volatile)(v60 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) != 0) {
+  NgxRoutine_70310(a1, v58, v61, &v59_.v59, a5, a6, a10, a11, v29 & 1, v28);
+  v31 = v59_.v60;
+  if (v59_.v60 == 0 || atomic_fetch_add((atomic_ullong* volatile)(v59_.v60 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) != 0) {
     if ((v61[0] & 1) == 0) {
       goto LABEL_10;
     }

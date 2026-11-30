@@ -1760,8 +1760,11 @@ __int64 FloatingHelp_18aed20(__int64 result, __int64 a2)
   __int64 v7;
   __int64 v8;
   __int64 v9;
-  __int64 v10;
-  __int64 v11;
+  // A pointer argument keeps both of its words together.
+  struct {
+    __int64 v10;
+    __int64 v11;
+  } v10_;
 
   v2 = *(_QWORD**)(result + 2280);
   v3 = (_QWORD*)(result + 2272);
@@ -1785,8 +1788,8 @@ __int64 FloatingHelp_18aed20(__int64 result, __int64 a2)
     }
   }
   v7 = v2[3];
-  v10 = result;
-  v11 = v7;
+  v10_.v10 = result;
+  v10_.v11 = v7;
   if (v7 != 0) {
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v7 + 8), 1u,
                               memory_order_relaxed);
@@ -1795,18 +1798,20 @@ __int64 FloatingHelp_18aed20(__int64 result, __int64 a2)
   if (v8 == 0) {
     GameRoutine_60a310(0);
   }
-  result = (*(__int64 (**)(__int64, __int64*))(*(_QWORD*)v8 + 48LL))(v8, &v10);
-  v9 = v11;
+  result =
+      (*(__int64 (**)(__int64, __int64*))(*(_QWORD*)v8 + 48LL))(v8, &v10_.v10);
+  v9 = v10_.v11;
   if ((result & 1) == 0) {
-    if (v11 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v11 + 8),
-                                     0xFFFFFFFFFFFFFFFFLL) == 0) {
+    if (v10_.v11 != 0 &&
+        atomic_fetch_add((atomic_ullong* volatile)(v10_.v11 + 8),
+                         0xFFFFFFFFFFFFFFFFLL) == 0) {
       (*(void (**)(__int64))(*(_QWORD*)v9 + 16LL))(v9);
       result = std___1___shared_weak_count___release_weak(v9);
     }
     goto LABEL_3;
   }
-  if (v11 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v11 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) == 0) {
+  if (v10_.v11 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v10_.v11 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v9 + 16LL))(v9);
     return std___1___shared_weak_count___release_weak(v9);
   }

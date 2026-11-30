@@ -270,8 +270,11 @@ _QWORD* StateAttack_d45080(_QWORD* result)
   __int64 v8;
   __int64 v9;
   __int64 v10;
-  __int64 v11;
-  __int64 v12;
+  // A pointer argument keeps both of its words together.
+  struct {
+    __int64 v11;
+    __int64 v12;
+  } v11_;
   // The shared pointer, its object then its control block.
   struct __attribute__((packed, aligned(16))) {
     __int64 v13;
@@ -308,16 +311,17 @@ _QWORD* StateAttack_d45080(_QWORD* result)
   if (v1[37] != 0) {
     v6 = v1[38];
     v7 = *(_QWORD*)(v1[1] + 456LL);
-    v11 = v1[37];
-    v12 = v6;
+    v11_.v11 = v1[37];
+    v11_.v12 = v6;
     if (v6 != 0) {
       atomic_fetch_add_explicit((atomic_ullong* volatile)(v6 + 8), 1u,
                                 memory_order_relaxed);
     }
-    result = (_QWORD*)GameRoutine_d477c0(v7 + 8, &v11);
-    v8 = v12;
-    if (v12 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v12 + 8),
-                                     0xFFFFFFFFFFFFFFFFLL) == 0) {
+    result = (_QWORD*)GameRoutine_d477c0(v7 + 8, &v11_.v11);
+    v8 = v11_.v12;
+    if (v11_.v12 != 0 &&
+        atomic_fetch_add((atomic_ullong* volatile)(v11_.v12 + 8),
+                         0xFFFFFFFFFFFFFFFFLL) == 0) {
       (*(void (**)(__int64))(*(_QWORD*)v8 + 16LL))(v8);
       result = (_QWORD*)std___1___shared_weak_count___release_weak(v8);
     }

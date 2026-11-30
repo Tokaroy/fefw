@@ -1732,21 +1732,24 @@ __int64 nvidia_dlss_rel_source_features_dlaa_701c0(__int64 a1, __int64 a2,
   __int64 v24;
   __int64 v25;
   char v26;
-  __int64 v27;
-  __int64 v28;
+  // A pointer argument keeps both of its words together.
+  struct {
+    __int64 v27;
+    __int64 v28;
+  } v27_;
 
   v10 = a4[1];
-  v27 = *a4;
-  v28 = v10;
+  v27_.v27 = *a4;
+  v27_.v28 = v10;
   if (v10 != 0) {
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v10 + 8), 1u,
                               memory_order_relaxed);
   }
   v26 = 0;
-  NgxRoutine_70310(a1, a2, a3, &v27, a5, a6, a8, a9, v26, a10);
-  v14 = v28;
-  if (v28 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v28 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) == 0) {
+  NgxRoutine_70310(a1, a2, a3, &v27_.v27, a5, a6, a8, a9, v26, a10);
+  v14 = v27_.v28;
+  if (v27_.v28 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v27_.v28 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v14 + 16LL))(v14);
     NgxRoutine_baf10(v14);
   }

@@ -86,7 +86,7 @@ __int64 GameRoutine_10d050(__int64, __int64);
 __int64 GameRoutine_112180_alt1(__int64, __int64) __asm__("GameRoutine_112180");
 __int64 GameRoutine_126f60(_QWORD*, __int64);
 __int64 GameRoutine_127be0_alt1(__int64 result) __asm__("GameRoutine_127be0");
-__int64 GameRoutine_12ace0(__int64 result);
+__int64 SeqVoice_Unknown97(__int64 result);
 __int64 GameRoutine_190200(__int64, char*);
 __int64 GameRoutine_190240_alt1(__int64) __asm__("GameRoutine_190240");
 __int64 GameRoutine_f6360(int*, _QWORD*);
@@ -872,7 +872,7 @@ __int64 SeqVoice_Unknown96(__int64 a1, char a2)
         SeqVoice_12a920(a1);
         break;
       case 9:
-        GameRoutine_12ace0(a1);
+        SeqVoice_Unknown97(a1);
         break;
       case 0xA:
         (*(void (**)(__int64))(*(_QWORD*)a1 + 264LL))(a1);
@@ -2644,6 +2644,189 @@ bool SeqVoice_1471b0(__int64 a1)
            1) == 0 ||
           (snd_fnd_WeakHandle_isValid(a1 + 5848) & 1) == 0) &&
          *(_DWORD*)(*(_QWORD*)(a1 + 5648) + 548LL) > 0;
+}
+
+__int64 SeqVoice_Unknown97(__int64 result)
+{
+#pragma clang fp contract(off)
+  int v1;
+  __int64 v2;
+  __int64 v3;
+  __int64 v4;
+  __int64 v5;
+  __int64 v6;
+  __int64 v7;
+  float v8;
+  __int64 v9;
+  __int64 v10;
+  __int64 v11;
+  __int64 v12;
+  __int64 v13;
+  __int64 v14;
+  __int64 v15;
+  __int64 v16;
+  char v17;
+  __int64 v18;
+  __int64 v19;
+  __int64 v20;
+  int v21;
+  struct {
+    _QWORD v22[25];
+    char gap200_[4];
+    float v23;
+  } v22_;
+
+  v1 = *(_DWORD*)(result + 5792);
+  v2 = result;
+  switch (v1) {
+  case 8:
+    if (*(int*)(*(_QWORD*)(result + 6096) + 24LL) < 1) {
+    LABEL_22:
+      // The original takes this path for NaN too.
+      if (!(*(float*)(*(_QWORD*)(v2 + 5648) + 256LL) >= 0x0.0p+0f)) {
+        return (*(__int64 (**)(__int64))(*(_QWORD*)v2 + 264LL))(v2);
+      }
+      if ((snd_Param_isEnvelopeReleased(v2 + 40) & 1)) {
+        return (*(__int64 (**)(__int64))(*(_QWORD*)v2 + 264LL))(v2);
+      }
+      if ((snd_Param_isEnvelopeFading(v2 + 40) & 1)) {
+        return (*(__int64 (**)(__int64))(*(_QWORD*)v2 + 264LL))(v2);
+      }
+      result = snd_Param_isEnvelopeEnded(v2 + 40);
+      if ((result & 1) != 0) {
+        return (*(__int64 (**)(__int64))(*(_QWORD*)v2 + 264LL))(v2);
+      }
+      v21 = 10;
+      goto LABEL_46;
+    }
+    v9 = 0;
+    v10 = 0;
+    while (1) {
+      v11 = snd_fnd_WeakHandle_get_alt1(**(_QWORD**)(v2 + 6104) + v9);
+      if (v11 != 0) {
+        v12 = v11;
+        result = (*(__int64 (**)(__int64))(*(_QWORD*)(v11 - 5592) + 376LL))(
+            v11 - 5592);
+        if ((result & 1) != 0) {
+          break;
+        }
+      }
+      ++v10;
+      v9 += 16;
+      if (v10 >= *(int*)(*(_QWORD*)(v2 + 6096) + 24LL)) {
+        goto LABEL_22;
+      }
+    }
+    if ((*(_DWORD*)(v12 + 340) & 0x80000000) != 0) {
+      *(_DWORD*)(v2 + 5932) = -1;
+    }
+    break;
+  case 6:
+    if (!(snd_Param_isEnvelopeReleased(result + 40) & 1) &&
+        !(snd_Param_isEnvelopeFading(v2 + 40) & 1) &&
+        !(snd_Param_isEnvelopeEnded(v2 + 40) & 1)) {
+      v3 = *(_QWORD*)(v2 + 6096);
+      *(_DWORD*)(v2 + 5788) = 0;
+      if (*(int*)(v3 + 24) >= 1) {
+        v4 = 0;
+        v5 = 0;
+        do {
+          SeqVoice_1305a0_alt1(
+              (void*)((__int64)v22_.v22), v2, v5,
+              *(_QWORD*)(*(_QWORD*)(v2 + 6088) + 680LL) +
+                  664LL * *(unsigned __int8*)(*(_QWORD*)v3 + v5),
+              *(_QWORD*)(v3 + 48) +
+                  104LL * *(unsigned __int8*)(*(_QWORD*)v3 + v5),
+              &v22_.v23, 1);
+          GameRoutine_112180_alt1(**(_QWORD**)(v2 + 6104) + v4,
+                                  (__int64)v22_.v22);
+          v6 = snd_fnd_WeakHandle_get_alt1(**(_QWORD**)(v2 + 6104) + v4);
+          if (v6 != 0) {
+            v7 = v6;
+            if (((*(__int64 (**)(__int64))(*(_QWORD*)(v6 - 5592) + 376LL))(
+                     v6 - 5592) &
+                 1) != 0) {
+              (*(void (**)(__int64, _QWORD))(*(_QWORD*)(v7 - 5592) + 720LL))(
+                  v7 - 5592, *(unsigned int*)(v2 + 5932));
+              v8 = *(float*)(*(_QWORD*)(*(_QWORD*)(v2 + 6104) + 24LL) + 4 * v5);
+              snd_Fade_Fade_10c830_alt1((__int64)v22_.v22, 0x0.0p+0f);
+              (*(void (**)(__int64, _QWORD*, float))(
+                  *(_QWORD*)(v7 - 5552) + 72LL))(v7 - 5552, v22_.v22, v8);
+              snd_Fade_Destroy_Fade_alt1(v22_.v22);
+            }
+          }
+          if (v22_.v23 > *(float*)(v2 + 5788)) {
+            *(float*)(v2 + 5788) = v22_.v23;
+          }
+          v3 = *(_QWORD*)(v2 + 6096);
+          ++v5;
+          v4 += 16;
+        } while (v5 < *(int*)(v3 + 24));
+      }
+      *(_BYTE*)(v2 + 6113) = 1;
+    }
+    *(_DWORD*)(v2 + 5792) = 7;
+    // Case 6 falls through into case 7.
+    [[fallthrough]];
+  case 7:
+    if (*(int*)(*(_QWORD*)(v2 + 6096) + 24LL) < 1) {
+    LABEL_36:
+      v17 = 0;
+    }
+    else {
+      v13 = 0;
+      v14 = 0;
+      while (1) {
+        v15 = snd_fnd_WeakHandle_get_alt1(**(_QWORD**)(v2 + 6104) + v13);
+        if (v15 != 0) {
+          v16 = v15;
+          if (((*(__int64 (**)(__int64))(*(_QWORD*)(v15 - 5592) + 376LL))(
+                   v15 - 5592) &
+               1) != 0 &&
+              ((*(__int64 (**)(__int64))(*(_QWORD*)(v16 - 5592) + 184LL))(
+                   v16 - 5592) &
+               1) == 0) {
+            break;
+          }
+        }
+        ++v14;
+        v13 += 16;
+        if (v14 >= *(int*)(*(_QWORD*)(v2 + 6096) + 24LL)) {
+          goto LABEL_36;
+        }
+      }
+      v17 = 1;
+    }
+    result = (*(__int64 (**)(__int64))(*(_QWORD*)v2 + 216LL))(v2);
+    if ((v17 & 1) == 0 && (result & 1) == 0) {
+      if (*(int*)(*(_QWORD*)(v2 + 6096) + 24LL) >= 1) {
+        v18 = 0;
+        v19 = 0;
+        do {
+          result = snd_fnd_WeakHandle_get_alt1(**(_QWORD**)(v2 + 6104) + v18);
+          if (result != 0) {
+            v20 = result;
+            result = (*(__int64 (**)(__int64))(*(_QWORD*)(result - 5592) +
+                                               376LL))(result - 5592);
+            if ((result & 1) != 0) {
+              result = (*(__int64 (**)(__int64))(*(_QWORD*)(v20 - 5592) +
+                                                 208LL))(v20 - 5592);
+            }
+          }
+          ++v19;
+          v18 += 16;
+        } while (v19 < *(int*)(*(_QWORD*)(v2 + 6096) + 24LL));
+      }
+      *(_BYTE*)(v2 + 6113) = 0;
+      v21 = 8;
+    LABEL_46:
+      *(_DWORD*)(v2 + 5792) = v21;
+    }
+    break;
+  default:
+    return result;
+  }
+  return result;
 }
 
 #pragma GCC visibility pop

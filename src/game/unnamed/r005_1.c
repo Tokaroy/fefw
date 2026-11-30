@@ -50,10 +50,16 @@ __int64 GameHr_f5a820()
   __int64 v16;
   int v17;
   __int64 v18;
-  __int64 v19;
-  __int64 v20;
-  __int64 v21;
-  __int64 v22;
+  // A pointer argument keeps both of its words together.
+  struct {
+    __int64 v19;
+    __int64 v20;
+  } v19_;
+  // The shared pointer, its object then its control block.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v21;
+    __int64 v22;
+  } v21_;
 
   v0 = GameData_2203490;
   v1 = *(_QWORD*)(GameData_2203490 + 640);
@@ -150,29 +156,31 @@ LABEL_19:
         v14 = GameData_1b9bcac[(unsigned __int8)(*(_BYTE*)(v1 + 8) - 7)];
       }
       (*(void (**)(__int64))(*(_QWORD*)v1 + 16LL))(v1);
-      v21 = v9;
-      v22 = v8;
+      v21_.v21 = v9;
+      v21_.v22 = v8;
       if (v8 != 0) {
         atomic_fetch_add_explicit((atomic_ullong* volatile)(v8 + 8), 1u,
                                   memory_order_relaxed);
       }
-      v19 = v12;
-      v20 = v13;
+      v19_.v19 = v12;
+      v19_.v20 = v13;
       if (v13 != 0) {
         atomic_fetch_add_explicit((atomic_ullong* volatile)(v13 + 8), 1u,
                                   memory_order_relaxed);
       }
-      v15 = GameRoutine_e77060(v14, &v21, &v19);
-      v16 = v20;
+      v15 = GameRoutine_e77060(v14, &v21_.v21, &v19_.v19);
+      v16 = v19_.v20;
       v17 = v15;
-      if (v20 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v20 + 8),
-                                       0xFFFFFFFFFFFFFFFFLL) == 0) {
+      if (v19_.v20 != 0 &&
+          atomic_fetch_add((atomic_ullong* volatile)(v19_.v20 + 8),
+                           0xFFFFFFFFFFFFFFFFLL) == 0) {
         (*(void (**)(__int64))(*(_QWORD*)v16 + 16LL))(v16);
         GameRoutine_1a09c50(v16);
       }
-      v18 = v22;
-      if (v22 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v22 + 8),
-                                       0xFFFFFFFFFFFFFFFFLL) == 0) {
+      v18 = v21_.v22;
+      if (v21_.v22 != 0 &&
+          atomic_fetch_add((atomic_ullong* volatile)(v21_.v22 + 8),
+                           0xFFFFFFFFFFFFFFFFLL) == 0) {
         (*(void (**)(__int64))(*(_QWORD*)v18 + 16LL))(v18);
         GameRoutine_1a09c50(v18);
       }

@@ -7727,12 +7727,13 @@ LABEL_27:
     *(float*)(a1 + 48) = v12;
     *(float*)(a1 + 52) = fmaxf(v15, 0x1.8000000000000p+1f);
   }
+  // The original skips the jump for NaN.
   if (v11 != 0 &&
-      !((float)((float)(PSEUDO_UNFUSED((float)(v13 - *(float*)(a1 + 116)) *
-                                       (float)(v13 - *(float*)(a1 + 116)))) +
-                (float)((float)(v10 - *(float*)(a1 + 112)) *
-                        (float)(v10 - *(float*)(a1 + 112)))) >
-        0x1.5798ec0000000p-27f)) {
+      (float)((float)(PSEUDO_UNFUSED((float)(v13 - *(float*)(a1 + 116)) *
+                                     (float)(v13 - *(float*)(a1 + 116)))) +
+              (float)((float)(v10 - *(float*)(a1 + 112)) *
+                      (float)(v10 - *(float*)(a1 + 112)))) <=
+          0x1.5798ec0000000p-27f) {
     goto LABEL_143;
   }
   v17 = *(_QWORD*)(v14 + 24);

@@ -4369,6 +4369,7 @@ void game_character_10fbc10(float32x4_t* a1)
   } v150_;
   float v151;
   float v152;
+  float v153;
 
   v1 = LANES128(a1[1]).n128_u64[1];
   if (v1 == 0) {
@@ -5047,7 +5048,7 @@ LABEL_78:
       LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v118).n128_u64[0]),
                            COERCE_AS(float32x2_t, LANES128(v118).n128_u64[0])))
           .n64_f32[0];
-  v120 = (float)((float)-v119 * v119) + (float)(v116 * v117);
+  v120 = __builtin_elementwise_fma(v116, v117, (float)((float)-v119 * v119));
   v121 = fabsf(v120);
   if (!(v121 < 0x1.a36e2e0000000p-14)) {
     v122 = vsubq_f32(v112, v110);
@@ -5061,21 +5062,22 @@ LABEL_78:
         LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v124)),
                             vget_low_f32(COERCE_AS(float32x4_t, v124))))
             .n64_u64[0];
-    v121 = (float)(1.0 / v120) *
-           (float)((float)(v119 *
-                           LANES64_OF(
-                               vpadd_f32(COERCE_AS(float32x2_t,
-                                                   LANES128(v123).n128_u64[0]),
-                                         COERCE_AS(float32x2_t,
-                                                   LANES128(v123).n128_u64[0])))
-                               .n64_f32[0]) -
-                   (float)(LANES64_OF(
-                               vpadd_f32(COERCE_AS(float32x2_t,
-                                                   LANES128(v124).n128_u64[0]),
-                                         COERCE_AS(float32x2_t,
-                                                   LANES128(v124).n128_u64[0])))
-                               .n64_f32[0] *
-                           v116));
+    v153 = LANES64_OF(
+               vpadd_f32(COERCE_AS(float32x2_t, LANES128(v124).n128_u64[0]),
+                         COERCE_AS(float32x2_t, LANES128(v124).n128_u64[0])))
+               .n64_f32[0] *
+           v116;
+    // The original negates the product, which flips the sign of a NaN.
+    __asm__("" : "+w"(v153));
+    v121 =
+        (float)(1.0 / v120) *
+        __builtin_elementwise_fma(
+            v119,
+            LANES64_OF(
+                vpadd_f32(COERCE_AS(float32x2_t, LANES128(v123).n128_u64[0]),
+                          COERCE_AS(float32x2_t, LANES128(v123).n128_u64[0])))
+                .n64_f32[0],
+            -v153);
   }
   v125 = LANES128(a1[3]).n128_f32[1] +
          (float)((float)(LANES128_OF(

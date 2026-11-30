@@ -7243,14 +7243,14 @@ __int64 game_anonymous_Impl_Impl_closure_Invoke(__int64 result, __int64 a2,
             }
           LABEL_99:
             *(float*)(v6 + 528) =
-                (float)(v39 * (float)-v28) + (float)(v27 * v38);
+                __builtin_fmaf(v27, v38, (float)(v39 * (float)-v28));
             if (*(_BYTE*)(v10 + 903) == 1) {
               if (*(_BYTE*)(v10 + 900) == 1) {
                 v37 = (float)*(int*)(v10 + 868);
               LABEL_102:
                 v41 = (float)*(int*)(v10 + 872);
               LABEL_108:
-                v40 = (float)(v27 * v41) + (float)(v28 * v37);
+                v40 = __builtin_fmaf(v28, v37, (float)(v27 * v41));
                 goto LABEL_109;
               }
               if (*(_BYTE*)(v10 + 940) == 1) {
@@ -7266,8 +7266,10 @@ __int64 game_anonymous_Impl_Impl_closure_Invoke(__int64 result, __int64 a2,
             goto LABEL_108;
           }
           v29 = 0.0f;
-          *(float*)(v6 + 520) = (float)(v28 * (float)*(int*)(v10 + 776)) +
-                                (float)(v27 * (float)*(int*)(v10 + 772));
+          // These sums fuse the product the original fuses.
+          *(float*)(v6 + 520) =
+              __builtin_fmaf(v27, (float)*(int*)(v10 + 772),
+                             (float)(v28 * (float)*(int*)(v10 + 776)));
           if (*(_BYTE*)(v10 + 807) == 1) {
             if (*(_BYTE*)(v10 + 804) == 1) {
               v29 = (float)*(int*)(v10 + 772);
@@ -7275,7 +7277,7 @@ __int64 game_anonymous_Impl_Impl_closure_Invoke(__int64 result, __int64 a2,
               v30 = (float)*(int*)(v10 + 776);
             LABEL_83:
               v34 = v10;
-              v36 = (float)(v27 * v30) + (float)((float)-v28 * v29);
+              v36 = __builtin_fmaf((float)-v28, v29, (float)(v27 * v30));
               goto LABEL_84;
             }
             if (*(_BYTE*)(v10 + 940) == 1) {

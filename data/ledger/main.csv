@@ -3183,6 +3183,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 12a180,448,verified,src/snd/seq_voice.c,SeqVoice_12a180
 12a340,1472,verified,src/snd/seq_voice.c,SeqVoice_12a340
 12a920,916,verified,src/snd/seq_voice.c,SeqVoice_12a920
+12ace0,976,verified,src/snd/seq_voice.c,SeqVoice_Unknown97
 12b0e0,1240,verified,src/snd/seq_voice.c,SeqVoice_12b0e0
 12b600,488,verified,src/snd/seq_voice.c,SeqVoice_12b600
 12b7f0,60,verified,src/snd/seq_voice.cpp,_ZN3snd8SeqVoice13checkPriorityEv
@@ -37557,7 +37558,7 @@ c6c4f0,4880,verified,src/game/unnamed/b028_2.c,GameHr_c6c4f0
 c6d940,208,verified,src/game/unnamed/b010_1.c,GameHr_c6d940
 c6da10,348,verified,src/game/unnamed/b010_1.c,GameHr_c6da10
 c6db70,192,verified,src/game/unnamed/b010_2.c,GameHr_c6db70
-c6dc40,4692,disputed,src/game/unnamed/b028_2.c,GameHr_c6dc40
+c6dc40,4852,verified,src/game/unnamed/b028_2.c,GameHr_c6dc40
 c6ef90,272,verified,src/game/unnamed/b010_2.c,GameHr_c6ef90
 c6f0a0,1748,verified,src/gfxa/unplaced_5.c,gfxa_c6f0a0
 c6f7e0,2412,verified,src/game/unnamed/b010_1.c,GameHr_c6f7e0
@@ -39858,7 +39859,7 @@ d0e140,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xd0e140
 d0e1a0,664,verified,src/game/unnamed/b011_0.c,GameHr_d0e1a0
 d0e440,644,verified,src/game/zview/unplaced.c,game_zview_d0e440
 d0e6d0,1120,verified,src/game/zview/unplaced.c,game_zview_d0e6d0
-d0eb60,7384,disputed,src/game/zview/unplaced_12.c,game_zview_d0eb60
+d0eb60,8000,verified,src/game/zview/unplaced_12.c,game_zview_d0eb60
 d11e20,1628,verified,src/game/zview/unplaced.c,game_zview_d11e20
 d12560,300,verified,src/game/unnamed/b011_0.c,GameHr_d12560
 d12690,248,verified,src/game/zview/unplaced_18.c,game_zview_d12690
@@ -47066,11 +47067,11 @@ f59e80,272,verified,src/game/unnamed/b013_2.c,GameHr_f59e80
 f59fa0,1592,verified,src/game/unnamed/b013_2.c,GameHr_f59fa0
 f5a620,440,verified,src/game/unnamed/b013_2.c,GameHr_f5a620
 f5a7f0,36,verified,src/game/unnamed/b013_2.c,GameHr_f5a7f0
-f5a820,732,verified,src/game/unnamed/r005_1.c,GameHr_f5a820
+f5a820,708,verified,src/game/unnamed/r005_1.c,GameHr_f5a820
 f5ab60,244,verified,src/game/unplaced_4.c,game_f5ab60
 f5ac70,84,verified,src/game/unnamed/r005_0.c,GameHr_f5ac70
 f5acd0,332,verified,src/game/unnamed/r005_1.c,GameHr_f5acd0
-f5ae40,716,verified,src/game/unnamed/r005_1.c,GameHr_f5ae40
+f5ae40,652,verified,src/game/unnamed/r005_1.c,GameHr_f5ae40
 f5b140,1132,verified,src/game/unplaced_4.c,game_f5b140
 f5b5d0,112,verified,src/game/unnamed/r005_0.c,GameHr_f5b5d0
 f5b640,572,verified,src/game/unnamed/r005_1.c,GameHr_f5b640
@@ -48727,7 +48728,7 @@ fd94d0,396,verified,src/game/unnamed/b014_0.c,GameHr_fd94d0
 fd9660,712,verified,src/game/unnamed/b014_0.c,GameHr_fd9660
 fd9aa0,304,verified,src/game/hub/anonymous/proc_hub_seq_facility_open.c,ProcHubSeqFacilityOpen_Destructor
 fd9bd0,332,verified,src/game/hub/anonymous/proc_hub_seq_facility_open.c,ProcHubSeqFacilityOpen_DeletingDestructor
-fd9d20,5476,disputed,src/game/unplaced_30.c,game_fd9d20
+fd9d20,5476,verified,src/game/unplaced_30.c,game_fd9d20
 fdb330,984,verified,src/game/unnamed/b014_1.c,GameHr_fdb330
 fdb730,776,verified,src/game/unnamed/b014_1.c,GameHr_fdb730
 fdba50,952,verified,src/game/unnamed/b014_1.c,GameHr_fdba50
@@ -67073,7 +67074,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1553520,24,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::(anonymous namespace)::Impl::Impl()::'lambda'(nn::util::BitFlagSet<32, hid::Button>&, nn::util::Vector4f&), void (nn::util::BitFlagSet<32, hid::Button>&, nn::util::Vector4f&)>::__clone(__base*)"
 1553540,4,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::(anonymous namespace)::Impl::Impl()::'lambda'(nn::util::BitFlagSet<32, hid::Button>&, nn::util::Vector4f&), void (nn::util::BitFlagSet<32, hid::Button>&, nn::util::Vector4f&)>::destroy()"
 1553550,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::(anonymous namespace)::Impl::Impl()::'lambda'(nn::util::BitFlagSet<32, hid::Button>&, nn::util::Vector4f&), void (nn::util::BitFlagSet<32, hid::Button>&, nn::util::Vector4f&)>::destroy_deallocate()"
-1553560,4424,disputed,src/game/anonymous/impl.c,game_anonymous_Impl_Impl_closure_Invoke
+1553560,4444,verified,src/game/anonymous/impl.c,game_anonymous_Impl_Impl_closure_Invoke
 15547a0,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::(anonymous namespace)::Impl::Impl()::'lambda'(nn::util::BitFlagSet<32, hid::Button>&, nn::util::Vector4f&), void (nn::util::BitFlagSet<32, hid::Button>&, nn::util::Vector4f&)>::target(std::type_info const&)"
 15547c0,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::(anonymous namespace)::Impl::Impl()::'lambda'(nn::util::BitFlagSet<32, hid::Button>&, nn::util::Vector4f&), void (nn::util::BitFlagSet<32, hid::Button>&, nn::util::Vector4f&)>::target_type()"
 15547e0,344,verified,src/game/templates/deque.cpp,_ZNSt3__15dequeIN4game16UnrecoveredValueILj2ELm4ELm4EEENS_9allocatorIS3_EEED2B8nn210108Ev
@@ -78489,7 +78490,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 17b49b0,788,verified,src/game/unnamed/b024_0.c,GameHr_17b49b0
 17b4cd0,8,verified,src/game/game_trivial.cpp,_Z16GameStub_17b4cd0m
 17b4ce0,16,verified,src/game/menu/unit_troop_sequence.cpp,_ZN4game4menu26InventoryUnitTroopSequence9Unknown46Ev
-17b4d00,528,verified,src/game/unnamed/b024_1.c,GameHr_17b4d00
+17b4d00,552,verified,src/game/unnamed/b024_1.c,GameHr_17b4d00
 17b5050,372,verified,src/game/unnamed/b024_0.c,GameHr_17b5050
 17b51e0,668,verified,src/game/unnamed/b024_1.c,GameHr_17b51e0
 17b55e0,208,verified,src/game/menu/unit_troop_sequence.cpp,_ZN4game4menu26InventoryUnitTroopSequenceD0Ev
@@ -83883,7 +83884,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 18ae4d0,248,verified,src/game/gameui/floating_help.c,FloatingHelp_18ae4d0
 18ae5e0,836,verified,src/game/gameui/floating_help.c,FloatingHelp_18ae5e0
 18ae960,828,verified,src/game/gameui/unplaced_11.c,game_gameui_18ae960
-18aed20,240,verified,src/game/gameui/floating_help.c,FloatingHelp_18aed20
+18aed20,292,verified,src/game/gameui/floating_help.c,FloatingHelp_18aed20
 18aee60,660,verified,src/game/gameui/floating_help.c,FloatingHelp_18aee60
 18af120,764,verified,src/game/unnamed/r010_1.c,GameHr_18af120
 18af480,1236,verified,src/game/gameui/unplaced_13.c,game_gameui_18af480

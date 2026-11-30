@@ -523,8 +523,11 @@ __int64 GameHr_17b4d00(_QWORD* a1)
   __int64 v23;
   __int64 v24;
   int v25;
-  __int64 (**v27)();
-  __int64 v28;
+  // A pointer argument keeps both of its words together.
+  struct {
+    __int64 (**v27)();
+    __int64 v28;
+  } v27_;
   __int64 (***v29)();
   __int64 v30;
 
@@ -538,8 +541,8 @@ __int64 GameHr_17b4d00(_QWORD* a1)
     v9 = 0;
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v5 + 8), 1u,
                               memory_order_relaxed);
-    v27 = v6;
-    v28 = v5;
+    v27_.v27 = v6;
+    v27_.v28 = v5;
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v5 + 8), 1u,
                               memory_order_relaxed);
   }
@@ -547,14 +550,14 @@ __int64 GameHr_17b4d00(_QWORD* a1)
     v7 = a1[62];
     v8 = GameRoutine_651b90(*v3, 1200, 16, 0);
     v5 = 0;
-    v27 = nullptr;
-    v28 = 0;
+    v27_.v27 = nullptr;
+    v27_.v28 = 0;
     v9 = 1;
   }
-  GameRoutine_178bfa0(v8, a1, &v27);
-  v10 = v28;
-  if (v28 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v28 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) == 0) {
+  GameRoutine_178bfa0(v8, a1, &v27_.v27);
+  v10 = v27_.v28;
+  if (v27_.v28 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v27_.v28 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v10 + 16LL))(v10);
     GameRoutine_1a09c50(v10);
   }
@@ -587,10 +590,10 @@ __int64 GameHr_17b4d00(_QWORD* a1)
   (*(void (**)(__int64))(*(_QWORD*)v8 + 1032LL))(v8);
   v15 = *(_QWORD**)(v8 + 232);
   v16 = *(_QWORD**)(v8 + 240);
-  v17 = &v27;
-  v27 = GameData_20d7c20;
-  v28 = v7;
-  v29 = &v27;
+  v17 = &v27_.v27;
+  v27_.v27 = GameData_20d7c20;
+  v27_.v28 = v7;
+  v29 = &v27_.v27;
   if (v15 == v16) {
     v21 = 0;
   LABEL_31:
@@ -620,7 +623,7 @@ __int64 GameHr_17b4d00(_QWORD* a1)
     }
   }
   v17 = v29;
-  if (v29 == &v27) {
+  if (v29 == &v27_.v27) {
     goto LABEL_31;
   }
   if (v29 != nullptr) {
@@ -699,8 +702,11 @@ __int64 GameHr_17b51e0(__int64 a1)
   __int64 v29;
   __int64 v30;
   int v31;
-  __int64 (**v33)();
-  __int64 v34;
+  // A pointer argument keeps both of its words together.
+  struct {
+    __int64 (**v33)();
+    __int64 v34;
+  } v33_;
   __int64 (***v35)();
   __int64 v36;
 
@@ -716,8 +722,8 @@ __int64 GameHr_17b51e0(__int64 a1)
                               memory_order_relaxed);
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v5 + 8), 1u,
                               memory_order_relaxed);
-    v33 = v6;
-    v34 = v5;
+    v33_.v33 = v6;
+    v33_.v34 = v5;
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v5 + 8), 1u,
                               memory_order_relaxed);
   }
@@ -725,14 +731,14 @@ __int64 GameHr_17b51e0(__int64 a1)
     v7 = *(_QWORD*)(a1 + 496);
     v8 = GameRoutine_651b90(*v3, 1232, 16, 0);
     v5 = 0;
-    v33 = nullptr;
-    v34 = 0;
+    v33_.v33 = nullptr;
+    v33_.v34 = 0;
     v9 = 1;
   }
-  v10 = GameRoutine_178bfa0(v8, a1, &v33);
-  v11 = v34;
-  if (v34 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v34 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) == 0) {
+  v10 = GameRoutine_178bfa0(v8, a1, &v33_.v33);
+  v11 = v33_.v34;
+  if (v33_.v34 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v33_.v34 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v11 + 16LL))(v11);
     v10 = GameRoutine_1a09c50(v11);
   }
@@ -791,10 +797,10 @@ __int64 GameHr_17b51e0(__int64 a1)
   (*(void (**)(__int64))(*(_QWORD*)v8 + 1032LL))(v8);
   v21 = *(_QWORD**)(v8 + 232);
   v22 = *(_QWORD**)(v8 + 240);
-  v23 = &v33;
-  v33 = GameData_20d85d0;
-  v34 = v7;
-  v35 = &v33;
+  v23 = &v33_.v33;
+  v33_.v33 = GameData_20d85d0;
+  v33_.v34 = v7;
+  v35 = &v33_.v33;
   if (v21 == v22) {
     v27 = 0;
   LABEL_37:
@@ -824,7 +830,7 @@ __int64 GameHr_17b51e0(__int64 a1)
     }
   }
   v23 = v35;
-  if (v35 == &v33) {
+  if (v35 == &v33_.v33) {
     goto LABEL_37;
   }
   if (v35 != nullptr) {

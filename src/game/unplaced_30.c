@@ -1029,6 +1029,9 @@ extern int GameData_222ff88;
 extern int game_script_hub_talk_g_choice_menu_result;
 int GameRoutine_1a09cf0(__int64, __int64, unsigned __int64);
 int GameRoutine_1a09d30(const char*, const char*);
+// fd9d20 returns the whole x0 of its last compare.
+__int64 GameRoutine_1a09d30_x0(const char*,
+                               const char*) __asm__("GameRoutine_1a09d30");
 int __cxa_guard_acquire(__int64);
 unsigned __int64 GameRoutine_1a09c70(const char*);
 void BasicMenuCursor_16e0c00(_QWORD*, __int64);
@@ -2446,7 +2449,7 @@ __int64 game_fd9d20(__int64 a1, __int64* a2, __int64 a3)
               if (GameRoutine_1a09d30(v7, "Die") == 0) {
                 return GameRoutine_fdc660(a1, a2);
               }
-              result = GameRoutine_1a09d30(v7, "Sar");
+              result = GameRoutine_1a09d30_x0(v7, "Sar");
               if ((_DWORD)result == 0) {
                 return SpecialSeqProcs_fdc8b0(a1, a2);
               }

@@ -217,8 +217,11 @@ _QWORD* SceneCharacterBuilder_1469730(__int64 a1, __int64 a2)
   __int64 v25;
   __int64 v26;
   __int64 v27;
-  __int64* v28;
-  __int64 v29;
+  // A pointer argument keeps both of its words together.
+  struct {
+    __int64* v28;
+    __int64 v29;
+  } v28_;
   __int64 v30;
 
   *(_QWORD*)a1 = game_facility_SceneCharacterBuilder_LoadStateExec_vtable;
@@ -229,8 +232,8 @@ _QWORD* SceneCharacterBuilder_1469730(__int64 a1, __int64 a2)
   }
   v5 = *(_QWORD*)(v4 + 8);
   v30 = 0;
-  v28 = &v30;
-  result = (_QWORD*)GameRoutine_1469c40(&v28, &v28, v5);
+  v28_.v28 = &v30;
+  result = (_QWORD*)GameRoutine_1469c40(&v28_.v28, &v28_.v28, v5);
   if (v30 == 0) {
     goto LABEL_13;
   }
@@ -279,22 +282,22 @@ _QWORD* SceneCharacterBuilder_1469730(__int64 a1, __int64 a2)
 LABEL_29:
   v20 = *(_QWORD*)(a2 + 8);
   v30 = 0;
-  v28 = &v30;
-  GameRoutine_1469c40(&v28, &v28, *(_QWORD*)(v20 + 8));
+  v28_.v28 = &v30;
+  GameRoutine_1469c40(&v28_.v28, &v28_.v28, *(_QWORD*)(v20 + 8));
   v21 = *(_QWORD*)(a2 + 40);
   v22 = v30;
   v24 = *(__int64**)(v21 + 120);
   v23 = *(_QWORD*)(v21 + 128);
-  v28 = v24;
-  v29 = v23;
+  v28_.v28 = v24;
+  v28_.v29 = v23;
   if (v23 != 0) {
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v23 + 8), 1u,
                               memory_order_relaxed);
   }
-  GameRoutine_107e140(v22, &v28, a2 + 64);
-  v25 = v29;
-  if (v29 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v29 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) == 0) {
+  GameRoutine_107e140(v22, &v28_.v28, a2 + 64);
+  v25 = v28_.v29;
+  if (v28_.v29 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v28_.v29 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v25 + 16LL))(v25);
     std___1___shared_weak_count___release_weak_alt1(v25);
   }

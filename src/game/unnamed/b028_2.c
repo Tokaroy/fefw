@@ -4236,8 +4236,10 @@ unsigned __int64 GameHr_c6dc40(__int64 a1, __int64 a2)
     __int64 v226;
     unsigned __int64 v227;
     char* v228;
+    // The original keeps v229 between the string and the top local.
+    char gap280_[4];
+    int v229[1];
   } f_;
-  int v229[3];
 
   v3 = (__int64*)(a2 + 24);
   v2 = *(unsigned __int8*)(a2 + 24);
@@ -5214,9 +5216,9 @@ LABEL_237:
           }
           result = GameRoutine_aa1b50(v183, v184);
           if ((result & 1) != 0) {
-            v229[0] = 2;
+            f_.v229[0] = 2;
             GameRoutine_aa1540((void*)&f_.v201, *(_QWORD*)(*v72 + 13224), v163,
-                               v164, v183, v184, v229);
+                               v164, v183, v184, f_.v229);
             result = GameRoutine_aa1690(f_.v201, v183, v184);
             v185 = f_.v202;
             if (f_.v202 != 0 &&

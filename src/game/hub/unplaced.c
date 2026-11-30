@@ -3681,8 +3681,11 @@ __attribute__((swiftcall)) void game_hub_cdf140(PSEUDO_X8 x8_, __int64 a1,
   __int64 v30;
   __int64 v31;
   __int64 v32;
-  __int64 v33;
-  __int64 v34;
+  // A pointer argument keeps both of its words together.
+  struct {
+    __int64 v33;
+    __int64 v34;
+  } v33_;
 
   v5 = *(_QWORD*)(a1 + 32);
   v9 = (__int64*)GameData_212dc38[0];
@@ -3760,16 +3763,16 @@ __attribute__((swiftcall)) void game_hub_cdf140(PSEUDO_X8 x8_, __int64 a1,
   *(_DWORD*)(*(_QWORD*)(a1 + 32) + 48LL) = *(_DWORD*)(a2 + 28);
   *(_DWORD*)(*(_QWORD*)(a1 + 32) + 36LL) = 0;
   v26 = *(_QWORD*)(a1 + 40);
-  v33 = *(_QWORD*)(a1 + 32);
-  v34 = v26;
+  v33_.v33 = *(_QWORD*)(a1 + 32);
+  v33_.v34 = v26;
   if (v26 != 0) {
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v26 + 8), 1u,
                               memory_order_relaxed);
   }
-  game_zview_d1ff20(v23, &v33, 1);
-  v27 = v34;
-  if (v34 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v34 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) == 0) {
+  game_zview_d1ff20(v23, &v33_.v33, 1);
+  v27 = v33_.v34;
+  if (v33_.v34 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v33_.v34 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v27 + 16LL))(v27);
     std___1___shared_weak_count___release_weak(v27);
   }
@@ -3834,8 +3837,11 @@ __attribute__((swiftcall)) void game_hub_cdf420(PSEUDO_X8 x8_, __int64 a1,
   __int64 v34;
   __int64 v35;
   __int64 v36;
-  __int64 v37;
-  __int64 v38;
+  // A pointer argument keeps both of its words together.
+  struct {
+    __int64 v37;
+    __int64 v38;
+  } v37_;
 
   v11 = (__int64*)GameData_212dc38[0];
   if (*(_QWORD*)(a1 + 32) == 0) {
@@ -3903,16 +3909,16 @@ __attribute__((swiftcall)) void game_hub_cdf420(PSEUDO_X8 x8_, __int64 a1,
   *(_DWORD*)(*(_QWORD*)(a1 + 32) + 48LL) = *(_DWORD*)(a2 + 28);
   *(float*)(*(_QWORD*)(a1 + 32) + 36LL) = a4;
   v28 = *(_QWORD*)(a1 + 40);
-  v37 = *(_QWORD*)(a1 + 32);
-  v38 = v28;
+  v37_.v37 = *(_QWORD*)(a1 + 32);
+  v37_.v38 = v28;
   if (v28 != 0) {
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v28 + 8), 1u,
                               memory_order_relaxed);
   }
-  result = game_zview_d1ff20(v25, &v37, 1);
-  v30 = v38;
-  if (v38 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v38 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) == 0) {
+  result = game_zview_d1ff20(v25, &v37_.v37, 1);
+  v30 = v37_.v38;
+  if (v37_.v38 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v37_.v38 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v30 + 16LL))(v30);
     result = std___1___shared_weak_count___release_weak(v30);
   }
