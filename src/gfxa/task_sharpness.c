@@ -165,7 +165,9 @@ __int64 TaskSharpness_19a3ed0(__int64 a1, _QWORD* a2, _QWORD* a3, _QWORD* a4,
   if (v23 == 0) {
     v23 = (*(__int64 (**)(_QWORD))(*(_QWORD*)*a3 + 16LL))(*a3);
   }
-  v24 = (*(__int64 (**)(__int64))(*(_QWORD*)v23 + 32LL))(v23);
+  v24 = (*(__int64 (**)(__int64))(*(_QWORD*)v23 + 32LL))(v23),
+  v25 = COERCE_AS(__typeof__(v25),
+                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   (*(void (**)(__int64, __int64, __int64))(*(_QWORD*)v22 + 96LL))(v22, v24,
                                                                   v25);
   (*(void (**)(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD))(*(_QWORD*)*a4 + 72LL))(
@@ -192,7 +194,9 @@ __int64 TaskSharpness_19a3ed0(__int64 a1, _QWORD* a2, _QWORD* a3, _QWORD* a4,
                               *(_QWORD*)(v28 + 184));
   v29 = *a4;
   v30 = (*(__int64 (**)(_QWORD))(*(_QWORD*)*a2 + 16LL))(*a2);
-  v31 = (*(__int64 (**)(__int64))(*(_QWORD*)v30 + 40LL))(v30);
+  v31 = (*(__int64 (**)(__int64))(*(_QWORD*)v30 + 40LL))(v30),
+  v32 = COERCE_AS(__typeof__(v32),
+                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   (*(void (**)(__int64, __int64, _QWORD, __int64, _QWORD))(
       *(_QWORD*)v29 + 240LL))(v29, 3, 0, v31, v32);
   (*(void (**)(_QWORD, __int64))(*(_QWORD*)*a4 + 264LL))(*a4, 1);
