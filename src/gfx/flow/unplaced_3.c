@@ -24,7 +24,7 @@ extern __int128 GameData_1a83620;
 float exp2f(float);
 float log2f(float);
 float32x4_t task_649cd0(__int64, float32x4_t*);
-float task_649d50(__int64, float32x4_t*);
+float32x4_t task_649d50(__int64, float32x4_t*);
 unsigned __int8 gfx_flow_b5d610(_DWORD* a1, __int64 a2, __int64 a3);
 __int64 gfx_flow_b68c90(__int64 a1, __int64 a2);
 
@@ -1250,7 +1250,7 @@ unsigned __int8 gfx_flow_b5d610(_DWORD* a1, __int64 a2, __int64 a3)
     v245 = v194;
     LANES128(v195).n128_u32[3] = 0;
     v249 = v195;
-    *(float*)&v196 = task_649d50(v193, &v249),
+    v196 = COERCE_AS(__typeof__(v196), task_649d50(v193, &v249)),
     v123 = COERCE_AS(__typeof__(v123), PSEUDO_REGISTER(__n128, "v1", "=w")),
     v124 = COERCE_AS(__typeof__(v124), PSEUDO_REGISTER(__n128, "v2", "=w")),
     v125 = COERCE_AS(__typeof__(v125), PSEUDO_REGISTER(__n128, "v3", "=w")),
@@ -1265,7 +1265,13 @@ unsigned __int8 gfx_flow_b5d610(_DWORD* a1, __int64 a2, __int64 a3)
     v198 = vmulq_f32(*(float32x4_t*)(*(_QWORD*)(a3 + 32) + 80LL), v245);
     LANES128(v198).n128_u32[3] = 0;
     v249 = v198;
-    v199 = task_649d50(v197, &v249),
+    v199 = ({
+      float32x4_t r_ = task_649d50(v197, &v249);
+
+      v200 = COERCE_AS(unsigned int, vgetq_lane_f32(r_, 1));
+      v201 = COERCE_AS(unsigned int, vgetq_lane_f32(r_, 2));
+      vgetq_lane_f32(r_, 0);
+    }),
     v123 = COERCE_AS(__typeof__(v123), PSEUDO_REGISTER(__n128, "v1", "=w")),
     v124 = COERCE_AS(__typeof__(v124), PSEUDO_REGISTER(__n128, "v2", "=w")),
     v125 = COERCE_AS(__typeof__(v125), PSEUDO_REGISTER(__n128, "v3", "=w")),
