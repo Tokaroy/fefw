@@ -21,7 +21,7 @@ __int64 std___1___shared_weak_count_lock(__int64);
 __int64 ui_LayoutAccessor_FindPane(__int64*, const char*);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, const char*);
 bool LayoutAccessor_1563380(__int64*, __int64, char);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* game_util_Format(const char*, ...);
 extern _BYTE GameData_1bee1cc[80];
 extern __int64* GameData_212c878[6];
@@ -746,12 +746,15 @@ __int64 game_gmap_anonymous_168ad00(__int64 a1)
     float v51;
     float v52;
   } v50_;
-  float32x4_t v53;
-  __int64* v54;
-  __int64 v55;
-  __int64 v56;
-  __int64 v57;
-  __int64 v58;
+  // One record in the original frame, 156c240 reads all of it.
+  struct __attribute__((packed, aligned(8))) {
+    float32x4_t v53;
+    __int64* v54;
+    __int64 v55;
+    __int64 v56;
+    __int64 v57;
+    __int64 v58;
+  } v54_;
 
   v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s1", "=w"));
   if (*(_QWORD*)a1 == *(_QWORD*)(GameData_225e7a0 + 352)) {
@@ -876,35 +879,43 @@ LABEL_11:
                 }
               }
             }
-            v57 = 0;
-            v58 = 0;
-            LANES128(v53).n128_u64[0] = v24;
-            LANES128(v53).n128_u64[1] = v24;
+            v54_.v57 = 0;
+            v54_.v58 = 0;
+            LANES128(v54_.v53).n128_u64[0] = v24;
+            LANES128(v54_.v53).n128_u64[1] = v24;
             v50_.v50 = v24;
-            v54 = &v50_.v50;
-            v55 = 1;
-            v56 = 0;
-            GameRoutine_156c240(&v53),
+            v54_.v54 = &v50_.v50;
+            v54_.v55 = 1;
+            v54_.v56 = 0;
+            GameRoutine_156c240(&v54_.v53),
                 v31 = COERCE_AS(__typeof__(v31),
                                 PSEUDO_REGISTER(float, "s1", "=w"));
             v28 = *(float*)(v24 + 124);
             v29 = *(float*)(v24 + 140);
-            Pane_58dfa0((void*)((float*)&v53), v24),
+            Pane_58dfa0((void*)((float*)&v54_.v53), v24),
                 v31 = COERCE_AS(__typeof__(v31),
                                 PSEUDO_REGISTER(float, "s1", "=w"));
-            LANES128(v53).n128_f32[0] = v28 + LANES128(v53).n128_f32[0];
-            LANES128(v53).n128_f32[1] = v29 + LANES128(v53).n128_f32[1];
-            LANES128(v53).n128_f32[2] = v28 + LANES128(v53).n128_f32[2];
-            LANES128(v53).n128_f32[3] = v29 + LANES128(v53).n128_f32[3];
+            LANES128(v54_.v53).n128_f32[0] =
+                v28 + LANES128(v54_.v53).n128_f32[0];
+            LANES128(v54_.v53).n128_f32[1] =
+                v29 + LANES128(v54_.v53).n128_f32[1];
+            LANES128(v54_.v53).n128_f32[2] =
+                v28 + LANES128(v54_.v53).n128_f32[2];
+            LANES128(v54_.v53).n128_f32[3] =
+                v29 + LANES128(v54_.v53).n128_f32[3];
             v30 = Pane_58e030(v24),
             v31 =
                 COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(float, "s1", "=w"));
-            LANES128(v53).n128_f32[2] = LANES128(v53).n128_f32[2] - v30;
-            LANES128(v53).n128_f32[3] = v31 + LANES128(v53).n128_f32[3];
-            LANES128(v53).n128_f32[0] = LANES128(v53).n128_f32[0] - v30;
-            LANES128(v53).n128_f32[1] = v31 + LANES128(v53).n128_f32[1];
-            v32 = LANES128(v53).n128_f32[2] > 0x1.e000000000000p+9f;
-            v33 = LANES128(v53).n128_f32[1] > 0x1.0e00000000000p+9f;
+            LANES128(v54_.v53).n128_f32[2] =
+                LANES128(v54_.v53).n128_f32[2] - v30;
+            LANES128(v54_.v53).n128_f32[3] =
+                v31 + LANES128(v54_.v53).n128_f32[3];
+            LANES128(v54_.v53).n128_f32[0] =
+                LANES128(v54_.v53).n128_f32[0] - v30;
+            LANES128(v54_.v53).n128_f32[1] =
+                v31 + LANES128(v54_.v53).n128_f32[1];
+            v32 = LANES128(v54_.v53).n128_f32[2] > 0x1.e000000000000p+9f;
+            v33 = LANES128(v54_.v53).n128_f32[1] > 0x1.0e00000000000p+9f;
             v34 = ui_LayoutAccessor_FindPane(
                 *(__int64**)(GameData_225e7a0 + 168), "N_NonOverlapAreas"),
             v31 =
@@ -920,17 +931,19 @@ LABEL_11:
                                     PSEUDO_REGISTER(float, "s1", "=w"));
                 v39 = v38 + v50_.v52;
                 v40 = v37 + *(float*)&v50_.v50;
-                v42 = LANES128(v53).n128_f32[0] > (float)(v37 + v50_.v51) ||
-                      LANES128(v53).n128_f32[2] < v40 ||
-                      LANES128(v53).n128_f32[1] < v39;
-                if (!v42 && LANES128(v53).n128_f32[3] <=
+                v42 =
+                    LANES128(v54_.v53).n128_f32[0] > (float)(v37 + v50_.v51) ||
+                    LANES128(v54_.v53).n128_f32[2] < v40 ||
+                    LANES128(v54_.v53).n128_f32[1] < v39;
+                if (!v42 && LANES128(v54_.v53).n128_f32[3] <=
                                 (float)(v38 + *((float*)&v50_.v50 + 1))) {
-                  v44 = LANES128(v53).n128_f32[3] <
+                  v44 = LANES128(v54_.v53).n128_f32[3] <
                             (float)(v38 + *((float*)&v50_.v50 + 1)) &&
-                        LANES128(v53).n128_f32[3] > v39;
+                        LANES128(v54_.v53).n128_f32[3] > v39;
                   v32 |= v44;
-                  v46 = LANES128(v53).n128_f32[0] > v40 &&
-                        LANES128(v53).n128_f32[0] < (float)(v37 + v50_.v51);
+                  v46 =
+                      LANES128(v54_.v53).n128_f32[0] > v40 &&
+                      LANES128(v54_.v53).n128_f32[0] < (float)(v37 + v50_.v51);
                   v33 |= v46;
                 }
                 v35 = *(_QWORD*)(v35 + 8);
@@ -939,12 +952,12 @@ LABEL_11:
             v50_.v50 = 0;
             v50_.v51 = 0x0.0p+0f;
             if ((v32 & 1) != 0) {
-              *(float*)&v50_.v50 =
-                  LANES128(v53).n128_f32[0] - LANES128(v53).n128_f32[2];
+              *(float*)&v50_.v50 = LANES128(v54_.v53).n128_f32[0] -
+                                   LANES128(v54_.v53).n128_f32[2];
             }
             if ((v33 & 1) != 0) {
-              *((float*)&v50_.v50 + 1) =
-                  LANES128(v53).n128_f32[3] - LANES128(v53).n128_f32[1];
+              *((float*)&v50_.v50 + 1) = LANES128(v54_.v53).n128_f32[3] -
+                                         LANES128(v54_.v53).n128_f32[1];
             }
             ui_LayoutAccessor_SetPaneTranslate(v21, "N_Body",
                                                (__int64)&v50_.v50),
@@ -1223,7 +1236,7 @@ void game_gmap_anonymous_172f060(__int64* a1)
       v27_.v45 = 8;
       v27_.v31 = -65529;
       v27_.v32 = -65528;
-      v23 = GameRoutine_a4dbe0(v22, v17, 0);
+      v23 = GameRoutine_a4dbe0(v22, v17, 0, &v27_.v27);
       if (v23 != nullptr) {
         v24 = (__int64)v23;
         v25 = ui_LayoutAccessor_FindTextBox(v3, "T_Txt");

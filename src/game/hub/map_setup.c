@@ -5644,7 +5644,7 @@ LABEL_230:
   v94 = COERCE_AS(__typeof__(v94),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   *(_BYTE*)(v147 + 38) = 0;
-  v271_.v271 = (_BYTE*)((*(__int64 (*)[2])0x28LL) + 1);
+  v271_.v271 = (_BYTE*)0x29LL;
   v271_.v272 = 38;
   v271_.v273 = v147;
   *(_QWORD*)(v147 + 16) = 0xE3AD82E3BB83E3B6LL;
@@ -5898,7 +5898,7 @@ LABEL_230:
   v94 = COERCE_AS(__typeof__(v94),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   *(_BYTE*)(v151 + 35) = 0;
-  v271_.v271 = (_BYTE*)((*(__int64 (*)[2])0x28LL) + 1);
+  v271_.v271 = (_BYTE*)0x29LL;
   v271_.v272 = 35;
   v271_.v273 = v151;
   *(_DWORD*)(v151 + 31) = -1551703162;
@@ -6152,7 +6152,7 @@ LABEL_230:
   v94 = COERCE_AS(__typeof__(v94),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   *(_BYTE*)(v155 + 32) = 0;
-  v271_.v271 = (_BYTE*)((*(__int64 (*)[2])0x28LL) + 1);
+  v271_.v271 = (_BYTE*)0x29LL;
   v271_.v272 = 32;
   v271_.v273 = v155;
   *(_QWORD*)v155 = 0xE95FB982E7A08BE6LL;
@@ -6405,7 +6405,7 @@ LABEL_230:
   v94 = COERCE_AS(__typeof__(v94),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   *(_BYTE*)(v159 + 38) = 0;
-  v271_.v271 = (_BYTE*)((*(__int64 (*)[2])0x28LL) + 1);
+  v271_.v271 = (_BYTE*)0x29LL;
   v271_.v272 = 38;
   v271_.v273 = v159;
   *(_QWORD*)(v159 + 16) = 0xE38883E3BB83E3B6LL;
@@ -6659,7 +6659,7 @@ LABEL_230:
   v94 = COERCE_AS(__typeof__(v94),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   *(_BYTE*)(v163 + 38) = 0;
-  v271_.v271 = (_BYTE*)((*(__int64 (*)[2])0x28LL) + 1);
+  v271_.v271 = (_BYTE*)0x29LL;
   v271_.v272 = 38;
   v271_.v273 = v163;
   *(_QWORD*)(v163 + 16) = 0xE3B482E3BB83E3B6LL;
@@ -6913,7 +6913,7 @@ LABEL_230:
   v94 = COERCE_AS(__typeof__(v94),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   *(_BYTE*)(v167 + 38) = 0;
-  v271_.v271 = (_BYTE*)((*(__int64 (*)[2])0x28LL) + 1);
+  v271_.v271 = (_BYTE*)0x29LL;
   v271_.v272 = 38;
   v271_.v273 = v167;
   *(_QWORD*)(v167 + 16) = 0xE3A282E3BB83E3B8LL;
@@ -7167,7 +7167,7 @@ LABEL_230:
   v94 = COERCE_AS(__typeof__(v94),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   *(_BYTE*)(v171 + 35) = 0;
-  v271_.v271 = (_BYTE*)((*(__int64 (*)[2])0x28LL) + 1);
+  v271_.v271 = (_BYTE*)0x29LL;
   v271_.v272 = 35;
   v271_.v273 = v171;
   *(_DWORD*)(v171 + 31) = -1417419894;
@@ -7421,7 +7421,7 @@ LABEL_230:
   v94 = COERCE_AS(__typeof__(v94),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   *(_BYTE*)(v175 + 35) = 0;
-  v271_.v271 = (_BYTE*)((*(__int64 (*)[2])0x28LL) + 1);
+  v271_.v271 = (_BYTE*)0x29LL;
   v271_.v272 = 35;
   v271_.v273 = v175;
   *(_DWORD*)(v175 + 31) = -1182604375;

@@ -805,7 +805,7 @@ void game_map_history_1227820(__int64 a1)
             break;
           }
           v45 = *(_QWORD*)((char*)((char*)0x20LL) + (_QWORD)v10);
-          v267_.v267 = (*(__int64 (*)[2])0x28LL) + 8;
+          v267_.v267 = (__int64*)0x30LL;
           if (v45 == 0) {
             goto LABEL_351;
           }

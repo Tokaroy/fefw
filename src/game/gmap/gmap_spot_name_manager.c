@@ -319,9 +319,11 @@ void game_gmap_GmapSpotNameManager_Update(__int64 a1, int* a2)
     float v110;
     float v111;
   } v109_;
+  // After LABEL_69 the slot holds 100 entries of 32 bytes.
   struct {
     _QWORD v112[4];
     _QWORD* v113;
+    char gap28_[3160];
   } v112_;
   __int64* v114;
 
@@ -603,7 +605,8 @@ LABEL_60:
 LABEL_69:
   memset_alt1((__int64)v112_.v112, 0, 0xC80u),
       v29 = COERCE_AS(__typeof__(v29), PSEUDO_REGISTER(float, "s0", "=w"));
-  v39 = 0x1FFFFFFFFFFFFE70LL;
+  // IDA printed -400 with its top 3 bits lost.
+  v39 = -400;
   do {
     v40 = &v112_.v112[v39];
     v39 += 80;

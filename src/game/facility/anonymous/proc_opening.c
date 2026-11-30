@@ -341,7 +341,7 @@ __int64 (***game_facility_anonymous_ProcOpening_StartCameraWork(
       v8 = fw_memory_HeapManager_Allocate(
           *(_QWORD*)fw_memory_g_heap_manager_ptr, 40, 16, 0);
       *(_BYTE*)(v8 + 39) = 0;
-      v17 = (__int64 (**)())((*(__int64 (*)[2])0x28LL) + 1);
+      v17 = (__int64 (**)())0x29LL;
       v18 = 39;
       v19 = v8;
       v9 = v7[3];

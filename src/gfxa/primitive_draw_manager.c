@@ -4008,7 +4008,9 @@ __int64 PrimitiveDrawManager_1995760(__int64 a1, _QWORD* a2, int a3)
         (__int64)(unsigned long long)r_;
       });
       v155 = v155 & 0xFFFFFFFF00000000LL | v31;
-      (*(void (**)(_QWORD, __int64))(*(_QWORD*)*v5 + 192LL))(*v5, v30),
+      // SetIndexBuffer takes the index type in w2.
+      (*(void (**)(_QWORD, __int64, __int64))(*(_QWORD*)*v5 + 192LL))(*v5, v30,
+                                                                      v155),
           v16 = COERCE_AS(__typeof__(v16),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v31 = COERCE_AS(__typeof__(v31),

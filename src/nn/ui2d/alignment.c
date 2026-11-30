@@ -5,7 +5,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_56ba40(_QWORD, _QWORD);
-__int64 GameRoutine_56c520(_QWORD, _QWORD);
+bool Alignment_56c520(float32x4_t* a1, __int64 a2);
 __int64 GameRoutine_58c830(__int64);
 __int64 GameRoutine_58c910(__int64, __int64, __int64);
 __int64 GameRoutine_58d880(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
@@ -1121,7 +1121,7 @@ __int64 Alignment_56c260(__int64 result)
     v33_.v34 = 0;
     v33_.v35 = 0;
     v33_.v33 = 0;
-    result = GameRoutine_56c520(v8 - 8, &v33_.v33);
+    result = Alignment_56c520(v8 - 8, &v33_.v33);
     if ((result & 1) == 0) {
       goto LABEL_15;
     }
@@ -1289,7 +1289,7 @@ __int64 Alignment_56cbc0(__int64 result)
       v25_.v26 = 0;
       v25_.v27 = 0;
       v25_.v25 = 0;
-      result = GameRoutine_56c520(v16 - 1, (__int64)&v25_.v25);
+      result = Alignment_56c520(v16 - 1, (__int64)&v25_.v25);
       if ((result & 1) != 0) {
         break;
       }
@@ -3639,6 +3639,596 @@ LABEL_116:
         v66 = COERCE_AS(__typeof__(v66), PSEUDO_REGISTER(__n128, "v1", "=w")),
         v67 = COERCE_AS(__typeof__(v67), PSEUDO_REGISTER(__n128, "v2", "=w"));
   }
+}
+
+bool Alignment_56c520(float32x4_t* a1, __int64 a2)
+{
+  __int64 result;
+  float* v5;
+  __int64* v6;
+  unsigned __int32 v8;
+  unsigned __int8 v9;
+  unsigned __int8 explicit;
+  __int64* v11;
+  __int64* v12;
+  unsigned __int8 v14;
+  float32x4_t v15;
+  float32x4_t v16;
+  float32x4_t* v17;
+  __int128 v18;
+  float v19;
+  float v20;
+  float v21;
+  float v22;
+  float32x4_t* v23;
+  float32x4_t v24;
+  float32x4_t v25;
+  __int128 v26;
+  float v27;
+  float v28;
+  float v29;
+  float v30;
+  bool v31;
+  unsigned __int8 v32;
+  __int64* v33;
+  __int64* v34;
+  unsigned __int64 v36;
+  float v37;
+  __attribute__((swiftcall)) void (*v38)(PSEUDO_X8, float32x4_t*);
+  float v39;
+  float v40;
+  unsigned int v41;
+  int v42;
+  int v43;
+  float v44;
+  float v45;
+  float v46;
+  float v47;
+  float v48;
+  float v49;
+  float v50;
+  float v51;
+  unsigned int v52;
+  float v53;
+  float v54;
+  float v55;
+  int v56;
+  float32x4_t v57;
+  float32x4_t v58;
+  float32x4_t v59;
+  float32x4_t v60;
+  float32x2_t v61;
+  float v62;
+  int32x4_t v63;
+  float32x4_t v64;
+  int32x4_t v65;
+  float32x4_t v66;
+  float32x4_t v67;
+  int32x4_t v68;
+  int32x4_t v69;
+  int32x4_t v70;
+  int32x4_t v71;
+  int32x4_t v72;
+  float32x4_t v73;
+  float32x4_t v74;
+  float32x4_t v75;
+  float32x4_t v76;
+  float32x4_t v77;
+  float32x4_t v78;
+  float32x4_t v79;
+  float32x4_t v80;
+  float32x4_t v81;
+  float32x4_t v82;
+  float v83;
+  float32x4_t v84;
+  float32x4_t v85;
+  float32x4_t v86;
+  float v87;
+  float32x4_t v88;
+  unsigned int v89;
+  int v90;
+  float v91;
+  float v92;
+  float v93;
+  int v94;
+  float32x4_t v95;
+  int32x4_t v96;
+  int32x4_t v97;
+  int32x4_t v98;
+  int32x4_t v99;
+  float v100;
+  float v101;
+  unsigned __int32 v102;
+  float v103;
+  struct {
+    float32x4_t v104;
+    float32x4_t v105;
+    __int128 v106;
+  } v104_;
+  struct {
+    float v107;
+    float v108;
+  } v107_;
+
+  v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w")),
+  v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
+  v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v2", "=w")),
+  v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(__n128, "v2", "=w")),
+  v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(__n128, "v1", "=w"));
+  if (Pane_590310_alt2((__int64)a1)) {
+    return 0;
+  }
+  v5 = (float*)LANES128(a1[1]).n128_u64[1];
+  if ((atomic_load_explicit((atomic_uchar* volatile)GameData_21318e0,
+                            memory_order_acquire) &
+       1) == 0 &&
+      __cxa_guard_acquire_alt1((__int64)GameData_21318e0) != 0) {
+    *GameData_21318d8 = (__int64)nn_ui2d_Pane_GetRuntimeTypeInfoStatic(),
+    v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w")),
+    v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
+    v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v2", "=w")),
+    v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(__n128, "v2", "=w")),
+    v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(__n128, "v1", "=w"));
+    __cxa_guard_release_alt1((__int64)GameData_21318e0),
+        v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w")),
+        v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
+        v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v2", "=w")),
+        v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(__n128, "v2", "=w")),
+        v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(__n128, "v1", "=w"));
+  }
+  if (v5 == nullptr) {
+    goto LABEL_12;
+  }
+  v6 = (__int64*)(*(__int64 (**)(float*))(*(_QWORD*)v5 + 16LL))(v5),
+  v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w")),
+  v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
+  v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v2", "=w")),
+  v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(__n128, "v2", "=w")),
+  v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(__n128, "v1", "=w"));
+  if (v6 != GameData_21318d8) {
+    do {
+      v6 = (__int64*)*v6;
+    } while (v6 != GameData_21318d8 & v6 != nullptr);
+    if (v6 == nullptr) {
+    LABEL_12:
+      v5 = nullptr;
+    }
+  }
+  *(_QWORD*)(a2 + 16) = a1;
+  v8 = LANES128(a1[5]).n128_u32[1];
+  *(_QWORD*)(a2 + 4) = 0;
+  *(_DWORD*)a2 = v8;
+  v9 = LANES128(a1[5]).n128_u8[8];
+  explicit = atomic_load_explicit((atomic_uchar* volatile)GameData_212dfd0,
+                                  memory_order_acquire);
+  v11 = GameData_212dfc8;
+  if ((explicit & 1) == 0 &&
+      __cxa_guard_acquire_alt1((__int64)GameData_212dfd0) != 0) {
+    *v11 = (__int64)nn_ui2d_Pane_GetRuntimeTypeInfoStatic(),
+    v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w")),
+    v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
+    v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v2", "=w")),
+    v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(__n128, "v2", "=w")),
+    v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(__n128, "v1", "=w"));
+    __cxa_guard_release_alt1((__int64)GameData_212dfd0),
+        v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w")),
+        v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
+        v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v2", "=w")),
+        v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(__n128, "v2", "=w")),
+        v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(__n128, "v1", "=w"));
+  }
+  v12 = (__int64*)(*(__int64 (**)(float32x4_t*))(LANES128(*(a1)).n128_u64[0] +
+                                                 16))(a1),
+  v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w")),
+  v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
+  v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v2", "=w")),
+  v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(__n128, "v2", "=w")),
+  v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(__n128, "v1", "=w"));
+  if (v12 != v11) {
+    do {
+      v12 = (__int64*)*v12;
+    } while (v12 != v11 & v12 != nullptr);
+    if (v12 == nullptr) {
+      if (Pane_5903d0((__int64)a1)) {
+        v23 = (float32x4_t*)LANES128(a1[2]).n128_u64[1];
+        if (v23 != &a1[2]) {
+          v14 = LANES128(a1[5]).n128_u8[8];
+          v107_.v107 = 0x1.fffffe0000000p+127f;
+          v107_.v108 = -0x1.fffffe0000000p+127f;
+          v24 = nn_ui2d_56d270(a1),
+          v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w")),
+          v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
+          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v2", "=w")),
+          v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(__n128, "v2", "=w")),
+          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(__n128, "v1", "=w"));
+          v103 = LANES128(v25).n128_f32[3];
+          v104_.v104 = v24;
+          v104_.v105 = v25;
+          v104_.v106 = v26;
+          do {
+            Alignment_56dd00((float32x4_t*)((char*)v23 - 8), &v107_.v108,
+                             &v107_.v107, &v104_.v104),
+                v16 = COERCE_AS(__typeof__(v16),
+                                PSEUDO_REGISTER(__n128, "v1", "=w")),
+                v18 = COERCE_AS(__typeof__(v18),
+                                PSEUDO_REGISTER(__n128, "v2", "=w")),
+                v26 = COERCE_AS(__typeof__(v26),
+                                PSEUDO_REGISTER(__n128, "v2", "=w")),
+                v96 = COERCE_AS(__typeof__(v96),
+                                PSEUDO_REGISTER(__n128, "v2", "=w")),
+                v98 = COERCE_AS(__typeof__(v98),
+                                PSEUDO_REGISTER(__n128, "v1", "=w"));
+            v23 = (float32x4_t*)LANES128(*(v23)).n128_u64[1];
+          } while (v23 != &a1[2]);
+          v20 = v107_.v107;
+          v19 = v107_.v108;
+          if (v107_.v108 < v107_.v107) {
+            goto LABEL_25;
+          }
+          v21 = v103;
+        LABEL_32:
+          v27 = v19 - v21;
+          v28 = v20 - v21;
+          v29 = v27 - v28;
+          v30 = (float)(v27 + v28) * 0x1.0000000000000p-1f;
+          *(float*)a2 = v29;
+          v31 = v29 == 0x0.0p+0f | (v14 & 1) == 0;
+          *(float*)(a2 + 8) = v30;
+          if (!v31) {
+            goto LABEL_92;
+          }
+          goto LABEL_37;
+        }
+      }
+      v32 = atomic_load_explicit((atomic_uchar* volatile)GameData_2130ea8,
+                                 memory_order_acquire);
+      v33 = GameData_2130ea0;
+      if ((v32 & 1) == 0 &&
+          __cxa_guard_acquire_alt1((__int64)GameData_2130ea8) != 0) {
+        *v33 = (__int64)nn_ui2d_Pane_GetRuntimeTypeInfoStatic(),
+        v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w")),
+        v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
+        v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v2", "=w")),
+        v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(__n128, "v2", "=w")),
+        v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(__n128, "v1", "=w"));
+        __cxa_guard_release_alt1((__int64)GameData_2130ea8),
+            v16 =
+                COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w")),
+            v18 =
+                COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
+            v26 =
+                COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v2", "=w")),
+            v96 =
+                COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(__n128, "v2", "=w")),
+            v98 =
+                COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(__n128, "v1", "=w"));
+      }
+      v34 = (__int64*)(*(__int64 (**)(float32x4_t*))(
+          LANES128(*(a1)).n128_u64[0] + 16))(a1),
+      v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w")),
+      v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
+      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v2", "=w")),
+      v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(__n128, "v2", "=w")),
+      v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(__n128, "v1", "=w"));
+      if (v34 != v33) {
+        do {
+          v34 = (__int64*)*v34;
+        } while (v34 != v33 & v34 != nullptr);
+        if (v34 == nullptr) {
+          v51 = LANES128(a1[5]).n128_f32[0];
+          v52 = LANES128(a1[5]).n128_u8[11];
+          v53 = 0x0.0p+0f;
+          v54 = 0x0.0p+0f;
+          if ((v52 & 3) != 1) {
+            if ((v52 & 3) == 2) {
+              v54 = -v51;
+            }
+            else {
+              v54 = v51 * -0x1.0000000000000p-1f;
+            }
+          }
+          v55 = LANES128(a1[5]).n128_f32[1];
+          v56 = (v52 >> 2) & 3;
+          if (v56 != 1) {
+            v53 = LANES128(a1[5]).n128_f32[1];
+            if (v56 != 2) {
+              v53 = v55 * 0x1.0000000000000p-1f;
+            }
+          }
+          v57 = nn_ui2d_56d270(a1),
+          v64 = COERCE_AS(__typeof__(v64), PSEUDO_REGISTER(__n128, "v1", "=w")),
+          v67 = COERCE_AS(__typeof__(v67), PSEUDO_REGISTER(__n128, "v2", "=w")),
+          v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w")),
+          v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
+          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v2", "=w")),
+          v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(__n128, "v2", "=w")),
+          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(__n128, "v1", "=w"));
+          LANES128(v58).n128_u32[0] = 0;
+          LANES128(v59).n128_u64[0] = 0;
+          LANES128(v59).n128_u32[2] = 0;
+          LANES128(v60).n128_u64[0] =
+              COERCE_UNSIGNED_INT(0x1.0000000000000p+0f);
+          LANES128(v58).n128_u32[1] =
+              COERCE_UNSIGNED_INT((float)(0x1.0000000000000p+0f));
+          PSEUDO_LOW_LANE64(v61, n64_f32, v55 * 0x1.0000000000000p-1f);
+          LANES128(v59).n128_u32[3] = LANES128(v57).n128_u32[3];
+          LANES128(v60).n128_u32[2] = 0;
+          LANES128(v58).n128_u32[2] = 0;
+          LANES128(v60).n128_f32[3] =
+              (float)(PSEUDO_UNFUSED(v51 * 0x1.0000000000000p-1f)) + v54;
+          LANES128(v58).n128_f32[3] =
+              v53 - (float)(PSEUDO_UNFUSED(v55 * 0x1.0000000000000p-1f));
+          v62 = 0x0.0p+0f;
+          v63 = vaddq_f32(
+              v59,
+              vmlaq_laneq_f32(
+                  vmlaq_lane_f32(
+                      vmulq_n_f32(v60, LANES128(v57).n128_f32[0]), v58,
+                      COERCE_AS(float32x2_t, LANES128(v57).n128_u64[0]), 1),
+                  COERCE_AS(float32x4_t, GameData_1a83090), v57, 2));
+          LANES128(v59).n128_u64[0] = 0;
+          LANES128(v59).n128_u32[2] = 0;
+          LANES128(v59).n128_u32[3] = LANES128(v64).n128_u32[3];
+          v65 = vaddq_f32(
+              v59,
+              vmlaq_laneq_f32(
+                  vmlaq_lane_f32(
+                      vmulq_n_f32(v60, LANES128(v64).n128_f32[0]), v58,
+                      COERCE_AS(float32x2_t, LANES128(v64).n128_u64[0]), 1),
+                  COERCE_AS(float32x4_t, GameData_1a83090), v64, 2));
+          LANES128(v66).n128_u64[0] = 0;
+          LANES128(v66).n128_u32[2] = 0;
+          LANES128(v66).n128_u32[3] = LANES128(v67).n128_u32[3];
+          v68 = vaddq_f32(
+              v66,
+              vmlaq_laneq_f32(
+                  vmlaq_lane_f32(
+                      vmulq_n_f32(v60, LANES128(v67).n128_f32[0]), v58,
+                      COERCE_AS(float32x2_t, LANES128(v67).n128_u64[0]), 1),
+                  COERCE_AS(float32x4_t, GameData_1a83090), v67, 2));
+          v69 = vzip1q_s32(v63, v68);
+          v70 = vzip2q_s32(v63, v68);
+          v71 = vzip1q_s32(v65, COERCE_AS(int32x4_t, 0));
+          v72 = vzip2q_s32(v65, COERCE_AS(int32x4_t, 0));
+          v73 = vzip1q_s32(v69, v71);
+          v74 = vzip2q_s32(v69, v71);
+          v75 = vzip1q_s32(v70, v72);
+          v76 = vzip2q_s32(v70, v72);
+          v77 = vmulq_n_f32(v73, -(float)(v51 * 0x1.0000000000000p-1f));
+          v78 = vmulq_n_f32(v73, v51 * 0x1.0000000000000p-1f);
+          v79 = vmlsq_lane_f32(v78, v74, v61, 0);
+          v80 = vmlsq_lane_f32(v77, v74, v61, 0);
+          v81 = vmlaq_n_f32(v77, v74, v55 * 0x1.0000000000000p-1f);
+          v82 = vmlaq_n_f32(v78, v74, v55 * 0x1.0000000000000p-1f);
+          v83 = -0x1.fffffe0000000p+127f;
+          v84 = vaddq_f32(v76, vmlaq_f32(v79, COERCE_AS(float32x4_t, 0), v75));
+          v85 = vaddq_f32(v76, vmlaq_f32(v81, COERCE_AS(float32x4_t, 0), v75));
+          v86 = vaddq_f32(v76, vmlaq_f32(v82, COERCE_AS(float32x4_t, 0), v75));
+          v88 = vaddq_f32(v76, vmlaq_f32(v80, COERCE_AS(float32x4_t, 0), v75));
+          v87 = LANES128(v85).n128_f32[1];
+          LANES128(v88).n128_u32[0] = LANES128(v88).n128_u32[1];
+          if (!(LANES128(v85).n128_f32[1] < -0x1.fffffe0000000p+127f)) {
+            v83 = LANES128(v85).n128_f32[1];
+          }
+          if (LANES128(v85).n128_f32[1] > 0x1.fffffe0000000p+127f) {
+            v87 = 0x1.fffffe0000000p+127f;
+          }
+          if (!(LANES128(v86).n128_f32[1] < v83)) {
+            v83 = LANES128(v86).n128_f32[1];
+          }
+          if (!(v87 < LANES128(v86).n128_f32[1])) {
+            v87 = LANES128(v86).n128_f32[1];
+          }
+          if (!(LANES128(v84).n128_f32[1] < v83)) {
+            v83 = LANES128(v84).n128_f32[1];
+          }
+          if (!(v87 < LANES128(v84).n128_f32[1])) {
+            v87 = LANES128(v84).n128_f32[1];
+          }
+          if (!(LANES128(v88).n128_f32[1] < v83)) {
+            v83 = LANES128(v88).n128_f32[1];
+          }
+          if (v87 < LANES128(v88).n128_f32[1]) {
+            LANES128(v88).n128_f32[0] = v87;
+          }
+          *(float*)a2 = v83 - LANES128(v88).n128_f32[0];
+          v89 = LANES128(a1[5]).n128_u8[11];
+          v90 = v89 & 3;
+          if ((v89 & 3) != 0) {
+            v91 = LANES128(a1[5]).n128_f32[0];
+            if (v90 == 1) {
+            LABEL_86:
+              v92 = LANES128(a1[5]).n128_f32[1];
+              v22 = 0x0.0p+0f;
+              v93 = 0x0.0p+0f;
+              v94 = (v89 >> 2) & 3;
+              if (v94 != 1) {
+                v93 = LANES128(a1[5]).n128_f32[1];
+                if (v94 != 2) {
+                  v93 = v92 * 0x1.0000000000000p-1f;
+                }
+              }
+              v100 = v62 + (float)(v91 * 0x1.0000000000000p-1f);
+              v101 = v93 - (float)(v92 * 0x1.0000000000000p-1f);
+              v95 = nn_ui2d_56d270(a1),
+              v16 = COERCE_AS(__typeof__(v16),
+                              PSEUDO_REGISTER(__n128, "v1", "=w")),
+              v18 = COERCE_AS(__typeof__(v18),
+                              PSEUDO_REGISTER(__n128, "v2", "=w")),
+              v26 = COERCE_AS(__typeof__(v26),
+                              PSEUDO_REGISTER(__n128, "v2", "=w")),
+              v96 = COERCE_AS(__typeof__(v96),
+                              PSEUDO_REGISTER(__n128, "v2", "=w")),
+              v98 = COERCE_AS(__typeof__(v98),
+                              PSEUDO_REGISTER(__n128, "v1", "=w"));
+              v97 = vzip1q_s32(v95, v96);
+              v99 = vzip1q_s32(v98, COERCE_AS(int32x4_t, 0));
+              *(float*)(a2 + 8) =
+                  *(float*)(a2 + 8) +
+                  (float)(LANES128_OF(
+                              vmlaq_f32(
+                                  vmlaq_n_f32(
+                                      vmulq_n_f32(vzip1q_s32(v97, v99), v100),
+                                      vzip2q_s32(v97, v99), v101),
+                                  COERCE_AS(float32x4_t, 0),
+                                  vzip1q_s32(
+                                      vzip2q_s32(v95, v96),
+                                      vzip2q_s32(v98,
+                                                 COERCE_AS(int32x4_t, 0)))))
+                              .n128_f32[1] +
+                          0x0.0p+0f);
+              if ((v9 & 1) != 0) {
+                goto LABEL_92;
+              }
+              goto LABEL_90;
+            }
+            if (v90 == 2) {
+              v62 = -v91;
+              goto LABEL_86;
+            }
+          }
+          else {
+            if ((v89 & 0xC) == 0) {
+              if ((v9 & 1) != 0) {
+              LABEL_92:
+                if (Pane_590370((__int64)a1)) {
+                  v22 = Pane_590430(*(_QWORD*)(a2 + 16)),
+                  v16 = COERCE_AS(__typeof__(v16),
+                                  PSEUDO_REGISTER(__n128, "v1", "=w")),
+                  v18 = COERCE_AS(__typeof__(v18),
+                                  PSEUDO_REGISTER(__n128, "v2", "=w")),
+                  v26 = COERCE_AS(__typeof__(v26),
+                                  PSEUDO_REGISTER(__n128, "v2", "=w")),
+                  v96 = COERCE_AS(__typeof__(v96),
+                                  PSEUDO_REGISTER(__n128, "v2", "=w")),
+                  v98 = COERCE_AS(__typeof__(v98),
+                                  PSEUDO_REGISTER(__n128, "v1", "=w"));
+                }
+                else {
+                  v22 = v5[54];
+                }
+                result = 1;
+                goto LABEL_96;
+              }
+            LABEL_37:
+              result = 0;
+              v22 = 0x0.0p+0f;
+              goto LABEL_96;
+            }
+            v91 = LANES128(a1[5]).n128_f32[0];
+          }
+          v62 = v91 * -0x1.0000000000000p-1f;
+          goto LABEL_86;
+        }
+      }
+      v36 = LANES128(*(a1)).n128_u64[0];
+      v104_.v104 = (__typeof__(v104_.v104)){0};
+      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, float32x4_t*))(
+          v36 + 360))((void*)(&v104_.v104), a1),
+          v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w")),
+          v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
+          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v2", "=w")),
+          v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(__n128, "v2", "=w")),
+          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(__n128, "v1", "=w"));
+      v37 = LANES128(v104_.v104).n128_f32[2] - LANES128(v104_.v104).n128_f32[0];
+      v38 = *(__attribute__((swiftcall)) void (**)(PSEUDO_X8, float32x4_t*))(
+          LANES128(*(a1)).n128_u64[0] + 360),
+      v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w")),
+      v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
+      v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v2", "=w")),
+      v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(__n128, "v2", "=w")),
+      v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(__n128, "v1", "=w"));
+      v104_.v104 = (__typeof__(v104_.v104)){0};
+      v38(&v104_.v104, a1),
+          v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w")),
+          v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
+          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v2", "=w")),
+          v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(__n128, "v2", "=w")),
+          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(__n128, "v1", "=w"));
+      v39 = LANES128(v104_.v104).n128_f32[1];
+      v40 = LANES128(v104_.v104).n128_f32[3];
+      v41 = LANES128(a1[5]).n128_u8[11];
+      v22 = 0x0.0p+0f;
+      v104_.v104 = (__typeof__(v104_.v104)){0};
+      v42 = v41 & 3;
+      v43 = (v41 >> 2) & 3;
+      v44 = v39 - v40;
+      v45 = LANES128(a1[5]).n128_f32[0];
+      v46 = LANES128(a1[5]).n128_f32[1];
+      v47 = v45 * -0x1.0000000000000p-1f;
+      if (v42 == 2) {
+        v47 = -v45;
+      }
+      v48 = v46 * 0x1.0000000000000p-1f;
+      if (v42 == 1) {
+        v47 = 0x0.0p+0f;
+      }
+      if (v43 == 2) {
+        v48 = LANES128(a1[5]).n128_f32[1];
+      }
+      if (v43 == 1) {
+        v48 = 0x0.0p+0f;
+      }
+      Alignment_56ce20((__int64)&v104_.v104, a1, v45, v46, v47, v48, v37, v44),
+          v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w")),
+          v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
+          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v2", "=w")),
+          v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(__n128, "v2", "=w")),
+          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(__n128, "v1", "=w"));
+      v49 = LANES128(v104_.v104).n128_f32[1];
+      v50 = LANES128(v104_.v104).n128_f32[1] - LANES128(v104_.v104).n128_f32[3];
+      *(float*)a2 =
+          LANES128(v104_.v104).n128_f32[1] - LANES128(v104_.v104).n128_f32[3];
+      *(float*)(a2 + 8) =
+          -(float)((float)(PSEUDO_UNFUSED(v50 * 0x1.0000000000000p-1f)) -
+                   (float)(v49 - LANES128(a1[3]).n128_f32[1]));
+      if ((v9 & 1) != 0) {
+        goto LABEL_92;
+      }
+    LABEL_90:
+      result = 0;
+      goto LABEL_96;
+    }
+  }
+  v14 = LANES128(a1[5]).n128_u8[8];
+  v107_.v107 = 0x1.fffffe0000000p+127f;
+  v107_.v108 = -0x1.fffffe0000000p+127f;
+  v15 = nn_ui2d_56d270(a1),
+  v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w")),
+  v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
+  v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v2", "=w")),
+  v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(__n128, "v2", "=w")),
+  v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(__n128, "v1", "=w"));
+  v17 = (float32x4_t*)LANES128(a1[2]).n128_u64[1];
+  v104_.v104 = v15;
+  v104_.v105 = v16;
+  v104_.v106 = v18;
+  if (v17 != &a1[2]) {
+    v102 = LANES128(v16).n128_u32[3];
+    do {
+      Alignment_56dd00((float32x4_t*)((char*)v17 - 8), &v107_.v108, &v107_.v107,
+                       &v104_.v104),
+          v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w")),
+          v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
+          v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v2", "=w")),
+          v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(__n128, "v2", "=w")),
+          v98 = COERCE_AS(__typeof__(v98), PSEUDO_REGISTER(__n128, "v1", "=w"));
+      v17 = (float32x4_t*)LANES128(*(v17)).n128_u64[1];
+    } while (v17 != &a1[2]);
+    v20 = v107_.v107;
+    v19 = v107_.v108;
+    v21 = *(float*)&v102;
+    if (v107_.v108 >= v107_.v107) {
+      goto LABEL_32;
+    }
+  }
+LABEL_25:
+  result = 0;
+  *(_DWORD*)a2 = 0;
+  v22 = 0x0.0p+0f;
+LABEL_96:
+  *(float*)(a2 + 4) = v22;
+  return result;
 }
 
 #pragma GCC visibility pop

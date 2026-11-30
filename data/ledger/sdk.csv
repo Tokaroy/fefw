@@ -27002,7 +27002,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 677ff0,88,verified,src/nn/unplaced_4.c,nn_677ff0
 678050,92,verified,src/nn/unplaced_4.c,nn_678050
 6780b0,84,verified,src/nn/unplaced_4.c,nn_6780b0
-678ac0,420,verified,src/nn/unplaced_4.c,nn_678ac0
+678ac0,556,verified,src/nn/unplaced_4.c,nn_678ac0
 678d00,916,verified,src/nn/unnamed/s004_0.c,SdkHr_678d00
 6790b0,1024,verified,src/nn/unplaced_4.c,nn_6790b0
 6794b0,516,verified,src/nn/unplaced_4.c,nn_6794b0

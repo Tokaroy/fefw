@@ -2287,12 +2287,11 @@ __int64 game_1650cc0(__int64 a1, __int64 a2)
   __int64 v46;
   unsigned __int64 v47;
   const char* v48;
+  // One record in the original frame, 156c240 reads all of it.
   struct {
     float32x4_t v50;
     unsigned __int64 v51;
     unsigned __int64 v52;
-  } v50_;
-  struct {
     unsigned __int64 v53;
     __int64 v54;
     __int64 v55;
@@ -2329,7 +2328,7 @@ __int64 game_1650cc0(__int64 a1, __int64 a2)
         v24 = v23;
         v25 = (_QWORD*)ui_LayoutAccessor_FindTextBox(v6, "T_Txt");
         if (v25 != nullptr) {
-          GameRoutine_190a0c0((float*)&v50_.v50, (__int64)v68, &v67, v25,
+          GameRoutine_190a0c0((float*)&v53_.v50, (__int64)v68, &v67, v25,
                               v25[27]);
           v26 = v68[0];
           v27 = v68[1];
@@ -2348,7 +2347,7 @@ __int64 game_1650cc0(__int64 a1, __int64 a2)
         v30 = v29;
         v31 = (_QWORD*)ui_LayoutAccessor_FindTextBox(v6, "T_Num");
         if (v31 != nullptr) {
-          GameRoutine_190a0c0((float*)&v50_.v50, (__int64)v68, &v67, v31,
+          GameRoutine_190a0c0((float*)&v53_.v50, (__int64)v68, &v67, v31,
                               v31[27]);
           v32 = v68[0];
           v33 = v68[1];
@@ -2401,12 +2400,12 @@ __int64 game_1650cc0(__int64 a1, __int64 a2)
       }
       v53_.v54 = 0;
       v53_.v55 = 0;
-      v50_.v52 = 0;
+      v53_.v52 = 0;
       v53_.v53 = 0;
-      v50_.v51 = 0;
+      v53_.v51 = 0;
       v47 = ui_LayoutAccessor_FindPane(v6, "Bg");
-      LANES128(v50_.v50).n128_u64[0] = v47;
-      LANES128(v50_.v50).n128_u64[1] = ui_LayoutAccessor_FindPane(v6, "A_Txt");
+      LANES128(v53_.v50).n128_u64[0] = v47;
+      LANES128(v53_.v50).n128_u64[1] = ui_LayoutAccessor_FindPane(v6, "A_Txt");
       BYTE1(v53_.v55) = 1;
       if (v47 != 0) {
         v48 = Pane_58fac0(v47, "Margin_Width");
@@ -2414,7 +2413,7 @@ __int64 game_1650cc0(__int64 a1, __int64 a2)
           *(float*)&v53_.v53 = (float)*(int*)&v48[*((unsigned int*)v48 + 1)];
         }
       }
-      GameRoutine_156c240(&v50_.v50);
+      GameRoutine_156c240(&v53_.v50);
       LODWORD(v6) = 0;
       goto LABEL_57;
     }
@@ -2427,13 +2426,13 @@ __int64 game_1650cc0(__int64 a1, __int64 a2)
           (v12 = game_GameModeData_instance_,
            game_GameModeData_instance_ == 0)) {
       LABEL_16:
-        LANES128(v50_.v50).n128_u64[1] = *(_QWORD*)(v9 + 72);
-        LANES128(v50_.v50).n128_u64[0] =
-            game_HashString(LANES128(v50_.v50).n128_i64[1]);
+        LANES128(v53_.v50).n128_u64[1] = *(_QWORD*)(v9 + 72);
+        LANES128(v53_.v50).n128_u64[0] =
+            game_HashString(LANES128(v53_.v50).n128_i64[1]);
         if (game_GameModeData_instance_ == 0 ||
             (v14 = game_GameVariableTable_Find(
                  *(_QWORD**)(game_GameModeData_instance_ + 48),
-                 LANES128(v50_.v50).n128_u64)) == 0 ||
+                 LANES128(v53_.v50).n128_u64)) == 0 ||
             *(_DWORD*)(v14 + 32) == 0) {
           v15 = *(unsigned __int16*)(v9 + 48);
         LABEL_21:
@@ -2462,11 +2461,11 @@ __int64 game_1650cc0(__int64 a1, __int64 a2)
           v53_.v63 = -1;
           v53_.v64 = -1;
           v53_.v65 = -1;
-          LANES128(v50_.v50).n128_u64[0] =
+          LANES128(v53_.v50).n128_u64[0] =
               (unsigned __int64)(GameData_212e348 + 2);
-          LANES128(v50_.v50).n128_u64[1] = 0xFFFF0001FFFF0000LL;
-          v50_.v51 = 0xFFFF0004FFFF0002LL;
-          v50_.v52 = 0xFFFF0006FFFF0005LL;
+          LANES128(v53_.v50).n128_u64[1] = 0xFFFF0001FFFF0000LL;
+          v53_.v51 = 0xFFFF0004FFFF0002LL;
+          v53_.v52 = 0xFFFF0006FFFF0005LL;
           v53_.v66 = 8;
           v53_.v53 = 0xFFFF0008FFFF0007LL;
           v20 = GameRoutine_a4dbe0(v19, v18, 0, &tag_);
@@ -3174,13 +3173,13 @@ unsigned __int64 game_1660460(__int64 a1)
   char v45;
   struct {
     float32x4_t v46;
+    __int64 v47;
     __int64 v48;
     __int64 v49;
     __int64 v50;
     __int64 v51;
     float32x4_t v52;
   } v46_;
-  __int64 v47;
   float v53;
 
   ui_LayoutAccessor_SetPaneVisible(*(_QWORD*)a1, "Bg", 0);
@@ -3346,7 +3345,7 @@ LABEL_28:
   v46_.v51 = 0;
   v46_.v48 = 0;
   v46_.v49 = 0;
-  v47 = 0;
+  v46_.v47 = 0;
   v28 = ui_LayoutAccessor_FindPane(v27, "Bg");
   LANES128(v46_.v46).n128_u64[0] = v28;
   LANES128(v46_.v46).n128_u64[1] =

@@ -6073,7 +6073,8 @@ int* nn_678ac0(int a1, int a2, char a3, char a4, int** a5)
   v9 = (_QWORD*)SdkRoutine_6ade10(6152, 0, 0);
   if (v9 != nullptr) {
     v15 = a1;
-    v10 = 0x1FFFFFFFFFFFFD00LL;
+    // IDA printed -768 with its top 3 bits lost.
+    v10 = -768;
     *v9 = 128;
     do {
       v11 = &v9[v10];
