@@ -31943,7 +31943,7 @@ a9c5a0,424,verified,src/gfx/unplaced_2.c,gfx_a9c5a0
 a9c750,3460,verified,src/gfxa/scene_buffers.c,gfxa_SceneBuffers_SceneBuffers
 a9d530,500,verified,src/game/unnamed/b009_0.c,GameHr_a9d530
 a9d730,380,verified,src/game/unnamed/b009_0.c,GameHr_a9d730
-a9d8c0,624,verified,src/gfxa/unplaced_4.c,gfxa_a9d8c0
+a9d8c0,8164,verified,src/gfxa/unplaced_4.c,gfxa_a9d8c0
 a9f980,8,verified,src/gfx/settings/param_instance.cpp,_ZNK3gfx8settings14TParamInstanceIfE8HasValueEv
 a9f990,900,verified,src/gfxa/translucency_setting.c,TranslucencySetting_Destructor
 a9fd20,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xa9fd20
@@ -36745,7 +36745,7 @@ bfa9f0,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"st
 bfaa10,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<gfxa::TaskCharaMask::Impl::Impl(gfx::Manager&)::$_0, void (nn::gfx::SamplerInfo&)>::target_type()"
 bfaa20,912,verified,src/game/unnamed/b010_1.c,GameHr_bfaa20
 bfae60,232,verified,src/game/unnamed/b010_0.c,GameHr_bfae60
-bfaf50,2248,disputed,src/llvm-libcxx-21/libcxx/include/__functional/unplaced_8.c,llvm_libcxx_21_libcxx_include___functional_bfaf50
+bfaf50,2248,verified,src/llvm-libcxx-21/libcxx/include/__functional/unplaced_8.c,llvm_libcxx_21_libcxx_include___functional_bfaf50
 bfb830,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<gfxa::TaskCharaTransparent::Impl::draw(gfxa::TaskCharaTransparent::ResInput const&, gfxa::TaskCharaTransparent::ResOutput const&, gxc::RenderContext&, gfxa::TaskCharaTransparent::ExecConfig const&)::$_0, bool (gfx::render::ElementRendererArgs const&)>::deleting destructor"
 bfb860,76,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<gfxa::TaskCharaTransparent::Impl::draw(gfxa::TaskCharaTransparent::ResInput const&, gfxa::TaskCharaTransparent::ResOutput const&, gxc::RenderContext&, gfxa::TaskCharaTransparent::ExecConfig const&)::$_0, bool (gfx::render::ElementRendererArgs const&)>::__clone()"
 bfb8b0,24,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<gfxa::TaskCharaTransparent::Impl::draw(gfxa::TaskCharaTransparent::ResInput const&, gfxa::TaskCharaTransparent::ResOutput const&, gxc::RenderContext&, gfxa::TaskCharaTransparent::ExecConfig const&)::$_0, bool (gfx::render::ElementRendererArgs const&)>::__clone(__base*)"

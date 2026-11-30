@@ -39,7 +39,7 @@ extern __int64 fw_memory_g_heap_manager_ptr;
 extern int GameData_21fdee0;
 extern int GameData_21fdf10;
 extern int GameData_21fdf14;
-float scene_652ba0(float32x4_t*, float, float);
+float32x4_t scene_652ba0(float32x4_t*, float, float);
 void nn_mem_StandardAllocator_Free(__int64, __int64);
 __int64 llvm_libcxx_21_libcxx_include___functional_ba71f0(__int64 a1,
                                                           _QWORD** a2,
@@ -444,8 +444,9 @@ __int64 llvm_libcxx_21_libcxx_include___functional_bfaf50(
       LANES128(v25).n128_u64[1] = v29;
     }
     else {
-      LANES128(v25).n128_f32[0] =
-          scene_652ba0(&f_.v117, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f),
+      v25 = COERCE_AS(
+          __typeof__(v25),
+          scene_652ba0(&f_.v117, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f)),
       v101 = COERCE_AS(__typeof__(v101),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v105 = COERCE_AS(__typeof__(v105),
@@ -537,8 +538,9 @@ __int64 llvm_libcxx_21_libcxx_include___functional_bfaf50(
       LANES128(v40).n128_u64[1] = v44;
     }
     else {
-      LANES128(v40).n128_f32[0] =
-          scene_652ba0(&f_.v117, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f),
+      v40 = COERCE_AS(
+          __typeof__(v40),
+          scene_652ba0(&f_.v117, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f)),
       v101 = COERCE_AS(__typeof__(v101),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v105 = COERCE_AS(__typeof__(v105),

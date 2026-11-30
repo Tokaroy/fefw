@@ -379,7 +379,7 @@ extern char game_facility_g_unknown_2259368;
 float AiBattleSimulator_11fc090(__int64, unsigned int);
 float Cursor_734120(int, int, float, float, float, float);
 float GameRoutine_1a0a8d0(float);
-float scene_652ba0(float32x4_t*, float, float);
+float32x4_t scene_652ba0(float32x4_t*, float, float);
 int GameRoutine_1a09d30(const char*, const char*);
 long double GameRoutine_1a09fb0(float);
 long double GameRoutine_1a09fc0(float);
@@ -3459,8 +3459,9 @@ __int64 llvm_libcxx_21_libcxx_include___functional_b99ae0(__int64 a1,
         LANES128(v54).n128_u64[1] = v59;
       }
       else {
-        LANES128(v54).n128_f32[0] =
-            scene_652ba0(&v74, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f),
+        v54 =
+            COERCE_AS(__typeof__(v54), scene_652ba0(&v74, 0x1.0000000000000p+0f,
+                                                    0x1.0000000000000p+0f)),
         v10 = COERCE_AS(__typeof__(v10),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
         v13 = COERCE_AS(__typeof__(v13),

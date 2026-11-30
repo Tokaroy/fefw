@@ -4,13 +4,15 @@
 
 extern _DWORD* GameData_212c5b0;
 extern _UNKNOWN* GameData_212c5a8;
+extern __int128 GameData_1a829e0;
 extern __int128 GameData_1a82a50;
+extern __int128 GameData_1a83000;
 extern __int128 GameData_1a82c60;
 extern __int128 GameData_1a82ff0;
 extern __int128 GameData_1a83530;
 extern char* GameData_1f8f060;
 void scene_652240();
-float scene_652ba0(float32x4_t* a1, float a2, float a3);
+float32x4_t scene_652ba0(float32x4_t* a1, float a2, float a3);
 
 void scene_652240()
 {
@@ -26,7 +28,7 @@ void scene_652240()
   v2[v1] = 0;
 }
 
-float scene_652ba0(float32x4_t* a1, float a2, float a3)
+float32x4_t scene_652ba0(float32x4_t* a1, float a2, float a3)
 {
   float32x4_t v3;
   float v4;
@@ -39,8 +41,14 @@ float scene_652ba0(float32x4_t* a1, float a2, float a3)
   __int64 v11;
   int8x16_t v12;
   int8x16_t v13;
-  int8x16_t v14;
-  float result;
+  float32x4_t v14;
+  float32x4_t v15;
+  float32x4_t v16;
+  float32x4_t v17;
+  float32x2_t v18;
+  float32x2_t v19;
+  float32x2_t v20;
+  float32x4_t result;
 
   v3 = *a1;
   {
@@ -123,28 +131,22 @@ float scene_652ba0(float32x4_t* a1, float a2, float a3)
       LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v13).n128_u64[0]),
                            COERCE_AS(float32x2_t, LANES128(v13).n128_u64[0])))
           .n64_u32[0];
-  v14 = vmulq_f32(
-      vaddq_f32(
-          v12,
-          vmulq_n_f32(
-              vsubq_f32(v3, v12),
-              a2 * (float)(a3 + (float)((float)(v8 * v8) *
-                                        (float)(0x1.0000000000000p+0f - a3))))),
-      COERCE_AS(float32x4_t, GameData_1a82a50));
-  LANES128(v14).n128_u64[0] =
-      LANES64_OF(
-          vadd_f32(COERCE_AS(float32x2_t,
-                             LANES128_OF(vextq_s8(v14, v14, 8u)).n128_u64[0]),
-                   COERCE_AS(float32x2_t, LANES128(v14).n128_u64[0])))
-          .n64_u64[0];
-  {
-    __typeof__(result) z_ = (__typeof__(result)){0};
-    LODWORD(z_) =
-        LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v14).n128_u64[0]),
-                             COERCE_AS(float32x2_t, LANES128(v14).n128_u64[0])))
-            .n64_u32[0];
-    result = z_;
-  }
+  // The blend goes through three row dot products, the result is x, y, z
+  // and 0.
+  v14 = vaddq_f32(
+      v12, vmulq_n_f32(vsubq_f32(v3, v12),
+                       a2 * (float)(a3 + (float)((float)(v8 * v8) *
+                                                 (float)(0x1.0000000000000p+0f -
+                                                         a3)))));
+  v15 = vmulq_f32(v14, COERCE_AS(float32x4_t, GameData_1a82a50));
+  v16 = vmulq_f32(v14, COERCE_AS(float32x4_t, GameData_1a83000));
+  v17 = vmulq_f32(v14, COERCE_AS(float32x4_t, GameData_1a829e0));
+  v18 = vadd_f32(vget_high_f32(v15), vget_low_f32(v15));
+  v19 = vadd_f32(vget_high_f32(v16), vget_low_f32(v16));
+  v20 = vadd_f32(vget_high_f32(v17), vget_low_f32(v17));
+  result = (float32x4_t){vget_lane_f32(vpadd_f32(v18, v18), 0),
+                         vget_lane_f32(vpadd_f32(v19, v19), 0),
+                         vget_lane_f32(vpadd_f32(v20, v20), 0), 0.0f};
   return result;
 }
 
