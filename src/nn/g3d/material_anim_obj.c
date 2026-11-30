@@ -21,7 +21,7 @@ __int64 memcmp(_QWORD, _QWORD);
 __int64 strlen(_QWORD);
 __int64 MaterialAnimObj_Unknown4(__int64 a1, __int64 a2);
 __int64 MaterialAnimObj_Unknown6(__int64 a1, __int64 a2);
-__int64 GameRoutine_5e53f0(__int64, long double);
+__int64 GameRoutine_5e53f0(__int64, __int64, long double);
 __int64 MaterialAnimObj_5e75c0(__int64 result, __int64, __int16*, __int64,
                                float);
 void GameRoutine_5e7340(__int64, __int64, __int64, __int64, float);
@@ -754,7 +754,8 @@ void MaterialAnimObj_5e1980(__int64 a1, __int64 a2, int a3, long double a4)
       v10 =
           (_DWORD*)(*(_QWORD*)(a1 + 72) + 4LL * *(unsigned __int16*)(a2 + 44));
       *v10 = GameRoutine_5e53f0(
-          *(_QWORD*)(a2 + 24) + 48LL * *(unsigned __int16*)(a2 + 46), a4);
+          *(_QWORD*)(a2 + 24) + 48LL * *(unsigned __int16*)(a2 + 46),
+          *(_QWORD*)(a1 + 48) + 12LL * *(unsigned __int16*)(a2 + 44), a4);
     }
   }
 }

@@ -10,8 +10,8 @@ float CameraAnimObj_Unknown3(__int64 a1, long double a2);
 extern _UNKNOWN* GameData_2135448;
 extern _UNKNOWN GameData_1b328fc;
 extern __int64 (**ModelAnimObj_Destructor_ptr_ptr)();
-float GameRoutine_5e52c0(__int64, long double);
-float32x4_t GameRoutine_5e5500(__int64, long double);
+float GameRoutine_5e52c0(__int64, __int64, long double);
+float32x4_t GameRoutine_5e5500(__int64, __int64, long double);
 int8x16_t GameRoutine_5e57f0(int8x16_t*, int, float32x4_t, long double, float);
 float CameraAnimObj_5e4270(__int64 a1, __int64 a2, float a3);
 float CameraAnimObj_5e4490(__int64 a1, float a2);
@@ -990,6 +990,7 @@ void CameraAnimObj_5e9680(__int64 a1, __int64 a2, long double a3)
 {
 
 #pragma clang fp contract(off)
+  _DWORD vc[3];
   __int64 v3;
   __int64 v5;
   int v6;
@@ -1006,7 +1007,10 @@ void CameraAnimObj_5e9680(__int64 a1, __int64 a2, long double a3)
     v6 = LODWORD(a3);
     if ((*(_WORD*)(v5 + 16) & 0x80) != 0) {
       v9 = *(unsigned int*)(v5 + 20);
-      *(float32x4_t*)&a3 = GameRoutine_5e5500(v5, a3);
+      vc[0] = 0x7F800000;
+      vc[1] = 0;
+      vc[2] = 0;
+      *(float32x4_t*)&a3 = GameRoutine_5e5500(v5, (__int64)vc, a3);
       v8 = 1;
       *(long double*)(a2 + v9) = a3;
       if ((unsigned int)v3 <= 1) {
@@ -1027,7 +1031,10 @@ void CameraAnimObj_5e9680(__int64 a1, __int64 a2, long double a3)
       v13 = *(unsigned int*)(v12 + 20);
       v11 += 48;
       --v10;
-      *(float*)(a2 + v13) = GameRoutine_5e52c0(v12, a3);
+      vc[0] = 0x7F800000;
+      vc[1] = 0;
+      vc[2] = 0;
+      *(float*)(a2 + v13) = GameRoutine_5e52c0(v12, (__int64)vc, a3);
     } while (v10 != 0);
   }
 }
@@ -1055,7 +1062,7 @@ void CameraAnimObj_5e9780(__int64 a1, __int64 a2, __int64 a3, long double a4)
     if ((*(_WORD*)(v6 + 16) & 0x80) != 0) {
       v10 = *(unsigned int*)(v6 + 20);
       v11 = a3;
-      *(float32x4_t*)&a4 = GameRoutine_5e5500(v6, a4);
+      *(float32x4_t*)&a4 = GameRoutine_5e5500(v6, a3, a4);
       v9 = 1;
       a3 = v11;
       *(long double*)(a2 + v10) = a4;
@@ -1076,10 +1083,10 @@ void CameraAnimObj_5e9780(__int64 a1, __int64 a2, __int64 a3, long double a4)
       LODWORD(a4) = v7;
       v15 = *(_QWORD*)(a1 + 8) + v14;
       v16 = *(unsigned int*)(v15 + 20);
-      v13 += 12;
       v14 += 48;
       --v12;
-      *(float*)(a2 + v16) = GameRoutine_5e52c0(v15, a4);
+      *(float*)(a2 + v16) = GameRoutine_5e52c0(v15, v13, a4);
+      v13 += 12;
     } while (v12 != 0);
   }
 }

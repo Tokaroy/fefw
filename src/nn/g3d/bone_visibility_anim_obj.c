@@ -18,7 +18,7 @@ MaterialAnimObj_5dfe60_alt1(__int64 result,
                             unsigned __int16) __asm__("MaterialAnimObj_5dfe60");
 __int64 MaterialAnimObj_5dff40(__int64 result, __int64);
 __int64 BoneVisibilityAnimObj_Unknown6(__int64 a1, __int64 a2);
-__int64 GameRoutine_5e53f0_alt1(__int64,
+__int64 GameRoutine_5e53f0_alt1(__int64, __int64,
                                 long double) __asm__("GameRoutine_5e53f0");
 __int64 BoneVisibilityAnimObj_Unknown3(__int64 result, long double a2);
 int memcmp_alt1(__int64, __int64, unsigned __int64) __asm__("memcmp");
@@ -185,6 +185,7 @@ __int64 BoneVisibilityAnimObj_Unknown3(__int64 result, long double a2)
 {
 
 #pragma clang fp contract(off)
+  _DWORD vc[3];
   float v2;
   int v3;
   __int64 v4;
@@ -214,7 +215,8 @@ __int64 BoneVisibilityAnimObj_Unknown3(__int64 result, long double a2)
           v15 = *(int*)(v14 + 4 * v12 + 20);
           if ((*(_DWORD*)(*(_QWORD*)(v5 + 88) + 4 * v15) & 0x40000000) == 0) {
             *(float*)&a2 = v2;
-            result = GameRoutine_5e53f0_alt1(v14 + v11, a2);
+            result = GameRoutine_5e53f0_alt1(v14 + v11,
+                                             *(_QWORD*)(v5 + 48) + v12, a2);
             *(_DWORD*)(v4 + 4LL * ((int)v15 >> 5)) =
                 (((_DWORD)result != 0) << v15) |
                 *(_DWORD*)(v4 + 4LL * ((int)v15 >> 5)) & ~(1 << v15);
@@ -232,7 +234,10 @@ __int64 BoneVisibilityAnimObj_Unknown3(__int64 result, long double a2)
         v10 = *(int*)(result + 20);
         if ((*(_DWORD*)(*(_QWORD*)(v5 + 88) + 4 * v10) & 0x40000000) == 0) {
           *(float*)&a2 = v2;
-          result = GameRoutine_5e53f0_alt1(result, a2);
+          vc[0] = 0x7F800000;
+          vc[1] = 0;
+          vc[2] = 0;
+          result = GameRoutine_5e53f0_alt1(result, (__int64)vc, a2);
           *(_DWORD*)(v4 + 4LL * ((int)v10 >> 5)) =
               *(_DWORD*)(v4 + 4LL * ((int)v10 >> 5)) & ~(1 << v10) |
               (((_DWORD)result != 0) << v10);

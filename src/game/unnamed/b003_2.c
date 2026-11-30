@@ -10265,7 +10265,7 @@ __int64 GameHr_5e4690(__int64 a1, __int64 a2, float a3)
   return (unsigned int)*(char*)(*(_QWORD*)(a1 + 8) + *(int*)(a2 + 8));
 }
 
-float GameHr_5e52c0(__int64 a1, long double a2)
+float GameHr_5e52c0(__int64 a1, __int64 a3, long double a2)
 {
   float v2;
   float v3;
@@ -10292,22 +10292,22 @@ float GameHr_5e52c0(__int64 a1, long double a2)
       v7 = (v9 >> 8) & 3;
       if (v7 == 0) {
         LODWORD(a2) = *(_DWORD*)(a1 + 24);
-        return v4 +
-               (float)((*((float (**)(__int64, long double))GameData_2136540 +
-                          6 * ((unsigned __int8)v9 >> 4) +
-                          2 * ((v9 >> 2) & 3)))(a1, a2) *
-                       *(float*)(a1 + 32));
+        return v4 + (float)((*((float (**)(__int64, __int64,
+                                           long double))GameData_2136540 +
+                               6 * ((unsigned __int8)v9 >> 4) +
+                               2 * ((v9 >> 2) & 3)))(a1, a3, a2) *
+                            *(float*)(a1 + 32));
       }
     }
     else {
       v7 = (v9 >> 12) & 3;
       if (v7 == 0) {
         LODWORD(a2) = *(_DWORD*)(a1 + 28);
-        return v4 +
-               (float)((*((float (**)(__int64, long double))GameData_2136540 +
-                          6 * ((unsigned __int8)v9 >> 4) +
-                          2 * ((v9 >> 2) & 3)))(a1, a2) *
-                       *(float*)(a1 + 32));
+        return v4 + (float)((*((float (**)(__int64, __int64,
+                                           long double))GameData_2136540 +
+                               6 * ((unsigned __int8)v9 >> 4) +
+                               2 * ((v9 >> 2) & 3)))(a1, a3, a2) *
+                            *(float*)(a1 + 32));
       }
       v8 = *(float*)&a2 - v3;
     }
@@ -10337,9 +10337,10 @@ float GameHr_5e52c0(__int64 a1, long double a2)
   else {
     v9 = *(unsigned __int16*)(a1 + 16);
   }
-  return v4 + (float)((*((float (**)(__int64, long double))GameData_2136540 +
+  return v4 + (float)((*((float (**)(__int64, __int64,
+                                     long double))GameData_2136540 +
                          6 * ((unsigned __int8)v9 >> 4) +
-                         2 * ((v9 >> 2) & 3)))(a1, a2) *
+                         2 * ((v9 >> 2) & 3)))(a1, a3, a2) *
                       *(float*)(a1 + 32));
 }
 

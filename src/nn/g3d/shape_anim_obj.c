@@ -7,17 +7,18 @@ __int64 memcmp(_QWORD, _QWORD, _QWORD);
 __int64 strlen(_QWORD);
 float GameRoutine_5e9320(__int64, _DWORD*);
 void GameRoutine_5e9180(__int64, float*, unsigned __int8*, long double);
-void GameRoutine_5e9260(__int64, float*, unsigned __int8*, long double);
+void GameRoutine_5e9260(__int64, float*, unsigned __int8*, __int64,
+                        long double);
 __int64 ShapeAnimObj_Unknown4(__int64 a1, __int64 a2);
 __int64 ShapeAnimObj_5ea620(__int64 a1, __int64 a2, __int64 a3);
 void ShapeAnimObj_Unknown2(__int64 a1);
 __int64 ShapeAnimObj_Unknown5(__int64 a1, _QWORD* a2);
 void ShapeAnimObj_Unknown3(__int64 a1, long double a2);
 __int64 ShapeAnimObj_Unknown7(__int64 result, __int64 a2);
-float GameRoutine_5e52c0(__int64, long double);
+float GameRoutine_5e52c0(__int64, __int64, long double);
 void ShapeAnimObj_5e9180(__int64 a1, float* a2, unsigned __int8* a3,
                          long double a4);
-void ShapeAnimObj_5e9260(__int64 a1, float* a2, unsigned __int8* a3,
+void ShapeAnimObj_5e9260(__int64 a1, float* a2, unsigned __int8* a3, __int64 a5,
                          long double a4);
 float ShapeAnimObj_5e9320(__int64 a1, _DWORD* a2);
 __int64 MaterialAnimObj_5dfe60(__int64 result, unsigned __int16);
@@ -29,6 +30,7 @@ unsigned __int64 strlen_alt1(const char*) __asm__("strlen");
 void ShapeAnimObj_5e9180(__int64 a1, float* a2, unsigned __int8* a3,
                          long double a4)
 {
+  _DWORD vc[3];
   __int64 v4;
   int v5;
   char* v9;
@@ -42,7 +44,11 @@ void ShapeAnimObj_5e9180(__int64 a1, float* a2, unsigned __int8* a3,
       v10 = *a3++;
       if (v10 != 255 && *v9 != -1) {
         LODWORD(a4) = v5;
-        *a2 = GameRoutine_5e52c0(*(_QWORD*)(a1 + 8) + 48LL * *v9, a4);
+        vc[0] = 0x7F800000;
+        vc[1] = 0;
+        vc[2] = 0;
+        *a2 = GameRoutine_5e52c0(*(_QWORD*)(a1 + 8) + 48LL * *v9, (__int64)vc,
+                                 a4);
       }
       ++a2;
       --v4;
@@ -51,7 +57,7 @@ void ShapeAnimObj_5e9180(__int64 a1, float* a2, unsigned __int8* a3,
   }
 }
 
-void ShapeAnimObj_5e9260(__int64 a1, float* a2, unsigned __int8* a3,
+void ShapeAnimObj_5e9260(__int64 a1, float* a2, unsigned __int8* a3, __int64 a5,
                          long double a4)
 {
   __int64 v4;
@@ -67,7 +73,8 @@ void ShapeAnimObj_5e9260(__int64 a1, float* a2, unsigned __int8* a3,
       v10 = *a3++;
       if (v10 != 255 && *v9 != -1) {
         LODWORD(a4) = v5;
-        *a2 = GameRoutine_5e52c0(*(_QWORD*)(a1 + 8) + 48LL * *v9, a4);
+        *a2 = GameRoutine_5e52c0(*(_QWORD*)(a1 + 8) + 48LL * *v9,
+                                 a5 + 12LL * *v9, a4);
       }
       ++a2;
       --v4;
@@ -587,7 +594,7 @@ void ShapeAnimObj_Unknown3(__int64 a1, long double a2)
             GameRoutine_5e9260(
                 v15 - 36, (float*)(v6 + 4LL * *(int*)(v15 + 4)),
                 (unsigned __int8*)(*(_QWORD*)(a1 + 128) + *(int*)(v15 + 4)),
-                a2);
+                *(_QWORD*)(a1 + 48) + 12LL * *(int*)v15, a2);
           }
           v14 += 4;
           v13 += 48;
