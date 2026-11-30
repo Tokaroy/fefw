@@ -4570,26 +4570,31 @@ void game_map_f515e0(__int64 a1)
                   PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
   v58 = COERCE_AS(__typeof__(v58),
                   PSEUDO_REGISTER(unsigned long long, "x7", "=r"));
-  *(long double*)&v23 =
-      ((long double (*)(__int64)) * (_QWORD*)(*(_QWORD*)v14 + 16LL))(v14),
-         v19 = COERCE_AS(__typeof__(v19), PSEUDO_REGISTER(float, "s1", "=w")),
-         v24 = COERCE_AS(__typeof__(v24), PSEUDO_REGISTER(__n128, "v1", "=w")),
-         v26 = COERCE_AS(__typeof__(v26), PSEUDO_REGISTER(__n128, "v2", "=w")),
-         v49 = COERCE_AS(__typeof__(v49), PSEUDO_REGISTER(__n128, "v3", "=w")),
-         v52 = COERCE_AS(__typeof__(v52),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-         v53 = COERCE_AS(__typeof__(v53),
-                         PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-         v54 = COERCE_AS(__typeof__(v54),
-                         PSEUDO_REGISTER(unsigned long long, "x3", "=r")),
-         v55 = COERCE_AS(__typeof__(v55),
-                         PSEUDO_REGISTER(unsigned long long, "x4", "=r")),
-         v56 = COERCE_AS(__typeof__(v56),
-                         PSEUDO_REGISTER(unsigned long long, "x5", "=r")),
-         v57 = COERCE_AS(__typeof__(v57),
-                         PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
-         v58 = COERCE_AS(__typeof__(v58),
-                         PSEUDO_REGISTER(unsigned long long, "x7", "=r"));
+  {
+    float32x4x4_t rows_ =
+        ((float32x4x4_t (*)(__int64)) * (_QWORD*)(*(_QWORD*)v14 + 16LL))(v14);
+
+    *(long double*)&v23 =
+        COERCE_AS(__typeof__(*(long double*)&v23), rows_.val[0]);
+    v24 = COERCE_AS(__typeof__(v24), rows_.val[1]);
+    v26 = COERCE_AS(__typeof__(v26), rows_.val[2]);
+    v49 = COERCE_AS(__typeof__(v49), rows_.val[3]);
+    v19 = COERCE_AS(__typeof__(v19), rows_.val[1]);
+    v52 = COERCE_AS(__typeof__(v52),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v53 = COERCE_AS(__typeof__(v53),
+                    PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
+    v54 = COERCE_AS(__typeof__(v54),
+                    PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
+    v55 = COERCE_AS(__typeof__(v55),
+                    PSEUDO_REGISTER(unsigned long long, "x4", "=r"));
+    v56 = COERCE_AS(__typeof__(v56),
+                    PSEUDO_REGISTER(unsigned long long, "x5", "=r"));
+    v57 = COERCE_AS(__typeof__(v57),
+                    PSEUDO_REGISTER(unsigned long long, "x6", "=r"));
+    v58 = COERCE_AS(__typeof__(v58),
+                    PSEUDO_REGISTER(unsigned long long, "x7", "=r"));
+  }
   LANES128(v25).n128_u64[0] =
       LANES64_OF(vqtbl1_s8(v24, COERCE_AS(int8x8_t, 0xB0A090807060504LL)))
           .n64_u64[0];

@@ -69,30 +69,34 @@ int8x16_t OcclusionCulling_Unknown2(__int64 a1, __int64 a2)
   v4 = COERCE_AS(__typeof__(v4), PSEUDO_REGISTER(__n128, "v1", "=w")),
   v5 = COERCE_AS(__typeof__(v5), PSEUDO_REGISTER(__n128, "v2", "=w")),
   v6 = COERCE_AS(__typeof__(v6), PSEUDO_REGISTER(__n128, "v3", "=w"));
-  *(long double*)(a1 + 48) =
-      ((long double (*)(__int64)) * (_QWORD*)(*(_QWORD*)a2 + 16LL))(a2),
-                       v12 = COERCE_AS(__typeof__(v12),
-                                       PSEUDO_REGISTER(__n128, "v1", "=w")),
-                       v13 = COERCE_AS(__typeof__(v13),
-                                       PSEUDO_REGISTER(__n128, "v2", "=w")),
-                       v14 = COERCE_AS(__typeof__(v14),
-                                       PSEUDO_REGISTER(__n128, "v3", "=w")),
-                       v4 = COERCE_AS(__typeof__(v4),
-                                      PSEUDO_REGISTER(__n128, "v1", "=w")),
-                       v5 = COERCE_AS(__typeof__(v5),
-                                      PSEUDO_REGISTER(__n128, "v2", "=w")),
-                       v6 = COERCE_AS(__typeof__(v6),
-                                      PSEUDO_REGISTER(__n128, "v3", "=w"));
+  {
+    float32x4x4_t rows_ =
+        ((float32x4x4_t (*)(__int64)) * (_QWORD*)(*(_QWORD*)a2 + 16LL))(a2);
+
+    *(long double*)(a1 + 48) =
+        COERCE_AS(__typeof__(*(long double*)(a1 + 48)), rows_.val[0]);
+    v12 = COERCE_AS(__typeof__(v12), rows_.val[1]);
+    v13 = COERCE_AS(__typeof__(v13), rows_.val[2]);
+    v14 = COERCE_AS(__typeof__(v14), rows_.val[3]);
+    v4 = COERCE_AS(__typeof__(v4), rows_.val[1]);
+    v5 = COERCE_AS(__typeof__(v5), rows_.val[2]);
+    v6 = COERCE_AS(__typeof__(v6), rows_.val[3]);
+  }
   *(_OWORD*)(a1 + 64) = v4;
   *(_OWORD*)(a1 + 80) = v5;
   *(_OWORD*)(a1 + 96) = v6;
-  v7 = ((long double (*)(__int64)) * (_QWORD*)(*(_QWORD*)a2 + 24LL))(a2),
-  v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(__n128, "v1", "=w")),
-  v13 = COERCE_AS(__typeof__(v13), PSEUDO_REGISTER(__n128, "v2", "=w")),
-  v14 = COERCE_AS(__typeof__(v14), PSEUDO_REGISTER(__n128, "v3", "=w")),
-  v4 = COERCE_AS(__typeof__(v4), PSEUDO_REGISTER(__n128, "v1", "=w")),
-  v5 = COERCE_AS(__typeof__(v5), PSEUDO_REGISTER(__n128, "v2", "=w")),
-  v6 = COERCE_AS(__typeof__(v6), PSEUDO_REGISTER(__n128, "v3", "=w"));
+  {
+    float32x4x4_t rows_ =
+        ((float32x4x4_t (*)(__int64)) * (_QWORD*)(*(_QWORD*)a2 + 24LL))(a2);
+
+    v7 = COERCE_AS(__typeof__(v7), rows_.val[0]);
+    v12 = COERCE_AS(__typeof__(v12), rows_.val[1]);
+    v13 = COERCE_AS(__typeof__(v13), rows_.val[2]);
+    v14 = COERCE_AS(__typeof__(v14), rows_.val[3]);
+    v4 = COERCE_AS(__typeof__(v4), rows_.val[1]);
+    v5 = COERCE_AS(__typeof__(v5), rows_.val[2]);
+    v6 = COERCE_AS(__typeof__(v6), rows_.val[3]);
+  }
   v8 = *(float32x4_t*)(a1 + 48);
   v9 = *(float32x4_t*)(a1 + 64);
   v10 = *(float32x4_t*)(a1 + 80);

@@ -62,10 +62,15 @@ __attribute__((swiftcall)) void DefaultCamera_Destructor(PSEUDO_X8 x8_)
       }
       if (v3 != 0) {
         v5 = a1;
-        v6 = ((long double (*)(__int64)) * (_QWORD*)(*(_QWORD*)v3 + 16LL))(v3),
-        v7 = COERCE_AS(__typeof__(v7), PSEUDO_REGISTER(__n128, "v1", "=w")),
-        v8 = COERCE_AS(__typeof__(v8), PSEUDO_REGISTER(__n128, "v2", "=w")),
-        v9 = COERCE_AS(__typeof__(v9), PSEUDO_REGISTER(__n128, "v3", "=w"));
+        {
+          float32x4x4_t rows_ = ((float32x4x4_t (*)(__int64)) *
+                                 (_QWORD*)(*(_QWORD*)v3 + 16LL))(v3);
+
+          v6 = COERCE_AS(__typeof__(v6), rows_.val[0]);
+          v7 = COERCE_AS(__typeof__(v7), rows_.val[1]);
+          v8 = COERCE_AS(__typeof__(v8), rows_.val[2]);
+          v9 = COERCE_AS(__typeof__(v9), rows_.val[3]);
+        }
         a1 = v5;
         *(long double*)v5 = v6;
         v5[1] = v7;

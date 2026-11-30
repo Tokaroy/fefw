@@ -489,20 +489,20 @@ __int64 gfxa_TaskCharaSelfShadow_Impl_draw(__int64 a1, __int64 a2, __int64 a3,
     v46 = *(_QWORD*)(v62 + 24);
     *(_QWORD*)(v46 + 80) = v45;
     if (v45 != 0) {
-      *(long double*)&v47 =
-          ((long double (*)(__int64)) * (_QWORD*)(*(_QWORD*)v45 + 16LL))(v45),
-             v43 = COERCE_AS(__typeof__(v43),
-                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-             v48 = COERCE_AS(__typeof__(v48),
-                             PSEUDO_REGISTER(__n128, "v1", "=w")),
-             v49 = COERCE_AS(__typeof__(v49),
-                             PSEUDO_REGISTER(__n128, "v2", "=w")),
-             v50 = COERCE_AS(__typeof__(v50),
-                             PSEUDO_REGISTER(__n128, "v3", "=w")),
-             v52 =
-                 COERCE_AS(__typeof__(v52), PSEUDO_REGISTER(float, "s0", "=w")),
-             v53 =
-                 COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s1", "=w"));
+      {
+        float32x4x4_t rows_ = ((float32x4x4_t (*)(__int64)) *
+                               (_QWORD*)(*(_QWORD*)v45 + 16LL))(v45);
+
+        *(long double*)&v47 =
+            COERCE_AS(__typeof__(*(long double*)&v47), rows_.val[0]);
+        v48 = COERCE_AS(__typeof__(v48), rows_.val[1]);
+        v49 = COERCE_AS(__typeof__(v49), rows_.val[2]);
+        v50 = COERCE_AS(__typeof__(v50), rows_.val[3]);
+        v52 = COERCE_AS(__typeof__(v52), rows_.val[0]);
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+        v53 = COERCE_AS(__typeof__(v53), rows_.val[1]);
+      }
       v51 = *(_QWORD*)(v46 + 80);
       *(_QWORD*)(v46 + 88) = LANES128_OF(vzip2q_s32(v47, v48)).n128_u64[0];
       *(_QWORD*)(v46 + 96) = LANES128_OF(vzip2q_s32(v49, v50)).n128_u64[0];

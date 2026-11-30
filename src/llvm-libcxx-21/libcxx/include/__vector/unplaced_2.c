@@ -784,17 +784,17 @@ LABEL_39:
                 v58 = *(unsigned __int8*)(v53 + 2454);
                 v59 = *(unsigned __int8*)(v53 + 2455);
                 if (v50 != 0) {
-                  v60 = ((long double (*)(__int64, float)) *
-                         (_QWORD*)(*(_QWORD*)v50 + 16LL))(
-                      v50, 0x1.0000000000000p+0f),
-                  v61 = COERCE_AS(__typeof__(v61),
-                                  PSEUDO_REGISTER(__n128, "v1", "=w")),
-                  v62 = COERCE_AS(__typeof__(v62),
-                                  PSEUDO_REGISTER(__n128, "v2", "=w")),
-                  v63 = COERCE_AS(__typeof__(v63),
-                                  PSEUDO_REGISTER(__n128, "v3", "=w")),
-                  v69 = COERCE_AS(__typeof__(v69),
-                                  PSEUDO_REGISTER(__n128, "v1", "=w"));
+                  {
+                    float32x4x4_t rows_ = ((float32x4x4_t (*)(__int64, float)) *
+                                           (_QWORD*)(*(_QWORD*)v50 + 16LL))(
+                        v50, 0x1.0000000000000p+0f);
+
+                    v60 = COERCE_AS(__typeof__(v60), rows_.val[0]);
+                    v61 = COERCE_AS(__typeof__(v61), rows_.val[1]);
+                    v62 = COERCE_AS(__typeof__(v62), rows_.val[2]);
+                    v63 = COERCE_AS(__typeof__(v63), rows_.val[3]);
+                    v69 = COERCE_AS(__typeof__(v69), rows_.val[1]);
+                  }
                   v99 = v61;
                   v100 = v60;
                   v103 = v62;

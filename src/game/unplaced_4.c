@@ -2398,11 +2398,17 @@ void game_f30440(__int64 a1)
   v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(__n128, "v1", "=w")),
   v14 = COERCE_AS(__typeof__(v14), PSEUDO_REGISTER(__n128, "v2", "=w")),
   v7 = COERCE_AS(__typeof__(v7), PSEUDO_REGISTER(float, "s1", "=w"));
-  *(long double*)&v11 =
-      ((long double (*)(__int64)) * (_QWORD*)(*(_QWORD*)v2 + 16LL))(v2),
-         v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(__n128, "v1", "=w")),
-         v14 = COERCE_AS(__typeof__(v14), PSEUDO_REGISTER(__n128, "v2", "=w")),
-         v7 = COERCE_AS(__typeof__(v7), PSEUDO_REGISTER(float, "s1", "=w"));
+  {
+    float32x4x4_t rows_ =
+        ((float32x4x4_t (*)(__int64)) * (_QWORD*)(*(_QWORD*)v2 + 16LL))(v2);
+
+    *(long double*)&v11 =
+        COERCE_AS(__typeof__(*(long double*)&v11), rows_.val[0]);
+    v12 = COERCE_AS(__typeof__(v12), rows_.val[1]);
+    v14 = COERCE_AS(__typeof__(v14), rows_.val[2]);
+    v37 = rows_.val[3];
+    v7 = COERCE_AS(__typeof__(v7), rows_.val[1]);
+  }
   LANES128(v13).n128_u64[0] =
       LANES64_OF(vqtbl1_s8(v12, COERCE_AS(int8x8_t, 0xB0A090807060504LL)))
           .n64_u64[0];

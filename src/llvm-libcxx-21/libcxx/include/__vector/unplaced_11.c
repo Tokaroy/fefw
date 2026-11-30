@@ -2168,14 +2168,15 @@ void llvm_libcxx_21_libcxx_include___vector_bd5170(__int64 a1)
                                           1u, memory_order_relaxed);
               }
             }
-            v64 = ((long double (*)(__int64)) *
-                   (_QWORD*)(*(_QWORD*)v52 + 16LL))(v52),
-            v65 =
-                COERCE_AS(__typeof__(v65), PSEUDO_REGISTER(__n128, "v1", "=w")),
-            v66 =
-                COERCE_AS(__typeof__(v66), PSEUDO_REGISTER(__n128, "v2", "=w")),
-            v68 =
-                COERCE_AS(__typeof__(v68), PSEUDO_REGISTER(__n128, "v1", "=w"));
+            {
+              float32x4x3_t rows_ = ((float32x4x3_t (*)(__int64)) *
+                                     (_QWORD*)(*(_QWORD*)v52 + 16LL))(v52);
+
+              v64 = COERCE_AS(__typeof__(v64), rows_.val[0]);
+              v65 = COERCE_AS(__typeof__(v65), rows_.val[1]);
+              v66 = COERCE_AS(__typeof__(v66), rows_.val[2]);
+              v68 = COERCE_AS(__typeof__(v68), rows_.val[1]);
+            }
             v205 = v65;
             v206 = v64;
             v207 = v66;

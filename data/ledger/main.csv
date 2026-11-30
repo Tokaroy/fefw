@@ -33512,7 +33512,7 @@ b52710,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"st
 b52720,396,verified,src/gfxa/unplaced_4.c,gfxa_b52720
 b528e0,312,verified,src/gfx/flow/resource_builder_impl.c,ResourceBuilder_b528e0
 b52a20,336,verified,src/game/unnamed/b009_1.c,GameHr_b52a20
-b52c00,1328,verified,src/gfxa/task_chara_self_shadow.c,gfxa_TaskCharaSelfShadow_Impl_draw
+b52c00,1140,verified,src/gfxa/task_chara_self_shadow.c,gfxa_TaskCharaSelfShadow_Impl_draw
 b53170,452,verified,src/gfx/flow/resource_builder_impl.c,ResourceBuilder_b53170
 b53340,140,verified,src/gfx/flow/resources.cpp,_ZN3gfx4flow15TextureResourceIN3gxc11DepthBufferEED0Ev
 b533d0,8,verified,src/game/game_trivial.cpp,_Z15GameStub_b533d0m
@@ -33669,7 +33669,7 @@ b5c580,652,verified,src/gfxa/task_effect.c,TaskEffect_b5c580
 b5c820,1424,verified,src/gfxa/task_effect.c,gfxa_TaskEffect_Impl_Impl
 b5ce20,1696,verified,src/gfxa/task_effect.c,TaskEffect_b5ce20
 b5d4d0,320,verified,src/gfx/flow/resource_builder_impl.c,ResourceBuilder_b5d4d0
-b5d610,3444,verified,src/gfx/flow/unplaced_3.c,gfx_flow_b5d610
+b5d610,3460,verified,src/gfx/flow/unplaced_3.c,gfx_flow_b5d610
 b5e3a0,2480,verified,src/gfxa/task_effect.c,TaskEffect_b5e3a0
 b5ed80,808,verified,src/gfx/flow/resource_builder_impl.c,ResourceBuilder_b5ed80
 b5f0c0,40,verified,src/gfx/flow/resource_builder_impl.c,ResourceBuilder_b5f0c0
@@ -33743,7 +33743,7 @@ b60f30,316,verified,src/gfx/flow/resource_builder.cpp,_ZN3gfx4flow15ResourceBuil
 b61080,1796,verified,src/gfx/flow/resource_builder_impl.c,ResourceBuilder_b61080
 b617c0,548,verified,src/gfxa/task_effect_decal.c,TaskEffectDecal_b617c0
 b619f0,184,verified,src/gfx/flow/resource_builder_impl.c,ResourceBuilder_b619f0
-b61ab0,772,verified,src/gfxa/task_effect_decal.c,TaskEffectDecal_b61ab0
+b61ab0,692,verified,src/gfxa/task_effect_decal.c,TaskEffectDecal_b61ab0
 b61dc0,740,verified,src/gfx/flow/resource_builder_impl.c,ResourceBuilder_b61dc0
 b620c0,740,verified,src/gfxa/task_effect_decal.c,TaskEffectDecal_b620c0
 b623b0,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<gfxa::TaskEffectDecal::Impl::Impl(gfx::Manager&)::$_0, void (nn::gfx::SamplerInfo&)>::deleting destructor"
@@ -40957,12 +40957,12 @@ d7bcc0,484,verified,src/game/hub/popup_controller.c,PopupController_Destructor
 d7beb0,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xd7beb0
 d7bf00,244,verified,src/game/hub/popup_controller.c,PopupController_d7bf00
 d7c000,764,verified,src/game/hub/popup_controller.c,PopupController_d7c000
-d7c300,496,verified,src/game/hub/popup_controller.c,PopupController_d7c300
+d7c300,796,verified,src/game/hub/popup_controller.c,PopupController_d7c300
 d7c620,592,verified,src/game/hub/popup_controller.c,game_hub_PopupController_TryScreenRaycast
 d7c8b0,300,verified,src/game/hub/popup_controller.c,PopupController_d7c8b0
 d7c9e0,172,verified,src/game/hub/popup_controller.c,PopupController_d7c9e0
 d7ca90,416,verified,src/game/hub/popup_controller.c,PopupController_d7ca90
-d7cc30,1292,verified,src/game/hub/popup_controller.c,PopupController_d7cc30
+d7cc30,3096,verified,src/game/hub/popup_controller.c,PopupController_d7cc30
 d7d880,716,verified,src/game/hub/popup_controller.c,PopupController_d7d880
 d7db60,1152,verified,src/game/unnamed/b011_1.c,GameHr_d7db60
 d7e0e0,312,verified,src/game/hub/popup_controller.c,PopupController_d7e0e0
@@ -46510,7 +46510,7 @@ f2f4e0,864,verified,src/game/unplaced_4.c,game_f2f4e0
 f2f8e0,1368,verified,src/game/map/map_draw_effect.c,MapDrawEffect_Destructor
 f2ff70,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xf2ff70
 f2ffc0,936,verified,src/game/unnamed/b013_1.c,GameHr_f2ffc0
-f30440,220,disputed,src/game/unplaced_4.c,game_f30440
+f30440,1436,verified,src/game/unplaced_4.c,game_f30440
 f30a90,1512,disputed,src/game/unplaced_16.c,game_f30a90
 f31080,752,verified,src/game/unplaced_4.c,game_f31080
 f313e0,832,verified,src/game/unplaced_11.c,game_f313e0
@@ -63720,7 +63720,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 144e2c0,80,verified,src/game/facility/scene_camera.c,SceneCamera_DeletingDestructor
 144e320,840,verified,src/game/facility/unplaced_5.c,game_facility_144e320
 144e680,560,verified,src/game/unnamed/b019_1.c,GameHr_144e680
-144e960,1192,verified,src/game/facility/unplaced.c,game_facility_144e960
+144e960,1216,verified,src/game/facility/unplaced.c,game_facility_144e960
 144ee80,252,verified,src/game/facility/unplaced.c,game_facility_144ee80
 144ef80,396,verified,src/game/unnamed/b019_2.c,GameHr_144ef80
 144f120,540,verified,src/game/facility/unplaced.c,game_facility_144f120
@@ -69903,7 +69903,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 15ffac0,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x15ffac0
 15ffb10,2724,verified,src/game/map/map_on_map_info.c,MapOnMapInfo_15ffb10
 1600600,712,verified,src/game/map/map_on_map_info.c,MapOnMapInfo_1600600
-1600a80,1620,verified,src/game/map/map_on_map_info.c,MapOnMapInfo_1600a80
+1600a80,2044,verified,src/game/map/map_on_map_info.c,MapOnMapInfo_1600a80
 16012a0,1120,verified,src/game/map/map_on_map_info.c,MapOnMapInfo_16012a0
 16017e0,652,verified,src/game/map/map_on_map_info.c,MapOnMapInfo_16017e0
 1601ac0,292,verified,src/game/map/map_on_map_info.c,MapOnMapInfo_Unknown4
@@ -79895,7 +79895,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1800840,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_out_of_range()
 1800860,288,verified,src/game/cutscene/anonymous/default_camera.c,DefaultCamera_Destructor
 18009b0,216,verified,src/game/cutscene/anonymous/default_camera.c,DefaultCamera_DeletingDestructor
-1800ab0,136,verified,src/game/cutscene/anonymous/default_camera.c,DefaultCamera_Unknown2
+1800ab0,176,verified,src/game/cutscene/anonymous/default_camera.c,DefaultCamera_Unknown2
 1800b60,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::cutscene::AnimPlayer::PlayMaterialAnim(wld::MaterialAnimModule*, std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string_view<char, std::__1::char_traits<char>>, float)::$_0, void (bool)>::deleting destructor"
 1800b90,96,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::cutscene::AnimPlayer::PlayMaterialAnim(wld::MaterialAnimModule*, std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string_view<char, std::__1::char_traits<char>>, float)::$_0, void (bool)>::__clone()"
 1800bf0,40,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::cutscene::AnimPlayer::PlayMaterialAnim(wld::MaterialAnimModule*, std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_string_view<char, std::__1::char_traits<char>>, float)::$_0, void (bool)>::__clone(__base*)"

@@ -169,7 +169,7 @@ __int64 std___1___shared_weak_count_lock_alt1(__int64) __asm__(
 __int64 ui_LayoutAccessor_SetPaneVisible_alt2(
     __int64 result, const char*,
     char) __asm__("ui_LayoutAccessor_SetPaneVisible");
-__n64 GameRoutine_a6c440(float32x4_t*, __int128*, float32x4_t*);
+float32x4_t GameRoutine_a6c440(float32x4_t*, __int128*, float32x4_t*);
 bool Situation_7652c0();
 extern _UNKNOWN* GameData_212c188;
 extern _UNKNOWN* GameData_212c190;
@@ -2395,31 +2395,43 @@ LABEL_72:
         LANES128(v101).n128_u64[1] = v87;
         v90 = *(_QWORD*)(v83 + 16);
         v89 = v83 + 16;
-        *(long double*)v103 =
-            ((long double (*)(__int64)) * (_QWORD*)(v90 + 16))(v89),
-        v91 = COERCE_AS(__typeof__(v91), PSEUDO_REGISTER(__n128, "v1", "=w")),
-        v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(__n128, "v2", "=w")),
-        v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(__n128, "v3", "=w")),
-        v94 = COERCE_AS(__typeof__(v94), PSEUDO_REGISTER(__n128, "v1", "=w")),
-        v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(__n128, "v2", "=w")),
-        v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(__n128, "v3", "=w"));
+        {
+          float32x4x4_t rows_ =
+              ((float32x4x4_t (*)(__int64)) * (_QWORD*)(v90 + 16))(v89);
+
+          *(long double*)v103 =
+              COERCE_AS(__typeof__(*(long double*)v103), rows_.val[0]);
+          v91 = COERCE_AS(__typeof__(v91), rows_.val[1]);
+          v92 = COERCE_AS(__typeof__(v92), rows_.val[2]);
+          v93 = COERCE_AS(__typeof__(v93), rows_.val[3]);
+          v94 = COERCE_AS(__typeof__(v94), rows_.val[1]);
+          v95 = COERCE_AS(__typeof__(v95), rows_.val[2]);
+          v96 = COERCE_AS(__typeof__(v96), rows_.val[3]);
+        }
         *(_OWORD*)&v103[2] = v91;
         *(_OWORD*)&v103[4] = v92;
         *(_OWORD*)&v103[6] = v93;
-        v102[0] = COERCE_FLOAT32X4_T(((long double (*)(__int64)) *
-                                      (_QWORD*)(*(_QWORD*)v89 + 24LL))(v89)),
-        v91 = COERCE_AS(__typeof__(v91), PSEUDO_REGISTER(__n128, "v1", "=w")),
-        v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(__n128, "v2", "=w")),
-        v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(__n128, "v3", "=w")),
-        v94 = COERCE_AS(__typeof__(v94), PSEUDO_REGISTER(__n128, "v1", "=w")),
-        v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(__n128, "v2", "=w")),
-        v96 = COERCE_AS(__typeof__(v96), PSEUDO_REGISTER(__n128, "v3", "=w"));
+        {
+          float32x4x4_t rows_ = ((float32x4x4_t (*)(__int64)) *
+                                 (_QWORD*)(*(_QWORD*)v89 + 24LL))(v89);
+
+          v102[0] = COERCE_AS(__typeof__(v102[0]), rows_.val[0]);
+          v91 = COERCE_AS(__typeof__(v91), rows_.val[1]);
+          v92 = COERCE_AS(__typeof__(v92), rows_.val[2]);
+          v93 = COERCE_AS(__typeof__(v93), rows_.val[3]);
+          v94 = COERCE_AS(__typeof__(v94), rows_.val[1]);
+          v95 = COERCE_AS(__typeof__(v95), rows_.val[2]);
+          v96 = COERCE_AS(__typeof__(v96), rows_.val[3]);
+        }
         v102[1] = v94;
         v102[2] = v95;
         v102[3] = v96;
-        LANES64(v97).n64_u64[0] =
-            LANES64_OF(GameRoutine_a6c440(&v101, (__int128*)v103, v102))
-                .n64_u64[0],
+        {
+          float32x4_t r_ = GameRoutine_a6c440(&v101, (__int128*)v103, v102);
+
+          LANES64(v97).n64_u64[0] = LANES64_OF(r_).n64_u64[0];
+          v98 = vgetq_lane_f32(r_, 2);
+        }
         v91 = COERCE_AS(__typeof__(v91), PSEUDO_REGISTER(__n128, "v1", "=w")),
         v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(__n128, "v2", "=w")),
         v93 = COERCE_AS(__typeof__(v93), PSEUDO_REGISTER(__n128, "v3", "=w")),

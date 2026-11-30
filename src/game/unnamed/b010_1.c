@@ -10498,10 +10498,15 @@ void GameHr_c38500(_QWORD* a1, __int64* a2)
       }
     LABEL_143:
       v79 = *(_BYTE*)v8 & 1;
-      v80 = ((long double (*)(_QWORD*)) * (_QWORD*)(*v77 + 16LL))(v77),
-      v83 = COERCE_AS(__typeof__(v83), PSEUDO_REGISTER(__n128, "v1", "=w")),
-      v84 = COERCE_AS(__typeof__(v84), PSEUDO_REGISTER(__n128, "v2", "=w")),
-      v85 = COERCE_AS(__typeof__(v85), PSEUDO_REGISTER(__n128, "v3", "=w"));
+      {
+        float32x4x4_t rows_ =
+            ((float32x4x4_t (*)(_QWORD*)) * (_QWORD*)(*v77 + 16LL))(v77);
+
+        v80 = COERCE_AS(__typeof__(v80), rows_.val[0]);
+        v83 = COERCE_AS(__typeof__(v83), rows_.val[1]);
+        v84 = COERCE_AS(__typeof__(v84), rows_.val[2]);
+        v85 = COERCE_AS(__typeof__(v85), rows_.val[3]);
+      }
       v81 = *(_QWORD*)(v30 + 184);
       v82 = *(_QWORD*)(v30 + 192);
       v99_.v99[0] = (__int64)v77;

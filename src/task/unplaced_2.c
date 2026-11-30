@@ -12,6 +12,8 @@ __int64 GameRoutine_64be60();
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 __int64 memmove(__int64, __int64, unsigned __int64);
 extern __int128 GameData_1a83620;
+extern __int128 GameData_1a834b0;
+extern __int128 GameData_1a82d20;
 extern __int64 fw_memory_g_heap_manager;
 extern __int64 fw_memory_g_heap_manager_ptr;
 extern char GameData_1a9f09e;
@@ -19,33 +21,28 @@ void GameRoutine_358c();
 void __attribute__((noreturn)) String_60a1d0();
 void nn_mem_StandardAllocator_Free(__int64, __int64);
 void std___1_locale_Destroy_locale(__int64);
-float task_649cd0(__int64 a1, float32x4_t* a2);
+float32x4_t task_649cd0(__int64 a1, float32x4_t* a2);
 __attribute__((swiftcall)) void task_17d8560(PSEUDO_X8 x8_, int a1,
                                              unsigned __int8* a2, _QWORD* a3);
 
-float task_649cd0(__int64 a1, float32x4_t* a2)
+float32x4_t task_649cd0(__int64 a1, float32x4_t* a2)
 {
-
-#pragma clang fp contract(off)
   float32x4_t v2;
-  int8x16_t v3;
+  float32x4_t v3;
+  float32x4_t v4;
+  float32x4_t v5;
 
   v2 = *a2;
   if ((unsigned int)(*(_DWORD*)(a1 + 13240) - 3) <= 3) {
     v3 = vmulq_f32(v2, COERCE_AS(float32x4_t, GameData_1a83620));
-    LANES128(v3).n128_u64[0] =
-        LANES64_OF(
-            vadd_f32(COERCE_AS(float32x2_t,
-                               LANES128_OF(vextq_s8(v3, v3, 8u)).n128_u64[0]),
-                     COERCE_AS(float32x2_t, LANES128(v3).n128_u64[0])))
-            .n64_u64[0];
-    PSEUDO_LOW_LANE128(
-        v2, n128_u32,
-        LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v3).n128_u64[0]),
-                             COERCE_AS(float32x2_t, LANES128(v3).n128_u64[0])))
-            .n64_u32[0]);
+    v4 = vmulq_f32(v2, COERCE_AS(float32x4_t, GameData_1a834b0));
+    v5 = vmulq_f32(v2, COERCE_AS(float32x4_t, GameData_1a82d20));
+    v2 = (float32x4_t){
+        vpadds_f32(vadd_f32(vget_high_f32(v3), vget_low_f32(v3))),
+        vpadds_f32(vadd_f32(vget_high_f32(v4), vget_low_f32(v4))),
+        vpadds_f32(vadd_f32(vget_high_f32(v5), vget_low_f32(v5))), 0.0f};
   }
-  return LANES128(v2).n128_f32[0];
+  return v2;
 }
 
 __attribute__((swiftcall)) void task_17d8560(PSEUDO_X8 x8_, int a1,

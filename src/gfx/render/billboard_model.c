@@ -365,12 +365,15 @@ __int64 BillboardModel_Unknown2(__int64 a1)
       v13 = v12;
       v14 = *(_QWORD*)(a1 + 112);
       if (v14 != 0) {
-        *(long double*)&v15 =
-            ((long double (*)(__int64)) * (_QWORD*)(*(_QWORD*)v14 + 16LL))(v14),
-               v16 = COERCE_AS(__typeof__(v16),
-                               PSEUDO_REGISTER(__n128, "v1", "=w")),
-               v18 = COERCE_AS(__typeof__(v18),
-                               PSEUDO_REGISTER(__n128, "v2", "=w"));
+        {
+          float32x4x3_t rows_ = ((float32x4x3_t (*)(__int64)) *
+                                 (_QWORD*)(*(_QWORD*)v14 + 16LL))(v14);
+
+          *(long double*)&v15 =
+              COERCE_AS(__typeof__(*(long double*)&v15), rows_.val[0]);
+          v16 = COERCE_AS(__typeof__(v16), rows_.val[1]);
+          v18 = COERCE_AS(__typeof__(v18), rows_.val[2]);
+        }
         LANES128(v17).n128_u64[0] =
             LANES64_OF(vqtbl1_s8(v16, COERCE_AS(int8x8_t, 0xB0A090807060504LL)))
                 .n64_u64[0];

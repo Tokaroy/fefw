@@ -1222,17 +1222,19 @@ LABEL_8:
   v242 = v3;
   do {
     v16 = *(_QWORD*)(v10 + 176) + 112 * v14;
-    *(long double*)&v17 = ((long double (*)(_QWORD, _QWORD)) *
-                           (_QWORD*)(**(_QWORD**)(v9 + 24) + 64LL))(
-        *(_QWORD*)(v9 + 24), (unsigned int)v14),
-           v18 =
-               COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
-           v19 =
-               COERCE_AS(__typeof__(v19), PSEUDO_REGISTER(__n128, "v3", "=w")),
-           v21 =
-               COERCE_AS(__typeof__(v21), PSEUDO_REGISTER(__n128, "v1", "=w")),
-           v33 = COERCE_AS(__typeof__(v33),
-                           PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
+    {
+      float32x4x4_t rows_ = ((float32x4x4_t (*)(_QWORD, _QWORD)) *
+                             (_QWORD*)(**(_QWORD**)(v9 + 24) + 64LL))(
+          *(_QWORD*)(v9 + 24), (unsigned int)v14);
+
+      *(long double*)&v17 =
+          COERCE_AS(__typeof__(*(long double*)&v17), rows_.val[0]);
+      v18 = COERCE_AS(__typeof__(v18), rows_.val[2]);
+      v19 = COERCE_AS(__typeof__(v19), rows_.val[3]);
+      v21 = COERCE_AS(__typeof__(v21), rows_.val[1]);
+      v33 = COERCE_AS(__typeof__(v33),
+                      PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
+    }
     v245 = v14;
     v251 = v11;
     v255 = v19;

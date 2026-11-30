@@ -2167,15 +2167,19 @@ __int64 gfxa_MainPassEffect_SetupDecalPass_lambda1_Invoke(__int64 a1,
   v20 = *((_BYTE*)v3 + 116);
   v38_.v44 = v19;
   if ((v20 & 1) == 0) {
-    v21 =
-        ((long double (*)(__int64)) * (_QWORD*)(*(_QWORD*)v4[3] + 24LL))(v4[3]),
-    v22 = COERCE_AS(__typeof__(v22), PSEUDO_REGISTER(__n128, "v2", "=w")),
-    v23 = COERCE_AS(__typeof__(v23), PSEUDO_REGISTER(__n128, "v3", "=w")),
-    v25 = COERCE_AS(__typeof__(v25), PSEUDO_REGISTER(__n128, "v1", "=w")),
-    v35 = COERCE_AS(__typeof__(v35),
-                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-    v36 = COERCE_AS(__typeof__(v36),
-                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    {
+      float32x4x4_t rows_ = ((float32x4x4_t (*)(__int64)) *
+                             (_QWORD*)(*(_QWORD*)v4[3] + 24LL))(v4[3]);
+
+      v21 = COERCE_AS(__typeof__(v21), rows_.val[0]);
+      v22 = COERCE_AS(__typeof__(v22), rows_.val[2]);
+      v23 = COERCE_AS(__typeof__(v23), rows_.val[3]);
+      v25 = COERCE_AS(__typeof__(v25), rows_.val[1]);
+      v35 = COERCE_AS(__typeof__(v35),
+                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+      v36 = COERCE_AS(__typeof__(v36),
+                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    }
     v24 = *v4;
     v38_.v51 = v21;
     v38_.v52 = v25;

@@ -3607,9 +3607,13 @@ void Model_a64b80(__int64 a1, long double a2)
   v3 = *(_QWORD*)(a1 + 800);
   if (v3 != 0) {
     v41 = a1 + 136;
-    v4 = ((long double (*)(__int64, __int64*)) *
-          (_QWORD*)(*(_QWORD*)v3 + 48LL))(v3, &v41),
-    v7 = COERCE_AS(__typeof__(v7), PSEUDO_REGISTER(__n128, "v1", "=w"));
+    {
+      float32x4x2_t rows_ = ((float32x4x2_t (*)(__int64, __int64*)) *
+                             (_QWORD*)(*(_QWORD*)v3 + 48LL))(v3, &v41);
+
+      v4 = COERCE_AS(__typeof__(v4), rows_.val[0]);
+      v7 = COERCE_AS(__typeof__(v7), rows_.val[1]);
+    }
     v5 = *(_QWORD*)(a1 + 80);
     v6 = *(_QWORD*)(a1 + 88);
     *(long double*)(a1 + 48) = v4;

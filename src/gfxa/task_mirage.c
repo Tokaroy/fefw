@@ -215,20 +215,25 @@ __int64 TaskMirage_b6dbe0(__int64 a1, _QWORD* a2, _QWORD* a3, _QWORD* a4,
   v43 = COERCE_AS(__typeof__(v43),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   *(_DWORD*)v14 = *((_DWORD*)a5 + 3);
-  *(long double*)&v15 =
-      ((long double (*)(_QWORD)) * (_QWORD*)(*(_QWORD*)*a5 + 24LL))(*a5),
-         v17 = COERCE_AS(__typeof__(v17), PSEUDO_REGISTER(__n128, "v1", "=w")),
-         v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
-         v19 = COERCE_AS(__typeof__(v19), PSEUDO_REGISTER(__n128, "v3", "=w")),
-         v23 = COERCE_AS(__typeof__(v23), PSEUDO_REGISTER(__n128, "v1", "=w")),
-         v24 = COERCE_AS(__typeof__(v24), PSEUDO_REGISTER(__n128, "v2", "=w")),
-         v25 = COERCE_AS(__typeof__(v25), PSEUDO_REGISTER(__n128, "v3", "=w")),
-         v30 = COERCE_AS(__typeof__(v30),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-         v39 = COERCE_AS(__typeof__(v39),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-         v43 = COERCE_AS(__typeof__(v43),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  {
+    float32x4x4_t rows_ =
+        ((float32x4x4_t (*)(_QWORD)) * (_QWORD*)(*(_QWORD*)*a5 + 24LL))(*a5);
+
+    *(long double*)&v15 =
+        COERCE_AS(__typeof__(*(long double*)&v15), rows_.val[0]);
+    v17 = COERCE_AS(__typeof__(v17), rows_.val[1]);
+    v18 = COERCE_AS(__typeof__(v18), rows_.val[2]);
+    v19 = COERCE_AS(__typeof__(v19), rows_.val[3]);
+    v23 = COERCE_AS(__typeof__(v23), rows_.val[1]);
+    v24 = COERCE_AS(__typeof__(v24), rows_.val[2]);
+    v25 = COERCE_AS(__typeof__(v25), rows_.val[3]);
+    v30 = COERCE_AS(__typeof__(v30),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v39 = COERCE_AS(__typeof__(v39),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v43 = COERCE_AS(__typeof__(v43),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  }
   PSEUDO_LOW_LANE64(v16, n64_u32, *((_DWORD*)a5 + 4));
   v20 = vaddq_f32(
       v19, vfmsq_lane_f32(vfmaq_f32(vmulq_f32(v15, COERCE_AS(float32x4_t, 0LL)),
@@ -236,20 +241,25 @@ __int64 TaskMirage_b6dbe0(__int64 a1, _QWORD* a2, _QWORD* a3, _QWORD* a4,
                           v18, v16, 0));
   *(float*)(v14 + 4) =
       vmuls_lane_f32(0x1.0000000000000p+0f / LANES128(v20).n128_f32[3], v20, 2);
-  *(long double*)&v21 =
-      ((long double (*)(_QWORD)) * (_QWORD*)(*(_QWORD*)*a5 + 24LL))(*a5),
-         v17 = COERCE_AS(__typeof__(v17), PSEUDO_REGISTER(__n128, "v1", "=w")),
-         v18 = COERCE_AS(__typeof__(v18), PSEUDO_REGISTER(__n128, "v2", "=w")),
-         v19 = COERCE_AS(__typeof__(v19), PSEUDO_REGISTER(__n128, "v3", "=w")),
-         v23 = COERCE_AS(__typeof__(v23), PSEUDO_REGISTER(__n128, "v1", "=w")),
-         v24 = COERCE_AS(__typeof__(v24), PSEUDO_REGISTER(__n128, "v2", "=w")),
-         v25 = COERCE_AS(__typeof__(v25), PSEUDO_REGISTER(__n128, "v3", "=w")),
-         v30 = COERCE_AS(__typeof__(v30),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-         v39 = COERCE_AS(__typeof__(v39),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-         v43 = COERCE_AS(__typeof__(v43),
-                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  {
+    float32x4x4_t rows_ =
+        ((float32x4x4_t (*)(_QWORD)) * (_QWORD*)(*(_QWORD*)*a5 + 24LL))(*a5);
+
+    *(long double*)&v21 =
+        COERCE_AS(__typeof__(*(long double*)&v21), rows_.val[0]);
+    v17 = COERCE_AS(__typeof__(v17), rows_.val[1]);
+    v18 = COERCE_AS(__typeof__(v18), rows_.val[2]);
+    v19 = COERCE_AS(__typeof__(v19), rows_.val[3]);
+    v23 = COERCE_AS(__typeof__(v23), rows_.val[1]);
+    v24 = COERCE_AS(__typeof__(v24), rows_.val[2]);
+    v25 = COERCE_AS(__typeof__(v25), rows_.val[3]);
+    v30 = COERCE_AS(__typeof__(v30),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v39 = COERCE_AS(__typeof__(v39),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+    v43 = COERCE_AS(__typeof__(v43),
+                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  }
   PSEUDO_LOW_LANE64(v22, n64_f32, *((float*)a5 + 4) + *((float*)a5 + 5));
   v26 = vaddq_f32(
       v25, vfmsq_lane_f32(vfmaq_f32(vmulq_f32(v21, COERCE_AS(float32x4_t, 0)),

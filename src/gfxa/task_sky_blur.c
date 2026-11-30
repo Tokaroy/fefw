@@ -1477,17 +1477,21 @@ __int64 TaskSkyBlur_b75c60(_DWORD* a1, __int64 a2, __int64 a3)
   v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(__n128, "v1", "=w")),
   v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(__n128, "v2", "=w")),
   v37 = COERCE_AS(__typeof__(v37), PSEUDO_REGISTER(float, "s1", "=w"));
-  v75 = COERCE_FLOAT32X4_T(
-      ((long double (*)(_QWORD)) *
-       (_QWORD*)(**(_QWORD**)(a3 + 8) + 16LL))(*(_QWORD*)(a3 + 8))),
-  result = COERCE_AS(__typeof__(result),
-                     PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
-  v30 = COERCE_AS(__typeof__(v30), PSEUDO_REGISTER(__n128, "v1", "=w")),
-  v31 = COERCE_AS(__typeof__(v31), PSEUDO_REGISTER(__n128, "v2", "=w")),
-  v32 = COERCE_AS(__typeof__(v32), PSEUDO_REGISTER(__n128, "v0", "=w")),
-  v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(__n128, "v1", "=w")),
-  v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(__n128, "v2", "=w")),
-  v37 = COERCE_AS(__typeof__(v37), PSEUDO_REGISTER(float, "s1", "=w"));
+  {
+    float32x4x3_t rows_ =
+        ((float32x4x3_t (*)(_QWORD)) *
+         (_QWORD*)(**(_QWORD**)(a3 + 8) + 16LL))(*(_QWORD*)(a3 + 8));
+
+    v75 = COERCE_AS(__typeof__(v75), rows_.val[0]);
+    v30 = COERCE_AS(__typeof__(v30), rows_.val[1]);
+    v31 = COERCE_AS(__typeof__(v31), rows_.val[2]);
+    v32 = COERCE_AS(__typeof__(v32), rows_.val[0]);
+    v33 = COERCE_AS(__typeof__(v33), rows_.val[1]);
+    v34 = COERCE_AS(__typeof__(v34), rows_.val[2]);
+    result = COERCE_AS(__typeof__(result),
+                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+    v37 = COERCE_AS(__typeof__(v37), rows_.val[1]);
+  }
   v76 = v30;
   v77 = v31;
   v78 = *(float32x4_t*)GameData_212c540;
