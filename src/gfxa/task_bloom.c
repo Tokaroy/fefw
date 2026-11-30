@@ -764,8 +764,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
     char gap100_[4];
     __int64 v124;
     int v125;
-  } v120_;
-  struct {
+    char gap116_[4];
     __int64 v126;
     int v127;
     char gap132_[4];
@@ -786,7 +785,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
     __int64 v142;
     __int64 v143;
     _QWORD v144[4];
-  } v126_;
+  } v120_;
 
   v12 = COERCE_AS(__typeof__(v12),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -833,8 +832,8 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
     v7 = 92;
   }
   if (*(float*)(*(_QWORD*)a5 + v7) > 0x0.0p+0f) {
-    v126_.v144[2] = v5;
-    v126_.v144[3] = v6;
+    v120_.v144[2] = v5;
+    v120_.v144[3] = v6;
     v8 = result;
     v11 = (*(__int64 (**)(_QWORD))(*(_QWORD*)a3[2] + 16LL))(a3[2]),
     v12 = COERCE_AS(__typeof__(v12),
@@ -877,7 +876,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v126_.v137 = (*(__int64 (**)(__int64))(*(_QWORD*)v11 + 32LL))(v11),
+    v120_.v137 = (*(__int64 (**)(__int64))(*(_QWORD*)v11 + 32LL))(v11),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v14 = COERCE_AS(__typeof__(v14),
@@ -918,7 +917,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v126_.v138 = v12;
+    v120_.v138 = v12;
     v13 = (*(__int64 (**)(_QWORD))(*(_QWORD*)a3[3] + 16LL))(a3[3]),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -960,7 +959,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v126_.v139 = (*(__int64 (**)(__int64))(*(_QWORD*)v13 + 32LL))(v13),
+    v120_.v139 = (*(__int64 (**)(__int64))(*(_QWORD*)v13 + 32LL))(v13),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v14 = COERCE_AS(__typeof__(v14),
@@ -1001,8 +1000,8 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v126_.v140 = v14;
-    v15 = &v126_.v140;
+    v120_.v140 = v14;
+    v15 = &v120_.v140;
     v16 = (*(__int64 (**)(_QWORD))(*(_QWORD*)a3[4] + 16LL))(a3[4]),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -1044,7 +1043,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v126_.v141 = (*(__int64 (**)(__int64))(*(_QWORD*)v16 + 32LL))(v16),
+    v120_.v141 = (*(__int64 (**)(__int64))(*(_QWORD*)v16 + 32LL))(v16),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v14 = COERCE_AS(__typeof__(v14),
@@ -1085,7 +1084,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v126_.v142 = v17;
+    v120_.v142 = v17;
     v18 = (*(__int64 (**)(_QWORD))(*(_QWORD*)a3[5] + 16LL))(a3[5]),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -1127,7 +1126,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v126_.v143 = (*(__int64 (**)(__int64))(*(_QWORD*)v18 + 32LL))(v18),
+    v120_.v143 = (*(__int64 (**)(__int64))(*(_QWORD*)v18 + 32LL))(v18),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v14 = COERCE_AS(__typeof__(v14),
@@ -1168,7 +1167,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v126_.v144[0] = v19;
+    v120_.v144[0] = v19;
     v20 = (*(__int64 (**)(_QWORD))(*(_QWORD*)a3[2] + 16LL))(a3[2]),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -1210,7 +1209,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v126_.v135[1] = (*(__int64 (**)(__int64))(*(_QWORD*)v20 + 40LL))(v20),
+    v120_.v135[1] = (*(__int64 (**)(__int64))(*(_QWORD*)v20 + 40LL))(v20),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v14 = COERCE_AS(__typeof__(v14),
@@ -1252,8 +1251,8 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     v21 = a3[3];
-    LODWORD(v126_.v136[0]) = v22;
-    v23 = v126_.v136;
+    LODWORD(v120_.v136[0]) = v22;
+    v23 = v120_.v136;
     v24 = (*(__int64 (**)(__int64))(*(_QWORD*)v21 + 16LL))(v21),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -1295,7 +1294,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v126_.v136[1] = (*(__int64 (**)(__int64))(*(_QWORD*)v24 + 40LL))(v24),
+    v120_.v136[1] = (*(__int64 (**)(__int64))(*(_QWORD*)v24 + 40LL))(v24),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v14 = COERCE_AS(__typeof__(v14),
@@ -1337,7 +1336,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     v25 = a3[4];
-    LODWORD(v126_.v136[2]) = v26;
+    LODWORD(v120_.v136[2]) = v26;
     v27 = (*(__int64 (**)(__int64))(*(_QWORD*)v25 + 16LL))(v25),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -1379,7 +1378,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v126_.v136[3] = (*(__int64 (**)(__int64))(*(_QWORD*)v27 + 40LL))(v27),
+    v120_.v136[3] = (*(__int64 (**)(__int64))(*(_QWORD*)v27 + 40LL))(v27),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v14 = COERCE_AS(__typeof__(v14),
@@ -1421,7 +1420,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     v28 = a3[5];
-    LODWORD(v126_.v136[4]) = v29;
+    LODWORD(v120_.v136[4]) = v29;
     v30 = (*(__int64 (**)(__int64))(*(_QWORD*)v28 + 16LL))(v28),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -1463,7 +1462,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v126_.v136[5] = (*(__int64 (**)(__int64))(*(_QWORD*)v30 + 40LL))(v30),
+    v120_.v136[5] = (*(__int64 (**)(__int64))(*(_QWORD*)v30 + 40LL))(v30),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v14 = COERCE_AS(__typeof__(v14),
@@ -1505,7 +1504,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     v31 = a3[6];
-    LODWORD(v126_.v136[6]) = v32;
+    LODWORD(v120_.v136[6]) = v32;
     v33 = (*(__int64 (**)(__int64))(*(_QWORD*)v31 + 16LL))(v31),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -1547,7 +1546,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v126_.v128 = (*(__int64 (**)(__int64))(*(_QWORD*)v33 + 32LL))(v33),
+    v120_.v128 = (*(__int64 (**)(__int64))(*(_QWORD*)v33 + 32LL))(v33),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v14 = COERCE_AS(__typeof__(v14),
@@ -1588,7 +1587,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v126_.v129 = v34;
+    v120_.v129 = v34;
     v35 = (*(__int64 (**)(_QWORD))(*(_QWORD*)a3[7] + 16LL))(a3[7]),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -1630,7 +1629,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v126_.v130 = (*(__int64 (**)(__int64))(*(_QWORD*)v35 + 32LL))(v35),
+    v120_.v130 = (*(__int64 (**)(__int64))(*(_QWORD*)v35 + 32LL))(v35),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v14 = COERCE_AS(__typeof__(v14),
@@ -1671,7 +1670,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v126_.v131 = v36;
+    v120_.v131 = v36;
     v37 = (*(__int64 (**)(_QWORD))(*(_QWORD*)a3[8] + 16LL))(a3[8]),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -1713,7 +1712,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v126_.v132 = (*(__int64 (**)(__int64))(*(_QWORD*)v37 + 32LL))(v37),
+    v120_.v132 = (*(__int64 (**)(__int64))(*(_QWORD*)v37 + 32LL))(v37),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v14 = COERCE_AS(__typeof__(v14),
@@ -1754,7 +1753,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v126_.v133 = v38;
+    v120_.v133 = v38;
     v39 = (*(__int64 (**)(_QWORD))(*(_QWORD*)a3[9] + 16LL))(a3[9]),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -1796,7 +1795,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v126_.v134 = (*(__int64 (**)(__int64))(*(_QWORD*)v39 + 32LL))(v39),
+    v120_.v134 = (*(__int64 (**)(__int64))(*(_QWORD*)v39 + 32LL))(v39),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v14 = COERCE_AS(__typeof__(v14),
@@ -1837,7 +1836,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v126_.v135[0] = v40;
+    v120_.v135[0] = v40;
     v41 = (*(__int64 (**)(_QWORD))(*(_QWORD*)a3[6] + 16LL))(a3[6]),
     v12 = COERCE_AS(__typeof__(v12),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -2173,9 +2172,9 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
     v94 = COERCE_AS(__typeof__(v94),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     v52 = *(_QWORD*)v8;
-    v126_.v126 = v51;
+    v120_.v126 = v51;
     v53 = a4[1];
-    v126_.v127 = v54;
+    v120_.v127 = v54;
     v55 = *(unsigned __int8*)(v52 + 16700);
     v56 = *(_QWORD*)(v52 + 16672);
     v57 = (unsigned __int64*)(v52 + 13304);
@@ -2939,8 +2938,8 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
         v94 = COERCE_AS(__typeof__(v94),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v113 = v126_.v138;
-    v114 = v126_.v137;
+    v113 = v120_.v138;
+    v114 = v120_.v137;
     (*(void (**)(__int64, __int64, __int64))(*(_QWORD*)*a4 + 96LL))(*a4, v114,
                                                                     v113),
         v12 = COERCE_AS(__typeof__(v12),
@@ -3029,7 +3028,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
         v94 = COERCE_AS(__typeof__(v94),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     (*(void (**)(__int64, __int64, __int64))(*(_QWORD*)*a4 + 96LL))(
-        *a4, v126_.v128, v126_.v129),
+        *a4, v120_.v128, v120_.v129),
         v12 = COERCE_AS(__typeof__(v12),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
         v14 = COERCE_AS(__typeof__(v14),
@@ -3229,7 +3228,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
         v94 = COERCE_AS(__typeof__(v94),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     (*(void (**)(__int64, __int64, __int64))(*(_QWORD*)*a4 + 96LL))(
-        *a4, v126_.v139, v126_.v140),
+        *a4, v120_.v139, v120_.v140),
         v12 = COERCE_AS(__typeof__(v12),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
         v14 = COERCE_AS(__typeof__(v14),
@@ -3316,7 +3315,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
         v94 = COERCE_AS(__typeof__(v94),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     (*(void (**)(__int64, __int64, __int64))(*(_QWORD*)*a4 + 96LL))(
-        *a4, v126_.v130, v126_.v131),
+        *a4, v120_.v130, v120_.v131),
         v12 = COERCE_AS(__typeof__(v12),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
         v14 = COERCE_AS(__typeof__(v14),
@@ -3489,7 +3488,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
         v94 = COERCE_AS(__typeof__(v94),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     (*(void (**)(__int64, __int64, __int64))(*(_QWORD*)*a4 + 96LL))(
-        *a4, v126_.v141, v126_.v142),
+        *a4, v120_.v141, v120_.v142),
         v12 = COERCE_AS(__typeof__(v12),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
         v14 = COERCE_AS(__typeof__(v14),
@@ -3576,7 +3575,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
         v94 = COERCE_AS(__typeof__(v94),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     (*(void (**)(__int64, __int64, __int64))(*(_QWORD*)*a4 + 96LL))(
-        *a4, v126_.v132, v126_.v133),
+        *a4, v120_.v132, v120_.v133),
         v12 = COERCE_AS(__typeof__(v12),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
         v14 = COERCE_AS(__typeof__(v14),
@@ -3790,7 +3789,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
         v94 = COERCE_AS(__typeof__(v94),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     (*(void (**)(__int64, __int64, _QWORD))(*(_QWORD*)*a4 + 96LL))(
-        *a4, v126_.v143, v126_.v144[0]),
+        *a4, v120_.v143, v120_.v144[0]),
         v12 = COERCE_AS(__typeof__(v12),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
         v14 = COERCE_AS(__typeof__(v14),
@@ -3877,7 +3876,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
         v94 = COERCE_AS(__typeof__(v94),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     (*(void (**)(__int64, __int64, _QWORD))(*(_QWORD*)*a4 + 96LL))(
-        *a4, v126_.v134, v126_.v135[0]),
+        *a4, v120_.v134, v120_.v135[0]),
         v12 = COERCE_AS(__typeof__(v12),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
         v14 = COERCE_AS(__typeof__(v14),
@@ -5072,7 +5071,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
           v94 = COERCE_AS(__typeof__(v94),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
       (*(void (**)(__int64, _QWORD, _QWORD))(*(_QWORD*)*a4 + 96LL))(
-          *a4, v126_.v135[v101 - 1], v126_.v135[v101]),
+          *a4, v120_.v135[v101 - 1], v120_.v135[v101]),
           v12 = COERCE_AS(__typeof__(v12),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v14 = COERCE_AS(__typeof__(v14),
@@ -5113,8 +5112,8 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v94 = COERCE_AS(__typeof__(v94),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      v105 = v126_.v136[v101 + 5];
-      v106 = v126_.v136[v101 + 6];
+      v105 = v120_.v136[v101 + 5];
+      v106 = v120_.v136[v101 + 6];
       (*(void (**)(__int64, __int64, _QWORD, __int64, __int64, _QWORD))(
           *(_QWORD*)*a4 + 248LL))(*a4, 2, 0, v105, v106,
                                   *(unsigned int*)(v111 + 128)),
@@ -5286,7 +5285,7 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
           v94 = COERCE_AS(__typeof__(v94),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
       (*(void (**)(__int64, _QWORD, _QWORD))(*(_QWORD*)*a4 + 96LL))(
-          *a4, v126_.v144[v101 - 1], v126_.v144[v101]),
+          *a4, v120_.v144[v101 - 1], v120_.v144[v101]),
           v12 = COERCE_AS(__typeof__(v12),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v14 = COERCE_AS(__typeof__(v14),
@@ -5329,8 +5328,8 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
       (*(void (**)(__int64, __int64, _QWORD, _QWORD, _QWORD, _QWORD))(
           *(_QWORD*)*a4 + 248LL))(
-          *a4, 2, 0, *(__int64*)((char*)&v126_.v126 + v101 * 8),
-          *(__int64*)((char*)&v126_.v126 + v101 * 8 + 8),
+          *a4, 2, 0, *(__int64*)((char*)&v120_.v126 + v101 * 8),
+          *(__int64*)((char*)&v120_.v126 + v101 * 8 + 8),
           *(unsigned int*)(v111 + 128)),
           v12 = COERCE_AS(__typeof__(v12),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -5754,8 +5753,8 @@ __int64 TaskBloom_b4c7e0(__int64 result, __int64 a2, _QWORD* a3, __int64* a4,
           v94 = COERCE_AS(__typeof__(v94),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
       (*(void (**)(__int64, _QWORD, _QWORD))(*(_QWORD*)*a4 + 96LL))(
-          *a4, *(__int64*)((char*)&v126_.v141 + v101 * 8),
-          *(__int64*)((char*)&v126_.v142 + v101 * 8)),
+          *a4, *(__int64*)((char*)&v120_.v141 + v101 * 8),
+          *(__int64*)((char*)&v120_.v142 + v101 * 8)),
           v12 = COERCE_AS(__typeof__(v12),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v14 = COERCE_AS(__typeof__(v14),

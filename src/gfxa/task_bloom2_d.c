@@ -609,8 +609,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
     char gap132_[4];
     __int64 v132;
     int v133;
-  } v128_;
-  struct {
+    char gap148_[4];
     __int64 v134;
     int v135;
     char gap164_[4];
@@ -639,7 +638,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
     __int64 v155;
     __int64 v156;
     _QWORD v157[2];
-  } v134_;
+  } v128_;
 
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -727,7 +726,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v134_.v150 = (*(__int64 (**)(__int64))(*(_QWORD*)v8 + 32LL))(v8),
+  v128_.v150 = (*(__int64 (**)(__int64))(*(_QWORD*)v8 + 32LL))(v8),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v14 = COERCE_AS(__typeof__(v14),
@@ -768,7 +767,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v134_.v151 = v9;
+  v128_.v151 = v9;
   v10 = (*(__int64 (**)(_QWORD))(*(_QWORD*)v5[2] + 16LL))(v5[2]),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -810,7 +809,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v134_.v152 = (*(__int64 (**)(__int64))(*(_QWORD*)v10 + 32LL))(v10),
+  v128_.v152 = (*(__int64 (**)(__int64))(*(_QWORD*)v10 + 32LL))(v10),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v14 = COERCE_AS(__typeof__(v14),
@@ -851,8 +850,8 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v134_.v153 = v11;
-  v12 = &v134_.v153;
+  v128_.v153 = v11;
+  v12 = &v128_.v153;
   v13 = (*(__int64 (**)(_QWORD))(*(_QWORD*)v5[3] + 16LL))(v5[3]),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -894,7 +893,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v134_.v154 = (*(__int64 (**)(__int64))(*(_QWORD*)v13 + 32LL))(v13),
+  v128_.v154 = (*(__int64 (**)(__int64))(*(_QWORD*)v13 + 32LL))(v13),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v14 = COERCE_AS(__typeof__(v14),
@@ -935,7 +934,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v134_.v155 = v14;
+  v128_.v155 = v14;
   v15 = (*(__int64 (**)(_QWORD))(*(_QWORD*)v5[4] + 16LL))(v5[4]),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -977,7 +976,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v134_.v156 = (*(__int64 (**)(__int64))(*(_QWORD*)v15 + 32LL))(v15),
+  v128_.v156 = (*(__int64 (**)(__int64))(*(_QWORD*)v15 + 32LL))(v15),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v14 = COERCE_AS(__typeof__(v14),
@@ -1018,7 +1017,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v134_.v157[0] = v16;
+  v128_.v157[0] = v16;
   v17 = (*(__int64 (**)(_QWORD))(*(_QWORD*)v5[1] + 16LL))(v5[1]),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -1101,11 +1100,11 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v134_.v143[1] = v119;
+  v128_.v143[1] = v119;
   v18 = (__int64*)v5[2];
-  v19 = v134_.v144;
+  v19 = v128_.v144;
   v20 = *v18;
-  LODWORD(v134_.v144[0]) = v21;
+  LODWORD(v128_.v144[0]) = v21;
   v22 = (*(__int64 (**)(__int64*))(v20 + 16))(v18),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -1147,7 +1146,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v134_.v144[1] = (*(__int64 (**)(__int64))(*(_QWORD*)v22 + 40LL))(v22),
+  v128_.v144[1] = (*(__int64 (**)(__int64))(*(_QWORD*)v22 + 40LL))(v22),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v14 = COERCE_AS(__typeof__(v14),
@@ -1189,7 +1188,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v23 = v5[3];
-  v134_.v145 = v24;
+  v128_.v145 = v24;
   v25 = (*(__int64 (**)(__int64))(*(_QWORD*)v23 + 16LL))(v23),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -1231,7 +1230,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v134_.v146 = (*(__int64 (**)(__int64))(*(_QWORD*)v25 + 40LL))(v25),
+  v128_.v146 = (*(__int64 (**)(__int64))(*(_QWORD*)v25 + 40LL))(v25),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v14 = COERCE_AS(__typeof__(v14),
@@ -1273,7 +1272,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v26 = v5[4];
-  v134_.v147 = v27;
+  v128_.v147 = v27;
   v28 = (*(__int64 (**)(__int64))(*(_QWORD*)v26 + 16LL))(v26),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -1315,7 +1314,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v134_.v148 = (*(__int64 (**)(__int64))(*(_QWORD*)v28 + 40LL))(v28),
+  v128_.v148 = (*(__int64 (**)(__int64))(*(_QWORD*)v28 + 40LL))(v28),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v14 = COERCE_AS(__typeof__(v14),
@@ -1357,7 +1356,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v29 = v5[5];
-  v134_.v149 = v30;
+  v128_.v149 = v30;
   v31 = (*(__int64 (**)(__int64))(*(_QWORD*)v29 + 16LL))(v29),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -1399,7 +1398,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v134_.v136 = (*(__int64 (**)(__int64))(*(_QWORD*)v31 + 32LL))(v31),
+  v128_.v136 = (*(__int64 (**)(__int64))(*(_QWORD*)v31 + 32LL))(v31),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v14 = COERCE_AS(__typeof__(v14),
@@ -1440,7 +1439,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v134_.v137 = v32;
+  v128_.v137 = v32;
   v33 = (*(__int64 (**)(_QWORD))(*(_QWORD*)v5[6] + 16LL))(v5[6]),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -1482,7 +1481,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v134_.v138 = (*(__int64 (**)(__int64))(*(_QWORD*)v33 + 32LL))(v33),
+  v128_.v138 = (*(__int64 (**)(__int64))(*(_QWORD*)v33 + 32LL))(v33),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v14 = COERCE_AS(__typeof__(v14),
@@ -1523,7 +1522,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v134_.v139 = v34;
+  v128_.v139 = v34;
   v35 = (*(__int64 (**)(_QWORD))(*(_QWORD*)v5[7] + 16LL))(v5[7]),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -1565,7 +1564,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v134_.v140 = (*(__int64 (**)(__int64))(*(_QWORD*)v35 + 32LL))(v35),
+  v128_.v140 = (*(__int64 (**)(__int64))(*(_QWORD*)v35 + 32LL))(v35),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v14 = COERCE_AS(__typeof__(v14),
@@ -1606,7 +1605,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v134_.v141 = v36;
+  v128_.v141 = v36;
   v37 = (*(__int64 (**)(_QWORD))(*(_QWORD*)v5[8] + 16LL))(v5[8]),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -1648,7 +1647,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v134_.v142 = (*(__int64 (**)(__int64))(*(_QWORD*)v37 + 32LL))(v37),
+  v128_.v142 = (*(__int64 (**)(__int64))(*(_QWORD*)v37 + 32LL))(v37),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v14 = COERCE_AS(__typeof__(v14),
@@ -1689,7 +1688,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v134_.v143[0] = v38;
+  v128_.v143[0] = v38;
   v39 = (*(__int64 (**)(_QWORD))(*(_QWORD*)v5[5] + 16LL))(v5[5]),
   v11 = COERCE_AS(__typeof__(v11),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -2026,9 +2025,9 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
   v95 = COERCE_AS(__typeof__(v95),
                   PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v50 = *v7;
-  v134_.v134 = v49;
+  v128_.v134 = v49;
   v51 = a2[1];
-  v134_.v135 = v52;
+  v128_.v135 = v52;
   v118 = *(_QWORD*)(v50 + 13312);
   gxc_NvnStateCache_Reset_alt1(v51),
       v11 = COERCE_AS(__typeof__(v11),
@@ -2819,8 +2818,8 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v95 = COERCE_AS(__typeof__(v95),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v62 = v134_.v150;
-  v63 = (*v58)(v134_.v150);
+  v62 = v128_.v150;
+  v63 = (*v58)(v128_.v150);
   v64 = (*v60)(v62);
   (*(void (**)(__int64, _QWORD, _QWORD, _QWORD, _QWORD))(*(_QWORD*)*a2 + 72LL))(
       *a2, 0, 0, v63, v64),
@@ -2906,7 +2905,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v95 = COERCE_AS(__typeof__(v95),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v122 = v134_.v151;
+  v122 = v128_.v151;
   (*(void (**)(__int64, __int64, __int64))(*(_QWORD*)*a2 + 96LL))(*a2, v62,
                                                                   v122),
       v11 = COERCE_AS(__typeof__(v11),
@@ -2995,7 +2994,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
       v95 = COERCE_AS(__typeof__(v95),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   (*(void (**)(__int64, __int64, __int64))(*(_QWORD*)*a2 + 96LL))(
-      *a2, v134_.v136, v134_.v137),
+      *a2, v128_.v136, v128_.v137),
       v11 = COERCE_AS(__typeof__(v11),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v14 = COERCE_AS(__typeof__(v14),
@@ -3081,9 +3080,9 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v95 = COERCE_AS(__typeof__(v95),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v67 = v134_.v152;
+  v67 = v128_.v152;
   v68 = v58;
-  LODWORD(v58) = (*v58)(v134_.v152);
+  LODWORD(v58) = (*v58)(v128_.v152);
   v69 = (*v60)(v67);
   (*(void (**)(__int64, _QWORD, _QWORD, _QWORD, _QWORD))(*(_QWORD*)*a2 + 72LL))(
       *a2, 0, 0, (unsigned int)v58, v69),
@@ -3170,7 +3169,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
       v95 = COERCE_AS(__typeof__(v95),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   (*(void (**)(__int64, __int64, __int64))(*(_QWORD*)*a2 + 96LL))(*a2, v67,
-                                                                  v134_.v153),
+                                                                  v128_.v153),
       v11 = COERCE_AS(__typeof__(v11),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v14 = COERCE_AS(__typeof__(v14),
@@ -3257,7 +3256,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
       v95 = COERCE_AS(__typeof__(v95),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   (*(void (**)(__int64, __int64, __int64))(*(_QWORD*)*a2 + 96LL))(
-      *a2, v134_.v138, v134_.v139),
+      *a2, v128_.v138, v128_.v139),
       v11 = COERCE_AS(__typeof__(v11),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v14 = COERCE_AS(__typeof__(v14),
@@ -3343,8 +3342,8 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v95 = COERCE_AS(__typeof__(v95),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v72 = v134_.v154;
-  LODWORD(v58) = (*v68)(v134_.v154);
+  v72 = v128_.v154;
+  LODWORD(v58) = (*v68)(v128_.v154);
   v73 = (*v60)(v72);
   (*(void (**)(__int64, _QWORD, _QWORD, _QWORD, _QWORD))(*(_QWORD*)*a2 + 72LL))(
       *a2, 0, 0, (unsigned int)v58, v73),
@@ -3431,7 +3430,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
       v95 = COERCE_AS(__typeof__(v95),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   (*(void (**)(__int64, __int64, __int64))(*(_QWORD*)*a2 + 96LL))(*a2, v72,
-                                                                  v134_.v155),
+                                                                  v128_.v155),
       v11 = COERCE_AS(__typeof__(v11),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v14 = COERCE_AS(__typeof__(v14),
@@ -3518,7 +3517,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
       v95 = COERCE_AS(__typeof__(v95),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   (*(void (**)(__int64, __int64, __int64))(*(_QWORD*)*a2 + 96LL))(
-      *a2, v134_.v140, v134_.v141),
+      *a2, v128_.v140, v128_.v141),
       v11 = COERCE_AS(__typeof__(v11),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v14 = COERCE_AS(__typeof__(v14),
@@ -3604,8 +3603,8 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v95 = COERCE_AS(__typeof__(v95),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v76 = v134_.v156;
-  LODWORD(v58) = (*v68)(v134_.v156);
+  v76 = v128_.v156;
+  LODWORD(v58) = (*v68)(v128_.v156);
   v77 = (*v60)(v76);
   (*(void (**)(__int64, _QWORD, _QWORD, _QWORD, _QWORD))(*(_QWORD*)*a2 + 72LL))(
       *a2, 0, 0, (unsigned int)v58, v77),
@@ -3694,7 +3693,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
       v95 = COERCE_AS(__typeof__(v95),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   (*(void (**)(__int64, __int64, _QWORD))(*(_QWORD*)*a2 + 96LL))(*a2, v76,
-                                                                 v134_.v157[0]),
+                                                                 v128_.v157[0]),
       v11 = COERCE_AS(__typeof__(v11),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v14 = COERCE_AS(__typeof__(v14),
@@ -3781,7 +3780,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
       v95 = COERCE_AS(__typeof__(v95),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   (*(void (**)(__int64, __int64, _QWORD))(*(_QWORD*)*a2 + 96LL))(
-      *a2, v134_.v142, v134_.v143[0]),
+      *a2, v128_.v142, v128_.v143[0]),
       v11 = COERCE_AS(__typeof__(v11),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v14 = COERCE_AS(__typeof__(v14),
@@ -4929,7 +4928,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
   v127 = 0;
   v99 = v91;
   while (1) {
-    v100 = *(_QWORD*)((char*)&v134_.v143[-1] + v98);
+    v100 = *(_QWORD*)((char*)&v128_.v143[-1] + v98);
     v101 = (*v86)(v100);
     v102 = (*v79)(v100);
     (*(void (**)(__int64, _QWORD, _QWORD, _QWORD, _QWORD))(
@@ -5059,7 +5058,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
         v95 = COERCE_AS(__typeof__(v95),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     (*(void (**)(__int64, __int64, _QWORD))(*(_QWORD*)*a2 + 96LL))(
-        *a2, v100, *(_QWORD*)((char*)v134_.v143 + v98)),
+        *a2, v100, *(_QWORD*)((char*)v128_.v143 + v98)),
         v11 = COERCE_AS(__typeof__(v11),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
         v14 = COERCE_AS(__typeof__(v14),
@@ -5100,8 +5099,8 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
         v95 = COERCE_AS(__typeof__(v95),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v103 = *(__int64*)((char*)&v134_.v148 + v98);
-    v125 = *(__int64*)((char*)&v134_.v148 + v98 + 8);
+    v103 = *(__int64*)((char*)&v128_.v148 + v98);
+    v125 = *(__int64*)((char*)&v128_.v148 + v98 + 8);
     (*(void (**)(__int64, __int64, _QWORD, __int64, __int64, _QWORD))(
         *(_QWORD*)*a2 + 248LL))(*a2, 2, 0, v103, v125,
                                 *((unsigned int*)v7 + 32)),
@@ -5231,10 +5230,10 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
         v95 = COERCE_AS(__typeof__(v95),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     (*v99)(*a2 + 8, 18);
-    v105 = (char*)v134_.v157 + v98;
+    v105 = (char*)v128_.v157 + v98;
     (*(void (**)(__int64, _QWORD, _QWORD))(*(_QWORD*)*a2 + 96LL))(
-        *a2, *(_QWORD*)((char*)&v134_.v157[-1] + v98),
-        *(_QWORD*)((char*)v134_.v157 + v98)),
+        *a2, *(_QWORD*)((char*)&v128_.v157[-1] + v98),
+        *(_QWORD*)((char*)v128_.v157 + v98)),
         v11 = COERCE_AS(__typeof__(v11),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
         v14 = COERCE_AS(__typeof__(v14),
@@ -5277,8 +5276,8 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     (*(void (**)(__int64, __int64, _QWORD, _QWORD, _QWORD, _QWORD))(
         *(_QWORD*)*a2 + 248LL))(
-        *a2, 2, 0, *(__int64*)((char*)&v134_.v134 + v98),
-        *(__int64*)((char*)&v134_.v134 + v98 + 8), *((unsigned int*)v7 + 32)),
+        *a2, 2, 0, *(__int64*)((char*)&v128_.v134 + v98),
+        *(__int64*)((char*)&v128_.v134 + v98 + 8), *((unsigned int*)v7 + 32)),
         v11 = COERCE_AS(__typeof__(v11),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
         v14 = COERCE_AS(__typeof__(v14),
@@ -6095,7 +6094,7 @@ __int64 gfxa_TaskBloom2D_Impl_EntryElement2D_lambda0_Invoke(
       v95 = COERCE_AS(__typeof__(v95),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   (*(void (**)(__int64, __int64, _QWORD, __int64, _QWORD, _QWORD))(
-      *(_QWORD*)*a2 + 248LL))(*a2, 2, 0, v119, v134_.v144[0],
+      *(_QWORD*)*a2 + 248LL))(*a2, 2, 0, v119, v128_.v144[0],
                               *((unsigned int*)v7 + 32)),
       v11 = COERCE_AS(__typeof__(v11),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
