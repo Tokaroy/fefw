@@ -1685,18 +1685,17 @@ __int64 GameHr_1916ab0(__int64 a1, const char* a2, __int64 a3, __int64* a4)
   struct {
     __int64* v16;
     __int16 v17;
-    char gap10_[22];
+    char gapa_[22];
     __int16 v18;
-    char gap34_[22];
+    char gap22_[22];
     __int16 v19;
-  } v16_;
-  struct {
+    char gap3a_[22];
     __int16 v20[12];
     int v21;
-    char gap108_[4];
+    char gap6c_[4];
     __int64 v22;
     __int64 v23;
-  } v20_;
+  } v16_;
 
   if (*(_BYTE*)(a1 + 1041) != 1) {
     return 0;
@@ -1706,26 +1705,26 @@ __int64 GameHr_1916ab0(__int64 a1, const char* a2, __int64 a3, __int64* a4)
     return 0;
   }
   v16_.v17 = 0;
-  v20_.v21 = 1065353216;
+  v16_.v21 = 1065353216;
   v16_.v18 = 0;
   v16_.v19 = 0;
   if (a2 == nullptr) {
     a2 = &GameData_1a9f09e;
   }
-  v20_.v20[0] = 0;
-  v20_.v22 = 0;
-  v20_.v23 = 0;
+  v16_.v20[0] = 0;
+  v16_.v22 = 0;
+  v16_.v23 = 0;
   v16_.v16 = GameData_212fc98[0] + 2;
-  GameRoutine_60a020_alt1((__int64)v20_.v20, a2);
+  GameRoutine_60a020_alt1((__int64)v16_.v20, a2);
   v11 = *a4;
   v10 = a4[1];
   if (v10 != 0) {
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v10 + 8), 1u,
                               memory_order_relaxed);
   }
-  v12 = v20_.v23;
-  v20_.v22 = v11;
-  v20_.v23 = v10;
+  v12 = v16_.v23;
+  v16_.v22 = v11;
+  v16_.v23 = v10;
   v13 = a1;
   if (v12 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v12 + 8),
                                    0xFFFFFFFFFFFFFFFFLL) == 0) {
