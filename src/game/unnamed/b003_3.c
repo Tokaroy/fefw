@@ -682,7 +682,8 @@ float32x4_t GameHr_5e5500(__int64 a1, __int64 a3, long double a2)
   v2 = *(float*)(a1 + 24);
   v3 = *(float*)(a1 + 28);
   v4 = *(int8x16_t*)GameData_212c2f8;
-  v5 = *(float*)&a2<v2 | *(float*)&a2> v3;
+  // In range only when start <= frame <= end, so a NaN bound counts as out.
+  v5 = !(*(float*)&a2 >= v2 && *(float*)&a2 <= v3);
   v42 = *(int8x16_t*)GameData_212c2f8;
   if (!v5) {
     LOWORD(v9) = *(_WORD*)(a1 + 16);
