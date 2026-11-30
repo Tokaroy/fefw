@@ -42,8 +42,8 @@ __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 nn_os_AcquireReadLock(_QWORD);
 __int64 nn_os_ReleaseReadLock(_QWORD);
 __int64 spine_AnimationState_getCurrent(_QWORD, _QWORD);
-__int64 spine_AnimationState_setTimeScale(float);
-__int64 spine_TrackEntry_setTrackTime(double);
+__int64 spine_AnimationState_setTimeScale(__int64, float);
+__int64 spine_TrackEntry_setTrackTime(__int64, float);
 __int64 std___1___shared_weak_count_lock(_QWORD);
 __int64 strlen(_QWORD);
 __n128 memset(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
@@ -405,7 +405,7 @@ void SpineCaptureProcessor_1920da0(__int64 a1)
   float v86;
   __int64 v87;
   __int64 v88;
-  double v89;
+  __int64 v89;
   int v90;
   bool v91;
   int v92;
@@ -590,7 +590,8 @@ void SpineCaptureProcessor_1920da0(__int64 a1)
                   v87 = *(_QWORD*)(a1 + 168);
                   if (*(_BYTE*)(v87 + 1041) == 1) {
                     if (*(_QWORD*)(v87 + 104) != 0) {
-                      spine_AnimationState_setTimeScale(0.0);
+                      spine_AnimationState_setTimeScale(*(_QWORD*)(v87 + 104),
+                                                        0.0f);
                       v87 = *(_QWORD*)(a1 + 168);
                       if (*(_BYTE*)(v87 + 1041) == 1) {
                         v86 = *(float*)(v5 + 156);
@@ -603,9 +604,9 @@ void SpineCaptureProcessor_1920da0(__int64 a1)
                     LABEL_171:
                       v88 = *(_QWORD*)(v87 + 104);
                       if (v88 != 0) {
-                        if (spine_AnimationState_getCurrent(v88, 1) != 0) {
-                          *(float*)&v89 = v86;
-                          spine_TrackEntry_setTrackTime(v89);
+                        if ((v89 = spine_AnimationState_getCurrent(v88, 1)) !=
+                            0) {
+                          spine_TrackEntry_setTrackTime(v89, v86);
                         }
                         v2 = 6;
                         *(_DWORD*)a1 = 6;

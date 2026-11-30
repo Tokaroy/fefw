@@ -730,7 +730,7 @@ __attribute__((swiftcall)) void GameRoutine_113b050(PSEUDO_X8, _QWORD);
 __int64 GameRoutine_113da20(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_11ab0(_QWORD, _QWORD, double);
 __int64 GameRoutine_11c20(_QWORD, _QWORD);
-__int64 GameRoutine_11c40(double);
+__int64 GameRoutine_11c40(__int64, float);
 __int64 GameRoutine_13300a0(_QWORD);
 __int64 GameRoutine_155ca60(_QWORD);
 __int64 GameRoutine_155dda0(_QWORD, _QWORD);
@@ -865,8 +865,8 @@ __int64 GameRoutine_9b3b00(_QWORD);
 __int64 GameRoutine_9b3fa0(_QWORD, _QWORD);
 __int64 GameRoutine_9b4100(_QWORD, _QWORD);
 __int64 GameRoutine_eab0(_QWORD);
-__int64 GameRoutine_eae0(float);
-__int64 GameRoutine_eb80(double);
+__int64 GameRoutine_eae0(__int64, float);
+__int64 GameRoutine_eb80(__int64, float);
 __int64 GameRoutine_eb90(_QWORD);
 _QWORD* TelopParts_17cdaa0(_QWORD* result, __int64*);
 __attribute__((swiftcall)) void LayoutAccessor_1560070(PSEUDO_X8, __int64*,
@@ -6831,7 +6831,7 @@ __int64 GameHr_17d3040(_QWORD* a1)
       v8 = GameRoutine_11c20(v7, 5);
       v6 = a1;
       if (v8 != 0) {
-        GameRoutine_eb80(0.0);
+        GameRoutine_eb80(v8, 0.0f);
         v6 = a1;
       }
     }
@@ -6922,13 +6922,13 @@ _QWORD* GameHr_17d3100(_QWORD* result, __int64 a2, char a3)
       v18 = *v4;
       if (*(_BYTE*)(*v4 + 1041LL) == 1) {
         if (*(_QWORD*)(v18 + 104) == 0 ||
-            (result = (_QWORD*)GameRoutine_11c40(0.0), v18 = *v4,
-             *(_BYTE*)(*v4 + 1041LL) == 1)) {
+            (result = (_QWORD*)GameRoutine_11c40(*(_QWORD*)(v18 + 104), 0.0f),
+             v18 = *v4, *(_BYTE*)(*v4 + 1041LL) == 1)) {
           result = *(_QWORD**)(v18 + 104);
           if (result != nullptr) {
             result = (_QWORD*)GameRoutine_11c20(result, 1);
             if (result != nullptr) {
-              return (_QWORD*)GameRoutine_eae0(10.0);
+              return (_QWORD*)GameRoutine_eae0((__int64)result, 10.0f);
             }
           }
         }

@@ -121,7 +121,7 @@ __int64 nn_mem_StandardAllocator_Free_alt1(_QWORD, _QWORD) __asm__(
     "nn_mem_StandardAllocator_Free");
 __int64 spine_TrackEntry_setAnimationEnd(_QWORD, float);
 __int64 spine_TrackEntry_setDelay(_QWORD, float);
-__int64 spine_TrackEntry_setMixDuration(double);
+__int64 spine_TrackEntry_setMixDuration(__int64, float);
 __n128 std___1___shared_weak_count___release_weak(_QWORD);
 extern __int64 (*GameData_20114e8[])();
 extern __int64 (*GameData_2011508[])();
@@ -5535,7 +5535,7 @@ __int64 game_talk_Seq_BindFaceEyeBlinkSync_lambda0_Invoke(__int64 a1)
     result = GameRoutine_1916be0(result, 1, v5, v6, 0);
     if (result != 0) {
       v7 = result;
-      spine_TrackEntry_setMixDuration(0.0);
+      spine_TrackEntry_setMixDuration(v7, 0.0f);
       spine_TrackEntry_setDelay(v7, 0.07f);
       return spine_TrackEntry_setAnimationEnd(v7, 0.3f);
     }

@@ -109,8 +109,8 @@ __int64 memmove(__int64, __int64, unsigned __int64);
 __int64 memset(__int64, int, unsigned __int64);
 __int64 spine_190b990(__int64 result, char);
 __int64 spine_AnimationState_getCurrent(__int64, unsigned __int64);
-__int64 spine_AnimationState_setTimeScale(float);
-__int64 spine_TrackEntry_setTimeScale(float);
+__int64 spine_AnimationState_setTimeScale(__int64, float);
+__int64 spine_TrackEntry_setTimeScale(__int64, float);
 __int64 spine_TrackEntry_setTrackTime(_QWORD, float);
 __int64 std___1___shared_weak_count___release_weak(__int64);
 __int64 std___1___shared_weak_count_lock(__int64);
@@ -12219,6 +12219,8 @@ __int64 game_17d3320(__int64 result, char a2)
   __int64 v10;
   __int64 v11;
   __int64 v12;
+  __int64 v17;
+  __int64 v18;
   const char* v13;
   unsigned __int64 v14;
   __int64 v15;
@@ -12244,18 +12246,20 @@ __int64 game_17d3320(__int64 result, char a2)
       v10 = *(_QWORD*)v4;
       if (*(_BYTE*)(*(_QWORD*)v4 + 1041LL) == 1) {
         if (*(_QWORD*)(v10 + 104) == 0 ||
-            (spine_AnimationState_setTimeScale(0x1.0000000000000p+0f),
+            (spine_AnimationState_setTimeScale(*(_QWORD*)(v10 + 104),
+                                               0x1.0000000000000p+0f),
              v10 = *(_QWORD*)v4, *(_BYTE*)(*(_QWORD*)v4 + 1041LL) == 1)) {
           v11 = *(_QWORD*)(v10 + 104);
-          if (v11 != 0 && spine_AnimationState_getCurrent(v11, 0) != 0) {
-            spine_TrackEntry_setTimeScale(0x1.0000000000000p+0f);
+          if (v11 != 0 &&
+              (v17 = spine_AnimationState_getCurrent(v11, 0)) != 0) {
+            spine_TrackEntry_setTimeScale(v17, 0x1.0000000000000p+0f);
           }
         }
       }
       if (*(_BYTE*)(*(_QWORD*)v4 + 1041LL) == 1) {
         v12 = *(_QWORD*)(*(_QWORD*)v4 + 104LL);
-        if (v12 != 0 && spine_AnimationState_getCurrent(v12, 5u) != 0) {
-          spine_TrackEntry_setTimeScale(0x1.0000000000000p+0f);
+        if (v12 != 0 && (v18 = spine_AnimationState_getCurrent(v12, 5u)) != 0) {
+          spine_TrackEntry_setTimeScale(v18, 0x1.0000000000000p+0f);
         }
       }
       spine_190b990(*(_QWORD*)v4, 1);

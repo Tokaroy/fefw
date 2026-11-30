@@ -147,8 +147,8 @@ __int64 GameRoutine_7a7dc0(const char*, ...);
 __int64 GameRoutine_7a86e0(_QWORD);
 __int64 GameRoutine_7e74e0(_QWORD);
 __int64 GameRoutine_eae0(_QWORD, float);
-__int64 GameRoutine_eb80(float);
-__int64 GameRoutine_ebb0(double);
+__int64 GameRoutine_eb80(__int64, float);
+__int64 GameRoutine_ebb0(__int64, float);
 __int64 GameRoutine_ff20(_QWORD, float);
 __attribute__((swiftcall)) void LayoutAccessor_1560070(PSEUDO_X8, __int64*,
                                                        const char*);
@@ -1299,7 +1299,7 @@ __int64 GameHr_190b6a0(__int64 a1, __int64 a2, __int64 a3)
   v6 = GameRoutine_1a09c70(a2);
   result = GameRoutine_1916be0(a1, 1, a2, v6, 1);
   if (result != 0) {
-    return GameRoutine_ebb0(0.0);
+    return GameRoutine_ebb0(result, 0.0f);
   }
   if (a3 == 6) {
     if (*(_DWORD*)a2 == 1701011782 && *(_WORD*)(a2 + 4) == 14384) {
@@ -1347,7 +1347,7 @@ __int64 GameHr_190b6a0(__int64 a1, __int64 a2, __int64 a3)
     }
     result = GameRoutine_1916be0(a1, 1, v15, v16, 1);
     if (result != 0) {
-      return GameRoutine_ebb0(0.0);
+      return GameRoutine_ebb0(result, 0.0f);
     }
   }
   return result;
@@ -1750,7 +1750,7 @@ __int64 GameHr_1916fe0(__int64 result, int a2, float a3)
     if (result != 0) {
       result = GameRoutine_11c20(result, a2);
       if (result != 0) {
-        return GameRoutine_eb80(a3);
+        return GameRoutine_eb80(result, a3);
       }
     }
   }

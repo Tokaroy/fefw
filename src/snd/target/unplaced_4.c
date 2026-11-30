@@ -8,11 +8,11 @@ __int64 BasicSound_282380(__int64 result, int, float);
 __int64 BasicSound_282400(__int64 result, char, float);
 __int64 BasicSound_282460(__int64 result, int, float);
 __int64 BasicSound_282520(__int64, unsigned int, _DWORD*);
-__int64 GameRoutine_2823e0(float);
-__int64 GameRoutine_2823f0(float);
+__int64 GameRoutine_2823e0(__int64, float);
+__int64 GameRoutine_2823f0(__int64, float);
 __int64 GameRoutine_282420(_QWORD, _QWORD);
-__int64 GameRoutine_282430(float);
-__int64 GameRoutine_282440(float);
+__int64 GameRoutine_282430(__int64, float);
+__int64 GameRoutine_282440(__int64, float);
 __int64 GameRoutine_282450(__int64, float);
 __int64 Voice_149440(__int64);
 __int64 Voice_1494e0(__int64);
@@ -476,18 +476,18 @@ LABEL_21:
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
         v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w"));
     if (*v9 != 0) {
-      GameRoutine_282430(v24),
+      GameRoutine_282430(*v9, v24),
           v46 = COERCE_AS(__typeof__(v46),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w"));
       if (*v9 != 0) {
-        GameRoutine_282440(v26),
+        GameRoutine_282440(*v9, v26),
             v46 = COERCE_AS(__typeof__(v46),
                             PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
             v57 =
                 COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w"));
         if (*v9 != 0) {
-          GameRoutine_2823e0(v31 + (float)(v79 * v30)),
+          GameRoutine_2823e0(*v9, v31 + (float)(v79 * v30)),
               v46 = COERCE_AS(__typeof__(v46),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
               v57 = COERCE_AS(__typeof__(v57),
@@ -508,7 +508,7 @@ LABEL_21:
     else if (v49 != 0) {
       *(float*)&v47 = -v37;
     LABEL_85:
-      GameRoutine_2823f0(*(float*)&v47),
+      GameRoutine_2823f0(v49, *(float*)&v47),
           v46 = COERCE_AS(__typeof__(v46),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v57 = COERCE_AS(__typeof__(v57), PSEUDO_REGISTER(float, "s0", "=w"));

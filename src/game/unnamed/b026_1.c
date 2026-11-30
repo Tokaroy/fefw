@@ -2651,7 +2651,7 @@ __int64 GameRoutine_94cff0(__int64 a1);
 __int64 GameRoutine_959290(_QWORD, _QWORD);
 __int64 GameRoutine_9b1710(_QWORD, _QWORD);
 __int64 GameRoutine_e5d5a0(_QWORD, _QWORD*);
-__int64 GameRoutine_ebb0(double);
+__int64 GameRoutine_ebb0(__int64, float);
 __int64
 GameRoutine_1a09ce0_alt1(__int64, const char*,
                          unsigned __int64) __asm__("GameRoutine_1a09ce0");
@@ -3283,7 +3283,6 @@ __int64 GameHr_1916dd0(__int64 a1, int a2, __int64 a3, float a4, __int64 a5,
   __int64 v26;
   __int64 v27;
   __int64 v28;
-  double v29;
   // One record in the original frame.
   struct __attribute__((packed, aligned(16))) {
     __int64* v30;
@@ -3360,8 +3359,7 @@ __int64 GameHr_1916dd0(__int64 a1, int a2, __int64 a3, float a4, __int64 a5,
         v28, v26, "/Program/Externals/Spine/include\\spine/SpineString.h", 206);
   }
   GameRoutine_4e8a0(&v30_.v30);
-  *(float*)&v29 = a4;
-  GameRoutine_ebb0(v29);
+  GameRoutine_ebb0(v27, a4);
   return v27;
 }
 

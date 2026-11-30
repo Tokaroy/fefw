@@ -29,10 +29,10 @@ __int64 game_HashString(__int64 result);
 __int64 memchr(__int64, int, unsigned __int64);
 __int64 spine_AnimationState_getCurrent(__int64, unsigned __int64);
 __int64 spine_AnimationState_setEmptyAnimation(__int64, __int64, float);
-__int64 spine_AnimationState_setTimeScale(double);
+__int64 spine_AnimationState_setTimeScale(__int64, float);
 __int64 spine_Skeleton_getScaleY(__int64);
 __int64 spine_Skeleton_setScaleY(_QWORD, float);
-__int64 spine_TrackEntry_setTrackTime(float);
+__int64 spine_TrackEntry_setTrackTime(__int64, float);
 extern __int64 GameData_21ca070;
 unsigned __int64 strlen(const char*);
 void __attribute__((noreturn)) String_60a250(const char*);
@@ -98,6 +98,7 @@ void SpineBuildCallbackForIconFace_Unknown2(__int64 a1, int a2, __int64 a3,
   __int64 v61;
   __int64 v62;
   __int64 v63;
+  __int64 v66;
   struct {
     __int64 v64[2];
     char* v65;
@@ -474,11 +475,13 @@ void SpineBuildCallbackForIconFace_Unknown2(__int64 a1, int a2, __int64 a3,
           }
           if (*(_BYTE*)(a3 + 1041) == 1) {
             if (*(_QWORD*)(a3 + 104) == 0 ||
-                (spine_AnimationState_setTimeScale(0x0.0p+0),
+                (spine_AnimationState_setTimeScale(*(_QWORD*)(a3 + 104),
+                                                   0x0.0p+0f),
                  *(_BYTE*)(a3 + 1041) == 1)) {
               v63 = *(_QWORD*)(a3 + 104);
-              if (v63 != 0 && spine_AnimationState_getCurrent(v63, 1u) != 0) {
-                spine_TrackEntry_setTrackTime(0x1.4000000000000p+3f),
+              if (v63 != 0 &&
+                  (v66 = spine_AnimationState_getCurrent(v63, 1u)) != 0) {
+                spine_TrackEntry_setTrackTime(v66, 0x1.4000000000000p+3f),
                     v7 = COERCE_AS(__typeof__(v7),
                                    PSEUDO_REGISTER(float, "s0", "=w"));
               }

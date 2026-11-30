@@ -105,7 +105,7 @@ __int64 fw_text_String_CopyTerminated(__int64*, __int64, unsigned __int64);
 __int64
 snd_fnd_WeakHandle_isValid_alt1(__int64*) __asm__("snd_fnd_WeakHandle_isValid");
 __int64 spine_AnimationState_getCurrent(__int64, unsigned __int64);
-__int64 spine_TrackEntry_setTimeScale(double);
+__int64 spine_TrackEntry_setTimeScale(__int64, float);
 __int64 ui_LayoutAccessor_FindPane(__int64*, const char*);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, const char*);
 __int64 ui_LayoutAccessor_SetPaneVisible(__int64 result, const char*, char);
@@ -1211,6 +1211,7 @@ __int64 ProcTalkLogMenu_TalkLogMenuItem_Unknown19(__int64 result)
   char v69;
   __int64* v70;
   __int64 v71;
+  __int64 v72;
 
   v2 = result;
   if (*(_BYTE*)(result + 77) != 1 || (*(_BYTE*)(result + 98) & 1) != 0 ||
@@ -1493,8 +1494,9 @@ LABEL_74:
             v70 = (__int64*)(v68 + 1208);
             if (*(_BYTE*)(result + 1041) == 1) {
               v71 = *(_QWORD*)(result + 104);
-              if (v71 != 0 && spine_AnimationState_getCurrent(v71, 5u) != 0) {
-                spine_TrackEntry_setTimeScale(0x0.0p+0);
+              if (v71 != 0 &&
+                  (v72 = spine_AnimationState_getCurrent(v71, 5u)) != 0) {
+                spine_TrackEntry_setTimeScale(v72, 0x0.0p+0f);
               }
             }
             result = *v70;
