@@ -9,7 +9,10 @@ __int64 GameRoutine_283c30(_QWORD);
 __int64 GameRoutine_2a6940(__int64 result, char, float);
 __int64 GameRoutine_2a6950(__int64, __int64, _QWORD*);
 __int64 GameRoutine_2a69b0(__int64, __int64);
-__int64 MmlSequenceTrack_294a80(float, float, float, long double, long double);
+__attribute__((swiftcall)) void
+MmlSequenceTrack_294a80(PSEUDO_X8 x8_, __int64 unused_int0, __int64* a1,
+                        float* a2, __int64 a3, int a4, float a6, float a7,
+                        float a8);
 __int64 nn_atk_detail_2a69c0(__int64, __int64);
 __int64 rcContext_doStopTimer_283cf0(_QWORD);
 float GameRoutine_2a69d0(__int64, __int64);
@@ -152,8 +155,8 @@ __int64 nn_atk_detail_driver_294440(__int64 result, double a2, double a3,
     __int64 v131;
     float v132;
     float v133;
+    float v134;
   } f_;
-  float v134;
 
   if (*(_BYTE*)(result + 9) != 1) {
     return result;
@@ -308,7 +311,7 @@ LABEL_8:
   v54 = (float)v51 / 0x1.fc00000000000p+6f;
   v55 = (float)(char)v44 / 0x1.f800000000000p+5f;
   *(_QWORD*)&a5 = 0;
-  v134 = v54;
+  f_.v134 = v54;
   if (v55 >= 0x0.0p+0f) {
     *(float*)&a5 = (float)(char)v44 / 0x1.f800000000000p+5f;
   }
@@ -319,7 +322,12 @@ LABEL_8:
     v56 = 0x1.0000000000000p+1f;
   }
   v57 = v52 + -0x1.0000000000000p+0f;
-  MmlSequenceTrack_294a80(v43, v56, v52 + -0x1.0000000000000p+0f, a5, a6);
+  // x3 points at v132 to v134 and x8 at the ten qwords from v122.
+  MmlSequenceTrack_294a80(
+      (void*)&f_.v122,
+      COERCE_AS(__int64, PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
+      (__int64*)(*(_QWORD*)(result + 600) + 104), (float*)(result + 24),
+      (__int64)&f_.v132, 3, v43, v56, v52 + -0x1.0000000000000p+0f);
   do {
     *(float*)(v6 + 208) = v47;
     *(float*)(v6 + 200) = f_.v100;
