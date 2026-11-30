@@ -17043,6 +17043,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 5e49a0,372,verified,src/nn/g3d/camera_anim_obj.c,CameraAnimObj_5e49a0
 5e52c0,292,verified,src/game/unnamed/b003_2.c,GameHr_5e52c0
 5e53f0,260,verified,src/game/unnamed/b003_3.c,GameHr_5e53f0
+5e5500,748,disputed,src/game/unnamed/b003_3.c,GameHr_5e5500
 5e57f0,1184,verified,src/nn/g3d/camera_anim_obj.c,CameraAnimObj_5e57f0
 5e5dc0,132,verified,src/nn/g3d/camera_anim_obj.c,CameraAnimObj_5e5dc0
 5e5e50,168,verified,src/nn/g3d/camera_anim_obj.c,CameraAnimObj_5e5e50
