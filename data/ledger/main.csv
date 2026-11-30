@@ -8300,7 +8300,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 280810,240,verified,src/nn/atk/detail/basic_sound.c,BasicSound_280810
 280900,224,verified,src/nn/atk/detail/basic_sound.c,BasicSound_280900
 2809e0,20,verified,src/nn/atk/detail/basic_sound.c,BasicSound_2809e0
-280a00,1728,verified,src/nn/atk/detail/basic_sound.c,BasicSound_280a00
+280a00,1804,verified,src/nn/atk/detail/basic_sound.c,BasicSound_280a00
 281160,2064,disputed,src/nn/atk/detail/unplaced_12.c,nn_atk_detail_281160
 281a40,100,verified,src/nn/atk/detail/basic_sound.c,BasicSound_281a40
 281ac0,480,verified,src/nn/atk/detail/basic_sound.c,BasicSound_281ac0
