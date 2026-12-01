@@ -2,6 +2,10 @@
 
 #pragma GCC visibility push(hidden)
 
+struct PseudoSret {
+  _QWORD words[3];
+};
+
 _OWORD* GameRoutine_59fb40(_OWORD* result, __int64);
 __attribute__((swiftcall)) void Manager_1181f0(PSEUDO_X8, __int64 result, int);
 __int64 DrawInfo_576aa0(__int64, __int64);
@@ -14,7 +18,7 @@ __attribute__((swiftcall)) void GameRoutine_1a0a7c0(PSEUDO_X8, _QWORD, _QWORD);
 extern const char GameData_1ac690d[];
 __int64 GameRoutine_1a0b950(__int64, __int64, unsigned __int64);
 __int64 GameRoutine_1a0ba50(__int64, int, unsigned __int64);
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 GameRoutine_5a0070(__int64 result, __int64, float, float);
 __int64 GameRoutine_5fd970(__int64, __int64, __int64, _DWORD*);
 __int64 GameRoutine_5fdcb0(__int64 result, int);
@@ -38,12 +42,16 @@ __int64 nn_ui2d_5941d0(_QWORD*, _QWORD*, __int64, unsigned int, unsigned int,
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
 __int64 snd_fnd_WeakHandle_get(__int64);
 __int64 snd_fnd_WeakHandle_isValid(__int64*);
-__int64 snd_playAt_ff4e0(__int64, __int64, __int64, unsigned int, unsigned int,
-                         int, float, float, float, float, float);
-__int64 snd_playAt_ff5f0(__int64, __int64, __int64, __int64, unsigned int,
-                         unsigned int, int, float, float);
-__int64 snd_play_ff2d0(__int64, __int64, __int64, unsigned int, unsigned int,
-                       int, float, float);
+__attribute__((swiftcall)) void snd_playAt_ff4e0(PSEUDO_X8, __int64, __int64,
+                                                 __int64, unsigned int,
+                                                 unsigned int, int, float,
+                                                 float, float, float, float);
+__attribute__((swiftcall)) void snd_playAt_ff5f0(PSEUDO_X8, __int64, __int64,
+                                                 __int64, __int64, unsigned int,
+                                                 unsigned int, int, float,
+                                                 float);
+struct PseudoSret snd_play_ff2d0(__int64, __int64, __int64, unsigned int,
+                                 unsigned int, int, float, float);
 bool GameRoutine_6068e0(__int64*);
 bool GameRoutine_606980(_QWORD*);
 bool GameRoutine_fb1e50(__int64, const char*);
@@ -114,6 +122,8 @@ __int64 game_606510(__int64 a1, __int64 a2, unsigned __int8* a3);
 __int64 game_606690(__int64 a1, __int64 a2, unsigned __int8* a3);
 __int64 game_6067b0(__int64 a1, __int64 a2, unsigned __int8* a3);
 void game_14a20b0(__int64* a1);
+extern _UNKNOWN * GameData_1f50948;
+__int64 GameRoutine_617d00(__int64);
 
 __int64 game_592160(__int64 result, _QWORD* a2, __int64 a3)
 {
@@ -181,8 +191,10 @@ __int64 game_592160(__int64 result, _QWORD* a2, __int64 a3)
   __int64 v64;
   __int64 v65;
   __int64 v66;
-  __int16 v67;
-  __int16 v68;
+  struct {
+    __int16 v67;
+    __int16 v68;
+  } v67_;
   _QWORD v69[2];
   struct {
     __int64 v70;
@@ -257,16 +269,17 @@ __int64 game_592160(__int64 result, _QWORD* a2, __int64 a3)
       v69[0] = 0xFF000000FFLL;
       v69[1] = 0xFF000000FFLL;
       GameRoutine_5fd970(a3, v19, (__int64)v69, nullptr);
-      (*(void (**)(__int64))(**(_QWORD**)(v6 + 144) + 32LL))(
-          *(_QWORD*)(v6 + 144));
+      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+          **(_QWORD**)(v6 + 144) + 32LL))((void*)&v67_,
+                                          *(_QWORD*)(v6 + 144));
       {
         __typeof__(v20) z_ = (__typeof__(v20)){0};
-        LOWORD(z_) = v67;
+        LOWORD(z_) = v67_.v67;
         v20 = z_;
       }
       {
         __typeof__(v21) z_ = (__typeof__(v21)){0};
-        LOWORD(z_) = v68;
+        LOWORD(z_) = v67_.v68;
         v21 = z_;
       }
       GameRoutine_5a0070((__int64)&v70_.v70, (__int64)&v76_.v76, (float)v20,
@@ -335,16 +348,17 @@ __int64 game_592160(__int64 result, _QWORD* a2, __int64 a3)
       v69[0] = 0xFF000000FFLL;
       v69[1] = 0xFF000000FFLL;
       GameRoutine_5fd970(a3, v34, (__int64)v69, nullptr);
-      (*(void (**)(__int64))(**(_QWORD**)(v6 + 136) + 32LL))(
-          *(_QWORD*)(v6 + 136));
+      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+          **(_QWORD**)(v6 + 136) + 32LL))((void*)&v67_,
+                                          *(_QWORD*)(v6 + 136));
       {
         __typeof__(v35) z_ = (__typeof__(v35)){0};
-        LOWORD(z_) = v67;
+        LOWORD(z_) = v67_.v67;
         v35 = z_;
       }
       {
         __typeof__(v36) z_ = (__typeof__(v36)){0};
-        LOWORD(z_) = v68;
+        LOWORD(z_) = v67_.v68;
         v36 = z_;
       }
       GameRoutine_5a0070((__int64)&v70_.v70, (__int64)&v76_.v76, (float)v35,
@@ -418,16 +432,17 @@ __int64 game_592160(__int64 result, _QWORD* a2, __int64 a3)
     v69[0] = 0xFF000000FFLL;
     v69[1] = 0xFF000000FFLL;
     GameRoutine_5fd970(a3, v48, (__int64)v69, nullptr);
-    (*(void (**)(__int64))(**(_QWORD**)(v6 + 128) + 32LL))(
-        *(_QWORD*)(v6 + 128));
+    (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+        **(_QWORD**)(v6 + 128) + 32LL))((void*)&v67_,
+                                        *(_QWORD*)(v6 + 128));
     {
       __typeof__(v49) z_ = (__typeof__(v49)){0};
-      LOWORD(z_) = v67;
+      LOWORD(z_) = v67_.v67;
       v49 = z_;
     }
     {
       __typeof__(v50) z_ = (__typeof__(v50)){0};
-      LOWORD(z_) = v68;
+      LOWORD(z_) = v67_.v68;
       v50 = z_;
     }
     GameRoutine_5a0070((__int64)&v70_.v70, (__int64)&v76_.v76, (float)v49,
@@ -557,7 +572,8 @@ long double game_592ee0(__int64 a1, __int64 a2, int a3)
     float v40;
   } v39_;
 
-  (*(void (**)(__int64))(**(_QWORD**)(a1 + 72) + 32LL))(*(_QWORD*)(a1 + 72));
+  (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+      **(_QWORD**)(a1 + 72) + 32LL))((void*)&v34_.v34, *(_QWORD*)(a1 + 72));
   {
     __typeof__(v6) z_ = (__typeof__(v6)){0};
     LOWORD(z_) = LOWORD(v34_.v34);
@@ -566,7 +582,8 @@ long double game_592ee0(__int64 a1, __int64 a2, int a3)
   v7 = *(_QWORD*)(a1 + 72);
   v8 = (float)LODWORD(v6);
   v39_.v39 = (float)LODWORD(v6);
-  (*(void (**)(__int64, float))(*(_QWORD*)v7 + 32LL))(v7, v6);
+  (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64, float))(
+      *(_QWORD*)v7 + 32LL))((void*)&v34_.v34, v7, v6);
   v9 = WORD1(v34_.v34);
   *(_QWORD*)&v34_.v35 = 0;
   *(_OWORD*)&v34_.v34 = (__typeof__(*(_OWORD*)&v34_.v34)){0};
@@ -880,7 +897,8 @@ __int64 game_604160(__int64 a1, __int64* a2, __int64 a3)
                               memory_order_acquire) &
          1) == 0 &&
         __cxa_guard_acquire((__int64)&GameData_21a5408) != 0) {
-      GameRoutine_2b0();
+      GameRoutine_2b0((__int64)GameRoutine_617d00, (__int64)&GameData_2166720,
+                      (__int64)&GameData_1f50948);
       __cxa_guard_release((__int64)&GameData_21a5408);
     }
     nn_os_LockMutex((__int64)&GameData_2166720);
@@ -897,7 +915,8 @@ __int64 game_604160(__int64 a1, __int64* a2, __int64 a3)
     v119_.v119[1] = 0;
     v119_.v120 = 0;
     v9 = (void (**)(__int64))GameRoutine_603c40();
-    v9[5]((__int64)v9);
+    (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(v9 + 5))(
+        (void*)&v119_.v119[1], (__int64)v9);
     v118 = 0;
     v119_.v119[0] = 0;
     v10 = (void (**)(__int64, __int64, __int64))GameData_212c420[0];
@@ -930,7 +949,8 @@ __int64 game_604160(__int64 a1, __int64* a2, __int64 a3)
     v129_.v146 = 0;
     v45(v44, 125, (__int64)&v129_.v146);
     v46 = (void (**)(__int64))GameRoutine_603c40();
-    v46[7]((__int64)v46);
+    (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(v46 + 7))(
+        (void*)v129_.v129, (__int64)v46);
     v47 = GameRoutine_1a0b950((__int64)&v150_.v150, (__int64)v129_.v129, 0xB0u);
     v150_.v151 = v150_.v151 & 0xFFFFFFFFFFFE0000LL | *(_BYTE*)a3 & 1 | 0x2214;
     v48 = GameRoutine_6068d0(v47);
@@ -1614,9 +1634,11 @@ void game_14a20b0(__int64* a1)
   float v39;
   _BYTE v40[16];
   float v41[6];
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     _QWORD v42[2];
     __int64 v43;
+    char gap24_[176];
   } v42_;
   struct {
     __int128 v44;
@@ -1766,8 +1788,10 @@ void game_14a20b0(__int64* a1)
                 }
                 if (v16[1] == 0 && v16[3] != 0 && v16[12] != 0 &&
                     v16[10] != 0) {
-                  (*(void (**)(__int64))(**(_QWORD**)(v15 + 40) + 136LL))(
-                      *(_QWORD*)(v15 + 40)),
+                  (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8,
+                                                          __int64))(
+                      **(_QWORD**)(v15 + 40) + 136LL))((void*)&v44_,
+                                                       *(_QWORD*)(v15 + 40)),
                       v29 = COERCE_AS(__typeof__(v29),
                                       PSEUDO_REGISTER(float, "s0", "=w")),
                       v38 = COERCE_AS(__typeof__(v38),
@@ -1786,10 +1810,11 @@ void game_14a20b0(__int64* a1)
                                         PSEUDO_REGISTER(float, "s0", "=w")),
                         v38 = COERCE_AS(__typeof__(v38),
                                         PSEUDO_REGISTER(float, "s0", "=w"));
-                    snd_playAt_ff4e0((__int64)&GameData_1a9f09e, (__int64)v18,
-                                     (__int64)v42_.v42, 0, 0x10001u, 0, v39,
-                                     *(float*)&v17, *((float*)&v17 + 1),
-                                     0x0.0p+0f, 0x1.0000000000000p+0f),
+                    snd_playAt_ff4e0((void*)v41, (__int64)&GameData_1a9f09e,
+                                     (__int64)v18, (__int64)v42_.v42, 0,
+                                     0x10001u, 0, v39, *(float*)&v17,
+                                     *((float*)&v17 + 1), 0x0.0p+0f,
+                                     0x1.0000000000000p+0f),
                         v29 = COERCE_AS(__typeof__(v29),
                                         PSEUDO_REGISTER(float, "s0", "=w")),
                         v38 = COERCE_AS(__typeof__(v38),
@@ -1860,8 +1885,9 @@ void game_14a20b0(__int64* a1)
                   else {
                     v25 = 0;
                   }
-                  (*(void (**)(__int64))(*(_QWORD*)(v25 + 40) + 1048LL))(v25 +
-                                                                         40),
+                  (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8,
+                                                          __int64))(
+                      *(_QWORD*)(v25 + 40) + 1048LL))((void*)v41, v25 + 40),
                       v29 = COERCE_AS(__typeof__(v29),
                                       PSEUDO_REGISTER(float, "s0", "=w")),
                       v38 = COERCE_AS(__typeof__(v38),
@@ -1916,10 +1942,10 @@ void game_14a20b0(__int64* a1)
                                         PSEUDO_REGISTER(float, "s0", "=w")),
                         v38 = COERCE_AS(__typeof__(v38),
                                         PSEUDO_REGISTER(float, "s0", "=w"));
-                    snd_playAt_ff5f0((__int64)&GameData_1a9f09e, (__int64)v31,
-                                     (__int64)&v44_.v44, (__int64)v42_.v42, 0,
-                                     0x10001u, 0, 0x0.0p+0f,
-                                     0x1.0000000000000p+0f),
+                    snd_playAt_ff5f0((void*)v40, (__int64)&GameData_1a9f09e,
+                                     (__int64)v31, (__int64)&v44_.v44,
+                                     (__int64)v42_.v42, 0, 0x10001u, 0,
+                                     0x0.0p+0f, 0x1.0000000000000p+0f),
                         v29 = COERCE_AS(__typeof__(v29),
                                         PSEUDO_REGISTER(float, "s0", "=w")),
                         v38 = COERCE_AS(__typeof__(v38),
