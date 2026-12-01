@@ -3285,9 +3285,12 @@ __int64 game_cmdbtl_anonymous_f40d80(__int64 result)
   int v15;
   long double v16;
   __int64 v17;
-  __int64 v18;
-  __int64 v19;
-  __int64 v20;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v18;
+    __int64 v19;
+    __int64 v20;
+  } v18_;
 
   v1 = *(_QWORD*)(GameData_2203490 + 888);
   if (v1 != 0) {
@@ -3332,13 +3335,13 @@ __int64 game_cmdbtl_anonymous_f40d80(__int64 result)
           v14 = *(_QWORD*)(GameData_2216828 +
                            8LL * (unsigned int)(v13 % (int)v7));
         }
-        v19 = 0;
-        v20 = 0;
-        v18 = 0;
+        v18_.v19 = 0;
+        v18_.v20 = 0;
+        v18_.v18 = 0;
         v15 = GameData_2216848 - 1;
         if (GameData_2216848 >= 1 && GameData_2216840 != 0) {
         LABEL_16:
-          game_8aef60(&v18, &GameData_2216840);
+          game_8aef60(&v18_.v18, &GameData_2216840);
           while (v15 != 0) {
             --v15;
             if (GameData_2216840 != 0) {
@@ -3346,21 +3349,21 @@ __int64 game_cmdbtl_anonymous_f40d80(__int64 result)
             }
           }
         }
-        game_8ae640(&v18, 0, 0);
+        game_8ae640(&v18_.v18, 0, 0);
         {
           // Q0 is passed on as is when nothing is freed.
           register long double q0 __asm__("v0");
           __asm__("" : "=w"(q0));
           v16 = q0;
         }
-        if (v18 != 0) {
-          v19 = v18;
+        if (v18_.v18 != 0) {
+          v18_.v19 = v18_.v18;
           v17 = 128;
           if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
             v17 = 56;
           }
           *(__n128*)&v16 = nn_mem_StandardAllocator_Free(
-              *(_QWORD*)fw_memory_g_heap_manager_ptr + v17, (_QWORD)(v18));
+              *(_QWORD*)fw_memory_g_heap_manager_ptr + v17, (_QWORD)(v18_.v18));
         }
         result = GameRoutine_176caa0(
             v3,

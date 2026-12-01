@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_157ac20(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_18a6760(void);
+__int64 GameRoutine_18a6760(__int64, _QWORD*, _QWORD*, char, char);
 __int64 GameRoutine_18b2d50(_QWORD, _QWORD);
 __int64 GameRoutine_18b2e10(_QWORD, _QWORD);
 __int64 GameRoutine_19a8d80(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
@@ -1086,9 +1086,12 @@ __int64 JobIcon_19a9be0(__int64 a1, __int64 a2, __int64 a3)
   __int64 v13;
   int v14;
   char v15;
-  unsigned int v17;
-  __int64 v18;
-  __int64 v19;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    unsigned int v17;
+    __int64 v18;
+    __int64 v19;
+  } v17_;
 
   v5 = 0;
   if (a2 == 0 || a3 == 0) {
@@ -1145,11 +1148,11 @@ LABEL_12:
   else {
     v14 = -1;
   }
-  v18 = v3;
-  v19 = v4;
+  v17_.v18 = v3;
+  v17_.v19 = v4;
   v15 = *(_BYTE*)(a1 + 1109);
-  v17 = v10;
-  v5 = GameRoutine_19a8d80_alt1(a1, a3, v9, &v17, a2, v14, v15, 0, 0);
+  v17_.v17 = v10;
+  v5 = GameRoutine_19a8d80_alt1(a1, a3, v9, &v17_.v17, a2, v14, v15, 0, 0);
   return v5 & 1;
 }
 
@@ -1262,9 +1265,11 @@ bool JobIcon_19a9e80(_QWORD* a1)
 
 __int64 JobIcon_19a9fc0(__int64 result, __int64* a2)
 {
+  __int64 v2;
   __int64 v3;
 
   if (*(_QWORD*)(result + 1096) != 0) {
+    v2 = result;
     result = a2[1];
     if (result != 0) {
       result = std___1___shared_weak_count_lock(result);
@@ -1272,7 +1277,9 @@ __int64 JobIcon_19a9fc0(__int64 result, __int64* a2)
         v3 = result;
         result = *a2;
         if (*a2 != 0) {
-          result = GameRoutine_18a6760();
+          result = GameRoutine_18a6760(*a2, *(_QWORD**)(v2 + 1096),
+                                       *(_QWORD**)(v2 + 1088), 1,
+                                       *(_BYTE*)(v2 + 1109) == 2);
         }
         if (atomic_fetch_add((atomic_ullong* volatile)(v3 + 8),
                              0xFFFFFFFFFFFFFFFFLL) == 0) {

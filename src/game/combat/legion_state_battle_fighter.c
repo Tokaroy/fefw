@@ -234,11 +234,15 @@ __int64 LegionStateBattleFighter_e3a100(__int64 a1)
     __int64 v176;
     int v177;
   } v176_;
-  __int64 v178;
-  char v179;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v178;
+    char v179;
+  } v178_;
   struct {
     unsigned int* v180;
     unsigned int* v181;
+    char gap10_[8];
   } v180_;
   __int64 v182;
 
@@ -392,9 +396,9 @@ __int64 LegionStateBattleFighter_e3a100(__int64 a1)
                                        (float)(v32 - v19))) +
                 (float)((float)(*(float*)(v23 + 40) - v18) *
                         (float)(*(float*)(v23 + 40) - v18))) < v33) {
-      LODWORD(v178) = *(_DWORD*)(v23 + 40);
+      LODWORD(v178_.v178) = *(_DWORD*)(v23 + 40);
     LABEL_57:
-      *((float*)&v178 + 1) = v32;
+      *((float*)&v178_.v178 + 1) = v32;
       v8 = 1;
       goto LABEL_213;
     }
@@ -404,7 +408,7 @@ __int64 LegionStateBattleFighter_e3a100(__int64 a1)
                 (float)((float)(COERCE_FLOAT(*(_OWORD*)(v23 + 432)) - v18) *
                         (float)(COERCE_FLOAT(*(_OWORD*)(v23 + 432)) - v18))) <
         v33) {
-      LODWORD(v178) = *(_OWORD*)(v23 + 432);
+      LODWORD(v178_.v178) = *(_OWORD*)(v23 + 432);
       goto LABEL_57;
     }
     v14 += 2;
@@ -528,7 +532,7 @@ LABEL_37:
     }
     if (v66 < (float)((float)(v46 + v41) * (float)(v46 + v41))) {
       v8 = 1;
-      v178 = v176_.v176;
+      v178_.v178 = v176_.v176;
       goto LABEL_213;
     }
   }
@@ -784,7 +788,7 @@ LABEL_37:
         (float)((float)(v85 + v90) * (float)(v85 + v90))) {
     LABEL_210:
       v8 = 1;
-      v178 = v176_.v176;
+      v178_.v178 = v176_.v176;
       goto LABEL_212;
     }
   LABEL_78:
@@ -1227,11 +1231,11 @@ LABEL_164:
   }
 LABEL_211:
   v8 = 0;
-  LOBYTE(v178) = 0;
+  LOBYTE(v178_.v178) = 0;
 LABEL_212:
   v3 = v175;
 LABEL_213:
-  v179 = v8;
+  v178_.v179 = v8;
   if (v180_.v180 != nullptr) {
     v180_.v181 = v180_.v180;
     v158 = 128;
@@ -1265,7 +1269,8 @@ LABEL_213:
     }
     v180_.v180 = (unsigned int*)&v176_.v176;
     v180_.v181 = (unsigned int*)v165;
-    v166 = LegionStateBattleFighter_e3ae20(v3, &v180_.v180, (float*)&v178),
+    v166 =
+        LegionStateBattleFighter_e3ae20(v3, &v180_.v180, (float*)&v178_.v178),
     v132 = COERCE_AS(__typeof__(v132), PSEUDO_REGISTER(float, "s0", "=w")),
     v156 = COERCE_AS(__typeof__(v156), PSEUDO_REGISTER(float, "s0", "=w")),
     v21 = COERCE_AS(__typeof__(v21), PSEUDO_REGISTER(float, "s0", "=w")),
@@ -1845,6 +1850,7 @@ LABEL_42:
       return 0;
     }
   LABEL_49:
+    (void)*(volatile __int64*)(v4[6] + 8);
     v56 = v4[7];
     v57 = *(_QWORD*)(v56 + 392);
     v58 = *(_QWORD*)(v56 + 400);
@@ -1937,6 +1943,8 @@ LegionStateBattleFighter_e3b770(PSEUDO_X8 x8_, __int64 a1, int a2)
     v5 = -2109400973;
     goto LABEL_15;
   case 2:
+    (void)*(volatile __int64*)(
+        *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 8) + 176LL) + 48LL) + 8);
     v6 = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 8) + 176LL) + 56LL);
     v7 = *(_QWORD*)(v6 + 392);
     v8 = *(_QWORD*)(v6 + 400);
@@ -2240,6 +2248,7 @@ __attribute__((swiftcall)) void LegionStateBattleFighter_Unknown6(PSEUDO_X8 x8_,
   v15 = COERCE_AS(__typeof__(v15), PSEUDO_REGISTER(float, "s0", "=w")),
   v21 = COERCE_AS(__typeof__(v21), PSEUDO_REGISTER(float, "s0", "=w"));
   v3 = *(_QWORD**)(*(_QWORD*)(a1 + 8) + 176LL);
+  (void)*(volatile __int64*)(v3[6] + 8);
   v4 = v3[7];
   v5 = *(_QWORD*)(v4 + 392);
   v6 = *(_QWORD*)(v4 + 400);

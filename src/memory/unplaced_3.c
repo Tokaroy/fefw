@@ -371,7 +371,8 @@ void memory_a6eb40(int* a1, __int64 a2, int* a3)
       v28 = *((_QWORD*)a1 + 24);
       __asm__ volatile("" ::"r"(v28));
     }
-    for (i = 0; i < v30; ++i) {
+    i = 0;
+    do {
       {
         v31 = *((_QWORD*)a1 + 25);
         __asm__ volatile("" ::"r"(v31));
@@ -449,7 +450,8 @@ void memory_a6eb40(int* a1, __int64 a2, int* a3)
         __asm__ volatile("" ::"r"(v30));
       }
       *((_QWORD*)a1 + 24) = v28;
-    }
+      ++i;
+    } while (i < v30);
   }
 }
 

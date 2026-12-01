@@ -1764,7 +1764,8 @@ LABEL_26:
   v32_.v32 = nullptr;
   if (v13 != 0) {
     v14 = nullptr;
-    for (i = 0; i < v16; ++i) {
+    i = 0;
+    do {
       if ((unsigned __int64)v14 < v32_.v34) {
         *(_QWORD*)v14 = v11;
         v14 += 8;
@@ -1827,7 +1828,8 @@ LABEL_26:
       }
       v16 = *(unsigned __int8*)(v2 + 88);
       v32_.v33 = (__int64*)v14;
-    }
+      ++i;
+    } while (i < v16);
   }
   game_8af240(v31, &v32_.v32),
       v16 = COERCE_AS(__typeof__(v16),
