@@ -4,14 +4,17 @@
 
 #pragma GCC visibility push(hidden)
 
+struct PseudoSret {
+  _QWORD words[3];
+};
 __int64 GmapSound_15309d0(__int64);
 __int64 game_GameVariableTable_Find(_QWORD*, unsigned __int64*);
 __int64 game_HashString(__int64 result);
 __int64 game_gmap_1319ce0(__int64 result);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
 __int64 snd_fnd_WeakHandle_isValid(__int64*);
-__int64 snd_play_ff2d0(__int64, __int64, __int64, unsigned int, unsigned int,
-                       int, float, float);
+struct PseudoSret snd_play_ff2d0(__int64, __int64, __int64, unsigned int,
+                                 unsigned int, int, float, float);
 extern _UNKNOWN GameData_1adf775;
 extern _UNKNOWN GameData_1af6813;
 extern __int64* GameData_212d718;
@@ -254,9 +257,11 @@ __int64 game_gmap_131a9b0(float32x4_t* a1, float32x4_t* a2)
   char v56;
   float32x4_t v57;
   float32x4_t v58;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v59;
     void* v60;
+    char gap16_[184];
   } v59_;
 
   v2 = *a2;

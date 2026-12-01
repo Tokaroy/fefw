@@ -402,7 +402,7 @@ LABEL_42:
     v51 = COERCE_AS(__typeof__(v51),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     *(_QWORD*)(*v5 + 8LL) = v42;
-    (*(void (**)(void))GameData_2132c58[0])(),
+    (*(void (**)(__int64))GameData_2132c58[0])(v42),
         v51 = COERCE_AS(__typeof__(v51),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     (*(void (**)(__int64, _QWORD, _QWORD))GameData_2132c60[0])(v42, 0, 0),
@@ -455,7 +455,7 @@ LABEL_42:
           v51 = COERCE_AS(__typeof__(v51),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
           *(_QWORD*)(v72[9] + v76 + 8) = v77;
-          (*v67)();
+          (*(void (**)(__int64))v67)(v77);
           v78 = GameRoutine_5d210(v92[5]),
           v51 = COERCE_AS(__typeof__(v51),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -487,7 +487,7 @@ LABEL_42:
               v51 = COERCE_AS(__typeof__(v51),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
               *(_QWORD*)(v72[9] + v80 + 8) = v81;
-              (*v67)();
+              (*(void (**)(__int64))v67)(v81);
               v82 = GameRoutine_5d210(v92[5]),
               v51 = COERCE_AS(__typeof__(v51),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -523,7 +523,7 @@ LABEL_42:
           v51 = COERCE_AS(__typeof__(v51),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
           *(_QWORD*)(v3[9] + 8LL) = v84;
-          (*v67)();
+          (*(void (**)(__int64))v67)(v84);
           v85 = GameRoutine_5d210(v92[5]),
           v51 = COERCE_AS(__typeof__(v51),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -545,7 +545,7 @@ LABEL_42:
             v51 = COERCE_AS(__typeof__(v51),
                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
             *(_QWORD*)(v3[9] + v86 + 24) = v88;
-            (*v67)();
+            (*(void (**)(__int64))v67)(v88);
             v89 = GameRoutine_5d210(v92[5]),
             v51 = COERCE_AS(__typeof__(v51),
                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -579,7 +579,7 @@ LABEL_42:
     v56 = (void (**)(void))GameData_2132c58[0],
     v51 = COERCE_AS(__typeof__(v51),
                     PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    (*(void (**)(void))GameData_2132c58[0])(),
+    (*(void (**)(__int64))GameData_2132c58[0])(v55),
         v51 = COERCE_AS(__typeof__(v51),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     v57 = (void (**)(__int64, _QWORD, __int64))GameData_2132c60[0],

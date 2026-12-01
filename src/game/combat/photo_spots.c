@@ -60,10 +60,16 @@ __int64 game_combat_PhotoSpots_PhotoSpots(_QWORD* a1)
   __int64 v3;
   __int64 result;
   __int64 v5;
-  _QWORD v6[4];
-  _QWORD* v7;
-  _QWORD v8[4];
-  _QWORD* v9;
+  // A std::function, its buffer then the callable.
+  struct {
+    _QWORD v6[4];
+    _QWORD* v7;
+  } v6_;
+  // A std::function, its buffer then the callable.
+  struct {
+    _QWORD v8[4];
+    _QWORD* v9;
+  } v8_;
 
   if (*GameData_212ee68[0] == 0) {
     *GameData_212ee68[0] = (__int64)a1;
@@ -79,36 +85,36 @@ __int64 game_combat_PhotoSpots_PhotoSpots(_QWORD* a1)
   *(_QWORD*)v2 = "GameData/Combat/CombatCamera.bprop";
   *(_QWORD*)(v2 + 8) = 0;
   *(_WORD*)(v2 + 64) = 1;
-  v9 = v8;
-  v6[0] = GameData_1fdb9c8;
-  v6[1] = a1;
-  v7 = v6;
-  v8[0] = GameData_1fdb9c8;
-  v8[1] = a1;
-  GameRoutine_111f3e0(v8, v2 + 16);
-  if (v9 == v8) {
+  v8_.v9 = v8_.v8;
+  v6_.v6[0] = GameData_1fdb9c8;
+  v6_.v6[1] = a1;
+  v6_.v7 = v6_.v6;
+  v8_.v8[0] = GameData_1fdb9c8;
+  v8_.v8[1] = a1;
+  GameRoutine_111f3e0(v8_.v8, v2 + 16);
+  if (v8_.v9 == v8_.v8) {
     v3 = 32;
   }
   else {
-    if (v9 == nullptr) {
+    if (v8_.v9 == nullptr) {
       goto LABEL_8;
     }
     v3 = 40;
   }
-  (*(void (**)(__int64))(*v9 + v3))((__int64)v9);
+  (*(void (**)(__int64))(*v8_.v9 + v3))((__int64)v8_.v9);
 LABEL_8:
   GameRoutine_111ed70(v2);
-  result = (__int64)v7;
-  if (v7 == v6) {
+  result = (__int64)v6_.v7;
+  if (v6_.v7 == v6_.v6) {
     v5 = 32;
   }
   else {
-    if (v7 == nullptr) {
+    if (v6_.v7 == nullptr) {
       return result;
     }
     v5 = 40;
   }
-  return (*(__int64 (**)(__int64))(*v7 + v5))((__int64)v7);
+  return (*(__int64 (**)(__int64))(*v6_.v7 + v5))((__int64)v6_.v7);
 }
 
 _QWORD* PhotoSpots_Destructor(_QWORD* result)

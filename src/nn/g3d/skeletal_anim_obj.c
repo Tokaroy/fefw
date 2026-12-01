@@ -21,6 +21,7 @@ __int64 SkeletalAnimObj_5f1520(__int64 a1, __int64 a2);
 extern _UNKNOWN* GameData_212c188;
 extern _UNKNOWN* GameData_212c190;
 float GameRoutine_5f6ef0(float, float, float, float);
+float GameRoutine_1a0a010(float);
 float SkeletalAnimObj_5f6770(__int64 a1, int a2, float result);
 float SkeletalAnimObj_5f6870(__int64 a1, int a2, float result);
 float SkeletalAnimObj_5f6950(__int64 a1, int a2, float result);
@@ -318,6 +319,9 @@ __int64 SkeletalAnimObj_5f1900(__int64 a1, __int64 a2, __int64 a3)
         v26 = LANES64_OF(vpadd_f32(v25, v25)).n64_f32[0];
         if (v26 != 0x0.0p+0f) {
           v27 = sqrtf(v26);
+          if (v27 != v27) {
+            v27 = GameRoutine_1a0a010(v26);
+          }
           v28 = *(_QWORD*)(a2 + 16) + 96LL * (v11 & 0x7FFF);
           LANES128(v29).n128_u64[0] = *(_QWORD*)(v28 + 84);
           LANES64(v30).n64_u64[0] =
@@ -333,10 +337,19 @@ __int64 SkeletalAnimObj_5f1900(__int64 a1, __int64 a2, __int64 a3)
           LANES128(v31).n128_u64[0] =
               LANES64_OF(vpadd_f32(v30, v30)).n64_u64[0];
           if (LANES128(v31).n128_f32[0] != 0x0.0p+0f) {
+            float len = sqrtf(LANES128(v31).n128_f32[0]);
+
+            if (len != len) {
+              len = GameRoutine_1a0a010(LANES128(v31).n128_f32[0]);
+            }
             v32 = 0x1.0000000000000p+0f / v27;
-            v33 = sqrtf((float)(0x1.0000000000000p+0f / v27) *
-                        (float)(LANES128(v31).n128_f32[0] /
-                                sqrtf(LANES128(v31).n128_f32[0])));
+            float scale = (float)(0x1.0000000000000p+0f / v27) *
+                          (float)(LANES128(v31).n128_f32[0] / len);
+
+            v33 = sqrtf(scale);
+            if (v33 != v33) {
+              v33 = GameRoutine_1a0a010(scale);
+            }
             LANES128(v31).n128_u64[1] = LANES128(v31).n128_u64[0];
             v34 = vrsqrteq_f32(v31);
             *(float32x2_t*)&LANES128(v23).n128_i8[8] = v24;
@@ -349,12 +362,8 @@ __int64 SkeletalAnimObj_5f1900(__int64 a1, __int64 a2, __int64 a3)
                 vceqzq_f32(v31));
             v38 = vmulq_f32(v35, v37);
             LANES128(v38).n128_u64[0] =
-                LANES64_OF(
-                    vadd_f32(
-                        COERCE_AS(
-                            float32x2_t,
-                            LANES128_OF(vextq_s8(v38, v38, 8u)).n128_u64[0]),
-                        COERCE_AS(float32x2_t, LANES128(v38).n128_u64[0])))
+                LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v38)),
+                                    vget_low_f32(COERCE_AS(float32x4_t, v38))))
                     .n64_u64[0];
             LANES128(v38).n128_f32[0] =
                 LANES64_OF(
@@ -364,8 +373,13 @@ __int64 SkeletalAnimObj_5f1900(__int64 a1, __int64 a2, __int64 a3)
                     .n64_f32[0];
             v39 = (float)(LANES128(v38).n128_f32[0] + 0x1.0000000000000p+0f) +
                   (float)(LANES128(v38).n128_f32[0] + 0x1.0000000000000p+0f);
-            if (v39 >= 0x1.0000000000000p-23f) {
-              v48 = 0x1.0000000000000p+0f / sqrtf(v39);
+            if (!(v39 < 0x1.0000000000000p-23f)) {
+              float root = sqrtf(v39);
+
+              if (root != root) {
+                root = GameRoutine_1a0a010(v39);
+              }
+              v48 = 0x1.0000000000000p+0f / root;
               LANES128(v49).n128_u64[0] =
                   LANES64_OF(
                       vqtbl1_s8(v35, COERCE_AS(int8x8_t, 0xB0A090807060504LL)))
@@ -393,7 +407,7 @@ __int64 SkeletalAnimObj_5f1900(__int64 a1, __int64 a2, __int64 a3)
                       .n64_u64[0];
               *(int8x8_t*)&LANES128(v49).n128_i8[8] =
                   vqtbl1_s8(v35, COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
-              v53 = vmlsq_f32(v52, v44, v49);
+              v53 = vmlsq_f32(v52, v49, v44);
               LANES128(v44).n128_f32[0] = v51 * LANES128(v53).n128_f32[0];
               v45 = vmuls_lane_f32(
                   v51, COERCE_AS(float32x2_t, LANES128(v53).n128_u64[0]), 1);
@@ -422,11 +436,8 @@ __int64 SkeletalAnimObj_5f1900(__int64 a1, __int64 a2, __int64 a3)
               v43 = vmulq_f32(v42, v42);
               LANES128(v43).n128_u64[0] =
                   LANES64_OF(
-                      vadd_f32(
-                          COERCE_AS(
-                              float32x2_t,
-                              LANES128_OF(vextq_s8(v43, v43, 8u)).n128_u64[0]),
-                          COERCE_AS(float32x2_t, LANES128(v43).n128_u64[0])))
+                      vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v43)),
+                               vget_low_f32(COERCE_AS(float32x4_t, v43))))
                       .n64_u64[0];
               PSEUDO_LOW_LANE128(
                   v43, n128_f32,
@@ -1057,7 +1068,7 @@ float SkeletalAnimObj_5f7690(float* a1, float a2, float a3, float a4)
     v7 = 1.0f;
   }
   v8 = -0x1.921fb60000000p+1f - v6;
-  if (v6 >= -0x1.921fb60000000p+0f) {
+  if (!(v6 < -0x1.921fb60000000p+0f)) {
     v8 = v6;
   }
   if (v6 > 0x1.921fb60000000p+0f) {
@@ -1091,7 +1102,7 @@ float SkeletalAnimObj_5f7690(float* a1, float a2, float a3, float a4)
     v22 = 1.0f;
   }
   v23 = -0x1.921fb60000000p+1f - v21;
-  if (v21 >= -0x1.921fb60000000p+0f) {
+  if (!(v21 < -0x1.921fb60000000p+0f)) {
     v23 = v21;
   }
   if (v21 > 0x1.921fb60000000p+0f) {
@@ -1115,10 +1126,10 @@ float SkeletalAnimObj_5f7690(float* a1, float a2, float a3, float a4)
     v27 = 1.0f;
   }
   v28 = -0x1.921fb60000000p+1f - v26;
-  if (v26 >= -0x1.921fb60000000p+0f) {
+  if (!(v26 < -0x1.921fb60000000p+0f)) {
     v28 = v26;
   }
-  v29 = v26 <= 0x1.921fb60000000p+0f;
+  v29 = !(v26 > 0x1.921fb60000000p+0f);
   v30 = v24 * v24;
   v31 = 0x1.921fb60000000p+1f - v26;
   if (v26 > 0x1.921fb60000000p+0f) {
@@ -1233,10 +1244,12 @@ float SkeletalAnimObj_5f7690(float* a1, float a2, float a3, float a4)
               1.0f);
   v40 = v37 * v34;
   v41 = v36 * v34;
-  *a1 = (float)(v40 * v39) - (float)(v38 * (float)(v36 * v35));
-  a1[1] = (float)(v40 * v38) + (float)((float)(v36 * v35) * v39);
+  // The original fuses the other product of each pair.
+  *a1 = (float)(v40 * v39) - (float)(PSEUDO_ROUNDED(v38 * (float)(v36 * v35)));
+  a1[1] =
+      (float)(PSEUDO_ROUNDED(v40 * v38)) + (float)((float)(v36 * v35) * v39);
   v42 = (float)(v37 * v35) * v38;
-  v43 = (float)(v41 * v38) - (float)(v39 * (float)(v37 * v35));
+  v43 = (float)(v41 * v38) - (float)(PSEUDO_ROUNDED(v39 * (float)(v37 * v35)));
   result = v42 + (float)(v41 * v39);
   a1[2] = v43;
   a1[3] = result;

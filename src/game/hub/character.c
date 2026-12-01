@@ -288,10 +288,11 @@ void GameRoutine_a8c0c0_alt1(__int64) __asm__("GameRoutine_a8c0c0");
 void GameRoutine_cb2640_alt1(__int64**) __asm__("GameRoutine_cb2640");
 void HubCharacterNatives_ca8f80_alt1(_QWORD*) __asm__(
     "HubCharacterNatives_ca8f80");
-void PopupController_d7db60_alt1(_QWORD*) __asm__("PopupController_d7db60");
+void PopupController_d7db60_alt1(_QWORD*, __int64) __asm__(
+    "PopupController_d7db60");
 void __cxa_guard_release_alt1(__int64) __asm__("__cxa_guard_release");
 void Character_Destructor_ca8b40(__int64 a1);
-void game_hub_Character_SetPopupAmes(__int64 a1);
+void game_hub_Character_SetPopupAmes(__int64 a1, __int64 a2);
 void game_hub_Character_BuildSideStoryCommand_lambda0_Invoke(__int64 a1,
                                                              __int64 a2);
 void game_hub_Character_BuildSubquestCommand_lambda0_Invoke(__int64 a1,
@@ -1982,7 +1983,7 @@ LABEL_37:
   goto LABEL_46;
 }
 
-void game_hub_Character_SetPopupAmes(__int64 a1)
+void game_hub_Character_SetPopupAmes(__int64 a1, __int64 a2)
 {
   __int64 v2;
   __int64 v3;
@@ -2067,7 +2068,7 @@ void game_hub_Character_SetPopupAmes(__int64 a1)
     v4 = *(_QWORD*)(a1 + 200);
     if (v4 == 0) {
     LABEL_14:
-      PopupController_d7db60_alt1(nullptr),
+      PopupController_d7db60_alt1(nullptr, a2),
           v13 = COERCE_AS(__typeof__(v13),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
       goto LABEL_15;
@@ -2080,7 +2081,7 @@ void game_hub_Character_SetPopupAmes(__int64 a1)
     goto LABEL_14;
   }
   v6 = v5;
-  PopupController_d7db60_alt1(*(_QWORD**)(a1 + 192)),
+  PopupController_d7db60_alt1(*(_QWORD**)(a1 + 192), a2),
       v13 = COERCE_AS(__typeof__(v13),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   if (atomic_fetch_add((atomic_ullong* volatile)(v6 + 8),
@@ -4032,10 +4033,14 @@ __int64 game_hub_Character_RebuildAppearance(__int64 a1)
   __int64 v14;
   __int64 v15;
   int v16;
-  _QWORD v18[4];
-  _QWORD* v19;
-  _QWORD v20[4];
-  _QWORD* v21;
+  struct {
+    _QWORD v18[4];
+    _QWORD* v19;
+  } v18_;
+  struct {
+    _QWORD v20[4];
+    _QWORD* v21;
+  } v20_;
 
   if ((*(_BYTE*)(a1 + 1027) & 1) == 0) {
     v2 = *(_QWORD*)(a1 + 16);
@@ -4082,33 +4087,33 @@ __int64 game_hub_Character_RebuildAppearance(__int64 a1)
   }
 LABEL_27:
   v11 = *(_QWORD*)(a1 + 24);
-  v18[0] = GameData_1fd42e0;
-  v18[1] = a1;
-  v19 = v18;
-  v21 = v20;
-  v20[0] = GameData_1fd42e0;
-  v20[1] = a1;
-  GameRoutine_cefbb0(v20, v11 + 80);
-  if (v21 == v20) {
+  v18_.v18[0] = GameData_1fd42e0;
+  v18_.v18[1] = a1;
+  v18_.v19 = v18_.v18;
+  v20_.v21 = v20_.v20;
+  v20_.v20[0] = GameData_1fd42e0;
+  v20_.v20[1] = a1;
+  GameRoutine_cefbb0(v20_.v20, v11 + 80);
+  if (v20_.v21 == v20_.v20) {
     v12 = 32;
   }
   else {
-    if (v21 == nullptr) {
+    if (v20_.v21 == nullptr) {
       goto LABEL_32;
     }
     v12 = 40;
   }
-  (*(void (**)(__int64))(*v21 + v12))((__int64)v21);
+  (*(void (**)(__int64))(*v20_.v21 + v12))((__int64)v20_.v21);
 LABEL_32:
   v13 = GameRoutine_cedd40(v11);
-  if (v19 == v18) {
+  if (v18_.v19 == v18_.v18) {
     v14 = 32;
     goto LABEL_36;
   }
-  if (v19 != nullptr) {
+  if (v18_.v19 != nullptr) {
     v14 = 40;
   LABEL_36:
-    (*(void (**)(__int64))(*v19 + v14))((__int64)v19);
+    (*(void (**)(__int64))(*v18_.v19 + v14))((__int64)v18_.v19);
   }
   if ((v13 & 1) != 0 && *(_BYTE*)(a1 + 1060) == 1) {
     *(_BYTE*)(a1 + 1060) = 0;
