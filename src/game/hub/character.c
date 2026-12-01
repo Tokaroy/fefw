@@ -4951,8 +4951,8 @@ void game_hub_Character_BuildSubquestCommand_lambda0_Invoke(__int64 a1,
   v41_.v44 = 1;
   v35_.v36 = GameHr_918ce0(&v35_.v35, (__int64)&v41_.v41);
   if (v41_.v44 != -1) {
-    ((void (*)(__int64*, __int64*))GameData_1fd3de0[v41_.v44])(&v38_.v38,
-                                                               &v41_.v41);
+    ((void (*)(__int64*, __int64*))GameData_1fd3de0[(unsigned int)v41_.v44])(
+        &v38_.v38, &v41_.v41);
   }
   if (*(_QWORD*)(*(_QWORD*)(v4 + 264) + 32LL) != 0) {
     v8 = *(const char**)(*(_QWORD*)(v4 + 264) + 32LL);

@@ -2576,7 +2576,8 @@ __int64 Pane_590fe0(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
     v64 = *(_QWORD*)(a1 + 536);
     v65 = *(_QWORD*)(v64 + 48);
     result = VectorGraphicsTexture_5987a0(v64);
-    *(_DWORD*)(a1 + 548) = *(_DWORD*)(v65 + 4LL * (int)result * v41);
+    *(_DWORD*)(a1 + 548) =
+        *(_DWORD*)(v65 + 4LL * (int)((unsigned int)result * (unsigned int)v41));
     goto LABEL_55;
   }
   memcpy(a1 + 88, a2 + 88, 448);

@@ -1291,8 +1291,8 @@ __int64 EventDispos_d838e0(__int64 result, unsigned __int8* a2, __int64 a3,
         v78[161] = v59;
         v11 = (__int64)v32;
         if (v86_.v88 != -1) {
-          ((void (*)(_QWORD*, __int128*))GameData_1fdce28[v86_.v88])(v89,
-                                                                     &v86_.v86),
+          ((void (*)(_QWORD*, __int128*))
+               GameData_1fdce28[(unsigned int)v86_.v88])(v89, &v86_.v86),
               v56 = COERCE_AS(__typeof__(v56),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
         }

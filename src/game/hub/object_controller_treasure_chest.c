@@ -535,8 +535,8 @@ LABEL_24:
   v49_.v52 = 1;
   v53_.v54 = ProcHubSeqEnter_918ce0_alt1(&v53_.v53, (__int64)&v49_.v49);
   if (v49_.v52 != -1) {
-    ((void (*)(__int64*, __int64*))GameData_1fe2820[v49_.v52])(&v46_.v46,
-                                                               &v49_.v49);
+    ((void (*)(__int64*, __int64*))GameData_1fe2820[(unsigned int)v49_.v52])(
+        &v46_.v46, &v49_.v49);
   }
   v19 = *(__int64**)(*(_QWORD*)(v1 + 8) + 224LL);
   v20 = *(_QWORD*)(*(_QWORD*)(v1 + 8) + 232LL) - (_QWORD)v19;

@@ -83,7 +83,7 @@ game_gmap_GmapSituation_CalcBladeResonance_lambda0_Invoke(__int64 result,
 __int64
 game_gmap_GmapSituation_CalcBladeResonance_lambda1_Invoke(__int64 result,
                                                           int* a2);
-__int64 game_gmap_GmapSituation_CheckHellGate_lambda0_Invoke_alt1(
+void game_gmap_GmapSituation_CheckHellGate_lambda0_Invoke_alt1(
     __int64 a1,
     __int64*
         a2) __asm__("game_gmap_GmapSituation_CheckHellGate_lambda0_Invoke");
@@ -254,7 +254,7 @@ void nn_mem_StandardAllocator_Free_alt2(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
 void GmapSituation_14dc210();
 _QWORD* GmapSituation_14dc720(_QWORD* result, __int64 a2);
-bool game_gmap_GmapSituation_CheckHellGate_lambda0_Invoke(__int64 a1,
+void game_gmap_GmapSituation_CheckHellGate_lambda0_Invoke(__int64 a1,
                                                           __int64* a2);
 __attribute__((swiftcall)) void
 game_ae0900_alt1(PSEUDO_X8, __int64) __asm__("game_ae0900");
@@ -2940,6 +2940,7 @@ LABEL_72:
   v59_.v59[0] = GameData_212d7f8[0] + 2;
   v59_.v59[1] = 20;
   if ((int)v48 < 1) {
+    v46 = v59_.v60;
     goto LABEL_81;
   }
   v49 = 0;
@@ -2965,7 +2966,7 @@ LABEL_72:
     }
     v51 = 40;
   }
-  (*(void (**)(_QWORD*, __int64))(*v46 + v51))(v46, v26);
+  (*(void (**)(_QWORD*))(*v46 + v51))(v46);
 LABEL_83:
   if (v57_.v58 == v57_.v57) {
     v52 = 32;
@@ -2976,7 +2977,7 @@ LABEL_83:
     }
     v52 = 40;
   }
-  (*(void (**)(_QWORD*, __int64))(*v57_.v58 + v52))(v57_.v58, v26);
+  (*(void (**)(_QWORD*))(*v57_.v58 + v52))(v57_.v58);
 LABEL_88:
   v53 = v23 | 0x4010;
   if (!v39) {
@@ -6251,26 +6252,22 @@ game_gmap_GmapSituation_CalcBladeResonance_lambda1_Invoke(__int64 result,
   return result;
 }
 
-bool game_gmap_GmapSituation_CheckHellGate_lambda0_Invoke(__int64 a1,
+void game_gmap_GmapSituation_CheckHellGate_lambda0_Invoke(__int64 a1,
                                                           __int64* a2)
 {
   __int64 v2;
   __int64 v3;
-  _BOOL8 result;
 
-  result = COERCE_AS(__typeof__(result),
-                     PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   v2 = *a2;
   if ((*(_WORD*)(*a2 + 544) & 0x800) == 0) {
     v3 = *(_QWORD*)(v2 + 96);
     if (v3 != 0 && (unsigned int)*(unsigned __int8*)(v3 + 32) - 3 <= 1) {
       *(_WORD*)(v2 + 544) = *(_WORD*)(*a2 + 544) | 0x800;
       if (GameData_21f1618 != 0) {
-        return GameHr_995200(v2 + 112);
+        GameHr_995200(v2 + 112);
       }
     }
   }
-  return result;
 }
 
 #pragma GCC visibility pop

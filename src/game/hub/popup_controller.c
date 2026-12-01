@@ -3351,15 +3351,16 @@ void PopupController_d7e220(__int64 a1)
           v28 = v65_.v68;
           if (v65_.v68 != -1) {
             v72_.v75 = v25;
-            ((void (*)(unsigned __int64*, __int64*))GameData_1fdd958[v65_.v68])(
+            ((void (*)(unsigned __int64*,
+                       __int64*))GameData_1fdd958[(unsigned int)v65_.v68])(
                 &v72_.v75, &v65_.v65);
             *(_DWORD*)(v25 + 24) = v28;
           }
           v25 += 32LL;
         }
         if (v65_.v68 != -1) {
-          ((void (*)(unsigned __int64*, __int64*))GameData_1fdd920[v65_.v68])(
-              &v72_.v75, &v65_.v65);
+          ((void (*)(unsigned __int64*, __int64*))
+               GameData_1fdd920[(unsigned int)v65_.v68])(&v72_.v75, &v65_.v65);
         }
         v22 += 3;
       } while (v22 != v21);

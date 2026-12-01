@@ -1390,8 +1390,8 @@ unsigned __int64 game_hub_cad680(__int64 a1, __int64 a2, __int64 a3)
         }
         v18[1] = v21;
         if (v32_.v38 != -1) {
-          ((void (*)(unsigned __int64*, __int64*))GameData_1fdce28[v32_.v38])(
-              &v32_.v39, v32_.v37),
+          ((void (*)(unsigned __int64*, __int64*))
+               GameData_1fdce28[(unsigned int)v32_.v38])(&v32_.v39, v32_.v37),
               v13 = COERCE_AS(__typeof__(v13),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
         }
@@ -8183,7 +8183,8 @@ __attribute__((swiftcall)) void game_hub_dfbc80(PSEUDO_X8 x8_, __int64 a1,
   v47_.v49 = 1;
   HandlePtr_cb3600_alt1(&v50_.v50, (__int64)&v47_.v47, (__int64)&v50_.v50, 1u);
   if (v47_.v49 != -1) {
-    ((void (*)(char*, __int64*))GameData_1fe1bd0[v47_.v49])(&v53, &v47_.v47);
+    ((void (*)(char*, __int64*))GameData_1fe1bd0[(unsigned int)v47_.v49])(
+        &v53, &v47_.v47);
   }
   v10 = (__int64*)GameData_212dbb8[0];
   if (*(_QWORD*)GameData_212dbb8[0] != 0) {

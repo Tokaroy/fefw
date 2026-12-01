@@ -1057,11 +1057,7 @@ __int64 game_zview_cf7590(__int64 a1, float32x4_t* a2, float32x4_t* a3,
       v17 = vsubq_f32(*a2, v9);
       a4 = vmulq_f32(v17, v17);
       LANES128(a4).n128_u64[0] =
-          LANES64_OF(
-              vadd_f32(COERCE_AS(float32x2_t,
-                                 LANES128_OF(vextq_s8(a4, a4, 8u)).n128_u64[0]),
-                       COERCE_AS(float32x2_t, LANES128(a4).n128_u64[0])))
-              .n64_u64[0];
+          LANES64_OF(vadd_f32(vget_high_f32(a4), vget_low_f32(a4))).n64_u64[0];
       LANES128(a4).n128_u64[0] =
           LANES64_OF(
               vpadd_f32(COERCE_AS(float32x2_t, LANES128(a4).n128_u64[0]),
@@ -1103,11 +1099,7 @@ __int64 game_zview_cf7590(__int64 a1, float32x4_t* a2, float32x4_t* a3,
   v15 = vsubq_f32(*a2, v32);
   a4 = vmulq_f32(v15, v15);
   LANES128(a4).n128_u64[0] =
-      LANES64_OF(
-          vadd_f32(COERCE_AS(float32x2_t,
-                             LANES128_OF(vextq_s8(a4, a4, 8u)).n128_u64[0]),
-                   COERCE_AS(float32x2_t, LANES128(a4).n128_u64[0])))
-          .n64_u64[0];
+      LANES64_OF(vadd_f32(vget_high_f32(a4), vget_low_f32(a4))).n64_u64[0];
   LANES128(a4).n128_u64[0] =
       LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(a4).n128_u64[0]),
                            COERCE_AS(float32x2_t, LANES128(a4).n128_u64[0])))
@@ -1143,16 +1135,15 @@ LABEL_28:
       v21 = vsubq_f32(v20[19], *a2);
       v22 = vmulq_f32(v21, v21);
       LANES128(v22).n128_u64[0] =
-          LANES64_OF(
-              vadd_f32(
-                  COERCE_AS(float32x2_t,
-                            LANES128_OF(vextq_s8(v22, v22, 8u)).n128_u64[0]),
-                  COERCE_AS(float32x2_t, LANES128(v22).n128_u64[0])))
+          LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v22)),
+                              vget_low_f32(COERCE_AS(float32x4_t, v22))))
               .n64_u64[0];
-      if (LANES64_OF(
-              vpadd_f32(COERCE_AS(float32x2_t, LANES128(v22).n128_u64[0]),
-                        COERCE_AS(float32x2_t, LANES128(v22).n128_u64[0])))
-              .n64_f32[0] != 0x0.0p+0f) {
+      if (__builtin_islessgreater(
+              LANES64_OF(
+                  vpadd_f32(COERCE_AS(float32x2_t, LANES128(v22).n128_u64[0]),
+                            COERCE_AS(float32x2_t, LANES128(v22).n128_u64[0])))
+                  .n64_f32[0],
+              0.0f)) {
         LANES128(v20[19]).n128_u32[0] = *(unsigned __int32*)&(*a2);
         LANES128(v20[19]).n128_u32[1] = LANES128(*(a2)).n128_u32[1];
         v23 = v20[19];

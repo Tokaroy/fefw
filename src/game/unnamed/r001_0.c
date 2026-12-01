@@ -317,7 +317,9 @@ __int64 GameHr_5a6e40(__int64 a1, __int64 a2)
     *(_DWORD*)(a1 + 176) = *(_DWORD*)(v55 + 4LL * v56 + 4);
     v59 = *(_QWORD*)(v57 + 48);
     result = VectorGraphicsTexture_5987a0(v57);
-    *(_DWORD*)(a1 + 180) = *(_DWORD*)(v59 + 4LL * (int)result * v58 + 8);
+    *(_DWORD*)(a1 + 180) =
+        *(_DWORD*)(v59 + 4LL * (int)((unsigned int)result * (unsigned int)v58) +
+                   8);
   }
   return result;
 }

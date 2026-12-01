@@ -6757,7 +6757,8 @@ LABEL_8:
   v83_.v83[0] = *(_DWORD*)(v45 + 184);
   GameHr_d49fe0(v24, (__int64)"MakeId", 6u, (__int64)v82);
   if (v83_.v84 != -1) {
-    ((void (*)(_BYTE*, _DWORD*))GameData_1fdc410[v83_.v84])(v85, v83_.v83);
+    ((void (*)(_BYTE*, _DWORD*))GameData_1fdc410[(unsigned int)v83_.v84])(
+        v85, v83_.v83);
   }
   v80_.v80 = v24;
   v80_.v81 = v25;

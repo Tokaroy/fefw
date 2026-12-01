@@ -9383,16 +9383,16 @@ LABEL_16:
         v21 = v35_.v36;
         if (v35_.v36 != -1) {
           v43 = v20;
-          ((void (*)(_BYTE**, _QWORD*))GameData_1fe3a38[v35_.v36])(&v43,
-                                                                   v35_.v35);
+          ((void (*)(_BYTE**, _QWORD*))
+               GameData_1fe3a38[(unsigned int)v35_.v36])(&v43, v35_.v35);
           *((_DWORD*)v20 + 6) = v21;
         }
         v22 = (__int64)(v20 + 32);
       }
       v40_.v41 = (_BYTE*)v22;
       if (v35_.v36 != -1) {
-        ((void (*)(_BYTE**, _QWORD*))GameData_1fe3a00[v35_.v36])(&v43,
-                                                                 v35_.v35);
+        ((void (*)(_BYTE**, _QWORD*))GameData_1fe3a00[(unsigned int)v35_.v36])(
+            &v43, v35_.v35);
       }
       v11 = *(unsigned __int16*)(a2 + 40);
       ++v12;

@@ -381,8 +381,8 @@ LABEL_26:
   v91_.v93 = 1;
   v70_.v71 = GameHr_918ce0(&v70_.v70, (__int64)&v91_.v91);
   if (v91_.v93 != -1) {
-    ((void (*)(char*, __int64*))GameData_1fd3de0[v91_.v93])(&v91_.v95,
-                                                            &v91_.v91);
+    ((void (*)(char*, __int64*))GameData_1fd3de0[(unsigned int)v91_.v93])(
+        &v91_.v95, &v91_.v91);
   }
   if (*v46 != 0) {
     v49 = std___1___shared_weak_count_lock(*v46);

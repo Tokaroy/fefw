@@ -6398,8 +6398,8 @@ LABEL_11:
     v21 = v20;
   }
   else {
-    ((void (*)(char*, __int128*))GameData_1fdcd80[v37_.v39])(&v40_.v43,
-                                                             &v37_.v37);
+    ((void (*)(char*, __int128*))GameData_1fdcd80[(unsigned int)v37_.v39])(
+        &v40_.v43, &v37_.v37);
     v21 = v40_.v41;
   }
   v22 = v40_.v40;

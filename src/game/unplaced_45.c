@@ -511,6 +511,7 @@ _QWORD* game_10bce10(__int64 a1, long double a2, long double a3, long double a4,
 {
 
 #pragma clang fp contract(off)
+  float v_len;
   __int64 v7;
   __int64 v10;
   __int64 v11;
@@ -580,7 +581,7 @@ _QWORD* game_10bce10(__int64 a1, long double a2, long double a3, long double a4,
   v20 = COERCE_LONG_DOUBLE(vextq_s8(*(int8x16_t*)&v21, *(int8x16_t*)&v21, 8u));
   *(float32x2_t*)&v21 = vadd_f32(*(float32x2_t*)&v20, *(float32x2_t*)&v21);
   *(float32x2_t*)&v21 = vpadd_f32(*(float32x2_t*)&v21, *(float32x2_t*)&v21);
-  if (*(float*)&v21 != 0x0.0p+0f) {
+  if (__builtin_islessgreater(*(float*)&v21, 0.0f)) {
     LANES128(v16[19]).n128_u32[0] = LODWORD(v18);
     LANES128(v16[19]).n128_u32[1] = *(_DWORD*)(v17 + 308);
     v18 = *(long double*)&v16[19];
@@ -667,9 +668,11 @@ _QWORD* game_10bce10(__int64 a1, long double a2, long double a3, long double a4,
                                LANES128_OF(vextq_s8(v40, v40, 8u)).n128_u64[0]),
                      COERCE_AS(float32x2_t, LANES128(v40).n128_u64[0])))
             .n64_u64[0];
-    if (LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v40).n128_u64[0]),
+    v_len =
+        LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v40).n128_u64[0]),
                              COERCE_AS(float32x2_t, LANES128(v40).n128_u64[0])))
-            .n64_f32[0] != 0x0.0p+0f) {
+            .n64_f32[0];
+    if (__builtin_islessgreater(v_len, 0.0f)) {
       LANES128(v24[19]).n128_u64[0] = *(_QWORD*)&v44;
       v41 = v24[19];
       LANES128(v24[18]).n128_u32[2] |= 1u;

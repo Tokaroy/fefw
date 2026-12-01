@@ -577,16 +577,16 @@ void ProcHubSeqEnter_915440(__int64 a1)
         v26 = v87_.v90;
         if (v87_.v90 != -1) {
           v85_.v85[0] = v25;
-          ((void (*)(_QWORD*, __int64*))GameData_1fad860[v87_.v90])(v85_.v85,
-                                                                    &v87_.v87);
+          ((void (*)(_QWORD*, __int64*))
+               GameData_1fad860[(unsigned int)v87_.v90])(v85_.v85, &v87_.v87);
           *((_DWORD*)v25 + 6) = v26;
         }
         v27 = (__int64)(v25 + 32);
       }
       v91_.v92 = (_BYTE*)v27;
       if (v87_.v90 != -1) {
-        ((void (*)(_QWORD*, __int64*))GameData_1fad828[v87_.v90])(v85_.v85,
-                                                                  &v87_.v87);
+        ((void (*)(_QWORD*, __int64*))GameData_1fad828[(unsigned int)v87_.v90])(
+            v85_.v85, &v87_.v87);
       }
       v28 = *v2 + v19 * 8;
       v29 = *(unsigned __int8*)(v28 + 24);

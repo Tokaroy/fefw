@@ -16469,7 +16469,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 5a6dc0,16,verified,src/nn/ui2d/detail/vector_graphics_shape_path_star.c,VectorGraphicsShapePathStar_Unknown14
 5a6dd0,84,verified,src/game/unnamed/b003_1.c,GameHr_5a6dd0
 5a6e30,4,verified,src/game/game_trivial.cpp,_Z15GameStub_5a6e30v
-5a6e40,876,disputed,src/game/unnamed/r001_0.c,GameHr_5a6e40
+5a6e40,876,verified,src/game/unnamed/r001_0.c,GameHr_5a6e40
 5a71b0,24,verified,src/game/unnamed/b003_1.c,GameHr_5a71b0
 5a71e0,852,verified,src/game/unnamed/b003_1.c,GameHr_5a71e0
 5a7540,952,verified,src/nn/ui2d/detail/unplaced.c,nn_ui2d_detail_5a7540
@@ -39140,7 +39140,7 @@ cf67d0,308,verified,src/game/zview/character_model.c,CharacterModel_cf67d0
 cf6940,936,verified,src/game/zview/character_model.c,CharacterModel_cf6940
 cf6d00,1208,verified,src/game/unnamed/f000_2.c,GameHr_cf6d00
 cf7200,792,verified,src/game/zview/unplaced_8.c,game_zview_cf7200
-cf7590,792,disputed,src/game/zview/unplaced_8.c,game_zview_cf7590
+cf7590,808,verified,src/game/zview/unplaced_8.c,game_zview_cf7590
 cf7940,240,verified,src/game/script/hub_character_natives_impl.c,HubCharacterNatives_cf7940
 cf7a40,252,verified,src/game/zview/character_model.c,CharacterModel_cf7a40
 cf7b40,332,verified,src/game/script/hub_character_natives_impl.c,HubCharacterNatives_cf7b40
@@ -46866,7 +46866,7 @@ f4b0b0,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"st
 f4b0d0,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::cmdbtl::(anonymous namespace)::ProcSeqStock::StockCamera()::'lambda'(), void ()>::target_type()"
 f4b0e0,124,verified,src/game/proc/plain_procs.cpp,_ZN4game6cmdbtl12_GLOBAL__N_112ProcSeqStockD0Ev
 f4b160,124,verified,src/game/proc/plain_procs.cpp,_ZN4game6cmdbtl12_GLOBAL__N_111ProcSeqDeadD0Ev
-f4b1e0,448,disputed,src/game/unnamed/e005_3.c,GameHr_f4b1e0
+f4b1e0,448,verified,src/game/unnamed/e005_3.c,GameHr_f4b1e0
 f4b3a0,52,verified,src/game/unnamed/b013_2.c,GameHr_f4b3a0
 f4b3e0,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xf4b3e0
 f4b430,476,verified,src/game/map/tutorial_mesh_data.c,TutorialMeshData_ResetMatrix
@@ -51509,7 +51509,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 10bcce0,120,verified,src/game/character/chariot_crew.c,ChariotCrew_Destructor
 10bcd60,152,verified,src/game/character/chariot_crew.c,ChariotCrew_DeletingDestructor
 10bce00,4,verified,src/game/game_trivial.cpp,_Z16GameStub_10bce00v
-10bce10,688,disputed,src/game/unplaced_45.c,game_10bce10
+10bce10,688,verified,src/game/unplaced_45.c,game_10bce10
 10bd0d0,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::character::ChariotCrew::ChariotCrew(wld::Object&)::'lambda'(int, nn::g3d::WorldMtxManip&), void (int, nn::g3d::WorldMtxManip&)>::deleting destructor"
 10bd100,76,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::character::ChariotCrew::ChariotCrew(wld::Object&)::'lambda'(int, nn::g3d::WorldMtxManip&), void (int, nn::g3d::WorldMtxManip&)>::__clone()"
 10bd150,24,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::character::ChariotCrew::ChariotCrew(wld::Object&)::'lambda'(int, nn::g3d::WorldMtxManip&), void (int, nn::g3d::WorldMtxManip&)>::__clone(__base*)"
@@ -65730,7 +65730,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 14d8ae0,600,verified,src/game/gmap/gmap_situation.c,GmapSituation_14d8ae0
 14d8d60,1048,verified,src/game/gmap/gmap_situation.c,game_gmap_GmapSituation_CalcCallAnimal
 14d91e0,360,verified,src/game/gmap/gmap_situation.c,GmapSituation_14d91e0
-14d9360,984,disputed,src/game/gmap/gmap_situation.c,game_gmap_GmapSituation_CalcMakeFarm
+14d9360,984,verified,src/game/gmap/gmap_situation.c,game_gmap_GmapSituation_CalcMakeFarm
 14d97a0,680,verified,src/game/gmap/gmap_situation.c,game_gmap_GmapSituation_CalcBoostFarm
 14d9a80,564,verified,src/game/gmap/gmap_situation.c,GmapSituation_14d9a80
 14d9ce0,436,verified,src/game/gmap/gmap_situation.c,GmapSituation_14d9ce0
@@ -65863,7 +65863,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 14ddf40,16,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::gmap::GmapSituation::CheckHellGate()::$_0, void (game::gmap::Troop*)>::__clone(__base*)"
 14ddf50,4,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::gmap::GmapSituation::CheckHellGate()::$_0, void (game::gmap::Troop*)>::destroy()"
 14ddf60,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::gmap::GmapSituation::CheckHellGate()::$_0, void (game::gmap::Troop*)>::destroy_deallocate()"
-14ddf70,72,disputed,src/game/gmap/gmap_situation.c,game_gmap_GmapSituation_CheckHellGate_lambda0_Invoke
+14ddf70,72,verified,src/game/gmap/gmap_situation.c,game_gmap_GmapSituation_CheckHellGate_lambda0_Invoke
 14ddfc0,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::gmap::GmapSituation::CheckHellGate()::$_0, void (game::gmap::Troop*)>::target(std::type_info const&)"
 14ddfe0,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::gmap::GmapSituation::CheckHellGate()::$_0, void (game::gmap::Troop*)>::target_type()"
 14de000,116,verified,src/game/gmap/spot_attachment_recruit.c,SpotAttachmentRecruit_14de000
