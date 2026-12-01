@@ -12,7 +12,7 @@ __int64 game_FindSkillOrFirst(_QWORD);
 __int64 game_HasActiveSkill_843420(_QWORD, _QWORD);
 __int64 game_HashString(_QWORD);
 __int64 game_Unit_SkillList_CountActive(_QWORD, _QWORD);
-__int64 game_Unit_SkillList_MoveBit(_QWORD);
+__int64 game_Unit_SkillList_MoveBit(__int64*, const void*, const void*);
 __int64 memmove(_QWORD, _QWORD, _QWORD);
 __int64 memset(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
@@ -2026,7 +2026,7 @@ __int64 UnitSkillList_84cc00(__int64* a1, _DWORD* a2, char a3)
           (unsigned int)*(unsigned __int8*)(v10 + 108)) {
         return 0;
       }
-      game_Unit_SkillList_MoveBit(a1);
+      game_Unit_SkillList_MoveBit(a1, v16, a2);
       *(_DWORD*)(a1[4] + 4 * v18) = *a2;
     }
     else {
@@ -2343,7 +2343,7 @@ __int64 UnitSkillList_84dea0(__int64* a1, unsigned int* a2, _DWORD* a3)
       ((*(_DWORD*)(v4 + 4 * ((v11 >> 5) & 0x7F)) >> v11) & 1) != 0) {
     return 0;
   }
-  game_Unit_SkillList_MoveBit(a1);
+  game_Unit_SkillList_MoveBit(a1, a2, a3);
   *(_DWORD*)(a1[4] + 4LL * (unsigned int)v10) = *a3;
   a1[10] = 0;
   a1[11] = 0;
@@ -2451,7 +2451,8 @@ __int64 UnitSkillList_84e640(__int64 result)
           v13 = *(_WORD*)(v11 + 4);
           v12 = (_DWORD*)(v11 + 4);
           if ((v13 & 0xFFF) != 0) {
-            result = game_Unit_SkillList_MoveBit(v4);
+            result = game_Unit_SkillList_MoveBit(
+                (__int64*)v4, (_DWORD*)(v5 + v7), v12);
             *(_DWORD*)(*(_QWORD*)(v4 + 32) + 4 * v8) = *v12;
             v10 = *v9;
             v5 = *(_QWORD*)(v4 + 32);

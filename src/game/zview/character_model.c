@@ -381,10 +381,16 @@ __int64 CharacterModel_cf4780(__int64 a1)
   __int64 v8;
   __int64 v9;
   __int64 result;
-  __int64 v11;
-  __int64 v12;
-  __int64 v13;
-  __int64 v14;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v11;
+    __int64 v12;
+  } v11_;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v13;
+    __int64 v14;
+  } v13_;
 
   if (*(_BYTE*)(a1 + 367) == 1) {
     *(_BYTE*)(a1 + 367) = 0;
@@ -397,26 +403,26 @@ __int64 CharacterModel_cf4780(__int64 a1)
   v4 = *(_QWORD*)(v3 + 168);
   if (v4 != 0) {
     v5 = *(_QWORD*)(a1 + 376);
-    v13 = *(_QWORD*)(a1 + 368);
-    v14 = v5;
+    v13_.v13 = *(_QWORD*)(a1 + 368);
+    v13_.v14 = v5;
     if (v5 != 0) {
       atomic_fetch_add_explicit((atomic_ullong* volatile)(v5 + 16), 1u,
                                 memory_order_relaxed);
     }
-    GameRoutine_81de20(v4, &v13);
-    if (v14 != 0) {
-      std___1___shared_weak_count___release_weak(v14);
+    GameRoutine_81de20(v4, &v13_.v13);
+    if (v13_.v14 != 0) {
+      std___1___shared_weak_count___release_weak(v13_.v14);
     }
     v6 = *(_QWORD*)(a1 + 392);
-    v11 = *(_QWORD*)(a1 + 384);
-    v12 = v6;
+    v11_.v11 = *(_QWORD*)(a1 + 384);
+    v11_.v12 = v6;
     if (v6 != 0) {
       atomic_fetch_add_explicit((atomic_ullong* volatile)(v6 + 16), 1u,
                                 memory_order_relaxed);
     }
-    GameRoutine_81e020(v4, &v11);
-    if (v12 != 0) {
-      std___1___shared_weak_count___release_weak(v12);
+    GameRoutine_81e020(v4, &v11_.v11);
+    if (v11_.v12 != 0) {
+      std___1___shared_weak_count___release_weak(v11_.v12);
     }
   }
   v7 = *(_QWORD*)(a1 + 376);
@@ -454,8 +460,10 @@ __int64 game_zview_CharacterModel_SetupReloadAppearance(__int64 result,
   __int64 v2;
   __int64 v3;
   __int64 v6;
-  _QWORD v7[4];
-  _QWORD* v8;
+  struct {
+    _QWORD v7[4];
+    _QWORD* v8;
+  } v7_;
 
   if (*(_QWORD*)(result + 312) != 0) {
     v2 = *(_QWORD*)(result + 232);
@@ -471,21 +479,21 @@ __int64 game_zview_CharacterModel_SetupReloadAppearance(__int64 result,
       }
       *(_BYTE*)(v3 + 225) = 1;
       *(_DWORD*)(v2 + 340) &= 0xFFFFFFE3;
-      v7[0] = GameData_1fd8080;
-      v7[1] = v3;
-      v8 = v7;
-      GameRoutine_107e140(v2, a2, v7);
-      result = (__int64)v8;
-      if (v8 == v7) {
+      v7_.v7[0] = GameData_1fd8080;
+      v7_.v7[1] = v3;
+      v7_.v8 = v7_.v7;
+      GameRoutine_107e140(v2, a2, v7_.v7);
+      result = (__int64)v7_.v8;
+      if (v7_.v8 == v7_.v7) {
         v6 = 32;
       }
       else {
-        if (v8 == nullptr) {
+        if (v7_.v8 == nullptr) {
           return result;
         }
         v6 = 40;
       }
-      return (*(__int64 (**)(__int64))(*v8 + v6))((__int64)v8);
+      return (*(__int64 (**)(__int64))(*v7_.v8 + v6))((__int64)v7_.v8);
     }
   }
   return result;
@@ -2841,7 +2849,8 @@ __int64 CharacterModel_cfb540(__int64* a1, int* a2, __int64* a3, __int64 a4)
     LABEL_13:
       if (v20 == a4) {
         *(_QWORD*)(v17 + 64) = v17 + 32;
-        (*(void (**)(__int64))(*(_QWORD*)v20 + 24LL))(v20);
+        (*(void (**)(_QWORD*, __int64))(*(_QWORD*)v20 + 24LL))(
+            v20, (__int64)(v17 + 32));
         if (v19 == 0) {
           goto LABEL_19;
         }
@@ -2933,8 +2942,8 @@ __int64* CharacterModel_cfb780(__int64* result, _QWORD* a2)
       if (v10 != 0) {
         if (v8 + 32 == v10) {
           *(_QWORD*)(v9 + 64) = v9 + 32;
-          (*(void (**)(_QWORD))(**(_QWORD**)(v8 + 64) + 24LL))(
-              *(_QWORD*)(v8 + 64));
+          (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(v8 + 64) + 24LL))(
+              *(_QWORD*)(v8 + 64), (_QWORD)(v9 + 32));
         }
         else {
           *(_QWORD*)(v9 + 64) = v10;
@@ -3568,6 +3577,7 @@ __attribute__((swiftcall)) void CharacterModel_d1a2a0(PSEUDO_X8 x8_,
               v28 = result[22];
               if (v28 != 0) {
                 v29 = *(_QWORD*)(v28 + 40);
+                (void)*(volatile __int64*)(*(_QWORD*)(v28 + 32) + 8);
                 v30 = *(_QWORD*)(v29 + 392);
                 v31 = *(_QWORD*)(v29 + 400);
                 if (v31 != 0) {
