@@ -17,7 +17,7 @@ float nn_ui2d_59dbe0_alt1(__int64 a1, float* a2, __int64 a3);
 float nn_ui2d_59f2e0(_WORD* a1, float a2, float a3);
 __int64 nn_util_ConvertCharacterUtf8ToUtf32_alt1(__int64, const char*);
 __int64 nn_util_PickOutCharacterFromUtf8String_alt1(__int64, __int64);
-unsigned __int64 nn_ui2d_59dbe0(unsigned __int64 result, float* a2, __int64 a3);
+float nn_ui2d_59dbe0(unsigned __int64 result, float* a2, __int64 a3);
 
 void nn_ui2d_58b740(__int64 a1, __int64 a2, __int64 a3, unsigned __int16 a4)
 {
@@ -260,7 +260,7 @@ void nn_ui2d_58b740(__int64 a1, __int64 a2, __int64 a3, unsigned __int16 a4)
   }
 }
 
-unsigned __int64 nn_ui2d_59dbe0(unsigned __int64 result, float* a2, __int64 a3)
+float nn_ui2d_59dbe0(unsigned __int64 result, float* a2, __int64 a3)
 {
   unsigned __int64 v5;
   int v6;
@@ -287,7 +287,17 @@ unsigned __int64 nn_ui2d_59dbe0(unsigned __int64 result, float* a2, __int64 a3)
   *a2 = 0x0.0p+0f;
   v7 = *(unsigned __int16*)(result + 276);
   if ((~v7 & 0x9000) != 0) {
-    if ((~v7 & 0x3000) != 0 && (v7 & 0x200) != 0 && v6 != 0) {
+    if ((~v7 & 0x3000) == 0) {
+      return *(float*)(*(_QWORD*)(v5 + 336) + 24LL);
+    }
+    if ((v7 & 0x200) == 0) {
+      if (v6 == 1) {
+        return 0.0f;
+      }
+      return *(float*)(*(_QWORD*)(v5 + 336) + 4LL) /
+             (float)(unsigned int)(v6 - 1);
+    }
+    if (v6 != 0) {
       v14 = *(_QWORD*)(result + 216);
       for (i = 0; i != v6; ++i) {
         f_.v18[0] = 0;
@@ -302,7 +312,7 @@ unsigned __int64 nn_ui2d_59dbe0(unsigned __int64 result, float* a2, __int64 a3)
           if (!v12 ||
               result > *(_QWORD*)(v5 + 216) +
                            (unsigned __int64)*(unsigned __int16*)(v5 + 274)) {
-            return result;
+            goto LABEL_line;
           }
         }
         v17 = result;
@@ -325,6 +335,11 @@ unsigned __int64 nn_ui2d_59dbe0(unsigned __int64 result, float* a2, __int64 a3)
         }
       }
     }
+  LABEL_line:
+    if (*a2 == 0.0f) {
+      return 0.0f;
+    }
+    return *(float*)(*(_QWORD*)(v5 + 336) + 4LL) / *a2;
   }
   else {
     v8 = *(float*)(result + 248);
@@ -348,7 +363,7 @@ unsigned __int64 nn_ui2d_59dbe0(unsigned __int64 result, float* a2, __int64 a3)
                 result > *(_QWORD*)(v5 + 216) +
                              (unsigned __int64)*(unsigned __int16*)(v5 + 274);
           if (v12) {
-            return result;
+            goto LABEL_fixed;
           }
         }
         v13 = result;
@@ -370,8 +385,12 @@ unsigned __int64 nn_ui2d_59dbe0(unsigned __int64 result, float* a2, __int64 a3)
               (float)((float)(*(float*)(v5 + 260) + (float)(int)result) * v11);
       } while (v10 != v6);
     }
+  LABEL_fixed:
+    if (*(float*)(v5 + 80) == 0.0f) {
+      return 0.0f;
+    }
+    return *(float*)(*(_QWORD*)(v5 + 336) + 4LL) / *(float*)(v5 + 80);
   }
-  return result;
 }
 
 float nn_ui2d_59f2e0(_WORD* a1, float a2, float a3)

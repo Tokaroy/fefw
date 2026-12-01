@@ -16343,7 +16343,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 59d920,40,verified,src/nn/ui2d/text_box.c,TextBox_59d920
 59d960,512,verified,src/nn/ui2d/text_box.c,TextBox_59d960
 59db70,108,verified,src/nn/ui2d/runtime_type_info.cpp,_ZNK2nn4ui2d7TextBox18GetRuntimeTypeInfoEv
-59dbe0,628,disputed,src/nn/ui2d/unplaced_4.c,nn_ui2d_59dbe0
+59dbe0,628,verified,src/nn/ui2d/unplaced_4.c,nn_ui2d_59dbe0
 59de80,560,verified,src/nn/ui2d/text_box.c,TextBox_59de80
 59e0c0,20,verified,src/game/unnamed/v000_1.c,GameHr_59e0c0
 59e0e0,4,verified,src/game/game_trivial.cpp,_Z15GameStub_59e0e0v
