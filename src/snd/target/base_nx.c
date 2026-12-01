@@ -91,7 +91,7 @@ __int64 BaseNX_loadArchive_alt1(__int64 result, const char* a2, const char* a3,
 __int64 BaseNX_loadMemoryArchive_alt1(
     __int64 result, __int64 a2,
     const char* a3) __asm__("BaseNX_loadMemoryArchive");
-__int64 BaseNX_unloadArchive(__int64 result, const char* a2);
+void BaseNX_unloadArchive(__int64 result, const char* a2);
 __n128 BaseNX_15b4c0_alt1(__int64 a1, __int64 a2) __asm__("BaseNX_15b4c0");
 __int64
 BaseNX_getSoundUserParam_alt1(__int64 a1, unsigned int a2, int a3,
@@ -1545,7 +1545,7 @@ __int64 BaseNX_loadMemoryArchive(__int64 result, __int64 a2, char* a3)
   return result;
 }
 
-__int64 BaseNX_unloadArchive(__int64 result, const char* a2)
+void BaseNX_unloadArchive(__int64 result, const char* a2)
 {
   __int64 free_ptr;
   __int64 v2;
@@ -1569,7 +1569,7 @@ __int64 BaseNX_unloadArchive(__int64 result, const char* a2)
   int v22;
 
   if ((*(_BYTE*)(result + 17) & 1) != 0) {
-    return result;
+    return;
   }
   v2 = result;
   if (a2 != nullptr) {
@@ -1707,13 +1707,12 @@ LABEL_21:
           *(_BYTE*)(v2 + 4137) = 0;
           *(_DWORD*)(v2 + 4144) = v22 - 1;
         }
-        return result;
+        return;
       }
     LABEL_50:
       snd_a36650();
     }
   }
-  return result;
 }
 
 __int64 BaseNX_15b4c0(__int64 a1, __int64 a2)

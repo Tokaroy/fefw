@@ -260,7 +260,7 @@ void nn_mem_StandardAllocator_Free(__int64, __int64);
 __int64 GameHr_ad5280(__int64* a1);
 void GameHr_ad6d20(unsigned __int64 a1, __int64 a2, unsigned __int64 a3,
                    _QWORD* a4);
-__int64 GameHr_b469e0(__int64 result, float* a2, __int64 a3, char a4);
+void GameHr_b469e0(__int64 result, float* a2, __int64 a3, char a4);
 __attribute__((swiftcall)) void SpotMgr_13306e0(PSEUDO_X8, char**, char,
                                                 char**);
 __int64* Registration_64a850(__int64*, __int64*);
@@ -2933,7 +2933,7 @@ __int64 GameHr_ad5280(__int64* a1)
   return result;
 }
 
-__int64 GameHr_ad5500(_QWORD* a1, __int64 a2, __int64 a3, unsigned int a4)
+void GameHr_ad5500(_QWORD* a1, __int64 a2, __int64 a3, unsigned int a4)
 {
   __int64 result;
   __int64 v7;
@@ -2965,11 +2965,11 @@ __int64 GameHr_ad5500(_QWORD* a1, __int64 a2, __int64 a3, unsigned int a4)
         if ((a4 & 0x80000000) == 0) {
           result = *(_QWORD*)(a1[15] + 8LL) + 40LL * (int)v10;
           if (a4 < *(unsigned __int8*)(result + 24)) {
-            return GameRoutine_5fb950(result, a1[25], a4);
+            GameRoutine_5fb950(result, a1[25], a4);
           }
         }
       }
-      return result;
+      return;
     }
   }
   return result;
@@ -12165,7 +12165,7 @@ LABEL_10:
   return result;
 }
 
-__int64 GameHr_b469e0(__int64 result, float* a2, __int64 a3, char a4)
+void GameHr_b469e0(__int64 result, float* a2, __int64 a3, char a4)
 {
 
 #pragma clang fp contract(off)
@@ -12391,13 +12391,13 @@ LABEL_2:
       break;
     }
     if ((unsigned __int64)v9 < 2) {
-      return result;
+      return;
     }
     if (v9 == 2) {
       v146 = *(a2 - 4);
       v147 = *(float*)v8;
       if (!(v146 < *(float*)v8)) {
-        return result;
+        return;
       }
       *(float*)v8 = v146;
       *(a2 - 4) = v147;
@@ -12409,7 +12409,7 @@ LABEL_2:
       *(_QWORD*)(v8 + 8) = *((_QWORD*)a2 - 1);
     LABEL_118:
       *((_QWORD*)a2 - 1) = v152;
-      return result;
+      return;
     }
   LABEL_10:
     if (!(v9 > 23)) {
@@ -12481,7 +12481,7 @@ LABEL_2:
           v7 = v207;
         } while ((float*)(v207 + 16) != a2);
       }
-      return result;
+      return;
     }
     if (a3 == 0) {
       if ((float*)v8 != a2) {
@@ -12597,7 +12597,7 @@ LABEL_2:
           v169 = v9-- <= 2;
         } while (!v169);
       }
-      return result;
+      return;
     }
     v10 = *(a2 - 4);
     v11 = v8 + 16 * ((unsigned __int64)v9 >> 1);
@@ -13087,25 +13087,26 @@ LABEL_2:
         if (!v116) {
           goto LABEL_2;
         }
-        return result;
+        return;
       }
       if (!v116) {
       LABEL_85:
-        result = GameHr_b469e0(v7, v8 - 16, a3, a4 & 1);
+        GameHr_b469e0(v7, v8 - 16, a3, a4 & 1);
         a4 = 0;
       }
     }
   }
   if (v9 != 3) {
     if (v9 == 4) {
-      return GameRoutine_b47890_alt1(v8, v8 + 16, v8 + 32, (__int64)(a2 - 4));
+      GameRoutine_b47890_alt1(v8, v8 + 16, v8 + 32, (__int64)(a2 - 4));
+      return;
     }
     if (v9 == 5) {
       result = GameRoutine_b47890_alt1(v8, v8 + 16, v8 + 32, v8 + 48);
       v129 = *(a2 - 4);
       v130 = *(float*)(v8 + 48);
       if (!(v129 < v130)) {
-        return result;
+        return;
       }
       *(float*)(v8 + 48) = v129;
       *(a2 - 4) = v130;
@@ -13118,7 +13119,7 @@ LABEL_2:
       v133 = *(float*)(v8 + 48);
       v134 = *(float*)(v8 + 32);
       if (!(v133 < v134)) {
-        return result;
+        return;
       }
       v135 = *(_DWORD*)(v8 + 36);
       *(float*)(v8 + 48) = v134;
@@ -13132,7 +13133,7 @@ LABEL_2:
       *(_QWORD*)(v8 + 56) = v138;
       *(_QWORD*)(v8 + 40) = v139;
       if (!(v133 < v136)) {
-        return result;
+        return;
       }
       v140 = *(_DWORD*)(v8 + 20);
       *(float*)(v8 + 32) = v136;
@@ -13145,7 +13146,7 @@ LABEL_2:
       *(_QWORD*)(v8 + 24) = v139;
       *(_QWORD*)(v8 + 40) = v143;
       if (!v142) {
-        return result;
+        return;
       }
       v144 = *(_DWORD*)(v8 + 4);
       *(_DWORD*)(v8 + 4) = v137;
@@ -13156,7 +13157,7 @@ LABEL_2:
     LABEL_169:
       *(_QWORD*)(v8 + 8) = v139;
       *(_QWORD*)(v8 + 24) = v145;
-      return result;
+      return;
     }
     goto LABEL_10;
   }
@@ -13215,7 +13216,7 @@ LABEL_2:
       goto LABEL_118;
     }
   }
-  return result;
+  return;
 }
 
 __int64 GameHr_b47890(__int64 result, __int64 a2, __int64 a3, __int64 a4)

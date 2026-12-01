@@ -4748,7 +4748,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 15ad00,404,verified,src/snd/target/base_nx.c,BaseNX_15ad00
 15aeb0,472,verified,src/snd/target/base_nx.c,BaseNX_loadArchive
 15b090,280,verified,src/snd/target/base_nx.c,BaseNX_loadMemoryArchive
-15b1b0,768,disputed,src/snd/target/base_nx.c,BaseNX_unloadArchive
+15b1b0,768,verified,src/snd/target/base_nx.c,BaseNX_unloadArchive
 15b4c0,396,verified,src/snd/target/base_nx.c,BaseNX_15b4c0
 15b660,824,verified,src/snd/target/unplaced_3.c,snd_target_15b660
 15b9c0,456,verified,src/snd/target/base_nx.c,BaseNX_unloadAddonArchive
@@ -32203,7 +32203,7 @@ ad4be0,684,verified,src/game/unnamed/b009_0.c,GameHr_ad4be0
 ad4ea0,340,verified,src/game/unnamed/e003_0.c,GameHr_ad4ea0
 ad5000,620,verified,src/game/unnamed/b009_0.c,GameHr_ad5000
 ad5280,604,verified,src/game/unnamed/b009_1.c,GameHr_ad5280
-ad5500,224,disputed,src/game/unnamed/b009_1.c,GameHr_ad5500
+ad5500,224,verified,src/game/unnamed/b009_1.c,GameHr_ad5500
 ad5600,240,verified,src/gfx/unplaced.c,gfx_ad5600
 ad5790,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
 ad57c0,604,verified,src/gfx/unplaced.c,gfx_ad57c0
@@ -33297,7 +33297,7 @@ b45a60,2424,verified,src/game/unnamed/b009_1.c,GameHr_b45a60
 b46570,316,verified,src/game/unnamed/b009_1.c,GameHr_b46570
 b466c0,708,verified,src/game/unnamed/b009_2.c,GameHr_b466c0
 b469b0,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
-b469e0,1604,disputed,src/game/unnamed/b009_1.c,GameHr_b469e0
+b469e0,3576,verified,src/game/unnamed/b009_1.c,GameHr_b469e0
 b47890,444,verified,src/game/unnamed/b009_1.c,GameHr_b47890
 b47a60,768,verified,src/game/unnamed/b009_2.c,GameHr_b47a60
 b47e90,16,verified,src/llvm-libcxx-21/libcxx/include/__memory/shared_ptr.h,"std::__1::__shared_ptr_emplace<gfxa::Probe2FrameInfo, std::__1::allocator<gfxa::Probe2FrameInfo>>::destructor"
@@ -70650,7 +70650,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1635860,364,verified,src/game/unnamed/b021_1.c,GameHr_1635860
 1635a80,488,verified,src/game/unnamed/b021_1.c,GameHr_1635a80
 1635cc0,1228,verified,src/game/hub/anonymous/proc_hub_ui.c,ProcHubUI_1635cc0
-1636200,2724,disputed,src/game/unplaced_17.c,game_1636200
+1636200,2856,verified,src/game/unplaced_17.c,game_1636200
 1636f50,792,verified,src/game/unplaced_14.c,game_1636f50
 1637270,1008,verified,src/game/unnamed/b021_1.c,GameHr_1637270
 1637670,1272,verified,src/game/unplaced_17.c,game_1637670

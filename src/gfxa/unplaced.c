@@ -182,7 +182,7 @@ __int64* GameRoutine_b3f800_alt1(_QWORD*,
 __int64* fw_containers_BalanceAfterInsert_alt1(
     __int64* result, __int64*) __asm__("fw_containers_BalanceAfterInsert");
 __int64 GameHr_b44a80(__int64 result, float*, __int64, char);
-__int64 GameHr_b469e0(__int64 result, float*, __int64, char);
+void GameHr_b469e0(__int64 result, float*, __int64, char);
 __int64 GameRoutine_b45a60_alt1(__int64 result, int*, __int64,
                                 char) __asm__("GameRoutine_b45a60");
 __int64 GameRoutine_be2400_alt1(__int64, unsigned int*,

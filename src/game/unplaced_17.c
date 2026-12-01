@@ -6822,6 +6822,7 @@ __int64 game_1636200(__int64* a1, int a2, _QWORD* a3)
 {
 
 #pragma clang fp contract(off)
+  __int64 v_layout;
   __int64 v3;
   __int64 v4;
   _QWORD* v5;
@@ -7042,8 +7043,9 @@ __int64 game_1636200(__int64* a1, int a2, _QWORD* a3)
       v17 = std___1___shared_weak_count_lock(v16);
       if (v17 != 0) {
         v13 = (_QWORD*)v17;
-        if (v7[21] != 0 && (v18 = ui_LayoutAccessor_GetPartsLayout(
-                                v7 + 21, "L_AccessPoint")) != 0) {
+        v_layout = v7[21];
+        if (v_layout != 0 && (v18 = ui_LayoutAccessor_GetPartsLayout(
+                                  v7 + 21, "L_AccessPoint")) != 0) {
           v19 = *(_QWORD*)(v18 + 24);
           if ((atomic_load_explicit((atomic_uchar* volatile)GameData_212dfd0,
                                     memory_order_acquire) &
@@ -7065,7 +7067,7 @@ __int64 game_1636200(__int64* a1, int a2, _QWORD* a3)
               v19 = 0;
             }
           }
-          GameRoutine_15b7080((void*)(&v168_.v168), v7[21], v19);
+          GameRoutine_15b7080((void*)(&v168_.v168), v_layout, v19);
           v22 = 0;
         }
         else {
