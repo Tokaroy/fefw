@@ -34,9 +34,11 @@ __int64 game_cmdbtl_anonymous_e724e0(__int64 a1, char a2)
   int v13;
   char v14;
   const char* v15;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v17;
     __int64 v18;
+    char gap16_[184];
   } v17_;
 
   v2 = *(_QWORD*)(*GameData_212ea58 + 640);

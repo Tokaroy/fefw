@@ -1,4 +1,5 @@
 #include "decomp/pseudo_helpers.h"
+#include "decomp/pseudo_float.h"
 
 #pragma GCC visibility push(hidden)
 
@@ -700,7 +701,7 @@ __int64 GameHr_1104f00(__int64 result, int* a2)
     goto LABEL_98;
   }
   if ((v26 & 2) != 0) {
-    if ((v26 & 4) != 0 || (v54 = &a2[3 * a2[3]])[26] >= v54[24] >> 1) {
+    if ((v26 & 4) != 0 || (v54 = &a2[3 * (__int64)a2[3]])[26] >= v54[24] >> 1) {
       v55 = 3;
     }
     else {
@@ -4711,7 +4712,7 @@ float GameHr_111fb80(__int64 a1, _QWORD* a2, float* a3)
   v15 = *(float*)(v14 + 32);
   v16 = *(float*)(*(_QWORD*)(v14 + 11792) + 36LL);
   *(_BYTE*)(a1 + 41) = 1;
-  result = (float)(v16 * v15) + *(float*)(a1 + 52);
+  result = PSEUDO_ROUNDED(v16 * v15) + *(float*)(a1 + 52);
   *(float*)(a1 + 52) = result;
   *(float*)(a1 + 64) = result;
   return result;
@@ -7061,9 +7062,10 @@ __int64* GameHr_1140d20(__int64 a1, int a2, __int64* a3)
     result = (__int64*)GameRoutine_eaec10_alt1((__int64*)(a1 + 64),
                                                (__int64)v12_.v12);
     if (v12_.v13 != -1) {
-      result = (__int64*)((
-          __int64 (*)(__int64, __int64))decltype_c81af0_ptr_2012a50[v12_.v13])(
-          (__int64)&v14, (__int64)v12_.v12);
+      result =
+          (__int64*)((__int64 (*)(__int64, __int64))
+                         decltype_c81af0_ptr_2012a50[(unsigned int)v12_.v13])(
+              (__int64)&v14, (__int64)v12_.v12);
     }
   }
   *(_DWORD*)(a1 + 88) = *((_DWORD*)a3 + 12);
