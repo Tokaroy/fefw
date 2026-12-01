@@ -40297,7 +40297,7 @@ d3eef0,36,verified,src/game/zview/character_controller/state_action_root.c,State
 d3ef20,1124,verified,src/game/zview/character_controller.c,CharacterController_StateJump_Unknown3
 d3f410,1672,verified,src/game/zview/character_controller.c,CharacterController_d3f410
 d3fad0,888,verified,src/game/zview/character_controller.c,CharacterController_StateJump_Unknown5
-d3fe60,2152,verified,src/game/zview/character_controller.c,CharacterController_StateJump_Unknown4
+d3fe60,2264,verified,src/game/zview/character_controller.c,CharacterController_StateJump_Unknown4
 d40750,260,disputed,src/game/zview/character_controller.c,CharacterController_d40750
 d40860,932,verified,src/game/zview/character_controller.c,CharacterController_d40860
 d40c10,44,verified,src/memory/new_delete.cpp,deleting destructor at 0xd40c10
@@ -40984,7 +40984,7 @@ d7eb30,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"st
 d7eb50,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::hub::PopupController::TryScreenRaycast() const::$_0, bool (math::Vec3)>::target_type()"
 d7eb60,992,verified,src/game/hub/unplaced_4.c,game_hub_d7eb60
 d7f080,1300,verified,src/game/hub/unplaced_4.c,game_hub_d7f080
-d7f820,1132,verified,src/game/hub/popup_controller.c,PopupController_d7f820
+d7f820,1356,verified,src/game/hub/popup_controller.c,PopupController_d7f820
 d7fde0,412,verified,src/game/unnamed/b011_1.c,GameHr_d7fde0
 d7ff80,432,verified,src/game/unnamed/b011_1.c,GameHr_d7ff80
 d80140,328,verified,src/game/unnamed/b011_1.c,GameHr_d80140
