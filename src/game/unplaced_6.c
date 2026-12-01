@@ -3591,7 +3591,7 @@ __int64 game_11ebf80(__int64 result)
     v6 = (unsigned __int64)*(v5 - 2);
     v7 = (__int64)*(v5 - 1);
   }
-  v8 = &v3[2 * (int)v4];
+  v8 = &v3[2 * (__int64)(int)v4];
   v9 = *v8;
   v10 = (__int64)v8[1];
   if ((*(_BYTE*)(result + 828) & 1) != 0 ||

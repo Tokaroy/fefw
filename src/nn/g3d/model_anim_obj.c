@@ -1,12 +1,16 @@
 #include "decomp/pseudo_helpers.h"
 
+#include "decomp/pseudo_float.h"
+
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_5e9560(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_5e9680(_QWORD, _QWORD, float);
 __int64 GameRoutine_5e9780(_QWORD, _QWORD, _QWORD, float);
-__int64 GameRoutine_5f33e0(_QWORD, _QWORD, _QWORD, float);
-__int64 GameRoutine_5f3800(_QWORD, _QWORD, _QWORD, float);
+__int64 GameRoutine_5f33e0(__int64 a1, __int64 a2, __int64 a3, int a4,
+                           float a5);
+__int64 GameRoutine_5f3800(__int64 a1, __int64 a2, __int64 a3, int a4,
+                           float a5);
 extern __int64 (**GameData_2136538)();
 extern __int64 (*GameData_1f8d9c0[10])();
 float ModelAnimObj_Destructor(__int64* a1, __int64 a2, float a3);
@@ -210,7 +214,8 @@ float ModelAnimObj_Unknown18(__int64 a1, float a2)
   float* v2;
 
   v2 = (float*)(*(_QWORD*)(a1 + 8) + 4LL * ((int)a2 - (int)*(float*)(a1 + 24)));
-  return (float)((float)(1.0 - (float)(a2 - (float)(int)a2)) * *v2) +
+  return (float)(PSEUDO_ROUNDED((float)(1.0 - (float)(a2 - (float)(int)a2)) *
+                                *v2)) +
          (float)(v2[1] * (float)(a2 - (float)(int)a2));
 }
 
@@ -255,8 +260,9 @@ __int64 ModelAnimObj_Unknown32(__int64 a1, float a2)
 
 __int64 ModelAnimObj_Unknown34(__int64 a1, float a2)
 {
-  return (unsigned int)*(char*)(*(_QWORD*)(a1 + 8) + (int)a2 -
-                                (int)*(float*)(a1 + 24));
+  return (unsigned int)*(char*)(*(_QWORD*)(a1 + 8) +
+                                (int)((unsigned int)(int)a2 -
+                                      (unsigned int)(int)*(float*)(a1 + 24)));
 }
 
 __int64 ModelAnimObj_Unknown36(__int64 a1, __int64 a2, float a3)
@@ -809,7 +815,9 @@ _QWORD* ModelAnimObj_Unknown33(_QWORD* result, __int64 a2, float a3)
     do {
       if ((*(_DWORD*)(*(_QWORD*)(a2 + 88) + v9) & 0x80000000) == 0 &&
           (*(_DWORD*)(*(_QWORD*)(a2 + 88) + v9) & 0x7FFF) != 0x7FFF) {
-        result = (_QWORD*)GameRoutine_5f33e0(v8, v4, v3, a3);
+        result = (_QWORD*)GameRoutine_5f33e0(
+            (__int64)v8, v4, v3, *(_DWORD*)(*(_QWORD*)(a2 + 88) + v9) & 0x7FFF,
+            a3);
       }
       v9 += 4;
       v3 += 48;
@@ -835,7 +843,9 @@ _QWORD* ModelAnimObj_Unknown35(_QWORD* result, __int64 a2, float a3)
     do {
       if ((*(_DWORD*)(*(_QWORD*)(a2 + 88) + v9) & 0x80000000) == 0 &&
           (*(_DWORD*)(*(_QWORD*)(a2 + 88) + v9) & 0x7FFF) != 0x7FFF) {
-        result = (_QWORD*)GameRoutine_5f3800(v8, v4, v3, a3);
+        result = (_QWORD*)GameRoutine_5f3800(
+            (__int64)v8, v4, v3, *(_DWORD*)(*(_QWORD*)(a2 + 88) + v9) & 0x7FFF,
+            a3);
       }
       v9 += 4;
       v3 += 48;

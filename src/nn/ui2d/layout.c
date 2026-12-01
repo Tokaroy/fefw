@@ -115,7 +115,7 @@ _BYTE* Layout_579280(_QWORD* a1, __int64 a2)
         (((void (*)(_QWORD, _QWORD))*GameData_2130eb8)(*(_QWORD*)(v3 + 8),
                                                        *GameData_2136210),
          a1[11] != 0)) {
-      (*v5)();
+      ((void (*)(__int64, __int64))*v5)(a1[11], *v6);
     }
     a1[11] = 0;
   }

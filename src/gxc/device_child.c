@@ -616,7 +616,7 @@ LABEL_42:
         v51 = COERCE_AS(__typeof__(v51),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
         *(_QWORD*)(v3[9] + v62 + 24) = v64;
-        (*v56)();
+        ((void (*)(__int64))*v56)(v64);
         (*v57)(v64, (unsigned int)v63, 1);
         (*(void (**)(__int64, _QWORD, _QWORD))v58)(v64, 0, 0),
             v51 = COERCE_AS(__typeof__(v51),
