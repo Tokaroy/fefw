@@ -1,4 +1,5 @@
 #include "decomp/pseudo_helpers.h"
+#include "msg/tag_selector.h"
 
 #pragma GCC visibility push(hidden)
 
@@ -53,7 +54,7 @@ __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 __int64 game_GameVariableTable_Find_alt1(_QWORD*, unsigned __int64*) __asm__(
     "game_GameVariableTable_Find");
 __int64 memcpy(__int64, __int64, unsigned __int64);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 extern __int64 (*game_menu_anonymous_EmptyTutorialMenuItem_vtable[])();
 extern __int64 (*game_menu_anonymous_TutorialMenuItem_vtable[])();
 extern __int64* GameData_212c650[5];
@@ -176,8 +177,10 @@ __int64 TutorialMenu_Unknown84(__int64 a1)
     __int64 v46;
     __int64 v47;
   } v46_;
-  _QWORD v48[4];
-  _QWORD* v49;
+  struct {
+    _QWORD v48[4];
+    _QWORD* v49;
+  } v48_;
   __int64 v50;
 
   v1 = *(_QWORD*)(a1 + 232);
@@ -296,10 +299,10 @@ LABEL_15:
   }
   v14 = *(_QWORD*)(a1 + 232);
   v13 = *(_QWORD*)(a1 + 240);
-  v15 = v48;
-  v48[0] = GameData_206feb8;
-  v48[1] = a1;
-  v49 = v48;
+  v15 = v48_.v48;
+  v48_.v48[0] = GameData_206feb8;
+  v48_.v48[1] = a1;
+  v48_.v49 = v48_.v48;
   if (v13 == v14) {
     goto LABEL_27;
   }
@@ -313,14 +316,15 @@ LABEL_15:
         goto LABEL_19;
       }
       v21 = v19;
-      v22 = v49;
+      v22 = v48_.v49;
       v50 = v21;
-      if (v49 == nullptr) {
+      if (v48_.v49 == nullptr) {
       LABEL_76:
         GameRoutine_60a310(v22, v20);
       }
-      if (((*(__int64 (**)(_QWORD*, __int64*))(*v49 + 48LL))(v49, &v50) & 1) !=
-          0) {
+      if (((*(__int64 (**)(_QWORD*, __int64*))(*v48_.v49 + 48LL))(v48_.v49,
+                                                                  &v50) &
+           1) != 0) {
         break;
       }
       v14 = *(_QWORD*)(a1 + 232);
@@ -329,9 +333,9 @@ LABEL_15:
   LABEL_19:
     ++v16;
   } while (v16 < (v13 - v14) >> 3);
-  v15 = v49;
-  if (v49 != v48) {
-    if (v49 != nullptr) {
+  v15 = v48_.v49;
+  if (v48_.v49 != v48_.v48) {
+    if (v48_.v49 != nullptr) {
       v23 = 40;
       goto LABEL_28;
     }
@@ -347,10 +351,10 @@ LABEL_28:
 LABEL_29:
   v25 = *(_QWORD*)(a1 + 232);
   v24 = *(_QWORD*)(a1 + 240);
-  v26 = v48;
-  v48[0] = GameData_206ff48;
-  v48[1] = a1;
-  v49 = v48;
+  v26 = v48_.v48;
+  v48_.v48[0] = GameData_206ff48;
+  v48_.v48[1] = a1;
+  v48_.v49 = v48_.v48;
   if (v24 == v25) {
     goto LABEL_40;
   }
@@ -369,21 +373,22 @@ LABEL_29:
     break;
   }
   v31 = v30;
-  v22 = v49;
+  v22 = v48_.v49;
   v50 = v31;
-  if (v49 == nullptr) {
+  if (v48_.v49 == nullptr) {
     goto LABEL_76;
   }
-  if (((*(__int64 (**)(_QWORD*, __int64*))(*v49 + 48LL))(v49, &v50) & 1) == 0) {
+  if (((*(__int64 (**)(_QWORD*, __int64*))(*v48_.v49 + 48LL))(v48_.v49, &v50) &
+       1) == 0) {
     v25 = *(_QWORD*)(a1 + 232);
     v24 = *(_QWORD*)(a1 + 240);
     goto LABEL_32;
   }
 
 LABEL_37:
-  v26 = v49;
-  if (v49 != v48) {
-    if (v49 != nullptr) {
+  v26 = v48_.v49;
+  if (v48_.v49 != v48_.v48) {
+    if (v48_.v49 != nullptr) {
       v32 = 40;
       goto LABEL_41;
     }
@@ -402,16 +407,16 @@ LABEL_42:
 
 LABEL_43:
   GameRoutine_1560070((void*)&v46_.v46, v12, "L_PageTab");
-  v48[0] = GameData_206ffc8;
-  v48[1] = a1;
-  v49 = v48;
-  game_menu_PageTab_SetupLabel(a1 + 656, &v46_.v46, v48, 3, 4, 5);
-  if (v49 == v48) {
+  v48_.v48[0] = GameData_206ffc8;
+  v48_.v48[1] = a1;
+  v48_.v49 = v48_.v48;
+  game_menu_PageTab_SetupLabel(a1 + 656, &v46_.v46, v48_.v48, 3, 4, 5);
+  if (v48_.v49 == v48_.v48) {
     v33 = 32;
   LABEL_47:
-    (*(void (**)(void*))(*v49 + v33))(v49);
+    (*(void (**)(void*))(*v48_.v49 + v33))(v48_.v49);
   }
-  else if (v49 != nullptr) {
+  else if (v48_.v49 != nullptr) {
     v33 = 40;
     goto LABEL_47;
   }
@@ -707,7 +712,7 @@ __int64 TutorialMenu_Unknown128(_QWORD* a1)
         v91_.v107 = 0;
         v91_.v92 = -65529;
         v91_.v93 = -65528;
-        v18 = GameRoutine_a4dbe0(v17, v16, 0);
+        v18 = GameRoutine_a4dbe0(v17, v16, 0, &v91_.v91[0]);
         if (v18 == nullptr || *v18 == 0) {
           break;
         }

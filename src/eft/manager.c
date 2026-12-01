@@ -71,7 +71,7 @@ void GameRoutine_bc81b0_alt1(__int64*,
 void nn_mem_StandardAllocator_Free_alt2(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
 char* Manager_bc57c0(__int64* a1, __int64 a2, unsigned __int64 a3);
-__int64* Manager_bc6460(float* a1, __int64 a2, char a3);
+unsigned __int128 Manager_bc6460(float* a1, __int64 a2, char a3);
 
 __int64 Manager_bc5490(__int64 a1, __int64 a2, int32x4_t* a3, __int128* a4,
                        float a5, float a6)
@@ -308,7 +308,7 @@ char* Manager_bc57c0(__int64* a1, __int64 a2, unsigned __int64 a3)
   return GameRoutine_60a060_alt1((char*)(a1[37] - 72), a2, a3);
 }
 
-__int64* Manager_bc6460(float* a1, __int64 a2, char a3)
+unsigned __int128 Manager_bc6460(float* a1, __int64 a2, char a3)
 {
 
 #pragma clang fp contract(off)
@@ -438,8 +438,7 @@ __int64* Manager_bc6460(float* a1, __int64 a2, char a3)
     char** v128;
     __int64 v129;
     int v130;
-  } v122_;
-  struct {
+    char gap100_[4];
     __int64 v131[2];
     __int64 v132;
     char v133;
@@ -454,7 +453,7 @@ __int64* Manager_bc6460(float* a1, __int64 a2, char a3)
     unsigned __int64 v140;
     unsigned __int64 v141;
     __int64 v142;
-  } v131_;
+  } v122_;
   struct {
     __int64 v143;
     unsigned __int64 v144;
@@ -464,10 +463,11 @@ __int64* Manager_bc6460(float* a1, __int64 a2, char a3)
     char v148;
   } v143_;
   __int64* v149[2];
+  unsigned int v150;
 
   v3 = *(const char**)(a2 + 16);
   if (v3 == nullptr) {
-    return nullptr;
+    return 0;
   }
   v4 = (float32x4_t*)a2;
   v5 = a1;
@@ -511,7 +511,7 @@ __int64* Manager_bc6460(float* a1, __int64 a2, char a3)
   v16 = *(_QWORD*)(*(_QWORD*)(*((_QWORD*)v5 + 37) - 24LL) +
                    8LL * LANES128(v4[1]).n128_i32[2]);
   if (v16 == 0) {
-    return nullptr;
+    return 0;
   }
   v18 = *(_QWORD*)(v16 + 8);
   v17 = *(_QWORD*)(v16 + 16);
@@ -886,8 +886,9 @@ __int64* Manager_bc6460(float* a1, __int64 a2, char a3)
     v18 = v119;
     if (!v26) {
       v83 = nullptr;
+      v150 = 0;
       if (v17 == 0) {
-        return v83;
+        return (unsigned __int64)v83;
       }
       goto LABEL_159;
     }
@@ -941,32 +942,33 @@ __int64* Manager_bc6460(float* a1, __int64 a2, char a3)
   v122_.v129 = v143_.v143;
   v122_.v130 = v143_.v144;
   if (((unsigned __int8)v143_.v145 & 1) != 0) {
-    fw_text_String_CopyTerminated(v131_.v131, v143_.v147, v143_.v146);
+    fw_text_String_CopyTerminated(v122_.v131, v143_.v147, v143_.v146);
   }
   else {
-    v131_.v131[0] = (__int64)v143_.v145;
-    v131_.v131[1] = v143_.v146;
-    v131_.v132 = v143_.v147;
+    v122_.v131[0] = (__int64)v143_.v145;
+    v122_.v131[1] = v143_.v146;
+    v122_.v132 = v143_.v147;
   }
-  v131_.v134 = v18;
-  v131_.v135 = v17;
-  v131_.v133 = v143_.v148;
+  v122_.v134 = v18;
+  v122_.v135 = v17;
+  v122_.v133 = v143_.v148;
   if (v17 != 0) {
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v17 + 16), 1u,
                               memory_order_relaxed);
   }
   v99 = LANES128(v4[2]).n128_u64[1];
-  v131_.v136 = LANES128(v4[2]).n128_u64[0];
-  v131_.v137 = v99;
+  v122_.v136 = LANES128(v4[2]).n128_u64[0];
+  v122_.v137 = v99;
   v100 = LANES128(v4[3]).n128_u64[1];
-  v131_.v138 = LANES128(v4[3]).n128_u64[0];
-  v131_.v139 = v100;
+  v122_.v138 = LANES128(v4[3]).n128_u64[0];
+  v122_.v139 = v100;
   v101 = LANES128(v4[4]).n128_u64[1];
-  v131_.v140 = LANES128(v4[4]).n128_u64[0];
-  v131_.v141 = v101;
-  v131_.v142 = *((_QWORD*)v86 + 15);
+  v122_.v140 = LANES128(v4[4]).n128_u64[0];
+  v122_.v141 = v101;
+  v122_.v142 = *((_QWORD*)v86 + 15);
   v102 = GameRoutine_18e4e00((__int64)v149, (__int64*)&v122_.v122);
   v83 = nullptr;
+  v150 = 0;
   if (v94 != nullptr && v102 != 0) {
     v103 = *((int*)v94 + 9);
     *((_DWORD*)v94 + 9) = v103 + 1;
@@ -1010,18 +1012,19 @@ __int64* Manager_bc6460(float* a1, __int64 a2, char a3)
     *(_QWORD*)(*v107 + 8LL) = v108;
     *v107 = v109;
     nn_os_UnlockMutex_alt1((__int64)&GameData_21675d0);
+    v150 = *((unsigned int*)v94 + 4);
     v83 = v94;
   }
-  if (v131_.v135 != 0) {
-    std___1___shared_weak_count___release_weak_alt1(v131_.v135);
+  if (v122_.v135 != 0) {
+    std___1___shared_weak_count___release_weak_alt1(v122_.v135);
   }
-  if ((v131_.v131[0] & 1) != 0 && v131_.v132 != 0) {
+  if ((v122_.v131[0] & 1) != 0 && v122_.v132 != 0) {
     v112 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v112 = 56;
     }
     nn_mem_StandardAllocator_Free_alt2(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v112, v131_.v132);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v112, v122_.v132);
   }
   if (((unsigned __int8)v143_.v145 & 1) != 0 && v143_.v147 != 0) {
     v113 = 128;
@@ -1035,7 +1038,7 @@ __int64* Manager_bc6460(float* a1, __int64 a2, char a3)
   LABEL_159:
     std___1___shared_weak_count___release_weak_alt1(v17);
   }
-  return v83;
+  return (unsigned __int64)v83 | (unsigned __int128)v150 << 64;
 }
 
 __int64 Manager_bc8ac0(float* a1, unsigned __int8* a2, __int64** a3)

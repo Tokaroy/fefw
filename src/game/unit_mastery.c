@@ -25,7 +25,7 @@ __int64 game_UnitMastery_GetMaxJobRank_lambda0_Invoke(__int64 result,
 _QWORD* GameRoutine_7fe910_alt1(_QWORD* result, unsigned __int64, __int64,
                                 __int64, __int64,
                                 __int64) __asm__("GameRoutine_7fe910");
-__int64 GameRoutine_2b0();
+__int64 GameRoutine_2b0(__int64, __int64, __int64);
 __int64 memset_alt1(_QWORD, _QWORD, _QWORD) __asm__("memset");
 extern _UNALIGNED_INT64 GameData_21da2ea;
 extern _UNALIGNED_INT64 GameData_21da2f2;
@@ -47,6 +47,9 @@ void UnitMastery_7fe910(__int64* a1, unsigned __int64 a2);
 __int64 GameRoutine_6e2a20_alt1(__int64) __asm__("GameRoutine_6e2a20");
 __int64 GameRoutine_6e2b60_alt1(__int64) __asm__("GameRoutine_6e2b60");
 __int64 UnitMastery_7fd6e0(__int64 a1, __int64 a2, int a3);
+extern _UNKNOWN * GameData_1f50948;
+extern _UNKNOWN GameData_21da2e8;
+__int64 GameRoutine_7fe8d0();
 
 __int64 game_UnitMastery_GetMaxJobRank(__int64 a1, __int64 a2, __int64 a3)
 {
@@ -59,8 +62,10 @@ __int64 game_UnitMastery_GetMaxJobRank(__int64 a1, __int64 a2, __int64 a3)
   __int64 v11;
   __int64 v12;
   __int64 v14;
-  _QWORD v15[4];
-  _QWORD* v16;
+  struct {
+    _QWORD v15[4];
+    _QWORD* v16;
+  } v15_;
   unsigned __int8 v17;
   __int64 v18;
 
@@ -74,10 +79,10 @@ __int64 game_UnitMastery_GetMaxJobRank(__int64 a1, __int64 a2, __int64 a3)
       v17 = *(_BYTE*)(v4 + 49);
     }
   }
-  v5 = v15;
-  v15[0] = GameData_1f9d090;
-  v15[1] = &v17;
-  v16 = v15;
+  v5 = v15_.v15;
+  v15_.v15[0] = GameData_1f9d090;
+  v15_.v15[1] = &v17;
+  v15_.v16 = v15_.v15;
   v6 = GameData_21c99c0;
   v7 = *(_QWORD*)(GameData_21c99c0 + 64);
   v8 = (unsigned __int64)(*(_QWORD*)(GameData_21c99c0 + 72) - v7) >> 3;
@@ -89,20 +94,20 @@ __int64 game_UnitMastery_GetMaxJobRank(__int64 a1, __int64 a2, __int64 a3)
       v12 = *(_QWORD*)(a1 + 48);
       if (*(_WORD*)(v12 + v10) != 0) {
         v18 = *(_QWORD*)(v7 + 8 * v11);
-        if (v16 == nullptr) {
+        if (v15_.v16 == nullptr) {
           GameRoutine_60a310(0, a2, a3);
         }
-        (*(void (**)(_QWORD*, __int64*, __int64))(*v16 + 48LL))(v16, &v18,
-                                                                v12 + v10);
+        (*(void (**)(_QWORD*, __int64*, __int64))(*v15_.v16 + 48LL))(
+            v15_.v16, &v18, v12 + v10);
         v6 = GameData_21c99c0;
       }
       v7 = *(_QWORD*)(v6 + 64);
       ++v11;
       v10 += 2;
     } while (v11 < (int)((unsigned __int64)(*(_QWORD*)(v6 + 72) - v7) >> 3));
-    v5 = v16;
-    if (v16 != v15) {
-      if (v16 != nullptr) {
+    v5 = v15_.v16;
+    if (v15_.v16 != v15_.v15) {
+      if (v15_.v16 != nullptr) {
         v14 = 40;
       LABEL_19:
         (*(void (**)(_QWORD*, __int64))(*v5 + v14))(v5, a2);
@@ -2882,7 +2887,9 @@ __int64 UnitMastery_7febc0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
       }
     }
   }
-  return GameRoutine_2b0();
+  return GameRoutine_2b0((__int64)GameRoutine_7fe8d0,
+                         (__int64)&GameData_21da2e8,
+                         (__int64)&GameData_1f50948);
 }
 
 #pragma GCC visibility pop
