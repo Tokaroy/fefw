@@ -26955,8 +26955,8 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 8fcd40,508,verified,src/game/data/data_file.cpp,_ZNSt3__118__stable_sort_moveINS_17_ClassicAlgPolicyERN4game12_GLOBAL__N_19CompareIdENS3_13LocalIteratorINS_11__wrap_iterIPPNS2_12ExteriorDataEEEEEEEvT1_SD_T0_NS_15iterator_traitsISD_E15difference_typeEPNSG_10value_typeE
 8fcf80,1240,verified,src/game/data/data_file.cpp,_ZNSt3__115__inplace_mergeINS_17_ClassicAlgPolicyERN4game12_GLOBAL__N_19CompareIdENS3_13LocalIteratorINS_11__wrap_iterIPPNS2_12ExteriorDataEEEEEEEvT1_SD_SD_OT0_NS_15iterator_traitsISD_E15difference_typeESI_PNSH_10value_typeEl
 8fd4c0,1468,verified,src/game/data/data_files.cpp,_ZN4game8DataFileINS_12ExteriorDataES1_E12AddShortHashEjPS1_
-8fdae0,608,verified,src/game/map/battle_target.c,game_map_BattleTarget_Commit_8fdae0
-8fdda0,700,verified,src/game/map/battle_target.c,game_map_BattleTarget_Commit_8fdda0
+8fdae0,672,verified,src/game/map/battle_target.c,game_map_BattleTarget_Commit_8fdae0
+8fdda0,764,verified,src/game/map/battle_target.c,game_map_BattleTarget_Commit_8fdda0
 8fe0e0,152,verified,src/game/map/battle_target.c,BattleTarget_8fe0e0
 8fe1a0,388,verified,src/game/map/battle_target.c,game_map_BattleTarget_EachTrick
 8fe340,460,verified,src/game/map/battle_target.c,BattleTarget_8fe340
@@ -26968,7 +26968,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 8ff080,1472,verified,src/game/map/battle_target.c,BattleTarget_8ff080
 8ff670,928,verified,src/game/map/battle_target.c,BattleTarget_8ff670
 8ffa20,1840,verified,src/game/map/battle_target.c,BattleTarget_8ffa20
-9001a0,724,verified,src/game/map/battle_target.c,BattleTarget_9001a0
+9001a0,736,verified,src/game/map/battle_target.c,BattleTarget_9001a0
 900490,268,verified,src/game/unnamed/b007_1.c,GameHr_900490
 9005a0,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
 9005c0,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::map::BattleTarget::Commit(game::map::Mind const*)::$_0, void (game::map::TargetData const&)>::deleting destructor"
