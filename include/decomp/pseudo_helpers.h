@@ -249,6 +249,15 @@ PSEUDO_INLINE int pseudo_carry_sub(unsigned long long x,
 
 #define PSEUDO_X8 __attribute__((swift_indirect_result)) void *
 
+// A call result kept opaque, so a test of its low bit is not folded into a
+// test of the full register when the callee is known to return a bool.
+#define PSEUDO_OPAQUE(x) \
+  ({ \
+    __typeof__(x) opaque_ = (x); \
+    __asm__("" : "+r"(opaque_)); \
+    opaque_; \
+  })
+
 // The compiler takes the object X8 points to for one pointer wide and drops
 // the stores past it, so the address goes through a barrier first.
 #define PSEUDO_X8_VALUE(p) \

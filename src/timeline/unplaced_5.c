@@ -658,7 +658,8 @@ __attribute__((swiftcall)) void timeline_c3e0(PSEUDO_X8 x8_, _BYTE* a1,
         goto LABEL_43;
       }
     LABEL_41:
-      if ((timeline_cb00((unsigned int*)&v62_.v62, 0) & 1) == 0) {
+      if ((PSEUDO_OPAQUE(timeline_cb00((unsigned int*)&v62_.v62, 0)) & 1) ==
+          0) {
         *(_QWORD*)(v6 + 8) = 0;
         *(_QWORD*)(v6 + 16) = 0;
         *(_DWORD*)v6 = 12;

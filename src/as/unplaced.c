@@ -172,7 +172,7 @@ __int64 as_607560(__int64 a1)
   } f_;
 
   v67 = COERCE_AS(__typeof__(v67), PSEUDO_REGISTER(__n128, "v0", "=w"));
-  if ((as_607d20(a1) & 1) != 0) {
+  if ((PSEUDO_OPAQUE(as_607d20(a1)) & 1) != 0) {
     if ((*(_BYTE*)(a1 + 318) & 1) != 0) {
       return 1;
     }
@@ -237,7 +237,7 @@ __int64 as_607560(__int64 a1)
             v18 = v15[2 * v17 + 1];
             if ((*(_BYTE*)(v18 + 318) & 1) == 0) {
               if (v15[2 * v17] != *((_QWORD*)v16 - 1) ||
-                  (as_607560(v18) & 1) == 0) {
+                  (PSEUDO_OPAQUE(as_607560(v18)) & 1) == 0) {
                 return 0;
               }
               v4 = *(_DWORD*)(a1 + 968);

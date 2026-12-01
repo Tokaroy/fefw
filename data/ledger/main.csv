@@ -20613,12 +20613,12 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 753e40,1044,verified,src/game/script/unit_natives_impl.c,UnitNatives_753e40
 754280,760,verified,src/game/script/unit_natives_impl.c,UnitNatives_754280
 7545a0,432,verified,src/game/map/map_util.c,MapUtil_7545a0
-754760,996,disputed,src/game/map/map_util.c,MapUtil_754760
+754760,1024,verified,src/game/map/map_util.c,MapUtil_754760
 754da0,428,verified,src/game/script/unit_natives_impl.c,UnitNatives_754da0
 754f50,552,verified,src/game/script/unit_natives_impl.c,UnitNatives_754f50
 7551a0,564,verified,src/game/script/unit_natives_impl.c,UnitNatives_7551a0
 7553f0,488,verified,src/game/script/unit_natives_impl.c,UnitNatives_7553f0
-7555e0,628,verified,src/game/map/map_util.c,MapUtil_7555e0
+7555e0,636,verified,src/game/map/map_util.c,MapUtil_7555e0
 755860,392,verified,src/game/map/map_util.c,MapUtil_755860
 755a10,388,verified,src/game/map/map_util.c,MapUtil_755a10
 755bb0,424,verified,src/game/map/map_util.c,MapUtil_755bb0
