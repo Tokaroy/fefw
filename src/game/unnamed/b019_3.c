@@ -638,29 +638,37 @@ __int64 GameHr_14cd7c0(__int64 a1)
           atomic_fetch_add_explicit((atomic_ullong* volatile)(v8 + 8), 1u,
                                     memory_order_relaxed);
         }
-        v28_.v28 =
-            ((long double (*)(__int64)) * (_QWORD*)(*(_QWORD*)v9 + 16LL))(v9),
-        v10 = COERCE_AS(__typeof__(v10), PSEUDO_REGISTER(__n128, "v1", "=w")),
-        v11 = COERCE_AS(__typeof__(v11), PSEUDO_REGISTER(__n128, "v2", "=w")),
-        v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(__n128, "v3", "=w")),
-        v13 = COERCE_AS(__typeof__(v13), PSEUDO_REGISTER(__n128, "v1", "=w")),
-        v14 = COERCE_AS(__typeof__(v14), PSEUDO_REGISTER(__n128, "v2", "=w")),
-        v15 = COERCE_AS(__typeof__(v15), PSEUDO_REGISTER(__n128, "v3", "=w")),
-        v23 = COERCE_AS(__typeof__(v23),
-                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+        {
+          float32x4x4_t rows_ = ((float32x4x4_t (*)(__int64)) *
+                                 (_QWORD*)(*(_QWORD*)v9 + 16LL))(v9);
+
+          v28_.v28 = COERCE_AS(__typeof__(v28_.v28), rows_.val[0]);
+          v10 = COERCE_AS(__typeof__(v10), rows_.val[1]);
+          v11 = COERCE_AS(__typeof__(v11), rows_.val[2]);
+          v12 = COERCE_AS(__typeof__(v12), rows_.val[3]);
+          v13 = COERCE_AS(__typeof__(v13), rows_.val[1]);
+          v14 = COERCE_AS(__typeof__(v14), rows_.val[2]);
+          v15 = COERCE_AS(__typeof__(v15), rows_.val[3]);
+          v23 = COERCE_AS(__typeof__(v23),
+                          PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+        }
         v28_.v29 = v10;
         v28_.v30 = v11;
         v28_.v31 = v12;
-        v27[0] = COERCE_FLOAT32X4_T(
-            ((long double (*)(__int64)) * (_QWORD*)(*(_QWORD*)v9 + 24LL))(v9)),
-        v10 = COERCE_AS(__typeof__(v10), PSEUDO_REGISTER(__n128, "v1", "=w")),
-        v11 = COERCE_AS(__typeof__(v11), PSEUDO_REGISTER(__n128, "v2", "=w")),
-        v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(__n128, "v3", "=w")),
-        v13 = COERCE_AS(__typeof__(v13), PSEUDO_REGISTER(__n128, "v1", "=w")),
-        v14 = COERCE_AS(__typeof__(v14), PSEUDO_REGISTER(__n128, "v2", "=w")),
-        v15 = COERCE_AS(__typeof__(v15), PSEUDO_REGISTER(__n128, "v3", "=w")),
-        v23 = COERCE_AS(__typeof__(v23),
-                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+        {
+          float32x4x4_t rows_ = ((float32x4x4_t (*)(__int64)) *
+                                 (_QWORD*)(*(_QWORD*)v9 + 24LL))(v9);
+
+          v27[0] = COERCE_AS(__typeof__(v27[0]), rows_.val[0]);
+          v10 = COERCE_AS(__typeof__(v10), rows_.val[1]);
+          v11 = COERCE_AS(__typeof__(v11), rows_.val[2]);
+          v12 = COERCE_AS(__typeof__(v12), rows_.val[3]);
+          v13 = COERCE_AS(__typeof__(v13), rows_.val[1]);
+          v14 = COERCE_AS(__typeof__(v14), rows_.val[2]);
+          v15 = COERCE_AS(__typeof__(v15), rows_.val[3]);
+          v23 = COERCE_AS(__typeof__(v23),
+                          PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+        }
         v27[1] = v13;
         v27[2] = v14;
         v27[3] = v15;
@@ -870,10 +878,13 @@ unsigned __int16* GameHr_1515810(__int64* a1, __int64 a2, __int64 a3)
   unsigned __int16* result;
   unsigned int v15;
   __int16 v16;
-  __int16 v17;
-  int v18;
-  __int16 v19;
-  int v20;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int16 v17;
+    int v18;
+    __int16 v19;
+    int v20;
+  } v17_;
 
   v6 = GameData_21316e0[0];
   a1[1] = 0;
@@ -886,13 +897,13 @@ unsigned __int16* GameHr_1515810(__int64* a1, __int64 a2, __int64 a3)
   else {
     v8 = game_gmap_GmapClock_kDefaultTime_ptr;
   }
-  v17 = *(_WORD*)v8;
+  v17_.v17 = *(_WORD*)v8;
   v9 = *(_DWORD*)(v8 + 2);
-  v20 = 0;
-  v18 = v9;
-  v19 = *(_WORD*)(v8 + 6) + 6;
-  Dir_70d7a0((unsigned __int16*)&v17);
-  Dir_70ea50((void*)((__int64)a1 + 20), (__int16*)v8, (__int64)&v17);
+  v17_.v20 = 0;
+  v17_.v18 = v9;
+  v17_.v19 = *(_WORD*)(v8 + 6) + 6;
+  Dir_70d7a0((unsigned __int16*)&v17_.v17);
+  Dir_70ea50((void*)((__int64)a1 + 20), (__int16*)v8, (__int64)&v17_.v17);
   a1[4] = a2;
   *((_BYTE*)a1 + 42) = 0;
   *(__int64*)((char*)a1 + 44) = 0;

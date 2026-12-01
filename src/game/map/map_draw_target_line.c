@@ -540,8 +540,10 @@ bool MapDrawTargetLine_f21470(__int64 a1, __int64 a2)
   __int64 v7;
   __int64 v8;
   __int64 v9;
-  _QWORD v11[4];
-  _QWORD* v12;
+  struct {
+    _QWORD v11[4];
+    _QWORD* v12;
+  } v11_;
   char v13;
 
   if (a1 == 0) {
@@ -562,17 +564,17 @@ bool MapDrawTargetLine_f21470(__int64 a1, __int64 a2)
     v6 = (unsigned int)*(char*)(a2 + 584);
     v7 = (unsigned int)*(char*)(a2 + 585);
     v13 = 0;
-    v12 = v11;
+    v11_.v12 = v11_.v11;
     v8 = *(_QWORD*)(*GameData_212ce98[0] + 160) + 8LL;
-    v11[0] = GameData_1f94310;
-    v11[1] = v8;
-    v11[2] = &v13;
-    GameRoutine_6c8a80(a2, v6, v7, v11);
-    if (v12 == v11) {
+    v11_.v11[0] = GameData_1f94310;
+    v11_.v11[1] = v8;
+    v11_.v11[2] = &v13;
+    GameRoutine_6c8a80(a2, v6, v7, v11_.v11);
+    if (v11_.v12 == v11_.v11) {
       v9 = 32;
     }
     else {
-      if (v12 == nullptr) {
+      if (v11_.v12 == nullptr) {
       LABEL_10:
         if (v13 != 1) {
           return false;
@@ -582,7 +584,7 @@ bool MapDrawTargetLine_f21470(__int64 a1, __int64 a2)
       }
       v9 = 40;
     }
-    (*(void (**)(__int64))(*v12 + v9))((__int64)v12);
+    (*(void (**)(__int64))(*v11_.v12 + v9))((__int64)v11_.v12);
     goto LABEL_10;
   }
   if ((GameRoutine_6c9cf0(a1, a2) & 1) == 0) {
@@ -2318,6 +2320,7 @@ void MapDrawTargetLine_Unknown4(__int64 a1)
     int v50;
   } v49_;
   _BYTE v51[24];
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v52;
     unsigned __int64 v53;
@@ -2332,6 +2335,7 @@ void MapDrawTargetLine_Unknown4(__int64 a1)
     __int64 v60;
     __int64 v61;
     char v62;
+    char gap105_[95];
   } v52_;
 
   v30 = COERCE_AS(__typeof__(v30), PSEUDO_REGISTER(__n128, "v1", "=w"));

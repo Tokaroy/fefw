@@ -98,10 +98,15 @@ __int64 wld_map_MapEffectPlacer_PlaceCommon(__int64 a1, __int64* a2, float a3)
   __int64 v19;
   __int64 v20;
   __int64 v21;
-  _QWORD v22[4];
-  _QWORD* v23;
-  __int64 v24;
-  __int64 v25;
+  struct {
+    _QWORD v22[4];
+    _QWORD* v23;
+  } v22_;
+  // The shared pointer, its object then its control block.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v24;
+    __int64 v25;
+  } v24_;
 
   v6 = 0x8E38E38E38E38E39LL * ((a2[1] - *a2) >> 5);
   v7 = *(_QWORD*)(a1 + 8);
@@ -163,16 +168,16 @@ __int64 wld_map_MapEffectPlacer_PlaceCommon(__int64 a1, __int64* a2, float a3)
     *(_QWORD*)(v14 + 120) = 0;
     *(_DWORD*)(v14 + 127) = 0;
     *(_DWORD*)(v14 + 292) = 2;
-    v25 = v14;
+    v24_.v25 = v14;
     *(_DWORD*)(v14 + 112) = -1082130432;
     *(_QWORD*)(v14 + 24) = 0;
-    v24 = v14 + 24;
+    v24_.v24 = v14 + 24;
     result =
-        GameRoutine_198c1e0(a1, &v24, v15 + 288LL * (unsigned int)*v11, a3);
+        GameRoutine_198c1e0(a1, &v24_.v24, v15 + 288LL * (unsigned int)*v11, a3);
     if ((result & 1) == 0) {
     LABEL_19:
-      v21 = v25;
-      if (v25 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v25 + 8),
+      v21 = v24_.v25;
+      if (v24_.v25 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v24_.v25 + 8),
                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
         (*(void (**)(__int64))(*(_QWORD*)v21 + 16LL))(v21);
         result = std___1___shared_weak_count___release_weak(v21);
@@ -187,22 +192,22 @@ __int64 wld_map_MapEffectPlacer_PlaceCommon(__int64 a1, __int64* a2, float a3)
                                 memory_order_relaxed);
     }
     v19 = (unsigned int)*v11;
-    v23 = v22;
-    v22[0] = GameData_211d628;
-    v22[1] = a2;
-    v22[2] = v19;
-    GameRoutine_c253a0(v17, &v24, v22);
-    result = (__int64)v23;
-    if (v23 == v22) {
+    v22_.v23 = v22_.v22;
+    v22_.v22[0] = GameData_211d628;
+    v22_.v22[1] = a2;
+    v22_.v22[2] = v19;
+    GameRoutine_c253a0(v17, &v24_.v24, v22_.v22);
+    result = (__int64)v22_.v23;
+    if (v22_.v23 == v22_.v22) {
       v20 = 32;
     }
     else {
-      if (v23 == nullptr) {
+      if (v22_.v23 == nullptr) {
         goto LABEL_15;
       }
       v20 = 40;
     }
-    result = (*(__int64 (**)(void*))(*v23 + v20))(v23);
+    result = (*(__int64 (**)(void*))(*v22_.v23 + v20))(v22_.v23);
   LABEL_15:
     if (v18 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v18 + 8),
                                      0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -1259,10 +1264,15 @@ void wld_map_MapEffectPlacer_PlaceTagged(_QWORD* a1, __int64 a2, __int64 a3,
   __int64 v24;
   __int64 v25;
   __int64 v26;
-  _QWORD v27[4];
-  _QWORD* v28;
-  __int64* v29;
-  __int64 v30;
+  struct {
+    _QWORD v27[4];
+    _QWORD* v28;
+  } v27_;
+  // The shared pointer, its object then its control block.
+  struct __attribute__((packed, aligned(16))) {
+    __int64* v29;
+    __int64 v30;
+  } v29_;
 
   v4 = *(unsigned __int8*)(a3 + 72);
   if ((v4 & 1) != 0) {
@@ -1337,15 +1347,15 @@ void wld_map_MapEffectPlacer_PlaceTagged(_QWORD* a1, __int64 a2, __int64 a3,
       *(_QWORD*)(v19 + 168) = 0;
       *(_QWORD*)(v19 + 120) = 0;
       *(_DWORD*)(v19 + 127) = 0;
-      v30 = v19;
+      v29_.v30 = v19;
       *(_DWORD*)(v19 + 112) = -1082130432;
       *(_DWORD*)(v19 + 292) = 2;
       *(_QWORD*)(v19 + 24) = 0;
-      v29 = (__int64*)(v19 + 24);
-      if (!MapEffectPlacer_198c1e0_alt1(a1, &v29, v18, v20)) {
+      v29_.v29 = (__int64*)(v19 + 24);
+      if (!MapEffectPlacer_198c1e0_alt1(a1, &v29_.v29, v18, v20)) {
       LABEL_25:
-        v26 = v30;
-        if (v30 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v30 + 8),
+        v26 = v29_.v30;
+        if (v29_.v30 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v29_.v30 + 8),
                                          0xFFFFFFFFFFFFFFFFLL) == 0) {
           (*(void (**)(__int64))(*(_QWORD*)v26 + 16LL))(v26);
           std___1___shared_weak_count___release_weak_alt1(v26);
@@ -1360,21 +1370,21 @@ void wld_map_MapEffectPlacer_PlaceTagged(_QWORD* a1, __int64 a2, __int64 a3,
                                   memory_order_relaxed);
       }
       v24 = (unsigned int)*v14;
-      v28 = v27;
-      v27[0] = GameData_211d6a8;
-      v27[1] = a2;
-      v27[2] = v24;
-      GameRoutine_c253a0(v22, &v29, v27);
-      if (v28 == v27) {
+      v27_.v28 = v27_.v27;
+      v27_.v27[0] = GameData_211d6a8;
+      v27_.v27[1] = a2;
+      v27_.v27[2] = v24;
+      GameRoutine_c253a0(v22, &v29_.v29, v27_.v27);
+      if (v27_.v28 == v27_.v27) {
         v25 = 32;
       }
       else {
-        if (v28 == nullptr) {
+        if (v27_.v28 == nullptr) {
           goto LABEL_21;
         }
         v25 = 40;
       }
-      (*(void (**)(__int64))(*v28 + v25))((__int64)v28);
+      (*(void (**)(__int64))(*v27_.v28 + v25))((__int64)v27_.v28);
     LABEL_21:
       if (v23 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v23 + 8),
                                        0xFFFFFFFFFFFFFFFFLL) == 0) {

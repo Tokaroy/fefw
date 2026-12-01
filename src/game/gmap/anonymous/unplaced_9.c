@@ -1,17 +1,22 @@
 #include "decomp/pseudo_helpers.h"
+#include "msg/tag_selector.h"
 
 #pragma GCC visibility push(hidden)
 
+struct PseudoSret {
+  _QWORD words[3];
+};
+extern __int64 (*GameData_210fe18[])();
 _QWORD* ui_LayoutAccessor_Setup_155dda0(_QWORD*, _QWORD*);
 __int64 LayoutAccessor_155e830(__int64 result, char);
 __int64 LayoutAccessor_1562680(__int64 result, const char*, float);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-__int64 snd_play_ff2d0(__int64, __int64, __int64, unsigned int, unsigned int,
-                       int, float, float);
+struct PseudoSret snd_play_ff2d0(__int64, __int64, __int64, unsigned int,
+                                 unsigned int, int, float, float);
 __int64 std___1___shared_weak_count___release_weak(__int64);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, const char*);
-__n64 GameRoutine_a6c440(float32x4_t*, __int128*, float32x4_t*);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+float32x4_t GameRoutine_a6c440(float32x4_t*, __int128*, float32x4_t*);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 extern __int64 (*msg_TagSelector_vtable[])();
 extern __int64 GameData_21c6978;
 extern __int64 GameData_21f1658;
@@ -52,6 +57,7 @@ __int64 game_gmap_anonymous_1542880(__int64 a1)
   float32x4_t v26;
   _QWORD v27[2];
   float32x4_t v28[4];
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     _QWORD v29[4];
     __int128 v30;
@@ -66,6 +72,7 @@ __int64 game_gmap_anonymous_1542880(__int64 a1)
     __int64 v39;
     __int64 v40;
     __int64 v41;
+    char gap144_[56];
   } v29_;
 
   v10 = COERCE_AS(__typeof__(v10), PSEUDO_REGISTER(__n128, "v0", "=w")),
@@ -177,9 +184,8 @@ __int64 game_gmap_anonymous_1542880(__int64 a1)
     v28[1] = v15;
     v28[2] = v16;
     v28[3] = v17;
-    LANES128(v18).n128_u64[0] =
-        LANES64_OF(GameRoutine_a6c440(&v26, (__int128*)v29_.v29, v28))
-            .n64_u64[0],
+    v18 = COERCE_AS(__typeof__(v18),
+                    GameRoutine_a6c440(&v26, (__int128*)v29_.v29, v28)),
     v10 = COERCE_AS(__typeof__(v10), PSEUDO_REGISTER(__n128, "v0", "=w")),
     v11 = COERCE_AS(__typeof__(v11), PSEUDO_REGISTER(__n128, "v1", "=w")),
     v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(__n128, "v2", "=w")),
@@ -273,7 +279,7 @@ LABEL_22:
   v29_.v29[3] = 0xFFFF0006FFFF0005LL;
   v29_.v41 = 8;
   *(_QWORD*)&v29_.v30 = 0xFFFF0008FFFF0007LL;
-  v22 = GameRoutine_a4dbe0(msg_MessageManager_instance_, v21, 0),
+  v22 = GameRoutine_a4dbe0(msg_MessageManager_instance_, v21, 0, &v29_.v29[0]),
   v10 = COERCE_AS(__typeof__(v10), PSEUDO_REGISTER(__n128, "v0", "=w")),
   v11 = COERCE_AS(__typeof__(v11), PSEUDO_REGISTER(__n128, "v1", "=w")),
   v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(__n128, "v2", "=w")),

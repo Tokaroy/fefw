@@ -137,7 +137,7 @@ __int64 SpineCapturerTexture_Unknown2(__int64 a1, __int64* a2)
                   *(_QWORD*)(a1 + 104) = v8, v8 != 0)) {
     *(_QWORD*)(a1 + 32) = 0;
     v9 = v8;
-    *(_DWORD*)(a1 + 32) = (*(__int64 (**)(void))GameData_212e778[0])();
+    *(_DWORD*)(a1 + 32) = (*(__int64 (**)(__int64))GameData_212e778[0])(v9);
     v10 = ((__int64 (*)(__int64))*GameData_212e780)(v9);
     v11 = *(_QWORD*)(a1 + 16);
     *(_DWORD*)(a1 + 36) = v10;

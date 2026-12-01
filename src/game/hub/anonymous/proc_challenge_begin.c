@@ -113,56 +113,62 @@ __int64 game_hub_anonymous_ProcChallengeBegin_Dialog(__int64 a1)
   __int64 v2;
   __int64 result;
   __int64 v4;
-  _QWORD v5[4];
-  _QWORD* v6;
-  _QWORD v7[4];
-  _QWORD* v8;
-  _QWORD v9[4];
-  _QWORD* v10;
+  struct {
+    _QWORD v5[4];
+    _QWORD* v6;
+  } v5_;
+  struct {
+    _QWORD v7[4];
+    _QWORD* v8;
+  } v7_;
+  struct {
+    _QWORD v9[4];
+    _QWORD* v10;
+  } v9_;
   const char* v11;
 
   v11 = "MID_Dungeon_Challenger_Confirm";
-  v8 = v7;
-  v6 = v5;
-  v9[0] = GameData_1ffd090;
-  v9[1] = a1;
-  v10 = v9;
-  v7[0] = GameData_1ffd110;
-  v5[0] = GameData_1ffd110;
-  MapSortieMenu_871860(a1, &v11, v9, v7, v5);
-  if (v6 == v5) {
+  v7_.v8 = v7_.v7;
+  v5_.v6 = v5_.v5;
+  v9_.v9[0] = GameData_1ffd090;
+  v9_.v9[1] = a1;
+  v9_.v10 = v9_.v9;
+  v7_.v7[0] = GameData_1ffd110;
+  v5_.v5[0] = GameData_1ffd110;
+  MapSortieMenu_871860(a1, &v11, v9_.v9, v7_.v7, v5_.v5);
+  if (v5_.v6 == v5_.v5) {
     v1 = 32;
   }
   else {
-    if (v6 == nullptr) {
+    if (v5_.v6 == nullptr) {
       goto LABEL_6;
     }
     v1 = 40;
   }
-  (*(void (**)(__int64))(*v6 + v1))((__int64)v6);
+  (*(void (**)(__int64))(*v5_.v6 + v1))((__int64)v5_.v6);
 LABEL_6:
-  if (v8 == v7) {
+  if (v7_.v8 == v7_.v7) {
     v2 = 32;
   }
   else {
-    if (v8 == nullptr) {
+    if (v7_.v8 == nullptr) {
       goto LABEL_11;
     }
     v2 = 40;
   }
-  (*(void (**)(__int64))(*v8 + v2))((__int64)v8);
+  (*(void (**)(__int64))(*v7_.v8 + v2))((__int64)v7_.v8);
 LABEL_11:
-  result = (__int64)v10;
-  if (v10 == v9) {
+  result = (__int64)v9_.v10;
+  if (v9_.v10 == v9_.v9) {
     v4 = 32;
   }
   else {
-    if (v10 == nullptr) {
+    if (v9_.v10 == nullptr) {
       return result;
     }
     v4 = 40;
   }
-  return (*(__int64 (**)(__int64))(*v10 + v4))((__int64)v10);
+  return (*(__int64 (**)(__int64))(*v9_.v10 + v4))((__int64)v9_.v10);
 }
 
 __int64 ProcChallengeBegin_fc34c0(__int64 result)

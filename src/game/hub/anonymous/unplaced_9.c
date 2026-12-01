@@ -27,7 +27,7 @@ __int64 ui_LayoutAccessor_FindAlignment(__int64*, const char*);
 __int64 ui_LayoutAccessor_FindPane(__int64*, __int64);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
 __int64 ui_LayoutAccessor_SetPaneVisible(__int64 result, __int64, char);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* game_ffe140(unsigned int, const char*);
 char* game_util_Format(const char*, ...);
 const char* GameRoutine_8a1ae0(const char* result);
@@ -225,7 +225,7 @@ void game_hub_anonymous_16995e0(_QWORD* a1, __int64 a2)
   f_.v143 = 8;
   f_.v129 = -65529;
   f_.v130 = -65528;
-  v6 = GameRoutine_a4dbe0(v5, "MID_Menu_Person", 0);
+  v6 = GameRoutine_a4dbe0(v5, "MID_Menu_Person", 0, &f_.v125);
   if (v6 != nullptr) {
     v7 = (__int64)v6;
     v8 = ui_LayoutAccessor_FindTextBox(v2, (__int64)"L_Info/T_Title");
@@ -493,7 +493,7 @@ LABEL_72:
     f_.v143 = 8;
     f_.v129 = -65529;
     f_.v130 = -65528;
-    v105 = GameRoutine_a4dbe0(v104, "MID_Sys_Empty", 0);
+    v105 = GameRoutine_a4dbe0(v104, "MID_Sys_Empty", 0, &f_.v125);
     if (v105 != nullptr) {
       v106 = (__int64)v105;
       v107 = ui_LayoutAccessor_FindTextBox(v103, (__int64)"T_Txt");

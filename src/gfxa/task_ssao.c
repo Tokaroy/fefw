@@ -532,12 +532,13 @@ __int64 TaskSSAO_b79fc0(_DWORD* a1, __int64 a2, __int64 a3, __int64 a4)
   __int64 v151;
   __int64 v152;
   _DWORD* v153;
-  _DWORD v154[4];
+  // The mt19937 state, 624 words and the index, is one record.
   struct {
+    _DWORD v154[4];
     __int64 v155;
     char gap72_[2472];
     unsigned __int64 v156;
-  } v155_;
+  } v154_;
   struct {
     float v157[18];
     char gap2624_[8];
@@ -550,11 +551,16 @@ __int64 TaskSSAO_b79fc0(_DWORD* a1, __int64 a2, __int64 a3, __int64 a4)
   v9 = COERCE_AS(__typeof__(v9), PSEUDO_REGISTER(__n128, "v2", "=w"));
   v5 = *(_QWORD*)(a4 + 8);
   v157_.v158 = a2;
-  *(long double*)&v8 =
-      ((long double (*)(__int64)) * (_QWORD*)(*(_QWORD*)v5 + 24LL))(v5),
-         v11 = COERCE_AS(__typeof__(v11), PSEUDO_REGISTER(__n128, "v1", "=w")),
-         v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(__n128, "v3", "=w")),
-         v9 = COERCE_AS(__typeof__(v9), PSEUDO_REGISTER(__n128, "v2", "=w"));
+  {
+    float32x4x4_t rows_ =
+        ((float32x4x4_t (*)(__int64)) * (_QWORD*)(*(_QWORD*)v5 + 24LL))(v5);
+
+    *(long double*)&v8 =
+        COERCE_AS(__typeof__(*(long double*)&v8), rows_.val[0]);
+    v11 = COERCE_AS(__typeof__(v11), rows_.val[1]);
+    v12 = COERCE_AS(__typeof__(v12), rows_.val[3]);
+    v9 = COERCE_AS(__typeof__(v9), rows_.val[2]);
+  }
   v10 = vzip1q_s32(v8, v9);
   v13 = vzip1q_s32(v11, v12);
   v14 = *(_QWORD*)(a3 + 32);
@@ -731,9 +737,9 @@ __int64 TaskSSAO_b79fc0(_DWORD* a1, __int64 a2, __int64 a3, __int64 a4)
   }
   v72 = 5489;
   v73 = -623;
-  v154[0] = 5489;
+  v154_.v154[0] = 5489;
   v74 = (float)v58;
-  v75 = (unsigned int*)&v155_.v155;
+  v75 = (unsigned int*)&v154_.v155;
   v76 = 1;
   *(float*)(v69 + 32) = 0x1.0000000000000p+0f / (float)v55;
   *(float*)(v69 + 36) = 0x1.0000000000000p+0f / (float)v58;
@@ -764,7 +770,7 @@ __int64 TaskSSAO_b79fc0(_DWORD* a1, __int64 a2, __int64 a3, __int64 a4)
     v75 += 7;
   } while (v73 != 0);
   v87 = (float)v77;
-  v155_.v156 = 0;
+  v154_.v156 = 0;
   if (v77 >= 1) {
     v88 = v77 & 3;
     v89 = 0x1.921fb60000000p+2f / v87;
@@ -849,11 +855,11 @@ __int64 TaskSSAO_b79fc0(_DWORD* a1, __int64 a2, __int64 a3, __int64 a4)
   for (i = 0; i != 16; ++i) {
     *(_QWORD*)(v104 - 248) = 0;
     v107 = (v105 + 1) % 0x270;
-    v108 = v154[v105];
+    v108 = v154_.v154[v105];
     *(float*)(v104 - 256) = (float)(i & 1) + 0x1.0000000000000p-1f;
     *(float*)(v104 - 252) =
         (float)((unsigned int)i >> 1) + 0x1.0000000000000p-1f;
-    v109 = v154[v107];
+    v109 = v154_.v154[v107];
     v110 = v109 & 0x7FFFFFFE | v108 & 0x80000000;
     if ((v109 & 1) != 0) {
       v111 = -1727483681;
@@ -861,9 +867,9 @@ __int64 TaskSSAO_b79fc0(_DWORD* a1, __int64 a2, __int64 a3, __int64 a4)
     else {
       v111 = 0;
     }
-    v154[v105] = v111 ^ v154[(v105 + 397) % 0x270] ^ (v110 >> 1);
-    v112 = v154[v155_.v156];
-    v155_.v156 = (v105 + 1) % 0x270;
+    v154_.v154[v105] = v111 ^ v154_.v154[(v105 + 397) % 0x270] ^ (v110 >> 1);
+    v112 = v154_.v154[v154_.v156];
+    v154_.v156 = (v105 + 1) % 0x270;
     v113 = ((v112 ^ (v112 >> 11)) << 7) & 0x9D2C5680 ^ v112 ^ (v112 >> 11);
     v114 = (v113 << 15) & 0xEFC60000 ^ v113;
     if (v107 < 0x26F) {
@@ -873,8 +879,8 @@ __int64 TaskSSAO_b79fc0(_DWORD* a1, __int64 a2, __int64 a3, __int64 a4)
       v105 = v107 - 623;
     }
     v115 = vcvts_n_f32_u32(v114 ^ (v114 >> 18), 0x20u);
-    v116 = v154[v105];
-    v117 = v116 & 0x7FFFFFFE | v154[v107] & 0x80000000;
+    v116 = v154_.v154[v105];
+    v117 = v116 & 0x7FFFFFFE | v154_.v154[v107] & 0x80000000;
     v118 = 397;
     v119 = (float)(v115 + 0x0.0p+0f) * 0x1.921fb60000000p+2f;
     if (v107 >= 0xE3) {
@@ -887,11 +893,11 @@ __int64 TaskSSAO_b79fc0(_DWORD* a1, __int64 a2, __int64 a3, __int64 a4)
     else {
       v121 = 0;
     }
-    v122 = v154[v120];
+    v122 = v154_.v154[v120];
     v123 = v119 / v87;
-    v155_.v156 = v105;
+    v154_.v156 = v105;
     v124 = v121 ^ v122 ^ (v117 >> 1);
-    v154[v107] = v124;
+    v154_.v154[v107] = v124;
     v125 = ((v124 ^ (v124 >> 11)) << 7) & 0x9D2C5680 ^ v124 ^ (v124 >> 11);
     v126 = vcvts_n_f32_u32((v125 << 15) & 0xEFC60000 ^ v125 ^
                                (((v125 << 15) & 0xEFC60000 ^ v125) >> 18),
