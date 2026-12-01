@@ -1091,7 +1091,9 @@ __int64 ITarget_773420(__int64* a1, __int64 a2)
               goto LABEL_114;
             }
           }
-          else if ((v56[v57 + 104] & 0xF) * (unsigned int)v60[87] - 1 >=
+          else if (((unsigned int)v56[v57 + 104] & 0xF) *
+                               (unsigned int)v60[87] -
+                           1 >=
                        BYTE6(v56[v57 + 103]) &&
                    (v56[v57 + 103] & 0x2000000000000000LL) == 0 &&
                    (game_Unit_Unknown6c90c0_alt1((__int64)v56) & 1) != 0) {
