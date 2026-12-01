@@ -1,7 +1,9 @@
 #include "decomp/pseudo_helpers.h"
+#include "msg/tag_selector.h"
 
 #pragma GCC visibility push(hidden)
 
+extern __int64 (*GameData_210fe18[])();
 __int64 GameRoutine_13261c0(_QWORD);
 extern _UNKNOWN GameData_1a925e2;
 extern _UNKNOWN* GameData_20a0e80;
@@ -43,7 +45,7 @@ __int64 GameRoutine_60a020(__int64, const char*);
 __int64 Impl_13261c0(__int64);
 __int64 std___1___shared_weak_count___release_weak(__int64);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, const char*);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 extern __int64 (*GameData_20a0798[])();
 extern __int64* GameData_212e348;
 extern __int64* msg_MessageManager_instance__ptr[2];
@@ -149,7 +151,7 @@ void game_gmap_anonymous_ProcDispatchMenu_OnInit(__int64 a1)
       v21_.v24 = 0xFFFF0006FFFF0005LL;
       v21_.v37 = 8;
       v21_.v25 = (__int64**)0xFFFF0008FFFF0007LL;
-      v8 = GameRoutine_a4dbe0(v7, v6, 0);
+      v8 = GameRoutine_a4dbe0(v7, v6, 0, &v21_.v21);
     }
     else {
       v8 = *msg_MessageManager_empty_text__ptr;
@@ -185,7 +187,7 @@ void game_gmap_anonymous_ProcDispatchMenu_OnInit(__int64 a1)
   v21_.v24 = 0xFFFF0006FFFF0005LL;
   v21_.v37 = 8;
   v21_.v25 = (__int64**)0xFFFF0008FFFF0007LL;
-  v11 = GameRoutine_a4dbe0(v10, v9, 0);
+  v11 = GameRoutine_a4dbe0(v10, v9, 0, &v21_.v21);
   if (v11 != nullptr) {
     v12 = (__int64)v11;
     v13 = ui_LayoutAccessor_FindTextBox((__int64*)(a1 + 848),
@@ -258,7 +260,9 @@ void ProcDispatchMenu_Unknown85(__int64 a1)
   char* v6;
   __int64 v7;
   __int64 v8;
+  msg_TagSelector tag_;
 
+  msg_TagSelector_Construct(&tag_, GameData_210fe18);
   v1 = *(_DWORD*)(a1 + 660);
   v2 = *(_QWORD*)(a1 + 672);
   if (v1 <
@@ -272,7 +276,7 @@ void ProcDispatchMenu_Unknown85(__int64 a1)
   else {
     v5 = GameData_20a0ef0[v4];
   }
-  v6 = GameRoutine_a4dbe0(*msg_MessageManager_instance__ptr[0], v5, 0);
+  v6 = GameRoutine_a4dbe0(*msg_MessageManager_instance__ptr[0], v5, 0, &tag_);
   if (v6 != nullptr) {
     v7 = (__int64)v6;
     v8 = ui_LayoutAccessor_FindTextBox_alt1((__int64*)(a1 + 952),

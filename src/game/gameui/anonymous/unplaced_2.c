@@ -27,7 +27,7 @@ __int64 std___1___shared_weak_count_lock(__int64);
 __int64 ui_LayoutAccessor_FindPane(__int64*, const char*);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, const char*);
 bool GameRoutine_12dd260(__int64, __int16, __int16, __int16);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* game_util_Format(const char*, ...);
 extern _UNKNOWN* GameData_212da30;
 extern __int64 (*GameData_204cd50)();
@@ -211,7 +211,7 @@ __int64 game_gameui_anonymous_171b290(_DWORD* a1, __int64 a2, const char* a3,
     v36_.v54 = 8;
     v36_.v40 = -65529;
     v36_.v41 = -65528;
-    v18 = GameRoutine_a4dbe0(v17, v16, 0);
+    v18 = GameRoutine_a4dbe0(v17, v16, 0, &v36_.v36);
     if (v18 != nullptr) {
       v19 = (__int64)v18;
       v20 = ui_LayoutAccessor_FindTextBox(v15, "T_Txt");
@@ -391,6 +391,7 @@ void game_gameui_anonymous_1737ed0(__int64* a1, __int64* a2, __int64 a3,
   __int64 v22;
   __int64 v23;
   __int64 v24[2];
+  bool v25;
 
   v6 = (__int64)a4[1];
   if (v6 != 0) {
@@ -426,11 +427,22 @@ void game_gameui_anonymous_1737ed0(__int64* a1, __int64* a2, __int64 a3,
       v17 = v16;
       if (v14 != 0) {
         v18 = std___1___shared_weak_count_lock(*(_QWORD*)(v14 + 8));
-        if (v18 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v18 + 8),
-                                         0xFFFFFFFFFFFFFFFFLL) == 0) {
-          v19 = v18;
-          (*(void (**)(__int64))(*(_QWORD*)v18 + 16LL))(v18);
-          std___1___shared_weak_count___release_weak(v19);
+        v25 = 1;
+        if (v18 != 0) {
+          if (*(_QWORD*)v14 != 0) {
+            v25 = (*(_BYTE*)(*(_QWORD*)v14 + 24) != 0 ? *(_QWORD*)v14 + 152
+                                                      : 0) !=
+                  *(_QWORD*)(v14 + 16);
+          }
+          if (atomic_fetch_add((atomic_ullong* volatile)(v18 + 8),
+                               0xFFFFFFFFFFFFFFFFLL) == 0) {
+            v19 = v18;
+            (*(void (**)(__int64))(*(_QWORD*)v18 + 16LL))(v18);
+            std___1___shared_weak_count___release_weak(v19);
+          }
+        }
+        if (v25) {
+          (void)*(volatile __int64*)(*(_QWORD*)(v14 + 8) + 8);
         }
         v20 = a2[34];
         v21 = *(_QWORD*)(*(_QWORD*)(v14 + 16) + 24LL);
