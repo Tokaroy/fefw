@@ -16321,7 +16321,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 59bde0,516,verified,src/nn/ui2d/text_box.c,TextBox_59bde0
 59bff0,816,verified,src/nn/ui2d/unplaced_9.c,nn_ui2d_59bff0
 59c320,548,verified,src/nn/ui2d/text_box.c,TextBox_Unknown26
-59c560,800,verified,src/nn/ui2d/text_box.c,TextBox_59c560
+59c560,836,verified,src/nn/ui2d/text_box.c,TextBox_59c560
 59c8e0,720,verified,src/nn/ui2d/text_box.c,TextBox_59c8e0
 59cc10,8,verified,src/game/game_trivial.cpp,_Z15GameStub_59cc10m
 59cc20,8,verified,src/game/game_trivial.cpp,_Z15GameStub_59cc20m
@@ -16337,7 +16337,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 59d3c0,392,verified,src/nn/ui2d/text_box.c,TextBox_59d3c0
 59d550,148,verified,src/nn/ui2d/text_box.c,TextBox_59d550
 59d5f0,4,verified,src/game/game_trivial.cpp,_Z15GameStub_59d5f0v
-59d600,356,verified,src/nn/ui2d/text_box.c,TextBox_Unknown46
+59d600,348,verified,src/nn/ui2d/text_box.c,TextBox_Unknown46
 59d770,356,verified,src/nn/ui2d/text_box.c,TextBox_Unknown47
 59d8e0,60,verified,src/nn/ui2d/text_box.c,TextBox_59d8e0
 59d920,40,verified,src/nn/ui2d/text_box.c,TextBox_59d920
