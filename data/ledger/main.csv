@@ -22880,7 +22880,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 7f6900,24,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AssetTableFile::OnBuild()::$_0, void (game::IdentKey const&)>::__clone(__base*)"
 7f6920,4,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AssetTableFile::OnBuild()::$_0, void (game::IdentKey const&)>::destroy()"
 7f6930,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AssetTableFile::OnBuild()::$_0, void (game::IdentKey const&)>::destroy_deallocate()"
-7f6940,436,verified,src/game/asset_table_file.c,game_AssetTableFile_OnBuild_lambda0_Invoke
+7f6940,456,verified,src/game/asset_table_file.c,game_AssetTableFile_OnBuild_lambda0_Invoke
 7f6b10,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AssetTableFile::OnBuild()::$_0, void (game::IdentKey const&)>::target(std::type_info const&)"
 7f6b30,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AssetTableFile::OnBuild()::$_0, void (game::IdentKey const&)>::target_type()"
 7f6b40,60,verified,src/game/game_trivial_functions.cpp,_Z15GameStub_7f6b40m
@@ -85571,7 +85571,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 191eea0,24,verified,src/game/unnamed/b026_0.c,GameHr_191eea0
 191eec0,572,verified,src/game/unplaced_19.c,game_191eec0
 191f160,288,verified,src/game/unplaced_14.c,game_191f160
-191f280,1000,verified,src/game/unplaced_14.c,game_191f280
+191f280,992,verified,src/game/unplaced_14.c,game_191f280
 191f6c0,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
 191f6e0,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
 191f700,16,verified,src/game/templates/shared_ptr.cpp,_ZNSt3__120__shared_ptr_emplaceIN4game20SpineColorCollectionENS_9allocatorIS2_EEED2Ev
