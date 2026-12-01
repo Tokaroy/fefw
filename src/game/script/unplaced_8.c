@@ -34,7 +34,7 @@ __int64 GameRoutine_fbc550(__int64);
 __int64 GameRoutine_fc28c0(__int64, _QWORD*);
 __int64 GameRoutine_fc2c40(__int64, _QWORD*);
 __int64 GameSubquestData_1257620(__int64 result, char);
-__int64 GameSubquestData_125b8e0(_QWORD*, __int64);
+__int64 GameSubquestData_125b8e0(_QWORD*, __int64, unsigned __int8);
 __int64 Manager_d554e0(__int64 result, char);
 __int64 MapManager_d6ec60(__int64, __int64, int);
 __int64 ObeliskDestinyMenuItem_1a070b0(__int64, int, __int64);
@@ -126,7 +126,7 @@ _QWORD* game_script_cc0b50()
   __int64 v2;
   __int64 v3;
   __int64 v4;
-  __int64 (*v5)(void);
+  __int64 (*v5)(__int64, __int64);
   _QWORD* result;
   __int64 v7;
 
@@ -144,11 +144,11 @@ _QWORD* game_script_cc0b50()
     v3 = 0;
   }
   v4 = *(_QWORD*)(v3 + 24);
-  v5 = *(__int64 (**)(void))(*(_QWORD*)v4 + 448LL);
+  v5 = *(__int64 (**)(__int64, __int64))(*(_QWORD*)v4 + 448LL);
   if (v0 != 0) {
-    return (_QWORD*)v5();
+    return (_QWORD*)v5(v4, 0);
   }
-  ((void (*)(__int64, __int64))v5)(v4, 1);
+  v5(v4, 1);
   result = *(_QWORD**)(v3 + 2240);
   *(_QWORD*)(v3 + 2240) = 0;
   if (result == (_QWORD*)(v3 + 2208)) {
@@ -178,7 +178,7 @@ _QWORD* game_script_cc0d30()
   __int64 v10;
   __int64 v11;
   __int64 v12;
-  __int64 (*v13)(void);
+  __int64 (*v13)(__int64, __int64);
   _QWORD* result;
   __int64 v15;
 
@@ -233,11 +233,11 @@ LABEL_12:
     v11 = 0;
   }
   v12 = *(_QWORD*)(v11 + 24);
-  v13 = *(__int64 (**)(void))(*(_QWORD*)v12 + 448LL);
+  v13 = *(__int64 (**)(__int64, __int64))(*(_QWORD*)v12 + 448LL);
   if (v8) {
-    return (_QWORD*)v13();
+    return (_QWORD*)v13(v12, 0);
   }
-  ((void (*)(__int64, __int64))v13)(v12, 1);
+  v13(v12, 1);
   result = *(_QWORD**)(v11 + 2240);
   *(_QWORD*)(v11 + 2240) = 0;
   if (result == (_QWORD*)(v11 + 2208)) {
@@ -858,13 +858,14 @@ LABEL_9:
     v12 = a1 + 1;
   }
   if (game_GameModeData_instance_ != 0) {
-    v13 = GameSubquestData_125b8e0(v11, v12);
+    v13 = GameSubquestData_125b8e0(
+        v11, v12, *(unsigned __int8*)(game_GameModeData_instance_ + 15));
     if (v13 == 0) {
       goto LABEL_33;
     }
   }
   else {
-    v13 = GameSubquestData_125b8e0(v11, v12);
+    v13 = GameSubquestData_125b8e0(v11, v12, 0);
     if (v13 == 0) {
       goto LABEL_33;
     }
@@ -1179,8 +1180,10 @@ void game_script_df5280(_QWORD* a1, __int64* a2, double a3)
   __int64 v33;
   __int64 v34;
   int8x16_t v35;
-  int8x16_t v36;
-  char v37;
+  struct {
+    int8x16_t v36;
+    char v37;
+  } v36_;
 
   v3 = a1[3];
   v4 = a1[4];
@@ -1214,13 +1217,14 @@ void game_script_df5280(_QWORD* a1, __int64* a2, double a3)
     LANES128(v12).n128_f64[1] = a3;
     v35 = v12;
     do {
-      (*(void (**)(__int64))(**(_QWORD**)(v3 + v10) + 48LL))(
-          *(_QWORD*)(v3 + v10));
-      v13 = v36;
+      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+          **(_QWORD**)(v3 + v10) + 48LL))((void*)&v36_,
+                                          *(_QWORD*)(v3 + v10));
+      v13 = v36_.v36;
       ++v11;
       v10 += 16;
       LANES128(v13).n128_u32[3] = 0;
-      if (v37 != 0) {
+      if (v36_.v37 != 0) {
         v14 = -1;
       }
       else {
