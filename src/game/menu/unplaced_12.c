@@ -1,6 +1,11 @@
 #include "decomp/pseudo_helpers.h"
+#include "msg/tag_selector.h"
 
 #pragma GCC visibility push(hidden)
+
+struct PseudoSret {
+  _QWORD words[3];
+};
 
 _BYTE* ProcInst_657a50(__int64, char);
 _QWORD* RouteMenuItem_166e340(__int64, __int64, _QWORD*, _QWORD*, _QWORD*,
@@ -13,7 +18,7 @@ __int64 memmove(__int64, __int64, unsigned __int64);
 __int64 std___1___shared_weak_count___release_weak(__int64);
 bool GameConverge_8ea350(__int64, unsigned int, __int64);
 char* GameHr_67ed20(_QWORD*);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* game_util_Format(const char*, ...);
 const char* game_HashString32(const char* result);
 extern _UNKNOWN* GameData_2131a38;
@@ -59,8 +64,8 @@ __int64 game_GameVariableTable_Find(_QWORD*, unsigned __int64*);
 __int64 game_IsVibrationEnabled(_BYTE*);
 __int64 game_ProcInst_Register(__int64);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-__int64 snd_play_ff2d0(__int64, __int64, __int64, unsigned int, unsigned int,
-                       int, float, float);
+struct PseudoSret snd_play_ff2d0(__int64, __int64, __int64, unsigned int,
+                                 unsigned int, int, float, float);
 extern _UNKNOWN* GameData_21319e0;
 extern __int64 (*GameData_205a598[])();
 extern __int64 (*GameData_205a618[])();
@@ -230,9 +235,11 @@ __int64 game_menu_15cf5a0(__int64 a1)
   bool v140;
   __int64 v141;
   _QWORD v142[2];
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     _QWORD v143[4];
     _QWORD* v144;
+    char gap40_[160];
   } v143_;
 
   v1 = *(_QWORD*)(a1 + 88);
@@ -1241,7 +1248,7 @@ __int64 game_menu_166d2e0(unsigned __int64 a1)
           v107_.v110 = 0xFFFF0006FFFF0005LL;
           v107_.v124 = 8;
           v107_.v111 = (__int64*)0xFFFF0008FFFF0007LL;
-          v36 = GameRoutine_a4dbe0(v35, v34, 0);
+          v36 = GameRoutine_a4dbe0(v35, v34, 0, &v107_.v107);
         }
         else {
           v36 = *msg_MessageManager_empty_text__ptr;
@@ -1287,7 +1294,7 @@ __int64 game_menu_166d2e0(unsigned __int64 a1)
         v107_.v110 = 0xFFFF0006FFFF0005LL;
         v107_.v124 = 8;
         v107_.v111 = (__int64*)0xFFFF0008FFFF0007LL;
-        v63 = GameRoutine_a4dbe0(v62, "MID_RouteSelectMenu_Confirm", 0);
+        v63 = GameRoutine_a4dbe0(v62, "MID_RouteSelectMenu_Confirm", 0, &v107_.v107);
         v64 = strlen(v63);
         if (v64 < 0xFFFFFFFFFFFFFFF7LL) {
           v65 = v64;
@@ -1455,7 +1462,7 @@ __int64 game_menu_166d2e0(unsigned __int64 a1)
     v107_.v110 = 0xFFFF0006FFFF0005LL;
     v107_.v124 = 8;
     v107_.v111 = (__int64*)0xFFFF0008FFFF0007LL;
-    v20 = GameRoutine_a4dbe0(v19, v18, 0);
+    v20 = GameRoutine_a4dbe0(v19, v18, 0, &v107_.v107);
   }
   else {
     v20 = *msg_MessageManager_empty_text__ptr;
@@ -1503,7 +1510,8 @@ __int64 game_menu_166d2e0(unsigned __int64 a1)
   v107_.v110 = 0xFFFF0006FFFF0005LL;
   v107_.v124 = 8;
   v107_.v111 = (__int64*)0xFFFF0008FFFF0007LL;
-  v45 = GameRoutine_a4dbe0(v44, "MID_RouteSelectMenu_AutoGrow_Confirm", 0);
+  v45 =
+      GameRoutine_a4dbe0(v44, "MID_RouteSelectMenu_AutoGrow_Confirm", 0, &v107_.v107);
   v46 = strlen(v45);
   if (v46 >= 0xFFFFFFFFFFFFFFF7LL) {
     goto LABEL_175;
