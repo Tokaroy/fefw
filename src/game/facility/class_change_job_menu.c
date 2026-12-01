@@ -2540,7 +2540,7 @@ bool game_facility_ClassChangeJobMenu_SortAndFilter_lambda0_Invoke(__int64 a1,
   }
   v5 = *(_DWORD*)(v3 + 660);
   v6 = *(_QWORD*)(v3 + 672);
-  if (v5 < (unsigned __int64)((*(_QWORD*)(v3 + 680) - v6) >> 2)) {
+  if (v5 < (unsigned __int64)((__int64)(*(_QWORD*)(v3 + 680) - v6) >> 2)) {
     v5 = *(_DWORD*)(v6 + 4LL * v5);
   }
   return *(unsigned __int8*)(*(_QWORD*)(v2 + 96) + 49LL) == (unsigned __int8)v5;

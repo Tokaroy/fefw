@@ -26,6 +26,7 @@ unsigned __int128 ui_15623e0(__int64* a1, char* a2)
   __int64 v11;
   char* v12;
   __int64 v13;
+  bool v17;
   struct {
     char* v15;
     unsigned __int64 v16;
@@ -51,12 +52,25 @@ unsigned __int128 ui_15623e0(__int64* a1, char* a2)
       }
     }
     v10 = std___1___shared_weak_count_lock(a1[1]);
-    if (v10 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v10 + 8),
-                                     0xFFFFFFFFFFFFFFFFLL) == 0) {
-      v13 = v10;
-      (*(void (**)(__int64))(*(_QWORD*)v10 + 16LL))(v10);
-      std___1___shared_weak_count___release_weak(v13);
+    if (v10 != 0) {
+      v13 = *a1;
+      if (v13 == 0) {
+        v17 = true;
+      }
+      else {
+        v17 = (*(_BYTE*)(v13 + 24) != 0 ? v13 + 152 : 0) != a1[2];
+      }
+      if (atomic_fetch_add((atomic_ullong* volatile)(v10 + 8),
+                           0xFFFFFFFFFFFFFFFFLL) == 0) {
+        (*(void (**)(__int64))(*(_QWORD*)v10 + 16LL))(v10);
+        std___1___shared_weak_count___release_weak(v10);
+      }
+      if (!v17) {
+        goto LABEL_layout;
+      }
     }
+    (void)*(volatile __int64*)(a1[1] + 8);
+  LABEL_layout:
     v11 = Layout_57b830(a1[2], a2);
     if (v11 != 0) {
       AnimTransformBasic_570de0(&v15_.v15, v11);
