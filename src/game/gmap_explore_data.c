@@ -28,19 +28,21 @@ __int64 game_GmapExploreData_GetShowRareFlagName(__int64 a1, __int64 a2)
   __int64 v8;
   __int64 v9;
   __int64 v10;
-  _QWORD v12[4];
-  _QWORD* v13;
+  struct {
+    _QWORD v12[4];
+    _QWORD* v13;
+  } v12_;
   char v14;
   __int64 v15;
 
   if (*(_QWORD*)(a1 + 48) != 0) {
     return 0;
   }
-  v3 = v12;
+  v3 = v12_.v12;
   v14 = 0;
-  v12[0] = GameData_1fc47a0;
-  v12[1] = &v14;
-  v13 = v12;
+  v12_.v12[0] = GameData_1fc47a0;
+  v12_.v12[1] = &v14;
+  v12_.v13 = v12_.v12;
   v4 = GameData_21c9e40;
   v5 = *(unsigned __int16*)(a1 + 16) + 1LL;
   v6 = *(_QWORD*)(GameData_21c9e40 + 64);
@@ -49,22 +51,22 @@ __int64 game_GmapExploreData_GetShowRareFlagName(__int64 a1, __int64 a2)
   }
   while (1) {
     v7 = *(_QWORD*)(v6 + 8 * v5);
-    v3 = v13;
+    v3 = v12_.v13;
     if (*(_QWORD*)(v7 + 48) == 0) {
       break;
     }
     v15 = v7;
-    if (v13 == nullptr) {
+    if (v12_.v13 == nullptr) {
       GameRoutine_60a310(0, a2);
     }
-    (*(void (**)(_QWORD*, __int64*))(*v13 + 48LL))(v13, &v15);
+    (*(void (**)(_QWORD*, __int64*))(*v12_.v13 + 48LL))(v12_.v13, &v15);
     v6 = *(_QWORD*)(v4 + 64);
     if (++v5 >= (*(_QWORD*)(v4 + 72) - v6) >> 3) {
-      v3 = v13;
+      v3 = v12_.v13;
       break;
     }
   }
-  if (v3 == v12) {
+  if (v3 == v12_.v12) {
   LABEL_10:
     v8 = 32;
   }
@@ -99,19 +101,21 @@ __int64 game_GmapExploreData_GetObtainedFirstFlagName(__int64 a1, __int64 a2)
   __int64 v8;
   __int64 v9;
   __int64 v10;
-  _QWORD v12[4];
-  _QWORD* v13;
+  struct {
+    _QWORD v12[4];
+    _QWORD* v13;
+  } v12_;
   char v14;
   __int64 v15;
 
   if (*(_QWORD*)(a1 + 48) != 0) {
     return 0;
   }
-  v3 = v12;
+  v3 = v12_.v12;
   v14 = 0;
-  v12[0] = GameData_1fc4830;
-  v12[1] = &v14;
-  v13 = v12;
+  v12_.v12[0] = GameData_1fc4830;
+  v12_.v12[1] = &v14;
+  v12_.v13 = v12_.v12;
   v4 = GameData_21c9e40;
   v5 = *(unsigned __int16*)(a1 + 16) + 1LL;
   v6 = *(_QWORD*)(GameData_21c9e40 + 64);
@@ -120,22 +124,22 @@ __int64 game_GmapExploreData_GetObtainedFirstFlagName(__int64 a1, __int64 a2)
   }
   while (1) {
     v7 = *(_QWORD*)(v6 + 8 * v5);
-    v3 = v13;
+    v3 = v12_.v13;
     if (*(_QWORD*)(v7 + 48) == 0) {
       break;
     }
     v15 = v7;
-    if (v13 == nullptr) {
+    if (v12_.v13 == nullptr) {
       GameRoutine_60a310(0, a2);
     }
-    (*(void (**)(_QWORD*, __int64*))(*v13 + 48LL))(v13, &v15);
+    (*(void (**)(_QWORD*, __int64*))(*v12_.v13 + 48LL))(v12_.v13, &v15);
     v6 = *(_QWORD*)(v4 + 64);
     if (++v5 >= (*(_QWORD*)(v4 + 72) - v6) >> 3) {
-      v3 = v13;
+      v3 = v12_.v13;
       break;
     }
   }
-  if (v3 == v12) {
+  if (v3 == v12_.v12) {
   LABEL_10:
     v8 = 32;
   }
