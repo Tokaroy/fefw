@@ -9,7 +9,7 @@ __int64 snd_Fade_Destroy_Fade(_QWORD*);
 __int64 snd_Name_Destroy_Name(__int64 result);
 __int64 snd_fnd_WeakHandle_get(__int64);
 __int64 snd_fnd_WeakHandle_isValid(__int64*);
-__int64 snd_getListenerPosition_100870();
+__attribute__((swiftcall)) void snd_getListenerPosition_100870(PSEUDO_X8);
 __attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, __int64, __int64,
                                                __int64, unsigned int,
                                                unsigned int, int, float, float);
@@ -113,7 +113,8 @@ __int64 BGM_d5640(__int64 a1)
     float v69;
   } v68_;
 
-  result = snd_getListenerPosition_100870();
+  result =
+      X8CALL_X0(__int64, snd_getListenerPosition_100870((void*)v68_.gap232_));
   if (v68_.v69 <= -0x1.86a0000000000p+16f) {
     return result;
   }
@@ -517,10 +518,12 @@ __int64 BGM_d7320(__int64* a1, __int64 a2, __int64 a3, unsigned int a4, char a5,
   __int64 v45;
   __int64* v46;
   __int64 v48;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v49;
     __int64 v50;
     char* v51;
+    char gap24_[176];
   } v49_;
 
   v7 = a1[2];
@@ -754,6 +757,7 @@ __int64 BGM_d7bf0(__int64 result, __int64 a2, __int64 a3, unsigned int a4,
   __int64 v22;
   __int64 v23;
   char v24;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v25;
     __int64 v26;
@@ -763,6 +767,7 @@ __int64 BGM_d7bf0(__int64 result, __int64 a2, __int64 a3, unsigned int a4,
     __int64 v30;
     __int64 v31;
     int v32;
+    char gap60_[140];
   } v25_;
 
   {

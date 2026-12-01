@@ -4,8 +4,8 @@
 
 __int64 GameRoutine_15de630(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_6e8bc0(_QWORD, _QWORD);
-__int64 GameRoutine_e6cfa0(void);
-__int64 GameRoutine_e7d890(void);
+__int64 GameRoutine_e6cfa0(int a1, unsigned int a2);
+__int64 GameRoutine_e7d890(__int64);
 __int64 GameRoutine_e9a800(_QWORD, _QWORD);
 __int64 GameRoutine_edb740(_QWORD);
 __int64 GameRoutine_f47000(_QWORD);
@@ -57,10 +57,15 @@ __int64 CmdBtlTargetMenuItem_Unknown70(__int64 a1)
   __int64 v16;
   __int64 v17;
   __int64 v18;
-  __int64 v20;
-  __int64 v21;
-  _QWORD v22[4];
-  _QWORD* v23;
+  // The shared pointer, its object then its control block.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v20;
+    __int64 v21;
+  } v20_;
+  struct {
+    _QWORD v22[4];
+    _QWORD* v23;
+  } v22_;
   __int64 v24;
 
   if ((GameRoutine_6e8bc0(*(_QWORD*)(a1 + 88) + 8LL * *(int*)(a1 + 40) + 828,
@@ -82,7 +87,7 @@ __int64 CmdBtlTargetMenuItem_Unknown70(__int64 a1)
     else if (v6 != 0) {
     LABEL_9:
       *(_DWORD*)(v6 + 16) = *(_DWORD*)(a1 + 40);
-      return GameRoutine_e6cfa0();
+      return GameRoutine_e6cfa0(*(_DWORD*)(a1 + 40), 9);
     }
     v6 = *(_QWORD*)(v5 + 656);
     v8 = *(_QWORD*)(v5 + 664);
@@ -102,29 +107,29 @@ __int64 CmdBtlTargetMenuItem_Unknown70(__int64 a1)
     goto LABEL_21;
   }
   v2 = *(_QWORD*)(a1 + 88);
-  v20 = 0;
-  v21 = 0;
-  v23 = v22;
+  v20_.v20 = 0;
+  v20_.v21 = 0;
+  v22_.v23 = v22_.v22;
   v3 = *GameData_212ea58;
   v24 = v2;
-  v22[0] = GameData_1fec818;
-  v22[1] = &v24;
-  v22[2] = &v20;
-  GameRoutine_e9a800(v3, v22);
-  if (v23 == v22) {
+  v22_.v22[0] = GameData_1fec818;
+  v22_.v22[1] = &v24;
+  v22_.v22[2] = &v20_.v20;
+  GameRoutine_e9a800(v3, v22_.v22);
+  if (v22_.v23 == v22_.v22) {
     v4 = 32;
     goto LABEL_15;
   }
-  if (v23 != nullptr) {
+  if (v22_.v23 != nullptr) {
     v4 = 40;
   LABEL_15:
-    (*(void (**)(void*))(*v23 + v4))(v23);
+    (*(void (**)(void*))(*v22_.v23 + v4))(v22_.v23);
   }
-  if (v20 != 0) {
-    GameRoutine_e7d890();
+  if (v20_.v20 != 0) {
+    GameRoutine_e7d890(v20_.v20);
   }
-  v9 = v21;
-  if (v21 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v21 + 8),
+  v9 = v20_.v21;
+  if (v20_.v21 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v20_.v21 + 8),
                                    0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v9 + 16LL))(v9);
     std___1___shared_weak_count___release_weak(v9);
@@ -202,7 +207,7 @@ LABEL_24:
 
 LABEL_43:
   *(_DWORD*)(v13 + 16) = v16;
-  return GameRoutine_e6cfa0();
+  return GameRoutine_e6cfa0(*(_DWORD*)(a1 + 40), 9);
 }
 
 #pragma GCC visibility pop
