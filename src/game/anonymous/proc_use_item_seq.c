@@ -11,7 +11,7 @@ extern __int64 fw_memory_g_heap_manager_ptr;
 __int64 ProcUseItemSeq_Destructor(__int64 a1);
 __int64 ProcUseItemSeq_DeletingDestructor(__int64 a1);
 __int64 GameRoutine_7fa250(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_81a990(void);
+__int64 GameRoutine_81a990(__int64);
 __int64 GameRoutine_8c4ee0(_QWORD);
 __int64 ProcUseItemSeq_8b2310(__int64 a1);
 __int64 ProcUseItemSeq_8b24a0(__int64 a1);
@@ -87,13 +87,11 @@ __int64 GameRoutine_7fbaa0_alt1(__int64 result, unsigned __int8*,
 __int64 UnitItem_6e91b0_alt1(__int64, __int64) __asm__("UnitItem_6e91b0");
 __int64 Unit_6ca760_alt1(__int64, _DWORD*) __asm__("Unit_6ca760");
 __int64 Unit_6cb080_alt1(__int64, _WORD*) __asm__("Unit_6cb080");
-__int64 Unit_6cd9c0_alt1(__int64) __asm__("Unit_6cd9c0");
 __int64 game_7fbb60_alt1(__int64, __int64, unsigned __int8*,
                          int) __asm__("game_7fbb60");
 __int64 game_996d60_alt1(__int64, int, int) __asm__("game_996d60");
 __int64 game_Unit_GetParamLimit_alt1(_QWORD*, unsigned __int8*) __asm__(
     "game_Unit_GetParamLimit");
-__int64 game_Unit_GetParam_alt1(__int64) __asm__("game_Unit_GetParam");
 __int64 game_Unit_Recover_alt1(__int64, int) __asm__("game_Unit_Recover");
 __int64
 game_Unit_Unknown6c4610_alt1(__int64) __asm__("game_Unit_Unknown6c4610");
@@ -221,7 +219,7 @@ __int64 game_anonymous_ProcUseItemSeq_Use(__int64 result)
       if (v7 == 4) {
         v12 = *(_QWORD*)(v3 + 264);
         LOWORD(v64_.v64[0]) = 128;
-        return Unit_6cd9c0_alt1(v12);
+        return Unit_6cd9c0(v12, (_QWORD)v64_.v64);
       }
       return result;
     }
@@ -467,7 +465,7 @@ __int64 game_anonymous_ProcUseItemSeq_Use(__int64 result)
     v36 = (v34 & 8) != 0;
     if (v35 != 0) {
       LOBYTE(v64_.v64[0]) = 0;
-      result = game_Unit_GetParam_alt1(v35);
+      result = game_Unit_GetParam(v35, (_QWORD)v64_.v64, 1);
       v37 = result;
       v38 = v33 >> v36;
       if ((v11 & 1) != 0) {
@@ -496,7 +494,7 @@ __int64 game_anonymous_ProcUseItemSeq_Use(__int64 result)
       LABEL_86:
         if (v35 != 0) {
           LOBYTE(v64_.v64[0]) = 0;
-          result = game_Unit_GetParam_alt1(v35);
+          result = game_Unit_GetParam(v35, (_QWORD)v64_.v64, 1);
           v52 = result - v37;
           if ((_DWORD)result != v37) {
             v53 = *(__int16*)(v35 + 492);
@@ -505,7 +503,7 @@ __int64 game_anonymous_ProcUseItemSeq_Use(__int64 result)
             }
             LOBYTE(v64_.v64[0]) = 0;
             v54 = v52 + v53;
-            result = game_Unit_GetParam_alt1(v35);
+            result = game_Unit_GetParam(v35, (_QWORD)v64_.v64, 1);
             if (*(_WORD*)(v35 + 494) != 0 && v54 != *(__int16*)(v35 + 494)) {
               *(_WORD*)(v35 + 494) = 0;
             }
@@ -528,10 +526,10 @@ __int64 game_anonymous_ProcUseItemSeq_Use(__int64 result)
     }
     v44 = *(_QWORD*)(v3 + 264);
     LOBYTE(v64_.v64[0]) = v10;
-    v45 = game_Unit_GetParam_alt1(v44);
+    v45 = game_Unit_GetParam(v44, (_QWORD)v64_.v64, 1);
     v46 = *(_QWORD*)(v3 + 264);
     LOBYTE(v64_.v64[0]) = v10;
-    v47 = game_Unit_GetParam_alt1(v46);
+    v47 = game_Unit_GetParam(v46, (_QWORD)v64_.v64, 0);
     v48 = *(_QWORD**)(v3 + 264);
     LOBYTE(v64_.v64[0]) = v10;
     v49 = game_Unit_GetParamLimit_alt1(v48, (unsigned __int8*)v64_.v64);
@@ -567,15 +565,18 @@ __int64 game_anonymous_ProcUseItemSeq_Use(__int64 result)
 __int64 ProcUseItemSeq_8b2310(__int64 a1)
 {
   __int64 result;
-  __int16 v3;
-  char v4;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int16 v3;
+    char v4;
+  } v3_;
 
   result = GameRoutine_8c4ee0(a1 + 160);
   if ((result & 1) != 0) {
-    v4 = 0;
-    v3 = 0;
+    v3_.v4 = 0;
+    v3_.v3 = 0;
     *(_BYTE*)(a1 + 250) = 1;
-    return GameRoutine_7fa250(a1, a1 + 160, &v3);
+    return GameRoutine_7fa250(a1, a1 + 160, &v3_.v3);
   }
   return result;
 }
@@ -649,7 +650,7 @@ __int64 ProcUseItemSeq_8b24a0(__int64 a1)
 
   result = *(_QWORD*)(a1 + 264);
   if (result != 0) {
-    return GameRoutine_81a990();
+    return GameRoutine_81a990(result);
   }
   return result;
 }
