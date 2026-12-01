@@ -353,6 +353,8 @@ __int64 timeline_c1a0(__int64 a1, unsigned int* a2, unsigned __int64 a3,
     v15 = __clz((unsigned int)((_DWORD)v9 - v12 + 16));
     v13 = *(_QWORD*)(*((_QWORD*)a4 + 2) + 8 * (27 - v15) + 8) +
           16LL * ((_DWORD)v9 - (_DWORD)v12 - GameData_1b37d88[28 - v15]);
+    // The original loads the end slot before it compares the chunks.
+    __asm__ volatile("" ::"r"(v13));
     if (v7 != 28 - v15) {
       goto LABEL_7;
     }
