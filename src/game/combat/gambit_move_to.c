@@ -30,24 +30,26 @@ __int64 game_combat_GambitMoveTo_Run(__int64 a1)
 {
   __int64 result;
   __int64 v2;
-  _QWORD v3[4];
-  _QWORD* v4;
+  struct {
+    _QWORD v3[4];
+    _QWORD* v4;
+  } v3_;
 
-  v3[0] = GameData_1fe6470;
-  v3[1] = a1;
-  v4 = v3;
-  GameRoutine_e51940(a1, v3);
-  result = (__int64)v4;
-  if (v4 == v3) {
+  v3_.v3[0] = GameData_1fe6470;
+  v3_.v3[1] = a1;
+  v3_.v4 = v3_.v3;
+  GameRoutine_e51940(a1, v3_.v3);
+  result = (__int64)v3_.v4;
+  if (v3_.v4 == v3_.v3) {
     v2 = 32;
   }
   else {
-    if (v4 == nullptr) {
+    if (v3_.v4 == nullptr) {
       return result;
     }
     v2 = 40;
   }
-  return (*(__int64 (**)(__int64))(*v4 + v2))((__int64)v4);
+  return (*(__int64 (**)(__int64))(*v3_.v4 + v2))((__int64)v3_.v4);
 }
 
 void GambitMoveTo_Destructor(__int64 a1)

@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_5fb840(void);
+__int64 GameRoutine_5fb840(_QWORD, _QWORD);
 __int64 GameRoutine_5fb900(_QWORD);
 __int64 GameRoutine_5fba80(_QWORD, _QWORD);
 __int64 GameRoutine_ad5500(_QWORD, _QWORD, _QWORD, _QWORD);
@@ -234,7 +234,7 @@ __int64 Material_add7a0(__int64 result, _QWORD* a2, unsigned __int8 a3)
                   }
                   v25[17] =
                       *(_QWORD*)(v27 + 136) + ((unsigned __int64)v26 << 6);
-                  GameRoutine_5fb840();
+                  GameRoutine_5fb840(v25[17], *v25 + 568);
                   result = GameRoutine_5fb900(v25[17]);
                   v25[18] = *(_QWORD*)(result + 8);
                 }
@@ -263,7 +263,7 @@ __int64 Material_add7a0(__int64 result, _QWORD* a2, unsigned __int8 a3)
                   }
                   v18[17] =
                       *(_QWORD*)(v20 + 136) + ((unsigned __int64)v19 << 6);
-                  GameRoutine_5fb840();
+                  GameRoutine_5fb840(v18[17], *v18 + 568);
                   result = GameRoutine_5fb900(v18[17]);
                   v18[18] = *(_QWORD*)(result + 8);
                 }
@@ -352,7 +352,7 @@ _QWORD* Material_addb00(_QWORD* result, __int64 a2, __int64 a3, unsigned int a4)
           v10 = *(_DWORD*)(v11 + 224) & ~(*(int*)(v11 + 224) >> 31);
         }
         v9[17] = *(_QWORD*)(v11 + 136) + ((unsigned __int64)v10 << 6);
-        GameRoutine_5fb840();
+        GameRoutine_5fb840(v9[17], *v9 + 568);
         result = (_QWORD*)GameRoutine_5fb900(v9[17]);
         v9[18] = result[1];
       }
@@ -383,7 +383,7 @@ _QWORD* Material_addbe0(_QWORD* result, __int64 a2, __int64 a3, char a4)
           v10 = *(_DWORD*)(v11 + 224) & ~(*(int*)(v11 + 224) >> 31);
         }
         v9[17] = *(_QWORD*)(v11 + 136) + ((unsigned __int64)v10 << 6);
-        GameRoutine_5fb840();
+        GameRoutine_5fb840(v9[17], *v9 + 568);
         result = (_QWORD*)GameRoutine_5fb900(v9[17]);
         v9[18] = result[1];
       }
@@ -657,7 +657,7 @@ _QWORD* Material_ade0e0(_QWORD* result, _QWORD* a2, __int64 a3, __int64 a4,
             v13 = *(_DWORD*)(v14 + 224) & ~(*(int*)(v14 + 224) >> 31);
           }
           v12[17] = *(_QWORD*)(v14 + 136) + ((unsigned __int64)v13 << 6);
-          GameRoutine_5fb840();
+          GameRoutine_5fb840(v12[17], *v12 + 568);
           result = (_QWORD*)GameRoutine_5fb900(v12[17]);
           v12[18] = result[1];
         }
