@@ -9,7 +9,7 @@ __int64 GameRoutine_bf1790(_QWORD);
 __int64 ResFile_5e5f00(_QWORD);
 __int64 Scene_a70a20(_QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 memcmp(_QWORD, _QWORD);
+__int64 memcmp(_QWORD, _QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, void*);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 __int64 std___1___shared_weak_count_lock(_QWORD);
@@ -344,7 +344,7 @@ unsigned __int64 VATModelEmitter_Unknown2(__int64 a1, __int64* a2)
   v25 = *(unsigned __int16**)(v20 + 8);
   if (v17 == *v25) {
     v5 = &fw_memory_g_heap_manager;
-    if ((unsigned int)memcmp(v25 + 1, v8) != 0 ||
+    if ((unsigned int)memcmp(v25 + 1, v8, v17) != 0 ||
         (~(v26 = v20 - v16 - 24) & 0xFFFFFFFF0LL) == 0) {
     LABEL_17:
       v27 = 0;
@@ -427,7 +427,8 @@ LABEL_19:
       v41 = v39 + 16 * v40;
     }
     v45 = *(unsigned __int16**)(v41 + 8);
-    if (result == *v45 && (_DWORD)(result = memcmp(v45 + 1, v10)) == 0) {
+    if (result == *v45 &&
+        (_DWORD)(result = memcmp(v45 + 1, v10, result)) == 0) {
       v46 = (unsigned __int64)(v41 - v38 - 24) >> 4;
     }
     else {

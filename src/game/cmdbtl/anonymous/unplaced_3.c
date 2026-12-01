@@ -37,7 +37,7 @@ __int64 ui_LayoutAccessor_FindPane(__int64*, const char*);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, const char*);
 __int64 ui_LayoutAccessor_IsPaneVisible(__int64*, const char*);
 __int64 ui_LayoutAccessor_SetPaneVisible(__int64 result, const char*, char);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* game_util_Format(const char*, ...);
 extern _UNKNOWN GameData_1adb75f;
 extern __int64* GameData_212d670[3];
@@ -353,7 +353,7 @@ _QWORD* game_cmdbtl_anonymous_16268a0(_QWORD* result)
       v45_.v49 = -65529;
       v45_.v50 = -65528;
       v12 = GameRoutine_a4dbe0(
-          v11, "MID_Gmap_SpotInfo_Dungeon_Traverse_CanTraverse", 0);
+          v11, "MID_Gmap_SpotInfo_Dungeon_Traverse_CanTraverse", 0, &v45_.v45);
       if (v12 != nullptr) {
         v13 = (__int64)v12;
         v14 = ui_LayoutAccessor_FindTextBox(v10, "T_Txt");

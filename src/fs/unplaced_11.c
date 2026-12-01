@@ -79,13 +79,17 @@ __int64 fs_633ae0(__int64 a1)
   __int64 v53;
   __int64 v54;
   __int64* v55;
-  struct {
+  // What 632da0 returns, its list then the entry it falls back on.
+  struct __attribute__((aligned(16))) {
     __int64* v56;
     __int64* v57;
+    _QWORD gap10_[2];
+    __int64 v58;
+    _QWORD gap28_;
+    _BYTE v59[32];
+    _BYTE* v60;
+    _QWORD gap58_;
   } v56_;
-  __int64 v58;
-  _BYTE v59[32];
-  _BYTE* v60;
   __int64 v61;
   struct {
     _QWORD v62[2];
@@ -189,7 +193,7 @@ __int64 fs_633ae0(__int64 a1)
         goto LABEL_69;
       }
       if (v56_.v56 == v56_.v57) {
-        v24 = &v58;
+        v24 = &v56_.v58;
         v23 = 0;
       }
       else {
@@ -212,7 +216,7 @@ __int64 fs_633ae0(__int64 a1)
       v28 = *(_QWORD**)(v8 + 640);
       v29 = (_QWORD*)(v8 + 608);
       *(_QWORD*)(v8 + 640) = 0;
-      v30 = v13 == v14 ? v59 : v13 + 2;
+      v30 = v13 == v14 ? v56_.v59 : v13 + 2;
       if (v28 == v29) {
         break;
       }
@@ -223,7 +227,7 @@ __int64 fs_633ae0(__int64 a1)
       }
       v32 = v13 + 6;
       if (v13 == v14) {
-        v32 = &v60;
+        v32 = &v56_.v60;
       }
       v33 = (_BYTE*)*v32;
       if (*v32 != 0) {
@@ -290,24 +294,25 @@ __int64 fs_633ae0(__int64 a1)
         }
       }
     LABEL_69:
-      v46 = v58;
-      v58 = 0;
+      v46 = v56_.v58;
+      v56_.v58 = 0;
       if (v46 != 0) {
         v62_.v62[0] = v46;
-        if (v60 == nullptr) {
+        if (v56_.v60 == nullptr) {
         LABEL_92:
           GameRoutine_60a310();
         }
-        (*(void (**)(_BYTE*, _QWORD*))(*(_QWORD*)v60 + 48LL))(v60, v62_.v62);
+        (*(void (**)(_BYTE*, _QWORD*))(*(_QWORD*)v56_.v60 + 48LL))(v56_.v60,
+                                                                   v62_.v62);
       }
-      if (v60 == v59) {
+      if (v56_.v60 == v56_.v59) {
         v47 = 32;
         goto LABEL_76;
       }
-      if (v60 != nullptr) {
+      if (v56_.v60 != nullptr) {
         v47 = 40;
       LABEL_76:
-        (*(void (**)(__int64))(*(_QWORD*)v60 + v47))((__int64)v60);
+        (*(void (**)(__int64))(*(_QWORD*)v56_.v60 + v47))((__int64)v56_.v60);
       }
       v48 = v56_.v56;
       if (v56_.v56 == nullptr) {

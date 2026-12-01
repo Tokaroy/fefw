@@ -45,7 +45,7 @@ __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 __int64 game_GameVariableTable_Find(_QWORD*, unsigned __int64*);
 __int64 game_Unit_GetAttack(__int64, char, int, int, char);
-__int64 game_Unit_GetParam(__int64);
+__int64 game_Unit_GetParam(_QWORD, _QWORD, _QWORD);
 __int64 game_Unit_GetUnknown4(__int64, char);
 __int64 game_Unit_GetUnknown6(__int64, char);
 __int64 game_menu_Dialog__CreateBind_game_menu_Dialog(__int64, const char**);
@@ -66,7 +66,7 @@ bool game_6ed370(__int64);
 bool game_menu_anonymous_17afdc0_alt1(
     __int64*, __int64*,
     __int64 (**)(__int64*, __int64*)) __asm__("game_menu_anonymous_17afdc0");
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* game_util_Format(const char*, ...);
 const char* Pane_58fac0(__int64, const char*);
 double ui_LayoutAccessor_GetPaneTranslate(__int64*, const char*);
@@ -1311,7 +1311,8 @@ void game_menu_anonymous_16762b0(__int64 a1, char a2, const char* a3)
           v47_.v65 = 9;
           v47_.v66 = 0;
           v47_.v52 = 3;
-          v19 = GameRoutine_a4dbe0(*msg_MessageManager_instance__ptr[0], a3, 0),
+          v19 = GameRoutine_a4dbe0(*msg_MessageManager_instance__ptr[0], a3, 0,
+                                   &v47_.v47),
           v15 = COERCE_AS(__typeof__(v15), PSEUDO_REGISTER(float, "s1", "=w")),
           v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(float, "s2", "=w")),
           v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(float, "s1", "=w")),
@@ -1572,7 +1573,7 @@ __int64 game_menu_anonymous_16a8a70(__int64 a1, __int64 a2)
   if (v7 != nullptr) {
     if (v7 == f_.v17_.v17) {
       v9[6] = v10;
-      (*(void (**)(_BYTE*))(*(_QWORD*)v7 + 24LL))(v7);
+      (*(void (**)(_BYTE*, _QWORD))(*(_QWORD*)v7 + 24LL))(v7, (_QWORD)v10);
     }
     else {
       v9[6] = (*(__int64 (**)(_BYTE*, _QWORD*))(*(_QWORD*)v7 + 16LL))(v7, v10);
@@ -2328,7 +2329,8 @@ LABEL_7:
   *(float*)(a1 + 52) = (float)(unsigned int)UnitDerivedParams_6deeb0(a3, 1);
   *(float*)(a1 + 44) = (float)(unsigned int)game_Unit_GetUnknown4(a3, 1);
   *(float*)(a1 + 36) = (float)(unsigned int)game_Unit_GetUnknown6(a3, 1);
-  v49 = game_Unit_GetParam(a3) + *(__int16*)(a3 + 630);
+  v49 = game_Unit_GetParam(a3, (_QWORD)&(unsigned char){6}, 1) +
+        *(__int16*)(a3 + 630);
   if (*(_WORD*)(a3 + 1952) != 0) {
     v49 += *(__int16*)(*(_QWORD*)(*(_QWORD*)(*v9 + 64) +
                                   8LL * *(unsigned __int16*)(a3 + 1952)) +
@@ -2348,7 +2350,8 @@ LABEL_7:
   *(float*)(a1 + 4) =
       (float)((v52 + *(__int16*)(a3 + 662)) &
               (unsigned int)~((v52 + *(__int16*)(a3 + 662)) >> 31));
-  v53 = game_Unit_GetParam(a3) + *(__int16*)(a3 + 632);
+  v53 = game_Unit_GetParam(a3, (_QWORD)&(unsigned char){7}, 1) +
+        *(__int16*)(a3 + 632);
   if (*(_WORD*)(a3 + 1952) != 0) {
     v53 += *(__int16*)(*(_QWORD*)(*(_QWORD*)(*v9 + 64) +
                                   8LL * *(unsigned __int16*)(a3 + 1952)) +
@@ -2388,7 +2391,8 @@ LABEL_7:
   *(float*)(a1 + 20) =
       (float)((v60 + *(__int16*)(a3 + 686)) &
               (unsigned int)~((v60 + *(__int16*)(a3 + 686)) >> 31));
-  v61 = game_Unit_GetParam(a3) + *(__int16*)(a3 + 640);
+  v61 = game_Unit_GetParam(a3, (_QWORD)&(unsigned char){5}, 1) +
+        *(__int16*)(a3 + 640);
   if (*(_WORD*)(a3 + 1952) != 0) {
     v61 += *(__int16*)(*(_QWORD*)(*(_QWORD*)(*v9 + 64) +
                                   8LL * *(unsigned __int16*)(a3 + 1952)) +

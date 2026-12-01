@@ -4,6 +4,10 @@
 
 #pragma GCC visibility push(hidden)
 
+struct PseudoSret {
+  _QWORD words[3];
+};
+
 _BYTE* GameHr_7aa770(_BYTE* result, __int128*);
 _QWORD* GameRoutine_18c4dd0(_QWORD* result, __int64, int, int);
 _QWORD* ui_LayoutAccessor_Setup_155dda0(_QWORD*, _QWORD*);
@@ -70,8 +74,9 @@ __int64 game_map_f54910(__int64);
 __int64 memmove(__int64, __int64, unsigned __int64);
 __int64 memset(__int64, int, unsigned __int64);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-__int64 snd_playAt_ff4e0(__int64, __int64, __int64, unsigned int, unsigned int,
-                         int, float, float, float, float, float);
+struct PseudoSret snd_playAt_ff4e0(__int64, __int64, __int64, unsigned int,
+                                   unsigned int, int, float, float, float,
+                                   float, float);
 __int64 std___1___shared_weak_count___release_weak(__int64);
 __int64 std___1___shared_weak_count_lock(__int64);
 __int64 ui_LayoutAccessor_FindPane(__int64*, __int64);
@@ -1940,14 +1945,15 @@ LABEL_216:
     if (v105 != nullptr) {
       v106 = (__int64)(v105 + 6);
       v107 = (__int64)v105;
-      (*(void (**)(__int64))(v105[6] + 16))((__int64)(v105 + 6)),
+      (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+          v105[6] + 16))((void*)&v166_.v166, (__int64)(v105 + 6)),
           v146 =
               COERCE_AS(__typeof__(v146), PSEUDO_REGISTER(float, "s0", "=w"));
       v108 = vsubq_f32(v162_.v162, COERCE_AS(float32x4_t, v166_.v166));
-      if ((float)(vmuls_lane_f32(LANES128(v108).n128_f32[2], v108, 2) +
-                  (float)(LANES128(v108).n128_f32[0] *
-                          LANES128(v108).n128_f32[0])) >=
-          0x1.0000000000000p-4f) {
+      if (!((float)(vmuls_lane_f32(LANES128(v108).n128_f32[2], v108, 2) +
+                    (float)(LANES128(v108).n128_f32[0] *
+                            LANES128(v108).n128_f32[0])) <
+            0x1.0000000000000p-4f)) {
         v109 = 0x0.0p+0f;
         if (LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, 1065353216LL),
                                  COERCE_AS(float32x2_t, 1065353216LL)))
@@ -2002,7 +2008,7 @@ LABEL_216:
             *(int8x8_t*)&LANES128(v117).n128_i8[8] =
                 vqtbl1_s8(COERCE_AS(int8x16_t, GameData_1a83090),
                           COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
-            if (LANES128_OF(vmlsq_f32(vmulq_f32(v114, v115), v116, v117))
+            if (LANES128_OF(vfmsq_f32(vmulq_f32(v114, v115), v117, v116))
                     .n128_f32[1] < 0x0.0p+0f) {
               v112 = -v112;
             }
@@ -2020,17 +2026,19 @@ LABEL_216:
         v146 = COERCE_AS(__typeof__(v146), PSEUDO_REGISTER(float, "s0", "=w"));
         if (v120 != nullptr) {
           v121 = (__int64)v120;
-          (*(void (**)(__int64))(*(_QWORD*)v106 + 16LL))(v106),
+          (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+              *(_QWORD*)v106 + 16LL))((void*)&v166_.v166, v106),
               v146 = COERCE_AS(__typeof__(v146),
                                PSEUDO_REGISTER(float, "s0", "=w"));
-          (*(void (**)(__int64))(*(_QWORD*)(v121 + 48) + 16LL))(v121 + 48),
+          (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
+              *(_QWORD*)(v121 + 48) + 16LL))((void*)&v168, v121 + 48),
               v146 = COERCE_AS(__typeof__(v146),
                                PSEUDO_REGISTER(float, "s0", "=w"));
           v122 = vsubq_f32(COERCE_AS(float32x4_t, v166_.v166), v168);
-          if ((float)(vmuls_lane_f32(LANES128(v122).n128_f32[2], v122, 2) +
-                      (float)(LANES128(v122).n128_f32[0] *
-                              LANES128(v122).n128_f32[0])) >=
-              0x1.0000000000000p-4f) {
+          if (!((float)(vmuls_lane_f32(LANES128(v122).n128_f32[2], v122, 2) +
+                        (float)(LANES128(v122).n128_f32[0] *
+                                LANES128(v122).n128_f32[0])) <
+                0x1.0000000000000p-4f)) {
             v123 = 0x0.0p+0f;
             if (LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, 1065353216LL),
                                      COERCE_AS(float32x2_t, 1065353216LL)))
@@ -2088,7 +2096,7 @@ LABEL_216:
                 *(int8x8_t*)&LANES128(v131).n128_i8[8] =
                     vqtbl1_s8(COERCE_AS(int8x16_t, GameData_1a83090),
                               COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
-                if (LANES128_OF(vmlsq_f32(vmulq_f32(v128, v129), v130, v131))
+                if (LANES128_OF(vfmsq_f32(vmulq_f32(v128, v129), v131, v130))
                         .n128_f32[1] < 0x0.0p+0f) {
                   v126 = -v126;
                 }
@@ -2349,10 +2357,12 @@ void game_map_7b0700(__int64 a1)
   float v93;
   float32x4_t v94;
   float32x4_t v95;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     float32x4_t v96;
     __int64 v97;
     __int16 v98;
+    char gap26_[174];
   } v96_;
 
   v52 = COERCE_AS(__typeof__(v52), PSEUDO_REGISTER(__n128, "v0", "=w")),
