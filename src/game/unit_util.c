@@ -1071,12 +1071,17 @@ __int64 UnitUtil_12122d0(__int64* a1)
 __int64 UnitUtil_12123e0(__int64* a1, __int64* a2)
 {
   __int64 result;
+  __int64 v3;
 
   if (*a1 == 0 || game_GameModeData_instance_ == 0) {
     return 0;
   }
   if (*(_DWORD*)(game_GameModeData_instance_ + 60) == 1) {
-    if ((UnitUtil_12122d0(a1) & 1) == 0) {
+    v3 = UnitUtil_12122d0(a1);
+    // Only bit 0 is tested, clang would fold it to the full register since
+    // the callee here returns a bool.
+    __asm__("" : "+r"(v3));
+    if ((v3 & 1) == 0) {
       return 0;
     }
   }
@@ -1145,20 +1150,26 @@ __int64 UnitUtil_1212520(unsigned __int16* a1, __int64 a2)
   unsigned int v20;
   __int64 v21;
   unsigned int v23;
-  _QWORD v24[4];
-  _QWORD* v25;
+  struct {
+    _QWORD v24[4];
+    _QWORD* v25;
+  } v24_;
   unsigned int v26;
-  _QWORD v27[4];
-  _QWORD* v28;
-  _QWORD v29[4];
-  _QWORD* v30;
+  struct {
+    _QWORD v27[4];
+    _QWORD* v28;
+  } v27_;
+  struct {
+    _QWORD v29[4];
+    _QWORD* v30;
+  } v29_;
 
-  v3 = v24;
+  v3 = v24_.v24;
   v26 = 0;
-  v24[0] = GameData_20198d8;
-  v24[1] = &v26;
+  v24_.v24[0] = GameData_20198d8;
+  v24_.v24[1] = &v26;
   v4 = *a1;
-  v25 = v24;
+  v24_.v25 = v24_.v24;
   if (v4 == 0) {
   LABEL_39:
     v21 = 32;
@@ -1166,25 +1177,25 @@ __int64 UnitUtil_1212520(unsigned __int16* a1, __int64 a2)
   }
   v5 = GameData_212c878[0];
   v6 = *(_QWORD*)(*(_QWORD*)(*GameData_212c878[0] + 64) + 8 * v4);
-  v30 = v29;
-  v29[0] = GameData_2019548;
-  v29[1] = v24;
+  v29_.v30 = v29_.v29;
+  v29_.v29[0] = GameData_2019548;
+  v29_.v29[1] = v24_.v24;
   game_TransporterConst_List_Impl_EachData(
-      *(_QWORD*)(game_TransporterConst_List_instance_ + 8), v6, v29);
-  if (v30 == v29) {
+      *(_QWORD*)(game_TransporterConst_List_instance_ + 8), v6, v29_.v29);
+  if (v29_.v30 == v29_.v29) {
     v7 = 32;
     goto LABEL_6;
   }
-  if (v30 != nullptr) {
+  if (v29_.v30 != nullptr) {
     v7 = 40;
   LABEL_6:
-    (*(void (**)(_QWORD*, __int64))(*v30 + v7))(v30, a2);
+    (*(void (**)(_QWORD*, __int64))(*v29_.v30 + v7))(v29_.v30, a2);
   }
   v8 = *(_QWORD*)(*(_QWORD*)(*v5 + 64) + 8LL * *a1);
   if ((((0x10000000000LL << *(_BYTE*)(v8 + 72)) | (1LL << *(_BYTE*)(v8 + 73))) &
        0xFFBFFFFFFFA39FFFLL) != 0) {
-    LODWORD(v29[0]) = 17;
-    v9 = game_UnitPool_GetFirst(v29);
+    LODWORD(v29_.v29[0]) = 17;
+    v9 = game_UnitPool_GetFirst(v29_.v29);
     if (v9 != 0) {
       v10 = *(_QWORD*)(v9 + 432);
       if (v10 == 0) {
@@ -1211,37 +1222,37 @@ __int64 UnitUtil_1212520(unsigned __int16* a1, __int64 a2)
       LABEL_15:
         v12 = v10;
         v13 = *a1;
-        v27[0] = GameData_20195c8;
-        v27[1] = v24;
-        v28 = v27;
+        v27_.v27[0] = GameData_20195c8;
+        v27_.v27[1] = v24_.v24;
+        v27_.v28 = v27_.v27;
         if (v13 == 0) {
-          v16 = v27;
+          v16 = v27_.v27;
         LABEL_25:
           v17 = 32;
           goto LABEL_26;
         }
         v14 = *(_QWORD*)(*(_QWORD*)(*v5 + 64) + 8 * v13);
-        v29[2] = v27;
-        v30 = v29;
-        v29[0] = GameData_1f93008;
-        v29[1] = v14;
-        game_UnitItemList_EachItem(v9 + 828, v29);
-        if (v30 == v29) {
+        v29_.v29[2] = v27_.v27;
+        v29_.v30 = v29_.v29;
+        v29_.v29[0] = GameData_1f93008;
+        v29_.v29[1] = v14;
+        game_UnitItemList_EachItem(v9 + 828, v29_.v29);
+        if (v29_.v30 == v29_.v29) {
           v15 = 32;
         }
         else {
-          if (v30 == nullptr) {
+          if (v29_.v30 == nullptr) {
             goto LABEL_22;
           }
           v15 = 40;
         }
-        (*(void (**)(_QWORD*, __int64))(*v30 + v15))(v30, a2);
+        (*(void (**)(_QWORD*, __int64))(*v29_.v30 + v15))(v29_.v30, a2);
       LABEL_22:
-        v16 = v28;
-        if (v28 == v27) {
+        v16 = v27_.v28;
+        if (v27_.v28 == v27_.v27) {
           goto LABEL_25;
         }
-        if (v28 != nullptr) {
+        if (v27_.v28 != nullptr) {
           v17 = 40;
         LABEL_26:
           (*(void (**)(_QWORD*, __int64))(*v16 + v17))(v16, a2);
@@ -1281,11 +1292,11 @@ __int64 UnitUtil_1212520(unsigned __int16* a1, __int64 a2)
       }
     }
   }
-  v3 = v25;
-  if (v25 == v24) {
+  v3 = v24_.v25;
+  if (v24_.v25 == v24_.v24) {
     goto LABEL_39;
   }
-  if (v25 != nullptr) {
+  if (v24_.v25 != nullptr) {
     v21 = 40;
   LABEL_40:
     (*(void (**)(_QWORD*, __int64))(*v3 + v21))(v3, a2);

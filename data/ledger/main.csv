@@ -25577,7 +25577,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 89aa00,68,verified,src/game/transporter_const/list.c,List_Destructor_89aa00
 89aa50,112,verified,src/game/transporter_const/list.c,List_DeletingDestructor_89aa50
 89aac0,232,verified,src/game/unnamed/b007_0.c,GameHr_89aac0
-89abc0,1792,verified,src/game/unit_util.c,game_UnitUtil_UniqueMap_Commit_89abc0
+89abc0,1928,verified,src/game/unit_util.c,game_UnitUtil_UniqueMap_Commit_89abc0
 89b3d0,340,verified,src/game/transporter_const.c,TransporterConst_89b3d0
 89b540,640,verified,src/game/unnamed/b007_1.c,GameHr_89b540
 89b900,460,verified,src/game/unnamed/b007_0.c,GameHr_89b900
