@@ -2,11 +2,11 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 GameRoutine_1009aa0(_QWORD);
+__int64 GameRoutine_1009aa0(_QWORD, char);
 __int64 GameRoutine_82e7c0(_QWORD, _QWORD);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_GameVariableTable_Find(_QWORD, _QWORD);
-__int64 game_menu_BasicMenu_Unknown16de2e0(void);
+__int64 game_menu_BasicMenu_Unknown16de2e0(__int64, __int64);
 extern __int64 GameData_20b1428;
 extern __int64 game_GameModeData_instance_;
 extern __int64* GameData_212e008[9];
@@ -41,6 +41,8 @@ game_facility_anonymous_ProcUnitSelectMenu_AddItemList_closure_Invoke_alt1(
     unsigned __int8* a2) __asm__("game_facility_anonymous_ProcUnitSelectMenu_"
                                  "AddItemList_closure_Invoke");
 __int64 GameConst_7f97f0(__int64);
+__int64 GameConst_7f97f0_alt1(__int64, __int64,
+                              __int64) __asm__("GameConst_7f97f0");
 __int64 GameRoutine_14a10d0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_14a3920(long double);
 __int64 GameVariable_82e3a0(_QWORD, long double);
@@ -75,7 +77,8 @@ void __attribute__((noreturn)) GameRoutine_60a310();
 void snd_Fade_Fade_10c830_alt1(__int64, float) __asm__("snd_Fade_Fade_10c830");
 __int64 ProcUnitSelectMenu_Unknown84(__int64 a1);
 __int64 game_facility_anonymous_ProcUnitSelectMenu_OnUnbindImpl(__int64 a1);
-__int64 game_facility_anonymous_ProcUnitSelectMenu_AddItemList(__int64 a1);
+__int64 game_facility_anonymous_ProcUnitSelectMenu_AddItemList(__int64 a1,
+    __int64 a2, __int64 a3);
 _QWORD* GameHr_14a10d0(_QWORD*, __int64, __int64, __int64);
 __int64* GameVariable_82e7c0(unsigned __int8, int);
 __int64* Manager_bc6460_alt1(_QWORD*, __int64, char) __asm__("Manager_bc6460");
@@ -111,7 +114,7 @@ __int64 std___1___shared_weak_count_lock_alt1(__int64) __asm__(
     "std___1___shared_weak_count_lock");
 __int64 ui_LayoutAccessor_FindTextBox_alt1(__int64*, __int64) __asm__(
     "ui_LayoutAccessor_FindTextBox");
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 extern __int64* GameData_212e348;
 extern __int64* msg_MessageManager_instance__ptr[2];
 extern __int64 GameData_212db20;
@@ -378,7 +381,7 @@ LABEL_40:
     v48_.v51 = 0xFFFF0006FFFF0005LL;
     v48_.v65 = 8;
     v48_.v52 = (__int64**)0xFFFF0008FFFF0007LL;
-    v34 = GameRoutine_a4dbe0(v33, "MID_Menu_UnitSelect_Help", 0);
+    v34 = GameRoutine_a4dbe0(v33, "MID_Menu_UnitSelect_Help", 0, &v48_.v48);
     if (v34 != nullptr) {
       v35 = (__int64)v34;
       v36 = ui_LayoutAccessor_FindTextBox_alt1(v32, (__int64)"T_Help");
@@ -741,6 +744,7 @@ __int64 ProcUnitSelectMenu_Unknown84(__int64 a1)
   unsigned int v23;
   unsigned int i;
   __int64 v25;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     _QWORD v27[3];
     int v28;
@@ -751,6 +755,7 @@ __int64 ProcUnitSelectMenu_Unknown84(__int64 a1)
     __int64 v32;
     __int64 v33;
     __int64 v34;
+    char gap80_[120];
   } v27_;
   struct {
     __int64 v35;
@@ -932,9 +937,11 @@ __int64 ProcUnitSelectMenu_Unknown92(_QWORD* a1)
   _DWORD* v7;
   __int64 v8;
   __int64 v9;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     _DWORD* v11;
     __int64 v12;
+    char gap16_[184];
   } v11_;
   __int64 v13[2];
 
@@ -1000,7 +1007,7 @@ __int64 ProcUnitSelectMenu_Unknown93(__int64 result)
     *(_BYTE*)(result + 1072) = 1;
     *(_BYTE*)(result + 648) = 1;
     *(_DWORD*)(result + 356) &= ~2u;
-    return game_menu_BasicMenu_Unknown16de2e0();
+    return game_menu_BasicMenu_Unknown16de2e0(result, 1);
   }
   return result;
 }
@@ -1018,9 +1025,11 @@ __int64 game_facility_anonymous_ProcUnitSelectMenu_OnUnbindImpl(__int64 a1)
   __int64 v10;
   __int64 v11;
   int v12;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     _QWORD v14[4];
     _QWORD* v15;
+    char gap40_[160];
   } v14_;
   __int64 v16;
 
@@ -1127,7 +1136,7 @@ __int64 ProcUnitSelectMenu_Unknown102(__int64 a1)
       }
       if (*(_DWORD*)(result + 32) != 0) {
         GameData_2262bfc = *(_BYTE*)(v3 + 83);
-        GameRoutine_1009aa0(a1);
+        GameRoutine_1009aa0(a1, GameData_2262bfc);
         return 9;
       }
       else {
@@ -1138,7 +1147,8 @@ __int64 ProcUnitSelectMenu_Unknown102(__int64 a1)
   return result;
 }
 
-__int64 game_facility_anonymous_ProcUnitSelectMenu_AddItemList(__int64 a1)
+__int64 game_facility_anonymous_ProcUnitSelectMenu_AddItemList(__int64 a1,
+    __int64 a2, __int64 a3)
 {
   __int64 result;
   __int64 v2;
@@ -1150,7 +1160,7 @@ __int64 game_facility_anonymous_ProcUnitSelectMenu_AddItemList(__int64 a1)
   v3_.v3[0] = GameData_20b1af0;
   v3_.v3[1] = a1;
   v3_.v4 = v3_.v3;
-  GameConst_7f97f0((__int64)v3_.v3);
+  GameConst_7f97f0_alt1((__int64)v3_.v3, a2, a3);
   result = (__int64)v3_.v4;
   if (v3_.v4 == v3_.v3) {
     v2 = 32;

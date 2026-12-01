@@ -1,7 +1,9 @@
 #include "decomp/pseudo_helpers.h"
+#include "msg/tag_selector.h"
 
 #pragma GCC visibility push(hidden)
 
+extern __int64 (*GameData_210fe18[])();
 __attribute__((swiftcall)) void
 EquipInfoItem_AnimalInfo_16c87e0(PSEUDO_X8, __int64, _QWORD**, _BYTE**,
                                  __int64);
@@ -26,7 +28,7 @@ __int64 nn_os_LockMutex(_QWORD);
 __int64 std___1___shared_weak_count___release_weak(__int64);
 __int64 std___1___shared_weak_count_lock(__int64);
 __n128 nn_os_UnlockMutex(_QWORD);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 const char* game_HashString32(const char* result);
 extern _UNKNOWN GameData_216de68;
 extern _UNKNOWN game_g_random_mutex;
@@ -373,7 +375,9 @@ __attribute__((swiftcall)) void game_menu_anonymous_16b1fb0(PSEUDO_X8 x8_)
     __int64 v26;
     __int64 v27;
   } v12_;
+  msg_TagSelector tag_;
 
+  msg_TagSelector_Construct(&tag_, GameData_210fe18);
   strcpy((char*)v12_.v12, "&MID_NextSelect_Main");
   v2 = (char*)v12_.v12 + 1;
   if (game_GameModeData_instance_ != 0 &&
@@ -405,7 +409,7 @@ __attribute__((swiftcall)) void game_menu_anonymous_16b1fb0(PSEUDO_X8 x8_)
     v12_.v27 = 8;
     v12_.v13 = -65529;
     v12_.v14 = -65528;
-    v4 = GameRoutine_a4dbe0(v3, v2, 0);
+    v4 = GameRoutine_a4dbe0(v3, v2, 0, &tag_);
   }
   v5 = strlen(v4);
   if (v5 >= 0xFFFFFFFFFFFFFFF7LL) {
