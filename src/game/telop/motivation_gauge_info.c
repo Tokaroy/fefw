@@ -366,9 +366,11 @@ __int64 MotivationGaugeInfo_Unknown29(__int64 result)
   __int64* v76;
   char* v77;
   __int64* v78;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64* v79;
     __int64 v80;
+    char gap16_[184];
   } v79_;
 
   v3 = *(_DWORD*)(result + 232);

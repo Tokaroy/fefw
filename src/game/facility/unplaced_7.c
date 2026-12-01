@@ -49,7 +49,7 @@ __int64 std___1___shared_weak_count_lock(__int64);
 __int64 ui_LayoutAccessor_FindPane(__int64*, __int64);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
 __int64 ui_LayoutAccessor_SetPaneVisible(__int64 result, __int64, char);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 const char* game_HashString32(const char* result);
 extern _UNKNOWN* GameData_212da30;
 extern _UNKNOWN GameData_216de68;
@@ -1331,7 +1331,7 @@ LABEL_29:
   v59_.v77 = 8;
   v59_.v63 = -65529;
   v59_.v64 = -65528;
-  v26 = GameRoutine_a4dbe0(v25, "MID_Sys_unlimited", 0);
+  v26 = GameRoutine_a4dbe0(v25, "MID_Sys_unlimited", 0, &v59_.v59);
   if (v26 != nullptr) {
     v27 = (__int64)v26;
     v28 = ui_LayoutAccessor_FindTextBox(v20, (__int64)"T_StockNum");

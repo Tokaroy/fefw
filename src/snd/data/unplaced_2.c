@@ -7,7 +7,7 @@ __attribute__((swiftcall)) void FileManager_10e040(PSEUDO_X8, __int64, __int64,
 __int64* snd_data_ee440(__int64*, char*);
 __int64 Crc32List_1163b0();
 __int64 Data_edfe0(__int64*, __int64);
-__int64 FileManager_10e2c0();
+__int64 FileManager_10e2c0(__int64, __int64, __int64, unsigned int);
 __int64 GameRoutine_118ff0(_QWORD);
 __int64 GameRoutine_1905a40(__int64*, __int64, unsigned __int64);
 __int64 GameRoutine_a2af20(__int64, __int64, const char*, ...);
@@ -310,7 +310,8 @@ __int64 snd_data_ed5a0(__int64 result, char a2)
         v45[1] = (__int64*)v25;
         v45[2] = (__int64*)(v54 + 8 * v53);
         if (v56 != nullptr) {
-          (*(void (**)(__int64))(*(_QWORD*)*v17 + 24LL))(*v17);
+          (*(void (**)(__int64, __int64))(*(_QWORD*)*v17 + 24LL))(*v17,
+                                                                  (__int64)v56);
         }
       }
       ++v24;
@@ -356,7 +357,8 @@ __int64 snd_data_ed5a0(__int64 result, char a2)
       v26[1] = v30;
       v26[2] = v35 + v34;
       if (v37 != nullptr) {
-        (*(void (**)(__int64))(*(_QWORD*)*v17 + 24LL))(*v17);
+        (*(void (**)(__int64, __int64))(*(_QWORD*)*v17 + 24LL))(*v17,
+                                                                (__int64)v37);
       }
       goto LABEL_30;
     }
@@ -398,8 +400,7 @@ __int64 snd_data_ed5a0(__int64 result, char a2)
   v11 = (*(__int64 (**)(__int64, __int64, __int64))(*(_QWORD*)*v5 + 16LL))(
       *v5, 0x10000, 32);
   v12 = Crc32List_1163b0();
-  GameRoutine_118ff0(v12);
-  v13 = FileManager_10e2c0();
+  v13 = FileManager_10e2c0(GameRoutine_118ff0(v12), (__int64)v3, v11, 0x100u);
   if (v13 >= 1) {
     v14 = 0;
     v15 = (unsigned int)v13;
@@ -471,8 +472,9 @@ __int64 snd_data_ed5a0(__int64 result, char a2)
               v76[1] = v80;
               v76[2] = v85 + v84;
               if (v87 != nullptr) {
-                (*(void (**)(_QWORD))(**(_QWORD**)snd_g_memory_ptr[0] + 24LL))(
-                    *snd_g_memory_ptr[0]);
+                (*(void (**)(_QWORD, __int64))(**(_QWORD**)snd_g_memory_ptr[0] +
+                                               24LL))(*snd_g_memory_ptr[0],
+                                                      (__int64)v87);
               }
               v2 = snd_data_s_fieldDataList_ptr[0];
             LABEL_89:
@@ -523,8 +525,9 @@ __int64 snd_data_ed5a0(__int64 result, char a2)
                 v95[1] = (__int64*)v75;
                 v95[2] = (__int64*)(v104 + 8 * v103);
                 if (v106 != nullptr) {
-                  (*(void (**)(_QWORD))(**(_QWORD**)snd_g_memory_ptr[0] +
-                                        24LL))(*snd_g_memory_ptr[0]);
+                  (*(void (**)(_QWORD, __int64))(
+                      **(_QWORD**)snd_g_memory_ptr[0] + 24LL))(
+                      *snd_g_memory_ptr[0], (__int64)v106);
                 }
                 v2 = snd_data_s_fieldDataList_ptr[0];
               }
@@ -838,8 +841,8 @@ __int64 snd_data_ef600(__int64 result, char a2)
       v11 = (*(__int64 (**)(__int64, __int64, __int64))(*(_QWORD*)*v5 + 16LL))(
           *v5, 0x10000, 32);
       v12 = Crc32List_1163b0();
-      GameRoutine_118ff0(v12);
-      v13 = FileManager_10e2c0();
+      v13 =
+          FileManager_10e2c0(GameRoutine_118ff0(v12), (__int64)v3, v11, 0x100u);
       if (v13 >= 1) {
         v14 = 0;
         v15 = (unsigned int)v13;
@@ -922,7 +925,8 @@ __int64 snd_data_ef600(__int64 result, char a2)
                     v91[1] = (__int64*)v90;
                     v91[2] = (__int64*)(v100 + 8 * v99);
                     if (v102 != nullptr) {
-                      (*(void (**)(__int64))(*(_QWORD*)*v5 + 24LL))(*v5);
+                      (*(void (**)(__int64, __int64))(*(_QWORD*)*v5 + 24LL))(
+                          *v5, (__int64)v102);
                     }
                   }
                   v91[1] = (__int64*)v90;
@@ -984,7 +988,8 @@ __int64 snd_data_ef600(__int64 result, char a2)
                     v112[1] = (__int64*)v111;
                     v112[2] = (__int64*)(v121 + 8 * v120);
                     if (v123 != nullptr) {
-                      (*(void (**)(__int64))(*(_QWORD*)*v5 + 24LL))(*v5);
+                      (*(void (**)(__int64, __int64))(*(_QWORD*)*v5 + 24LL))(
+                          *v5, (__int64)v123);
                     }
                   }
                   v112[1] = (__int64*)v111;
@@ -1048,7 +1053,8 @@ __int64 snd_data_ef600(__int64 result, char a2)
                     v133[1] = (__int64*)v132;
                     v133[2] = (__int64*)(v142 + 8 * v141);
                     if (v144 != nullptr) {
-                      (*(void (**)(__int64))(*(_QWORD*)*v5 + 24LL))(*v5);
+                      (*(void (**)(__int64, __int64))(*(_QWORD*)*v5 + 24LL))(
+                          *v5, (__int64)v144);
                     }
                   }
                   v133[1] = (__int64*)v132;
@@ -1131,7 +1137,8 @@ __int64 snd_data_ef600(__int64 result, char a2)
             v24[1] = (__int64*)v35;
             v24[2] = (__int64*)(v33 + 8 * v32);
             if (v36 != nullptr) {
-              (*(void (**)(__int64))(*(_QWORD*)*v5 + 24LL))(*v5);
+              (*(void (**)(__int64, __int64))(*(_QWORD*)*v5 + 24LL))(
+                  *v5, (__int64)v36);
             }
             v2 = snd_data_s_groupDataList_ptr[0];
             v24[1] = (__int64*)v35;
@@ -1194,7 +1201,8 @@ __int64 snd_data_ef600(__int64 result, char a2)
               v46[1] = (__int64*)v45;
               v46[2] = (__int64*)(v55 + 8 * v54);
               if (v57 != nullptr) {
-                (*(void (**)(__int64))(*(_QWORD*)*v5 + 24LL))(*v5);
+                (*(void (**)(__int64, __int64))(*(_QWORD*)*v5 + 24LL))(
+                    *v5, (__int64)v57);
               }
             }
             v46[1] = (__int64*)v45;
@@ -1256,7 +1264,8 @@ __int64 snd_data_ef600(__int64 result, char a2)
               v66[1] = (__int64*)v65;
               v66[2] = (__int64*)(result + 8 * v74);
               if (v76 != nullptr) {
-                result = (*(__int64 (**)(__int64))(*(_QWORD*)*v5 + 24LL))(*v5);
+                result = (*(__int64 (**)(__int64, __int64))(
+                    *(_QWORD*)*v5 + 24LL))(*v5, (__int64)v76);
               }
             }
             v66[1] = (__int64*)v65;

@@ -548,9 +548,11 @@ void SimpleTelopImpl_Unknown2(__int64 a1)
   int v81;
   __int64* v82;
   __int64 v83;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v84;
     int v85;
+    char gap12_[188];
   } v84_;
 
   v1 = *(_DWORD*)(a1 + 1692);

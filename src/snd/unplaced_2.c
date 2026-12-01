@@ -924,10 +924,13 @@ __int64 snd_19057e0(__int64 result)
   __int64 v24;
   int v25;
   __int64 v26;
-  __int64 v27;
-  float v28;
-  float v29;
-  float v30;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v27;
+    float v28;
+    float v29;
+    float v30;
+  } v27_;
   _QWORD v31[2];
   _BYTE v32[208];
 
@@ -985,19 +988,20 @@ __int64 snd_19057e0(__int64 result)
                   }
                   v18 = *(_QWORD*)v1;
                   v19 = *((_QWORD*)v1 + 3);
-                  v27 = v5;
+                  v27_.v27 = v5;
                   v20 = *(float*)(v19 + 40);
                   v21 = *(_QWORD*)(v19 + 24);
                   v22 = COERCE_FLOAT(*(_QWORD*)(v18 + 312));
                   v23 = COERCE_FLOAT(HIDWORD(*(_QWORD*)(v18 + 304))) +
                         *(float*)(v19 + 36);
-                  v28 =
+                  v27_.v28 =
                       COERCE_FLOAT(*(_OWORD*)(v18 + 304)) + *(float*)(v19 + 32);
-                  v29 = v23;
-                  v30 = v22 + v20;
+                  v27_.v29 = v23;
+                  v27_.v30 = v22 + v20;
                   snd_Fade_Fade_10c830_alt1(v32, 0.0);
-                  snd_playAt_ff5f0((void*)(v31), &GameData_1a9f09e, v21, &v27,
-                                   v32, 0, 65537, 0, 0.0, 0x1.0000000000000p+0);
+                  snd_playAt_ff5f0((void*)(v31), &GameData_1a9f09e, v21,
+                                   &v27_.v27, v32, 0, 65537, 0, 0.0,
+                                   0x1.0000000000000p+0);
                   GameRoutine_112180_alt1(v1 + 10, v31);
                   result = snd_Fade_Destroy_Fade_alt2(v32);
                   v24 = *((_QWORD*)v1 + 3);

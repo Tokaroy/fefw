@@ -705,7 +705,8 @@ LABEL_2:
         if (v102 != nullptr) {
           if (v102 == v101 + 2) {
             v175_.v176 = v175_.v175;
-            (*(void (**)(_QWORD*))(*v102 + 24LL))(v102);
+            (*(void (**)(_QWORD*, __int64))(*v102 + 24LL))(v102,
+                                                           (__int64)v175_.v175);
           }
           else {
             v175_.v176 = (_BYTE*)v101[6];
@@ -1623,8 +1624,10 @@ __int64 GameHr_a69c80(__int64 result, __int64 a2, unsigned __int64 a3,
   __int64* v71;
   __int64 v72;
   _BYTE v73[12];
-  _BYTE v74[32];
-  _BYTE* v75;
+  struct {
+    _BYTE v74[32];
+    _BYTE* v75;
+  } v74_;
 
   if (a3 < 2) {
     return result;
@@ -1885,16 +1888,16 @@ __int64 GameHr_a69c80(__int64 result, __int64 a2, unsigned __int64 a3,
     *(_DWORD*)&v73[8] = *(_DWORD*)(v22 + 8);
     if (v27 != 0) {
       if (v27 == v21 + 80) {
-        v75 = v74;
-        (*(void (**)(__int64, _BYTE*))(*(_QWORD*)v27 + 24LL))(v27, v74);
+        v74_.v75 = v74_.v74;
+        (*(void (**)(__int64, _BYTE*))(*(_QWORD*)v27 + 24LL))(v27, v74_.v74);
       }
       else {
-        v75 = *(_BYTE**)(v21 + 112);
+        v74_.v75 = *(_BYTE**)(v21 + 112);
         *(_QWORD*)(v21 + 112) = 0;
       }
     }
     else {
-      v75 = nullptr;
+      v74_.v75 = nullptr;
     }
     v28 = v20;
     while (1) {
@@ -1964,29 +1967,30 @@ __int64 GameHr_a69c80(__int64 result, __int64 a2, unsigned __int64 a3,
       v39 = 40;
       goto LABEL_45;
     }
-    if (v75 != nullptr) {
-      if (v75 == v74) {
-        v40 = v75;
+    if (v74_.v75 != nullptr) {
+      if (v74_.v75 == v74_.v74) {
+        v40 = v74_.v75;
         *(_QWORD*)(v38 + 48) = v36;
         (*(void (**)(_BYTE*, __int64))(*(_QWORD*)v40 + 24LL))(v40, v36);
         goto LABEL_50;
       }
-      *(_QWORD*)(v38 + 48) = v75;
+      *(_QWORD*)(v38 + 48) = v74_.v75;
     }
     else {
       *(_QWORD*)(v38 + 48) = 0;
     LABEL_50:
-      result = (__int64)v75;
-      if (v75 == v74) {
+      result = (__int64)v74_.v75;
+      if (v74_.v75 == v74_.v74) {
         v41 = 32;
       }
       else {
-        if (v75 == nullptr) {
+        if (v74_.v75 == nullptr) {
           goto LABEL_16;
         }
         v41 = 40;
       }
-      result = (*(__int64 (**)(void*))(*(_QWORD*)v75 + v41))((void*)v75);
+      result =
+          (*(__int64 (**)(void*))(*(_QWORD*)v74_.v75 + v41))((void*)v74_.v75);
     }
   LABEL_16:
     v19 = v22 + 64;
@@ -2169,6 +2173,7 @@ __int64 GameHr_b94170(__int64 a1, __int64* a2, __int64* a3)
   __int64 v16;
   __int64 result;
   __int64* v18;
+  // The record also holds the 0x90-byte pass input that b91200 builds.
   struct {
     __int64 v19;
     int v20;
@@ -2177,6 +2182,7 @@ __int64 GameHr_b94170(__int64 a1, __int64* a2, __int64* a3)
     char v23;
     char gap25_[3];
     int v24;
+    char gap32_[112];
   } v19_;
 
   v3 = *(_QWORD**)(a1 + 8);
@@ -2973,7 +2979,7 @@ void GameHr_c47f40(_QWORD* a1, __int64* a2)
   } v39_;
 
   v15 = COERCE_AS(__typeof__(v15),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+                  (unsigned long long)(a2));
   v3 = a1[7] + a1[6] - 1LL;
   if (*(_QWORD*)(*(_QWORD*)(a1[3] + 8 * (v3 >> 9)) + 8 * (v3 & 0x1FF)) == 0) {
   LABEL_27:
