@@ -5586,8 +5586,8 @@ void game_map_11408e0(__int64 a1, int a2, __int64* a3)
     }
     GameRoutine_eaec10((__int64*)(a1 + 64), (__int64)v17_.v17);
     if (v17_.v18 != -1) {
-      ((void (*)(_BYTE**, _BYTE*))decltype_c81af0_ptr_2012120[v17_.v18])(
-          &v19, v17_.v17);
+      ((void (*)(_BYTE**, _BYTE*))
+           decltype_c81af0_ptr_2012120[(unsigned int)v17_.v18])(&v19, v17_.v17);
     }
   }
   *(_DWORD*)(a1 + 104) = *((_DWORD*)a3 + 12);

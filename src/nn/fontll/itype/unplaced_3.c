@@ -12355,8 +12355,8 @@ __int64 nn_fontll_itype_44e2c0(int a1, int a2, unsigned int a3, _DWORD* a4)
   struct {
     _QWORD v118[9];
     _QWORD v119[2];
+    _QWORD v120[31];
   } v118_;
-  _QWORD v120[31];
 
   v118_.v118[0] = 0;
   memset(v116_.v117, 0, sizeof(v116_.v117));
@@ -12408,16 +12408,19 @@ __int64 nn_fontll_itype_44e2c0(int a1, int a2, unsigned int a3, _DWORD* a4)
         v24 = *((unsigned __int16*)v116_.v117 + v22);
         v25 = &a4[12 * v24];
         v26 = v25[7];
-        memset(v120, 0, 240);
+        // The original zeroes each part on its own, never one memset call.
+        memset(v118_.v120, 0, 240);
+        __asm__ volatile("" ::: "memory");
         v118_.v119[0] = 0;
         v118_.v119[1] = 0;
+        __asm__ volatile("" ::: "memory");
         memset(&v118_.v118[1], 0, 64);
         if (v26 == v23) {
           goto LABEL_126;
         }
         if (a3 >= 8) {
           v28 = v111;
-          v29 = v120;
+          v29 = v118_.v120;
           v30 = 0;
           do {
             v31 = *(v28 - 36);
@@ -12648,7 +12651,7 @@ __int64 nn_fontll_itype_44e2c0(int a1, int a2, unsigned int a3, _DWORD* a4)
       if ((unsigned int)v8 >= 8) {
         v98 = a4 + 55;
         v99 = 0;
-        v100 = v120;
+        v100 = v118_.v120;
         do {
           v101 = *(v100 - 3);
           v99 -= 8;

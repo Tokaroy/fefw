@@ -2020,7 +2020,8 @@ __int64 GameHr_590990(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
       v20 = *(_QWORD*)(a1 + 536);
       v21 = *(_QWORD*)(v20 + 48);
       result = VectorGraphicsTexture_5987a0(v20);
-      *(_DWORD*)(a1 + 548) = *(_DWORD*)(v21 + 4LL * (int)result * v17);
+      *(_DWORD*)(a1 + 548) = *(
+          _DWORD*)(v21 + 4LL * (int)((unsigned int)result * (unsigned int)v17));
       goto LABEL_8;
     }
   }

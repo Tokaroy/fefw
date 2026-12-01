@@ -5330,8 +5330,8 @@ void game_f86460(__int64 a1, int a2, _QWORD* a3)
     }
     GameRoutine_eaec10((__int64*)(a1 + 64), (__int64)v24_.v24);
     if (v24_.v25 != -1) {
-      ((void (*)(_BYTE**, _BYTE*))decltype_c81af0_ptr_1ff81b8[v24_.v25])(
-          &v26, v24_.v24);
+      ((void (*)(_BYTE**, _BYTE*))
+           decltype_c81af0_ptr_1ff81b8[(unsigned int)v24_.v25])(&v26, v24_.v24);
     }
   }
   v12 = (unsigned __int8*)(a3 + 6);

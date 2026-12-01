@@ -16159,7 +16159,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 590760,244,verified,src/game/unnamed/b003_2.c,GameHr_590760
 590860,204,verified,src/game/unnamed/b003_2.c,GameHr_590860
 590940,80,verified,src/game/unnamed/e000_1.c,GameHr_590940
-590990,416,disputed,src/game/unnamed/r000_1.c,GameHr_590990
+590990,416,verified,src/game/unnamed/r000_1.c,GameHr_590990
 590b30,572,verified,src/game/unnamed/b003_0.c,GameHr_590b30
 590d80,384,verified,src/game/unnamed/b003_0.c,GameHr_590d80
 590f00,204,verified,src/nn/ui2d/pane.c,Pane_590f00
