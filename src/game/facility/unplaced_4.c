@@ -1044,7 +1044,8 @@ __int64 game_facility_1867180(__int64 a1)
     }
   }
   else {
-    v4 = (unsigned __int64*)(*(_QWORD*)(*(_QWORD*)*v3 + 24LL) + 32LL);
+    // The original reads the name before it tests the mode data.
+    v4 = (unsigned __int64*)(*(volatile __int64*)(*(_QWORD*)*v3 + 24LL) + 32LL);
     v5 = game_GameModeData_instance_;
     if (game_GameModeData_instance_ == 0) {
       goto LABEL_11;
@@ -1099,7 +1100,8 @@ LABEL_21:
     }
   }
   else {
-    v13 = (unsigned __int64*)(*(_QWORD*)(*(_QWORD*)v12 + 24LL) + 32LL);
+    v13 =
+        (unsigned __int64*)(*(volatile __int64*)(*(_QWORD*)v12 + 24LL) + 32LL);
     v14 = game_GameModeData_instance_;
     if (game_GameModeData_instance_ == 0) {
       goto LABEL_27;

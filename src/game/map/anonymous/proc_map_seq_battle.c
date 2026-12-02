@@ -29,6 +29,7 @@ __int64 game_HashString(_QWORD, _QWORD);
 __int64 game_ProcInst_Unregister(_QWORD);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
+extern _BYTE* GameData_1b45718;
 extern __int64 (*GameData_1f99ba8[])();
 extern __int64 (*GameData_1f99bf8[])();
 extern __int64 (*GameData_1f99c98[])();
@@ -1622,33 +1623,38 @@ __int64 ProcMapSeqBattle_7b6ce0(__int64 result, __int64 a2, unsigned __int64 a3,
   v10 = *(_DWORD*)a3 & 0xFFF;
   v11 = *(_QWORD*)(*GameData_212c880[0] + 64);
   v12 = *(_QWORD*)(*(_QWORD*)(v11 + 8 * v10) + 832LL);
+  // The original reads the name before it tests a2, and falls back to a
+  // default one when the unit has none.
   if (v12 != 0 && *(_WORD*)(v12 + 32) != 0) {
-    v13 = **(_BYTE***)(v12 + 40);
-    if (v13 != nullptr && a2 != 0 && *(_BYTE*)(result + 23032) != 0) {
-      v14 = (unsigned __int8)*v13;
-      if (*v13 != 0) {
-        v15 = v13 + 1;
-        v16 = (_DWORD*)a3;
-        LODWORD(a3) = 0;
-        do {
-          a3 = (unsigned int)(v14 - a3 + 32 * a3);
-          v17 = *v15++;
-          v14 = v17;
-        } while (v17 != 0);
-      }
-      else {
-        v16 = (_DWORD*)a3;
-        a3 = 0;
-      }
-      v18 = result;
-      v19 = a2;
-      GameRoutine_76bcd0(result, a2, a3,
-                         *(float*)(*(_QWORD*)GameData_212d270 + 456LL));
-      result = v18;
-      a2 = v19;
-      v11 = *(_QWORD*)(*v9 + 64);
-      v10 = *v16 & 0xFFF;
+    v13 = **(_BYTE* volatile**)(v12 + 40);
+  }
+  else {
+    v13 = GameData_1b45718;
+  }
+  if (v13 != nullptr && a2 != 0 && *(_BYTE*)(result + 23032) != 0) {
+    v14 = (unsigned __int8)*v13;
+    if (*v13 != 0) {
+      v15 = v13 + 1;
+      v16 = (_DWORD*)a3;
+      LODWORD(a3) = 0;
+      do {
+        a3 = (unsigned int)(v14 - a3 + 32 * a3);
+        v17 = *v15++;
+        v14 = v17;
+      } while (v17 != 0);
     }
+    else {
+      v16 = (_DWORD*)a3;
+      a3 = 0;
+    }
+    v18 = result;
+    v19 = a2;
+    GameRoutine_76bcd0(result, a2, a3,
+                       *(float*)(*(_QWORD*)GameData_212d270 + 456LL));
+    result = v18;
+    a2 = v19;
+    v11 = *(_QWORD*)(*v9 + 64);
+    v10 = *v16 & 0xFFF;
   }
   v20 = *(_QWORD*)(v11 + 8 * v10);
   v21 = *(_QWORD*)(v20 + 856);

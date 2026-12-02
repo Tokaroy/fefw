@@ -53,7 +53,8 @@ unsigned int* timeline_cca0(unsigned int* result, unsigned __int64 a2,
       goto LABEL_4;
     }
   LABEL_8:
-    v11 = *((_QWORD*)a3 + 1) + 16LL * (_QWORD)v9;
+    // The original reads the end slot before it tests v6.
+    v11 = *((volatile __int64*)a3 + 1) + 16LL * (_QWORD)v9;
     if (v6 != 0) {
       goto LABEL_5;
     }
@@ -72,7 +73,7 @@ unsigned int* timeline_cca0(unsigned int* result, unsigned __int64 a2,
   }
 LABEL_4:
   v10 = __clz((unsigned int)((_DWORD)v9 - v8 + 16));
-  v11 = *(_QWORD*)(*((_QWORD*)a3 + 2) + 8 * (27 - v10) + 8) +
+  v11 = *(volatile __int64*)(*((_QWORD*)a3 + 2) + 8 * (27 - v10) + 8) +
         16LL * ((_DWORD)v9 - (_DWORD)v8 - GameData_1b37d88[28 - v10]);
   if (v6 == 28 - v10) {
     goto LABEL_9;

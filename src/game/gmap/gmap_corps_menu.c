@@ -1321,7 +1321,7 @@ __int64 game_gmap_GmapCorpsMenu_SetPoolTab(__int64 result, char a2, char a3)
     LABEL_12:
       v8 = *(_QWORD*)(v3 + 672);
       v9 = *(int*)(v3 + 660);
-      if (v9 < (*(_QWORD*)(v3 + 680) - v8) >> 2) {
+      if (v9 < (unsigned __int64)((__int64)(*(_QWORD*)(v3 + 680) - v8) >> 2)) {
         v9 = *(int*)(v8 + 4 * v9);
       }
       v10 = (_DWORD*)(*v6 + 4 * v9);

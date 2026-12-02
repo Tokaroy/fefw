@@ -14018,7 +14018,8 @@ __int64 game_12a2520(__int64 a1, __int64 a2, _DWORD* a3)
   v18 = *(_QWORD*)(*(_QWORD*)(v17 + 64) + 8LL * (*a3 & 0xFFF));
   result = GameRoutine_128f580(a2);
   v20 = false;
-  if ((_BYTE)result != 0 && *(_BYTE*)(v18 + 104) == 3) {
+  // The original reads the kind whenever the result is set.
+  if ((_BYTE)result != 0 && *(volatile _BYTE*)(v18 + 104) == 3) {
     v20 = false;
     if ((unsigned __int8)result == 2 && *(_BYTE*)(v18 + 106) == 1) {
       v20 = *(__int16*)(v18 + 330) < 1;

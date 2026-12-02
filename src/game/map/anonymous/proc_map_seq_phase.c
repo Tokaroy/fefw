@@ -2173,6 +2173,7 @@ __int64 ProcMapSeqPhase_849400(__int64 result)
   char* v13;
   int v14;
   int v15;
+  __int64 v16;
   int v17;
   int v18;
   float v19;
@@ -2232,12 +2233,10 @@ __int64 ProcMapSeqPhase_849400(__int64 result)
         v8 = 255;
         if (v6 == 0) {
         LABEL_31:
-          if (v8 < *(unsigned __int8*)(*(_QWORD*)(*(_QWORD*)(GameData_21c99b0 +
-                                                             64) +
-                                                  8LL * (*(_DWORD*)(v1 + 1872) &
-                                                         0xFFF)) +
-                                       273LL) &&
-              v4 != v3) {
+          v16 = *(_QWORD*)(*(_QWORD*)(GameData_21c99b0 + 64) +
+                           8LL * (*(_DWORD*)(v1 + 1872) & 0xFFF));
+          // The original loads the limit before it tests the range.
+          if (v8 < *(volatile unsigned __int8*)(v16 + 273) && v4 != v3) {
             do {
               result = _ZN4game4Unit14RepairBarrierEPKS0_iib(
                   v1, v2, (unsigned int)*v4, (unsigned int)v4[1], 1);

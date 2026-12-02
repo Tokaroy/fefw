@@ -55,7 +55,7 @@ __int64 GameRoutine_120360(_QWORD, _QWORD, _QWORD, float);
 __int64 GameRoutine_137cd90(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_14e360(_QWORD);
 __int64 GameRoutine_1a09c50(_QWORD);
-float GameRoutine_1a0a010(_QWORD);
+float GameRoutine_1a0a010(float);
 __int64 GameRoutine_1a0a0c0(_QWORD);
 __int64 GameRoutine_1a0a4e0(_QWORD, _QWORD);
 float GameRoutine_1a0a950(float);
@@ -930,6 +930,8 @@ float GameHr_310130(__int64 a1)
 
 void GameHr_335480(float result, __int64 a2, __int64 a3, _QWORD* a4)
 {
+
+#pragma clang fp contract(off)
   _QWORD* v4;
   __int64 v5;
   __int64 v6;
@@ -1115,9 +1117,9 @@ void GameHr_335480(float result, __int64 a2, __int64 a3, _QWORD* a4)
       v24 = v22[1];
       v23 = v22[2];
       v25 = *v22;
-      v26 = (float)(v21 * v24) - (float)(v20 * v23);
-      v27 = (float)(v19 * v23) - (float)(v21 * *v22);
-      v28 = (float)(v20 * *v22) - (float)(v19 * v24);
+      v26 = __builtin_fmaf(-v20, v23, v21 * v24);
+      v27 = __builtin_fmaf(-v21, *v22, v19 * v23);
+      v28 = __builtin_fmaf(-v19, v24, v20 * *v22);
       v29 = v22[5];
       v30 = v22[4] + v26;
       v31 = v22[6];
@@ -1633,6 +1635,10 @@ __int64 GameHr_464600(float* a1, unsigned int a2, int a3, float* a4, _DWORD* a5)
 __int64 GameHr_4a1f80(__int64 a1, float* a2, float* a3, float* a4, float* a5,
                       float* a6, float* a7, _BYTE* a8, float a9, float a10)
 {
+  float dx;
+  float dy;
+  float dz;
+  float t;
   float v10;
   float v11;
   float v17;
@@ -1646,7 +1652,6 @@ __int64 GameHr_4a1f80(__int64 a1, float* a2, float* a3, float* a4, float* a5,
   float v25;
   float v26;
   float v27;
-  __int64 v28;
   float v29;
   bool v30;
   float v31;
@@ -1699,7 +1704,23 @@ __int64 GameHr_4a1f80(__int64 a1, float* a2, float* a3, float* a4, float* a5,
   v25 = (float)((float)(v20 + v23) + v18) * 0x1.555556p-2f;
   v26 = (float)((float)(v57[0] + v22) + v17) * 0x1.555556p-2f;
   v27 = (float)((float)(v21 + v11) + v19) * 0x1.555556p-2f;
-  v29 = (float)(GameRoutine_1a0a010(a1) - a9) + -0.0001f;
+  dx = v26 - *(float*)(a1 + 300);
+  dy = v25 - *(float*)(a1 + 304);
+  dz = v27 - *(float*)(a1 + 308);
+  // The centroid projected on the segment, clamped to its length.
+  t = __builtin_elementwise_fma(dz, a6[2],
+                                __builtin_elementwise_fma(dx, *a6, dy * a6[1]));
+  t = __builtin_fmaxf(t, 0.0f);
+  if (!(t < *a7)) {
+    t = *a7;
+  }
+  dx = dx - PSEUDO_ROUNDED(*a6 * t);
+  dy = dy - PSEUDO_ROUNDED(a6[1] * t);
+  dz = dz - PSEUDO_ROUNDED(a6[2] * t);
+  v29 = (float)(GameRoutine_1a0a010(__builtin_elementwise_fma(
+                    dz, dz, __builtin_elementwise_fma(dx, dx, dy * dy))) -
+                a9) +
+        -0.0001f;
   v30 = v29 < 0.0f;
   v31 = v29 * v29;
   if (!v30 &&
@@ -1728,7 +1749,9 @@ __int64 GameHr_4a1f80(__int64 a1, float* a2, float* a3, float* a4, float* a5,
   v41 = !(v40 < v39) ? v39 : v40;
   if (v41 > (float)((float)(a9 + 0.002f) + (float)(v50 + a10)) ||
       (v42 = a10 - (float)(a9 + 0.002f), v37 < v42) && v38 < v42 && v39 < v42 ||
-      (v43 = GameRoutine_1a0a010(v28)) == 0.0f) {
+      (v43 = GameRoutine_1a0a010(__builtin_elementwise_fma(
+           a5[2], a5[2],
+           __builtin_elementwise_fma(*a5, *a5, a5[1] * a5[1])))) == 0.0f) {
   LABEL_22:
     v44 = 0;
   }
@@ -1761,6 +1784,10 @@ void GameHr_4a2290(__int64 a1, float* a2, float* a3, float* a4, float* a5,
                    float* a6, float* a7, float* a8, float a9, float a10,
                    _BYTE* a11)
 {
+  float dx;
+  float dy;
+  float dz;
+  float t;
   float v11;
   float v12;
   float v13;
@@ -1775,7 +1802,6 @@ void GameHr_4a2290(__int64 a1, float* a2, float* a3, float* a4, float* a5,
   float v26;
   float v27;
   float v28;
-  __int64 v29;
   float v30;
   bool v31;
   float v32;
@@ -1844,25 +1870,43 @@ void GameHr_4a2290(__int64 a1, float* a2, float* a3, float* a4, float* a5,
   v26 = (float)((float)((float)(v11 + v13) + v25) + v20) * 0.25f;
   v27 = (float)((float)((float)(v60_.v60[0] + v12) + v60_.v61) + v19) * 0.25f;
   v28 = (float)((float)((float)(v23 + v24) + v60_.v63) + v21) * 0.25f;
-  v30 = (float)(GameRoutine_1a0a010(a1) - a9) + -0.0001f;
+  dx = v27 - *(float*)(a1 + 300);
+  dy = v26 - *(float*)(a1 + 304);
+  dz = v28 - *(float*)(a1 + 308);
+  // The centroid projected on the segment, clamped to its length.
+  t = __builtin_elementwise_fma(dz, a7[2],
+                                __builtin_elementwise_fma(dx, *a7, dy * a7[1]));
+  t = __builtin_fmaxf(t, 0.0f);
+  if (!(t < *a8)) {
+    t = *a8;
+  }
+  dx = dx - PSEUDO_ROUNDED(*a7 * t);
+  dy = dy - PSEUDO_ROUNDED(a7[1] * t);
+  dz = dz - PSEUDO_ROUNDED(a7[2] * t);
+  v30 = (float)(GameRoutine_1a0a010(__builtin_elementwise_fma(
+                    dz, dz, __builtin_elementwise_fma(dx, dx, dy * dy))) -
+                a9) +
+        -0.0001f;
   v31 = v30 < 0.0f;
   v32 = v30 * v30;
+  // Each corner distance as the fused chain the original evaluates.
   if (v31 ||
-      v32 <= (float)((float)((float)((float)(v26 - v55) * (float)(v26 - v55)) +
-                             (float)((float)(v27 - v60_.v60[0]) *
-                                     (float)(v27 - v60_.v60[0]))) +
-                     (float)((float)(v28 - v53) * (float)(v28 - v53))) ||
-      v32 <= (float)((float)((float)((float)(v26 - v54) * (float)(v26 - v54)) +
-                             (float)((float)(v27 - v56) * (float)(v27 - v56))) +
-                     (float)((float)(v28 - v52) * (float)(v28 - v52))) ||
-      v32 <=
-          (float)((float)((float)((float)(v26 - v25) * (float)(v26 - v25)) +
-                          (float)((float)(v27 - v60_.v61) *
-                                  (float)(v27 - v60_.v61))) +
-                  (float)((float)(v28 - v60_.v63) * (float)(v28 - v60_.v63))) ||
-      v32 <= (float)((float)((float)((float)(v26 - v20) * (float)(v26 - v20)) +
-                             (float)((float)(v27 - v19) * (float)(v27 - v19))) +
-                     (float)((float)(v28 - v21) * (float)(v28 - v21)))) {
+      v32 <= __builtin_elementwise_fma(
+                 v28 - v53, v28 - v53,
+                 __builtin_elementwise_fma(v27 - v60_.v60[0], v27 - v60_.v60[0],
+                                           (v26 - v55) * (v26 - v55))) ||
+      v32 <= __builtin_elementwise_fma(
+                 v28 - v52, v28 - v52,
+                 __builtin_elementwise_fma(v27 - v56, v27 - v56,
+                                           (v26 - v54) * (v26 - v54))) ||
+      v32 <= __builtin_elementwise_fma(
+                 v28 - v60_.v63, v28 - v60_.v63,
+                 __builtin_elementwise_fma(v27 - v60_.v61, v27 - v60_.v61,
+                                           (v26 - v25) * (v26 - v25))) ||
+      v32 <= __builtin_elementwise_fma(
+                 v28 - v21, v28 - v21,
+                 __builtin_elementwise_fma(v27 - v19, v27 - v19,
+                                           (v26 - v20) * (v26 - v20)))) {
     v37 = a7[1];
     v38 = a7[2];
     v39 = (float)((float)(v55 * v37) + (float)(v60_.v60[0] * *a7)) +
@@ -1890,8 +1934,9 @@ void GameHr_4a2290(__int64 a1, float* a2, float* a3, float* a4, float* a5,
     }
     if (!(v44 > (float)((float)(a9 + 0.002f) + (float)(v51 + a10)))) {
       v45 = a10 - (float)(a9 + 0.002f);
-      if (v39 >= v45 || v40 >= v45 || v41 >= v45 || v42 >= v45) {
-        v46 = GameRoutine_1a0a010(v29);
+      if (!(v39 < v45) || !(v40 < v45) || !(v41 < v45) || !(v42 < v45)) {
+        v46 = GameRoutine_1a0a010(__builtin_elementwise_fma(
+            a6[2], a6[2], __builtin_elementwise_fma(*a6, *a6, a6[1] * a6[1])));
         if (v46 != 0.0f) {
           v47 = 1.0f / v46;
           v48 = v47 * *a6;
@@ -1921,6 +1966,10 @@ void GameHr_4a2290(__int64 a1, float* a2, float* a3, float* a4, float* a5,
 __int64 GameHr_4a5700(__int64 a1, float* a2, float* a3, float* a4, float* a5,
                       float* a6, float* a7, _BYTE* a8, float a9, float a10)
 {
+  float dx;
+  float dy;
+  float dz;
+  float t;
   float v10;
   float v11;
   float v17;
@@ -1934,7 +1983,6 @@ __int64 GameHr_4a5700(__int64 a1, float* a2, float* a3, float* a4, float* a5,
   float v25;
   float v26;
   float v27;
-  __int64 v28;
   float v29;
   bool v30;
   float v31;
@@ -1987,7 +2035,23 @@ __int64 GameHr_4a5700(__int64 a1, float* a2, float* a3, float* a4, float* a5,
   v25 = (float)((float)(v20 + v23) + v18) * 0x1.555556p-2f;
   v26 = (float)((float)(v57[0] + v22) + v17) * 0x1.555556p-2f;
   v27 = (float)((float)(v21 + v11) + v19) * 0x1.555556p-2f;
-  v29 = (float)(GameRoutine_1a0a010(a1) - a9) + -0.0001f;
+  dx = v26 - *(float*)(a1 + 524);
+  dy = v25 - *(float*)(a1 + 528);
+  dz = v27 - *(float*)(a1 + 532);
+  // The centroid projected on the segment, clamped to its length.
+  t = __builtin_elementwise_fma(dz, a6[2],
+                                __builtin_elementwise_fma(dx, *a6, dy * a6[1]));
+  t = __builtin_fmaxf(t, 0.0f);
+  if (!(t < *a7)) {
+    t = *a7;
+  }
+  dx = dx - PSEUDO_ROUNDED(*a6 * t);
+  dy = dy - PSEUDO_ROUNDED(a6[1] * t);
+  dz = dz - PSEUDO_ROUNDED(a6[2] * t);
+  v29 = (float)(GameRoutine_1a0a010(__builtin_elementwise_fma(
+                    dz, dz, __builtin_elementwise_fma(dx, dx, dy * dy))) -
+                a9) +
+        -0.0001f;
   v30 = v29 < 0.0f;
   v31 = v29 * v29;
   if (!v30 &&
@@ -2016,7 +2080,9 @@ __int64 GameHr_4a5700(__int64 a1, float* a2, float* a3, float* a4, float* a5,
   v41 = v40 >= v39 ? v39 : v40;
   if (v41 > (float)((float)(a9 + 0.002f) + (float)(v50 + a10)) ||
       (v42 = a10 - (float)(a9 + 0.002f), v37 < v42) && v38 < v42 && v39 < v42 ||
-      (v43 = GameRoutine_1a0a010(v28)) == 0.0f) {
+      (v43 = GameRoutine_1a0a010(__builtin_elementwise_fma(
+           a5[2], a5[2],
+           __builtin_elementwise_fma(*a5, *a5, a5[1] * a5[1])))) == 0.0f) {
   LABEL_22:
     v44 = 0;
   }
@@ -2049,6 +2115,10 @@ void GameHr_4a5a10(__int64 a1, float* a2, float* a3, float* a4, float* a5,
                    float* a6, float* a7, float* a8, float a9, float a10,
                    _BYTE* a11)
 {
+  float dx;
+  float dy;
+  float dz;
+  float t;
   float v11;
   float v12;
   float v13;
@@ -2063,7 +2133,6 @@ void GameHr_4a5a10(__int64 a1, float* a2, float* a3, float* a4, float* a5,
   float v26;
   float v27;
   float v28;
-  __int64 v29;
   float v30;
   bool v31;
   float v32;
@@ -2132,7 +2201,23 @@ void GameHr_4a5a10(__int64 a1, float* a2, float* a3, float* a4, float* a5,
   v26 = (float)((float)((float)(v11 + v13) + v25) + v20) * 0.25f;
   v27 = (float)((float)((float)(v60_.v60[0] + v12) + v60_.v61) + v19) * 0.25f;
   v28 = (float)((float)((float)(v23 + v24) + v60_.v63) + v21) * 0.25f;
-  v30 = (float)(GameRoutine_1a0a010(a1) - a9) + -0.0001f;
+  dx = v27 - *(float*)(a1 + 524);
+  dy = v26 - *(float*)(a1 + 528);
+  dz = v28 - *(float*)(a1 + 532);
+  // The centroid projected on the segment, clamped to its length.
+  t = __builtin_elementwise_fma(dz, a7[2],
+                                __builtin_elementwise_fma(dx, *a7, dy * a7[1]));
+  t = __builtin_fmaxf(t, 0.0f);
+  if (!(t < *a8)) {
+    t = *a8;
+  }
+  dx = dx - PSEUDO_ROUNDED(*a7 * t);
+  dy = dy - PSEUDO_ROUNDED(a7[1] * t);
+  dz = dz - PSEUDO_ROUNDED(a7[2] * t);
+  v30 = (float)(GameRoutine_1a0a010(__builtin_elementwise_fma(
+                    dz, dz, __builtin_elementwise_fma(dx, dx, dy * dy))) -
+                a9) +
+        -0.0001f;
   v31 = v30 < 0.0f;
   v32 = v30 * v30;
   if (v31 ||
@@ -2179,7 +2264,8 @@ void GameHr_4a5a10(__int64 a1, float* a2, float* a3, float* a4, float* a5,
     if (!(v44 > (float)((float)(a9 + 0.002f) + (float)(v51 + a10)))) {
       v45 = a10 - (float)(a9 + 0.002f);
       if (!(v39 < v45) || !(v40 < v45) || !(v41 < v45) || !(v42 < v45)) {
-        v46 = GameRoutine_1a0a010(v29);
+        v46 = GameRoutine_1a0a010(__builtin_elementwise_fma(
+            a6[2], a6[2], __builtin_elementwise_fma(*a6, *a6, a6[1] * a6[1])));
         if (v46 != 0.0f) {
           v47 = 1.0f / v46;
           v48 = v47 * *a6;

@@ -10789,7 +10789,7 @@ LABEL_27:
   if (v12 > 639) {
     return 0;
   }
-  v13 = (unsigned int)(&GameData_2167828)[5 * v12 + 1];
+  v13 = (unsigned int)(&GameData_2167828)[5LL * v12 + 1];
   if (v13 == 0) {
     return 0;
   }
