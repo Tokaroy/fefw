@@ -5335,7 +5335,7 @@ void GameHr_6c1760(__int64 a1, __int64 a2)
   struct {
     _BYTE v37[32];
     _BYTE* v38;
-  } v37_;
+  } v37_ __attribute__((aligned(16)));
 
   v3 = *(_QWORD*)(*(_QWORD*)(GameData_21ca310 + 56) +
                   24LL * *(unsigned __int8*)(a1 + 16) + 556000);

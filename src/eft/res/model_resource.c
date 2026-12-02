@@ -114,7 +114,7 @@ __int64 ModelResource_Unknown2(__int64 a1)
   struct {
     _BYTE v18[32];
     _BYTE* v19;
-  } v18_;
+  } v18_ __attribute__((aligned(16)));
   char v20[128];
   _QWORD* v23;
 
@@ -235,7 +235,7 @@ __int64 ModelResource_Unknown3(__int64 a1)
   struct {
     _BYTE v19[32];
     _BYTE* v20;
-  } v19_;
+  } v19_ __attribute__((aligned(16)));
   char v21[128];
   _QWORD* v24;
 

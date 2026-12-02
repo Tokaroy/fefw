@@ -1790,17 +1790,17 @@ int8x16_t* memory_194ae50(int8x16_t* result, unsigned __int64* a2,
   v39 = vbicq_s8(v36, v27);
   result[5] = v39;
   result[6] = vbicq_s8(vmlsq_laneq_f32(v38, v36, v14, 2), v27);
-  if (LANES128(v39).n128_f32[1] < 0x0.0p+0f) {
-    v40 = 0;
-  }
-  else {
+  if (LANES128(v39).n128_f32[1] >= 0x0.0p+0f) {
     v40 = 2;
   }
-  if (LANES128(v39).n128_f32[2] < 0x0.0p+0f) {
-    v41 = 0;
+  else {
+    v40 = 0;
+  }
+  if (LANES128(v39).n128_f32[2] >= 0x0.0p+0f) {
+    v41 = 4;
   }
   else {
-    v41 = 4;
+    v41 = 0;
   }
   if (LANES128(v39).n128_f32[0] >= 0x0.0p+0f) {
     ++v40;
@@ -2644,8 +2644,8 @@ __int64 memory_194b9a0(float32x4_t* a1, int* a2)
   float32x2_t v78;
   float32x2_t v79;
   float32x2_t v80;
-  _QWORD v81[6];
   _QWORD v82[16];
+  _QWORD v81[6];
 
   if ((LANES128(a1[11]).n128_u8[0] & 1) != 0) {
     v2 = a1[7];

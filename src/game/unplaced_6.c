@@ -10612,19 +10612,19 @@ __int64 game_1225500(_QWORD* a1, _DWORD* a2, _DWORD* a3)
   char v26;
   int v27;
   int v28;
+  _BYTE v35[32];
   struct {
-    unsigned __int8* v29;
-    unsigned __int64 v30;
-  } v29_;
+    _QWORD v33[2];
+    _BYTE* v34;
+  } v33_;
   struct {
     unsigned __int8* v31;
     unsigned __int64 v32;
   } v31_;
   struct {
-    _QWORD v33[2];
-    _BYTE* v34;
-  } v33_;
-  _BYTE v35[32];
+    unsigned __int8* v29;
+    unsigned __int64 v30;
+  } v29_;
 
   v3 = a1[1];
   if (v3 != 0) {

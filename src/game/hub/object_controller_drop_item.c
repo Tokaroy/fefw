@@ -467,7 +467,7 @@ __int64 ObjectControllerDropItem_Unknown6(__int64 a1)
   struct {
     _QWORD v37[4];
     _QWORD* v38;
-  } v37_;
+  } v37_ __attribute__((aligned(16)));
   struct {
     __int64* v39;
     __int64 v40;
@@ -503,7 +503,8 @@ __int64 ObjectControllerDropItem_Unknown6(__int64 a1)
   else {
     v7 = (unsigned __int64)(unsigned __int8)v41_.v41 >> 1;
   }
-  v8 = ObjectControllerDropItem_db1bc0_alt1((__int64)v6, v7, (int*)&v39_.v39);
+  v8x = ObjectControllerDropItem_db1bc0_alt1((__int64)v6, v7, (int*)&v39_.v39);
+  v8 = v8x;
   v9 = (int)v39_.v39;
   *(_DWORD*)(a1 + 104) = v8;
   *(_DWORD*)(a1 + 108) = v9;
@@ -515,10 +516,10 @@ __int64 ObjectControllerDropItem_Unknown6(__int64 a1)
     nn_mem_StandardAllocator_Free_alt1(
         *(_QWORD*)fw_memory_g_heap_manager_ptr + v10, (__int64)v41_.v43);
     v8 = *(_DWORD*)(a1 + 104);
+    v8x = (unsigned int)v8;
   }
-  // The callee ignores x0, which holds the reloaded result or the last guard
-  // call's return.
-  v8x = (unsigned int)v8;
+  // The callee ignores x0, which holds the full or reloaded result or the
+  // last guard call's return.
   if (v8 != 2) {
     v11 = *(_QWORD*)GameData_212dc48[0];
     v14 = *(_QWORD*)(a1 + 8);
@@ -951,8 +952,8 @@ __int64 game_hub_ObjectControllerDropItem_PlayGetItem(__int64 a1)
             v15 = z_;
           }
           *((float*)&v15 + 1) = v14 * 0x1.4000000000000p+0f;
-          v16 = vaddq_f32(vfmaq_n_f32(v129, vsubq_f32(v127, v129), v132),
-                          COERCE_AS(float32x4_t, v15));
+          v16 = PSEUDO_FADDQ(vfmaq_n_f32(v129, vsubq_f32(v127, v129), v132),
+                             COERCE_AS(float32x4_t, v15));
         }
         v17 = *(float32x4_t**)(a1 + 8);
         if (LANES128(v17[61]).n128_u8[0] == 1) {

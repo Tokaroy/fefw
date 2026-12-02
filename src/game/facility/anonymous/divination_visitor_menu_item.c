@@ -37,15 +37,15 @@ __int64 game_facility_anonymous_DivinationVisitorMenuItem_ACall(__int64 a1)
   struct {
     _QWORD v10[4];
     _QWORD* v11;
-  } v10_;
+  } v10_ __attribute__((aligned(16)));
   struct {
     __int64 (*v12[4])();
     __int64 (**v13)();
-  } v12_;
+  } v12_ __attribute__((aligned(16)));
   struct {
     __int64 (*v14[4])();
     __int64 (**v15)();
-  } v14_;
+  } v14_ __attribute__((aligned(16)));
   char* v16;
 
   if (((*(__int64 (**)(__int64))(*(_QWORD*)a1 + 464LL))(a1) & 1) == 0) {

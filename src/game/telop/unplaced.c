@@ -1242,11 +1242,11 @@ __int64 game_telop_1745d80(__int64 a1, __int64 a2, int a3, char a4, __int64 a5)
   struct {
     _BYTE v84[32];
     _BYTE* v85;
-  } v84_;
+  } v84_ __attribute__((aligned(16)));
   struct {
     _QWORD v86[4];
     _QWORD* v87;
-  } v86_;
+  } v86_ __attribute__((aligned(16)));
 
   if (a1 == 0) {
     return 0;

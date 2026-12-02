@@ -8204,7 +8204,7 @@ bool game_a691e0(__int64 a1, __int64 a2)
     char gap8_[8];
     _BYTE v33[32];
     _BYTE* v34;
-  } f_;
+  } f_ __attribute__((aligned(16)));
 
   v3 = a1;
   v4 = (a2 - a1) >> 6;

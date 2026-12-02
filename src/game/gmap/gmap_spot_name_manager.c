@@ -102,11 +102,11 @@ void game_gmap_GmapSpotNameManager_ShowOnlyDagsionHp(__int64 a1, char a2)
   unsigned int v10;
   int v11;
   __int64 v12;
-  struct {
+  char v15;
+  struct __attribute__((aligned(16))) {
     _QWORD v13[4];
     _QWORD* v14;
   } v13_;
-  char v15;
 
   v7 = COERCE_AS(__typeof__(v7), (unsigned long long)(a2));
   v15 = a2;

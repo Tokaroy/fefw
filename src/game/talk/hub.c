@@ -3542,7 +3542,7 @@ void Hub_119b4e0(_QWORD* a1, int a2, __int64* a3, __int64 a4)
   struct {
     _BYTE v31[32];
     _BYTE* v32;
-  } v31_;
+  } v31_ __attribute__((aligned(16)));
   __int64 v33[2];
 
   v8 = (__int64*)fw_memory_g_heap_manager_ptr;
