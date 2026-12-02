@@ -21153,7 +21153,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 77e280,76,verified,src/game/map/anonymous/target_enumerator.c,game_map_anonymous_TargetEnumerator_Skill_closure_Invoke_77e280
 77e2d0,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::map::(anonymous namespace)::TargetEnumerator::Skill(game::UnitSkill const&, int, int, game::map::(anonymous namespace)::TargetEnumerator::ItemList const&, std::__1::function<void (game::map::TargetData const&)> const&) const::'lambda'(game::UnitItem const&), bool (game::UnitItem const&)>::target(std::type_info const&)"
 77e2f0,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::map::(anonymous namespace)::TargetEnumerator::Skill(game::UnitSkill const&, int, int, game::map::(anonymous namespace)::TargetEnumerator::ItemList const&, std::__1::function<void (game::map::TargetData const&)> const&) const::'lambda'(game::UnitItem const&), bool (game::UnitItem const&)>::target_type()"
-77e300,680,disputed,src/game/map/anonymous/target_enumerator.c,TargetEnumerator_77e300
+77e300,1228,verified,src/game/map/anonymous/target_enumerator.c,TargetEnumerator_77e300
 77e820,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::map::(anonymous namespace)::TargetEnumerator::Skill(game::UnitSkill const&, int, int, game::map::(anonymous namespace)::TargetEnumerator::ItemList const&, std::__1::function<void (game::map::TargetData const&)> const&) const::'lambda'(unsigned int), void (unsigned int)>::deleting destructor"
 77e850,76,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::map::(anonymous namespace)::TargetEnumerator::Skill(game::UnitSkill const&, int, int, game::map::(anonymous namespace)::TargetEnumerator::ItemList const&, std::__1::function<void (game::map::TargetData const&)> const&) const::'lambda'(unsigned int), void (unsigned int)>::__clone()"
 77e8a0,24,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::map::(anonymous namespace)::TargetEnumerator::Skill(game::UnitSkill const&, int, int, game::map::(anonymous namespace)::TargetEnumerator::ItemList const&, std::__1::function<void (game::map::TargetData const&)> const&) const::'lambda'(unsigned int), void (unsigned int)>::__clone(__base*)"
@@ -88040,7 +88040,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 19e5c10,108,verified,src/game/facility/anonymous/event_memory_menu.c,EventMemoryMenu_Unknown143
 19e5c80,108,verified,src/game/facility/anonymous/event_memory_menu.c,EventMemoryMenu_Unknown144
 19e5cf0,8,verified,src/game/game_trivial.cpp,_Z16GameStub_19e5cf0v
-19e5d00,108,disputed,src/game/facility/anonymous/event_memory_menu.c,EventMemoryMenu_Unknown7
+19e5d00,108,verified,src/game/facility/anonymous/event_memory_menu.c,EventMemoryMenu_Unknown7
 19e5d70,108,verified,src/game/facility/anonymous/event_memory_menu.c,EventMemoryMenu_Unknown8
 19e5de0,32,verified,src/game/facility/anonymous/event_memory_menu.c,EventMemoryMenu_Unknown3
 19e5e00,32,verified,src/game/facility/anonymous/event_memory_menu.c,EventMemoryMenu_Unknown5
@@ -88073,7 +88073,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 19e6930,16,verified,src/game/facility/anonymous/event_memory_menu.c,game_facility_anonymous_EventMemoryMenu_OnBuild_closure_Invoke
 19e6940,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::facility::(anonymous namespace)::EventMemoryMenu::OnBuild()::'lambda'(game::facility::(anonymous namespace)::EventMemoryMenuItem*), bool (game::facility::(anonymous namespace)::EventMemoryMenuItem*)>::target(std::type_info const&)"
 19e6960,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::facility::(anonymous namespace)::EventMemoryMenu::OnBuild()::'lambda'(game::facility::(anonymous namespace)::EventMemoryMenuItem*), bool (game::facility::(anonymous namespace)::EventMemoryMenuItem*)>::target_type()"
-19e6970,612,disputed,src/game/facility/anonymous/event_memory_menu.c,EventMemoryMenu_19e6970
+19e6970,612,verified,src/game/facility/anonymous/event_memory_menu.c,EventMemoryMenu_19e6970
 19e6be0,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::facility::(anonymous namespace)::EventMemoryMenu::ACall()::'lambda'(game::ProcInst*), void (game::ProcInst*)>::deleting destructor"
 19e6c10,76,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::facility::(anonymous namespace)::EventMemoryMenu::ACall()::'lambda'(game::ProcInst*), void (game::ProcInst*)>::__clone()"
 19e6c60,24,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::facility::(anonymous namespace)::EventMemoryMenu::ACall()::'lambda'(game::ProcInst*), void (game::ProcInst*)>::__clone(__base*)"
@@ -88179,7 +88179,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 19eaf30,12,verified,src/game/facility/reliance_memory_child_menu.cpp,_ZThn1056_N4game8facility12_GLOBAL__N_123RelianceMemoryChildMenu13ImplUnknown05Ev
 19eaf40,8,verified,src/game/facility/reliance_memory_child_menu.cpp,_ZThn1056_N4game8facility12_GLOBAL__N_123RelianceMemoryChildMenu13ImplUnknown07Ev
 19eaf50,604,verified,src/game/facility/anonymous/reliance_memory_child_menu.c,RelianceMemoryChildMenu_19eaf50
-19eb1d0,628,disputed,src/game/facility/anonymous/reliance_memory_child_menu.c,RelianceMemoryChildMenu_19eb1d0
+19eb1d0,628,verified,src/game/facility/anonymous/reliance_memory_child_menu.c,RelianceMemoryChildMenu_19eb1d0
 19eb450,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::facility::(anonymous namespace)::RelianceMemoryChildMenu::ACall()::'lambda'(game::ProcInst*), void (game::ProcInst*)>::deleting destructor"
 19eb480,76,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::facility::(anonymous namespace)::RelianceMemoryChildMenu::ACall()::'lambda'(game::ProcInst*), void (game::ProcInst*)>::__clone()"
 19eb4d0,24,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::facility::(anonymous namespace)::RelianceMemoryChildMenu::ACall()::'lambda'(game::ProcInst*), void (game::ProcInst*)>::__clone(__base*)"

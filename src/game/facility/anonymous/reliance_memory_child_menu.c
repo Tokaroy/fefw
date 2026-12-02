@@ -1493,7 +1493,8 @@ void RelianceMemoryChildMenu_19eb1d0(__int64 a1)
           v9 = *(_DWORD*)(a1 + 1124);
           v10 = *(_QWORD*)(a1 + 1136);
           v11 = v9;
-          if (v9 < (unsigned __int64)((*(_QWORD*)(a1 + 1144) - v10) >> 2)) {
+          if (v9 <
+              (unsigned __int64)((__int64)(*(_QWORD*)(a1 + 1144) - v10) >> 2)) {
             v9 = *(_DWORD*)(v10 + 4LL * v9);
             v11 = v9;
           }

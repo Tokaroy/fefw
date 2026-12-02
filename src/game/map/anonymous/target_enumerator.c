@@ -1723,16 +1723,18 @@ __int64 TargetEnumerator_77e300(__int64 a1, _DWORD* a2, __int64* a3)
           goto LABEL_29;
         }
       }
-      if (v39 < 0 ||
-          ((v40 = *(_DWORD*)(v37 + 4LL * (unsigned int)v39),
-            *(unsigned __int8*)(*(_QWORD*)(v14 + 8LL * (v40 & 0xFFF)) +
-                                281LL) <= 1u)
-               ? (v41 = 1)
-               : (v41 = *(
-                      unsigned __int8*)(*(_QWORD*)(v14 + 8LL * (v40 & 0xFFF)) +
-                                        281LL)),
-           (v30 = 1, (v40 & 0x1F000000) == 0) &&
-               ((v40 >> 19) & 0x1F) >= v41 - 1)) {
+      if (v39 < 0) {
+        goto LABEL_29;
+      }
+      v40 = *(_DWORD*)(v37 + 4LL * (unsigned int)v39);
+      // The original loads the level cap before it tests the flags.
+      v41 = *(volatile unsigned __int8*)(*(_QWORD*)(v14 + 8LL * (v40 & 0xFFF)) +
+                                         281LL);
+      if (v41 <= 1) {
+        v41 = 1;
+      }
+      v30 = 1;
+      if ((v40 & 0x1F000000) == 0 && ((v40 >> 19) & 0x1F) >= v41 - 1) {
       LABEL_29:
         ++v32;
         continue;
