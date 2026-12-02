@@ -16611,7 +16611,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 5b2c60,644,verified,src/nn/vfx/detail/buffer_allocator.c,BufferAllocator_5b2c60
 5b2ef0,132,verified,src/nn/vfx/detail/buffer_allocator.c,BufferAllocator_5b2ef0
 5b2f80,652,verified,src/nn/unplaced_2.c,nn_5b2f80
-5b3210,2712,disputed,src/nn/unplaced_10.c,nn_5b3210
+5b3210,2740,verified,src/nn/unplaced_10.c,nn_5b3210
 5b3cd0,52,verified,src/game/unnamed/b003_1.c,GameHr_5b3cd0
 5b3d10,72,verified,src/nn/unplaced.c,nn_5b3d10
 5b3d60,20,verified,src/game/game_trivial_wrappers.cpp,_Z15GameStub_5b3d60mjm

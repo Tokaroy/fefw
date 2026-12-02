@@ -561,7 +561,7 @@ LABEL_3:
         }
         v84 = 32 * v47;
         v85 = 0;
-        *((_QWORD*)a1 + 24) = &a1[88 * *((unsigned int*)a1 + 12) + 200];
+        *((_QWORD*)a1 + 24) = &a1[88LL * *((unsigned int*)a1 + 12) + 200];
         if (*(_DWORD*)(*((_QWORD*)a1 + 71) + 136LL) != 0) {
           v86 = 344LL * (int)v47;
         }
