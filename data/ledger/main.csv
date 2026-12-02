@@ -24703,7 +24703,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 86b760,300,verified,src/game/proc_progress.c,ProcProgress_Destructor
 86b890,344,verified,src/game/proc_progress.c,ProcProgress_DeletingDestructor
 86b9f0,424,verified,src/game/proc_progress.c,ProcProgress_Unknown2
-86bbc0,332,disputed,src/game/unplaced_53.c,game_86bbc0
+86bbc0,332,verified,src/game/unplaced_53.c,game_86bbc0
 86bd10,208,verified,src/game/proc_progress_async.c,ProcProgressAsync_Destructor
 86bde0,252,verified,src/game/proc_progress_async.c,ProcProgressAsync_DeletingDestructor
 86bee0,436,verified,src/game/unplaced_53.c,game_86bee0
