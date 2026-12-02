@@ -1,5 +1,7 @@
 #include "decomp/pseudo_helpers.h"
 
+#include "decomp/pseudo_float.h"
+
 #pragma GCC visibility push(hidden)
 
 __attribute__((swiftcall)) void game_d74a00(PSEUDO_X8, float*);
@@ -354,10 +356,10 @@ LABEL_36:
   v27 = vsubq_f32(v11, v26);
   v28 = vmulq_f32(v27, v27);
   LANES128(v28).n128_u64[0] =
-      LANES64_OF(
-          vadd_f32(COERCE_AS(float32x2_t,
-                             LANES128_OF(vextq_s8(v28, v28, 8u)).n128_u64[0]),
-                   COERCE_AS(float32x2_t, LANES128(v28).n128_u64[0])))
+      LANES64_OF(PSEUDO_FADD2(
+                     COERCE_AS(float32x2_t,
+                               LANES128_OF(vextq_s8(v28, v28, 8u)).n128_u64[0]),
+                     COERCE_AS(float32x2_t, LANES128(v28).n128_u64[0])))
           .n64_u64[0];
   LANES128(v28).n128_u64[0] =
       LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v28).n128_u64[0]),
@@ -414,7 +416,7 @@ LABEL_57:
     goto LABEL_63;
   }
   if (v33 < LANES128(v11).n128_f32[1]) {
-    v33 = v33 + v47;
+    v33 = PSEUDO_FADDS(v33, v47);
     if (v33 > LANES128(v11).n128_f32[1]) {
       goto LABEL_62;
     }
@@ -493,8 +495,8 @@ LABEL_75:
     goto LABEL_81;
   }
   if (LANES128(v50).n128_f32[1] < LANES128(v11).n128_f32[1]) {
-    v58 = LANES128(v50).n128_f32[1] + v59;
-    if ((float)(LANES128(v50).n128_f32[1] + v59) > LANES128(v11).n128_f32[1]) {
+    v58 = PSEUDO_FADDS(LANES128(v50).n128_f32[1], v59);
+    if (v58 > LANES128(v11).n128_f32[1]) {
       goto LABEL_80;
     }
   }

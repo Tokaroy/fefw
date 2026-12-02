@@ -35,6 +35,14 @@
     fadd_; \
   })
 
+// The two lane form, as in the high plus low step of a horizontal sum.
+#define PSEUDO_FADD2(a, b) \
+  ({ \
+    float32x2_t fadd2_; \
+    __asm__("fadd %0.2s, %1.2s, %2.2s" : "=w"(fadd2_) : "w"(a), "w"(b)); \
+    fadd2_; \
+  })
+
 // A scalar written to the low lane of a vector register clears the others.
 #define PSEUDO_LOW_LANE128(v, member, x) \
   ({ \

@@ -47051,7 +47051,7 @@ f566c0,644,verified,src/game/zview/cursor.c,Cursor_f566c0
 f56960,4,verified,src/game/singleton/singletons.cpp,_ZN4game9SingletonINS_5zview6CursorELb0EE10InitializeEv
 f56970,4,verified,src/game/singleton/singletons.cpp,_ZN4game9SingletonINS_5zview6CursorELb0EE8FinalizeEv
 f56980,1420,disputed,src/game/zview/cursor.c,Cursor_f56980
-f56f40,2416,disputed,src/game/singleton/unplaced_6.c,game_singleton_f56f40
+f56f40,2416,verified,src/game/singleton/unplaced_6.c,game_singleton_f56f40
 f57960,536,verified,src/game/zview/cursor.c,Cursor_f57960
 f57bb0,52,verified,src/game/singleton/singletons.cpp,_ZN4game9SingletonINS_5zview6CursorELb0EED2Ev
 f57bf0,88,verified,src/game/singleton/singletons.cpp,_ZN4game9SingletonINS_5zview6CursorELb0EED0Ev
