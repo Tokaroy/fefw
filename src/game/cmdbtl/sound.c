@@ -122,7 +122,9 @@ LABEL_27:
     }
     goto LABEL_31;
   }
-  (*(void (**)(__int64, long double))(*(_QWORD*)v15 + 40LL))(v15, v10);
+  // The original stores the vector the listener hands back.
+  v10 = (*(long double (**)(__int64, long double))(*(_QWORD*)v15 + 40LL))(v15,
+                                                                          v10);
 LABEL_31:
   v16 = game_sound_g_game_sound;
   if (game_sound_g_game_sound != 0) {

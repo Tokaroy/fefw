@@ -113,7 +113,6 @@ __int64 game_facility_anonymous_14886c0(__int64 result)
   __int64 v10;
   __int64 v11;
   __int64 v12;
-  int v13;
   __int64 v14;
   float v15;
   float v16;
@@ -123,6 +122,7 @@ __int64 game_facility_anonymous_14886c0(__int64 result)
   float v20;
   _QWORD v21[25];
   unsigned int v22;
+  float32x4_t v23;
 
   v12 = COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(double, "d0", "=w"));
   if (*(_DWORD*)(result + 64) != 0) {
@@ -173,14 +173,14 @@ __int64 game_facility_anonymous_14886c0(__int64 result)
               atomic_fetch_add_explicit((atomic_ullong* volatile)(v11 + 8), 1u,
                                         memory_order_relaxed);
             }
-            result = (*(__int64 (**)(__int64))(*(_QWORD*)v10 + 40LL))(v10),
-            v12 =
-                COERCE_AS(__typeof__(v12), PSEUDO_REGISTER(double, "d0", "=w"));
+            v23 = (*(float32x4_t(**)(__int64))(*(_QWORD*)v10 + 40LL))(v10);
+            result = PSEUDO_REGISTER(__int64, "x0", "=r");
             v14 = game_sound_g_game_sound;
             if (game_sound_g_game_sound != 0) {
-              *(_QWORD*)(game_sound_g_game_sound + 2528) = v12;
+              *(_QWORD*)(game_sound_g_game_sound + 2528) =
+                  LANES128(v23).n128_u64[0];
               *(_BYTE*)(v14 + 2516) = 1;
-              *(_DWORD*)(v14 + 2536) = v13;
+              *(_DWORD*)(v14 + 2536) = LANES128(v23).n128_u32[2];
             }
             if (v11 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v11 + 8),
                                              0xFFFFFFFFFFFFFFFFLL) == 0) {

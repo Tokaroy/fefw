@@ -123,7 +123,7 @@ extern __int64 game_gmap_GmapClock_kDefaultTime_ptr;
 
 unsigned __int16* Dir_70d7a0(unsigned __int16* result);
 
-unsigned int* TroopMgr_1346380();
+unsigned int* TroopMgr_1346380(__int64);
 
 unsigned int* TroopMgr_134c680(_QWORD*);
 
@@ -452,12 +452,14 @@ void game_gmap_154b9a0(char* a1)
     char* v294;
     __int64 v295;
   } v293_;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     char* v296;
     char* v297;
     char* v298;
     char gap184_[8];
     char** v299;
+    char gap40_[160];
   } v296_;
 
   if (*(_DWORD*)(*(_QWORD*)GameData_212d750 + 152LL) != 0 ||
@@ -1552,7 +1554,7 @@ LABEL_266:
                         v204) {
                   v261 = TroopMgr_1345b40();
                   if (*(_QWORD*)(v261 + 32) != *(_QWORD*)(v261 + 24) ||
-                      TroopMgr_1346380() == (unsigned int*)v204) {
+                      TroopMgr_1346380(v261) == (unsigned int*)v204) {
                     GameRoutine_1530850();
                     *(_DWORD*)(*(_QWORD*)v1 + 152LL) = 4;
                     v223 = a1;

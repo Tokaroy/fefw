@@ -47,7 +47,7 @@ __int64 game_HashString(__int64 result);
 __int64 game_ProcInst_Register(__int64);
 __int64 game_UnitItemList_Sort(__int64, unsigned int, int);
 __int64 game_Unit_EquipItem_6d8f40(__int64, unsigned int);
-__int64 game_Unit_GetParam(__int64);
+__int64 game_Unit_GetParam(_QWORD, _QWORD, _QWORD);
 __int64 game_map_768a20(__int64, __int64, __int64, _BYTE*, unsigned __int8,
                         char*, __int64);
 __int64 game_map_790ba0(__int64);
@@ -730,12 +730,14 @@ void game_map_78a0a0(__int64 a1)
   float32x4_t v332;
   float32x4_t v333;
   float32x4_t v334;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int128 v335;
     float* v336;
     float v337;
     char gap188_[4];
     float32x4_t v338;
+    char gap48_[152];
   } v335_;
   float32x4_t v339[10];
 
@@ -3186,7 +3188,8 @@ __int64 game_map_79d560(__int64 a1)
       v6 = *(__int16*)(v4 + 492);
       LOBYTE(v193) = 0;
       *(_DWORD*)(a1 + 96) = v6;
-      *(_DWORD*)(a1 + 100) = game_Unit_GetParam(v4);
+      *(_DWORD*)(a1 + 100) =
+          game_Unit_GetParam(v4, (_QWORD) & (unsigned char){0}, 1);
       v7 = *(_QWORD*)(a1 + 64);
       *(_DWORD*)(a1 + 108) = *(unsigned __int8*)(v4 + 499);
       if (v7 != 0) {
