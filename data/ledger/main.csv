@@ -18955,7 +18955,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 6b7ea0,88,verified,src/game/singleton/singletons.cpp,_ZN4game9SingletonINS_14MapTerrainFileELb0EED0Ev
 6b7f00,652,verified,src/game/unplaced.c,game_6b7f00
 6b81a0,556,verified,src/game/dispos_file.c,DisposFile_6b81a0
-6b83e0,920,verified,src/game/unplaced_26.c,game_6b83e0
+6b83e0,956,verified,src/game/unplaced_26.c,game_6b83e0
 6b87d0,432,verified,src/game/templates/vector.cpp,_ZNSt3__16vectorIN4game16UnrecoveredValueILj0ELm24ELm8EEENS_9allocatorIS3_EEE8__appendEm
 6b8990,644,verified,src/game/templates/unplaced_13.c,game_templates_6b8990
 6b8c20,364,verified,src/game/unplaced.c,game_6b8c20
@@ -43929,7 +43929,7 @@ e6c100,224,verified,src/game/cmdbtl/anonymous/proc_cmd_btl_seq_battle.c,ProcCmdB
 e6c1e0,36,verified,src/game/cmdbtl/anonymous/proc_cmd_btl_seq_battle.c,ProcCmdBtlSeqBattle_Unknown19
 e6c210,28,verified,src/game/cmdbtl/anonymous/proc_cmd_btl_seq_battle.c,ProcCmdBtlSeqBattle_Unknown20
 e6c230,4,verified,src/game/game_trivial.cpp,_Z15GameStub_e6c230v
-e6c240,424,verified,src/game/unplaced_26.c,game_e6c240
+e6c240,440,verified,src/game/unplaced_26.c,game_e6c240
 e6c400,8,verified,src/game/game_trivial.cpp,_Z15GameStub_e6c400v
 e6c410,224,verified,src/game/cmdbtl/anonymous/proc_cmd_btl_seq_battle.c,ProcCmdBtlSeqBattle_Destructor_e6c410
 e6c4f0,8,verified,src/game/game_trivial.cpp,_Z15GameStub_e6c4f0m

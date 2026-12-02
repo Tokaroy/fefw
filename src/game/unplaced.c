@@ -28,8 +28,7 @@ __attribute__((swiftcall)) void snd_a307a0(PSEUDO_X8, _QWORD, _QWORD, _QWORD,
 __attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, _QWORD, _QWORD,
                                                _QWORD, _QWORD, _QWORD, _QWORD,
                                                double, float);
-__int64* GameRoutine_6b87d0(__int64* result, unsigned __int64, __int64, __int64,
-                            __int64, __int64);
+__int64* GameRoutine_6b87d0(__int64* result, unsigned __int64);
 __int64* GameRoutine_6d36d0_alt1(_QWORD*) __asm__("GameRoutine_6d36d0");
 __int64* GameRoutine_8573a0(__int64* result, __int64*, __int64*, __int64*);
 __int64* SpineModel_64dde0(__int64*, __int64, unsigned __int64);

@@ -483,8 +483,7 @@ __attribute__((swiftcall)) void HubDisposFileReader_c98880(PSEUDO_X8, _QWORD*);
 __attribute__((swiftcall)) void
 gfx_shader_Archive_CreateShader(PSEUDO_X8, __int64*, __int64, unsigned __int64,
                                 __int64, unsigned __int64);
-__int64* GameRoutine_6b87d0(__int64* result, unsigned __int64, __int64, __int64,
-                            __int64, __int64);
+__int64* GameRoutine_6b87d0(__int64* result, unsigned __int64);
 __int64* GameRoutine_adf390(__int64* result, __int64, __int64,
                             unsigned __int64);
 __int64* GameRoutine_adf520(__int64* result, __int64, __int64,
@@ -2984,8 +2983,7 @@ LABEL_20:
       }
     }
     else {
-      result =
-          GameRoutine_6b87d0(*(__int64**)(a2 + 24), v24 - v25, a3, a4, a5, a6),
+      result = GameRoutine_6b87d0(*(__int64**)(a2 + 24), v24 - v25),
       v14 = COERCE_AS(__typeof__(v14),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     }
@@ -6594,7 +6592,8 @@ LABEL_63:
                   v94 = COERCE_AS(__typeof__(v94),
                                   PSEUDO_REGISTER(__n128, "v0", "=w"));
               if (v160_.v163 != -1) {
-                ((void (*)(_BYTE*, int*))GameData_1fdc410[v160_.v163])(
+                ((void (*)(_BYTE*,
+                           int*))GameData_1fdc410[(unsigned int)v160_.v163])(
                     v160_.v164, v160_.v161),
                     v94 = COERCE_AS(__typeof__(v94),
                                     PSEUDO_REGISTER(__n128, "v0", "=w"));
