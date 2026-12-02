@@ -1,5 +1,7 @@
 #include "decomp/pseudo_helpers.h"
 
+#include "decomp/pseudo_float.h"
+
 #pragma GCC visibility push(hidden)
 
 __n128 std___1___shared_weak_count___release_weak(_QWORD);
@@ -103,8 +105,9 @@ float ActionCoGuard_Unknown5(__int64 a1)
         v35 = *(_QWORD*)(v2 + 808);
         *(_DWORD*)(v2 + 844) = *(_DWORD*)(v35 + 48);
         v36 = *(_DWORD*)(v35 + 52);
-        *(float*)(v2 + 852) = v25 - (float)(v10 * 0x1.3880000000000p+13);
-        *(float*)(v2 + 856) = v26 - (float)(v9 * 0x1.3880000000000p+13);
+        *(float*)(v2 + 852) =
+            v25 - PSEUDO_ROUNDED(v10 * 0x1.3880000000000p+13f);
+        *(float*)(v2 + 856) = v26 - PSEUDO_ROUNDED(v9 * 0x1.3880000000000p+13f);
         *(_QWORD*)(v2 + 860) = 0x3F00000000000000LL;
         *(_DWORD*)(v2 + 848) = v36;
       }

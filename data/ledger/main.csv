@@ -52929,7 +52929,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 110a6c0,8,verified,src/game/game_trivial.cpp,_Z16GameStub_110a6c0v
 110a6d0,140,verified,src/game/unnamed/b016_0.c,GameHr_110a6d0
 110a760,492,verified,src/game/combat/action_wait_co_guard.c,ActionWaitCoGuard_Unknown7
-110a950,656,disputed,src/game/combat/action_co_guard.c,ActionCoGuard_Unknown5
+110a950,656,verified,src/game/combat/action_co_guard.c,ActionCoGuard_Unknown5
 110ac10,868,verified,src/game/combat/unplaced_8.c,game_combat_110ac10
 110afc0,12,verified,src/game/game_trivial.cpp,_Z16GameStub_110afc0v
 110afd0,44,verified,src/memory/new_delete.cpp,deleting destructor at 0x110afd0
