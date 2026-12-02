@@ -1,7 +1,9 @@
 #include "decomp/pseudo_helpers.h"
+#include "msg/tag_selector.h"
 
 #pragma GCC visibility push(hidden)
 
+extern __int64 (*GameData_210fe18[])();
 struct PseudoSret {
   _QWORD words[3];
 };
@@ -155,8 +157,8 @@ __int64 std___1___shared_weak_count_lock_alt1(__int64) __asm__(
     "std___1___shared_weak_count_lock");
 __int64 ui_LayoutAccessor_FindTextBox_alt1(__int64*, __int64) __asm__(
     "ui_LayoutAccessor_FindTextBox");
-char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 void GameHr_1679140(__int64);
 void GameRoutine_156c5d0_alt1(__int64, __int64,
                               char) __asm__("GameRoutine_156c5d0");
@@ -532,7 +534,7 @@ __int64 GmapSpotList_167bd90(__int64* a1)
   v16_.v34 = 8;
   v16_.v20 = -65529;
   v16_.v21 = -65528;
-  v7 = GameRoutine_a4dbe0_alt1(v6, v3, 0);
+  v7 = GameRoutine_a4dbe0_alt1(v6, v3, 0, &v16_.v16);
   if (v7 != nullptr) {
     v8 = (__int64)v7;
     v9 = ui_LayoutAccessor_FindTextBox_alt1(a1 + 106, (__int64)"T_Title");
@@ -597,24 +599,27 @@ __int64 GmapSpotList_167bf80(_QWORD* a1)
   }
   do {
     while (1) {
-      v5 = *v3;
-      if (*v3 != -1 && game_gameui_MenuAnimator_instance_ != 0) {
+      // The original reads every element even with no animator.
+      v5 = *(volatile __int64*)v3;
+      if (v5 != -1 && game_gameui_MenuAnimator_instance_ != 0) {
         break;
       }
       if (++v3 == v4) {
         goto LABEL_43;
       }
     }
-    v15 = v5 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 272) ||
-          v5 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 504) ||
-          v5 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 736) ||
-          v5 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 968) ||
-          v5 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 1200) ||
-          v5 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 1432) ||
-          v5 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 1664) ||
-          v5 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 1896) ||
-          v5 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 2128) ||
-          v5 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 2360);
+    // The original loads every slot before it compares, so no read is
+    // skipped.
+    v15 = (v5 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 272)) |
+          (v5 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 504)) |
+          (v5 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 736)) |
+          (v5 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 968)) |
+          (v5 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 1200)) |
+          (v5 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 1432)) |
+          (v5 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 1664)) |
+          (v5 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 1896)) |
+          (v5 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 2128)) |
+          (v5 == *(_QWORD*)(game_gameui_MenuAnimator_instance_ + 2360));
     v16 = v15;
     if (v15) {
       break;
@@ -1420,10 +1425,14 @@ __int64 game_gmap_GmapSpotList_ZRCall(__int64 a1)
   __int64 result;
   __int64 v3;
   __int64 v4;
-  _QWORD v5[4];
-  _QWORD* v6;
-  _QWORD v7[4];
-  _QWORD* v8;
+  struct {
+    _QWORD v5[4];
+    _QWORD* v6;
+  } v5_;
+  struct {
+    _QWORD v7[4];
+    _QWORD* v8;
+  } v7_;
 
   if (*(_BYTE*)(a1 + 1176) != 1) {
     if (GameData_21f3d10 == 0 || *(_BYTE*)(GameData_21f3d10 + 9) != 1 ||
@@ -1431,32 +1440,32 @@ __int64 game_gmap_GmapSpotList_ZRCall(__int64 a1)
         (GameRoutine_16962f0(a1) & 1) == 0) {
       return 0;
     }
-    v5[0] = GameData_2080258;
-    v6 = v5;
-    v8 = v7;
-    v7[0] = GameData_2080258;
-    GameRoutine_654050(v7, a1 + 288);
-    if (v8 == v7) {
+    v5_.v5[0] = GameData_2080258;
+    v5_.v6 = v5_.v5;
+    v7_.v8 = v7_.v7;
+    v7_.v7[0] = GameData_2080258;
+    GameRoutine_654050(v7_.v7, a1 + 288);
+    if (v7_.v8 == v7_.v7) {
       v3 = 32;
     }
     else {
-      if (v8 == nullptr) {
+      if (v7_.v8 == nullptr) {
         goto LABEL_15;
       }
       v3 = 40;
     }
-    (*(void (**)(void*))(*v8 + v3))(v8);
+    (*(void (**)(void*))(*v7_.v8 + v3))(v7_.v8);
   LABEL_15:
-    if (v6 == v5) {
+    if (v5_.v6 == v5_.v5) {
       v4 = 32;
     }
     else {
-      if (v6 == nullptr) {
+      if (v5_.v6 == nullptr) {
         return 3;
       }
       v4 = 40;
     }
-    (*(void (**)(void*))(*v6 + v4))(v6);
+    (*(void (**)(void*))(*v5_.v6 + v4))(v5_.v6);
     return 3;
   }
   result = *(_QWORD*)(a1 + 336);
@@ -1654,8 +1663,7 @@ __int64 GmapSpotList_167d2e0(int* a1, int a2, char a3)
   } v13_;
   __int64 v15;
 
-  v4 = COERCE_AS(__typeof__(v4),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+  v4 = COERCE_AS(__typeof__(v4), (unsigned long long)(a2));
   if (a1[164] < 1) {
     return 0;
   }
@@ -1729,8 +1737,10 @@ __int64 GmapSpotList_167d440(__int64 a1, __int64 a2, char a3)
   __int64* v10;
   char v11;
   __int64 v13;
-  _QWORD v14[4];
-  _QWORD* v15;
+  struct {
+    _QWORD v14[4];
+    _QWORD* v15;
+  } v14_;
   __int64 v16;
 
   if (*(int*)(a1 + 480) < 1) {
@@ -1742,10 +1752,10 @@ __int64 GmapSpotList_167d440(__int64 a1, __int64 a2, char a3)
   v4 = a1 - 176;
   game_menu_BasicMenu_Unknown16de4d0(v4);
   v6 = (*(__int64 (**)(__int64))(*(_QWORD*)v4 + 1128LL))(v4);
-  v7 = v14;
-  v14[0] = GameData_20802d8;
-  v14[1] = v4;
-  v15 = v14;
+  v7 = v14_.v14;
+  v14_.v14[0] = GameData_20802d8;
+  v14_.v14[1] = v4;
+  v14_.v15 = v14_.v14;
   v8 = GameData_225e7a0;
   if (GameData_225e7a0 == 0) {
     goto LABEL_16;
@@ -1754,7 +1764,7 @@ __int64 GmapSpotList_167d440(__int64 a1, __int64 a2, char a3)
   v10 = *(__int64**)(GameData_225e7a0 + 200);
   *(_BYTE*)(GameData_225e7a0 + 224) = v6 != 1;
   if (v9 == v10) {
-    v7 = v14;
+    v7 = v14_.v14;
   LABEL_16:
     v13 = 32;
     goto LABEL_17;
@@ -1762,10 +1772,11 @@ __int64 GmapSpotList_167d440(__int64 a1, __int64 a2, char a3)
   do {
     if (*(_BYTE*)(v8 + 224) == 1) {
       v16 = *v9;
-      if (v15 == nullptr) {
+      if (v14_.v15 == nullptr) {
         GameRoutine_60a310(0, v5);
       }
-      v11 = (*(__int64 (**)(_QWORD*, __int64*))(*v15 + 48LL))(v15, &v16);
+      v11 = (*(__int64 (**)(_QWORD*, __int64*))(*v14_.v15 + 48LL))(v14_.v15,
+                                                                   &v16);
     }
     else {
       v11 = *(_QWORD*)(v8 + 352) == *v9;
@@ -1773,11 +1784,11 @@ __int64 GmapSpotList_167d440(__int64 a1, __int64 a2, char a3)
     *((_BYTE*)v9 + 36) = v11 & 1;
     v9 += 12;
   } while (v9 != v10);
-  v7 = v15;
-  if (v15 == v14) {
+  v7 = v14_.v15;
+  if (v14_.v15 == v14_.v14) {
     goto LABEL_16;
   }
-  if (v15 != nullptr) {
+  if (v14_.v15 != nullptr) {
     v13 = 40;
   LABEL_17:
     (*(void (**)(_QWORD*, __int64))(*v7 + v13))(v7, v5);

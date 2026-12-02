@@ -71983,7 +71983,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 167c070,68,verified,src/game/gmap/gmap_spot_list.cpp,_ZN4game4gmap12GmapSpotList9Unknown93Ev
 167c0c0,464,verified,src/game/gmap/gmap_spot_list.c,GmapSpotList_Unknown145
 167c2c0,988,verified,src/game/gmap/gmap_spot_list.c,GmapSpotList_167c2c0
-167c6c0,1256,verified,src/game/gmap/gmap_spot_list.c,GmapSpotList_167c6c0
+167c6c0,1264,verified,src/game/gmap/gmap_spot_list.c,GmapSpotList_167c6c0
 167cc80,64,verified,src/game/gmap/gmap_spot_list.cpp,_ZN4game4gmap12GmapSpotList10Unknown107Ev
 167ccc0,152,verified,src/game/gmap/gmap_spot_list.c,GmapSpotList_Unknown100
 167cd60,196,verified,src/game/gmap/gmap_spot_list.c,game_gmap_GmapSpotList_BCall
@@ -72071,7 +72071,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 167e820,520,verified,src/game/gmap/gmap_spot_list.c,GmapSpotList_167e820
 167ea80,588,verified,src/game/gmap/gmap_spot_list.c,GmapSpotList_167ea80
 167ece0,528,verified,src/game/gmap/gmap_spot_list.c,GmapSpotList_167ece0
-167ef20,1068,verified,src/game/gmap/gmap_spot_list.c,GmapSpotList_167ef20
+167ef20,1116,verified,src/game/gmap/gmap_spot_list.c,GmapSpotList_167ef20
 167f410,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::gmap::GmapSpotList::SortAndFilter()::$_0, bool (game::menu::BasicMenuItem*)>::deleting destructor"
 167f440,80,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::gmap::GmapSpotList::SortAndFilter()::$_0, bool (game::menu::BasicMenuItem*)>::__clone()"
 167f490,24,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::gmap::GmapSpotList::SortAndFilter()::$_0, bool (game::menu::BasicMenuItem*)>::__clone(__base*)"
