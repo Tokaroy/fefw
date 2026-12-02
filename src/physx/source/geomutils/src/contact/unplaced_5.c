@@ -385,7 +385,7 @@ __int64 physx_source_geomutils_src_contact_471fa0(__int64 result, float a2,
               (float)((float)(v80 - a4) * v69);
         v76 = v72;
       }
-      if (v81 > v75) {
+      if (!(v81 <= v75)) {
         break;
       }
       v71 = v72;
@@ -431,7 +431,7 @@ __int64 physx_source_geomutils_src_contact_471fa0(__int64 result, float a2,
             (float)((float)(v59 - a4) * v69);
       v76 = v77 + 1;
     }
-    if (v75 > v81) {
+    if (!(v75 <= v81)) {
       goto LABEL_29;
     }
     v71 = v77 + 1;
@@ -491,7 +491,7 @@ LABEL_43:
         (float)((float)(PSEUDO_UNFUSED((float)(a3 - v94) * (float)(a3 - v94))) +
                 (float)((float)(a2 - v95) * (float)(a2 - v95))) +
         (float)((float)(a4 - v96) * (float)(a4 - v96));
-    if (v97 >= 0x1.fffffe0000000p+127f) {
+    if (!(v97 < 0x1.fffffe0000000p+127f)) {
       v97 = 0x1.fffffe0000000p+127f;
     }
     v98 = (float)((float)(PSEUDO_UNFUSED((float)(v37 - v94) *
@@ -499,7 +499,7 @@ LABEL_43:
                   (float)((float)(v16 - v95) * (float)(v16 - v95))) +
           (float)((float)(v36 - v96) * (float)(v36 - v96));
     v99 = v98;
-    if (v98 >= v97) {
+    if (!(v98 < v97)) {
       v99 = v97;
     }
     v100 = v98 < v97;
@@ -511,7 +511,7 @@ LABEL_43:
                                           (float)(v85 - v94))) +
                    (float)((float)(v84 - v95) * (float)(v84 - v95))) +
            (float)((float)(v86 - v96) * (float)(v86 - v96));
-    if (v101 >= v99) {
+    if (!(v101 < v99)) {
       v103 = v99;
     }
     else {
