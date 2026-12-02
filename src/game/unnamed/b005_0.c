@@ -732,10 +732,10 @@ void GameHr_6d5120(__int64 result, int a2, __int64 a3)
   struct {
     unsigned __int64 v153;
     __int64 v154;
+    __int64 v155;
+    __int64 v156;
+    int v157;
   } j_;
-  __int64 v155;
-  __int64 v156;
-  int v157;
   struct {
     __int64 v158;
     __int64 v159;
@@ -784,9 +784,9 @@ void GameHr_6d5120(__int64 result, int a2, __int64 a3)
   v158_.v162 = 0;
   j_.v153 = 0;
   j_.v154 = 0;
-  v155 = 0;
-  v156 = 0;
-  v157 = 0;
+  j_.v155 = 0;
+  j_.v156 = 0;
+  j_.v157 = 0;
   v7 = fw_memory_HeapManager_Allocate(*(_QWORD*)fw_memory_g_heap_manager_ptr,
                                       36, 16, 0);
   v8 = *(_QWORD*)(result + 392);
@@ -1190,8 +1190,8 @@ void GameHr_6d5120(__int64 result, int a2, __int64 a3)
   v113 = j_.v154;
   v112 = HIDWORD(j_.v154);
   v114 = 1374389535LL * SHIDWORD(v158_.v158);
-  v116 = v155;
-  v115 = HIDWORD(v155);
+  v116 = j_.v155;
+  v115 = HIDWORD(j_.v155);
   v117 = (int)v158_.v158 / 100 + j_.v153;
   if ((int)(v117 + *(__int16*)(result + 468)) <= -255) {
     v118 = -255;
@@ -1244,9 +1244,9 @@ void GameHr_6d5120(__int64 result, int a2, __int64 a3)
     LOWORD(v128) = 255;
   }
   *(_WORD*)(result + 476) = v128;
-  LODWORD(v155) = v127;
-  HIDWORD(v155) = v126 / 100 + v115;
-  v129 = HIDWORD(v155) + *(__int16*)(result + 478);
+  LODWORD(j_.v155) = v127;
+  HIDWORD(j_.v155) = v126 / 100 + v115;
+  v129 = HIDWORD(j_.v155) + *(__int16*)(result + 478);
   if (v129 <= -255) {
     v129 = -255;
   }
@@ -1255,8 +1255,8 @@ void GameHr_6d5120(__int64 result, int a2, __int64 a3)
   }
   *(_WORD*)(result + 478) = v129;
   v130 = 1374389535LL * SHIDWORD(v158_.v161);
-  v131 = HIDWORD(v156);
-  v132 = (int)v158_.v161 / 100 + v156;
+  v131 = HIDWORD(j_.v156);
+  v132 = (int)v158_.v161 / 100 + j_.v156;
   v133 = v132 + *(__int16*)(result + 480);
   if (v133 <= -255) {
     v133 = -255;
@@ -1265,9 +1265,9 @@ void GameHr_6d5120(__int64 result, int a2, __int64 a3)
     LOWORD(v133) = 255;
   }
   *(_WORD*)(result + 480) = v133;
-  LODWORD(v156) = v132;
-  HIDWORD(v156) = v131 + (v130 >> 63) + (SHIDWORD(v130) >> 5);
-  v134 = HIDWORD(v156) + *(__int16*)(result + 482);
+  LODWORD(j_.v156) = v132;
+  HIDWORD(j_.v156) = v131 + (v130 >> 63) + (SHIDWORD(v130) >> 5);
+  v134 = HIDWORD(j_.v156) + *(__int16*)(result + 482);
   if (v134 <= -255) {
     v134 = -255;
   }
@@ -1276,9 +1276,9 @@ void GameHr_6d5120(__int64 result, int a2, __int64 a3)
   }
   *(_WORD*)(result + 482) = v134;
   v135 = *(__int16*)(result + 484);
-  v157 += v158_.v162 / 100;
-  v136 = v157 + v135;
-  if (v157 + v135 <= -255) {
+  j_.v157 += v158_.v162 / 100;
+  v136 = j_.v157 + v135;
+  if (j_.v157 + v135 <= -255) {
     v136 = -255;
   }
   if (v136 >= 255) {
