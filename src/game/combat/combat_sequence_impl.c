@@ -155,7 +155,7 @@ __int64 CombatSequenceImpl_10d4560(__int64 result, int* a2, float a3,
     }
     else {
       v8 = result;
-      *(float*)&a4 = (float)a2[3 * a2[3] + 26] / (float)a2[3 * a2[3] + 24];
+      *(float*)&a4 = (float)a2[3LL * a2[3] + 26] / (float)a2[3LL * a2[3] + 24];
       if ((v4 & 0x44) != 0) {
         *(float*)&a4 = *(float*)&a4 + 0x1.3333340000000p-2f;
       }

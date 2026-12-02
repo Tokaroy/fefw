@@ -381,7 +381,7 @@ bool GameHr_fb4d30(unsigned __int64 a1);
 __int64 GameHr_fb4f20();
 __int64 GameHr_fb58f0();
 __int64 GameHr_fb71a0(unsigned int* a1);
-__int64* GameHr_fbb8a0(unsigned int a1, unsigned int a2, __int64 a3);
+unsigned __int128 GameHr_fbb8a0(unsigned int a1, unsigned int a2, __int64 a3);
 unsigned __int64 GameHr_fbe5d0(unsigned __int64 result);
 __int64 GameHr_ffd760(int a1, __int64 a2, __int64 a3, char a4);
 void GameHr_1033840(__int64 a1);
@@ -1944,10 +1944,13 @@ __int64 GameHr_fb71a0(unsigned int* a1)
   }
 }
 
-__int64* GameHr_fbb8a0(unsigned int a1, unsigned int a2, __int64 a3)
+unsigned __int128 GameHr_fbb8a0(unsigned int a1, unsigned int a2, __int64 a3)
 {
 
 #pragma clang fp contract(off)
+  __int64 v49;
+  int v50;
+  int v51;
   int v3;
   __int64* v4;
   __int64 v5;
@@ -2038,7 +2041,14 @@ __int64* GameHr_fbb8a0(unsigned int a1, unsigned int a2, __int64 a3)
       LOBYTE(a1) = v9;
       if (v12 > 0x0.0p+0f) {
         if (v10 != 0) {
-          return (__int64*)v7;
+          // The relation between the two forces, 9 when this one has none.
+          v49 = *(_QWORD*)(v6 - 1784);
+          v50 = v49 != 0 ? *(unsigned __int8*)(v49 + 16) : 9;
+          v51 = *(unsigned __int8*)(*(_QWORD*)(v10 + 440) + 16);
+          if (v51 == v50 || (v51 == 0 && v50 == 3) || (v50 == 0 && v51 == 3)) {
+            return (unsigned __int64)v7 | (unsigned __int128)1 << 64;
+          }
+          return (unsigned __int64)v7 | (unsigned __int128)2 << 64;
         }
         v40_.v42 = 0;
       LABEL_37:
@@ -2092,9 +2102,9 @@ __int64* GameHr_fbb8a0(unsigned int a1, unsigned int a2, __int64 a3)
                           __typeof__(v34),
                           PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
                   if ((v36 & 1) != 0) {
-                    return v25;
+                    return (unsigned __int64)v25 | (unsigned __int128)1 << 64;
                   }
-                  return (__int64*)v7;
+                  return (unsigned __int64)v7;
                 }
                 if (v38_.v39 != nullptr) {
                   v35 = 40;
@@ -2102,13 +2112,13 @@ __int64* GameHr_fbb8a0(unsigned int a1, unsigned int a2, __int64 a3)
                   goto LABEL_55;
                 }
                 if ((v34 & 1) != 0) {
-                  return v25;
+                  return (unsigned __int64)v25 | (unsigned __int128)1 << 64;
                 }
               }
             }
           }
         }
-        return (__int64*)v7;
+        return (unsigned __int64)v7;
       }
     }
   }
@@ -2208,7 +2218,7 @@ LABEL_35:
     v7 = 0;
     goto LABEL_37;
   }
-  return v25;
+  return (unsigned __int128)3 << 64;
 }
 
 unsigned __int64 GameHr_fbe5d0(unsigned __int64 result)

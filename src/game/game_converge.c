@@ -2626,6 +2626,7 @@ _QWORD* game_GameConverge_Impl_CommonInfo_Merge(__int64 a1, char a2, int a3)
   __int64 v14;
   __int64 v15;
   __int64 v16;
+  __int64 v17;
   __int64 v18;
   unsigned __int64 v19;
   int v20;
@@ -2654,10 +2655,12 @@ _QWORD* game_GameConverge_Impl_CommonInfo_Merge(__int64 a1, char a2, int a3)
   v12 = game_GameModeData_instance_;
   v13 = *(_QWORD*)(game_GameModeData_instance_ + 160);
   if (v13 != 0) {
+    // The original reads both ranges before it tests either.
+    v17 = *(volatile __int64*)(v13 + 16) - *(volatile __int64*)(v13 + 8);
     v14 = *(_QWORD*)(a1 + 176);
     v16 = *(_QWORD*)(v14 + 8);
     v15 = *(_QWORD*)(v14 + 16);
-    if (v15 != v16 && v15 - v16 == *(_QWORD*)(v13 + 16) - *(_QWORD*)(v13 + 8)) {
+    if (v15 != v16 && v15 - v16 == v17) {
       v18 = 4;
       v19 = 0;
       do {
