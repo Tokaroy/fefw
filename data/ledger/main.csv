@@ -25500,7 +25500,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 896550,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::(anonymous namespace)::TimelineSync::Build()::'lambda'(game::TimelineData const*), void (game::TimelineData const*)>::target_type()"
 896560,896,verified,src/game/unnamed/b007_0.c,GameHr_896560
 896900,872,verified,src/game/unnamed/b007_0.c,GameHr_896900
-896cc0,1372,verified,src/game/unnamed/b007_0.c,GameHr_896cc0
+896cc0,1376,verified,src/game/unnamed/b007_0.c,GameHr_896cc0
 897260,360,verified,src/game/templates/algorithm.cpp,_ZNSt3__16rotateB8nn210108IPPN4game11UnrecoveredILj8EEEEET_S6_S6_S6_
 8973e0,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::(anonymous namespace)::TimelineMerge::Build()::'lambda'(game::TimelineData const*), void (game::TimelineData const*)>::deleting destructor"
 897410,76,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::(anonymous namespace)::TimelineMerge::Build()::'lambda'(game::TimelineData const*), void (game::TimelineData const*)>::__clone()"
@@ -48983,7 +48983,7 @@ feb9e0,472,verified,src/game/unnamed/b014_1.c,GameHr_feb9e0
 febbc0,4,verified,src/memory/new_delete.cpp,complete destructor at 0xfebbc0
 febbd0,44,verified,src/memory/new_delete.cpp,deleting destructor at 0xfebbd0
 febc00,564,verified,src/game/graphics/object_transparent_module_base.c,ObjectTransparentModuleBase_febc00
-febe40,332,verified,src/game/graphics/object_transparent_module_base.c,ObjectTransparentModuleBase_febe40
+febe40,336,verified,src/game/graphics/object_transparent_module_base.c,ObjectTransparentModuleBase_febe40
 febf90,8,verified,src/game/game_trivial.cpp,_Z15GameStub_febf90mf
 febfa0,12,verified,src/game/game_trivial.cpp,_Z15GameStub_febfa0v
 febfc0,424,verified,src/game/unplaced_4.c,game_febfc0
