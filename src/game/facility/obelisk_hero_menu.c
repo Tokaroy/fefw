@@ -1,4 +1,5 @@
 #include "decomp/pseudo_helpers.h"
+#include "msg/tag_selector.h"
 
 #pragma GCC visibility push(hidden)
 
@@ -76,7 +77,7 @@ __int64 game_GameVariableTable_Find_alt1(_QWORD*, unsigned __int64*) __asm__(
     "game_GameVariableTable_Find");
 __int64 game_HashString_alt1(__int64 result) __asm__("game_HashString");
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
-char* GameRoutine_a4dbe0(__int64, _BYTE*, char);
+char* GameRoutine_a4dbe0(__int64, _BYTE*, char, void*);
 char* game_util_Format_alt1(const char*, ...) __asm__("game_util_Format");
 extern __int64* GameData_212e008[9];
 extern __int64* GameData_212e348;
@@ -130,8 +131,8 @@ ui_LayoutAccessor_FindPane_alt1(__int64*,
 __int64 ui_LayoutAccessor_SetPaneVisible_alt1(
     __int64 result, __int64, char) __asm__("ui_LayoutAccessor_SetPaneVisible");
 char* GameHr_67ed20(_QWORD*);
-char* GameRoutine_a4dbe0_alt1(__int64, const char*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, const char*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 char* LayoutAccessor_1562060(char* result, __int64, const char*);
 extern _QWORD GameData_20767d8[10];
 extern __int64 (*GameData_20771e0[])();
@@ -181,9 +182,11 @@ __int64 ObeliskHeroMenu_1661a90(__int64 a1)
     __int64 v12;
     __int64 v13;
   } v12_;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v14;
     __int64 v15;
+    char gap16_[184];
   } v14_;
   unsigned int v16;
 
@@ -270,9 +273,11 @@ __int64 ObeliskHeroMenu_1661ca0(_QWORD* a1)
   __int64 v7;
   __int64 v8;
   __int64 result;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     _DWORD* v10;
     __int64 v11;
+    char gap16_[184];
   } v10_;
   unsigned int v12;
 
@@ -479,7 +484,7 @@ void ObeliskHeroMenu_1661f60(__int64 a1)
         v21_.v39 = 8;
         v21_.v25 = -65529;
         v21_.v26 = -65528;
-        v14 = GameRoutine_a4dbe0(v13, v12, 0);
+        v14 = GameRoutine_a4dbe0(v13, v12, 0, &v21_.v21);
         if (v14 != nullptr) {
           v15 = (__int64)v14;
           v16 = ui_LayoutAccessor_FindTextBox((__int64*)(a1 + 848),
@@ -1526,7 +1531,7 @@ LABEL_10:
               v90_.v93 = (int*)0xFFFF0006FFFF0005LL;
               v90_.v107 = 8;
               v90_.v94 = (__int64*)0xFFFF0008FFFF0007LL;
-              v57 = GameRoutine_a4dbe0_alt1(v56, v51, 0);
+              v57 = GameRoutine_a4dbe0_alt1(v56, v51, 0, &v90_.v90);
             }
             else {
               v57 = *msg_MessageManager_empty_text__ptr;
@@ -1557,8 +1562,8 @@ LABEL_10:
             v90_.v93 = (int*)0xFFFF0006FFFF0005LL;
             v90_.v107 = 8;
             v90_.v94 = (__int64*)0xFFFF0008FFFF0007LL;
-            v76 =
-                GameRoutine_a4dbe0_alt1(v75, "MID_HeroMenu_UnOpen_Message", 0);
+            v76 = GameRoutine_a4dbe0_alt1(v75, "MID_HeroMenu_UnOpen_Message", 0,
+                                          &v90_.v90);
             if (v76 != nullptr) {
               v77 = (__int64)v76;
               v78 = ui_LayoutAccessor_FindTextBox((__int64*)(a1 + 848),
@@ -1652,8 +1657,7 @@ game_facility_ObeliskHeroMenu_UpdatePage_lambda0_Invoke(__int64 result,
   char* v13;
   __int64 v14;
   __int64 v15;
-  _QWORD v16[2];
-  char* v17;
+  _QWORD v16[3];
 
   v3 = **(_DWORD**)(result + 24);
   if (v3 > 4) {
@@ -1681,7 +1685,7 @@ game_facility_ObeliskHeroMenu_UpdatePage_lambda0_Invoke(__int64 result,
     v10 = (char*)fw_memory_HeapManager_Allocate(
         *(_QWORD*)fw_memory_g_heap_manager_ptr, v11, 16, 0);
     v16[1] = v9;
-    v17 = v10;
+    v16[2] = (_QWORD)(v10);
     v16[0] = v11 | 1;
   }
   else {
@@ -1695,14 +1699,14 @@ game_facility_ObeliskHeroMenu_UpdatePage_lambda0_Invoke(__int64 result,
 LABEL_12:
   v10[v9] = 0;
   if ((v16[0] & 1) != 0) {
-    v12 = v17;
+    v12 = ((char*)v16[2]);
   }
   else {
     v12 = (char*)v16 + 1;
   }
   ui_LayoutAccessor_SetPaneVisible(v5 + 848, v12, 1);
   if ((v16[0] & 1) != 0) {
-    v13 = v17;
+    v13 = ((char*)v16[2]);
   }
   else {
     v13 = (char*)v16 + 1;
@@ -1713,13 +1717,13 @@ LABEL_12:
   }
   result = GameRoutine_1841190(v14, (unsigned int)v4);
   ++**(_DWORD**)(v6 + 24);
-  if ((v16[0] & 1) != 0 && v17 != nullptr) {
+  if ((v16[0] & 1) != 0 && ((char*)v16[2]) != nullptr) {
     v15 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v15 = 56;
     }
     return nn_mem_StandardAllocator_Free(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v15, v17);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v15, ((char*)v16[2]));
   }
   return result;
 }
