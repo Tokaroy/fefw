@@ -9302,7 +9302,8 @@ void game_12db540(_QWORD* a1, __int64 a2)
     __int64** v335;
     char* v336;
     __int64* v337;
-    char gap96_[32];
+    __int64* v338;
+    char gap104_[24];
     __int64* v339;
     __int64* v340;
     __int64 v341;
@@ -9361,7 +9362,6 @@ void game_12db540(_QWORD* a1, __int64 a2)
     __int64 v380;
     __int64 v381;
   } f_;
-  __int64* v338;
   char v378[4];
 
   if (game_GameModeData_instance_ == 0 ||
@@ -10345,15 +10345,15 @@ LABEL_181:
       f_.v335 = &f_.v339;
       f_.v336 = v378;
       f_.v337 = &f_.v379;
-      v338 = (__int64*)&f_.v334;
+      f_.v338 = (__int64*)&f_.v334;
       if (*GameData_212cd58[0] != 0) {
         v209 = *(_QWORD**)(*GameData_212cd58[0] + 264);
         if (v209 != nullptr) {
           GameRoutine_12c82a0(v209, (unsigned __int8)v378[0], v331, f_.v379,
                               v202, SWORD2(f_.v379), (__int64)&f_.v334);
-          v208 = (__int64 (***)(void))v338;
-          if (v338 != (__int64*)&f_.v334) {
-            if (v338 == nullptr) {
+          v208 = (__int64 (***)(void))f_.v338;
+          if (f_.v338 != (__int64*)&f_.v334) {
+            if (f_.v338 == nullptr) {
             LABEL_215:
               v211 = *(__int64**)(*GameData_212cc40[0] + 64);
               v212 = *(__int64**)(*GameData_212cc40[0] + 72);
@@ -10579,7 +10579,7 @@ LABEL_181:
                     v290 = v287;
                     v291 = *(unsigned __int8*)(v154 - 365);
                     if ((unsigned int)(v287 - 1) >= 7) {
-                      v294 = &v338;
+                      v294 = &f_.v338;
                       v295 = 0;
                       do {
                         if (v291 <= 1) {
@@ -10757,14 +10757,14 @@ LABEL_181:
     f_.v335 = &f_.v339;
     f_.v336 = v378;
     f_.v337 = &f_.v379;
-    v338 = (__int64*)&f_.v334;
+    f_.v338 = (__int64*)&f_.v334;
     GameRoutine_12c8a30(v203, v378[0], v331, (__int16)f_.v379, v204, v205,
                         (__int64)&f_.v334);
-    if (v338 == (__int64*)&f_.v334) {
+    if (f_.v338 == (__int64*)&f_.v334) {
       v206 = 32;
     }
     else {
-      if (v338 == nullptr) {
+      if (f_.v338 == nullptr) {
       LABEL_206:
         LODWORD(f_.v335) = 0;
         LODWORD(f_.v334) = f_.v379;
@@ -10778,7 +10778,7 @@ LABEL_181:
       }
       v206 = 40;
     }
-    (*(void (**)(__int64))(*v338 + v206))((__int64)v338);
+    (*(void (**)(__int64))(*f_.v338 + v206))((__int64)f_.v338);
     goto LABEL_206;
   }
   v297 = *v324;

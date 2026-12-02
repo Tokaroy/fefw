@@ -58544,7 +58544,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 12db260,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x12db260
 12db2b0,84,verified,src/game/game_trivial_deleting.cpp,_Z16GameStub_12db2b0m
 12db310,548,verified,src/game/game_calendar.c,GameCalendar_12db310
-12db540,4240,disputed,src/game/unplaced_26.c,game_12db540
+12db540,4332,verified,src/game/unplaced_26.c,game_12db540
 12dd100,248,verified,src/game/unnamed/b017_2.c,GameHr_12dd100
 12dd260,252,verified,src/game/unnamed/b017_2.c,GameHr_12dd260
 12dd380,332,verified,src/game/unnamed/b017_2.c,GameHr_12dd380
