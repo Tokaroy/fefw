@@ -12564,6 +12564,7 @@ __int64 game_AIThink_ActionMoveTreasure_lambda0_Invoke(__int64 result,
                                                        int* a4, int* a5,
                                                        int* a6)
 {
+  unsigned int v_key;
   int v6;
   int v7;
   __int64 v8;
@@ -12610,12 +12611,15 @@ __int64 game_AIThink_ActionMoveTreasure_lambda0_Invoke(__int64 result,
               v22 = 0;
             }
             v24 = **(_DWORD**)(result + 16);
-            if (v24 < v22 || (*v23 & 0x80000000) != 0 ||
-                (v24 <= v22 ? (v25 = (int)(*v23 | (**(_DWORD**)(result + 32)
-                                                   << 16)) <=
-                                    (v6 | (v7 << 16)))
-                            : (v25 = true),
-                 !v25)) {
+            v25 = v24 < v22 || (*v23 & 0x80000000) != 0;
+            if (!v25) {
+              // The original loads the second key before the compare.
+              v_key = **(_DWORD**)(result + 32);
+              __asm__ volatile("" ::"r"(v_key));
+              v25 =
+                  v24 <= v22 && (int)(*v23 | (v_key << 16)) > (v6 | (v7 << 16));
+            }
+            if (v25) {
               *v23 = v6;
               **(_DWORD**)(result + 32) = v7;
               **(_DWORD**)(result + 16) = v22;
@@ -17115,6 +17119,7 @@ __int64 game_AIThink_ActionMindTreasure_lambda0_Invoke(__int64 a1, __int64 a2,
   _DWORD* v25;
   unsigned int v26;
   bool v27;
+  unsigned int v28;
 
   v6 = *a3;
   v7 = *a4;
@@ -17149,12 +17154,15 @@ __int64 game_AIThink_ActionMindTreasure_lambda0_Invoke(__int64 a1, __int64 a2,
               v24 = 0;
             }
             v26 = **(_DWORD**)(a1 + 24);
-            if (v26 < v24 || (*v25 & 0x80000000) != 0 ||
-                (v26 <= v24
-                     ? (v27 = (int)(*v25 | (**(_DWORD**)(a1 + 40) << 16)) <=
-                              (v8 | (v10 << 16)))
-                     : (v27 = true),
-                 !v27)) {
+            v27 = v26 < v24 || (*v25 & 0x80000000) != 0;
+            if (!v27) {
+              // The original loads the second key before the compare.
+              v28 = **(_DWORD**)(a1 + 40);
+              __asm__ volatile("" ::"r"(v28));
+              v27 =
+                  v26 <= v24 && (int)(*v25 | (v28 << 16)) > (v8 | (v10 << 16));
+            }
+            if (v27) {
               *v25 = v8;
               **(_DWORD**)(a1 + 40) = v10;
               **(_DWORD**)(a1 + 48) = v6;
@@ -21905,6 +21913,7 @@ __int64 game_AIThink_EntrustMoveTreasure_lambda0_Invoke(__int64 result,
                                                         __int64 a4, int* a5,
                                                         int* a6)
 {
+  unsigned int v_key;
   int v6;
   int v7;
   __int64 v8;
@@ -21953,11 +21962,14 @@ __int64 game_AIThink_EntrustMoveTreasure_lambda0_Invoke(__int64 result,
       v14 = **(_DWORD**)(result + 8);
       __asm__ volatile("" ::"r"(v14));
     }
-    if (v14 < v12 || (*v13 & 0x80000000) != 0 ||
-        (v14 <= v12 ? (v15 = (int)(*v13 | (**(_DWORD**)(result + 24) << 16)) <=
-                             (v6 | (v7 << 16)))
-                    : (v15 = true),
-         !v15)) {
+    v15 = v14 < v12 || (*v13 & 0x80000000) != 0;
+    if (!v15) {
+      // The original loads the second key before the compare.
+      v_key = **(_DWORD**)(result + 24);
+      __asm__ volatile("" ::"r"(v_key));
+      v15 = v14 <= v12 && (int)(*v13 | (v_key << 16)) > (v6 | (v7 << 16));
+    }
+    if (v15) {
       *v13 = v6;
       **(_DWORD**)(result + 24) = v7;
       **(_DWORD**)(result + 8) = v12;

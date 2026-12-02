@@ -359,7 +359,7 @@ LABEL_18:
     a4 = v14;
     v13 = 0x1.0000000000000p+0f - v15;
   }
-  v16 = vmlaq_n_f32(v4[4], vsubq_f32(v11, v4[4]), v13);
+  v16 = vfmaq_n_f32(v4[4], vsubq_f32(v11, v4[4]), v13);
   LANES128(v4[4]).n128_u64[0] = LANES128(v16).n128_u64[0];
   v17 = v4[4];
   LANES128(v17).n128_u64[1] = LANES128(v16).n128_u32[2];
@@ -408,10 +408,8 @@ LABEL_18:
       LANES64_OF(vqtbl1_s8(v19, COERCE_AS(int8x8_t, 0xB0A090807060504LL)))
           .n64_u64[0];
   LANES128(v25).n128_u64[0] =
-      LANES64_OF(
-          vadd_f32(COERCE_AS(float32x2_t,
-                             LANES128_OF(vextq_s8(v25, v25, 8u)).n128_u64[0]),
-                   COERCE_AS(float32x2_t, LANES128(v25).n128_u64[0])))
+      LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v25)),
+                          vget_low_f32(COERCE_AS(float32x4_t, v25))))
           .n64_u64[0];
   LANES128(v19).n128_u64[0] = 0x3F8000003F800000LL;
   LANES128(v19).n128_u64[1] = 0x3F8000003F800000LL;
@@ -420,7 +418,7 @@ LABEL_18:
       LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v25).n128_u64[0]),
                            COERCE_AS(float32x2_t, LANES128(v25).n128_u64[0])))
           .n64_u64[0];
-  v26 = vmlsq_f32(v24, v21, v22);
+  v26 = vmlsq_f32(v24, v22, v21);
   LANES128(v22).n128_u64[0] = 0x3F0000003F000000LL;
   LANES128(v22).n128_u64[1] = 0x3F0000003F000000LL;
   LANES128(v25).n128_u64[1] = LANES128(v25).n128_u64[0];
@@ -492,18 +490,18 @@ LABEL_18:
           .n64_u64[0];
   v50.val[1] = *(int8x16_t*)(v18 + 32);
   LANES128(result).n128_u64[1] = LANES128(v49.val[1]).n128_u64[0];
-  v49.val[1] = vmlaq_laneq_f32(
-      vmlaq_lane_f32(
+  v49.val[1] = vfmaq_laneq_f32(
+      vfmaq_lane_f32(
           vmulq_n_f32(v51.val[0], COERCE_FLOAT(*(_OWORD*)(v18 + 16))),
           v51.val[1], *(float32x2_t*)(v18 + 16), 1),
       result, *(float32x4_t*)(v18 + 16), 2);
-  *(float32x4_t*)v18 = vmlaq_laneq_f32(
-      vmlaq_lane_f32(vmulq_n_f32(v51.val[0], COERCE_FLOAT(*(_OWORD*)v18)),
+  *(float32x4_t*)v18 = vfmaq_laneq_f32(
+      vfmaq_lane_f32(vmulq_n_f32(v51.val[0], COERCE_FLOAT(*(_OWORD*)v18)),
                      v51.val[1], *(float32x2_t*)v18, 1),
       result, *(float32x4_t*)v18, 2);
   *(int8x16_t*)(v18 + 16) = v49.val[1];
-  *(float32x4_t*)(v18 + 32) = vmlaq_laneq_f32(
-      vmlaq_lane_f32(
+  *(float32x4_t*)(v18 + 32) = vfmaq_laneq_f32(
+      vfmaq_lane_f32(
           vmulq_n_f32(v51.val[0], LANES128(v50.val[1]).n128_f32[0]), v51.val[1],
           COERCE_AS(float32x2_t, LANES128(v50.val[1]).n128_u64[0]), 1),
       result, v50.val[1], 2);

@@ -781,7 +781,12 @@ LABEL_7:
     if ((*(_BYTE*)v45 & 0x7F) != 8 ||
         (v48 = *(unsigned int**)(v45 + 1), v171_.v171 = "SplitEncryptFlags",
          v171_.v172 = 17,
-         v49 = game_6b7f00(v48, 0, v48, v48[1], (__int64*)&v171_.v171),
+         v49 = ({
+           unsigned __int128 r_ =
+               game_6b7f00_pair(v48, 0, v48, v48[1], (__int64*)&v171_.v171);
+           v50 = COERCE_AS(__typeof__(v50), (unsigned long long)(r_ >> 64));
+           (unsigned int*)(unsigned long long)r_;
+         }),
          v50 == v48[1])) {
       v51 = 0;
       v52 = 0;
@@ -1162,7 +1167,12 @@ LABEL_7:
     if ((*(_BYTE*)v148 & 0x7F) == 8 &&
         (v105 = *(unsigned int**)(v148 + 1), v171_.v171 = "Contents",
          v171_.v172 = 8,
-         v106 = game_6b7f00(v105, 0, v105, v105[1], (__int64*)&v171_.v171),
+         v106 = ({
+           unsigned __int128 r_ =
+               game_6b7f00_pair(v105, 0, v105, v105[1], (__int64*)&v171_.v171);
+           v107 = COERCE_AS(__typeof__(v107), (unsigned long long)(r_ >> 64));
+           (unsigned int*)(unsigned long long)r_;
+         }),
          v107 != v105[1])) {
       v111 = *v106;
       if (v107 >= v111) {

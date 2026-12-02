@@ -31193,7 +31193,7 @@ a4fba0,368,verified,src/game/unnamed/b008_2.c,GameHr_a4fba0
 a4fd20,992,verified,src/fs/manager.c,Manager_a4fd20
 a50100,228,verified,src/game/unnamed/e003_0.c,GameHr_a50100
 a501f0,432,verified,src/fs/unplaced_3.c,fs_a501f0
-a503b0,436,verified,src/fs/unplaced_6.c,fs_a503b0
+a503b0,376,verified,src/fs/unplaced_6.c,fs_a503b0
 a50570,432,verified,src/fs/manager.c,Manager_a50570
 a50740,520,verified,src/fs/unplaced_7.c,fs_a50740
 a50960,396,verified,src/fs/unplaced_4.c,fs_a50960
@@ -47182,7 +47182,7 @@ f630e0,376,verified,src/game/hub/ui_treasure_counter.c,UiTreasureCounter_f630e0
 f63270,208,verified,src/game/hub/ui_treasure_counter.c,UITreasureCounter_Unknown2
 f633d0,8,verified,src/game/game_trivial.cpp,_Z15GameStub_f633d0v
 f633e0,672,verified,src/game/unnamed/b013_2.c,GameHr_f633e0
-f636a0,640,verified,src/game/script/cmdbtl_demo_natives_impl.c,CmdbtlDemoNatives_f636a0
+f636a0,660,verified,src/game/script/cmdbtl_demo_natives_impl.c,CmdbtlDemoNatives_f636a0
 f63940,240,verified,src/game/script/cmdbtl_demo_natives_impl.c,CmdbtlDemoNatives_f63940
 f63a30,124,verified,src/game/script/cmdbtl_demo_natives_impl.c,CmdbtlDemoNatives_f63a30
 f63ab0,20,verified,src/game/script/cmdbtl_demo_natives_impl.c,CmdbtlDemoNatives_f63ab0
@@ -49317,7 +49317,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1008f80,136,verified,src/game/proc/unread_proc_singletons.cpp,_ZN4game21ProcJumpableSingletonINS_4menu12_GLOBAL__N_121TalkSelectGiftSeqProcENS1_17TalkSelectGiftSeq5LabelEED2Ev
 1009010,180,verified,src/game/proc/unread_proc_singletons.cpp,_ZN4game21ProcJumpableSingletonINS_4menu12_GLOBAL__N_121TalkSelectGiftSeqProcENS1_17TalkSelectGiftSeq5LabelEED0Ev
 10090d0,468,verified,src/game/unnamed/b014_1.c,GameHr_10090d0
-10092c0,736,disputed,src/game/script/cmdbtl_demo_natives_impl.c,CmdbtlDemoNatives_10092c0
+10092c0,736,verified,src/game/script/cmdbtl_demo_natives_impl.c,CmdbtlDemoNatives_10092c0
 10095c0,152,verified,src/game/script/cmdbtl_demo_natives_impl.c,CmdbtlDemoNatives_10095c0
 1009660,264,verified,src/game/script/cmdbtl_demo_natives_impl.c,CmdbtlDemoNatives_1009660
 1009770,60,verified,src/game/script/cmdbtl_demo_natives_impl.c,CmdbtlDemoNatives_1009770
@@ -49394,7 +49394,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 100cc60,1644,verified,src/game/map/info_cursor_bottom_impl.c,game_map_InfoCursorBottomImpl_CreateModel
 100d310,964,verified,src/game/map/info_cursor_bottom_impl.c,InfoCursorBottomImpl_100d310
 100d6e0,256,verified,src/game/map/info_cursor_bottom_impl.c,InfoCursorBottomImpl_100d6e0
-100d7e0,1572,disputed,src/game/map/unplaced_14.c,game_map_100d7e0
+100d7e0,1596,verified,src/game/map/unplaced_14.c,game_map_100d7e0
 100de20,392,verified,src/game/map/info_cursor_bottom_impl.c,InfoCursorBottomImpl_100de20
 100dff0,244,verified,src/game/map/info_cursor_bottom_impl.c,InfoCursorBottomImpl_100dff0
 100e0f0,356,verified,src/game/map/info_cursor_bottom_impl.c,InfoCursorBottomImpl_100e0f0
@@ -49938,7 +49938,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 103ee50,452,verified,src/game/zview/unplaced.c,game_zview_103ee50
 103f020,4,verified,src/memory/new_delete.cpp,complete destructor at 0x103f020
 103f030,44,verified,src/memory/new_delete.cpp,deleting destructor at 0x103f030
-103f060,2584,disputed,src/memory/unplaced_18.c,memory_103f060
+103f060,2592,verified,src/memory/unplaced_18.c,memory_103f060
 103fb80,2364,verified,src/game/zview/unplaced.c,game_zview_103fb80
 10404f0,4,verified,src/memory/new_delete.cpp,complete destructor at 0x10404f0
 1040500,44,verified,src/memory/new_delete.cpp,deleting destructor at 0x1040500
@@ -53319,7 +53319,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 112b850,24,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::character::CharacterDamageFalldown::OnEnable()::$_2, void (int, nn::g3d::WorldMtxManip&)>::__clone(__base*)"
 112b870,4,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::character::CharacterDamageFalldown::OnEnable()::$_2, void (int, nn::g3d::WorldMtxManip&)>::destroy()"
 112b880,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::character::CharacterDamageFalldown::OnEnable()::$_2, void (int, nn::g3d::WorldMtxManip&)>::destroy_deallocate()"
-112b890,1072,disputed,src/game/character/character_damage_falldown.c,game_character_CharacterDamageFalldown_OnEnable_lambda2_Invoke
+112b890,1072,verified,src/game/character/character_damage_falldown.c,game_character_CharacterDamageFalldown_OnEnable_lambda2_Invoke
 112bcd0,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::character::CharacterDamageFalldown::OnEnable()::$_2, void (int, nn::g3d::WorldMtxManip&)>::target(std::type_info const&)"
 112bcf0,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::character::CharacterDamageFalldown::OnEnable()::$_2, void (int, nn::g3d::WorldMtxManip&)>::target_type()"
 112bd00,560,verified,src/game/unnamed/b016_0.c,GameHr_112bd00
@@ -55440,7 +55440,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 11f7d00,24,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::HasUsableSpecialSupport(game::Unit const*)::$_0, void (game::UnitSkill const&)>::__clone(__base*)"
 11f7d20,4,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::HasUsableSpecialSupport(game::Unit const*)::$_0, void (game::UnitSkill const&)>::destroy()"
 11f7d30,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::HasUsableSpecialSupport(game::Unit const*)::$_0, void (game::UnitSkill const&)>::destroy_deallocate()"
-11f7d40,196,verified,src/game/ai_think.c,game_AIThink_HasUsableSpecialSupport_lambda0_Invoke
+11f7d40,200,verified,src/game/ai_think.c,game_AIThink_HasUsableSpecialSupport_lambda0_Invoke
 11f7e10,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::HasUsableSpecialSupport(game::Unit const*)::$_0, void (game::UnitSkill const&)>::target(std::type_info const&)"
 11f7e30,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::HasUsableSpecialSupport(game::Unit const*)::$_0, void (game::UnitSkill const&)>::target_type()"
 11f7e40,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::CanSealMagic(game::Unit const*, int*)::$_0, void (game::UnitItem const&)>::deleting destructor"
@@ -55716,7 +55716,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1209a90,32,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::ActionMoveTreasure(int, game::AIValue const&, game::AIValue const&)::$_0, void (game::map::TrickData*, int, int, int, int)>::__clone(__base*)"
 1209ab0,4,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::ActionMoveTreasure(int, game::AIValue const&, game::AIValue const&)::$_0, void (game::map::TrickData*, int, int, int, int)>::destroy()"
 1209ac0,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::ActionMoveTreasure(int, game::AIValue const&, game::AIValue const&)::$_0, void (game::map::TrickData*, int, int, int, int)>::destroy_deallocate()"
-1209ad0,228,disputed,src/game/ai_think.c,game_AIThink_ActionMoveTreasure_lambda0_Invoke
+1209ad0,228,verified,src/game/ai_think.c,game_AIThink_ActionMoveTreasure_lambda0_Invoke
 1209bc0,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::ActionMoveTreasure(int, game::AIValue const&, game::AIValue const&)::$_0, void (game::map::TrickData*, int, int, int, int)>::target(std::type_info const&)"
 1209be0,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::ActionMoveTreasure(int, game::AIValue const&, game::AIValue const&)::$_0, void (game::map::TrickData*, int, int, int, int)>::target_type()"
 1209bf0,4,verified,src/memory/new_delete.cpp,complete destructor at 0x1209bf0
@@ -56047,7 +56047,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 121c670,48,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::ActionMindTreasure(int, game::AIValue const&, game::AIValue const&)::$_0, void (game::map::TrickData*, int, int, int, int)>::__clone(__base*)"
 121c6a0,4,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::ActionMindTreasure(int, game::AIValue const&, game::AIValue const&)::$_0, void (game::map::TrickData*, int, int, int, int)>::destroy()"
 121c6b0,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::ActionMindTreasure(int, game::AIValue const&, game::AIValue const&)::$_0, void (game::map::TrickData*, int, int, int, int)>::destroy_deallocate()"
-121c6c0,304,disputed,src/game/ai_think.c,game_AIThink_ActionMindTreasure_lambda0_Invoke
+121c6c0,304,verified,src/game/ai_think.c,game_AIThink_ActionMindTreasure_lambda0_Invoke
 121c7f0,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::ActionMindTreasure(int, game::AIValue const&, game::AIValue const&)::$_0, void (game::map::TrickData*, int, int, int, int)>::target(std::type_info const&)"
 121c810,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::ActionMindTreasure(int, game::AIValue const&, game::AIValue const&)::$_0, void (game::map::TrickData*, int, int, int, int)>::target_type()"
 121c820,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::ActionMindItemUse(int, game::AIValue const&, game::AIValue const&)::$_0, void (game::Unit const*, int, int)>::deleting destructor"
@@ -56082,7 +56082,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 12220a0,680,verified,src/game/ai_think.c,AIThink_12220a0
 12224a0,636,verified,src/game/ai_think.c,game_AIThink_EntrustMoveGimmick
 1222760,2604,verified,src/game/ai_think.c,game_AIThink_EntrustMoveEnemy
-1223200,852,verified,src/game/ai_think.c,game_AIThink_EntrustMoveNearestFriend
+1223200,812,disputed,src/game/ai_think.c,game_AIThink_EntrustMoveNearestFriend
 1223580,692,verified,src/game/ai_think.c,AIThink_1223580
 1223860,736,verified,src/game/ai_think.c,AIThink_1223860
 1223bb0,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::EntrustSpecial()::$_0, bool (game::Unit const*, game::UnitSkill const&)>::deleting destructor"
@@ -56179,7 +56179,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1224dd0,32,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::EntrustMoveTreasure(unsigned int)::$_0, void (game::map::TrickData*, int, int, int, int)>::__clone(__base*)"
 1224df0,4,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::EntrustMoveTreasure(unsigned int)::$_0, void (game::map::TrickData*, int, int, int, int)>::destroy()"
 1224e00,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::EntrustMoveTreasure(unsigned int)::$_0, void (game::map::TrickData*, int, int, int, int)>::destroy_deallocate()"
-1224e10,156,disputed,src/game/ai_think.c,game_AIThink_EntrustMoveTreasure_lambda0_Invoke
+1224e10,156,verified,src/game/ai_think.c,game_AIThink_EntrustMoveTreasure_lambda0_Invoke
 1224eb0,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::EntrustMoveTreasure(unsigned int)::$_0, void (game::map::TrickData*, int, int, int, int)>::target(std::type_info const&)"
 1224ed0,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::EntrustMoveTreasure(unsigned int)::$_0, void (game::map::TrickData*, int, int, int, int)>::target_type()"
 1224ee0,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::EntrustMoveTo(int, int, unsigned int)::$_0, void (int, int)>::deleting destructor"
@@ -58019,7 +58019,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 12a3010,4,verified,src/memory/new_delete.cpp,complete destructor at 0x12a3010
 12a3020,44,verified,src/memory/new_delete.cpp,deleting destructor at 0x12a3020
 12a3050,16,verified,src/game/ai_think.c,AIThink_SpecialEntrustEnhancementCondition_Unknown7
-12a3060,888,verified,src/game/ai_think.c,AIThink_12a3060
+12a3060,888,disputed,src/game/ai_think.c,AIThink_12a3060
 12a3600,112,verified,src/game/ai_think.c,AIThink_12a3600
 12a3680,628,verified,src/game/ai_think.c,game_AIThink_ArtsPosition
 12a3980,112,verified,src/game/ai_think.c,AIThink_12a3980
@@ -84748,7 +84748,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 18d94e0,376,verified,src/llvm-libcxx-21/libcxx/include/__vector/unplaced.c,llvm_libcxx_21_libcxx_include___vector_18d94e0
 18d9660,828,verified,src/llvm-libcxx-21/libcxx/include/__vector/unplaced.c,llvm_libcxx_21_libcxx_include___vector_18d9660
 18d9aa0,396,verified,src/fs/section.c,Section_18d9aa0
-18d9d20,1560,disputed,src/fs/unplaced_6.c,fs_18d9d20
+18d9d20,2356,verified,src/fs/unplaced_6.c,fs_18d9d20
 18dabe0,1656,verified,src/fs/section.c,Section_18dabe0
 18db340,336,verified,src/game/unnamed/b025_2.c,GameHr_18db340
 18db490,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x18db490
@@ -86268,8 +86268,8 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 194adf0,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
 194ae10,4,verified,src/memory/new_delete.cpp,complete destructor at 0x194ae10
 194ae20,44,verified,src/memory/new_delete.cpp,deleting destructor at 0x194ae20
-194ae50,2868,verified,src/memory/unplaced_18.c,memory_194ae50
-194b9a0,1104,verified,src/memory/unplaced_18.c,memory_194b9a0
+194ae50,2868,disputed,src/memory/unplaced_18.c,memory_194ae50
+194b9a0,1104,disputed,src/memory/unplaced_18.c,memory_194b9a0
 194bdf0,176,verified,src/gfx/render/shadow_volume_culling.c,ShadowVolumeCulling_Unknown4
 194bea0,4,verified,src/game/game_trivial.cpp,_Z16GameStub_194bea0v
 194bec0,2576,verified,src/game/unplaced_51.c,game_194bec0
