@@ -666,7 +666,7 @@ __int64 game_combat_JostleManager_JostleManager(__int64 a1)
   struct {
     __int64 v25[4];
     __int64* v26;
-  } v25_;
+  } v25_ __attribute__((aligned(16)));
 
   if (*GameData_212f2e0 == 0) {
     *GameData_212f2e0 = a1;

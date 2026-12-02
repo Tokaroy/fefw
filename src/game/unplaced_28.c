@@ -582,7 +582,7 @@ __int64 game_10fa9e0(__int64 a1, _QWORD* a2)
   struct {
     _QWORD v102[4];
     _QWORD* v103;
-  } v102_;
+  } v102_ __attribute__((aligned(16)));
   struct {
     __int64 (**v104)();
     __int64 v105;

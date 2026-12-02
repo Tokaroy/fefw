@@ -77,7 +77,7 @@ __int64 GameHr_cf6d00(__int64 a1)
   struct {
     _QWORD v35[4];
     _QWORD* v36;
-  } v35_;
+  } v35_ __attribute__((aligned(16)));
   char v37;
 
   *(_BYTE*)(a1 + 364) = 1;

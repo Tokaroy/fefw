@@ -44822,7 +44822,7 @@ e9fce0,332,verified,src/game/unnamed/b013_0.c,GameHr_e9fce0
 e9fe30,984,verified,src/game/unplaced_13.c,game_e9fe30
 ea0220,1752,verified,src/game/combat/jostle_manager.c,JostleManager_ea0220
 ea0910,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
-ea0930,636,disputed,src/game/combat/jostle_manager.c,game_combat_JostleManager_JostleManager
+ea0930,636,verified,src/game/combat/jostle_manager.c,game_combat_JostleManager_JostleManager
 ea0c40,512,verified,src/game/combat/jostle_manager.c,JostleManager_Destructor
 ea0e60,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xea0e60
 ea0ec0,564,verified,src/game/combat/jostle_manager.c,JostleManager_ea0ec0
@@ -51598,7 +51598,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 10c3ca0,328,verified,src/game/hub/unplaced_18.c,game_hub_10c3ca0
 10c3df0,480,verified,src/game/hub/character_controller_enemy.c,CharacterControllerEnemy_10c3df0
 10c3fd0,2584,verified,src/game/hub/character_controller_enemy.c,game_hub_CharacterControllerEnemy_CharacterControllerEnemy
-10c4f40,824,disputed,src/game/hub/character_controller_enemy.c,CharacterControllerEnemy_Destructor
+10c4f40,824,verified,src/game/hub/character_controller_enemy.c,CharacterControllerEnemy_Destructor
 10c52e0,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x10c52e0
 10c5330,1600,verified,src/game/hub/character_controller_enemy.c,CharacterControllerEnemy_Unknown2
 10c5990,544,verified,src/game/hub/character_controller_enemy.c,CharacterControllerEnemy_10c5990
@@ -52641,7 +52641,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 10fa940,28,verified,src/game/character/physics_object.c,PhysicsObject_Destructor
 10fa960,100,verified,src/game/character/physics_object.c,PhysicsObject_DeletingDestructor
 10fa9d0,12,verified,src/game/game_trivial.cpp,_Z16GameStub_10fa9d0v
-10fa9e0,2400,disputed,src/game/unplaced_28.c,game_10fa9e0
+10fa9e0,2364,verified,src/game/unplaced_28.c,game_10fa9e0
 10fb3a0,4,verified,src/game/game_trivial.cpp,_Z16GameStub_10fb3a0v
 10fb3b0,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::character::PhysicsObject::PhysicsObject(wld::Object&, game::character::CharacterBuilder const*)::$_0, void (wld::RigidBodyModule*)>::deleting destructor"
 10fb3e0,76,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::character::PhysicsObject::PhysicsObject(wld::Object&, game::character::CharacterBuilder const*)::$_0, void (wld::RigidBodyModule*)>::__clone()"
@@ -71042,7 +71042,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 16499c0,444,verified,src/game/menu/dialog.c,Dialog_16499c0
 1649ba0,684,verified,src/game/menu/dialog.c,Dialog_1649ba0
 1649e50,272,verified,src/game/menu/dialog.c,Dialog_1649e50
-1649f60,420,disputed,src/game/menu/unplaced_11.c,game_menu_1649f60
+1649f60,420,verified,src/game/menu/unplaced_11.c,game_menu_1649f60
 164a110,4,verified,src/game/menu/no_input_dialog.cpp,_ZN4game4menu13NoInputDialog9Unknown02Ev
 164a120,576,verified,src/game/menu/dialog.cpp,_ZN4game4menu6DialogD2Ev
 164a360,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x164a360
@@ -74736,7 +74736,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 16f7530,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x16f7530
 16f7580,12,verified,src/game/menu/exchange_dialog.cpp,_ZN4game4menu12LegionDialog9Unknown33Ev
 16f7590,12,verified,src/game/menu/exchange_dialog.cpp,_ZN4game4menu12LegionDialog9Unknown34Ev
-16f75a0,328,disputed,src/game/menu/unplaced_11.c,game_menu_16f75a0
+16f75a0,328,verified,src/game/menu/unplaced_11.c,game_menu_16f75a0
 16f7700,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::menu::LegionDialog* game::menu::Dialog::_CreateBind<game::menu::LegionDialog>(game::ProcInst*, game::vstring const&)::'lambda'(), void ()>::deleting destructor"
 16f7730,60,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::menu::LegionDialog* game::menu::Dialog::_CreateBind<game::menu::LegionDialog>(game::ProcInst*, game::vstring const&)::'lambda'(), void ()>::__clone()"
 16f7770,16,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::menu::LegionDialog* game::menu::Dialog::_CreateBind<game::menu::LegionDialog>(game::ProcInst*, game::vstring const&)::'lambda'(), void ()>::__clone(__base*)"

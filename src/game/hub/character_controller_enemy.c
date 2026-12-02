@@ -1553,7 +1553,7 @@ __int64 CharacterControllerEnemy_Destructor(__int64 a1)
   struct {
     _QWORD v28[4];
     _QWORD* v29;
-  } v28_;
+  } v28_ __attribute__((aligned(16)));
 
   *(_QWORD*)a1 = game_hub_CharacterControllerEnemy_vtable;
   if (*(_BYTE*)(a1 + 76) == 1) {

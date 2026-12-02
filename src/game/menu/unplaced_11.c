@@ -1100,11 +1100,11 @@ __int64 game_menu_1649f60(__int64 a1, const char** a2)
   struct {
     _QWORD v12[4];
     _QWORD* v13;
-  } v12_;
+  } v12_ __attribute__((aligned(16)));
   struct {
     _QWORD v14[4];
     _QWORD* v15;
-  } v14_;
+  } v14_ __attribute__((aligned(16)));
 
   if (a1 == 0) {
     return 0;
@@ -2767,13 +2767,13 @@ __int64 game_menu_16f75a0(__int64 a1, char** a2)
   __int64 v5;
   __int64 v6;
   struct {
-    _QWORD v8[4];
-    _QWORD* v9;
-  } v8_;
-  struct {
     char* v10[4];
     char** v11;
-  } v10_;
+  } v10_ __attribute__((aligned(16)));
+  struct {
+    _QWORD v8[4];
+    _QWORD* v9;
+  } v8_ __attribute__((aligned(16)));
 
   if (a1 == 0) {
     return 0;
