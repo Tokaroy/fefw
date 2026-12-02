@@ -34112,7 +34112,7 @@ b743a0,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"st
 b743b0,2476,verified,src/gfxa/unplaced_6.c,gfxa_b743b0
 b74f60,2008,verified,src/gfxa/task_sky_blur.c,gfxa_TaskSkyBlur_Impl_Impl
 b75a00,600,verified,src/gfx/flow/resource_builder_impl.c,ResourceBuilder_b75a00
-b75c60,684,disputed,src/gfxa/task_sky_blur.c,TaskSkyBlur_b75c60
+b75c60,1344,verified,src/gfxa/task_sky_blur.c,TaskSkyBlur_b75c60
 b762a0,516,verified,src/gfxa/task_sky_blur.c,gfxa_TaskSkyBlur_Impl_drawMask
 b764b0,2448,verified,src/gfxa/task_sky_blur.c,TaskSkyBlur_b764b0
 b76e40,556,verified,src/gfx/flow/resource_builder_impl.c,ResourceBuilder_b76e40
@@ -74708,7 +74708,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 16f45c0,12,verified,src/game/game_trivial.cpp,_Z16GameStub_16f45c0v
 16f45d0,8,verified,src/game/game_trivial.cpp,_Z16GameStub_16f45d0v
 16f45e0,4,verified,src/game/game_trivial.cpp,_Z16GameStub_16f45e0v
-16f4600,76,disputed,src/game/menu/anonymous/proc_scount_info.c,game_menu_anonymous_ProcScountInfo_OnInit
+16f4600,4384,verified,src/game/menu/anonymous/proc_scount_info.c,game_menu_anonymous_ProcScountInfo_OnInit
 16f58b0,4,verified,src/game/game_trivial.cpp,_Z16GameStub_16f58b0v
 16f58c0,268,verified,src/game/menu/anonymous/proc_scount_info.c,ProcScountInfo_Unknown92
 16f59d0,8,verified,src/game/game_trivial.cpp,_Z16GameStub_16f59d0v

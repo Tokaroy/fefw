@@ -1497,6 +1497,7 @@ __int64 TaskSkyBlur_b75c60(_DWORD* a1, __int64 a2, __int64 a3)
   v76 = v30;
   v77 = v31;
   v78 = *(float32x4_t*)GameData_212c540;
+  // The projection call returns all four rows, the last one in v3.
   (*(void (**)(_QWORD))(**(_QWORD**)(a3 + 8) + 24LL))(*(_QWORD*)(a3 + 8)),
       result = COERCE_AS(__typeof__(result),
                          PSEUDO_REGISTER(unsigned long long, "x0", "=r")),
@@ -1505,6 +1506,7 @@ __int64 TaskSkyBlur_b75c60(_DWORD* a1, __int64 a2, __int64 a3)
       v32 = COERCE_AS(__typeof__(v32), PSEUDO_REGISTER(__n128, "v0", "=w")),
       v33 = COERCE_AS(__typeof__(v33), PSEUDO_REGISTER(__n128, "v1", "=w")),
       v34 = COERCE_AS(__typeof__(v34), PSEUDO_REGISTER(__n128, "v2", "=w")),
+      v35 = COERCE_AS(__typeof__(v35), PSEUDO_REGISTER(__n128, "v3", "=w")),
       v37 = COERCE_AS(__typeof__(v37), PSEUDO_REGISTER(float, "s1", "=w"));
   if (LANES128(v35).n128_f32[3] == 0x1.0000000000000p+0f) {
     v36 = (*(float (**)(_QWORD))(**(_QWORD**)(a3 + 8) + 80LL))(
