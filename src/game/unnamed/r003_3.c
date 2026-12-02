@@ -538,7 +538,7 @@ LABEL_20:
     v154_.v154[1] = 256;
     v158_.v159 = v158_.v158;
     v166_.v166[0] = "-{}";
-    v166_.v166[1] = "";
+    v166_.v166[1] = (__typeof__(v166_.v166[1]))((const char*)v166_.v166[0] + 3);
     v166_.v168 = 0;
     v166_.v169 = 1;
     v160_.v160 = v154_.v154;
@@ -619,7 +619,7 @@ LABEL_20:
     v154_.v154[0] = v158_.v158;
     v154_.v154[1] = 256;
     v166_.v166[0] = "-{}";
-    v166_.v166[1] = "";
+    v166_.v166[1] = (__typeof__(v166_.v166[1]))((const char*)v166_.v166[0] + 3);
     v158_.v159 = v158_.v158;
     v166_.v168 = 0;
     v166_.v169 = 1;
@@ -706,7 +706,7 @@ LABEL_20:
     v154_.v154[1] = 256;
     v158_.v159 = v158_.v158;
     v166_.v166[0] = "-{}";
-    v166_.v166[1] = "";
+    v166_.v166[1] = (__typeof__(v166_.v166[1]))((const char*)v166_.v166[0] + 3);
     v166_.v168 = 0;
     v166_.v169 = 1;
     v160_.v160 = v154_.v154;
@@ -971,7 +971,8 @@ LABEL_9:
   v8 = nullptr;
   if ((unsigned int)GameRoutine_1976c0(a1) != 0) {
     v9 = 0;
-    for (i = 0; i < (unsigned int)GameRoutine_1976c0(a1); ++i) {
+    i = 0;
+    do {
       v13 = GameRoutine_1971f0(a1, i);
       if ((*(_BYTE*)v13 & 1) != 0) {
         v14 = *(_QWORD*)(v13 + 16);
@@ -1057,7 +1058,8 @@ LABEL_9:
         }
         v7 = (char*)v26;
       }
-    }
+      ++i;
+    } while (i < (unsigned int)GameRoutine_1976c0(a1));
   }
   result = GameRoutine_6b7aa0_alt1(
       *(_QWORD*)GameData_212c6a0[0] + 232LL, (_QWORD)v7, (_QWORD)v8,

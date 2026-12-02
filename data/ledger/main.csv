@@ -36543,7 +36543,7 @@ bd49d0,1844,disputed,src/llvm-libcxx-21/libcxx/include/__vector/unplaced_11.c,ll
 bd5130,56,verified,src/game/unnamed/b010_0.c,GameHr_bd5130
 bd5170,2476,disputed,src/llvm-libcxx-21/libcxx/include/__vector/unplaced_11.c,llvm_libcxx_21_libcxx_include___vector_bd5170
 bd62d0,1096,verified,src/llvm-libcxx-21/libcxx/include/__vector/unplaced.c,llvm_libcxx_21_libcxx_include___vector_bd62d0
-bd6740,2588,verified,src/game/unnamed/r003_3.c,GameHr_bd6740
+bd6740,2880,verified,src/game/unnamed/r003_3.c,GameHr_bd6740
 bd7520,12,verified,src/game/unnamed/v000_1.c,GameHr_bd7520
 bd7540,192,verified,src/llvm-libcxx-21/libcxx/include/__vector/unplaced_10.c,llvm_libcxx_21_libcxx_include___vector_bd7540
 bd7600,340,verified,src/game/character/character_material.c,CharacterMaterial_bd7600
@@ -38672,7 +38672,7 @@ cc5520,192,verified,src/game/script/hub_natives.cpp,_ZN4game6script3hub21SetCont
 cc55e0,208,verified,src/game/script/hub_natives.cpp,_ZN4game6script3hub18SetDisableSaveMenuEb
 cc56b0,208,verified,src/game/script/hub_natives.cpp,_ZN4game6script3hub18SetDngUnitCountOneEb
 cc5780,500,verified,src/game/unnamed/b010_2.c,GameHr_cc5780
-cc5980,128,disputed,src/game/unnamed/r003_3.c,GameHr_cc5980
+cc5980,916,verified,src/game/unnamed/r003_3.c,GameHr_cc5980
 cc5d30,188,verified,src/game/script/hub_natives.cpp,_ZN4game6script3hub17SetEnableFacilityEb
 cc5df0,260,verified,src/game/script/hub_natives_impl.c,HubNatives_cc5df0
 cc5f00,276,verified,src/game/unnamed/r003_1.c,GameHr_cc5f00
@@ -67581,7 +67581,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 15969c0,320,verified,src/game/unnamed/b020_1.c,GameHr_15969c0
 1596b00,1212,verified,src/game/gameui/unplaced.c,game_gameui_1596b00
 1596fe0,248,verified,src/game/unnamed/b020_2.c,GameHr_1596fe0
-15970e0,308,disputed,src/game/gameui/unplaced.c,game_gameui_15970e0
+15970e0,336,verified,src/game/gameui/unplaced.c,game_gameui_15970e0
 1597230,608,verified,src/game/gameui/unplaced_5.c,game_gameui_1597230
 1597490,616,verified,src/game/gameui/unplaced_5.c,game_gameui_1597490
 1597700,600,verified,src/game/gameui/unplaced_5.c,game_gameui_1597700
