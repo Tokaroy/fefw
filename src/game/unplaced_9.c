@@ -9167,9 +9167,9 @@ void game_5c26c0(long double a1, float a2, long double a3, __int64 a4,
             v61 = (float)((float)((float)(*(float*)&a3 + v58) / v56) +
                           (float)(v57 * *a7)) *
                   0x1.921fb60000000p+1;
-            v62 = (float)(v61 + v61) +
-                  (float)(roundf((float)(v61 + v61) * 0x1.45f3060000000p-3) *
-                          -0x1.921fb60000000p+2);
+            v62 = __builtin_elementwise_fma(
+                roundf((float)(v61 + v61) * 0x1.45f3060000000p-3),
+                -0x1.921fb60000000p+2f, (float)(v61 + v61));
             if (!(v62 > 0x1.921fb60000000p+0)) {
               v67 = 1.0;
               if (!(v62 < -0x1.921fb60000000p+0)) {
