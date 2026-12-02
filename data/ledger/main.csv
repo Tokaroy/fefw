@@ -86211,7 +86211,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1944040,48,verified,src/cphysx/thread/executor.c,Executor_Unknown4
 19440d0,152,verified,src/gfx/render/screen_area_culling.c,ScreenAreaCulling_Unknown2
 1944170,560,verified,src/gfx/render/screen_area_culling.c,ScreenAreaCulling_Unknown3
-19443a0,568,disputed,src/gfx/render/unplaced_8.c,gfx_render_19443a0
+19443a0,568,verified,src/gfx/render/unplaced_8.c,gfx_render_19443a0
 19445e0,44,verified,src/memory/new_delete.cpp,deleting destructor at 0x19445e0
 1944620,236,verified,src/game/unnamed/b026_0.c,GameHr_1944620
 1944720,332,verified,src/memory/unplaced_2.c,memory_1944720

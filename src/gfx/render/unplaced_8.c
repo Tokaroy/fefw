@@ -1519,7 +1519,7 @@ bool gfx_render_19443a0(float32x4_t* a1, float32x2_t* a2)
   float32x4_t v25;
   float32x4_t v26;
 
-  v2 = vaddq_f32(
+  v2 = PSEUDO_FADDQ(
       vfmaq_laneq_f32(
           vfmaq_lane_f32(
               vmulq_n_f32(a1[1],

@@ -43,6 +43,14 @@
     fadd2_; \
   })
 
+// The four lane form.
+#define PSEUDO_FADDQ(a, b) \
+  ({ \
+    float32x4_t faddq_; \
+    __asm__("fadd %0.4s, %1.4s, %2.4s" : "=w"(faddq_) : "w"(a), "w"(b)); \
+    faddq_; \
+  })
+
 // The sine and cosine polynomial over a 5 coefficient table, as the fused
 // chain the original evaluates.
 #define PSEUDO_SINCOS_POLY(t, x) \
