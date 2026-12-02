@@ -3169,7 +3169,7 @@ LABEL_156:
                     228LL) +
           *(float*)(a1 + 52);
       if ((snd_fnd_WeakHandle_isValid((__int64*)(a1 + 56)) & 1) == 0 &&
-          !(*(float*)(a1 + 52) < 0x1.99999a0000000p-3f)) {
+          *(float*)(a1 + 52) >= 0x1.99999a0000000p-3f) {
         game_zview_d56a60(
             (void*)((__int64)&f_.v93),
             *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 8) + 8LL) + 40LL),
