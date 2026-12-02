@@ -3024,7 +3024,7 @@ LABEL_100:
           v59 = v55 * v55;
           v60 = v55 * PSEUDO_SINCOS_POLY(GameData_212c190, (float)(v55 * v55));
           v61 = *(_QWORD*)(a1 + 8);
-          v62 = v58 * PSEUDO_SINCOS_POLY(GameData_212c188, v59);
+          v62 = PSEUDO_ROUNDED(v58) * PSEUDO_SINCOS_POLY(GameData_212c188, v59);
           v63 =
               (float)(PSEUDO_ROUNDED(v60 * *((float*)&GameData_22110c0 + 1))) +
               (float)(*(float*)&GameData_22110c0 * v62);
@@ -7417,22 +7417,22 @@ _QWORD* CharacterController_d48b40(_QWORD* a1, __int64 a2, long double a3,
       v20 = *v16;
       ++v17;
       v16 += 3;
-      v11 = __PAIR64__(*((float*)&v11 + 1) + v20, *(float*)&v11 + v19);
+      v11 = __PAIR64F__(*((float*)&v11 + 1) + v20, *(float*)&v11 + v19);
       if (v18 == v17) {
         LODWORD(v17) = v18;
         break;
       }
     }
     if ((_DWORD)v17 != 0) {
-      v11 = __PAIR64__(*((float*)&v11 + 1) / (float)(unsigned int)v17,
-                       *(float*)&v11 / (float)(unsigned int)v17);
+      v11 = __PAIR64F__(*((float*)&v11 + 1) / (float)(unsigned int)v17,
+                        *(float*)&v11 / (float)(unsigned int)v17);
     }
   }
   v21 = __builtin_elementwise_sqrt(
       (float)(PSEUDO_UNFUSED(*((float*)&v11 + 1) * *((float*)&v11 + 1))) +
       (float)(*(float*)&v11 * *(float*)&v11));
   if (*(float*)&v11 != 0x0.0p+0f || *((float*)&v11 + 1) != 0x0.0p+0f) {
-    v11 = __PAIR64__(*((float*)&v11 + 1) / v21, *(float*)&v11 / v21);
+    v11 = __PAIR64F__(*((float*)&v11 + 1) / v21, *(float*)&v11 / v21);
   }
   v22 = 0x0.0p+0f;
   v23 = *(float*)&a3 == 0x0.0p+0f;
@@ -7540,7 +7540,7 @@ LABEL_44:
   v42 = v39 * v39;
   v43 = v39 * PSEUDO_SINCOS_POLY(GameData_212c190, (float)(v39 * v39));
   v44 = (float*)a1[5];
-  v45 = v41 * PSEUDO_SINCOS_POLY(GameData_212c188, v42);
+  v45 = PSEUDO_ROUNDED(v41) * PSEUDO_SINCOS_POLY(GameData_212c188, v42);
   v46 = (float)(PSEUDO_UNFUSED(v43 * *((float*)&GameData_22110c0 + 1))) +
         (float)(*(float*)&GameData_22110c0 * v45);
   v47 = (float)(PSEUDO_UNFUSED(*((float*)&GameData_22110c0 + 1) * v45)) -
