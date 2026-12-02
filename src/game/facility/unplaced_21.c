@@ -2,6 +2,9 @@
 
 #pragma GCC visibility push(hidden)
 
+struct PseudoSret {
+  _QWORD words[3];
+};
 _QWORD* BasicMenuCursor_16ddbe0(_QWORD* result);
 _QWORD* GameRoutine_167f6d0(_QWORD* result, _QWORD*);
 _QWORD* GameRoutine_654050(_QWORD* result, _QWORD*);
@@ -31,9 +34,9 @@ __int64 game_11912b0(__int64, const char**, const char*, __int64);
 __int64 game_menu_BasicMenu_Unknown16de4d0(__int64);
 __int64 game_menu_BasicMenu_Unknown96(__int64 result);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-__int64 snd_play_ff2d0(__int64, __int64, __int64, unsigned int, unsigned int,
-                       int, float, float);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+struct PseudoSret snd_play_ff2d0(__int64, __int64, __int64, unsigned int,
+                                 unsigned int, int, float, float);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* game_util_Format(const char*, ...);
 double snd_Fade_Fade_10c830(__int64, float);
 extern _UNKNOWN* GameData_212c730;
@@ -245,6 +248,7 @@ __int64 game_facility_16643a0(__int64 a1)
     __int64 v34;
     __int64 v35;
     __int64 v36;
+    char gap100_[56];
   } f_;
 
   snd_Fade_Fade_10c830((__int64)f_.v22, 0x0.0p+0f);
@@ -265,10 +269,10 @@ __int64 game_facility_16643a0(__int64 a1)
   else {
     if (v2 != 13 | v4 != 1 || *(_BYTE*)(a1 + 83) != 7) {
       if (v4 >= 3) {
-        v8 = game_util_Format("MCID_chapter_Sect%02d");
+        v8 = game_util_Format("MCID_chapter_Sect%02d", v2);
       }
       else {
-        v8 = game_util_Format("MCID_chapter_%02d");
+        v8 = game_util_Format("MCID_chapter_%02d", v2);
       }
       v9 = v8;
       if (*v8 == 0) {
@@ -294,7 +298,7 @@ __int64 game_facility_16643a0(__int64 a1)
       f_.v22[3] = 0xFFFF0006FFFF0005LL;
       f_.v36 = 8;
       f_.v23 = (_QWORD*)0xFFFF0008FFFF0007LL;
-      v11 = GameRoutine_a4dbe0(v10, v9, 0);
+      v11 = GameRoutine_a4dbe0(v10, v9, 0, f_.v22);
       goto LABEL_21;
     }
     v9 = "MCID_chapter_Ex02";
@@ -454,7 +458,7 @@ __int64 game_facility_1668700(__int64 a1)
           v42_.v44 = 0xFFFF0006FFFF0005LL;
           v42_.v58 = 8;
           v42_.v45 = (const char**)0xFFFF0008FFFF0007LL;
-          v11 = GameRoutine_a4dbe0(v9, v8, 0);
+          v11 = GameRoutine_a4dbe0(v9, v8, 0, v42_.v42);
           a1 = v10;
         LABEL_20:
           v17 = GameData_207a2b8[(unsigned __int8)(v1 - 1)];
@@ -479,7 +483,7 @@ __int64 game_facility_1668700(__int64 a1)
             v42_.v44 = 0xFFFF0006FFFF0005LL;
             v42_.v58 = 8;
             v42_.v45 = (const char**)0xFFFF0008FFFF0007LL;
-            v20 = GameRoutine_a4dbe0(v18, v17, 0);
+            v20 = GameRoutine_a4dbe0(v18, v17, 0, v42_.v42);
             a1 = v19;
             goto LABEL_23;
           }
@@ -529,8 +533,8 @@ __int64 game_facility_1668700(__int64 a1)
           v42_.v44 = 0xFFFF0006FFFF0005LL;
           v42_.v58 = 8;
           v42_.v45 = (const char**)0xFFFF0008FFFF0007LL;
-          v42_.v42[0] =
-              GameRoutine_a4dbe0(v25, "MID_DownDifficulty_Confirm", 0);
+          v42_.v42[0] = GameRoutine_a4dbe0(v25, "MID_DownDifficulty_Confirm", 0,
+                                           v42_.v42);
           v26 = (_QWORD*)HubTalkNatives_e14270(v6, v42_.v42);
           if (v26 != nullptr) {
             v27 = (__int64*)fw_memory_g_heap_manager_ptr;
@@ -650,7 +654,7 @@ __int64 game_facility_1668700(__int64 a1)
   v42_.v43 = 0xFFFF0004FFFF0002LL;
   v42_.v44 = 0xFFFF0006FFFF0005LL;
   v42_.v58 = 8;
-  v15 = GameRoutine_a4dbe0(v13, "MID_Difficulty_Normal", 0);
+  v15 = GameRoutine_a4dbe0(v13, "MID_Difficulty_Normal", 0, v42_.v42);
   v42_.v45 = nullptr;
   game_11912b0(v14, v40_.v40, v15, (__int64)v42_.v42);
   if (v42_.v45 == v42_.v42) {
@@ -1351,6 +1355,8 @@ _QWORD* game_facility_1874140(_QWORD* a1)
   __int64 v9;
   _QWORD* result;
   __int64 v11;
+  int v_index;
+  __int64 v_begin;
   struct {
     _QWORD v12[4];
     _QWORD* v13;
@@ -1360,7 +1366,13 @@ _QWORD* game_facility_1874140(_QWORD* a1)
     _QWORD* v15;
   } v14_;
 
-  v2 = (*(__int64 (**)(__int64))(*a1 + 1240LL))((__int64)a1);
+  v_index = *(int*)((char*)a1 + 660);
+  v_begin = *(__int64*)((char*)a1 + 672);
+  if ((unsigned __int64)(__int64)v_index <
+      (unsigned __int64)((*(__int64*)((char*)a1 + 680) - v_begin) >> 2)) {
+    v_index = *(int*)(v_begin + 4LL * v_index);
+  }
+  v2 = (*(__int64 (**)(__int64, int))(*a1 + 1240LL))((__int64)a1, v_index);
   if (v2 >= 7u) {
     v3 = 14;
   }
