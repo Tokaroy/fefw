@@ -2690,7 +2690,6 @@ __int64 game_zview_d198c0(float32x2_t*, float32x2_t*, char, char);
 float GameRoutine_1a0a550(float, float);
 __attribute__((swiftcall)) void GameRoutine_1085a10_alt1(PSEUDO_X8, _QWORD,
                                                          _QWORD, _QWORD);
-extern __int64 GameData_22110ac_alt1;
 
 __int64 game_80ef70()
 {
@@ -8867,10 +8866,10 @@ _FLOAT2 game_d26b60(__int64 a1)
                             memory_order_acquire) &
        1) == 0 &&
       (unsigned int)__cxa_guard_acquire(&GameData_22110b8) != 0) {
-    GameData_22110ac_alt1 = 0;
+    GameData_22110ac = 0;
     __cxa_guard_release(&GameData_22110b8);
   }
-  v2 = GameData_22110ac_alt1;
+  v2 = GameData_22110ac;
   if (GameData_21d96b8 == 0 || *(_BYTE*)(GameData_21d96b8 + 14) == 1) {
     if (game_ProcFadeView_instance_ == 0) {
       goto LABEL_14;
