@@ -57521,7 +57521,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 127c600,292,verified,src/game/unplaced_26.c,game_127c600
 127c740,1292,verified,src/game/singleton/growth_list_file_impl.c,GrowthListFile_127c740
 127cc60,560,verified,src/game/unplaced_11.c,game_127cc60
-127cec0,3176,verified,src/game/unplaced_12.c,game_127cec0
+127cec0,3188,verified,src/game/unplaced_12.c,game_127cec0
 127dc70,4,verified,src/game/singleton/singleton_data_file.cpp,_ZN4game9SingletonINS_14GrowthListFileELb0EE10InitializeEv
 127dc80,4,verified,src/game/singleton/singleton_data_file.cpp,_ZN4game9SingletonINS_14GrowthListFileELb0EE8FinalizeEv
 127dca0,1024,verified,src/game/data/data_file.cpp,_ZN4game8DataFileINS_15GrowthListArrayENS_14GrowthListDataEE5BuildEv
@@ -64965,12 +64965,12 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 14a1e70,284,verified,src/game/unnamed/b019_2.c,GameHr_14a1e70
 14a20b0,1556,verified,src/game/unplaced_35.c,game_14a20b0
 14a26e0,144,verified,src/game/unplaced_12.c,game_14a26e0
-14a2780,16,verified,src/game/unplaced_12.c,game_14a2780
+14a2780,144,verified,src/game/unplaced_12.c,game_14a2780
 14a2820,2436,verified,src/game/unplaced_26.c,game_14a2820
 14a3260,852,verified,src/game/unplaced_45.c,game_14a3260
 14a36c0,492,verified,src/game/unnamed/b019_1.c,GameHr_14a36c0
 14a3900,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
-14a3920,284,verified,src/game/unplaced_12.c,game_14a3920
+14a3920,308,verified,src/game/unplaced_12.c,game_14a3920
 14a3a60,464,verified,src/game/unnamed/b019_3.c,GameHr_14a3a60
 14a3c30,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
 14a3c50,16,verified,src/game/templates/shared_ptr.cpp,_ZNSt3__120__shared_ptr_emplaceIN3wld12EffectHandle4ImplENS_9allocatorIS3_EEED2Ev
@@ -67608,7 +67608,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 159cce0,612,verified,src/game/gameui/util.c,game_gameui_Util_CollectBlazeArtsInfo_159cce0
 159cf80,264,verified,src/game/gameui/util.c,game_gameui_Util_IsVisibleSpecialPage
 159d0c0,720,verified,src/game/unnamed/b020_2.c,GameHr_159d0c0
-159d390,724,verified,src/game/unplaced_12.c,game_159d390
+159d390,1344,verified,src/game/unplaced_12.c,game_159d390
 159d8d0,300,verified,src/game/unnamed/b020_3.c,GameHr_159d8d0
 159da00,696,verified,src/game/unplaced_45.c,game_159da00
 159dcc0,216,verified,src/game/unnamed/b020_3.c,GameHr_159dcc0
