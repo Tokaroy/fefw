@@ -3079,10 +3079,10 @@ LABEL_100:
                               v59) +
                       0x1.0000000000000p+0f);
           v63 =
-              (float)(PSEUDO_UNFUSED(v60 * *((float*)&GameData_22110c0 + 1))) +
+              (float)(PSEUDO_ROUNDED(v60 * *((float*)&GameData_22110c0 + 1))) +
               (float)(*(float*)&GameData_22110c0 * v62);
           v64 =
-              (float)(PSEUDO_UNFUSED(*((float*)&GameData_22110c0 + 1) * v62)) -
+              (float)(PSEUDO_ROUNDED(*((float*)&GameData_22110c0 + 1) * v62)) -
               (float)(*(float*)&GameData_22110c0 * v60);
           *(float*)(v61 + 584) = v63;
           *(float*)(v61 + 588) = v64;
@@ -4696,9 +4696,9 @@ float CharacterController_d40750(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
     v15 = *(float*)(*(_QWORD*)(v14 + 8) + 528LL) + 0x1.4000000000000p-1f;
     __asm__ volatile("" ::"w"(v15));
   }
-  result = v6 + (float)(v15 * v12);
+  result = v6 + PSEUDO_ROUNDED(v15 * v12);
   *(float*)(a1 + 144) = result;
-  *(float*)(a1 + 148) = v9 + (float)(v15 * v13);
+  *(float*)(a1 + 148) = v9 + PSEUDO_ROUNDED(v15 * v13);
   return result;
 }
 

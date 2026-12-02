@@ -483,8 +483,8 @@ __attribute__((swiftcall)) void game_combat_1068f80(PSEUDO_X8 x8_, __int64 a1)
        v9 || *(_QWORD*)(v5 + 8) == -1)) {
     std___1___shared_weak_count___release_weak(v5);
   LABEL_16:
-    v14 = (float)(*(float*)(a1 + 48) * 3.0f) + *(float*)(a1 + 40);
-    v13 = (float)(*(float*)(a1 + 52) * 3.0f) + *(float*)(a1 + 44);
+    v14 = PSEUDO_ROUNDED(*(float*)(a1 + 48) * 3.0f) + *(float*)(a1 + 40);
+    v13 = PSEUDO_ROUNDED(*(float*)(a1 + 52) * 3.0f) + *(float*)(a1 + 44);
     goto LABEL_17;
   }
   std___1___shared_weak_count___release_weak(v5);

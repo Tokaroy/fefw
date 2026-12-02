@@ -40299,7 +40299,7 @@ d3ef20,1124,verified,src/game/zview/character_controller.c,CharacterController_S
 d3f410,1672,verified,src/game/zview/character_controller.c,CharacterController_d3f410
 d3fad0,888,verified,src/game/zview/character_controller.c,CharacterController_StateJump_Unknown5
 d3fe60,2264,verified,src/game/zview/character_controller.c,CharacterController_StateJump_Unknown4
-d40750,260,disputed,src/game/zview/character_controller.c,CharacterController_d40750
+d40750,260,verified,src/game/zview/character_controller.c,CharacterController_d40750
 d40860,932,verified,src/game/zview/character_controller.c,CharacterController_d40860
 d40c10,44,verified,src/memory/new_delete.cpp,deleting destructor at 0xd40c10
 d40c40,164,verified,src/game/zview/character_controller/state_jump.c,StateJump_Unknown2
@@ -50552,7 +50552,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1068a00,312,verified,src/game/combat/unplaced_2.c,game_combat_1068a00
 1068b40,680,verified,src/game/combat/unplaced_4.c,game_combat_1068b40
 1068e00,344,verified,src/game/unnamed/e006_2.c,GameHr_1068e00
-1068f80,280,disputed,src/game/combat/unplaced_2.c,game_combat_1068f80
+1068f80,280,verified,src/game/combat/unplaced_2.c,game_combat_1068f80
 10690a0,264,verified,src/game/combat/unplaced_3.c,game_combat_10690a0
 10691b0,268,verified,src/game/combat/unplaced_2.c,game_combat_10691b0
 10692c0,796,verified,src/game/combat/unplaced_2.c,game_combat_10692c0
