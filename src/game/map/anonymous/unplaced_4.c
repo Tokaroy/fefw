@@ -200,9 +200,11 @@ __int64 game_map_anonymous_1784360(__int64 a1, _QWORD* a2, __int64 a3)
   __int64 v17;
   __int64 v18;
   __int64 v19;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     _QWORD v21[4];
     _QWORD* v22;
+    char gap40_[160];
   } v21_;
 
   v6 = (a3 != 0) & (*(unsigned int (**)(_QWORD*))(*a2 + 464LL))(a2);

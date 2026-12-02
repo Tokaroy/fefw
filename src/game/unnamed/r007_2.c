@@ -1244,29 +1244,31 @@ __int64 GameHr_1354d40(__int64 a1, __int64* a2)
   unsigned __int64 v17;
   __int64 v18;
   __int64 v19;
-  _QWORD v20[4];
-  _QWORD* v21;
+  struct {
+    _QWORD v20[4];
+    _QWORD* v21;
+  } v20_;
   int v22;
 
   v2 = *a2;
   v22 = 0;
   result = *(unsigned int*)(v2 + 84);
   if ((result & 0x80000000) == 0) {
-    v20[0] = GameData_1fb0e30;
-    v20[1] = &v22;
-    v21 = v20;
-    GameRoutine_971f60(result, v20);
-    result = (__int64)v21;
-    if (v21 == v20) {
+    v20_.v20[0] = GameData_1fb0e30;
+    v20_.v20[1] = &v22;
+    v20_.v21 = v20_.v20;
+    GameRoutine_971f60(result, v20_.v20);
+    result = (__int64)v20_.v21;
+    if (v20_.v21 == v20_.v20) {
       v5 = 32;
     }
     else {
-      if (v21 == nullptr) {
+      if (v20_.v21 == nullptr) {
         goto LABEL_7;
       }
       v5 = 40;
     }
-    result = (*(__int64 (**)(void*))(*v21 + v5))(v21);
+    result = (*(__int64 (**)(void*))(*v20_.v21 + v5))(v20_.v21);
   LABEL_7:
     if (v22 != 0) {
       return result;

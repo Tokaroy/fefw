@@ -37,7 +37,7 @@ __attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, _QWORD, _QWORD,
                                                _QWORD, _QWORD, _QWORD, _QWORD,
                                                double, float);
 __int64 GameRoutine_16497b0(_QWORD, _QWORD);
-__int64 MapSortieMenu_871860(_QWORD);
+__int64 MapSortieMenu_871860(__int64, __int64, __int64, __int64, __int64);
 __int64 snd_Fade_Destroy_Fade(_QWORD);
 __n128 snd_Fade_Fade_10c830(_QWORD, double);
 extern __int64 (*GameData_2116200[])();
@@ -168,12 +168,20 @@ __int64 game_facility_anonymous_ProcObeliskDestinyMenu_ZLCall(__int64 a1)
   __int64 v9;
   __int64 v11;
   __int64 v12;
-  _QWORD v13[4];
-  _QWORD* v14;
-  _QWORD v15[4];
-  _QWORD* v16;
-  _QWORD v17[4];
-  _QWORD* v18;
+  struct {
+    _QWORD v13[4];
+    _QWORD* v14;
+  } v13_;
+  struct {
+    _QWORD v15[4];
+    _QWORD* v16;
+  } v15_;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
+  struct {
+    _QWORD v17[4];
+    _QWORD* v18;
+    char gap40_[160];
+  } v17_;
   const char* v19;
 
   if (*(_BYTE*)(a1 + 1064) == 1) {
@@ -200,58 +208,59 @@ __int64 game_facility_anonymous_ProcObeliskDestinyMenu_ZLCall(__int64 a1)
         ++v1;
       } while (v1 != v2);
       if (v4 >= 1) {
-        v17[2] = (unsigned int)v4;
+        v17_.v17[2] = (unsigned int)v4;
         v19 = "MID_AchieveMenu_ReceiveAll_Confirm";
-        v15[0] = GameData_2116280;
-        v13[0] = GameData_2116280;
-        v14 = v13;
-        v17[0] = GameData_2116200;
-        v17[1] = a1;
-        v18 = v17;
-        v16 = v15;
-        v8 = MapSortieMenu_871860(a1);
-        if (v14 == v13) {
+        v15_.v15[0] = GameData_2116280;
+        v13_.v13[0] = GameData_2116280;
+        v13_.v14 = v13_.v13;
+        v17_.v17[0] = GameData_2116200;
+        v17_.v17[1] = a1;
+        v17_.v18 = v17_.v17;
+        v15_.v16 = v15_.v15;
+        v8 = MapSortieMenu_871860(a1, (__int64)&v19, (__int64)v17_.v17,
+                                  (__int64)v15_.v15, (__int64)v13_.v13);
+        if (v13_.v14 == v13_.v13) {
           v9 = 32;
         }
         else {
-          if (v14 == nullptr) {
+          if (v13_.v14 == nullptr) {
             goto LABEL_20;
           }
           v9 = 40;
         }
-        (*(void (**)(__int64))(*v14 + v9))((__int64)v14);
+        (*(void (**)(__int64))(*v13_.v14 + v9))((__int64)v13_.v14);
       LABEL_20:
-        if (v16 == v15) {
+        if (v15_.v16 == v15_.v15) {
           v11 = 32;
         }
         else {
-          if (v16 == nullptr) {
+          if (v15_.v16 == nullptr) {
             goto LABEL_25;
           }
           v11 = 40;
         }
-        (*(void (**)(__int64))(*v16 + v11))((__int64)v16);
+        (*(void (**)(__int64))(*v15_.v16 + v11))((__int64)v15_.v16);
       LABEL_25:
-        if (v18 == v17) {
+        if (v17_.v18 == v17_.v17) {
           v12 = 32;
         }
         else {
-          if (v18 == nullptr) {
+          if (v17_.v18 == nullptr) {
           LABEL_30:
             GameRoutine_16497b0(v8, "SE_SYS_Decide_L");
             return 11;
           }
           v12 = 40;
         }
-        (*(void (**)(__int64))(*v18 + v12))((__int64)v18);
+        (*(void (**)(__int64))(*v17_.v18 + v12))((__int64)v17_.v18);
         goto LABEL_30;
       }
     }
   }
-  snd_Fade_Fade_10c830(v17, 0.0f);
-  snd_play_ff2d0((void*)(v15), "SE_SYS_NG", "SE_SYS_NG", v17, 0, 65537, 0, 0.0f,
-                 1.0f);
-  snd_Fade_Destroy_Fade(v17);
+  snd_Fade_Fade_10c830(v17_.v17, 0.0f);
+  snd_play_ff2d0((void*)(v15_.v15), "SE_SYS_NG", "SE_SYS_NG", v17_.v17, 0,
+                 65537, 0, 0.0f, 1.0f);
+  snd_Fade_Destroy_Fade(v17_.v17);
   return 0;
 }
 
