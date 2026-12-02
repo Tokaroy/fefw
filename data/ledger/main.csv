@@ -29818,7 +29818,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 9da5f0,112,verified,src/game/map/trick.cpp,_ZN4game3map12MapCharacterD0Ev
 9da660,120,verified,src/game/map/map_character.c,MapCharacter_9da660
 9da6e0,468,verified,src/game/map/map_character.c,MapCharacter_9da6e0
-9da8e0,452,disputed,src/game/map/map_character.c,MapCharacter_9da8e0
+9da8e0,452,verified,src/game/map/map_character.c,MapCharacter_9da8e0
 9daac0,172,verified,src/game/map/map_character.c,MapCharacter_9daac0
 9dac80,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::map::MapCharacter::Create(game::AssetTable const&, game::character::CharacterFlags)::$_0, void (game::character::CharacterBuilder*)>::deleting destructor"
 9dacb0,80,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::map::MapCharacter::Create(game::AssetTable const&, game::character::CharacterFlags)::$_0, void (game::character::CharacterBuilder*)>::__clone()"

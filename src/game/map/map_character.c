@@ -247,7 +247,8 @@ __int64 MapCharacter_9da8e0(__int64 result, float a2)
     LANES128(v10).n128_f32[0] = v6 * v6;
     v12 = vmulq_n_f32(
         v11, v6 * PSEUDO_SINCOS_POLY(GameData_212c190, (float)(v6 * v6)));
-    v13 = v7 * PSEUDO_SINCOS_POLY(GameData_212c188, LANES128(v10).n128_f32[0]);
+    v13 = PSEUDO_ROUNDED(v7) *
+          PSEUDO_SINCOS_POLY(GameData_212c188, LANES128(v10).n128_f32[0]);
     v14 = v12;
     LANES128(v14).n128_f32[3] = v13;
     v20 = v14;
