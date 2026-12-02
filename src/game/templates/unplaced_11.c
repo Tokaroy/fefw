@@ -200,6 +200,9 @@ __int64 game_templates_c1a9e0(__int64* a1, __int64 a2, __int64 a3, __int64 a4,
   a1[48] = 0;
   a1[49] = 0;
   a1[50] = -1;
+  // The original hands its tail half a13 and a14 in these stack slots.
+  *(volatile __int64*)&a9 = a13;
+  *(volatile unsigned __int64*)&a10 = a14;
   v29 = a1;
   v30 = v19;
   v31 = v18;
