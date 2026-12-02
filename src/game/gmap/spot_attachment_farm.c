@@ -4,7 +4,7 @@
 
 __int64 GameRoutine_13261c0(_QWORD);
 __int64 GameRoutine_14d4a20(__int64, __int64);
-__int64 GameRoutine_14d4c90(void);
+__int64 GameRoutine_14d4c90(__int64, __int64, int);
 __int64 GameRoutine_1536e70(_QWORD);
 __int64 GameRoutine_70d7a0(_QWORD);
 __int64 GameRoutine_828800(_QWORD, _QWORD, _QWORD);
@@ -212,39 +212,39 @@ void SpotAttachmentFarm_Unknown9(__int64 a1)
   unsigned __int64 v35;
   _QWORD* v36;
   __int64 v37;
-  struct {
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
     __int64 v38;
     __int64 v39;
     __int64 v40;
     int v41;
-    char gap44_[4];
+    char gap1c_[4];
     __int64 v42;
     __int64 v43;
     __int16 v44;
-    char gap66_[6];
+    char gap32_[6];
     __int64 v45;
     __int64 v46;
     _QWORD v47[2];
     __int16 v48;
-    char gap106_[22];
+    char gap5a_[22];
     __int16 v49;
-    char gap130_[22];
+    char gap72_[22];
     __int64 v50;
     __int64 v51;
     __int64 v52;
     __int64 v53;
     __int64 v54;
-  } v38_;
-  struct {
     _BYTE v55[11];
-    char gap203_[1];
+    char gapbb_[1];
     int v56;
     __int16 v57;
-    char gap210_[22];
+    char gapc2_[22];
     int v58;
-    char gap236_[4];
+    char gapdc_[4];
     __int16 v59;
-  } v55_;
+    char gapE2_[22];
+  } v38_;
 
   if ((*(_BYTE*)(a1 + 42) & 1) != 0 ||
       ((*(__int64 (**)(__int64))(*(_QWORD*)a1 + 48LL))(a1) & 1) == 0 ||
@@ -396,11 +396,11 @@ void SpotAttachmentFarm_Unknown9(__int64 a1)
       v38_.v52 = 0;
       v38_.v53 = 0;
       v38_.v54 = 0;
-      memset(v55_.v55, 0, sizeof(v55_.v55));
-      v55_.v56 = -1;
-      v55_.v57 = 0;
-      v55_.v58 = 0;
-      v55_.v59 = 0;
+      memset(v38_.v55, 0, sizeof(v38_.v55));
+      v38_.v56 = -1;
+      v38_.v57 = 0;
+      v38_.v58 = 0;
+      v38_.v59 = 0;
       v38_.v39 = v34;
       v38_.v40 = 0;
       if ((unsigned __int64)v32 >= v35) {
@@ -1308,7 +1308,7 @@ __int64 SpotAttachmentFarm_Unknown37(__int64 a1, __int64 a2, int a3)
   __int64 v83;
   __int64 v84;
 
-  result = GameRoutine_14d4c90();
+  result = GameRoutine_14d4c90(a1, a2, a3);
   v7 = *(int*)(a2 + 20);
   *(_DWORD*)(a2 + 20) = v7 + 1;
   *(_DWORD*)(a1 + 44) = *(unsigned __int8*)(*(_QWORD*)(a2 + 8) + v7);
