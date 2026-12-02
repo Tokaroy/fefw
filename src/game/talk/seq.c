@@ -3921,19 +3921,21 @@ void Seq_11347c0(__int64 a1)
       }
       v28 = **(_QWORD**)GameData_212eb78[0];
       if (v28 != 0) {
-        v29 = *(_QWORD*)(v28 + 16);
+        v29 = *(volatile __int64*)(v28 + 16);
         if (*v27 != 0) {
           goto LABEL_42;
         }
       }
       else {
-        v29 = 0;
+        v29 = PSEUDO_OPAQUE(0LL);
         if (*v27 != 0) {
         LABEL_42:
           v30 = 0x0.0p+0f;
           v31 = v27 + 1;
+          v33 = *v27;
           do {
-            v32 = (float)(*(int (**)(__int64))(*(_QWORD*)v29 + 128LL))(v29);
+            v32 = (float)(*(int (**)(__int64, int))(*(_QWORD*)v29 + 128LL))(
+                v29, v33);
             v33 = *v31++;
             v30 = v30 + v32;
           } while (v33 != 0);
@@ -4544,19 +4546,21 @@ LABEL_8:
   }
   v6 = **(_QWORD**)GameData_212eb78[0];
   if (v6 != 0) {
-    v7 = *(_QWORD*)(v6 + 16);
+    v7 = *(volatile __int64*)(v6 + 16);
     if (*v5 != 0) {
       goto LABEL_14;
     }
   }
   else {
-    v7 = 0;
+    // The original still calls through a null font here.
+    v7 = PSEUDO_OPAQUE(0LL);
     if (*v5 != 0) {
     LABEL_14:
       v8 = 0x0.0p+0f;
       v9 = v5 + 1;
+      v11 = *v5;
       do {
-        v10 = (float)(*(int (**)(__int64))(*(_QWORD*)v7 + 128LL))(v7);
+        v10 = (float)(*(int (**)(__int64, int))(*(_QWORD*)v7 + 128LL))(v7, v11);
         v11 = *v9++;
         v8 = v8 + v10;
       } while (v11 != 0);

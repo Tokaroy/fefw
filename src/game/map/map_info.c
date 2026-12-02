@@ -732,7 +732,7 @@ __int64 MapInfo_825040(_QWORD* a1, int a2)
     v5 = a1 + 15;
   }
   *(_QWORD*)&v94[4] = *v5;
-  v6 = (_DWORD*)((char*)&GameData_1b45894 + 32 * a2);
+  v6 = (_DWORD*)((char*)&GameData_1b45894 + 32LL * a2);
   if (*v6 != 0) {
     if (*v6 != 1) {
       goto LABEL_9;

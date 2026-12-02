@@ -23604,7 +23604,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 824950,844,verified,src/game/map/map_info.c,MapInfo_824950
 824ca0,616,verified,src/game/map/map_info.c,MapInfo_824ca0
 824f10,280,verified,src/game/map/map_info.c,MapInfo_824f10
-825040,956,disputed,src/game/map/map_info.c,MapInfo_825040
+825040,988,verified,src/game/map/map_info.c,MapInfo_825040
 825770,24,verified,src/game/unnamed/b006_1.c,GameHr_825770
 825790,328,verified,src/game/map/map_info.c,MapInfo_825790
 8258e0,340,verified,src/game/map/map_info.c,MapInfo_8258e0
@@ -53406,7 +53406,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 11351f0,392,verified,src/game/talk/seq.c,Seq_11351f0
 1135380,336,verified,src/game/talk/seq.c,Seq_1135380
 11354d0,4,verified,src/game/game_trivial.cpp,_Z16GameStub_11354d0v
-11354e0,628,disputed,src/game/talk/seq.c,Seq_11354e0
+11354e0,628,verified,src/game/talk/seq.c,Seq_11354e0
 1135760,452,verified,src/game/unnamed/r006_0.c,GameHr_1135760
 1135940,96,verified,src/game/talk/unplaced_6.c,game_talk_1135940
 11359a0,856,verified,src/game/unnamed/b016_0.c,GameHr_11359a0
@@ -54326,8 +54326,8 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1186e80,600,verified,src/game/script/unit_natives.cpp,_ZN4game6script4unit12BreakBarrierERKN2as6stringEb
 1187140,216,verified,src/game/script/unit_natives.cpp,_ZN4game6script4unit13RepairBarrierEiiib
 1187220,444,verified,src/game/script/unit_natives.cpp,_ZN4game6script4unit13RepairBarrierERKN2as6stringEiib
-11873e0,512,disputed,src/game/script/unit_natives_impl.c,UnitNatives_11873e0
-1187600,680,disputed,src/game/script/unit_natives_impl.c,UnitNatives_1187600
+11873e0,512,verified,src/game/script/unit_natives_impl.c,UnitNatives_11873e0
+1187600,728,verified,src/game/script/unit_natives_impl.c,UnitNatives_1187600
 1187900,196,verified,src/game/script/unit_natives.cpp,_ZN4game6script4unit6ReloadEi
 11879e0,412,verified,src/game/script/unit_natives.cpp,_ZN4game6script4unit6ReloadERKN2as6stringE
 1187b90,112,verified,src/game/script/unit_natives.cpp,_ZN4game6script4unit13GetMotionNameEi

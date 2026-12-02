@@ -4258,6 +4258,7 @@ _QWORD* UnitNatives_1185d70(int a1, unsigned int a2, __int64 a3,
 
 __int64 UnitNatives_11873e0(__int64 result, char a2)
 {
+  __int64 v22;
   __int64 v3;
   __int64 v4;
   char* v5;
@@ -4289,7 +4290,7 @@ __int64 UnitNatives_11873e0(__int64 result, char a2)
             v5 = *(char**)(result + 608);
             v6 = *(char**)(result + 600);
             v7 = v5 - v6;
-            if ((unsigned int)((unsigned __int64)(v5 - v6) >> 2) < 1) {
+            if ((int)((unsigned __int64)(v5 - v6) >> 2) < 1) {
               v10 = 0;
             }
             else {
@@ -4347,14 +4348,10 @@ __int64 UnitNatives_11873e0(__int64 result, char a2)
                 } while (v8 != 0);
               }
             }
-            if (v10 <
-                    *(unsigned __int8*)(*(_QWORD*)(*(_QWORD*)(GameData_21c99b0 +
-                                                              64) +
-                                                   8LL * (*(_DWORD*)(result +
-                                                                     1872) &
-                                                          0xFFF)) +
-                                        273LL) &&
-                v6 != v5) {
+            v22 = *(_QWORD*)(*(_QWORD*)(GameData_21c99b0 + 64) +
+                             8LL * (*(_DWORD*)(result + 1872) & 0xFFF));
+            // The original loads the limit before it tests the range.
+            if (v10 < *(volatile unsigned __int8*)(v22 + 273) && v6 != v5) {
               do {
                 result = game_6d3520(v3, 0, *v6, v6[1], a2 & 1);
                 v6 += 4;
@@ -4405,6 +4402,7 @@ _BYTE* UnitNatives_1187600(__int64 a1, char a2)
   char* v23;
   int v24;
   int v25;
+  __int64 v26;
   __int64 v27;
   __int64 v28;
   __int64 v29;
@@ -4469,7 +4467,7 @@ _BYTE* UnitNatives_1187600(__int64 a1, char a2)
             v13 = *(char**)(v4 + 608);
             v14 = *(char**)(v4 + 600);
             v15 = v13 - v14;
-            if ((unsigned int)((unsigned __int64)(v13 - v14) >> 2) < 1) {
+            if ((int)((unsigned __int64)(v13 - v14) >> 2) < 1) {
               v18 = 0;
             }
             else {
@@ -4527,14 +4525,10 @@ _BYTE* UnitNatives_1187600(__int64 a1, char a2)
                 } while (v16 != 0);
               }
             }
-            if (v18 <
-                    *(unsigned __int8*)(*(_QWORD*)(*(_QWORD*)(GameData_21c99b0 +
-                                                              64) +
-                                                   8LL *
-                                                       (*(_DWORD*)(v4 + 1872) &
-                                                        0xFFF)) +
-                                        273LL) &&
-                v14 != v13) {
+            v26 = *(_QWORD*)(*(_QWORD*)(GameData_21c99b0 + 64) +
+                             8LL * (*(_DWORD*)(v4 + 1872) & 0xFFF));
+            // The original loads the limit before it tests the range.
+            if (v18 < *(volatile unsigned __int8*)(v26 + 273) && v14 != v13) {
               do {
                 result = (_BYTE*)_ZN4game4Unit14RepairBarrierEPKS0_iib(
                     v4, 0, (unsigned int)*v14, (unsigned int)v14[1], a2 & 1);
