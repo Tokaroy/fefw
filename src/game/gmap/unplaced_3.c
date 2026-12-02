@@ -206,7 +206,7 @@ extern int GameData_2253430;
 extern int GameData_2253440;
 float Camera_1315570(__int64);
 float math_Vec3_Angle(float32x4_t*, float32x4_t*);
-float powf(long double, float);
+float powf(float, float);
 float32x4_t* GameRoutine_1994460(float32x4_t* result);
 unsigned int* game_gmap_SpotMgr_GetCurrentSpot();
 void __attribute__((noreturn)) String_60a1d0(_QWORD);
@@ -1587,13 +1587,13 @@ LABEL_50:
   }
   v108 = *(long double*)(*GameData_2130e00 + v50);
   v51 = *(float*)GameData_212ea30;
-  v111 = powf(v108, *(float*)GameData_212ea30);
+  v111 = powf(*(float*)&v108, *(float*)GameData_212ea30);
   v52 = v108;
   LODWORD(v52) = DWORD1(v108);
-  v104 = powf(v52, v51);
+  v104 = powf(*(float*)&v52, v51);
   v53 = v108;
   LODWORD(v53) = DWORD2(v108);
-  *(float*)&v54 = powf(v53, v51);
+  *(float*)&v54 = powf(*(float*)&v53, v51);
   v55 = *v47 + 400;
   HIDWORD(v54) = LANES64_OF(vdup_laneq_s32(*(int32x4_t*)&v108, 3)).n64_u32[0];
   LANES128(v56).n128_u64[0] = __PAIR64__(LODWORD(v104), LODWORD(v111));
@@ -1610,11 +1610,11 @@ LABEL_50:
       vmuls_lane_f32(v57, COERCE_AS(float32x2_t, LANES128(v60).n128_u64[0]), 1);
   v62 = COERCE_FLOAT(*(_QWORD*)(v55 + v49 + 8)) + vmuls_lane_f32(v57, v60, 2);
   *(float*)&v105 = LANES128(v59).n128_f32[3] + vmuls_lane_f32(v57, v60, 3);
-  LODWORD(v108) = COERCE_UNSIGNED_INT(powf(v58, v51));
+  LODWORD(v108) = COERCE_UNSIGNED_INT(powf(*(float*)&v58, v51));
   *(float*)&v63 = v61;
-  v102 = powf(v63, v51);
+  v102 = powf(*(float*)&v63, v51);
   *(float*)&v64 = v62;
-  *(float*)&v65 = powf(v64, v51);
+  *(float*)&v65 = powf(*(float*)&v64, v51);
   *(_QWORD*)&v66 = __PAIR64__(LODWORD(v102), LODWORD(v108));
   v67 = *(_QWORD*)(GameData_21c96e8 + 8);
   v68 = *(_DWORD*)(v67 + 56);
@@ -1701,13 +1701,13 @@ LABEL_102:
   if (a2 == game_gmap_SpotMgr_GetCurrentSpot()) {
   LABEL_103:
     v110 = *(long double*)(*v47 + 256);
-    v113 = powf(v110, v51);
+    v113 = powf(*(float*)&v110, v51);
     v82 = v110;
     LODWORD(v82) = DWORD1(v110);
-    v106 = powf(v82, v51);
+    v106 = powf(*(float*)&v82, v51);
     v83 = v110;
     LODWORD(v83) = DWORD2(v110);
-    *(float*)&v84 = powf(v83, v51);
+    *(float*)&v84 = powf(*(float*)&v83, v51);
     HIDWORD(v84) = LANES64_OF(vdup_laneq_s32(*(int32x4_t*)&v110, 3)).n64_u32[0];
     LANES128(v85).n128_u64[0] = __PAIR64__(LODWORD(v106), LODWORD(v113));
     v86 = *((float*)v10 + 16);
@@ -1723,11 +1723,11 @@ LABEL_102:
                          1);
     v91 = COERCE_FLOAT(*(_QWORD*)(*v47 + 472)) + vmuls_lane_f32(v86, v89, 2);
     *(float*)&v107 = LANES128(v88).n128_f32[3] + vmuls_lane_f32(v86, v89, 3);
-    LODWORD(v110) = COERCE_UNSIGNED_INT(powf(v87, v51));
+    LODWORD(v110) = COERCE_UNSIGNED_INT(powf(*(float*)&v87, v51));
     *(float*)&v92 = v90;
-    v103 = powf(v92, v51);
+    v103 = powf(*(float*)&v92, v51);
     *(float*)&v93 = v91;
-    *(float*)&v94 = powf(v93, v51);
+    *(float*)&v94 = powf(*(float*)&v93, v51);
     *(_QWORD*)&v95 = __PAIR64__(LODWORD(v103), LODWORD(v110));
     *((_QWORD*)&v95 + 1) = __PAIR64__(v107, v94);
     v109 = v95;

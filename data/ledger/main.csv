@@ -66869,7 +66869,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 153aa20,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
 153aa40,9040,verified,src/game/gmap/gmap_drawer.c,GmapDrawer_153aa40
 1540e50,800,verified,src/game/gmap/unplaced_2.c,game_gmap_1540e50
-1541180,1828,disputed,src/game/gmap/unplaced_3.c,game_gmap_1541180
+1541180,1860,verified,src/game/gmap/unplaced_3.c,game_gmap_1541180
 1541940,1128,verified,src/game/gmap/unplaced_8.c,game_gmap_1541940
 1541de0,700,verified,src/game/gmap/unplaced_2.c,game_gmap_1541de0
 15420c0,308,verified,src/game/gmap/unplaced_2.c,game_gmap_15420c0
