@@ -4764,7 +4764,7 @@ void game_character_10fbc10(float32x4_t* a1)
   }
   v68 = COERCE_LONG_DOUBLE(
       vmulq_f32(v67, COERCE_AS(float32x4_t, GameData_21a61a0)));
-  *(float32x2_t*)&v68 = vadd_f32(
+  *(float32x2_t*)&v68 = PSEUDO_FADD2(
       COERCE_AS(float32x2_t,
                 LANES128_OF(vextq_s8(*(int8x16_t*)&v68, *(int8x16_t*)&v68, 8u))
                     .n128_u64[0]),

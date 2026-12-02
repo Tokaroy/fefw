@@ -551,10 +551,10 @@ LABEL_12:
   v43 = vsubq_f32(*v42, *(float32x4_t*)(*(_QWORD*)GameData_212dc38[0] + 32LL));
   v45 = vmulq_f32(v43, v43);
   LANES128(v45).n128_u64[0] =
-      LANES64_OF(
-          vadd_f32(COERCE_AS(float32x2_t,
-                             LANES128_OF(vextq_s8(v45, v45, 8u)).n128_u64[0]),
-                   COERCE_AS(float32x2_t, LANES128(v45).n128_u64[0])))
+      LANES64_OF(PSEUDO_FADD2(
+                     COERCE_AS(float32x2_t,
+                               LANES128_OF(vextq_s8(v45, v45, 8u)).n128_u64[0]),
+                     COERCE_AS(float32x2_t, LANES128(v45).n128_u64[0])))
           .n64_u64[0];
   LANES128(v45).n128_u64[0] =
       LANES64_OF(vsqrt_f32(vpadd_f32(

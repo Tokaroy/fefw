@@ -1,5 +1,7 @@
 #include "decomp/pseudo_helpers.h"
 
+#include "decomp/pseudo_float.h"
+
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_1096780(__int64, unsigned __int8*, char);
@@ -1258,7 +1260,7 @@ __int64 CombatCamera_1097a60(__int64 result, float a2)
         v22 = vmulq_f32(v21, v21);
         LANES128(v22).n128_u64[0] =
             LANES64_OF(
-                vadd_f32(
+                PSEUDO_FADD2(
                     COERCE_AS(float32x2_t,
                               LANES128_OF(vextq_s8(v22, v22, 8u)).n128_u64[0]),
                     COERCE_AS(float32x2_t, LANES128(v22).n128_u64[0])))

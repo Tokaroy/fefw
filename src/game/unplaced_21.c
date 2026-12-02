@@ -2742,9 +2742,9 @@ __attribute__((swiftcall)) void game_109da60(PSEUDO_X8 x8_, float32x4_t* a1,
   v4 = vmulq_f32(*a1, *a2);
   LANES128(v4).n128_u64[0] =
       LANES64_OF(
-          vadd_f32(COERCE_AS(float32x2_t,
-                             LANES128_OF(vextq_s8(v4, v4, 8u)).n128_u64[0]),
-                   COERCE_AS(float32x2_t, LANES128(v4).n128_u64[0])))
+          PSEUDO_FADD2(COERCE_AS(float32x2_t,
+                                 LANES128_OF(vextq_s8(v4, v4, 8u)).n128_u64[0]),
+                       COERCE_AS(float32x2_t, LANES128(v4).n128_u64[0])))
           .n64_u64[0];
   v5 = LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v4).n128_u64[0]),
                             COERCE_AS(float32x2_t, LANES128(v4).n128_u64[0])))
@@ -3046,10 +3046,10 @@ LABEL_31:
       0x1.0000000000000p+0f / v26);
   v36 = vmulq_f32(v35, v35);
   LANES128(v36).n128_u64[0] =
-      LANES64_OF(
-          vadd_f32(COERCE_AS(float32x2_t,
-                             LANES128_OF(vextq_s8(v36, v36, 8u)).n128_u64[0]),
-                   COERCE_AS(float32x2_t, LANES128(v36).n128_u64[0])))
+      LANES64_OF(PSEUDO_FADD2(
+                     COERCE_AS(float32x2_t,
+                               LANES128_OF(vextq_s8(v36, v36, 8u)).n128_u64[0]),
+                     COERCE_AS(float32x2_t, LANES128(v36).n128_u64[0])))
           .n64_u64[0];
   LANES128(v36).n128_u64[0] =
       LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v36).n128_u64[0]),

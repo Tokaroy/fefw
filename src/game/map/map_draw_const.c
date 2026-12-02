@@ -1,5 +1,7 @@
 #include "decomp/pseudo_helpers.h"
 
+#include "decomp/pseudo_float.h"
+
 #pragma GCC visibility push(hidden)
 
 // The low and high bound come back in q0 and q1.
@@ -456,10 +458,10 @@ void game_map_MapDrawConst_AddCellPlaneMask(__int64 a1, float32x4_t* a2, int a3,
   v51 = vsubq_f32(v46, a2[11]);
   v52 = vmulq_f32(v51, v51);
   LANES128(v52).n128_u64[0] =
-      LANES64_OF(
-          vadd_f32(COERCE_AS(float32x2_t,
-                             LANES128_OF(vextq_s8(v52, v52, 8u)).n128_u64[0]),
-                   COERCE_AS(float32x2_t, LANES128(v52).n128_u64[0])))
+      LANES64_OF(PSEUDO_FADD2(
+                     COERCE_AS(float32x2_t,
+                               LANES128_OF(vextq_s8(v52, v52, 8u)).n128_u64[0]),
+                     COERCE_AS(float32x2_t, LANES128(v52).n128_u64[0])))
           .n64_u64[0];
   if (LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v52).n128_u64[0]),
                            COERCE_AS(float32x2_t, LANES128(v52).n128_u64[0])))

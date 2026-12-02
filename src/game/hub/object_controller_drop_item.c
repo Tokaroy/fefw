@@ -935,6 +935,8 @@ __int64 game_hub_ObjectControllerDropItem_PlayGetItem(__int64 a1)
         }
         v14 = powf(v9, v10),
         v29 = COERCE_AS(__typeof__(v29), PSEUDO_REGISTER(__n128, "v0", "=w"));
+        // The original calls powf on both paths.
+        __asm__ volatile("" ::"w"(v14));
         if (!(*(float*)(a1 + 80) < 0x1.0000000000000p+0f)) {
           if (*(_BYTE*)(a1 + 48) == 1) {
             *(_BYTE*)(a1 + 48) = 0;
@@ -1120,9 +1122,10 @@ LABEL_42:
     v48 = vmulq_f32(v46, v46);
     LANES128(v48).n128_u64[0] =
         LANES64_OF(
-            vadd_f32(COERCE_AS(float32x2_t,
-                               LANES128_OF(vextq_s8(v48, v48, 8u)).n128_u64[0]),
-                     COERCE_AS(float32x2_t, LANES128(v48).n128_u64[0])))
+            PSEUDO_FADD2(
+                COERCE_AS(float32x2_t,
+                          LANES128_OF(vextq_s8(v48, v48, 8u)).n128_u64[0]),
+                COERCE_AS(float32x2_t, LANES128(v48).n128_u64[0])))
             .n64_u64[0];
     LANES128(v48).n128_u64[0] =
         LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v48).n128_u64[0]),
@@ -1214,7 +1217,7 @@ LABEL_42:
     v59 = *(float32x4_t*)(a1 + 128);
     LANES128(v59).n128_u64[1] = LANES128(v44).n128_u32[0];
     *(float32x4_t*)(a1 + 128) = v59;
-    v60 = vaddq_f32(v57, vmulq_n_f32(v59, v39));
+    v60 = vaddq_f32(v57, PSEUDO_ROUNDED(vmulq_n_f32(v59, v39)));
     v61 = (float)(*(float*)(a1 + 120) + -0x1.0000000000000p+0f) /
           0x1.2000000000000p+3f;
     if (!(v61 > 0x1.0000000000000p+0f)) {
@@ -1236,9 +1239,10 @@ LABEL_42:
     v67 = vmulq_f32(v66, v66);
     LANES128(v67).n128_u64[0] =
         LANES64_OF(
-            vadd_f32(COERCE_AS(float32x2_t,
-                               LANES128_OF(vextq_s8(v67, v67, 8u)).n128_u64[0]),
-                     COERCE_AS(float32x2_t, LANES128(v67).n128_u64[0])))
+            PSEUDO_FADD2(
+                COERCE_AS(float32x2_t,
+                          LANES128_OF(vextq_s8(v67, v67, 8u)).n128_u64[0]),
+                COERCE_AS(float32x2_t, LANES128(v67).n128_u64[0])))
             .n64_u64[0];
     LANES128(v67).n128_u64[0] =
         LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v67).n128_u64[0]),
@@ -1335,7 +1339,7 @@ LABEL_42:
     }
     v80 = vsubq_f32(v77, v58);
     v29 = COERCE_LONG_DOUBLE(vmulq_f32(v80, v80));
-    *(float32x2_t*)&v29 = vadd_f32(
+    *(float32x2_t*)&v29 = PSEUDO_FADD2(
         COERCE_AS(float32x2_t, LANES128_OF(vextq_s8(*(int8x16_t*)&v29,
                                                     *(int8x16_t*)&v29, 8u))
                                    .n128_u64[0]),

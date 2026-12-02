@@ -485,7 +485,7 @@ void Cursor_f56980(int8x16_t* a1)
                         COERCE_AS(float32x4_t, GameData_21a6180));
         LANES128(v40).n128_u64[0] =
             LANES64_OF(
-                vadd_f32(
+                PSEUDO_FADD2(
                     COERCE_AS(float32x2_t,
                               LANES128_OF(vextq_s8(v40, v40, 8u)).n128_u64[0]),
                     COERCE_AS(float32x2_t, LANES128(v40).n128_u64[0])))

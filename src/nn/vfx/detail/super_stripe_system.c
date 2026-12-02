@@ -376,7 +376,7 @@ void SuperStripeSystem_5d0320(float a1, __int64 a2, __int64 a3, __int64 a4,
         v21 = vmulq_f32(v20, v20);
         LANES128(v21).n128_u64[0] =
             LANES64_OF(
-                vadd_f32(
+                PSEUDO_FADD2(
                     COERCE_AS(float32x2_t,
                               LANES128_OF(vextq_s8(v21, v21, 8u)).n128_u64[0]),
                     COERCE_AS(float32x2_t, LANES128(v21).n128_u64[0])))
@@ -393,7 +393,7 @@ void SuperStripeSystem_5d0320(float a1, __int64 a2, __int64 a3, __int64 a4,
                         .n64_f32[0];
         LANES128(v26).n128_u64[0] =
             LANES64_OF(
-                vadd_f32(
+                PSEUDO_FADD2(
                     COERCE_AS(float32x2_t,
                               LANES128_OF(vextq_s8(v26, v26, 8u)).n128_u64[0]),
                     COERCE_AS(float32x2_t, LANES128(v26).n128_u64[0])))
@@ -405,7 +405,7 @@ void SuperStripeSystem_5d0320(float a1, __int64 a2, __int64 a3, __int64 a4,
         v31 = vmulq_f32(v30, v30);
         LANES128(v31).n128_u64[0] =
             LANES64_OF(
-                vadd_f32(
+                PSEUDO_FADD2(
                     COERCE_AS(float32x2_t,
                               LANES128_OF(vextq_s8(v31, v31, 8u)).n128_u64[0]),
                     COERCE_AS(float32x2_t, LANES128(v31).n128_u64[0])))
@@ -426,7 +426,7 @@ void SuperStripeSystem_5d0320(float a1, __int64 a2, __int64 a3, __int64 a4,
         v34 = vmulq_f32(v33, v33);
         LANES128(v34).n128_u64[0] =
             LANES64_OF(
-                vadd_f32(
+                PSEUDO_FADD2(
                     COERCE_AS(float32x2_t,
                               LANES128_OF(vextq_s8(v34, v34, 8u)).n128_u64[0]),
                     COERCE_AS(float32x2_t, LANES128(v34).n128_u64[0])))
@@ -455,7 +455,7 @@ void SuperStripeSystem_5d0320(float a1, __int64 a2, __int64 a3, __int64 a4,
       v36 = vmulq_f32(v35, v35);
       LANES128(v36).n128_u64[0] =
           LANES64_OF(
-              vadd_f32(
+              PSEUDO_FADD2(
                   COERCE_AS(float32x2_t,
                             LANES128_OF(vextq_s8(v36, v36, 8u)).n128_u64[0]),
                   COERCE_AS(float32x2_t, LANES128(v36).n128_u64[0])))
@@ -714,7 +714,7 @@ LABEL_44:
       v105 = vmulq_f32(v104, v104);
       LANES128(v105).n128_u64[0] =
           LANES64_OF(
-              vadd_f32(
+              PSEUDO_FADD2(
                   COERCE_AS(float32x2_t,
                             LANES128_OF(vextq_s8(v105, v105, 8u)).n128_u64[0]),
                   COERCE_AS(float32x2_t, LANES128(v105).n128_u64[0])))

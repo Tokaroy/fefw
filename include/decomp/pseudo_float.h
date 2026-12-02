@@ -43,6 +43,20 @@
     fadd2_; \
   })
 
+// The sine and cosine polynomial over a 5 coefficient table, as the fused
+// chain the original evaluates.
+#define PSEUDO_SINCOS_POLY(t, x) \
+  ({ \
+    const float* poly_t_ = (const float*)(t); \
+    float poly_x_ = (x); \
+    float poly_ = \
+        __builtin_elementwise_fma(-poly_t_[0], poly_x_, poly_t_[1]); \
+    poly_ = __builtin_elementwise_fma(poly_, poly_x_, -poly_t_[2]); \
+    poly_ = __builtin_elementwise_fma(poly_, poly_x_, poly_t_[3]); \
+    poly_ = __builtin_elementwise_fma(poly_, poly_x_, -poly_t_[4]); \
+    __builtin_elementwise_fma(poly_, poly_x_, 1.0f); \
+  })
+
 // A scalar written to the low lane of a vector register clears the others.
 #define PSEUDO_LOW_LANE128(v, member, x) \
   ({ \

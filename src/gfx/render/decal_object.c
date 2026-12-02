@@ -1,5 +1,7 @@
 #include "decomp/pseudo_helpers.h"
 
+#include "decomp/pseudo_float.h"
+
 #pragma GCC visibility push(hidden)
 
 struct PseudoSret {
@@ -447,10 +449,10 @@ __int64 DecalObject_Unknown2(__int64 a1)
   v50 = vmlaq_f32(vaddq_f32(v46, v48), COERCE_AS(float32x4_t, 0), v47);
   v51 = vmulq_f32(v50, v50);
   LANES128(v51).n128_u64[0] =
-      LANES64_OF(
-          vadd_f32(COERCE_AS(float32x2_t,
-                             LANES128_OF(vextq_s8(v51, v51, 8u)).n128_u64[0]),
-                   COERCE_AS(float32x2_t, LANES128(v51).n128_u64[0])))
+      LANES64_OF(PSEUDO_FADD2(
+                     COERCE_AS(float32x2_t,
+                               LANES128_OF(vextq_s8(v51, v51, 8u)).n128_u64[0]),
+                     COERCE_AS(float32x2_t, LANES128(v51).n128_u64[0])))
           .n64_u64[0];
   LANES128(v51).n128_u64[0] =
       LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v51).n128_u64[0]),
@@ -464,10 +466,10 @@ __int64 DecalObject_Unknown2(__int64 a1)
       vceqzq_f32(v51));
   v55 = vmulq_f32(v49, v49);
   LANES128(v55).n128_u64[0] =
-      LANES64_OF(
-          vadd_f32(COERCE_AS(float32x2_t,
-                             LANES128_OF(vextq_s8(v55, v55, 8u)).n128_u64[0]),
-                   COERCE_AS(float32x2_t, LANES128(v55).n128_u64[0])))
+      LANES64_OF(PSEUDO_FADD2(
+                     COERCE_AS(float32x2_t,
+                               LANES128_OF(vextq_s8(v55, v55, 8u)).n128_u64[0]),
+                     COERCE_AS(float32x2_t, LANES128(v55).n128_u64[0])))
           .n64_u64[0];
   LANES128(v55).n128_u64[0] =
       LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v55).n128_u64[0]),
