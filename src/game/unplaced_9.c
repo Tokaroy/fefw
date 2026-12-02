@@ -7286,11 +7286,13 @@ float game_5c0040(long double* a1, _BYTE* a2, __int64 a3, long double a4)
           LANES128(v15).n128_u64[1] = *(v13 - 4);
           LANES128(v16).n128_u64[0] = *((_QWORD*)v13 - 1);
           LANES128(v16).n128_u64[1] = *v13;
-          a4 = COERCE_LONG_DOUBLE(vaddq_f32(
-              v15,
-              vmulq_n_f32(vsubq_f32(v16, v15),
-                          (float)(*(float*)&a4 - v11) / (float)(v12 - v11))));
-          *a1 = a4;
+          v16 = vaddq_f32(v15, vmulq_n_f32(vsubq_f32(v16, v15),
+                                           (float)(*(float*)&a4 - v11) /
+                                               (float)(v12 - v11)));
+          // The original stores only the three lanes of the vector.
+          *(_QWORD*)a1 = LANES128(v16).n128_u64[0];
+          *((_DWORD*)a1 + 2) = LANES128(v16).n128_u32[2];
+          a4 = COERCE_LONG_DOUBLE(v16);
           break;
         }
       }

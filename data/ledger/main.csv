@@ -16691,7 +16691,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 5bfc60,272,verified,src/game/unplaced_9.c,game_5bfc60
 5bfd70,292,verified,src/game/unplaced_9.c,game_5bfd70
 5bfea0,404,verified,src/game/unplaced_40.c,game_5bfea0
-5c0040,344,disputed,src/game/unplaced_9.c,game_5c0040
+5c0040,344,verified,src/game/unplaced_9.c,game_5c0040
 5c01a0,4,verified,src/game/game_trivial.cpp,_Z15GameStub_5c01a0v
 5c01b0,12,verified,src/game/unnamed/v000_1.c,GameHr_5c01b0
 5c01c0,4,verified,src/game/game_trivial.cpp,_Z15GameStub_5c01c0v
@@ -53384,7 +53384,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1131cc0,1184,verified,src/game/talk/seq.c,Seq_1131cc0
 1132180,944,verified,src/game/talk/seq.c,Seq_1132180
 1132580,340,verified,src/game/talk/seq.c,Seq_1132580
-11326e0,1724,disputed,src/game/talk/seq.c,Seq_11326e0
+11326e0,1724,verified,src/game/talk/seq.c,Seq_11326e0
 11330a0,280,verified,src/game/templates/vector.cpp,_ZNSt3__16vectorIN4game16UnrecoveredValueILj6ELm8ELm8EEENS_9allocatorIS3_EEE9push_backB8nn210108ERKS3_
 11331c0,272,verified,src/game/talk/seq.c,Seq_11331c0
 1133320,192,verified,src/game/talk/seq.c,Seq_1133320

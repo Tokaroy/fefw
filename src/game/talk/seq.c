@@ -2662,10 +2662,11 @@ LABEL_30:
     }
   }
   else if (game_hub_ProcHubSeqView_instance_ != 0) {
+    // The original loads both fields before it tests anything.
     v91 = GameData_21f3d10 == 0 |
-          *(_BYTE*)(game_hub_ProcHubSeqView_instance_ + 218) == 0;
-    v92 = !v91 & (signed __int32)*(_DWORD*)(game_hub_ProcHubSeqView_instance_ +
-                                            232) <= 0;
+          *(volatile _BYTE*)(game_hub_ProcHubSeqView_instance_ + 218) == 0;
+    v92 = !v91 &
+          *(volatile __int32*)(game_hub_ProcHubSeqView_instance_ + 232) <= 0;
     if (v92 && (*(_BYTE*)(game_hub_ProcHubSeqView_instance_ + 240) & 1) == 0) {
       v93 = *(unsigned __int8*)(a1 + 1200);
       v94 = (v93 & 1) == 0;
