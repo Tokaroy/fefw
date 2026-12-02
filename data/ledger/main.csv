@@ -36548,7 +36548,7 @@ bd7520,12,verified,src/game/unnamed/v000_1.c,GameHr_bd7520
 bd7540,192,verified,src/llvm-libcxx-21/libcxx/include/__vector/unplaced_10.c,llvm_libcxx_21_libcxx_include___vector_bd7540
 bd7600,340,verified,src/game/character/character_material.c,CharacterMaterial_bd7600
 bd7760,144,verified,src/game/character/character_material.c,CharacterMaterial_Unknown7
-bd7800,1080,disputed,src/game/character/character_material.c,CharacterMaterial_bd7800
+bd7800,1300,verified,src/game/character/character_material.c,CharacterMaterial_bd7800
 bd7d60,468,verified,src/game/character/unplaced_3.c,game_character_bd7d60
 bd7f40,496,verified,src/game/unnamed/b010_0.c,GameHr_bd7f40
 bd8160,376,verified,src/game/unnamed/r003_0.c,GameHr_bd8160

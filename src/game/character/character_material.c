@@ -1,5 +1,7 @@
 #include "decomp/pseudo_helpers.h"
 
+#include "decomp/pseudo_float.h"
+
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_bd7800(__int64);
@@ -12,7 +14,7 @@ _QWORD* CharacterMaterial_bd7600(_QWORD* result);
 __int64 CharacterMaterial_Unknown7(__int64 a1);
 __int64 CharacterMaterial_DeletingDestructor_alt1(_QWORD* a1) __asm__(
     "CharacterMaterial_DeletingDestructor");
-__int64 Material_ade2c0(_QWORD, _QWORD);
+__int64 Material_ade2c0(_QWORD);
 __int64 std___1___shared_weak_count_lock(_QWORD);
 extern char GameData_2167610;
 extern char GameData_2167614;
@@ -253,11 +255,11 @@ void CharacterMaterial_bd7800(__int64 a1, __int64 a2)
   LANES128(v18).n128_u64[0] = 0x3F0000003F000000LL;
   LANES128(v18).n128_u64[1] = 0x3F0000003F000000LL;
   v19 = vsubq_f32(
-      vmulq_f32(
+      PSEUDO_ROUNDED(vmulq_f32(
           vaddq_f32(
               *(float32x4_t*)(*(_QWORD*)(*(_QWORD*)(a1 + 240) + 24LL) + 48LL),
               *(float32x4_t*)(*(_QWORD*)(*(_QWORD*)(a1 + 240) + 24LL) + 64LL)),
-          v18),
+          v18)),
       COERCE_FLOAT32X4_T(
           ((long double (*)(__int64)) * (_QWORD*)(*(_QWORD*)v11 + 40LL))(v11)));
   v20 = vmulq_f32(v19, v19);
@@ -357,7 +359,7 @@ LABEL_33:
           v43 = (_BYTE*)(v42 + 21);
           if (v44 != v37) {
             *v43 = v37;
-            Material_ade2c0(v39, a2);
+            Material_ade2c0(v39);
             v40 = *(_QWORD*)(v39 + 264);
             v41 = 0xAAAAAAAAAAAAAAABLL *
                   ((__int64)(*(_QWORD*)(v39 + 272) - v40) >> 3);
@@ -370,7 +372,7 @@ LABEL_33:
           v47 = (_BYTE*)(v46 + 21);
           if (v48 != v37) {
             *v47 = v37;
-            Material_ade2c0(v39, a2);
+            Material_ade2c0(v39);
           }
         }
         --v35;
