@@ -67,7 +67,7 @@ bool game_gameui_157b780(_BOOL8 result, _DWORD* a2)
               v9 = *(unsigned __int8*)(v7 + 273), (unsigned int)(v8 - 5) >= 2)
                  ? (v10 = 0)
                  : (v10 = (*(_DWORD*)a2 >> 19) & 0x1F),
-             v10 - ((*(_DWORD*)a2 >> 12) & 0x7F) + v9 >= 1)) {
+             (int)(v10 - ((*(_DWORD*)a2 >> 12) & 0x7F) + v9) >= 1)) {
           if (GameRoutine_6fc7a0(v6, v17_.v19)) {
             game_Unit_Destroy_Unit((__int64)v17_.v17);
             return true;
@@ -108,7 +108,7 @@ LABEL_20:
          v15 = *(unsigned __int8*)(v13 + 273), (unsigned int)(v14 - 5) >= 2)
             ? (v16 = 0)
             : (v16 = (*(_DWORD*)a2 >> 19) & 0x1F),
-        v16 - ((*(_DWORD*)a2 >> 12) & 0x7F) + v15 >= 1)) &&
+        (int)(v16 - ((*(_DWORD*)a2 >> 12) & 0x7F) + v15) >= 1)) &&
       GameRoutine_6fc7a0(v12, (_QWORD*)(v3 + 1840));
   return result;
 }

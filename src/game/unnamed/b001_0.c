@@ -3282,7 +3282,7 @@ __int64 GameHr_1b4900(__int64 a1, int a2)
   __int64 v14;
   char v15;
   __int64 v16;
-  int v17;
+  unsigned int v17;
   unsigned int v18;
   int v19;
   int v20;

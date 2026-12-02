@@ -3650,6 +3650,7 @@ void game_telop_17cc420(__int64* a1, __int64 a2, __int64 a3, int a4, char a5)
   __int64 v13;
   _QWORD v14[3];
   _QWORD v15[3];
+  // One record of 248 bytes in the original frame.
   struct {
     __int64 v16[3];
     int v17;
@@ -3660,8 +3661,6 @@ void game_telop_17cc420(__int64* a1, __int64 a2, __int64 a3, int a4, char a5)
     char gap106_[6];
     __int64 v21;
     __int64 v22;
-  } v16_;
-  struct {
     _QWORD v23[2];
     __int16 v24;
     char gap146_[22];
@@ -3678,36 +3677,37 @@ void game_telop_17cc420(__int64* a1, __int64 a2, __int64 a3, int a4, char a5)
     __int16 v33;
     char gap250_[22];
     int v34;
-  } v23_;
-  char v35[24];
+    char gap276_[4];
+    char v35[24];
+  } v16_;
 
-  v23_.v30 = 0;
-  *(_QWORD*)v23_.v31 = 0;
+  v16_.v30 = 0;
+  *(_QWORD*)v16_.v31 = 0;
   v16_.v17 = 0;
   v16_.v16[1] = 0;
   v16_.v16[2] = 0;
-  v23_.v24 = 0;
-  v23_.v25 = 0;
+  v16_.v24 = 0;
+  v16_.v25 = 0;
   v16_.v21 = 0;
   v16_.v22 = 0;
-  __builtin_memset(v23_.v23, 0, 15);
+  __builtin_memset(v16_.v23, 0, 15);
   v16_.v20 = 15;
-  *(_DWORD*)&v23_.v31[7] = 0x10000;
-  v23_.v26 = 0;
-  v23_.v27 = 0;
-  v23_.v28 = 0;
-  v23_.v29 = 0;
-  v23_.v33 = 0;
-  v23_.v34 = 0;
+  *(_DWORD*)&v16_.v31[7] = 0x10000;
+  v16_.v26 = 0;
+  v16_.v27 = 0;
+  v16_.v28 = 0;
+  v16_.v29 = 0;
+  v16_.v33 = 0;
+  v16_.v34 = 0;
   v16_.v18 = a2;
   v16_.v19 = a3;
-  BYTE5(v23_.v23[1]) = a5;
-  LODWORD(v23_.v23[1]) = a4;
+  BYTE5(v16_.v23[1]) = a5;
+  LODWORD(v16_.v23[1]) = a4;
   v15[0] = 0;
   v15[1] = a2;
-  v23_.v32 = -1;
+  v16_.v32 = -1;
   LODWORD(v16_.v16[0]) = 4;
-  strcpy(v35, "\"SE_SYS_Heart_Down");
+  strcpy(v16_.v35, "\"SE_SYS_Heart_Down");
   if (a2 != 0) {
     v6 = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(a2 + 24) + 1784LL) + 272LL);
   }
@@ -3743,8 +3743,8 @@ void game_telop_17cc420(__int64* a1, __int64 a2, __int64 a3, int a4, char a5)
   a4 = v10;
   if (*((_BYTE*)v8 + 10) != 0) {
   LABEL_11:
-    LODWORD(v23_.v23[0]) = a4 + *((unsigned __int16*)v8 + 6);
-    HIDWORD(v23_.v23[0]) = v23_.v23[0];
+    LODWORD(v16_.v23[0]) = a4 + *((unsigned __int16*)v8 + 6);
+    HIDWORD(v16_.v23[0]) = v16_.v23[0];
   }
 LABEL_12:
   v12 = a1[206];

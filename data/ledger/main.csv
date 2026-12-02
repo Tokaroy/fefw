@@ -6634,7 +6634,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 1b43d0,8,verified,src/angelscript/angelscript/source/as_context.cpp,_ZN10asCContext17GetSystemFunctionEv
 1b43e0,592,verified,src/angelscript/angelscript/source/as_context.cpp,_ZN10asCContext7PrepareEP17asIScriptFunction
 1b47d0,296,verified,src/angelscript/fork/angelscript/source/as_context.cpp,_ZN10asCContext17CleanReturnObjectEv
-1b4900,472,disputed,src/game/unnamed/b001_0.c,GameHr_1b4900
+1b4900,472,verified,src/game/unnamed/b001_0.c,GameHr_1b4900
 1b4ae0,256,verified,src/angelscript/angelscript/source/as_context.cpp,_ZN8asCArrayImE19AllocateNoConstructEjb
 1b4be0,340,verified,src/angelscript/angelscript/source/as_context.cpp,_ZN10asCContext9UnprepareEv
 1b4d40,136,verified,src/angelscript/angelscript/source/as_context.cpp,_ZN10asCContext13GetReturnByteEv
@@ -27118,7 +27118,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 90f520,100,verified,src/game/unplaced_25.c,game_90f520
 90f590,440,verified,src/game/unplaced_2.c,game_90f590
 90f760,752,verified,src/game/unnamed/b007_2.c,GameHr_90f760
-90fb60,424,disputed,src/game/unplaced_51.c,game_90fb60
+90fb60,424,verified,src/game/unplaced_51.c,game_90fb60
 90fd20,1328,verified,src/game/unplaced_13.c,game_90fd20
 910280,716,verified,src/game/unplaced_28.c,game_910280
 910680,328,verified,src/game/unplaced_2.c,game_910680
@@ -78831,7 +78831,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 17cbfa0,192,verified,src/game/unnamed/b024_1.c,GameHr_17cbfa0
 17cc060,460,verified,src/game/unnamed/b024_1.c,GameHr_17cc060
 17cc240,468,verified,src/game/telop/unplaced_2.c,game_telop_17cc240
-17cc420,420,disputed,src/game/telop/unplaced.c,game_telop_17cc420
+17cc420,420,verified,src/game/telop/unplaced.c,game_telop_17cc420
 17cc5d0,248,verified,src/game/unnamed/b024_1.c,GameHr_17cc5d0
 17cc6d0,248,verified,src/game/telop/unplaced_14.c,game_telop_17cc6d0
 17cc7d0,272,verified,src/game/unnamed/b024_1.c,GameHr_17cc7d0

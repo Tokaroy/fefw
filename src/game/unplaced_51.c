@@ -514,7 +514,7 @@ __int64 game_90fb60(__int64 a1, _DWORD* a2, int a3, int a4)
       v16 = (unsigned int)(v14 - 5) >= 2 ? 0 : (*(_DWORD*)a2 >> 19) & 0x1F;
       __asm__ volatile("" ::"r"(v16));
     }
-    if (v16 - ((*(_DWORD*)a2 >> 12) & 0x7F) + v15 < 1) {
+    if ((int)(v16 - ((*(_DWORD*)a2 >> 12) & 0x7F) + v15) < 1) {
       goto LABEL_21;
     }
   }

@@ -8909,7 +8909,9 @@ LABEL_17:
     v67_.v68 = 0;
     v67_.v67 = 0;
     if (v52 != 0) {
-      game_5c07e0(a9, a1, (__int64)&v67_.v67, a6, v51 + 60, a7);
+      // 5c07e0 never reads x0 either.
+      game_5c07e0(a9, PSEUDO_REGISTER(__int64, "x0", "=r"), (__int64)&v67_.v67,
+                  a6, v51 + 60, a7);
     }
     else {
       v53 = *(_QWORD*)(v51 + 4);
@@ -8939,7 +8941,8 @@ LABEL_17:
     }
     goto LABEL_27;
   }
-  game_5c07e0(a9, a1, (__int64)&v66, a6, v55 + 16, a7);
+  game_5c07e0(a9, PSEUDO_REGISTER(__int64, "x0", "=r"), (__int64)&v66, a6,
+              v55 + 16, a7);
   if ((unsigned int)a9 % *(_DWORD*)(v55 + 12) == 0) {
   LABEL_27:
     v57 = *(_WORD*)(a6 + 168);
@@ -9168,14 +9171,13 @@ void game_5c26c0(long double a1, float a2, long double a3, __int64 a4,
               if (!(v62 < -0x1.921fb60000000p+0)) {
               LABEL_44:
                 v68 = v62 * v62;
-                v60 =
-                    (float)((float)((float)((float)(v67 * PSEUDO_SINCOS_POLY(
-                                                              GameData_212c188,
-                                                              v68)) +
-                                            1.0) *
-                                    -0.5) *
-                            v55) +
-                    1.0;
+                v60 = __builtin_elementwise_fma(
+                    (float)(PSEUDO_ROUNDED(
+                                PSEUDO_ROUNDED(v67) *
+                                PSEUDO_SINCOS_POLY(GameData_212c188, v68)) +
+                            1.0f) *
+                        -0.5f,
+                    v55, 1.0f);
               LABEL_45:
                 *(float*)&a1 = *(float*)&a1 * v60;
                 *(_QWORD*)&a3 = 0;
