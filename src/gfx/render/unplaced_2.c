@@ -38,6 +38,7 @@ extern _UNKNOWN* GameData_212c2b0;
 extern _UNKNOWN* GameData_212c540;
 extern _UNKNOWN* GameData_212c548;
 extern _UNKNOWN* GameData_212c560;
+extern __int128 GameData_1a82ea0;
 extern __int128 GameData_1a82f20;
 extern __int128 GameData_2228050;
 extern __int64 (*GameData_1fc8098[])();
@@ -93,7 +94,7 @@ void gfxa_b44060(__int64, int, __int64*);
 void gfxa_c649f0(unsigned int*, unsigned int, _QWORD*);
 void llvm_libcxx_21_libcxx_include___vector_ad0a00(_BYTE*, float*);
 void nn_mem_StandardAllocator_Free(__int64, __int64);
-float32x4_t gfx_render_b3bca0(float* a1, float32x4_t* a2);
+float32x4x2_t gfx_render_b3bca0(float* a1, float32x4_t* a2);
 void gfx_render_b3ca50(__int64 a1, __int64 a2);
 void gfx_render_b7fd60(__int64 a1, __int64 a2, int a3, __int64* a4);
 void gfx_render_b83060(__int64 a1);
@@ -102,7 +103,7 @@ int8x16_t* GameRoutine_b7ea80_alt1(__int64, __int64*);
 __int64 llvm_libcxx_21_libcxx_include___functional_bf3cc0(__int64, __int64);
 int8x16_t* gfx_render_b7ea80(__int64, __int64*);
 
-float32x4_t gfx_render_b3bca0(float* a1, float32x4_t* a2)
+float32x4x2_t gfx_render_b3bca0(float* a1, float32x4_t* a2)
 {
   __int64 v2;
   __int64 v3;
@@ -116,6 +117,8 @@ float32x4_t gfx_render_b3bca0(float* a1, float32x4_t* a2)
   float32x4_t v11;
   float32x4_t v12;
   float32x4_t v13;
+  float32x4_t corners[8];
+  float32x4x2_t result;
 
   v2 = *((unsigned int*)a1 + 1);
   v4 = *((unsigned int*)a1 + 4);
@@ -133,23 +136,28 @@ float32x4_t gfx_render_b3bca0(float* a1, float32x4_t* a2)
                        COERCE_AS(float32x2_t, (v4 | (v3 << 32))), 1);
   v13 = vmlaq_lane_f32(vmulq_n_f32(*a2, *(float*)&v4), v6,
                        COERCE_AS(float32x2_t, (v4 | (v2 << 32))), 1);
-  return vminq_f32(
-      vminq_f32(
-          vminq_f32(
-              vminq_f32(
-                  vminq_f32(
-                      vminq_f32(
-                          vminq_f32(
-                              vminq_f32(
-                                  vaddq_f32(v8, vmlaq_n_f32(v10, v7, a1[2])),
-                                  COERCE_AS(float32x4_t, GameData_1a82f20)),
-                              vaddq_f32(v8, vmlaq_n_f32(v11, v7, a1[2]))),
-                          vaddq_f32(v8, vmlaq_n_f32(v12, v7, a1[2]))),
-                      vaddq_f32(v8, vmlaq_n_f32(v13, v7, a1[2]))),
-                  vaddq_f32(v8, vmlaq_n_f32(v10, v7, a1[6]))),
-              vaddq_f32(v8, vmlaq_n_f32(v11, v7, a1[6]))),
-          vaddq_f32(v8, vmlaq_n_f32(v12, v7, a1[6]))),
-      vaddq_f32(v8, vmlaq_n_f32(v13, v7, a1[6])));
+  corners[0] = vaddq_f32(v8, vmlaq_n_f32(v10, v7, a1[2]));
+  corners[1] = vaddq_f32(v8, vmlaq_n_f32(v11, v7, a1[2]));
+  corners[2] = vaddq_f32(v8, vmlaq_n_f32(v12, v7, a1[2]));
+  corners[3] = vaddq_f32(v8, vmlaq_n_f32(v13, v7, a1[2]));
+  corners[4] = vaddq_f32(v8, vmlaq_n_f32(v10, v7, a1[6]));
+  corners[5] = vaddq_f32(v8, vmlaq_n_f32(v11, v7, a1[6]));
+  corners[6] = vaddq_f32(v8, vmlaq_n_f32(v12, v7, a1[6]));
+  corners[7] = vaddq_f32(v8, vmlaq_n_f32(v13, v7, a1[6]));
+
+  // The box of the moved corners comes back with its low corner in v0 and
+  // its high corner in v1.
+  result.val[0] =
+      vminq_f32(corners[0], COERCE_AS(float32x4_t, GameData_1a82f20));
+  result.val[1] =
+      vmaxq_f32(corners[0], COERCE_AS(float32x4_t, GameData_1a82ea0));
+
+  for (int i = 1; i < 8; i++) {
+    result.val[0] = vminq_f32(result.val[0], corners[i]);
+    result.val[1] = vmaxq_f32(result.val[1], corners[i]);
+  }
+
+  return result;
 }
 
 void gfx_render_b3ca50(__int64 a1, __int64 a2)
@@ -533,11 +541,12 @@ void gfx_render_b7fd60(__int64 a1, __int64 a2, int a3, __int64* a4)
     __int64 v351;
     __int64 v352;
   } v350_;
+  // The scene and the view settings form one record.
   struct {
     __int64 v353;
     __int64 v354;
+    _QWORD v355[3];
   } v353_;
-  _QWORD v355[3];
 
   *(_QWORD*)(a1 + 208) = 0;
   v4 = a1 + 208;
@@ -1625,7 +1634,7 @@ LABEL_151:
   v227 = *(_QWORD*)(v324 + 16);
   v228 = *(_QWORD*)(v324 + 24);
   v353_.v354 = 0;
-  memset(v355, 0, sizeof(v355));
+  memset(v353_.v355, 0, sizeof(v353_.v355));
   v353_.v353 = 0;
   if (v228 != 0) {
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v228 + 8), 1u,
@@ -1644,10 +1653,10 @@ LABEL_151:
     v353_.v354 = 0;
   }
   v230 = *(__int64**)v324;
-  LODWORD(v355[0]) = 0;
-  *(_QWORD*)((char*)v355 + 4) = 0x200000001LL;
-  *(_QWORD*)((char*)&v355[1] + 4) = 0x400000003LL;
-  HIDWORD(v355[2]) = 5;
+  LODWORD(v353_.v355[0]) = 0;
+  *(_QWORD*)((char*)v353_.v355 + 4) = 0x200000001LL;
+  *(_QWORD*)((char*)&v353_.v355[1] + 4) = 0x400000003LL;
+  HIDWORD(v353_.v355[2]) = 5;
   wld_a85bd0((void*)((__int64)v350_.v350), v230, (__int64)&v353_.v353);
   v232 = v350_.v351;
   v231 = v350_.v352;
@@ -2667,8 +2676,7 @@ void gfx_render_b853e0(__int64 a1, _QWORD* a2)
     float v231;
     int v232;
     char gap156_[12];
-    float v233[3];
-    __int64 v234;
+    float v233[5];
     int v235;
   } f_;
   char v236;
@@ -3397,7 +3405,7 @@ void gfx_render_b853e0(__int64 a1, _QWORD* a2)
   } while (v94 != v44);
   v117 = f_.v235;
   v118 = *(_QWORD*)(a1 + 184);
-  v119 = f_.v234;
+  v119 = *(__int64*)&f_.v233[3];
   *(_QWORD*)(v118 + 200) = *(_QWORD*)&f_.v233[1];
   *(_QWORD*)(v118 + 208) = v119;
   *(_DWORD*)(v118 + 232) = v44;

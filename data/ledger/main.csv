@@ -34281,7 +34281,7 @@ b81e20,544,verified,src/gfx/render/unplaced_3.c,gfx_render_b81e20
 b82060,3692,verified,src/game/unnamed/b009_2.c,GameHr_b82060
 b83060,1024,verified,src/gfx/render/unplaced_2.c,gfx_render_b83060
 b83490,8012,verified,src/game/unnamed/b028_0.c,GameHr_b83490
-b853e0,3852,verified,src/gfx/render/unplaced_2.c,gfx_render_b853e0
+b853e0,4128,verified,src/gfx/render/unplaced_2.c,gfx_render_b853e0
 b86660,732,verified,src/game/unnamed/b009_2.c,GameHr_b86660
 b869a0,296,verified,src/game/unnamed/b009_2.c,GameHr_b869a0
 b86ad0,228,verified,src/game/unnamed/b009_2.c,GameHr_b86ad0
@@ -48267,7 +48267,7 @@ faf400,112,verified,src/game/unnamed/e005_0.c,GameHr_faf400
 faf470,40,verified,src/game/unnamed/b014_0.c,GameHr_faf470
 faf4a0,340,verified,src/game/map/unplaced_5.c,game_map_faf4a0
 faf630,48,verified,src/game/unnamed/b014_0.c,GameHr_faf630
-faf660,1932,verified,src/game/map/proc_map_seq_zoom_viewer.c,ProcMapSeqZoomViewer_faf660
+faf660,1956,verified,src/game/map/proc_map_seq_zoom_viewer.c,ProcMapSeqZoomViewer_faf660
 fafe80,64,verified,src/game/unnamed/b014_0.c,GameHr_fafe80
 fafec0,716,verified,src/game/map/proc_map_seq_zoom_viewer.c,ProcMapSeqZoomViewer_fafec0
 fb01c0,1476,verified,src/game/map/unplaced_5.c,game_map_fb01c0

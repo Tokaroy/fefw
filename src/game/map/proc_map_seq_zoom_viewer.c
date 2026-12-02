@@ -939,9 +939,9 @@ LABEL_65:
   LANES128(v56).n128_u64[1] = v76;
   v57 = *(_DWORD*)(v5 + 592);
   v58 = a1[29];
-  v59 = vaddq_f32(v56,
-                  vmulq_n_f32(v80, (float)((float)v57 * 0x1.4000000000000p+1f) +
-                                       0x1.4000000000000p+2f));
+  v59 = PSEUDO_FADDQ(
+      v56, vmulq_n_f32(v80, (float)((float)v57 * 0x1.4000000000000p+1f) +
+                                0x1.4000000000000p+2f));
   v60 = vsubq_f32(*(float32x4_t*)(v58 + 304), v59);
   v61 = vmulq_f32(v60, v60);
   LANES128(v61).n128_u64[0] =
