@@ -25173,6 +25173,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 8800c0,460,verified,src/game/gmap/proc_gmap_seq.c,game_gmap_ProcGmapSeq_LoadMap
 8802a0,288,verified,src/game/gmap/proc_gmap_seq.c,ProcGmapSeq_8802a0
 8804e0,16,verified,src/game/gmap/proc_gmap_seq.c,ProcGmapSeq_8804e0
+8808c0,208,verified,src/game/gmap/proc_gmap_seq.c,game_gmap_ProcGmapSeq_PreExeCommand
 8814e0,120,verified,src/game/gmap/proc_gmap_seq.c,ProcGmapSeq_8814e0
 881560,400,verified,src/game/gmap/proc_gmap_seq.c,ProcGmapSeq_881560
 8818a0,428,verified,src/game/gmap/proc_gmap_seq.c,ProcGmapSeq_8818a0
@@ -48579,7 +48580,7 @@ fc5020,332,verified,src/game/unnamed/b014_0.c,GameHr_fc5020
 fc5180,1032,verified,src/game/character/ik_skirt.c,IKSkirt_fc5180
 fc5b60,364,verified,src/game/character/ik_skirt.c,IKSkirt_Unknown4
 fc5ce0,2552,verified,src/game/character/ik_skirt.c,IKSkirt_fc5ce0
-fc6740,1476,disputed,src/game/character/unplaced_8.c,game_character_fc6740
+fc6740,1476,verified,src/game/character/unplaced_8.c,game_character_fc6740
 fc6d10,68,verified,src/game/game_trivial_singletons.cpp,_Z15GameStub_fc6d10m
 fc6d60,132,verified,src/game/game_trivial_buffer_owners.cpp,_Z15GameStub_fc6d60m
 fc6df0,12,verified,src/game/game_trivial.cpp,_Z15GameStub_fc6df0v

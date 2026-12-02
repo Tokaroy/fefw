@@ -3619,7 +3619,8 @@ void memory_d3c160(__int64 a1)
       v20 = *(float32x4_t*)(a1 + 240);
       v12 = powf(v2, 0x1.8000000000000p+0f);
       v13 = *(long double*)&v20;
-      HIDWORD(v13) = vmuls_lane_f32(v12, v20, 3);
+      // The original inserts the product into lane 3.
+      *((float*)&v13 + 3) = vmuls_lane_f32(v12, v20, 3);
       (*(void (**)(_QWORD, const char*, __int64, long double))(
           **(_QWORD**)(a1 + 224) + 56LL))(*(_QWORD*)(a1 + 224),
                                           "BaseColorMultiplier0", 20, v13);

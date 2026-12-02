@@ -2314,7 +2314,7 @@ void game_gmap_ProcGmapSeq_PreExeCommand(__int64 a1, int32x4_t a2, __int64 a3,
           v38 = *(_DWORD*)(v34 + 8);
           v39 = v37 == 0x94E79F9CE69D88E5LL & v38 == -1834489669;
           if (v39 && v161_.v162 - v161_.v161 == 48) {
-            LODWORD(v158_.v158) = std___1_stof_alt2(v161_.v161 + 24, 0),
+            *(float*)&v158_.v158 = std___1_stof_alt2(v161_.v161 + 24, 0),
             v123 = COERCE_AS(__typeof__(v123),
                              PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
             v124 = COERCE_AS(__typeof__(v124),

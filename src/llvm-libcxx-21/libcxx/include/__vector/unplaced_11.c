@@ -1534,7 +1534,7 @@ __int64* llvm_libcxx_21_libcxx_include___vector_bd49d0(__int64* result)
               }
               if (v47 != 0) {
                 *(float*)&v49 = v43 * LANES128(f_.v107).n128_f32[0];
-                DWORD1(v49) = vmuls_lane_f32(
+                *((float*)&v49 + 1) = vmuls_lane_f32(
                     v44, COERCE_AS(float32x2_t, LANES128(f_.v107).n128_u64[0]),
                     1);
                 *((_QWORD*)&v49 + 1) =

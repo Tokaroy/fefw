@@ -472,7 +472,7 @@ float32x4_t game_character_fc6740(_QWORD* a1, int a2, int8x16_t* a3)
     }
     LANES128(v50).n128_u32[0] = 0;
     LANES128(v51).n128_u64[0] = 0;
-    LANES128(v50).n128_u32[1] =
+    LANES128(v50).n128_f32[1] =
         sqrtf((float)(LANES128_OF(vmulq_f32(*(float32x4_t*)(v45 + 48),
                                             *(float32x4_t*)(v45 + 48)))
                           .n128_f32[1] +
@@ -480,7 +480,7 @@ float32x4_t game_character_fc6740(_QWORD* a1, int a2, int8x16_t* a3)
                               COERCE_FLOAT(*(_OWORD*)(v45 + 48)))) +
               (float)(COERCE_FLOAT(*(_QWORD*)(v45 + 56)) *
                       COERCE_FLOAT(*(_QWORD*)(v45 + 56))));
-    LANES128(v49).n128_u32[0] =
+    LANES128(v49).n128_f32[0] =
         sqrtf((float)(LANES128_OF(vmulq_f32(*(float32x4_t*)(v45 + 32),
                                             *(float32x4_t*)(v45 + 32)))
                           .n128_f32[1] +

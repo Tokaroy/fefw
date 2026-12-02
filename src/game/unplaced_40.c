@@ -68,12 +68,12 @@ float game_5bbed0()
   *(float*)&v10 =
       (float)(LANES128(v0[98]).n128_f32[1] * LANES128(v4).n128_f32[0]) *
       LANES128(v5).n128_f32[0];
-  DWORD1(v10) = vmuls_lane_f32(
+  *((float*)&v10 + 1) = vmuls_lane_f32(
       vmuls_lane_f32(LANES128(v0[98]).n128_f32[2],
                      COERCE_AS(float32x2_t, LANES128(v4).n128_u64[0]), 1),
       COERCE_AS(float32x2_t, LANES128(v5).n128_u64[0]), 1);
   v7 = v0[67];
-  DWORD2(v10) = vmuls_lane_f32(
+  *((float*)&v10 + 2) = vmuls_lane_f32(
       vmuls_lane_f32(LANES128(v0[98]).n128_f32[3], v4, 2), v5, 2);
   *(float*)&v8 = vmuls_lane_f32(
       vmuls_lane_f32(LANES128(v0[99]).n128_f32[2], v7, 2), v5, 2);
@@ -82,7 +82,7 @@ float game_5bbed0()
   *(float*)&v12 =
       (float)(LANES128(v0[99]).n128_f32[0] * LANES128(v7).n128_f32[0]) *
       LANES128(v5).n128_f32[0];
-  DWORD1(v12) = vmuls_lane_f32(
+  *((float*)&v12 + 1) = vmuls_lane_f32(
       vmuls_lane_f32(LANES128(v0[99]).n128_f32[1],
                      COERCE_AS(float32x2_t, LANES128(v7).n128_u64[0]), 1),
       COERCE_AS(float32x2_t, LANES128(v5).n128_u64[0]), 1);
