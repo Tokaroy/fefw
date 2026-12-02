@@ -22069,7 +22069,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 7c0260,264,verified,src/game/map/camera.c,Camera_7c0260
 7c0390,264,verified,src/game/map/camera.c,Camera_7c0390
 7c04c0,216,verified,src/game/map/camera.c,Camera_7c04c0
-7c05a0,840,disputed,src/game/map/unplaced_11.c,game_map_7c05a0
+7c05a0,840,verified,src/game/map/unplaced_11.c,game_map_7c05a0
 7c0910,864,verified,src/game/map/unplaced_11.c,game_map_7c0910
 7c0c90,240,verified,src/game/map/camera.c,Camera_7c0c90
 7c0d80,248,verified,src/game/map/camera.c,Camera_7c0d80
@@ -46872,7 +46872,7 @@ f4b3a0,52,verified,src/game/unnamed/b013_2.c,GameHr_f4b3a0
 f4b3e0,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xf4b3e0
 f4b430,476,verified,src/game/map/tutorial_mesh_data.c,TutorialMeshData_ResetMatrix
 f4b610,4,verified,src/game/map/map_draw.cpp,_ZN4game3map16MapPanelTutorial10InitializeEv
-f4b620,1076,verified,src/game/map/unplaced_11.c,game_map_f4b620
+f4b620,1080,verified,src/game/map/unplaced_11.c,game_map_f4b620
 f4c220,916,verified,src/game/map/map_panel_tutorial.c,MapPanelTutorial_Unknown4
 f4c6a0,260,verified,src/game/map/mesh_data.cpp,_ZN4game3map16TutorialMeshDataD0Ev
 f4c7b0,20,verified,src/game/map/map_panel_tutorial.c,MapPanelTutorial_Destructor

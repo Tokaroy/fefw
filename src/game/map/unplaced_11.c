@@ -21,8 +21,10 @@ __int64 fw_text_String_CopyTerminated(__int64*, __int64, unsigned __int64);
 __int64 game_HashString(__int64 result);
 __int64 game_map_f54910(__int64);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-__int64 snd_playAt_ff5f0(__int64, __int64, __int64, __int64, unsigned int,
-                         unsigned int, int, float, float);
+__attribute__((swiftcall)) void snd_playAt_ff5f0(PSEUDO_X8, __int64, __int64,
+                                                 __int64, __int64, unsigned int,
+                                                 unsigned int, int, float,
+                                                 float);
 extern _UNKNOWN* GameData_212c188;
 extern _UNKNOWN* GameData_212c190;
 extern _UNKNOWN* GameData_212c540;
@@ -56,8 +58,8 @@ void game_map_1141500(_QWORD*, int, __int64*);
 void game_map_11416c0(_QWORD*, int, __int64*);
 void nn_mem_StandardAllocator_Free(__int64, __int64);
 void snd_Fade_Fade_10c830(__int64, float);
-float game_map_7c05a0(__int64 a1);
-void game_map_7c0910(__int64 a1, __int64 a2);
+float game_map_7c05a0(__int64 a1, int a2, int a3, char a4);
+float game_map_7c0910(__int64 a1, __int64 unit, bool flag);
 void game_map_f4b620(__int64 a1);
 void game_map_1141e80(_QWORD* a1, __int64* a2);
 void game_map_1142060(_QWORD* a1, __int64* a2);
@@ -66,8 +68,11 @@ extern __int64 (*decltype_c81af0_ptr_2012a50[6])();
 extern __int64 (*game_map_MapEscapeBeforeEvent_vtable[])();
 void game_map_1142240(__int64 (***a1)(), __int64* a2);
 
-float game_map_7c05a0(__int64 a1)
+float game_map_7c05a0(__int64 a1, int a2, int a3, char a4)
 {
+  float* v39;
+  float v40;
+  float v41;
   int v1;
   int v2;
   char v3;
@@ -106,41 +111,19 @@ float game_map_7c05a0(__int64 a1)
   float32x4_t v36;
   float32x4_t v37;
   float32x4_t v38;
-  float result;
 
-  v1 = COERCE_AS(__typeof__(v1),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v2 = COERCE_AS(__typeof__(v2),
-                 PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v3 = COERCE_AS(__typeof__(v3),
-                 PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
+  v1 = a2;
+  v2 = a3;
+  v3 = a4;
   v4 = *(_QWORD**)(a1 + 432);
   v5 = v3;
   v6 = v2;
   v7 = v1;
   v8 = v4[2];
   v4 += 2;
-  v9 = (*(float (**)(_QWORD*))(v8 + 16))(v4),
-  v1 = COERCE_AS(__typeof__(v1),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v2 = COERCE_AS(__typeof__(v2),
-                 PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v3 = COERCE_AS(__typeof__(v3),
-                 PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-  v10 = (*(float (**)(_QWORD*))(*v4 + 16LL))(v4),
-  v1 = COERCE_AS(__typeof__(v1),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v2 = COERCE_AS(__typeof__(v2),
-                 PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v3 = COERCE_AS(__typeof__(v3),
-                 PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
-  v11 = fmodf(v10, 0x1.6800000000000p+8f),
-  v1 = COERCE_AS(__typeof__(v1),
-                 PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-  v2 = COERCE_AS(__typeof__(v2),
-                 PSEUDO_REGISTER(unsigned long long, "x2", "=r")),
-  v3 = COERCE_AS(__typeof__(v3),
-                 PSEUDO_REGISTER(unsigned long long, "x3", "=r"));
+  v9 = (*(float (**)(_QWORD*))(v8 + 16))(v4);
+  v10 = (*(float (**)(_QWORD*))(*v4 + 16LL))(v4);
+  v11 = fmodf(v10, 0x1.6800000000000p+8f);
   if (v9 < 0x0.0p+0f) {
     v11 = v11 + 0x1.6800000000000p+8f;
   }
@@ -203,71 +186,21 @@ float game_map_7c05a0(__int64 a1)
   PSEUDO_LOW_LANE128(v23, n128_f32, v17 * v17);
   LANES128(v19).n128_f32[0] = (float)v7;
   LANES128(v19).n128_u64[1] = COERCE_UNSIGNED_INT(-(float)v6);
-  PSEUDO_LOW_LANE128(
-      v23, n128_f32,
-      v18 *
-          (float)((float)((float)-(
-                              float)(*(float*)((char*)((__int128*)0x10LL) +
-                                               (_QWORD)GameData_212c188) -
-                                     (float)((float)(*(float*)((char*)((
-                                                                   _UNKNOWN**)0x8LL) +
-                                                               (_QWORD)
-                                                                   GameData_212c188 +
-                                                               4) +
-                                                     (float)((float)-(
-                                                                 float)(*(float*)((char*)((
-                                                                                      _UNKNOWN**)0x8LL) +
-                                                                                  (_QWORD)
-                                                                                      GameData_212c188) -
-                                                                        (float)((float)(*((float*)
-                                                                                              GameData_212c188 +
-                                                                                          1) -
-                                                                                        (float)(*(float*)
-                                                                                                    GameData_212c188 *
-                                                                                                LANES128(
-                                                                                                    v23)
-                                                                                                    .n128_f32
-                                                                                                        [0])) *
-                                                                                LANES128(
-                                                                                    v23)
-                                                                                    .n128_f32
-                                                                                        [0])) *
-                                                             LANES128(v23)
-                                                                 .n128_f32
-                                                                     [0])) *
-                                             LANES128(v23).n128_f32[0])) *
-                          LANES128(v23).n128_f32[0]) +
-                  0x1.0000000000000p+0f));
-  v25 = vmulq_n_f32(
-      v24,
-      v17 *
-          (float)((float)((float)-(
-                              float)(*(float*)((char*)((__int128*)0x10LL) +
-                                               (_QWORD)GameData_212c190) -
-                                     (float)((float)(*(float*)((char*)((
-                                                                   _UNKNOWN**)0x8LL) +
-                                                               (_QWORD)
-                                                                   GameData_212c190 +
-                                                               4) +
-                                                     (float)((float)-(
-                                                                 float)(*(float*)((char*)((
-                                                                                      _UNKNOWN**)0x8LL) +
-                                                                                  (_QWORD)
-                                                                                      GameData_212c190) -
-                                                                        (float)((float)(*((float*)
-                                                                                              GameData_212c190 +
-                                                                                          1) -
-                                                                                        (float)(*(float*)
-                                                                                                    GameData_212c190 *
-                                                                                                (float)(v17 *
-                                                                                                        v17))) *
-                                                                                (float)(v17 *
-                                                                                        v17))) *
-                                                             (float)(v17 *
-                                                                     v17))) *
-                                             (float)(v17 * v17))) *
-                          (float)(v17 * v17)) +
-                  0x1.0000000000000p+0f));
+  v39 = (float*)GameData_212c188;
+  v40 = __builtin_elementwise_fma(-v39[0], LANES128(v23).n128_f32[0], v39[1]);
+  v40 = __builtin_elementwise_fma(v40, LANES128(v23).n128_f32[0], -v39[2]);
+  v40 = __builtin_elementwise_fma(v40, LANES128(v23).n128_f32[0], v39[3]);
+  v40 = __builtin_elementwise_fma(v40, LANES128(v23).n128_f32[0], -v39[4]);
+  v40 = __builtin_elementwise_fma(v40, LANES128(v23).n128_f32[0],
+                                  0x1.0000000000000p+0f);
+  PSEUDO_LOW_LANE128(v23, n128_f32, v18 * v40);
+  v39 = (float*)GameData_212c190;
+  v41 = __builtin_elementwise_fma(-v39[0], v17 * v17, v39[1]);
+  v41 = __builtin_elementwise_fma(v41, v17 * v17, -v39[2]);
+  v41 = __builtin_elementwise_fma(v41, v17 * v17, v39[3]);
+  v41 = __builtin_elementwise_fma(v41, v17 * v17, -v39[4]);
+  v41 = __builtin_elementwise_fma(v41, v17 * v17, 0x1.0000000000000p+0f);
+  v25 = vmulq_n_f32(v24, v17 * v41);
   v26 = v25;
   LANES128(v26).n128_u32[3] = LANES128(v23).n128_u32[0];
   v27 = vmulq_f32(v26, COERCE_AS(float32x4_t, GameData_1a829d0));
@@ -297,15 +230,15 @@ float game_map_7c05a0(__int64 a1)
   LANES128(v30).n128_u64[1] = LANES128(v19).n128_u64[0];
   LANES128(v19).n128_u64[1] = COERCE_UNSIGNED_INT((float)v7);
   v33 =
-      vmlaq_f32(vmlaq_f32(vmulq_f32(v28, v27),
-                          COERCE_AS(float32x4_t, GameData_1a83800), v32),
-                COERCE_AS(float32x4_t, GameData_1a83800), vmulq_f32(v19, v31));
+      vmlaq_f32(vfmaq_f32(vmulq_f32(v28, v27), v32,
+                          COERCE_AS(float32x4_t, GameData_1a83800)),
+                vmulq_f32(v19, v31), COERCE_AS(float32x4_t, GameData_1a83800));
   LANES128(v19).n128_u64[0] =
       LANES64_OF(vqtbl1_s8(v27, COERCE_AS(int8x8_t, 0xB0A090807060504LL)))
           .n64_u64[0];
   *(int8x8_t*)&LANES128(v19).n128_i8[8] =
       vqtbl1_s8(v27, COERCE_AS(int8x8_t, 0xB0A090803020100LL));
-  v34 = vmlsq_f32(v33, v19, v30);
+  v34 = vmlsq_f32(v33, v30, v19);
   LANES128(v35).n128_u64[0] = LANES128(v25).n128_u64[0];
   LANES128(v26).n128_u64[0] =
       LANES64_OF(vqtbl1_s8(COERCE_AS(int8x16_t,
@@ -344,36 +277,160 @@ float game_map_7c05a0(__int64 a1)
           .n64_u64[0];
   *(int8x8_t*)&LANES128(v25).n128_i8[8] =
       vqtbl1_s8(v34, COERCE_AS(int8x8_t, 0xB0A090803020100LL));
-  v38 = vmlsq_f32(vmlaq_f32(vmlaq_f32(vmulq_f32(v26, v34),
-                                      COERCE_AS(float32x4_t, GameData_1a83800),
-                                      vmulq_f32(v35, v36)),
-                            COERCE_AS(float32x4_t, GameData_1a83800),
-                            vmulq_f32(v19, v37)),
-                  v25, v27);
-  result =
-      -(float)(LANES128(v38).n128_f32[2] -
-               (float)(LANES128(v38).n128_f32[0] * 0x1.0000000000000p+10f));
+  v38 = vmlsq_f32(vmlaq_f32(vfmaq_f32(vmulq_f32(v26, v34), vmulq_f32(v35, v36),
+                                      COERCE_AS(float32x4_t, GameData_1a83800)),
+                            vmulq_f32(v19, v37),
+                            COERCE_AS(float32x4_t, GameData_1a83800)),
+                  v27, v25);
   if ((v5 & 1) != 0) {
-    return LANES128(v38).n128_f32[0] -
-           (float)(0x1.0000000000000p+10f * LANES128(v38).n128_f32[2]);
+    return __builtin_elementwise_fma(-0x1.0000000000000p+10f,
+                                     LANES128(v38).n128_f32[2],
+                                     LANES128(v38).n128_f32[0]);
   }
-  return result;
+  return __builtin_elementwise_fma(LANES128(v38).n128_f32[0],
+                                   0x1.0000000000000p+10f,
+                                   -LANES128(v38).n128_f32[2]);
 }
 
-void game_map_7c0910(__int64 a1, __int64 a2)
+// The camera yaw snapped to a quarter turn rotates the unit's facing in
+// cells, a quaternion with the half angle about the y axis. The result is
+// x' - 1024 * z' with the flag set, 1024 * x' - z' without it.
+float game_map_7c0910(__int64 a1, __int64 unit, bool flag)
 {
-  _QWORD* v2;
-  __int64 v3;
-  float v4;
 
-  if (a2 != 0) {
-    v2 = *(_QWORD**)(a1 + 432);
-    v3 = v2[2];
-    v2 += 2;
-    (*(void (**)(_QWORD*))(v3 + 16))(v2);
-    v4 = (*(float (**)(_QWORD*))(*v2 + 16LL))(v2);
-    fmodf(v4, 0x1.6800000000000p+8f);
+#pragma clang fp contract(off)
+  _QWORD* camera;
+  signed char dx;
+  signed char dz;
+  float sign;
+  float angle;
+  float half;
+  float t;
+  float u;
+  float t2;
+  float flip;
+  float sine;
+  float cosine;
+  float poly;
+  const float* sinc;
+  const float* cosc;
+  float32x2_t pair;
+  float32x4_t ones;
+  float32x4_t root;
+  float32x4_t axis;
+  float32x4_t q;
+  float32x4_t c;
+  float32x4_t v;
+  float32x4_t p;
+  float32x4_t r;
+  uint32x4_t zero;
+  const float32x4_t y_axis = {0.0f, 1.0f, 0.0f, 0.0f};
+  const float32x4_t conj = {-1.0f, -1.0f, -1.0f, 1.0f};
+  const float32x4_t last = {1.0f, 1.0f, 1.0f, -1.0f};
+
+  if (unit == 0) {
+    return 0.0f;
   }
+
+  camera = (_QWORD*)(*(__int64*)(a1 + 0x1b0) + 0x10);
+  dx = *(signed char*)(unit + 0x248);
+  dz = *(signed char*)(unit + 0x249);
+  sign = (*(float (**)(_QWORD*))(*camera + 16))(camera);
+  angle = fmodf((*(float (**)(_QWORD*))(*camera + 16))(camera), 0x1.68p+8f);
+
+  if (sign < 0.0f) {
+    angle = angle + 0x1.68p+8f;
+  }
+
+  if (angle < 0x1.68p+5f) {
+    half = 0x1.921fb6p+0f;
+  }
+  else if (angle < 0x1.0ep+7f) {
+    half = 0x1.2d97c8p+1f;
+  }
+  else if (angle < 0x1.c2p+7f) {
+    half = 0x1.921fb6p+1f;
+  }
+  else if (angle < 0x1.3bp+8f) {
+    half = 0x1.f6a7a2p+1f;
+  }
+  else {
+    half = 0x1.921fb6p+0f;
+  }
+
+  v = (float32x4_t){(float)dx, 0.0f, -(float)dz, 0.0f};
+
+  t = __builtin_elementwise_fma(roundf(half * 0x1.45f306p-3f), -0x1.921fb6p+2f,
+                                half);
+
+  if (!(t < -0x1.921fb6p+0f)) {
+    flip = 1.0f;
+    u = t;
+  }
+  else {
+    flip = -1.0f;
+    u = -0x1.921fb6p+1f - t;
+  }
+
+  if (t > 0x1.921fb6p+0f) {
+    flip = -1.0f;
+    u = 0x1.921fb6p+1f - t;
+  }
+
+  pair = (float32x2_t){0.0f, 1.0f};
+  pair = vpadd_f32(pair, pair);
+  ones = vcombine_f32(pair, pair);
+  root = vrsqrteq_f32(ones);
+  root = vmulq_f32(root, vrsqrtsq_f32(root, vmulq_f32(ones, root)));
+  root = vmulq_f32(root, vrsqrtsq_f32(root, vmulq_f32(ones, root)));
+  zero = vceqzq_f32(ones);
+  axis = vreinterpretq_f32_u32(
+      vbicq_u32(vreinterpretq_u32_f32(vmulq_f32(root, y_axis)), zero));
+
+  sinc = (const float*)GameData_212c190;
+  cosc = (const float*)GameData_212c188;
+  t2 = u * u;
+  poly = __builtin_elementwise_fma(-sinc[0], t2, sinc[1]);
+  poly = __builtin_elementwise_fma(poly, t2, -sinc[2]);
+  poly = __builtin_elementwise_fma(poly, t2, sinc[3]);
+  poly = __builtin_elementwise_fma(poly, t2, -sinc[4]);
+  sine = u * __builtin_elementwise_fma(poly, t2, 1.0f);
+  poly = __builtin_elementwise_fma(-cosc[0], t2, cosc[1]);
+  poly = __builtin_elementwise_fma(poly, t2, -cosc[2]);
+  poly = __builtin_elementwise_fma(poly, t2, cosc[3]);
+  poly = __builtin_elementwise_fma(poly, t2, -cosc[4]);
+  cosine = flip * __builtin_elementwise_fma(poly, t2, 1.0f);
+
+  q = vsetq_lane_f32(cosine, vmulq_n_f32(axis, sine), 3);
+  c = vmulq_f32(q, conj);
+
+  p = vmulq_f32(vdupq_laneq_f32(v, 3), c);
+  p = vfmaq_f32(p, last,
+                vmulq_f32(__builtin_shufflevector(v, v, 0, 1, 2, 0),
+                          __builtin_shufflevector(c, c, 3, 3, 3, 0)));
+  p = vfmaq_f32(p, last,
+                vmulq_f32(__builtin_shufflevector(v, v, 1, 2, 0, 1),
+                          __builtin_shufflevector(c, c, 2, 0, 1, 1)));
+  p = vfmsq_f32(p, __builtin_shufflevector(c, c, 1, 2, 0, 2),
+                __builtin_shufflevector(v, v, 2, 0, 1, 2));
+
+  r = vmulq_f32(vdupq_laneq_f32(q, 3), p);
+  r = vfmaq_f32(r, last,
+                vmulq_f32(__builtin_shufflevector(q, q, 0, 1, 2, 0),
+                          __builtin_shufflevector(p, p, 3, 3, 3, 0)));
+  r = vfmaq_f32(r, last,
+                vmulq_f32(__builtin_shufflevector(q, q, 1, 2, 0, 1),
+                          __builtin_shufflevector(p, p, 2, 0, 1, 1)));
+  r = vfmsq_f32(r, __builtin_shufflevector(p, p, 1, 2, 0, 2),
+                __builtin_shufflevector(q, q, 2, 0, 1, 2));
+
+  if (flag) {
+    return __builtin_elementwise_fma(-0x1.0p+10f, vgetq_lane_f32(r, 2),
+                                     vgetq_lane_f32(r, 0));
+  }
+
+  return __builtin_elementwise_fma(vgetq_lane_f32(r, 0), 0x1.0p+10f,
+                                   -vgetq_lane_f32(r, 2));
 }
 
 void game_map_f4b620(__int64 a1)
@@ -976,7 +1033,7 @@ LABEL_22:
     v109_.v110 = DWORD2(v16);
     v109_.v109[0] = GameData_212d1e0[0] + 2;
     snd_Fade_Fade_10c830((__int64)&v115_.v115, 0x0.0p+0f);
-    snd_playAt_ff5f0((__int64)"SE_SYS_AttentionSign",
+    snd_playAt_ff5f0((void*)v111, (__int64)"SE_SYS_AttentionSign",
                      (__int64)"SE_SYS_AttentionSign", (__int64)v109_.v109,
                      (__int64)&v115_.v115, 0, 0x10001u, 0, 0x0.0p+0f,
                      0x1.0000000000000p+0f);
