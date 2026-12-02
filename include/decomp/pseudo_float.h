@@ -27,6 +27,14 @@
     fmul_; \
   })
 
+// A scalar add that keeps a as Sn, for the same NaN payload reason.
+#define PSEUDO_FADDS(a, b) \
+  ({ \
+    float fadd_; \
+    __asm__("fadd %s0, %s1, %s2" : "=w"(fadd_) : "w"(a), "w"(b)); \
+    fadd_; \
+  })
+
 // A scalar written to the low lane of a vector register clears the others.
 #define PSEUDO_LOW_LANE128(v, member, x) \
   ({ \

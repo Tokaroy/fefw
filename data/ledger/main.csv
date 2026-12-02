@@ -39013,7 +39013,7 @@ ce5c00,264,verified,src/game/unnamed/b010_3.c,GameHr_ce5c00
 ce5d20,2012,verified,src/game/unplaced_20.c,game_ce5d20
 ce65f0,328,verified,src/game/templates/vector.cpp,_ZNSt3__16vectorINS_10shared_ptrIN4game11UnrecoveredILj4EEEEENS_9allocatorIS5_EEE12emplace_backIJRKS5_EEERS5_DpOT_
 ce6740,340,verified,src/game/unnamed/e004_0.c,GameHr_ce6740
-ce68a0,228,disputed,src/game/unnamed/b011_0.c,GameHr_ce68a0
+ce68a0,260,verified,src/game/unnamed/b011_0.c,GameHr_ce68a0
 ce69c0,892,verified,src/game/unnamed/e004_0.c,GameHr_ce69c0
 ce6d60,492,verified,src/game/unnamed/unplaced.c,game_unnamed_ce6d60
 ce7000,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()

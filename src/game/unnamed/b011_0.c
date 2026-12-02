@@ -335,7 +335,6 @@ __int64 GameHr_ce68a0(__int64 result)
   float v4;
   float v5;
   float v6;
-  bool v7;
   float v8;
 
   v1 = *(unsigned __int8*)(result + 112);
@@ -343,9 +342,9 @@ __int64 GameHr_ce68a0(__int64 result)
   if (v1 == 1) {
     v2 = *(float*)(result + 104);
     v3 = result;
-    v4 = (float)(*(float*)(result + 108) *
-                 *(float*)(*(_QWORD*)(result + 120) + 16LL)) +
-         v2;
+    v4 = PSEUDO_FADDS(*(float*)(result + 108) *
+                          *(float*)(*(_QWORD*)(result + 120) + 16LL),
+                      v2);
     if ((*(_BYTE*)(result + 28) & 1) != 0) {
       v5 = *(float*)(result + 24);
       *(float*)(result + 104) = v4;
@@ -355,6 +354,8 @@ __int64 GameHr_ce68a0(__int64 result)
             GameRoutine_ce69c0(v3, v2, v5);
             v5 = *(float*)(v3 + 24);
             v4 = *(float*)(v3 + 104) - v5;
+            // The original carries the first float across the loop calls.
+            v2 = 0.0;
           }
           else {
             if (!(v4 < 0.0)) {
@@ -363,6 +364,7 @@ __int64 GameHr_ce68a0(__int64 result)
             GameRoutine_ce69c0(v3, v2, 0x0.0p+0f);
             v5 = *(float*)(v3 + 24);
             v4 = v5 + *(float*)(v3 + 104);
+            v2 = v5;
           }
           *(float*)(v3 + 104) = v4;
           *(_BYTE*)(v3 + 113) = 1;
@@ -372,17 +374,16 @@ __int64 GameHr_ce68a0(__int64 result)
     }
     else {
       v6 = *(float*)(result + 24);
-      if (v6 >= v4) {
-        v6 = (float)(*(float*)(result + 108) *
-                     *(float*)(*(_QWORD*)(result + 120) + 16LL)) +
-             v2;
+      if (!(v6 < v4)) {
+        v6 = v4;
       }
-      v7 = v4 < 0.0;
       v8 = 0.0;
-      if (!v7) {
+      if (!(v4 < 0.0)) {
         v8 = v6;
       }
-      *(float*)(result + 104) = v8;
+      // The original passes the stored value to the call below.
+      v4 = v8;
+      *(float*)(result + 104) = v4;
     LABEL_15:
       result = GameRoutine_ce69c0(v3, v2, v4);
     }
