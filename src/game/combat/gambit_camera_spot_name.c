@@ -45,14 +45,17 @@ __int64 GambitCameraSpotName_Dispatch(__int64 a1)
   int* v19;
   int v20;
   __int64 v21;
-  __int64 v23;
-  int v24;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v23;
+    int v24;
+  } v23_;
 
   v1 = *(_BYTE*)(a1 + 92);
   v2 = *(_DWORD*)(a1 + 88);
-  v23 = *(_QWORD*)(a1 + 80);
+  v23_.v23 = *(_QWORD*)(a1 + 80);
   v4 = *(_QWORD*)(a1 + 48);
-  v24 = v2;
+  v23_.v24 = v2;
   *(_BYTE*)(*(_QWORD*)(v4 + 96) + 149LL) = v1;
   v5 = *(unsigned __int8**)(a1 + 72);
   v6 = *(_QWORD*)(*(_QWORD*)(a1 + 48) + 96LL);
@@ -110,7 +113,7 @@ __int64 GambitCameraSpotName_Dispatch(__int64 a1)
     }
     v21 = v14 + 104LL * (unsigned int)v17;
   }
-  return LegionGambitCamera_e5a5e0(v6, v21, (__int64)&v23);
+  return LegionGambitCamera_e5a5e0(v6, v21, (__int64)&v23_.v23);
 }
 
 void GambitCameraSpotName_Destructor(__int64 a1)
