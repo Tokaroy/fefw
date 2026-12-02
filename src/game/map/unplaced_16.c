@@ -420,11 +420,8 @@ __int64 game_map_f1da00(float32x4_t* a1)
   if (!(v47 > 0x0.0p+0f) ||
       (v50 = vsubq_f32(v43[3], v43[4]), v51 = vmulq_f32(v50, v50),
        LANES128(v51).n128_u64[0] =
-           LANES64_OF(
-               vadd_f32(
-                   COERCE_AS(float32x2_t,
-                             LANES128_OF(vextq_s8(v51, v51, 8u)).n128_u64[0]),
-                   COERCE_AS(float32x2_t, LANES128(v51).n128_u64[0])))
+           LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v51)),
+                               vget_low_f32(COERCE_AS(float32x4_t, v51))))
                .n64_u64[0],
        LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v51).n128_u64[0]),
                             COERCE_AS(float32x2_t, LANES128(v51).n128_u64[0])))
@@ -435,7 +432,7 @@ __int64 game_map_f1da00(float32x4_t* a1)
   }
 LABEL_55:
   v52 = v3 * 0x1.0aef000000000p+4f;
-  v53 = vmlaq_n_f32(v43[3], vsubq_f32(v43[4], v43[3]),
+  v53 = vfmaq_n_f32(v43[3], vsubq_f32(v43[4], v43[3]),
                     GameRoutine_1a0a550(v47, 0x1.0000000000000p-1f));
   LANES128(a1[6]).n128_u64[0] = LANES128(v53).n128_u64[0];
   v54 = a1[6];
@@ -493,10 +490,8 @@ LABEL_66:
     v71 = vsubq_f32(v69, v70);
     v72 = vmulq_f32(v71, v71);
     LANES128(v72).n128_u64[0] =
-        LANES64_OF(
-            vadd_f32(COERCE_AS(float32x2_t,
-                               LANES128_OF(vextq_s8(v72, v72, 8u)).n128_u64[0]),
-                     COERCE_AS(float32x2_t, LANES128(v72).n128_u64[0])))
+        LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v72)),
+                            vget_low_f32(COERCE_AS(float32x4_t, v72))))
             .n64_u64[0];
     LANES128(v72).n128_u64[0] =
         LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v72).n128_u64[0]),
@@ -548,7 +543,7 @@ LABEL_66:
             v86 = v64[2];
             v87 = vbslq_s8(
                 v85,
-                vmlaq_f32(v81, vdupq_n_s32(0x3E4CCCCDu), vsubq_f32(v69, v81)),
+                vmlaq_f32(v81, vsubq_f32(v69, v81), vdupq_n_s32(0x3E4CCCCDu)),
                 v81);
             LANES128(v81).n128_u32[0] =
                 LANES128_OF(vextq_s8(v86, v86, 8u)).n128_u32[0];
@@ -557,12 +552,8 @@ LABEL_66:
             v88 = vsubq_f32(v86, v69);
             v89 = vmulq_f32(v88, v88);
             LANES128(v89).n128_u64[0] =
-                LANES64_OF(
-                    vadd_f32(
-                        COERCE_AS(
-                            float32x2_t,
-                            LANES128_OF(vextq_s8(v89, v89, 8u)).n128_u64[0]),
-                        COERCE_AS(float32x2_t, LANES128(v89).n128_u64[0])))
+                LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v89)),
+                                    vget_low_f32(COERCE_AS(float32x4_t, v89))))
                     .n64_u64[0];
             v90 = (float)(LANES64_OF(vsqrt_f32(vpadd_f32(
                                          COERCE_AS(float32x2_t,
@@ -654,10 +645,8 @@ LABEL_90:
   v100 = vsubq_f32(v99, v98);
   v101 = vmulq_f32(v100, v100);
   LANES128(v101).n128_u64[0] =
-      LANES64_OF(
-          vadd_f32(COERCE_AS(float32x2_t,
-                             LANES128_OF(vextq_s8(v101, v101, 8u)).n128_u64[0]),
-                   COERCE_AS(float32x2_t, LANES128(v101).n128_u64[0])))
+      LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v101)),
+                          vget_low_f32(COERCE_AS(float32x4_t, v101))))
           .n64_u64[0];
   LANES128(v101).n128_u64[0] =
       LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v101).n128_u64[0]),
@@ -677,8 +666,8 @@ LABEL_90:
       goto LABEL_99;
     }
     v106 = LANES128(v96).n128_f32[0] + v105;
-    if ((float)(LANES128(v96).n128_f32[0] + v105) <=
-        LANES128(v95).n128_f32[0]) {
+    if (!((float)(LANES128(v96).n128_f32[0] + v105) >
+          LANES128(v95).n128_f32[0])) {
       goto LABEL_99;
     }
   LABEL_97:
@@ -730,7 +719,7 @@ LABEL_105:
       vdupq_lane_s32(
           COERCE_AS(int32x2_t, LANES128_OF(vcgtq_f32(v113, v114)).n128_u64[0]),
           0),
-      vmlaq_f32(v111, vdupq_n_s32(0x3E4CCCCDu), vsubq_f32(v99, v111)), v111);
+      vmlaq_f32(v111, vsubq_f32(v99, v111), vdupq_n_s32(0x3E4CCCCDu)), v111);
   if (!(v107 > v108)) {
     if (v107 < v108) {
       v107 = v107 + v110;
@@ -739,7 +728,7 @@ LABEL_105:
       }
     }
   LABEL_111:
-    if (v108 != v107) {
+    if (__builtin_islessgreater(v108, v107)) {
       v107 = v107 + (float)((float)(v107 - v107) * 0x1.99999a0000000p-3f);
     }
     goto LABEL_113;

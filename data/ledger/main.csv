@@ -46260,7 +46260,7 @@ f1cdd0,376,verified,src/game/unnamed/b013_1.c,GameHr_f1cdd0
 f1cf80,656,verified,src/game/map/map_draw_cursor.c,MapDrawCursor_Unknown6
 f1d210,4,verified,src/game/map/map_draw.cpp,_ZN4game3map11MapDrawBase10InitializeEv
 f1d220,1740,verified,src/game/map/unplaced_10.c,game_map_f1d220
-f1da00,3032,disputed,src/game/map/unplaced_16.c,game_map_f1da00
+f1da00,3032,verified,src/game/map/unplaced_16.c,game_map_f1da00
 f1e780,260,verified,src/game/map/mesh_data.cpp,_ZN4game3map18CursorUnitMeshDataD0Ev
 f1e890,104,verified,src/game/map/map_draw_cursor.c,MapDrawCursor_Destructor
 f1e900,144,verified,src/game/map/map_draw_cursor.c,MapDrawCursor_DeletingDestructor
