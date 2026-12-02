@@ -3022,62 +3022,9 @@ LABEL_100:
         if (!(v55 < -0x1.921fb60000000p+0f)) {
         LABEL_120:
           v59 = v55 * v55;
-          v60 =
-              v55 *
-              (float)((float)((float)-(
-                                  float)(*(float*)((char*)((__int128*)0x10LL) +
-                                                   (_QWORD)GameData_212c190) -
-                                         (float)((float)(*(float*)((char*)((
-                                                                       _UNKNOWN**)0x8LL) +
-                                                                   (_QWORD)
-                                                                       GameData_212c190 +
-                                                                   4) +
-                                                         (float)((float)-(
-                                                                     float)(*(float*)((char*)((
-                                                                                          _UNKNOWN**)0x8LL) +
-                                                                                      (_QWORD)
-                                                                                          GameData_212c190) -
-                                                                            (float)((float)(*((float*)
-                                                                                                  GameData_212c190 +
-                                                                                              1) -
-                                                                                            (float)(*(float*)
-                                                                                                        GameData_212c190 *
-                                                                                                    (float)(v55 *
-                                                                                                            v55))) *
-                                                                                    (float)(v55 *
-                                                                                            v55))) *
-                                                                 (float)(v55 *
-                                                                         v55))) *
-                                                 (float)(v55 * v55))) *
-                              (float)(v55 * v55)) +
-                      0x1.0000000000000p+0f);
+          v60 = v55 * PSEUDO_SINCOS_POLY(GameData_212c190, (float)(v55 * v55));
           v61 = *(_QWORD*)(a1 + 8);
-          v62 =
-              v58 *
-              (float)((float)((float)-(
-                                  float)(*(float*)((char*)((__int128*)0x10LL) +
-                                                   (_QWORD)GameData_212c188) -
-                                         (float)((float)(*(float*)((char*)((
-                                                                       _UNKNOWN**)0x8LL) +
-                                                                   (_QWORD)
-                                                                       GameData_212c188 +
-                                                                   4) +
-                                                         (float)((float)-(
-                                                                     float)(*(float*)((char*)((
-                                                                                          _UNKNOWN**)0x8LL) +
-                                                                                      (_QWORD)
-                                                                                          GameData_212c188) -
-                                                                            (float)((float)(*((float*)
-                                                                                                  GameData_212c188 +
-                                                                                              1) -
-                                                                                            (float)(*(float*)
-                                                                                                        GameData_212c188 *
-                                                                                                    v59)) *
-                                                                                    v59)) *
-                                                                 v59)) *
-                                                 v59)) *
-                              v59) +
-                      0x1.0000000000000p+0f);
+          v62 = v58 * PSEUDO_SINCOS_POLY(GameData_212c188, v59);
           v63 =
               (float)(PSEUDO_ROUNDED(v60 * *((float*)&GameData_22110c0 + 1))) +
               (float)(*(float*)&GameData_22110c0 * v62);
@@ -7591,61 +7538,9 @@ _QWORD* CharacterController_d48b40(_QWORD* a1, __int64 a2, long double a3,
   v41 = -0x1.0000000000000p+0f;
 LABEL_44:
   v42 = v39 * v39;
-  v43 =
-      v39 *
-      (float)((float)((float)-(
-                          float)(*(float*)((char*)((__int128*)0x10LL) +
-                                           (_QWORD)GameData_212c190) -
-                                 (float)((float)(*(float*)((char*)((
-                                                               _UNKNOWN**)0x8LL) +
-                                                           (_QWORD)
-                                                               GameData_212c190 +
-                                                           4) +
-                                                 (float)((float)-(
-                                                             float)(*(float*)((char*)((
-                                                                                  _UNKNOWN**)0x8LL) +
-                                                                              (_QWORD)
-                                                                                  GameData_212c190) -
-                                                                    (float)((float)(*((float*)
-                                                                                          GameData_212c190 +
-                                                                                      1) -
-                                                                                    (float)(*(float*)
-                                                                                                GameData_212c190 *
-                                                                                            (float)(v39 *
-                                                                                                    v39))) *
-                                                                            (float)(v39 *
-                                                                                    v39))) *
-                                                         (float)(v39 * v39))) *
-                                         (float)(v39 * v39))) *
-                      (float)(v39 * v39)) +
-              0x1.0000000000000p+0f);
+  v43 = v39 * PSEUDO_SINCOS_POLY(GameData_212c190, (float)(v39 * v39));
   v44 = (float*)a1[5];
-  v45 =
-      v41 *
-      (float)((float)((float)-(
-                          float)(*(float*)((char*)((__int128*)0x10LL) +
-                                           (_QWORD)GameData_212c188) -
-                                 (float)((float)(*(float*)((char*)((
-                                                               _UNKNOWN**)0x8LL) +
-                                                           (_QWORD)
-                                                               GameData_212c188 +
-                                                           4) +
-                                                 (float)((float)-(
-                                                             float)(*(float*)((char*)((
-                                                                                  _UNKNOWN**)0x8LL) +
-                                                                              (_QWORD)
-                                                                                  GameData_212c188) -
-                                                                    (float)((float)(*((float*)
-                                                                                          GameData_212c188 +
-                                                                                      1) -
-                                                                                    (float)(*(float*)
-                                                                                                GameData_212c188 *
-                                                                                            v42)) *
-                                                                            v42)) *
-                                                         v42)) *
-                                         v42)) *
-                      v42) +
-              0x1.0000000000000p+0f);
+  v45 = v41 * PSEUDO_SINCOS_POLY(GameData_212c188, v42);
   v46 = (float)(PSEUDO_UNFUSED(v43 * *((float*)&GameData_22110c0 + 1))) +
         (float)(*(float*)&GameData_22110c0 * v45);
   v47 = (float)(PSEUDO_UNFUSED(*((float*)&GameData_22110c0 + 1) * v45)) -

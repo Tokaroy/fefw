@@ -2499,6 +2499,7 @@ int32x2_t* game_combat_e447d0(int32x2_t* result)
   float v24;
   float v25;
   float v26;
+  float* v27;
 
   v1 = (_QWORD*)LANES64(result[1]).n64_u64[0];
   v2 = v1[6];
@@ -2534,63 +2535,20 @@ int32x2_t* game_combat_e447d0(int32x2_t* result)
       LABEL_17:
         v17 = v13 * v13;
         v18 = v1[17];
-        v19 =
-            v13 *
-            (float)((float)((float)-(
-                                float)(*(float*)((char*)((__int128*)0x10LL) +
-                                                 (_QWORD)GameData_212c190) -
-                                       (float)((float)(*(float*)((char*)((
-                                                                     _UNKNOWN**)0x8LL) +
-                                                                 (_QWORD)
-                                                                     GameData_212c190 +
-                                                                 4) +
-                                                       (float)((float)-(
-                                                                   float)(*(float*)((char*)((
-                                                                                        _UNKNOWN**)0x8LL) +
-                                                                                    (_QWORD)
-                                                                                        GameData_212c190) -
-                                                                          (float)((float)(*((float*)
-                                                                                                GameData_212c190 +
-                                                                                            1) -
-                                                                                          (float)(*(float*)
-                                                                                                      GameData_212c190 *
-                                                                                                  (float)(v13 *
-                                                                                                          v13))) *
-                                                                                  (float)(v13 *
-                                                                                          v13))) *
-                                                               (float)(v13 *
-                                                                       v13))) *
-                                               (float)(v13 * v13))) *
-                            (float)(v13 * v13)) +
-                    1.0f);
-        v20 =
-            v16 *
-            (float)((float)((float)-(
-                                float)(*(float*)((char*)((__int128*)0x10LL) +
-                                                 (_QWORD)GameData_212c188) -
-                                       (float)((float)(*(float*)((char*)((
-                                                                     _UNKNOWN**)0x8LL) +
-                                                                 (_QWORD)
-                                                                     GameData_212c188 +
-                                                                 4) +
-                                                       (float)((float)-(
-                                                                   float)(*(float*)((char*)((
-                                                                                        _UNKNOWN**)0x8LL) +
-                                                                                    (_QWORD)
-                                                                                        GameData_212c188) -
-                                                                          (float)((float)(*((float*)
-                                                                                                GameData_212c188 +
-                                                                                            1) -
-                                                                                          (float)(*(float*)
-                                                                                                      GameData_212c188 *
-                                                                                                  v17)) *
-                                                                                  v17)) *
-                                                               v17)) *
-                                               v17)) *
-                            v17) +
-                    1.0f);
-        v21 = (float)(v12 * v19) + (float)(v11 * v20);
-        v22 = (float)(v12 * v20) - (float)(v11 * v19);
+        v27 = (float*)GameData_212c190;
+        v19 = __builtin_elementwise_fma(-v27[0], v17, v27[1]);
+        v19 = __builtin_elementwise_fma(v19, v17, -v27[2]);
+        v19 = __builtin_elementwise_fma(v19, v17, v27[3]);
+        v19 = __builtin_elementwise_fma(v19, v17, -v27[4]);
+        v19 = v13 * __builtin_elementwise_fma(v19, v17, 1.0f);
+        v27 = (float*)GameData_212c188;
+        v20 = __builtin_elementwise_fma(-v27[0], v17, v27[1]);
+        v20 = __builtin_elementwise_fma(v20, v17, -v27[2]);
+        v20 = __builtin_elementwise_fma(v20, v17, v27[3]);
+        v20 = __builtin_elementwise_fma(v20, v17, -v27[4]);
+        v20 = v16 * __builtin_elementwise_fma(v20, v17, 1.0f);
+        v21 = __builtin_elementwise_fma(v11, v20, PSEUDO_ROUNDED(v12 * v19));
+        v22 = __builtin_elementwise_fma(-v11, v19, PSEUDO_ROUNDED(v12 * v20));
         v23 = GameRoutine_e9f200_alt1(v18);
         result = v14;
         v24 = fmaxf(v23, 0x1.3333340000000p-1f);
@@ -2598,8 +2556,8 @@ int32x2_t* game_combat_e447d0(int32x2_t* result)
           v24 = *(float*)(v18 + 88);
         }
         v25 = v24 + 2.0f;
-        v26 = v22 * v25;
-        v8 = LANES64(v14[2]).n64_f32[0] + (float)(v21 * v25);
+        v26 = PSEUDO_ROUNDED(v22 * v25);
+        v8 = LANES64(v14[2]).n64_f32[0] + PSEUDO_ROUNDED(v21 * v25);
         v9 = LANES64(v14[2]).n64_f32[1] + v26;
         goto LABEL_20;
       }

@@ -8095,63 +8095,9 @@ LABEL_6:
   v19 = v20 - v19;
   v21 = -0x1.0000000000000p+0f;
 LABEL_11:
-  v22 =
-      v19 *
-      (float)((float)((float)-(
-                          float)(*(float*)((char*)((__int128*)0x10LL) +
-                                           (_QWORD)GameData_212c190) -
-                                 (float)((float)(*(float*)((char*)((
-                                                               _UNKNOWN**)0x8LL) +
-                                                           (_QWORD)
-                                                               GameData_212c190 +
-                                                           4) +
-                                                 (float)((float)-(
-                                                             float)(*(float*)((char*)((
-                                                                                  _UNKNOWN**)0x8LL) +
-                                                                              (_QWORD)
-                                                                                  GameData_212c190) -
-                                                                    (float)((float)(*((float*)
-                                                                                          GameData_212c190 +
-                                                                                      1) -
-                                                                                    (float)(*(float*)
-                                                                                                GameData_212c190 *
-                                                                                            (float)(v19 *
-                                                                                                    v19))) *
-                                                                            (float)(v19 *
-                                                                                    v19))) *
-                                                         (float)(v19 * v19))) *
-                                         (float)(v19 * v19))) *
-                      (float)(v19 * v19)) +
-              0x1.0000000000000p+0f);
+  v22 = v19 * PSEUDO_SINCOS_POLY(GameData_212c190, (float)(v19 * v19));
   v23 = *(_DWORD*)(v12 + 4);
-  v24 =
-      v21 *
-      (float)((float)((float)-(
-                          float)(*(float*)((char*)((__int128*)0x10LL) +
-                                           (_QWORD)GameData_212c188) -
-                                 (float)((float)(*(float*)((char*)((
-                                                               _UNKNOWN**)0x8LL) +
-                                                           (_QWORD)
-                                                               GameData_212c188 +
-                                                           4) +
-                                                 (float)((float)-(
-                                                             float)(*(float*)((char*)((
-                                                                                  _UNKNOWN**)0x8LL) +
-                                                                              (_QWORD)
-                                                                                  GameData_212c188) -
-                                                                    (float)((float)(*((float*)
-                                                                                          GameData_212c188 +
-                                                                                      1) -
-                                                                                    (float)(*(float*)
-                                                                                                GameData_212c188 *
-                                                                                            (float)(v19 *
-                                                                                                    v19))) *
-                                                                            (float)(v19 *
-                                                                                    v19))) *
-                                                         (float)(v19 * v19))) *
-                                         (float)(v19 * v19))) *
-                      (float)(v19 * v19)) +
-              0x1.0000000000000p+0f);
+  v24 = v21 * PSEUDO_SINCOS_POLY(GameData_212c188, (float)(v19 * v19));
   v25 = *(float*)&v39_.v39;
   switch (v23) {
   case 2:
@@ -9222,22 +9168,14 @@ void game_5c26c0(long double a1, float a2, long double a3, __int64 a4,
               if (!(v62 < -0x1.921fb60000000p+0)) {
               LABEL_44:
                 v68 = v62 * v62;
-                v60 = (float)((float)((float)((float)(v67 * (float)((float)((float)-(
-                                                                                float)(*(float*)((char*)((__int128*)0x10LL) + (_QWORD)GameData_212c188) - (float)((float)(*(float*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)GameData_212c188 + 4) + (float)((float)-(float)(*(float*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)GameData_212c188) - (float)((float)(*((float*)
-                                                                                                                                                                                                                                                                                                                                                                  GameData_212c188 +
-                                                                                                                                                                                                                                                                                                                                                              1) -
-                                                                                                                                                                                                                                                                                                                                                            (float)(*(float*)
-                                                                                                                                                                                                                                                                                                                                                                        GameData_212c188 *
-                                                                                                                                                                                                                                                                                                                                                                    v68)) *
-                                                                                                                                                                                                                                                                                                                                                    v68)) *
-                                                                                                                                                                                                                                                         v68)) *
-                                                                                                                                                                  v68)) *
-                                                                            v68) +
-                                                                    1.0)) +
-                                              1.0) *
-                                      -0.5) *
-                              v55) +
-                      1.0;
+                v60 =
+                    (float)((float)((float)((float)(v67 * PSEUDO_SINCOS_POLY(
+                                                              GameData_212c188,
+                                                              v68)) +
+                                            1.0) *
+                                    -0.5) *
+                            v55) +
+                    1.0;
               LABEL_45:
                 *(float*)&a1 = *(float*)&a1 * v60;
                 *(_QWORD*)&a3 = 0;

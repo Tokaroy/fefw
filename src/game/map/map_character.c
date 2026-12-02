@@ -1,5 +1,7 @@
 #include "decomp/pseudo_helpers.h"
 
+#include "decomp/pseudo_float.h"
+
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_1079580(_QWORD, _QWORD, float, float, float);
@@ -244,68 +246,8 @@ __int64 MapCharacter_9da8e0(__int64 result, float a2)
         vceqzq_f32(v8));
     LANES128(v10).n128_f32[0] = v6 * v6;
     v12 = vmulq_n_f32(
-        v11,
-        v6 *
-            (float)((float)((float)-(
-                                float)(*(float*)((char*)((__int128*)0x10LL) +
-                                                 (_QWORD)GameData_212c190) -
-                                       (float)((float)(*(float*)((char*)((
-                                                                     _UNKNOWN**)0x8LL) +
-                                                                 (_QWORD)
-                                                                     GameData_212c190 +
-                                                                 4) +
-                                                       (float)((float)-(
-                                                                   float)(*(float*)((char*)((
-                                                                                        _UNKNOWN**)0x8LL) +
-                                                                                    (_QWORD)
-                                                                                        GameData_212c190) -
-                                                                          (float)((float)(*((float*)
-                                                                                                GameData_212c190 +
-                                                                                            1) -
-                                                                                          (float)(*(float*)
-                                                                                                      GameData_212c190 *
-                                                                                                  (float)(v6 *
-                                                                                                          v6))) *
-                                                                                  (float)(v6 *
-                                                                                          v6))) *
-                                                               (float)(v6 *
-                                                                       v6))) *
-                                               (float)(v6 * v6))) *
-                            (float)(v6 * v6)) +
-                    0x1.0000000000000p+0f));
-    v13 =
-        v7 *
-        (float)((float)((float)-(
-                            float)(*(float*)((char*)((__int128*)0x10LL) +
-                                             (_QWORD)GameData_212c188) -
-                                   (float)((float)(*(float*)((char*)((
-                                                                 _UNKNOWN**)0x8LL) +
-                                                             (_QWORD)
-                                                                 GameData_212c188 +
-                                                             4) +
-                                                   (float)((float)-(
-                                                               float)(*(float*)((char*)((
-                                                                                    _UNKNOWN**)0x8LL) +
-                                                                                (_QWORD)
-                                                                                    GameData_212c188) -
-                                                                      (float)((float)(*((float*)
-                                                                                            GameData_212c188 +
-                                                                                        1) -
-                                                                                      (float)(*(float*)
-                                                                                                  GameData_212c188 *
-                                                                                              LANES128(
-                                                                                                  v10)
-                                                                                                  .n128_f32
-                                                                                                      [0])) *
-                                                                              LANES128(
-                                                                                  v10)
-                                                                                  .n128_f32
-                                                                                      [0])) *
-                                                           LANES128(v10)
-                                                               .n128_f32[0])) *
-                                           LANES128(v10).n128_f32[0])) *
-                        LANES128(v10).n128_f32[0]) +
-                0x1.0000000000000p+0f);
+        v11, v6 * PSEUDO_SINCOS_POLY(GameData_212c190, (float)(v6 * v6)));
+    v13 = v7 * PSEUDO_SINCOS_POLY(GameData_212c188, LANES128(v10).n128_f32[0]);
     v14 = v12;
     LANES128(v14).n128_f32[3] = v13;
     v20 = v14;

@@ -1,5 +1,7 @@
 #include "decomp/pseudo_helpers.h"
 
+#include "decomp/pseudo_float.h"
+
 #pragma GCC visibility push(hidden)
 
 _QWORD* GameRoutine_604020(_QWORD* result);
@@ -1543,75 +1545,22 @@ __int64 TaskSkyBlur_b75c60(_DWORD* a1, __int64 a2, __int64 a3)
     *(float*)&v42 = v40 * v41;
     *(float*)&v43 = (float)(v39 * v40) * v41;
     LANES128(v32).n128_f32[0] =
-        (float)(0x1.0000000000000p+0f / (float)((float)((float)((float)((float)-(float)(*(float*)((char*)((__int128*)0x10LL) + (_QWORD)GameData_212c190) - (float)((float)(*(float*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)GameData_212c190 + 4) + (float)((float)-(float)(*(float*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)GameData_212c190) - (float)((float)(*((float*)GameData_212c190 + 1) - (float)(*(float*)GameData_212c190 * 0x1.3bd3ca0000000p-1f)) * 0x1.3bd3ca0000000p-1f)) * 0x1.3bd3ca0000000p-1f)) * 0x1.3bd3ca0000000p-1f)) * 0x1.3bd3ca0000000p-1f) + 0x1.0000000000000p+0f) * 0x1.921fb40000000p-1f) / (float)((float)((float)-(
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          float)(*(float*)((char*)((__int128*)0x10LL) + (_QWORD)GameData_212c188) - (float)((
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                float)(*(float*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)GameData_212c188 + 4) + (float)((float)-(
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          float)(*(float*)((char*)((_UNKNOWN**)0x8LL) + (_QWORD)GameData_212c188) - (float)((float)(*((float*)GameData_212c188 + 1) - (float)(*(float*)
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  GameData_212c188 *
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              0x1.3bd3ca0000000p-1f)) *
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            0x1.3bd3ca0000000p-1f)) *
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      0x1.3bd3ca0000000p-1f)) *
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            0x1.3bd3ca0000000p-1f)) *
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      0x1.3bd3ca0000000p-1f) +
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              0x1.0000000000000p+0f))) /
+        (float)(0x1.0000000000000p+0f /
+                (float)((float)(PSEUDO_SINCOS_POLY(GameData_212c190,
+                                                   0x1.3bd3ca0000000p-1f) *
+                                0x1.921fb40000000p-1f) /
+                        PSEUDO_SINCOS_POLY(GameData_212c188,
+                                           0x1.3bd3ca0000000p-1f))) /
         v38;
     LANES128(v33).n128_u32[0] = 0;
     LANES128(v33).n128_u64[1] = 0;
     LANES128(v35).n128_u64[1] = v43;
     LANES128(v33).n128_f32[1] =
         0x1.0000000000000p+0f /
-        (float)((float)((float)((float)((float)-(
-                                            float)(*(float*)((char*)((
-                                                                 __int128*)0x10LL) +
-                                                             (_QWORD)
-                                                                 GameData_212c190) -
-                                                   (float)((float)(*(float*)((char*)((
-                                                                                 _UNKNOWN**)0x8LL) +
-                                                                             (_QWORD)
-                                                                                 GameData_212c190 +
-                                                                             4) +
-                                                                   (float)((float)-(
-                                                                               float)(*(float*)((char*)((
-                                                                                                    _UNKNOWN**)0x8LL) +
-                                                                                                (_QWORD)
-                                                                                                    GameData_212c190) -
-                                                                                      (float)((float)(*((float*)
-                                                                                                            GameData_212c190 +
-                                                                                                        1) -
-                                                                                                      (float)(*(float*)
-                                                                                                                  GameData_212c190 *
-                                                                                                              0x1.3bd3ca0000000p-1f)) *
-                                                                                              0x1.3bd3ca0000000p-1f)) *
-                                                                           0x1.3bd3ca0000000p-1f)) *
-                                                           0x1.3bd3ca0000000p-1f)) *
-                                        0x1.3bd3ca0000000p-1f) +
-                                0x1.0000000000000p+0f) *
+        (float)((float)(PSEUDO_SINCOS_POLY(GameData_212c190,
+                                           0x1.3bd3ca0000000p-1f) *
                         0x1.921fb40000000p-1f) /
-                (float)((float)((float)-(
-                                    float)(*(float*)((char*)((
-                                                         __int128*)0x10LL) +
-                                                     (_QWORD)GameData_212c188) -
-                                           (float)((float)(*(float*)((char*)((
-                                                                         _UNKNOWN**)0x8LL) +
-                                                                     (_QWORD)
-                                                                         GameData_212c188 +
-                                                                     4) +
-                                                           (float)((float)-(
-                                                                       float)(*(float*)((char*)((
-                                                                                            _UNKNOWN**)0x8LL) +
-                                                                                        (_QWORD)
-                                                                                            GameData_212c188) -
-                                                                              (float)((float)(*((float*)
-                                                                                                    GameData_212c188 +
-                                                                                                1) -
-                                                                                              (float)(*(float*)
-                                                                                                          GameData_212c188 *
-                                                                                                      0x1.3bd3ca0000000p-1f)) *
-                                                                                      0x1.3bd3ca0000000p-1f)) *
-                                                                   0x1.3bd3ca0000000p-1f)) *
-                                                   0x1.3bd3ca0000000p-1f)) *
-                                0x1.3bd3ca0000000p-1f) +
-                        0x1.0000000000000p+0f));
+                PSEUDO_SINCOS_POLY(GameData_212c188, 0x1.3bd3ca0000000p-1f));
     LANES128(v34).n128_u64[0] = 0;
     LANES128(v34).n128_u64[1] = __PAIR64F__(-0x1.0000000000000p+0f, v42);
   }
