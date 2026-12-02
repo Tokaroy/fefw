@@ -43673,7 +43673,7 @@ e59200,16,verified,src/game/templates/shared_ptr.cpp,_ZNSt3__120__shared_ptr_emp
 e59210,92,verified,src/game/templates/shared_ptr.cpp,_ZNSt3__120__shared_ptr_emplaceIN4game6combat17CombatLegionGroup7PlatoonENS_9allocatorIS4_EEED0Ev
 e59280,288,verified,src/game/unnamed/b012_3.c,GameHr_e59280
 e59410,44,verified,src/memory/new_delete.cpp,deleting destructor at 0xe59410
-e59440,1828,disputed,src/memory/unplaced_5.c,memory_e59440
+e59440,2408,verified,src/memory/unplaced_5.c,memory_e59440
 e59e90,312,verified,src/game/combat/legion_gambit_camera.c,LegionGambitCamera_e59e90
 e59fd0,496,verified,src/game/combat/legion_gambit_camera.c,LegionGambitCamera_e59fd0
 e5a1c0,732,verified,src/game/combat/legion_gambit_camera.c,LegionGambitCamera_e5a1c0

@@ -3941,8 +3941,9 @@ memory_e59440(__int64 a1, __int64 a2)
     goto LABEL_24;
   }
 LABEL_28:
-  v31 = X8CALL_X0(void*,
-                  LegionGambitCamera_e59fd0((void*)(&f_.v130), v10, v9, 1, 1));
+  v31 = X8CALL_X0(void*, LegionGambitCamera_e59fd0(
+                             (void*)(&f_.v130),
+                             PSEUDO_REGISTER(__int64, "x0", "=r"), v9, 1, 1));
   v32 = (char)f_.v130;
   v33 = (__int64)f_.v132;
   if (((unsigned __int8)f_.v130 & 1) != 0) {
@@ -4053,8 +4054,9 @@ LABEL_28:
     goto LABEL_54;
   }
 LABEL_58:
-  v55 = X8CALL_X0(void*,
-                  LegionGambitCamera_e59fd0((void*)(&f_.v130), v31, v9, 1, 2));
+  v55 = X8CALL_X0(void*, LegionGambitCamera_e59fd0(
+                             (void*)(&f_.v130),
+                             PSEUDO_REGISTER(__int64, "x0", "=r"), v9, 1, 2));
   if (((unsigned __int8)f_.v130 & 1) != 0) {
     v56 = f_.v132;
   }
@@ -4158,7 +4160,8 @@ LABEL_77:
     nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr + v70,
                                   (__int64)f_.v132);
   }
-  LegionGambitCamera_e59fd0((void*)(&f_.v130), v55, v9, 1, 3);
+  LegionGambitCamera_e59fd0((void*)(&f_.v130),
+                            PSEUDO_REGISTER(__int64, "x0", "=r"), v9, 1, 3);
   if (((unsigned __int8)f_.v130 & 1) != 0) {
     v71 = f_.v132;
   }
