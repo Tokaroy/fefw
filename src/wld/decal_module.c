@@ -1,5 +1,7 @@
 #include "decomp/pseudo_helpers.h"
 
+#include "decomp/pseudo_float.h"
+
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_a70a20(__int64, __int64, __int64, __int64, __int64,
@@ -628,21 +630,21 @@ _QWORD* DecalModule_Unknown6(_QWORD* result)
       v16 = v8[29];
       v17 = v8[30];
       LANES128(v13[26]).n128_u8[4] = 1;
-      v13[11] = vmlaq_laneq_f32(
-          vmlaq_lane_f32(vmulq_n_f32(v14, LANES128(v9).n128_f32[0]), v15,
+      v13[11] = vfmaq_laneq_f32(
+          vfmaq_lane_f32(vmulq_n_f32(v14, LANES128(v9).n128_f32[0]), v15,
                          COERCE_AS(float32x2_t, LANES128(v9).n128_u64[0]), 1),
           v16, v9, 2);
-      v13[12] = vmlaq_laneq_f32(
-          vmlaq_lane_f32(vmulq_n_f32(v14, LANES128(v10).n128_f32[0]), v15,
+      v13[12] = vfmaq_laneq_f32(
+          vfmaq_lane_f32(vmulq_n_f32(v14, LANES128(v10).n128_f32[0]), v15,
                          COERCE_AS(float32x2_t, LANES128(v10).n128_u64[0]), 1),
           v16, v10, 2);
-      v13[13] = vmlaq_laneq_f32(
-          vmlaq_lane_f32(vmulq_n_f32(v14, LANES128(v11).n128_f32[0]), v15,
+      v13[13] = vfmaq_laneq_f32(
+          vfmaq_lane_f32(vmulq_n_f32(v14, LANES128(v11).n128_f32[0]), v15,
                          COERCE_AS(float32x2_t, LANES128(v11).n128_u64[0]), 1),
           v16, v11, 2);
-      v13[14] = vaddq_f32(
-          vmlaq_laneq_f32(
-              vmlaq_lane_f32(vmulq_n_f32(v14, LANES128(v12).n128_f32[0]), v15,
+      v13[14] = PSEUDO_FADDQ(
+          vfmaq_laneq_f32(
+              vfmaq_lane_f32(vmulq_n_f32(v14, LANES128(v12).n128_f32[0]), v15,
                              COERCE_AS(float32x2_t, LANES128(v12).n128_u64[0]),
                              1),
               v16, v12, 2),
@@ -656,15 +658,15 @@ _QWORD* DecalModule_Unknown6(_QWORD* result)
         v21 = v18[13];
         v22 = v18[14];
         LANES128(v18[26]).n128_u8[4] = 0;
-        v23 = vaddq_f32(
+        v23 = PSEUDO_FADDQ(
             vmlaq_f32(
-                vmlaq_f32(vmulq_f32(v19, COERCE_AS(float32x4_t, 0LL)), v5, v20),
-                COERCE_AS(float32x4_t, 0LL), v21),
+                vfmaq_f32(vmulq_f32(v19, COERCE_AS(float32x4_t, 0LL)), v20, v5),
+                v21, COERCE_AS(float32x4_t, 0LL)),
             v22);
-        v24 = vaddq_f32(
+        v24 = PSEUDO_FADDQ(
             vmlaq_f32(
-                vmlaq_f32(vmulq_f32(vabsq_f32(v19), v7), v7, vabsq_f32(v20)),
-                v7, vabsq_f32(v21)),
+                vfmaq_f32(vmulq_f32(vabsq_f32(v19), v7), vabsq_f32(v20), v7),
+                vabsq_f32(v21), v7),
             *(float32x4_t*)((char*)&(*(__int64 (*)[2])0x28LL)[1] + (_QWORD)v6));
         v18[3] = vsubq_f32(v23, v24);
         v18[4] = vaddq_f32(v23, v24);

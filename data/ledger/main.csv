@@ -31832,7 +31832,7 @@ a91ee0,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xa91ee0
 a91f40,2124,verified,src/memory/unplaced_5.c,memory_a91f40
 a92840,340,verified,src/wld/decal_module.c,DecalModule_a92840
 a929a0,740,verified,src/wld/decal_module.c,DecalModule_a929a0
-a92d40,364,disputed,src/wld/decal_module.c,DecalModule_Unknown6
+a92d40,364,verified,src/wld/decal_module.c,DecalModule_Unknown6
 a92ec0,368,verified,src/wld/decal_module.c,DecalModule_Unknown7
 a93040,32,verified,src/wld/modules.cpp,_ZN3wld11DecalModule9Unknown09Ev
 a93060,496,verified,src/wld/decal_module.c,DecalModule_a93060
@@ -85412,7 +85412,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 190e4c0,320,verified,src/game/templates/deque.cpp,_ZNSt3__114__split_bufferIPPN4game11UnrecoveredILj56EEENS_9allocatorIS5_EEE12emplace_backIJRS5_EEEvDpOT_
 190e620,372,verified,src/cspine/spine_model.c,SpineModel_190e620
 190e7b0,196,verified,src/game/unnamed/b026_0.c,GameHr_190e7b0
-190e8c0,3524,disputed,src/cspine/unplaced_4.c,cspine_190e8c0
+190e8c0,9984,verified,src/cspine/unplaced_4.c,cspine_190e8c0
 1911530,948,verified,src/cspine/unplaced_2.c,cspine_1911530
 19119d0,304,verified,src/cspine/spine_model.c,SpineModel_19119d0
 1911b00,1884,verified,src/cspine/unplaced.c,cspine_1911b00

@@ -39,7 +39,7 @@ __int64 nn_os_ReleaseReadLock(__int64);
 __int64 spine_AnimationStateData_AnimationStateData(__int64 result, __int64);
 __int64 spine_AnimationStateData_setDefaultMix(_QWORD, float);
 __int64 spine_AnimationState_AnimationState(__int64, __int64);
-__int64 spine_Atlas_Atlas(_QWORD*, __int64, __int64, __int64, __int64);
+__int64 spine_Atlas_Atlas(_QWORD*, __int64, __int64, __int64, __int64, __int64);
 __int64 spine_SkeletonBinary_Destroy_SkeletonBinary_23b40(__int64);
 __int64 spine_SkeletonBinary_SkeletonBinary(__int64, __int64);
 __int64 spine_SkeletonBinary_readSkeletonData(__int64, __int64, int);
@@ -567,15 +567,14 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
   __int64* v473;
   __int64* v474;
   __int64* v475;
+  // The gxc descriptors share one area, the buffer pool sits 0x10 bytes in.
   struct {
     __int64 (**v476)();
     unsigned __int64 v477;
-  } v476_;
-  __int128 v478;
-  struct {
+    __int128 v478;
     char** v479;
     __int64 v480;
-  } v479_;
+  } v476_;
   struct {
     __int64 v481;
     unsigned __int64 v482;
@@ -676,7 +675,7 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
   v441 = a2 + 41;
   v468 = v18;
   v472 = (_BYTE*)(a1 + 41);
-  v466 = vmlsq_f32(vmulq_f32(v12, v18), v19, v16);
+  v466 = vfmsq_f32(vmulq_f32(v12, v18), v16, v19);
   v463 = vmulq_f32(v466, v466);
   v464 = vmulq_f32(v17, COERCE_AS(float32x4_t, GameData_1a829b0));
   LANES64(v461).n64_u64[0] = LANES128_OF(vextq_s8(v463, v463, 8u)).n128_u64[0];
@@ -885,9 +884,9 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
       v76 = *(_QWORD*)(a1 + 136);
       v481_.v481 = 0;
       v481_.v482 = 0;
-      v479_.v479 = nullptr;
-      v479_.v480 = 0;
-      v478 = (__typeof__(v478)){0};
+      v476_.v479 = nullptr;
+      v476_.v480 = 0;
+      v476_.v478 = (__typeof__(v476_.v478)){0};
       v476_.v477 = GameRoutine_1a09c70((const char*)(v76 + 16)),
       v227 = COERCE_AS(__typeof__(v227),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -914,8 +913,8 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v292 = COERCE_AS(__typeof__(v292),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      SpineModel_190e620((__int64*)&v476_.v476, &v478, (__int64*)&v479_.v479,
-                         &v481_.v481),
+      SpineModel_190e620((__int64*)&v476_.v476, &v476_.v478,
+                         (__int64*)&v476_.v479, &v481_.v481),
           v227 = COERCE_AS(__typeof__(v227),
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v238 = COERCE_AS(__typeof__(v238),
@@ -1513,9 +1512,9 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
       v95 = *(_QWORD*)(a1 + 144);
       v481_.v481 = 0;
       v481_.v482 = 0;
-      v479_.v479 = nullptr;
-      v479_.v480 = 0;
-      v478 = (__typeof__(v478)){0};
+      v476_.v479 = nullptr;
+      v476_.v480 = 0;
+      v476_.v478 = (__typeof__(v476_.v478)){0};
       v476_.v477 = GameRoutine_1a09c70((const char*)(v95 + 16)),
       v227 = COERCE_AS(__typeof__(v227),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -1542,8 +1541,8 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v292 = COERCE_AS(__typeof__(v292),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      SpineModel_190e620((__int64*)&v476_.v476, &v478, (__int64*)&v479_.v479,
-                         &v481_.v481),
+      SpineModel_190e620((__int64*)&v476_.v476, &v476_.v478,
+                         (__int64*)&v476_.v479, &v481_.v481),
           v227 = COERCE_AS(__typeof__(v227),
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v238 = COERCE_AS(__typeof__(v238),
@@ -1559,8 +1558,8 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
       v483_.v484 = 0;
       v485_.v485 = nullptr;
       v483_.v483 = 0;
-      GameRoutine_1a09ce0((__int64)&v483_.v483, (const char*)v478,
-                          *((unsigned __int64*)&v478 + 1)),
+      GameRoutine_1a09ce0((__int64)&v483_.v483, (const char*)v476_.v478,
+                          *((unsigned __int64*)&v476_.v478 + 1)),
           v227 = COERCE_AS(__typeof__(v227),
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v238 = COERCE_AS(__typeof__(v238),
@@ -1675,7 +1674,7 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
       v292 = COERCE_AS(__typeof__(v292),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
       v155 = true;
-      spine_Atlas_Atlas(v154, (__int64)v151, v152, (__int64)v153, v94),
+      spine_Atlas_Atlas(v154, (__int64)v151, v152, (__int64)v153, v94, 1),
           v227 = COERCE_AS(__typeof__(v227),
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v238 = COERCE_AS(__typeof__(v238),
@@ -2150,7 +2149,7 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v292 = COERCE_AS(__typeof__(v292),
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      *(_QWORD*)&v478 = 0;
+      *(_QWORD*)&v476_.v478 = 0;
       v476_.v477 = 0;
       v476_.v476 = nullptr;
       GameRoutine_1a09ce0((__int64)&v476_.v476, v487_.v487, v487_.v488),
@@ -2193,7 +2192,7 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
       *(_QWORD*)(a2 + 40) = v476_.v476;
       *(_QWORD*)(a2 + 48) = v202;
       LOBYTE(v202) = *(_BYTE*)(a2 + 16);
-      *(_QWORD*)(a2 + 56) = v478;
+      *(_QWORD*)(a2 + 56) = v476_.v478;
       v203 = *(unsigned __int8*)(a2 + 40);
       if ((v202 & 1) != 0) {
         v205 = (v203 & 1) == 0;
@@ -2530,7 +2529,7 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
         LODWORD(v491) = 0;
         if (v220 != 0) {
           v476_.v477 = 0;
-          v478 = (__typeof__(v478)){0};
+          v476_.v478 = (__typeof__(v476_.v478)){0};
           v476_.v476 = GameData_2110158;
           spine_Skeleton_getBounds(v220, (float*)&v491, &v493,
                                    (float*)&v492 + 1, (float*)&v492,
@@ -2547,10 +2546,10 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
                                PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
               v292 = COERCE_AS(__typeof__(v292),
                                PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-          v221 = *((_QWORD*)&v478 + 1);
+          v221 = *((_QWORD*)&v476_.v478 + 1);
           v476_.v476 = GameData_2110158;
           v476_.v477 = 0;
-          if (*((_QWORD*)&v478 + 1) != 0) {
+          if (*((_QWORD*)&v476_.v478 + 1) != 0) {
             v222 = GameRoutine_19e10(),
             v227 = COERCE_AS(__typeof__(v227),
                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -2745,7 +2744,7 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
         LODWORD(v491) = 0;
         if (v231 != 0) {
           v476_.v477 = 0;
-          v478 = (__typeof__(v478)){0};
+          v476_.v478 = (__typeof__(v476_.v478)){0};
           v476_.v476 = GameData_2110158;
           spine_Skeleton_getBounds(v231, (float*)&v491, &v493,
                                    (float*)&v492 + 1, (float*)&v492,
@@ -2762,10 +2761,10 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
                                PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
               v292 = COERCE_AS(__typeof__(v292),
                                PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-          v232 = *((_QWORD*)&v478 + 1);
+          v232 = *((_QWORD*)&v476_.v478 + 1);
           v476_.v476 = GameData_2110158;
           v476_.v477 = 0;
-          if (*((_QWORD*)&v478 + 1) != 0) {
+          if (*((_QWORD*)&v476_.v478 + 1) != 0) {
             v233 = GameRoutine_19e10(),
             v227 = COERCE_AS(__typeof__(v227),
                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -2899,10 +2898,10 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v292 = COERCE_AS(__typeof__(v292),
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      *(_QWORD*)&v478 = 0;
+      *(_QWORD*)&v476_.v478 = 0;
       LODWORD(v476_.v476) = 3;
       v476_.v477 = 104;
-      *(_QWORD*)&v478 = *(_QWORD*)(GameData_220b680 + 8);
+      *(_QWORD*)&v476_.v478 = *(_QWORD*)(GameData_220b680 + 8);
       spine_cpp_src_spine_53bd0((void*)((__int64*)&v494_.v494),
                                 (__int64)&v476_.v476),
           v227 = COERCE_AS(__typeof__(v227),
@@ -3195,10 +3194,10 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v292 = COERCE_AS(__typeof__(v292),
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      *(_QWORD*)&v478 = 0;
+      *(_QWORD*)&v476_.v478 = 0;
       LODWORD(v476_.v476) = 3;
       v476_.v477 = 104;
-      *(_QWORD*)&v478 = *(_QWORD*)(GameData_220b680 + 8);
+      *(_QWORD*)&v476_.v478 = *(_QWORD*)(GameData_220b680 + 8);
       spine_cpp_src_spine_53bd0((void*)((__int64*)&v494_.v494),
                                 (__int64)&v476_.v476),
           v227 = COERCE_AS(__typeof__(v227),
@@ -3562,35 +3561,29 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
       *(int8x8_t*)&LANES128(v276).n128_i8[8] = vqtbl1_s8(v277, v9);
       LANES128(v278).n128_u64[0] = LANES64_OF(vqtbl1_s8(v277, v10)).n64_u64[0];
       *(int8x8_t*)&LANES128(v278).n128_i8[8] = vqtbl1_s8(v277, v7);
-      v279 = vmlsq_f32(vmulq_f32(v467, v276), v278, v468);
+      v279 = vfmsq_f32(vmulq_f32(v467, v276), v468, v278);
       v280 = vmulq_f32(v277, COERCE_AS(float32x4_t, GameData_1a829b0));
       LANES128(v280).n128_u64[0] =
-          LANES64_OF(
-              vadd_f32(
-                  COERCE_AS(float32x2_t,
-                            LANES128_OF(vextq_s8(v280, v280, 8u)).n128_u64[0]),
-                  COERCE_AS(float32x2_t, LANES128(v280).n128_u64[0])))
+          LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v280)),
+                              vget_low_f32(COERCE_AS(float32x4_t, v280))))
               .n64_u64[0];
       v281 = vmulq_f32(v279, COERCE_AS(float32x4_t, GameData_1a829b0));
       LANES128(v281).n128_u64[0] =
-          LANES64_OF(
-              vadd_f32(
-                  COERCE_AS(float32x2_t,
-                            LANES128_OF(vextq_s8(v281, v281, 8u)).n128_u64[0]),
-                  COERCE_AS(float32x2_t, LANES128(v281).n128_u64[0])))
+          LANES64_OF(vadd_f32(vget_high_f32(COERCE_AS(float32x4_t, v281)),
+                              vget_low_f32(COERCE_AS(float32x4_t, v281))))
               .n64_u64[0];
       LANES64(v282).n64_u64[0] =
           LANES64_OF(vadd_f32(v462, COERCE_AS(float32x2_t,
                                               LANES128(v464).n128_u64[0])))
               .n64_u64[0];
-      v499.val[0] = vmlaq_n_f32(
-          vmlaq_n_f32(vmulq_n_f32(COERCE_AS(float32x4_t, GameData_1a82bc0),
+      v499.val[0] = vfmaq_n_f32(
+          vfmaq_n_f32(vmulq_n_f32(COERCE_AS(float32x4_t, GameData_1a82bc0),
                                   LANES128(v277).n128_f32[0]),
                       COERCE_AS(float32x4_t, GameData_1a82ca0),
                       LANES128(v279).n128_f32[0]),
           COERCE_AS(float32x4_t, GameData_1a83330), LANES128(v469).n128_f32[0]);
-      v499.val[1] = vmlaq_lane_f32(
-          vmlaq_lane_f32(
+      v499.val[1] = vfmaq_lane_f32(
+          vfmaq_lane_f32(
               vmulq_lane_f32(COERCE_AS(float32x4_t, GameData_1a82bc0),
                              COERCE_AS(float32x2_t, LANES128(v277).n128_u64[0]),
                              1),
@@ -3598,15 +3591,15 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
               COERCE_AS(float32x2_t, LANES128(v279).n128_u64[0]), 1),
           COERCE_AS(float32x4_t, GameData_1a83330),
           COERCE_AS(float32x2_t, LANES128(v469).n128_u64[0]), 1);
-      v499.val[2] = vmlaq_laneq_f32(
-          vmlaq_laneq_f32(
+      v499.val[2] = vfmaq_laneq_f32(
+          vfmaq_laneq_f32(
               vmulq_laneq_f32(COERCE_AS(float32x4_t, GameData_1a82bc0), v277,
                               2),
               COERCE_AS(float32x4_t, GameData_1a82ca0), v279, 2),
           COERCE_AS(float32x4_t, GameData_1a83330), v469, 2);
-      v499.val[3] = vaddq_f32(
-          vmlaq_lane_f32(
-              vmlaq_lane_f32(
+      v499.val[3] = PSEUDO_FADDQ(
+          vfmaq_lane_f32(
+              vfmaq_lane_f32(
                   vmulq_lane_f32(
                       COERCE_AS(float32x4_t, GameData_1a82bc0),
                       vpadd_f32(
@@ -3827,7 +3820,7 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
           v292 = COERCE_AS(__typeof__(v292),
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
       v293 = *(_QWORD*)(a2 + 96);
-      BYTE8(v478) = 1;
+      BYTE8(v476_.v478) = 1;
       v476_.v477 = 6;
       v476_.v476 = (__int64 (**)(void))v465,
       v227 = COERCE_AS(__typeof__(v227),
@@ -3855,8 +3848,8 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v292 = COERCE_AS(__typeof__(v292),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      *(_QWORD*)&v478 = (*(__int64 (**)(__int64, __int64, const char*,
-                                        __int64))(*(_QWORD*)v294 + 24LL))(
+      *(_QWORD*)&v476_.v478 = (*(__int64 (**)(__int64, __int64, const char*,
+                                              __int64))(*(_QWORD*)v294 + 24LL))(
           v294, 7, "/Program/Externals/Spine/include\\spine/SpineString.h", 53),
       v227 = COERCE_AS(__typeof__(v227),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -3870,7 +3863,7 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v292 = COERCE_AS(__typeof__(v292),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      GameRoutine_1a0b950(v478, (__int64)"Render", v476_.v477 + 1),
+      GameRoutine_1a0b950(v476_.v478, (__int64)"Render", v476_.v477 + 1),
           v227 = COERCE_AS(__typeof__(v227),
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v238 = COERCE_AS(__typeof__(v238),
@@ -3896,7 +3889,7 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v292 = COERCE_AS(__typeof__(v292),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      v296 = v478;
+      v296 = v476_.v478;
       v297 = v295;
       v476_.v476 = (__int64 (**)(void))v465,
       v227 = COERCE_AS(__typeof__(v227),
@@ -3911,7 +3904,7 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v292 = COERCE_AS(__typeof__(v292),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      if ((_QWORD)v478 != 0 && (BYTE8(v478) & 1) != 0) {
+      if ((_QWORD)v476_.v478 != 0 && (BYTE8(v476_.v478) & 1) != 0) {
         v298 = GameRoutine_19e10(),
         v227 = COERCE_AS(__typeof__(v227),
                          PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -4069,114 +4062,114 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
             v331 = *(v329 - 32);
             v332 = *(v329 - 31);
             v330 -= 8;
-            if (v308 >= v331) {
+            if (!(v308 < v331)) {
               v308 = *(v329 - 32);
             }
-            if (v306 >= v332) {
+            if (!(v306 < v332)) {
               v306 = *(v329 - 31);
             }
-            if (v331 >= v309) {
+            if (!(v331 < v309)) {
               v309 = *(v329 - 32);
             }
-            if (v332 >= v307) {
+            if (!(v332 < v307)) {
               v307 = *(v329 - 31);
             }
             v333 = *(v329 - 24);
             v334 = *(v329 - 23);
-            if (v308 >= v333) {
+            if (!(v308 < v333)) {
               v308 = *(v329 - 24);
             }
-            if (v306 >= v334) {
+            if (!(v306 < v334)) {
               v306 = *(v329 - 23);
             }
-            if (v333 >= v309) {
+            if (!(v333 < v309)) {
               v309 = *(v329 - 24);
             }
-            if (v334 >= v307) {
+            if (!(v334 < v307)) {
               v307 = *(v329 - 23);
             }
             v335 = *(v329 - 16);
             v336 = *(v329 - 15);
-            if (v308 >= v335) {
+            if (!(v308 < v335)) {
               v308 = *(v329 - 16);
             }
-            if (v306 >= v336) {
+            if (!(v306 < v336)) {
               v306 = *(v329 - 15);
             }
-            if (v335 >= v309) {
+            if (!(v335 < v309)) {
               v309 = *(v329 - 16);
             }
-            if (v336 >= v307) {
+            if (!(v336 < v307)) {
               v307 = *(v329 - 15);
             }
             v337 = *(v329 - 8);
             v338 = *(v329 - 7);
-            if (v308 >= v337) {
+            if (!(v308 < v337)) {
               v308 = *(v329 - 8);
             }
-            if (v306 >= v338) {
+            if (!(v306 < v338)) {
               v306 = *(v329 - 7);
             }
-            if (v337 >= v309) {
+            if (!(v337 < v309)) {
               v309 = *(v329 - 8);
             }
-            if (v338 >= v307) {
+            if (!(v338 < v307)) {
               v307 = *(v329 - 7);
             }
             v339 = v329[1];
-            if (v308 >= *v329) {
+            if (!(v308 < *v329)) {
               v308 = *v329;
             }
-            if (v306 >= v339) {
+            if (!(v306 < v339)) {
               v306 = v329[1];
             }
-            if (*v329 >= v309) {
+            if (!(*v329 < v309)) {
               v309 = *v329;
             }
-            if (v339 >= v307) {
+            if (!(v339 < v307)) {
               v307 = v329[1];
             }
             v340 = v329[8];
             v341 = v329[9];
-            if (v308 >= v340) {
+            if (!(v308 < v340)) {
               v308 = v329[8];
             }
-            if (v306 >= v341) {
+            if (!(v306 < v341)) {
               v306 = v329[9];
             }
-            if (v340 >= v309) {
+            if (!(v340 < v309)) {
               v309 = v329[8];
             }
-            if (v341 >= v307) {
+            if (!(v341 < v307)) {
               v307 = v329[9];
             }
             v342 = v329[16];
             v343 = v329[17];
-            if (v308 >= v342) {
+            if (!(v308 < v342)) {
               v308 = v329[16];
             }
-            if (v306 >= v343) {
+            if (!(v306 < v343)) {
               v306 = v329[17];
             }
-            if (v342 >= v309) {
+            if (!(v342 < v309)) {
               v309 = v329[16];
             }
-            if (v343 >= v307) {
+            if (!(v343 < v307)) {
               v307 = v329[17];
             }
             v344 = v329[24];
             v345 = v329[25];
             v329 += 64;
-            if (v308 >= v344) {
+            if (!(v308 < v344)) {
               v308 = v344;
             }
-            if (v306 >= v345) {
+            if (!(v306 < v345)) {
               v306 = v345;
             }
-            if (v344 >= v309) {
+            if (!(v344 < v309)) {
               v309 = v344;
             }
-            if (v345 >= v307) {
+            if (!(v345 < v307)) {
               v307 = v345;
             }
           } while (-(__int64)(v304 & 0x7FFFFFFFFFFFFFF8LL) != v330);
@@ -4205,16 +4198,16 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
           v347 = *(v346 - 1);
           v348 = *v346;
           v346 += 8;
-          if (v308 >= v347) {
+          if (!(v308 < v347)) {
             v308 = v347;
           }
-          if (v306 >= v348) {
+          if (!(v306 < v348)) {
             v306 = v348;
           }
-          if (v347 >= v309) {
+          if (!(v347 < v309)) {
             v309 = v347;
           }
-          if (v348 >= v307) {
+          if (!(v348 < v307)) {
             v307 = v348;
           }
           --v310;
@@ -4253,7 +4246,7 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
         v328 = v327;
         v494_.v495 = v327 >> 1;
         if (v327 >= 2) {
-          if ((unsigned int)(int)(float)((float)v304 * v4) <= 8) {
+          if (!((unsigned int)(int)(float)((float)v304 * v4) > 8)) {
             v355 = 8;
           }
           else {
@@ -4350,11 +4343,11 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
       v358 = *(float*)(a2 + 864);
       *(_BYTE*)(a2 + 1044) = 1;
       v476_.v477 = 0x100000001LL;
-      v479_.v479 = nullptr;
-      v479_.v480 = 0;
-      LODWORD(v478) = 0;
-      *(_DWORD*)((char*)&v478 + 7) = 0;
-      DWORD1(v478) = 5;
+      v476_.v479 = nullptr;
+      v476_.v480 = 0;
+      LODWORD(v476_.v478) = 0;
+      *(_DWORD*)((char*)&v476_.v478 + 7) = 0;
+      DWORD1(v476_.v478) = 5;
       *(float*)&v359 = v349 * v358;
       *((float*)&v359 + 1) = v350 * v358;
       LODWORD(v476_.v476) = (int)*(float*)&v359;
@@ -4362,10 +4355,10 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
           (int)(float)(v350 * v358);
       v360 = GameData_220b680;
       *(_QWORD*)(a2 + 840) = v359;
-      v479_.v479 = *(const char***)(v360 + 40);
+      v476_.v479 = *(const char***)(v360 + 40);
       v361 = *(_QWORD*)(*(_QWORD*)(*game_g_frame_clock_ptr[0] + 552) + 16LL);
-      BYTE8(v478) = 1;
-      v479_.v480 = v361;
+      BYTE8(v476_.v478) = 1;
+      v476_.v480 = v361;
       spine_cpp_src_spine_53c20((void*)(&v491), (__int64)&v476_.v476),
           v227 = COERCE_AS(__typeof__(v227),
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -4564,10 +4557,10 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
                                PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
         }
       }
-      *(_QWORD*)&v478 = 0;
+      *(_QWORD*)&v476_.v478 = 0;
       LODWORD(v476_.v476) = 1;
       v476_.v477 = 128;
-      *(_QWORD*)&v478 = *(_QWORD*)(GameData_220b680 + 8);
+      *(_QWORD*)&v476_.v478 = *(_QWORD*)(GameData_220b680 + 8);
       spine_cpp_src_spine_53bd0((void*)(&v491), (__int64)&v476_.v476),
           v227 = COERCE_AS(__typeof__(v227),
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -4825,7 +4818,7 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
     LABEL_466:
       LODWORD(v476_.v476) = 2;
       v476_.v477 = 12;
-      *(_QWORD*)&v478 = *(_QWORD*)(GameData_220b680 + 8);
+      *(_QWORD*)&v476_.v478 = *(_QWORD*)(GameData_220b680 + 8);
       spine_cpp_src_spine_53bd0((void*)((__int64*)&v494_.v494),
                                 (__int64)&v476_.v476),
           v227 = COERCE_AS(__typeof__(v227),
@@ -4917,7 +4910,7 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v292 = COERCE_AS(__typeof__(v292),
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      v479_.v479 = (const char**)&v476_.v476;
+      v476_.v479 = (const char**)&v476_.v476;
       v494_.v496 = 0;
       v494_.v497 = 0;
       v494_.v494 = nullptr;
@@ -4936,9 +4929,9 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v292 = COERCE_AS(__typeof__(v292),
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      if (v479_.v479 != nullptr) {
-        (*((void (**)(const char**, __int64 (***)(void)))*v479_.v479 + 6))(
-            v479_.v479, &v494_.v494),
+      if (v476_.v479 != nullptr) {
+        (*((void (**)(const char**, __int64 (***)(void)))*v476_.v479 + 6))(
+            v476_.v479, &v494_.v494),
             v227 = COERCE_AS(__typeof__(v227),
                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
             v238 = COERCE_AS(__typeof__(v238),
@@ -4987,16 +4980,16 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
                  v292 =
                      COERCE_AS(__typeof__(v292),
                                PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      if (v479_.v479 == (const char**)&v476_.v476) {
+      if (v476_.v479 == (const char**)&v476_.v476) {
         v396 = 32;
       }
       else {
-        if (v479_.v479 == nullptr) {
+        if (v476_.v479 == nullptr) {
           goto LABEL_476;
         }
         v396 = 40;
       }
-      (*(void (**)(void*)) & (*v479_.v479)[v396])((void*)v479_.v479),
+      (*(void (**)(void*)) & (*v476_.v479)[v396])((void*)v476_.v479),
           v227 = COERCE_AS(__typeof__(v227),
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v238 = COERCE_AS(__typeof__(v238),
@@ -5010,7 +5003,7 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
           v292 = COERCE_AS(__typeof__(v292),
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     LABEL_476:
-      v479_.v479 = (const char**)&v476_.v476;
+      v476_.v479 = (const char**)&v476_.v476;
       v494_.v496 = 0;
       v494_.v497 = 0;
       v494_.v494 = nullptr;
@@ -5029,9 +5022,9 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v292 = COERCE_AS(__typeof__(v292),
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      if (v479_.v479 != nullptr) {
-        (*((void (**)(const char**, __int64 (***)(void)))*v479_.v479 + 6))(
-            v479_.v479, &v494_.v494),
+      if (v476_.v479 != nullptr) {
+        (*((void (**)(const char**, __int64 (***)(void)))*v476_.v479 + 6))(
+            v476_.v479, &v494_.v494),
             v227 = COERCE_AS(__typeof__(v227),
                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
             v238 = COERCE_AS(__typeof__(v238),
@@ -5079,16 +5072,16 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
                  v292 =
                      COERCE_AS(__typeof__(v292),
                                PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      if (v479_.v479 == (const char**)&v476_.v476) {
+      if (v476_.v479 == (const char**)&v476_.v476) {
         v397 = 32;
       }
       else {
-        if (v479_.v479 == nullptr) {
+        if (v476_.v479 == nullptr) {
           goto LABEL_483;
         }
         v397 = 40;
       }
-      (*(void (**)(void*)) & (*v479_.v479)[v397])((void*)v479_.v479),
+      (*(void (**)(void*)) & (*v476_.v479)[v397])((void*)v476_.v479),
           v227 = COERCE_AS(__typeof__(v227),
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v238 = COERCE_AS(__typeof__(v238),
@@ -5102,7 +5095,7 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
           v292 = COERCE_AS(__typeof__(v292),
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     LABEL_483:
-      v479_.v479 = (const char**)&v476_.v476;
+      v476_.v479 = (const char**)&v476_.v476;
       v494_.v496 = 0;
       v494_.v497 = 0;
       v494_.v494 = nullptr;
@@ -5121,9 +5114,9 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v292 = COERCE_AS(__typeof__(v292),
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      if (v479_.v479 != nullptr) {
-        (*((void (**)(const char**, __int64 (***)(void)))*v479_.v479 + 6))(
-            v479_.v479, &v494_.v494),
+      if (v476_.v479 != nullptr) {
+        (*((void (**)(const char**, __int64 (***)(void)))*v476_.v479 + 6))(
+            v476_.v479, &v494_.v494),
             v227 = COERCE_AS(__typeof__(v227),
                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
             v238 = COERCE_AS(__typeof__(v238),
@@ -5171,16 +5164,16 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
                  v292 =
                      COERCE_AS(__typeof__(v292),
                                PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      if (v479_.v479 == (const char**)&v476_.v476) {
+      if (v476_.v479 == (const char**)&v476_.v476) {
         v398 = 32;
       }
       else {
-        if (v479_.v479 == nullptr) {
+        if (v476_.v479 == nullptr) {
           goto LABEL_490;
         }
         v398 = 40;
       }
-      (*(void (**)(void*)) & (*v479_.v479)[v398])((void*)v479_.v479),
+      (*(void (**)(void*)) & (*v476_.v479)[v398])((void*)v476_.v479),
           v227 = COERCE_AS(__typeof__(v227),
                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
           v238 = COERCE_AS(__typeof__(v238),
