@@ -51258,7 +51258,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 10a3950,400,verified,src/game/combat/magic_inst.c,MagicInst_10a3950
 10a3ae0,228,verified,src/game/combat/magic_inst.c,MagicInst_10a3ae0
 10a3bd0,2032,verified,src/game/combat/unplaced_11.c,game_combat_10a3bd0
-10a43c0,1984,disputed,src/game/combat/magic_inst.c,MagicInst_10a43c0
+10a43c0,1984,verified,src/game/combat/magic_inst.c,MagicInst_10a43c0
 10a4bf0,128,verified,src/game/combat/magic_inst.c,MagicInst_10a4bf0
 10a4c70,244,verified,src/game/unnamed/b015_0.c,GameHr_10a4c70
 10a4d70,568,verified,src/game/combat/magic_inst.c,MagicInst_10a4d70
