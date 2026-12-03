@@ -49234,6 +49234,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1002440,204,verified,src/game/unnamed/r005_0.c,GameHr_1002440
 1002510,232,verified,src/game/hub/anonymous/proc_seq_obelisk_open_part2.c,ProcSeqObeliskOpenPart2_Destructor
 1002600,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x1002600
+1002650,364,verified,src/game/unplaced_4.c,game_1002650
 10027c0,412,verified,src/game/unplaced_4.c,game_10027c0
 1002980,448,verified,src/game/unnamed/e005_0.c,GameHr_1002980
 1002b40,336,verified,src/game/map/height_cell_map.c,HeightCellMap_1002b40
@@ -52060,6 +52061,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 10d67c0,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::combat::CombatSequenceImpl::DieTalkOrNothing()::'lambda'(game::combat::CombatCharacter*), void (game::combat::CombatCharacter*)>::target(std::type_info const&)"
 10d67e0,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::combat::CombatSequenceImpl::DieTalkOrNothing()::'lambda'(game::combat::CombatCharacter*), void (game::combat::CombatCharacter*)>::target_type()"
 10d67f0,124,verified,src/game/proc/plain_procs.cpp,_ZN4game6combat12_GLOBAL__N_18WaitProcD0Ev
+10d6870,84,verified,src/game/combat/combat_sequence_impl.c,CombatSequenceImpl_10d6870
 10d68d0,392,verified,src/game/combat/combat_sequence_impl.c,CombatSequenceImpl_Destructor
 10d6a60,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x10d6a60
 10d6ab0,208,verified,src/game/unnamed/e006_0.c,GameHr_10d6ab0
@@ -56231,6 +56233,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1226ec0,956,verified,src/game/unnamed/b017_0.c,GameHr_1226ec0
 12272a0,564,verified,src/game/unnamed/b017_0.c,GameHr_12272a0
 12274e0,436,verified,src/game/unnamed/b017_0.c,GameHr_12274e0
+12276a0,372,verified,src/game/map/history/unplaced.c,game_map_history_12276a0
 1227820,5640,verified,src/game/map/history/unplaced.c,game_map_history_1227820
 12297e0,360,verified,src/game/map/history/unplaced.c,game_map_history_12297e0
 1229960,580,verified,src/game/map/history/impl.c,Impl_1229960
@@ -63261,6 +63264,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 142f770,336,verified,src/game/facility/anonymous/proc_opening.c,ProcOpening_DeletingDestructor
 142f8c0,312,verified,src/game/facility/anonymous/proc_reaction.c,game_facility_anonymous_ProcReaction_ResetMotion
 142fa20,224,verified,src/game/facility/anonymous/proc_reaction.c,game_facility_anonymous_ProcReaction_PlayMobMotion
+142fb10,684,verified,src/game/facility/anonymous/proc_reaction.c,game_facility_anonymous_ProcReaction_142fb10
 142fde0,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::facility::(anonymous namespace)::ProcReaction::ResetMotion()::'lambda'(game::vstring const&), void (game::vstring const&)>::deleting destructor"
 142fe10,60,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::facility::(anonymous namespace)::ProcReaction::ResetMotion()::'lambda'(game::vstring const&), void (game::vstring const&)>::__clone()"
 142fe50,16,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::facility::(anonymous namespace)::ProcReaction::ResetMotion()::'lambda'(game::vstring const&), void (game::vstring const&)>::__clone(__base*)"
@@ -66413,14 +66417,15 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1517ab0,8,verified,src/game/gmap/spot_attachment.cpp,_ZN4game4gmap18SpotAttachmentFarm9Unknown34Ev
 1517ac0,364,verified,src/game/gmap/unplaced.c,game_gmap_1517ac0
 1517c30,168,verified,src/game/gmap/spot_attachment_recruit.c,SpotAttachmentRecruit_Destructor
-1517ce0,196,verified,src/game/gmap/spot_attachment_recruit.c,SpotAttachmentRecruit_DeletingDestructor
+1517ce0,184,verified,src/game/gmap/spot_attachment_recruit.c,SpotAttachmentRecruit_DeletingDestructor
 1517dc0,264,verified,src/game/gmap/spot_attachment_slots.cpp,_ZNK4game4gmap21SpotAttachmentRecruit7GetDataEv
 1517ee0,228,verified,src/game/gmap/spot_attachment_recruit.c,SpotAttachmentRecruit_1517ee0
 1517ff0,100,verified,src/game/gmap/spot_attachment_slots.cpp,_ZN4game4gmap21SpotAttachmentRecruit9Unknown13Ev
 1518060,1044,verified,src/game/gmap/spot_attachment_recruit.c,SpotAttachmentRecruit_Unknown11
 1518520,36,verified,src/game/gmap/spot_attachment.cpp,_ZN4game4gmap21SpotAttachmentRecruit9Unknown02Ev
+1518560,420,verified,src/game/gmap/spot_attachment_recruit.c,SpotAttachmentRecruit_1518560
 1518720,28,verified,src/game/gmap/spot_attachment_slots.cpp,_ZN4game4gmap21SpotAttachmentRecruit9Unknown18Ev
-1518740,588,verified,src/game/gmap/spot_attachment_recruit.c,game_gmap_SpotAttachmentRecruit_OnBoost
+1518740,596,verified,src/game/gmap/spot_attachment_recruit.c,game_gmap_SpotAttachmentRecruit_OnBoost
 15189c0,8,verified,src/game/gmap/spot_attachment.cpp,_ZN4game4gmap21SpotAttachmentRecruit9Unknown22Ev
 15189e0,440,verified,src/game/gmap/spot_attachment_recruit.c,SpotAttachmentRecruit_15189e0
 1518ba0,276,verified,src/game/gmap/spot_attachment_recruit.c,SpotAttachmentRecruit_Unknown36

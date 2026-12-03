@@ -3,6 +3,8 @@
 #include "decomp/pseudo_float.h"
 
 #pragma GCC visibility push(hidden)
+extern __int64 GameData_2265ef0;
+_BYTE* GameRoutine_657a50(__int64, char);
 
 __int64 ActionWaitAttack_10d49d0(void);
 __int64 ActionWaitAttack_10d6f00(__int64 a1);
@@ -1253,6 +1255,21 @@ void CombatSequenceImpl_Destructor(__int64 a1)
   }
   game_ProcInst_Unregister_alt1(a1);
   GameRoutine_658c00_alt1((__int64*)(a1 + 88));
+}
+
+float* CombatSequenceImpl_10d6870(float* result)
+{
+#pragma clang fp contract(off)
+  float v1;
+
+  v1 = result[38] + (float)((float)(*(float*)(GameData_2265ef0 + 160) *
+                                    -0x1.0aef000000000p+4f) /
+                            0x1.f400000000000p+9f);
+  result[38] = v1;
+  if (v1 <= 0x0.0p+0f && (*(unsigned __int16*)(result + 34) & 1) == 0) {
+    return (float*)GameRoutine_657a50((__int64)result, 1);
+  }
+  return result;
 }
 
 #pragma GCC visibility pop

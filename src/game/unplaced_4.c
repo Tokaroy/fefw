@@ -3,6 +3,10 @@
 #include "decomp/pseudo_float.h"
 
 #pragma GCC visibility push(hidden)
+extern __int128 GameData_1a832f0;
+extern __int64 GameData_212c5c0[3];
+float* GameRoutine_104b900(float* result, char);
+float GameRoutine_1a0a550(float, float);
 
 _QWORD* CmdbtlPartyNatives_e9a800(_QWORD*, __int64);
 _QWORD* GameRoutine_64df20(_QWORD*, __int64, unsigned __int64);
@@ -17162,6 +17166,90 @@ _QWORD* game_1008b50()
                      8LL) +
               12LL * GameData_2167728 + 4,
           1));
+}
+
+float* game_1002650(float* result)
+{
+  __int64 v1;
+  float* v2;
+  float v3;
+  float v4;
+  float32x4_t* v5;
+  float v6;
+  float32x4_t v7;
+  float32x4_t v8;
+  float32x4_t v9;
+  float32x4_t v10;
+  int8x16_t v11;
+  float32x4_t v12;
+  float* v13;
+  float v14;
+  float v15;
+  bool v16;
+  float v17;
+
+  v1 = *((_QWORD*)result + 20);
+  if (v1 == 0) {
+    return result;
+  }
+  v2 = result;
+  if ((*(unsigned __int8*)(result + 68) & 1) != 0) {
+    v3 = result[69];
+    v4 =
+        fabsf((float)((float)(*(float*)(*(_QWORD*)GameData_212c5c0[0] + 160LL) *
+                              0x1.0aef000000000p+4f) /
+                      0x1.f400000000000p+9f) *
+              0x1.c71c720000000p-3f);
+    if (v3 > 0x1.0000000000000p+0f) {
+      v3 = v3 - v4;
+      if (v3 < 0x1.0000000000000p+0f) {
+        v3 = 0x1.0000000000000p+0f;
+      }
+    }
+    else if (v3 < 0x1.0000000000000p+0f) {
+      v3 = v3 + v4;
+      if (v3 > 0x1.0000000000000p+0f) {
+        v3 = 0x1.0000000000000p+0f;
+      }
+    }
+    result[69] = v3;
+    goto LABEL_12;
+  }
+  v3 = result[69];
+LABEL_12:
+  v5 = *(float32x4_t**)(v1 + 24);
+  v6 = GameRoutine_1a0a550(v3, 0x1.99999a0000000p-1f);
+  v7 = *(float32x4_t*)(v2 + 44);
+  v8 = vaddq_f32(v7, COERCE_AS(float32x4_t, GameData_1a832f0));
+  v9 = vmlaq_n_f32(v8, vsubq_f32(v7, v8), v6);
+  v10 = vsubq_f32(v5[19], v9);
+  v11 = vmulq_f32(v10, v10);
+  LANES128(v11).n128_u64[0] =
+      LANES64_OF(
+          vadd_f32(COERCE_AS(float32x2_t,
+                             LANES128_OF(vextq_s8(v11, v11, 8u)).n128_u64[0]),
+                   COERCE_AS(float32x2_t, LANES128(v11).n128_u64[0])))
+          .n64_u64[0];
+  v14 = LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v11).n128_u64[0]),
+                             COERCE_AS(float32x2_t, LANES128(v11).n128_u64[0])))
+            .n64_f32[0];
+  if (v14 < 0x0.0p+0f || v14 > 0x0.0p+0f) {
+    LANES128(v5[19]).n128_u64[0] = LANES128(v9).n128_u64[0];
+    v12 = v5[19];
+    LANES128(v5[18]).n128_u32[2] |= 1u;
+    LANES128(v12).n128_u64[1] = LANES128(v9).n128_u32[2];
+    v5[19] = v12;
+  }
+  v13 = *((float**)v2 + 20);
+  v14 = (float)(v2[69] + -0x1.0000000000000p+0f) / -0x1.9999a00000000p-4f;
+  v15 = v14 > 0x1.0000000000000p+0f ? 0x1.0000000000000p+0f : v14;
+  v16 = v14 < 0x0.0p+0f;
+  v17 = 0x0.0p+0f;
+  if (!v16) {
+    v17 = v15;
+  }
+  v13[17] = v17;
+  return GameRoutine_104b900(v13, 1);
 }
 
 #pragma GCC visibility pop

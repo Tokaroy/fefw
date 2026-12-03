@@ -1,6 +1,11 @@
 #include "decomp/pseudo_helpers.h"
 
 #pragma GCC visibility push(hidden)
+extern __int64 GameData_21caab0;
+__int64 GameRoutine_132abc0(__int64);
+__int64 GameRoutine_1517dc0();
+__int64 GameRoutine_1a0a690(const char*, int);
+__int64 GameRoutine_7a86e0(__int64 result);
 
 __int64 GameRoutine_13261c0(_QWORD);
 __int64 GameRoutine_1329000(_QWORD, _QWORD);
@@ -1428,6 +1433,126 @@ __int64 SpotAttachmentRecruit_Unknown36(__int64 a1, __int64 a2)
   *(_DWORD*)(a2 + 20) = v12 + 1;
   *(_BYTE*)(*(_QWORD*)(a2 + 8) + v12) = v13;
   return result;
+}
+
+__int64 SpotAttachmentRecruit_1518560(__int64 a1)
+{
+  __int64 v2;
+  unsigned __int8 v3;
+  _QWORD* v4;
+  unsigned __int8* v5;
+  int v6;
+  __int64 v7;
+  __int64 v8;
+  __int64 v9;
+  unsigned __int64 v10;
+  unsigned __int64 v11;
+  unsigned __int64 v14;
+  unsigned __int64 v15;
+  _QWORD* v16;
+  unsigned __int64 v17;
+  __int64 v18;
+
+  v2 = GameRoutine_1517dc0();
+  v3 = GameRoutine_13261c0(a1);
+  v4 = (_QWORD*)*(unsigned __int16*)(v2 + 48);
+  if (*(_WORD*)(v2 + 48) == 0) {
+    return (unsigned int)v4;
+  }
+  v5 = *(unsigned __int8**)(v2 + 56);
+  while (1) {
+    v6 = *v5++;
+    if (v6 == v3) {
+      break;
+    }
+    v4 = (_QWORD*)((unsigned __int64)v4 - 1);
+    if (v4 == nullptr) {
+      return (unsigned int)v4;
+    }
+  }
+  v7 = *(_QWORD*)(a1 + 120);
+  v8 = *(_QWORD*)(v7 + 8);
+  if (v8 != 0) {
+    v9 = GameRoutine_1a0a690(*(const char**)(v7 + 8), 95);
+    if (v9 != 0) {
+      v8 = v9 + 1;
+    }
+  }
+  v10 = GameRoutine_7a86e0(v8);
+  if (v10 == 0) {
+    goto LABEL_15;
+  }
+  v11 = *(_QWORD*)(GameData_21c9ea8 + 96);
+  if (v11 == 0 | *(_QWORD*)(GameData_21c9ea8 + 112) == 0) {
+    goto LABEL_15;
+  }
+  v14 = v11 - 1;
+  if ((v11 & (v11 - 1)) != 0) {
+    v15 = v10;
+    if (v10 >= v11) {
+      v15 = v10 % v11;
+    }
+  }
+  else {
+    v15 = v14 & v10;
+  }
+  v4 = *(_QWORD**)(*(_QWORD*)(GameData_21c9ea8 + 88) + 8 * v15);
+  if (v4 != nullptr) {
+    v16 = (_QWORD*)*v4;
+    if (*v4 == 0) {
+      goto LABEL_15;
+    }
+    if ((v11 & v14) == 0) {
+      while (1) {
+        v18 = v16[1];
+        if (v18 == v10) {
+          if (v16[2] == v10) {
+            goto LABEL_37;
+          }
+        }
+        else if ((v18 & v14) != v15) {
+          goto LABEL_15;
+        }
+        v16 = (_QWORD*)*v16;
+        LODWORD(v4) = 0;
+        if (v16 == nullptr) {
+          return (unsigned int)v4;
+        }
+      }
+    }
+    do {
+      v17 = v16[1];
+      if (v17 == v10) {
+        if (v16[2] == v10) {
+        LABEL_37:
+          v4 = (_QWORD*)v16[3];
+          if (v4 == nullptr) {
+            return (unsigned int)v4;
+          }
+          if ((GameRoutine_132abc0(a1) & 1) == 0) {
+            LODWORD(v4) = (*(_BYTE*)(a1 + 178) & 4) == 0 ||
+                          GameData_21caab0 == 0 ||
+                          *(_DWORD*)(GameData_21caab0 + 60) != 3;
+            return (unsigned int)v4;
+          }
+        LABEL_15:
+          LODWORD(v4) = 0;
+          return (unsigned int)v4;
+        }
+      }
+      else {
+        if (v17 >= v11) {
+          v17 %= v11;
+        }
+        if (v17 != v15) {
+          goto LABEL_15;
+        }
+      }
+      v16 = (_QWORD*)*v16;
+      LODWORD(v4) = 0;
+    } while (v16 != nullptr);
+  }
+  return (unsigned int)v4;
 }
 
 #pragma GCC visibility pop

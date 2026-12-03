@@ -1,6 +1,11 @@
 #include "decomp/pseudo_helpers.h"
 
 #pragma GCC visibility push(hidden)
+extern __int64* GameData_212cfd0[8];
+extern __int64 GameData_2240160;
+extern __int64 GameData_2240168;
+__int64 GameRoutine_1237450(__int64 result);
+__int64* GameRoutine_6ea8c0(_BYTE*);
 
 __int64 CharacterBuilder_1084780(__int64 result);
 __int64 Cursor_734a80(__int64, __int64*);
@@ -23,6 +28,7 @@ __int64 GameRoutine_12a6820(_QWORD);
 __int64 GameRoutine_65d6c0(_QWORD);
 __int64 GameRoutine_660f80(_QWORD);
 __int64 GameRoutine_6c3050(void);
+__int64 GameRoutine_6c3050_alt1(__int64) __asm__("GameRoutine_6c3050");
 __int64 GameRoutine_6c47b0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_6eaec0(_QWORD);
 __int64 GameRoutine_74df60(_QWORD, _QWORD);
@@ -4757,6 +4763,93 @@ __int64 game_map_history_123d310(__int64 result)
     v11 = v8 | (v10 << 8);
   }
   *(_DWORD*)(v9 + 104) = v11;
+  return result;
+}
+
+__int64 game_map_history_12276a0(_BYTE* a1)
+{
+  __int64* v2;
+  __int64* v3;
+  int v4;
+  int v5;
+  char v6;
+  __int64 v7;
+  __int64 v8;
+  __int64 result;
+  __int64 v10;
+  __int64 v11;
+
+  if (*(_BYTE*)(*GameData_212cfd0[0] + 8) != 0 &&
+      (v2 = GameRoutine_6ea8c0((_BYTE*)(*GameData_212cfd0[0] + 8))) !=
+          nullptr) {
+    if (v2[49] != 0) {
+      v3 = v2;
+    }
+    else {
+      v3 = nullptr;
+    }
+    v4 = (unsigned __int8)a1[16];
+    if (a1[16] != 0) {
+      goto LABEL_11;
+    }
+  }
+  else {
+    v3 = nullptr;
+    v4 = (unsigned __int8)a1[16];
+    if (a1[16] != 0) {
+      goto LABEL_11;
+    }
+  }
+  v4 = (unsigned __int8)a1[17];
+  if (a1[17] == 0) {
+    goto LABEL_26;
+  }
+  a1[16] = v4;
+LABEL_11:
+  a1[17] = 0;
+  switch (v4) {
+  case 1:
+    if (v3 != nullptr && a1[8] == 1 && (a1[9] & 1) == 0) {
+      v10 = v3[55];
+      if (v10 != 0 && *(unsigned __int8*)(v10 + 16) <= 8u &&
+          GameData_2240160 != 0) {
+        v11 = *((unsigned __int8*)v3 + 2088);
+        if ((*(_BYTE*)(GameData_2240160 + 8 + v11) & 1) != 0) {
+          *(_BYTE*)(GameData_2240160 + 8 + v11) |= 2u;
+        }
+      }
+    }
+    break;
+  case 3:
+    v5 = (unsigned __int8)a1[8];
+    v6 = a1[9];
+    if (v5 == 1 && (a1[9] & 1) == 0) {
+      GameRoutine_1237450((__int64)(a1 + 864));
+      v5 = (unsigned __int8)a1[8];
+      v6 = a1[9];
+    }
+    if (v3 != nullptr && v5 == 1 && (v6 & 1) == 0) {
+      v7 = v3[55];
+      if (v7 != 0 && *(unsigned __int8*)(v7 + 16) <= 8u &&
+          GameData_2240160 != 0) {
+        v8 = *((unsigned __int8*)v3 + 2088);
+        if ((*(_BYTE*)(GameData_2240160 + 8 + v8) & 1) != 0) {
+          *(_BYTE*)(GameData_2240160 + 8 + v8) |= 2u;
+        }
+      }
+    }
+  case 2:
+    game_map_history_1227820((__int64)a1);
+    break;
+  default:
+    break;
+  }
+LABEL_26:
+  a1[16] = 0;
+  result = GameData_2240168;
+  if (GameData_2240168 != 0) {
+    return GameRoutine_6c3050_alt1(GameData_2240168);
+  }
   return result;
 }
 

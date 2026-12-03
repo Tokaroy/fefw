@@ -1,6 +1,24 @@
 #include "decomp/pseudo_helpers.h"
 
 #pragma GCC visibility push(hidden)
+extern _UNKNOWN GameData_1a8ed37;
+extern _UNKNOWN GameData_1adf966;
+extern _UNKNOWN GameData_1aeed23;
+extern __int64 (*GameData_203bf98[])();
+extern __int64 (*GameData_203c018[])();
+extern __int64 (*GameData_203c098[])();
+extern __int64 GameData_212bf68;
+extern _UNKNOWN* GameData_212c028;
+extern __int64 GameData_21f4000;
+__attribute__((swiftcall)) void GameRoutine_144f120(PSEUDO_X8, __int64,
+                                                    __int64);
+_QWORD* GameRoutine_14559c0(__int64, unsigned __int64*, __int64, _QWORD**,
+                            __int64*);
+__int64 GameRoutine_1a09c50(__int64);
+__int64 GameRoutine_1a0a0c0(__int64);
+void GameRoutine_1a0a4e0(__int64, __int64);
+__int64 GameRoutine_651b90(__int64, __int64, __int64, unsigned int);
+__int64 GameRoutine_7a86e0(__int64 result);
 
 __attribute__((swiftcall)) void GameRoutine_1950850(PSEUDO_X8, _QWORD, _QWORD,
                                                     _QWORD);
@@ -756,6 +774,143 @@ __int64 ProcReaction_DeletingDestructor(__int64* a1)
   }
   return nn_mem_StandardAllocator_Free(
       *(_QWORD*)fw_memory_g_heap_manager_ptr + v7, v3);
+}
+
+void game_facility_anonymous_ProcReaction_142fb10(__int64 a1)
+{
+  __int64 v1;
+  __int64 v2;
+  __int64 v4;
+  __int64 v5;
+  __int64 v6;
+  __int64 v7;
+  __int64* v8;
+  __int64 v9;
+  __int64 v10;
+  __int64 v11;
+  __int64 v12;
+  struct {
+    __int64 (**v13)();
+    __int64 v14;
+    __int64 v15;
+    char gap24_[8];
+    __int64 (***v16)();
+  } v13_;
+  struct {
+    __int64* v17;
+    __int64 v18;
+  } v17_;
+  __int64 v19;
+  __int64 (***v20)();
+
+  v1 = *(_QWORD*)(GameData_21f4000 + 264);
+  if (v1 == 0) {
+    return;
+  }
+  v2 = *(_QWORD*)(GameData_21f4000 + 256);
+  v4 = *(_QWORD*)(GameData_21f4000 + 264);
+  atomic_fetch_add_explicit((atomic_ullong* volatile)(v1 + 16), 1u,
+                            memory_order_relaxed);
+  v5 = GameRoutine_1a0a0c0(v4);
+  GameRoutine_1a09c50(v1);
+  if (v5 == 0) {
+    return;
+  }
+  if (v2 != 0) {
+    v6 = GameData_212bf68;
+    v7 = GameRoutine_651b90(*(_QWORD*)GameData_212bf68, 40, 16, 0);
+    *(_BYTE*)(v7 + 35) = 0;
+    v13_.v13 = (__int64 (**)(void))0x29LL;
+    v13_.v14 = 35;
+    v13_.v15 = v7;
+    *(_DWORD*)(v7 + 31) = -1380391778;
+    *(_QWORD*)v7 = 0x83E3A183E3AB82E3LL;
+    *(_QWORD*)(v7 + 8) = 0xE3BC83E3AF83E3A9LL;
+    *(_QWORD*)(v7 + 16) = 0x8AE5B3A6E85FAF82LL;
+    *(_QWORD*)(v7 + 24) = 0x9EB3E89191E95F87LL;
+    GameRoutine_144f120((void*)(&v17_.v17), v2, (__int64)&v13_.v13);
+    v8 = v17_.v17;
+    v2 = v17_.v18;
+    v17_.v17 = nullptr;
+    v17_.v18 = 0;
+    if (((unsigned __int8)v13_.v13 & 1) != 0 && v13_.v15 != 0) {
+      v9 = 128;
+      if (*(_QWORD*)(*(_QWORD*)v6 + 200LL) == 0) {
+        v9 = 56;
+      }
+      GameRoutine_1a0a4e0(*(_QWORD*)v6 + v9, v13_.v15);
+    }
+  }
+  else {
+    v8 = nullptr;
+  }
+  if (atomic_fetch_add((atomic_ullong* volatile)(v5 + 8),
+                       0xFFFFFFFFFFFFFFFFLL) == 0) {
+    (*(void (**)(__int64))(*(_QWORD*)v5 + 16LL))(v5);
+    GameRoutine_1a09c50(v5);
+  }
+  if (v8 == nullptr) {
+    goto LABEL_28;
+  }
+  v13_.v13 = GameData_203bf98;
+  v13_.v14 = a1;
+  v13_.v16 = &v13_.v13;
+  v19 = GameRoutine_7a86e0((__int64)&GameData_1a8ed37);
+  v20 = &v13_.v13;
+  v17_.v17 = &v19;
+  GameRoutine_14559c0((__int64)(v8 + 18), (unsigned __int64*)&v19,
+                      (__int64)GameData_212c028, &v17_.v17, (__int64*)&v20);
+  if (v13_.v16 == &v13_.v13) {
+    v10 = 4;
+  }
+  else {
+    if (v13_.v16 == nullptr) {
+      goto LABEL_18;
+    }
+    v10 = 5;
+  }
+  ((__int64 (*)(__int64))(*v13_.v16)[v10])((__int64)v13_.v16);
+LABEL_18:
+  v13_.v13 = GameData_203c018;
+  v13_.v14 = a1;
+  v13_.v16 = &v13_.v13;
+  v19 = GameRoutine_7a86e0((__int64)&GameData_1adf966);
+  v20 = &v13_.v13;
+  v17_.v17 = &v19;
+  GameRoutine_14559c0((__int64)(v8 + 18), (unsigned __int64*)&v19,
+                      (__int64)GameData_212c028, &v17_.v17, (__int64*)&v20);
+  if (v13_.v16 == &v13_.v13) {
+    v11 = 4;
+    goto LABEL_22;
+  }
+  if (v13_.v16 != nullptr) {
+    v11 = 5;
+  LABEL_22:
+    ((__int64 (*)(__int64))(*v13_.v16)[v11])((__int64)v13_.v16);
+  }
+  v13_.v13 = GameData_203c098;
+  v13_.v16 = &v13_.v13;
+  v19 = GameRoutine_7a86e0((__int64)&GameData_1aeed23);
+  v20 = &v13_.v13;
+  v17_.v17 = &v19;
+  GameRoutine_14559c0((__int64)(v8 + 18), (unsigned __int64*)&v19,
+                      (__int64)GameData_212c028, &v17_.v17, (__int64*)&v20);
+  if (v13_.v16 == &v13_.v13) {
+    v12 = 4;
+  }
+  else {
+    if (v13_.v16 == nullptr) {
+      goto LABEL_28;
+    }
+    v12 = 5;
+  }
+  ((__int64 (*)(__int64))(*v13_.v16)[v12])((__int64)v13_.v16);
+LABEL_28:
+  if (v2 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v2 + 8),
+                                  0xFFFFFFFFFFFFFFFFLL) == 0) {
+    (*(void (**)(__int64))(*(_QWORD*)v2 + 16LL))(v2);
+    GameRoutine_1a09c50(v2);
+  }
 }
 
 #pragma GCC visibility pop
