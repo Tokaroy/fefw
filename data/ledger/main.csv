@@ -57099,7 +57099,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 125d3e0,520,verified,src/game/game_subquest_data.c,GameSubquestData_125d3e0
 125d600,332,verified,src/game/game_subquest_data.c,GameSubquestData_125d600
 125d800,536,verified,src/game/game_subquest_data.c,GameSubquestData_125d800
-125da40,396,disputed,src/game/game_subquest_data.c,GameSubquestData_125da40
+125da40,580,verified,src/game/game_subquest_data.c,GameSubquestData_125da40
 125dca0,776,verified,src/game/game_subquest_data.c,GameSubquestData_125dca0
 125dfc0,452,verified,src/game/game_subquest_data.c,GameSubquestData_125dfc0
 125e1a0,392,verified,src/game/game_subquest_data.c,GameSubquestData_125e1a0

@@ -360,6 +360,8 @@ __int64 game_UnitItemList_Sort_alt1(__int64, unsigned int,
                                     int) __asm__("game_UnitItemList_Sort");
 void nn_mem_StandardAllocator_Free_alt2(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
+__int64 nn_mem_StandardAllocator_Free_x0(__int64, __int64) __asm__(
+    "nn_mem_StandardAllocator_Free");
 void GameSubquestData_125ec20(__int64 a1, __int64 a2);
 __int64 ProcList_9bd480(__int64);
 __int64
@@ -5856,7 +5858,7 @@ void GameSubquestData_125da40(__int64 a1, __int64 a2, __int64 a3)
                                  200LL) == 0) {
                     v27 = 56;
                   }
-                  nn_mem_StandardAllocator_Free_alt2(
+                  v7 = nn_mem_StandardAllocator_Free_x0(
                       *(_QWORD*)fw_memory_g_heap_manager_ptr + v27,
                       (__int64)v12);
                 }
