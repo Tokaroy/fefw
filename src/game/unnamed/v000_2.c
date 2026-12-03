@@ -15,7 +15,7 @@ extern __int64 GameData_222a058;
 extern int GameData_222e468;
 extern __int64 GameData_22400f8;
 __int64 GameRoutine_1155100(__int64, float32x4_t);
-__int64 GameRoutine_12276a0(void);
+__int64 GameRoutine_12276a0(_BYTE*);
 __int64 GameRoutine_1340560(_QWORD, _QWORD);
 __int64 GameRoutine_14877f0(_QWORD, _QWORD);
 __int64 GameRoutine_15f2e30(_QWORD, _QWORD, __int64);
@@ -231,7 +231,7 @@ __int64 GameHr_122f620()
 
   result = GameData_22400f8;
   if (GameData_22400f8 != 0) {
-    return GameRoutine_12276a0();
+    return GameRoutine_12276a0((_BYTE*)GameData_22400f8);
   }
   return result;
 }

@@ -36844,7 +36844,7 @@ c00c50,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"st
 c00c60,88,verified,src/game/templates/smart_pointer.cpp,_ZNSt3__110shared_ptrIN4game11UnrecoveredILj5EEEED2B8nn210108Ev
 c00cc0,276,verified,src/wld/grass_loader.c,wld_GrassLoader_GrassLoader
 c00de0,340,verified,src/game/unnamed/b010_0.c,GameHr_c00de0
-c00fc0,4984,verified,src/wld/unplaced_8.c,wld_c00fc0
+c00fc0,5120,verified,src/wld/unplaced_8.c,wld_c00fc0
 c032b0,300,verified,src/game/templates/vector.cpp,_ZNSt3__16vectorINS_10shared_ptrIN4game11UnrecoveredILj0EEEEENS_9allocatorIS5_EEE9push_backB8nn210108EOS5_
 c03400,3892,verified,src/wld/unplaced_4.c,wld_c03400
 c04760,1120,verified,src/wld/grass_module.c,GrassModule_Destructor
@@ -37231,7 +37231,7 @@ c3b3a0,28,verified,src/game/game_trivial_calls.cpp,_Z15GameStub_c3b3a0mm
 c3b3c0,44,verified,src/memory/new_delete.cpp,deleting destructor at 0xc3b3c0
 c3b3f0,544,verified,src/game/game_string_reads.cpp,_Z21GameStringRead_c3b3f0PKmRKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE
 c3b610,252,verified,src/wld/unplaced_3.c,wld_c3b610
-c3b780,4444,verified,src/wld/unplaced_4.c,wld_c3b780
+c3b780,4552,verified,src/wld/unplaced_4.c,wld_c3b780
 c3cd70,416,verified,src/game/game_string_reads_impl.c,GameStringReads_c3cd70
 c3cf10,260,verified,src/game/game_string_reads_impl.c,GameStringReads_c3cf10
 c3d0b0,544,verified,src/game/game_string_reads.cpp,_Z21GameStringRead_c3d0b0PKmRKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE
@@ -57699,7 +57699,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 12835b0,32,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::GambitAttackCore(int, int, int)::$_1, void (game::UnitSkill const&)>::__clone(__base*)"
 12835d0,4,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::GambitAttackCore(int, int, int)::$_1, void (game::UnitSkill const&)>::destroy()"
 12835e0,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::GambitAttackCore(int, int, int)::$_1, void (game::UnitSkill const&)>::destroy_deallocate()"
-1283600,2032,verified,src/game/ai_think.c,game_AIThink_GambitAttackCore_lambda1_Invoke
+1283600,2408,verified,src/game/ai_think.c,game_AIThink_GambitAttackCore_lambda1_Invoke
 1284740,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::GambitAttackCore(int, int, int)::$_1, void (game::UnitSkill const&)>::target(std::type_info const&)"
 1284760,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::GambitAttackCore(int, int, int)::$_1, void (game::UnitSkill const&)>::target_type()"
 1284770,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::GambitHealCore()::$_0, void (game::UnitSkill const&)>::deleting destructor"
@@ -57707,7 +57707,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1284800,32,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::GambitHealCore()::$_0, void (game::UnitSkill const&)>::__clone(__base*)"
 1284820,4,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::GambitHealCore()::$_0, void (game::UnitSkill const&)>::destroy()"
 1284830,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::GambitHealCore()::$_0, void (game::UnitSkill const&)>::destroy_deallocate()"
-1284840,1040,verified,src/game/ai_think.c,game_AIThink_GambitHealCore_lambda0_Invoke
+1284840,1056,verified,src/game/ai_think.c,game_AIThink_GambitHealCore_lambda0_Invoke
 1285270,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::GambitHealCore()::$_0, void (game::UnitSkill const&)>::target(std::type_info const&)"
 1285290,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::GambitHealCore()::$_0, void (game::UnitSkill const&)>::target_type()"
 12852a0,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::AIThink::ActionGambitNoEntryPosition(int, game::AIValue const&, game::AIValue const&)::$_0, void (game::UnitSkill const&)>::deleting destructor"
@@ -60167,7 +60167,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 13461e0,344,verified,src/game/gmap/troop_mgr.c,TroopMgr_13461e0
 1346380,112,verified,src/game/gmap/troop_mgr.c,TroopMgr_1346380
 13463f0,196,verified,src/game/gmap/troop_mgr.c,TroopMgr_13463f0
-13464c0,1396,verified,src/game/gmap/troop_mgr.c,TroopMgr_13464c0
+13464c0,1496,verified,src/game/gmap/troop_mgr.c,TroopMgr_13464c0
 1347360,924,verified,src/game/gmap/troop_mgr.c,TroopMgr_1347360
 1347760,232,verified,src/game/gmap/troop_mgr.c,TroopMgr_1347760
 1347860,248,verified,src/game/gmap/troop_mgr.c,TroopMgr_1347860
@@ -73967,7 +73967,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 16ca8e0,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::menu::BelongingMenu::OnInit()::$_0, void (nn::ui2d::Picture*, int)>::target(std::type_info const&)"
 16ca900,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::menu::BelongingMenu::OnInit()::$_0, void (nn::ui2d::Picture*, int)>::target_type()"
 16ca910,248,verified,src/game/unnamed/b022_1.c,GameHr_16ca910
-16caa20,2976,verified,src/game/menu/item_unit_info.c,ItemUnitInfo_Unknown137
+16caa20,3368,verified,src/game/menu/item_unit_info.c,ItemUnitInfo_Unknown137
 16cbcc0,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x16cbcc0
 16cbd10,12,verified,src/game/game_trivial.cpp,_Z16GameStub_16cbd10v
 16cbd20,8,verified,src/game/menu/equip_unit_info.cpp,_ZN4game4menu13EquipUnitInfo10Unknown135Ev

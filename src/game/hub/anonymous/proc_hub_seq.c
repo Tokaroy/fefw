@@ -39,7 +39,7 @@ __int64 FastTravelManager_ee0380(_QWORD);
 __int64 GameRoutine_1030eb0(void);
 __int64 GameRoutine_10c11b0(void);
 __int64 GameRoutine_120e3c0(_QWORD);
-__int64 GameRoutine_13289e0(void);
+__int64 GameRoutine_13289e0(__int64);
 __int64 GameRoutine_133f780(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1418aa0(_QWORD);
 __int64 GameRoutine_1624230(_QWORD, _QWORD);
@@ -1942,7 +1942,7 @@ __int64 ProcHubSeq_d87ee0(__int64 result)
       v13 = game_gmap_SpotMgr_FindSpot(v11);
       if (v13 != 0) {
         v14 = v13;
-        GameRoutine_13289e0();
+        GameRoutine_13289e0((__int64)v13);
         *(_BYTE*)(v14 + 178) |= 1u;
       }
     }
