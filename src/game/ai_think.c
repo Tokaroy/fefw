@@ -459,7 +459,6 @@ BattleSide_Destructor_alt1(_QWORD, long double,
 __int64 GameRoutine_11efac0(_QWORD, _QWORD);
 __int64 GameRoutine_11f0040(_QWORD, _QWORD);
 __int64 GameRoutine_11f0320(_QWORD, _QWORD);
-__int64 GameRoutine_11f06c0(_QWORD);
 __int64 GameRoutine_11f09b0(_QWORD);
 __int64 GameRoutine_11f25a0(_QWORD, _QWORD);
 __int64 GameRoutine_11f2b00(_QWORD, _QWORD, _QWORD);
@@ -920,8 +919,66 @@ __int64 GameRoutine_11f0040_alt1(__int64 result,
                                  int) __asm__("GameRoutine_11f0040");
 __int64 GameRoutine_11f0320_alt1(__int64,
                                  unsigned int) __asm__("GameRoutine_11f0320");
-__int64 GameRoutine_11f06c0_alt1(__int64,
-                                 __int64) __asm__("GameRoutine_11f06c0");
+__int64 AIThink_11f06c0(_QWORD* a1, __int64 a2, __int64 a3, __int64 a4);
+extern _UNKNOWN* GameData_21306d8;
+extern _UNKNOWN* GameData_21306e0;
+extern _UNKNOWN* GameData_21306e8;
+extern _UNKNOWN* GameData_21306f0;
+extern _UNKNOWN* GameData_21306f8;
+extern _UNKNOWN* GameData_2130700;
+extern _UNKNOWN* GameData_2130708;
+extern _UNKNOWN* GameData_2130710;
+extern _UNKNOWN* GameData_2130718;
+extern _UNKNOWN* GameData_2130720;
+extern _UNKNOWN* GameData_2130728;
+extern _UNKNOWN* GameData_2130730;
+extern _UNKNOWN* GameData_2130738;
+extern _UNKNOWN* GameData_2130740;
+extern _UNKNOWN* GameData_2130748;
+extern _UNKNOWN* GameData_2130750;
+extern _UNKNOWN* GameData_2130758;
+extern _UNKNOWN* GameData_2130760;
+extern _UNKNOWN* GameData_2130768;
+extern _UNKNOWN* GameData_2130770;
+extern _UNKNOWN* GameData_2130778;
+extern _UNKNOWN* GameData_2130780;
+extern _UNKNOWN* GameData_2130788;
+extern _UNKNOWN* GameData_2130790;
+extern _UNKNOWN* GameData_2130798;
+extern _UNKNOWN* GameData_21307a0;
+extern _UNKNOWN* GameData_21307a8;
+extern _UNKNOWN* GameData_21307b0;
+extern _UNKNOWN* GameData_21307b8;
+extern _UNKNOWN* GameData_21307c0;
+extern _UNKNOWN* GameData_21307c8;
+extern _UNKNOWN* GameData_21307d0;
+extern _UNKNOWN* GameData_21307d8;
+extern _UNKNOWN* GameData_21307e0;
+extern _UNKNOWN* GameData_21307e8;
+extern _UNKNOWN* GameData_21307f0;
+extern _UNKNOWN* GameData_21307f8;
+extern _UNKNOWN* GameData_2130800;
+extern _UNKNOWN* GameData_2130808;
+extern _UNKNOWN* GameData_2130810;
+extern _UNKNOWN* GameData_2130818;
+extern _UNKNOWN* GameData_2130820;
+extern _UNKNOWN* GameData_2130828;
+extern _UNKNOWN* GameData_2130830;
+extern _UNKNOWN* GameData_2130838;
+extern _UNKNOWN* GameData_2130840;
+extern _UNKNOWN* GameData_2130848;
+extern _UNKNOWN* GameData_2130850;
+extern _UNKNOWN* GameData_2130858;
+extern _UNKNOWN* GameData_2130860;
+extern _UNKNOWN* GameData_2130868;
+extern _UNKNOWN* GameData_2130870;
+extern _UNKNOWN* GameData_2130878;
+extern _UNKNOWN* GameData_2130880;
+extern _UNKNOWN* GameData_2130888;
+extern _UNKNOWN* GameData_2130890;
+extern _UNKNOWN* GameData_2130898;
+extern _UNKNOWN* GameData_21308a0;
+extern _UNKNOWN* GameData_21308a8;
 __int64 GameRoutine_11f09b0_alt1(__int64) __asm__("GameRoutine_11f09b0");
 __int64 GameRoutine_12aaf80_alt1(__int64) __asm__("GameRoutine_12aaf80");
 __int64 GameRoutine_12ab1e0_alt1(__int64, __int64, unsigned int,
@@ -1572,7 +1629,7 @@ __int64 AIThink_11ef3e0(__int64 a1, __int64 a2, char a3, __int64 a4, __int64 a5,
             v40 = v34 + 4LL * (v36 - v39);
             v41 = (((_WORD)v39 + 7) & 0xFFFC) != 0 ? v26 + 48 : v40;
             if (*(__int16*)(v38 + 2) != -3 && *(__int16*)(v41 + 2) != -3) {
-              v42 = GameRoutine_11f06c0_alt1(a1, v26);
+              v42 = AIThink_11f06c0((_QWORD*)a1, v26, v38, v41);
               if (v42 != 0) {
                 goto LABEL_64;
               }
@@ -37435,6 +37492,293 @@ LABEL_27:
   HIDWORD(GameData_22408d8) = GameRoutine_12ad860((__int64)"SC13_13");
   result = GameRoutine_12ad860((__int64)"SC15_07");
   GameData_22408e0 = result;
+  return result;
+}
+
+__int64 AIThink_11f06c0(_QWORD* a1, __int64 a2, __int64 a3, __int64 a4)
+{
+  __int64 v4;
+  __int64 result;
+
+  v4 = *(unsigned __int8*)(a2 + 34);
+  switch (v4) {
+  case 0LL:
+  case 3LL:
+  case 4LL:
+  case 5LL:
+  case 6LL:
+  case 7LL:
+  case 8LL:
+  case 9LL:
+  case 10LL:
+  case 11LL:
+  case 12LL:
+  case 13LL:
+  case 14LL:
+  case 15LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_21306e0)((__int64)a1, v4, a3, a4);
+    break;
+  case 1LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_21306e8)((__int64)a1, v4, a3, a4);
+    break;
+  case 2LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_21306f0)((__int64)a1, v4, a3, a4);
+    break;
+  case 20LL:
+  case 21LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_21306f8)((__int64)a1, v4, a3, a4);
+    break;
+  case 22LL:
+  case 23LL:
+  case 24LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130700)((__int64)a1, v4, a3, a4);
+    break;
+  case 25LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130708)((__int64)a1, v4, a3, a4);
+    break;
+  case 26LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130710)((__int64)a1, v4, a3, a4);
+    break;
+  case 27LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130718)((__int64)a1, v4, a3, a4);
+    break;
+  case 30LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130720)((__int64)a1, v4, a3, a4);
+    break;
+  case 35LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130728)((__int64)a1, v4, a3, a4);
+    break;
+  case 36LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130730)((__int64)a1, v4, a3, a4);
+    break;
+  case 37LL:
+  case 38LL:
+  case 47LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130738)((__int64)a1, v4, a3, a4);
+    break;
+  case 40LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130740)((__int64)a1, v4, a3, a4);
+    break;
+  case 41LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130748)((__int64)a1, v4, a3, a4);
+    break;
+  case 42LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130750)((__int64)a1, v4, a3, a4);
+    break;
+  case 43LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130760)((__int64)a1, v4, a3, a4);
+    break;
+  case 45LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130768)((__int64)a1, v4, a3, a4);
+    break;
+  case 46LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130758)((__int64)a1, v4, a3, a4);
+    break;
+  case 50LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130770)((__int64)a1, v4, a3, a4);
+    break;
+  case 51LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130778)((__int64)a1, v4, a3, a4);
+    break;
+  case 55LL:
+  case 56LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130780)((__int64)a1, v4, a3, a4);
+    break;
+  case 57LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130788)((__int64)a1, v4, a3, a4);
+    break;
+  case 58LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130790)((__int64)a1, v4, a3, a4);
+    break;
+  case 59LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130798)((__int64)a1, v4, a3, a4);
+    break;
+  case 60LL:
+  case 61LL:
+  case 65LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_21307a0)((__int64)a1, v4, a3, a4);
+    break;
+  case 62LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_21307a8)((__int64)a1, v4, a3, a4);
+    break;
+  case 63LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_21307b0)((__int64)a1, v4, a3, a4);
+    break;
+  case 64LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_21307b8)((__int64)a1, v4, a3, a4);
+    break;
+  case 70LL:
+  case 73LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_21307c0)((__int64)a1, v4, a3, a4);
+    break;
+  case 71LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_21307c8)((__int64)a1, v4, a3, a4);
+    break;
+  case 72LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_21307d0)((__int64)a1, v4, a3, a4);
+    break;
+  case 80LL:
+  case 84LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_21307d8)((__int64)a1, v4, a3, a4);
+    break;
+  case 81LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_21307e0)((__int64)a1, v4, a3, a4);
+    break;
+  case 82LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_21307f0)((__int64)a1, v4, a3, a4);
+    break;
+  case 83LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_21307e8)((__int64)a1, v4, a3, a4);
+    break;
+  case 85LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_21307f8)((__int64)a1, v4, a3, a4);
+    break;
+  case 200LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_21306d8)((__int64)a1, v4, a3, a4);
+    break;
+  case 201LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130800)((__int64)a1, v4, a3, a4);
+    break;
+  case 202LL:
+  case 203LL:
+  case 204LL:
+  case 205LL:
+  case 206LL:
+  case 207LL:
+  case 231LL:
+  case 232LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130808)((__int64)a1, v4, a3, a4);
+    break;
+  case 208LL:
+  case 236LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130810)((__int64)a1, v4, a3, a4);
+    break;
+  case 209LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130818)((__int64)a1, v4, a3, a4);
+    break;
+  case 210LL:
+  case 238LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130820)((__int64)a1, v4, a3, a4);
+    break;
+  case 211LL:
+  case 212LL:
+  case 233LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130828)((__int64)a1, v4, a3, a4);
+    break;
+  case 213LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130830)((__int64)a1, v4, a3, a4);
+    break;
+  case 214LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130838)((__int64)a1, v4, a3, a4);
+    break;
+  case 216LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130840)((__int64)a1, v4, a3, a4);
+    break;
+  case 217LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130848)((__int64)a1, v4, a3, a4);
+    break;
+  case 219LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130850)((__int64)a1, v4, a3, a4);
+    break;
+  case 220LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130858)((__int64)a1, v4, a3, a4);
+    break;
+  case 221LL:
+  case 222LL:
+  case 223LL:
+  case 237LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130860)((__int64)a1, v4, a3, a4);
+    break;
+  case 224LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130868)((__int64)a1, v4, a3, a4);
+    break;
+  case 225LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130870)((__int64)a1, v4, a3, a4);
+    break;
+  case 226LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130878)((__int64)a1, v4, a3, a4);
+    break;
+  case 227LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130880)((__int64)a1, v4, a3, a4);
+    break;
+  case 228LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130888)((__int64)a1, v4, a3, a4);
+    break;
+  case 229LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130890)((__int64)a1, v4, a3, a4);
+    break;
+  case 230LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_2130898)((__int64)a1, v4, a3, a4);
+    break;
+  case 234LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_21308a0)((__int64)a1, v4, a3, a4);
+    break;
+  case 235LL:
+    result = ((__int64 (*)(__int64, __int64, __int64,
+                           __int64))GameData_21308a8)((__int64)a1, v4, a3, a4);
+    break;
+  default:
+    result = 0;
+    break;
+  }
   return result;
 }
 
