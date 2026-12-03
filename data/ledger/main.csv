@@ -8108,6 +8108,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 2789b0,136,verified,src/game/unnamed/b001_1.c,GameHr_2789b0
 278a40,136,verified,src/game/unnamed/b001_1.c,GameHr_278a40
 278ad0,128,verified,src/game/unnamed/b001_1.c,GameHr_278ad0
+278b50,128,verified,src/nn/atk/detail/unplaced.c,nn_atk_detail_278b50
 278bd0,8,verified,src/game/game_trivial.cpp,_Z15GameStub_278bd0m
 278be0,136,verified,src/game/unnamed/b001_1.c,GameHr_278be0
 278c70,112,verified,src/game/unnamed/b001_1.c,GameHr_278c70
@@ -8551,6 +8552,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 2891c0,32,verified,src/game/unnamed/b001_2.c,GameHr_2891c0
 2891e0,240,verified,src/game/unnamed/b001_2.c,GameHr_2891e0
 2892d0,512,verified,src/game/unnamed/b001_2.c,GameHr_2892d0
+2894d0,300,verified,src/nn/atk/detail/unplaced.c,nn_atk_detail_2894d0
 289600,548,verified,src/nn/atk/detail/unplaced.c,nn_atk_detail_289600
 289830,12,verified,src/game/game_trivial_wrappers.cpp,_Z15GameStub_289830mjj
 289840,196,verified,src/nn/atk/detail/unplaced.c,nn_atk_detail_289840

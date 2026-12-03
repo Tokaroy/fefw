@@ -1,6 +1,10 @@
 #include "decomp/pseudo_helpers.h"
 
 #pragma GCC visibility push(hidden)
+__int64 nn_atk_detail_278b50(__int64 a1, unsigned int a2, __int64 a3);
+__int64 GameRoutine_1a0c2e0(_QWORD);
+__int64 GameRoutine_285c20(__int64, unsigned int, __int64);
+void GameRoutine_2894d0();
 
 _QWORD* BaseNx_2ac830(_QWORD* result, __int64);
 _QWORD* GameRoutine_2abdc0(_QWORD* result);
@@ -9,7 +13,6 @@ __attribute__((swiftcall)) void SequenceSoundPlayer_28e690(PSEUDO_X8,
                                                            __int64 result, int);
 __int64* SoundHeap_2a4300(__int64, __int64, __int64, __int64);
 __int64 BaseNx_278770(_QWORD, _QWORD);
-__int64 BaseNx_278b50(__int64, unsigned int, __int64);
 __int64 BaseNx_278c70(__int64, __int64);
 __int64 BaseNx_278e00(__int64, unsigned int, __int64);
 __int64 BaseNx_285190(unsigned __int16*);
@@ -77,7 +80,6 @@ float MmlSequenceTrack_293db0(unsigned __int8);
 unsigned __int64 GameRoutine_2b2dc0(__int64, unsigned __int64, int);
 void* BaseNx_2a1b90();
 void* SoundVoiceNX_14e360();
-void GameRoutine_2894d0();
 void __attribute__((noreturn)) GameRoutine_1196920();
 unsigned __int16* nn_atk_detail_285570(__int64 a1, unsigned int a2, _DWORD* a3);
 __int64 nn_atk_detail_2860e0(__int64* a1);
@@ -334,7 +336,7 @@ __int64 nn_atk_detail_286700(_QWORD* a1, __int64 a2, __int64 a3, char a4,
       v16 = a1[1];
       DWORD2(v29_.v29) = 0;
       *(_QWORD*)&v29_.v29 = 0;
-      if ((BaseNx_278b50(v16, v11, (__int64)&v29_.v29) & 1) == 0) {
+      if ((nn_atk_detail_278b50(v16, v11, (__int64)&v29_.v29) & 1) == 0) {
         return 0;
       }
       v17 = v29_.v29;
@@ -2374,6 +2376,99 @@ _QWORD* nn_atk_detail_2aae00(_QWORD* result, unsigned __int64 a2, int a3)
       }
       ++v7[1];
     }
+  }
+  return result;
+}
+
+__int64 nn_atk_detail_278b50(__int64 a1, unsigned int a2, __int64 a3)
+{
+  unsigned int v5;
+  char v6;
+  _QWORD* v7;
+  char v8;
+  unsigned __int8 v9;
+
+  v5 = a2;
+  v6 = GameRoutine_285c20(*(_QWORD*)(a1 + 8), a2, a3);
+  v7 = *(_QWORD**)(a1 + 16);
+  if (v7 != nullptr) {
+    if (*((_BYTE*)v7 + 8) == 1) {
+      v8 = v6;
+      v9 = (unsigned __int8)X8CALL_X0(
+          _QWORD*, (*(__attribute__((swiftcall)) void (**)(
+                       PSEUDO_X8, _QWORD*, _QWORD, __int64))(*v7 + 144LL))(
+                       (void*)v7, v7, v5, a3));
+      v6 = v8;
+    }
+    else {
+      v9 = 0;
+    }
+    v6 |= v9;
+  }
+  return v6 & 1;
+}
+
+__int64 nn_atk_detail_2894d0(__int64 a1, __int64 a2, __int64 a3)
+{
+  __int64 result;
+  unsigned int v6;
+  int v7;
+  int v8;
+  int v9;
+  int v10;
+
+  result = GameRoutine_1a0c2e0(a2);
+  v6 = 5 * *(int*)a3 / 0x3E8u;
+  *(_DWORD*)a2 = *(_DWORD*)a3;
+  *(_DWORD*)(a2 + 4) = v6;
+  *(_DWORD*)(a2 + 8) = *(_DWORD*)(a3 + 20);
+  *(_DWORD*)(a2 + 12) = *(_DWORD*)(a3 + 16);
+  v7 = *(_DWORD*)(a3 + 8);
+  *(_QWORD*)(a2 + 36) = 0;
+  *(_DWORD*)(a2 + 16) = v7;
+  *(_DWORD*)(a2 + 20) = 1;
+  *(_DWORD*)(a2 + 24) = *(int*)(a3 + 4) + 4;
+  *(_DWORD*)(a2 + 28) = 0;
+  *(_BYTE*)(a2 + 32) = *(_BYTE*)(a3 + 41);
+  if (*(_BYTE*)(a3 + 32) == 1) {
+    *(_DWORD*)(a2 + 28) = 3;
+    if ((*(_BYTE*)(a3 + 35) & 1) != 0) {
+    LABEL_3:
+      if (*(_BYTE*)(a3 + 36) == 1) {
+        goto LABEL_4;
+      }
+    LABEL_8:
+      v8 = 1;
+      if (*(_BYTE*)(a3 + 37) != 1) {
+        goto LABEL_10;
+      }
+      goto LABEL_9;
+    }
+  }
+  else if ((*(_BYTE*)(a3 + 35) & 1) != 0) {
+    goto LABEL_3;
+  }
+  *(_DWORD*)(a2 + 24) = 0;
+  if (*(_BYTE*)(a3 + 36) != 1) {
+    goto LABEL_8;
+  }
+LABEL_4:
+  v8 = 2;
+  *(_DWORD*)(a2 + 20) = 2;
+  if (*(_BYTE*)(a3 + 37) == 1) {
+  LABEL_9:
+    *(_DWORD*)(a2 + 20) = ++v8;
+  }
+LABEL_10:
+  v9 = *(int*)(a3 + 28) + *(int*)(a3 + 24);
+  if (v9 != 0) {
+    *(_DWORD*)(a2 + 20) = v8 + v9;
+    v10 = *(_DWORD*)(a3 + 8);
+    *(_DWORD*)(a2 + 36) = v10;
+    *(_DWORD*)(a2 + 40) = v10 + v10 * (*(int*)(a3 + 24) + *(int*)(a3 + 28));
+  }
+  if (*(_BYTE*)(a3 + 47) == 1) {
+    *(_QWORD*)(a2 + 44) = 0x100000001LL;
   }
   return result;
 }
