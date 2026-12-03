@@ -1875,7 +1875,8 @@ __int64 Env_e0b20(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
       else {
         switch (LODWORD(v13)) {
         case 3:
-          v12 = Env_e2b90(a1, v11, (float*)a4, (float*)&v49_.v49);
+          v12 = Env_e2b90(PSEUDO_REGISTER(__int64, "x0", "=r"), v11, (float*)a4,
+                          (float*)&v49_.v49);
           break;
         case 4:
           v19 = v11[12];
@@ -1961,7 +1962,8 @@ __int64 Env_e0b20(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
           v49_.v50 = __PAIR64__(LODWORD(v43), LODWORD(v39));
           break;
         case 5:
-          v12 = GameAlloc_e2d10(a1, v11, (float*)a4, (float*)&v49_.v49);
+          v12 = GameAlloc_e2d10(PSEUDO_REGISTER(__int64, "x0", "=r"), v11,
+                                (float*)a4, (float*)&v49_.v49);
           break;
         default:
           break;

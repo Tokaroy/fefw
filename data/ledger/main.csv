@@ -1531,7 +1531,7 @@ dff40,80,verified,src/snd/env.cpp,_ZN3snd3Env5resetEv
 dffb0,136,verified,src/snd/env.cpp,_ZN3snd3Env4playEPKcPKvS2_S2_hPv
 e0040,1052,verified,src/snd/unplaced_12.c,snd_e0040
 e0580,1428,verified,src/snd/env.c,Env_e0580
-e0b20,628,disputed,src/snd/env.c,Env_e0b20
+e0b20,648,verified,src/snd/env.c,Env_e0b20
 e18a0,468,verified,src/snd/env_wind.cpp,_ZN3snd3Env11removeGroupEPNS0_5GroupE
 e1ab0,224,verified,src/snd/env.cpp,_ZN3snd3Env13restartFieldsEv
 e1ba0,176,verified,src/snd/game_alloc_impl.c,GameAlloc_e1ba0
