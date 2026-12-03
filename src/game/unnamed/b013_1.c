@@ -2357,7 +2357,7 @@ __int64 GameHr_ebb360(__int64 result, _QWORD* a2, __int64 a3, __int64 a4)
     v4 = (_DWORD*)a4;
     v5 = (_QWORD*)result;
     if (a3 == 2) {
-      if (*((_DWORD*)a2 - 2) <= *(_DWORD*)(result + 80)) {
+      if (*((int*)a2 - 2) <= *(int*)(result + 80)) {
         v62 = *(_QWORD*)result;
         *(_QWORD*)(a4 + 16) = 0;
         *(_QWORD*)(a4 + 24) = 0;
@@ -2516,7 +2516,7 @@ __int64 GameHr_ebb360(__int64 result, _QWORD* a2, __int64 a3, __int64 a4)
         while (v74 != v69) {
           v79 = v73 - 18;
           v80 = v73 - 12;
-          if (*((_DWORD*)v74 + 20) <= *((_DWORD*)v5 + 20)) {
+          if (*((int*)v74 + 20) <= *((int*)v5 + 20)) {
             v76 = *v5;
             *v79 = 0;
             *((_QWORD*)v73 - 8) = 0;
@@ -2756,7 +2756,7 @@ __int64 GameHr_ebb360(__int64 result, _QWORD* a2, __int64 a3, __int64 a4)
               v38 = v20;
               while (1) {
                 v32 = (char*)v4 + v38;
-                if (*((_DWORD*)v5 + 42) <= *(_DWORD*)((char*)v4 + v38 - 8)) {
+                if (*((int*)v5 + 42) <= *(int*)((char*)v4 + v38 - 8)) {
                   break;
                 }
                 v44 = *((_QWORD*)v32 + 1);
