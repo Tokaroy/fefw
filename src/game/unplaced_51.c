@@ -1453,6 +1453,7 @@ LABEL_6:
       LANES64_OF(vqtbl1_s8(v61, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL)))
           .n64_u64[0];
   v64 = LANES128(v21).n128_u64[0];
+  LANES128(v66).n128_u64[0] = v64;
   *(int8x8_t*)&LANES128(v66).n128_i8[8] = v62;
   v65 = vmulq_f32(v27, v66);
   LANES128(v66).n128_u64[0] =
@@ -1532,7 +1533,7 @@ LABEL_6:
                   vpadd_f32(COERCE_AS(float32x2_t, LANES128(v82).n128_u64[0]),
                             COERCE_AS(float32x2_t, LANES128(v82).n128_u64[0])))
                   .n64_f32[0];
-        if (v83 > LANES128(v40).n128_f32[0]) {
+        if (!(v83 <= LANES128(v40).n128_f32[0])) {
           LOBYTE(v56) = 0;
         }
         if ((v56 & 1) == 0) {

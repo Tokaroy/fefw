@@ -140,6 +140,7 @@ float game_5eaef0(__int64 a1, float32x4_t* a2, float a3, float a4, float a5,
   float v9;
   unsigned int v10;
   float v11;
+  float v10n;
   unsigned int v12;
   float32x4_t v13;
   float32x4_t v14;
@@ -293,6 +294,7 @@ float game_5eaef0(__int64 a1, float32x4_t* a2, float a3, float a4, float a5,
                       (float)(*((float*)GameData_2135448 + 4 * BYTE3(v8) + 2) *
                               v9)));
   v11 = a4 * *(float*)&v10;
+  v10n = PSEUDO_ROUNDED(-*(float*)&v10);
   *(float*)&v12 = -(float)(a4 * *(float*)&v10);
   v14 = *a2;
   v13 = a2[1];
@@ -300,11 +302,11 @@ float game_5eaef0(__int64 a1, float32x4_t* a2, float a3, float a4, float a5,
   v15 = a2[3];
   v17 = v12 | ((unsigned __int64)v10 << 32);
   v18 = COERCE_UNSIGNED_INT(a4 * *(float*)&v10) |
-        ((unsigned __int64)COERCE_UNSIGNED_INT(-*(float*)&v10) << 32);
-  v19 = v12 | ((unsigned __int64)COERCE_UNSIGNED_INT(-*(float*)&v10) << 32);
+        ((unsigned __int64)COERCE_UNSIGNED_INT(v10n) << 32);
+  v19 = v12 | ((unsigned __int64)COERCE_UNSIGNED_INT(v10n) << 32);
   v20 = *(float*)&a8 * (float)(0x1.0000000000000p+0f / *(float*)&a7);
   v21 = *(float*)&v10 * v20;
-  v22 = (float)-*(float*)&v10 * v20;
+  v22 = v10n * v20;
   v23 = COERCE_UNSIGNED_INT(a4 * *(float*)&v10) | ((unsigned __int64)v10 << 32);
   v24 = *(float*)&v12 * v20;
   v25 = v11 * v20;
