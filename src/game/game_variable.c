@@ -24,7 +24,7 @@ __int64 GameRoutine_82ed20(_QWORD);
 __int64 GameRoutine_82f5a0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_82f8a0(_QWORD, _QWORD);
 __int64 GameRoutine_82fc00(_QWORD, _QWORD);
-__int64 GameRoutine_82ffa0(_QWORD);
+__int64 GameRoutine_82ffa0(_QWORD, unsigned __int64, __int64*);
 __int64 GameRoutine_8305a0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_8308a0(__int64, __int64, __int64);
 __int64 GameRoutine_8309a0(__int64, __int64, __int64);
@@ -1675,7 +1675,9 @@ __int64 GameVariable_827530(__int64 a1, __int64 a2, __int64 a3)
       }
     }
   }
-  GameRoutine_60a310(v4, a2, a3);
+  // x1 and x2 still hold the last call's leftovers.
+  GameRoutine_60a310(v4, PSEUDO_REGISTER(__int64, "x1", "=r"),
+                     PSEUDO_REGISTER(__int64, "x2", "=r"));
 }
 
 __int64 GameVariable_8277b0(__int64 a1, unsigned __int8 a2, _QWORD* a3)
@@ -2990,7 +2992,9 @@ __int64 GameVariable_828a00(__int64 a1, __int64 a2, __int64 a3)
       }
     }
   }
-  GameRoutine_60a310(v4, a2, a3);
+  // x1 and x2 still hold the last call's leftovers.
+  GameRoutine_60a310(v4, PSEUDO_REGISTER(__int64, "x1", "=r"),
+                     PSEUDO_REGISTER(__int64, "x2", "=r"));
 }
 
 __int64 GameVariable_828dc0(__int64 a1, unsigned __int64* a2, int a3)
@@ -6974,7 +6978,7 @@ __int64 game_GameVariable_Impl_Push_closure_Invoke(__int64 a1, __int64** a2)
   v8 = *((_DWORD*)v2 + 8);
   *(_QWORD*)(v5 + 8) = v7;
   *(_DWORD*)(v5 + 24) = v8;
-  result = GameRoutine_82ffa0(v3);
+  result = GameRoutine_82ffa0((_QWORD)v3, v7, (__int64*)(v5 + 16));
   if (result != 0) {
     v10 = 128;
     if (*(_QWORD*)(*(_QWORD*)v4 + 200LL) == 0) {

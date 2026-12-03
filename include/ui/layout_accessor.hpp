@@ -13,6 +13,8 @@
 
 namespace ui {
 
+void SetTextBoxString(nn::ui2d::TextBox* box, const char16_t* text, bool keep);
+
 class LayoutAccessor {
 public:
   static LayoutAccessor empty_;
@@ -88,7 +90,7 @@ public:
       return;
     }
     if (nn::ui2d::TextBox* box = FindTextBox(name)) {
-      box->SetString(text);
+      ui::SetTextBoxString(box, text, false);
     }
   }
 

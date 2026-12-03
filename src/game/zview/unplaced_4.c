@@ -745,6 +745,7 @@ void game_zview_d1a690(__int64 a1, unsigned int a2, __int64 a3, __int64 a4,
     int v36;
     char gap60_[12];
     __int64 v37;
+    char gap30_[64];
   } v34_;
   struct {
     unsigned int* v38;
@@ -938,6 +939,7 @@ void game_zview_d1c510(__int64 a1, long double a2)
   struct {
     float v42[10];
     __int64 v43;
+    char gap30_[64];
   } v42_;
 
   if (game_ProcGameSkipView_instance_ != 0 &&

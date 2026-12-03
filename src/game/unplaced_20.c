@@ -221,7 +221,7 @@ __attribute__((swiftcall)) void game_17d34b0(PSEUDO_X8 x8_, _DWORD* a1);
 __int64 game_17e3cc0();
 void __attribute__((noreturn)) game_17e3de0();
 __int64** GameRoutine_d5e9a0_alt1(__int64** result, __int64*, __int64*);
-void game_edf510(__int64);
+__attribute__((swiftcall)) void game_edf510(PSEUDO_X8, __int64);
 
 __int64 game_5c5380()
 {
@@ -1159,7 +1159,7 @@ __int64 game_d5da40(__int64 a1, __int64 a2, __int64 a3)
     __int64 v159;
   } f_;
 
-  game_edf510(*(_QWORD*)GameData_212dc38[0] + 16LL);
+  game_edf510((void*)f_.v136, *(_QWORD*)GameData_212dc38[0] + 16LL);
   f_.v124[0] = 0;
   f_.v124[1] = 0;
   f_.v126[0] = 0;

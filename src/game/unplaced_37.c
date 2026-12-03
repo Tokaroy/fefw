@@ -11,22 +11,95 @@ extern __int64* game_g_frame_clock_ptr[3];
 extern __int64 GameData_212d270;
 extern int* GameData_212deb0;
 extern int GameData_21f4cb0;
-float GameRoutine_5eaef0();
+float GameRoutine_5eaef0(__int64, float32x4_t*, float, float, float, float);
 int __cxa_guard_acquire(__int64);
 void __cxa_guard_release(__int64);
-void game_edf510(__int64 a1);
+__attribute__((swiftcall)) void game_edf510(PSEUDO_X8 x8_, __int64 a1);
 float game_111d7a0();
 float game_11c4de0();
 
-void game_edf510(__int64 a1)
+__attribute__((swiftcall)) void game_edf510(PSEUDO_X8 x8_, __int64 a1)
 {
-  (*(void (**)(__int64))(*(_QWORD*)a1 + 72LL))(a1);
-  (*(void (**)(__int64))(*(_QWORD*)a1 + 80LL))(a1);
-  (*(void (**)(__int64))(*(_QWORD*)a1 + 80LL))(a1);
-  (*(void (**)(__int64))(*(_QWORD*)a1 + 56LL))(a1);
-  (*(void (**)(__int64))(*(_QWORD*)a1 + 64LL))(a1);
-  (*(void (**)(__int64))(*(_QWORD*)a1 + 16LL))(a1);
-  GameRoutine_5eaef0();
+
+#pragma clang fp contract(off)
+  typedef struct {
+    float v0;
+    float v1;
+  } pair_;
+  __int64 v1;
+  float v2;
+  float v3;
+  float v4;
+  float v5;
+  float32x4x4_t v6;
+  float32x4_t v7;
+  float32x4_t v8;
+  float32x4_t v9;
+  float32x4_t v10;
+  float32x4_t v11;
+  float32x4_t v12;
+  float32x4_t v13;
+  float32x4_t v14;
+  float32x4_t v15;
+  float32x4_t v16;
+  uint32x4_t v17;
+  float32x4_t v18[4];
+
+  v1 = (__int64)PSEUDO_X8_VALUE(x8_);
+  v2 = (*(float (**)(__int64))(*(_QWORD*)a1 + 72LL))(a1);
+  v3 = (*(pair_(**)(__int64))(*(_QWORD*)a1 + 80LL))(a1).v0;
+  v3 = v3 / (*(pair_(**)(__int64))(*(_QWORD*)a1 + 80LL))(a1).v1;
+  v4 = (*(float (**)(__int64))(*(_QWORD*)a1 + 56LL))(a1);
+  v5 = (*(float (**)(__int64))(*(_QWORD*)a1 + 64LL))(a1);
+  v6 = (*(float32x4x4_t(**)(__int64))(*(_QWORD*)a1 + 16LL))(a1);
+
+  // The determinant of the 3x3 rotation, as a triple product.
+  v7 = vmulq_f32(vmulq_f32(v6.val[0], __builtin_shufflevector(
+                                          v6.val[1], v6.val[1], 1, 2, 0, 3)),
+                 __builtin_shufflevector(v6.val[2], v6.val[2], 2, 0, 1, 3));
+  v8 = vmulq_f32(vmulq_f32(v6.val[0], __builtin_shufflevector(
+                                          v6.val[1], v6.val[1], 2, 0, 1, 3)),
+                 __builtin_shufflevector(v6.val[2], v6.val[2], 1, 2, 0, 3));
+  v7 = vpaddq_f32(vsubq_f32(v7, v8), vsubq_f32(v7, v8));
+  v7 = vaddq_f32(vdupq_laneq_f32(v7, 0), vdupq_laneq_f32(v7, 1));
+  v8 = vrecpeq_f32(v7);
+  v8 = vmulq_f32(v8, vrecpsq_f32(v8, v7));
+  v8 = vmulq_f32(v8, vrecpsq_f32(v8, v7));
+
+  v9 = vzip1q_f32(v6.val[0], v6.val[2]);
+  v10 = vzip2q_f32(v6.val[0], v6.val[2]);
+  v11 = vzip1q_f32(v6.val[1], vdupq_n_f32(0.0f));
+  v12 = vzip2q_f32(v6.val[1], vdupq_n_f32(0.0f));
+  v13 = vzip1q_f32(v9, v11);
+  v14 = vzip2q_f32(v9, v11);
+  v15 = vzip1q_f32(v10, v12);
+
+  // The inverse rows are the cross products of the columns over the
+  // determinant.
+  v9 = vfmsq_f32(vmulq_f32(__builtin_shufflevector(v14, v14, 1, 2, 0, 3),
+                           __builtin_shufflevector(v15, v15, 2, 0, 1, 3)),
+                 __builtin_shufflevector(v14, v14, 2, 0, 1, 3),
+                 __builtin_shufflevector(v15, v15, 1, 2, 0, 3));
+  v10 = vfmsq_f32(vmulq_f32(__builtin_shufflevector(v15, v15, 1, 2, 0, 3),
+                            __builtin_shufflevector(v13, v13, 2, 0, 1, 3)),
+                  __builtin_shufflevector(v15, v15, 2, 0, 1, 3),
+                  __builtin_shufflevector(v13, v13, 1, 2, 0, 3));
+  v11 = vfmsq_f32(vmulq_f32(__builtin_shufflevector(v14, v14, 2, 0, 1, 3),
+                            __builtin_shufflevector(v13, v13, 1, 2, 0, 3)),
+                  __builtin_shufflevector(v13, v13, 2, 0, 1, 3),
+                  __builtin_shufflevector(v14, v14, 1, 2, 0, 3));
+  v9 = vmulq_f32(v8, v9);
+  v10 = vmulq_f32(v8, v10);
+  v11 = vmulq_f32(v8, v11);
+  v16 = vmulq_laneq_f32(vnegq_f32(v9), v6.val[3], 0);
+  v16 = vfmsq_laneq_f32(v16, v10, v6.val[3], 1);
+  v16 = vfmsq_laneq_f32(v16, v11, v6.val[3], 2);
+  v17 = vceqzq_f32(v7);
+  v18[0] = vreinterpretq_f32_u32(vbicq_u32(vreinterpretq_u32_f32(v9), v17));
+  v18[1] = vreinterpretq_f32_u32(vbicq_u32(vreinterpretq_u32_f32(v10), v17));
+  v18[2] = vreinterpretq_f32_u32(vbicq_u32(vreinterpretq_u32_f32(v11), v17));
+  v18[3] = vreinterpretq_f32_u32(vbicq_u32(vreinterpretq_u32_f32(v16), v17));
+  GameRoutine_5eaef0(v1, v18, v2, v3, v4, v5);
 }
 
 float game_111d7a0()

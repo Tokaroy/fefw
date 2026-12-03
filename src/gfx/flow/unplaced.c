@@ -168,22 +168,26 @@ __int64 gfx_flow_b6bf20(__int64 a1, __int64 a2)
   unsigned __int64 v99;
   float v101;
   float v102;
-  int8x16_t v103;
-  __int128 v104;
-  int8x16_t v105;
-  __int128 v106;
-  int8x16_t v107;
-  __int128 v108;
-  int8x16_t v109;
-  __int128 v110;
-  int8x16_t v111;
-  __int128 v112;
-  int8x16_t v113;
-  __int128 v114;
-  int8x16_t v115;
-  __int128 v116;
-  int8x16_t v117;
-  __int128 v118;
+  struct {
+    int8x16_t v103;
+    __int128 v104;
+    int8x16_t v105;
+    __int128 v106;
+    int8x16_t v107;
+    __int128 v108;
+    int8x16_t v109;
+    __int128 v110;
+  } v103_;
+  struct {
+    int8x16_t v111;
+    __int128 v112;
+    int8x16_t v113;
+    __int128 v114;
+    int8x16_t v115;
+    __int128 v116;
+    int8x16_t v117;
+    __int128 v118;
+  } v111_;
   float32x4x4_t v119;
 
   v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v1", "=w")),
@@ -198,24 +202,24 @@ __int64 gfx_flow_b6bf20(__int64 a1, __int64 a2)
   if (v5) {
     v6 = -v6;
   }
-  v111 = COERCE_AS(int8x16_t, GameData_1a82dc0);
-  v112 = GameData_1a82dc0;
-  v113 = COERCE_AS(int8x16_t, GameData_1a82dc0);
-  v114 = GameData_1a82dc0;
-  v115 = COERCE_AS(int8x16_t, GameData_1a82dc0);
-  v116 = GameData_1a82dc0;
+  v111_.v111 = COERCE_AS(int8x16_t, GameData_1a82dc0);
+  v111_.v112 = GameData_1a82dc0;
+  v111_.v113 = COERCE_AS(int8x16_t, GameData_1a82dc0);
+  v111_.v114 = GameData_1a82dc0;
+  v111_.v115 = COERCE_AS(int8x16_t, GameData_1a82dc0);
+  v111_.v116 = GameData_1a82dc0;
   *(_DWORD*)(a1 + 40) = v6;
   v7 = *(_DWORD*)(a2 + 12);
-  v117 = COERCE_AS(int8x16_t, GameData_1a82dc0);
-  v118 = GameData_1a82dc0;
-  v103 = COERCE_AS(int8x16_t, GameData_1a82dc0);
-  v104 = GameData_1a82dc0;
-  v105 = COERCE_AS(int8x16_t, GameData_1a82dc0);
-  v106 = GameData_1a82dc0;
-  v107 = COERCE_AS(int8x16_t, GameData_1a82dc0);
-  v108 = GameData_1a82dc0;
-  v109 = COERCE_AS(int8x16_t, GameData_1a82dc0);
-  v110 = GameData_1a82dc0;
+  v111_.v117 = COERCE_AS(int8x16_t, GameData_1a82dc0);
+  v111_.v118 = GameData_1a82dc0;
+  v103_.v103 = COERCE_AS(int8x16_t, GameData_1a82dc0);
+  v103_.v104 = GameData_1a82dc0;
+  v103_.v105 = COERCE_AS(int8x16_t, GameData_1a82dc0);
+  v103_.v106 = GameData_1a82dc0;
+  v103_.v107 = COERCE_AS(int8x16_t, GameData_1a82dc0);
+  v103_.v108 = GameData_1a82dc0;
+  v103_.v109 = COERCE_AS(int8x16_t, GameData_1a82dc0);
+  v103_.v110 = GameData_1a82dc0;
   if (v7 >= 1) {
     v8 = (float*)(a2 + 124);
     v9 = 0;
@@ -278,10 +282,10 @@ __int64 gfx_flow_b6bf20(__int64 a1, __int64 a2)
       v40 = vmaxq_f32(vmaxq_f32(v37, v38), v28);
       LANES128(v37).n128_u64[0] = LANES128(v39).n128_u64[0];
       LANES128(v37).n128_u64[1] = LANES128(v39).n128_u32[2];
-      *(int8x16_t*)((char*)&v111 + v15) = v37;
+      *(int8x16_t*)((char*)&v111_.v111 + v15) = v37;
       LANES128(v37).n128_u64[0] = LANES128(v40).n128_u64[0];
       LANES128(v37).n128_u64[1] = LANES128(v40).n128_u32[2];
-      *(int8x16_t*)((char*)&v103 + v15) = v37;
+      *(int8x16_t*)((char*)&v103_.v103 + v15) = v37;
     } while (v9 < *(int*)(a2 + 12));
     v6 = *(_DWORD*)(a1 + 40);
   }
@@ -419,51 +423,54 @@ __int64 gfx_flow_b6bf20(__int64 a1, __int64 a2)
                 COERCE_AS(__typeof__(v46), PSEUDO_REGISTER(__n128, "v1", "=w")),
             v47 =
                 COERCE_AS(__typeof__(v47), PSEUDO_REGISTER(__n128, "v3", "=w"));
-  v87 = v111;
-  v88 = COERCE_AS(int8x16_t, v112);
+  v87 = v111_.v111;
+  v88 = COERCE_AS(int8x16_t, v111_.v112);
   *(_QWORD*)(v42 + 68) = 0x41800000447A0000LL;
   *(_DWORD*)(v42 + 76) = 1058604060;
   *(_QWORD*)(v42 + 80) = LANES128(v87).n128_u64[0];
   *(_QWORD*)(v42 + 88) = LANES128_OF(vextq_s8(v87, v87, 8u)).n128_u64[0];
-  v89 = COERCE_AS(int8x16_t, v104);
-  v90 = LANES128_OF(vextq_s8(v103, v103, 8u)).n128_u64[0];
-  *(_QWORD*)(v42 + 208) = LANES128(v103).n128_u64[0];
+  v89 = COERCE_AS(int8x16_t, v103_.v104);
+  v90 = LANES128_OF(vextq_s8(v103_.v103, v103_.v103, 8u)).n128_u64[0];
+  *(_QWORD*)(v42 + 208) = LANES128(v103_.v103).n128_u64[0];
   *(_QWORD*)(v42 + 216) = v90;
   *(_QWORD*)(v42 + 96) = LANES128(v88).n128_u64[0];
   *(_QWORD*)(v42 + 104) = LANES128_OF(vextq_s8(v88, v88, 8u)).n128_u64[0];
   *(_QWORD*)(v42 + 224) = LANES128(v89).n128_u64[0];
   *(_QWORD*)(v42 + 232) = LANES128_OF(vextq_s8(v89, v89, 8u)).n128_u64[0];
-  v91 = COERCE_AS(int8x16_t, v114);
-  LANES128(v89).n128_u64[0] = LANES128_OF(vextq_s8(v113, v113, 8u)).n128_u64[0];
-  *(_QWORD*)(v42 + 112) = LANES128(v113).n128_u64[0];
+  v91 = COERCE_AS(int8x16_t, v111_.v114);
+  LANES128(v89).n128_u64[0] =
+      LANES128_OF(vextq_s8(v111_.v113, v111_.v113, 8u)).n128_u64[0];
+  *(_QWORD*)(v42 + 112) = LANES128(v111_.v113).n128_u64[0];
   *(_QWORD*)(v42 + 120) = LANES128(v89).n128_u64[0];
-  v92 = COERCE_AS(int8x16_t, v106);
-  v93 = LANES128_OF(vextq_s8(v105, v105, 8u)).n128_u64[0];
-  *(_QWORD*)(v42 + 240) = LANES128(v105).n128_u64[0];
+  v92 = COERCE_AS(int8x16_t, v103_.v106);
+  v93 = LANES128_OF(vextq_s8(v103_.v105, v103_.v105, 8u)).n128_u64[0];
+  *(_QWORD*)(v42 + 240) = LANES128(v103_.v105).n128_u64[0];
   *(_QWORD*)(v42 + 248) = v93;
   *(_QWORD*)(v42 + 128) = LANES128(v91).n128_u64[0];
   *(_QWORD*)(v42 + 136) = LANES128_OF(vextq_s8(v91, v91, 8u)).n128_u64[0];
   *(_QWORD*)(v42 + 256) = LANES128(v92).n128_u64[0];
   *(_QWORD*)(v42 + 264) = LANES128_OF(vextq_s8(v92, v92, 8u)).n128_u64[0];
-  v94 = COERCE_AS(int8x16_t, v116);
-  LANES128(v92).n128_u64[0] = LANES128_OF(vextq_s8(v115, v115, 8u)).n128_u64[0];
-  *(_QWORD*)(v42 + 144) = LANES128(v115).n128_u64[0];
+  v94 = COERCE_AS(int8x16_t, v111_.v116);
+  LANES128(v92).n128_u64[0] =
+      LANES128_OF(vextq_s8(v111_.v115, v111_.v115, 8u)).n128_u64[0];
+  *(_QWORD*)(v42 + 144) = LANES128(v111_.v115).n128_u64[0];
   *(_QWORD*)(v42 + 152) = LANES128(v92).n128_u64[0];
-  v95 = COERCE_AS(int8x16_t, v108);
-  v96 = LANES128_OF(vextq_s8(v107, v107, 8u)).n128_u64[0];
-  *(_QWORD*)(v42 + 272) = LANES128(v107).n128_u64[0];
+  v95 = COERCE_AS(int8x16_t, v103_.v108);
+  v96 = LANES128_OF(vextq_s8(v103_.v107, v103_.v107, 8u)).n128_u64[0];
+  *(_QWORD*)(v42 + 272) = LANES128(v103_.v107).n128_u64[0];
   *(_QWORD*)(v42 + 280) = v96;
   *(_QWORD*)(v42 + 160) = LANES128(v94).n128_u64[0];
   *(_QWORD*)(v42 + 168) = LANES128_OF(vextq_s8(v94, v94, 8u)).n128_u64[0];
   *(_QWORD*)(v42 + 288) = LANES128(v95).n128_u64[0];
   *(_QWORD*)(v42 + 296) = LANES128_OF(vextq_s8(v95, v95, 8u)).n128_u64[0];
-  v97 = COERCE_AS(int8x16_t, v118);
-  LANES128(v95).n128_u64[0] = LANES128_OF(vextq_s8(v117, v117, 8u)).n128_u64[0];
-  *(_QWORD*)(v42 + 176) = LANES128(v117).n128_u64[0];
+  v97 = COERCE_AS(int8x16_t, v111_.v118);
+  LANES128(v95).n128_u64[0] =
+      LANES128_OF(vextq_s8(v111_.v117, v111_.v117, 8u)).n128_u64[0];
+  *(_QWORD*)(v42 + 176) = LANES128(v111_.v117).n128_u64[0];
   *(_QWORD*)(v42 + 184) = LANES128(v95).n128_u64[0];
-  v98 = COERCE_AS(int8x16_t, v110);
-  v99 = LANES128_OF(vextq_s8(v109, v109, 8u)).n128_u64[0];
-  *(_QWORD*)(v42 + 304) = LANES128(v109).n128_u64[0];
+  v98 = COERCE_AS(int8x16_t, v103_.v110);
+  v99 = LANES128_OF(vextq_s8(v103_.v109, v103_.v109, 8u)).n128_u64[0];
+  *(_QWORD*)(v42 + 304) = LANES128(v103_.v109).n128_u64[0];
   *(_QWORD*)(v42 + 312) = v99;
   *(_QWORD*)(v42 + 192) = LANES128(v97).n128_u64[0];
   *(_QWORD*)(v42 + 200) = LANES128_OF(vextq_s8(v97, v97, 8u)).n128_u64[0];

@@ -178,7 +178,7 @@ __int64 GameRoutine_d18770(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_d18a40(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_d19060(_QWORD, _QWORD);
 __int64 GameRoutine_d191a0(_QWORD);
-__attribute__((swiftcall)) void GameRoutine_d1b660(PSEUDO_X8);
+__attribute__((swiftcall)) void GameRoutine_d1b660(PSEUDO_X8, __int64);
 __int64 GameRoutine_d1cdc0(_QWORD, _QWORD);
 __int64 GameRoutine_d1d300(_QWORD, _QWORD);
 void __attribute__((noreturn)) GameRoutine_d1d460(void);
@@ -6592,9 +6592,10 @@ __int64 GameHr_d1b3e0(__int64 result, unsigned int a2, unsigned int a3)
         v24 = *(_QWORD*)(*(_QWORD*)(v20 + 96) + 56LL * *(int*)(v20 + 120) + 16);
         if ((v24 & 0x100000000LL) != 0) {
         LABEL_24:
-          if (*(_QWORD*)(*(_QWORD*)(*(_QWORD*)(v4 + 24) + 72LL) +
-                         104LL * (int)v24 + 16) != 0) {
-            GameRoutine_d1b660((void*)&v30_.v30);
+          v29 = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(v4 + 24) + 72LL) +
+                           104LL * (int)v24 + 16);
+          if (v29 != 0) {
+            GameRoutine_d1b660((void*)&v30_.v30, v29);
             v25 = v30_.v30;
             v26 = v30_.v31;
             if ((__int64*)v30_.v30 != v30_.v31) {

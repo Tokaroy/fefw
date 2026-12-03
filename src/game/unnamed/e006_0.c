@@ -3232,13 +3232,11 @@ void GameHr_111c920(__int64 a1)
     char gap85_[3];
     __int64 v55;
     __int64 v56;
-  } v46_;
-  struct {
     _QWORD v57[2];
     char v58;
     char gap121_[3];
     int v59;
-  } v57_;
+  } v46_;
   int v60;
   __int64 v61;
   __int64 texture;
@@ -3404,12 +3402,12 @@ void GameHr_111c920(__int64 a1)
   v46_.v54 = 0;
   v46_.v55 = 0;
   v46_.v56 = 0;
-  v57_.v57[0] = 0;
-  v57_.v57[1] = 0;
-  v57_.v58 = 0;
+  v46_.v57[0] = 0;
+  v46_.v57[1] = 0;
+  v46_.v58 = 0;
   v46_.v48 = nullptr;
   v46_.v49 = GameData_212dea8 + 2;
-  v57_.v59 = 1;
+  v46_.v59 = 1;
   v3 = game_GetHero(9u),
   v5 = COERCE_AS(__typeof__(v5),
                  PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
@@ -3447,7 +3445,7 @@ LABEL_59:
       v5 = COERCE_AS(__typeof__(v5),
                      PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
   v10 = 81936;
-  v57_.v59 = **(_DWORD**)(a1 + 16);
+  v46_.v59 = **(_DWORD**)(a1 + 16);
   if (v46_.v55 != 0) {
     v31 = 0;
     v32 = (__int64 (**)(__int64))GameData_2130100[0],
@@ -3492,7 +3490,7 @@ LABEL_59:
                             v10 = 81936;
                             if (*(_QWORD*)(v2 + v31 + 88) == 0) {
                               v39 = *(_DWORD*)(v2 + v31 + 116);
-                              v40 = v57_.v59;
+                              v40 = v46_.v59;
                               goto LABEL_83;
                             }
                           }
@@ -3500,11 +3498,11 @@ LABEL_59:
                       }
                       else {
                         v45 = *(unsigned __int8*)(v37 + 96);
-                        v43 = LOBYTE(v57_.v57[0]);
+                        v43 = LOBYTE(v46_.v57[0]);
                         v10 = 81936;
                         if (GameRoutine_191eea0_alt1(
                                 (_QWORD*)(v37 + 97),
-                                (_QWORD*)((char*)v57_.v57 + 1))) {
+                                (_QWORD*)((char*)v46_.v57 + 1))) {
                           v10 = 81936;
                           if (v36 == v35) {
                             v39 = v45;
