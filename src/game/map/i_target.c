@@ -3811,6 +3811,7 @@ __int64 game_map_ITarget_EnumerateSubTarget_lambda0_Invoke(__int64 a1, int* a2,
   __int64 v28;
   __int64 v29;
   __int64* v30;
+  void* v31;
   __int64 result;
   // One record in the original frame.
   struct __attribute__((packed, aligned(16))) {
@@ -3915,6 +3916,8 @@ __int64 game_map_ITarget_EnumerateSubTarget_lambda0_Invoke(__int64 a1, int* a2,
     v32_.v35 = v4;
     v32_.v38 = -1;
     v32_.v36 = 1033;
+    v10 = v30;
+    v31 = &v32_.v33;
     if (v30 != nullptr) {
       v11 = *v30;
       goto LABEL_43;
@@ -3960,8 +3963,9 @@ LABEL_9:
     goto LABEL_44;
   }
   v11 = *v10;
+  v31 = f_.v40;
 LABEL_43:
-  result = (*(__int64 (**)(__int64))(v11 + 48))((__int64)v10),
+  result = (*(__int64 (**)(__int64*, void*))(v11 + 48))(v10, v31),
   v10 = COERCE_AS(__typeof__(v10),
                   PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
   **(_DWORD**)(a1 + 80) = v3;

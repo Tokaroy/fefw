@@ -21265,7 +21265,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 780fd0,152,verified,src/game/map/i_target.c,game_map_ITarget_EnumerateSubTarget_lambda0_CloneInto
 781070,48,verified,src/game/game_trivial_functions.cpp,_Z15GameStub_781070m
 7810a0,12,verified,src/game/game_trivial_forwarders.cpp,_Z15GameStub_7810a0m
-7810b0,552,disputed,src/game/map/i_target.c,game_map_ITarget_EnumerateSubTarget_lambda0_Invoke
+7810b0,668,verified,src/game/map/i_target.c,game_map_ITarget_EnumerateSubTarget_lambda0_Invoke
 781350,28,verified,src/game/game_trivial_calls.cpp,_Z15GameStub_781350mm
 781370,12,verified,src/game/game_trivial.cpp,_Z15GameStub_781370v
 781380,60,verified,src/game/game_trivial_functions.cpp,_Z15GameStub_781380m
