@@ -46715,6 +46715,7 @@ f3c930,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"st
 f3c940,4,verified,src/memory/new_delete.cpp,complete destructor at 0xf3c940
 f3c950,44,verified,src/memory/new_delete.cpp,deleting destructor at 0xf3c950
 f3c980,116,verified,src/game/graphics/object_transparent_module.c,ObjectTransparentModule_Unknown8
+f3ca00,960,verified,src/game/graphics/object_transparent_module.c,ObjectTransparentModule_f3ca00
 f3cdc0,232,verified,src/game/graphics/object_transparent_module.c,ObjectTransparentModule_Unknown9
 f3cec0,336,verified,src/game/graphics/object_transparent_module.c,ObjectTransparentModule_f3cec0
 f3d060,12,verified,src/game/game_trivial.cpp,_Z15GameStub_f3d060v
@@ -47034,6 +47035,7 @@ f54910,648,verified,src/game/map/unplaced.c,game_map_f54910
 f54ba0,296,verified,src/game/map/unplaced_10.c,game_map_f54ba0
 f54d00,508,verified,src/game/map/unplaced.c,game_map_f54d00
 f54f00,224,verified,src/game/map/unplaced_2.c,game_map_f54f00
+f54fe0,1116,verified,src/game/map/unplaced_2.c,game_map_f54fe0
 f55550,56,verified,src/game/map/mesh_data.cpp,_ZN4game3map8MeshData11ResetMatrixEv
 f55590,8,verified,src/game/map/mesh_data.cpp,_ZNK4game3map8MeshData9Unknown06Ev
 f555a0,448,verified,src/game/map/mesh_data.c,MeshData_f555a0
@@ -47838,7 +47840,7 @@ f9eea0,888,verified,src/game/map/map_draw_outline_grid.c,MapDrawOutlineGrid_Unkn
 f9f2a0,260,verified,src/game/map/mesh_data.cpp,_ZN4game3map19OutlineGridMeshDataD0Ev
 f9f3b0,60,verified,src/game/map/map_draw_outline_grid.c,MapDrawOutlineGrid_Destructor
 f9f3f0,104,verified,src/game/map/map_draw_outline_grid.c,MapDrawOutlineGrid_DeletingDestructor
-f9f460,8,verified,src/game/facility/facility_menu.cpp,_ZN4game4menu9BasicMenu9Unknown27Ev
+f9f460,8,verified,src/game/map/map_draw_outline_grid.c,MapDrawOutlineGrid_Unknown5
 f9f480,284,verified,src/game/game_map_destroys.cpp,_Z21GameMapDestroy_f9f480m
 f9f5c0,352,verified,src/game/unnamed/b014_0.c,GameHr_f9f5c0
 f9f740,268,verified,src/game/unnamed/b014_0.c,GameHr_f9f740

@@ -57,6 +57,7 @@ void MeshData_f555a0_alt1(float32x4_t*, float32x4_t*, unsigned __int64*,
 void __cxa_guard_release_alt1(__int64) __asm__("__cxa_guard_release");
 void MapDrawOutlineGrid_Unknown3(__int64 a1);
 void MapDrawOutlineGrid_DeletingDestructor(__int64 a1);
+int MapDrawOutlineGrid_Unknown5(__int64 a1);
 
 void MapDrawOutlineGrid_Unknown3(__int64 a1)
 {
@@ -836,6 +837,11 @@ void MapDrawOutlineGrid_DeletingDestructor(__int64 a1)
   }
   nn_mem_StandardAllocator_Free_alt1(
       *(_QWORD*)fw_memory_g_heap_manager_ptr + v2, a1);
+}
+
+int MapDrawOutlineGrid_Unknown5(__int64 a1)
+{
+  return 1;
 }
 
 #pragma GCC visibility pop
