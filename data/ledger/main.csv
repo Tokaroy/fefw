@@ -63481,7 +63481,8 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1438a40,136,verified,src/game/proc/unread_proc_singletons.cpp,_ZN4game21ProcJumpableSingletonINS_8facility12_GLOBAL__N_118ProcPerchSceneGazeENS2_5LabelEED2Ev
 1438ad0,180,verified,src/game/proc/unread_proc_singletons.cpp,_ZN4game21ProcJumpableSingletonINS_8facility12_GLOBAL__N_118ProcPerchSceneGazeENS2_5LabelEED0Ev
 1438b90,44,verified,src/memory/new_delete.cpp,deleting destructor at 0x1438b90
-1438d20,596,verified,src/game/facility/anonymous/proc_perch_scene_gaze.c,ProcPerchSceneGaze_CameraStateFront_Unknown3
+1438bc0,168,verified,src/game/facility/anonymous/proc_perch_scene_gaze.c,ProcPerchSceneGaze_CameraStateFront_Unknown2
+1438d20,980,verified,src/game/facility/anonymous/proc_perch_scene_gaze.c,ProcPerchSceneGaze_CameraStateFront_Unknown3
 14391c0,8,verified,src/game/game_trivial.cpp,_Z16GameStub_14391c0v
 14391d0,188,verified,src/game/facility/anonymous/proc_perch_scene_gaze/camera_state_front.c,CameraStateFront_Unknown5
 14392b0,88,verified,src/game/facility/anonymous/proc_perch_scene_gaze.c,ProcPerchSceneGaze_CameraStateFront_Unknown6
@@ -63550,8 +63551,9 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 143ada0,680,verified,src/game/facility/anonymous/expression_loop.c,ExpressionLoop_anonymousnamespace_SceneCharacterBehaviorRandomExpression_Start
 143b060,576,verified,src/game/facility/anonymous/unplaced.c,game_facility_anonymous_143b060
 143b4d0,44,verified,src/memory/new_delete.cpp,deleting destructor at 0x143b4d0
-143b660,272,verified,src/game/facility/anonymous/proc_perch_scene_gaze.c,ProcPerchSceneGaze_CameraStateArm_Unknown3
-143b9e0,572,verified,src/game/facility/anonymous/proc_perch_scene_gaze.c,ProcPerchSceneGaze_CameraStateArm_Unknown4
+143b500,168,verified,src/game/facility/anonymous/proc_perch_scene_gaze.c,ProcPerchSceneGaze_CameraStateArm_Unknown2
+143b660,656,verified,src/game/facility/anonymous/proc_perch_scene_gaze.c,ProcPerchSceneGaze_CameraStateArm_Unknown3
+143b9e0,956,verified,src/game/facility/anonymous/proc_perch_scene_gaze.c,ProcPerchSceneGaze_CameraStateArm_Unknown4
 143be80,192,verified,src/game/facility/anonymous/proc_perch_scene_gaze/camera_state_arm.c,CameraStateArm_Unknown5
 143bf60,88,verified,src/game/facility/anonymous/proc_perch_scene_gaze.c,ProcPerchSceneGaze_CameraStateArm_Unknown6
 143bfd0,8,verified,src/game/game_trivial.cpp,_Z16GameStub_143bfd0v
@@ -63559,6 +63561,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 143c070,12,verified,src/game/game_trivial_forwarders.cpp,_Z16GameStub_143c070v
 143c080,576,verified,src/game/facility/anonymous/proc_perch_scene_gaze.c,ProcPerchSceneGaze_143c080
 143c2c0,44,verified,src/memory/new_delete.cpp,deleting destructor at 0x143c2c0
+143c2f0,168,verified,src/game/facility/anonymous/proc_perch_scene_gaze.c,ProcPerchSceneGaze_CameraStateShoulder_Unknown2
 143c440,8,verified,src/game/game_trivial.cpp,_Z16GameStub_143c440v
 143c460,656,verified,src/game/facility/anonymous/proc_perch_scene_gaze.c,ProcPerchSceneGaze_CameraStateShoulder_Unknown4
 143c7e0,192,verified,src/game/facility/anonymous/proc_perch_scene_gaze/camera_state_shoulder.c,CameraStateShoulder_Unknown5

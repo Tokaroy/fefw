@@ -15,7 +15,7 @@ __int64 ProcInst_657850(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 __cxa_guard_acquire(_QWORD);
 __int64 __cxa_guard_release(_QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 game_ProcInst_Register(void);
+__int64 game_ProcInst_Register(__int64);
 extern _UNKNOWN GameData_21c6868;
 extern __int64 (*kaneko_disposable_DoLaterProc_vtable[])();
 extern __int64* GameData_212c628;
@@ -95,7 +95,7 @@ __int64 EveryFrameProc_10aa5e0(__int64 a1, __int64 a2, float a3)
     *(_QWORD*)(v7 + 88) = 0;
     *(_QWORD*)v7 = v13 + 16;
     *(_QWORD*)(v7 + 8) = 0;
-    game_ProcInst_Register();
+    game_ProcInst_Register(v7);
     v14 = fw_memory_HeapManager_Allocate(*v12, 32, 16, 0);
     *(_QWORD*)v14 = GameData_212fe80 + 2;
     *(_QWORD*)(v14 + 8) = 0;
@@ -141,7 +141,7 @@ __int64 EveryFrameProc_10aa5e0(__int64 a1, __int64 a2, float a3)
     *(_QWORD*)(v7 + 88) = 0;
     *(_QWORD*)v7 = v8 + 16;
     *(_QWORD*)(v7 + 8) = 0;
-    game_ProcInst_Register();
+    game_ProcInst_Register(v7);
     v9 = fw_memory_HeapManager_Allocate(*v6, 32, 16, 0);
     *(_QWORD*)v9 = GameData_212fe80 + 2;
     *(_QWORD*)(v9 + 8) = 0;
@@ -162,7 +162,8 @@ __int64 EveryFrameProc_10aa5e0(__int64 a1, __int64 a2, float a3)
     if (v10 != 0) {
       if (v10 == a2) {
         *(_QWORD*)(v7 + 240) = v7 + 208;
-        (*(void (**)(__int64))(*(_QWORD*)v10 + 24LL))(v10);
+        (*(void (**)(_QWORD*, __int64))(*(_QWORD*)v10 + 24LL))(
+            v10, (__int64)(v7 + 208));
         if (*(_QWORD*)(v7 + 200) != 0) {
           goto LABEL_11;
         }

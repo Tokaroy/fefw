@@ -2482,7 +2482,7 @@ __int64 GameRoutine_1a09fd0(_QWORD);
 __int64 GameRoutine_1a09fe0(_QWORD);
 __int64 GameRoutine_1a0a0c0(_QWORD);
 __int64 GameRoutine_1a0a4e0(_QWORD, _QWORD);
-__int64 GameRoutine_1a0a790(_QWORD);
+__attribute__((swiftcall)) void GameRoutine_1a0a790(PSEUDO_X8, _QWORD);
 __int64 GameRoutine_1a0a890(_QWORD, _QWORD, _QWORD);
 float GameRoutine_1a0ac90(_QWORD, _QWORD);
 __int64 GameRoutine_1a0b940(_QWORD, _QWORD, _QWORD);
@@ -9362,13 +9362,13 @@ void GameHr_fa9610(__int64 a1, __int64 a2)
   }
 }
 
-__int64 GameHr_fa9730()
+__attribute__((swiftcall)) void GameHr_fa9730(PSEUDO_X8 x8_)
 {
   if (GameData_21caab0 != 0) {
-    return GameRoutine_1a0a790(*(unsigned int*)(GameData_21caab0 + 60));
+    GameRoutine_1a0a790(x8_, *(unsigned int*)(GameData_21caab0 + 60));
   }
   else {
-    return GameRoutine_1a0a790(0);
+    GameRoutine_1a0a790(x8_, 0);
   }
 }
 
@@ -9414,13 +9414,13 @@ __int64 GameHr_fa9820(__int64 a1, __int64 a2)
   return result;
 }
 
-__int64 GameHr_fa99a0()
+__attribute__((swiftcall)) void GameHr_fa99a0(PSEUDO_X8 x8_)
 {
   if (GameData_21caab0 != 0) {
-    return GameRoutine_1a0a790(*(unsigned int*)(GameData_21caab0 + 64));
+    GameRoutine_1a0a790(x8_, *(unsigned int*)(GameData_21caab0 + 64));
   }
   else {
-    return GameRoutine_1a0a790(0);
+    GameRoutine_1a0a790(x8_, 0);
   }
 }
 
@@ -9513,7 +9513,7 @@ __int64 GameHr_fa9dc0(__int64 a1, __int64 a2)
   return result;
 }
 
-__int64 GameHr_fa9f60()
+__attribute__((swiftcall)) void GameHr_fa9f60(PSEUDO_X8 x8_)
 {
   __int16* v0;
 
@@ -9523,7 +9523,7 @@ __int64 GameHr_fa9f60()
   else {
     v0 = (__int16*)GameData_212cf60;
   }
-  return GameRoutine_1a0a790((unsigned int)*v0);
+  GameRoutine_1a0a790(x8_, (unsigned int)*v0);
 }
 
 __int64 GameHr_faa060(__int64 a1, __int64 a2)
@@ -9545,7 +9545,7 @@ __int64 GameHr_faa060(__int64 a1, __int64 a2)
   return result;
 }
 
-__int64 GameHr_faa190()
+__attribute__((swiftcall)) void GameHr_faa190(PSEUDO_X8 x8_)
 {
   __int64 v0;
 
@@ -9555,7 +9555,7 @@ __int64 GameHr_faa190()
   else {
     v0 = GameData_212cf60;
   }
-  return GameRoutine_1a0a790((unsigned int)*(__int16*)(v0 + 2));
+  GameRoutine_1a0a790(x8_, (unsigned int)*(__int16*)(v0 + 2));
 }
 
 __int64 GameHr_faa290(__int64 a1, __int64 a2)
@@ -9577,7 +9577,7 @@ __int64 GameHr_faa290(__int64 a1, __int64 a2)
   return result;
 }
 
-__int64 GameHr_faa3c0()
+__attribute__((swiftcall)) void GameHr_faa3c0(PSEUDO_X8 x8_)
 {
   __int64 v0;
 
@@ -9587,7 +9587,7 @@ __int64 GameHr_faa3c0()
   else {
     v0 = GameData_212cf60;
   }
-  return GameRoutine_1a0a790((unsigned int)*(__int16*)(v0 + 4));
+  GameRoutine_1a0a790(x8_, (unsigned int)*(__int16*)(v0 + 4));
 }
 
 __int64 GameHr_faa4c0(__int64 a1, __int64 a2)
@@ -9609,7 +9609,7 @@ __int64 GameHr_faa4c0(__int64 a1, __int64 a2)
   return result;
 }
 
-__int64 GameHr_faa5f0()
+__attribute__((swiftcall)) void GameHr_faa5f0(PSEUDO_X8 x8_)
 {
   __int64 v0;
 
@@ -9619,7 +9619,7 @@ __int64 GameHr_faa5f0()
   else {
     v0 = GameData_212cf60;
   }
-  return GameRoutine_1a0a790((unsigned int)*(__int16*)(v0 + 6));
+  GameRoutine_1a0a790(x8_, (unsigned int)*(__int16*)(v0 + 6));
 }
 
 __int64 GameHr_faa6f0(__int64 a1, __int64 a2)
@@ -9641,7 +9641,7 @@ __int64 GameHr_faa6f0(__int64 a1, __int64 a2)
   return result;
 }
 
-__int64 GameHr_faa820()
+__attribute__((swiftcall)) void GameHr_faa820(PSEUDO_X8 x8_)
 {
   __int64 v0;
 
@@ -9651,7 +9651,7 @@ __int64 GameHr_faa820()
   else {
     v0 = GameData_212cf60;
   }
-  return GameRoutine_1a0a790((unsigned int)*(__int16*)(v0 + 8));
+  GameRoutine_1a0a790(x8_, (unsigned int)*(__int16*)(v0 + 8));
 }
 
 __int64 GameHr_faa920(__int64 a1, __int64 a2)
@@ -9673,7 +9673,7 @@ __int64 GameHr_faa920(__int64 a1, __int64 a2)
   return result;
 }
 
-__int64 GameHr_faaa50()
+__attribute__((swiftcall)) void GameHr_faaa50(PSEUDO_X8 x8_)
 {
   __int64 v0;
 
@@ -9683,7 +9683,7 @@ __int64 GameHr_faaa50()
   else {
     v0 = GameData_212cf60;
   }
-  return GameRoutine_1a0a790((unsigned int)*(__int16*)(v0 + 10));
+  GameRoutine_1a0a790(x8_, (unsigned int)*(__int16*)(v0 + 10));
 }
 
 __int64 GameHr_faab50(__int64 a1, __int64 a2)

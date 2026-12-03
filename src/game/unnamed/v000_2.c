@@ -22,7 +22,7 @@ __int64 GameRoutine_15f2e30(_QWORD, _QWORD, __int64);
 __int64 GameRoutine_177ba70(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1a09c50(void);
 __int64 GameRoutine_1a0a310(void);
-__int64 GameRoutine_1a0acd0(float);
+__attribute__((swiftcall)) void GameRoutine_1a0acd0(PSEUDO_X8, float);
 __int64 GameRoutine_7c6120(__int64);
 __int64 GameRoutine_947910(__int64);
 __int64 GameRoutine_948fc0(_QWORD, _QWORD, _QWORD);
@@ -171,14 +171,14 @@ __int64 GameHr_f81760(__int64 a1)
   return result;
 }
 
-__int64 GameHr_fa9300()
+__attribute__((swiftcall)) void GameHr_fa9300(PSEUDO_X8 x8_)
 {
-  return GameRoutine_1a0acd0(*(float*)(GameData_21f3cb0 + 100));
+  GameRoutine_1a0acd0(x8_, *(float*)(GameData_21f3cb0 + 100));
 }
 
-__int64 GameHr_fa9520()
+__attribute__((swiftcall)) void GameHr_fa9520(PSEUDO_X8 x8_)
 {
-  return GameRoutine_1a0acd0(*(float*)(GameData_21f3cb0 + 104));
+  GameRoutine_1a0acd0(x8_, *(float*)(GameData_21f3cb0 + 104));
 }
 
 bool GameHr_fac240() { return GameData_222a058 != 0; }

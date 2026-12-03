@@ -45,7 +45,7 @@ __int64 TrickEntity_7d16a0_alt1(_QWORD) __asm__("TrickEntity_7d16a0");
 __int64 __cxa_guard_acquire(_QWORD);
 __int64 __cxa_guard_release(_QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 game_ProcInst_Register(void);
+__int64 game_ProcInst_Register(__int64);
 __int64 game_map_anonymous_TrickEntity_TryDone_alt1(
     _QWORD, _QWORD, _QWORD,
     _QWORD) __asm__("game_map_anonymous_TrickEntity_TryDone");
@@ -3412,7 +3412,7 @@ __int64 game_map_anonymous_TrickEntity_TryRepair_closure_Invoke(__int64 a1,
         *(_QWORD*)(v10 + 88) = 0;
         *(_QWORD*)v10 = v11 + 16;
         *(_QWORD*)(v10 + 8) = 0;
-        game_ProcInst_Register();
+        game_ProcInst_Register(v10);
         GameData_21d9958 = v10;
         v12 = v10;
         *(_QWORD*)v10 = game_map_anonymous_ProcUpdate_vtable;
@@ -3739,7 +3739,7 @@ __int64 game_map_anonymous_TrickEntity_TryDone_closure0_Invoke(__int64 a1,
         *(_QWORD*)(v14 + 88) = 0;
         *(_QWORD*)v14 = v15 + 16;
         *(_QWORD*)(v14 + 8) = 0;
-        game_ProcInst_Register();
+        game_ProcInst_Register(v14);
         GameData_21d9958 = v14;
         v16 = v14;
         *(_QWORD*)v14 = game_map_anonymous_ProcUpdate_vtable;

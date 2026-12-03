@@ -164,7 +164,7 @@ __int64 fw_text_String_CopyTerminated_alt1(
     unsigned __int64) __asm__("fw_text_String_CopyTerminated");
 __int64 game_HashString32(_QWORD);
 __int64 game_HashString_alt1(__int64 result) __asm__("game_HashString");
-__int64 game_ProcInst_Register(void);
+__int64 game_ProcInst_Register(__int64);
 __int64 game_UnitPool_Find_6eac40(_QWORD);
 __int64 game_telop_TelopRelianceLvUp_CreateBind(__int64, __int64, __int64, char,
                                                 unsigned __int8);
@@ -4461,7 +4461,7 @@ __int64 Seq_1135380(__int64 a1)
   *(_QWORD*)(v2 + 80) = 0;
   *(_QWORD*)v2 = v3 + 16;
   *(_QWORD*)(v2 + 8) = 0;
-  game_ProcInst_Register();
+  game_ProcInst_Register(v2);
   *(_QWORD*)v2 = game_talk_ProcHideUI_vtable;
   v5 = *(_QWORD*)(a1 + 40);
   if (v5 != 0) {

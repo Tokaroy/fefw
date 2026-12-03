@@ -19,7 +19,7 @@ __int64 SpotMgr_132ffa0(_QWORD);
 __int64 __cxa_guard_acquire(_QWORD);
 __int64 __cxa_guard_release(_QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 game_ProcInst_Register(void);
+__int64 game_ProcInst_Register(__int64);
 extern _UNKNOWN GameData_2253798;
 extern __int64 (*game_gmap_ProcFinishReconstruction_vtable[])();
 extern __int64 (*game_gmap_SpotAttachmentReconstruction_vtable[])();
@@ -344,7 +344,7 @@ __int64 SpotAttachmentReconstruction_Unknown11(__int64 a1, __int64 a2)
   *(_QWORD*)(v4 + 88) = 0;
   *(_QWORD*)v4 = v5 + 16;
   *(_QWORD*)(v4 + 8) = 0;
-  game_ProcInst_Register();
+  game_ProcInst_Register(v4);
   *(_QWORD*)(v4 + 152) = v2;
   *(_QWORD*)v4 = game_gmap_ProcFinishReconstruction_vtable;
   return GameRoutine_657850(v4, &GameData_2253458, "ProcFinishReconstruction",

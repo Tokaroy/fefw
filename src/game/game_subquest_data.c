@@ -41,7 +41,7 @@ __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_GameVariableTable_Find(_QWORD, _QWORD);
 __int64 game_HashString(_QWORD);
 __int64 game_HashString32(_QWORD);
-__int64 game_ProcInst_Register(void);
+__int64 game_ProcInst_Register(__int64);
 __int64 game_ProcInst_Register_alt3(__int64) __asm__("game_ProcInst_Register");
 __int64 game_ProcList_Call_9bcfa0(_QWORD, _QWORD);
 __int64 game_UnitItemList_Sort(_QWORD, _QWORD, _QWORD);
@@ -1989,7 +1989,7 @@ __int64 GameSubquestData_1259670(__int64 a1, __int64 a2)
   *(_QWORD*)(v3 + 88) = 0;
   *(_QWORD*)v3 = v4 + 16;
   *(_QWORD*)(v3 + 8) = 0;
-  v5 = game_ProcInst_Register();
+  v5 = game_ProcInst_Register(v3);
   *(_DWORD*)(v3 + 160) = 0;
   GameData_2240198 = v3;
   *(_QWORD*)v3 = game_GameSubquestData_ProcSubquestWatcher_vtable;

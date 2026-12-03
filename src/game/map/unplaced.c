@@ -130,7 +130,7 @@ __int64 game_HashString(__int64 result);
 __int64 game_HashString32(__int64 result);
 __int64 game_HashString32_alt1(_QWORD) __asm__("game_HashString32");
 __int64 game_ProcInst_Register(__int64);
-__int64 game_ProcInst_Register_alt1(void) __asm__("game_ProcInst_Register");
+__int64 game_ProcInst_Register_alt1(__int64) __asm__("game_ProcInst_Register");
 __int64 game_UnitPool_GetFirst(int*);
 __int64 game_UnitSkillList_GetMaxValue(_QWORD, _QWORD);
 __int64 game_Unit_GetJob(_QWORD);
@@ -7115,7 +7115,7 @@ __int64 game_map_76b8c0(__int64 a1, __int64 a2, __int64 a3, char a4)
   *(_QWORD*)(v10 + 80) = 0;
   *(_QWORD*)v10 = v12 + 16;
   *(_QWORD*)(v10 + 8) = 0;
-  game_ProcInst_Register_alt1();
+  game_ProcInst_Register_alt1(v10);
   *(_QWORD*)(v10 + 152) = a2;
   *(_QWORD*)v10 = game_map_anonymous_ProcUnitAction_vtable;
   v14 = *GameData_212cfe8[0];
@@ -7798,7 +7798,7 @@ __int64 game_map_76ccf0(__int64 a1, __int64 a2, int a3, int a4, int a5, int a6)
   *(_QWORD*)(v14 + 80) = 0;
   *(_QWORD*)v14 = v15 + 16;
   *(_QWORD*)(v14 + 8) = 0;
-  game_ProcInst_Register_alt1();
+  game_ProcInst_Register_alt1(v14);
   *(_QWORD*)(v14 + 152) = a2;
   *(_QWORD*)v14 = game_map_anonymous_ProcUnitAction_vtable;
   v17 = *GameData_212cfe8[0];

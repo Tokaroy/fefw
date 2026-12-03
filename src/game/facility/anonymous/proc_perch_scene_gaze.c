@@ -13,8 +13,9 @@ extern __int64 GameData_21f4000;
 extern __int64 game_script_hub_g_frame_counter_ptr[3];
 __int64 ProcPerchSceneGaze_14381a0();
 void ProcPerchSceneGaze_14381d0();
-__int64 GameRoutine_13f9200(_QWORD);
-__int64 GameRoutine_1451020(_QWORD, _QWORD, _QWORD);
+__attribute__((swiftcall)) void GameRoutine_13f9200(PSEUDO_X8, _QWORD);
+__attribute__((swiftcall)) void GameRoutine_1451020(PSEUDO_X8, _QWORD, _QWORD,
+                                                    _QWORD);
 __int64 GameRoutine_14877f0(_QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_util_Format(const char*, ...);
@@ -30,20 +31,20 @@ extern __int64 (*GameData_203de10[])();
 extern __int64 fw_memory_g_heap_manager_ptr;
 extern char GameData_1aa5e95[];
 void __attribute__((noreturn)) String_60a1d0(void);
-__int64 ProcPerchSceneGaze_14393f0();
+__int64 ProcPerchSceneGaze_14393f0(__int64);
 _QWORD*
 game_facility_anonymous_ProcPerchSceneGaze_CameraStateBase_SetCharacterLookAt_closure_Clone(
     __int64 a1);
 __int64
 game_facility_anonymous_ProcPerchSceneGaze_CameraStateBase_SetCharacterLookAt_closure_CloneInto(
     __int64 result, _QWORD* a2);
-__int64
+__attribute__((swiftcall)) void
 game_facility_anonymous_ProcPerchSceneGaze_CameraStateBase_SetCharacterLookAt_closure_Invoke(
-    __int64 a1);
-__int64 ProcPerchSceneGaze_1439bb0();
+    PSEUDO_X8, __int64 a1);
+__int64 ProcPerchSceneGaze_1439bb0(__int64);
 void ProcPerchSceneGaze_1439df0();
 void ProcPerchSceneGaze_143a390();
-__int64 ProcPerchSceneGaze_143c080();
+__int64 ProcPerchSceneGaze_143c080(__int64);
 __attribute__((swiftcall)) void
 ForceContinueBGMBinder_1487fc0(PSEUDO_X8, __int64, unsigned __int8);
 __int64* GameRoutine_1439a20(__int64* result);
@@ -73,11 +74,8 @@ __int64 sprintf(_QWORD, const char*, ...);
 __n128 GameRoutine_1439890(_QWORD*, __int64, __n128 result);
 __n128 GameRoutine_14a1520(_QWORD*, char);
 __n128 GameRoutine_658c00(_QWORD*);
-__n128 ProcPerchSceneGaze_14393f0_alt1() __asm__("ProcPerchSceneGaze_14393f0");
-__n128 ProcPerchSceneGaze_1439bb0_alt1() __asm__("ProcPerchSceneGaze_1439bb0");
 __n128 ProcPerchSceneGaze_1439df0_alt1(__n128 result) __asm__(
     "ProcPerchSceneGaze_1439df0");
-__n128 ProcPerchSceneGaze_143c080_alt1() __asm__("ProcPerchSceneGaze_143c080");
 __n128 nn_mem_StandardAllocator_Free_alt1(_QWORD) __asm__(
     "nn_mem_StandardAllocator_Free");
 __n128 std___1___shared_weak_count___release_weak_alt1() __asm__(
@@ -239,9 +237,6 @@ _QWORD* ProcPerchSceneGaze_CameraStateArm_Unknown3();
 _QWORD* ProcPerchSceneGaze_CameraStateArm_Unknown4();
 _QWORD* ProcPerchSceneGaze_CameraStateShoulder_Unknown4();
 _QWORD* ProcPerchSceneGaze_CameraStateFromQuestion_Unknown2();
-void ProcPerchSceneGaze_14393f0_alt3() __asm__("ProcPerchSceneGaze_14393f0");
-void ProcPerchSceneGaze_1439bb0_alt3() __asm__("ProcPerchSceneGaze_1439bb0");
-void ProcPerchSceneGaze_143c080_alt3() __asm__("ProcPerchSceneGaze_143c080");
 void game_facility_anonymous_ProcPerchSceneGaze_CameraStateBase_AddGazeCameraWorkSe_closure_Invoke();
 __int64 game_facility_14107c0_alt1(__int64,
                                    __int64) __asm__("game_facility_14107c0");
@@ -909,24 +904,26 @@ __int64 ProcPerchSceneGaze_CameraStateFront_Unknown2(__int64 a1)
   __int64 v3;
   __int64 v4;
   __int64 v5;
-  __int64 v7;
-  __int64 v8;
+  struct {
+    __int64 v7;
+    __int64 v8;
+  } v7_;
   struct {
     _QWORD v9[4];
     _QWORD* v10;
   } v9_;
 
-  ProcPerchSceneGaze_14393f0_alt3();
-  if (v7 != 0) {
+  ProcPerchSceneGaze_14393f0((__int64)&v7_);
+  if (v7_.v7 != 0) {
     v2 = SceneManager_138e5e0_alt1(*(_QWORD*)GameData_212dce8);
     if (v2 != 0) {
-      if (v8 != 0) {
-        atomic_fetch_add_explicit((atomic_ullong* volatile)(v8 + 8), 1u,
+      if (v7_.v8 != 0) {
+        atomic_fetch_add_explicit((atomic_ullong* volatile)(v7_.v8 + 8), 1u,
                                   memory_order_relaxed);
       }
-      v9_.v9[2] = v8;
+      v9_.v9[2] = v7_.v8;
       v9_.v9[0] = GameData_203de10;
-      v9_.v9[1] = v7;
+      v9_.v9[1] = v7_.v7;
       v3 = *(_QWORD*)(v2 + 176);
       v4 = *(_QWORD*)(v2 + 184);
       v9_.v10 = v9_.v9;
@@ -956,10 +953,10 @@ __int64 ProcPerchSceneGaze_CameraStateFront_Unknown2(__int64 a1)
       }
     }
   }
-  if (v8 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v8 + 8),
-                                  0xFFFFFFFFFFFFFFFFLL) == 0) {
-    (*(void (**)(__int64))(*(_QWORD*)v8 + 16LL))((__int64)v8);
-    std___1___shared_weak_count___release_weak_alt2(v8);
+  if (v7_.v8 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v7_.v8 + 8),
+                                      0xFFFFFFFFFFFFFFFFLL) == 0) {
+    (*(void (**)(__int64))(*(_QWORD*)v7_.v8 + 16LL))((__int64)v7_.v8);
+    std___1___shared_weak_count___release_weak_alt2(v7_.v8);
   }
   return a1;
 }
@@ -1274,7 +1271,7 @@ void ProcPerchSceneGaze_CameraStateFront_Unknown6()
   game_facility_anonymous_143a790_alt1(GameData_1abbaec_alt1);
 }
 
-__int64 ProcPerchSceneGaze_14393f0()
+__int64 ProcPerchSceneGaze_14393f0(__int64 a1)
 {
   __int64 v0;
   unsigned __int64 v1;
@@ -1369,7 +1366,8 @@ LABEL_19:
   *(_QWORD*)v12 = 0x82E3BE81E3A2ADE6LL;
   *(_QWORD*)(v12 + 8) = 0xA683E35FA89CE68ALL;
   *(_QWORD*)(v12 + 16) = 0x83E38383E38B83E3LL;
-  result = GameRoutine_1451020(v21, v19_.v19, v17_.v17);
+  result = X8CALL_X0(__int64,
+                     GameRoutine_1451020((void*)a1, v21, v19_.v19, v17_.v17));
   if ((v17_.v17[0] & 1) != 0 && v17_.v18 != 0) {
     v14 = 128;
     if (*(_QWORD*)(*v3 + 200LL) == 0) {
@@ -1435,15 +1433,14 @@ game_facility_anonymous_ProcPerchSceneGaze_CameraStateBase_SetCharacterLookAt_cl
   return result;
 }
 
-__int64
-
+__attribute__((swiftcall)) void
 game_facility_anonymous_ProcPerchSceneGaze_CameraStateBase_SetCharacterLookAt_closure_Invoke(
-    __int64 a1)
+    PSEUDO_X8 x8_, __int64 a1)
 {
   __int128 v2;
 
   v2 = *(_OWORD*)(*(_QWORD*)(a1 + 8) + 16LL);
-  return GameRoutine_13f9200(&v2);
+  GameRoutine_13f9200(x8_, &v2);
 }
 
 void ProcPerchSceneGaze_1439890(_QWORD* a1, const char* a2)
@@ -1616,7 +1613,7 @@ LABEL_7:
   return (__int64*)(*(__int64 (**)(__int64))(*v8_.v9 + v7))((__int64)v8_.v9);
 }
 
-__int64 ProcPerchSceneGaze_1439bb0()
+__int64 ProcPerchSceneGaze_1439bb0(__int64 a1)
 {
   __int64 v0;
   unsigned __int64 v1;
@@ -1711,7 +1708,8 @@ LABEL_19:
   *(_QWORD*)v12 = 0x82E3BE81E3A2ADE6LL;
   *(_QWORD*)(v12 + 8) = 0xA683E35FA89CE68ALL;
   *(_QWORD*)(v12 + 16) = 0x83E38383E38B83E3LL;
-  result = GameRoutine_1451020(v21, v19_.v19, v17_.v17);
+  result = X8CALL_X0(__int64,
+                     GameRoutine_1451020((void*)a1, v21, v19_.v19, v17_.v17));
   if ((v17_.v17[0] & 1) != 0 && v17_.v18 != 0) {
     v14 = 128;
     if (*(_QWORD*)(*v3 + 200LL) == 0) {
@@ -1928,24 +1926,26 @@ __int64 ProcPerchSceneGaze_CameraStateArm_Unknown2(__int64 a1)
   __int64 v3;
   __int64 v4;
   __int64 v5;
-  __int64 v7;
-  __int64 v8;
+  struct {
+    __int64 v7;
+    __int64 v8;
+  } v7_;
   struct {
     _QWORD v9[4];
     _QWORD* v10;
   } v9_;
 
-  ProcPerchSceneGaze_1439bb0_alt3();
-  if (v7 != 0) {
+  ProcPerchSceneGaze_1439bb0((__int64)&v7_);
+  if (v7_.v7 != 0) {
     v2 = SceneManager_138e5e0_alt1(*(_QWORD*)GameData_212dce8);
     if (v2 != 0) {
-      if (v8 != 0) {
-        atomic_fetch_add_explicit((atomic_ullong* volatile)(v8 + 8), 1u,
+      if (v7_.v8 != 0) {
+        atomic_fetch_add_explicit((atomic_ullong* volatile)(v7_.v8 + 8), 1u,
                                   memory_order_relaxed);
       }
-      v9_.v9[2] = v8;
+      v9_.v9[2] = v7_.v8;
       v9_.v9[0] = GameData_203de10;
-      v9_.v9[1] = v7;
+      v9_.v9[1] = v7_.v7;
       v3 = *(_QWORD*)(v2 + 176);
       v4 = *(_QWORD*)(v2 + 184);
       v9_.v10 = v9_.v9;
@@ -1975,10 +1975,10 @@ __int64 ProcPerchSceneGaze_CameraStateArm_Unknown2(__int64 a1)
       }
     }
   }
-  if (v8 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v8 + 8),
-                                  0xFFFFFFFFFFFFFFFFLL) == 0) {
-    (*(void (**)(__int64))(*(_QWORD*)v8 + 16LL))((__int64)v8);
-    std___1___shared_weak_count___release_weak_alt2(v8);
+  if (v7_.v8 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v7_.v8 + 8),
+                                      0xFFFFFFFFFFFFFFFFLL) == 0) {
+    (*(void (**)(__int64))(*(_QWORD*)v7_.v8 + 16LL))((__int64)v7_.v8);
+    std___1___shared_weak_count___release_weak_alt2(v7_.v8);
   }
   return a1;
 }
@@ -2243,8 +2243,10 @@ _QWORD* ProcPerchSceneGaze_CameraStateArm_Unknown4()
   __int64 v32;
   __int64 v33;
   _QWORD* result;
-  __int64 v35;
-  __int64 v36;
+  struct {
+    __int64 v35;
+    __int64 v36;
+  } v35_;
   __int64 v37[2];
   struct {
     __int64 v38;
@@ -2282,7 +2284,7 @@ _QWORD* ProcPerchSceneGaze_CameraStateArm_Unknown4()
     game_facility_anonymous_ProcPerchSceneGaze_CameraStateBase_AddGazeCameraWorkSe(
         v37);
   }
-  ProcPerchSceneGaze_14393f0_alt3();
+  ProcPerchSceneGaze_14393f0((__int64)&v35_);
   v2 = *(_QWORD*)(v38_.v38 + 80);
   if (v2 != 0) {
     v3 = *(_QWORD*)(v38_.v38 + 48);
@@ -2343,8 +2345,8 @@ _QWORD* ProcPerchSceneGaze_CameraStateArm_Unknown4()
         v8 = *(float*)(v6 + 160);
       }
       v5 = v5 + v8;
-      v9 = v35;
-      if (v35 == 0) {
+      v9 = v35_.v35;
+      if (v35_.v35 == 0) {
         goto LABEL_43;
       }
       goto LABEL_31;
@@ -2353,18 +2355,18 @@ _QWORD* ProcPerchSceneGaze_CameraStateArm_Unknown4()
   else {
     v5 = 0x0.0p+0f;
   }
-  v9 = v35;
-  if (v35 == 0) {
+  v9 = v35_.v35;
+  if (v35_.v35 == 0) {
     goto LABEL_43;
   }
 LABEL_31:
   v17 = SceneManager_138e5e0_alt2(*v0, 0);
   if (v17 != 0) {
-    if (v36 != 0) {
-      atomic_fetch_add_explicit((atomic_ullong* volatile)(v36 + 8), 1u,
+    if (v35_.v36 != 0) {
+      atomic_fetch_add_explicit((atomic_ullong* volatile)(v35_.v36 + 8), 1u,
                                 memory_order_relaxed);
     }
-    v41_.v42 = v36;
+    v41_.v42 = v35_.v36;
     v41_.v41[0] = (__int64)GameData_203de10;
     v41_.v41[1] = v9;
     v18 = *(_QWORD*)(v17 + 176);
@@ -2396,10 +2398,10 @@ LABEL_31:
     }
   }
 LABEL_43:
-  if (v36 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v36 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) == 0) {
-    (*(void (**)(__int64))(*(_QWORD*)v36 + 16LL))((__int64)v36);
-    std___1___shared_weak_count___release_weak_alt2(v36);
+  if (v35_.v36 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v35_.v36 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
+    (*(void (**)(__int64))(*(_QWORD*)v35_.v36 + 16LL))((__int64)v35_.v36);
+    std___1___shared_weak_count___release_weak_alt2(v35_.v36);
   }
 LABEL_46:
   v21 = v38_.v39;
@@ -2508,7 +2510,7 @@ void ProcPerchSceneGaze_CameraStateArm_Unknown6()
   game_facility_anonymous_143a790_alt1((const char*)GameData_2246340);
 }
 
-__int64 ProcPerchSceneGaze_143c080()
+__int64 ProcPerchSceneGaze_143c080(__int64 a1)
 {
   __int64 v0;
   unsigned __int64 v1;
@@ -2603,7 +2605,8 @@ LABEL_19:
   *(_QWORD*)v12 = 0x82E3BE81E3A2ADE6LL;
   *(_QWORD*)(v12 + 8) = 0xA683E35FA89CE68ALL;
   *(_QWORD*)(v12 + 16) = 0x83E38383E38B83E3LL;
-  result = GameRoutine_1451020(v21, v19_.v19, v17_.v17);
+  result = X8CALL_X0(__int64,
+                     GameRoutine_1451020((void*)a1, v21, v19_.v19, v17_.v17));
   if ((v17_.v17[0] & 1) != 0 && v17_.v18 != 0) {
     v14 = 128;
     if (*(_QWORD*)(*v3 + 200LL) == 0) {
@@ -2634,24 +2637,26 @@ __int64 ProcPerchSceneGaze_CameraStateShoulder_Unknown2(__int64 a1)
   __int64 v3;
   __int64 v4;
   __int64 v5;
-  __int64 v7;
-  __int64 v8;
+  struct {
+    __int64 v7;
+    __int64 v8;
+  } v7_;
   struct {
     _QWORD v9[4];
     _QWORD* v10;
   } v9_;
 
-  ProcPerchSceneGaze_143c080_alt3();
-  if (v7 != 0) {
+  ProcPerchSceneGaze_143c080((__int64)&v7_);
+  if (v7_.v7 != 0) {
     v2 = SceneManager_138e5e0_alt1(*(_QWORD*)GameData_212dce8);
     if (v2 != 0) {
-      if (v8 != 0) {
-        atomic_fetch_add_explicit((atomic_ullong* volatile)(v8 + 8), 1u,
+      if (v7_.v8 != 0) {
+        atomic_fetch_add_explicit((atomic_ullong* volatile)(v7_.v8 + 8), 1u,
                                   memory_order_relaxed);
       }
-      v9_.v9[2] = v8;
+      v9_.v9[2] = v7_.v8;
       v9_.v9[0] = GameData_203de10;
-      v9_.v9[1] = v7;
+      v9_.v9[1] = v7_.v7;
       v3 = *(_QWORD*)(v2 + 176);
       v4 = *(_QWORD*)(v2 + 184);
       v9_.v10 = v9_.v9;
@@ -2681,10 +2686,10 @@ __int64 ProcPerchSceneGaze_CameraStateShoulder_Unknown2(__int64 a1)
       }
     }
   }
-  if (v8 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v8 + 8),
-                                  0xFFFFFFFFFFFFFFFFLL) == 0) {
-    (*(void (**)(__int64))(*(_QWORD*)v8 + 16LL))((__int64)v8);
-    std___1___shared_weak_count___release_weak_alt2(v8);
+  if (v7_.v8 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v7_.v8 + 8),
+                                      0xFFFFFFFFFFFFFFFFLL) == 0) {
+    (*(void (**)(__int64))(*(_QWORD*)v7_.v8 + 16LL))((__int64)v7_.v8);
+    std___1___shared_weak_count___release_weak_alt2(v7_.v8);
   }
   return a1;
 }

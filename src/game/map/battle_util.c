@@ -155,7 +155,7 @@ __int64 fw_memory_HeapManager_Allocate_alt1(
 __int64 game_GameVariableTable_Find(_QWORD*, unsigned __int64*);
 __int64 game_HashString(__int64 result);
 __int64 game_ProcInst_Register(__int64);
-__int64 game_ProcInst_Register_alt1(void) __asm__("game_ProcInst_Register");
+__int64 game_ProcInst_Register_alt1(__int64) __asm__("game_ProcInst_Register");
 __int64 game_UnitPool_Get_alt1(_QWORD) __asm__("game_UnitPool_Get");
 __int64 game_VariableManager_SetFlag(__int64 result, int);
 __int64 game_map_anonymous_7b1e60();
@@ -5019,7 +5019,7 @@ __int64 BattleUtil_7ac940(__int64 a1, __int64 a2)
   *(_QWORD*)(v5 + 88) = 0;
   *(_QWORD*)v5 = v6 + 16;
   *(_QWORD*)(v5 + 8) = 0;
-  game_ProcInst_Register_alt1();
+  game_ProcInst_Register_alt1(v5);
   if (game_map_ProcMapSeqBattleView_instance_ == 0) {
     game_map_ProcMapSeqBattleView_instance_ = v5;
   }

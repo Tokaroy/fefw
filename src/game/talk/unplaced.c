@@ -6,7 +6,7 @@ __int64 GameRoutine_1130770(_QWORD, _QWORD, _QWORD);
 __int64 ProcInst_657850(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_HashString32(_QWORD);
-__int64 game_ProcInst_Register(void);
+__int64 game_ProcInst_Register(__int64);
 extern _UNKNOWN GameData_216de68;
 extern _UNKNOWN GameData_216f568;
 extern __int64 (*game_talk_ProcSkipFadeWait_vtable[])();
@@ -64,7 +64,7 @@ __int64 game_talk_1136ea0(__int64 a1)
   *(_QWORD*)(v2 + 80) = 0;
   *(_QWORD*)v2 = v3 + 16;
   *(_QWORD*)(v2 + 8) = 0;
-  game_ProcInst_Register();
+  game_ProcInst_Register(v2);
   *(_QWORD*)v2 = game_talk_ProcSkipFadeWait_vtable;
   v5 = *(_QWORD*)(a1 + 40);
   if (v5 != 0) {

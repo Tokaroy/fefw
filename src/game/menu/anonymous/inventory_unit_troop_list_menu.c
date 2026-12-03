@@ -15,7 +15,7 @@ __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_HashString32(const char* a1);
 __int64 game_IsVibrationEnabled(_QWORD);
-__int64 game_ProcInst_Register(void);
+__int64 game_ProcInst_Register(__int64);
 __int64 game_UnitPool_GetFirst(_QWORD);
 __int64 game_menu_BasicMenu_SavedCursor_GetItem(_QWORD);
 __int64 game_menu_BasicMenu_Unknown16dd9a0(_QWORD);
@@ -402,7 +402,7 @@ __int64 InventoryUnitTroopListMenu_17b5cb0(_QWORD* a1)
       *(_QWORD*)(v8 + 80) = 0;
       *(_QWORD*)v8 = v9 + 16;
       *(_QWORD*)(v8 + 8) = 0;
-      game_ProcInst_Register();
+      game_ProcInst_Register(v8);
       v10 = GameData_2130240[0];
       *(_BYTE*)(v8 + 168) = 0;
       *(_BYTE*)(v8 + 172) = 0;
