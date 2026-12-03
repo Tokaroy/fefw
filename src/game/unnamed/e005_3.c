@@ -1076,10 +1076,12 @@ __int64 GameHr_f486e0(__int64 a1, _DWORD* a2)
   __int64 v60;
   int v61;
   // One record in the original frame.
+  // The slot is also the 512-byte buffer of the Reload log line.
   struct __attribute__((packed, aligned(16))) {
     _QWORD v62[2];
     char gap10_[8];
     char v63;
+    char gap19_[487];
   } v62_;
   _DWORD v64[3];
 

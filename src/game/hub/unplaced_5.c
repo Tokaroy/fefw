@@ -464,7 +464,7 @@ void game_hub_cb12a0(_QWORD* a1, unsigned __int8* a2, __int64* a3)
   v62_.v62 = 0;
   v58_.v58 = v5;
   v58_.v61 = 1;
-  HandlePtr_cb3600(&v62_.v62, (__int64)&v58_.v58, (__int64)&v62_.v62, 1u);
+  HandlePtr_cb3600(&v62_.v62, (__int64)&v58_.v58, (__int64)&v58_.v58 + 32, 1u);
   if (v58_.v61 != -1) {
     ((void (*)(__int64*, __int64*))GameData_1fd3de0[(unsigned int)v58_.v61])(
         &v56_.v56, &v58_.v58);

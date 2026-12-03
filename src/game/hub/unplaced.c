@@ -8181,7 +8181,8 @@ __attribute__((swiftcall)) void game_hub_dfbc80(PSEUDO_X8 x8_, __int64 a1,
   v50_.v50 = 0;
   v47_.v47 = v6;
   v47_.v49 = 1;
-  HandlePtr_cb3600_alt1(&v50_.v50, (__int64)&v47_.v47, (__int64)&v50_.v50, 1u);
+  HandlePtr_cb3600_alt1(&v50_.v50, (__int64)&v47_.v47, (__int64)&v47_.v47 + 32,
+                        1u);
   if (v47_.v49 != -1) {
     ((void (*)(char*, __int64*))GameData_1fe1bd0[(unsigned int)v47_.v49])(
         &v53, &v47_.v47);

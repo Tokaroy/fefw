@@ -278,7 +278,8 @@ void Locator_df7860(_QWORD* a1, unsigned __int8* a2, __int64* a3)
   v58_.v58 = 0;
   v54_.v54 = v5;
   v54_.v57 = 1;
-  HandlePtr_cb3600_alt1(&v58_.v58, (__int64)&v54_.v54, (__int64)&v58_.v58, 1u);
+  HandlePtr_cb3600_alt1(&v58_.v58, (__int64)&v54_.v54, (__int64)&v54_.v54 + 32,
+                        1u);
   if (v54_.v57 != -1) {
     ((void (*)(__int64*, __int64*))GameData_1fe1aa8[(unsigned int)v54_.v57])(
         &v52_.v52, &v54_.v54);
