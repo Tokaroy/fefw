@@ -200,7 +200,11 @@ class Picture : public Pane {
 public:
   ~Picture() override;
 
-  void SetColor(uint32_t color);
+  void SetColor(uint32_t color) {
+    if (Material* material = GetMaterial(0)) {
+      material->SetColor(color);
+    }
+  }
 };
 
 class Alignment : public Pane {
