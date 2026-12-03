@@ -7005,6 +7005,7 @@ ff600,3424,verified,src/nvidia/unplaced_21.c,nvidia_ff600
 1df3d0,148,verified,src/nvidia/unnamed/c003_3.c,CudaDriverHr_1df3d0
 1df5c0,208,verified,src/nvidia/unnamed/c003_3.c,CudaDriverHr_1df5c0
 1df6a0,20,verified,src/nvidia/unnamed/w000_1.c,CudaDriverHr_1df6a0
+1df6c0,460,verified,src/nvidia/unnamed/w000_1.c,CudaDriverHr_1df6c0
 1df890,300,verified,src/nvidia/cuda_driver_unplaced_9.c,cuda_driver_1df890
 1df9c0,208,verified,src/nvidia/unnamed/c003_3.c,CudaDriverHr_1df9c0
 1dfae0,136,verified,src/nvidia/unnamed/c003_3.c,CudaDriverHr_1dfae0

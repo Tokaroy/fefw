@@ -8032,7 +8032,8 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 276c70,48,verified,src/nn/atk/sound3_d_actor.c,Sound3DActor_DeletingDestructor
 276ca0,52,verified,src/game/game_trivial_sized_deletes.cpp,_Z15GameStub_276ca0m
 276ce0,720,verified,src/nn/atk/sound3_d_actor.c,Sound3DActor_276ce0
-276fd0,388,verified,src/nn/atk/sound3_d_actor.c,Sound3DActor_Unknown5
+276fd0,16,verified,src/nn/atk/sound3_d_actor.c,Sound3DActor_Unknown5
+276fe0,384,verified,src/nn/atk/sound3_d_actor.c,Sound3DActor_276fe0
 277160,48,verified,src/nn/atk/sound3_d_actor.c,Sound3DActor_277160
 277190,20,verified,src/snd/target/sound3_d_actor_nx.c,Sound3DActorNx_277190
 2771b0,20,verified,src/snd/target/sound3_d_actor_nx.c,Sound3DActorNx_2771b0
@@ -9215,6 +9216,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 2a8340,108,verified,src/game/unnamed/b002_0.c,GameHr_2a8340
 2a83b0,32,verified,src/game/unnamed/b002_0.c,GameHr_2a83b0
 2a83d0,692,verified,src/game/unnamed/b002_0.c,GameHr_2a83d0
+2a86a0,332,verified,src/game/unnamed/b002_0.c,GameHr_2a86a0
 2a8ae0,8,verified,src/game/game_trivial_thunks2.cpp,_Z15GameStub_2a8ae0mm
 2a8b00,116,verified,src/game/unnamed/b002_0.c,GameHr_2a8b00
 2a8b80,1468,verified,src/game/unnamed/f000_0.c,GameHr_2a8b80
@@ -16065,6 +16067,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 58a150,1864,verified,src/nn/ui2d/unplaced_7.c,nn_ui2d_58a150
 58a8a0,460,verified,src/nn/ui2d/material.c,Material_58a8a0
 58aa70,504,verified,src/game/unnamed/b003_0.c,GameHr_58aa70
+58ac80,1296,verified,src/game/unnamed/b003_0.c,GameHr_58ac80
 58b2b0,744,disputed,src/nn/ui2d/unplaced_5.c,nn_ui2d_58b2b0
 58b5a0,408,verified,src/nn/ui2d/unplaced_6.c,nn_ui2d_58b5a0
 58b740,1624,verified,src/nn/ui2d/unplaced_4.c,nn_ui2d_58b740
@@ -76903,6 +76906,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 17583e0,116,verified,src/game/telop/anonymous/individual_menu_item.c,IndividualMenuItem_Unknown75
 1758480,656,verified,src/game/telop/anonymous/individual_menu_item.c,IndividualMenuItem_1758480
 1758970,356,verified,src/game/telop/unplaced_5.c,game_telop_1758970
+1758ae0,1260,verified,src/game/telop/anonymous/rest_menu_item.c,game_telop_anonymous_1758ae0
 1759140,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x1759140
 1759190,12,verified,src/game/telop/list_result_menu_base.cpp,_ZN4game5telop18RestListResultMenu9Unknown33Ev
 17591a0,8,verified,src/game/telop/list_result_menu_base.cpp,_ZN4game5telop18RestListResultMenu10Unknown139Ev

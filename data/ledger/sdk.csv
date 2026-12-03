@@ -4340,6 +4340,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 1327a0,96,verified,src/nn/htc/htc_api.cpp,_ZN2nn3htc13GetBridgeDhcpEPiPb
 132800,80,verified,src/nn/htc/htc_api.cpp,_ZN2nn3htc13SetBridgeDhcpEb
 132850,104,verified,src/nn/htc/htc_api.cpp,_ZN2nn3htc23GetBridgeProgramVersionEPiPjm
+1328c0,24,verified,src/nn/htc/htc_api.cpp,_GLOBAL__sub_I_htc_api.cpp
 1328e0,444,verified,src/nn/htc/htc_target_environment_variable.cpp,_ZN2nn3htc34GetTargetEnvironmentVariableLengthEPmPKc
 132aa0,184,verified,src/nn/htc/htc_target_environment_variable_impl.c,htc_target_environment_variable_132aa0
 132b80,472,verified,src/nn/htc/htc_target_environment_variable.cpp,_ZN2nn3htc28GetTargetEnvironmentVariableEPmPcmPKc
