@@ -1627,7 +1627,7 @@ void GameHr_55cc20(__int64 a1, __int64 a2, char a3, __int64 a4, char a5)
   if (*(_QWORD*)a2 != 0) {
     v10 = *(int**)(a1 + 176);
     v11 =
-        (*((_QWORD*)v10 + 4) + 2 * v9 * (__int64)v8 - 1) & -*((_QWORD*)v10 + 4);
+        (*((_QWORD*)v10 + 4) + 2 * (__int64)v9 * v8 - 1) & -*((_QWORD*)v10 + 4);
     v12 = *v10;
     if ((*v10 & 1) == 0) {
       v13 = *((_QWORD*)v10 + 8);
