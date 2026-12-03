@@ -50787,6 +50787,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1085140,440,verified,src/game/unnamed/e006_0.c,GameHr_1085140
 1085300,368,verified,src/game/character/unplaced.c,game_character_1085300
 1085470,1088,verified,src/game/character/unplaced.c,game_character_1085470
+1085a10,600,verified,src/game/character/unplaced.c,game_character_1085a10
 1085da0,532,verified,src/game/character/unplaced_7.c,game_character_1085da0
 1086020,120,verified,src/game/unnamed/e006_0.c,GameHr_1086020
 10860b0,12,verified,src/game/game_trivial.cpp,_Z16GameStub_10860b0v
@@ -51195,6 +51196,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 109d740,444,verified,src/game/unnamed/e006_2.c,GameHr_109d740
 109d900,344,verified,src/game/unnamed/e006_2.c,GameHr_109d900
 109da60,1136,verified,src/game/unplaced_21.c,game_109da60
+109ded0,524,verified,src/game/unplaced_21.c,game_109ded0
 109e190,436,verified,src/game/unplaced_23.c,game_109e190
 109e470,1540,verified,src/game/unplaced_11.c,game_109e470
 109ea80,468,verified,src/game/unplaced_16.c,game_109ea80
@@ -53086,6 +53088,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1116430,8,verified,src/game/game_trivial.cpp,_Z16GameStub_1116430v
 1116440,12,verified,src/game/game_trivial.cpp,_Z16GameStub_1116440v
 1116460,2116,verified,src/game/character/unplaced_4.c,game_character_1116460
+1117fb0,548,verified,src/game/character/unplaced_4.c,game_character_1117fb0
 11182e0,1048,verified,src/game/character/unplaced_5.c,game_character_11182e0
 1118720,392,verified,src/game/unnamed/b016_1.c,GameHr_1118720
 11188c0,3976,verified,src/game/unnamed/b028_0.c,GameHr_11188c0
