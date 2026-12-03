@@ -1676,9 +1676,8 @@ __int64* llvm_libcxx_21_libcxx_include___vector_bd49d0(__int64* result)
                                   PSEUDO_REGISTER(__n128, "v3", "=w")),
                   v76 = COERCE_AS(__typeof__(v76),
                                   PSEUDO_REGISTER(__n128, "v1", "=w"));
-                  v59 =
-                      (float)-(float)(v85 * v84) /
-                      (float)-(float)(v85 - (float)(v83 * (float)(v85 - v84)));
+                  v59 = (float)-(float)(v85 * v84) /
+                        (float)((float)(v83 * (float)(v85 - v84)) - v85);
                 }
                 v86 = (float)(v59 - v61) / (float)(v62 - v61);
                 v87 = v59 - v63;
