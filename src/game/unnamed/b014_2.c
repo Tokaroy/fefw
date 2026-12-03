@@ -1,6 +1,8 @@
 #include "decomp/pseudo_helpers.h"
 
 #pragma GCC visibility push(hidden)
+__int64 GameRoutine_1661960(__int64, unsigned int);
+void GameRoutine_1720da0(__int64);
 
 extern _UNKNOWN GameData_1a8667d;
 extern _UNKNOWN GameData_1a8a489;
@@ -3830,6 +3832,16 @@ void GameHr_1033840(__int64 a1)
     }
     nn_mem_StandardAllocator_Free(*(_QWORD*)fw_memory_g_heap_manager_ptr + v8,
                                   v11_.v13);
+  }
+}
+
+void GameHr_f8aa30(__int64 a1)
+{
+  if (*(_DWORD*)(a1 + 196) == 1) {
+    GameRoutine_1661960(a1, *(unsigned __int8*)(a1 + 192));
+  }
+  else {
+    GameRoutine_1720da0(a1);
   }
 }
 

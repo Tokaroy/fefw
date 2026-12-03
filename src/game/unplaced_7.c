@@ -4,6 +4,15 @@
 #include "decomp/pseudo_float.h"
 
 #pragma GCC visibility push(hidden)
+extern __int64 GameData_212bf68;
+__attribute__((swiftcall)) void GameRoutine_1950ce0(PSEUDO_X8, __int64, __int64,
+                                                    unsigned int);
+__int64 GameRoutine_1a09c50(__int64);
+unsigned __int64 GameRoutine_1a09c70(const char*);
+void GameRoutine_1a0a4e0(__int64, __int64);
+__int64 GameRoutine_1a0b940(__int64, __int64, unsigned __int64);
+void __attribute__((noreturn)) GameRoutine_60a1d0();
+__int64 GameRoutine_651b90(__int64, __int64, __int64, unsigned int);
 
 extern __int64 (*GameData_210fe18[])();
 _QWORD* AIThink_121a1c0(_QWORD*);
@@ -14030,6 +14039,109 @@ __attribute__((swiftcall)) void game_16073d0(PSEUDO_X8 x8_, __int64* a1,
   {
     result;
     return;
+  }
+}
+
+void game_13d2a60(__int64 a1, __int64* a2)
+{
+  __int64 v2;
+  __int64 v3;
+  __int64 v4;
+  __int64* v5;
+  char* v6;
+  unsigned __int64 v7;
+  unsigned __int64 v8;
+  char* v9;
+  __int64 v10;
+  __int64 v11;
+  __int64 v12;
+  __int64 v13;
+  __int64 v14;
+  struct {
+    _QWORD v15[2];
+    char* v16;
+  } v15_;
+  struct {
+    __int64 v17;
+    __int64 v18;
+  } v17_;
+  struct {
+    __int64 v19;
+    __int64 v20;
+  } v19_;
+
+  v2 = *a2;
+  game_13d2c60((void*)(&v19_.v19),
+               (unsigned __int16*)(*(_QWORD*)(a1 + 8) + 56LL));
+  v3 = v19_.v19;
+  v4 = v19_.v20;
+  v5 = (__int64*)GameData_212bf68;
+  if (v19_.v19 != v19_.v20) {
+    while (1) {
+      v6 = *(const char**)(*(_QWORD*)v3 + 8LL);
+      v7 = GameRoutine_1a09c70(v6);
+      if (v7 >= 0xFFFFFFFFFFFFFFF7LL) {
+        GameRoutine_60a1d0();
+      }
+      v8 = v7;
+      if (v7 >= 0x17) {
+        if ((v7 | 7) == 0x17) {
+          v10 = 26;
+        }
+        else {
+          v10 = (v7 | 7) + 1;
+        }
+        v9 = (char*)GameRoutine_651b90(*v5, v10, 16, 0);
+        v15_.v15[1] = v8;
+        v15_.v16 = v9;
+        v15_.v15[0] = v10 | 1;
+      }
+      else {
+        v9 = (char*)v15_.v15 + 1;
+        LOBYTE(v15_.v15[0]) = 2 * v7;
+        if (v7 == 0) {
+          goto LABEL_13;
+        }
+      }
+      GameRoutine_1a0b940((__int64)v9, (__int64)v6, v8);
+    LABEL_13:
+      v9[v8] = 0;
+      GameRoutine_1950ce0((void*)(&v17_.v17), (__int64)v15_.v15, v2, 2u);
+      v11 = v17_.v18;
+      if (v17_.v18 != 0 &&
+          atomic_fetch_add((atomic_ullong* volatile)(v17_.v18 + 8),
+                           0xFFFFFFFFFFFFFFFFLL) == 0) {
+        (*(void (**)(__int64))(*(_QWORD*)v11 + 16LL))(v11);
+        GameRoutine_1a09c50(v11);
+        if ((v15_.v15[0] & 1) != 0) {
+        LABEL_16:
+          if (v15_.v16 != nullptr) {
+            v12 = 128;
+            if (*(_QWORD*)(*v5 + 200) == 0) {
+              v12 = 56;
+            }
+            GameRoutine_1a0a4e0(*v5 + v12, (__int64)v15_.v16);
+          }
+        }
+      }
+      else if ((v15_.v15[0] & 1) != 0) {
+        goto LABEL_16;
+      }
+      v3 += 8;
+      if (v3 == v4) {
+        v3 = v19_.v19;
+        break;
+      }
+    }
+  }
+  if (v3 != 0) {
+    v13 = *v5;
+    v19_.v20 = v3;
+    v14 = 128;
+    if (*(_QWORD*)(v13 + 200) == 0) {
+      v14 = 56;
+    }
+    GameRoutine_1a0a4e0(v13 + v14, v3);
   }
 }
 
