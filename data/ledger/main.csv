@@ -62396,7 +62396,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 13ff850,304,verified,src/game/unnamed/b018_1.c,GameHr_13ff850
 13ffb80,432,verified,src/game/facility/scene_character.c,SceneCharacter_13ffb80
 13ffd30,304,verified,src/game/facility/scene_character.c,SceneCharacter_13ffd30
-1400060,1736,verified,src/game/facility/scene_character_look_at.c,SceneCharacterLookAt_1400060
+1400060,1756,verified,src/game/facility/scene_character_look_at.c,SceneCharacterLookAt_1400060
 1400780,500,verified,src/game/facility/scene_character_look_at.c,game_facility_SceneCharacterLookAt_ReserveResetOnRelocate
 14009a0,192,verified,src/game/facility/scene_character.c,SceneCharacter_14009a0
 1400a90,256,verified,src/game/facility/scene_character.c,SceneCharacter_1400a90
@@ -67550,6 +67550,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1592d60,312,verified,src/game/unnamed/b020_2.c,GameHr_1592d60
 1592ea0,176,verified,src/game/unnamed/b020_1.c,GameHr_1592ea0
 1592f50,344,verified,src/game/unnamed/b020_2.c,GameHr_1592f50
+15930b0,1924,verified,src/game/unnamed/b020_2.c,GameHr_15930b0
 1593850,332,verified,src/game/unnamed/b020_2.c,GameHr_1593850
 15939a0,316,verified,src/game/unnamed/b020_1.c,GameHr_15939a0
 1593b00,336,verified,src/game/unnamed/b020_2.c,GameHr_1593b00
@@ -84095,7 +84096,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 18b64c0,164,verified,src/ui/game/controls.cpp,_ZN2ui14ILayoutControl12CreateHelperIN4game6gameui7control18BattleInfoRelianceEED0Ev
 18b6570,132,verified,src/ui/game/controls.cpp,_ZThn72_N2ui14ILayoutControl12CreateHelperIN4game6gameui7control18BattleInfoRelianceEED1Ev
 18b6600,164,verified,src/ui/game/controls.cpp,_ZThn72_N2ui14ILayoutControl12CreateHelperIN4game6gameui7control18BattleInfoRelianceEED0Ev
-18b66c0,1000,verified,src/game/gameui/control/battle_info_skill_list.c,BattleInfoSkillList_18b66c0
+18b66c0,1056,verified,src/game/gameui/control/battle_info_skill_list.c,BattleInfoSkillList_18b66c0
 18b6b40,252,verified,src/game/unnamed/b025_1.c,GameHr_18b6b40
 18b6c40,180,verified,src/ui/game/controls.cpp,_ZN4game6gameui7control19BattleInfoSkillListD2Ev
 18b6d00,216,verified,src/ui/game/controls.cpp,_ZN4game6gameui7control19BattleInfoSkillListD0Ev
