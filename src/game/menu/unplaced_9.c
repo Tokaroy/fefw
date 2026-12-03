@@ -120,6 +120,7 @@ void game_menu_16a7080()
     unsigned __int8 v69;
     char gap587_[48];
     char v70;
+    char tail_[52];
   } v67_;
 
   v23_.v23 = game_util_Format("%s/%s", "000", "Auto");
