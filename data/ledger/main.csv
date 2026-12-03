@@ -20632,7 +20632,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 7570a0,860,verified,src/game/unnamed/b005_1.c,GameHr_7570a0
 757430,344,verified,src/game/map/map_util.c,MapUtil_757430
 757590,308,verified,src/game/map/map_util.c,MapUtil_757590
-7576e0,1924,verified,src/game/map/map_util.c,MapUtil_7576e0
+7576e0,1932,verified,src/game/map/map_util.c,MapUtil_7576e0
 757ed0,116,verified,src/game/unnamed/e001_1.c,GameHr_757ed0
 757f60,760,disputed,src/game/unnamed/r001_1.c,GameHr_757f60
 758410,752,verified,src/game/map/unplaced.c,game_map_758410
@@ -70651,7 +70651,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1635600,436,verified,src/game/hub/anonymous/proc_hub_ui.c,ProcHubUI_Destructor
 16357f0,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x16357f0
 1635840,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
-1635860,364,verified,src/game/unnamed/b021_1.c,GameHr_1635860
+1635860,452,verified,src/game/unnamed/b021_1.c,GameHr_1635860
 1635a80,488,verified,src/game/unnamed/b021_1.c,GameHr_1635a80
 1635cc0,1228,verified,src/game/hub/anonymous/proc_hub_ui.c,ProcHubUI_1635cc0
 1636200,2856,verified,src/game/unplaced_17.c,game_1636200

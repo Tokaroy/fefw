@@ -3450,7 +3450,8 @@ LABEL_103:
     while (1) {
       do {
         v59 = v58;
-        ((void (*)(void))Unit_6cf460)();
+        Unit_6cf460(v57);
+        v57 = v59;
         v58 = *(_QWORD*)(v59 + 432);
       } while (v58 != 0);
       v60 = *(_QWORD*)(v59 + 440);

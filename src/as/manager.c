@@ -2669,6 +2669,7 @@ void Manager_d9a760(__int64 a1)
   struct {
     unsigned __int8* v29;
     unsigned __int8* v30;
+    __int64 cap_;
   } v29_;
 
   v2 = X8CALL_X0(__int64, GameRoutine_d99f80((void*)(&v29_.v29), a1));
@@ -2831,6 +2832,7 @@ void Manager_d9a9c0(__int64 a1)
   struct {
     unsigned __int8* v29;
     unsigned __int8* v30;
+    __int64 cap_;
   } v29_;
 
   v2 = X8CALL_X0(__int64, GameRoutine_d99f80((void*)(&v29_.v29), a1));
@@ -2993,6 +2995,7 @@ void Manager_d9ac20(__int64 a1)
   struct {
     unsigned __int8* v29;
     unsigned __int8* v30;
+    __int64 cap_;
   } v29_;
 
   v2 = X8CALL_X0(__int64, GameRoutine_d99f80((void*)(&v29_.v29), a1));

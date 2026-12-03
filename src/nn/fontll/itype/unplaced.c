@@ -1374,7 +1374,7 @@ __int64 fs__realloc(__int64 a1, __int64 a2, int a3)
     return fs__malloc_plt(a1, a3);
   }
   if (a3 == 0) {
-    ((void (*)(void))fs__free_plt)();
+    fs__free_plt(a1, a2);
     return 0;
   }
   v4 = (unsigned int*)(a2 - 8);

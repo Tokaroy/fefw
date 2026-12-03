@@ -865,7 +865,7 @@ __int64 CudaDriverHr_dc9a0(__int64 a1)
     CudaDriverRoutine_1a26c0(*i);
     CudaDriverRoutine_1a2910(*i);
     if ((_QWORD*)i[1] == i + 2) {
-      ((void (*)(void))CudaDriverRoutine_107f60)();
+      CudaDriverRoutine_107f60(i[1]);
       v4 = i[4];
       if (v4 == 0) {
         goto LABEL_5;

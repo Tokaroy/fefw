@@ -5161,7 +5161,7 @@ __int64 GameHr_1627ea0(__int64 a1, __int64 a2, int a3)
   __int64 v9;
 
   *(_DWORD*)(a1 + 528) = a3;
-  ((void (*)(void))GameRoutine_155c910)();
+  GameRoutine_155c910(a1, a2);
   v6 = GameData_206d3e8[a3];
   v7 = GameRoutine_7a7dc0("GaugeSize_%s", v6);
   GameRoutine_155cda0(a1, "GaugeSize", v7);
@@ -6593,7 +6593,7 @@ __int64 GameHr_1635860(__int64 result, __int64* a2, unsigned __int64 a3,
       if ((__int64)a3 <= a5) {
         v20 = (_QWORD*)result;
         v22 = a4;
-        ((void (*)(void))GameRoutine_1635a80)();
+        GameRoutine_1635a80((_QWORD)v20, (_QWORD)&v20[v14], v14, (_QWORD)v22);
         v23 = &v22[v14];
         result = GameRoutine_1635a80(&v20[v14], a2, v16, v23);
         v24 = &v22[a3];

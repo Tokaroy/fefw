@@ -10458,7 +10458,7 @@ __int64 GameHr_724680()
       }
     }
     v4 = result;
-    ((void (*)(void))GameRoutine_8194d0)();
+    GameRoutine_8194d0(result);
     result = GameRoutine_1919fb0(v4, 1);
     if (v1 != 0) {
       do {

@@ -3059,7 +3059,7 @@ __int64 GameHr_dff2a0(_QWORD* a1, _DWORD* a2)
   __int64 v9;
   __int64 v10;
 
-  ((void (*)(void))GameRoutine_dff3e0)();
+  GameRoutine_dff3e0((_QWORD)a1);
   if (*a2 != 1) {
     GameRoutine_e095a0(a1[1]);
     if ((unsigned int)(*a2 - 3) <= 1) {

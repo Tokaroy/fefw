@@ -1051,7 +1051,7 @@ void game_templates_668d80()
     *(_QWORD*)v105 = v106 + 2;
     *(_QWORD*)(v105 + 8) = 0;
     *(_DWORD*)(v105 + 64) = 1065353216;
-    ((void (*)(void))GameRoutine_89b540)();
+    GameRoutine_89b540(v105);
     v101[2] = (__int64*)v105;
     v107 = GameData_212d808[0] + 17;
     *v101 = GameData_212d808[0] + 2;

@@ -8868,7 +8868,7 @@ LABEL_21:
 
 __int64 GameHr_a908c0(__int64 a1, __int64 a2)
 {
-  ((void (*)(void))GameRoutine_a909a0)();
+  GameRoutine_a909a0(a1, a2);
   GameRoutine_a909a0(a1 + 96, a2 + 96);
   GameRoutine_a909a0(a1 + 192, a2 + 192);
   GameRoutine_a909a0(a1 + 288, a2 + 288);

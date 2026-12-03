@@ -28,7 +28,7 @@ __int64 silk_InitDecoder(__int64 a1)
 {
   __int64 result;
 
-  ((void (*)(void))opus_silk_55ea0)();
+  opus_silk_55ea0(a1);
   result = opus_silk_55ea0(a1 + 4288);
   *(_QWORD*)(a1 + 8576) = 0;
   *(_DWORD*)(a1 + 8584) = 0;
@@ -160,7 +160,7 @@ __int64 silk_Decode(_DWORD* a1, int* a2, unsigned int a3, int a4, __int64* a5,
     __int64 v128;
   } v126_;
   _QWORD v129[2];
-  char* v130 = (char*)&v114_.v114;
+  char* v130;
 
   LODWORD(v8) = a2[1];
   v114_.v121 = a8;
@@ -504,7 +504,7 @@ LABEL_76:
   LODWORD(v114_.v117) = v57 * v55;
   if ((int)v114_.v118 >= v57 * v55) {
     v59 = 2LL * (int)((unsigned int)(v56 + 2) * (unsigned int)v52);
-    v130 -= (v59 + 15) & 0xFFFFFFFFFFFFFFF0LL;
+    v130 = (char*)__builtin_alloca((v59 + 15) & 0xFFFFFFFFFFFFFFF0LL);
     v58 = v130;
     memset_plt(v58, 0, v59);
   }
@@ -618,7 +618,7 @@ LABEL_122:
   else {
     v78 = 0;
   }
-  v130 -= (v78 + 15) & 0xFFFFFFFFFFFFFFF0LL;
+  v130 = (char*)__builtin_alloca((v78 + 15) & 0xFFFFFFFFFFFFFFF0LL);
   if (v77 == 2) {
     v79 = v130;
   }
@@ -630,7 +630,7 @@ LABEL_122:
   if ((int)v114_.v118 < (int)v114_.v117) {
     v81 = *(int*)(v13 + 2328);
     v82 = 2LL * (int)((unsigned int)(v81 + 2) * (unsigned int)v80);
-    v83 = (_DWORD*)(v130 - ((v82 + 15) & 0xFFFFFFFFFFFFFFF0LL));
+    v83 = (_DWORD*)__builtin_alloca((v82 + 15) & 0xFFFFFFFFFFFFFFF0LL);
     memcpy_plt(v83, v114_.v120, v82);
     v114_.v123 = v83;
     v126_.v127 = v83;

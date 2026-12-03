@@ -8187,7 +8187,8 @@ void game_fbd7a0(__int64 a1)
 
   v2 = (__int64*)GameData_212dbf0[0];
   if (*(int*)(*(_QWORD*)GameData_212dbf0[0] + 16LL) <= 0) {
-    ((void (*)(void))GameRoutine_efa7e0)();
+    ((void (*)(__int64, __int64))GameRoutine_efa7e0)(
+        *(_QWORD*)GameData_212dbf0[0], 0x100000000LL);
   }
   v3 = *(unsigned int*)(a1 + 152);
   if ((unsigned int)v3 > 3) {

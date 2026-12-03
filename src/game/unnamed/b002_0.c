@@ -2340,7 +2340,7 @@ __int64 GameHr_2a7400(__int64 a1, __int64 a2)
 {
   __int64 result;
 
-  ((void (*)(void))GameRoutine_2abde0)();
+  GameRoutine_2abde0(a1);
   result = GameRoutine_2abde0(a1 + 96);
   *(_DWORD*)(a1 + 196) = 0;
   *(_QWORD*)(a1 + 200) = 0;

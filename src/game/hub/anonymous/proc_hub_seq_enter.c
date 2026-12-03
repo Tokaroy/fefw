@@ -2979,7 +2979,8 @@ game_hub_anonymous_ProcHubSeqEnter_RunLocalWarp_closure_Invoke(int32x2_t* a1)
   v2 = GameData_212dbb8[0];
   Manager_d54c90_alt1(*(_QWORD*)GameData_212dbb8[0]);
   if (*(int*)(GameData_21f3d08 + 16) <= 0) {
-    ((void (*)(void))GameRoutine_efa7e0)();
+    ((void (*)(__int64, __int64))GameRoutine_efa7e0)(GameData_21f3d08,
+                                                     0x100000000LL);
   }
   game_dbdff0(*(_QWORD*)GameData_212dbf8, a1 + 4);
   HubCharacterNatives_cb9240((_QWORD*)GameData_21ec7c0);

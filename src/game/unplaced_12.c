@@ -3844,7 +3844,7 @@ __int64 game_191bd10(__int64 result, __int64 a2)
     v6 = *(char**)(a2 + 48);
     v7 = result;
     if (*(_BYTE*)(result + 1041) == 1 && *(_QWORD*)(result + 96) != 0) {
-      ((void (*)(void))GameRoutine_1ed60)();
+      ((void (*)(__int64))GameRoutine_1ed60)(*(_QWORD*)(v7 + 96));
     }
     if (v5 == nullptr) {
       v5 = &GameData_1a9f09e;

@@ -126,7 +126,7 @@ float32x4_t* game_cutscene_17fd220(float32x4_t** a1, float32x4_t* a2)
     }
     if (LANES128(result[1]).n128_f32[2] != v6) {
       LANES128(result[1]).n128_f32[2] = v6;
-      ((void (*)(void))GameRoutine_f8e6c0)();
+      GameRoutine_f8e6c0((_QWORD)result);
       result = *a1;
     }
     if (LANES128(*(a2)).n128_u8[4] != 1) {
@@ -139,7 +139,7 @@ float32x4_t* game_cutscene_17fd220(float32x4_t** a1, float32x4_t* a2)
     if ((LANES128(result[1]).n128_u8[12] & 1) == 0) {
       v7 = result;
       LANES128(result[1]).n128_u8[12] = 1;
-      ((void (*)(void))GameRoutine_f8e6c0)();
+      GameRoutine_f8e6c0((_QWORD)result);
       result = v7;
     }
     v8 = a2[1];
@@ -152,7 +152,7 @@ float32x4_t* game_cutscene_17fd220(float32x4_t** a1, float32x4_t* a2)
       v10 = result[2];
       LANES128(v10).n128_u64[1] = LANES128(a2[1]).n128_u32[2];
       result[2] = v10;
-      ((void (*)(void))GameRoutine_f8e6c0)();
+      GameRoutine_f8e6c0((_QWORD)result);
     }
     v11 = *a1;
     v12 = LANES128(a2[2]).n128_f32[0];

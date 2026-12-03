@@ -85,6 +85,7 @@ void game_hub_d99d20(__int64 a1)
   struct {
     unsigned __int8* v28;
     unsigned __int8* v29;
+    __int64 cap_;
   } v28_;
 
   game_hub_d99f80((void*)((__int64*)&v28_.v28), (__int64)a1);

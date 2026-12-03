@@ -196,7 +196,8 @@ LABEL_25:
   }
   if ((*(_BYTE*)(v14 + 232) & 0x20) != 0) {
     if (*(int*)(*(_QWORD*)GameData_212dbf0[0] + 16LL) <= 0) {
-      ((void (*)(void))GameRoutine_efa7e0)();
+      ((void (*)(__int64, __int64))GameRoutine_efa7e0)(
+          *(_QWORD*)GameData_212dbf0[0], 0x100000000LL);
     }
     v15 = *(_QWORD*)GameData_212dc60[0];
     game_hub_d97a00_alt1(*(_QWORD*)(*(_QWORD*)GameData_212dc60[0] + 16LL),
