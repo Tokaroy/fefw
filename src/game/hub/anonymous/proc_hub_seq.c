@@ -2072,13 +2072,17 @@ __int64 game_hub_anonymous_ProcHubSeq_CreateBindZView(__int64 a1)
     int v12[4];
     _BYTE v13[32];
     _BYTE* v14;
+    char gap38_[8];
+    _BYTE v15[32];
+    _BYTE* v16;
+    char gap68_[8];
+    _BYTE v17[32];
+    _BYTE* v18;
+    char gap98_[8];
+    __int64 v19;
+    char gapa8_[24];
+    __int64* v20;
   } v12_;
-  _BYTE v15[32];
-  _BYTE* v16;
-  _BYTE v17[32];
-  _BYTE* v18;
-  __int64 v19;
-  __int64* v20;
   struct {
     _QWORD v21[4];
     _QWORD* v22;
@@ -2086,9 +2090,9 @@ __int64 game_hub_anonymous_ProcHubSeq_CreateBindZView(__int64 a1)
 
   v12_.v12[0] = 0;
   v12_.v14 = nullptr;
-  v16 = nullptr;
-  v18 = nullptr;
-  v20 = nullptr;
+  v12_.v16 = nullptr;
+  v12_.v18 = nullptr;
+  v12_.v20 = nullptr;
   v2 = *(_DWORD*)(*(_QWORD*)GameData_212dbb8[0] + 136LL);
   if (v2 != 0) {
     if (v2 != 1) {
@@ -2118,7 +2122,7 @@ LABEL_11:
   v21_.v22 = v21_.v21;
   v21_.v21[0] = GameData_1fde050;
   v21_.v21[1] = a1;
-  GameRoutine_654050(v21_.v21, v15);
+  GameRoutine_654050(v21_.v21, v12_.v15);
   if (v21_.v22 == v21_.v21) {
     v5 = 32;
   }
@@ -2133,7 +2137,7 @@ LABEL_16:
   v21_.v22 = v21_.v21;
   v21_.v21[0] = GameData_1fde0d0;
   v21_.v21[1] = a1;
-  GameRoutine_654050(v21_.v21, v17);
+  GameRoutine_654050(v21_.v21, v12_.v17);
   if (v21_.v22 == v21_.v21) {
     v6 = 32;
   }
@@ -2147,38 +2151,38 @@ LABEL_16:
 LABEL_21:
   GameRoutine_d55fd0((_DWORD*)GameData_212ec40[0], (__int64)v12_.v12);
   GameRoutine_d56220(a1);
-  if (v20 == &v19) {
+  if (v12_.v20 == &v12_.v19) {
     v7 = 32;
   }
   else {
-    if (v20 == nullptr) {
+    if (v12_.v20 == nullptr) {
       goto LABEL_26;
     }
     v7 = 40;
   }
-  (*(void (**)(__int64*))(*v20 + v7))(v20);
+  (*(void (**)(__int64*))(*v12_.v20 + v7))(v12_.v20);
 LABEL_26:
-  if (v18 == v17) {
+  if (v12_.v18 == v12_.v17) {
     v8 = 32;
   }
   else {
-    if (v18 == nullptr) {
+    if (v12_.v18 == nullptr) {
       goto LABEL_31;
     }
     v8 = 40;
   }
-  (*(void (**)(_BYTE*))(*(_QWORD*)v18 + v8))(v18);
+  (*(void (**)(_BYTE*))(*(_QWORD*)v12_.v18 + v8))(v12_.v18);
 LABEL_31:
-  if (v16 == v15) {
+  if (v12_.v16 == v12_.v15) {
     v9 = 32;
   }
   else {
-    if (v16 == nullptr) {
+    if (v12_.v16 == nullptr) {
       goto LABEL_36;
     }
     v9 = 40;
   }
-  (*(void (**)(_BYTE*))(*(_QWORD*)v16 + v9))(v16);
+  (*(void (**)(_BYTE*))(*(_QWORD*)v12_.v16 + v9))(v12_.v16);
 LABEL_36:
   result = (__int64)v12_.v14;
   if (v12_.v14 == v12_.v13) {

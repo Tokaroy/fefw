@@ -43,8 +43,8 @@ void MassMeshData_f45440(__int64 a1, _QWORD* a2, __int64 a3);
 __int64* MassMeshData_f45860(__int64** a1, unsigned __int64* a2, _QWORD** a3);
 __attribute__((swiftcall)) void GameRoutine_f0ea80(PSEUDO_X8, __int64 result);
 __attribute__((swiftcall)) void GameRoutine_f30a90(PSEUDO_X8, float32x4_t*);
-__attribute__((swiftcall)) void GameRoutine_fcb470(PSEUDO_X8, _QWORD, _QWORD,
-                                                   _QWORD, _QWORD);
+__attribute__((swiftcall)) void MapDrawConst_fcb470(PSEUDO_X8, __int64, int,
+                                                    int, int);
 __int64 CharacterController_d42d20(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_f155c0(_QWORD);
 __int64 GameRoutine_fcabb0(__int64, __int64, int, char, char, __int64, __int64);
@@ -403,7 +403,7 @@ __int64 MassMeshData_f445e0(__int64 a1, int a2, unsigned int a3,
     v46 = COERCE_AS(float32x4_t, GameData_21a5590);
     v47 = COERCE_AS(float32x4_t, GameData_21a55a0);
     v48 = COERCE_AS(float32x4_t, GameData_21a55b0);
-    GameRoutine_fcb470((void*)(v51), a1, a3, a4, 1);
+    MapDrawConst_fcb470((void*)(v51), a1, a3, a4, 1);
     GameRoutine_f30a90((void*)(v49_.v49), v51);
     v54.val[1] = v49_.v50;
     LANES128(v54.val[1]).n128_u32[3] = 0;

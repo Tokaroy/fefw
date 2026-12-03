@@ -46801,7 +46801,7 @@ f43b70,8,verified,src/game/cmdbtl/camera_cut.cpp,_ZNK4game6cmdbtl29CmdBtlCameraC
 f43b80,360,verified,src/game/map/mass_mesh_data.c,MassMeshData_Destructor
 f43d00,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xf43d00
 f43d50,1744,verified,src/memory/unplaced_5.c,memory_f43d50
-f44420,412,verified,src/game/map/mass_mesh_data.c,MassMeshData_Unknown4
+f44420,412,disputed,src/game/map/mass_mesh_data.c,MassMeshData_Unknown4
 f445e0,952,verified,src/game/map/mass_mesh_data.c,MassMeshData_f445e0
 f449c0,668,verified,src/game/map/mass_mesh_data.c,MassMeshData_f449c0
 f44c80,544,verified,src/game/map/mass_mesh_data.c,MassMeshData_f44c80
@@ -48659,6 +48659,7 @@ fcabb0,256,verified,src/game/unnamed/b014_0.c,GameHr_fcabb0
 fcacb0,844,verified,src/game/unnamed/e005_0.c,GameHr_fcacb0
 fcb000,656,verified,src/game/unplaced_4.c,game_fcb000
 fcb290,468,verified,src/game/unplaced_4.c,game_fcb290
+fcb470,588,verified,src/game/map/map_draw_const.c,MapDrawConst_fcb470
 fcb6c0,1464,disputed,src/game/map/map_draw_const.c,game_map_MapDrawConst_AddCellPlaneMask
 fcbcc0,1440,verified,src/game/map/map_draw_const.c,MapDrawConst_fcbcc0
 fcc280,192,verified,src/game/map/map_draw_const.c,MapDrawConst_fcc280
@@ -51857,6 +51858,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 10d10b0,24,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::character::CharacterObservable::CharacterObservable(wld::Object&)::$_12, void (game::character::SignalRoot*)>::__clone(__base*)"
 10d10d0,4,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::character::CharacterObservable::CharacterObservable(wld::Object&)::$_12, void (game::character::SignalRoot*)>::destroy()"
 10d10e0,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::character::CharacterObservable::CharacterObservable(wld::Object&)::$_12, void (game::character::SignalRoot*)>::destroy_deallocate()"
+10d10f0,852,verified,src/game/character/character_observable.c,game_character_CharacterObservable_CharacterObservable_lambda12_Invoke
 10d1500,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::character::CharacterObservable::CharacterObservable(wld::Object&)::$_12, void (game::character::SignalRoot*)>::target(std::type_info const&)"
 10d1520,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::character::CharacterObservable::CharacterObservable(wld::Object&)::$_12, void (game::character::SignalRoot*)>::target_type()"
 10d1530,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::character::CharacterObservable::CharacterObservable(wld::Object&)::$_13, void (game::character::SignalRoot*)>::deleting destructor"
