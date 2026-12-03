@@ -28507,7 +28507,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 97d930,64,verified,src/game/anonymous/character_holder.c,CharacterHolder_Destructor
 97d970,100,verified,src/game/anonymous/character_holder.c,CharacterHolder_DeletingDestructor
 97d9e0,540,verified,src/game/unplaced_16.c,game_97d9e0
-97dc00,1232,verified,src/game/anonymous/character_holder.c,game_anonymous_97dc00
+97dc00,1256,verified,src/game/anonymous/character_holder.c,game_anonymous_97dc00
 97e140,384,verified,src/game/unplaced_25.c,game_97e140
 97e2c0,200,verified,src/game/unplaced_25.c,game_97e2c0
 97e390,468,verified,src/game/unnamed/b008_0.c,GameHr_97e390
@@ -54370,7 +54370,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1188af0,96,verified,src/game/script/unit_natives.cpp,_ZN4game6script4unit19GenerateFaceTextureEi
 1188b60,336,verified,src/game/script/unit_natives.cpp,_ZN4game6script4unit19GenerateFaceTextureERKN2as6stringE
 1188e20,488,verified,src/game/script/unplaced_15.c,game_script_1188e20
-1189020,356,verified,src/game/script/unplaced_15.c,game_script_1189020
+1189020,360,verified,src/game/script/unplaced_15.c,game_script_1189020
 1189190,572,verified,src/game/unplaced_11.c,game_1189190
 11893d0,864,verified,src/game/unnamed/b016_1.c,GameHr_11893d0
 1189740,124,verified,src/game/proc/plain_procs.cpp,_ZN12_GLOBAL__N_112MoveWaitProcD0Ev
@@ -67500,7 +67500,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1581060,1248,verified,src/game/gameui/util.c,Util_1581060
 1581550,1612,verified,src/game/gameui/util.c,Util_1581550
 1581ba0,996,verified,src/game/gameui/util.c,game_gameui_Util_SetSkillExpBonus
-1581fc0,856,verified,src/game/gameui/unplaced_12.c,game_gameui_1581fc0
+1581fc0,888,verified,src/game/gameui/unplaced_12.c,game_gameui_1581fc0
 15823b0,1948,verified,src/game/gameui/util.c,Util_15823b0
 1582b50,684,verified,src/game/gameui/util.c,Util_1582b50
 1582e00,232,verified,src/game/gameui/unplaced_4.c,game_gameui_1582e00
