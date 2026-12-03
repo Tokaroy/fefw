@@ -407,6 +407,7 @@ __int64 game_gameui_anonymous_1738620(__int64 a1, int a2, char a3)
     __int64 v27;
     char gap32_[43];
     char v28;
+    char tail_[48];
   } v26_;
 
   if ((atomic_load_explicit((atomic_uchar* volatile)&GameData_22632d8,

@@ -371,6 +371,7 @@ __int64 game_menu_16a15d0(__int64 a1)
     _QWORD* v17;
     char gap152_[19];
     char v18;
+    char tail_[48];
   } f_;
 
   f_.v13[0] = game_util_Format("%s/%s", "000", "Auto");

@@ -15,6 +15,7 @@ __int64 game_menu_anonymous_ContinueNewGameMenuItem_ACall_closure_Invoke()
     __int64 v1[7];
     char gap56_[3];
     char v2;
+    char tail_[48];
   } v1_;
   char* v3[2];
 

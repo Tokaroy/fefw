@@ -2833,6 +2833,7 @@ void game_menu_173d400()
     __int64 v6[7];
     char gap72_[3];
     char v7;
+    char tail_[48];
   } v6_;
 
   v0 = GameData_21eea48;

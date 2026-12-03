@@ -4065,6 +4065,7 @@ __int64 game_879c00(unsigned __int8 a1, unsigned __int8 a2, int a3)
   struct {
     __int64 v9[7];
     int v10;
+    char tail_[48];
   } v9_;
 
   if (a3 != 2) {
@@ -12907,6 +12908,7 @@ bool game_185a200(unsigned __int8 a1, int a2)
     __int64 v14[7];
     char gap72_[3];
     char v15;
+    char tail_[48];
   } v14_;
 
   if (a1 == 9) {
@@ -12969,6 +12971,7 @@ __int64 game_185a3a0(unsigned __int8 a1, int a2)
     __int64 v12[7];
     char gap72_[3];
     char v13;
+    char tail_[48];
   } v12_;
 
   if (a1 == 9) {
@@ -13026,6 +13029,7 @@ __int64 game_185a4f0(unsigned __int8 a1, int a2, int a3)
     __int64 v16[7];
     char gap72_[3];
     char v17;
+    char tail_[48];
   } v16_;
 
   if (a2 != 0) {

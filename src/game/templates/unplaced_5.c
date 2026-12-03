@@ -165,6 +165,7 @@ __int64 game_templates_156e270()
     __int64 v4[7];
     char gap56_[3];
     char v5;
+    char tail_[48];
   } v4_;
   char* v6[2];
 

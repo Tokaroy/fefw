@@ -1278,6 +1278,7 @@ __int64 GameHr_877930(char a1)
     __int64 v7[7];
     char gap72_[3];
     char v8;
+    char tail_[48];
   } v7_;
 
   if (a1 == 9) {

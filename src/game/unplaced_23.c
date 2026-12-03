@@ -3074,6 +3074,7 @@ void game_665510()
     unsigned __int8 v4;
     char gap41_[15];
     int v5;
+    char tail_[48];
   } v0_;
   char* v6[2];
 
