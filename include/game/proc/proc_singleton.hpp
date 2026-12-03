@@ -33,8 +33,10 @@ private:
   static T* instance_;
 };
 
+// Without used, clang drops the destructor store when a unit with internal
+// linkage never reads the instance, while the original always clears it.
 template<typename T>
-T* ProcSingleton<T>::instance_ = nullptr;
+[[gnu::used]] T* ProcSingleton<T>::instance_ = nullptr;
 
 template<typename T, typename L>
 class ProcJumpableSingleton : public ProcSingleton<T> {

@@ -45,11 +45,12 @@ protected:
   static int registered_;
 };
 
+// Used keeps the stores the original makes in units that never read these.
 template<typename T, bool B>
-T* Singleton<T, B>::instance_ = nullptr;
+[[gnu::used]] T* Singleton<T, B>::instance_ = nullptr;
 
 template<typename T, bool B>
-int Singleton<T, B>::registered_ = 0;
+[[gnu::used]] int Singleton<T, B>::registered_ = 0;
 
 #pragma GCC visibility pop
 
