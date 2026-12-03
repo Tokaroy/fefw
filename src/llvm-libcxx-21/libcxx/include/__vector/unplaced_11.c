@@ -2953,7 +2953,7 @@ void llvm_libcxx_21_libcxx_include___vector_bd5170(__int64 a1)
                   goto LABEL_11;
                 }
                 v139 = -v33;
-                v117 = v34 < (float)-v33;
+                v117 = !(v34 >= (float)-v33);
                 v140 = *(float*)GameData_212c2f0;
                 v141 = *(float*)((char*)((_UNKNOWN**)0x8LL) +
                                  (_QWORD)GameData_212c2f0);
@@ -3107,7 +3107,7 @@ void llvm_libcxx_21_libcxx_include___vector_bd5170(__int64 a1)
                   goto LABEL_11;
                 }
                 v160 = -v34;
-                v40 = v33 > (float)-v34;
+                v40 = !(v33 <= (float)-v34);
                 v161 = *(float*)GameData_212c2f0;
                 v162 = *(float*)((char*)((_UNKNOWN**)0x8LL) +
                                  (_QWORD)GameData_212c2f0);
