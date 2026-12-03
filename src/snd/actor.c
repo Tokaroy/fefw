@@ -34,7 +34,7 @@ float Listener_112af0(void);
 float Listener_112b10(_QWORD);
 float snd_FadeRandom_getValue(_QWORD);
 float snd_Fade_getValue(_QWORD);
-float snd_Param_calcVolume_126ad0(_QWORD);
+float snd_Param_calcVolume_126ad0(_QWORD, __int64*);
 long double snd_fnd_calcDistance_fec10(float, float, float, float);
 void GameRoutine_651250(void*, unsigned __int64);
 void __attribute__((noreturn)) GameRoutine_60a310(_QWORD, _QWORD, _QWORD);
@@ -55,8 +55,8 @@ float Actor_Unknown13(__int64 a1, _DWORD* a2, _DWORD* a3, float* a4, float a5);
 float Actor_Unknown133(__int64 a1, _DWORD* a2, _DWORD* a3, float* a4, float a5);
 __int64 Actor_Unknown20(__int64 a1);
 __int64 Actor_Unknown93(__int64 a1);
-void Actor_Unknown21(__int64 a1);
-void Actor_Unknown94(__int64 a1);
+void Actor_Unknown21(__int64 a1, __int64* a2);
+void Actor_Unknown94(__int64 a1, __int64* a2);
 void Actor_Unknown22(__int64 a1);
 void Actor_Unknown95(__int64 a1);
 void Actor_Unknown23(__int64 a1);
@@ -791,12 +791,12 @@ __int64 Actor_Unknown93(__int64 a1)
       a1 - 40, &v2);
 }
 
-void Actor_Unknown21(__int64 a1)
+void Actor_Unknown21(__int64 a1, __int64* a2)
 {
   float v2;
   int v3;
 
-  v2 = snd_Param_calcVolume_126ad0(a1 + 40);
+  v2 = snd_Param_calcVolume_126ad0(a1 + 40, a2);
   v3 = 0;
   if (v2 >= 0.0) {
     v3 = LODWORD(v2);
@@ -807,12 +807,12 @@ void Actor_Unknown21(__int64 a1)
   *(_DWORD*)(a1 + 5520) = v3;
 }
 
-void Actor_Unknown94(__int64 a1)
+void Actor_Unknown94(__int64 a1, __int64* a2)
 {
   float v2;
   int v3;
 
-  v2 = snd_Param_calcVolume_126ad0(a1);
+  v2 = snd_Param_calcVolume_126ad0(a1, a2);
   v3 = 0;
   if (v2 >= 0.0) {
     v3 = LODWORD(v2);

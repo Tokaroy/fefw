@@ -46,7 +46,7 @@ __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free_alt1(_QWORD) __asm__(
     "nn_mem_StandardAllocator_Free");
 __int64 nn_mem_StandardAllocator_GetAllocatableSize(_QWORD);
-__int64 nn_mem_StandardAllocator_GetSizeOf(_QWORD);
+__int64 nn_mem_StandardAllocator_GetSizeOf(_QWORD, _QWORD);
 __int64 nn_os_AcquireReadLock(_QWORD);
 __int64 nn_os_FinalizeReaderWriterLock(_QWORD);
 __int64 nn_os_GetCurrentThread(_QWORD);
@@ -558,7 +558,8 @@ __int64 fs_634280(__int64 a1)
     LABEL_55:
       v33 = *(_QWORD*)(a1 + 4616);
       if (*(_QWORD*)(*(_QWORD*)v5 + 280LL) != 0) {
-        SizeOfEPKv = nn_mem_StandardAllocator_GetSizeOf(*(_QWORD*)v5 + 56LL);
+        SizeOfEPKv = nn_mem_StandardAllocator_GetSizeOf(
+            *(_QWORD*)v5 + 56LL, *(_QWORD*)(*(_QWORD*)v5 + 280LL));
       }
       else {
         SizeOfEPKv = GameData_21667a8;
@@ -581,7 +582,8 @@ __int64 fs_634280(__int64 a1)
         v40 = (__int64*)v84[1];
         v42 = *(_QWORD*)(a1 + 4608);
         if (*(_QWORD*)(*(_QWORD*)v5 + 280LL) != 0) {
-          v43 = nn_mem_StandardAllocator_GetSizeOf(*(_QWORD*)v5 + 56LL);
+          v43 = nn_mem_StandardAllocator_GetSizeOf(
+              *(_QWORD*)v5 + 56LL, *(_QWORD*)(*(_QWORD*)v5 + 280LL));
         }
         else {
           v43 = GameData_21667a8;
@@ -640,7 +642,8 @@ __int64 fs_634280(__int64 a1)
         while (2) {
           v52 = *v51;
           if (*(_QWORD*)(*(_QWORD*)v5 + 280LL) != 0) {
-            v53 = nn_mem_StandardAllocator_GetSizeOf(*(_QWORD*)v5 + 56LL);
+            v53 = nn_mem_StandardAllocator_GetSizeOf(
+                *(_QWORD*)v5 + 56LL, *(_QWORD*)(*(_QWORD*)v5 + 280LL));
           }
           else {
             v53 = GameData_21667a8;
@@ -761,7 +764,8 @@ __int64 fs_634280(__int64 a1)
               nn_os_GetCurrentThread(ThreadCurrentPriorityEPKNS0_10ThreadTypeE);
           if (v76 != (unsigned int)nn_os_GetThreadPriority(v77)) {
             if (*(_QWORD*)(*(_QWORD*)v5 + 280LL) != 0) {
-              v78 = nn_mem_StandardAllocator_GetSizeOf(*(_QWORD*)v5 + 56LL);
+              v78 = nn_mem_StandardAllocator_GetSizeOf(
+                  *(_QWORD*)v5 + 56LL, *(_QWORD*)(*(_QWORD*)v5 + 280LL));
             }
             else {
               v78 = GameData_21667a8;

@@ -239,7 +239,7 @@ __int64* GameHr_131ec0(__int64* result, unsigned __int64 a2);
 __int64* GameHr_179600(__int64* result, unsigned __int64 a2);
 __int64 GameRoutine_1a0b950_alt1(__int64, __int64, unsigned __int64);
 void GameRoutine_651250_alt2(__int64);
-__int64 __assert_fail_alt1();
+__int64 __assert_fail_alt1(const char*, const char*, unsigned int, const char*);
 
 void GameHr_3880(_QWORD* a1)
 {
@@ -5814,7 +5814,10 @@ unsigned int GameHr_268280(__int64* a1, unsigned int a2, __int64 a3, __int64 a4)
     }
   }
   else if (v9 == 0) {
-    v62 = __assert_fail_alt1();
+    v62 = __assert_fail_alt1(
+        "m_nav",
+        "/Program/Externals/recastnavigation/Sources/DetourNavMeshQuery.cpp",
+        538, "closestPointOnPolyBoundary");
     dtFindNearestPolyQuery_Destroy_dtFindNearestPolyQuery(v62);
     GameRoutine_651250_alt2(v62);
     return 0x80000008;

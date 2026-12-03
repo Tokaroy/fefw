@@ -423,7 +423,7 @@ __attribute__((swiftcall)) void Manager_629620_alt1(PSEUDO_X8, __int64 result,
                                                     _BYTE*);
 __attribute__((swiftcall)) void Manager_6297a0_alt1(PSEUDO_X8, __int64 result,
                                                     _BYTE*);
-__int64 GameRoutine_1a09d30_alt2(_QWORD);
+__int64 GameRoutine_1a09d30_alt2(const void*, __int64);
 __int64 nn_mem_StandardAllocator_Free_alt1(_QWORD, _QWORD);
 __int64 nn_os_LockMutex_alt1(_QWORD);
 __int64 nn_os_UnlockMutex_alt1(_QWORD);
@@ -918,7 +918,7 @@ __int64 GameHr_627640(__int64 a1, __int64 a2)
           if (v38 != 0) {
             v39 = *v37;
             if (*v37 == v84_.v84) {
-              if ((unsigned int)GameRoutine_1a09d30_alt2(v81) != 0) {
+              if ((unsigned int)GameRoutine_1a09d30_alt2(v81, v38 + 184) != 0) {
                 goto LABEL_91;
               }
               v40 = v80;
@@ -1085,7 +1085,7 @@ __int64 GameHr_627640(__int64 a1, __int64 a2)
           goto LABEL_133;
         }
         if (v36 == nullptr && *(_BYTE*)(v44 + 56) != 0 ||
-            (unsigned int)GameRoutine_1a09d30_alt2(v36) != 0) {
+            (unsigned int)GameRoutine_1a09d30_alt2(v36, v44 + 56) != 0) {
         LABEL_91:
           v40 = v80;
           v58 = 0;

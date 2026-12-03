@@ -13,26 +13,26 @@ extern unsigned int GameData_1b37d88[29];
 unsigned int* timeline_cca0(unsigned int* result, unsigned __int64,
                             unsigned int*, __int64);
 void GameRoutine_651250(__int64);
-void __attribute__((noreturn)) GameHr_4c20();
+void __attribute__((noreturn)) GameHr_4c20(__int64);
 unsigned __int64 timeline_b600(unsigned __int8** a1);
 unsigned __int64 timeline_b6b0(unsigned __int8** a1);
 __attribute__((swiftcall)) void
 timeline_b760(PSEUDO_X8 x8_, unsigned __int8** result, unsigned int* a2);
 __attribute__((swiftcall)) void
 timeline_b830(PSEUDO_X8 x8_, unsigned __int8** result, unsigned int* a2);
-void __attribute__((noreturn)) timeline_bac8();
-void __attribute__((noreturn)) timeline_bc68();
-void __attribute__((noreturn)) timeline_c178();
+void __attribute__((noreturn)) timeline_bac8(__int64 a1);
+void __attribute__((noreturn)) timeline_bc68(__int64 a1);
+void __attribute__((noreturn)) timeline_c178(__int64 a1);
 __int64 timeline_c1a0(__int64 a1, unsigned int* a2, unsigned __int64 a3,
                       unsigned int* a4, __int64 a5);
 __attribute__((swiftcall)) void timeline_c3e0(PSEUDO_X8 x8_, _BYTE* a1,
                                               _BYTE* a2, _WORD* a3,
                                               unsigned __int64 a4);
 __int64 timeline_cb00(unsigned int* a1, unsigned __int64 a2);
-void __attribute__((noreturn)) timeline_cc78();
+void __attribute__((noreturn)) timeline_cc78(__int64 a1);
 __int64 timeline_cf00(unsigned int* a1, unsigned __int64 a2);
-void __attribute__((noreturn)) timeline_d078();
-void __attribute__((noreturn)) timeline_d218();
+void __attribute__((noreturn)) timeline_d078(__int64 a1);
+void __attribute__((noreturn)) timeline_d218(__int64 a1);
 __attribute__((swiftcall)) void
 timeline_db10(PSEUDO_X8 x8_, unsigned __int8** result, unsigned int* a2);
 
@@ -290,11 +290,11 @@ LABEL_6:
   }
 }
 
-void __attribute__((noreturn)) timeline_bac8() { GameHr_4c20(); }
+void __attribute__((noreturn)) timeline_bac8(__int64 a1) { GameHr_4c20(a1); }
 
-void __attribute__((noreturn)) timeline_bc68() { GameHr_4c20(); }
+void __attribute__((noreturn)) timeline_bc68(__int64 a1) { GameHr_4c20(a1); }
 
-void __attribute__((noreturn)) timeline_c178() { GameHr_4c20(); }
+void __attribute__((noreturn)) timeline_c178(__int64 a1) { GameHr_4c20(a1); }
 
 __int64 timeline_c1a0(__int64 a1, unsigned int* a2, unsigned __int64 a3,
                       unsigned int* a4, __int64 a5)
@@ -940,7 +940,7 @@ LABEL_18:
   return 1;
 }
 
-void __attribute__((noreturn)) timeline_cc78() { GameHr_4c20(); }
+void __attribute__((noreturn)) timeline_cc78(__int64 a1) { GameHr_4c20(a1); }
 
 __int64 timeline_cf00(unsigned int* a1, unsigned __int64 a2)
 {
@@ -1034,9 +1034,9 @@ LABEL_18:
   return 1;
 }
 
-void __attribute__((noreturn)) timeline_d078() { GameHr_4c20(); }
+void __attribute__((noreturn)) timeline_d078(__int64 a1) { GameHr_4c20(a1); }
 
-void __attribute__((noreturn)) timeline_d218() { GameHr_4c20(); }
+void __attribute__((noreturn)) timeline_d218(__int64 a1) { GameHr_4c20(a1); }
 
 __attribute__((swiftcall)) void
 

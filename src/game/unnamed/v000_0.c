@@ -34,13 +34,13 @@ __int64 GameRoutine_2b51f0(_QWORD, _QWORD);
 void __attribute__((noreturn)) GameRoutine_4c20(__int64);
 __int64 GameRoutine_d5b0(int, int, int, unsigned __int64);
 __int64 GameRoutine_f30();
-void __attribute__((noreturn)) GameHr_4c20();
-void __attribute__((noreturn)) GameHr_d5ac();
+void __attribute__((noreturn)) GameHr_4c20(__int64);
+void __attribute__((noreturn)) GameHr_d5ac(__int64 a1);
 __int64 GameHr_f20() { return GameRoutine_1a0b9a0(GameRoutine_f30); }
 
 __int64 GameHr_10c0() { return GameRoutine_1a0b9a0(GameRoutine_1050); }
 
-void __attribute__((noreturn)) GameHr_d5ac() { GameHr_4c20(); }
+void __attribute__((noreturn)) GameHr_d5ac(__int64 a1) { GameHr_4c20(a1); }
 
 // Landing pads that only terminate, the next function is not a call.
 void __attribute__((noreturn)) GameHr_d67c(__int64 a1) { GameRoutine_4c20(a1); }

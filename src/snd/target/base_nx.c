@@ -65,7 +65,7 @@ __int64 nn_mem_StandardAllocator_Initialize_1a0bd50(_QWORD, _QWORD, _QWORD,
                                                     long double);
 __int64 nn_os_DestroyThread(_QWORD);
 __int64 nn_os_LockMutex(_QWORD);
-__int64 nn_os_WaitThread(void);
+__int64 nn_os_WaitThread(_QWORD);
 __int64 strcpy(_QWORD, _QWORD);
 __int64 strlen(_QWORD);
 __int64 strstr(_QWORD, _QWORD);
@@ -774,7 +774,7 @@ __int64 BaseNX_stop(__int64 result)
     v3 = snd_g_memory_ptr[0];
     if (*(_QWORD*)(result + 4448) != 0) {
       *(_BYTE*)(result + 4440) = 1;
-      nn_os_WaitThread();
+      nn_os_WaitThread(v1[556]);
       nn_os_DestroyThread(v1[556]);
       v4 = *v3;
       v5 = v1[556];
@@ -814,7 +814,7 @@ __int64 BaseNX_stop(__int64 result)
     result = v1[559];
     if (result != 0) {
       *(_BYTE*)(v2 + 368) = 1;
-      nn_os_WaitThread();
+      nn_os_WaitThread(v1[559]);
       nn_os_DestroyThread(v1[559]);
       v13 = *v3;
       v14 = v1[559];

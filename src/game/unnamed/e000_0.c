@@ -231,7 +231,7 @@ __int64 Registration_6061a0(__int64*, __int64);
 __int64 Value_2870(__int64 result);
 __int64 Value_2a70(__int64);
 __int64 Voice_1449c0(_QWORD*, __int64, __int64, __int64, __int64);
-__int64 __cxa_begin_catch(void);
+__int64 __cxa_begin_catch(__int64);
 __int64 memset(__int64, int, unsigned __int64);
 __int64 nn_fontll_ScalableFontEngineHelper_Decode(_QWORD, _QWORD, _QWORD,
                                                   _QWORD);
@@ -245,9 +245,9 @@ __int64 nn_fontll_ScalableFontEngine_LoadFont(_QWORD, _QWORD, _QWORD, _QWORD,
 __int64 nn_fontll_ScalableFontEngine_ScalableFontEngine(_QWORD);
 __int64 nn_fontll_ScalableFontEngine_SetAutoHint(_QWORD, _QWORD);
 __int64 nn_fontll_ScalableFontEngine_SetBoldWeight(_QWORD, _QWORD);
-__int64 nn_fontll_ScalableFontEngine_SetFlags(_QWORD);
+__int64 nn_fontll_ScalableFontEngine_SetFlags(_QWORD, unsigned int);
 __int64 nn_fontll_ScalableFontEngine_SetFont(_QWORD, _QWORD);
-__int64 nn_fontll_ScalableFontEngine_SetOutlineWidth(_QWORD);
+__int64 nn_fontll_ScalableFontEngine_SetOutlineWidth(_QWORD, unsigned int);
 __int64 nn_os_LockMutex(__int64);
 __int64 nn_os_UnlockMutex(__int64);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
@@ -741,11 +741,11 @@ LABEL_65:
   return v27;
 }
 
-void __attribute__((noreturn)) GameHr_4c20()
+void __attribute__((noreturn)) GameHr_4c20(__int64 a1)
 {
   __int64 v0;
 
-  v0 = __cxa_begin_catch();
+  v0 = __cxa_begin_catch(a1);
   std_terminate(v0);
 }
 
@@ -3159,6 +3159,7 @@ __int64 GameHr_561e20(__int64 result, __int64* a2, __int64 a3, _QWORD* a4,
 {
 
 #pragma clang fp contract(off)
+  unsigned int flags;
   __int64 v6;
   __int64 v7;
   unsigned int* v9;
@@ -3818,11 +3819,14 @@ LABEL_22:
                                                       4LL * (unsigned int)v55));
             nn_fontll_ScalableFontEngine_GetError(*(_QWORD*)(v12 + 8));
             v68 = *(_QWORD*)(v12 + 8);
-            if (*(_BYTE*)(*(_QWORD*)(v12 + 7168) + (unsigned int)v55) != 0) {
-              nn_fontll_ScalableFontEngine_SetOutlineWidth(v68);
+            flags =
+                *(unsigned __int8*)(*(_QWORD*)(v12 + 7168) + (unsigned int)v55);
+            if (flags != 0) {
+              nn_fontll_ScalableFontEngine_SetOutlineWidth(v68, flags);
               v68 = *(_QWORD*)(v12 + 8);
+              flags = 2;
             }
-            nn_fontll_ScalableFontEngine_SetFlags(v68);
+            nn_fontll_ScalableFontEngine_SetFlags(v68, flags);
             nn_fontll_ScalableFontEngine_GetError(*(_QWORD*)(v12 + 8));
             *(_DWORD*)(v12 + 7080) = v55;
           }

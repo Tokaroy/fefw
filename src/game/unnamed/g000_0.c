@@ -122,7 +122,7 @@ __int64 GameRoutine_28b300(_QWORD, _QWORD);
 __int64 GameRoutine_2a4b00(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_2b9620(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_2beb20(_QWORD, _QWORD);
-__int64 GameRoutine_2c08c0(void);
+__int64 GameRoutine_2c08c0(__int64);
 __int64 GameRoutine_2d2a10(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_2d52e0(_QWORD, _QWORD);
 __int64 GameRoutine_2fa7e0(_QWORD, _QWORD, _QWORD);
@@ -1223,7 +1223,7 @@ __int64 GameHr_2f5a20(__int64 a1)
   if ((_DWORD)v10 != 0) {
     for (i = 0; i < v10; ++i) {
       if (*(_QWORD*)(*(_QWORD*)(a1 + 208) + 8 * i) != 0) {
-        GameRoutine_2c08c0();
+        GameRoutine_2c08c0(*(_QWORD*)(*(_QWORD*)(a1 + 208) + 8 * i));
         v10 = *(unsigned int*)(a1 + 216);
       }
     }

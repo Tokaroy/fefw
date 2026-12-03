@@ -178,11 +178,11 @@ __int64 nn_audio_SetReverbColoration(_QWORD, float);
 __int64 nn_audio_SetReverbDecayTime(_QWORD, _QWORD);
 __int64 nn_audio_SetReverbDryGain(_QWORD, float);
 __int64 nn_audio_SetReverbEarlyGain(_QWORD, float);
-__int64 nn_audio_SetReverbEarlyMode(_QWORD);
+__int64 nn_audio_SetReverbEarlyMode(_QWORD, unsigned int);
 __int64 nn_audio_SetReverbEnabled(_QWORD, _QWORD);
 __int64 nn_audio_SetReverbHighFrequencyDecayRatio(_QWORD, float);
 __int64 nn_audio_SetReverbLateGain(_QWORD, float);
-__int64 nn_audio_SetReverbLateMode(_QWORD);
+__int64 nn_audio_SetReverbLateMode(_QWORD, unsigned int);
 __int64 nn_audio_SetReverbOutGain(_QWORD, float);
 __int64 nn_audio_SetReverbPredelayTime(_QWORD, _QWORD);
 __int64 nn_audio_SetReverbReverbGain(_QWORD, float);
@@ -2465,11 +2465,11 @@ __int64 GameHr_2b2140(__int64 a1, __int64 a2, __int64 (***a3)(_QWORD))
       v11 = SoundVoiceNX_14e360();
       nn_os_LockMutex((__int64)v11 + 1720);
       if (*(_DWORD*)(a1 + 48) < 5u) {
-        nn_audio_SetReverbEarlyMode(a1 + 112);
+        nn_audio_SetReverbEarlyMode(a1 + 112, *(unsigned int*)(a1 + 48));
         nn_audio_SetReverbEarlyGain(a1 + 112, *(float*)(a1 + 52));
         nn_audio_SetReverbPredelayTime(a1 + 112, *(_QWORD*)(a1 + 56));
         if (*(_DWORD*)(a1 + 64) < 5u) {
-          nn_audio_SetReverbLateMode(a1 + 112);
+          nn_audio_SetReverbLateMode(a1 + 112, *(unsigned int*)(a1 + 64));
           nn_audio_SetReverbLateGain(a1 + 112, *(float*)(a1 + 68));
           nn_audio_SetReverbDecayTime(a1 + 112, *(_QWORD*)(a1 + 72));
           nn_audio_SetReverbHighFrequencyDecayRatio(a1 + 112,

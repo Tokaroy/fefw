@@ -62,7 +62,7 @@ __int64 nn_os_SleepThread(_QWORD);
 __int64 nn_vi_CreateLayer(__int64, __int64);
 __int64 nn_vi_GetNativeWindow(__int64, __int64);
 __int64 nn_vi_OpenDefaultDisplay(__int64);
-__int64 nn_vi_QueryDisplayBufferMaxResolution(_QWORD);
+__int64 nn_vi_QueryDisplayBufferMaxResolution(unsigned int*, __int64);
 __int64 nn_vi_SetLayerNextHdrContentGamutMetadata(_QWORD, _QWORD);
 __int64 nn_vi_SetLayerNextHdrExtendedContentLuminanceRangeMetadata(
     __int64, unsigned __int16, unsigned __int16);
@@ -4803,7 +4803,7 @@ __int64 game_17e3cc0()
   v5 = 0;
   GameData_2265ab0 = GameData_22660f8;
   GameData_2265ab8 = GameData_2266100;
-  result = nn_vi_QueryDisplayBufferMaxResolution(&v5);
+  result = nn_vi_QueryDisplayBufferMaxResolution(&v5, GameData_22660f8);
   v1 = v5;
   v2 = game_g_frame_clock;
   if (v5 > 3) {

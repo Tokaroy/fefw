@@ -79,9 +79,9 @@ __int64 nn_fontll_ScalableFontEngine_GetAdvance(_QWORD, _QWORD, _QWORD, _QWORD,
 __int64 nn_fontll_ScalableFontEngine_GetError(_QWORD);
 __int64 nn_fontll_ScalableFontEngine_ReleasesGlyph(_QWORD, _QWORD);
 __int64 nn_fontll_ScalableFontEngine_SetBoldWeight(_QWORD, _QWORD);
-__int64 nn_fontll_ScalableFontEngine_SetFlags(_QWORD);
+__int64 nn_fontll_ScalableFontEngine_SetFlags(_QWORD, unsigned int);
 __int64 nn_fontll_ScalableFontEngine_SetFont(_QWORD, _QWORD);
-__int64 nn_fontll_ScalableFontEngine_SetOutlineWidth(_QWORD);
+__int64 nn_fontll_ScalableFontEngine_SetOutlineWidth(_QWORD, unsigned int);
 __int64 nn_fontll_ScalableFontEngine_SetScale(_QWORD, _QWORD, _QWORD, _QWORD,
                                               _QWORD);
 __int64 nn_hid_ControllerSupportArg_SetDefault(_QWORD);
@@ -136,7 +136,8 @@ __int64 nn_os_SwitchToFiber(_QWORD);
 __int64 nn_os_TimedWaitConditionVariable(_QWORD, _QWORD, _QWORD);
 __int64 nn_os_TryWaitTimerEvent(_QWORD);
 __int64 nn_os_UnlockMutex(_QWORD);
-__int64 nn_vi_QueryDisplayBufferMaxResolution(_QWORD);
+__int64 nn_vi_QueryDisplayBufferMaxResolution(unsigned int*, __int64);
+extern __int64 GameData_22660f8;
 __int64 snprintf(_QWORD, _QWORD, const char*, ...);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
 __int64 std___1___shared_weak_count_lock(void);
@@ -880,6 +881,7 @@ __int64 Registration_5633f0(__int64 result, unsigned int a2)
 {
   __int64 v2;
   __int64 v4;
+  unsigned int flags;
 
   if (a2 != *(_DWORD*)(result + 7080)) {
     v2 = result;
@@ -890,11 +892,13 @@ __int64 Registration_5633f0(__int64 result, unsigned int a2)
         *(_QWORD*)(v2 + 8), *(unsigned int*)(*(_QWORD*)(v2 + 7160) + 4LL * a2));
     nn_fontll_ScalableFontEngine_GetError(*(_QWORD*)(v2 + 8));
     v4 = *(_QWORD*)(v2 + 8);
-    if (*(_BYTE*)(*(_QWORD*)(v2 + 7168) + a2) != 0) {
-      nn_fontll_ScalableFontEngine_SetOutlineWidth(v4);
+    flags = *(unsigned __int8*)(*(_QWORD*)(v2 + 7168) + a2);
+    if (flags != 0) {
+      nn_fontll_ScalableFontEngine_SetOutlineWidth(v4, flags);
       v4 = *(_QWORD*)(v2 + 8);
+      flags = 2;
     }
-    nn_fontll_ScalableFontEngine_SetFlags(v4);
+    nn_fontll_ScalableFontEngine_SetFlags(v4, flags);
     result = nn_fontll_ScalableFontEngine_GetError(*(_QWORD*)(v2 + 8));
     *(_DWORD*)(v2 + 7080) = a2;
   }
@@ -1209,11 +1213,11 @@ __int64 Registration_563900(__int64 result)
             v48 = v8;
             goto LABEL_55;
           }
-          nn_fontll_ScalableFontEngine_SetFlags(*(_QWORD*)(v3 + 8));
+          nn_fontll_ScalableFontEngine_SetFlags(*(_QWORD*)(v3 + 8), 1);
           v48 = nn_fontll_ScalableFontEngine_AcquireGlyphmap(
               *(_QWORD*)(v3 + 8), *((unsigned int*)v1 + 12), 8);
           nn_fontll_ScalableFontEngine_GetError(*(_QWORD*)(v3 + 8));
-          nn_fontll_ScalableFontEngine_SetFlags(*(_QWORD*)(v3 + 8));
+          nn_fontll_ScalableFontEngine_SetFlags(*(_QWORD*)(v3 + 8), 2);
           v49 = *(__int16*)(v8 + 30);
           if (v49 <= *(__int16*)(v48 + 30)) {
             v49 = *(__int16*)(v48 + 30);
@@ -6862,7 +6866,7 @@ __int64 Registration_17e4140()
   unsigned int v5;
 
   v5 = 0;
-  result = nn_vi_QueryDisplayBufferMaxResolution(&v5);
+  result = nn_vi_QueryDisplayBufferMaxResolution(&v5, GameData_22660f8);
   v1 = game_g_frame_clock;
   v2 = v5;
   if (v5 > 3) {

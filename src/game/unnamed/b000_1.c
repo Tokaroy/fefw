@@ -251,7 +251,7 @@ __int64 GameRoutine_169150_alt1(__int64, __int64,
 __int64 memset(__int64, int, unsigned __int64);
 __int64 nn_atk_EffectAux_GetRequiredMemSize_27dd70(__int64);
 __int64 nn_atk_EffectAux_SetEnabled(__int64 result, char);
-__int64 nn_diag_detail_NotNullImpl(void);
+__int64 nn_diag_detail_NotNullImpl(__int64);
 __int64 snd_fx_FxCpuDelay_FxCpuDelay(_QWORD*, __int64, __int64, __int64,
                                      __int64, unsigned int);
 __int64 snd_fx_FxCpuI3dl2Reverb_FxCpuI3dl2Reverb(_QWORD*, __int64, __int64,
@@ -2487,7 +2487,7 @@ __int64 GameHr_14f0a0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   *(_QWORD*)(a1 + 5656) = v14;
   *(_QWORD*)(a1 + 5664) = (*(__int64 (**)(__int64, __int64, _QWORD))(
       *(_QWORD*)snd_target_s_platform + 344LL))(snd_target_s_platform, v14, 0);
-  if ((nn_diag_detail_NotNullImpl() & 1) == 0) {
+  if ((nn_diag_detail_NotNullImpl(*(_QWORD*)(a1 + 5664)) & 1) == 0) {
     nn_diag_detail_AbortImpl_1a0a590();
   }
   *(_DWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 5624) + 16LL) + 192LL) =
@@ -2499,7 +2499,7 @@ __int64 GameHr_14f0a0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   *(_QWORD*)(a1 + 5680) = v15;
   *(_QWORD*)(a1 + 5688) = (*(__int64 (**)(__int64, __int64, _QWORD))(
       *(_QWORD*)snd_target_s_platform + 344LL))(snd_target_s_platform, v15, 0);
-  if ((nn_diag_detail_NotNullImpl() & 1) == 0) {
+  if ((nn_diag_detail_NotNullImpl(*(_QWORD*)(a1 + 5688)) & 1) == 0) {
     nn_diag_detail_AbortImpl_1a0a590();
   }
   GameRoutine_167f00_alt1(*(_QWORD*)(*(_QWORD*)(a1 + 5624) + 16LL),
@@ -2555,7 +2555,7 @@ __int64 GameHr_14fe10(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   *(_QWORD*)(a1 + 5656) = v14;
   *(_QWORD*)(a1 + 5664) = (*(__int64 (**)(__int64, __int64, _QWORD))(
       *(_QWORD*)snd_target_s_platform + 344LL))(snd_target_s_platform, v14, 0);
-  if ((nn_diag_detail_NotNullImpl() & 1) == 0) {
+  if ((nn_diag_detail_NotNullImpl(*(_QWORD*)(a1 + 5664)) & 1) == 0) {
     nn_diag_detail_AbortImpl_1a0a590();
   }
   *(_DWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 5624) + 16LL) + 192LL) =
@@ -2567,7 +2567,7 @@ __int64 GameHr_14fe10(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   *(_QWORD*)(a1 + 5680) = v15;
   *(_QWORD*)(a1 + 5688) = (*(__int64 (**)(__int64, __int64, _QWORD))(
       *(_QWORD*)snd_target_s_platform + 344LL))(snd_target_s_platform, v15, 0);
-  if ((nn_diag_detail_NotNullImpl() & 1) == 0) {
+  if ((nn_diag_detail_NotNullImpl(*(_QWORD*)(a1 + 5688)) & 1) == 0) {
     nn_diag_detail_AbortImpl_1a0a590();
   }
   GameRoutine_168500_alt1(*(_QWORD*)(*(_QWORD*)(a1 + 5624) + 16LL),
@@ -2623,7 +2623,7 @@ __int64 GameHr_1509b0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   *(_QWORD*)(a1 + 5656) = v14;
   *(_QWORD*)(a1 + 5664) = (*(__int64 (**)(__int64, __int64, _QWORD))(
       *(_QWORD*)snd_target_s_platform + 344LL))(snd_target_s_platform, v14, 0);
-  if ((nn_diag_detail_NotNullImpl() & 1) == 0) {
+  if ((nn_diag_detail_NotNullImpl(*(_QWORD*)(a1 + 5664)) & 1) == 0) {
     nn_diag_detail_AbortImpl_1a0a590();
   }
   *(_DWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 5624) + 16LL) + 176LL) =
@@ -2636,7 +2636,7 @@ __int64 GameHr_1509b0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   *(_QWORD*)(a1 + 5680) = v15;
   *(_QWORD*)(a1 + 5688) = (*(__int64 (**)(__int64, __int64, _QWORD))(
       *(_QWORD*)snd_target_s_platform + 344LL))(snd_target_s_platform, v15, 0);
-  if ((nn_diag_detail_NotNullImpl() & 1) == 0) {
+  if ((nn_diag_detail_NotNullImpl(*(_QWORD*)(a1 + 5688)) & 1) == 0) {
     nn_diag_detail_AbortImpl_1a0a590();
   }
   GameRoutine_168b30_alt1(*(_QWORD*)(*(_QWORD*)(a1 + 5624) + 16LL),
@@ -2694,7 +2694,7 @@ __int64 GameHr_1512a0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   *(_QWORD*)(a1 + 5656) = v14;
   *(_QWORD*)(a1 + 5664) = (*(__int64 (**)(__int64, __int64, _QWORD))(
       *(_QWORD*)snd_target_s_platform + 344LL))(snd_target_s_platform, v14, 0);
-  if ((nn_diag_detail_NotNullImpl() & 1) == 0) {
+  if ((nn_diag_detail_NotNullImpl(*(_QWORD*)(a1 + 5664)) & 1) == 0) {
     nn_diag_detail_AbortImpl_1a0a590();
   }
   *(_DWORD*)(*(_QWORD*)(*(_QWORD*)(a1 + 5624) + 16LL) + 184LL) =
@@ -2713,7 +2713,7 @@ __int64 GameHr_1512a0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
   *(_QWORD*)(a1 + 5680) = v16;
   *(_QWORD*)(a1 + 5688) = (*(__int64 (**)(__int64, __int64, _QWORD))(
       *(_QWORD*)snd_target_s_platform + 344LL))(snd_target_s_platform, v16, 0);
-  if ((nn_diag_detail_NotNullImpl() & 1) == 0) {
+  if ((nn_diag_detail_NotNullImpl(*(_QWORD*)(a1 + 5688)) & 1) == 0) {
     nn_diag_detail_AbortImpl_1a0a590();
   }
   GameRoutine_169150_alt1(*(_QWORD*)(*(_QWORD*)(a1 + 5624) + 16LL),

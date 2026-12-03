@@ -18054,7 +18054,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 646270,292,verified,src/task/registration_impl.c,Registration_646270
 6463a0,4880,verified,src/task/unplaced.c,task_6463a0
 6478c0,852,verified,src/task/unplaced.c,task_6478c0
-647d00,1592,verified,src/task/unplaced.c,task_647d00
+647d00,1596,verified,src/task/unplaced.c,task_647d00
 648490,8,verified,src/game/game_trivial.cpp,_Z15GameStub_648490m
 6484a0,356,verified,src/task/registration_impl.c,Registration_6484a0
 648620,2480,verified,src/game/unnamed/b004_1.c,GameHr_648620
@@ -79384,9 +79384,9 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 17e3c60,40,verified,src/llvm-libcxx-21/libcxx/include/__memory/shared_ptr.h,"std::__1::__shared_ptr_emplace<gfxa::FinalCompositeTask, std::__1::allocator<gfxa::FinalCompositeTask>>::__on_zero_shared_weak()"
 17e3c94,24,verified,src/game/unplaced_30.c,game_17e3c94
 17e3cb0,4,verified,src/game/game_trivial.cpp,_Z16GameStub_17e3cb0v
-17e3cc0,272,verified,src/game/unplaced_20.c,game_17e3cc0
+17e3cc0,280,verified,src/game/unplaced_20.c,game_17e3cc0
 17e3f30,516,verified,src/game/unplaced_18.c,game_17e3f30
-17e4140,140,verified,src/task/registration_impl.c,Registration_17e4140
+17e4140,148,verified,src/task/registration_impl.c,Registration_17e4140
 17e41e0,1000,verified,src/task/unplaced_3.c,task_17e41e0
 17e45e0,192,verified,src/task/unplaced_3.c,task_17e45e0
 17e46b0,484,verified,src/game/unnamed/b024_1.c,GameHr_17e46b0

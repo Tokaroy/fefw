@@ -66,7 +66,7 @@ __int64 GameRoutine_1a09fd0(_QWORD);
 __int64 GameRoutine_1a09fe0(_QWORD, _QWORD);
 __int64 GameRoutine_1a0b950(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1a0ba50(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_1a0cd60(void);
+__int64 GameRoutine_1a0cd60(__int64);
 __int64 GameRoutine_1a0cd70(_QWORD);
 __int64 GameRoutine_1a0cee0(_QWORD);
 __int64 GameRoutine_1a0cef0(_QWORD);
@@ -76,7 +76,7 @@ __int64 GameRoutine_569f40(_QWORD);
 __int64 GameRoutine_569f50(_QWORD, _QWORD);
 __int64 GameRoutine_56a040(_QWORD, _QWORD);
 __int64 GameRoutine_56a1c0(_QWORD);
-__int64 GameRoutine_56a540(_QWORD);
+__int64 GameRoutine_56a540(_QWORD, __int64);
 __int64 GameRoutine_56e670(_QWORD);
 __int64 GameRoutine_56e6a0(__int64);
 __int64 GameRoutine_56e6c0(_QWORD);
@@ -1004,7 +1004,7 @@ __int64 GameHr_578430(__int64 a1)
 __int64 GameHr_5784d0(_QWORD* a1, void (*a2)(__int64, __int64, __int64),
                       __int64 a3)
 {
-  GameRoutine_56a540(a1[16]);
+  GameRoutine_56a540(a1[16], (__int64)a2);
   a2(a1[76], a1[75], a3);
   a2(a1[76] + 8LL, a1[75] + 120LL, a3);
   a2(a1[76] + 16LL, a1[75] + 240LL, a3);
@@ -2191,7 +2191,7 @@ LABEL_7:
   GameRoutine_1a09d10(v21, 72, "%s.bnvg", (const char*)(v17 + 12));
   v18 = (*(__int64 (**)(__int64, __int64, _QWORD*))(*(_QWORD*)a5 + 80LL))(
       a5, 1651406439, v21);
-  if ((GameRoutine_1a0cd60() & 1) == 0) {
+  if ((GameRoutine_1a0cd60(v18) & 1) == 0) {
     RelocationTableEv = GameRoutine_1a0cd70(v18);
     GameRoutine_1a0cf00(RelocationTableEv);
   }

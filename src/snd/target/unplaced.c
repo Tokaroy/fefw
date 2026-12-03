@@ -12,7 +12,7 @@ __int64 nn_audio_detail_FftInitializeInternalImpl(_QWORD, _QWORD);
 __int64 nn_audio_detail_GetFftWorkBufferSizeInternalImpl(_QWORD, _QWORD, _QWORD,
                                                          _QWORD, _QWORD);
 __int64 nn_diag_detail_AbortImpl_1a0a590(_QWORD);
-__int64 nn_diag_detail_NotNullImpl(void);
+__int64 nn_diag_detail_NotNullImpl(__int64);
 extern _UNKNOWN* GameData_212c188;
 extern __int64* GameData_2134820[3];
 extern __int64* GameData_21348c0[12];
@@ -358,7 +358,7 @@ LABEL_44:
   *(_QWORD*)(a1 + 5656) = v57;
   *(_QWORD*)(a1 + 5664) = (*(__int64 (**)(__int64, __int64, _QWORD))(
       *(_QWORD*)snd_target_s_platform + 344LL))(snd_target_s_platform, v57, 0);
-  if ((nn_diag_detail_NotNullImpl() & 1) == 0) {
+  if ((nn_diag_detail_NotNullImpl(*(_QWORD*)(a1 + 5664)) & 1) == 0) {
     nn_diag_detail_AbortImpl_1a0a590_alt1();
   }
   result = *(float*)(a1 + 6608);

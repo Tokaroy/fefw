@@ -145,7 +145,7 @@ float snd_fnd_calcDistance_fe090(_QWORD, _QWORD);
 float snd_getFadeTime(_QWORD);
 struct PseudoSret GameRoutine_1181f0(_QWORD, _QWORD);
 struct PseudoSret GameRoutine_a3aba0(_QWORD, _QWORD, _QWORD, float);
-__attribute__((swiftcall)) void snd_BGM_getFirstHandle(PSEUDO_X8);
+__attribute__((swiftcall)) void snd_BGM_getFirstHandle(PSEUDO_X8, __int64);
 void GameManager_a2c6e0(__int64, __int64, _BYTE*, float);
 void __attribute__((noreturn)) GameRoutine_60a230(void);
 __int64 GameManager_Destructor(__int64 a1);
@@ -5229,7 +5229,7 @@ _QWORD* GameManager_a28c50(__int64 a1)
       snd_Fade_Fade_10c830(v15, 0.0f);
       GameRoutine_a290c0(a1, v5, v15, 0, 0, 0.0f);
       snd_Fade_Destroy_Fade(v15);
-      snd_BGM_getFirstHandle((void*)(v14));
+      snd_BGM_getFirstHandle((void*)(v14), *(_QWORD*)(a1 + 8));
       snd_Fade_Fade_10c830(v15, 0.0f);
       snd_startVolume_1006d0(v14, 0, v15, 1.0f);
       snd_Fade_Destroy_Fade(v15);

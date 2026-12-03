@@ -7,8 +7,9 @@ __int64 nn_hid_VibrationNode_SetModulationTo(_QWORD, _QWORD, _QWORD);
 __int64 nn_hid_VibrationPlayer_IsPlaying(_QWORD);
 __int64 nn_hid_VibrationPlayer_Play(_QWORD);
 __int64 nn_hid_VibrationPlayer_SetCurrentPosition(_QWORD, _QWORD);
-__int64 nn_hid_VibrationPlayer_SetLoop(_QWORD);
-__int64 nn_hid_VibrationPlayer_SetVibrationFileAddress(_QWORD);
+__int64 nn_hid_VibrationPlayer_SetLoop(_QWORD, bool);
+__int64 nn_hid_VibrationPlayer_SetVibrationFileAddress(_QWORD, __int64,
+                                                       __int64);
 __int64 nn_hid_VibrationPlayer_Stop(_QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD);
 extern __int64 (*snd_TargetVibration_vtable[])();
@@ -19,7 +20,7 @@ __int64 TargetVibration_DeletingDestructor_alt1(_QWORD* a1) __asm__(
 __int64 TargetVibration_Unknown3(__int64 a1);
 __int64 TargetVibration_Unknown8(__int64 result, __int64 a2, int a3, __int64 a4,
                                  int a5);
-__int64 TargetVibration_Unknown9(__int64 a1);
+__int64 TargetVibration_Unknown9(__int64 a1, bool a2);
 __int64 TargetVibration_Unknown10(__int64 a1);
 __int64 TargetVibration_Unknown11(__int64 a1);
 __int64 TargetVibration_Unknown12(__int64 a1);
@@ -134,19 +135,19 @@ __int64 TargetVibration_Unknown8(__int64 result, __int64 a2, int a3, __int64 a4,
   v7 = result;
   if (a2 != 0 && a3 != 0) {
     result = nn_hid_VibrationPlayer_SetVibrationFileAddress(
-        *(_QWORD*)(result + 32) + 8LL);
+        *(_QWORD*)(result + 32) + 8LL, a2, a3);
   }
   if (a4 != 0 && a5 != 0) {
-    return nn_hid_VibrationPlayer_SetVibrationFileAddress(*(_QWORD*)(v7 + 40) +
-                                                          8LL);
+    return nn_hid_VibrationPlayer_SetVibrationFileAddress(
+        *(_QWORD*)(v7 + 40) + 8LL, a4, a5);
   }
   return result;
 }
 
-__int64 TargetVibration_Unknown9(__int64 a1)
+__int64 TargetVibration_Unknown9(__int64 a1, bool a2)
 {
-  nn_hid_VibrationPlayer_SetLoop(*(_QWORD*)(a1 + 32) + 8LL);
-  return nn_hid_VibrationPlayer_SetLoop(*(_QWORD*)(a1 + 40) + 8LL);
+  nn_hid_VibrationPlayer_SetLoop(*(_QWORD*)(a1 + 32) + 8LL, a2);
+  return nn_hid_VibrationPlayer_SetLoop(*(_QWORD*)(a1 + 40) + 8LL, a2);
 }
 
 __int64 TargetVibration_Unknown10(__int64 a1)

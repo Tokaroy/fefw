@@ -435,7 +435,7 @@ __int64 nn_audio_SetSubMixMixVolume_1a0cc70(_QWORD, _QWORD, _QWORD, _QWORD,
 __int64 nn_audio_SetSubMixMixVolume_1a0cc80(_QWORD, _QWORD, _QWORD, _QWORD,
                                             float);
 
-__int64 nn_fs_SetPriorityOnCurrentThread(void);
+__int64 nn_fs_SetPriorityOnCurrentThread(unsigned int);
 
 float cosf(float);
 
@@ -1505,7 +1505,7 @@ _DWORD* GameHr_2b4b20(__int64 a1)
   if (*(_DWORD*)(a1 + 468) >= 3u) {
     nn_detail_UnexpectedDefaultImpl();
   }
-  nn_fs_SetPriorityOnCurrentThread();
+  nn_fs_SetPriorityOnCurrentThread(*(_DWORD*)(a1 + 468));
   (*(void (**)(_QWORD, _QWORD))(**(_QWORD**)(a1 + 480) + 16LL))(
       *(_QWORD*)(a1 + 480), *(_QWORD*)(a1 + 472));
   result = GameRoutine_2b4a70_alt1((_DWORD*)a1);

@@ -4,12 +4,12 @@
 
 __int64 GameRoutine_651190(__int64);
 void GameRoutine_651250(__int64);
-void __attribute__((noreturn)) GameHr_4c20();
+void __attribute__((noreturn)) GameHr_4c20(__int64);
 __int64 timeline_5fa0(unsigned int* a1, unsigned __int64 a2);
-void __attribute__((noreturn)) timeline_6118();
-void __attribute__((noreturn)) timeline_7790();
-void __attribute__((noreturn)) timeline_77a0();
-void __attribute__((noreturn)) timeline_77b0();
+void __attribute__((noreturn)) timeline_6118(__int64 a1);
+void __attribute__((noreturn)) timeline_7790(__int64 a1);
+void __attribute__((noreturn)) timeline_77a0(__int64 a1);
+void __attribute__((noreturn)) timeline_77b0(__int64 a1);
 
 __int64 timeline_5fa0(unsigned int* a1, unsigned __int64 a2)
 {
@@ -103,12 +103,12 @@ LABEL_18:
   return 1;
 }
 
-void __attribute__((noreturn)) timeline_6118() { GameHr_4c20(); }
+void __attribute__((noreturn)) timeline_6118(__int64 a1) { GameHr_4c20(a1); }
 
-void __attribute__((noreturn)) timeline_7790() { GameHr_4c20(); }
+void __attribute__((noreturn)) timeline_7790(__int64 a1) { GameHr_4c20(a1); }
 
-void __attribute__((noreturn)) timeline_77a0() { GameHr_4c20(); }
+void __attribute__((noreturn)) timeline_77a0(__int64 a1) { GameHr_4c20(a1); }
 
-void __attribute__((noreturn)) timeline_77b0() { GameHr_4c20(); }
+void __attribute__((noreturn)) timeline_77b0(__int64 a1) { GameHr_4c20(a1); }
 
 #pragma GCC visibility pop

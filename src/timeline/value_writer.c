@@ -146,7 +146,7 @@ int** ValueWriter_4ff0(int** result)
       *(_QWORD*)(v12 + 16) += v14;
     }
     else {
-      v17 = Value_2ad0(v12);
+      v17 = Value_2ad0_alt1((__int64*)v12, (__int64)(v1 + 22), v14);
       result = v16;
       if ((v17 & 1) == 0) {
         goto LABEL_25;
@@ -302,7 +302,7 @@ int** ValueWriter_5280(int** result)
       *(_QWORD*)(v12 + 16) += v14;
     }
     else {
-      v17 = Value_2ad0(v12);
+      v17 = Value_2ad0_alt1((__int64*)v12, (__int64)(v1 + 22), v14);
       result = v16;
       if ((v17 & 1) == 0) {
         goto LABEL_24;

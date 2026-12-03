@@ -6,11 +6,11 @@ __int64 GameRoutine_ce90(unsigned int**);
 unsigned __int128
 GameRoutine_ce90_pair(unsigned int**) __asm__("GameRoutine_ce90");
 extern unsigned int GameData_1b37d88[29];
-void __attribute__((noreturn)) GameHr_4c20();
-void __attribute__((noreturn)) timeline_4c1c();
+void __attribute__((noreturn)) GameHr_4c20(__int64);
+void __attribute__((noreturn)) timeline_4c1c(__int64 a1);
 unsigned int* timeline_cca0(unsigned int* result, unsigned __int64 a2,
                             unsigned int* a3, __int64 a4);
-void __attribute__((noreturn)) timeline_4c1c() { GameHr_4c20(); }
+void __attribute__((noreturn)) timeline_4c1c(__int64 a1) { GameHr_4c20(a1); }
 
 unsigned int* timeline_cca0(unsigned int* result, unsigned __int64 a2,
                             unsigned int* a3, __int64 a4)
