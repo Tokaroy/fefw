@@ -49228,8 +49228,8 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1002980,448,verified,src/game/unnamed/e005_0.c,GameHr_1002980
 1002b40,336,verified,src/game/map/height_cell_map.c,HeightCellMap_1002b40
 1002ca0,312,verified,src/game/map/height_cell_map.c,game_map_HeightCellMap_Commit
-1002e20,508,verified,src/game/map/height_cell_map.c,HeightCellMap_1002e20
-1003040,480,verified,src/game/map/height_cell_map.c,HeightCellMap_1003040
+1002e20,480,verified,src/game/map/height_cell_map.c,HeightCellMap_1002e20
+1003040,516,verified,src/game/map/height_cell_map.c,HeightCellMap_1003040
 1003260,1360,verified,src/game/map/height_cell_map.c,HeightCellMap_1003260
 10037e0,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::map::HeightCellMap::Commit()::$_0, void (game::map::HeightCell&)>::deleting destructor"
 1003810,60,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::map::HeightCellMap::Commit()::$_0, void (game::map::HeightCell&)>::__clone()"
