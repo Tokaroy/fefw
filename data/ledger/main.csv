@@ -25056,6 +25056,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 8789c0,744,verified,src/game/unnamed/r002_0.c,GameHr_8789c0
 878cc0,132,verified,src/game/unnamed/b007_1.c,GameHr_878cc0
 878d80,236,verified,src/game/unplaced_2.c,game_878d80
+878ea0,636,verified,src/game/unnamed/b007_1.c,GameHr_878ea0
 8791a0,280,verified,src/game/unnamed/b007_0.c,GameHr_8791a0
 879320,400,verified,src/game/unnamed/e002_0.c,GameHr_879320
 879510,248,verified,src/game/unnamed/b007_0.c,GameHr_879510
@@ -40525,7 +40526,7 @@ d52950,512,verified,src/game/hub/manager.c,game_hub_Manager_SetCaptureOnlyCallba
 d52ba0,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xd52ba0
 d52bf0,200,verified,src/game/hub/manager.c,Manager_d52bf0
 d52cc0,488,verified,src/game/hub/manager.c,Manager_d52cc0
-d52ec0,2528,verified,src/game/hub/manager.c,game_hub_Manager_InitializeArea
+d52ec0,2540,verified,src/game/hub/manager.c,game_hub_Manager_InitializeArea
 d53d10,392,verified,src/game/hub/manager.c,Manager_d53d10
 d53ec0,260,verified,src/game/hub/manager.c,Manager_d53ec0
 d540c0,284,verified,src/game/hub/manager.c,Manager_d540c0
