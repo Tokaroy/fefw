@@ -3861,6 +3861,7 @@ void game_726a20(__int64 a1)
     __int64 v14[7];
     char gap72_[3];
     char v15;
+    char tail_[52];
   } v14_;
 
   if (game_GameModeData_instance_ == 0) {
@@ -4029,6 +4030,7 @@ __int64 game_877c40()
     __int64 v4[7];
     char gap72_[3];
     char v5;
+    char tail_[52];
   } v4_;
 
   v0 = game_util_Format("%s_%s", "Route", "Ism");
