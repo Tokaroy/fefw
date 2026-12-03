@@ -1145,7 +1145,7 @@ ff20,632,verified,src/spine-cpp/src/spine/AnimationState.cpp,_ZN5spine14Animatio
 65ea0,756,verified,src/compression/zstd_dictionary_tables.cpp,fw::compression::LoadCompressionDictionaryContent
 661e0,192,verified,src/compression/zstd_huffman_encoder.cpp,CountHuffmanSymbolsSimple
 662c0,312,verified,src/compression/zstd_sequence_encoder.cpp,CountSequenceSymbols
-66420,132,verified,src/compression/unplaced.c,compression_66420
+66420,920,verified,src/compression/unplaced.c,compression_66420
 667e0,292,verified,src/compression/zstd_huffman_encoder.cpp,CountHuffmanSymbols
 66940,1088,verified,src/compression/zstd_huffman_encoder.cpp,WriteHuffmanCompressionTable
 66dc0,1612,verified,src/compression/zstd_dictionary_entropy.cpp,fw::compression::ReadHuffmanCompressionTable
@@ -1156,7 +1156,7 @@ ff20,632,verified,src/spine-cpp/src/spine/AnimationState.cpp,_ZN5spine14Animatio
 68700,4,verified,src/compression/zstd_huffman_encoder.cpp,CompressHuffman1XWithTable
 68720,5880,verified,src/compression/zstd_huffman_encoder.cpp,EncodeHuffman1X
 69e80,4,verified,src/compression/zstd_huffman_encoder.cpp,CompressHuffman4XWithTable
-69e90,344,verified,src/compression/unplaced.c,compression_69e90
+69e90,360,verified,src/compression/unplaced.c,compression_69e90
 6a000,860,verified,src/compression/zstd_huffman_encoder.cpp,ChooseHuffmanTableLog
 6a3c0,64,verified,src/compression/zstd_huffman_encoder.cpp,CompressHuffman1X
 6a400,1308,verified,src/compression/zstd_huffman_encoder.cpp,CompressHuffman
@@ -1303,7 +1303,7 @@ b8aa0,124,verified,src/compression/zstd_long_distance.cpp,fw::compression::Advan
 b8b20,984,verified,src/compression/zstd_long_distance.cpp,fw::compression::MergeLongDistanceSequences
 b9120,120,verified,src/compression/zstd_dictionary_tables.cpp,fw::compression::UpdateBinaryTree
 b91a0,8,verified,src/compression/zstd_optimal.cpp,fw::compression::FindOptimalMatches
-b91c0,2836,verified,src/compression/unplaced.c,compression_b91c0
+b91c0,3852,verified,src/compression/unplaced.c,compression_b91c0
 ba380,8,verified,src/compression/zstd_optimal.cpp,fw::compression::FindUltraMatches
 ba3a0,4524,verified,src/compression/zstd_optimal.cpp,fw::compression::FindUltraMatchesForDictionary
 bb9c0,212,verified,src/compression/zstd_optimal.cpp,fw::compression::FindUltra2Matches
@@ -1355,10 +1355,10 @@ c8c40,2284,verified,src/compression/zstd_huffman_tables.cpp,fw::compression::Bui
 c9760,4360,verified,src/compression/zstd_huffman_tables.cpp,fw::compression::BuildHuffmanDoubleTable
 cb1f0,148,verified,src/compression/zstd_huffman_tables.cpp,fw::compression::ReadAndDecompressHuffman1X
 cb290,1180,verified,src/compression/zstd_huffman_tables.cpp,fw::compression::DecompressHuffman1X
-cb2a0,836,verified,src/compression/unplaced.c,compression_cb2a0
+cb2a0,912,verified,src/compression/unplaced.c,compression_cb2a0
 cb650,16,verified,src/compression/zstd_huffman.cpp,compression::DecompressHuffman4X
-cb660,2324,verified,src/compression/unplaced.c,compression_cb660
-cd800,3584,verified,src/compression/unplaced.c,compression_cd800
+cb660,2540,verified,src/compression/unplaced.c,compression_cb660
+cd800,3640,verified,src/compression/unplaced.c,compression_cd800
 cf1b0,348,verified,src/compression/zstd_huffman_tables.cpp,fw::compression::ReadAndDecompressHuffman4X
 cf310,304,verified,src/compression/zstd_huffman.cpp,compression::InitializeReverseBits
 cf440,372,verified,src/compression/zstd_huffman.cpp,compression::InitializeFastHuffman
@@ -4810,7 +4810,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 15ff60,204,verified,src/snd/target/base_nx.c,BaseNX_updateVoice
 160030,204,verified,src/snd/target/base_nx.c,BaseNX_stopVoice
 160100,208,verified,src/snd/target/base_nx.c,BaseNX_startVoice
-1601d0,2388,verified,src/snd/target/unplaced_4.c,snd_target_1601d0
+1601d0,2468,verified,src/snd/target/unplaced_4.c,snd_target_1601d0
 160ba0,452,verified,src/snd/target/base_nx.c,BaseNX_updateVoiceParam
 160d70,120,verified,src/snd/target/base_nx.cpp,_ZN3snd6target6BaseNX14createFxReverbEPvjPKv
 160df0,76,verified,src/snd/target/base_nx.cpp,_ZN3snd6target6BaseNX15destroyFxReverbEPNS0_6FxBaseE
@@ -47441,7 +47441,7 @@ f729b0,8,verified,src/llvm-libcxx-21/libcxx/include/__memory/shared_ptr.h,"std::
 f729c0,44,verified,src/llvm-libcxx-21/libcxx/include/__memory/shared_ptr.h,"std::__1::__shared_ptr_emplace<game::hub::BBData, std::__1::allocator<game::hub::BBData>>::__on_zero_shared_weak()"
 f72a00,1208,verified,src/game/hub/destination.c,Destination_Destructor
 f72f00,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xf72f00
-f72f60,8332,verified,src/memory/unplaced_19.c,memory_f72f60
+f72f60,8652,verified,src/memory/unplaced_19.c,memory_f72f60
 f77560,1044,verified,src/game/hub/unplaced_2.c,game_hub_f77560
 f77fc0,3300,verified,src/game/hub/unplaced_2.c,game_hub_f77fc0
 f79e00,2164,verified,src/game/hub/unplaced_2.c,game_hub_f79e00
@@ -49134,7 +49134,7 @@ ff79a0,52,verified,src/game/singleton/singletons.cpp,_ZN4game9SingletonINS_6cmdb
 ff79e0,88,verified,src/game/singleton/singletons.cpp,_ZN4game9SingletonINS_6cmdbtl10BattleFakeELb0EED0Ev
 ff7a40,256,verified,src/game/hub/hub_singletons.cpp,_ZN4game3hub8AreaGayaD2Ev
 ff7ba0,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xff7ba0
-ff7c00,776,verified,src/memory/unplaced_19.c,memory_ff7c00
+ff7c00,1016,verified,src/memory/unplaced_19.c,memory_ff7c00
 ff8f70,436,verified,src/game/hub/area_gaya.c,AreaGaya_ff8f70
 ff9140,1392,verified,src/game/hub/area_gaya.c,AreaGaya_ff9140
 ff9780,4,verified,src/game/singleton/singletons.cpp,_ZN4game9SingletonINS_3hub8AreaGayaELb0EE10InitializeEv
@@ -62861,7 +62861,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 141bb80,8,verified,src/game/game_trivial_calls.cpp,_Z16GameStub_141bb80m
 141bb90,396,verified,src/game/facility/unplaced_7.c,game_facility_141bb90
 141bd20,596,verified,src/game/unnamed/b018_3.c,GameHr_141bd20
-141bf80,424,verified,src/game/facility/anonymous/proc_volunteer_scene.c,ProcVolunteerScene_141bf80
+141bf80,464,verified,src/game/facility/anonymous/proc_volunteer_scene.c,ProcVolunteerScene_141bf80
 141c170,256,verified,src/game/facility/anonymous/proc_volunteer_scene.c,ProcVolunteerScene_141c170
 141c270,256,verified,src/game/facility/anonymous/proc_volunteer_scene.c,ProcVolunteerScene_141c270
 141c370,312,verified,src/game/facility/anonymous/proc_volunteer_scene.c,ProcVolunteerScene_141c370
@@ -84914,7 +84914,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 18e7ac0,624,verified,src/game/unplaced_14.c,game_18e7ac0
 18e7e20,884,verified,src/game/map/map_mini_map.c,MapMiniMap_Destructor
 18e8220,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x18e8220
-18e8280,3176,verified,src/memory/unplaced_19.c,memory_18e8280
+18e8280,3356,verified,src/memory/unplaced_19.c,memory_18e8280
 18e99b0,20,verified,src/game/map/map_mini_map.c,MapMiniMap_Unknown4
 18e99d0,20,verified,src/game/map/map_mini_map.c,MapMiniMap_18e99d0
 18e99f0,24,verified,src/game/map/map_mini_map.c,MapMiniMap_Unknown5
