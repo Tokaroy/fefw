@@ -1727,4 +1727,384 @@ __int64 physx_source_geomutils_src_pcm_5017e0(__int64 result, __int64 a2)
   return result;
 }
 
+__int64 physx_source_geomutils_src_pcm_4f21f0(__int64 a1, __int64 a2,
+                                              _DWORD* a3, int32x4_t* a4,
+                                              float32x2_t* a5, float32x4_t a6,
+                                              double a7, double a8,
+                                              float32x4_t a9, __int64 a10,
+                                              __int64 a11)
+{
+  int8x16_t v11;
+  int8x8_t v12;
+  float32x4_t v13;
+  float32x4_t v14;
+  float32x4_t v15;
+  float32x4_t v16;
+  float32x4_t v17;
+  float32x4_t v18;
+  float32x4_t v19;
+  float32x4_t v20;
+  float32x4_t v21;
+  float32x4_t v22;
+  float32x2_t v23;
+  int8x8_t v24;
+  int8x16_t v25;
+  float32x2_t v26;
+  unsigned __int8 v27;
+  int8x16_t v28;
+  float32x4_t v29;
+  float32x4_t v30;
+  float32x2_t v31;
+  float32x2_t v32;
+  float32x2_t v33;
+  float32x2_t v34;
+  float32x2_t v35;
+  float32x2_t v36;
+  float32x2_t v37;
+  float32x2_t v38;
+  float32x2_t v39;
+  int8x16_t v40;
+  unsigned int v41;
+  float32x4_t* v42;
+  float32x4_t v43;
+  int8x16_t v44;
+  float32x2_t v45;
+  float32x2_t v46;
+  float32x2_t v47;
+  float32x2_t v48;
+
+  a6 = (float32x4_t){0};
+  a9 = (float32x4_t){0};
+  v11 = *a4;
+  LANES128(a6).n128_u32[0] = a3[4];
+  LANES128(a9).n128_u32[0] = LANES128(a4[1]).n128_u32[0];
+  LANES64(v12).n64_u64[0] = LANES128_OF(vextq_s8(v11, v11, 8u)).n128_u64[0];
+  LANES128(a6).n128_u32[1] = a3[5];
+  {
+    __typeof__(a8) z_ = (__typeof__(a8)){0};
+    LODWORD(z_) = *(_DWORD*)(a1 + 8);
+    a8 = z_;
+  }
+  LANES128(a9).n128_u32[1] = LANES128(a4[1]).n128_u32[1];
+  v13 = vmulq_n_f32(
+      *a4,
+      LANES64_OF(vadd_f32(COERCE_AS(float32x2_t, LANES128(v11).n128_u64[0]),
+                          COERCE_AS(float32x2_t, LANES128(v11).n128_u64[0])))
+          .n64_f32[0]);
+  LANES128(v14).n128_u64[0] =
+      LANES64_OF(vext_s8(vdup_laneq_s32(*a4, 3), v12, 4u)).n64_u64[0];
+  LANES128(v13).n128_u32[3] = 0;
+  LANES128(a6).n128_u32[2] = a3[6];
+  LANES128(a9).n128_u32[2] = LANES128(a4[1]).n128_u32[2];
+  LANES128(v14).n128_u64[1] =
+      LANES64_OF(vneg_f32(vdup_lane_s32(
+                     COERCE_AS(int32x2_t, LANES128(*(a4)).n128_u64[0]), 1)))
+          .n64_u32[0];
+  v15 = vfmaq_n_f32(
+      v13, v14, LANES64_OF(vdup_lane_s32(vadd_f32(v12, v12), 1)).n64_f32[0]);
+  LANES128(v15).n128_u32[0] =
+      LANES64_OF(vadd_f32(COERCE_AS(float32x2_t, LANES128(v15).n128_u64[0]),
+                          COERCE_AS(float32x2_t, 0xBF800000BF800000LL)))
+          .n64_u32[0];
+  v18 = vmulq_n_f32(v15, *(float*)(a2 + 12));
+  LANES128(v18).n128_u32[3] = 0;
+  v16 = vaddq_f32(a9, v18);
+  v17 = vsubq_f32(a9, v18);
+  LANES128(v18).n128_f32[0] = *(float*)&a8 + *(float*)(a2 + 8);
+  v19 = vsubq_f32(v17, v16);
+  v20 = vsubq_f32(a6, v16);
+  v21 = vmulq_f32(v19, v19);
+  v22 = vmulq_f32(v20, v19);
+  LANES128(v21).n128_u64[0] = LANES128_OF(vpaddq_f32(v21, v21)).n128_u64[0];
+  LANES128(v22).n128_u64[0] = LANES128_OF(vpaddq_f32(v22, v22)).n128_u64[0];
+  LANES128(v21).n128_u64[0] =
+      LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v21).n128_u64[0]),
+                           COERCE_AS(float32x2_t, LANES128(v21).n128_u64[0])))
+          .n64_u64[0];
+  LANES128(v15).n128_u64[0] =
+      LANES64_OF(vrecpe_f32(COERCE_AS(float32x2_t, LANES128(v21).n128_u64[0])))
+          .n64_u64[0];
+  LANES128(v15).n128_u64[0] =
+      LANES64_OF(
+          vmul_f32(
+              COERCE_AS(float32x2_t, LANES128(v15).n128_u64[0]),
+              vrecps_f32(COERCE_AS(float32x2_t, LANES128(v21).n128_u64[0]),
+                         COERCE_AS(float32x2_t, LANES128(v15).n128_u64[0]))))
+          .n64_u64[0];
+  LANES128(v15).n128_u64[0] =
+      LANES64_OF(
+          vmul_f32(
+              COERCE_AS(float32x2_t, LANES128(v15).n128_u64[0]),
+              vrecps_f32(COERCE_AS(float32x2_t, LANES128(v21).n128_u64[0]),
+                         COERCE_AS(float32x2_t, LANES128(v15).n128_u64[0]))))
+          .n64_u64[0];
+  LANES128(v15).n128_u64[0] =
+      LANES64_OF(
+          vmul_f32(
+              COERCE_AS(float32x2_t, LANES128(v15).n128_u64[0]),
+              vrecps_f32(COERCE_AS(float32x2_t, LANES128(v21).n128_u64[0]),
+                         COERCE_AS(float32x2_t, LANES128(v15).n128_u64[0]))))
+          .n64_u64[0];
+  LANES128(v15).n128_u64[0] =
+      LANES64_OF(
+          vmul_f32(
+              COERCE_AS(float32x2_t, LANES128(v15).n128_u64[0]),
+              vrecps_f32(COERCE_AS(float32x2_t, LANES128(v21).n128_u64[0]),
+                         COERCE_AS(float32x2_t, LANES128(v15).n128_u64[0]))))
+          .n64_u64[0];
+  LANES64(v23).n64_u64[0] =
+      LANES64_OF(vadd_f32(COERCE_AS(float32x2_t, LANES128(v18).n128_u64[0]),
+                          COERCE_AS(float32x2_t, LANES64(*(a5)).n64_u64[0])))
+          .n64_u64[0];
+  LANES64(v24).n64_u64[0] =
+      LANES64_OF(
+          vbic_s8(
+              vmax_f32(
+                  vmin_f32(
+                      vmul_f32(
+                          vpadd_f32(
+                              COERCE_AS(float32x2_t, LANES128(v22).n128_u64[0]),
+                              COERCE_AS(float32x2_t,
+                                        LANES128(v22).n128_u64[0])),
+                          vmul_f32(
+                              COERCE_AS(float32x2_t, LANES128(v15).n128_u64[0]),
+                              vrecps_f32(
+                                  COERCE_AS(float32x2_t,
+                                            LANES128(v21).n128_u64[0]),
+                                  COERCE_AS(float32x2_t,
+                                            LANES128(v15).n128_u64[0])))),
+                      COERCE_AS(float32x2_t, 0x3F8000003F800000LL)),
+                  ((float32x2_t){0})),
+              vceqz_f32(COERCE_AS(float32x2_t, LANES128(v21).n128_u64[0]))))
+          .n64_u64[0];
+  v25 = vfmsq_lane_f32(v20, v19, v24, 0);
+  LANES128(v22).n128_u32[0] = LANES128_OF(vextq_s8(v25, v25, 8u)).n128_u32[0];
+  LANES128(v22).n128_u64[0] =
+      LANES64_OF(
+          vpadd_f32(
+              vmul_f32(COERCE_AS(float32x2_t, LANES128(v25).n128_u64[0]),
+                       COERCE_AS(float32x2_t, LANES128(v25).n128_u64[0])),
+              vmul_f32(COERCE_AS(float32x2_t, LANES128(v22).n128_u32[0]),
+                       COERCE_AS(float32x2_t, LANES128(v22).n128_u32[0]))))
+          .n64_u64[0];
+  LANES64(v26).n64_u64[0] =
+      LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v22).n128_u64[0]),
+                           COERCE_AS(float32x2_t, LANES128(v22).n128_u64[0])))
+          .n64_u64[0];
+  v27 =
+      LANES64_OF(vcgt_f32(vdup_lane_s32(vmul_f32(v23, v23), 0), v26)).n64_u8[0];
+  if ((v27 & 1) != 0) {
+    v28 = vfmaq_f32(v16, vdupq_lane_s32(v24, 0), v19);
+    LANES128(v28).n128_u64[1] = LANES128_OF(vextq_s8(v28, v28, 8u)).n128_u32[0];
+    v29 = vsubq_f32(a6, v28);
+    v30 = vmulq_f32(v29, v29);
+    LANES128(v30).n128_u64[0] = LANES128_OF(vpaddq_f32(v30, v30)).n128_u64[0];
+    LANES128(v30).n128_u64[0] =
+        LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v30).n128_u64[0]),
+                             COERCE_AS(float32x2_t, LANES128(v30).n128_u64[0])))
+            .n64_u64[0];
+    LANES64(v31).n64_u64[0] =
+        LANES64_OF(
+            vrsqrte_f32(COERCE_AS(float32x2_t, LANES128(v30).n128_u64[0])))
+            .n64_u64[0];
+    LANES64(v32).n64_u64[0] =
+        LANES64_OF(
+            vmul_f32(v31, vrsqrts_f32(vmul_f32(v31, v31),
+                                      COERCE_AS(float32x2_t,
+                                                LANES128(v30).n128_u64[0]))))
+            .n64_u64[0];
+    LANES64(v33).n64_u64[0] =
+        LANES64_OF(
+            vmul_f32(v32, vrsqrts_f32(vmul_f32(v32, v32),
+                                      COERCE_AS(float32x2_t,
+                                                LANES128(v30).n128_u64[0]))))
+            .n64_u64[0];
+    LANES64(v34).n64_u64[0] =
+        LANES64_OF(
+            vmul_f32(v33, vrsqrts_f32(vmul_f32(v33, v33),
+                                      COERCE_AS(float32x2_t,
+                                                LANES128(v30).n128_u64[0]))))
+            .n64_u64[0];
+    LANES128(v30).n128_u64[0] =
+        LANES64_OF(
+            vbsl_s8(
+                vdup_lane_s32(vceqz_f32(COERCE_AS(float32x2_t,
+                                                  LANES128(v30).n128_u64[0])),
+                              0),
+                COERCE_AS(int8x8_t, LANES128(v30).n128_u64[0]),
+                vmul_f32(
+                    COERCE_AS(float32x2_t, LANES128(v30).n128_u64[0]),
+                    vmul_f32(v34, vrsqrts_f32(
+                                      vmul_f32(v34, v34),
+                                      COERCE_AS(float32x2_t,
+                                                LANES128(v30).n128_u64[0]))))))
+            .n64_u64[0];
+    LANES64(v35).n64_u64[0] =
+        LANES64_OF(
+            vrecpe_f32(COERCE_AS(float32x2_t, LANES128(v30).n128_u64[0])))
+            .n64_u64[0];
+    LANES64(v36).n64_u64[0] =
+        LANES64_OF(
+            vmul_f32(v35, vrecps_f32(
+                              COERCE_AS(float32x2_t, LANES128(v30).n128_u64[0]),
+                              v35)))
+            .n64_u64[0];
+    LANES64(v37).n64_u64[0] =
+        LANES64_OF(
+            vmul_f32(v36, vrecps_f32(
+                              COERCE_AS(float32x2_t, LANES128(v30).n128_u64[0]),
+                              v36)))
+            .n64_u64[0];
+    LANES64(v38).n64_u64[0] =
+        LANES64_OF(
+            vmul_f32(v37, vrecps_f32(
+                              COERCE_AS(float32x2_t, LANES128(v30).n128_u64[0]),
+                              v37)))
+            .n64_u64[0];
+    LANES64(v39).n64_u64[0] =
+        LANES64_OF(
+            vmul_f32(v38, vrecps_f32(
+                              COERCE_AS(float32x2_t, LANES128(v30).n128_u64[0]),
+                              v38)))
+            .n64_u64[0];
+    v40 = vmulq_n_f32(
+        v29, LANES64_OF(
+                 vmul_f32(v39, vrecps_f32(COERCE_AS(float32x2_t,
+                                                    LANES128(v30).n128_u64[0]),
+                                          v39)))
+                 .n64_f32[0]);
+    v41 = *(_DWORD*)(a11 + 20480);
+    LANES128(v40).n128_u32[3] = 0;
+    *(_DWORD*)(a11 + 20480) = v41 + 1;
+    v42 = (float32x4_t*)(a11 + 80LL * v41);
+    v43 = vbslq_s8(
+        vcltzq_s32(vshlq_n_s32(
+            vmovl_u16(vdup_lane_s16(
+                vcgtz_f32(COERCE_AS(float32x2_t, LANES128(v30).n128_u64[0])),
+                0)),
+            0x1Fu)),
+        v40, COERCE_AS(int8x16_t, GameData_1a82dd0));
+    LANES128(v42[3]).n128_u32[1] = -1;
+    v44 = vfmsq_lane_f32(a6, v43, *(float32x2_t*)&a8, 0);
+    LANES128(v44).n128_u64[1] = LANES128_OF(vextq_s8(v44, v44, 8u)).n128_u32[0];
+    LANES64(v45).n64_u64[0] = LANES64_OF(vrsqrte_f32(v26)).n64_u64[0];
+    *v42 = v43;
+    v42[1] = v44;
+    LANES64(v46).n64_u64[0] =
+        LANES64_OF(vmul_f32(v45, vrsqrts_f32(vmul_f32(v45, v45), v26)))
+            .n64_u64[0];
+    LANES64(v47).n64_u64[0] =
+        LANES64_OF(vmul_f32(v46, vrsqrts_f32(vmul_f32(v46, v46), v26)))
+            .n64_u64[0];
+    LANES64(v48).n64_u64[0] =
+        LANES64_OF(vmul_f32(v47, vrsqrts_f32(vmul_f32(v47, v47), v26)))
+            .n64_u64[0];
+    LANES128(*(v42)).n128_f32[3] =
+        LANES64_OF(
+            vbsl_s8(vceqz_f32(v26), v26,
+                    vmul_f32(v26, vmul_f32(v48, vrsqrts_f32(vmul_f32(v48, v48),
+                                                            v26)))))
+            .n64_f32[0] -
+        LANES128(v18).n128_f32[0];
+  }
+  return v27 & 1;
+}
+
+__int64 physx_source_geomutils_src_pcm_4f71f0(__int64 a1, __int64 a2,
+                                              _DWORD* a3, _DWORD* a4,
+                                              float32x2_t* a5, float32x4_t a6,
+                                              float32x4_t a7, __int64 a8,
+                                              __int64 a9)
+{
+  float v9;
+  float32x4_t v10;
+  float32x4_t v11;
+  float32x2_t v12;
+  float32x2_t v13;
+  float32x2_t v14;
+  unsigned __int8 v15;
+  float32x2_t v16;
+  float32x2_t v17;
+  float32x2_t v18;
+  float32x2_t v19;
+  float32x2_t v20;
+  float32x2_t v21;
+  float32x2_t v22;
+  float32x2_t v23;
+  float32x2_t v24;
+  float32x2_t v25;
+  int8x16_t v26;
+  unsigned int v27;
+  float32x4_t* v28;
+  float32x4_t v29;
+  int8x16_t v30;
+
+  a6 = (float32x4_t){0};
+  a7 = (float32x4_t){0};
+  LANES128(a7).n128_u32[0] = a3[4];
+  LANES128(a6).n128_u32[0] = a4[4];
+  v9 = *(float*)(a2 + 8);
+  LANES128(a7).n128_u32[1] = a3[5];
+  LANES128(a6).n128_u32[1] = a4[5];
+  LANES128(a7).n128_u32[2] = a3[6];
+  LANES128(a6).n128_u32[2] = a4[6];
+  v10 = vsubq_f32(a7, a6);
+  v11 = vmulq_f32(v10, v10);
+  LANES64(v13).n64_u64[0] = LANES128_OF(vpaddq_f32(v11, v11)).n128_u64[0];
+  LANES64(v12).n64_u64[0] = LANES64_OF(vpadd_f32(v13, v13)).n64_u64[0];
+  PSEUDO_LOW_LANE64(v13, n64_f32, *(float*)(a1 + 8) + v9);
+  LANES64(v14).n64_u64[0] =
+      LANES64_OF(
+          vadd_f32(COERCE_AS(float32x2_t, LANES64(*(a5)).n64_u64[0]), v13))
+          .n64_u64[0];
+  v15 =
+      LANES64_OF(vcgt_f32(vdup_lane_s32(vmul_f32(v14, v14), 0), v12)).n64_u8[0];
+  if ((v15 & 1) != 0) {
+    LANES64(v16).n64_u64[0] = LANES64_OF(vrsqrte_f32(v12)).n64_u64[0];
+    LANES64(v17).n64_u64[0] =
+        LANES64_OF(vmul_f32(v16, vrsqrts_f32(vmul_f32(v16, v16), v12)))
+            .n64_u64[0];
+    LANES64(v18).n64_u64[0] =
+        LANES64_OF(vmul_f32(v17, vrsqrts_f32(vmul_f32(v17, v17), v12)))
+            .n64_u64[0];
+    LANES64(v19).n64_u64[0] =
+        LANES64_OF(vmul_f32(v18, vrsqrts_f32(vmul_f32(v18, v18), v12)))
+            .n64_u64[0];
+    LANES64(v20).n64_u64[0] =
+        LANES64_OF(
+            vbsl_s8(vdup_lane_s32(vceqz_f32(v12), 0), v12,
+                    vmul_f32(v12, vmul_f32(v19, vrsqrts_f32(vmul_f32(v19, v19),
+                                                            v12)))))
+            .n64_u64[0];
+    LANES64(v21).n64_u64[0] = LANES64_OF(vrecpe_f32(v20)).n64_u64[0];
+    LANES64(v22).n64_u64[0] =
+        LANES64_OF(vmul_f32(v21, vrecps_f32(v20, v21))).n64_u64[0];
+    LANES64(v23).n64_u64[0] =
+        LANES64_OF(vmul_f32(v22, vrecps_f32(v20, v22))).n64_u64[0];
+    LANES64(v24).n64_u64[0] =
+        LANES64_OF(vmul_f32(v23, vrecps_f32(v20, v23))).n64_u64[0];
+    LANES64(v25).n64_u64[0] =
+        LANES64_OF(vmul_f32(v24, vrecps_f32(v20, v24))).n64_u64[0];
+    v26 = vmulq_n_f32(
+        v10, LANES64_OF(vmul_f32(v25, vrecps_f32(v20, v25))).n64_f32[0]);
+    v27 = *(_DWORD*)(a9 + 20480);
+    LANES128(v26).n128_u32[3] = 0;
+    *(_DWORD*)(a9 + 20480) = v27 + 1;
+    v28 = (float32x4_t*)(a9 + 80LL * v27);
+    v29 = vbslq_s8(
+        vcltzq_s32(vshlq_n_s32(
+            vmovl_u16(vdup_lane_s16(vcge_f32(vdup_n_s32(0x3727C5ACu), v20), 0)),
+            0x1Fu)),
+        COERCE_AS(int8x16_t, GameData_1a82dd0), v26);
+    LANES128(v28[3]).n128_u32[1] = -1;
+    v30 = vfmaq_n_f32(a6, v29, v9);
+    LANES128(v30).n128_u64[1] = LANES128_OF(vextq_s8(v30, v30, 8u)).n128_u32[0];
+    *v28 = v29;
+    v28[1] = v30;
+    LANES128(*(v28)).n128_f32[3] =
+        LANES64(v20).n64_f32[0] - LANES64(v13).n64_f32[0];
+  }
+  return v15 & 1;
+}
+
 #pragma GCC visibility pop

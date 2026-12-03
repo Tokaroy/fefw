@@ -3,6 +3,9 @@
 #include "decomp/pseudo_float.h"
 
 #pragma GCC visibility push(hidden)
+void GameRoutine_1560940(__int64*, const char*);
+__int64 GameRoutine_1a09c50(__int64);
+__int64 GameRoutine_1a0a0c0(__int64);
 
 __int64 GameManager_a360a0(_QWORD, _QWORD);
 __int64 GameRoutine_1553220(_QWORD);
@@ -2108,7 +2111,7 @@ __attribute__((swiftcall)) void ProcStaffRollSeq_19c1860(PSEUDO_X8 x8_,
     v20_.v21 = 0;
     v20_.v22 = GameRoutine_64be60;
     v29_.v29[0] = "{}_{}";
-    v29_.v29[1] = "";
+    v29_.v29[1] = (__typeof__(v29_.v29[1]))((const char*)v29_.v29[0] + 5);
     v29_.v31 = 0;
     v29_.v32 = 2;
     v26[2] = v19;
@@ -2983,6 +2986,117 @@ __int64 ProcStaffRollSeq_ActorDrawObj_Unknown6(__int64 a1)
     }
   }
   return result;
+}
+
+void ProcStaffRollSeq_19c2030(__int64 a1, float a2, long double a3)
+{
+#pragma clang fp contract(off)
+  int v3;
+  unsigned __int64 v4;
+  unsigned __int64 v5;
+  __int64* v6;
+  char* v7;
+  __int64 v8;
+  __int64 v9;
+  __int64 v10;
+  _BOOL4 v11;
+  char* v13;
+  __int64 v14;
+  __int64 v15;
+  __int64 v16;
+  __int64 v17;
+  float32x4_t v18;
+  int32x2_t* v19;
+  float32x4_t v20;
+  unsigned int v21;
+  long double v22;
+
+  if ((*(_BYTE*)(a1 + 8) & 1) == 0) {
+    v4 = *(unsigned __int8*)(a1 + 120);
+    v5 = *(_QWORD*)(a1 + 128);
+    *(float*)&a3 = a2 + *(float*)(a1 + 92);
+    if ((v4 & 1) == 0) {
+      v5 = v4 >> 1;
+    }
+    *(_DWORD*)(a1 + 92) = LODWORD(a3);
+    if (v5 != 0) {
+      if (*(float*)&a3 >= *(float*)(a1 + 108)) {
+        if ((v4 & 1) != 0) {
+          v13 = *(const char**)(a1 + 136);
+        }
+        else {
+          v13 = (const char*)(a1 + 121);
+        }
+        GameRoutine_1560940(*(__int64**)(a1 + 112), v13);
+        *(_BYTE*)(a1 + 8) = 1;
+      }
+      else {
+        v6 = *(__int64**)(a1 + 112);
+        if ((v4 & 1) != 0) {
+          v7 = *(const char**)(a1 + 136);
+        }
+        else {
+          v7 = (const char*)(a1 + 121);
+        }
+        if (v6[2] != 0 && v6[1] != 0) {
+          v21 = *(unsigned int*)(a1 + 88);
+          v22 = a3;
+          v8 = GameRoutine_1a0a0c0(v6[1]);
+          if (v8 == 0) {
+            goto LABEL_25;
+          }
+          v9 = *v6;
+          if (*v6 != 0) {
+            v3 = *(unsigned __int8*)(v9 + 24);
+            v10 = v9 + 152;
+            if (v3 == 0) {
+              v10 = 0;
+            }
+            v11 = v10 != v6[2];
+          }
+          else {
+            v11 = true;
+          }
+          if (atomic_fetch_add((atomic_ullong* volatile)(v8 + 8),
+                               0xFFFFFFFFFFFFFFFFLL) == 0) {
+            v14 = v8;
+            (*(void (**)(__int64))(*(_QWORD*)v8 + 16LL))(v8);
+            GameRoutine_1a09c50(v14);
+          }
+          if (!v11) {
+            if ((v3 & 1) == 0) {
+              return;
+            }
+          }
+          else {
+          LABEL_25:
+            v15 = v6[1];
+            if (v15 == 0 || *(_QWORD*)(v15 + 8) == -1) {
+              return;
+            }
+          }
+          v16 = v6[2];
+          if (v16 != 0) {
+            v17 = GameRoutine_155f760((__int64)v6, v16, v7);
+            LANES128(v18).n128_u64[1] = 0;
+            if (v17 != 0) {
+              v19 = *(int32x2_t**)(v17 + 24);
+              LANES128(v18).n128_u64[0] = __PAIR64__(LODWORD(v22), v21);
+              if (v19 != nullptr) {
+                LANES128(v20).n128_u64[0] =
+                    LANES64_OF(vzip2_s32(v19[15], v19[17])).n64_u64[0];
+                LANES128(v20).n128_u64[1] = LANES64(v19[19]).n64_u32[1];
+                v18 = vsubq_f32(v18, v20);
+              }
+              *(_QWORD*)(v17 + 48) = LANES128(v18).n128_u64[0];
+              *(_DWORD*)(v17 + 56) = LANES128(v18).n128_u32[2];
+              *(_BYTE*)(v17 + 88) |= 0x10u;
+            }
+          }
+        }
+      }
+    }
+  }
 }
 
 #pragma GCC visibility pop

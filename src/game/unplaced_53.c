@@ -1,5 +1,7 @@
 #include "decomp/pseudo_helpers.h"
 
+#include "decomp/pseudo_float.h"
+
 #pragma GCC visibility push(hidden)
 
 __int16* game_8697c0(__int16* result, char, float);
@@ -20,11 +22,14 @@ __int64 game_604060(__int64 a1, __int64* a2, float* a3);
 __attribute__((swiftcall)) void game_86bbc0(PSEUDO_X8 x8_,
                                             unsigned __int16* result);
 __int16* game_86bee0(__int64 a1);
-__int64 GameRoutine_4f21f0(__int64, __int64, _DWORD*, int32x4_t*, float32x2_t*,
-                           float32x4_t, double, double, float32x4_t, __int64,
-                           __int64);
-__int64 GameRoutine_4f71f0(__int64, __int64, _DWORD*, _DWORD*, float32x2_t*,
-                           float32x4_t, float32x4_t, __int64, __int64);
+__int64 physx_source_geomutils_src_pcm_4f21f0(__int64, __int64, _DWORD*,
+                                              int32x4_t*, float32x2_t*,
+                                              float32x4_t, double, double,
+                                              float32x4_t, __int64, __int64);
+__int64 physx_source_geomutils_src_pcm_4f71f0(__int64, __int64, _DWORD*,
+                                              _DWORD*, float32x2_t*,
+                                              float32x4_t, float32x4_t, __int64,
+                                              __int64);
 __int64 physx_source_geomutils_src_pcm_4f1e20(__int64, _DWORD*, _DWORD*,
                                               float32x4_t*, float32x2_t*,
                                               double, double, double, double,
@@ -93,7 +98,8 @@ __int64 game_3b1370(__int64 a1, __int64 a2, _DWORD* a3, _DWORD* a4,
 {
 
 #pragma clang fp contract(off)
-  return GameRoutine_4f71f0(a1, a2, a3, a4, a5, a6, a7, a8, a9);
+  return physx_source_geomutils_src_pcm_4f71f0(a1, a2, a3, a4, a5, a6, a7, a8,
+                                               a9);
 }
 
 __int64 game_3b1380(__int64 a1, double a2, float32x2_t a3, __int64 a4,
@@ -112,7 +118,8 @@ __int64 game_3b1390(__int64 a1, __int64 a2, _DWORD* a3, int32x4_t* a4,
 {
 
 #pragma clang fp contract(off)
-  return GameRoutine_4f21f0(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+  return physx_source_geomutils_src_pcm_4f21f0(a1, a2, a3, a4, a5, a6, a7, a8,
+                                               a9, a10, a11);
 }
 
 __int64 game_3b13a0(__int64 a1, _DWORD* a2, _DWORD* a3, float32x4_t* a4,
@@ -301,12 +308,12 @@ float game_5eaef0(__int64 a1, float32x4_t* a2, float a3, float a4, float a5,
   v23 = COERCE_UNSIGNED_INT(a4 * *(float*)&v10) | ((unsigned __int64)v10 << 32);
   v24 = *(float*)&v12 * v20;
   v25 = v11 * v20;
-  v26 = vaddq_f32(
+  v26 = PSEUDO_FADDQ(
       vfmsq_lane_f32(vfmaq_lane_f32(vmulq_n_f32(*a2, *(float*)&v23), v13,
                                     COERCE_AS(float32x2_t, v23), 1),
                      v16, *(float32x2_t*)&a7, 0),
       v15);
-  v27 = vaddq_f32(
+  v27 = PSEUDO_FADDQ(
       vfmsq_lane_f32(vfmaq_lane_f32(vmulq_n_f32(*a2, *(float*)&v17), v13,
                                     COERCE_AS(float32x2_t, v17), 1),
                      v16, *(float32x2_t*)&a7, 0),
