@@ -15,10 +15,10 @@ __int64 VariableRegister_832080(__int64*, __int64*, __int64*, __int64*,
 __int64 VariableRegister_832230(__int64*, __int64*, __int64*, __int64*,
                                 __int64*, __int64);
 __int64 _657350(__int64, const char*);
-__int64 nn_fs_CloseFile();
+__int64 nn_fs_CloseFile(__int64);
 __int64 nn_fs_DeleteFile(const char*);
 __int64 nn_fs_GetEntryType(__int64, const char*);
-__int64 nn_fs_GetFileSize();
+__int64 nn_fs_GetFileSize(__int64, __int64);
 __int64 nn_fs_ReadFile_1a0a620(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 bool GameRoutine_8759f0(unsigned __int8*, __int64);
 bool GameRoutine_876070(unsigned __int8*, __int64);
@@ -438,11 +438,12 @@ __int64 llvm_libcxx_21_libcxx_include___functional_87bf20(__int64 result,
       if ((_DWORD)result == 0) {
         result = GameRoutine_656f20(v2, v4, 1);
         if ((_DWORD)result != 0 || *(_DWORD*)(v2 + 48) != 0 ||
-            (result = nn_fs_GetFileSize(), *(_DWORD*)(v2 + 48) != 0)) {
+            (result = nn_fs_GetFileSize((__int64)v31_.v31, *(_QWORD*)(v2 + 40)),
+             *(_DWORD*)(v2 + 48) != 0)) {
           if (*(_BYTE*)(v2 + 82) != 1) {
             return result;
           }
-          result = nn_fs_CloseFile();
+          result = nn_fs_CloseFile(*(_QWORD*)(v2 + 40));
           v13 = *(_BYTE*)(v2 + 80);
           *(_QWORD*)(v2 + 40) = 0;
           *(_BYTE*)(v2 + 82) = 0;
@@ -471,7 +472,7 @@ __int64 llvm_libcxx_21_libcxx_include___functional_87bf20(__int64 result,
         }
         v17 = v31_.v31[0];
         if (*(_BYTE*)(v2 + 82) == 1) {
-          result = nn_fs_CloseFile();
+          result = nn_fs_CloseFile(*(_QWORD*)(v2 + 40));
           v18 = *(_BYTE*)(v2 + 80);
           *(_QWORD*)(v2 + 40) = 0;
           *(_BYTE*)(v2 + 82) = 0;
@@ -558,7 +559,7 @@ __int64 llvm_libcxx_21_libcxx_include___functional_87bf20(__int64 result,
             }
           }
           if (*(_BYTE*)(v2 + 82) == 1) {
-            result = nn_fs_CloseFile();
+            result = nn_fs_CloseFile(*(_QWORD*)(v2 + 40));
             v25 = *(_BYTE*)(v2 + 80);
             *(_QWORD*)(v2 + 40) = 0;
             *(_BYTE*)(v2 + 82) = 0;

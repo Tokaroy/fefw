@@ -7,7 +7,7 @@ __int64 PxGetFoundation(_QWORD);
 __int64 physx_Gu_AABBTreeBounds_release(_QWORD);
 __int64 physx_Gu_AABBTreeUpdateMap_initMap(_QWORD, _QWORD, _QWORD);
 __int64 physx_Gu_AABBTreeUpdateMap_invalidate(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 physx_Gu_AABBTree_AABBTree(void);
+__int64 physx_Gu_AABBTree_AABBTree(__int64);
 __int64 physx_Gu_AABBTree_Destroy_AABBTree(_QWORD);
 __int64 physx_Gu_AABBTree_build(_QWORD, _QWORD, _QWORD);
 __int64 physx_Gu_BVHPartialRefitData_markNodeForRefit(_QWORD, _QWORD);
@@ -205,7 +205,7 @@ __int64 physx_Gu_AABBPruner_commit(__int64 result)
         *(_QWORD*)v28 + 16LL))(
         v28, 72, v29,
         "/Inside/Lib/PhysX/O/physx/source/geomutils/src/GuAABBPruner.cpp", 663);
-    physx_Gu_AABBTree_AABBTree();
+    physx_Gu_AABBTree_AABBTree(v30);
     v31 = *(_DWORD*)(v2 + 296);
     *(_QWORD*)(v2 + 40) = v30;
     v38_.v39 = v2 + 312;

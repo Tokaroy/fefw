@@ -9,7 +9,7 @@ __int64* Util_1580bf0(__int64* result, __int64, unsigned __int8, char, char,
 __int64 AIThink_11eff60(__int64);
 __int64 AIThink_120b090(__int64);
 __int64 AIThink_1281f00(__int64, int, unsigned int, unsigned int);
-__int64 CharacterAnimator_1079d90(__int64);
+__int64 CharacterAnimator_1079d90(__int64, unsigned int);
 __int64 GameRoutine_12169e0(__int64, int);
 __int64 GameRoutine_1a0b950(__int64, __int64, unsigned __int64);
 __int64 GameRoutine_e41bc0(__int64);
@@ -132,7 +132,7 @@ void llvm_libcxx_21_libcxx_include___functional_e552a0(__int64 a1, __int64* a2,
   }
   else {
     v9 = GameRoutine_e41bc0(*(_QWORD*)(*a2 + 104));
-    v10 = CharacterAnimator_1079d90(v9);
+    v10 = CharacterAnimator_1079d90(v9, 0xDDBB78CE);
     v11 = *(float*)(v10 + 12);
     v13 = *(_QWORD*)(v10 + 40);
     v12 = *(_QWORD*)(v10 + 48);

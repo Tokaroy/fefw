@@ -4,7 +4,7 @@
 
 __int64 GameRoutine_308180(_QWORD, __int64);
 __int64 PxGetBroadcastAllocator(_QWORD);
-__int64 physx_Gu_IncrementalAABBTree_IncrementalAABBTree(void);
+__int64 physx_Gu_IncrementalAABBTree_IncrementalAABBTree(__int64);
 __int64 physx_Gu_IncrementalAABBTree_build(_QWORD, _QWORD, _QWORD);
 __int64 physx_Gu_IncrementalAABBPruner_fullRebuildAABBTree(__int64 result);
 __int64 GameRoutine_308180_alt1(__int64 result,
@@ -64,7 +64,7 @@ __int64 physx_Gu_IncrementalAABBPruner_fullRebuildAABBTree(__int64 result)
                                     "/Inside/Lib/PhysX/O/physx/source/"
                                     "geomutils/src/GuIncrementalAABBPruner.cpp",
                                     319);
-      physx_Gu_IncrementalAABBTree_IncrementalAABBTree();
+      physx_Gu_IncrementalAABBTree_IncrementalAABBTree(v9);
       *(_QWORD*)(v4 + 8) = v9;
       v12_.v15 = 0;
       LODWORD(v12_.v12) = 4;

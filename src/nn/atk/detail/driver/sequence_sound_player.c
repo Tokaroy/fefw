@@ -12,7 +12,7 @@ __int64 GameRoutine_28f690(__int64, float);
 __int64 GameRoutine_28f770(__int64, float);
 __int64 GameRoutine_28f850(__int64, float);
 __int64 GameRoutine_28fcd0(__int64, unsigned int);
-__int64 GameRoutine_293dd0(void);
+__int64 GameRoutine_293dd0(__int64, unsigned int);
 __int64 GameRoutine_294020(__int64);
 __int64 GameRoutine_294a00(_QWORD, _QWORD);
 __int64 GameRoutine_2a1b90(_QWORD);
@@ -304,7 +304,7 @@ __int64 SequenceSoundPlayer_28e2a0(_QWORD* a1, _QWORD* a2)
             (*(__int64 (**)(_QWORD, _QWORD*))(*(_QWORD*)*a2 + 16LL))(*a2, a1);
         if (v9 <= 0xF) {
           a1[v9 + 43] = result;
-          result = GameRoutine_293dd0();
+          result = GameRoutine_293dd0(result, v9);
         }
       }
       ++v9;

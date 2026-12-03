@@ -11,7 +11,7 @@ __int64 spine_Slot_getBone(_QWORD);
 float spine_Bone_getA(_QWORD);
 float spine_Bone_getB(_QWORD);
 float spine_Bone_getC(_QWORD);
-float spine_Bone_getWorldX(void);
+float spine_Bone_getWorldX(__int64);
 float spine_Bone_getWorldY(_QWORD);
 float RegionAttachment_1bbc0(_QWORD* a1, __int64 a2, __int64 a3, __int64 a4,
                              __int64 a5);
@@ -76,7 +76,7 @@ float RegionAttachment_1bc10(_QWORD* a1, __int64 a2, __int64 a3, __int64 a4,
   }
   v11 = spine_Slot_getBone(a2),
   v17 = COERCE_AS(__typeof__(v17), PSEUDO_REGISTER(float, "s0", "=w"));
-  v12 = spine_Bone_getWorldX(),
+  v12 = spine_Bone_getWorldX(v11),
   v17 = COERCE_AS(__typeof__(v17), PSEUDO_REGISTER(float, "s0", "=w"));
   v13 = spine_Bone_getWorldY(v11),
   v17 = COERCE_AS(__typeof__(v17), PSEUDO_REGISTER(float, "s0", "=w"));

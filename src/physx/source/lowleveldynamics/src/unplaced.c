@@ -9,7 +9,7 @@ __int64 GameRoutine_3328d0(__int64, unsigned int, unsigned int, unsigned int,
 __int64 GameRoutine_3697a0(__int64 result, __int64, __int64, unsigned int,
                            __int64*, float, float, __int64, int, int, char);
 __int64 GameRoutine_55b6d0(atomic_uint*, unsigned int);
-__int64 physx_Dy_FeatherstoneArticulation_saveVelocity(__int64 result);
+__int64 physx_Dy_FeatherstoneArticulation_saveVelocity(__int64 result, __int64);
 __int64 physx_Dy_FeatherstoneArticulation_saveVelocity_alt1(
     __int64, __int64) __asm__("physx_Dy_FeatherstoneArticulation_saveVelocity");
 __int64
@@ -4569,7 +4569,7 @@ void physx_source_lowleveldynamics_src_3681c0(int* a1, __int64 a2, _QWORD* a3,
         do {
           v70 = *v69;
           v69 += 9;
-          physx_Dy_FeatherstoneArticulation_saveVelocity(v70);
+          physx_Dy_FeatherstoneArticulation_saveVelocity(v70, a2);
           --v68;
         } while (v68 != 0);
         v7 = v215;

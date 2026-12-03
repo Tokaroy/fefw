@@ -102,7 +102,7 @@ __int64 GameRoutine_1a09d30(_QWORD, _QWORD);
 __int64 GameRoutine_1a0b950(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1a0ba60(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_4b820_alt1(_QWORD, _QWORD);
-__int64 spine_SkeletonData_findSkin_alt1(_QWORD);
+__int64 spine_SkeletonData_findSkin_alt1(_QWORD, __int64);
 __n128 spine_Json_getBoolean_alt1(_QWORD, _QWORD, _QWORD);
 unsigned __int64 toColor_alt1(float*, __int16*, char);
 
@@ -340354,7 +340354,7 @@ LABEL_425:
           v1134_.v1135 = 0;
           v1134_.v1136 = 0;
         }
-        v681 = spine_SkeletonData_findSkin_alt1(a3),
+        v681 = spine_SkeletonData_findSkin_alt1(a3, (__int64)&v1134_),
         v100 = COERCE_AS(__typeof__(v100),
                          PSEUDO_REGISTER(unsigned long long, "x6", "=r")),
         v101 = COERCE_AS(__typeof__(v101),

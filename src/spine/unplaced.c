@@ -18,7 +18,7 @@ __int64 spine_Animation_getDuration(_QWORD);
 __int64 spine_SlotData_getColor(_QWORD);
 __int64 spine_Slot_getColor(_QWORD);
 __int64 spine_Slot_getData(_QWORD);
-__int64 spine_TrackEntry_getAnimation(void);
+__int64 spine_TrackEntry_getAnimation(__int64);
 __int64 spine_TrackEntry_setAnimationEnd(_QWORD, float);
 __int64 spine_TrackEntry_setAnimationLast(_QWORD, float);
 __int64 spine_TrackEntry_setLoop(_QWORD, _QWORD);
@@ -55,7 +55,7 @@ __int64 spine_190b990(__int64 result, char a2)
     v6 = COERCE_AS(__typeof__(v6), PSEUDO_REGISTER(float, "s0", "=w"));
     if (result != 0) {
       v3 = result;
-      result = spine_TrackEntry_getAnimation(),
+      result = spine_TrackEntry_getAnimation(v3),
       v6 = COERCE_AS(__typeof__(v6), PSEUDO_REGISTER(float, "s0", "=w"));
       if (result != 0) {
         v4 = result;
@@ -596,7 +596,7 @@ __int64 spine_1917700(__int64 a1, unsigned __int8* a2, unsigned int a3)
   v20_.v20[0] = v24_.v24;
   v20_.v20[1] = 256;
   v32_.v32[0] = "{}_{:03}";
-  v32_.v32[1] = "";
+  v32_.v32[1] = (__typeof__(v32_.v32[1]))((const char*)v32_.v32[0] + 8);
   v7 = *((_QWORD*)a2 + 1);
   v6 = *((unsigned __int8**)a2 + 2);
   v8 = v3 >> 1;

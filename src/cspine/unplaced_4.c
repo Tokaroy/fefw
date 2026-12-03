@@ -48,7 +48,7 @@ __int64 spine_SkeletonJson_SkeletonJson(__int64, __int64);
 __int64 spine_Skeleton_Skeleton(__int64, __int64);
 __int64 spine_Skeleton_getBounds(__int64 result, float*, float*, float*, float*,
                                  _QWORD*);
-__int64 spine_Skeleton_setScaleX(void);
+__int64 spine_Skeleton_setScaleX(_QWORD, float);
 __int64 spine_Skeleton_setScaleY(_QWORD, float);
 __int64 spine_SlotData_getName(_QWORD);
 __int64 spine_Slot_getAttachment(_QWORD);
@@ -2250,7 +2250,7 @@ void cspine_190e8c0(__int64 a1, __int64 a2)
       *(float*)(a2 + 864) = v209;
       if (v210 == 1 && *(_QWORD*)(a2 + 96) != 0) {
         v460 = v209;
-        spine_Skeleton_setScaleX(),
+        spine_Skeleton_setScaleX(*(_QWORD*)(a2 + 96), v460),
             v227 = COERCE_AS(__typeof__(v227),
                              PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
             v238 = COERCE_AS(__typeof__(v238),

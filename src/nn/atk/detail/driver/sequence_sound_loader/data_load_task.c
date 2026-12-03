@@ -10,7 +10,7 @@ __int64 PlayerHeapDataManager_2915a0(_QWORD, _QWORD);
 unsigned int* GameRoutine_288140(_QWORD*, __int64, __int64);
 __int64 DataLoadTask_Unknown2_290b20(__int64 a1);
 __int64 BaseNx_286270(__int64, unsigned int, __int64, unsigned int, __int64);
-__int64 PlayerHeapDataManager_2915a0_alt1(__int64 result) __asm__(
+__int64 PlayerHeapDataManager_2915a0_alt1(__int64 result, __int64) __asm__(
     "PlayerHeapDataManager_2915a0");
 __int64 SoundArchivePlayer_288010(_QWORD*, __int64);
 __int64 SoundArchivePlayer_2a5520(__int64, _BYTE*, __int64, __int64, __int64);
@@ -55,7 +55,8 @@ __int64 DataLoadTask_Unknown2_290b20(__int64 a1)
   } v28_;
   int v30;
 
-  result = PlayerHeapDataManager_2915a0_alt1(*(_QWORD*)(a1 + 264));
+  result = PlayerHeapDataManager_2915a0_alt1(*(_QWORD*)(a1 + 264),
+                                             *(_QWORD*)(a1 + 72));
   if (*(_QWORD*)(a1 + 104) != 0 || (v5 = *(_DWORD*)(a1 + 96)) == -1) {
   LABEL_2:
     v3 = *(_QWORD*)(a1 + 120);

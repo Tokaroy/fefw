@@ -17,15 +17,15 @@ __int64 GameRoutine_2d8750(unsigned int, __int64);
 __int64 GameRoutine_2d8df0(unsigned int, __int64);
 __int64 GameRoutine_2de160(unsigned int);
 __int64 GameRoutine_3102c0(_QWORD*);
-__int64 GameRoutine_3102e0(__int64*);
-__int64 GameRoutine_310380(__int64*);
+__int64 GameRoutine_3102e0(__int64*, __int64);
+__int64 GameRoutine_310380(__int64*, __int64, __int64);
 __int64 GameRoutine_310390(__int64*);
 __int64 GameRoutine_3103a0(__int64*, __int64, char);
 __int64 GameRoutine_3103c0(__int64*, __int64, char);
-__int64 GameRoutine_3103e0(__int64*);
-__int64 GameRoutine_3103f0(__int64*);
-__int64 GameRoutine_310400(__int64*);
-__int64 GameRoutine_310410(__int64*);
+__int64 GameRoutine_3103e0(__int64*, __int64);
+__int64 GameRoutine_3103f0(__int64*, __int64);
+__int64 GameRoutine_310400(__int64*, __int64);
+__int64 GameRoutine_310410(__int64*, __int64, __int64, __int64);
 __int64 GameRoutine_3104d0(_QWORD*);
 __int64 GameRoutine_38df50(__int64 result, unsigned __int8, unsigned __int8,
                            _BYTE*);
@@ -82,17 +82,18 @@ __int64 physx_source_physx_src_2df680(__int64 a1, __int64 a2, __int64 a3,
                                       __int64 a4, unsigned int a5, __int64 a6,
                                       __int64 a7);
 __int64 physx_source_physx_src_2f3ef0(__int64 a1);
-__int64 physx_source_physx_src_2f3f00(__int64 a1);
-__int64 physx_source_physx_src_2f4230(__int64 a1);
+__int64 physx_source_physx_src_2f3f00(__int64 a1, __int64 a2);
+__int64 physx_source_physx_src_2f4230(__int64 a1, __int64 a2, __int64 a3);
 __int64 physx_source_physx_src_2f4240(__int64 a1);
 __int64 physx_source_physx_src_2f42a0(__int64 a1, __int64 a2);
 __int64 physx_source_physx_src_2f4300(__int64 a1, __int64 a2);
 __int64 physx_source_physx_src_2f4360(__int64 a1, __int64 a2);
 __int64 physx_source_physx_src_2f43c0(__int64 a1, __int64 a2);
-__int64 physx_source_physx_src_2f4420(__int64 a1);
-__int64 physx_source_physx_src_2f4480(__int64 a1);
-__int64 physx_source_physx_src_2f44e0(__int64 a1);
-__int64 physx_source_physx_src_2f4540(__int64 a1);
+__int64 physx_source_physx_src_2f4420(__int64 a1, __int64 a2);
+__int64 physx_source_physx_src_2f4480(__int64 a1, __int64 a2);
+__int64 physx_source_physx_src_2f44e0(__int64 a1, __int64 a2);
+__int64 physx_source_physx_src_2f4540(__int64 a1, __int64 a2, __int64 a3,
+                                      __int64 a4);
 __int64 physx_source_physx_src_2f4ba0(__int64 a1);
 __int64 physx_source_physx_src_2f4bb0(__int64 a1, float* a2, char a3);
 __attribute__((swiftcall)) void physx_source_physx_src_2f4c10(PSEUDO_X8 x8_,
@@ -1343,14 +1344,14 @@ __int64 physx_source_physx_src_2f3ef0(__int64 a1)
   return GameRoutine_3102c0((_QWORD*)(a1 + 40));
 }
 
-__int64 physx_source_physx_src_2f3f00(__int64 a1)
+__int64 physx_source_physx_src_2f3f00(__int64 a1, __int64 a2)
 {
-  return GameRoutine_3102e0((__int64*)(a1 + 40));
+  return GameRoutine_3102e0((__int64*)(a1 + 40), a2);
 }
 
-__int64 physx_source_physx_src_2f4230(__int64 a1)
+__int64 physx_source_physx_src_2f4230(__int64 a1, __int64 a2, __int64 a3)
 {
-  return GameRoutine_310380((__int64*)(a1 + 40));
+  return GameRoutine_310380((__int64*)(a1 + 40), a2, a3);
 }
 
 __int64 physx_source_physx_src_2f4240(__int64 a1)
@@ -1456,14 +1457,14 @@ __int64 physx_source_physx_src_2f43c0(__int64 a1, __int64 a2)
       "will be ignored.");
 }
 
-__int64 physx_source_physx_src_2f4420(__int64 a1)
+__int64 physx_source_physx_src_2f4420(__int64 a1, __int64 a2)
 {
   __int64 v1;
   __int64 v2;
 
   v1 = *(_QWORD*)(a1 + 24);
   if (v1 == 0 || *(_BYTE*)(v1 + 1002) != 1) {
-    return GameRoutine_3103e0((__int64*)(a1 + 40));
+    return GameRoutine_3103e0((__int64*)(a1 + 40), a2);
   }
   v2 = PxGetFoundation();
   return (*(__int64 (**)(__int64, __int64, const char*, __int64, const char*))(
@@ -1477,14 +1478,14 @@ __int64 physx_source_physx_src_2f4420(__int64 a1)
       "all will be ignored.");
 }
 
-__int64 physx_source_physx_src_2f4480(__int64 a1)
+__int64 physx_source_physx_src_2f4480(__int64 a1, __int64 a2)
 {
   __int64 v1;
   __int64 v2;
 
   v1 = *(_QWORD*)(a1 + 24);
   if (v1 == 0 || *(_BYTE*)(v1 + 1002) != 1) {
-    return GameRoutine_3103f0((__int64*)(a1 + 40));
+    return GameRoutine_3103f0((__int64*)(a1 + 40), a2);
   }
   v2 = PxGetFoundation();
   return (*(__int64 (**)(__int64, __int64, const char*, __int64, const char*))(
@@ -1497,14 +1498,14 @@ __int64 physx_source_physx_src_2f4480(__int64 a1)
       "while simulation is running. Call will be ignored.");
 }
 
-__int64 physx_source_physx_src_2f44e0(__int64 a1)
+__int64 physx_source_physx_src_2f44e0(__int64 a1, __int64 a2)
 {
   __int64 v1;
   __int64 v2;
 
   v1 = *(_QWORD*)(a1 + 24);
   if (v1 == 0 || *(_BYTE*)(v1 + 1002) != 1) {
-    return GameRoutine_310400((__int64*)(a1 + 40));
+    return GameRoutine_310400((__int64*)(a1 + 40), a2);
   }
   v2 = PxGetFoundation();
   return (*(__int64 (**)(__int64, __int64, const char*, __int64, const char*))(
@@ -1517,14 +1518,15 @@ __int64 physx_source_physx_src_2f44e0(__int64 a1)
       "simulation is running. Call will be ignored.");
 }
 
-__int64 physx_source_physx_src_2f4540(__int64 a1)
+__int64 physx_source_physx_src_2f4540(__int64 a1, __int64 a2, __int64 a3,
+                                      __int64 a4)
 {
   __int64 v1;
   __int64 v2;
 
   v1 = *(_QWORD*)(a1 + 24);
   if (v1 == 0 || *(_BYTE*)(v1 + 1002) != 1) {
-    return GameRoutine_310410((__int64*)(a1 + 40));
+    return GameRoutine_310410((__int64*)(a1 + 40), a2, a3, a4);
   }
   v2 = PxGetFoundation();
   return (*(__int64 (**)(__int64, __int64, const char*, __int64, const char*))(

@@ -28,7 +28,7 @@ __int64 GameRoutine_6fc510(__int64);
 __int64 game_GameVariableTable_Find(_QWORD*, unsigned __int64*);
 __int64 game_HashString(__int64 result);
 __int64 game_Unit_GetMaxPollution(_QWORD*);
-__int64 game_Unit_GetParam_alt1(__int64);
+__int64 game_Unit_GetParam_alt1(__int64, __int64, int);
 __int64 game_Unit_GetUnknown6cba30(__int64);
 bool GameRoutine_6fc7a0(__int64, _QWORD*);
 bool game_Unit_CanPollute(_QWORD*);
@@ -281,9 +281,9 @@ __int64 AiInterferenceSimulator_128e990(__int64 result, _DWORD* a2)
           v14 = v13 != 0 ? *(_BYTE*)(v13 + 16) : 9;
           if (((1 << v14) & 6) == 0) {
             LOBYTE(v50[0]) = 0;
-            if ((int)game_Unit_GetParam_alt1(v2) >= 1 &&
+            if ((int)game_Unit_GetParam_alt1(v2, (__int64)v50, 0) >= 1 &&
                 *(_BYTE*)(v10 + 275) != 0) {
-              v36 = game_Unit_GetParam_alt1(v2),
+              v36 = game_Unit_GetParam_alt1(v2, (__int64)v50, 1),
               v49 = COERCE_AS(__typeof__(v49),
                               PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
               v50[1] = (unsigned __int64)&GameData_1ae3451;
@@ -318,7 +318,8 @@ __int64 AiInterferenceSimulator_128e990(__int64 result, _DWORD* a2)
                          : (v47 = *(_BYTE*)(v46 + 16)),
                      ((1 << v47) & 6) != 0 ||
                          (LOBYTE(v50[0]) = 0,
-                          (v49 = game_Unit_GetParam_alt1(v2)) < 1))) {
+                          (v49 = game_Unit_GetParam_alt1(v2, (__int64)v50, 0)) <
+                              1))) {
                   v43 = 0;
                 }
                 else {
@@ -390,7 +391,8 @@ __int64 AiInterferenceSimulator_128e990(__int64 result, _DWORD* a2)
               ((v23 = *(_QWORD*)(v2 + 440)) == 0 ? (v24 = 9)
                                                  : (v24 = *(_BYTE*)(v23 + 16)),
                ((1 << v24) & 6) != 0 ||
-                   (LOBYTE(v50[0]) = 0, (int)game_Unit_GetParam_alt1(v2) < 1) ||
+                   (LOBYTE(v50[0]) = 0,
+                    (int)game_Unit_GetParam_alt1(v2, (__int64)v50, 0) < 1) ||
                    *(_BYTE*)(v20 + 275) == 0)) {
           LABEL_39:
             v25 = *(_QWORD*)(v2 + 440);
@@ -398,7 +400,8 @@ __int64 AiInterferenceSimulator_128e990(__int64 result, _DWORD* a2)
               v26 = *(__int16*)(v2 + 492);
               LOBYTE(v50[0]) = 0;
               v27 = *(unsigned __int8*)(GameData_21ca2f8 + 25);
-              if (100 * v26 / (int)game_Unit_GetParam_alt1(v2) >=
+              if (100 * v26 /
+                      (int)game_Unit_GetParam_alt1(v2, (__int64)v50, 1) >=
                   (signed __int32)*(_DWORD*)&GameData_1bb7384[4 * v27]) {
                 return 1;
               }
@@ -424,7 +427,7 @@ __int64 AiInterferenceSimulator_128e990(__int64 result, _DWORD* a2)
               v35 = v34 != 0 ? *(_BYTE*)(v34 + 16) : 9;
               if (((1 << v35) & 6) == 0) {
                 LOBYTE(v50[0]) = 0;
-                v48 = game_Unit_GetParam_alt1(v2),
+                v48 = game_Unit_GetParam_alt1(v2, (__int64)v50, 0),
                 v49 =
                     COERCE_AS(__typeof__(v49),
                               PSEUDO_REGISTER(unsigned long long, "x0", "=r"));

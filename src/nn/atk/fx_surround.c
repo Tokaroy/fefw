@@ -11,7 +11,7 @@ extern __int64 GameData_21347a0[7];
 extern __int64* snd_g_memory_ptr[2];
 __int64 FxSurround_Destructor(_QWORD* a1);
 __int64 FxSurround_Unknown5(__int64 result, __int64 a2, int* a3);
-__int64 snd_coef_BiQuadCoef_BiQuadCoef(void);
+__int64 snd_coef_BiQuadCoef_BiQuadCoef(__int64);
 __int64 snd_coef_PeakingEQ_setFrequency(_QWORD, _QWORD);
 __int64 snd_coef_PeakingEQ_setGain(_QWORD, float);
 __int64 snd_coef_PeakingEQ_setQ(_QWORD, float);
@@ -624,7 +624,7 @@ __int64 FxSurround_1758d0(_QWORD* a1)
   v3 = snd_g_memory_ptr[0];
   v4 = (*(__int64 (**)(_QWORD, __int64, __int64))(
       **(_QWORD**)snd_g_memory_ptr[0] + 16LL))(*snd_g_memory_ptr[0], 248, 32);
-  snd_coef_BiQuadCoef_BiQuadCoef();
+  snd_coef_BiQuadCoef_BiQuadCoef(v4);
   v5 = (void (***)(_QWORD))a1[1];
   a1[1] = v4;
   if (v5 != nullptr) {
@@ -633,7 +633,7 @@ __int64 FxSurround_1758d0(_QWORD* a1)
   }
   v6 = (*(__int64 (**)(__int64, __int64, __int64))(*(_QWORD*)*v3 + 16LL))(
       *v3, 248, 32);
-  snd_coef_BiQuadCoef_BiQuadCoef();
+  snd_coef_BiQuadCoef_BiQuadCoef(v6);
   v7 = (void (***)(_QWORD))a1[2];
   a1[2] = v6;
   if (v7 != nullptr) {

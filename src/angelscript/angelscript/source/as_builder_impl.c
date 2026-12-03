@@ -28,7 +28,7 @@ __int64 asCBuilder_GetTypeFromTypesKnownByObject(__int64, __int64, __int64);
 __int64 asCBuilder_WriteError(__int64, __int64, unsigned int*, __int64);
 __int64 asCCompiler_Destroy_asCCompiler(__int64);
 __int64 asCCompiler_DetermineNameSpace(__int64, __int64);
-__int64 asCCompiler_asCCompiler(__int64);
+__int64 asCCompiler_asCCompiler(__int64, __int64);
 __int64 asCDataType_CanBeInstantiated(__int64);
 __int64 asCDataType_Destroy_asCDataType(_QWORD);
 __int64 asCDataType_IsInterface(__int64);
@@ -702,7 +702,7 @@ asCBuilder_CreateDataTypeFromNode(PSEUDO_X8 x8_, __int64 a1, __int64 a2,
       }
       v37 = *(_QWORD*)(v37 + 256);
     } while (v37 != 0);
-    asCCompiler_asCCompiler((__int64)v117);
+    asCCompiler_asCCompiler((__int64)v117, *(_QWORD*)(a1 + 16));
     v117[17] = *(_QWORD*)(a1 + 16);
     if (*(_DWORD*)(a1 + 504) != 0) {
       v42 = 0;

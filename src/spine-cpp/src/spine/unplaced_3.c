@@ -24,7 +24,7 @@ __int64 spine_ClippingAttachment_getColor(_QWORD);
 __int64 spine_ConstraintData_setOrder(_QWORD, _QWORD);
 __int64 spine_ConstraintData_setSkinRequired(_QWORD, _QWORD);
 __int64 spine_EventData_EventData(__int64 result, __int64);
-__int64 spine_IkConstraintData_IkConstraintData(__int64);
+__int64 spine_IkConstraintData_IkConstraintData(__int64, __int64);
 __int64 spine_Json_getInt(__int64, __int64, unsigned int);
 __int64 spine_Json_getItem_4bae0(__int64, __int64);
 __int64 spine_Json_getString(__int64, __int64, __int64);
@@ -32,7 +32,7 @@ __int64 spine_LinkedMesh_LinkedMesh(__int64 result, __int64, __int64, __int64,
                                     __int64, char);
 __int64 spine_MeshAttachment_getColor(_QWORD);
 __int64 spine_PathAttachment_getColor(_QWORD);
-__int64 spine_PathConstraintData_PathConstraintData(__int64);
+__int64 spine_PathConstraintData_PathConstraintData(__int64, __int64);
 __int64 spine_PointAttachment_getColor(_QWORD);
 __int64 spine_RegionAttachment_getColor(_QWORD);
 __int64 spine_Sequence_Sequence(__int64 result, int);
@@ -53,7 +53,7 @@ __int64 spine_SlotData_getIndex(_QWORD);
 __int64 spine_SlotData_setAttachmentName(__int64 result, __int64);
 __int64 spine_SlotData_setHasDarkColor(_QWORD, _QWORD);
 __int64 spine_SpineObject_Destroy_SpineObject_4e8a0(_QWORD*);
-__int64 spine_TransformConstraintData_TransformConstraintData(__int64);
+__int64 spine_TransformConstraintData_TransformConstraintData(__int64, __int64);
 bool spine_Json_getBoolean(__int64, __int64, char);
 extern _UNKNOWN GameData_1a8bb7b;
 extern __int64* GameData_21322b8[2];
@@ -2159,7 +2159,8 @@ LABEL_146:
                 f_.v762 = 0;
                 f_.v763 = nullptr;
               }
-              spine_TransformConstraintData_TransformConstraintData(v223),
+              spine_TransformConstraintData_TransformConstraintData(
+                  v223, (__int64)&f_.v761),
                   v328 = COERCE_AS(
                       __typeof__(v328),
                       PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -2719,7 +2720,8 @@ LABEL_146:
                       f_.v762 = 0;
                       f_.v763 = nullptr;
                     }
-                    spine_PathConstraintData_PathConstraintData(v275),
+                    spine_PathConstraintData_PathConstraintData(
+                        v275, (__int64)&f_.v761),
                         v328 = COERCE_AS(
                             __typeof__(v328),
                             PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -6933,7 +6935,7 @@ LABEL_146:
       f_.v762 = 0;
       f_.v763 = nullptr;
     }
-    spine_IkConstraintData_IkConstraintData(v172),
+    spine_IkConstraintData_IkConstraintData(v172, (__int64)&f_.v761),
         v328 = COERCE_AS(__typeof__(v328),
                          PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     v177 = f_.v763;

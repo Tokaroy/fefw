@@ -7,7 +7,7 @@ __int64 nn_os_FinalizeMutex(_QWORD);
 extern __int64 GameData_2134788[10];
 extern __int64* snd_g_memory_ptr[2];
 __int64 FxSpeaker_Destructor(_QWORD* a1);
-__int64 snd_coef_BiQuadCoef_BiQuadCoef(void);
+__int64 snd_coef_BiQuadCoef_BiQuadCoef(__int64);
 extern __int64 GameData_2134790[9];
 __int64 FxSpeaker_178240(_QWORD* a1);
 
@@ -60,7 +60,7 @@ __int64 FxSpeaker_178240(_QWORD* a1)
   v3 = snd_g_memory_ptr[0];
   v4 = (*(__int64 (**)(_QWORD, __int64, __int64))(
       **(_QWORD**)snd_g_memory_ptr[0] + 16LL))(*snd_g_memory_ptr[0], 248, 32);
-  snd_coef_BiQuadCoef_BiQuadCoef();
+  snd_coef_BiQuadCoef_BiQuadCoef(v4);
   v5 = (void (***)(_QWORD))a1[1];
   a1[1] = v4;
   if (v5 != nullptr) {
@@ -69,7 +69,7 @@ __int64 FxSpeaker_178240(_QWORD* a1)
   }
   v6 = (*(__int64 (**)(__int64, __int64, __int64))(*(_QWORD*)*v3 + 16LL))(
       *v3, 248, 32);
-  snd_coef_BiQuadCoef_BiQuadCoef();
+  snd_coef_BiQuadCoef_BiQuadCoef(v6);
   v7 = (void (***)(_QWORD))a1[2];
   a1[2] = v6;
   if (v7 != nullptr) {
@@ -78,7 +78,7 @@ __int64 FxSpeaker_178240(_QWORD* a1)
   }
   v8 = (*(__int64 (**)(__int64, __int64, __int64))(*(_QWORD*)*v3 + 16LL))(
       *v3, 248, 32);
-  snd_coef_BiQuadCoef_BiQuadCoef();
+  snd_coef_BiQuadCoef_BiQuadCoef(v8);
   v9 = (void (***)(_QWORD))a1[3];
   a1[3] = v8;
   if (v9 != nullptr) {

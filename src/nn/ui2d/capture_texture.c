@@ -4,7 +4,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 DynamicRenderingTexture_Unknown3(_QWORD);
+__int64 DynamicRenderingTexture_Unknown3(_QWORD, __int64);
 __int64 GameRoutine_5791a0(__int64);
 __int64 GameRoutine_59e760(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_5fc380(_QWORD);
@@ -15,7 +15,7 @@ __int64 Pane_58e6c0(__int64, __int64);
 float GameRoutine_59fbe0(_QWORD);
 void CaptureTexture_5815d0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
                            __int64 a5, char a6);
-__int64 CaptureTexture_Unknown3(__int64 a1);
+__int64 CaptureTexture_Unknown3(__int64 a1, __int64 a2);
 __int64 CaptureTexture_Unknown4(__int64 a1, __int64 a2, __int64* a3);
 __int64 CaptureTexture_Unknown5(__int64 a1, __int64 a2);
 __int64 CaptureTexture_Unknown9(__int64 result);
@@ -249,7 +249,7 @@ LABEL_5:
   return result;
 }
 
-__int64 CaptureTexture_Unknown3(__int64 a1)
+__int64 CaptureTexture_Unknown3(__int64 a1, __int64 a2)
 {
   __int64 v2;
   __int64 v3;
@@ -264,7 +264,7 @@ __int64 CaptureTexture_Unknown3(__int64 a1)
     }
     *(_QWORD*)(a1 + 32) = 0;
   }
-  return DynamicRenderingTexture_Unknown3(a1);
+  return DynamicRenderingTexture_Unknown3(a1, a2);
 }
 
 __int64 CaptureTexture_Unknown4(__int64 a1, __int64 a2, __int64* a3)

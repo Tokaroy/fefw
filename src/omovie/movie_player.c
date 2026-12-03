@@ -20,7 +20,7 @@ __int64 nn_os_WaitThread(_QWORD);
 __int64 pthread_cond_clockwait(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 pthread_setspecific(_QWORD, _QWORD);
 __int64 std___1___assoc_sub_state___sub_wait(_QWORD, _QWORD);
-__int64 std___1___assoc_sub_state_wait(void);
+__int64 std___1___assoc_sub_state_wait(__int64);
 __int64 std___1___libcpp_verbose_abort(_QWORD);
 __int64 std___1___shared_count_Destroy___shared_count(_QWORD);
 __int64 std___1___thread_local_data(void);
@@ -784,7 +784,7 @@ void omovie_MoviePlayer_PrepareMovie_lambda0_Unknown1(__int64 a1)
 
 __int64 omovie_MoviePlayer_PrepareMovie_lambda0_Unknown2(__int64 a1)
 {
-  std___1___assoc_sub_state_wait();
+  std___1___assoc_sub_state_wait(a1);
   return (*(__int64 (**)(__int64))(*(_QWORD*)a1 + 8LL))(a1);
 }
 
