@@ -15,7 +15,7 @@ __int64 std___1___shared_weak_count_lock(__int64);
 __int64 ui_LayoutAccessor_FindPane(__int64*, __int64);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
 __int64 ui_LayoutAccessor_SetPaneSize(__int64 result, __int64, float);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* game_util_Format(const char*, ...);
 const char* Pane_58fac0(__int64, const char*);
 extern _QWORD GameData_212d6d8;
@@ -23,8 +23,7 @@ extern __int64* GameData_212e348;
 extern __int64* msg_MessageManager_instance__ptr[2];
 extern __int64 fw_memory_g_heap_manager_ptr;
 extern char GameData_1a92aa6[];
-typedef char* GameAlign_1afe93a __attribute__((aligned(2)));
-extern GameAlign_1afe93a GameData_1afe93a;
+extern char GameData_1afe93a[];
 extern char* GameData_20660e0[8];
 extern char** msg_MessageManager_empty_text__ptr;
 float ui_LayoutAccessor_GetPaneSize(__int64*, __int64);
@@ -954,7 +953,7 @@ __int64 llvm_libcxx_21_libcxx_include___vector_17265a0(__int64 a1, int a2)
     v75_.v93 = 8;
     v75_.v79 = -65529;
     v75_.v80 = -65528;
-    v20 = GameRoutine_a4dbe0(v19, v18, 0);
+    v20 = GameRoutine_a4dbe0(v19, v18, 0, &v75_.v75);
   }
   else {
     v20 = *msg_MessageManager_empty_text__ptr;
@@ -970,10 +969,10 @@ __int64 llvm_libcxx_21_libcxx_include___vector_17265a0(__int64 a1, int a2)
   else {
     if (v22 != 13 | v21 != 1 || *(_BYTE*)(a1 + 1200) != 7) {
       if (v21 >= 3) {
-        v26 = game_util_Format("MCID_chapter_Sect%02d");
+        v26 = game_util_Format("MCID_chapter_Sect%02d", v22);
       }
       else {
-        v26 = game_util_Format("MCID_chapter_%02d");
+        v26 = game_util_Format("MCID_chapter_%02d", v22);
       }
       v27 = v26;
       if (*v26 == 0) {
@@ -1000,10 +999,10 @@ __int64 llvm_libcxx_21_libcxx_include___vector_17265a0(__int64 a1, int a2)
       v75_.v93 = 8;
       v75_.v79 = -65529;
       v75_.v80 = -65528;
-      v29 = GameRoutine_a4dbe0(v28, v27, 0);
+      v29 = GameRoutine_a4dbe0(v28, v27, 0, &v75_.v75);
       goto LABEL_43;
     }
-    v27 = "MCID_chapter_Ex02";
+    v27 = GameData_1afe93a;
     if (GameData_1afe93a[0] != 0) {
       goto LABEL_40;
     }
@@ -1045,7 +1044,7 @@ LABEL_43:
   v75_.v93 = 8;
   v75_.v79 = -65529;
   v75_.v80 = -65528;
-  v33 = GameRoutine_a4dbe0(v32, "MID_Chapter_PartChapter", 0);
+  v33 = GameRoutine_a4dbe0(v32, "MID_Chapter_PartChapter", 0, &v75_.v75);
   if (v33 != nullptr) {
     v34 = (__int64)v33;
     v35 = ui_LayoutAccessor_FindTextBox((__int64*)(a1 + 848),
