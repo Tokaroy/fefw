@@ -2026,8 +2026,10 @@ __int64 ProcHubSeq_d881c0()
   int v0;
   __int64 result;
   __int64 v2;
-  _BYTE v3[32];
-  _BYTE* v4;
+  struct __attribute__((aligned(16))) {
+    _BYTE v3[32];
+    _BYTE* v4;
+  } f_;
 
   if (*(_BYTE*)(GameData_21c9608 + 40) == 1) {
     v0 = GameRoutine_f71d40(*GameData_212ebb0[0], GameData_21c9608 + 128,
@@ -2036,19 +2038,19 @@ __int64 ProcHubSeq_d881c0()
   else {
     v0 = 0;
   }
-  v4 = nullptr;
-  GameRoutine_d6e4d0(*(_DWORD**)GameData_212dbc0[0], v0, (__int64)v3);
-  result = (__int64)v4;
-  if (v4 == v3) {
+  f_.v4 = nullptr;
+  GameRoutine_d6e4d0(*(_DWORD**)GameData_212dbc0[0], v0, (__int64)f_.v3);
+  result = (__int64)f_.v4;
+  if (f_.v4 == f_.v3) {
     v2 = 32;
   }
   else {
-    if (v4 == nullptr) {
+    if (f_.v4 == nullptr) {
       return result;
     }
     v2 = 40;
   }
-  return (*(__int64 (**)(void*))(*(_QWORD*)v4 + v2))((void*)v4);
+  return (*(__int64 (**)(void*))(*(_QWORD*)f_.v4 + v2))((void*)f_.v4);
 }
 
 __int64 game_hub_anonymous_ProcHubSeq_CreateBindZView(__int64 a1)

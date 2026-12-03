@@ -36,8 +36,9 @@ extern __int64 game_GameModeData_instance_;
 void CharacterRotate_d519c0(int8x16_t*);
 void __attribute__((noreturn)) GameRoutine_8123d0();
 void __attribute__((noreturn)) String_60a1d0();
-void as_d9b900(__int64, __int64, __int64, __int64, __int64, __int64, __int64,
-               __int64*);
+__attribute__((swiftcall)) void as_d9b900(PSEUDO_X8, __int64, __int64, __int64,
+                                          __int64, __int64, _QWORD*, __int64,
+                                          __int64*);
 void game_hub_d9a500_alt1(__int64, __int64, __int64) __asm__("game_hub_d9a500");
 void nn_mem_StandardAllocator_Free(__int64, __int64);
 void game_hub_d99d20(__int64 a1);
@@ -227,8 +228,11 @@ void game_hub_d9a500(_QWORD* a1, __int64 a2, __int64 a3)
   _QWORD* v14;
   __int64 v15;
   __int64 v16;
-  __int64 v17;
-  unsigned int v18;
+  struct {
+    __int64 v17;
+    unsigned int v18;
+    __int64 v18_tail;
+  } v17_;
   struct {
     __int64 v19;
     __int64 v20;
@@ -306,12 +310,12 @@ LABEL_9:
     v22_.v23 = 0;
     v22_.v24 = 0;
     v22_.v22 = 0;
-    as_d9b900((__int64)a1, (__int64)"void", 4, a2, a3, (__int64)&v19_.v19, 0,
-              &v22_.v22);
-    if (v18 != 0x2000) {
-      v14 = &as_g_context_slots[2 * v18];
+    as_d9b900((void*)(&v17_.v17), (__int64)a1, (__int64)"void", 4, a2, a3,
+              (_QWORD*)&v19_.v19, 0, &v22_.v22);
+    if (v17_.v18 != 0x2000) {
+      v14 = &as_g_context_slots[2 * v17_.v18];
       v15 = v14[1];
-      if (v15 != 0 && *v14 == v17 && *(_DWORD*)(v15 + 52) == 1) {
+      if (v15 != 0 && *v14 == v17_.v17 && *(_DWORD*)(v15 + 52) == 1) {
         v25_.v27 = 0;
         as_627e70(*as_g_script_manager_ptr, v15, 0, (__int64)v25_.v25, 0);
       }
