@@ -79927,7 +79927,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 17ffbf0,212,verified,src/game/cutscene/unplaced.c,game_cutscene_17ffbf0
 17ffcd0,276,verified,src/game/unnamed/b024_1.c,GameHr_17ffcd0
 17ffe50,96,verified,src/game/cutscene/unplaced.c,game_cutscene_17ffe50
-17ffec0,352,disputed,src/game/cutscene/unplaced_2.c,game_cutscene_17ffec0
+17ffec0,352,verified,src/game/cutscene/unplaced_2.c,game_cutscene_17ffec0
 1800020,352,verified,src/game/cutscene/unplaced_2.c,game_cutscene_1800020
 1800180,348,verified,src/game/cutscene/unplaced.c,game_cutscene_1800180
 18002e0,348,verified,src/game/cutscene/unplaced.c,game_cutscene_18002e0

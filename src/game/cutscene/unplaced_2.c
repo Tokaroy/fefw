@@ -265,8 +265,8 @@ unsigned __int128 game_cutscene_17ffec0(__int64 result, const char* a2,
     v10 = -1;
   LABEL_24:
     LODWORD(v13_.v14) = v10;
-    return (unsigned __int64)result | (unsigned __int128)(unsigned int)v10
-                                          << 64;
+    // The original returns the whole id slot, its high word included.
+    return (unsigned __int64)result | (unsigned __int128)v13_.v14 << 64;
   }
   v2 = result;
   GameRoutine_17fd3a0((__int64)&v13_.v13, result, a2, a3);
@@ -322,8 +322,7 @@ unsigned __int128 game_cutscene_17ffec0(__int64 result, const char* a2,
     v10 = v15_.v16;
     goto LABEL_24;
   }
-  return (unsigned __int64)result | (unsigned __int128)(unsigned int)v13_.v14
-                                        << 64;
+  return (unsigned __int64)result | (unsigned __int128)v13_.v14 << 64;
 }
 
 // Returns the record of 17fd3a0 in x0 and x1, with its id word replaced.
