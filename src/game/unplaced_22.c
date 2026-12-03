@@ -8284,7 +8284,7 @@ __attribute__((swiftcall)) void game_111d920(PSEUDO_X8 x8_, __int64 a1,
     *((float*)&f_.v92 + 1) = v9;
   }
   v12 = *(float*)(a1 + 8);
-  if (!(v7 <= v12)) {
+  if (v7 > v12) {
     v7 = *(float*)(a1 + 8);
     *(float*)&f_.v91 = v7;
   }
@@ -8329,25 +8329,25 @@ __attribute__((swiftcall)) void game_111d920(PSEUDO_X8 x8_, __int64 a1,
     f_.v99 = v20;
   }
   if (*(int*)(a1 + 48) <= 1 && *(int*)(a1 + 52) <= 1 &&
-      v19 <= 0x1.0000000000000p+1f && v21 <= 0x1.0000000000000p+1f) {
+      !(v19 > 0x1.0000000000000p+1f) && !(v21 > 0x1.0000000000000p+1f)) {
     v23 = vabds_f32(v17, v14);
     v24 = vabds_f32(v16, v15);
     v25 = v17 - v14;
     v26 = v16 - v15;
-    if (v23 < v24) {
+    if (!(v23 >= v24)) {
       v27 = f_.v89 - v10;
     LABEL_27:
       if (!(v27 < 0x1.e000000000000p+3f) &&
           (!((float)(v8 - v7) > 0x1.e000000000000p+3f) ||
-           v27 > 0x1.e000000000000p+3f)) {
+           !(v27 <= 0x1.e000000000000p+3f))) {
         goto LABEL_43;
       }
       goto LABEL_34;
     }
     if (!((float)(v8 - v7) < 0x1.e000000000000p+3f)) {
       v27 = f_.v89 - v10;
-      if ((float)(v8 - v7) > 0x1.e000000000000p+3f ||
-          v27 <= 0x1.e000000000000p+3f) {
+      if (!((float)(v8 - v7) <= 0x1.e000000000000p+3f) ||
+          !(v27 > 0x1.e000000000000p+3f)) {
         if (v23 != v24) {
           goto LABEL_43;
         }
