@@ -6406,7 +6406,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 19ab90,116,verified,src/angelscript/add_on/scriptarray/scriptarray.cpp,_ZL27ScriptArraySortAsc2_GenericP16asIScriptGeneric
 19ac10,52,verified,src/angelscript/add_on/scriptarray/scriptarray.cpp,_ZL27ScriptArraySortDesc_GenericP16asIScriptGeneric
 19ac50,116,verified,src/angelscript/add_on/scriptarray/scriptarray.cpp,_ZL28ScriptArraySortDesc2_GenericP16asIScriptGeneric
-19ace0,280,disputed,src/game/unnamed/r000_0.c,GameHr_19ace0
+19ace0,408,verified,src/game/unnamed/r000_0.c,GameHr_19ace0
 19ae80,100,verified,src/angelscript/add_on/scriptarray/scriptarray.cpp,_ZL23ScriptArrayFind_GenericP16asIScriptGeneric
 19aef0,132,verified,src/angelscript/add_on/scriptarray/scriptarray.cpp,_ZL24ScriptArrayFind2_GenericP16asIScriptGeneric
 19af80,100,verified,src/angelscript/add_on/scriptarray/scriptarray.cpp,_ZL28ScriptArrayFindByRef_GenericP16asIScriptGeneric
@@ -62109,7 +62109,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 13e3450,104,verified,src/game/facility/anonymous/proc_theater_scene_watch.c,ProcTheaterSceneWatch_Unknown2
 13e34c0,136,verified,src/game/game_trivial_named_calls.cpp,_Z16GameStub_13e34c0v
 13e3550,8,verified,src/game/game_trivial.cpp,_Z16GameStub_13e3550m
-13e3560,336,disputed,src/game/unnamed/b018_1.c,GameHr_13e3560
+13e3560,336,verified,src/game/unnamed/b018_1.c,GameHr_13e3560
 13e36c0,1588,verified,src/game/unplaced_7.c,game_13e36c0
 13e3e50,220,verified,src/game/unplaced_7.c,game_13e3e50
 13e3f40,1168,verified,src/game/unnamed/b018_1.c,GameHr_13e3f40

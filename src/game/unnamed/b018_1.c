@@ -9973,7 +9973,7 @@ __int64 GameHr_13e3560(_DWORD* a1)
 
   v1 = a1[1] + *a1;
   if (v1 >= 100) {
-    return *a1 < 100;
+    return (int)*a1 < 100;
   }
   v3 = v1 & ~(v1 >> 31);
   v4 = GameRoutine_7a86e0(&GameData_1af69ec);

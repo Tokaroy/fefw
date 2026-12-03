@@ -4790,9 +4790,10 @@ __int64 GameHr_19ace0(__int64 a1)
                                  (__int64)v14, *(int*)(v3 + 32));
         v8 = *(int*)(v3 + 32);
         v9 = *(_QWORD*)(v3 + 24) + 8LL;
-        GameRoutine_1a0b950_alt1((__int64)v14, v9 + (int)v8 + (int)v8 * v4, v8);
+        GameRoutine_1a0b950_alt1((__int64)v14, v9 + ((int)v8 + (int)v8 * v4),
+                                 v8);
         v10 = v2 + (v4 ^ 0xFFFFFFFE);
-        GameRoutine_1a0b950_alt1(v9 + (int)v8 + (int)v8 * v4,
+        GameRoutine_1a0b950_alt1(v9 + ((int)v8 + (int)v8 * v4),
                                  v9 + (int)v8 * v10, v8);
         result = GameRoutine_1a0b950_alt1(
             *(_QWORD*)(v3 + 24) + *(int*)(v3 + 32) * (__int64)v10 + 8,
