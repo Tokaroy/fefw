@@ -151,7 +151,13 @@ __int64 GameRoutine_155f570(_QWORD, _QWORD);
 __attribute__((swiftcall)) void GameRoutine_1560070(PSEUDO_X8, _QWORD, _QWORD);
 __int64 GameRoutine_1560ec0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1560fb0(_QWORD, _QWORD);
-__int64 GameRoutine_15611c0(_QWORD);
+typedef struct {
+  float x;
+  float y;
+  float z;
+} nn_util_Float3;
+
+nn_util_Float3 GameRoutine_15611c0(_QWORD);
 __int64 GameRoutine_15613b0(_QWORD, _QWORD);
 __int64 GameRoutine_15621a0(_QWORD, _QWORD);
 __int64 GameRoutine_1562680(_QWORD, _QWORD, float);
@@ -1916,6 +1922,7 @@ LABEL_38:
 
 void GameHr_16253e0()
 {
+  nn_util_Float3 t_;
   __int64 v0;
   __int64 v1;
   __int64 v2;
@@ -2172,7 +2179,10 @@ void GameHr_16253e0()
             GameRoutine_155e830(v44, 0);
           }
           else {
-            GameRoutine_15611c0(v44);
+            t_ = GameRoutine_15611c0(v44);
+            v47 = t_.x;
+            v45 = COERCE_UNSIGNED_INT(t_.y);
+            v46 = COERCE_UNSIGNED_INT(t_.z);
             if (v47 > 445.0) {
               v48 = *(_DWORD*)(v0 + 1960);
               LODWORD(v86_.v87) = v46;
@@ -2220,7 +2230,10 @@ void GameHr_16253e0()
             GameRoutine_155e830(v59, 0);
           }
           else {
-            GameRoutine_15611c0(v59);
+            t_ = GameRoutine_15611c0(v59);
+            v62 = t_.x;
+            v60 = COERCE_UNSIGNED_INT(t_.y);
+            v61 = COERCE_UNSIGNED_INT(t_.z);
             if (v62 < -445.0) {
               v63 = *(_DWORD*)(v0 + 1964);
               LODWORD(v86_.v87) = v61;
@@ -2250,7 +2263,10 @@ void GameHr_16253e0()
                 GameRoutine_1a09c50(v86_.v87);
               }
               if (v67 != 0 && v68 != 0) {
-                GameRoutine_15611c0(v68);
+                t_ = GameRoutine_15611c0(v68);
+                v69 = t_.x;
+                v71 = COERCE_UNSIGNED_INT(t_.y);
+                v73 = t_.z;
                 v70 = v69;
                 v72 = v71;
                 v74 = v73;
@@ -2271,7 +2287,9 @@ void GameHr_16253e0()
                         if (v78 != 0 && v79 != 0) {
                           if ((GameRoutine_155ea30(v79) & 1) != 0 &&
                               (GameRoutine_1560fb0(v79, "T_Txt") & 1) != 0) {
-                            GameRoutine_15611c0(v79);
+                            t_ = GameRoutine_15611c0(v79);
+                            v81 = t_.x;
+                            v80 = t_.z;
                             if (vabds_f32(v70, v81) < 40.0) {
                               if (v75 <= fabsf(v80)) {
                                 GameRoutine_1560ec0(v79, "T_Txt", 0);

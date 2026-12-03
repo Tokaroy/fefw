@@ -89,7 +89,8 @@ __int64*
 GameRoutine_7fb7c0_alt1(__int64* result, __int64, __int64,
                         unsigned __int64) __asm__("GameRoutine_7fb7c0");
 __int64 GameHr_84cf20(__int64, __int64, char);
-__int64 GameRoutine_2b0_alt1() __asm__("GameRoutine_2b0");
+__int64 GameRoutine_2b0_alt1(__int64, __int64,
+                             __int64) __asm__("GameRoutine_2b0");
 __int64 GameRoutine_705700_alt1(__int64, __int64) __asm__("GameRoutine_705700");
 __int64 Resources_66bfc0_alt1(unsigned __int64*) __asm__("Resources_66bfc0");
 __int64 UnitSkillList_7c6d00_alt1() __asm__("UnitSkillList_7c6d00");
@@ -1271,11 +1272,10 @@ void game_SkillFile_OnBuild(_QWORD* a1)
   __int64 v1142;
   __int64 v1143;
   __int64 v1144;
+  // A local unordered_map, later reused for each skill list.
   struct {
     __int64 (**v1145)();
     unsigned __int64 v1146;
-  } v1145_;
-  struct {
     __int64 v1147;
     unsigned __int64 v1148;
     __int64* v1149;
@@ -1286,14 +1286,14 @@ void game_SkillFile_OnBuild(_QWORD* a1)
     __int64 v1154;
     __int64 v1155;
     __int64 v1156;
-  } v1147_;
+  } v1145_;
   __int64 v1157;
 
-  v1147_.v1147 = 0;
-  v1147_.v1148 = 0;
+  v1145_.v1147 = 0;
+  v1145_.v1148 = 0;
   v1145_.v1145 = nullptr;
   v1145_.v1146 = 0;
-  LODWORD(v1147_.v1149) = 1065353216;
+  LODWORD(v1145_.v1149) = 1065353216;
   v4 = *(__int64**)(*GameData_212c880[0] + 64);
   v3 = *(__int64**)(*GameData_212c880[0] + 72);
   if (v4 == v3) {
@@ -1398,8 +1398,8 @@ void game_SkillFile_OnBuild(_QWORD* a1)
     }
   LABEL_35:
     v19 = fw_memory_HeapManager_Allocate_alt1(*v8, 48, 16, 0);
-    v20 = v1147_.v1148;
-    v21 = *(float*)&v1147_.v1149;
+    v20 = v1145_.v1148;
+    v21 = *(float*)&v1145_.v1149;
     v16 = v19;
     *(_QWORD*)v19 = 0;
     *(_QWORD*)(v19 + 8) = v2;
@@ -1433,7 +1433,7 @@ void game_SkillFile_OnBuild(_QWORD* a1)
         if (primeEm >= v13) {
           goto LABEL_97;
         }
-        v32 = vcvtps_u64_f32((float)v1147_.v1148 / *(float*)&v1147_.v1149);
+        v32 = vcvtps_u64_f32((float)v1145_.v1148 / *(float*)&v1145_.v1149);
         if (v13 < 3 || (v13 & (v13 - 1)) != 0) {
           v32 = std___1___next_prime_alt1(v32);
         }
@@ -1504,15 +1504,15 @@ void game_SkillFile_OnBuild(_QWORD* a1)
           v1145_.v1145[v36++] = nullptr;
         } while (v35 != 0);
       }
-      v37 = (__int64 (*)())v1147_.v1147;
-      if (v1147_.v1147 == 0) {
+      v37 = (__int64 (*)())v1145_.v1147;
+      if (v1145_.v1147 == 0) {
         goto LABEL_97;
       }
-      v38 = *(_QWORD*)(v1147_.v1147 + 8);
+      v38 = *(_QWORD*)(v1145_.v1147 + 8);
       v39 = primeEm - 1;
       if ((primeEm & (primeEm - 1)) == 0) {
         v42 = v38 & v39;
-        v1145_.v1145[v42] = (__int64 (*)())&v1147_.v1147;
+        v1145_.v1145[v42] = (__int64 (*)())&v1145_.v1147;
         while (1) {
           v43 = *(__int64 (**)(void))v37;
           if (*(_QWORD*)v37 == 0) {
@@ -1551,7 +1551,7 @@ void game_SkillFile_OnBuild(_QWORD* a1)
       if (v38 >= primeEm) {
         v38 %= primeEm;
       }
-      v1145_.v1145[v38] = (__int64 (*)())&v1147_.v1147;
+      v1145_.v1145[v38] = (__int64 (*)())&v1145_.v1147;
       v40 = *(__int64 (**)(void))v37;
       if (*(_QWORD*)v37 == 0) {
         goto LABEL_97;
@@ -1589,10 +1589,10 @@ void game_SkillFile_OnBuild(_QWORD* a1)
       *(_QWORD*)v50 = v16;
     }
     else {
-      v51 = v1147_.v1147;
-      v1147_.v1147 = v16;
+      v51 = v1145_.v1147;
+      v1145_.v1147 = v16;
       *(_QWORD*)v16 = v51;
-      v49[v1] = (__int64 (*)())&v1147_.v1147;
+      v49[v1] = (__int64 (*)())&v1145_.v1147;
       if (*(_QWORD*)v16 != 0) {
         v52 = *(_QWORD*)(*(_QWORD*)v16 + 8LL);
         if ((v13 & (v13 - 1)) != 0) {
@@ -1608,7 +1608,7 @@ void game_SkillFile_OnBuild(_QWORD* a1)
     }
     v45 = v5;
     v46 = v6;
-    ++v1147_.v1148;
+    ++v1145_.v1148;
   LABEL_111:
     v54 = *(_QWORD**)(v16 + 32);
     v53 = *(_QWORD*)(v16 + 40);
@@ -1672,8 +1672,8 @@ void game_SkillFile_OnBuild(_QWORD* a1)
   LABEL_5:
     ++v4;
   } while (v4 != v3);
-  v64 = (_QWORD*)v1147_.v1147;
-  v65 = v1147_.v1148 == 0 || v1147_.v1147 == 0;
+  v64 = (_QWORD*)v1145_.v1147;
+  v65 = v1145_.v1148 == 0 || v1145_.v1147 == 0;
   if (!v65) {
     do {
       v1012 = (__int64*)v64[3];
@@ -1815,7 +1815,9 @@ LABEL_131:
       __cxa_guard_acquire_alt1((__int64)&GameData_21ca490) != 0) {
     GameData_21ca460 = (__int64)GameData_1f92b40;
     GameData_21ca480 = (__int64)&GameData_21ca460;
-    GameRoutine_2b0_alt1();
+    GameRoutine_2b0_alt1((__int64)GameRoutine_703310,
+                         (__int64)&GameData_21ca460,
+                         (__int64)&GameData_1f50948);
     __cxa_guard_release_alt1((__int64)&GameData_21ca490);
   }
   v66 = *(__int64**)(*GameData_212c880[0] + 64);
@@ -1831,8 +1833,8 @@ LABEL_131:
           *(_QWORD*)GameData_21ca480 + 48LL))(GameData_21ca480, &v1157);
     }
   }
-  v69 = (unsigned __int64*)v1147_.v1147;
-  if (v1147_.v1147 != 0) {
+  v69 = (unsigned __int64*)v1145_.v1147;
+  if (v1145_.v1147 != 0) {
     do {
       v2 = *v69;
       v71 = v69[3];
@@ -2123,18 +2125,18 @@ LABEL_131:
         do {
           v169 = (unsigned __int16*)(*(_QWORD*)(v95 + 144) + 16 * v161);
           if (*((_QWORD*)v169 + 1) != 0) {
-            LODWORD(v1147_.v1148) = 0;
+            LODWORD(v1145_.v1148) = 0;
             v1145_.v1146 = 0;
-            v1147_.v1147 = 0;
+            v1145_.v1147 = 0;
             v1145_.v1145 = nullptr;
-            v1147_.v1149 = nullptr;
-            v1147_.v1150 = nullptr;
-            v1147_.v1151 = 0;
-            v1147_.v1152 = 0;
-            v1147_.v1153 = 0;
-            v1147_.v1154 = 0;
-            v1147_.v1155 = 0;
-            v1147_.v1156 = 0;
+            v1145_.v1149 = nullptr;
+            v1145_.v1150 = nullptr;
+            v1145_.v1151 = 0;
+            v1145_.v1152 = 0;
+            v1145_.v1153 = 0;
+            v1145_.v1154 = 0;
+            v1145_.v1155 = 0;
+            v1145_.v1156 = 0;
             v170 = *v169;
             if (*v169 != 0) {
               v171 = 0;
@@ -2147,11 +2149,11 @@ LABEL_131:
                 if ((UnitSkillList_84cc00_alt1((__int64)&v1145_.v1145, &v1157,
                                                1) &
                      1) != 0) {
-                  v1147_.v1155 = 0;
-                  v1147_.v1156 = 0;
-                  v173 = (char*)v1147_.v1150 - (char*)v1147_.v1149;
-                  if ((int)((unsigned __int64)((char*)v1147_.v1150 -
-                                               (char*)v1147_.v1149) >>
+                  v1145_.v1155 = 0;
+                  v1145_.v1156 = 0;
+                  v173 = (char*)v1145_.v1150 - (char*)v1145_.v1149;
+                  if ((int)((unsigned __int64)((char*)v1145_.v1150 -
+                                               (char*)v1145_.v1149) >>
                             2) < 1) {
                     goto LABEL_237;
                   }
@@ -2176,7 +2178,7 @@ LABEL_131:
                   goto LABEL_254;
                 }
               }
-              v183 = v1147_.v1149 + 1;
+              v183 = v1145_.v1149 + 1;
               v184 = 0;
               v177 = 0;
               v178 = 0;
@@ -2188,52 +2190,52 @@ LABEL_131:
                                   8LL * (*(v183 - 2) & 0xFFF));
                 v186 = v180 | (1 << *(_BYTE*)(v185 + 104));
                 v187 = *(_BYTE*)(v185 + 250);
-                LOWORD(v1147_.v1155) = v186;
+                LOWORD(v1145_.v1155) = v186;
                 v188 = (1LL << v187) | v179;
                 v189 = *(_BYTE*)(v185 + 115);
-                v1147_.v1156 = v188;
-                HIDWORD(v1147_.v1155) = (1 << v189) | v178;
+                v1145_.v1156 = v188;
+                HIDWORD(v1145_.v1155) = (1 << v189) | v178;
                 v190 =
                     *(unsigned __int16*)(*(_QWORD*)(v185 + 24) + 1064LL) | v177;
-                WORD1(v1147_.v1155) = v190;
+                WORD1(v1145_.v1155) = v190;
                 v191 = *(_QWORD*)(*(_QWORD*)(v174 + 64) +
                                   8LL * (*(v183 - 1) & 0xFFF));
                 v192 = v186 | (1 << *(_BYTE*)(v191 + 104));
                 v193 = *(_BYTE*)(v191 + 250);
-                LOWORD(v1147_.v1155) = v192;
+                LOWORD(v1145_.v1155) = v192;
                 v194 = (1LL << v193) | v188;
                 v195 = *(_BYTE*)(v191 + 115);
-                v1147_.v1156 = v194;
-                HIDWORD(v1147_.v1155) |= 1 << v195;
+                v1145_.v1156 = v194;
+                HIDWORD(v1145_.v1155) |= 1 << v195;
                 v196 =
                     *(unsigned __int16*)(*(_QWORD*)(v191 + 24) + 1064LL) | v190;
-                WORD1(v1147_.v1155) = v196;
+                WORD1(v1145_.v1155) = v196;
                 v197 =
                     *(_QWORD*)(*(_QWORD*)(v174 + 64) + 8LL * (*v183 & 0xFFF));
                 v198 = v192 | (1 << *(_BYTE*)(v197 + 104));
                 v199 = *(_BYTE*)(v197 + 250);
-                LOWORD(v1147_.v1155) = v198;
+                LOWORD(v1145_.v1155) = v198;
                 v200 = (1LL << v199) | v194;
                 v201 = *(_BYTE*)(v197 + 115);
-                v1147_.v1156 = v200;
-                HIDWORD(v1147_.v1155) |= 1 << v201;
+                v1145_.v1156 = v200;
+                HIDWORD(v1145_.v1155) |= 1 << v201;
                 v202 =
                     *(unsigned __int16*)(*(_QWORD*)(v197 + 24) + 1064LL) | v196;
-                WORD1(v1147_.v1155) = v202;
+                WORD1(v1145_.v1155) = v202;
                 LOWORD(v197) = v183[1];
                 v183 += 4;
                 v203 = *(_QWORD*)(*(_QWORD*)(v174 + 64) + 8 * (v197 & 0xFFF));
                 v180 = v198 | (1 << *(_BYTE*)(v203 + 104));
                 v204 = *(_BYTE*)(v203 + 250);
-                LOWORD(v1147_.v1155) = v180;
+                LOWORD(v1145_.v1155) = v180;
                 v179 = (1LL << v204) | v200;
                 v205 = *(_BYTE*)(v203 + 115);
-                v1147_.v1156 = v179;
-                v178 = (1 << v205) | HIDWORD(v1147_.v1155);
-                HIDWORD(v1147_.v1155) = v178;
+                v1145_.v1156 = v179;
+                v178 = (1 << v205) | HIDWORD(v1145_.v1155);
+                HIDWORD(v1145_.v1155) = v178;
                 v177 =
                     *(unsigned __int16*)(*(_QWORD*)(v203 + 24) + 1064LL) | v202;
-                WORD1(v1147_.v1155) = v177;
+                WORD1(v1145_.v1155) = v177;
               } while (-(__int64)(v176 & 0xFFFFFFFFFFFFFFFCLL) != v184);
               v181 = -v184;
               v182 = v176 & 3;
@@ -2241,21 +2243,21 @@ LABEL_131:
                 goto LABEL_237;
               }
             LABEL_251:
-              v206 = (int*)v1147_.v1149 + v181;
+              v206 = (int*)v1145_.v1149 + v181;
               do {
                 v207 = *v206++;
                 --v182;
                 v208 = *(_QWORD*)(*(_QWORD*)(v174 + 64) + 8LL * (v207 & 0xFFF));
                 v180 |= 1 << *(_BYTE*)(v208 + 104);
                 v209 = *(_BYTE*)(v208 + 250);
-                LOWORD(v1147_.v1155) = v180;
+                LOWORD(v1145_.v1155) = v180;
                 v179 |= 1LL << v209;
                 v210 = *(_BYTE*)(v208 + 115);
-                v1147_.v1156 = v179;
+                v1145_.v1156 = v179;
                 v178 |= 1 << v210;
-                HIDWORD(v1147_.v1155) = v178;
+                HIDWORD(v1145_.v1155) = v178;
                 v177 |= *(unsigned __int16*)(*(_QWORD*)(v208 + 24) + 1064LL);
-                WORD1(v1147_.v1155) = v177;
+                WORD1(v1145_.v1155) = v177;
               } while (v182 != 0);
               goto LABEL_237;
             }
@@ -2301,20 +2303,20 @@ LABEL_131:
                     v1145_.v1146,
                     (__int64)(v1145_.v1146 - (_QWORD)v1145_.v1145) >> 2);
               }
-              v231 = v1147_.v1148;
+              v231 = v1145_.v1148;
               *(_QWORD*)(v230 + 32) = 0;
               *(_QWORD*)(v230 + 40) = 0;
               *(_QWORD*)(v230 + 48) = 0;
               *(_DWORD*)(v230 + 24) = v231;
-              v232 = (__int64)v1147_.v1149;
-              v233 = (char*)v1147_.v1150 - (char*)v1147_.v1149;
-              if (v1147_.v1150 != v1147_.v1149) {
+              v232 = (__int64)v1145_.v1149;
+              v233 = (char*)v1145_.v1150 - (char*)v1145_.v1149;
+              if (v1145_.v1150 != v1145_.v1149) {
                 if ((v233 & 0x8000000000000000LL) != 0) {
                   goto LABEL_1186;
                 }
                 v234 = fw_memory_HeapManager_Allocate_alt1(
                     *(_QWORD*)fw_memory_g_heap_manager_ptr,
-                    (char*)v1147_.v1150 - (char*)v1147_.v1149, 16, 0);
+                    (char*)v1145_.v1150 - (char*)v1145_.v1149, 16, 0);
                 v235 = v234 + v233;
                 *(_QWORD*)(v230 + 32) = v234;
                 *(_QWORD*)(v230 + 40) = v234;
@@ -2322,8 +2324,8 @@ LABEL_131:
                 memcpy_alt1(v234, v232, v233);
                 *(_QWORD*)(v230 + 40) = v235;
               }
-              v237 = v1147_.v1152;
-              v236 = v1147_.v1153;
+              v237 = v1145_.v1152;
+              v236 = v1145_.v1153;
               *(_QWORD*)(v230 + 64) = 0;
               *(_QWORD*)(v230 + 72) = 0;
               v238 = v236 - v237;
@@ -2343,8 +2345,8 @@ LABEL_131:
                 *(_QWORD*)(v230 + 64) = v240;
               }
               v1132 = v229;
-              v241 = v1147_.v1156;
-              *(_QWORD*)(v230 + 80) = v1147_.v1155;
+              v241 = v1145_.v1156;
+              *(_QWORD*)(v230 + 80) = v1145_.v1155;
               *(_QWORD*)(v230 + 88) = v241;
               v242 = *(__int64**)(v81 + 808);
               v243 = *(__int64**)(v81 + 800);
@@ -2457,20 +2459,20 @@ LABEL_131:
                     (__int64*)v211, (__int64)v1145_.v1145, v1145_.v1146,
                     (__int64)(v1145_.v1146 - (_QWORD)v1145_.v1145) >> 2);
               }
-              v213 = v1147_.v1148;
+              v213 = v1145_.v1148;
               *(_QWORD*)(v211 + 32) = 0;
               *(_QWORD*)(v211 + 40) = 0;
               *(_QWORD*)(v211 + 48) = 0;
               *(_DWORD*)(v211 + 24) = v213;
-              v214 = (__int64)v1147_.v1149;
-              v215 = (char*)v1147_.v1150 - (char*)v1147_.v1149;
-              if (v1147_.v1150 != v1147_.v1149) {
+              v214 = (__int64)v1145_.v1149;
+              v215 = (char*)v1145_.v1150 - (char*)v1145_.v1149;
+              if (v1145_.v1150 != v1145_.v1149) {
                 if ((v215 & 0x8000000000000000LL) != 0) {
                   goto LABEL_1186;
                 }
                 v216 = fw_memory_HeapManager_Allocate_alt1(
                     *(_QWORD*)fw_memory_g_heap_manager_ptr,
-                    (char*)v1147_.v1150 - (char*)v1147_.v1149, 16, 0);
+                    (char*)v1145_.v1150 - (char*)v1145_.v1149, 16, 0);
                 v217 = v216 + v215;
                 *(_QWORD*)(v211 + 32) = v216;
                 *(_QWORD*)(v211 + 40) = v216;
@@ -2481,15 +2483,15 @@ LABEL_131:
               *(_QWORD*)(v211 + 64) = 0;
               *(_QWORD*)(v211 + 72) = 0;
               *(_QWORD*)(v211 + 56) = 0;
-              v218 = v1147_.v1152;
-              v219 = v1147_.v1153 - v1147_.v1152;
-              if (v1147_.v1153 != v1147_.v1152) {
+              v218 = v1145_.v1152;
+              v219 = v1145_.v1153 - v1145_.v1152;
+              if (v1145_.v1153 != v1145_.v1152) {
                 if ((v219 & 0x8000000000000000LL) != 0) {
                   goto LABEL_1186;
                 }
                 v220 = fw_memory_HeapManager_Allocate_alt1(
                     *(_QWORD*)fw_memory_g_heap_manager_ptr,
-                    v1147_.v1153 - v1147_.v1152, 16, 0);
+                    v1145_.v1153 - v1145_.v1152, 16, 0);
                 v221 = v220 + v219;
                 *(_QWORD*)(v211 + 56) = v220;
                 *(_QWORD*)(v211 + 64) = v220;
@@ -2497,16 +2499,16 @@ LABEL_131:
                 memcpy_alt1(v220, v218, v219);
                 *(_QWORD*)(v211 + 64) = v221;
               }
-              v222 = v1147_.v1156;
+              v222 = v1145_.v1156;
               v223 = v211 + 96;
-              *(_QWORD*)(v211 + 80) = v1147_.v1155;
+              *(_QWORD*)(v211 + 80) = v1145_.v1155;
               *(_QWORD*)(v211 + 88) = v222;
             }
             v95 = v1123;
-            v258 = v1147_.v1152;
+            v258 = v1145_.v1152;
             *(_QWORD*)(v81 + 808) = v223;
             if (v258 != 0) {
-              v1147_.v1153 = v258;
+              v1145_.v1153 = v258;
               v259 = 56;
               if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) !=
                   0) {
@@ -2516,8 +2518,8 @@ LABEL_131:
                   *(_QWORD*)fw_memory_g_heap_manager_ptr + v259, v258);
             }
             v161 = v1139;
-            if (v1147_.v1149 != nullptr) {
-              v1147_.v1150 = v1147_.v1149;
+            if (v1145_.v1149 != nullptr) {
+              v1145_.v1150 = v1145_.v1149;
               v260 = 56;
               if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) !=
                   0) {
@@ -2525,7 +2527,7 @@ LABEL_131:
               }
               nn_mem_StandardAllocator_Free_alt1(
                   *(_QWORD*)fw_memory_g_heap_manager_ptr + v260,
-                  (__int64)v1147_.v1149);
+                  (__int64)v1145_.v1149);
             }
             if (v1145_.v1145 != nullptr) {
               v1145_.v1146 = (unsigned __int64)v1145_.v1145;
@@ -2589,17 +2591,17 @@ LABEL_131:
           if (*((_QWORD*)v275 + 1) != 0) {
             v1140 = v267;
             v1145_.v1145 = nullptr;
-            LODWORD(v1147_.v1148) = 0;
+            LODWORD(v1145_.v1148) = 0;
             v1145_.v1146 = 0;
-            v1147_.v1147 = 0;
-            v1147_.v1149 = nullptr;
-            v1147_.v1150 = nullptr;
-            v1147_.v1151 = 0;
-            v1147_.v1152 = 0;
-            v1147_.v1153 = 0;
-            v1147_.v1154 = 0;
-            v1147_.v1155 = 0;
-            v1147_.v1156 = 0;
+            v1145_.v1147 = 0;
+            v1145_.v1149 = nullptr;
+            v1145_.v1150 = nullptr;
+            v1145_.v1151 = 0;
+            v1145_.v1152 = 0;
+            v1145_.v1153 = 0;
+            v1145_.v1154 = 0;
+            v1145_.v1155 = 0;
+            v1145_.v1156 = 0;
             v276 = *v275;
             v277 = GameData_212c880[0];
             if (*v275 != 0) {
@@ -2613,11 +2615,11 @@ LABEL_131:
                 if ((UnitSkillList_84cc00_alt1((__int64)&v1145_.v1145, &v1157,
                                                1) &
                      1) != 0) {
-                  v1147_.v1155 = 0;
-                  v1147_.v1156 = 0;
-                  v280 = (char*)v1147_.v1150 - (char*)v1147_.v1149;
-                  if ((int)((unsigned __int64)((char*)v1147_.v1150 -
-                                               (char*)v1147_.v1149) >>
+                  v1145_.v1155 = 0;
+                  v1145_.v1156 = 0;
+                  v280 = (char*)v1145_.v1150 - (char*)v1145_.v1149;
+                  if ((int)((unsigned __int64)((char*)v1145_.v1150 -
+                                               (char*)v1145_.v1149) >>
                             2) < 1) {
                     goto LABEL_339;
                   }
@@ -2642,7 +2644,7 @@ LABEL_131:
                   goto LABEL_356;
                 }
               }
-              v290 = v1147_.v1149 + 1;
+              v290 = v1145_.v1149 + 1;
               v291 = 0;
               v284 = 0;
               v285 = 0;
@@ -2654,52 +2656,52 @@ LABEL_131:
                                   8LL * (*(v290 - 2) & 0xFFF));
                 v293 = v287 | (1 << *(_BYTE*)(v292 + 104));
                 v294 = *(_BYTE*)(v292 + 250);
-                LOWORD(v1147_.v1155) = v293;
+                LOWORD(v1145_.v1155) = v293;
                 v295 = (1LL << v294) | v286;
                 v296 = *(_BYTE*)(v292 + 115);
-                v1147_.v1156 = v295;
-                HIDWORD(v1147_.v1155) = (1 << v296) | v285;
+                v1145_.v1156 = v295;
+                HIDWORD(v1145_.v1155) = (1 << v296) | v285;
                 v297 =
                     *(unsigned __int16*)(*(_QWORD*)(v292 + 24) + 1064LL) | v284;
-                WORD1(v1147_.v1155) = v297;
+                WORD1(v1145_.v1155) = v297;
                 v298 = *(_QWORD*)(*(_QWORD*)(v281 + 64) +
                                   8LL * (*(v290 - 1) & 0xFFF));
                 v299 = v293 | (1 << *(_BYTE*)(v298 + 104));
                 v300 = *(_BYTE*)(v298 + 250);
-                LOWORD(v1147_.v1155) = v299;
+                LOWORD(v1145_.v1155) = v299;
                 v301 = (1LL << v300) | v295;
                 v302 = *(_BYTE*)(v298 + 115);
-                v1147_.v1156 = v301;
-                HIDWORD(v1147_.v1155) |= 1 << v302;
+                v1145_.v1156 = v301;
+                HIDWORD(v1145_.v1155) |= 1 << v302;
                 v303 =
                     *(unsigned __int16*)(*(_QWORD*)(v298 + 24) + 1064LL) | v297;
-                WORD1(v1147_.v1155) = v303;
+                WORD1(v1145_.v1155) = v303;
                 v304 =
                     *(_QWORD*)(*(_QWORD*)(v281 + 64) + 8LL * (*v290 & 0xFFF));
                 v305 = v299 | (1 << *(_BYTE*)(v304 + 104));
                 v306 = *(_BYTE*)(v304 + 250);
-                LOWORD(v1147_.v1155) = v305;
+                LOWORD(v1145_.v1155) = v305;
                 v307 = (1LL << v306) | v301;
                 v308 = *(_BYTE*)(v304 + 115);
-                v1147_.v1156 = v307;
-                HIDWORD(v1147_.v1155) |= 1 << v308;
+                v1145_.v1156 = v307;
+                HIDWORD(v1145_.v1155) |= 1 << v308;
                 v309 =
                     *(unsigned __int16*)(*(_QWORD*)(v304 + 24) + 1064LL) | v303;
-                WORD1(v1147_.v1155) = v309;
+                WORD1(v1145_.v1155) = v309;
                 LOWORD(v304) = v290[1];
                 v290 += 4;
                 v310 = *(_QWORD*)(*(_QWORD*)(v281 + 64) + 8 * (v304 & 0xFFF));
                 v287 = v305 | (1 << *(_BYTE*)(v310 + 104));
                 v311 = *(_BYTE*)(v310 + 250);
-                LOWORD(v1147_.v1155) = v287;
+                LOWORD(v1145_.v1155) = v287;
                 v286 = (1LL << v311) | v307;
                 v312 = *(_BYTE*)(v310 + 115);
-                v1147_.v1156 = v286;
-                v285 = (1 << v312) | HIDWORD(v1147_.v1155);
-                HIDWORD(v1147_.v1155) = v285;
+                v1145_.v1156 = v286;
+                v285 = (1 << v312) | HIDWORD(v1145_.v1155);
+                HIDWORD(v1145_.v1155) = v285;
                 v284 =
                     *(unsigned __int16*)(*(_QWORD*)(v310 + 24) + 1064LL) | v309;
-                WORD1(v1147_.v1155) = v284;
+                WORD1(v1145_.v1155) = v284;
               } while (-(__int64)(v283 & 0xFFFFFFFFFFFFFFFCLL) != v291);
               v288 = -v291;
               v289 = v283 & 3;
@@ -2707,21 +2709,21 @@ LABEL_131:
                 goto LABEL_339;
               }
             LABEL_353:
-              v313 = (int*)v1147_.v1149 + v288;
+              v313 = (int*)v1145_.v1149 + v288;
               do {
                 v314 = *v313++;
                 --v289;
                 v315 = *(_QWORD*)(*(_QWORD*)(v281 + 64) + 8LL * (v314 & 0xFFF));
                 v287 |= 1 << *(_BYTE*)(v315 + 104);
                 v316 = *(_BYTE*)(v315 + 250);
-                LOWORD(v1147_.v1155) = v287;
+                LOWORD(v1145_.v1155) = v287;
                 v286 |= 1LL << v316;
                 v317 = *(_BYTE*)(v315 + 115);
-                v1147_.v1156 = v286;
+                v1145_.v1156 = v286;
                 v285 |= 1 << v317;
-                HIDWORD(v1147_.v1155) = v285;
+                HIDWORD(v1145_.v1155) = v285;
                 v284 |= *(unsigned __int16*)(*(_QWORD*)(v315 + 24) + 1064LL);
-                WORD1(v1147_.v1155) = v284;
+                WORD1(v1145_.v1155) = v284;
               } while (v289 != 0);
               goto LABEL_339;
             }
@@ -2766,20 +2768,20 @@ LABEL_131:
                     v1145_.v1146,
                     (__int64)(v1145_.v1146 - (_QWORD)v1145_.v1145) >> 2);
               }
-              v338 = v1147_.v1148;
+              v338 = v1145_.v1148;
               *(_QWORD*)(v337 + 32) = 0;
               *(_QWORD*)(v337 + 40) = 0;
               *(_QWORD*)(v337 + 48) = 0;
               *(_DWORD*)(v337 + 24) = v338;
-              v339 = (__int64)v1147_.v1149;
-              v340 = (char*)v1147_.v1150 - (char*)v1147_.v1149;
-              if (v1147_.v1150 != v1147_.v1149) {
+              v339 = (__int64)v1145_.v1149;
+              v340 = (char*)v1145_.v1150 - (char*)v1145_.v1149;
+              if (v1145_.v1150 != v1145_.v1149) {
                 if ((v340 & 0x8000000000000000LL) != 0) {
                   goto LABEL_1186;
                 }
                 v341 = fw_memory_HeapManager_Allocate_alt1(
                     *(_QWORD*)fw_memory_g_heap_manager_ptr,
-                    (char*)v1147_.v1150 - (char*)v1147_.v1149, 16, 0);
+                    (char*)v1145_.v1150 - (char*)v1145_.v1149, 16, 0);
                 v342 = v341 + v340;
                 *(_QWORD*)(v337 + 32) = v341;
                 *(_QWORD*)(v337 + 40) = v341;
@@ -2787,8 +2789,8 @@ LABEL_131:
                 memcpy_alt1(v341, v339, v340);
                 *(_QWORD*)(v337 + 40) = v342;
               }
-              v344 = v1147_.v1152;
-              v343 = v1147_.v1153;
+              v344 = v1145_.v1152;
+              v343 = v1145_.v1153;
               *(_QWORD*)(v337 + 64) = 0;
               *(_QWORD*)(v337 + 72) = 0;
               v345 = v343 - v344;
@@ -2807,8 +2809,8 @@ LABEL_131:
                 *(_QWORD*)(v337 + 64) = v347;
               }
               v1133 = v336;
-              v348 = v1147_.v1156;
-              *(_QWORD*)(v337 + 80) = v1147_.v1155;
+              v348 = v1145_.v1156;
+              *(_QWORD*)(v337 + 80) = v1145_.v1155;
               *(_QWORD*)(v337 + 88) = v348;
               v349 = *(__int64**)(v81 + 832);
               v350 = *(__int64**)(v81 + 824);
@@ -2920,20 +2922,20 @@ LABEL_131:
                     (__int64*)v318, (__int64)v1145_.v1145, v1145_.v1146,
                     (__int64)(v1145_.v1146 - (_QWORD)v1145_.v1145) >> 2);
               }
-              v320 = v1147_.v1148;
+              v320 = v1145_.v1148;
               *(_QWORD*)(v318 + 32) = 0;
               *(_QWORD*)(v318 + 40) = 0;
               *(_QWORD*)(v318 + 48) = 0;
               *(_DWORD*)(v318 + 24) = v320;
-              v321 = (__int64)v1147_.v1149;
-              v322 = (char*)v1147_.v1150 - (char*)v1147_.v1149;
-              if (v1147_.v1150 != v1147_.v1149) {
+              v321 = (__int64)v1145_.v1149;
+              v322 = (char*)v1145_.v1150 - (char*)v1145_.v1149;
+              if (v1145_.v1150 != v1145_.v1149) {
                 if ((v322 & 0x8000000000000000LL) != 0) {
                   goto LABEL_1186;
                 }
                 v323 = fw_memory_HeapManager_Allocate_alt1(
                     *(_QWORD*)fw_memory_g_heap_manager_ptr,
-                    (char*)v1147_.v1150 - (char*)v1147_.v1149, 16, 0);
+                    (char*)v1145_.v1150 - (char*)v1145_.v1149, 16, 0);
                 v324 = v323 + v322;
                 *(_QWORD*)(v318 + 32) = v323;
                 *(_QWORD*)(v318 + 40) = v323;
@@ -2944,15 +2946,15 @@ LABEL_131:
               *(_QWORD*)(v318 + 64) = 0;
               *(_QWORD*)(v318 + 72) = 0;
               *(_QWORD*)(v318 + 56) = 0;
-              v325 = v1147_.v1152;
-              v326 = v1147_.v1153 - v1147_.v1152;
-              if (v1147_.v1153 != v1147_.v1152) {
+              v325 = v1145_.v1152;
+              v326 = v1145_.v1153 - v1145_.v1152;
+              if (v1145_.v1153 != v1145_.v1152) {
                 if ((v326 & 0x8000000000000000LL) != 0) {
                   goto LABEL_1186;
                 }
                 v327 = fw_memory_HeapManager_Allocate_alt1(
                     *(_QWORD*)fw_memory_g_heap_manager_ptr,
-                    v1147_.v1153 - v1147_.v1152, 16, 0);
+                    v1145_.v1153 - v1145_.v1152, 16, 0);
                 v328 = v327 + v326;
                 *(_QWORD*)(v318 + 56) = v327;
                 *(_QWORD*)(v318 + 64) = v327;
@@ -2960,16 +2962,16 @@ LABEL_131:
                 memcpy_alt1(v327, v325, v326);
                 *(_QWORD*)(v318 + 64) = v328;
               }
-              v329 = v1147_.v1156;
+              v329 = v1145_.v1156;
               v330 = v318 + 96;
-              *(_QWORD*)(v318 + 80) = v1147_.v1155;
+              *(_QWORD*)(v318 + 80) = v1145_.v1155;
               *(_QWORD*)(v318 + 88) = v329;
             }
             v265 = v1123;
-            v365 = v1147_.v1152;
+            v365 = v1145_.v1152;
             *(_QWORD*)(v81 + 832) = v330;
             if (v365 != 0) {
-              v1147_.v1153 = v365;
+              v1145_.v1153 = v365;
               v366 = 56;
               if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) !=
                   0) {
@@ -2979,8 +2981,8 @@ LABEL_131:
                   *(_QWORD*)fw_memory_g_heap_manager_ptr + v366, v365);
             }
             v267 = v1140;
-            if (v1147_.v1149 != nullptr) {
-              v1147_.v1150 = v1147_.v1149;
+            if (v1145_.v1149 != nullptr) {
+              v1145_.v1150 = v1145_.v1149;
               v367 = 56;
               if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) !=
                   0) {
@@ -2988,7 +2990,7 @@ LABEL_131:
               }
               nn_mem_StandardAllocator_Free_alt1(
                   *(_QWORD*)fw_memory_g_heap_manager_ptr + v367,
-                  (__int64)v1147_.v1149);
+                  (__int64)v1145_.v1149);
             }
             if (v1145_.v1145 != nullptr) {
               v1145_.v1146 = (unsigned __int64)v1145_.v1145;
@@ -3010,27 +3012,27 @@ LABEL_131:
       if (v369 != 0) {
         LODWORD(v1157) = *(_WORD*)(v369 + 16) & 0xFFF;
         if ((_DWORD)v1157 != 0) {
-          LODWORD(v1147_.v1148) = 0;
+          LODWORD(v1145_.v1148) = 0;
           v1145_.v1146 = 0;
-          v1147_.v1147 = 0;
+          v1145_.v1147 = 0;
           v1145_.v1145 = nullptr;
-          v1147_.v1149 = nullptr;
-          v1147_.v1150 = nullptr;
-          v1147_.v1151 = 0;
-          v1147_.v1152 = 0;
-          v1147_.v1153 = 0;
-          v1147_.v1154 = 0;
-          v1147_.v1155 = 0;
-          v1147_.v1156 = 0;
+          v1145_.v1149 = nullptr;
+          v1145_.v1150 = nullptr;
+          v1145_.v1151 = 0;
+          v1145_.v1152 = 0;
+          v1145_.v1153 = 0;
+          v1145_.v1154 = 0;
+          v1145_.v1155 = 0;
+          v1145_.v1156 = 0;
           if ((UnitSkillList_84cc00_alt1((__int64)&v1145_.v1145, &v1157, 1) &
                1) == 0) {
             goto LABEL_436;
           }
-          v1147_.v1155 = 0;
-          v1147_.v1156 = 0;
-          v371 = (char*)v1147_.v1150 - (char*)v1147_.v1149;
-          if ((int)((unsigned __int64)((char*)v1147_.v1150 -
-                                       (char*)v1147_.v1149) >>
+          v1145_.v1155 = 0;
+          v1145_.v1156 = 0;
+          v371 = (char*)v1145_.v1150 - (char*)v1145_.v1149;
+          if ((int)((unsigned __int64)((char*)v1145_.v1150 -
+                                       (char*)v1145_.v1149) >>
                     2) < 1) {
             goto LABEL_436;
           }
@@ -3043,7 +3045,7 @@ LABEL_131:
             v374 = (int)(v371 >> 2);
           }
           if (v373 >= 4) {
-            v381 = v1147_.v1149 + 1;
+            v381 = v1145_.v1149 + 1;
             v382 = 0;
             v375 = 0;
             v376 = 0;
@@ -3055,51 +3057,51 @@ LABEL_131:
                                 8LL * (*(v381 - 2) & 0xFFF));
               v384 = v378 | (1 << *(_BYTE*)(v383 + 104));
               v385 = *(_BYTE*)(v383 + 250);
-              LOWORD(v1147_.v1155) = v384;
+              LOWORD(v1145_.v1155) = v384;
               v386 = (1LL << v385) | v377;
               v387 = *(_BYTE*)(v383 + 115);
-              v1147_.v1156 = v386;
-              HIDWORD(v1147_.v1155) = (1 << v387) | v376;
+              v1145_.v1156 = v386;
+              HIDWORD(v1145_.v1155) = (1 << v387) | v376;
               v388 =
                   *(unsigned __int16*)(*(_QWORD*)(v383 + 24) + 1064LL) | v375;
-              WORD1(v1147_.v1155) = v388;
+              WORD1(v1145_.v1155) = v388;
               v389 = *(_QWORD*)(*(_QWORD*)(v372 + 64) +
                                 8LL * (*(v381 - 1) & 0xFFF));
               v390 = v384 | (1 << *(_BYTE*)(v389 + 104));
               v391 = *(_BYTE*)(v389 + 250);
-              LOWORD(v1147_.v1155) = v390;
+              LOWORD(v1145_.v1155) = v390;
               v392 = (1LL << v391) | v386;
               v393 = *(_BYTE*)(v389 + 115);
-              v1147_.v1156 = v392;
-              HIDWORD(v1147_.v1155) |= 1 << v393;
+              v1145_.v1156 = v392;
+              HIDWORD(v1145_.v1155) |= 1 << v393;
               v394 =
                   *(unsigned __int16*)(*(_QWORD*)(v389 + 24) + 1064LL) | v388;
-              WORD1(v1147_.v1155) = v394;
+              WORD1(v1145_.v1155) = v394;
               v395 = *(_QWORD*)(*(_QWORD*)(v372 + 64) + 8LL * (*v381 & 0xFFF));
               v396 = v390 | (1 << *(_BYTE*)(v395 + 104));
               v397 = *(_BYTE*)(v395 + 250);
-              LOWORD(v1147_.v1155) = v396;
+              LOWORD(v1145_.v1155) = v396;
               v398 = (1LL << v397) | v392;
               v399 = *(_BYTE*)(v395 + 115);
-              v1147_.v1156 = v398;
-              HIDWORD(v1147_.v1155) |= 1 << v399;
+              v1145_.v1156 = v398;
+              HIDWORD(v1145_.v1155) |= 1 << v399;
               v400 =
                   *(unsigned __int16*)(*(_QWORD*)(v395 + 24) + 1064LL) | v394;
-              WORD1(v1147_.v1155) = v400;
+              WORD1(v1145_.v1155) = v400;
               LOWORD(v395) = v381[1];
               v381 += 4;
               v401 = *(_QWORD*)(*(_QWORD*)(v372 + 64) + 8 * (v395 & 0xFFF));
               v378 = v396 | (1 << *(_BYTE*)(v401 + 104));
               v402 = *(_BYTE*)(v401 + 250);
-              LOWORD(v1147_.v1155) = v378;
+              LOWORD(v1145_.v1155) = v378;
               v377 = (1LL << v402) | v398;
               v403 = *(_BYTE*)(v401 + 115);
-              v1147_.v1156 = v377;
-              v376 = (1 << v403) | HIDWORD(v1147_.v1155);
-              HIDWORD(v1147_.v1155) = v376;
+              v1145_.v1156 = v377;
+              v376 = (1 << v403) | HIDWORD(v1145_.v1155);
+              HIDWORD(v1145_.v1155) = v376;
               v375 =
                   *(unsigned __int16*)(*(_QWORD*)(v401 + 24) + 1064LL) | v400;
-              WORD1(v1147_.v1155) = v375;
+              WORD1(v1145_.v1155) = v375;
             } while (-(__int64)(v374 & 0xFFFFFFFFFFFFFFFCLL) != v382);
             v379 = -v382;
             v380 = v374 & 3;
@@ -3251,26 +3253,26 @@ LABEL_131:
                 v411 =
                     GameRoutine_705700_alt1(v409, (__int64)&v1145_.v1145) + 96;
               }
-              v435 = v1147_.v1152;
+              v435 = v1145_.v1152;
               *(_QWORD*)(v81 + 832) = v411;
               if (v435 != 0) {
                 v436 = *v370;
-                v1147_.v1153 = v435;
+                v1145_.v1153 = v435;
                 v437 = 56;
                 if (*(_QWORD*)(v436 + 200) != 0) {
                   v437 = 128;
                 }
                 nn_mem_StandardAllocator_Free_alt1(v436 + v437, v435);
               }
-              if (v1147_.v1149 != nullptr) {
+              if (v1145_.v1149 != nullptr) {
                 v438 = *v370;
-                v1147_.v1150 = v1147_.v1149;
+                v1145_.v1150 = v1145_.v1149;
                 v439 = 56;
                 if (*(_QWORD*)(v438 + 200) != 0) {
                   v439 = 128;
                 }
                 nn_mem_StandardAllocator_Free_alt1(v438 + v439,
-                                                   (__int64)v1147_.v1149);
+                                                   (__int64)v1145_.v1149);
               }
               if (v1145_.v1145 != nullptr) {
                 v440 = *v370;
@@ -3285,21 +3287,21 @@ LABEL_131:
               goto LABEL_484;
             }
           }
-          v404 = (int*)v1147_.v1149 + v379;
+          v404 = (int*)v1145_.v1149 + v379;
           do {
             v405 = *v404++;
             --v380;
             v406 = *(_QWORD*)(*(_QWORD*)(v372 + 64) + 8LL * (v405 & 0xFFF));
             v378 |= 1 << *(_BYTE*)(v406 + 104);
             v407 = *(_BYTE*)(v406 + 250);
-            LOWORD(v1147_.v1155) = v378;
+            LOWORD(v1145_.v1155) = v378;
             v377 |= 1LL << v407;
             v408 = *(_BYTE*)(v406 + 115);
-            v1147_.v1156 = v377;
+            v1145_.v1156 = v377;
             v376 |= 1 << v408;
-            HIDWORD(v1147_.v1155) = v376;
+            HIDWORD(v1145_.v1155) = v376;
             v375 |= *(unsigned __int16*)(*(_QWORD*)(v406 + 24) + 1064LL);
-            WORD1(v1147_.v1155) = v375;
+            WORD1(v1145_.v1155) = v375;
           } while (v380 != 0);
           goto LABEL_436;
         }
@@ -3350,18 +3352,18 @@ LABEL_131:
         do {
           v455 = (unsigned __int16*)(*(_QWORD*)(v444 + 192) + 16 * v447);
           if (*((_QWORD*)v455 + 1) != 0) {
-            LODWORD(v1147_.v1148) = 0;
+            LODWORD(v1145_.v1148) = 0;
             v1145_.v1146 = 0;
-            v1147_.v1147 = 0;
+            v1145_.v1147 = 0;
             v1145_.v1145 = nullptr;
-            v1147_.v1149 = nullptr;
-            v1147_.v1150 = nullptr;
-            v1147_.v1151 = 0;
-            v1147_.v1152 = 0;
-            v1147_.v1153 = 0;
-            v1147_.v1154 = 0;
-            v1147_.v1155 = 0;
-            v1147_.v1156 = 0;
+            v1145_.v1149 = nullptr;
+            v1145_.v1150 = nullptr;
+            v1145_.v1151 = 0;
+            v1145_.v1152 = 0;
+            v1145_.v1153 = 0;
+            v1145_.v1154 = 0;
+            v1145_.v1155 = 0;
+            v1145_.v1156 = 0;
             v456 = *v455;
             if (*v455 != 0) {
               v457 = 0;
@@ -3374,11 +3376,11 @@ LABEL_131:
                 if ((UnitSkillList_84cc00_alt1((__int64)&v1145_.v1145, &v1157,
                                                1) &
                      1) != 0) {
-                  v1147_.v1155 = 0;
-                  v1147_.v1156 = 0;
-                  v459 = (char*)v1147_.v1150 - (char*)v1147_.v1149;
-                  if ((int)((unsigned __int64)((char*)v1147_.v1150 -
-                                               (char*)v1147_.v1149) >>
+                  v1145_.v1155 = 0;
+                  v1145_.v1156 = 0;
+                  v459 = (char*)v1145_.v1150 - (char*)v1145_.v1149;
+                  if ((int)((unsigned __int64)((char*)v1145_.v1150 -
+                                               (char*)v1145_.v1149) >>
                             2) < 1) {
                     goto LABEL_504;
                   }
@@ -3403,7 +3405,7 @@ LABEL_131:
                   goto LABEL_521;
                 }
               }
-              v469 = v1147_.v1149 + 1;
+              v469 = v1145_.v1149 + 1;
               v470 = 0;
               v463 = 0;
               v464 = 0;
@@ -3415,52 +3417,52 @@ LABEL_131:
                                   8LL * (*(v469 - 2) & 0xFFF));
                 v472 = v466 | (1 << *(_BYTE*)(v471 + 104));
                 v473 = *(_BYTE*)(v471 + 250);
-                LOWORD(v1147_.v1155) = v472;
+                LOWORD(v1145_.v1155) = v472;
                 v474 = (1LL << v473) | v465;
                 v475 = *(_BYTE*)(v471 + 115);
-                v1147_.v1156 = v474;
-                HIDWORD(v1147_.v1155) = (1 << v475) | v464;
+                v1145_.v1156 = v474;
+                HIDWORD(v1145_.v1155) = (1 << v475) | v464;
                 v476 =
                     *(unsigned __int16*)(*(_QWORD*)(v471 + 24) + 1064LL) | v463;
-                WORD1(v1147_.v1155) = v476;
+                WORD1(v1145_.v1155) = v476;
                 v477 = *(_QWORD*)(*(_QWORD*)(v460 + 64) +
                                   8LL * (*(v469 - 1) & 0xFFF));
                 v478 = v472 | (1 << *(_BYTE*)(v477 + 104));
                 v479 = *(_BYTE*)(v477 + 250);
-                LOWORD(v1147_.v1155) = v478;
+                LOWORD(v1145_.v1155) = v478;
                 v480 = (1LL << v479) | v474;
                 v481 = *(_BYTE*)(v477 + 115);
-                v1147_.v1156 = v480;
-                HIDWORD(v1147_.v1155) |= 1 << v481;
+                v1145_.v1156 = v480;
+                HIDWORD(v1145_.v1155) |= 1 << v481;
                 v482 =
                     *(unsigned __int16*)(*(_QWORD*)(v477 + 24) + 1064LL) | v476;
-                WORD1(v1147_.v1155) = v482;
+                WORD1(v1145_.v1155) = v482;
                 v483 =
                     *(_QWORD*)(*(_QWORD*)(v460 + 64) + 8LL * (*v469 & 0xFFF));
                 v484 = v478 | (1 << *(_BYTE*)(v483 + 104));
                 v485 = *(_BYTE*)(v483 + 250);
-                LOWORD(v1147_.v1155) = v484;
+                LOWORD(v1145_.v1155) = v484;
                 v486 = (1LL << v485) | v480;
                 v487 = *(_BYTE*)(v483 + 115);
-                v1147_.v1156 = v486;
-                HIDWORD(v1147_.v1155) |= 1 << v487;
+                v1145_.v1156 = v486;
+                HIDWORD(v1145_.v1155) |= 1 << v487;
                 v488 =
                     *(unsigned __int16*)(*(_QWORD*)(v483 + 24) + 1064LL) | v482;
-                WORD1(v1147_.v1155) = v488;
+                WORD1(v1145_.v1155) = v488;
                 LOWORD(v483) = v469[1];
                 v469 += 4;
                 v489 = *(_QWORD*)(*(_QWORD*)(v460 + 64) + 8 * (v483 & 0xFFF));
                 v466 = v484 | (1 << *(_BYTE*)(v489 + 104));
                 v490 = *(_BYTE*)(v489 + 250);
-                LOWORD(v1147_.v1155) = v466;
+                LOWORD(v1145_.v1155) = v466;
                 v465 = (1LL << v490) | v486;
                 v491 = *(_BYTE*)(v489 + 115);
-                v1147_.v1156 = v465;
-                v464 = (1 << v491) | HIDWORD(v1147_.v1155);
-                HIDWORD(v1147_.v1155) = v464;
+                v1145_.v1156 = v465;
+                v464 = (1 << v491) | HIDWORD(v1145_.v1155);
+                HIDWORD(v1145_.v1155) = v464;
                 v463 =
                     *(unsigned __int16*)(*(_QWORD*)(v489 + 24) + 1064LL) | v488;
-                WORD1(v1147_.v1155) = v463;
+                WORD1(v1145_.v1155) = v463;
               } while (-(__int64)(v462 & 0xFFFFFFFFFFFFFFFCLL) != v470);
               v467 = -v470;
               v468 = v462 & 3;
@@ -3468,21 +3470,21 @@ LABEL_131:
                 goto LABEL_504;
               }
             LABEL_518:
-              v492 = (int*)v1147_.v1149 + v467;
+              v492 = (int*)v1145_.v1149 + v467;
               do {
                 v493 = *v492++;
                 --v468;
                 v494 = *(_QWORD*)(*(_QWORD*)(v460 + 64) + 8LL * (v493 & 0xFFF));
                 v466 |= 1 << *(_BYTE*)(v494 + 104);
                 v495 = *(_BYTE*)(v494 + 250);
-                LOWORD(v1147_.v1155) = v466;
+                LOWORD(v1145_.v1155) = v466;
                 v465 |= 1LL << v495;
                 v496 = *(_BYTE*)(v494 + 115);
-                v1147_.v1156 = v465;
+                v1145_.v1156 = v465;
                 v464 |= 1 << v496;
-                HIDWORD(v1147_.v1155) = v464;
+                HIDWORD(v1145_.v1155) = v464;
                 v463 |= *(unsigned __int16*)(*(_QWORD*)(v494 + 24) + 1064LL);
-                WORD1(v1147_.v1155) = v463;
+                WORD1(v1145_.v1155) = v463;
               } while (v468 != 0);
               goto LABEL_504;
             }
@@ -3528,20 +3530,20 @@ LABEL_131:
                     v1145_.v1146,
                     (__int64)(v1145_.v1146 - (_QWORD)v1145_.v1145) >> 2);
               }
-              v517 = v1147_.v1148;
+              v517 = v1145_.v1148;
               *(_QWORD*)(v516 + 32) = 0;
               *(_QWORD*)(v516 + 40) = 0;
               *(_QWORD*)(v516 + 48) = 0;
               *(_DWORD*)(v516 + 24) = v517;
-              v518 = (__int64)v1147_.v1149;
-              v519 = (char*)v1147_.v1150 - (char*)v1147_.v1149;
-              if (v1147_.v1150 != v1147_.v1149) {
+              v518 = (__int64)v1145_.v1149;
+              v519 = (char*)v1145_.v1150 - (char*)v1145_.v1149;
+              if (v1145_.v1150 != v1145_.v1149) {
                 if ((v519 & 0x8000000000000000LL) != 0) {
                   goto LABEL_1186;
                 }
                 v520 = fw_memory_HeapManager_Allocate_alt1(
                     *(_QWORD*)fw_memory_g_heap_manager_ptr,
-                    (char*)v1147_.v1150 - (char*)v1147_.v1149, 16, 0);
+                    (char*)v1145_.v1150 - (char*)v1145_.v1149, 16, 0);
                 v521 = v520 + v519;
                 *(_QWORD*)(v516 + 32) = v520;
                 *(_QWORD*)(v516 + 40) = v520;
@@ -3549,8 +3551,8 @@ LABEL_131:
                 memcpy_alt1(v520, v518, v519);
                 *(_QWORD*)(v516 + 40) = v521;
               }
-              v523 = v1147_.v1152;
-              v522 = v1147_.v1153;
+              v523 = v1145_.v1152;
+              v522 = v1145_.v1153;
               *(_QWORD*)(v516 + 64) = 0;
               *(_QWORD*)(v516 + 72) = 0;
               v524 = v522 - v523;
@@ -3569,8 +3571,8 @@ LABEL_131:
                 *(_QWORD*)(v516 + 64) = v526;
               }
               v1134 = v515;
-              v527 = v1147_.v1156;
-              *(_QWORD*)(v516 + 80) = v1147_.v1155;
+              v527 = v1145_.v1156;
+              *(_QWORD*)(v516 + 80) = v1145_.v1155;
               *(_QWORD*)(v516 + 88) = v527;
               v528 = *(__int64**)(v81 + 856);
               v529 = *(__int64**)(v81 + 848);
@@ -3683,20 +3685,20 @@ LABEL_131:
                     (__int64*)v497, (__int64)v1145_.v1145, v1145_.v1146,
                     (__int64)(v1145_.v1146 - (_QWORD)v1145_.v1145) >> 2);
               }
-              v499 = v1147_.v1148;
+              v499 = v1145_.v1148;
               *(_QWORD*)(v497 + 32) = 0;
               *(_QWORD*)(v497 + 40) = 0;
               *(_QWORD*)(v497 + 48) = 0;
               *(_DWORD*)(v497 + 24) = v499;
-              v500 = (__int64)v1147_.v1149;
-              v501 = (char*)v1147_.v1150 - (char*)v1147_.v1149;
-              if (v1147_.v1150 != v1147_.v1149) {
+              v500 = (__int64)v1145_.v1149;
+              v501 = (char*)v1145_.v1150 - (char*)v1145_.v1149;
+              if (v1145_.v1150 != v1145_.v1149) {
                 if ((v501 & 0x8000000000000000LL) != 0) {
                   goto LABEL_1186;
                 }
                 v502 = fw_memory_HeapManager_Allocate_alt1(
                     *(_QWORD*)fw_memory_g_heap_manager_ptr,
-                    (char*)v1147_.v1150 - (char*)v1147_.v1149, 16, 0);
+                    (char*)v1145_.v1150 - (char*)v1145_.v1149, 16, 0);
                 v503 = v502 + v501;
                 *(_QWORD*)(v497 + 32) = v502;
                 *(_QWORD*)(v497 + 40) = v502;
@@ -3707,15 +3709,15 @@ LABEL_131:
               *(_QWORD*)(v497 + 64) = 0;
               *(_QWORD*)(v497 + 72) = 0;
               *(_QWORD*)(v497 + 56) = 0;
-              v504 = v1147_.v1152;
-              v505 = v1147_.v1153 - v1147_.v1152;
-              if (v1147_.v1153 != v1147_.v1152) {
+              v504 = v1145_.v1152;
+              v505 = v1145_.v1153 - v1145_.v1152;
+              if (v1145_.v1153 != v1145_.v1152) {
                 if ((v505 & 0x8000000000000000LL) != 0) {
                   goto LABEL_1186;
                 }
                 v506 = fw_memory_HeapManager_Allocate_alt1(
                     *(_QWORD*)fw_memory_g_heap_manager_ptr,
-                    v1147_.v1153 - v1147_.v1152, 16, 0);
+                    v1145_.v1153 - v1145_.v1152, 16, 0);
                 v507 = v506 + v505;
                 *(_QWORD*)(v497 + 56) = v506;
                 *(_QWORD*)(v497 + 64) = v506;
@@ -3723,16 +3725,16 @@ LABEL_131:
                 memcpy_alt1(v506, v504, v505);
                 *(_QWORD*)(v497 + 64) = v507;
               }
-              v508 = v1147_.v1156;
+              v508 = v1145_.v1156;
               v509 = v497 + 96;
-              *(_QWORD*)(v497 + 80) = v1147_.v1155;
+              *(_QWORD*)(v497 + 80) = v1145_.v1155;
               *(_QWORD*)(v497 + 88) = v508;
             }
             v444 = v1123;
-            v544 = v1147_.v1152;
+            v544 = v1145_.v1152;
             *(_QWORD*)(v81 + 856) = v509;
             if (v544 != 0) {
-              v1147_.v1153 = v544;
+              v1145_.v1153 = v544;
               v545 = 56;
               if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) !=
                   0) {
@@ -3742,8 +3744,8 @@ LABEL_131:
                   *(_QWORD*)fw_memory_g_heap_manager_ptr + v545, v544);
             }
             v447 = v1142;
-            if (v1147_.v1149 != nullptr) {
-              v1147_.v1150 = v1147_.v1149;
+            if (v1145_.v1149 != nullptr) {
+              v1145_.v1150 = v1145_.v1149;
               v546 = 56;
               if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) !=
                   0) {
@@ -3751,7 +3753,7 @@ LABEL_131:
               }
               nn_mem_StandardAllocator_Free_alt1(
                   *(_QWORD*)fw_memory_g_heap_manager_ptr + v546,
-                  (__int64)v1147_.v1149);
+                  (__int64)v1145_.v1149);
             }
             if (v1145_.v1145 != nullptr) {
               v1145_.v1146 = (unsigned __int64)v1145_.v1145;
@@ -3814,18 +3816,18 @@ LABEL_131:
         do {
           v562 = (unsigned __int16*)(*(_QWORD*)(v551 + 208) + 16 * v554);
           if (*((_QWORD*)v562 + 1) != 0) {
-            LODWORD(v1147_.v1148) = 0;
+            LODWORD(v1145_.v1148) = 0;
             v1145_.v1146 = 0;
-            v1147_.v1147 = 0;
+            v1145_.v1147 = 0;
             v1145_.v1145 = nullptr;
-            v1147_.v1149 = nullptr;
-            v1147_.v1150 = nullptr;
-            v1147_.v1151 = 0;
-            v1147_.v1152 = 0;
-            v1147_.v1153 = 0;
-            v1147_.v1154 = 0;
-            v1147_.v1155 = 0;
-            v1147_.v1156 = 0;
+            v1145_.v1149 = nullptr;
+            v1145_.v1150 = nullptr;
+            v1145_.v1151 = 0;
+            v1145_.v1152 = 0;
+            v1145_.v1153 = 0;
+            v1145_.v1154 = 0;
+            v1145_.v1155 = 0;
+            v1145_.v1156 = 0;
             v563 = *v562;
             if (*v562 != 0) {
               v564 = 0;
@@ -3838,11 +3840,11 @@ LABEL_131:
                 if ((UnitSkillList_84cc00_alt1((__int64)&v1145_.v1145, &v1157,
                                                1) &
                      1) != 0) {
-                  v1147_.v1155 = 0;
-                  v1147_.v1156 = 0;
-                  v566 = (char*)v1147_.v1150 - (char*)v1147_.v1149;
-                  if ((int)((unsigned __int64)((char*)v1147_.v1150 -
-                                               (char*)v1147_.v1149) >>
+                  v1145_.v1155 = 0;
+                  v1145_.v1156 = 0;
+                  v566 = (char*)v1145_.v1150 - (char*)v1145_.v1149;
+                  if ((int)((unsigned __int64)((char*)v1145_.v1150 -
+                                               (char*)v1145_.v1149) >>
                             2) < 1) {
                     goto LABEL_606;
                   }
@@ -3867,7 +3869,7 @@ LABEL_131:
                   goto LABEL_623;
                 }
               }
-              v576 = v1147_.v1149 + 1;
+              v576 = v1145_.v1149 + 1;
               v577 = 0;
               v570 = 0;
               v571 = 0;
@@ -3879,52 +3881,52 @@ LABEL_131:
                                   8LL * (*(v576 - 2) & 0xFFF));
                 v579 = v573 | (1 << *(_BYTE*)(v578 + 104));
                 v580 = *(_BYTE*)(v578 + 250);
-                LOWORD(v1147_.v1155) = v579;
+                LOWORD(v1145_.v1155) = v579;
                 v581 = (1LL << v580) | v572;
                 v582 = *(_BYTE*)(v578 + 115);
-                v1147_.v1156 = v581;
-                HIDWORD(v1147_.v1155) = (1 << v582) | v571;
+                v1145_.v1156 = v581;
+                HIDWORD(v1145_.v1155) = (1 << v582) | v571;
                 v583 =
                     *(unsigned __int16*)(*(_QWORD*)(v578 + 24) + 1064LL) | v570;
-                WORD1(v1147_.v1155) = v583;
+                WORD1(v1145_.v1155) = v583;
                 v584 = *(_QWORD*)(*(_QWORD*)(v567 + 64) +
                                   8LL * (*(v576 - 1) & 0xFFF));
                 v585 = v579 | (1 << *(_BYTE*)(v584 + 104));
                 v586 = *(_BYTE*)(v584 + 250);
-                LOWORD(v1147_.v1155) = v585;
+                LOWORD(v1145_.v1155) = v585;
                 v587 = (1LL << v586) | v581;
                 v588 = *(_BYTE*)(v584 + 115);
-                v1147_.v1156 = v587;
-                HIDWORD(v1147_.v1155) |= 1 << v588;
+                v1145_.v1156 = v587;
+                HIDWORD(v1145_.v1155) |= 1 << v588;
                 v589 =
                     *(unsigned __int16*)(*(_QWORD*)(v584 + 24) + 1064LL) | v583;
-                WORD1(v1147_.v1155) = v589;
+                WORD1(v1145_.v1155) = v589;
                 v590 =
                     *(_QWORD*)(*(_QWORD*)(v567 + 64) + 8LL * (*v576 & 0xFFF));
                 v591 = v585 | (1 << *(_BYTE*)(v590 + 104));
                 v592 = *(_BYTE*)(v590 + 250);
-                LOWORD(v1147_.v1155) = v591;
+                LOWORD(v1145_.v1155) = v591;
                 v593 = (1LL << v592) | v587;
                 v594 = *(_BYTE*)(v590 + 115);
-                v1147_.v1156 = v593;
-                HIDWORD(v1147_.v1155) |= 1 << v594;
+                v1145_.v1156 = v593;
+                HIDWORD(v1145_.v1155) |= 1 << v594;
                 v595 =
                     *(unsigned __int16*)(*(_QWORD*)(v590 + 24) + 1064LL) | v589;
-                WORD1(v1147_.v1155) = v595;
+                WORD1(v1145_.v1155) = v595;
                 LOWORD(v590) = v576[1];
                 v576 += 4;
                 v596 = *(_QWORD*)(*(_QWORD*)(v567 + 64) + 8 * (v590 & 0xFFF));
                 v573 = v591 | (1 << *(_BYTE*)(v596 + 104));
                 v597 = *(_BYTE*)(v596 + 250);
-                LOWORD(v1147_.v1155) = v573;
+                LOWORD(v1145_.v1155) = v573;
                 v572 = (1LL << v597) | v593;
                 v598 = *(_BYTE*)(v596 + 115);
-                v1147_.v1156 = v572;
-                v571 = (1 << v598) | HIDWORD(v1147_.v1155);
-                HIDWORD(v1147_.v1155) = v571;
+                v1145_.v1156 = v572;
+                v571 = (1 << v598) | HIDWORD(v1145_.v1155);
+                HIDWORD(v1145_.v1155) = v571;
                 v570 =
                     *(unsigned __int16*)(*(_QWORD*)(v596 + 24) + 1064LL) | v595;
-                WORD1(v1147_.v1155) = v570;
+                WORD1(v1145_.v1155) = v570;
               } while (-(__int64)(v569 & 0xFFFFFFFFFFFFFFFCLL) != v577);
               v574 = -v577;
               v575 = v569 & 3;
@@ -3932,21 +3934,21 @@ LABEL_131:
                 goto LABEL_606;
               }
             LABEL_620:
-              v599 = (int*)v1147_.v1149 + v574;
+              v599 = (int*)v1145_.v1149 + v574;
               do {
                 v600 = *v599++;
                 --v575;
                 v601 = *(_QWORD*)(*(_QWORD*)(v567 + 64) + 8LL * (v600 & 0xFFF));
                 v573 |= 1 << *(_BYTE*)(v601 + 104);
                 v602 = *(_BYTE*)(v601 + 250);
-                LOWORD(v1147_.v1155) = v573;
+                LOWORD(v1145_.v1155) = v573;
                 v572 |= 1LL << v602;
                 v603 = *(_BYTE*)(v601 + 115);
-                v1147_.v1156 = v572;
+                v1145_.v1156 = v572;
                 v571 |= 1 << v603;
-                HIDWORD(v1147_.v1155) = v571;
+                HIDWORD(v1145_.v1155) = v571;
                 v570 |= *(unsigned __int16*)(*(_QWORD*)(v601 + 24) + 1064LL);
-                WORD1(v1147_.v1155) = v570;
+                WORD1(v1145_.v1155) = v570;
               } while (v575 != 0);
               goto LABEL_606;
             }
@@ -3992,20 +3994,20 @@ LABEL_131:
                     v1145_.v1146,
                     (__int64)(v1145_.v1146 - (_QWORD)v1145_.v1145) >> 2);
               }
-              v624 = v1147_.v1148;
+              v624 = v1145_.v1148;
               *(_QWORD*)(v623 + 32) = 0;
               *(_QWORD*)(v623 + 40) = 0;
               *(_QWORD*)(v623 + 48) = 0;
               *(_DWORD*)(v623 + 24) = v624;
-              v625 = (__int64)v1147_.v1149;
-              v626 = (char*)v1147_.v1150 - (char*)v1147_.v1149;
-              if (v1147_.v1150 != v1147_.v1149) {
+              v625 = (__int64)v1145_.v1149;
+              v626 = (char*)v1145_.v1150 - (char*)v1145_.v1149;
+              if (v1145_.v1150 != v1145_.v1149) {
                 if ((v626 & 0x8000000000000000LL) != 0) {
                   goto LABEL_1186;
                 }
                 v627 = fw_memory_HeapManager_Allocate_alt1(
                     *(_QWORD*)fw_memory_g_heap_manager_ptr,
-                    (char*)v1147_.v1150 - (char*)v1147_.v1149, 16, 0);
+                    (char*)v1145_.v1150 - (char*)v1145_.v1149, 16, 0);
                 v628 = v627 + v626;
                 *(_QWORD*)(v623 + 32) = v627;
                 *(_QWORD*)(v623 + 40) = v627;
@@ -4013,8 +4015,8 @@ LABEL_131:
                 memcpy_alt1(v627, v625, v626);
                 *(_QWORD*)(v623 + 40) = v628;
               }
-              v630 = v1147_.v1152;
-              v629 = v1147_.v1153;
+              v630 = v1145_.v1152;
+              v629 = v1145_.v1153;
               *(_QWORD*)(v623 + 64) = 0;
               *(_QWORD*)(v623 + 72) = 0;
               v631 = v629 - v630;
@@ -4033,8 +4035,8 @@ LABEL_131:
                 *(_QWORD*)(v623 + 64) = v633;
               }
               v1135 = v622;
-              v634 = v1147_.v1156;
-              *(_QWORD*)(v623 + 80) = v1147_.v1155;
+              v634 = v1145_.v1156;
+              *(_QWORD*)(v623 + 80) = v1145_.v1155;
               *(_QWORD*)(v623 + 88) = v634;
               v635 = *(__int64**)(v81 + 880);
               v636 = *(__int64**)(v81 + 872);
@@ -4147,20 +4149,20 @@ LABEL_131:
                     (__int64*)v604, (__int64)v1145_.v1145, v1145_.v1146,
                     (__int64)(v1145_.v1146 - (_QWORD)v1145_.v1145) >> 2);
               }
-              v606 = v1147_.v1148;
+              v606 = v1145_.v1148;
               *(_QWORD*)(v604 + 32) = 0;
               *(_QWORD*)(v604 + 40) = 0;
               *(_QWORD*)(v604 + 48) = 0;
               *(_DWORD*)(v604 + 24) = v606;
-              v607 = (__int64)v1147_.v1149;
-              v608 = (char*)v1147_.v1150 - (char*)v1147_.v1149;
-              if (v1147_.v1150 != v1147_.v1149) {
+              v607 = (__int64)v1145_.v1149;
+              v608 = (char*)v1145_.v1150 - (char*)v1145_.v1149;
+              if (v1145_.v1150 != v1145_.v1149) {
                 if ((v608 & 0x8000000000000000LL) != 0) {
                   goto LABEL_1186;
                 }
                 v609 = fw_memory_HeapManager_Allocate_alt1(
                     *(_QWORD*)fw_memory_g_heap_manager_ptr,
-                    (char*)v1147_.v1150 - (char*)v1147_.v1149, 16, 0);
+                    (char*)v1145_.v1150 - (char*)v1145_.v1149, 16, 0);
                 v610 = v609 + v608;
                 *(_QWORD*)(v604 + 32) = v609;
                 *(_QWORD*)(v604 + 40) = v609;
@@ -4171,15 +4173,15 @@ LABEL_131:
               *(_QWORD*)(v604 + 64) = 0;
               *(_QWORD*)(v604 + 72) = 0;
               *(_QWORD*)(v604 + 56) = 0;
-              v611 = v1147_.v1152;
-              v612 = v1147_.v1153 - v1147_.v1152;
-              if (v1147_.v1153 != v1147_.v1152) {
+              v611 = v1145_.v1152;
+              v612 = v1145_.v1153 - v1145_.v1152;
+              if (v1145_.v1153 != v1145_.v1152) {
                 if ((v612 & 0x8000000000000000LL) != 0) {
                   goto LABEL_1186;
                 }
                 v613 = fw_memory_HeapManager_Allocate_alt1(
                     *(_QWORD*)fw_memory_g_heap_manager_ptr,
-                    v1147_.v1153 - v1147_.v1152, 16, 0);
+                    v1145_.v1153 - v1145_.v1152, 16, 0);
                 v614 = v613 + v612;
                 *(_QWORD*)(v604 + 56) = v613;
                 *(_QWORD*)(v604 + 64) = v613;
@@ -4187,16 +4189,16 @@ LABEL_131:
                 memcpy_alt1(v613, v611, v612);
                 *(_QWORD*)(v604 + 64) = v614;
               }
-              v615 = v1147_.v1156;
+              v615 = v1145_.v1156;
               v616 = v604 + 96;
-              *(_QWORD*)(v604 + 80) = v1147_.v1155;
+              *(_QWORD*)(v604 + 80) = v1145_.v1155;
               *(_QWORD*)(v604 + 88) = v615;
             }
             v551 = v1123;
-            v651 = v1147_.v1152;
+            v651 = v1145_.v1152;
             *(_QWORD*)(v81 + 880) = v616;
             if (v651 != 0) {
-              v1147_.v1153 = v651;
+              v1145_.v1153 = v651;
               v652 = 56;
               if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) !=
                   0) {
@@ -4206,8 +4208,8 @@ LABEL_131:
                   *(_QWORD*)fw_memory_g_heap_manager_ptr + v652, v651);
             }
             v554 = v1143;
-            if (v1147_.v1149 != nullptr) {
-              v1147_.v1150 = v1147_.v1149;
+            if (v1145_.v1149 != nullptr) {
+              v1145_.v1150 = v1145_.v1149;
               v653 = 56;
               if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) !=
                   0) {
@@ -4215,7 +4217,7 @@ LABEL_131:
               }
               nn_mem_StandardAllocator_Free_alt1(
                   *(_QWORD*)fw_memory_g_heap_manager_ptr + v653,
-                  (__int64)v1147_.v1149);
+                  (__int64)v1145_.v1149);
             }
             if (v1145_.v1145 != nullptr) {
               v1145_.v1146 = (unsigned __int64)v1145_.v1145;
@@ -4416,25 +4418,25 @@ LABEL_131:
             goto LABEL_723;
           }
         }
-        LODWORD(v1147_.v1148) = 0;
+        LODWORD(v1145_.v1148) = 0;
         v1145_.v1146 = 0;
-        v1147_.v1147 = 0;
+        v1145_.v1147 = 0;
         v1145_.v1145 = nullptr;
-        v1147_.v1149 = nullptr;
-        v1147_.v1150 = nullptr;
-        v1147_.v1151 = 0;
-        v1147_.v1152 = 0;
-        v1147_.v1153 = 0;
-        v1147_.v1154 = 0;
-        v1147_.v1155 = 0;
-        v1147_.v1156 = 0;
+        v1145_.v1149 = nullptr;
+        v1145_.v1150 = nullptr;
+        v1145_.v1151 = 0;
+        v1145_.v1152 = 0;
+        v1145_.v1153 = 0;
+        v1145_.v1154 = 0;
+        v1145_.v1155 = 0;
+        v1145_.v1156 = 0;
         if ((UnitSkillList_84cc00_alt1((__int64)&v1145_.v1145, v687, 1) & 1) !=
             0) {
-          v1147_.v1155 = 0;
-          v1147_.v1156 = 0;
-          v690 = (char*)v1147_.v1150 - (char*)v1147_.v1149;
-          if ((int)((unsigned __int64)((char*)v1147_.v1150 -
-                                       (char*)v1147_.v1149) >>
+          v1145_.v1155 = 0;
+          v1145_.v1156 = 0;
+          v690 = (char*)v1145_.v1150 - (char*)v1145_.v1149;
+          if ((int)((unsigned __int64)((char*)v1145_.v1150 -
+                                       (char*)v1145_.v1149) >>
                     2) >= 1) {
             v691 = *v659;
             v692 = (int)(v690 >> 2);
@@ -4445,7 +4447,7 @@ LABEL_131:
               v693 = (int)(v690 >> 2);
             }
             if (v692 >= 4) {
-              v700 = v1147_.v1149 + 1;
+              v700 = v1145_.v1149 + 1;
               v701 = 0;
               v694 = 0;
               v695 = 0;
@@ -4457,52 +4459,52 @@ LABEL_131:
                                   8LL * (*(v700 - 2) & 0xFFF));
                 v703 = v697 | (1 << *(_BYTE*)(v702 + 104));
                 v704 = *(_BYTE*)(v702 + 250);
-                LOWORD(v1147_.v1155) = v703;
+                LOWORD(v1145_.v1155) = v703;
                 v705 = (1LL << v704) | v696;
                 v706 = *(_BYTE*)(v702 + 115);
-                v1147_.v1156 = v705;
-                HIDWORD(v1147_.v1155) = (1 << v706) | v695;
+                v1145_.v1156 = v705;
+                HIDWORD(v1145_.v1155) = (1 << v706) | v695;
                 v707 =
                     *(unsigned __int16*)(*(_QWORD*)(v702 + 24) + 1064LL) | v694;
-                WORD1(v1147_.v1155) = v707;
+                WORD1(v1145_.v1155) = v707;
                 v708 = *(_QWORD*)(*(_QWORD*)(v691 + 64) +
                                   8LL * (*(v700 - 1) & 0xFFF));
                 v709 = v703 | (1 << *(_BYTE*)(v708 + 104));
                 v710 = *(_BYTE*)(v708 + 250);
-                LOWORD(v1147_.v1155) = v709;
+                LOWORD(v1145_.v1155) = v709;
                 v711 = (1LL << v710) | v705;
                 v712 = *(_BYTE*)(v708 + 115);
-                v1147_.v1156 = v711;
-                HIDWORD(v1147_.v1155) |= 1 << v712;
+                v1145_.v1156 = v711;
+                HIDWORD(v1145_.v1155) |= 1 << v712;
                 v713 =
                     *(unsigned __int16*)(*(_QWORD*)(v708 + 24) + 1064LL) | v707;
-                WORD1(v1147_.v1155) = v713;
+                WORD1(v1145_.v1155) = v713;
                 v714 =
                     *(_QWORD*)(*(_QWORD*)(v691 + 64) + 8LL * (*v700 & 0xFFF));
                 v715 = v709 | (1 << *(_BYTE*)(v714 + 104));
                 v716 = *(_BYTE*)(v714 + 250);
-                LOWORD(v1147_.v1155) = v715;
+                LOWORD(v1145_.v1155) = v715;
                 v717 = (1LL << v716) | v711;
                 v718 = *(_BYTE*)(v714 + 115);
-                v1147_.v1156 = v717;
-                HIDWORD(v1147_.v1155) |= 1 << v718;
+                v1145_.v1156 = v717;
+                HIDWORD(v1145_.v1155) |= 1 << v718;
                 v719 =
                     *(unsigned __int16*)(*(_QWORD*)(v714 + 24) + 1064LL) | v713;
-                WORD1(v1147_.v1155) = v719;
+                WORD1(v1145_.v1155) = v719;
                 LOWORD(v714) = v700[1];
                 v700 += 4;
                 v720 = *(_QWORD*)(*(_QWORD*)(v691 + 64) + 8 * (v714 & 0xFFF));
                 v697 = v715 | (1 << *(_BYTE*)(v720 + 104));
                 v721 = *(_BYTE*)(v720 + 250);
-                LOWORD(v1147_.v1155) = v697;
+                LOWORD(v1145_.v1155) = v697;
                 v696 = (1LL << v721) | v717;
                 v722 = *(_BYTE*)(v720 + 115);
-                v1147_.v1156 = v696;
-                v695 = (1 << v722) | HIDWORD(v1147_.v1155);
-                HIDWORD(v1147_.v1155) = v695;
+                v1145_.v1156 = v696;
+                v695 = (1 << v722) | HIDWORD(v1145_.v1155);
+                HIDWORD(v1145_.v1155) = v695;
                 v694 =
                     *(unsigned __int16*)(*(_QWORD*)(v720 + 24) + 1064LL) | v719;
-                WORD1(v1147_.v1155) = v694;
+                WORD1(v1145_.v1155) = v694;
               } while (-(__int64)(v693 & 0xFFFFFFFFFFFFFFFCLL) != v701);
               v698 = -v701;
               v699 = v693 & 3;
@@ -4521,21 +4523,21 @@ LABEL_131:
                 goto LABEL_743;
               }
             }
-            v723 = (int*)v1147_.v1149 + v698;
+            v723 = (int*)v1145_.v1149 + v698;
             do {
               v724 = *v723++;
               --v699;
               v725 = *(_QWORD*)(*(_QWORD*)(v691 + 64) + 8LL * (v724 & 0xFFF));
               v697 |= 1 << *(_BYTE*)(v725 + 104);
               v726 = *(_BYTE*)(v725 + 250);
-              LOWORD(v1147_.v1155) = v697;
+              LOWORD(v1145_.v1155) = v697;
               v696 |= 1LL << v726;
               v727 = *(_BYTE*)(v725 + 115);
-              v1147_.v1156 = v696;
+              v1145_.v1156 = v696;
               v695 |= 1 << v727;
-              HIDWORD(v1147_.v1155) = v695;
+              HIDWORD(v1145_.v1155) = v695;
               v694 |= *(unsigned __int16*)(*(_QWORD*)(v725 + 24) + 1064LL);
-              WORD1(v1147_.v1155) = v694;
+              WORD1(v1145_.v1155) = v694;
             } while (v699 != 0);
           }
         }
@@ -4578,20 +4580,20 @@ LABEL_131:
                 (__int64*)(v746 + v742), (__int64)v1145_.v1145, v1145_.v1146,
                 (__int64)(v1145_.v1146 - (_QWORD)v1145_.v1145) >> 2);
           }
-          v748 = v1147_.v1148;
+          v748 = v1145_.v1148;
           *(_QWORD*)(v747 + 32) = 0;
           *(_QWORD*)(v747 + 40) = 0;
           *(_QWORD*)(v747 + 48) = 0;
           *(_DWORD*)(v747 + 24) = v748;
-          v749 = (__int64)v1147_.v1149;
-          v750 = (char*)v1147_.v1150 - (char*)v1147_.v1149;
-          if (v1147_.v1150 != v1147_.v1149) {
+          v749 = (__int64)v1145_.v1149;
+          v750 = (char*)v1145_.v1150 - (char*)v1145_.v1149;
+          if (v1145_.v1150 != v1145_.v1149) {
             if ((v750 & 0x8000000000000000LL) != 0) {
               goto LABEL_1186;
             }
             v751 = fw_memory_HeapManager_Allocate_alt1(
                 *(_QWORD*)fw_memory_g_heap_manager_ptr,
-                (char*)v1147_.v1150 - (char*)v1147_.v1149, 16, 0);
+                (char*)v1145_.v1150 - (char*)v1145_.v1149, 16, 0);
             v752 = v751 + v750;
             *(_QWORD*)(v747 + 32) = v751;
             *(_QWORD*)(v747 + 40) = v751;
@@ -4599,8 +4601,8 @@ LABEL_131:
             memcpy_alt1(v751, v749, v750);
             *(_QWORD*)(v747 + 40) = v752;
           }
-          v754 = v1147_.v1152;
-          v753 = v1147_.v1153;
+          v754 = v1145_.v1152;
+          v753 = v1145_.v1153;
           *(_QWORD*)(v747 + 64) = 0;
           *(_QWORD*)(v747 + 72) = 0;
           v755 = v753 - v754;
@@ -4619,8 +4621,8 @@ LABEL_131:
             *(_QWORD*)(v747 + 64) = v757;
           }
           v1129 = v746;
-          v758 = v1147_.v1156;
-          *(_QWORD*)(v747 + 80) = v1147_.v1155;
+          v758 = v1145_.v1156;
+          *(_QWORD*)(v747 + 80) = v1145_.v1155;
           *(_QWORD*)(v747 + 88) = v758;
           v759 = *(__int64**)(v81 + 904);
           v760 = *(__int64**)(v81 + 896);
@@ -4723,19 +4725,19 @@ LABEL_131:
                 (__int64*)v728, (__int64)v1145_.v1145, v1145_.v1146,
                 (__int64)(v1145_.v1146 - (_QWORD)v1145_.v1145) >> 2);
           }
-          v730 = v1147_.v1148;
+          v730 = v1145_.v1148;
           *(_QWORD*)(v728 + 32) = 0;
           *(_QWORD*)(v728 + 40) = 0;
           *(_QWORD*)(v728 + 48) = 0;
           *(_DWORD*)(v728 + 24) = v730;
-          v731 = (__int64)v1147_.v1149;
-          v732 = (char*)v1147_.v1150 - (char*)v1147_.v1149;
-          if (v1147_.v1150 != v1147_.v1149) {
+          v731 = (__int64)v1145_.v1149;
+          v732 = (char*)v1145_.v1150 - (char*)v1145_.v1149;
+          if (v1145_.v1150 != v1145_.v1149) {
             if ((v732 & 0x8000000000000000LL) != 0) {
               goto LABEL_1186;
             }
             v733 = fw_memory_HeapManager_Allocate_alt1(
-                *i, (char*)v1147_.v1150 - (char*)v1147_.v1149, 16, 0);
+                *i, (char*)v1145_.v1150 - (char*)v1145_.v1149, 16, 0);
             v734 = v733 + v732;
             *(_QWORD*)(v728 + 32) = v733;
             *(_QWORD*)(v728 + 40) = v733;
@@ -4746,14 +4748,14 @@ LABEL_131:
           *(_QWORD*)(v728 + 64) = 0;
           *(_QWORD*)(v728 + 72) = 0;
           *(_QWORD*)(v728 + 56) = 0;
-          v735 = v1147_.v1152;
-          v736 = v1147_.v1153 - v1147_.v1152;
-          if (v1147_.v1153 != v1147_.v1152) {
+          v735 = v1145_.v1152;
+          v736 = v1145_.v1153 - v1145_.v1152;
+          if (v1145_.v1153 != v1145_.v1152) {
             if ((v736 & 0x8000000000000000LL) != 0) {
               goto LABEL_1186;
             }
             v737 = fw_memory_HeapManager_Allocate_alt1(
-                *i, v1147_.v1153 - v1147_.v1152, 16, 0);
+                *i, v1145_.v1153 - v1145_.v1152, 16, 0);
             v738 = v737 + v736;
             *(_QWORD*)(v728 + 56) = v737;
             *(_QWORD*)(v728 + 64) = v737;
@@ -4762,31 +4764,31 @@ LABEL_131:
             *(_QWORD*)(v728 + 64) = v738;
           }
           v739 = v728 + 96;
-          v740 = v1147_.v1156;
-          *(_QWORD*)(v728 + 80) = v1147_.v1155;
+          v740 = v1145_.v1156;
+          *(_QWORD*)(v728 + 80) = v1145_.v1155;
           *(_QWORD*)(v728 + 88) = v740;
         }
         v688 = v1136;
-        v775 = v1147_.v1152;
+        v775 = v1145_.v1152;
         *(_QWORD*)(v81 + 904) = v739;
         if (v775 != 0) {
           v776 = *i;
-          v1147_.v1153 = v775;
+          v1145_.v1153 = v775;
           v777 = 56;
           if (*(_QWORD*)(v776 + 200) != 0) {
             v777 = 128;
           }
           nn_mem_StandardAllocator_Free_alt1(v776 + v777, v775);
         }
-        if (v1147_.v1149 != nullptr) {
+        if (v1145_.v1149 != nullptr) {
           v778 = *i;
-          v1147_.v1150 = v1147_.v1149;
+          v1145_.v1150 = v1145_.v1149;
           v779 = 56;
           if (*(_QWORD*)(v778 + 200) != 0) {
             v779 = 128;
           }
           nn_mem_StandardAllocator_Free_alt1(v778 + v779,
-                                             (__int64)v1147_.v1149);
+                                             (__int64)v1145_.v1149);
         }
         if (v1145_.v1145 != nullptr) {
           v780 = *i;
@@ -4863,25 +4865,25 @@ LABEL_131:
                         110LL) == 0) {
             goto LABEL_825;
           }
-          LODWORD(v1147_.v1148) = 0;
+          LODWORD(v1145_.v1148) = 0;
           v1145_.v1146 = 0;
-          v1147_.v1147 = 0;
+          v1145_.v1147 = 0;
           v1145_.v1145 = nullptr;
-          v1147_.v1149 = nullptr;
-          v1147_.v1150 = nullptr;
-          v1147_.v1151 = 0;
-          v1147_.v1152 = 0;
-          v1147_.v1153 = 0;
-          v1147_.v1154 = 0;
-          v1147_.v1155 = 0;
-          v1147_.v1156 = 0;
+          v1145_.v1149 = nullptr;
+          v1145_.v1150 = nullptr;
+          v1145_.v1151 = 0;
+          v1145_.v1152 = 0;
+          v1145_.v1153 = 0;
+          v1145_.v1154 = 0;
+          v1145_.v1155 = 0;
+          v1145_.v1156 = 0;
           if ((UnitSkillList_84cc00_alt1((__int64)&v1145_.v1145, v813, 1) &
                1) != 0) {
-            v1147_.v1155 = 0;
-            v1147_.v1156 = 0;
-            v815 = (char*)v1147_.v1150 - (char*)v1147_.v1149;
-            if ((int)((unsigned __int64)((char*)v1147_.v1150 -
-                                         (char*)v1147_.v1149) >>
+            v1145_.v1155 = 0;
+            v1145_.v1156 = 0;
+            v815 = (char*)v1145_.v1150 - (char*)v1145_.v1149;
+            if ((int)((unsigned __int64)((char*)v1145_.v1150 -
+                                         (char*)v1145_.v1149) >>
                       2) >= 1) {
               v816 = *v664;
               v817 = (int)(v815 >> 2);
@@ -4892,7 +4894,7 @@ LABEL_131:
                 v818 = (int)(v815 >> 2);
               }
               if (v817 >= 4) {
-                v825 = v1147_.v1149 + 1;
+                v825 = v1145_.v1149 + 1;
                 v826 = 0;
                 v819 = 0;
                 v820 = 0;
@@ -4904,52 +4906,52 @@ LABEL_131:
                                     8LL * (*(v825 - 2) & 0xFFF));
                   v828 = v822 | (1 << *(_BYTE*)(v827 + 104));
                   v829 = *(_BYTE*)(v827 + 250);
-                  LOWORD(v1147_.v1155) = v828;
+                  LOWORD(v1145_.v1155) = v828;
                   v830 = (1LL << v829) | v821;
                   v831 = *(_BYTE*)(v827 + 115);
-                  v1147_.v1156 = v830;
-                  HIDWORD(v1147_.v1155) = (1 << v831) | v820;
+                  v1145_.v1156 = v830;
+                  HIDWORD(v1145_.v1155) = (1 << v831) | v820;
                   v832 = *(unsigned __int16*)(*(_QWORD*)(v827 + 24) + 1064LL) |
                          v819;
-                  WORD1(v1147_.v1155) = v832;
+                  WORD1(v1145_.v1155) = v832;
                   v833 = *(_QWORD*)(*(_QWORD*)(v816 + 64) +
                                     8LL * (*(v825 - 1) & 0xFFF));
                   v834 = v828 | (1 << *(_BYTE*)(v833 + 104));
                   v835 = *(_BYTE*)(v833 + 250);
-                  LOWORD(v1147_.v1155) = v834;
+                  LOWORD(v1145_.v1155) = v834;
                   v836 = (1LL << v835) | v830;
                   v837 = *(_BYTE*)(v833 + 115);
-                  v1147_.v1156 = v836;
-                  HIDWORD(v1147_.v1155) |= 1 << v837;
+                  v1145_.v1156 = v836;
+                  HIDWORD(v1145_.v1155) |= 1 << v837;
                   v838 = *(unsigned __int16*)(*(_QWORD*)(v833 + 24) + 1064LL) |
                          v832;
-                  WORD1(v1147_.v1155) = v838;
+                  WORD1(v1145_.v1155) = v838;
                   v839 =
                       *(_QWORD*)(*(_QWORD*)(v816 + 64) + 8LL * (*v825 & 0xFFF));
                   v840 = v834 | (1 << *(_BYTE*)(v839 + 104));
                   v841 = *(_BYTE*)(v839 + 250);
-                  LOWORD(v1147_.v1155) = v840;
+                  LOWORD(v1145_.v1155) = v840;
                   v842 = (1LL << v841) | v836;
                   v843 = *(_BYTE*)(v839 + 115);
-                  v1147_.v1156 = v842;
-                  HIDWORD(v1147_.v1155) |= 1 << v843;
+                  v1145_.v1156 = v842;
+                  HIDWORD(v1145_.v1155) |= 1 << v843;
                   v844 = *(unsigned __int16*)(*(_QWORD*)(v839 + 24) + 1064LL) |
                          v838;
-                  WORD1(v1147_.v1155) = v844;
+                  WORD1(v1145_.v1155) = v844;
                   LOWORD(v839) = v825[1];
                   v825 += 4;
                   v845 = *(_QWORD*)(*(_QWORD*)(v816 + 64) + 8 * (v839 & 0xFFF));
                   v822 = v840 | (1 << *(_BYTE*)(v845 + 104));
                   v846 = *(_BYTE*)(v845 + 250);
-                  LOWORD(v1147_.v1155) = v822;
+                  LOWORD(v1145_.v1155) = v822;
                   v821 = (1LL << v846) | v842;
                   v847 = *(_BYTE*)(v845 + 115);
-                  v1147_.v1156 = v821;
-                  v820 = (1 << v847) | HIDWORD(v1147_.v1155);
-                  HIDWORD(v1147_.v1155) = v820;
+                  v1145_.v1156 = v821;
+                  v820 = (1 << v847) | HIDWORD(v1145_.v1155);
+                  HIDWORD(v1145_.v1155) = v820;
                   v819 = *(unsigned __int16*)(*(_QWORD*)(v845 + 24) + 1064LL) |
                          v844;
-                  WORD1(v1147_.v1155) = v819;
+                  WORD1(v1145_.v1155) = v819;
                 } while (-(__int64)(v818 & 0xFFFFFFFFFFFFFFFCLL) != v826);
                 v823 = -v826;
                 v824 = v818 & 3;
@@ -4957,7 +4959,7 @@ LABEL_131:
                   goto LABEL_841;
                 }
               LABEL_839:
-                v848 = (int*)v1147_.v1149 + v823;
+                v848 = (int*)v1145_.v1149 + v823;
                 do {
                   v849 = *v848++;
                   --v824;
@@ -4965,14 +4967,14 @@ LABEL_131:
                       *(_QWORD*)(*(_QWORD*)(v816 + 64) + 8LL * (v849 & 0xFFF));
                   v822 |= 1 << *(_BYTE*)(v850 + 104);
                   v851 = *(_BYTE*)(v850 + 250);
-                  LOWORD(v1147_.v1155) = v822;
+                  LOWORD(v1145_.v1155) = v822;
                   v821 |= 1LL << v851;
                   v852 = *(_BYTE*)(v850 + 115);
-                  v1147_.v1156 = v821;
+                  v1145_.v1156 = v821;
                   v820 |= 1 << v852;
-                  HIDWORD(v1147_.v1155) = v820;
+                  HIDWORD(v1145_.v1155) = v820;
                   v819 |= *(unsigned __int16*)(*(_QWORD*)(v850 + 24) + 1064LL);
-                  WORD1(v1147_.v1155) = v819;
+                  WORD1(v1145_.v1155) = v819;
                 } while (v824 != 0);
                 goto LABEL_841;
               }
@@ -5026,20 +5028,20 @@ LABEL_131:
                   (__int64*)(v871 + v867), (__int64)v1145_.v1145, v1145_.v1146,
                   (__int64)(v1145_.v1146 - (_QWORD)v1145_.v1145) >> 2);
             }
-            v873 = v1147_.v1148;
+            v873 = v1145_.v1148;
             *(_QWORD*)(v872 + 32) = 0;
             *(_QWORD*)(v872 + 40) = 0;
             *(_QWORD*)(v872 + 48) = 0;
             *(_DWORD*)(v872 + 24) = v873;
-            v874 = (__int64)v1147_.v1149;
-            v875 = (char*)v1147_.v1150 - (char*)v1147_.v1149;
-            if (v1147_.v1150 != v1147_.v1149) {
+            v874 = (__int64)v1145_.v1149;
+            v875 = (char*)v1145_.v1150 - (char*)v1145_.v1149;
+            if (v1145_.v1150 != v1145_.v1149) {
               if ((v875 & 0x8000000000000000LL) != 0) {
                 goto LABEL_1186;
               }
               v876 = fw_memory_HeapManager_Allocate_alt1(
                   *(_QWORD*)fw_memory_g_heap_manager_ptr,
-                  (char*)v1147_.v1150 - (char*)v1147_.v1149, 16, 0);
+                  (char*)v1145_.v1150 - (char*)v1145_.v1149, 16, 0);
               v877 = v876 + v875;
               *(_QWORD*)(v872 + 32) = v876;
               *(_QWORD*)(v872 + 40) = v876;
@@ -5047,8 +5049,8 @@ LABEL_131:
               memcpy_alt1(v876, v874, v875);
               *(_QWORD*)(v872 + 40) = v877;
             }
-            v879 = v1147_.v1152;
-            v878 = v1147_.v1153;
+            v879 = v1145_.v1152;
+            v878 = v1145_.v1153;
             *(_QWORD*)(v872 + 64) = 0;
             *(_QWORD*)(v872 + 72) = 0;
             v880 = v878 - v879;
@@ -5067,8 +5069,8 @@ LABEL_131:
               *(_QWORD*)(v872 + 64) = v882;
             }
             v1130 = v871;
-            v883 = v1147_.v1156;
-            *(_QWORD*)(v872 + 80) = v1147_.v1155;
+            v883 = v1145_.v1156;
+            *(_QWORD*)(v872 + 80) = v1145_.v1155;
             *(_QWORD*)(v872 + 88) = v883;
             v884 = *(__int64**)(v81 + 928);
             v885 = *(__int64**)(v81 + 920);
@@ -5172,19 +5174,19 @@ LABEL_131:
                   (__int64*)v853, (__int64)v1145_.v1145, v1145_.v1146,
                   (__int64)(v1145_.v1146 - (_QWORD)v1145_.v1145) >> 2);
             }
-            v855 = v1147_.v1148;
+            v855 = v1145_.v1148;
             *(_QWORD*)(v853 + 32) = 0;
             *(_QWORD*)(v853 + 40) = 0;
             *(_QWORD*)(v853 + 48) = 0;
             *(_DWORD*)(v853 + 24) = v855;
-            v856 = (__int64)v1147_.v1149;
-            v857 = (char*)v1147_.v1150 - (char*)v1147_.v1149;
-            if (v1147_.v1150 != v1147_.v1149) {
+            v856 = (__int64)v1145_.v1149;
+            v857 = (char*)v1145_.v1150 - (char*)v1145_.v1149;
+            if (v1145_.v1150 != v1145_.v1149) {
               if ((v857 & 0x8000000000000000LL) != 0) {
                 goto LABEL_1186;
               }
               v858 = fw_memory_HeapManager_Allocate_alt1(
-                  *i, (char*)v1147_.v1150 - (char*)v1147_.v1149, 16, 0);
+                  *i, (char*)v1145_.v1150 - (char*)v1145_.v1149, 16, 0);
               v859 = v858 + v857;
               *(_QWORD*)(v853 + 32) = v858;
               *(_QWORD*)(v853 + 40) = v858;
@@ -5195,14 +5197,14 @@ LABEL_131:
             *(_QWORD*)(v853 + 64) = 0;
             *(_QWORD*)(v853 + 72) = 0;
             *(_QWORD*)(v853 + 56) = 0;
-            v860 = v1147_.v1152;
-            v861 = v1147_.v1153 - v1147_.v1152;
-            if (v1147_.v1153 != v1147_.v1152) {
+            v860 = v1145_.v1152;
+            v861 = v1145_.v1153 - v1145_.v1152;
+            if (v1145_.v1153 != v1145_.v1152) {
               if ((v861 & 0x8000000000000000LL) != 0) {
                 goto LABEL_1186;
               }
               v862 = fw_memory_HeapManager_Allocate_alt1(
-                  *i, v1147_.v1153 - v1147_.v1152, 16, 0);
+                  *i, v1145_.v1153 - v1145_.v1152, 16, 0);
               v863 = v862 + v861;
               *(_QWORD*)(v853 + 56) = v862;
               *(_QWORD*)(v853 + 64) = v862;
@@ -5211,31 +5213,31 @@ LABEL_131:
               *(_QWORD*)(v853 + 64) = v863;
             }
             v864 = v853 + 96;
-            v865 = v1147_.v1156;
-            *(_QWORD*)(v853 + 80) = v1147_.v1155;
+            v865 = v1145_.v1156;
+            *(_QWORD*)(v853 + 80) = v1145_.v1155;
             *(_QWORD*)(v853 + 88) = v865;
           }
           v814 = v1137;
-          v900 = v1147_.v1152;
+          v900 = v1145_.v1152;
           *(_QWORD*)(v81 + 928) = v864;
           if (v900 != 0) {
             v901 = *i;
-            v1147_.v1153 = v900;
+            v1145_.v1153 = v900;
             v902 = 56;
             if (*(_QWORD*)(v901 + 200) != 0) {
               v902 = 128;
             }
             nn_mem_StandardAllocator_Free_alt1(v901 + v902, v900);
           }
-          if (v1147_.v1149 != nullptr) {
+          if (v1145_.v1149 != nullptr) {
             v903 = *i;
-            v1147_.v1150 = v1147_.v1149;
+            v1145_.v1150 = v1145_.v1149;
             v904 = 56;
             if (*(_QWORD*)(v903 + 200) != 0) {
               v904 = 128;
             }
             nn_mem_StandardAllocator_Free_alt1(v903 + v904,
-                                               (__int64)v1147_.v1149);
+                                               (__int64)v1145_.v1149);
           }
           if (v1145_.v1145 != nullptr) {
             v905 = *i;
@@ -5860,7 +5862,7 @@ LABEL_982:
   if (v1063 != v1064) {
     while (1) {
       v1067 = *v1063;
-      v1147_.v1149 = (__int64*)&v1145_.v1145;
+      v1145_.v1149 = (__int64*)&v1145_.v1145;
       v1068 = *(_QWORD*)(v1067 + 24);
       v1145_.v1145 = GameData_1f92bd0;
       v1145_.v1146 = v1067;
@@ -5870,11 +5872,11 @@ LABEL_982:
         if (v1069 != v2) {
           while (1) {
             LOBYTE(v1157) = *(_BYTE*)(v1069 + 16);
-            if (v1147_.v1149 == nullptr) {
+            if (v1145_.v1149 == nullptr) {
               break;
             }
-            (*(void (**)(__int64*, __int64, __int64*))(*v1147_.v1149 + 48))(
-                v1147_.v1149, v1069, &v1157);
+            (*(void (**)(__int64*, __int64, __int64*))(*v1145_.v1149 + 48))(
+                v1145_.v1149, v1069, &v1157);
             v1069 += 24;
             if (v1069 == v2) {
               goto LABEL_1068;
@@ -5887,20 +5889,20 @@ LABEL_982:
         v1070 = *(_QWORD*)(v1068 + 992);
         for (j = *(_QWORD*)(v1068 + 1000); v1070 != j; v1070 += 24) {
           LOBYTE(v1157) = *(_BYTE*)(v1070 + 16) ^ 1;
-          if (v1147_.v1149 == nullptr) {
+          if (v1145_.v1149 == nullptr) {
             goto LABEL_138;
           }
-          (*(void (**)(__int64*, __int64, __int64*))(*v1147_.v1149 + 48))(
-              v1147_.v1149, v1070, &v1157);
+          (*(void (**)(__int64*, __int64, __int64*))(*v1145_.v1149 + 48))(
+              v1145_.v1149, v1070, &v1157);
         }
       }
-      if (v1147_.v1149 == (__int64*)&v1145_.v1145) {
+      if (v1145_.v1149 == (__int64*)&v1145_.v1145) {
         break;
       }
-      if (v1147_.v1149 != nullptr) {
+      if (v1145_.v1149 != nullptr) {
         v1072 = 40;
       LABEL_1075:
-        (*(void (**)(__int64))(*v1147_.v1149 + v1072))((__int64)v1147_.v1149);
+        (*(void (**)(__int64))(*v1145_.v1149 + v1072))((__int64)v1145_.v1149);
       }
       if (*(_BYTE*)(v1067 + 250) == 20) {
         v1073 = *(unsigned __int64**)(v1067 + 576);

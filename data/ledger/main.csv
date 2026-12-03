@@ -19600,7 +19600,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 6fcdd0,388,verified,src/game/unnamed/b005_0.c,GameHr_6fcdd0
 6fcf60,304,verified,src/game/unnamed/b005_0.c,GameHr_6fcf60
 6fd090,692,verified,src/game/unnamed/b005_0.c,GameHr_6fd090
-6fd360,10576,verified,src/game/skill_file.c,game_SkillFile_OnBuild
+6fd360,10936,verified,src/game/skill_file.c,game_SkillFile_OnBuild
 703310,48,verified,src/game/unnamed/e001_1.c,GameHr_703310
 703340,8,verified,src/game/game_trivial.cpp,_Z15GameStub_703340m
 703360,664,verified,src/game/skill_file.c,SkillFile_Unknown5
@@ -70510,7 +70510,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1624b10,776,verified,src/game/unnamed/b021_2.c,GameHr_1624b10
 1625030,192,verified,src/game/unnamed/b021_1.c,GameHr_1625030
 1625100,676,verified,src/game/cmdbtl/anonymous/unplaced_3.c,game_cmdbtl_anonymous_1625100
-16253e0,1688,disputed,src/game/unnamed/b021_2.c,GameHr_16253e0
+16253e0,1688,verified,src/game/unnamed/b021_2.c,GameHr_16253e0
 1625bc0,1688,verified,src/game/cmdbtl/anonymous/unplaced_6.c,game_cmdbtl_anonymous_1625bc0
 1626290,420,verified,src/game/unnamed/b021_2.c,GameHr_1626290
 1626450,204,verified,src/game/unnamed/b021_1.c,GameHr_1626450
