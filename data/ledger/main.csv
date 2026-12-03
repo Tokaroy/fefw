@@ -20825,6 +20825,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 763a00,100,verified,src/game/map/situation.c,Situation_763a00
 763a80,404,verified,src/game/map/situation.c,Situation_763a80
 763c20,452,verified,src/game/map/situation.c,Situation_763c20
+763df0,292,verified,src/game/map/situation.c,Situation_763df0
 763f30,264,verified,src/game/map/situation.c,Situation_763f30
 764060,320,verified,src/game/map/situation.c,Situation_764060
 7641b0,276,verified,src/game/map/situation.c,Situation_7641b0
