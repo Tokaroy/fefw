@@ -9,12 +9,15 @@
 #include "ui/layout_accessor.hpp"
 #include "ui/manager.hpp"
 
+// The pane colors a layout loads at boot, entry 58 is JobIcon_Silhouette.
+[[gnu::visibility("hidden")]] extern uint32_t GameData_22593b0[78];
+
 namespace game::map {
 
 namespace {
 
 constexpr uint32_t kWhite = 0xffffffff;
-constexpr uint32_t kDoneColor = 0xff808080;
+constexpr int kDoneColor = 58;
 
 void ApplyIcon(nn::ui2d::Pane* pane, const char* name) {
   if (pane != nullptr) {
@@ -282,7 +285,8 @@ void UnitChip::Update(const std::weak_ptr<ui::LayoutAccessor>& layout) {
       part->SetTranslate({x, y, 0.0f});
       if (nn::ui2d::Pane* pane = part->FindPane("MapChip_Unit")) {
         if (auto* picture = dynamic_cast<nn::ui2d::Picture*>(pane)) {
-          picture->SetColor(unit_->IsDone() ? kDoneColor : kWhite);
+          picture->SetColor(unit_->IsHeld() ? GameData_22593b0[kDoneColor]
+                                             : kWhite);
         }
       }
     }
