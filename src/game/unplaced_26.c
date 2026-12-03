@@ -2680,10 +2680,10 @@ long double game_5c4020(_OWORD* a1, float32x4_t* a2)
       (float)(PSEUDO_UNFUSED(v39 * v36)) + (float)((float)(v37 * v41) * v40);
   *(float*)&v44 = v37 * v38;
   DWORDn(v45, sizeof(v45) / 4 - 1) = 0;
-  *(float*)&v46 = -(float)((float)(PSEUDO_UNFUSED(v37 * v36)) -
-                           (float)((float)(v39 * v41) * v40));
-  *(float*)&v47 = -(float)((float)(PSEUDO_UNFUSED(v39 * v41)) -
-                           (float)((float)(v37 * v36) * v40));
+  *(float*)&v46 =
+      (float)((float)(v39 * v41) * v40) - (float)(PSEUDO_UNFUSED(v37 * v36));
+  *(float*)&v47 =
+      (float)((float)(v37 * v36) * v40) - (float)(PSEUDO_UNFUSED(v39 * v41));
   *(float*)&v45 = v38 * v41;
   DWORDn(v48, sizeof(v48) / 4 - 1) = 0;
   *(_QWORD*)&v49 = __PAIR64__(v47, v43);

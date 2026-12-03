@@ -16736,7 +16736,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 5c32a0,1536,verified,src/game/unplaced_9.c,game_5c32a0
 5c38e0,1364,verified,src/game/unplaced_26.c,game_5c38e0
 5c3e70,424,verified,src/game/unplaced_9.c,game_5c3e70
-5c4020,800,disputed,src/game/unplaced_26.c,game_5c4020
+5c4020,800,verified,src/game/unplaced_26.c,game_5c4020
 5c4340,1488,verified,src/game/unplaced_13.c,game_5c4340
 5c4910,624,verified,src/game/unplaced_9.c,game_5c4910
 5c4b80,604,verified,src/game/unplaced_13.c,game_5c4b80
