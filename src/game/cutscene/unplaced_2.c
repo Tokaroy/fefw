@@ -41,9 +41,7 @@ extern __int64 snd_g_fileIndex;
 extern char GameData_21c9699;
 extern int GameData_21f4d44;
 int __cxa_guard_acquire(__int64);
-unsigned __int64 GameRoutine_1802fe0(_QWORD*, float, float);
-unsigned __int128
-GameRoutine_1802fe0_pair(_QWORD*, float, float) __asm__("GameRoutine_1802fe0");
+unsigned __int128 FieldActor_1802fe0(_QWORD*, float, float);
 unsigned __int64 strlen(const char*);
 void GameRoutine_180db80(__int64*, __int64, __int64);
 void GameRoutine_1811e40();
@@ -1025,8 +1023,7 @@ __int64 game_cutscene_1811fa0(__int64 a1, float a2, float a3)
     }
   }
   result = ({
-    unsigned __int128 r_ =
-        GameRoutine_1802fe0_pair(*(_QWORD**)(a1 + 24), a2, a3);
+    unsigned __int128 r_ = FieldActor_1802fe0(*(_QWORD**)(a1 + 24), a2, a3);
     v10 = COERCE_AS(__typeof__(v10), (unsigned long long)(r_ >> 64));
     (unsigned __int64)(unsigned long long)r_;
   });

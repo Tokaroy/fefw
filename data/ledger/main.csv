@@ -53407,7 +53407,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1131cc0,1184,verified,src/game/talk/seq.c,Seq_1131cc0
 1132180,944,verified,src/game/talk/seq.c,Seq_1132180
 1132580,340,verified,src/game/talk/seq.c,Seq_1132580
-11326e0,1724,verified,src/game/talk/seq.c,Seq_11326e0
+11326e0,1960,verified,src/game/talk/seq.c,Seq_11326e0
 11330a0,280,verified,src/game/templates/vector.cpp,_ZNSt3__16vectorIN4game16UnrecoveredValueILj6ELm8ELm8EEENS_9allocatorIS3_EEE9push_backB8nn210108ERKS3_
 11331c0,272,verified,src/game/talk/seq.c,Seq_11331c0
 1133320,192,verified,src/game/talk/seq.c,Seq_1133320
@@ -67688,7 +67688,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 15a19e0,3044,verified,src/game/gameui/unplaced_15.c,game_gameui_15a19e0
 15a2880,440,verified,src/game/unnamed/b020_1.c,GameHr_15a2880
 15a2a40,1076,verified,src/game/gameui/unplaced_6.c,game_gameui_15a2a40
-15a2ea0,2708,verified,src/game/gameui/unplaced.c,game_gameui_15a2ea0
+15a2ea0,3392,verified,src/game/gameui/unplaced.c,game_gameui_15a2ea0
 15a3d30,556,verified,src/game/unnamed/b020_1.c,GameHr_15a3d30
 15a3f60,380,verified,src/game/unnamed/b020_2.c,GameHr_15a3f60
 15a40e0,484,verified,src/game/unnamed/b020_2.c,GameHr_15a40e0
@@ -79994,6 +79994,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1802b20,236,verified,src/game/cutscene/field_actor.c,FieldActor_1802b20
 1802c10,480,verified,src/game/cutscene/field_actor.c,FieldActor_1802c10
 1802e00,472,verified,src/game/cutscene/field_actor.c,FieldActor_1802e00
+1802fe0,312,verified,src/game/cutscene/field_actor.c,FieldActor_1802fe0
 1803120,236,verified,src/game/cutscene/field_actor.c,FieldActor_Unknown3
 1803220,2476,verified,src/game/cutscene/field_actor.c,FieldActor_Unknown4
 1803d60,928,verified,src/game/cutscene/field_actor.c,FieldActor_Unknown6

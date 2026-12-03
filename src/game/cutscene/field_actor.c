@@ -3,6 +3,8 @@
 #include "decomp/pseudo_float.h"
 
 #pragma GCC visibility push(hidden)
+__int64 GameRoutine_1a09c50(__int64);
+__int64 GameRoutine_1a0a0c0(__int64);
 
 __int64 AnimCtrlModule_a78450(_QWORD, _QWORD);
 __int64 GameRoutine_10758f0(_QWORD);
@@ -2995,6 +2997,89 @@ void FieldActor_Unknown9(__int64 a1, __int64 a2)
               225LL) = 1;
     FieldActor_1800640(*(_BYTE*)(a2 + 7));
   }
+}
+
+unsigned __int128 FieldActor_1802fe0(_QWORD* a1, float a2, float a3)
+{
+#pragma clang fp contract(off)
+  unsigned __int8 v3;
+  __int64 v4;
+  unsigned __int8 v5;
+  unsigned __int8 v6;
+  __int64 v7;
+  unsigned __int64 v8;
+  __int64 v9;
+  __int64* v10;
+  __int64 v11;
+  __int64 v12;
+  __int64 v13;
+  unsigned int v14;
+  unsigned int v15;
+  __int64 v17;
+  unsigned __int64 v18;
+
+  v3 = (unsigned __int8)PSEUDO_REGISTER(__int64, "x21", "=r");
+  v4 = (unsigned __int8)PSEUDO_REGISTER(__int64, "x22", "=r");
+  v5 = (unsigned __int8)PSEUDO_REGISTER(__int64, "x23", "=r");
+  v6 = (unsigned __int8)PSEUDO_REGISTER(__int64, "x24", "=r");
+  v18 = 0;
+  v7 = a1[7];
+  v8 = (unsigned __int64)(a1[8] - v7) >> 2;
+  do {
+    if ((int)v8 < 1) {
+      goto LABEL_11;
+    }
+    LODWORD(v8) = v8 - 1;
+  } while (*(float*)(v7 + 4LL * (unsigned int)v8) > a3);
+  if ((v8 & 0x80000000) != 0 ||
+      (v9 = v8 & 0x7FFFFFFF, *(float*)(v7 + 4 * v9) <= a2) ||
+      (v10 = (__int64*)(a1[4] + 24LL * (unsigned int)v9),
+       (v11 = v10[1]) == 0) ||
+      (v12 = GameRoutine_1a0a0c0(v11)) == 0) {
+  LABEL_11:
+    v15 = 0;
+    LOBYTE(v13) = 0;
+    return ((unsigned __int128)v18 << 64) |
+           (unsigned __int64)((v4 << 56) | ((unsigned __int64)v5 << 48) |
+                              ((unsigned __int64)v6 << 40) |
+                              ((unsigned __int64)v3 << 32) |
+                              (unsigned __int8)v13 | (v15 << 8));
+  }
+  v13 = *v10;
+  if (*v10 != 0) {
+    v18 = 1;
+    v14 = *(_DWORD*)(v13 + 8);
+    v3 = *(_BYTE*)(v13 + 48);
+    v6 = *(_BYTE*)(v13 + 49);
+    v15 = v14 >> 8;
+    v5 = *(_BYTE*)(v13 + 65);
+    v4 = *(unsigned __int8*)(v13 + 67);
+    LOBYTE(v13) = v14;
+    if (atomic_fetch_add((atomic_ullong* volatile)(v12 + 8),
+                         0xFFFFFFFFFFFFFFFFLL) != 0) {
+      return ((unsigned __int128)v18 << 64) |
+             (unsigned __int64)((v4 << 56) | ((unsigned __int64)v5 << 48) |
+                                ((unsigned __int64)v6 << 40) |
+                                ((unsigned __int64)v3 << 32) |
+                                (unsigned __int8)v13 | (v15 << 8));
+    }
+    goto LABEL_14;
+  }
+  v15 = 0;
+  LOBYTE(v14) = 0;
+  if (atomic_fetch_add((atomic_ullong* volatile)(v12 + 8),
+                       0xFFFFFFFFFFFFFFFFLL) == 0) {
+  LABEL_14:
+    v17 = v12;
+    (*(void (**)(__int64))(*(_QWORD*)v12 + 16LL))(v12);
+    GameRoutine_1a09c50(v17);
+    LOBYTE(v13) = v14;
+  }
+  return ((unsigned __int128)v18 << 64) |
+         (unsigned __int64)((v4 << 56) | ((unsigned __int64)v5 << 48) |
+                            ((unsigned __int64)v6 << 40) |
+                            ((unsigned __int64)v3 << 32) |
+                            (unsigned __int8)v13 | (v15 << 8));
 }
 
 #pragma GCC visibility pop
