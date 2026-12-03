@@ -1869,7 +1869,7 @@ f39b0,124,verified,src/game/unnamed/q000_1.c,GameHr_f39b0
 f3a40,428,verified,src/game/unnamed/r000_1.c,GameHr_f3a40
 f3c60,1032,verified,src/snd/data/unplaced.c,snd_data_f3c60
 f4400,220,verified,src/snd/data/unplaced.c,snd_data_f4400
-f4680,192,verified,src/snd/data/unplaced_3.c,snd_data_f4680
+f4680,196,verified,src/snd/data/unplaced_3.c,snd_data_f4680
 f4760,136,verified,src/game/unnamed/b000_0.c,GameHr_f4760
 f47f0,112,verified,src/game/unnamed/b000_0.c,GameHr_f47f0
 f4860,576,verified,src/snd/data/unplaced.c,snd_data_f4860
@@ -30548,7 +30548,7 @@ a1cc40,268,verified,src/snd/proxy_snd.c,ProxySnd_Unknown52
 a1cd50,1180,disputed,src/snd/proxy_snd.c,ProxySnd_Unknown53
 a1d4e0,1124,verified,src/snd/proxy_snd.c,ProxySnd_Unknown54
 a1da00,296,verified,src/snd/proxy_snd.c,ProxySnd_Unknown55
-a1db40,164,verified,src/snd/proxy_mem_snd.c,ProxySnd_a1db40
+a1db40,224,verified,src/snd/proxy_mem_snd.c,ProxySnd_a1db40
 a1dc20,8,verified,src/snd/proxy_snd.cpp,_ZN3snd8ProxySnd13getVoiceDelayEv
 a1dc30,28,verified,src/snd/proxy_snd.cpp,_ZN3snd8ProxySnd14getVoiceVolumeEPvPfS2_
 a1dc50,28,verified,src/snd/proxy_snd.cpp,_ZN3snd8ProxySnd16isArchiveEnabledEPKc
@@ -43601,7 +43601,7 @@ e55550,76,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"st
 e555a0,24,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::combat::GambitSetPosition::Run()::$_0, void (game::combat::CombatLegion*, int)>::__clone(__base*)"
 e555c0,4,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::combat::GambitSetPosition::Run()::$_0, void (game::combat::CombatLegion*, int)>::destroy()"
 e555d0,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::combat::GambitSetPosition::Run()::$_0, void (game::combat::CombatLegion*, int)>::destroy_deallocate()"
-e555e0,132,verified,src/llvm-libcxx-21/libcxx/include/__functional/unplaced_28.c,llvm_libcxx_21_libcxx_include___functional_e555e0
+e555e0,140,verified,src/llvm-libcxx-21/libcxx/include/__functional/unplaced_28.c,llvm_libcxx_21_libcxx_include___functional_e555e0
 e55670,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::combat::GambitSetPosition::Run()::$_0, void (game::combat::CombatLegion*, int)>::target(std::type_info const&)"
 e55690,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::combat::GambitSetPosition::Run()::$_0, void (game::combat::CombatLegion*, int)>::target_type()"
 e556a0,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::combat::GambitSetDirection::Run()::$_0, void (game::combat::CombatLegion*, int)>::deleting destructor"
@@ -69659,7 +69659,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 15f32e0,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x15f32e0
 15f3330,8,verified,src/game/game_trivial.cpp,_Z16GameStub_15f3330v
 15f3340,12,verified,src/game/game_trivial.cpp,_Z16GameStub_15f3340v
-15f3350,40,verified,src/game/facility/anonymous/proc_hotel_menu.c,ProcHotelMenu_Unknown84
+15f3350,44,verified,src/game/facility/anonymous/proc_hotel_menu.c,ProcHotelMenu_Unknown84
 15f3380,132,verified,src/game/facility/anonymous/proc_hotel_menu.c,ProcHotelMenu_Unknown96
 15f3410,12,verified,src/game/facility/anonymous/proc_hotel_menu.c,ProcHotelMenu_Unknown141
 15f3420,12,verified,src/game/game_trivial.cpp,_Z16GameStub_15f3420v
@@ -84255,7 +84255,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 18be740,188,verified,src/ui/game/controls.cpp,_ZThn72_N2ui14ILayoutControl12CreateHelperIN4game6gameui7control12MenuItemInfoEED1Ev
 18be820,224,verified,src/ui/game/controls.cpp,_ZThn72_N2ui14ILayoutControl12CreateHelperIN4game6gameui7control12MenuItemInfoEED0Ev
 18be910,296,verified,src/game/unnamed/b025_1.c,GameHr_18be910
-18bea40,256,verified,src/game/gameui/control/battle_popup.c,game_gameui_control_18bea40
+18bea40,284,verified,src/game/gameui/control/battle_popup.c,game_gameui_control_18bea40
 18beb60,4,verified,src/game/gameui/control/battle_popup.c,BattlePopup_DeletingDestructor
 18beb70,20,verified,src/ui/game/controls.cpp,_ZNK4game6gameui7control11BattlePopup9IsVisibleEv
 18beb90,28,verified,src/ui/game/controls.cpp,_ZN4game6gameui7control11BattlePopup10SetVisibleEb
