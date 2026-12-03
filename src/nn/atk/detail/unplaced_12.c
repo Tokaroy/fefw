@@ -116,6 +116,8 @@ __int64 nn_atk_detail_281160(__int64 a1)
     __int64 v85;
     __int64 v86;
     __int64 v87;
+    // The record from v78 is 0xC0 bytes, copied whole with 1a0b950.
+    char gap_[112];
   } f_;
   _QWORD v88[11];
 

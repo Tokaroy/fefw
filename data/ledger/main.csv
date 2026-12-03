@@ -8303,7 +8303,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 280900,224,verified,src/nn/atk/detail/basic_sound.c,BasicSound_280900
 2809e0,20,verified,src/nn/atk/detail/basic_sound.c,BasicSound_2809e0
 280a00,1804,verified,src/nn/atk/detail/basic_sound.c,BasicSound_280a00
-281160,2064,disputed,src/nn/atk/detail/unplaced_12.c,nn_atk_detail_281160
+281160,2232,verified,src/nn/atk/detail/unplaced_12.c,nn_atk_detail_281160
 281a40,100,verified,src/nn/atk/detail/basic_sound.c,BasicSound_281a40
 281ac0,480,verified,src/nn/atk/detail/basic_sound.c,BasicSound_281ac0
 281ca0,388,verified,src/nn/atk/detail/basic_sound.c,BasicSound_281ca0
@@ -55912,7 +55912,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1212e40,752,verified,src/game/unit_util.c,game_UnitUtil_UniqueMap_Commit_1212e40
 1213180,384,verified,src/game/unit_util.c,UnitUtil_1213180
 1213320,712,verified,src/game/unit_util.c,game_UnitUtil_EachFlagUnit
-1213640,3384,verified,src/game/unplaced_6.c,game_1213640
+1213640,3388,verified,src/game/unplaced_6.c,game_1213640
 1214620,676,verified,src/game/unplaced_23.c,game_1214620
 12148e0,1040,verified,src/game/unnamed/b017_0.c,GameHr_12148e0
 1214d40,1048,verified,src/game/unnamed/b017_0.c,GameHr_1214d40
