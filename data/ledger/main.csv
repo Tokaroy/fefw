@@ -51119,7 +51119,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1096b20,480,verified,src/game/combat/combat_camera.c,CombatCamera_Destructor
 1096d10,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x1096d10
 1096d60,2476,verified,src/game/combat/combat_camera.c,game_combat_CombatCamera_SubscribeSignals
-1097a60,1260,disputed,src/game/combat/combat_camera.c,CombatCamera_1097a60
+1097a60,1276,verified,src/game/combat/combat_camera.c,CombatCamera_1097a60
 1097e40,112,verified,src/game/combat/combat_camera.c,CombatCamera_1097e40
 1098000,104,verified,src/game/combat/combat_camera.c,CombatCamera_1098000
 1098070,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()

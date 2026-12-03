@@ -1047,7 +1047,7 @@ __int64 CombatCamera_1097a60(__int64 result, float a2)
 
   v2 = *(float*)(result + 464);
   v3 = (float32x4_t*)result;
-  if (v2 > 0.0f) {
+  if (!(v2 <= 0.0f)) {
     v4 = v2 + (float)((float)(*(float*)(game_script_hub_g_frame_counter + 48) *
                               -0x1.0aef000000000p+4f) /
                       0x1.f400000000000p+9f);
@@ -1070,7 +1070,7 @@ __int64 CombatCamera_1097a60(__int64 result, float a2)
       }
     }
   }
-  if (a2 > 0.0f && LANES128(v3[11]).n128_u64[0] != 0) {
+  if (!(a2 <= 0.0f) && LANES128(v3[11]).n128_u64[0] != 0) {
     if ((CharacterSelfie_10a6b90() & 1) != 0) {
       v7 = (float*)GameData_2235738;
       if (GameData_2235738 == 0) {
@@ -1265,10 +1265,10 @@ __int64 CombatCamera_1097a60(__int64 result, float a2)
                               LANES128_OF(vextq_s8(v22, v22, 8u)).n128_u64[0]),
                     COERCE_AS(float32x2_t, LANES128(v22).n128_u64[0])))
                 .n64_u64[0];
-        if (LANES64_OF(
-                vpadd_f32(COERCE_AS(float32x2_t, LANES128(v22).n128_u64[0]),
-                          COERCE_AS(float32x2_t, LANES128(v22).n128_u64[0])))
-                .n64_f32[0] >= 0x1.47ae140000000p-7f) {
+        if (!(LANES64_OF(
+                  vpadd_f32(COERCE_AS(float32x2_t, LANES128(v22).n128_u64[0]),
+                            COERCE_AS(float32x2_t, LANES128(v22).n128_u64[0])))
+                  .n64_f32[0] < 0x1.47ae140000000p-7f)) {
           v23 = LANES128(v3[4]).n128_u64[1];
           v24 = LANES128(v3[21]).n128_u32[0];
           *(_DWORD*)(v23 + 8) = 0;
