@@ -24657,7 +24657,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 867080,508,verified,src/game/data/data_file.cpp,_ZNSt3__118__stable_sort_moveINS_17_ClassicAlgPolicyERN4game12_GLOBAL__N_19CompareIdENS3_13LocalIteratorINS_11__wrap_iterIPPNS2_15BattleLevelDataEEEEEEEvT1_SD_T0_NS_15iterator_traitsISD_E15difference_typeEPNSG_10value_typeE
 8672c0,1240,verified,src/game/data/data_file.cpp,_ZNSt3__115__inplace_mergeINS_17_ClassicAlgPolicyERN4game12_GLOBAL__N_19CompareIdENS3_13LocalIteratorINS_11__wrap_iterIPPNS2_15BattleLevelDataEEEEEEEvT1_SD_SD_OT0_NS_15iterator_traitsISD_E15difference_typeESI_PNSH_10value_typeEl
 867800,428,verified,src/game/unnamed/b006_2.c,GameHr_867800
-8679c0,208,disputed,src/game/unnamed/b006_2.c,GameHr_8679c0
+8679c0,260,disputed,src/game/unnamed/b006_2.c,GameHr_8679c0
 867df0,160,verified,src/game/unnamed/b006_2.c,GameHr_867df0
 867e90,156,verified,src/game/unnamed/b006_2.c,GameHr_867e90
 867f30,72,verified,src/game/unnamed/b006_2.c,GameHr_867f30
@@ -46328,7 +46328,7 @@ f23920,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"st
 f23940,1348,verified,src/game/unnamed/b013_1.c,GameHr_f23940
 f23ea0,692,verified,src/game/unnamed/b013_1.c,GameHr_f23ea0
 f24160,296,verified,src/game/unnamed/b013_1.c,GameHr_f24160
-f242a0,2872,verified,src/game/map/deploy_data.c,game_map_DeployData_TargetEnumerate
+f242a0,2940,verified,src/game/map/deploy_data.c,game_map_DeployData_TargetEnumerate
 f25050,712,verified,src/game/map/deploy_data.c,DeployData_f25050
 f25320,888,verified,src/game/map/deploy_data.c,game_map_DeployData_TargetEnumerateSubTarget
 f256b0,176,verified,src/game/map/deploy_data.c,DeployData_f256b0

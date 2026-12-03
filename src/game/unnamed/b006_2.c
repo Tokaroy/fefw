@@ -10936,7 +10936,8 @@ void GameHr_8679c0()
   __int64 v49;
   __int64 v50;
   __int64 v51;
-  __int64 v52;
+  // Never written, the original copies whatever its stack slot holds.
+  volatile __int64 v52;
   _BYTE v53[20];
 
   v0 = (__int64*)game_ProcGameSkipView_instance_;

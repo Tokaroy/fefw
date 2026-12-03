@@ -105,9 +105,11 @@ void BasicMenu_16dc800(__int64 a1)
   __int64 v7;
   __int64 v8;
   __int64 v9;
+  // The slot fills a vector, so it writes the capacity at +0x10 too.
   struct {
     __int64* v10;
     __int64* v11;
+    __int64* v12;
   } v10_;
 
   (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, __int64))(
