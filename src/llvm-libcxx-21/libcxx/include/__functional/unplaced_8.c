@@ -1505,21 +1505,14 @@ void llvm_libcxx_21_libcxx_include___functional_175b230(__int64 a1)
   __int64 v12;
   float32x4_t v13;
   float32x4_t v14;
-  int v15;
-  __int64 v16;
-  int v17;
   float32x4_t v18;
-  int v19;
   float32x4_t v20;
   float32x4_t v21;
-  __int128 v22;
   int32x4_t v23;
-  int v24;
   int32x4_t v25;
   float32x4_t v26;
   float32x4_t v27;
   float32x4_t v28;
-  unsigned __int32 v29;
   int32x4_t v30;
   int32x4_t v31;
   int32x4_t v32;
@@ -1534,21 +1527,14 @@ void llvm_libcxx_21_libcxx_include___functional_175b230(__int64 a1)
   __int64 v41;
   float32x4_t v42;
   float32x4_t v43;
-  int v44;
-  __int64 v45;
-  int v46;
   float32x4_t v47;
-  int v48;
   float32x4_t v49;
   float32x4_t v50;
-  __int128 v51;
   int32x4_t v52;
-  int v53;
   int32x4_t v54;
   float32x4_t v55;
   float32x4_t v56;
   float32x4_t v57;
-  unsigned __int32 v58;
   int32x4_t v59;
   int32x4_t v60;
   int32x4_t v61;
@@ -1654,38 +1640,29 @@ void llvm_libcxx_21_libcxx_include___functional_175b230(__int64 a1)
                 if (*(_BYTE*)(*v7 + 24) == 1) {
                   v13 = *(float32x4_t*)(v12 + 336);
                   v14 = *(float32x4_t*)(v12 + 352);
-                  v15 = 0;
-                  DWORDn(v22, sizeof(v22) / 4 - 1) = 0;
-                  v16 = 0;
-                  v17 = 0;
                   v18 = *(float32x4_t*)(v12 + 368);
-                  v19 = DWORDn(*(_OWORD*)(v12 + 272),
-                               sizeof(*(_OWORD*)(v12 + 272)) / 4 - 1);
                   v20 = *(float32x4_t*)(v12 + 304);
                   v21 = *(float32x4_t*)(v12 + 320);
-                  *(_QWORD*)&v22 = LANES128(v21).n128_u32[3];
                   v23 = vaddq_f32(
-                      *(float32x4_t*)(&v15 - 1),
+                      vsetq_lane_f32(
+                          vgetq_lane_f32(*(float32x4_t*)(v12 + 272), 3),
+                          vdupq_n_f32(0.0f), 3),
                       vfmaq_laneq_f32(
                           vfmaq_lane_f32(
                               vmulq_n_f32(v13,
                                           COERCE_FLOAT(*(_OWORD*)(v12 + 272))),
                               v14, *(float32x2_t*)(v12 + 272), 1),
                           v18, *(float32x4_t*)(v12 + 272), 2));
-                  *(_QWORD*)((char*)&v22 + 4) = 0;
-                  DWORDn(v22, sizeof(v22) / 4 - 1) = 0;
-                  v24 = DWORDn(*(_OWORD*)(v12 + 288),
-                               sizeof(*(_OWORD*)(v12 + 288)) / 4 - 1);
                   v25 = vaddq_f32(
-                      *(float32x4_t*)((char*)&v22 + 4),
+                      vsetq_lane_f32(
+                          vgetq_lane_f32(*(float32x4_t*)(v12 + 288), 3),
+                          vdupq_n_f32(0.0f), 3),
                       vfmaq_laneq_f32(
                           vfmaq_lane_f32(
                               vmulq_n_f32(v13,
                                           COERCE_FLOAT(*(_OWORD*)(v12 + 288))),
                               v14, *(float32x2_t*)(v12 + 288), 1),
                           v18, *(float32x4_t*)(v12 + 288), 2));
-                  *(_QWORD*)((char*)&v22 + 4) = 0;
-                  DWORDn(v22, sizeof(v22) / 4 - 1) = 0;
                   v26 = vfmaq_lane_f32(
                       vmulq_n_f32(v13, LANES128(v20).n128_f32[0]), v14,
                       COERCE_AS(float32x2_t, LANES128(v20).n128_u64[0]), 1);
@@ -1693,10 +1670,11 @@ void llvm_libcxx_21_libcxx_include___functional_175b230(__int64 a1)
                       vmulq_n_f32(v13, LANES128(v21).n128_f32[0]), v14,
                       COERCE_AS(float32x2_t, LANES128(v21).n128_u64[0]), 1);
                   v28 = *(float32x4_t*)(v2 + 32);
-                  v29 = LANES128(v20).n128_u32[3];
-                  v30 = vaddq_f32(*(float32x4_t*)((char*)&v22 + 4),
+                  v30 = vaddq_f32(vsetq_lane_f32(vgetq_lane_f32(v20, 3),
+                                                 vdupq_n_f32(0.0f), 3),
                                   vfmaq_laneq_f32(v26, v18, v20, 2));
-                  v31 = vaddq_f32(*(float32x4_t*)&v16,
+                  v31 = vaddq_f32(vsetq_lane_f32(vgetq_lane_f32(v21, 3),
+                                                 vdupq_n_f32(0.0f), 3),
                                   vfmaq_laneq_f32(v27, v18, v21, 2));
                   v32 = vzip1q_s32(v23, v30);
                   v33 = vzip2q_s32(v23, v30);
@@ -1782,38 +1760,29 @@ void llvm_libcxx_21_libcxx_include___functional_175b230(__int64 a1)
                 if (*(_BYTE*)(*v7 + 24) == 1) {
                   v42 = *(float32x4_t*)(v41 + 336);
                   v43 = *(float32x4_t*)(v41 + 352);
-                  v44 = 0;
-                  DWORDn(v51, sizeof(v51) / 4 - 1) = 0;
-                  v45 = 0;
-                  v46 = 0;
                   v47 = *(float32x4_t*)(v41 + 368);
-                  v48 = DWORDn(*(_OWORD*)(v41 + 272),
-                               sizeof(*(_OWORD*)(v41 + 272)) / 4 - 1);
                   v49 = *(float32x4_t*)(v41 + 304);
                   v50 = *(float32x4_t*)(v41 + 320);
-                  *(_QWORD*)&v51 = LANES128(v50).n128_u32[3];
                   v52 = vaddq_f32(
-                      *(float32x4_t*)(&v44 - 1),
+                      vsetq_lane_f32(
+                          vgetq_lane_f32(*(float32x4_t*)(v41 + 272), 3),
+                          vdupq_n_f32(0.0f), 3),
                       vfmaq_laneq_f32(
                           vfmaq_lane_f32(
                               vmulq_n_f32(v42,
                                           COERCE_FLOAT(*(_OWORD*)(v41 + 272))),
                               v43, *(float32x2_t*)(v41 + 272), 1),
                           v47, *(float32x4_t*)(v41 + 272), 2));
-                  *(_QWORD*)((char*)&v51 + 4) = 0;
-                  DWORDn(v51, sizeof(v51) / 4 - 1) = 0;
-                  v53 = DWORDn(*(_OWORD*)(v41 + 288),
-                               sizeof(*(_OWORD*)(v41 + 288)) / 4 - 1);
                   v54 = vaddq_f32(
-                      *(float32x4_t*)((char*)&v51 + 4),
+                      vsetq_lane_f32(
+                          vgetq_lane_f32(*(float32x4_t*)(v41 + 288), 3),
+                          vdupq_n_f32(0.0f), 3),
                       vfmaq_laneq_f32(
                           vfmaq_lane_f32(
                               vmulq_n_f32(v42,
                                           COERCE_FLOAT(*(_OWORD*)(v41 + 288))),
                               v43, *(float32x2_t*)(v41 + 288), 1),
                           v47, *(float32x4_t*)(v41 + 288), 2));
-                  *(_QWORD*)((char*)&v51 + 4) = 0;
-                  DWORDn(v51, sizeof(v51) / 4 - 1) = 0;
                   v55 = vfmaq_lane_f32(
                       vmulq_n_f32(v42, LANES128(v49).n128_f32[0]), v43,
                       COERCE_AS(float32x2_t, LANES128(v49).n128_u64[0]), 1);
@@ -1821,10 +1790,11 @@ void llvm_libcxx_21_libcxx_include___functional_175b230(__int64 a1)
                       vmulq_n_f32(v42, LANES128(v50).n128_f32[0]), v43,
                       COERCE_AS(float32x2_t, LANES128(v50).n128_u64[0]), 1);
                   v57 = v4[2];
-                  v58 = LANES128(v49).n128_u32[3];
-                  v59 = vaddq_f32(*(float32x4_t*)((char*)&v51 + 4),
+                  v59 = vaddq_f32(vsetq_lane_f32(vgetq_lane_f32(v49, 3),
+                                                 vdupq_n_f32(0.0f), 3),
                                   vfmaq_laneq_f32(v55, v47, v49, 2));
-                  v60 = vaddq_f32(*(float32x4_t*)&v45,
+                  v60 = vaddq_f32(vsetq_lane_f32(vgetq_lane_f32(v50, 3),
+                                                 vdupq_n_f32(0.0f), 3),
                                   vfmaq_laneq_f32(v56, v47, v50, 2));
                   v61 = vzip1q_s32(v52, v59);
                   v62 = vzip2q_s32(v52, v59);
