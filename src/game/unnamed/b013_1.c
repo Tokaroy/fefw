@@ -1407,7 +1407,7 @@ __int64 GameRoutine_777be0(_QWORD);
 void __attribute__((noreturn)) GameRoutine_77fcf0(_QWORD);
 __int64 GameRoutine_790460(_QWORD, _QWORD);
 __int64 GameRoutine_790ba0(_QWORD);
-__int64 GameRoutine_7a8520(void);
+__int64 GameRoutine_7a8520(const char*);
 __int64 GameRoutine_7a86e0(_QWORD);
 void __attribute__((noreturn)) GameRoutine_8123d0(void);
 __int64 GameRoutine_84cb50(_QWORD, _QWORD);
@@ -4735,7 +4735,7 @@ __int64 GameHr_ef84f0(__int64 a1)
   *(_QWORD*)(a1 + 40) = v4;
   *(_QWORD*)(v4 + 24) = "ProcRunFacility";
   *(_QWORD*)(v4 + 32) = a1;
-  *(_DWORD*)(v4 + 140) = GameRoutine_7a8520();
+  *(_DWORD*)(v4 + 140) = GameRoutine_7a8520("ProcRunFacility");
   *(_QWORD*)(v4 + 8) = &GameData_221f7f0;
   *(_QWORD*)(v4 + 16) = &GameData_221f7f0;
   *(_QWORD*)(v4 + 64) = 0;
@@ -8059,7 +8059,7 @@ __int64 GameHr_f2b960(__int64 result)
     *(_QWORD*)(v2 + 40) = v3;
     *(_QWORD*)(v3 + 24) = "ProcExitFadeOut";
     *(_QWORD*)(v3 + 32) = v2;
-    *(_DWORD*)(v3 + 140) = GameRoutine_7a8520();
+    *(_DWORD*)(v3 + 140) = GameRoutine_7a8520("ProcExitFadeOut");
     *(_QWORD*)(v3 + 8) = &GameData_22203c8;
     *(_QWORD*)(v3 + 16) = &GameData_22203c8;
     *(_QWORD*)(v3 + 64) = 0;

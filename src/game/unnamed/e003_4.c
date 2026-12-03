@@ -21,7 +21,7 @@ __n128 GameRoutine_10cff0(_QWORD);
 __int64 GameRoutine_1a09c50(_QWORD);
 __int64 GameRoutine_1a09c70(_QWORD);
 __int64 GameRoutine_1a09ce0(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_1a09cf0(_QWORD, _QWORD);
+__int64 GameRoutine_1a09cf0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1a09d00(_QWORD);
 __int64 GameRoutine_1a0a4e0(_QWORD, long double);
 struct PseudoSret GameRoutine_1a0a790(_QWORD);
@@ -2716,7 +2716,7 @@ __int64 GameHr_c5dca0(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
   else {
     v35 = (unsigned __int64)(unsigned __int8)v177_.v177 >> 1;
   }
-  v36 = GameRoutine_1a09cf0((char*)v176 + 1, v34) == 0;
+  v36 = GameRoutine_1a09cf0((char*)v176 + 1, v34, v35 < 7 ? v35 : 7) == 0;
   v38 = v35 == 7 && v36;
   if ((v32 & 1) != 0 && v33 != nullptr) {
     v39 = 128;

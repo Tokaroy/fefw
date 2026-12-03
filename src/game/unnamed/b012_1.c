@@ -1219,7 +1219,7 @@ __int64 GameRoutine_e273d0(__int64 result);
 void __attribute__((noreturn)) GameRoutine_e29170(void);
 __int64 GameRoutine_e29460(_QWORD, _QWORD);
 _QWORD* GameRoutine_e320e0(_QWORD* result);
-__int64 GameRoutine_e37f80(_QWORD);
+__int64 GameRoutine_e37f80(_QWORD, _QWORD, _QWORD);
 void __attribute__((noreturn)) GameRoutine_e38280(void);
 void __attribute__((noreturn)) GameRoutine_e3b8c0(void);
 bool GameRoutine_e406e0(__int64, int, long double, long double);
@@ -1298,7 +1298,7 @@ void GameRoutine_e7b880(__int64);
 __int64 GameRoutine_e7cd60(__int64);
 __int64 GameRoutine_e7da80(double);
 __attribute__((swiftcall)) void GameRoutine_e84680(PSEUDO_X8);
-__int64 GameRoutine_e9bcb0(_QWORD);
+__int64 GameRoutine_e9bcb0(_QWORD, _QWORD, int, __int64*);
 __int64 GameRoutine_e9c780(_QWORD, _QWORD);
 __int64 GameRoutine_eab520(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_eac3f0(_QWORD, _QWORD);
@@ -3730,7 +3730,7 @@ __int64 GameHr_e37c80(__int64 result)
   v3 = result + 8;
   v4 = result;
   if (v2 == v1 && *(_QWORD*)(result + 32) != 0) {
-    result = GameRoutine_e37f80(result + 8);
+    result = GameRoutine_e37f80(v3, (__int64)v1, v4 + 32);
     *(_BYTE*)(**(_QWORD**)(v4 + 8) + 9LL) = 1;
     v1 = *(__int64**)(v4 + 8);
     v2 = *(__int64**)(v4 + 16);
@@ -3810,7 +3810,7 @@ __int64 GameHr_e37c80(__int64 result)
             }
           LABEL_32:
             if (*(_QWORD*)(v4 + 32) != 0) {
-              result = GameRoutine_e37f80(v3);
+              result = GameRoutine_e37f80(v3, (__int64)v6, v4 + 32);
               *(_BYTE*)(**(_QWORD**)(v4 + 8) + 9LL) = 1;
               v6 = *(__int64**)(v4 + 8);
               v8 = *(__int64**)(v4 + 16);
@@ -7007,15 +7007,21 @@ __int64 GameHr_e63990()
   return result;
 }
 
-__int64 GameHr_e63a90()
+__int64 GameHr_e63a90(__int64 a1)
 {
   __int64* v0;
   __int64 result;
+  __int64 v2[2];
 
   v0 = GameData_212ea58;
   result = *GameData_212ea58;
   if ((*(_BYTE*)(*GameData_212ea58 + 1205) & 8) != 0) {
-    GameRoutine_e9bcb0(result);
+    v2[0] = 0;
+    v2[1] = 0;
+    GameRoutine_e9bcb0(result, a1, 0, v2);
+    if (v2[1] != 0) {
+      GameRoutine_1a09c50(v2[1]);
+    }
     *(_DWORD*)(*v0 + 1204) &= ~0x800u;
     return 0;
   }

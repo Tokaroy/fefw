@@ -28,7 +28,7 @@ __int64 GameRoutine_8f31e0(_QWORD, _QWORD);
 __int64 GameRoutine_99d700(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_9a28e0(_QWORD);
 __int64 GameRoutine_ae07e0(_QWORD);
-__int64 GameVariable_8272a0(_QWORD);
+__int64 GameVariable_8272a0(_QWORD, unsigned int);
 __int64 Impl_718440(void);
 __int64 RidePool_93bb80(_QWORD);
 __int64 SideStoryFile_12ae4c0(_QWORD);
@@ -2776,7 +2776,7 @@ __int64 GameConverge_8eeec0(__int64 result, unsigned int a2, int a3)
   }
 LABEL_25:
   v11 = *((_DWORD*)v8 + 5);
-  result = GameVariable_8272a0(game_GameModeData_instance_ + 40);
+  result = GameVariable_8272a0(game_GameModeData_instance_ + 40, a2);
   if (result != 0) {
     if (v11 <= a3) {
       v13 = a3;

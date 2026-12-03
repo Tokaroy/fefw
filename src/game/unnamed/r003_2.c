@@ -15,7 +15,7 @@ extern __int64 GameData_2265ee0;
 __int64 GameRoutine_1a09c50(_QWORD);
 __int64 GameRoutine_1a09c70(_QWORD);
 __int64 GameRoutine_1a09ce0(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_1a09cf0(_QWORD, _QWORD);
+__int64 GameRoutine_1a09cf0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1a0a4e0(_QWORD, void*);
 __int64 GameRoutine_1a0b940(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_60a060(_QWORD, _QWORD, _QWORD);
@@ -23,7 +23,9 @@ void __attribute__((noreturn)) GameRoutine_60a1d0(_QWORD);
 void __attribute__((noreturn)) GameRoutine_60a230(_QWORD);
 __int64 GameRoutine_634d80(_QWORD, _QWORD);
 __int64 GameRoutine_651b90(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_adc400(_QWORD);
+__int64 GameRoutine_adc400(_QWORD, unsigned long long, unsigned long long,
+                           unsigned long long, unsigned long long, __int64,
+                           __int64*, __int64);
 __int64 GameRoutine_c43a90(_QWORD);
 __int64 GameRoutine_c45e30(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_c46080(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
@@ -211,8 +213,10 @@ __int64 GameHr_aa1b50(__int64 a1, unsigned __int64 a2)
 
 __int64 GameHr_adc200(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
                       unsigned __int64 a5, __int64 a6, unsigned __int64 a7,
-                      __int64 a8)
+                      __int64 a8, __int64 a9)
 {
+  // The callee leaves x1 to x4 unread, so they carry the memcpy leftovers.
+  __int64 v17[3];
   __int64 v12;
   __int64 v13;
   __int64 v14;
@@ -315,7 +319,14 @@ LABEL_19:
   strcpy((char*)(v12 + 377), "<no_name>");
   *(_QWORD*)(v12 + 400) = 0x200000000LL;
   *(_WORD*)(v12 + 408) = 256;
-  return GameRoutine_adc400(v12);
+  v17[0] = 0;
+  v17[1] = 0;
+  v17[2] = 0;
+  return GameRoutine_adc400(
+      v12, PSEUDO_REGISTER(unsigned long long, "x1", "=r"),
+      PSEUDO_REGISTER(unsigned long long, "x2", "=r"),
+      PSEUDO_REGISTER(unsigned long long, "x3", "=r"),
+      PSEUDO_REGISTER(unsigned long long, "x4", "=r"), a8, v17, a9);
 }
 
 void GameHr_c44b50(__int64 a1, __int64 a2, unsigned __int64 a3)
@@ -657,7 +668,7 @@ LABEL_22:
       if (v27 == -1) {
         GameRoutine_60a230(-1);
       }
-      if ((unsigned int)GameRoutine_1a09cf0(v23, v25) == 0) {
+      if ((unsigned int)GameRoutine_1a09cf0(v23, v25, v27) == 0) {
         v29 = 0x100000000LL - v20;
         goto LABEL_34;
       }

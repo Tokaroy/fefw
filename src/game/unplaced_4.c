@@ -490,8 +490,8 @@ __int64 ProcSeqStock_f4ad30();
 __int64 ProcSeqStock_f4add0();
 __int64 ProcSeqStock_f4aee0();
 __int64 game_97e570(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 game_HashString32_alt1(void) __asm__("game_HashString32");
-__int64 game_ProcInst_Register(void);
+__int64 game_HashString32_alt1(const char*) __asm__("game_HashString32");
+__int64 game_ProcInst_Register(__int64);
 __int64 game_cmdbtl_anonymous_ProcSeqStock_StockCamera();
 extern _DWORD GameData_1a83140[4];
 extern _UNKNOWN GameData_216de68;
@@ -4630,7 +4630,7 @@ __int64 game_f4a180(__int64 result)
     *(_QWORD*)(v4 + 80) = 0;
     *(_QWORD*)v4 = v5 + 16;
     *(_QWORD*)(v4 + 8) = 0;
-    game_ProcInst_Register();
+    game_ProcInst_Register(v4);
     *(_QWORD*)(v4 + 160) = 0;
     *(_BYTE*)(v4 + 156) = v2;
     *(_QWORD*)v4 = game_cmdbtl_anonymous_ProcSeqStock_vtable;
@@ -4656,7 +4656,7 @@ __int64 game_f4a180(__int64 result)
     *(_QWORD*)(v3 + 40) = v4;
     *(_QWORD*)(v4 + 24) = "ProcSeqStock";
     *(_QWORD*)(v4 + 32) = v3;
-    *(_DWORD*)(v4 + 140) = game_HashString32_alt1();
+    *(_DWORD*)(v4 + 140) = game_HashString32_alt1("ProcSeqStock");
     *(_QWORD*)(v4 + 8) = &GameData_2222a48;
     *(_QWORD*)(v4 + 16) = &GameData_2222a48;
     *(_QWORD*)(v4 + 64) = 0;

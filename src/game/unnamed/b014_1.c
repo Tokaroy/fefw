@@ -2117,7 +2117,7 @@ __int64 GameRoutine_1a09c10(_QWORD);
 __int64 GameRoutine_1a09c50(_QWORD);
 __int64 GameRoutine_1a09c70(_QWORD);
 __int64 GameRoutine_1a09ca0(void);
-__int64 GameRoutine_1a09cf0(_QWORD, _QWORD);
+__int64 GameRoutine_1a09cf0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1a09d30(_QWORD, _QWORD);
 __int64 GameRoutine_1a09fd0(_QWORD);
 __int64 GameRoutine_1a09fe0(_QWORD);
@@ -3202,7 +3202,7 @@ bool GameHr_f875c0(__int64 a1, __int64 a2, __int64* a3)
                   if (v42 == v33) {
                     v43 = (v41 & 1) != 0 ? (__int64*)v39[4]
                                          : (__int64*)((char*)v39 + 17);
-                    if ((unsigned int)GameRoutine_1a09cf0(v43, v70) == 0) {
+                    if ((unsigned int)GameRoutine_1a09cf0(v43, v70, v33) == 0) {
                       v5 = (__int64)v16;
                       goto LABEL_145;
                     }
@@ -3234,7 +3234,7 @@ bool GameHr_f875c0(__int64 a1, __int64 a2, __int64* a3)
                 if (v64 == v33) {
                   v65 = (v63 & 1) != 0 ? (__int64*)v39[4]
                                        : (__int64*)((char*)v39 + 17);
-                  if ((unsigned int)GameRoutine_1a09cf0(v65, v70) == 0) {
+                  if ((unsigned int)GameRoutine_1a09cf0(v65, v70, v33) == 0) {
                   LABEL_145:
                     v66 = v39[10];
                     v90[0] = v71 ^ 1;

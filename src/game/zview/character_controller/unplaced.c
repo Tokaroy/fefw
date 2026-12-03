@@ -33,11 +33,11 @@ extern GameAlign_22110ac GameData_22110ac;
 void GameRoutine_7d6200(__int64*, _DWORD*);
 void __cxa_guard_release(__int64);
 void nn_mem_StandardAllocator_Free(__int64, __int64);
-float game_zview_character_controller_d40ea0();
+float game_zview_character_controller_d40ea0(__int64 a1);
 typedef __int64 GameAlign_22110ac __attribute__((aligned(4)));
 extern GameAlign_22110ac GameData_22110ac_alt1;
 
-float game_zview_character_controller_d40ea0()
+float game_zview_character_controller_d40ea0(__int64 a1)
 {
   __int64 v0;
   float result;
@@ -240,8 +240,7 @@ float game_zview_character_controller_d40ea0()
   float v216;
 
   result = COERCE_AS(__typeof__(result), PSEUDO_REGISTER(float, "s0", "=w")),
-  v0 = COERCE_AS(__typeof__(v0),
-                 PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v0 = a1;
   v12 = *(_QWORD*)(v0 + 8);
   if (*(_QWORD*)(v0 + 104) != *(_QWORD*)(v0 + 96)) {
     *(_BYTE*)(v12 + 620) = 0;

@@ -44,7 +44,8 @@ extern __int64* GameData_212ceb0;
 extern __int64* GameData_212d6d0;
 extern char GameData_1a9f09e;
 extern int GameData_21f4270;
-__attribute__((swiftcall)) void GameRoutine_93aa60(PSEUDO_X8);
+__attribute__((swiftcall)) void GameRoutine_93aa60(PSEUDO_X8, _QWORD*,
+                                                   __int64**);
 void __attribute__((noreturn)) GameRoutine_60a210(_QWORD);
 void __attribute__((noreturn)) GameRoutine_60a310(_QWORD, _QWORD);
 void __attribute__((noreturn)) GameRoutine_6f93f0(void);
@@ -3474,7 +3475,7 @@ __int64 LegionPool_93a920(_QWORD* a1, unsigned __int8* a2)
     goto LABEL_16;
   }
 LABEL_28:
-  GameRoutine_93aa60((void*)(v16));
+  GameRoutine_93aa60((void*)(v16), a1, v11);
   v14 = v16[0];
   v16[0] = 0;
   if (v14 != 0) {

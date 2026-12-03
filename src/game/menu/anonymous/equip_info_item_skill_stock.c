@@ -9,7 +9,7 @@ __int64 std___1___shared_weak_count_lock(_QWORD);
 __int64 EquipInfoItem_SkillStock_Unknown70(__int64 a1, __int64* a2);
 __int64 LayoutEx_579180(_QWORD);
 __int64 LayoutEx_5791a0(_QWORD);
-__int64 LayoutEx_57b150(void);
+__int64 LayoutEx_57b150(__int64, __int64, __int64, __int64, __int64);
 __int64 LayoutEx_57cf40(_QWORD, _QWORD);
 __int64 LayoutEx_58d200(_QWORD, _QWORD);
 __int64 Layout_13639a0(_QWORD, _QWORD, long double);
@@ -29,6 +29,7 @@ extern __int64* GameData_212dfc8;
 extern __int64* GameData_2131a20[3];
 extern __int64* game_g_frame_clock_ptr[3];
 extern __int64 GameData_2130ec0[2];
+extern __int64* GameData_212c010[3];
 extern __int64 fw_memory_g_heap_manager_ptr;
 __attribute__((swiftcall)) void
 EquipInfoItem_SkillStock_16cce20(PSEUDO_X8 x8_, __int64 a1, __int64 a2,
@@ -663,7 +664,7 @@ LABEL_24:
   v27[1] = v27 + 1;
   v27[9] = v27 + 9;
   v27[10] = v27 + 9;
-  LayoutEx_57b150();
+  LayoutEx_57b150((__int64)v27, *GameData_212c010[0] + 568, v15, v26, 0);
   v30 = v28[3];
   LayoutEx_58d200(v30, *a3);
   Pane_58dee0(a4, v30);

@@ -29,7 +29,7 @@ __int64 GameRoutine_156af20(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                             long double);
 __n128 GameRoutine_1a09bf0(_QWORD, const char*, ...);
 __int64 GameRoutine_1a09c50(_QWORD);
-__int64 GameRoutine_1a09cf0(_QWORD, _QWORD);
+__int64 GameRoutine_1a09cf0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1a0a4e0(_QWORD, _QWORD);
 __int64 GameRoutine_60a270(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_7a86e0(_QWORD);
@@ -383,7 +383,7 @@ __int64 GameHr_102ff60(__int64 result, __int64* a2)
           ((v9 & 1) != 0 ? (v14 = *(_QWORD*)(v3 + 24)) : (v14 = v3 + 9),
            (v36_.v36 & 1) == 0 ? (v15 = (char*)&v36_.v36 + 1)
                                : (v15 = v36_.v38),
-           (_DWORD)(result = GameRoutine_1a09cf0(v14, v15)) == 0)) {
+           (_DWORD)(result = GameRoutine_1a09cf0(v14, v15, v12)) == 0)) {
         LOWORD(v33_.v33) = 0;
       }
       else if ((v10 & 1) != 0) {

@@ -73,7 +73,7 @@ void game_hub_ObjectControllerTreasureChest_InitializeImpl_lambda0_Invoke(
     __int64 a1);
 __int64 GameHr_14a1520(__int64*, char);
 void ObjectControllerTreasureChest_DeletingDestructor(_QWORD* a1);
-__attribute__((swiftcall)) void Object_dfd7e0(PSEUDO_X8, __int64);
+__attribute__((swiftcall)) void Object_dfd7e0(PSEUDO_X8, __int64, __int64);
 __attribute__((swiftcall)) void game_hub_e1c160(PSEUDO_X8, __int64, char*,
                                                 __int64*);
 __int64 GameHr_dbc2c0(_QWORD*, __int64);
@@ -232,7 +232,7 @@ void game_hub_ObjectControllerTreasureChest_InitializeImpl(__int64* a1)
     v5 = v9;
   }
 LABEL_14:
-  Object_dfd7e0((void*)(v40), v4);
+  Object_dfd7e0((void*)(v40), v4, (__int64)"Loc_Eff_Gmc");
   v11 = *(_QWORD*)GameData_212dc48[0];
   v12 = strlen(v5);
   if (v12 >= 0xFFFFFFFFFFFFFFF7LL) {

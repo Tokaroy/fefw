@@ -139,7 +139,7 @@ void __attribute__((noreturn)) GameRoutine_6e5a20(void);
 __int64 GameRoutine_717fc0(_QWORD, _QWORD);
 __int64 GameRoutine_7a7dc0(const char*, ...);
 __int64 GameRoutine_7a86e0(_QWORD);
-__int64 GameRoutine_7fa250(void);
+__int64 GameRoutine_7fa250(__int64, __int64, __int64);
 __int64 GameRoutine_827070(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_89b900(_QWORD);
 __int64 GameRoutine_949380(_QWORD);
@@ -5557,7 +5557,12 @@ void GameHr_1425fe0(__int64 a1)
                       PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
 }
 
-__int64 GameHr_1428190() { return GameRoutine_7fa250(); }
+__int64 GameHr_1428190(__int64 a1, int a2)
+{
+  unsigned char v2[3] = {0};
+
+  return GameRoutine_7fa250(a1, a1 + (a2 != 0 ? 176 : 80) + 184, (__int64)v2);
+}
 
 void GameHr_1428e90(__int64 a1, unsigned __int8* a2)
 {

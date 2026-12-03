@@ -29,8 +29,9 @@ __int64 memmove(__int64, __int64, unsigned __int64);
 __int64 snd_Fade_Destroy_Fade(_QWORD);
 __int64 snd_Fade_Destroy_Fade_alt1(_QWORD*) __asm__("snd_Fade_Destroy_Fade");
 __int64 snd_fnd_WeakHandle_isValid(_QWORD);
-struct PseudoSret snd_play_ff2d0(__int64, __int64, __int64, unsigned int,
-                                 unsigned int, int, float, float);
+__attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, __int64, __int64,
+                                               __int64, unsigned int,
+                                               unsigned int, int, float, float);
 __int64 snd_stop_ffc40(_QWORD, _QWORD);
 __int64 std___1___shared_weak_count___release_weak(__int64);
 __int64 std___1___shared_weak_count_lock(__int64);
@@ -130,8 +131,8 @@ __int64 game_11912b0(__int64, const char**, const char*, __int64);
 __int64 game_GameVariableTable_Find(_QWORD*, unsigned __int64*);
 __int64 game_GetHero(unsigned __int8);
 __int64 game_HashString(__int64 result);
-__int64 game_HashString32_alt1(void);
-__int64 game_ProcInst_Register_alt1(void);
+__int64 game_HashString32_alt1(const char*);
+__int64 game_ProcInst_Register_alt1(__int64);
 __int64 game_ProcInst_Register_alt1_alt1(__int64) __asm__(
     "game_ProcInst_Register_alt1");
 __int64 game_menu_16f64c0(__int64, __int64, int, __int64, __int64);
@@ -4476,7 +4477,7 @@ __int64 game_menu_17e6a30(__int64 a1, __int64 a2)
   *(_QWORD*)(v4 + 88) = 0;
   *(_QWORD*)v4 = v5 + 16;
   *(_QWORD*)(v4 + 8) = 0;
-  game_ProcInst_Register_alt1();
+  game_ProcInst_Register_alt1(v4);
   *(_QWORD*)(v4 + 152) = a1;
   *(_QWORD*)(v4 + 160) = a2;
   *(_QWORD*)v4 = game_menu_TutorialInfoImpl_ProcDelayChangeRequest_vtable;
@@ -4490,7 +4491,7 @@ __int64 game_menu_17e6a30(__int64 a1, __int64 a2)
     *(_QWORD*)(v6 + 40) = v4;
     *(_QWORD*)(v4 + 24) = "ProcDelayChangeRequest";
     *(_QWORD*)(v4 + 32) = v6;
-    *(_DWORD*)(v4 + 140) = game_HashString32_alt1();
+    *(_DWORD*)(v4 + 140) = game_HashString32_alt1("ProcDelayChangeRequest");
     *(_QWORD*)(v4 + 64) = 0;
     *(_QWORD*)(v4 + 72) = 24;
     *(_QWORD*)(v4 + 80) = 1;
@@ -4592,6 +4593,8 @@ __int64 game_menu_184e6b0(__int64 a1, unsigned int a2)
 
 __int64 game_menu_185ec60(__int64 (**a1)())
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v1;
   __int64* v3;
   __int64 v4;
@@ -4728,8 +4731,9 @@ __int64 game_menu_185ec60(__int64 (**a1)())
         v45 = "SE_SYS_Equip";
       }
       snd_Fade_Fade_10c830_alt2((__int64)&v48_.v48, 0x0.0p+0f);
-      snd_play_ff2d0((__int64)v45, (__int64)v45, (__int64)&v48_.v48, 0,
-                     0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f);
+      snd_play_ff2d0((void*)x8_handle_, (__int64)v45, (__int64)v45,
+                     (__int64)&v48_.v48, 0, 0x10001u, 0, 0x0.0p+0f,
+                     0x1.0000000000000p+0f);
       snd_Fade_Destroy_Fade_alt2(&v48_.v48);
       LegionPool_937de0(*(_QWORD*)(*(_QWORD*)GameData_212cf80[0] + 8LL),
                         (__int64)a1[12]);
@@ -4853,8 +4857,9 @@ __int64 game_menu_185ec60(__int64 (**a1)())
     v43 = "SE_SYS_Equip";
   }
   snd_Fade_Fade_10c830_alt2((__int64)&v48_.v48, 0x0.0p+0f);
-  snd_play_ff2d0((__int64)v43, (__int64)v43, (__int64)&v48_.v48, 0, 0x10001u, 0,
-                 0x0.0p+0f, 0x1.0000000000000p+0f);
+  snd_play_ff2d0((void*)x8_handle_, (__int64)v43, (__int64)v43,
+                 (__int64)&v48_.v48, 0, 0x10001u, 0, 0x0.0p+0f,
+                 0x1.0000000000000p+0f);
   snd_Fade_Destroy_Fade_alt2(&v48_.v48);
   LegionPool_9377a0(*(_QWORD*)(*(_QWORD*)GameData_212cf80[0] + 8LL),
                     (__int64)a1[12], *((_DWORD*)a1 + 10));
@@ -4878,6 +4883,8 @@ __int64 game_menu_185ec60(__int64 (**a1)())
 
 __int64 game_menu_187eb30(__int64 a1)
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 result;
   __int64 v3;
   // One record in the original frame.
@@ -4892,7 +4899,7 @@ __int64 game_menu_187eb30(__int64 a1)
   } v5_;
 
   snd_Fade_Fade_10c830_alt1((__int64)&v5_.v5, 0x0.0p+0f);
-  snd_play_ff2d0((__int64)"SE_SYS_QuestWindow_Open",
+  snd_play_ff2d0((void*)x8_handle_, (__int64)"SE_SYS_QuestWindow_Open",
                  (__int64)"SE_SYS_QuestWindow_Open", (__int64)&v5_.v5, 0,
                  0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f);
   snd_Fade_Destroy_Fade_alt1(&v5_.v5);

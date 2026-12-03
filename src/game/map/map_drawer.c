@@ -54,7 +54,6 @@ extern __int64 game_map_MapColorPalette_g_texture_archives;
 extern __int64* GameData_212d1e0[2];
 extern __int64* GameData_212d570[7];
 extern int GameData_21d92e0;
-__attribute__((swiftcall)) void GameRoutine_81d430(PSEUDO_X8);
 struct PseudoSret snd_playAt_ff5f0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                                    _QWORD, _QWORD, double, float);
 void __attribute__((noreturn)) GameRoutine_60a310(_QWORD, _QWORD, _QWORD);
@@ -426,7 +425,7 @@ __int64 MapDrawer_808650(__int64 a1, __int64 a2, int a3)
   }
 LABEL_10:
   if ((v5 & 1) == 0) {
-    GameRoutine_81d430((void*)(v12));
+    UnitActor_81d430((void*)(v12), a2);
     if (GameData_21ed098 != 0) {
       GameRoutine_18c4dd0(GameData_21ed098, v12, (unsigned int)-a3, 0);
     }
@@ -608,7 +607,7 @@ __int64 MapDrawer_8089c0(__int64 a1, __int64 a2, unsigned int a3)
   }
 LABEL_10:
   if ((v4 & 1) == 0) {
-    GameRoutine_81d430((void*)(v12));
+    UnitActor_81d430((void*)(v12), a2);
     if (GameData_21ed098 != 0) {
       GameRoutine_18c6550(GameData_21ed098, v12, a3);
     }

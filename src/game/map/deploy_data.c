@@ -80,7 +80,7 @@ __int64 GameRoutine_777820(_QWORD);
 __int64 GameRoutine_777f60(_QWORD);
 __int64 GameRoutine_845d60(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_93edf0(_QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_d5ffa0(_QWORD);
+__int64 GameRoutine_d5ffa0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_f23940(_QWORD);
 __int64 GameRoutine_f23ea0(_QWORD);
 __int64 GameRoutine_f25920(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
@@ -2243,7 +2243,9 @@ __int64 DeployData_f25a60(unsigned int* a1, unsigned int* a2)
   v4[15919] = v70;
   v4[15920] = v71;
   if (v4 + 15913 != (unsigned __int64*)a2) {
-    GameRoutine_d5ffa0(v4 + 15923);
+    GameRoutine_d5ffa0(v4 + 15923, *((_QWORD*)a2 + 10), *((_QWORD*)a2 + 11),
+                       (__int64)(*((_QWORD*)a2 + 11) - *((_QWORD*)a2 + 10)) >>
+                           3);
   }
   v73 = *((_QWORD*)a2 + 1);
   if (v73 != 0 && *(_QWORD*)(v73 + 392) != 0 &&

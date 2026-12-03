@@ -43,7 +43,7 @@ __int64 UnitActor_81e380_alt1(_QWORD, _QWORD) __asm__("UnitActor_81e380");
 __int64 UnitActor_81fb20_alt1(_QWORD, _QWORD) __asm__("UnitActor_81fb20");
 __int64 __cxa_guard_acquire(_QWORD);
 __int64 __cxa_guard_release(_QWORD);
-__int64 __dynamic_cast(void);
+__int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_HasSkill(_QWORD, _QWORD);
 __int64 game_HashString(_QWORD);
@@ -59,6 +59,8 @@ __int64 strcmp(_QWORD, _QWORD);
 __int64 strlen(_QWORD);
 __int64 strstr(_QWORD, _QWORD);
 extern _DWORD* GameData_212d280;
+extern __int64 GameData_212d4f0[1];
+extern __int64 GameData_212d4f8[1];
 extern _DWORD* game_g_shared_system_skills_ptr;
 extern _QWORD GameData_1fb0230[4];
 extern _UNKNOWN GameData_21a6130;
@@ -1351,7 +1353,7 @@ bool UnitActor_81a7a0(__int64 a1)
       }
       goto LABEL_27;
     }
-    v17 = __dynamic_cast();
+    v17 = __dynamic_cast(v14, GameData_212d4f0[0], GameData_212d4f8[0], 0);
     v16 = v17 == 0;
     if (v17 != 0) {
       v1 = v17;

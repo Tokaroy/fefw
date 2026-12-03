@@ -30,7 +30,7 @@ unsigned __int64 Archive_ad3360_alt1(__int64 a1,
                                      char a2) __asm__("Archive_ad3360");
 __int64 gfx_shader_Archive_CreateShader_lambda1_Invoke(__int64 result);
 __int64 GameRoutine_ad4040(_QWORD, _QWORD);
-__int64 memcmp_alt1(_QWORD, _QWORD) __asm__("memcmp");
+__int64 memcmp_alt1(_QWORD, _QWORD, _QWORD) __asm__("memcmp");
 __int64 memmove(_QWORD, _QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free_alt1(_QWORD, long double) __asm__(
     "nn_mem_StandardAllocator_Free");
@@ -265,7 +265,7 @@ gfx_shader_Archive_CreateShader(PSEUDO_X8 x8_, __int64 a1, __int64 a2,
     }
     v31 = *(unsigned __int16**)(v26 + 8);
     if (v23 == *v31) {
-      result = memcmp_alt1(v31 + 1, v22);
+      result = memcmp_alt1(v31 + 1, v22, v23);
       if ((_DWORD)result == 0) {
         v34 = v26 - v21 - 24;
         v35 = (unsigned __int64)v34 >> 4;

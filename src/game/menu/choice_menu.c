@@ -9,7 +9,7 @@ __int64 GameRoutine_16e7bd0(__int64);
 __int64 GameRoutine_82dfe0(_QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_HashString32(const char* a1);
-__int64 game_menu_BasicMenu_Unknown57(void);
+void game_menu_BasicMenu_Unknown57(__int64, __int64*);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
 __int64 memmove(_QWORD, _QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
@@ -31,7 +31,7 @@ __int64 ChoiceMenu_16e7e00_alt1(_QWORD* a1, __int64 a2, __int64 a3, __int64 a4,
 __int64 ChoiceMenu_16e8140(__int64 a1, __int64* a2);
 __int64 ChoiceMenu_Unknown24();
 __int64 ChoiceMenu_Unknown2_16e83f0(__int64 result);
-__int64 ChoiceMenu_Unknown57(__int64 a1);
+__int64 ChoiceMenu_Unknown57(__int64 a1, __int64* a2);
 __int64 fw_memory_HeapManager_Allocate_alt1(
     __int64, __int64, __int64,
     unsigned int) __asm__("fw_memory_HeapManager_Allocate");
@@ -539,9 +539,9 @@ __int64 ChoiceMenu_Unknown2_16e83f0(__int64 result)
   return result;
 }
 
-__int64 ChoiceMenu_Unknown57(__int64 a1)
+__int64 ChoiceMenu_Unknown57(__int64 a1, __int64* a2)
 {
-  game_menu_BasicMenu_Unknown57();
+  game_menu_BasicMenu_Unknown57(a1, a2);
   return GameRoutine_1565800(
       0, 0, 0, 2 * (unsigned int)*(unsigned __int8*)(a1 + 1056), 0);
 }

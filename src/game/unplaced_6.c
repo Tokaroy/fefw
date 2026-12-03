@@ -510,7 +510,7 @@ __int64 nn_os_UnlockMutex_alt3(__int64);
 float GameRoutine_1a0ac90(const char*, __int64);
 int GameRoutine_1a0ad20(int);
 void nn_mem_StandardAllocator_Free_alt3(__int64, __int64);
-float game_113c060();
+float game_113c060(unsigned __int8* a1);
 
 __int64 game_113a9b0(__int64 a1, __int64* a2)
 {
@@ -1046,7 +1046,7 @@ __int64 game_113be80(_QWORD* a1)
   return 1;
 }
 
-float game_113c060()
+float game_113c060(unsigned __int8* a1)
 {
 
 #pragma clang fp contract(off)
@@ -1077,8 +1077,7 @@ float game_113c060()
   } v22_;
   _BYTE* v25;
 
-  v0 = COERCE_AS(__typeof__(v0),
-                 PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
+  v0 = a1;
   v1 = v0;
   if ((*v0 & 1) != 0) {
     fw_text_String_CopyTerminated(&v22_.v22, *((_QWORD*)v0 + 2),

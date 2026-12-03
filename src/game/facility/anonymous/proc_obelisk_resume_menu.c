@@ -115,7 +115,8 @@ extern __int64 GameData_21c99c8;
 void* GameHr_67ed20(_QWORD*);
 void GameRoutine_16497b0(__int64, const char*);
 __int64 game_facility_anonymous_ProcObeliskResumeMenu_ACall(__int64 a1);
-__attribute__((swiftcall)) void GameRoutine_1612a90(PSEUDO_X8);
+__attribute__((swiftcall)) void GameRoutine_1612a90(PSEUDO_X8, __int64,
+                                                    __int64);
 __int64 Alignment_56b600(__int64 result);
 __int64 GameHr_15744f0(__int64*, char, char);
 __int64
@@ -315,7 +316,7 @@ void ProcObeliskResumeMenu_Unknown85(__int64 a1)
   v5 = *v2;
   v6 = v4;
   if (*v2 != 0) {
-    GameRoutine_1612a90((void*)(&v90_.v90));
+    GameRoutine_1612a90((void*)(&v90_.v90), v5, (__int64)&v88_);
   }
   if (atomic_fetch_add((atomic_ullong* volatile)(v6 + 8),
                        0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -360,7 +361,7 @@ LABEL_10:
   v12 = *v2;
   v13 = v11;
   if (*v2 != 0) {
-    GameRoutine_1612a90((void*)(&v90_.v90));
+    GameRoutine_1612a90((void*)(&v90_.v90), v12, (__int64)&v88_);
   }
   if (atomic_fetch_add((atomic_ullong* volatile)(v13 + 8),
                        0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -405,7 +406,7 @@ LABEL_22:
   v19 = *v2;
   v20 = v18;
   if (*v2 != 0) {
-    GameRoutine_1612a90((void*)(&v90_.v90));
+    GameRoutine_1612a90((void*)(&v90_.v90), v19, (__int64)&v88_);
   }
   if (atomic_fetch_add((atomic_ullong* volatile)(v20 + 8),
                        0xFFFFFFFFFFFFFFFFLL) == 0) {

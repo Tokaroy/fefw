@@ -43024,7 +43024,7 @@ e37ad0,8,verified,src/game/game_trivial.cpp,_Z15GameStub_e37ad0v
 e37ae0,8,verified,src/game/combat/unplaced.c,game_combat_e37ae0
 e37b00,284,verified,src/game/combat/legion_stack_controller.c,LegionStackController_Destructor
 e37c20,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xe37c20
-e37c80,584,verified,src/game/unnamed/b012_1.c,GameHr_e37c80
+e37c80,616,verified,src/game/unnamed/b012_1.c,GameHr_e37c80
 e37f80,580,verified,src/game/unnamed/b012_1.c,GameHr_e37f80
 e38280,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
 e382a0,2580,verified,src/game/combat/unplaced_4.c,game_combat_e382a0
@@ -43793,7 +43793,7 @@ e637d0,384,verified,src/game/unnamed/b012_3.c,GameHr_e637d0
 e63950,52,verified,src/game/unnamed/b012_1.c,GameHr_e63950
 e63990,40,verified,src/game/unnamed/b012_1.c,GameHr_e63990
 e639c0,208,verified,src/game/unnamed/b012_3.c,GameHr_e639c0
-e63a90,100,verified,src/game/unnamed/b012_1.c,GameHr_e63a90
+e63a90,104,verified,src/game/unnamed/b012_1.c,GameHr_e63a90
 e63b00,216,verified,src/game/cmdbtl/manager.c,game_cmdbtl_Manager_OnEndEventManager
 e63bf0,16,verified,src/game/game_trivial_forwarders.cpp,_Z15GameStub_e63bf0v
 e63c00,592,verified,src/game/cmdbtl/unplaced_2.c,game_cmdbtl_e63c00
@@ -53539,7 +53539,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 113ba00,696,verified,src/game/unnamed/b016_0.c,GameHr_113ba00
 113be80,84,verified,src/game/unplaced_6.c,game_113be80
 113bfb0,172,verified,src/game/unnamed/e006_0.c,GameHr_113bfb0
-113c060,492,disputed,src/game/unplaced_6.c,game_113c060
+113c060,440,disputed,src/game/unplaced_6.c,game_113c060
 113c310,356,verified,src/game/unnamed/b016_0.c,GameHr_113c310
 113c480,1436,verified,src/game/templates/hash_table_command.cpp,_ZNSt3__112__hash_tableINS_17__hash_value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_8functionIFbRN12_GLOBAL__N_15OwnerILj1EEEEEEEENS_22__unordered_map_hasherIS7_NS_4pairIKS7_SE_EENS_4hashIS7_EENS_8equal_toIS7_EELb1EEENS_21__unordered_map_equalIS7_SJ_SN_SL_Lb1EEENS5_ISJ_EEE25__emplace_unique_key_argsIS7_JRKNS_21piecewise_construct_tENS_5tupleIJOS7_EEENSX_IJEEEEEENSH_INS_15__hash_iteratorIPNS_11__hash_nodeISF_PvEEEEbEERKT_DpOT0_
 113ca50,4,verified,src/game/templates/function_pointer.cpp,_ZNSt3__110__function6__baseIFbRN4game4talk5SoundERNS_6vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENSA_ISC_EEEEEED2Ev
@@ -85457,7 +85457,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 190e8c0,9984,verified,src/cspine/unplaced_4.c,cspine_190e8c0
 1911530,948,verified,src/cspine/unplaced_2.c,cspine_1911530
 19119d0,304,verified,src/cspine/spine_model.c,SpineModel_19119d0
-1911b00,1912,verified,src/cspine/unplaced.c,cspine_1911b00
+1911b00,1936,verified,src/cspine/unplaced.c,cspine_1911b00
 1912440,2280,verified,src/cspine/spine_model.c,SpineModel_Destructor
 1912d60,92,verified,src/cspine/spine_model.c,SpineModel_1912d60
 1912dc0,92,verified,src/cspine/spine_model.c,SpineModel_1912dc0
