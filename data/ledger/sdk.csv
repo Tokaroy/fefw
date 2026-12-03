@@ -8571,7 +8571,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 1e20a0,8,verified,src/nn/applet/applet_notification_receiver.cpp,_ZN2nn6applet20NotificationReceiver19HasMessageToReceiveEv
 1e20b0,8,verified,src/nn/applet/applet_notification_receiver.cpp,_ZN2nn6applet20NotificationReceiver23WaitForMessageToReceiveEv
 1e20c0,16,verified,src/nn/applet/applet_notification_receiver.cpp,_ZN2nn6applet20NotificationReceiver16AttachWaitHolderEPNS_2os19MultiWaitHolderTypeE
-1e20d0,28,verified,src/nn/sdk_trivial_wrappers.cpp,_Z14SdkStub_1e20d0m
+1e20d0,28,verified,src/nn/applet/applet_notification_receiver.cpp,_GLOBAL__sub_I_applet_notification_receiver.cpp
 1e20f0,4,verified,src/nn/applet/applet_notification_receiver_api.cpp,_ZN2nn6applet46InitializeNotificationReceiverLibraryForAppletEv
 1e2100,4,verified,src/nn/applet/applet_notification_receiver_api.cpp,_ZN2nn6applet44FinalizeNotificationReceiverLibraryForAppletEv
 1e2110,64,verified,src/nn/applet/applet_notification_receiver_api_impl.c,applet_notification_receiver_api_1e2110
@@ -20127,10 +20127,10 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 58d940,8,verified,src/nn/nifm/nifm_initialization.cpp,_ZN2nn4nifm15InitializeAdminEv
 58d950,8,verified,src/nn/nifm/nifm_initialization.cpp,_ZN2nn4nifm16InitializeSystemEv
 58d960,8,verified,src/nn/nifm/nifm_initialization.cpp,_ZN2nn4nifm15FinalizeForTestEv
-58d970,108,verified,src/nn/nifm/nifm_initialization.cpp,_ZN2nn4nifm12_GLOBAL__N_18FinalizeENS1_11ServiceTypeE
+58d970,196,verified,src/nn/nifm/nifm_initialization.cpp,_ZN2nn4nifm12_GLOBAL__N_18FinalizeENS1_11ServiceTypeE
 58da40,8,verified,src/nn/nifm/nifm_initialization.cpp,_ZN2nn4nifm20FinalizeAdminForTestEv
 58da50,8,verified,src/nn/nifm/nifm_initialization.cpp,_ZN2nn4nifm21FinalizeSystemForTestEv
-58da60,28,verified,src/nn/sdk_trivial_wrappers.cpp,_Z14SdkStub_58da60m
+58da60,28,verified,src/nn/nifm/nifm_initialization.cpp,_GLOBAL__sub_I_nifm_initialization.cpp
 58da80,100,verified,src/nn/nifm/nifm_api.cpp,_ZN2nn4nifm28SetAcceptableNetworkTypeFlagEj
 58daf0,100,verified,src/nn/nifm/nifm_api.cpp,_ZN2nn4nifm28GetAcceptableNetworkTypeFlagEPj
 58db60,124,verified,src/nn/nifm/nifm_api.cpp,_ZN2nn4nifm11GetClientIdEv
@@ -20356,7 +20356,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 5955d0,192,verified,src/nn/nsd/detail/nsd_ipc.cpp,_ZN2nn3nsd6detail3ipc35GetApplicationServerEnvironmentTypeEPNS_2oe21ServerEnvironmentTypeE
 595690,176,verified,src/nn/nsd/detail/nsd_ipc.cpp,_ZN2nn3nsd6detail3ipc35SetApplicationServerEnvironmentTypeENS_2oe21ServerEnvironmentTypeE
 595740,168,verified,src/nn/nsd/detail/nsd_ipc.cpp,_ZN2nn3nsd6detail3ipc38DeleteApplicationServerEnvironmentTypeEv
-5957f0,28,verified,src/nn/sdk_trivial_wrappers.cpp,_Z14SdkStub_5957f0m
+5957f0,28,verified,src/nn/nsd/detail/nsd_ipc.cpp,_GLOBAL__sub_I_nsd_ipc.cpp
 595810,376,verified,src/nn/nsd/detail/unplaced.c,nn_nsd_detail_GetServiceObjectByHipc
 5959a0,408,verified,src/nn/unnamed/s002_1.c,SdkHr_5959a0
 595b40,16,verified,src/nn/sdk_trivial_thunks.cpp,_Z14SdkStub_595b40mm
