@@ -6088,7 +6088,7 @@ __int64 GameHr_165e040(__int64 result, _QWORD* a2, unsigned __int64 a3,
   if (a3 != 0) {
     if (a3 == 2) {
       v5 = a2 - 2;
-      if (*((_DWORD*)a2 - 2) >= *(_DWORD*)(result + 8)) {
+      if (*((int*)a2 - 2) >= *(int*)(result + 8)) {
         v21 = *(_QWORD*)(result + 8);
         *a4 = *(_QWORD*)result;
         a4[1] = v21;
@@ -6126,7 +6126,7 @@ __int64 GameHr_165e040(__int64 result, _QWORD* a2, unsigned __int64 a3,
         v33 = a2;
         v34 = v25;
         while (v31 != a2) {
-          if (*((_DWORD*)v31 + 2) >= *((_DWORD*)v34 + 2)) {
+          if (*((int*)v31 + 2) >= *((int*)v34 + 2)) {
             v35 = *v34;
             v36 = v34[1];
             v34 += 2;
@@ -6178,7 +6178,7 @@ __int64 GameHr_165e040(__int64 result, _QWORD* a2, unsigned __int64 a3,
         do {
           v14 = v10;
           v15 = v12 + 2;
-          if (*(_DWORD*)(result + 24) >= *((_DWORD*)v12 + 2)) {
+          if (*(int*)(result + 24) >= *((int*)v12 + 2)) {
             v13 = v10[1];
             *v15 = *v10;
             v15[1] = v13;
