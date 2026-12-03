@@ -3,6 +3,7 @@
 #include "decomp/pseudo_float.h"
 
 #pragma GCC visibility push(hidden)
+__int64 nn_os_ConvertToTimeSpan_alt1(_QWORD) __asm__("nn_os_ConvertToTimeSpan");
 
 extern __int64 (*GameData_212e358[2])();
 extern _UNKNOWN* GameData_1f50948;
@@ -154,7 +155,7 @@ __attribute__((swiftcall)) void game_combat_10901b0(PSEUDO_X8 x8_,
                                                     float32x4_t* a1, float a3);
 __attribute__((swiftcall)) void game_combat_10906b0(PSEUDO_X8 x8_,
                                                     float32x4_t* a1);
-__int64 game_combat_109acb0(__int64 a1, __int64 a2);
+float game_combat_109acb0(__int64 a1, __int64 a2);
 __attribute__((swiftcall)) void game_combat_10de490(PSEUDO_X8 x8_,
                                                     __int64 result, _BYTE* a2);
 void game_combat_10de7c0(unsigned int* a1);
@@ -4814,64 +4815,67 @@ LABEL_39:
   a2[1] = 0;
 }
 
-__int64 game_combat_109acb0(__int64 a1, __int64 a2)
+float game_combat_109acb0(__int64 a1, __int64 a2)
 {
-
 #pragma clang fp contract(off)
   __int64 v3;
-  __int64 v4;
+  int v4;
   __int64 v7;
   __int64 v8;
   __int64 v9;
-  __int64 result;
-  long double v11;
-  __int64 v12;
-  float* v13;
+  __int64* v10;
+  __int64* v11;
+  float* v12;
+  float result;
   float v14;
   __int64 v15;
   float v16;
-  __int64 v17;
-  float* v18;
-  __int64 v19;
-  int v20;
+  unsigned __int64 v17;
+  __int64 v18;
+  float* v19;
+  float v20;
   __int64 v21;
-  bool v22;
-  int v23;
-  bool v24;
+  __int64 v22;
+  float v23;
+  __int64 v24;
+  int v25;
+  __int64 v26;
+  bool v27;
+  int v28;
+  bool v29;
 
   v3 = *(_QWORD*)(*(_QWORD*)(a1 + 8) + 368LL);
-  v4 = *(unsigned int*)(v3 + 120);
-  if (((unsigned int)(v4 - 989295305) > 0x21 ||
+  v4 = *(_DWORD*)(v3 + 120);
+  if (((unsigned int)(v4 - 989295305) > 0x21 |
        ((1LL << ((unsigned __int8)v4 + 55)) & 0x200040007LL) == 0) &&
       ((unsigned int)(v4 + 2068235592) > 0x12 ||
-       ((1 << ((v4 + 72) & 31)) & 0x40003) == 0)) {
-    v19 = a2;
-    v20 = *(_DWORD*)(v3 + 120);
-    result = GameRoutine_108cfd0(v4);
-    if ((result & 1) != 0) {
-      v21 = v19;
-      if (v19 == 0) {
-        return result;
+       ((1 << (v4 + 72)) & 0x40003) == 0)) {
+    v24 = a2;
+    v25 = *(_DWORD*)(v3 + 120);
+    if ((GameRoutine_108cfd0(v4) & 1) != 0) {
+      v26 = v24;
+      if (v24 == 0) {
+        return 0x0.0p+0f;
       }
     }
     else {
-      DWORD1(v11) = 0;
-      v21 = v19;
-      if (!(v20 > 65265050)) {
-        v22 = v20 == -1679919317;
-        v23 = 82343;
+      result = 0x0.0p+0f;
+      v26 = v24;
+      if (v25 <= 65265050) {
+        v27 = v25 == -1679919317;
+        v28 = 82343;
       }
       else {
-        v22 = v20 == 65265051 || v20 == 2017201876;
-        v23 = 65798035;
+        v27 = v25 == 65265051 | v25 == 2017201876;
+        v28 = 65798035;
       }
-      v24 = v22 || v20 == v23;
-      if (!v24 || v19 == 0) {
+      v29 = v27 || v25 == v28;
+      if (!v29 || v24 == 0) {
         return result;
       }
     }
-    *(float*)&v11 = *(float*)(v21 + 236) + *(float*)(v21 + 636);
-    if (!(*(float*)&v11 > 0x0.0p+0f)) {
+    result = *(float*)(v26 + 236) + *(float*)(v26 + 636);
+    if (!(result > 0x0.0p+0f)) {
       return result;
     }
     goto LABEL_22;
@@ -4882,51 +4886,57 @@ __int64 game_combat_109acb0(__int64 a1, __int64 a2)
   if (v9 != 0) {
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v9 + 8), 1u,
                               memory_order_relaxed);
-    result = (__int64)CharacterModel_1070c00(*(_QWORD*)(v8 + 11608), v4);
+    v10 = CharacterModel_1070c00_alt1(*(_QWORD*)(v8 + 11608), v4);
     if (atomic_fetch_add((atomic_ullong* volatile)(v9 + 8),
                          0xFFFFFFFFFFFFFFFFLL) == 0) {
-      v12 = result;
+      v11 = v10;
       (*(void (**)(__int64))(*(_QWORD*)v9 + 16LL))(v9);
-      *((_QWORD*)&v11 + 1) =
-          LANES128_OF(std___1___shared_weak_count___release_weak(v9))
-              .n128_u64[1];
-      result = v12;
+      std___1___shared_weak_count___release_weak_alt2(v9);
+      v10 = v11;
     }
   }
   else {
-    result = (__int64)CharacterModel_1070c00(*(_QWORD*)(v8 + 11608), v4);
+    v10 = CharacterModel_1070c00_alt1(*(_QWORD*)(v8 + 11608), v4);
   }
-  v13 = *(float**)(result + 40);
-  DWORD1(v11) = 0;
-  if (v13 != *(float**)(result + 48)) {
-    v14 = *v13;
-    if (*v13 > 0x0.0p+0f) {
+  v12 = (float*)v10[5];
+  result = 0x0.0p+0f;
+  if (v12 != (float*)v10[6]) {
+    v14 = *v12;
+    if (*v12 > 0x0.0p+0f) {
       v15 = *(_QWORD*)(v3 + 96);
       v16 = 0x0.0p+0f;
       if (v15 != 0) {
-        result = GameRoutine_d2b5f0(*(_QWORD*)(v15 + 32) + 72LL);
-        if ((result & 0x100000000LL) != 0) {
-          v17 = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(v15 + 24) + 72LL) +
-                           104LL * (int)result);
-          if (v17 != 0) {
-            v18 = *(float**)(v17 + 16);
-            if (v18 != nullptr) {
-              v16 = *v18 * 0x1.1111120000000p-6f;
+        v17 = GameRoutine_d2b5f0(*(_QWORD*)(v15 + 32) + 72LL);
+        if ((v17 & 0x100000000LL) != 0) {
+          v18 = *(_QWORD*)(*(_QWORD*)(*(_QWORD*)(v15 + 24) + 72LL) +
+                           104LL * (int)v17);
+          if (v18 != 0) {
+            v19 = *(float**)(v18 + 16);
+            if (v19 != nullptr) {
+              v16 = *v19 * 0x1.1111120000000p-6f;
             }
           }
         }
       }
-      *(float*)&v11 = v14 - v16;
+      result = v14 - v16;
       if ((float)(v14 - v16) > 0x0.0p+0f) {
       LABEL_22:
+        v20 = result;
         if (*GameData_212d448[0] != 0) {
-          return nn_os_ConvertToTimeSpan(
-              *(_QWORD*)(game_script_hub_g_frame_counter + 344), v11);
+          v21 = *GameData_212d448[0];
+          v22 = nn_os_ConvertToTimeSpan_alt1(
+                    *(_QWORD*)(game_script_hub_g_frame_counter + 344)) /
+                    1000 -
+                *(_QWORD*)(v21 + 136);
+          v23 = 0x1.e848000000000p+19f;
         }
         else {
-          return nn_os_ConvertToTimeSpan(
-              *(_QWORD*)(game_script_hub_g_frame_counter + 344), v11);
+          v22 = nn_os_ConvertToTimeSpan_alt1(
+                    *(_QWORD*)(game_script_hub_g_frame_counter + 344)) /
+                1000000;
+          v23 = 0x1.f400000000000p+9f;
         }
+        return v20 + (float)((float)v22 / v23);
       }
     }
   }
