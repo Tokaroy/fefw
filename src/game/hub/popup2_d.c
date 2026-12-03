@@ -350,7 +350,7 @@ LABEL_12:
   if (v12 != 0) {
     *(_DWORD*)(a1 + 56) = v12;
   }
-  if (!(*(float*)(a1 + 12) > 0x0.0p+0f)) {
+  if (*(float*)(a1 + 12) <= 0x0.0p+0f) {
     *(_DWORD*)(a1 + 56) = 0;
     return;
   }
