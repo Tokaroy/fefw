@@ -10,8 +10,10 @@ __int64 snd_Fade_Destroy_Fade(_QWORD*);
 struct PseudoSret {
   _QWORD words[3];
 };
-struct PseudoSret snd_playDirect_ff6f0(__int64, __int64, __int64, unsigned int,
-                                       unsigned int, int, float, float);
+__attribute__((swiftcall)) void snd_playDirect_ff6f0(PSEUDO_X8, __int64,
+                                                     __int64, __int64,
+                                                     unsigned int, unsigned int,
+                                                     int, float, float);
 bool GameManager_a35ca0(__int64, unsigned __int8*);
 extern __int64* GameData_212c598[2];
 extern __int64* game_sound_g_game_sound_ptr[5];
@@ -32,6 +34,8 @@ __int64 game_movie_11cf5a0(__int64 a1, __int64 a2, int a3, __int64 a4);
 
 void game_movie_11cdbe0(__int64 a1)
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v1;
   char* v3;
   char* v4;
@@ -424,8 +428,9 @@ LABEL_115:
     v48 = (char*)&f_.v66 + 1;
   }
   snd_Fade_Fade_10c830((__int64)&f_.v75, 0x0.0p+0f);
-  snd_playDirect_ff6f0((__int64)"movie_voice", (__int64)v48, (__int64)&f_.v75,
-                       0, 0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f);
+  snd_playDirect_ff6f0((void*)x8_handle_, (__int64)"movie_voice", (__int64)v48,
+                       (__int64)&f_.v75, 0, 0x10001u, 0, 0x0.0p+0f,
+                       0x1.0000000000000p+0f);
   snd_Fade_Destroy_Fade(&f_.v75);
   if ((f_.v72 & 1) != 0) {
     v49 = f_.v73;
@@ -489,8 +494,9 @@ LABEL_115:
     v58 = (char*)&f_.v63 + 1;
   }
   snd_Fade_Fade_10c830((__int64)&f_.v75, 0x0.0p+0f);
-  snd_playDirect_ff6f0((__int64)"movie_se", (__int64)v58, (__int64)&f_.v75, 0,
-                       0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f);
+  snd_playDirect_ff6f0((void*)x8_handle_, (__int64)"movie_se", (__int64)v58,
+                       (__int64)&f_.v75, 0, 0x10001u, 0, 0x0.0p+0f,
+                       0x1.0000000000000p+0f);
   snd_Fade_Destroy_Fade(&f_.v75);
   if ((*(_BYTE*)(a1 + 691) & 1) == 0) {
     Manager_18cfa40(*GameData_212c598[0], a1 + 720);

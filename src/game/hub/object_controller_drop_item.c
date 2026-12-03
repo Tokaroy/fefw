@@ -123,9 +123,9 @@ float powf(float, float);
 void GameRoutine_dfa900(__int64);
 void snd_Fade_Fade_10c830(__int64, float);
 __int64 game_hub_ObjectControllerDropItem_PlayGetItem(__int64 a1);
-struct PseudoSret snd_play_ff2d0_alt1(__int64, __int64, __int64, unsigned int,
-                                      unsigned int, int, float,
-                                      float) __asm__("snd_play_ff2d0");
+__attribute__((swiftcall)) void
+snd_play_ff2d0_alt1(PSEUDO_X8, __int64, __int64, __int64, unsigned int,
+                    unsigned int, int, float, float) __asm__("snd_play_ff2d0");
 void game_hub_dfa900(__int64);
 __int64* HandlePtr_Unknown24_d5bee0_alt2(__int64* result, __int64);
 __int64 HubEventNatives_d5bb40_alt2(__int64*, __int64);
@@ -722,6 +722,8 @@ ObjectControllerDropItem_Unknown3(PSEUDO_X8 x8_, __int64 result)
 
 __int64 game_hub_ObjectControllerDropItem_PlayGetItem(__int64 a1)
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   float v2;
   float v3;
   float32x4_t v4;
@@ -1402,9 +1404,8 @@ LABEL_42:
           v126 = *((_QWORD*)GameData_212c540 + 1);
           *(_QWORD*)&GameData_21a6120 = *(_QWORD*)GameData_212c540;
           *((_QWORD*)&GameData_21a6120 + 1) = v126;
-          __cxa_guard_release_alt1((__int64)&GameData_21a6130),
-              v29 = COERCE_AS(__typeof__(v29),
-                              PSEUDO_REGISTER(__n128, "v0", "=w"));
+          v85 = __cxa_guard_release_x0((__int64)&GameData_21a6130),
+          v29 = COERCE_AS(__typeof__(v29), PSEUDO_REGISTER(__n128, "v0", "=w"));
         }
       }
       game_hub_e1b4d0((void*)(f_.v145), v85, 11),
@@ -1619,9 +1620,9 @@ LABEL_42:
             snd_Fade_Fade_10c830((__int64)f_.v145, 0x0.0p+0f),
                 v29 = COERCE_AS(__typeof__(v29),
                                 PSEUDO_REGISTER(__n128, "v0", "=w"));
-            snd_play_ff2d0_alt1((__int64)v134 + 1, (__int64)v134 + 1,
-                                (__int64)f_.v145, 0, 0x10001u, 0, 0x0.0p+0f,
-                                0x1.0000000000000p+0f),
+            snd_play_ff2d0_alt1((void*)x8_handle_, (__int64)v134 + 1,
+                                (__int64)v134 + 1, (__int64)f_.v145, 0,
+                                0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f),
                 v29 = COERCE_AS(__typeof__(v29),
                                 PSEUDO_REGISTER(__n128, "v0", "=w"));
             snd_Fade_Destroy_Fade(f_.v145),

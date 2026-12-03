@@ -107,9 +107,10 @@ __int64 game_18ca1f0(__int64 result, float);
 __int64 game_18ca380(__int64, float);
 __int64 game_18ca430(__int64);
 __int64 game_map_18c5300(__int64, __int64, char);
-struct PseudoSret snd_playAt_ff5f0_alt1(__int64, __int64, __int64, __int64,
-                                        unsigned int, unsigned int, int, float,
-                                        float) __asm__("snd_playAt_ff5f0");
+__attribute__((swiftcall)) void
+snd_playAt_ff5f0_alt1(PSEUDO_X8, __int64, __int64, __int64, __int64,
+                      unsigned int, unsigned int, int, float,
+                      float) __asm__("snd_playAt_ff5f0");
 bool LayoutAccessor_1563380(__int64*, __int64, char);
 extern _UNKNOWN* GameData_212c540;
 extern _UNKNOWN* GameData_212c548;
@@ -466,6 +467,8 @@ void BattlePopupBlaze_18c1660(__int64 a1, long double a2, long double a3)
 {
 
 #pragma clang fp contract(off)
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   long double v4;
   __int64 v5;
   float v6;
@@ -813,7 +816,8 @@ void BattlePopupBlaze_18c1660(__int64 a1, long double a2, long double a3)
       snd_Fade_Fade_10c830_alt1((__int64)&v107_.v107, 0x0.0p+0f),
           v57 = COERCE_AS(__typeof__(v57),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      snd_playAt_ff5f0_alt1((__int64)"SE_SYS_Telop_SkillActive_Popup",
+      snd_playAt_ff5f0_alt1((void*)x8_handle_,
+                            (__int64)"SE_SYS_Telop_SkillActive_Popup",
                             (__int64)"SE_SYS_Telop_SkillActive_Popup",
                             (__int64)&v103_.v103, (__int64)&v107_.v107, 0,
                             0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f),

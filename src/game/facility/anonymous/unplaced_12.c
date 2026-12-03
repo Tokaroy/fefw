@@ -15,8 +15,9 @@ __int64 GameRoutine_9b11a0(_QWORD*, unsigned __int64*, unsigned int);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_HashString(__int64 result);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-__int64 snd_play_ff2d0(__int64, __int64, __int64, unsigned int, unsigned int,
-                       int, float, float);
+__attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, __int64, __int64,
+                                               __int64, unsigned int,
+                                               unsigned int, int, float, float);
 __int64 std___1___shared_weak_count___release_weak(__int64);
 __int64 std___1___shared_weak_count_lock(__int64);
 __int64 ui_LayoutAccessor_FindPane(__int64*, __int64);
@@ -40,6 +41,8 @@ __int64 game_facility_anonymous_16c0c20(__int64 a1)
 {
 
 #pragma clang fp contract(off)
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v1;
   unsigned __int64 v3;
   int v4;
@@ -201,7 +204,7 @@ LABEL_16:
   }
   GameRoutine_1842180(v23, v5);
   snd_Fade_Fade_10c830((__int64)&f_.v48, 0x0.0p+0f);
-  snd_play_ff2d0((__int64)"SE_SYS_FriendShipLevel_Up",
+  snd_play_ff2d0((void*)x8_handle_, (__int64)"SE_SYS_FriendShipLevel_Up",
                  (__int64)"SE_SYS_FriendShipLevel_Up", (__int64)&f_.v48, 0,
                  0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f);
   snd_Fade_Destroy_Fade(&f_.v48);
@@ -343,9 +346,9 @@ LABEL_53:
   }
   else {
     snd_Fade_Fade_10c830((__int64)&f_.v48, 0x0.0p+0f);
-    snd_play_ff2d0((__int64)"SE_SYS_FriendShip", (__int64)"SE_SYS_FriendShip",
-                   (__int64)&f_.v48, 0, 0x10001u, 0, 0x0.0p+0f,
-                   0x1.0000000000000p+0f);
+    snd_play_ff2d0((void*)x8_handle_, (__int64)"SE_SYS_FriendShip",
+                   (__int64)"SE_SYS_FriendShip", (__int64)&f_.v48, 0, 0x10001u,
+                   0, 0x0.0p+0f, 0x1.0000000000000p+0f);
     result = snd_Fade_Destroy_Fade(&f_.v48);
     v42 = 1;
     if (v39 == 0) {

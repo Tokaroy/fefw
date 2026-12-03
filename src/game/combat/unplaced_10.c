@@ -39,8 +39,10 @@ __int64 game_character_1084940(__int64 result, char, float);
 __int64 nn_os_ConvertToTimeSpan(_QWORD);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
 __int64 snd_fnd_WeakHandle_get(__int64);
-__int64 snd_playAt_ff4e0(__int64, __int64, __int64, unsigned int, unsigned int,
-                         int, float, float, float, float, float);
+__attribute__((swiftcall)) void snd_playAt_ff4e0(PSEUDO_X8, __int64, __int64,
+                                                 __int64, unsigned int,
+                                                 unsigned int, int, float,
+                                                 float, float, float, float);
 __int64 std___1___shared_weak_count___release_weak(__int64);
 __n128 GameRoutine_109ded0(__int128*, int8x16_t*, __int64);
 extern _DWORD* GameData_212d168;
@@ -386,6 +388,8 @@ void game_combat_10a51c0(float32x4_t* a1, float a2)
 {
 
 #pragma clang fp contract(off)
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v3;
   __int64 v4;
   __int64 v5;
@@ -743,8 +747,8 @@ void game_combat_10a51c0(float32x4_t* a1, float a2)
                 v175 = &LANES128(f_.v204).n128_i8[1];
               }
               snd_Fade_Fade_10c830((__int64)&f_.v206, 0x0.0p+0f);
-              snd_playAt_ff4e0((__int64)&GameData_1a9f09e, (__int64)v175,
-                               (__int64)&f_.v206, 0, 0x10001u, 0,
+              snd_playAt_ff4e0((void*)x8_handle_, (__int64)&GameData_1a9f09e,
+                               (__int64)v175, (__int64)&f_.v206, 0, 0x10001u, 0,
                                *(float*)&v198, v173, v174, 0x0.0p+0f,
                                0x1.0000000000000p+0f);
               snd_Fade_Destroy_Fade(&f_.v206);

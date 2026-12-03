@@ -93,8 +93,9 @@ __int64 game_HashString(__int64 result);
 __int64 game_UnitPool_GetFirst(int*);
 __int64 game_menu_16dcd30(__int64, __int64, _QWORD*, __int64);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-struct PseudoSret snd_play_ff2d0(__int64, __int64, __int64, unsigned int,
-                                 unsigned int, int, float, float);
+__attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, __int64, __int64,
+                                               __int64, unsigned int,
+                                               unsigned int, int, float, float);
 char* game_util_Format(const char*, ...);
 extern _BYTE GameData_225d6e8[12];
 extern _UNKNOWN* GameData_212c730;
@@ -3066,6 +3067,8 @@ LABEL_74:
 
 void llvm_libcxx_21_libcxx_include___functional_1665330(__int64 a1, __int64* a2)
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v2;
   __int64 v3;
   __int64 v5;
@@ -3089,10 +3092,10 @@ void llvm_libcxx_21_libcxx_include___functional_1665330(__int64 a1, __int64* a2)
   v2 = *a2;
   v3 = *(_QWORD*)(a1 + 16);
   snd_Fade_Fade_10c830((__int64)v14_.v14, 0x0.0p+0f);
-  snd_play_ff2d0((__int64)"SE_SYS_Decide_Obelisk_Description",
-                 (__int64)"SE_SYS_Decide_Obelisk_Description",
-                 (__int64)v14_.v14, 0, 0x10001u, 0, 0x0.0p+0f,
-                 0x1.0000000000000p+0f);
+  snd_play_ff2d0(
+      (void*)x8_handle_, (__int64)"SE_SYS_Decide_Obelisk_Description",
+      (__int64)"SE_SYS_Decide_Obelisk_Description", (__int64)v14_.v14, 0,
+      0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f);
   snd_Fade_Destroy_Fade(v14_.v14);
   v5 = *(unsigned __int8*)(v3 + 83);
   if (v5 == 10) {

@@ -13,8 +13,9 @@ __int64 game_14a3920(__int64 result);
 __int64 nn_os_LockMutex(__int64);
 __int64 nn_os_UnlockMutex(__int64);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-__int64 snd_play_ff2d0(__int64, __int64, __int64, unsigned int, unsigned int,
-                       int, float, float);
+__attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, __int64, __int64,
+                                               __int64, unsigned int,
+                                               unsigned int, int, float, float);
 __int64 std___1___shared_weak_count___release_weak(__int64);
 __int64 std___1___shared_weak_count_lock(__int64);
 bool llvm_libcxx_21_libcxx_include___memory_d2d4e0(__int64 a1);
@@ -47,6 +48,8 @@ void memory_f433d0(__int64 a1);
 
 void memory_e20800(__int64 a1, __int64* a2)
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64* v4;
   __int64 v5;
   __int64 v6;
@@ -395,9 +398,9 @@ void memory_e20800(__int64 a1, __int64* a2)
   }
   snd_Fade_Fade_10c830((__int64)f_.v80, 0x0.0p+0f),
       v29 = COERCE_AS(__typeof__(v29), PSEUDO_REGISTER(__n128, "v0", "=w"));
-  snd_play_ff2d0((__int64)"VIB_Sin_180_100_FO", (__int64)"VIB_Sin_180_100_FO",
-                 (__int64)f_.v80, 0, 0x10001u, 0, 0x0.0p+0f,
-                 0x1.0000000000000p+0f),
+  snd_play_ff2d0((void*)x8_handle_, (__int64)"VIB_Sin_180_100_FO",
+                 (__int64)"VIB_Sin_180_100_FO", (__int64)f_.v80, 0, 0x10001u, 0,
+                 0x0.0p+0f, 0x1.0000000000000p+0f),
       v29 = COERCE_AS(__typeof__(v29), PSEUDO_REGISTER(__n128, "v0", "=w"));
   snd_Fade_Destroy_Fade(f_.v80),
       v29 = COERCE_AS(__typeof__(v29), PSEUDO_REGISTER(__n128, "v0", "=w"));

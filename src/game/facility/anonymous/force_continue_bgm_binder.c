@@ -46,8 +46,10 @@ __int64 GameRoutine_1488300(__int64, __int64*, unsigned __int8);
 __int64 memory_a19f00(__int64 result, __int64);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
 __int64 snd_fnd_WeakHandle_isValid_alt1(__int64*);
-__int64 snd_playAt_ff5f0(__int64, __int64, __int64, __int64, unsigned int,
-                         unsigned int, int, float, float);
+__attribute__((swiftcall)) void snd_playAt_ff5f0(PSEUDO_X8, __int64, __int64,
+                                                 __int64, __int64, unsigned int,
+                                                 unsigned int, int, float,
+                                                 float);
 __int64 std___1___shared_weak_count___release_weak(__int64);
 extern __int64* GameData_212d1e0[2];
 void snd_Fade_Fade_10c830(__int64, float);
@@ -348,7 +350,7 @@ ForceContinueBGMBinder_1488120(PSEUDO_X8 x8_, __int64 result, _QWORD* a2,
     LANES128(v14_.v14).n128_u64[0] =
         (unsigned __int64)(GameData_212d1e0[0] + 2);
     snd_Fade_Fade_10c830((__int64)&v16_.v16, 0x0.0p+0f);
-    snd_playAt_ff5f0(v9, v9, (__int64)&v14_.v14, (__int64)&v16_.v16, 0,
+    snd_playAt_ff5f0(x8_, v9, v9, (__int64)&v14_.v14, (__int64)&v16_.v16, 0,
                      0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f);
     snd_Fade_Destroy_Fade(&v16_.v16);
     if (v5 == 0) {

@@ -13,8 +13,9 @@ __int64 game_HashString(__int64 result);
 __int64 game_gmap_1319ce0(__int64 result);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
 __int64 snd_fnd_WeakHandle_isValid(__int64*);
-struct PseudoSret snd_play_ff2d0(__int64, __int64, __int64, unsigned int,
-                                 unsigned int, int, float, float);
+__attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, __int64, __int64,
+                                               __int64, unsigned int,
+                                               unsigned int, int, float, float);
 extern _UNKNOWN GameData_1adf775;
 extern _UNKNOWN GameData_1af6813;
 extern __int64* GameData_212d718;
@@ -202,6 +203,8 @@ LABEL_40:
 
 __int64 game_gmap_131a9b0(float32x4_t* a1, float32x4_t* a2)
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   float32x4_t v2;
   __int64 v5;
   int8x16_t v6;
@@ -520,10 +523,10 @@ __int64 game_gmap_131a9b0(float32x4_t* a1, float32x4_t* a2)
           v55 = &LANES128(a1[10]).n128_u8[11];
         LABEL_123:
           snd_Fade_Fade_10c830((__int64)&v59_.v59, 0x0.0p+0f);
-          snd_play_ff2d0((__int64)"SE_SYS_GMAP_CursorMove_Stop",
-                         (__int64)"SE_SYS_GMAP_CursorMove_Stop",
-                         (__int64)&v59_.v59, 0, 0x10001u, 0, 0x0.0p+0f,
-                         0x1.0000000000000p+0f);
+          snd_play_ff2d0(
+              (void*)x8_handle_, (__int64)"SE_SYS_GMAP_CursorMove_Stop",
+              (__int64)"SE_SYS_GMAP_CursorMove_Stop", (__int64)&v59_.v59, 0,
+              0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f);
           result = snd_Fade_Destroy_Fade(&v59_.v59);
           *v55 = 1;
           goto LABEL_124;

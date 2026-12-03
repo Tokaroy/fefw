@@ -11,8 +11,9 @@ _QWORD* ui_LayoutAccessor_Setup_155dda0(_QWORD*, _QWORD*);
 __int64 LayoutAccessor_155e830(__int64 result, char);
 __int64 LayoutAccessor_1562680(__int64 result, const char*, float);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-struct PseudoSret snd_play_ff2d0(__int64, __int64, __int64, unsigned int,
-                                 unsigned int, int, float, float);
+__attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, __int64, __int64,
+                                               __int64, unsigned int,
+                                               unsigned int, int, float, float);
 __int64 std___1___shared_weak_count___release_weak(__int64);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, const char*);
 float32x4_t GameRoutine_a6c440(float32x4_t*, __int128*, float32x4_t*);
@@ -31,6 +32,8 @@ __int64 game_gmap_anonymous_1542880(__int64 a1)
 {
 
 #pragma clang fp contract(off)
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v1;
   unsigned int* v3;
   unsigned __int64* v4;
@@ -330,7 +333,7 @@ LABEL_22:
       v15 = COERCE_AS(__typeof__(v15), PSEUDO_REGISTER(__n128, "v1", "=w")),
       v16 = COERCE_AS(__typeof__(v16), PSEUDO_REGISTER(__n128, "v2", "=w")),
       v17 = COERCE_AS(__typeof__(v17), PSEUDO_REGISTER(__n128, "v3", "=w"));
-  snd_play_ff2d0((__int64)"SE_SYS_GMAP_Telop_Battle",
+  snd_play_ff2d0((void*)x8_handle_, (__int64)"SE_SYS_GMAP_Telop_Battle",
                  (__int64)"SE_SYS_GMAP_Telop_Battle", (__int64)v29_.v29, 0,
                  0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f),
       v10 = COERCE_AS(__typeof__(v10), PSEUDO_REGISTER(__n128, "v0", "=w")),

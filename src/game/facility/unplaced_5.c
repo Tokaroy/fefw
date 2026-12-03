@@ -1076,8 +1076,10 @@ __attribute__((swiftcall)) void game_facility_19532e0(PSEUDO_X8 x8_, _QWORD* a1,
                                                       _QWORD* a2, float a4);
 __int64 GameRoutine_1a0b940(__int64, __int64, unsigned __int64);
 __int64 GameRoutine_1a0b950(__int64, __int64, unsigned __int64);
-__int64 snd_play_ff2d0_alt1(__int64, __int64, __int64, unsigned int,
-                            unsigned int, int, float, float);
+__attribute__((swiftcall)) void snd_play_ff2d0_alt1(PSEUDO_X8, __int64, __int64,
+                                                    __int64, unsigned int,
+                                                    unsigned int, int, float,
+                                                    float);
 
 __int64 game_facility_94af40()
 {
@@ -7992,6 +7994,8 @@ __int64 game_facility_16d7050(__int64 a1)
 
 __int64 game_facility_186ad20(_QWORD* a1, _WORD* a2)
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v3;
   __int64 v5;
   __int64 v6;
@@ -8304,8 +8308,9 @@ LABEL_97:
     v52 = "SE_SYS_Multiple_Select";
   }
   snd_Fade_Fade_10c830((__int64)v53, 0x0.0p+0f);
-  snd_play_ff2d0_alt1((__int64)v52, (__int64)v52, (__int64)v53, 0, 0x10001u, 0,
-                      0x0.0p+0f, 0x1.0000000000000p+0f);
+  snd_play_ff2d0_alt1((void*)x8_handle_, (__int64)v52, (__int64)v52,
+                      (__int64)v53, 0, 0x10001u, 0, 0x0.0p+0f,
+                      0x1.0000000000000p+0f);
   snd_Fade_Destroy_Fade(v53);
   GameRoutine_1872af0(v6, (*(_BYTE*)(v6 + 88) & 1) == 0);
   return 0;

@@ -298,9 +298,10 @@ __int64 game_map_BattleTarget_EachTrick(__int64, __int64);
 __int64 memcpy(__int64, __int64, unsigned __int64);
 __int64 memset(__int64, int, unsigned __int64);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-struct PseudoSret snd_playAt_ff4e0(__int64, __int64, __int64, unsigned int,
-                                   unsigned int, int, float, float, float,
-                                   float, float);
+__attribute__((swiftcall)) void snd_playAt_ff4e0(PSEUDO_X8, __int64, __int64,
+                                                 __int64, unsigned int,
+                                                 unsigned int, int, float,
+                                                 float, float, float, float);
 __int64 std___1___next_prime(unsigned __int64);
 extern __int64 (*game_GameRestartData_vtable[])();
 extern __int64 (*game_Stream_vtable[])();
@@ -373,6 +374,8 @@ _BYTE* GameHr_7aa770(_BYTE* result, __int128* a2)
 {
 
 #pragma clang fp contract(off)
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v2;
   __int64 v3;
   __int64 v4;
@@ -401,9 +404,9 @@ _BYTE* GameHr_7aa770(_BYTE* result, __int128* a2)
       LODWORD(v9) = HIDWORD(*(_QWORD*)a2);
       LODWORD(v10) = *((_QWORD*)a2 + 1);
       snd_Fade_Fade_10c830((__int64)v12, 0x0.0p+0f);
-      snd_playAt_ff4e0((__int64)&GameData_1a9f09e, v8, (__int64)v12, 0,
-                       0x10001u, 0, *(float*)&v11, v9, v10, 0x0.0p+0f,
-                       0x1.0000000000000p+0f);
+      snd_playAt_ff4e0((void*)x8_handle_, (__int64)&GameData_1a9f09e, v8,
+                       (__int64)v12, 0, 0x10001u, 0, *(float*)&v11, v9, v10,
+                       0x0.0p+0f, 0x1.0000000000000p+0f);
       return (_BYTE*)snd_Fade_Destroy_Fade(v12);
     }
   }
@@ -412,6 +415,8 @@ _BYTE* GameHr_7aa770(_BYTE* result, __int128* a2)
 
 void GameHr_7aa840(_BYTE* a1, __int64 a2)
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   int v2;
   float v4;
   __int128 v5;
@@ -454,9 +459,9 @@ void GameHr_7aa840(_BYTE* a1, __int64 a2)
            (v8 & v7) != 0)) {
         v9 = v6;
         snd_Fade_Fade_10c830((__int64)v12, 0x0.0p+0f);
-        snd_playAt_ff4e0((__int64)&GameData_1a9f09e, (__int64)a1, (__int64)v12,
-                         0, 0x10001u, 0, v11, v9, v10, 0x0.0p+0f,
-                         0x1.0000000000000p+0f);
+        snd_playAt_ff4e0((void*)x8_handle_, (__int64)&GameData_1a9f09e,
+                         (__int64)a1, (__int64)v12, 0, 0x10001u, 0, v11, v9,
+                         v10, 0x0.0p+0f, 0x1.0000000000000p+0f);
         snd_Fade_Destroy_Fade(v12);
       }
     }
@@ -465,6 +470,8 @@ void GameHr_7aa840(_BYTE* a1, __int64 a2)
 
 __int64 GameHr_7aac70(__int64 a1, int a2)
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   unsigned int v2;
   int v3;
   int v4;
@@ -537,7 +544,7 @@ __int64 GameHr_7aac70(__int64 a1, int a2)
                : (v15 = 3),
            (v15 & v14) != 0)) {
         snd_Fade_Fade_10c830((__int64)v19, 0x0.0p+0f);
-        snd_playAt_ff4e0((__int64)&GameData_1a9f09e,
+        snd_playAt_ff4e0((void*)x8_handle_, (__int64)&GameData_1a9f09e,
                          (__int64)"SE_ACT_LD_HP_Consume", (__int64)v19, 0,
                          0x10001u, 0, v18, v13, v17, 0x0.0p+0f,
                          0x1.0000000000000p+0f);

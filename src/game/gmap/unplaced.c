@@ -584,8 +584,10 @@ void game_gmap_151fdd0(__int64 a1, __int64 a2, char a3);
 __int64 game_gmap_1520240(__int64 a1, __int64 a2, char a3);
 __int64 Impl_13261c0_alt2(__int64);
 __int64 snd_Fade_Destroy_Fade_alt2(_QWORD*);
-struct PseudoSret snd_play_ff2d0_alt2(__int64, __int64, __int64, unsigned int,
-                                      unsigned int, int, float, float);
+__attribute__((swiftcall)) void snd_play_ff2d0_alt2(PSEUDO_X8, __int64, __int64,
+                                                    __int64, unsigned int,
+                                                    unsigned int, int, float,
+                                                    float);
 void snd_Fade_Fade_10c830_alt3(__int64, float);
 unsigned int* game_gmap_SpotMgr_GetCurrentSpot_alt3();
 
@@ -949,6 +951,8 @@ __int64 game_gmap_1319ce0(__int64 result)
 {
 
 #pragma clang fp contract(off)
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v1;
   __int64 v2;
   __int64 v3;
@@ -1058,8 +1062,9 @@ LABEL_13:
         snd_Fade_Fade_10c830_alt3((__int64)v19, 0x0.0p+0f);
         v17 = "SE_SYS_GMAP_CursorGrip_H";
       }
-      snd_play_ff2d0_alt2((__int64)v17, (__int64)v17, (__int64)v19, 0, 0x10001u,
-                          0, 0x0.0p+0f, 0x1.0000000000000p+0f);
+      snd_play_ff2d0_alt2((void*)x8_handle_, (__int64)v17, (__int64)v17,
+                          (__int64)v19, 0, 0x10001u, 0, 0x0.0p+0f,
+                          0x1.0000000000000p+0f);
       snd_Fade_Destroy_Fade_alt2(v19);
       result = v16;
     }

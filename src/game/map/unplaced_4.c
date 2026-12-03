@@ -74,9 +74,10 @@ __int64 game_map_f54910(__int64);
 __int64 memmove(__int64, __int64, unsigned __int64);
 __int64 memset(__int64, int, unsigned __int64);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-struct PseudoSret snd_playAt_ff4e0(__int64, __int64, __int64, unsigned int,
-                                   unsigned int, int, float, float, float,
-                                   float, float);
+__attribute__((swiftcall)) void snd_playAt_ff4e0(PSEUDO_X8, __int64, __int64,
+                                                 __int64, unsigned int,
+                                                 unsigned int, int, float,
+                                                 float, float, float, float);
 __int64 std___1___shared_weak_count___release_weak(__int64);
 __int64 std___1___shared_weak_count_lock(__int64);
 __int64 ui_LayoutAccessor_FindPane(__int64*, __int64);
@@ -2241,6 +2242,8 @@ void game_map_7aa980(_BYTE* a1, __int64 a2)
 {
 
 #pragma clang fp contract(off)
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   int v4;
   int v5;
   __int64 v6;
@@ -2259,9 +2262,10 @@ void game_map_7aa980(_BYTE* a1, __int64 a2)
       v7 = LANES128(v8).n128_f32[0];
       v6 = *(__int64*)((char*)LANES128(v8).n128_i64 + 4);
       snd_Fade_Fade_10c830((__int64)v9, 0x0.0p+0f);
-      snd_playAt_ff4e0((__int64)&GameData_1a9f09e, (__int64)a1, (__int64)v9, 0,
-                       0x10001u, 0, v7, *(float*)&v6, *((float*)&v6 + 1),
-                       0x0.0p+0f, 0x1.0000000000000p+0f);
+      snd_playAt_ff4e0((void*)x8_handle_, (__int64)&GameData_1a9f09e,
+                       (__int64)a1, (__int64)v9, 0, 0x10001u, 0, v7,
+                       *(float*)&v6, *((float*)&v6 + 1), 0x0.0p+0f,
+                       0x1.0000000000000p+0f);
       snd_Fade_Destroy_Fade(v9);
     }
   }
@@ -2271,6 +2275,8 @@ void game_map_7b0700(__int64 a1)
 {
 
 #pragma clang fp contract(off)
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v1;
   __int64 v3;
   __int64 v4;
@@ -2473,9 +2479,10 @@ void game_map_7b0700(__int64 a1)
             v7 = COERCE_AS(__typeof__(v7), PSEUDO_REGISTER(__n128, "v0", "=w")),
             v78 =
                 COERCE_AS(__typeof__(v78), PSEUDO_REGISTER(__n128, "v0", "=w"));
-        snd_playAt_ff4e0((__int64)&GameData_1a9f09e, (__int64)"SE_ACT_LD_Miss",
-                         (__int64)&v96_.v96, 0, 0x10001u, 0, v93, *(float*)&v30,
-                         *((float*)&v30 + 1), 0x0.0p+0f, 0x1.0000000000000p+0f),
+        snd_playAt_ff4e0((void*)x8_handle_, (__int64)&GameData_1a9f09e,
+                         (__int64)"SE_ACT_LD_Miss", (__int64)&v96_.v96, 0,
+                         0x10001u, 0, v93, *(float*)&v30, *((float*)&v30 + 1),
+                         0x0.0p+0f, 0x1.0000000000000p+0f),
             v52 =
                 COERCE_AS(__typeof__(v52), PSEUDO_REGISTER(__n128, "v0", "=w")),
             v7 = COERCE_AS(__typeof__(v7), PSEUDO_REGISTER(__n128, "v0", "=w")),

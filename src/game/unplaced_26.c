@@ -117,8 +117,10 @@ __int64 memmove(__int64, __int64, unsigned __int64);
 __int64 memset(__int64, int, unsigned __int64);
 __int64 nn_os_SleepThread(_QWORD);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-struct PseudoSret snd_playAt_ff5f0(__int64, __int64, __int64, float, float,
-                                   __int64, unsigned int, unsigned int, int);
+__attribute__((swiftcall)) void snd_playAt_ff5f0(PSEUDO_X8, __int64, __int64,
+                                                 __int64, float, float, __int64,
+                                                 unsigned int, unsigned int,
+                                                 int);
 __int64 std___1___next_prime(unsigned __int64);
 __int64 std___1___shared_weak_count___release_weak(__int64);
 __int64 std___1___shared_weak_count_lock(__int64);
@@ -13091,6 +13093,8 @@ LABEL_22:
 
 __int64 game_18c2620(__int64 a1)
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v2;
   __int64 v3;
   __int64 v5;
@@ -13161,7 +13165,7 @@ LABEL_21:
     v9_.v11 = DWORD2(v7);
     v9_.v9 = GameData_212d1e0[0] + 2;
     snd_Fade_Fade_10c830((__int64)&v12_.v12, 0x0.0p+0f);
-    snd_playAt_ff5f0((__int64)"SE_SYS_BrazeGauge_Resist",
+    snd_playAt_ff5f0((void*)x8_handle_, (__int64)"SE_SYS_BrazeGauge_Resist",
                      (__int64)"SE_SYS_BrazeGauge_Resist", (__int64)&v9_.v9,
                      0x0.0p+0f, 0x1.0000000000000p+0f, (__int64)&v12_.v12, 0,
                      0x10001u, 0);

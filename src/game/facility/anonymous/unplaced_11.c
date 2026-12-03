@@ -41,9 +41,9 @@ __int64 snd_Fade_Destroy_Fade(_QWORD*);
 __attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, __int64, __int64,
                                                __int64, unsigned int,
                                                unsigned int, int, float, float);
-struct PseudoSret snd_play_ff2d0_alt1(__int64, __int64, __int64, unsigned int,
-                                      unsigned int, int, float,
-                                      float) __asm__("snd_play_ff2d0");
+__attribute__((swiftcall)) void
+snd_play_ff2d0_alt1(PSEUDO_X8, __int64, __int64, __int64, unsigned int,
+                    unsigned int, int, float, float) __asm__("snd_play_ff2d0");
 __int64 std___1___shared_weak_count___release_weak(__int64);
 __int64 std___1___shared_weak_count_lock(__int64);
 __int64 strstr(const char*, const char*);
@@ -1057,6 +1057,8 @@ void game_facility_anonymous_15efe00(__int64 a1)
 
 __int64 game_facility_anonymous_1722440(_QWORD* a1)
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v2;
   __int64 v3;
   __int64 v4;
@@ -1214,9 +1216,9 @@ __int64 game_facility_anonymous_1722440(_QWORD* a1)
     }
   }
   snd_Fade_Fade_10c830((__int64)&v25_.v25, 0x0.0p+0f);
-  snd_play_ff2d0_alt1((__int64)"SE_SYS_Decide_M", (__int64)"SE_SYS_Decide_M",
-                      (__int64)&v25_.v25, 0, 0x10001u, 0, 0x0.0p+0f,
-                      0x1.0000000000000p+0f);
+  snd_play_ff2d0_alt1((void*)x8_handle_, (__int64)"SE_SYS_Decide_M",
+                      (__int64)"SE_SYS_Decide_M", (__int64)&v25_.v25, 0,
+                      0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f);
   snd_Fade_Destroy_Fade(&v25_.v25);
   return 9;
 }

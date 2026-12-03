@@ -2,13 +2,17 @@
 
 #pragma GCC visibility push(hidden)
 
+struct PseudoSret {
+  _QWORD words[3];
+};
 _QWORD* GameRoutine_654050(_QWORD* result, _QWORD*);
 __int64 ProcInst_657850(__int64, __int64, const char*, char, __int64);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 __int64 game_menu_16dcd30(__int64, __int64, _QWORD*, __int64);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-__int64 snd_play_ff2d0(__int64, __int64, __int64, unsigned int, unsigned int,
-                       int, float, float);
+__attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, __int64, __int64,
+                                               __int64, unsigned int,
+                                               unsigned int, int, float, float);
 __int64 std___1___shared_weak_count___release_weak(__int64);
 extern _UNKNOWN* GameData_212c730;
 extern __int64 (*GameData_20d0d60[])();
@@ -35,6 +39,8 @@ __int64 game_menu_anonymous_17a5a00(__int64 a1, char a2, int a3)
 {
 
 #pragma clang fp contract(off)
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v6;
   char v7;
   __int64 v8;
@@ -53,16 +59,18 @@ __int64 game_menu_anonymous_17a5a00(__int64 a1, char a2, int a3)
     _QWORD v21[4];
     _QWORD* v22;
   } v21_;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 (**v23)();
     __int64 v24;
     char gap64_[16];
     __int64 (***v25)();
+    char gap40_[160];
   } v23_;
 
   if ((a2 & 1) == 0) {
     snd_Fade_Fade_10c830((__int64)&v23_.v23, 0x0.0p+0f);
-    snd_play_ff2d0((__int64)"SE_SYS_MouseMenu_Open",
+    snd_play_ff2d0((void*)x8_handle_, (__int64)"SE_SYS_MouseMenu_Open",
                    (__int64)"SE_SYS_MouseMenu_Open", (__int64)&v23_.v23, 0,
                    0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f);
     snd_Fade_Destroy_Fade(&v23_.v23);

@@ -34,8 +34,9 @@ __int64 game_11912b0(__int64, const char**, const char*, __int64);
 __int64 game_menu_BasicMenu_Unknown16de4d0(__int64);
 __int64 game_menu_BasicMenu_Unknown96(__int64 result);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-struct PseudoSret snd_play_ff2d0(__int64, __int64, __int64, unsigned int,
-                                 unsigned int, int, float, float);
+__attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, __int64, __int64,
+                                               __int64, unsigned int,
+                                               unsigned int, int, float, float);
 char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* game_util_Format(const char*, ...);
 double snd_Fade_Fade_10c830(__int64, float);
@@ -214,6 +215,8 @@ LABEL_23:
 
 __int64 game_facility_16643a0(__int64 a1)
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   int v2;
   __int64 v3;
   int v4;
@@ -252,9 +255,9 @@ __int64 game_facility_16643a0(__int64 a1)
   } f_;
 
   snd_Fade_Fade_10c830((__int64)f_.v22, 0x0.0p+0f);
-  snd_play_ff2d0((__int64)"SE_SYS_Decide_L", (__int64)"SE_SYS_Decide_L",
-                 (__int64)f_.v22, 0, 0x10001u, 0, 0x0.0p+0f,
-                 0x1.0000000000000p+0f);
+  snd_play_ff2d0((void*)x8_handle_, (__int64)"SE_SYS_Decide_L",
+                 (__int64)"SE_SYS_Decide_L", (__int64)f_.v22, 0, 0x10001u, 0,
+                 0x0.0p+0f, 0x1.0000000000000p+0f);
   snd_Fade_Destroy_Fade(f_.v22);
   v2 = *(_DWORD*)(a1 + 92);
   v3 = *(_QWORD*)(a1 + 8);

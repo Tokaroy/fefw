@@ -64,8 +64,9 @@ __int64 game_GameVariableTable_Find(_QWORD*, unsigned __int64*);
 __int64 game_IsVibrationEnabled(_BYTE*);
 __int64 game_ProcInst_Register(__int64);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-struct PseudoSret snd_play_ff2d0(__int64, __int64, __int64, unsigned int,
-                                 unsigned int, int, float, float);
+__attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, __int64, __int64,
+                                               __int64, unsigned int,
+                                               unsigned int, int, float, float);
 extern _UNKNOWN* GameData_21319e0;
 extern __int64 (*GameData_205a598[])();
 extern __int64 (*GameData_205a618[])();
@@ -94,6 +95,8 @@ __int64 game_menu_178e950(__int64 a1, __int64 a2);
 
 __int64 game_menu_15cf5a0(__int64 a1)
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v1;
   __int64 v2;
   unsigned __int16* v4;
@@ -739,9 +742,9 @@ LABEL_19:
     return 9;
   }
   snd_Fade_Fade_10c830((__int64)v143_.v143, 0x0.0p+0f);
-  snd_play_ff2d0((__int64)"SE_SYS_Decide_M", (__int64)"SE_SYS_Decide_M",
-                 (__int64)v143_.v143, 0, 0x10001u, 0, 0x0.0p+0f,
-                 0x1.0000000000000p+0f);
+  snd_play_ff2d0((void*)x8_handle_, (__int64)"SE_SYS_Decide_M",
+                 (__int64)"SE_SYS_Decide_M", (__int64)v143_.v143, 0, 0x10001u,
+                 0, 0x0.0p+0f, 0x1.0000000000000p+0f);
   snd_Fade_Destroy_Fade(v143_.v143);
   v38 = *(_QWORD*)(a1 + 104);
   v39 = false;

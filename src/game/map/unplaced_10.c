@@ -87,11 +87,12 @@ __int64 game_map_PrimitiveDrawStack_EachDrawElementsMultiThread(_QWORD*,
                                                                 __int64);
 __int64 nn_os_ClearLightEvent(__int64);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-struct PseudoSret snd_play_ff2d0(__int64, __int64, float, float, __int64,
-                                 unsigned int, unsigned int, int);
-struct PseudoSret snd_play_ff2d0_alt1(__int64, __int64, __int64, unsigned int,
-                                      unsigned int, int, float,
-                                      float) __asm__("snd_play_ff2d0");
+__attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, __int64, __int64,
+                                               float, float, __int64,
+                                               unsigned int, unsigned int, int);
+__attribute__((swiftcall)) void
+snd_play_ff2d0_alt1(PSEUDO_X8, __int64, __int64, __int64, unsigned int,
+                    unsigned int, int, float, float) __asm__("snd_play_ff2d0");
 __int64 std___1___shared_weak_count___release_weak(__int64);
 __int64 std___1___shared_weak_count_lock(__int64);
 __int64 ui_1572370(__int64*, char);
@@ -2670,6 +2671,8 @@ _QWORD* game_map_7bfd40(__int64 a1, char a2, float a3)
 {
 
 #pragma clang fp contract(off)
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64* v3;
   float v6;
   float v7;
@@ -2743,9 +2746,9 @@ LABEL_11:
     snd_Fade_Fade_10c830((__int64)v18, 0x0.0p+0f),
         v14 = COERCE_AS(__typeof__(v14),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    snd_play_ff2d0((__int64)"SE_SYS_Camera_Turn", (__int64)"SE_SYS_Camera_Turn",
-                   0x0.0p+0f, 0x1.0000000000000p+0f, (__int64)v18, 0, 0x10001u,
-                   0),
+    snd_play_ff2d0((void*)x8_handle_, (__int64)"SE_SYS_Camera_Turn",
+                   (__int64)"SE_SYS_Camera_Turn", 0x0.0p+0f,
+                   0x1.0000000000000p+0f, (__int64)v18, 0, 0x10001u, 0),
         v14 = COERCE_AS(__typeof__(v14),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     snd_Fade_Destroy_Fade(v18),
@@ -6117,6 +6120,8 @@ __int64 game_map_17cece0(__int64 a1, __int64 a2, char a3, char a4, __int64 a5)
 {
 
 #pragma clang fp contract(off)
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   char* v7;
   const char* v8;
   char* v9;
@@ -6324,7 +6329,7 @@ LABEL_24:
   }
   game_156c240(&v40_.v40);
   snd_Fade_Fade_10c830((__int64)&v40_.v40, 0x0.0p+0f);
-  snd_play_ff2d0_alt1((__int64)"SE_SYS_Telop_SkillActive",
+  snd_play_ff2d0_alt1((void*)x8_handle_, (__int64)"SE_SYS_Telop_SkillActive",
                       (__int64)"SE_SYS_Telop_SkillActive", (__int64)&v40_.v40,
                       0, 0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f);
   snd_Fade_Destroy_Fade(&v40_.v40);

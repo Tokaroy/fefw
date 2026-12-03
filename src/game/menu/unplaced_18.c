@@ -24,8 +24,9 @@ __int64 game_anonymous_RuntimeTalk_GetCondition(__int64);
 __int64 game_menu_1789b80(__int64*);
 __int64 game_menu_Dialog__CreateBind_game_menu_Dialog(__int64, __int64);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-__int64 snd_play_ff2d0(__int64, __int64, __int64, unsigned int, unsigned int,
-                       int, float, float);
+__attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, __int64, __int64,
+                                               __int64, unsigned int,
+                                               unsigned int, int, float, float);
 bool GameRoutine_1789b00(__int64*);
 char* game_util_Format(const char*, ...);
 double snd_Fade_Fade_10c830(__int64, float);
@@ -719,6 +720,8 @@ void game_menu_17a6290()
 
 __int64 game_menu_184c900(__int64 a1)
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v1;
   __int64* v3;
   __int64 v4;
@@ -797,9 +800,9 @@ __int64 game_menu_184c900(__int64 a1)
                *((_BYTE*)v17 + 64) == 4 ||
                (f_.v29 = v17, !GameRoutine_1789b00((__int64*)&f_.v29)))) {
         snd_Fade_Fade_10c830((__int64)&f_.v29, 0x0.0p+0f);
-        snd_play_ff2d0((__int64)"SE_SYS_NG", (__int64)"SE_SYS_NG",
-                       (__int64)&f_.v29, 0, 0x10001u, 0, 0x0.0p+0f,
-                       0x1.0000000000000p+0f);
+        snd_play_ff2d0((void*)x8_handle_, (__int64)"SE_SYS_NG",
+                       (__int64)"SE_SYS_NG", (__int64)&f_.v29, 0, 0x10001u, 0,
+                       0x0.0p+0f, 0x1.0000000000000p+0f);
         snd_Fade_Destroy_Fade(&f_.v29);
       }
     }

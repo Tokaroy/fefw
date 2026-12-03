@@ -2,6 +2,10 @@
 
 #pragma GCC visibility push(hidden)
 
+struct PseudoSret {
+  _QWORD words[3];
+};
+
 _QWORD* GameRoutine_64df20(_QWORD*, __int64, unsigned __int64);
 __attribute__((swiftcall)) void game_facility_140cba0(PSEUDO_X8, __int64,
                                                       float32x4_t*);
@@ -27,8 +31,9 @@ __int64 GameRoutine_1a0b940(__int64, __int64, unsigned __int64);
 __int64 LayoutAccessor_155ea30(__int64*);
 __int64 Message_16f9b50(__int64, __int64*, __int64*);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-__int64 snd_play_ff2d0(__int64, __int64, __int64, unsigned int, unsigned int,
-                       int, float, float);
+__attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, __int64, __int64,
+                                               __int64, unsigned int,
+                                               unsigned int, int, float, float);
 extern _BYTE GameData_225d6e8[12];
 extern __int64 fw_memory_g_heap_manager;
 extern __int64 game_gameui_Footer_instance_;
@@ -328,6 +333,8 @@ LABEL_58:
 
 __int64 game_facility_1662370(__int64 a1)
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v2;
   char* v3;
   __int64 result;
@@ -340,9 +347,11 @@ __int64 game_facility_1662370(__int64 a1)
   __int64 v11;
   __int64 v12;
   __int64 v13;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     _QWORD v14[2];
     char* v15;
+    char gap24_[176];
   } v14_;
   __int64 v16[2];
   __int64 v17[2];
@@ -352,10 +361,10 @@ __int64 game_facility_1662370(__int64 a1)
        1) != 0) {
     GameData_225d6e8[*(unsigned __int8*)(a1 + 1064)] = 1;
     snd_Fade_Fade_10c830((__int64)v14_.v14, 0x0.0p+0f);
-    snd_play_ff2d0((__int64)"SE_SYS_Decide_Obelisk_Description",
-                   (__int64)"SE_SYS_Decide_Obelisk_Description",
-                   (__int64)v14_.v14, 0, 0x10001u, 0, 0x0.0p+0f,
-                   0x1.0000000000000p+0f);
+    snd_play_ff2d0(
+        (void*)x8_handle_, (__int64)"SE_SYS_Decide_Obelisk_Description",
+        (__int64)"SE_SYS_Decide_Obelisk_Description", (__int64)v14_.v14, 0,
+        0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f);
     snd_Fade_Destroy_Fade(v14_.v14);
     v2 = *(unsigned __int8*)(a1 + 1064);
     if (v2 == 10) {

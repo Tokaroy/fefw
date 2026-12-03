@@ -25,8 +25,9 @@ __int64 game_HashString(__int64 result);
 __int64 game_VariableManager_SetFlag(__int64 result, int);
 __int64 nn_os_ClearLightEvent(_QWORD);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-struct PseudoSret snd_play_ff2d0(__int64, __int64, __int64, unsigned int,
-                                 unsigned int, int, float, float);
+__attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, __int64, __int64,
+                                               __int64, unsigned int,
+                                               unsigned int, int, float, float);
 __int64 std___1___shared_weak_count_lock(_QWORD);
 __n128 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 __n128 std___1___shared_weak_count___release_weak(_QWORD);
@@ -57,6 +58,8 @@ void game_hub_f60f80(__int64 a1);
 
 void game_hub_f60f80(__int64 a1)
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v2;
   long double v3;
   __int64* v4;
@@ -384,8 +387,8 @@ LABEL_28:
     *(_QWORD*)(v39 + 16) = v44;
     snd_Fade_Fade_10c830((__int64)&v103_.v103, 0x0.0p+0f),
         v3 = COERCE_AS(__typeof__(v3), PSEUDO_REGISTER(__n128, "v0", "=w"));
-    snd_play_ff2d0(v40, v40, (__int64)&v103_.v103, 0, 0x10001u, 0, 0x0.0p+0f,
-                   0x1.0000000000000p+0f),
+    snd_play_ff2d0((void*)x8_handle_, v40, v40, (__int64)&v103_.v103, 0,
+                   0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f),
         v3 = COERCE_AS(__typeof__(v3), PSEUDO_REGISTER(__n128, "v0", "=w"));
     snd_Fade_Destroy_Fade(&v103_.v103),
         v3 = COERCE_AS(__typeof__(v3), PSEUDO_REGISTER(__n128, "v0", "=w"));

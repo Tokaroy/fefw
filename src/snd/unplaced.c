@@ -375,8 +375,10 @@ __int64 snd_getUnknown10();
 
 __int64 snd_getUnknown38();
 
-struct PseudoSret snd_playDirect_ff6f0(__int64, __int64, __int64, unsigned int,
-                                       unsigned int, int, float, float);
+__attribute__((swiftcall)) void snd_playDirect_ff6f0(PSEUDO_X8, __int64,
+                                                     __int64, __int64,
+                                                     unsigned int, unsigned int,
+                                                     int, float, float);
 
 __int64 snd_play_ff2d0(__int64, __int64, __int64, unsigned int, unsigned int,
                        int, float, float);
@@ -9860,6 +9862,8 @@ __int64 snd_a312c0(__int64 result, _BYTE* a2, __int64 a3)
 {
 
 #pragma clang fp contract(off)
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v4;
   __int64 v6[2];
   _QWORD v7[25];
@@ -9868,8 +9872,9 @@ __int64 snd_a312c0(__int64 result, _BYTE* a2, __int64 a3)
     v4 = result;
     if (strstr(a2, "FF_") != 0) {
       snd_Fade_Fade_10c830((__int64)v7, 0x0.0p+0f);
-      snd_playDirect_ff6f0((__int64)"MovieBGM", (__int64)a2, (__int64)v7, 0,
-                           0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f);
+      snd_playDirect_ff6f0((void*)x8_handle_, (__int64)"MovieBGM", (__int64)a2,
+                           (__int64)v7, 0, 0x10001u, 0, 0x0.0p+0f,
+                           0x1.0000000000000p+0f);
     }
     else {
       (*(void (**)(_QWORD, _BYTE*, __int64, _QWORD, double, float))(

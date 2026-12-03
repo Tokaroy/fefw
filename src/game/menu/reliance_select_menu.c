@@ -222,8 +222,10 @@ __int64 game_VariableManager_SetFlag_alt2(__int64 result, int);
 __int64 game_anonymous_RuntimeTalk_GetCondition_alt2(__int64);
 __int64 game_menu_BasicMenu_Unknown16dd9a0_alt2(__int64 result);
 __int64 snd_Fade_Destroy_Fade_alt2(_QWORD*);
-__int64 snd_play_ff2d0_alt2(__int64, __int64, __int64, unsigned int,
-                            unsigned int, int, float, float);
+__attribute__((swiftcall)) void snd_play_ff2d0_alt2(PSEUDO_X8, __int64, __int64,
+                                                    __int64, unsigned int,
+                                                    unsigned int, int, float,
+                                                    float);
 void GameRoutine_184d360_alt4(__int64*, __int64*);
 void RelianceSelectMenu_1852b80_alt2(__int64*, __int64, __int64);
 void nn_mem_StandardAllocator_Free_alt3(__int64, __int64);
@@ -1118,6 +1120,8 @@ __int64 RelianceSelectMenu_Unknown112(__int64 a1)
 {
 
 #pragma clang fp contract(on)
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
 
   int v2;
   __int64 result;
@@ -1252,10 +1256,10 @@ __int64 RelianceSelectMenu_Unknown112(__int64 a1)
       GameRoutine_16e8d70_alt1((__int64*)(a1 + 1056));
       RelianceSelectMenu_Unknown88(a1);
       snd_Fade_Fade_10c830_alt2((__int64)f_.v33, 0x0.0p+0f);
-      snd_play_ff2d0_alt2((__int64)"SE_SYS_RelianceTalk_MarkRead",
-                          (__int64)"SE_SYS_RelianceTalk_MarkRead",
-                          (__int64)f_.v33, 0, 0x10001u, 0, 0x0.0p+0f,
-                          0x1.0000000000000p+0f);
+      snd_play_ff2d0_alt2(
+          (void*)x8_handle_, (__int64)"SE_SYS_RelianceTalk_MarkRead",
+          (__int64)"SE_SYS_RelianceTalk_MarkRead", (__int64)f_.v33, 0, 0x10001u,
+          0, 0x0.0p+0f, 0x1.0000000000000p+0f);
       snd_Fade_Destroy_Fade_alt2(f_.v33);
       if (v20 != nullptr) {
         v26 = 128;

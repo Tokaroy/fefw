@@ -313,9 +313,10 @@ __int64 Unit_6cd120(__int64, char, _DWORD*);
 __int64 nn_os_LockMutex(__int64);
 __int64 nn_os_UnlockMutex(__int64);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-struct PseudoSret snd_playAt_ff4e0(__int64, __int64, __int64, unsigned int,
-                                   unsigned int, int, float, float, float,
-                                   float, float);
+__attribute__((swiftcall)) void snd_playAt_ff4e0(PSEUDO_X8, __int64, __int64,
+                                                 __int64, unsigned int,
+                                                 unsigned int, int, float,
+                                                 float, float, float, float);
 extern _UNKNOWN* GameData_212ceb8;
 extern _UNKNOWN game_g_random_mutex;
 extern __int64* GameData_212cec0;
@@ -991,14 +992,17 @@ void game_map_anonymous_ProcMapSeqBattle_BlowMove(__int64 a1)
   __int64 v9;
   __int64 v10;
   __int64 v11;
+  __int64* v17;
   struct {
-    __int64 v12[4];
-    __int64* v13;
-    char gap40_[16];
     __int64 v14;
     __int64 v15;
     __int64 v16;
-  } f_;
+  } g_;
+  // The original keeps the callable 16 byte aligned below the vector.
+  struct {
+    __int64 v12[4];
+    __int64* v13;
+  } f_ __attribute__((aligned(16)));
 
   v9 = COERCE_AS(__typeof__(v9),
                  PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -1024,11 +1028,11 @@ void game_map_anonymous_ProcMapSeqBattle_BlowMove(__int64 a1)
   v4 = *(_QWORD*)(a1 + 168);
   v5 = *v3;
   v6 = v3[1];
-  f_.v15 = 0;
-  f_.v16 = 0;
-  f_.v14 = 0;
+  g_.v15 = 0;
+  g_.v16 = 0;
+  g_.v14 = 0;
   f_.v12[0] = (__int64)GameData_1f995c8;
-  f_.v12[1] = (__int64)&f_.v14;
+  f_.v12[1] = (__int64)&g_.v14;
   f_.v13 = f_.v12;
   if (*(int*)(v4 + 12356) < 1) {
     game_map_anonymous_ProcMapSeqBattle_BlowMove_closure_Invoke(f_.v12,
@@ -1052,33 +1056,35 @@ void game_map_anonymous_ProcMapSeqBattle_BlowMove(__int64 a1)
       v7 += 12;
     } while (v8 < *(int*)(v4 + 12356));
   }
-  if (f_.v13 == f_.v12) {
+  // The original reloads the callable, the closure may have moved it.
+  v17 = *(__int64* volatile*)&f_.v13;
+  if (v17 == f_.v12) {
     v10 = 32;
   }
   else {
-    if (f_.v13 == nullptr) {
+    if (v17 == nullptr) {
       goto LABEL_17;
     }
     v10 = 40;
   }
-  (*(void (**)(__int64*, __int64))(*f_.v13 + v10))(f_.v13, v9),
+  (*(void (**)(__int64*, __int64))(*v17 + v10))(v17, v9),
       v9 = COERCE_AS(__typeof__(v9),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
 LABEL_17:
-  GameHr_90e760(&f_.v14, v5, v6, v2),
+  GameHr_90e760(&g_.v14, v5, v6, v2),
       v9 = COERCE_AS(__typeof__(v9),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  game_90edc0((__int64)&f_.v14),
+  game_90edc0((__int64)&g_.v14),
       v9 = COERCE_AS(__typeof__(v9),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  if (f_.v14 != 0) {
-    f_.v15 = f_.v14;
+  if (g_.v14 != 0) {
+    g_.v15 = g_.v14;
     v11 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v11 = 56;
     }
     nn_mem_StandardAllocator_Free_alt1(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v11, f_.v14),
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v11, g_.v14),
         v9 = COERCE_AS(__typeof__(v9),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   }
@@ -1689,6 +1695,8 @@ void ProcMapSeqBattle_7b6e80(__int64 a1, __int64 a2, unsigned int a3,
 {
 
 #pragma clang fp contract(off)
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   int v8;
   int v9;
   int v10;
@@ -1716,7 +1724,7 @@ void ProcMapSeqBattle_7b6e80(__int64 a1, __int64 a2, unsigned int a3,
         v13 = LANES128(v14).n128_f32[0];
         v12 = *(__int64*)((char*)LANES128(v14).n128_i64 + 4);
         snd_Fade_Fade_10c830((__int64)v15, 0x0.0p+0f);
-        snd_playAt_ff4e0((__int64)&GameData_1a9f09e,
+        snd_playAt_ff4e0((void*)x8_handle_, (__int64)&GameData_1a9f09e,
                          (__int64)"SE_ACT_LD_Hit_Recovery_Common", (__int64)v15,
                          0, 0x10001u, 0, v13, *(float*)&v12,
                          *((float*)&v12 + 1), 0x0.0p+0f, 0x1.0000000000000p+0f);

@@ -42342,7 +42342,7 @@ e032d0,152,verified,src/game/hub/object_controller_drop_item.c,ObjectControllerD
 e03370,172,verified,src/game/hub/object_controller_drop_item.c,ObjectControllerDropItem_DeletingDestructor
 e03420,1088,verified,src/game/hub/object_controller_drop_item.c,ObjectControllerDropItem_Unknown6
 e038c0,20,verified,src/game/hub/object_controller_drop_item.c,ObjectControllerDropItem_Unknown3
-e038e0,2232,disputed,src/game/hub/object_controller_drop_item.c,game_hub_ObjectControllerDropItem_PlayGetItem
+e038e0,3640,verified,src/game/hub/object_controller_drop_item.c,game_hub_ObjectControllerDropItem_PlayGetItem
 e047c0,248,verified,src/game/unnamed/b012_0.c,GameHr_e047c0
 e048c0,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xe048c0
 e04910,404,verified,src/game/hub/object_controller_destroy_base.c,game_hub_ObjectControllerDestroyBase_InitializeImpl
@@ -42741,7 +42741,7 @@ e20600,12,verified,src/game/game_trivial.cpp,_Z15GameStub_e20600v
 e20610,100,verified,src/game/zview/camera_state_direct.c,CameraStateDirect_Unknown2
 e20680,252,verified,src/game/zview/camera_state_direct.c,CameraStateDirect_Unknown3
 e207a0,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xe207a0
-e20800,1800,verified,src/memory/unplaced_15.c,memory_e20800
+e20800,1628,verified,src/memory/unplaced_15.c,memory_e20800
 e20f60,400,verified,src/game/hub/ui_enemy_discovery.c,UIEnemyDiscovery_Destructor
 e21100,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xe21100
 e21160,596,verified,src/game/hub/ui_enemy_discovery.c,UIEnemyDiscovery_Unknown2
@@ -51286,7 +51286,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 10a4c70,244,verified,src/game/unnamed/b015_0.c,GameHr_10a4c70
 10a4d70,568,verified,src/game/combat/magic_inst.c,MagicInst_10a4d70
 10a4fe0,460,verified,src/game/combat/magic_inst.c,MagicInst_10a4fe0
-10a51c0,4300,verified,src/game/combat/unplaced_10.c,game_combat_10a51c0
+10a51c0,4328,verified,src/game/combat/unplaced_10.c,game_combat_10a51c0
 10a6700,912,verified,src/game/character/character_selfie.c,game_character_CharacterSelfie_Start
 10a6ac0,204,verified,src/game/character/character_selfie.c,CharacterSelfie_10a6ac0
 10a6b90,748,verified,src/game/character/character_selfie.c,CharacterSelfie_10a6b90

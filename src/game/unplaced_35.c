@@ -50,8 +50,9 @@ __attribute__((swiftcall)) void snd_playAt_ff5f0(PSEUDO_X8, __int64, __int64,
                                                  __int64, __int64, unsigned int,
                                                  unsigned int, int, float,
                                                  float);
-struct PseudoSret snd_play_ff2d0(__int64, __int64, __int64, unsigned int,
-                                 unsigned int, int, float, float);
+__attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, __int64, __int64,
+                                               __int64, unsigned int,
+                                               unsigned int, int, float, float);
 bool GameRoutine_6068e0(__int64*);
 bool GameRoutine_606980(_QWORD*);
 bool GameRoutine_fb1e50(__int64, const char*);
@@ -1594,6 +1595,8 @@ void game_14a20b0(__int64* a1)
 {
 
 #pragma clang fp contract(off)
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v2;
   __int64* v3;
   int v4;
@@ -1845,7 +1848,8 @@ void game_14a20b0(__int64* a1)
                                         PSEUDO_REGISTER(float, "s0", "=w")),
                         v38 = COERCE_AS(__typeof__(v38),
                                         PSEUDO_REGISTER(float, "s0", "=w"));
-                    snd_play_ff2d0((__int64)&GameData_1a9f09e, (__int64)v20,
+                    snd_play_ff2d0((void*)x8_handle_,
+                                   (__int64)&GameData_1a9f09e, (__int64)v20,
                                    (__int64)v42_.v42, 0, 0x10001u, 0, 0x0.0p+0f,
                                    0x1.0000000000000p+0f),
                         v29 = COERCE_AS(__typeof__(v29),

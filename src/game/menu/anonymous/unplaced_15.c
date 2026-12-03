@@ -24,8 +24,9 @@ __int64 game_IsVibrationEnabled(_BYTE*);
 __int64 game_menu_BasicMenu_Unknown16dd9a0(__int64 result);
 __int64 game_menu_Dialog__CreateBind_game_menu_Dialog(__int64, __int64);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-__int64 snd_play_ff2d0(__int64, __int64, __int64, unsigned int, unsigned int,
-                       int, float, float);
+__attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, __int64, __int64,
+                                               __int64, unsigned int,
+                                               unsigned int, int, float, float);
 __int64 ui_LayoutAccessor_FindPane(__int64*, __int64);
 bool GameRoutine_1613a00(__int64, __int64, __int64);
 bool GameRoutine_1613dd0(__int64*, __int64*, __int64*, __int64*, __int64*);
@@ -65,6 +66,8 @@ __int64 game_menu_anonymous_17ab880(__int64 a1);
 
 __int64 game_menu_anonymous_1463660(__int64 a1)
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v2;
   char* v3;
   unsigned __int64 v4;
@@ -281,8 +284,9 @@ __int64 game_menu_anonymous_1463660(__int64 a1)
           snd_Fade_Fade_10c830((__int64)f_.v40, 0x0.0p+0f);
           v31 = "SE_SYS_Miracle_Remove";
         }
-        snd_play_ff2d0((__int64)v31, (__int64)v31, (__int64)f_.v40, 0, 0x10001u,
-                       0, 0x0.0p+0f, 0x1.0000000000000p+0f);
+        snd_play_ff2d0((void*)x8_handle_, (__int64)v31, (__int64)v31,
+                       (__int64)f_.v40, 0, 0x10001u, 0, 0x0.0p+0f,
+                       0x1.0000000000000p+0f);
         snd_Fade_Destroy_Fade(f_.v40);
         return 0;
       }
