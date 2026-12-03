@@ -13,7 +13,6 @@ template <typename T>
 [[gnu::visibility("hidden")]] extern U8 GameData_1a828d0[];
 [[gnu::visibility("hidden")]] extern U8 GameData_1c27e73[];
 [[gnu::visibility("hidden")]] void GameRoutine_4e8a0();
-[[gnu::visibility("hidden")]] extern U8 GameData_21774d0[];
 [[gnu::visibility("hidden")]] void GameRoutine_c6490();
 [[gnu::visibility("hidden")]] void GameRoutine_1a09f60();
 [[gnu::visibility("hidden")]] void GameRoutine_ec160(U64 object);
@@ -1063,10 +1062,6 @@ template <typename T>
 
 [[gnu::visibility("hidden")]] void GameStub_4e960() {
   GameRoutine_4e8a0();
-}
-
-[[gnu::visibility("hidden")]] U64 GameStub_53050() {
-  return reinterpret_cast<U64>(GameData_21774d0);
 }
 
 [[gnu::visibility("hidden")]] void GameStub_c7f20() {

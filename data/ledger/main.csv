@@ -243,7 +243,7 @@ ff20,632,verified,src/spine-cpp/src/spine/AnimationState.cpp,_ZN5spine14Animatio
 169d0,224,disputed,src/spine-cpp/src/spine/AttachmentTimeline.cpp,_ZN5spine18AttachmentTimeline8setFrameEifRKNS_6StringE
 16ad0,8,verified,src/spine-cpp/src/spine/AttachmentTimeline.cpp,_ZN5spine18AttachmentTimeline18getAttachmentNamesEv
 16ae0,48,verified,src/spine-cpp/src/spine/AttachmentTimeline.cpp,_GLOBAL__sub_I_AttachmentTimeline.cpp
-16b10,12,verified,src/spine-cpp/src/spine/ClippingAttachment.cpp,_ZNK5spine18ClippingAttachment7getRTTIEv
+16b10,12,verified,src/spine-cpp/src/spine/Bone.cpp,_ZNK5spine4Bone7getRTTIEv
 16b20,16,verified,src/spine/bone.c,Bone_16b20
 16b30,16,verified,src/spine/bone.c,Bone_16b30
 16b40,208,verified,src/spine-cpp/src/spine/Bone.cpp,_ZN5spine4BoneC2ERNS_8BoneDataERNS_8SkeletonEPS0_
@@ -550,7 +550,7 @@ ff20,632,verified,src/spine-cpp/src/spine/AnimationState.cpp,_ZN5spine14Animatio
 34210,4,verified,src/spine-cpp/src/spine/AttachmentLoader.cpp,_ZN5spine16AttachmentLoaderD2Ev
 34220,4,verified,src/game/unnamed/v000_0.c,GameHr_34220
 34230,40,verified,src/spine-cpp/src/spine/AttachmentLoader.cpp,_GLOBAL__sub_I_AttachmentLoader.cpp
-34260,12,verified,src/spine-cpp/src/spine/VertexAttachment.cpp,_ZNK5spine16VertexAttachment7getRTTIEv
+34260,12,verified,src/spine-cpp/src/spine/BoundingBoxAttachment.cpp,_ZNK5spine21BoundingBoxAttachment7getRTTIEv
 34270,72,verified,src/spine-cpp/src/spine/BoundingBoxAttachment.cpp,_ZN5spine21BoundingBoxAttachmentC2ERKNS_6StringE
 342c0,8,verified,src/spine-cpp/src/spine/BoundingBoxAttachment.cpp,_ZN5spine21BoundingBoxAttachment8getColorEv
 342d0,92,verified,src/spine-cpp/src/spine/BoundingBoxAttachment.cpp,_ZN5spine21BoundingBoxAttachment4copyEv
@@ -893,7 +893,7 @@ ff20,632,verified,src/spine-cpp/src/spine/AnimationState.cpp,_ZN5spine14Animatio
 53000,4,verified,src/spine-cpp/src/spine/Updatable.cpp,_ZN5spine9UpdatableD2Ev
 53010,4,verified,src/game/unnamed/v000_0.c,GameHr_53010
 53020,40,verified,src/spine-cpp/src/spine/Updatable.cpp,_GLOBAL__sub_I_Updatable.cpp
-53050,12,verified,src/game/game_trivial.cpp,_Z14GameStub_53050v
+53050,12,verified,src/spine-cpp/src/spine/VertexAttachment.cpp,_ZNK5spine16VertexAttachment7getRTTIEv
 53060,116,verified,src/game/unnamed/b000_0.c,GameHr_53060
 530e0,204,verified,src/spine-cpp/src/spine/VertexAttachment.cpp,_ZN5spine16VertexAttachmentD2Ev
 531b0,4,verified,src/spine-cpp/src/spine/unplaced.c,spine_cpp_src_spine_531b0
@@ -81294,6 +81294,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1844780,180,verified,src/game/menu/anonymous/proc_quest_menu.c,ProcQuestMenu_Unknown85
 1844840,1368,verified,src/game/menu/anonymous/proc_quest_menu.c,ProcQuestMenu_Unknown88
 1844da0,184,verified,src/game/menu/anonymous/proc_quest_menu.c,ProcQuestMenu_Unknown102
+1844e60,1004,verified,src/game/menu/anonymous/proc_quest_menu.c,ProcQuestMenu_Unknown128
 1845560,160,verified,src/game/menu/anonymous/proc_quest_menu.c,game_menu_anonymous_ProcQuestMenu_SortAndFilter
 1845630,416,verified,src/game/menu/anonymous/proc_quest_menu.c,ProcQuestMenu_Unknown139
 18457e0,8,verified,src/game/game_trivial.cpp,_Z16GameStub_18457e0v
