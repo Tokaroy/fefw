@@ -7861,13 +7861,16 @@ __int64 game_map_19f5240(__int64 a1)
     _QWORD* v220;
   } v219_;
   _WORD v221[2];
-  __int64 (**v222)();
-  struct {
-    __int128 v223;
-    char v224;
-    int v225;
-  } v223_;
-  __int64* v226;
+  struct __attribute__((packed, aligned(16))) {
+    __int64 (**v222)();
+    struct __attribute__((packed)) {
+      __int128 v223;
+      char v224;
+      char gap11_[3];
+      int v225;
+    } v223_;
+    __int64* v226;
+  } v222_;
   struct {
     unsigned __int64 v227;
     char v228;
@@ -7901,9 +7904,9 @@ __int64 game_map_19f5240(__int64 a1)
                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v206 = COERCE_AS(__typeof__(v206),
                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v222 = nullptr;
-  *(_QWORD*)&v223_.v223 = 0;
-  game_menu_16dcd30(v5, (__int64)"MapUnitCommand", &v222, 0),
+  v222_.v222 = nullptr;
+  *(_QWORD*)&v222_.v223_.v223 = 0;
+  game_menu_16dcd30(v5, (__int64)"MapUnitCommand", &v222_.v222, 0),
       v109 = COERCE_AS(__typeof__(v109),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v177 = COERCE_AS(__typeof__(v177),
@@ -7911,7 +7914,7 @@ __int64 game_map_19f5240(__int64 a1)
       v206 = COERCE_AS(__typeof__(v206),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v6 = GameData_212d6a8;
-  v7 = v223_.v223;
+  v7 = v222_.v223_.v223;
   *(_QWORD*)v5 = GameData_212d6a8 + 2;
   *(_QWORD*)(v5 + 176) = v6 + 143;
   *(_QWORD*)(v5 + 1056) = v6 + 169;
@@ -7956,7 +7959,7 @@ __int64 game_map_19f5240(__int64 a1)
       v206 = COERCE_AS(__typeof__(v206),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   v10 = *(_QWORD*)(*GameData_212cfc8[0] + 432);
-  LODWORD(v222) = 1065353216;
+  LODWORD(v222_.v222) = 1065353216;
   if (*(_BYTE*)(v10 + 160) == 1) {
     (*(void (**)(__int64, float, float))(*(_QWORD*)(v10 + 136) + 24LL))(
         v10 + 136, 0x1.0000000000000p+0f, 0x1.0000000000000p+0f),
@@ -7971,7 +7974,7 @@ __int64 game_map_19f5240(__int64 a1)
   else {
     if (*(float*)(v10 + 144) <= 0x1.8000000000000p-1f &&
         ((*(__int64 (**)(__int64, __int64 (***)(void), __int64))(
-             *(_QWORD*)(v10 + 136) + 8LL))(v10 + 136, &v222, v10 + 168) &
+             *(_QWORD*)(v10 + 136) + 8LL))(v10 + 136, &v222_.v222, v10 + 168) &
          1) == 0) {
       goto LABEL_16;
     }
@@ -8170,27 +8173,27 @@ LABEL_16:
       v206 = COERCE_AS(__typeof__(v206),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   LOWORD(v219_.v219[0]) = 4;
-  v226 = (__int64*)&v222;
-  v222 = GameData_212ac30;
-  *(_QWORD*)&v223_.v223 = v5;
+  v222_.v226 = (__int64*)&v222_.v222;
+  v222_.v222 = GameData_212ac30;
+  *(_QWORD*)&v222_.v223_.v223 = v5;
   game_UnitSkillList_EachDirectSkill((__int64)(v3 + 182), v219_.v219,
-                                     (__int64)&v222),
+                                     (__int64)&v222_.v222),
       v109 = COERCE_AS(__typeof__(v109),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v177 = COERCE_AS(__typeof__(v177),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v206 = COERCE_AS(__typeof__(v206),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  if (v226 == (__int64*)&v222) {
+  if (v222_.v226 == (__int64*)&v222_.v222) {
     v35 = 32;
   }
   else {
-    if (v226 == nullptr) {
+    if (v222_.v226 == nullptr) {
       goto LABEL_33;
     }
     v35 = 40;
   }
-  (*(void (**)(__int64))(*v226 + v35))((__int64)v226),
+  (*(void (**)(__int64))(*v222_.v226 + v35))((__int64)v222_.v226),
       v109 = COERCE_AS(__typeof__(v109),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v177 = COERCE_AS(__typeof__(v177),
@@ -8303,29 +8306,29 @@ LABEL_33:
                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v206 = COERCE_AS(__typeof__(v206),
                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  *((_QWORD*)&v223_.v223 + 1) = v45;
+  *((_QWORD*)&v222_.v223_.v223 + 1) = v45;
   v221[0] = 1 << v54;
-  v222 = GameData_21282e8;
-  *(_QWORD*)&v223_.v223 = v219_.v219;
-  v226 = (__int64*)&v222;
+  v222_.v222 = GameData_21282e8;
+  *(_QWORD*)&v222_.v223_.v223 = v219_.v219;
+  v222_.v226 = (__int64*)&v222_.v222;
   game_UnitSkillList_EachIndirectSkill((__int64)(v53 + 182), v221,
-                                       (__int64)&v222),
+                                       (__int64)&v222_.v222),
       v109 = COERCE_AS(__typeof__(v109),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v177 = COERCE_AS(__typeof__(v177),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v206 = COERCE_AS(__typeof__(v206),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  if (v226 == (__int64*)&v222) {
+  if (v222_.v226 == (__int64*)&v222_.v222) {
     v55 = 32;
   }
   else {
-    if (v226 == nullptr) {
+    if (v222_.v226 == nullptr) {
       goto LABEL_47;
     }
     v55 = 40;
   }
-  (*(void (**)(__int64*))(*v226 + v55))(v226),
+  (*(void (**)(__int64*))(*v222_.v226 + v55))(v222_.v226),
       v109 = COERCE_AS(__typeof__(v109),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v177 = COERCE_AS(__typeof__(v177),
@@ -8501,29 +8504,29 @@ LABEL_52:
                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v206 = COERCE_AS(__typeof__(v206),
                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v222 = GameData_21282e8;
-  *(_QWORD*)&v223_.v223 = v219_.v219;
-  *((_QWORD*)&v223_.v223 + 1) = v71;
+  v222_.v222 = GameData_21282e8;
+  *(_QWORD*)&v222_.v223_.v223 = v219_.v219;
+  *((_QWORD*)&v222_.v223_.v223 + 1) = v71;
   v221[0] = 1 << v80;
-  v226 = (__int64*)&v222;
+  v222_.v226 = (__int64*)&v222_.v222;
   game_UnitSkillList_EachIndirectSkill((__int64)(v79 + 182), v221,
-                                       (__int64)&v222),
+                                       (__int64)&v222_.v222),
       v109 = COERCE_AS(__typeof__(v109),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v177 = COERCE_AS(__typeof__(v177),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v206 = COERCE_AS(__typeof__(v206),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  if (v226 == (__int64*)&v222) {
+  if (v222_.v226 == (__int64*)&v222_.v222) {
     v81 = 32;
   }
   else {
-    if (v226 == nullptr) {
+    if (v222_.v226 == nullptr) {
       goto LABEL_69;
     }
     v81 = 40;
   }
-  (*(void (**)(__int64*))(*v226 + v81))(v226),
+  (*(void (**)(__int64*))(*v222_.v226 + v81))(v222_.v226),
       v109 = COERCE_AS(__typeof__(v109),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v177 = COERCE_AS(__typeof__(v177),
@@ -8618,29 +8621,29 @@ LABEL_74:
                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v206 = COERCE_AS(__typeof__(v206),
                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v222 = GameData_21282e8;
-  *(_QWORD*)&v223_.v223 = v219_.v219;
-  *((_QWORD*)&v223_.v223 + 1) = v84;
+  v222_.v222 = GameData_21282e8;
+  *(_QWORD*)&v222_.v223_.v223 = v219_.v219;
+  *((_QWORD*)&v222_.v223_.v223 + 1) = v84;
   v221[0] = 1 << v94;
-  v226 = (__int64*)&v222;
+  v222_.v226 = (__int64*)&v222_.v222;
   game_UnitSkillList_EachIndirectSkill((__int64)(v93 + 182), v221,
-                                       (__int64)&v222),
+                                       (__int64)&v222_.v222),
       v109 = COERCE_AS(__typeof__(v109),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v177 = COERCE_AS(__typeof__(v177),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v206 = COERCE_AS(__typeof__(v206),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  if (v226 == (__int64*)&v222) {
+  if (v222_.v226 == (__int64*)&v222_.v222) {
     v95 = 32;
   }
   else {
-    if (v226 == nullptr) {
+    if (v222_.v226 == nullptr) {
       goto LABEL_85;
     }
     v95 = 40;
   }
-  (*(void (**)(__int64*))(*v226 + v95))(v226),
+  (*(void (**)(__int64*))(*v222_.v226 + v95))(v222_.v226),
       v109 = COERCE_AS(__typeof__(v109),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v177 = COERCE_AS(__typeof__(v177),
@@ -8736,29 +8739,29 @@ LABEL_90:
                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v206 = COERCE_AS(__typeof__(v206),
                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  v222 = GameData_21282e8;
-  *(_QWORD*)&v223_.v223 = v219_.v219;
-  *((_QWORD*)&v223_.v223 + 1) = v98;
+  v222_.v222 = GameData_21282e8;
+  *(_QWORD*)&v222_.v223_.v223 = v219_.v219;
+  *((_QWORD*)&v222_.v223_.v223 + 1) = v98;
   v221[0] = 1 << v108;
-  v226 = (__int64*)&v222;
+  v222_.v226 = (__int64*)&v222_.v222;
   game_UnitSkillList_EachIndirectSkill((__int64)(v107 + 182), v221,
-                                       (__int64)&v222),
+                                       (__int64)&v222_.v222),
       v109 = COERCE_AS(__typeof__(v109),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v177 = COERCE_AS(__typeof__(v177),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v206 = COERCE_AS(__typeof__(v206),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  if (v226 == (__int64*)&v222) {
+  if (v222_.v226 == (__int64*)&v222_.v222) {
     v110 = 32;
   }
   else {
-    if (v226 == nullptr) {
+    if (v222_.v226 == nullptr) {
       goto LABEL_101;
     }
     v110 = 40;
   }
-  (*(void (**)(__int64*, __int64))(*v226 + v110))(v226, v109),
+  (*(void (**)(__int64*, __int64))(*v222_.v226 + v110))(v222_.v226, v109),
       v109 = COERCE_AS(__typeof__(v109),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
       v177 = COERCE_AS(__typeof__(v177),
@@ -8964,7 +8967,7 @@ LABEL_106:
   *(_QWORD*)v134 = game_map_anonymous_WarpMenuItem_vtable;
   v142 = *v128;
   v227_.v227 = 0xFFFFFFFF00000000LL;
-  v222 = (__int64 (**)(void))(GameData_212d1f8[0] + 2),
+  v222_.v222 = (__int64 (**)(void))(GameData_212d1f8[0] + 2),
   v109 = COERCE_AS(__typeof__(v109),
                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v177 = COERCE_AS(__typeof__(v177),
@@ -9000,22 +9003,22 @@ LABEL_106:
                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v206 = COERCE_AS(__typeof__(v206),
                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  LOBYTE(v223_.v223) = 0;
-  v226 = nullptr;
+  LOBYTE(v222_.v223_.v223) = 0;
+  v222_.v226 = nullptr;
   v227_.v228 = 0;
-  *(_QWORD*)((char*)&v223_.v223 + 4) = 0;
-  HIDWORD(v223_.v223) = 0;
-  v223_.v225 = -1;
+  *(_QWORD*)((char*)&v222_.v223_.v223 + 4) = 0;
+  HIDWORD(v222_.v223_.v223) = 0;
+  v222_.v223_.v225 = -1;
   if (v146 != nullptr) {
     v148 = *((_DWORD*)v146 + 148);
     v149 = *((char*)v146 + 585);
-    LOBYTE(v223_.v223) = *((_BYTE*)v146 + 2088);
+    LOBYTE(v222_.v223_.v223) = *((_BYTE*)v146 + 2088);
     v150 = *((char*)v146 + 584);
-    HIDWORD(v223_.v223) = v148;
-    *(_QWORD*)((char*)&v223_.v223 + 4) = __PAIR64__(v149, v150);
+    HIDWORD(v222_.v223_.v223) = v148;
+    *(_QWORD*)((char*)&v222_.v223_.v223 + 4) = __PAIR64__(v149, v150);
   }
   v151 = *(_QWORD*)v135;
-  v223_.v224 = v147;
+  v222_.v223_.v224 = v147;
   LODWORD(v227_.v227) = 0;
   v152 = (*(__int64 (**)(_BYTE*))(v151 + 576))(v135),
   v109 = COERCE_AS(__typeof__(v109),
@@ -9052,7 +9055,8 @@ LABEL_106:
   }
   HIDWORD(v227_.v227) = v155;
   v135[96] = (*(__int64 (**)(__int64*))((char*)((__int128*)0x10LL) +
-                                        (_QWORD)v222 + 8))((__int64*)&v222) &
+                                        (_QWORD)v222_.v222 +
+                                        8))((__int64*)&v222_.v222) &
              1,
   v109 = COERCE_AS(__typeof__(v109),
                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -9344,33 +9348,33 @@ LABEL_171:
     v203 = 32;
     goto LABEL_184;
   }
-  v222 = GameData_212af88;
-  v226 = (__int64*)&v222;
+  v222_.v222 = GameData_212af88;
+  v222_.v226 = (__int64*)&v222_.v222;
   if (v158) {
     v200 = 4;
-    v201 = &v222;
+    v201 = &v222_.v222;
   }
   else {
-    GameRoutine_16e3a80(v178, v179, (__int64)&v222, (2 * __clz(v199)) ^ 0x7E,
-                        1),
+    GameRoutine_16e3a80(v178, v179, (__int64)&v222_.v222,
+                        (2 * __clz(v199)) ^ 0x7E, 1),
         v109 = COERCE_AS(__typeof__(v109),
                          PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
         v177 = COERCE_AS(__typeof__(v177),
                          PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
         v206 = COERCE_AS(__typeof__(v206),
                          PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    v201 = (__int64 (***)(void))v226,
+    v201 = (__int64 (***)(void))v222_.v226,
     v109 = COERCE_AS(__typeof__(v109),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v177 = COERCE_AS(__typeof__(v177),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
     v206 = COERCE_AS(__typeof__(v206),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    if (v226 == (__int64*)&v222) {
+    if (v222_.v226 == (__int64*)&v222_.v222) {
       v200 = 4;
     }
     else {
-      if (v226 == nullptr) {
+      if (v222_.v226 == nullptr) {
         goto LABEL_180;
       }
       v200 = 5;
@@ -9447,10 +9451,10 @@ LABEL_185:
   }
   v207 = *(_QWORD**)(v5 + 232);
   v208 = *(_QWORD**)(v5 + 240);
-  v209 = &v222;
-  LODWORD(v223_.v223) = game_map_g_unit_menu_index;
-  v222 = GameData_212b008;
-  v226 = (__int64*)&v222;
+  v209 = &v222_.v222;
+  LODWORD(v222_.v223_.v223) = game_map_g_unit_menu_index;
+  v222_.v222 = GameData_212b008;
+  v222_.v226 = (__int64*)&v222_.v222;
   if (v207 == v208) {
     v212 = 0;
   LABEL_202:
@@ -9470,7 +9474,7 @@ LABEL_185:
       if (v211 != 0) {
         v212 = v211;
         v219_.v219[0] = v211;
-        if (v226 == nullptr) {
+        if (v222_.v226 == nullptr) {
           GameRoutine_60a310(),
               v109 = COERCE_AS(__typeof__(v109),
                                PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
@@ -9479,8 +9483,8 @@ LABEL_185:
               v206 = COERCE_AS(__typeof__(v206),
                                PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
         }
-        if (((*(__int64 (**)(__int64*, _QWORD*))(*v226 + 48))(v226,
-                                                              v219_.v219) &
+        if (((*(__int64 (**)(__int64*, _QWORD*))(*v222_.v226 + 48))(
+                 v222_.v226, v219_.v219) &
              1) != 0) {
           break;
         }
@@ -9491,17 +9495,17 @@ LABEL_185:
       break;
     }
   }
-  v209 = (__int64 (***)(void))v226,
+  v209 = (__int64 (***)(void))v222_.v226,
   v109 = COERCE_AS(__typeof__(v109),
                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v177 = COERCE_AS(__typeof__(v177),
                    PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
   v206 = COERCE_AS(__typeof__(v206),
                    PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-  if (v226 == (__int64*)&v222) {
+  if (v222_.v226 == (__int64*)&v222_.v222) {
     goto LABEL_202;
   }
-  if (v226 != nullptr) {
+  if (v222_.v226 != nullptr) {
     v213 = 5;
   LABEL_203:
     ((void (*)(__int64 (***)(void), __int64))(*v209)[v213])(v209, v206),

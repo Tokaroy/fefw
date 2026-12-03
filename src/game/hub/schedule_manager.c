@@ -1201,9 +1201,12 @@ __int64 game_hub_ScheduleManager_SetDateChangeEvent(_QWORD* a1)
     __int64 v36;
     int v37;
   } v36_;
-  __int64 (**v38)();
-  _QWORD* v39;
-  __int64* v40;
+  struct __attribute__((aligned(16))) {
+    __int64 (**v38)();
+    _QWORD* v39;
+    char gap10_[16];
+    __int64* v40;
+  } v38_;
 
   v2 = a1[7];
   if (v2 == 0) {
@@ -1314,29 +1317,30 @@ LABEL_31:
   rec_.v32_.v33 = nullptr;
   rec_.v32_.v34 = 0;
   rec_.v32_.v35 = 0;
-  v40 = (__int64*)&v38;
+  v38_.v40 = (__int64*)&v38_.v38;
   rec_.v27_.v27 = v36_.v36;
   rec_.v27_.v28 = v36_.v37;
-  v38 = GameData_1fdefc0;
-  v39 = a1;
-  GameRoutine_654050(&v38, rec_.v32_.v32);
-  if (v40 == (__int64*)&v38) {
+  v38_.v38 = GameData_1fdefc0;
+  v38_.v39 = a1;
+  GameRoutine_654050(&v38_.v38, rec_.v32_.v32);
+  if (v38_.v40 == (__int64*)&v38_.v38) {
     v20 = 32;
   }
   else {
-    if (v40 == nullptr) {
+    if (v38_.v40 == nullptr) {
       goto LABEL_39;
     }
     v20 = 40;
   }
-  (*(void (**)(__int64*, __int64))(*v40 + v20))(v40, v19);
+  (*(void (**)(__int64*, __int64))(*v38_.v40 + v20))(v38_.v40, v19);
 LABEL_39:
   rec_.v32_.v34 = 0;
-  v21 = X8CALL_V0(__n128, ScheduleManager_d9f100_alt1((void*)((__int64*)&v38),
-                                                      a1, (__int16*)&rec_.v27_.v27));
-  v22 = v39;
+  v21 = X8CALL_V0(__n128,
+                  ScheduleManager_d9f100_alt1((void*)((__int64*)&v38_.v38), a1,
+                                              (__int16*)&rec_.v27_.v27));
+  v22 = v38_.v39;
   v23 = a1[7];
-  a1[6] = v38;
+  a1[6] = v38_.v38;
   a1[7] = v22;
   if (v23 != 0) {
     v21 = std___1___shared_weak_count___release_weak(v23);
