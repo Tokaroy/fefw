@@ -1796,8 +1796,8 @@ void game_graphics_ObjectTransparent_Run(float32x4_t* a1, char a2)
   struct {
     __int128 v120;
     __int64* v121;
+    unsigned __int32* v122;
   } v120_;
-  unsigned __int32* v122;
   struct {
     __int64 v123;
     __int64 v124;
@@ -2028,7 +2028,7 @@ LABEL_56:
       LOWORD(v120_.v120) = 0;
       *(_QWORD*)((char*)&v120_.v120 + 4) = 0;
       v120_.v121 = nullptr;
-      LODWORD(v122) = 0;
+      LODWORD(v120_.v122) = 0;
       nn_os_InitializeMutex_alt1((__int64)&v120_.v120, false, 0);
       fw_world_JobContext_Drain_alt1(*j);
       v43 = *j;
@@ -2330,7 +2330,7 @@ LABEL_123:
   *(_QWORD*)&v120_.v120 = &v126_.v126;
   *((_QWORD*)&v120_.v120 + 1) = a1;
   v120_.v121 = &v123_.v123;
-  v122 = &v129_.v129;
+  v120_.v122 = &v129_.v129;
   fw_world_JobContext_Drain_alt1(v96);
   v98 = *j;
   v99 = (__int64)(*j + 8);
