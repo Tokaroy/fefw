@@ -3370,7 +3370,11 @@ void Seq_1133d80(__int64 a1)
   __int64 v21;
   __int64 v22;
   __int64 v23;
-  __int64 v24;
+  // TextSelector_19063a0 returns the text and its length in 16 bytes.
+  struct {
+    __int64 v24;
+    unsigned __int16 v24_length;
+  } v24_;
   const char* v25;
   struct {
     __int64* v26;
@@ -3446,7 +3450,7 @@ void Seq_1133d80(__int64 a1)
     v26_.v27 = -256;
     v26_.v42 = -1;
     v26_.v43 = 1;
-    TextSelector_19063a0((void*)(&v24), (__int64*)&v25, (__int64)v7, 0,
+    TextSelector_19063a0((void*)(&v24_.v24), (__int64*)&v25, (__int64)v7, 0,
                          (__int64)&v26_.v26, 0);
     v10 = v25;
     GameRoutine_60a020_alt2(a1 + 1176, v25);

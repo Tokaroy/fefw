@@ -6730,39 +6730,46 @@ __int64 game_map_76b0c0(__int64 a1, __int64 a2)
   int v32;
   __int64 v34;
   unsigned int v35;
-  __int64* v36;
-  struct {
-    __int64 v37;
-    int v38;
-  } v37_;
-  char v39;
-  int v40;
-  __int64 v41;
-  int v42;
-  __int64 v43;
-  int v44;
-  int v45;
-  char v46;
-  __int64 v47;
+  // The route collector IRoute_751ba0 fills, one 0xc0 byte object at sp+0x20
+  // of the original. Its result count is at +0x88.
+  struct __attribute__((packed, aligned(16))) {
+    __int64* v36;
+    char gap8_[120];
+    struct __attribute__((packed)) {
+      __int64 v37;
+      int v38;
+    } v37_;
+    char v39;
+    char gap8d_[3];
+    int v40;
+    __int64 v41;
+    int v42;
+    __int64 v43;
+    int v44;
+    int v45;
+    char v46;
+    char gapb1_[7];
+    __int64 v47;
+  } v36_;
   _BYTE v48[16];
   __int64 v49[26];
 
   if (a2 == 0) {
     return 0;
   }
-  v47 = 0;
-  v45 = 0;
-  v46 = 0;
-  v37_.v38 = 0;
-  v40 = 1;
-  v39 = 9;
+  v36_.v47 = 0;
+  v36_.v45 = 0;
+  v36_.v46 = 0;
+  v36_.v37_.v38 = 0;
+  v36_.v40 = 1;
+  v36_.v39 = 9;
   v4 = GameData_212d178[0];
   v5 = *(char*)(a2 + 584);
   v6 = *(char*)(a2 + 585);
-  v36 = GameData_212d178[0] + 2;
-  IRoute_751ba0_alt1((__int64)&v36, a2, v5, v6);
-  v7 = (unsigned int)v37_.v38;
-  if (v37_.v38 < 1) {
+  v36_.v36 = GameData_212d178[0] + 2;
+  IRoute_751ba0_alt1((__int64)&v36_.v36, a2, v5, v6);
+  v7 = (unsigned int)v36_.v37_.v38;
+  if (v36_.v37_.v38 < 1) {
     return 0;
   }
   if (game_ProcGameSkipView_instance_ != 0 &&
@@ -6794,8 +6801,8 @@ __int64 game_map_76b0c0(__int64 a1, __int64 a2)
                       v10 + 160, *((float*)&v11 + 3)))
               .n128_f32[3] == 0x1.0000000000000p+0f) {
   LABEL_16:
-    v13 = IRoute_751080((unsigned int*)&v36, a2);
-    v14 = IRoute_751300((unsigned int*)&v36, a2);
+    v13 = IRoute_751080((unsigned int*)&v36_.v36, a2);
+    v14 = IRoute_751300((unsigned int*)&v36_.v36, a2);
     *(_BYTE*)(a2 + 584) = v13;
     *(_BYTE*)(a2 + 585) = v14;
     GameHr_6c7cb0(a2, v13, v14);
@@ -6888,20 +6895,20 @@ __int64 game_map_76b0c0(__int64 a1, __int64 a2)
     *(_QWORD*)v12 = game_map_anonymous_ProcUnitFollow_vtable;
     *(_QWORD*)(v12 + 160) = v4 + 2;
     *(_DWORD*)(v12 + 376) = 0x2000;
-    memcpy_alt1(v12 + 168, (__int64)&v37_.v37, v7);
-    v31 = v41;
+    memcpy_alt1(v12 + 168, (__int64)&v36_.v37_.v37, v7);
+    v31 = v36_.v41;
     *(_DWORD*)(v12 + 296) = v7;
     *(_DWORD*)(v12 + 352) = 0;
     *(_QWORD*)(v12 + 308) = v31;
-    v32 = v40;
-    *(_BYTE*)(v12 + 300) = v39;
-    LODWORD(v31) = v42;
+    v32 = v36_.v40;
+    *(_BYTE*)(v12 + 300) = v36_.v39;
+    LODWORD(v31) = v36_.v42;
     *(_DWORD*)(v12 + 304) = v32;
     *(_DWORD*)(v12 + 316) = v31;
-    *(_QWORD*)(v12 + 320) = v43;
-    LODWORD(v31) = v44;
-    *(_DWORD*)(v12 + 332) = v45;
-    LOBYTE(v32) = v46;
+    *(_QWORD*)(v12 + 320) = v36_.v43;
+    LODWORD(v31) = v36_.v44;
+    *(_DWORD*)(v12 + 332) = v36_.v45;
+    LOBYTE(v32) = v36_.v46;
     *(_DWORD*)(v12 + 328) = v31;
     *(_BYTE*)(v12 + 336) = v32;
     *(_QWORD*)(v12 + 356) = 1084227584;
