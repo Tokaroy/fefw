@@ -813,8 +813,10 @@ __int64 game_hub_anonymous_ProcHubSeq_CreateInstances(__int64 a1)
   __int64 v141;
   __int64 v142;
   __int64 result;
-  __int64 v144;
-  __int64 v145;
+  struct {
+    __int64 v144;
+    __int64 v145;
+  } v144_;
   struct {
     _QWORD v146[4];
     _QWORD* v147;
@@ -1622,8 +1624,8 @@ __int64 game_hub_anonymous_ProcHubSeq_CreateInstances(__int64 a1)
 LABEL_78:
   v141 = *(_QWORD*)(a1 + 384);
   v142 = *(_QWORD*)(a1 + 392);
-  v144 = v141;
-  v145 = v142;
+  v144_.v144 = v141;
+  v144_.v145 = v142;
   if (v142 != 0) {
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v142 + 16), 1u,
                               memory_order_relaxed);
@@ -1639,10 +1641,10 @@ LABEL_78:
     v146_.v146[1] = 0;
     GameRoutine_66b160(v146_.v146);
   }
-  GameRoutine_66b000(&GameData_21c9680, &v144);
-  result = v145;
-  if (v145 != 0) {
-    return std___1___shared_weak_count___release_weak(v145);
+  GameRoutine_66b000(&GameData_21c9680, &v144_.v144);
+  result = v144_.v145;
+  if (v144_.v145 != 0) {
+    return std___1___shared_weak_count___release_weak(v144_.v145);
   }
   return result;
 }
