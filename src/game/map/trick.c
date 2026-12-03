@@ -1490,8 +1490,8 @@ __int64 game_map_Trick_Impl_UpdateMap_closure_Invoke_7d2990(__int64 a1,
     _QWORD v7[2];
     char v8;
     __int64 v9;
-  } v7_;
-  _QWORD* v10;
+    _QWORD* v10;
+  } __attribute__((aligned(16))) v7_;
 
   v2 = *a2;
   v3 = *(_QWORD*)(a1 + 8);
@@ -1501,19 +1501,19 @@ __int64 game_map_Trick_Impl_UpdateMap_closure_Invoke_7d2990(__int64 a1,
     v7_.v7[0] = GameData_1f9b218;
     v7_.v7[1] = v3;
     v7_.v9 = v2;
-    v10 = v7_.v7;
+    v7_.v10 = v7_.v7;
     (*(void (**)(__int64, _QWORD*))(*(_QWORD*)v2 + 744LL))(v2, v7_.v7);
-    result = (__int64)v10;
-    if (v10 == v7_.v7) {
+    result = (__int64)v7_.v10;
+    if (v7_.v10 == v7_.v7) {
       v6 = 32;
     }
     else {
-      if (v10 == nullptr) {
+      if (v7_.v10 == nullptr) {
         return result;
       }
       v6 = 40;
     }
-    return (*(__int64 (**)(__int64))(*v10 + v6))((__int64)v10);
+    return (*(__int64 (**)(__int64))(*v7_.v10 + v6))((__int64)v7_.v10);
   }
   return result;
 }
