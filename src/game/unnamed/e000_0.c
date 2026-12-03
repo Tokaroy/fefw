@@ -3557,7 +3557,7 @@ LABEL_22:
   v11[3152] = *(_BYTE*)(a3 + 94937);
   *(_QWORD*)(v12 + 8) = (*(__int64 (**)(__int64, __int64, _QWORD))(a3 + 8))(
       184, 4, *(_QWORD*)(a3 + 16));
-  ((void (*)(void))nn_fontll_ScalableFontEngine_ScalableFontEngine)();
+  nn_fontll_ScalableFontEngine_ScalableFontEngine(*(_QWORD*)(v12 + 8));
   if (v11[3025] != 0) {
     v35 = 184LL * *(unsigned int*)(v12 + 7124);
   }

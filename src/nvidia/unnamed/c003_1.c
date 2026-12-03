@@ -1982,7 +1982,7 @@ __int64 CudaDriverHr_19f360(__int64 a1, unsigned int a2, unsigned int a3,
     *(_DWORD*)(v16 + 72) = -1;
     *(_QWORD*)(v16 + 80) = 0;
     *(_QWORD*)(v16 + 88) = 0;
-    ((void (*)(void))CudaDriverRoutine_224490)();
+    CudaDriverRoutine_224490(v16);
     if (*v15 >= 2) {
       *v17 = *((_QWORD*)v15 + 1) + 15648LL;
       if (*v15 >= 2) {
