@@ -46801,7 +46801,7 @@ f43b70,8,verified,src/game/cmdbtl/camera_cut.cpp,_ZNK4game6cmdbtl29CmdBtlCameraC
 f43b80,360,verified,src/game/map/mass_mesh_data.c,MassMeshData_Destructor
 f43d00,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xf43d00
 f43d50,1744,verified,src/memory/unplaced_5.c,memory_f43d50
-f44420,412,disputed,src/game/map/mass_mesh_data.c,MassMeshData_Unknown4
+f44420,412,verified,src/game/map/mass_mesh_data.c,MassMeshData_Unknown4
 f445e0,952,verified,src/game/map/mass_mesh_data.c,MassMeshData_f445e0
 f449c0,668,verified,src/game/map/mass_mesh_data.c,MassMeshData_f449c0
 f44c80,544,verified,src/game/map/mass_mesh_data.c,MassMeshData_f44c80

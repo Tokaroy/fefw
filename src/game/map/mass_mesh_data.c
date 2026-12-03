@@ -207,6 +207,7 @@ __int64 MassMeshData_Unknown4(__int64 a1)
   unsigned __int64 v18;
   __int64 v19;
   unsigned __int64 v20;
+  float32x4_t v21;
 
   v1 = (*(unsigned int*)(a1 + 176) + 0x1FB68949BF00A3D6LL) ^
        0x9E3779B97F4A7C18LL;
@@ -230,22 +231,20 @@ __int64 MassMeshData_Unknown4(__int64 a1)
             v8;
       v11 = LANES64(v7[-1]).n64_u32[1] - 0x61C8864680B583EBLL + (v10 << 12) +
             (v10 >> 4);
-      *(float*)&v12 =
-          (float)((float)(vmuls_lane_f32(0x1.6000000000000p+3f, v7[3], 1) +
-                          (float)(COERCE_FLOAT(
-                                      *(_OWORD*)LANES64(v7[3]).n64_u64) *
-                                  0x1.a000000000000p+3f)) +
-                  (float)(0x1.c000000000000p+2f *
-                          COERCE_FLOAT(LANES64(v7[4]).n64_u64[0]))) +
-          (float)(0x1.8000000000000p+1f *
-                  COERCE_FLOAT(HIDWORD(*(_OWORD*)LANES64(v7[3]).n64_u64)));
+      v21 = *(float32x4_t*)&v7[3];
+      *(float*)&v12 = __builtin_elementwise_fma(
+          v21[3], 0x1.8000000000000p+1f,
+          __builtin_elementwise_fma(
+              v21[2], 0x1.c000000000000p+2f,
+              __builtin_elementwise_fma(v21[0], 0x1.a000000000000p+3f,
+                                        0x1.6000000000000p+3f * v21[1])));
       PSEUDO_LOW_LANE64(v13, n64_u64, LANES64(v7[1]).n64_u64[0]);
       v7 += 8;
       v14 = (v9 + ((v11 ^ v10) << 12) + ((v11 ^ v10) >> 4)) ^ v11 ^ v10;
       v15 = (v12 - 0x61C8864680B583EBLL + (v14 << 12) + (v14 >> 4)) ^ v14;
-      v3 = (COERCE_UNSIGNED_INT(
-                vmuls_lane_f32(0x1.8000000000000p+1f, v13, 1) +
-                (float)(LANES64(v13).n64_f32[0] * 0x1.c000000000000p+2f)) -
+      v3 = (COERCE_UNSIGNED_INT(__builtin_elementwise_fma(
+                LANES64(v13).n64_f32[0], 0x1.c000000000000p+2f,
+                0x1.8000000000000p+1f * LANES64(v13).n64_f32[1])) -
             0x61C8864680B583EBLL + (v15 << 12) + (v15 >> 4)) ^
            v15;
     } while (v6 != 0);
