@@ -13142,7 +13142,7 @@ ffee0,324,verified,src/nn/fs/unplaced.c,nn_fs_GetAndClearMemoryReportInfo
 38f9a0,548,verified,src/nn/codec/quantization.cpp,_ZN2nn5codec35FDKaacEnc_calcSfbQuantEnergyAndDistEPiPsiiS1_S1_
 38fbd0,508,verified,src/fdk-aac/libAACdec/src/rvlc.cpp,_ZN2nn5codec17decodeRVLCodewordEPNS0_13FDK_BITSTREAMEPNS0_11CErRvlcInfoE
 38fe80,1576,verified,src/fdk-aac/libAACdec/src/rvlc_impl.c,nn_codec_CRvlc_Read
-390500,4112,disputed,src/fdk-aac/libAACdec/src/rvlc_impl.c,nn_codec_CRvlc_Decode
+390500,4632,verified,src/fdk-aac/libAACdec/src/rvlc_impl.c,nn_codec_CRvlc_Decode
 391960,716,verified,src/fdk-aac/libAACdec/src/rvlc.cpp,_ZN2nn5codec18CRvlc_ElementCheckEPPNS0_22CAacDecoderChannelInfoEPPNS0_28CAacDecoderStaticChannelInfoEji
 391c60,540,verified,src/fdk-aac/libAACdec/src/rvlcbit_impl.c,nn_codec_rvlcReadBitFromBitstream
 391e80,2616,verified,src/fdk-aac/libAACdec/src/rvlcconceal.cpp,_ZN2nn5codec49BidirectionalEstimation_UseLowerScfOfCurrentFrameEPNS0_22CAacDecoderChannelInfoE
