@@ -8820,7 +8820,7 @@ LABEL_2:
   v10 = v7;
   while (1) {
     v7 = v10;
-    v11 = a2 - v10;
+    v11 = ((char*)a2 - (char*)v10) >> 2;
     if (v11 > 2) {
       switch (v11) {
       case 3LL:
