@@ -7577,7 +7577,7 @@ __int64 nerd_gyro_pointing_GyroPointingCore_Recover(void* this_, char a2)
           v9 = COERCE_AS(__typeof__(v9), PSEUDO_REGISTER(float, "s3", "=w"));
     }
     v13 = *((_QWORD*)this_ + 1876);
-    v14 = (float)(*((_QWORD*)this_ + 1548) - v13);
+    v14 = (float)(*((__int64*)this_ + 1548) - v13);
     v15 = *((_QWORD*)this_ + 1907);
     v16 = *((float*)this_ + 3817);
     if (!((float)(v16 * (float)(v14 / 0x1.dcd6500000000p+29f)) <
