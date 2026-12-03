@@ -46332,7 +46332,7 @@ f25050,712,verified,src/game/map/deploy_data.c,DeployData_f25050
 f25320,888,verified,src/game/map/deploy_data.c,game_map_DeployData_TargetEnumerateSubTarget
 f256b0,176,verified,src/game/map/deploy_data.c,DeployData_f256b0
 f25920,312,verified,src/game/unnamed/b013_3.c,GameHr_f25920
-f25a60,9508,verified,src/game/map/deploy_data.c,DeployData_f25a60
+f25a60,9536,verified,src/game/map/deploy_data.c,DeployData_f25a60
 f28c20,300,verified,src/game/templates/vector.cpp,_ZNSt3__16vectorINS_10shared_ptrIN4game11UnrecoveredILj8EEEEENS_9allocatorIS5_EEE9push_backB8nn210108EOS5_
 f28d60,16,verified,src/game/templates/shared_ptr.cpp,_ZNSt3__120__shared_ptr_emplaceIN4game3map10TargetListENS_9allocatorIS3_EEED2Ev
 f28d70,92,verified,src/game/templates/shared_ptr.cpp,_ZNSt3__120__shared_ptr_emplaceIN4game3map10TargetListENS_9allocatorIS3_EEED0Ev

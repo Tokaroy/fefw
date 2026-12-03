@@ -1944,13 +1944,15 @@ __int64 DeployData_f25a60(unsigned int* a1, unsigned int* a2)
     char gap18_[8];
     unsigned __int64* v469;
   } i_;
-  // One object in the original frame, reused as a std::function.
+  // One 0x9100 byte slot at sp+0x110 in the original frame, a std::function
+  // first and then the map draw target that GameRoutine_777820 builds.
   struct {
     __int64 (**v470)();
     unsigned __int64* p_i;
     __int64 v472;
     char gap18_[8];
     __int64* v473;
+    char gap28_[37080];
   } v470_;
 
   v2 = *((char*)a2 + 4);
