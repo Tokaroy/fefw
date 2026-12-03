@@ -3622,7 +3622,7 @@ float GameHr_111e8d0(float* a1, float a2, float a3)
   if (v10 < v7) {
     v10 = v3 + v5;
   }
-  if (v11 <= v8) {
+  if (!(v11 > v8)) {
     v15 = v11;
   }
   else {
@@ -3665,16 +3665,16 @@ float GameHr_111e8d0(float* a1, float a2, float a3)
   if (v9 > v13) {
     v9 = v13;
   }
-  if (v10 >= v13) {
+  if (!(v10 < v13)) {
     v13 = v10;
   }
-  if (v15 <= v14) {
+  if (!(v15 > v14)) {
     v23 = v15;
   }
   else {
     v23 = v14;
   }
-  if (v12 >= v14) {
+  if (!(v12 < v14)) {
     v14 = v12;
   }
   v24 = a2 + v7;
@@ -3685,7 +3685,7 @@ float GameHr_111e8d0(float* a1, float a2, float a3)
   if (v13 < v24) {
     v13 = v24;
   }
-  if (v23 <= v25) {
+  if (!(v23 > v25)) {
     v26 = v23;
   }
   else {
@@ -3703,41 +3703,41 @@ float GameHr_111e8d0(float* a1, float a2, float a3)
   if (v13 < v27) {
     v13 = v27;
   }
-  if (v26 <= v29) {
+  if (!(v26 > v29)) {
     v30 = v26;
   }
   else {
     v30 = a3 + v19;
   }
-  if (v14 >= v29) {
+  if (!(v14 < v29)) {
     v29 = v14;
   }
-  if (v9 <= v28) {
+  if (!(v9 > v28)) {
     v31 = v9;
   }
   else {
     v31 = v28;
   }
   v32 = a1[4];
-  if (v13 >= v28) {
+  if (!(v13 < v28)) {
     v33 = v13;
   }
   else {
     v33 = v28;
   }
-  if (v30 <= v22) {
+  if (!(v30 > v22)) {
     v34 = v30;
   }
   else {
     v34 = v22;
   }
-  if (v29 >= v22) {
+  if (!(v29 < v22)) {
     v35 = v29;
   }
   else {
     v35 = v22;
   }
-  if (v31 >= v32) {
+  if (!(v31 < v32)) {
     v37 = a1[6];
     v36 = 0.0f;
     if (v33 > v37) {
@@ -3748,7 +3748,7 @@ float GameHr_111e8d0(float* a1, float a2, float a3)
     v36 = v32 - v31;
   }
   v38 = a1[5];
-  if (v34 >= v38) {
+  if (!(v34 < v38)) {
     v40 = a1[7];
     v39 = 0.0f;
     if (v35 > v40) {
@@ -3761,9 +3761,9 @@ float GameHr_111e8d0(float* a1, float a2, float a3)
   v41 = v33 + v36;
   v42 = v35 + v39;
   v43 = a1[6];
-  if (v41 <= v43) {
+  if (!(v41 > v43)) {
     v45 = v31 + v36;
-    if (v45 >= v32) {
+    if (!(v45 < v32)) {
       goto LABEL_78;
     }
     v44 = v32 - v45;
