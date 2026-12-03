@@ -2768,11 +2768,15 @@ unsigned __int64 GameHr_c9b1a0(__int64 a1, _QWORD* a2, __int64 a3)
     _BYTE* v160;
     unsigned __int64 v161;
     char* v162;
+    // The slot is also a 64 byte sprintf buffer.
+    char gap18_[40];
   } v160_;
   struct {
     __int64 v163;
     unsigned __int64 v164;
     char* v165;
+    // The slot is also a 64 byte sprintf buffer.
+    char gap18_[40];
   } v163_;
   struct {
     __int64 v166;

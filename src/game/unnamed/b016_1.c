@@ -2485,6 +2485,8 @@ __int64 GameHr_112ea40(_BYTE* a1, _BYTE* a2)
     __int64 v36;
     unsigned __int64 v37;
     char* v38;
+    // The slot is also the 128 byte buffer of the sprintf call.
+    char gap20_[104];
   } v36_;
   struct {
     __int64 v39;
