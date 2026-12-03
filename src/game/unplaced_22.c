@@ -8472,21 +8472,21 @@ LABEL_43:
     f_.v93 = __PAIR64__(COERCE_UNSIGNED_INT((float)(v70 - v77)), LODWORD(v78));
     *(float*)&f_.v95 = v80;
     *((float*)&f_.v95 + 1) = v70 + v77;
-    if (((float)((float)((float)(PSEUDO_UNFUSED(
-                             (float)((float)(v70 - v77) - v46) *
-                             (float)((float)(v70 - v77) - v46))) +
-                         (float)((float)(v78 - v45) * (float)(v78 - v45))) +
-                 (float)((float)(PSEUDO_UNFUSED(
-                             (float)(*((float*)&f_.v95 + 1) - v57) *
-                             (float)(*((float*)&f_.v95 + 1) - v57))) +
-                         (float)((float)(v80 - v66) * (float)(v80 - v66)))) <=
-         (float)((float)((float)(PSEUDO_UNFUSED(
-                             (float)(*((float*)&f_.v95 + 1) - v46) *
-                             (float)(*((float*)&f_.v95 + 1) - v46))) +
-                         (float)((float)(v80 - v45) * (float)(v80 - v45))) +
-                 (float)((float)(PSEUDO_UNFUSED((float)(v79 - v57) *
-                                                (float)(v79 - v57))) +
-                         (float)((float)(v78 - v66) * (float)(v78 - v66)))))) {
+    if (!((float)((float)((float)(PSEUDO_UNFUSED(
+                              (float)((float)(v70 - v77) - v46) *
+                              (float)((float)(v70 - v77) - v46))) +
+                          (float)((float)(v78 - v45) * (float)(v78 - v45))) +
+                  (float)((float)(PSEUDO_UNFUSED(
+                              (float)(*((float*)&f_.v95 + 1) - v57) *
+                              (float)(*((float*)&f_.v95 + 1) - v57))) +
+                          (float)((float)(v80 - v66) * (float)(v80 - v66)))) >
+          (float)((float)((float)(PSEUDO_UNFUSED(
+                              (float)(*((float*)&f_.v95 + 1) - v46) *
+                              (float)(*((float*)&f_.v95 + 1) - v46))) +
+                          (float)((float)(v80 - v45) * (float)(v80 - v45))) +
+                  (float)((float)(PSEUDO_UNFUSED((float)(v79 - v57) *
+                                                 (float)(v79 - v57))) +
+                          (float)((float)(v78 - v66) * (float)(v78 - v66)))))) {
       v81 = v70 - v77;
       v79 = v70 + v77;
       v82 = v78;

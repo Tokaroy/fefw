@@ -762,13 +762,14 @@ void game_character_IKChariot_IKChariot_lambda1_Invoke(__int64 a1, __int64 a2,
   }
   v13 = vsubq_f32(v10, v6);
   v14 = -0x1.921fb60000000p+2f;
-  v15 = sqrtf(LANES128_OF(vmulq_f32(v11, v11)).n128_f32[2] +
-              (float)(LANES128(v11).n128_f32[0] * LANES128(v11).n128_f32[0])) /
+  v15 = sqrtf(__builtin_fmaf(LANES128(v11).n128_f32[0],
+                             LANES128(v11).n128_f32[0],
+                             LANES128_OF(vmulq_f32(v11, v11)).n128_f32[2])) /
         (float)((float)(v12 - *(float*)(*(_QWORD*)(*(_QWORD*)(v7 + 104) + 8LL) +
                                         308LL)) *
                 0x1.921fb60000000p+2f);
-  if ((float)(LANES128_OF(vmulq_f32(*v5, v13)).n128_f32[2] +
-              (float)(LANES128(v13).n128_f32[0] * COERCE_FLOAT(*v5))) >=
+  if (__builtin_fmaf(LANES128(v13).n128_f32[0], COERCE_FLOAT(*v5),
+                     LANES128_OF(vmulq_f32(*v5, v13)).n128_f32[2]) >=
       0x0.0p+0f) {
     v16 = v15;
   }
@@ -900,6 +901,7 @@ void game_character_IKChariot_IKChariot_lambda1_Invoke(__int64 a1, __int64 a2,
           .n64_u64[0];
   *(int8x8_t*)&LANES128(v42).n128_i8[8] =
       vqtbl1_s8(v41, COERCE_AS(int8x8_t, 0xF0E0D0C07060504LL));
+  LANES128(v44).n128_u64[0] = LANES128(v36).n128_u64[0];
   *(int8x8_t*)&LANES128(v44).n128_i8[8] =
       vqtbl1_s8(v41, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
   v43 = vfmsq_f32(vmulq_f32(v38, v42), v40, v44);
