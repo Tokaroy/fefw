@@ -41,10 +41,12 @@ namespace zv {
 class AreaBarrier : public zview::AreaBarrierBase {
 public:
   AreaBarrier();
+  ~AreaBarrier() override;
 };
 
 [[gnu::used]] AreaBarrier::AreaBarrier() = default;
 
+AreaBarrier::~AreaBarrier() = default;
 }
 
 #pragma GCC visibility pop

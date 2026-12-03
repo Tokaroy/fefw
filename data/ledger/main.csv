@@ -46779,7 +46779,7 @@ f41c70,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"st
 f41c80,580,verified,src/game/unnamed/e005_3.c,GameHr_f41c80
 f41f00,312,verified,src/game/unnamed/e005_3.c,GameHr_f41f00
 f42060,260,verified,src/game/unnamed/e005_3.c,GameHr_f42060
-f421a0,104,verified,src/game/map/map_singletons.cpp,_ZN4game5zview15AreaBarrierBaseD2Ev
+f421a0,104,verified,src/game/map/map_singletons.cpp,_ZN4game3map2zv11AreaBarrierD2Ev
 f42210,140,verified,src/game/map/map_singletons.cpp,_ZN4game3map2zv11AreaBarrierD0Ev
 f422a0,340,verified,src/game/unplaced_4.c,game_f422a0
 f42400,3412,verified,src/game/unplaced_11.c,game_f42400
