@@ -39053,7 +39053,7 @@ cea860,708,verified,src/game/zview/character.c,Character_cea860
 ceab40,1500,verified,src/game/zview/character.c,Character_Destructor
 ceb200,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xceb200
 ceb260,720,verified,src/game/zview/unplaced_8.c,game_zview_ceb260
-ceb570,976,disputed,src/game/zview/unplaced_2.c,game_zview_ceb570
+ceb570,976,verified,src/game/zview/unplaced_2.c,game_zview_ceb570
 ceb940,304,verified,src/game/unnamed/f000_0.c,GameHr_ceb940
 ceba80,400,verified,src/game/zview/unplaced_8.c,game_zview_ceba80
 cebc60,616,verified,src/game/zview/unplaced_8.c,game_zview_cebc60

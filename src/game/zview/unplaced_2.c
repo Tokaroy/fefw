@@ -123,14 +123,14 @@ float game_zview_ceb570(__int64 a1, float result)
     *(float*)(v10 + 352) = v12;
     v14 = *(float*)(v10 + 384);
     if (!(v14 > 0x0.0p+0f)) {
-      if (v14 >= 0x0.0p+0f || (v14 = v13 + v14) <= 0x0.0p+0f) {
+      if (!(v14 < 0x0.0p+0f) || !((v14 = v13 + v14) > 0x0.0p+0f)) {
       LABEL_12:
         v15 = *(_QWORD*)(v10 + 8);
         *(float*)(v10 + 384) = v14;
         v16 = *(float*)(v10 + 388);
         v17 = fabsf(*(float*)(*(_QWORD*)(v15 + 8) + 228LL));
         if (!(v16 > 0x0.0p+0f)) {
-          if (v16 >= 0x0.0p+0f) {
+          if (!(v16 < 0x0.0p+0f)) {
             goto LABEL_18;
           }
           v16 = v16 + v17;
@@ -187,7 +187,7 @@ LABEL_19:
     if (!(*(float*)(*(_QWORD*)(*(_QWORD*)(v23 + 8) + 8LL) + 228LL) <=
           0x0.0p+0f) &&
         !(*(float*)(v23 + 820) > 0x0.0p+0f) &&
-        *(float*)(v21 + 384) <= 0x0.0p+0f) {
+        !(*(float*)(v21 + 384) > 0x0.0p+0f)) {
       if (*(_BYTE*)(v21 + 112) == 1) {
         *(_BYTE*)(v21 + 112) = 0;
       }
