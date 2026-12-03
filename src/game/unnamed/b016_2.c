@@ -191,7 +191,7 @@ __int64 GameRoutine_11ec3e0(__int64 result);
 __int64 GameRoutine_11ec780(__int64 result);
 __int64 GameRoutine_11ed500();
 __int64 GameRoutine_11f0040(_QWORD, _QWORD);
-__int64 GameRoutine_11f06c0(_QWORD);
+__int64 GameRoutine_11f06c0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_11f10b0(_QWORD);
 void __attribute__((noreturn)) GameRoutine_11f1220(_QWORD);
 __int64 GameRoutine_11f1960(_QWORD, _QWORD);
@@ -7399,7 +7399,7 @@ __int64 GameHr_11efac0(__int64 a1, __int64 a2)
       v40 = a1;
       v41 = a2;
       v42 = v3;
-      v43 = GameRoutine_11f06c0(a1);
+      v43 = GameRoutine_11f06c0(a1, v16, v24, v28);
       v3 = v42;
       a2 = v41;
       v44 = v43;
