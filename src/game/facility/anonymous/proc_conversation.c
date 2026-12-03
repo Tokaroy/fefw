@@ -758,4 +758,29 @@ void ProcConversation_DeletingDestructor_14969d0(__int64* a1)
       *(_QWORD*)fw_memory_g_heap_manager_ptr + v8, v3);
 }
 
+__int64 ProcConversation_14960a0(__int64 result)
+{
+  __int64 v1;
+  _BOOL8 v2;
+
+  v2 = *(volatile __int64*)(*(_QWORD*)(result + 184) + 104LL) != 0;
+  v1 = *(_QWORD*)(result + 8);
+  if (v1 != 0) {
+    while (1) {
+      if (*(_BYTE*)v1 == 2) {
+        if (*(_DWORD*)(v1 + 32) == v2) {
+          *(_QWORD*)(result + 16) = v1;
+          *(_WORD*)(result + 136) &= ~0x80u;
+          return result;
+        }
+      }
+      else if (*(_BYTE*)v1 == 0) {
+        return result;
+      }
+      v1 += 64;
+    }
+  }
+  return result;
+}
+
 #pragma GCC visibility pop

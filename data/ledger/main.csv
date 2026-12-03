@@ -64802,6 +64802,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1495a90,1088,verified,src/game/facility/anonymous/proc_conversation.c,game_facility_anonymous_ProcConversation_PlaySpecialTelop
 1495ef0,136,verified,src/game/facility/anonymous/unplaced_15.c,game_facility_anonymous_1495ef0
 1495fa0,224,verified,src/game/facility/anonymous/proc_conversation.c,ProcConversation_1495fa0
+14960a0,84,verified,src/game/facility/anonymous/proc_conversation.c,ProcConversation_14960a0
 1496100,472,verified,src/game/facility/anonymous/proc_conversation.c,ProcConversation_1496100
 14962e0,404,verified,src/game/facility/anonymous/proc_conversation.c,ProcConversation_14962e0
 1496480,164,verified,src/game/facility/anonymous/proc_conversation.c,ProcConversation_1496480
@@ -69451,6 +69452,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 15ea930,152,verified,src/game/facility/facility_unit_menu_item.cpp,_ZN4game8facility12_GLOBAL__N_114ReturnMenuItemD0Ev
 15ea9d0,12,verified,src/game/facility/facility_unit_menu_item.cpp,_ZN4game8facility12_GLOBAL__N_114ReturnMenuItem6GetMidEv
 15ea9e0,68,verified,src/game/facility/anonymous/return_menu_item.c,ReturnMenuItem_Unknown25
+15eaa30,692,verified,src/game/facility/anonymous/return_menu_item.c,ReturnMenuItem_15eaa30
 15eacf0,152,verified,src/game/facility/facility_unit_menu_item.cpp,_ZN4game8facility12_GLOBAL__N_115DestinyMenuItemD0Ev
 15ead90,12,verified,src/game/facility/facility_unit_menu_item.cpp,_ZN4game8facility12_GLOBAL__N_115DestinyMenuItem6GetMidEv
 15eada0,12,verified,src/game/facility/facility_unit_menu_item.cpp,_ZN4game8facility12_GLOBAL__N_115DestinyMenuItem10GetHelpMidEv
@@ -73768,6 +73770,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 16c40f0,8,verified,src/game/game_trivial.cpp,_Z16GameStub_16c40f0v
 16c4100,8,verified,src/game/game_trivial.cpp,_Z16GameStub_16c4100v
 16c4110,152,verified,src/game/gmap/empty_material_menu_item.cpp,_ZN4game4gmap12_GLOBAL__N_118CallAnimalMenuItemD0Ev
+16c41c0,536,verified,src/game/gmap/anonymous/call_animal_menu_item.c,game_gmap_anonymous_CallAnimalMenuItem_16c41c0
 16c4410,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::gmap::(anonymous namespace)::CallAnimalMenuItem::ACall()::'lambda'(auto), int (game::menu::DialogMenuItem*)>::deleting destructor"
 16c4440,76,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::gmap::(anonymous namespace)::CallAnimalMenuItem::ACall()::'lambda'(auto), int (game::menu::DialogMenuItem*)>::__clone()"
 16c4490,24,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::gmap::(anonymous namespace)::CallAnimalMenuItem::ACall()::'lambda'(auto), int (game::menu::DialogMenuItem*)>::__clone(__base*)"

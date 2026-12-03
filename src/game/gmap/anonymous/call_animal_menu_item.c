@@ -1,6 +1,15 @@
 #include "decomp/pseudo_helpers.h"
 
 #pragma GCC visibility push(hidden)
+extern __int64 (*GameData_20936d0[])();
+extern __int64 (*GameData_2093750[])();
+extern __int64* GameData_212c878[6];
+extern __int64 GameData_212cf78[6];
+extern __int64 GameData_21c96e8;
+extern __int64 GameData_21ca308;
+__int64 GameRoutine_13261c0(__int64);
+__int64 GameRoutine_1a06650(__int64, __int64, int);
+_QWORD* GameRoutine_9d0620(__int64, __int64, __int64, __int64, __int64);
 
 __int64 GameRoutine_89b900(__int64);
 __int64 Impl_13261c0(_QWORD);
@@ -161,6 +170,162 @@ LABEL_8:
     *(_DWORD*)(v27 + 152) = v28;
   }
   return 4;
+}
+
+__int64 game_gmap_anonymous_CallAnimalMenuItem_16c41c0(__int64 a1)
+{
+  __int64 v2;
+  int v3;
+  __int64* v4;
+  __int64* v5;
+  __int64 v6;
+  __int64 v7;
+  int v8;
+  bool v9;
+  unsigned __int64 v10;
+  __int64 v11;
+  __int64 v12;
+  __int64 v13;
+  __int64 v14;
+  __int64 v17;
+  __int64 v18;
+  _QWORD* v19;
+  __int64 v20;
+  __int64 v21;
+  __int64 v22;
+  unsigned int v23;
+  __int64* v24;
+  struct {
+    _QWORD v25[4];
+    _QWORD* v26;
+  } v25_;
+  struct {
+    _QWORD v27[4];
+    _QWORD* v28;
+  } v27_;
+  struct {
+    _QWORD v29[4];
+    _QWORD* v30;
+  } v29_;
+  char* v31;
+
+  if (((*(__int64 (**)(__int64))(*(_QWORD*)a1 + 464LL))(a1) & 1) == 0) {
+    return 1;
+  }
+  v2 = *(_QWORD*)(GameData_21c96e8 + 8);
+  v3 = *(_DWORD*)(v2 + 56);
+  v4 = *(__int64**)(v2 + 8);
+  v5 = *(__int64**)(v2 + 16);
+  if ((v3 & 0x80000000) == 0) {
+    while (v4 != v5) {
+      v7 = *v4++;
+      v6 = v7;
+      if (*(_DWORD*)(v7 + 84) == v3) {
+        goto LABEL_9;
+      }
+    }
+  LABEL_8:
+    v6 = 0;
+    goto LABEL_9;
+  }
+  if (v4 == v5) {
+    goto LABEL_8;
+  }
+  while (1) {
+    v6 = *v4;
+    if (*(_QWORD*)(*v4 + 96) == 0 && *(_QWORD*)(v6 + 552) == 0) {
+      break;
+    }
+    if (++v4 == v5) {
+      goto LABEL_8;
+    }
+  }
+LABEL_9:
+  v8 = *(_DWORD*)(v6 + 540);
+  v9 = __OFSUB__(v8, 1);
+  v10 = (unsigned int)(v8 - 1);
+  if (((v10 & 0x80000000) != 0LL) == v9) {
+    v11 = *(_QWORD*)(v6 + 24);
+    v12 = *(_QWORD*)(v6 + 32) - v11;
+    v13 = v11 + 8LL * (unsigned int)v10;
+    if (v10 < v12 >> 3) {
+      v6 = v13;
+    }
+  }
+  v14 = *(_QWORD*)v6;
+  if (*(_QWORD*)v6 == 0) {
+    return 1;
+  }
+  {
+    unsigned __int8 kind = GameRoutine_13261c0(v14);
+    __int64 field = *(volatile __int64*)(v14 + 152);
+    if (kind != 6 || field == 0) {
+      return 1;
+    }
+  }
+  v17 = *(_QWORD*)(a1 + 8);
+  v31 = "MID_Gmap_CallAnimal_Confirm";
+  v29_.v29[0] = GameData_20936d0;
+  v29_.v29[1] = a1;
+  v25_.v26 = v25_.v25;
+  if (*(_QWORD*)(v17 + 152) != 0) {
+    v18 = *(_QWORD*)(v17 + 152);
+  }
+  else {
+    v18 = v17;
+  }
+  v29_.v30 = v29_.v29;
+  v27_.v28 = v27_.v27;
+  v27_.v27[0] = GameData_2093750;
+  v25_.v25[0] = GameData_2093750;
+  v19 = GameRoutine_9d0620(v18, (__int64)&v31, (__int64)v29_.v29,
+                           (__int64)v27_.v27, (__int64)v25_.v25);
+  if (v25_.v26 == v25_.v25) {
+    v20 = 32;
+  }
+  else {
+    if (v25_.v26 == nullptr) {
+      goto LABEL_31;
+    }
+    v20 = 40;
+  }
+  (*(void (**)(__int64))(*v25_.v26 + v20))((__int64)v25_.v26);
+LABEL_31:
+  if (v27_.v28 == v27_.v27) {
+    v21 = 32;
+  }
+  else {
+    if (v27_.v28 == nullptr) {
+      goto LABEL_36;
+    }
+    v21 = 40;
+  }
+  (*(void (**)(__int64))(*v27_.v28 + v21))((__int64)v27_.v28);
+LABEL_36:
+  if (v29_.v30 == v29_.v29) {
+    v22 = 32;
+    goto LABEL_40;
+  }
+  if (v29_.v30 != nullptr) {
+    v22 = 40;
+  LABEL_40:
+    (*(void (**)(__int64))(*v29_.v30 + v22))((__int64)v29_.v30);
+  }
+  v23 = *(_DWORD*)(a1 + 40);
+  if ((v23 & 0x80000000) != 0) {
+    v24 = &GameData_21ca308;
+  }
+  else {
+    v24 =
+        (__int64*)(*(_QWORD*)(*(_QWORD*)(*(_QWORD*)GameData_212cf78[0] + 8LL) +
+                              8LL) +
+                   12LL * v23 + 4);
+  }
+  GameRoutine_1a06650((__int64)(v19 + 187),
+                      *(_QWORD*)(*(_QWORD*)(*GameData_212c878[0] + 64) +
+                                 8LL * *(unsigned __int16*)v24),
+                      1);
+  return 12;
 }
 
 #pragma GCC visibility pop
