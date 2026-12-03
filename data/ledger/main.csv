@@ -31689,7 +31689,7 @@ a7dcc0,740,verified,src/wld/map_object_module.c,MapObjectModule_a7dcc0
 a7dfb0,12,verified,src/wld/modules.cpp,_ZNK3wld15MapObjectModule7GetNameEv
 a7dfc0,248,verified,src/game/unnamed/b009_0.c,GameHr_a7dfc0
 a7e0c0,544,verified,src/game/unnamed/b009_0.c,GameHr_a7e0c0
-a7e300,404,disputed,src/game/unnamed/b009_0.c,GameHr_a7e300
+a7e300,404,verified,src/game/unnamed/b009_0.c,GameHr_a7e300
 a7e4a0,508,verified,src/game/unnamed/b009_0.c,GameHr_a7e4a0
 a7e6b0,688,verified,src/wld/model_module.c,ModelModule_Destructor
 a7e990,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xa7e990

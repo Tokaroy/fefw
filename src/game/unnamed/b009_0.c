@@ -4150,7 +4150,7 @@ _QWORD* GameHr_a7e300(_QWORD* result, __int64** a2)
   v2 = result[1];
   v4 = result;
   v5 = result[2] - v2;
-  v6 = (v5 >> 3) + a2[1] - *a2;
+  v6 = (v5 >> 3) + (((__int64)a2[1] - (__int64)*a2) >> 3);
   if (v6 > (unsigned __int64)((__int64)(result[3] - v2) >> 3)) {
     if (v6 >> 61 != 0) {
       GameRoutine_a7f560();
