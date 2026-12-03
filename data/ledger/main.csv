@@ -48661,7 +48661,7 @@ fcacb0,844,verified,src/game/unnamed/e005_0.c,GameHr_fcacb0
 fcb000,656,verified,src/game/unplaced_4.c,game_fcb000
 fcb290,468,verified,src/game/unplaced_4.c,game_fcb290
 fcb470,588,verified,src/game/map/map_draw_const.c,MapDrawConst_fcb470
-fcb6c0,1464,disputed,src/game/map/map_draw_const.c,game_map_MapDrawConst_AddCellPlaneMask
+fcb6c0,1464,verified,src/game/map/map_draw_const.c,game_map_MapDrawConst_AddCellPlaneMask
 fcbcc0,1440,verified,src/game/map/map_draw_const.c,MapDrawConst_fcbcc0
 fcc280,192,verified,src/game/map/map_draw_const.c,MapDrawConst_fcc280
 fcc360,380,verified,src/game/map/map_draw_const.c,MapDrawConst_fcc360

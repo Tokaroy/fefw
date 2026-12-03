@@ -295,8 +295,9 @@ void game_map_MapDrawConst_AddCellPlaneMask(__int64 a1, float32x4_t* a2, int a3,
         v62_.v62[0] = GameData_1ffd7a0;
         v62_.v62[1] = &v64_.v64;
         v62_.v63 = v62_.v62;
-        v25 =
-            MapDrawConst_fcbcc0_alt4(a7, a1, 1, v23, v24, (__int64)v62_.v62, 0),
+        v25 = MapDrawConst_fcbcc0_alt4(
+            a7, PSEUDO_REGISTER(unsigned long long, "x0", "=r"), 1, v23, v24,
+            (__int64)v62_.v62, 0),
         v43 = COERCE_AS(__typeof__(v43), PSEUDO_REGISTER(float, "s0", "=w"));
         v27 = (__int64)v62_.v63;
         if (v62_.v63 == v62_.v62) {
