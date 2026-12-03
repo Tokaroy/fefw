@@ -3643,7 +3643,7 @@ unsigned __int128 fs_63e460(__int64 a1, __int64 a2, unsigned __int64 a3,
       *((_QWORD*)&v11 + 1) = a4;
       *(_QWORD*)&v11 = a3;
       v10 = v11 >> 4;
-      v12 = a3 <= 0x10F;
+      v12 = __PAIR128__(a4, a3) <= 0x10F;
       v13 = *(_DWORD*)&GameData_1b35a24[4 * (a3 & 0xF) + 200];
       v14 = a4 >> 4;
       a4 >>= 4;
@@ -3655,7 +3655,7 @@ unsigned __int128 fs_63e460(__int64 a1, __int64 a2, unsigned __int64 a3,
   v15 = (_BYTE*)(v9 - 1);
   do {
     v16 = v10 & 1;
-    v12 = v10 <= 1;
+    v12 = __PAIR128__(v14, v10) <= 1;
     *((_QWORD*)&v17 + 1) = v14;
     *(_QWORD*)&v17 = v10;
     v10 = v17 >> 1;
@@ -3706,12 +3706,12 @@ unsigned __int128 fs_63e540(__int64 a1, __int64 a2, unsigned __int64 a3,
       a3 = v10;
       *(_WORD*)(v9 - 2) = v12;
       v9 -= 2;
-    } while (v10 > 0x40);
+    } while (__PAIR128__(a4, v10) > 0x40);
   }
   v13 = (_BYTE*)(v9 - 1);
   do {
     v14 = v10 & 7;
-    v15 = v10 <= 7;
+    v15 = __PAIR128__(a4, v10) <= 7;
     *((_QWORD*)&v16 + 1) = a4;
     *(_QWORD*)&v16 = v10;
     v10 = v16 >> 3;
@@ -3762,12 +3762,12 @@ unsigned __int128 fs_63e620(__int64 a1, __int64 a2, unsigned __int64 a3,
       a3 = v10;
       *(_WORD*)(v9 - 2) = v12;
       v9 -= 2;
-    } while (v10 > 0x100);
+    } while (__PAIR128__(a4, v10) > 0x100);
   }
   v13 = (_BYTE*)(v9 - 1);
   do {
     v14 = v10 & 0xF;
-    v15 = v10 <= 0xF;
+    v15 = __PAIR128__(a4, v10) <= 0xF;
     *((_QWORD*)&v16 + 1) = a4;
     *(_QWORD*)&v16 = v10;
     v10 = v16 >> 4;

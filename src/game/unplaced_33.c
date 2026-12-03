@@ -244,41 +244,41 @@ __attribute__((swiftcall)) void game_111df40(PSEUDO_X8 x8_, __int64 a1,
     if (v46 > v54) {
       v46 = v54;
     }
-    if (v47 >= v54) {
-      v58 = v47;
-    }
-    else {
+    if (v47 < v54) {
       v58 = v54;
     }
-    if (v48 <= v56) {
-      v59 = v48;
+    else {
+      v58 = v47;
+    }
+    if (v48 > v56) {
+      v59 = v56;
     }
     else {
-      v59 = v56;
+      v59 = v48;
     }
     if (v49 < v56) {
       v49 = v56;
     }
-    if (v46 >= v57) {
+    if (v46 < v57) {
+      v60 = v57 - v46;
+    }
+    else {
       v61 = v41[2];
       v60 = 0x0.0p+0f;
       if (v58 > v61) {
         v60 = v61 - v58;
       }
     }
-    else {
-      v60 = v57 - v46;
-    }
     v62 = v41[1];
-    if (v59 >= v62) {
+    if (v59 < v62) {
+      v63 = v62 - v59;
+    }
+    else {
       v64 = v41[3];
       v63 = 0x0.0p+0f;
       if (v49 > v64) {
         v63 = v64 - v49;
       }
-    }
-    else {
-      v63 = v62 - v59;
     }
     v65 = v41[2];
     v66 = v58 + v60;

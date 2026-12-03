@@ -5501,7 +5501,9 @@ void GameSubquestData_125d3e0(__int64 a1)
   }
   v24_.v26 = v7;
   v24_.v24 = v9;
-  GameSubquestData_125c2c0(v4, 0, &v24_.v24, 1);
+  // The callee ignores x0, which still holds the last call's return.
+  GameSubquestData_125c2c0(PSEUDO_REGISTER(__int64, "x0", "=r"), 0, &v24_.v24,
+                           1);
   if (v9 != nullptr) {
     v23 = 128;
     if (*(_QWORD*)(*v2 + 200) == 0) {

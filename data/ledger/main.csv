@@ -17192,7 +17192,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 5f21c0,172,verified,src/nn/g3d/model_anim_obj.c,ModelAnimObj_Unknown33
 5f2280,172,verified,src/nn/g3d/model_anim_obj.c,ModelAnimObj_Unknown35
 5f2340,468,verified,src/nn/g3d/unplaced_6.c,nn_g3d_5f2340
-5f2520,176,verified,src/nn/g3d/unplaced_11.c,nn_g3d_5f2520
+5f2520,492,verified,src/nn/g3d/unplaced_11.c,nn_g3d_5f2520
 5f2710,516,disputed,src/nn/g3d/unplaced.c,nn_g3d_5f2710
 5f2920,640,verified,src/nn/g3d/unplaced.c,nn_g3d_5f2920
 5f2ba0,216,verified,src/nn/g3d/model_anim_obj.c,ModelAnimObj_Unknown45
@@ -17998,9 +17998,9 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 63dd60,744,verified,src/fs/unplaced_3.c,fs_63dd60
 63e140,304,verified,src/fs/unplaced.c,fs_63e140
 63e270,484,verified,src/fs/unplaced.c,fs_63e270
-63e460,208,disputed,src/fs/unplaced.c,fs_63e460
-63e540,216,disputed,src/fs/unplaced.c,fs_63e540
-63e620,204,disputed,src/fs/unplaced.c,fs_63e620
+63e460,208,verified,src/fs/unplaced.c,fs_63e460
+63e540,216,verified,src/fs/unplaced.c,fs_63e540
+63e620,204,verified,src/fs/unplaced.c,fs_63e620
 63e700,136,verified,src/fs/unplaced.c,fs_63e700
 63e7b0,704,verified,src/fs/unplaced.c,fs_63e7b0
 63ec50,316,verified,src/fs/unplaced.c,fs_63ec50
@@ -54486,7 +54486,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 11955a0,232,verified,src/game/evt/script_base.c,ScriptBase_Destructor
 1195690,4,verified,src/game/evt/script_base.c,game_evt_1195690
 11956a0,584,verified,src/game/unplaced_16.c,game_11956a0
-1195900,2372,verified,src/game/unplaced_34.c,game_1195900
+1195900,2516,verified,src/game/unplaced_34.c,game_1195900
 1196740,460,verified,src/game/evt/script_base.c,ScriptBase_1196740
 1196920,24,verified,src/game/unnamed/b016_1.c,GameHr_1196920
 1196940,332,verified,src/game/unnamed/b016_1.c,GameHr_1196940
@@ -57069,7 +57069,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 125c1a0,240,verified,src/game/game_subquest_data.c,GameSubquestData_125c1a0
 125c2c0,1340,verified,src/game/game_subquest_data.c,GameSubquestData_125c2c0
 125d1c0,496,verified,src/game/game_subquest_data.c,GameSubquestData_125d1c0
-125d3e0,508,verified,src/game/game_subquest_data.c,GameSubquestData_125d3e0
+125d3e0,520,verified,src/game/game_subquest_data.c,GameSubquestData_125d3e0
 125d600,332,verified,src/game/game_subquest_data.c,GameSubquestData_125d600
 125d800,536,verified,src/game/game_subquest_data.c,GameSubquestData_125d800
 125da40,396,disputed,src/game/game_subquest_data.c,GameSubquestData_125da40

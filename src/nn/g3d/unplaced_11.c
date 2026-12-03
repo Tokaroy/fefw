@@ -41,13 +41,13 @@ void nn_g3d_5f2520(__int64* a1, __int64 a2, float a3)
     v8 = 0;
     v9 = 0;
     v10 = 48LL * *(unsigned __int16*)(a2 + 100);
-    LANES128(v11).n128_u64[1] = 1065353216;
     do {
       if ((*(_DWORD*)(*(_QWORD*)(a2 + 88) + v8) & 0x80000000) == 0) {
         v16 = *(_DWORD*)(*(_QWORD*)(a2 + 88) + v8) & 0x7FFF;
         if (v16 != 0x7FFF) {
           v17 = v4 + v9;
           LANES128(v11).n128_u64[0] = *(_QWORD*)(v4 + v9 + 32);
+          LANES128(v11).n128_u64[1] = 0;
           v18 = (float32x4_t*)(v5 + 80LL * v16);
           nn_g3d_5f7910(v18, *(_DWORD*)(v4 + v9 + 40), v11, v3);
           if ((*((_BYTE*)a1 + 12) & 1) != 0) {

@@ -361,17 +361,17 @@ int8x16_t* nn_g3d_5f7910(int8x16_t* result, unsigned int a2, float32x4_t a3,
         LANES64_OF(vpadd_f32(COERCE_AS(float32x2_t, LANES128(v58).n128_u64[0]),
                              COERCE_AS(float32x2_t, LANES128(v58).n128_u64[0])))
             .n64_f32[0];
-    if (v59 < 0x0.0p+0f) {
-      v60 = -v59;
-    }
-    else {
+    if (v59 >= 0x0.0p+0f) {
       v60 = v59;
     }
-    if (v59 < 0x0.0p+0f) {
-      v61 = -0x1.0000000000000p+0f;
+    else {
+      v60 = -v59;
+    }
+    if (v59 >= 0x0.0p+0f) {
+      v61 = 0x1.0000000000000p+0f;
     }
     else {
-      v61 = 0x1.0000000000000p+0f;
+      v61 = -0x1.0000000000000p+0f;
     }
     v62 = sqrtf(0x1.0000000000000p+0f - (float)(v60 * v60));
     v63 = a4 / v56;

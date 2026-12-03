@@ -798,7 +798,8 @@ void SuperStripeSystem_5d0a40(__int64 a1, __int64 a2)
             v19 = (float32x4_t*)LANES128(v19[5]).n128_u64[1];
             ++v20;
             LANES128(v22).n128_u64[1] = *(unsigned int*)(v5 + 64);
-            v19[1] = vmulq_n_f32(vaddq_f32(v19[1], vmulq_n_f32(v22, v8)), v21);
+            v19[1] =
+                vmulq_n_f32(PSEUDO_FADDQ(v19[1], vmulq_n_f32(v22, v8)), v21);
             v18 = *(_DWORD*)(v15 + 112);
           } while (v20 < v18);
           if (v18 >= 1) {
@@ -807,7 +808,8 @@ void SuperStripeSystem_5d0a40(__int64 a1, __int64 a2)
             do {
               v23 = (float32x4_t*)LANES128(v23[5]).n128_u64[1];
               ++v24;
-              v7 = COERCE_LONG_DOUBLE(vaddq_f32(*v23, vmulq_n_f32(v23[1], v8)));
+              v7 = COERCE_LONG_DOUBLE(
+                  PSEUDO_FADDQ(*v23, vmulq_n_f32(v23[1], v8)));
               *(long double*)v23 = v7;
               v18 = *(_DWORD*)(v15 + 112);
             } while (v24 < v18);
@@ -823,7 +825,7 @@ void SuperStripeSystem_5d0a40(__int64 a1, __int64 a2)
         if (floorf(v25) > floorf(v26)) {
           *(_DWORD*)(v15 + 112) = --v18;
         }
-        v12 = v9 + 80LL * v17 * v16;
+        v12 = v9 + 80LL * (int)((unsigned int)v17 * (unsigned int)v16);
         *(float*)&v7 = (float)(*(_DWORD*)(v15 + 116) - v18);
         v13 = *(_DWORD*)(v5 + 40);
         if (v13 != 0) {
