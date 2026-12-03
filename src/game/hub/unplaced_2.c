@@ -1326,20 +1326,29 @@ void game_hub_f710c0(__int64 a1)
   __int64 v107;
   unsigned __int64 v108;
   char* v109;
-  __int64 v110;
-  unsigned __int64 v111;
-  char* v112;
-  __int64 v113;
-  __int64 v114;
-  __int64 v115;
-  char v116;
-  _DWORD v117[128];
-  char v118;
-  char v119;
-  char v120;
-  char v121;
-  char v122;
-  __int64 v123;
+  struct {
+    __int64 v110;
+    unsigned __int64 v111;
+    char* v112;
+    __int64 v113;
+    __int64 v114;
+    __int64 v115;
+    char v116;
+    char gap31_[7];
+    _DWORD v117[128];
+    char v118;
+    char gap239_[7];
+    char v119;
+    char gap241_[63];
+    char v120;
+    char gap281_[7];
+    char v121;
+    char gap289_[63];
+    char v122;
+    char gap2c9_[7];
+    __int64 v123;
+    char gap2d8_[288];
+  } obj_;
   _QWORD v124[2];
   char* v125;
   char v126;
@@ -1522,31 +1531,31 @@ void game_hub_f710c0(__int64 a1)
             v38 = (__int64*)GameRoutine_1a0a680(v130, 0, &GameData_1ac690d, 1);
             v40 = v38[1];
             v39 = (char*)v38[2];
-            v110 = *v38;
-            v111 = v40;
-            v112 = v39;
+            obj_.v110 = *v38;
+            obj_.v111 = v40;
+            obj_.v112 = v39;
             v38[1] = 0;
             v38[2] = 0;
             *v38 = 0;
-            if ((v110 & 1) != 0) {
-              v41 = v112;
+            if ((obj_.v110 & 1) != 0) {
+              v41 = obj_.v112;
             }
             else {
-              v41 = (char*)&v110 + 1;
+              v41 = (char*)&obj_.v110 + 1;
             }
-            if ((v110 & 1) != 0) {
-              v42 = v111;
+            if ((obj_.v110 & 1) != 0) {
+              v42 = obj_.v111;
             }
             else {
-              v42 = (unsigned __int64)(unsigned __int8)v110 >> 1;
+              v42 = (unsigned __int64)(unsigned __int8)obj_.v110 >> 1;
             }
             GameRoutine_1a09ce0(v124, v41, v42);
-            if ((v110 & 1) != 0 && v112 != nullptr) {
+            if ((obj_.v110 & 1) != 0 && obj_.v112 != nullptr) {
               v46 = 128;
               if (*(_QWORD*)(*v5 + 200LL) == 0) {
                 v46 = 56;
               }
-              nn_mem_StandardAllocator_Free(*v5 + v46, (_QWORD)(v112));
+              nn_mem_StandardAllocator_Free(*v5 + v46, (_QWORD)(obj_.v112));
             }
             if ((v130[0] & 1) != 0 && v130[2] != 0) {
               v47 = 128;
@@ -1555,27 +1564,27 @@ void game_hub_f710c0(__int64 a1)
               }
               nn_mem_StandardAllocator_Free(*v5 + v47, (_QWORD)(v130[2]));
             }
-            v116 = 0;
-            v114 = 0;
-            v115 = 0;
-            v112 = nullptr;
-            v113 = 0;
-            v110 = 0;
-            v111 = 0;
-            v118 = 0;
-            v119 = 0;
-            v120 = 0;
-            v121 = 0;
-            v122 = 0;
-            memset(&v123, 0, 296, v43, v44, v45);
-            memset(v117, 0, 449, v48, v49, v50);
-            v117[21] = v13;
-            v117[22] = v14;
-            v117[23] = v15;
-            v117[24] = v16;
-            v117[25] = v17;
-            v117[26] = v18;
-            v117[27] = v19;
+            obj_.v116 = 0;
+            obj_.v114 = 0;
+            obj_.v115 = 0;
+            obj_.v112 = nullptr;
+            obj_.v113 = 0;
+            obj_.v110 = 0;
+            obj_.v111 = 0;
+            obj_.v118 = 0;
+            obj_.v119 = 0;
+            obj_.v120 = 0;
+            obj_.v121 = 0;
+            obj_.v122 = 0;
+            memset(&obj_.v123, 0, 296, v43, v44, v45);
+            memset(obj_.v117, 0, 449, v48, v49, v50);
+            obj_.v117[21] = v13;
+            obj_.v117[22] = v14;
+            obj_.v117[23] = v15;
+            obj_.v117[24] = v16;
+            obj_.v117[25] = v17;
+            obj_.v117[26] = v18;
+            obj_.v117[27] = v19;
             if ((*(_BYTE*)(*(_QWORD*)GameData_212dbb8[0] + 64LL) & 1) != 0) {
               v51 = *(const char**)(*(_QWORD*)GameData_212dbb8[0] + 80LL);
             }
@@ -1590,7 +1599,7 @@ void game_hub_f710c0(__int64 a1)
             }
             sprintf(v129, "%s::%s", v127, v52);
             sprintf(v130, "%s=%s", v51, v129);
-            GameRoutine_60a020(&v110, v130);
+            GameRoutine_60a020(&obj_.v110, v130);
             if ((v104 & 1) != 0) {
               v53 = v106;
             }
@@ -1603,7 +1612,7 @@ void game_hub_f710c0(__int64 a1)
             else {
               v54 = (unsigned __int64)(unsigned __int8)v104 >> 1;
             }
-            GameRoutine_e149a0(&v110, v53, v54);
+            GameRoutine_e149a0(&obj_.v110, v53, v54);
             v55 = fw_memory_HeapManager_Allocate(*v5, 1232, 16, 0);
             *(_QWORD*)(v55 + 16) = 0;
             *(_BYTE*)(v55 + 64) = 0;
@@ -1619,10 +1628,10 @@ void game_hub_f710c0(__int64 a1)
             *(_QWORD*)(v55 + 8) = 0;
             *(_QWORD*)(v55 + 32) = 0;
             v56 = v55 + 32;
-            GameRoutine_cae2c0(v55 + 136, &v110);
+            GameRoutine_cae2c0(v55 + 136, &obj_.v110);
             v57 = *(float*)(v55 + 296);
             *(_DWORD*)(v55 + 32) = 0;
-            v58 = v117[20];
+            v58 = obj_.v117[20];
             *(_QWORD*)(v55 + 1222) = 0;
             *(_QWORD*)(v55 + 1216) = 0;
             *(_QWORD*)(v55 + 1208) = 0;
@@ -1801,7 +1810,7 @@ void game_hub_f710c0(__int64 a1)
               (*(void (**)(__int64))(*(_QWORD*)v55 + 16LL))(v55);
               std___1___shared_weak_count___release_weak_alt1(v55);
             }
-            GameRoutine_cacc00(&v110);
+            GameRoutine_cacc00(&obj_.v110);
             if ((v124[0] & 1) != 0 && v125 != nullptr) {
               v94 = 128;
               if (*(_QWORD*)(*v5 + 200LL) == 0) {

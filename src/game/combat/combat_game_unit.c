@@ -212,6 +212,7 @@ __int64 game_combat_CombatGameUnit_CreateIshPhantom(__int64 a1)
     __int64 v30;
     __int64 v31;
     __int64 v32;
+    char gap464_[16];
   } v22_;
 
   v2 = game_GetHero(9);

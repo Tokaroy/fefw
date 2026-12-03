@@ -1115,6 +1115,7 @@ GameSituation_906e20(PSEUDO_X8 x8_, __int64 unused_int0, __int64 a1, char a2)
     __int64 v108;
     __int64 v109;
     __int64 v110;
+    char gap464_[16];
   } v67_;
   _QWORD v111[3];
 

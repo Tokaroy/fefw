@@ -2444,6 +2444,7 @@ __int64 GameHr_1840740(__int64 a1, unsigned int a2, __int64 a3,
     __int64 v45;
     __int64 v46;
     __int64 v47;
+    char gap464_[16];
   } v30_;
   __int64 v48[3];
 

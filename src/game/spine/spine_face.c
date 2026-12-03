@@ -149,6 +149,7 @@ void SpineFace_1027910(__int64 a1)
     __int64 v42;
     __int64 v43;
     __int64 v44;
+    char gap464_[16];
   } v28_;
   struct __attribute__((packed, aligned(8))) {
     __int64* v45;
