@@ -85,7 +85,7 @@ __int64 GameRoutine_10fdd0(__int64, __int64);
 __int64 GameRoutine_1100a0(__int64);
 __int64 GameRoutine_112080(_QWORD, long double);
 __int64 GameRoutine_112180(_QWORD, _QWORD);
-__int64 GameRoutine_112290(_QWORD, float);
+__int64 GameRoutine_112290(_QWORD);
 __int64 GameRoutine_112320(_QWORD);
 __int64 GameRoutine_117bc0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_118ff0(_QWORD);
@@ -4541,7 +4541,6 @@ __int64 GameHr_105350(__int64 a1, const char* a2, const char* a3, char a4)
   __int64 v14;
   __int64 v15;
   __int64 v16;
-  float v17;
   __int64 v18;
   __int64 result;
   _QWORD v20[2];
@@ -4570,7 +4569,7 @@ __int64 GameHr_105350(__int64 a1, const char* a2, const char* a3, char a4)
   v16 = GameRoutine_190240(*v9 + 72LL);
   GameRoutine_10df70((void*)v20, v15, v16, 32);
   GameRoutine_112180(*v9 + 128LL, v20);
-  v18 = GameRoutine_112290(*v9 + 128LL, v17);
+  v18 = GameRoutine_112290(*v9 + 128LL);
   result = (*(__int64 (**)(__int64))(*(_QWORD*)v18 + 40LL))(v18);
   *(_DWORD*)(*v9 + 144LL) = 1;
   *(_BYTE*)(a1 + 41) = 0;

@@ -16,7 +16,7 @@ __attribute__((swiftcall)) void GameRoutine_10e040(PSEUDO_X8, _QWORD, _QWORD,
 __int64 GameRoutine_10ede0(_QWORD*, __int64);
 void __attribute__((noreturn)) GameRoutine_10fb80(_QWORD);
 __int64 GameRoutine_112180(_QWORD, _QWORD);
-__int64 GameRoutine_112290(_QWORD, float);
+__int64 GameRoutine_112290(_QWORD);
 __int64 GameRoutine_1163b0(_QWORD);
 __int64 GameRoutine_118ff0(_QWORD);
 __int64 GameRoutine_13ee20(__int64 result, __int64*, __int64*, _QWORD*);
@@ -131,7 +131,6 @@ __int64 GameHr_f3a40(__int64 result)
   __int64 v8;
   __int64 v9;
   __int64 v10;
-  float v11;
   __int64 v12;
   __int64 v13;
   unsigned __int64 v14;
@@ -173,7 +172,7 @@ __int64 GameHr_f3a40(__int64 result)
       v10 = GameRoutine_118ff0(v9);
       GameRoutine_10e040((void*)v17, v10, v23, 64);
       GameRoutine_112180(&v18_.v18, v17);
-      v12 = GameRoutine_112290(&v18_.v18, v11);
+      v12 = GameRoutine_112290(&v18_.v18);
       (*(void (**)(__int64))(*(_QWORD*)v12 + 48LL))(v12);
       GameRoutine_190200(&v18_.v20, v6 + v3);
       v13 = GameData_2178df8;

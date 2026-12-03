@@ -149,9 +149,9 @@ __int64 SceneCharacterLookAt_1400060(__int64 a1, float32x4_t* a2)
   struct {
     float32x4_t v61;
     float32x4_t v62;
+    float32x4_t v63;
+    float32x4_t v64;
   } v61_;
-  float32x4_t v63;
-  float32x4_t v64;
 
   v2 = LANES128(*(a2)).n128_u32[0];
   if (LANES128(*(a2)).n128_u32[0] == 0) {
@@ -382,8 +382,8 @@ LABEL_63:
                   vmlaq_lane_f32(
                       vmulq_n_f32(v61_.v61, *(float*)&GameData_21a61a0),
                       v61_.v62, *(float32x2_t*)&GameData_21a61a0, 1),
-                  v63, COERCE_AS(float32x4_t, GameData_21a61a0), 2),
-              v64);
+                  v61_.v63, COERCE_AS(float32x4_t, GameData_21a61a0), 2),
+              v61_.v64);
           v41 = fabsf(LANES128(v40).n128_f32[0]);
           v42 = fabsf(LANES128(v40).n128_f32[2]);
           if (v41 > v42) {

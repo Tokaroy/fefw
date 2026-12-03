@@ -208,11 +208,13 @@ __int64 game_singleton_f56f40(float32x4_t* a1)
              << 6);
       if (*(float*)(v12 + 172) == *(float*)(v12 + 168)) {
         v13 = v4;
-        (*(void (**)(__int64))(*(_QWORD*)(v12 + 160) + 16LL))(v12 + 160),
-            v43 = COERCE_AS(__typeof__(v43),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v70 = COERCE_AS(__typeof__(v70),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+        v14 = COERCE_AS(
+            __typeof__(v14),
+            (*(__n128(**)(__int64))(*(_QWORD*)(v12 + 160) + 16LL))(v12 + 160)),
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v70 = COERCE_AS(__typeof__(v70),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
         v4 = v13;
       }
       else {
@@ -220,11 +222,12 @@ __int64 game_singleton_f56f40(float32x4_t* a1)
       }
       if (*((float*)&v14 + 3) == 0x1.0000000000000p+0f) {
         v16 = v4;
-        (*(void (**)(__int64))(*(_QWORD*)(v12 + 160) + 16LL))(v12 + 160),
-            v43 = COERCE_AS(__typeof__(v43),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
-            v70 = COERCE_AS(__typeof__(v70),
-                            PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
+        v17 = ((float32x4_t)(*(__n128(**)(__int64))(*(_QWORD*)(v12 + 160) +
+                                                    16LL))(v12 + 160))[3],
+        v43 = COERCE_AS(__typeof__(v43),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+        v70 = COERCE_AS(__typeof__(v70),
+                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
         v4 = v16;
         if (v17 == 0x1.0000000000000p+0f) {
           v8 = 1;

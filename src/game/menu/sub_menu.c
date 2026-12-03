@@ -11,7 +11,12 @@ __n128 ui_LayoutAccessor_SetPaneSize(_QWORD, _QWORD, float, float);
 extern __int64* GameData_212d670[3];
 extern __int64* GameData_212fc70[2];
 extern __int64* ui_LayoutAccessor_empty__ptr[3];
-float ui_LayoutAccessor_GetTranslate(_QWORD);
+typedef struct {
+  float x;
+  float y;
+  float z;
+} nn_util_Float3;
+nn_util_Float3 ui_LayoutAccessor_GetTranslate(_QWORD);
 __int64 game_menu_SubMenu_OnBuild_lambda1_Invoke(__int64 a1, __int64* a2);
 __int64 BasicMenu_16dd280(_QWORD*);
 __int64 BasicMenu_16dea40(__int64 result, char, unsigned __int8,
@@ -750,6 +755,7 @@ __int64 game_menu_SubMenu_OnBuild_lambda1_Invoke(__int64 a1, __int64* a2)
   __int64* v38;
   __int64* v39;
   float v40;
+  nn_util_Float3 t_;
   float v41;
   float v42;
   __int64 v43;
@@ -887,7 +893,9 @@ LABEL_6:
       LABEL_33:
         v38 = ui_LayoutAccessor_empty__ptr[0];
       }
-      ui_LayoutAccessor_GetTranslate(v38);
+      t_ = ui_LayoutAccessor_GetTranslate(v38);
+      v41 = t_.y;
+      v42 = t_.z;
       v40 = *(float*)(a1 + 8);
       v51[1] = v41;
       v51[2] = v42;
