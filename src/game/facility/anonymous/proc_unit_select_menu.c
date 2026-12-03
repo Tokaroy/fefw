@@ -133,7 +133,7 @@ __int64 ProcUnitSelectMenu_Unknown57(__int64* a1, __int64* a2);
 void ProcUnitSelectMenu_Unknown58(__int64* a1, __int64* a2);
 __int64 GameHr_14a1390(__int64*, char);
 __int64 LayoutAccessor_155e830(__int64 result, char);
-__int64 snd_findVoice(__int64);
+__attribute__((swiftcall)) void snd_findVoice(PSEUDO_X8, __int64);
 __int64 snd_fnd_WeakHandle_isValid(__int64*);
 __int64 snd_stop_ffc40(__int64*, __int64);
 extern __int64 GameData_212c610;
@@ -929,6 +929,8 @@ __int64 ProcUnitSelectMenu_Unknown84(__int64 a1)
 
 __int64 ProcUnitSelectMenu_Unknown92(_QWORD* a1)
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   _QWORD* v2;
   _QWORD* v3;
   __int64 v4;
@@ -989,7 +991,7 @@ __int64 ProcUnitSelectMenu_Unknown92(_QWORD* a1)
     }
   }
   snd_Fade_Fade_10c910((__int64)&v11_.v11, 500);
-  snd_findVoice((__int64)"SE_SYS_Select_Obelisk_Second");
+  snd_findVoice((void*)x8_handle_, (__int64)"SE_SYS_Select_Obelisk_Second");
   if ((snd_fnd_WeakHandle_isValid(v13) & 1) != 0) {
     snd_stop_ffc40(v13, (__int64)&v11_.v11);
   }

@@ -7,8 +7,8 @@ __int64 GameRoutine_1515810(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1517ac0(_QWORD, _QWORD);
 __int64 GameRoutine_65f240(_QWORD, _QWORD);
 __int64 GameRoutine_65f710(_QWORD);
-__int64 GameRoutine_70e880(_QWORD, _QWORD);
-__int64 GameRoutine_70ea50(_QWORD, _QWORD);
+__attribute__((swiftcall)) void GameRoutine_70e880(PSEUDO_X8, _QWORD, _QWORD);
+__attribute__((swiftcall)) void GameRoutine_70ea50(PSEUDO_X8, _QWORD, _QWORD);
 __int64 GameRoutine_714b20(_QWORD*);
 __int64 GameRoutine_889be0(_QWORD);
 __int64 GameRoutine_ae07e0(_QWORD, _QWORD);
@@ -608,8 +608,8 @@ __int64 Spot_132ad00(__int64 a1, __int64 a2)
     else {
       v8 = game_gmap_GmapClock_kDefaultTime_ptr;
     }
-    GameRoutine_70e880(v8, 6);
-    result = GameRoutine_70ea50(v8, v10);
+    GameRoutine_70e880((void*)v10, v8, 6);
+    result = X8CALL_X0(__int64, GameRoutine_70ea50((void*)(v5 + 20), v8, v10));
     *(_QWORD*)(v5 + 32) = a1;
     *(_BYTE*)(v5 + 42) = 0;
     *(_WORD*)(v5 + 40) = 256;
@@ -664,8 +664,9 @@ __int64 Spot_132adf0(__int64 a1)
       else {
         v12 = game_gmap_GmapClock_kDefaultTime_ptr;
       }
-      GameRoutine_70e880(v12, 6);
-      result = GameRoutine_70ea50(v12, v13);
+      GameRoutine_70e880((void*)v13, v12, 6);
+      result =
+          X8CALL_X0(__int64, GameRoutine_70ea50((void*)(v5 + 20), v12, v13));
       *(_QWORD*)(v5 + 32) = a1;
       *(_BYTE*)(v5 + 42) = 0;
       *(_QWORD*)(v5 + 48) = 0;
@@ -688,8 +689,9 @@ __int64 Spot_132adf0(__int64 a1)
       else {
         v10 = game_gmap_GmapClock_kDefaultTime_ptr;
       }
-      GameRoutine_70e880(v10, 6);
-      result = GameRoutine_70ea50(v10, v13);
+      GameRoutine_70e880((void*)v13, v10, 6);
+      result =
+          X8CALL_X0(__int64, GameRoutine_70ea50((void*)(v5 + 20), v10, v13));
       *(_QWORD*)(v5 + 32) = a1;
       *(_BYTE*)(v5 + 42) = 0;
       *(_QWORD*)(v5 + 48) = 0;
@@ -712,8 +714,9 @@ __int64 Spot_132adf0(__int64 a1)
       else {
         v7 = game_gmap_GmapClock_kDefaultTime_ptr;
       }
-      GameRoutine_70e880(v7, 6);
-      result = GameRoutine_70ea50(v7, v13);
+      GameRoutine_70e880((void*)v13, v7, 6);
+      result =
+          X8CALL_X0(__int64, GameRoutine_70ea50((void*)(v5 + 20), v7, v13));
       *(_QWORD*)(v5 + 32) = a1;
       *(_BYTE*)(v5 + 42) = 0;
       *(_QWORD*)(v5 + 48) = 0;

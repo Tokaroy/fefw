@@ -86,7 +86,7 @@ void nn_mem_StandardAllocator_Free_alt2(__int64, __int64) __asm__(
 _QWORD* GameRoutine_17d3100(_QWORD* result, __int64, char);
 __attribute__((swiftcall)) void GameRoutine_a50740(PSEUDO_X8, __int64, __int64);
 __attribute__((swiftcall)) void fs_a501f0(PSEUDO_X8, __int64, __int64);
-__int64 GameHr_113bfb0(__int64);
+__attribute__((swiftcall)) void GameHr_113bfb0(PSEUDO_X8, __int64);
 __int64 GameHr_1562680(__int64 result, unsigned int*, float);
 __int64 GameHr_17d27a0(__int64 result, __int64);
 __int64 GameHr_1916dd0(__int64, int, const char*, float, __int64, char);
@@ -1563,6 +1563,8 @@ LABEL_74:
 
 __int64 ProcTalkLogMenu_TalkLogMenuItem_ACall(__int64 a1)
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64* v2;
   char v3;
   __int64 v4;
@@ -1700,7 +1702,7 @@ __int64 ProcTalkLogMenu_TalkLogMenuItem_ACall(__int64 a1)
           v20 = (char*)&v56_.v56 + 1;
         }
         game_113af40(v11 + 1056, v20);
-        GameHr_113bfb0(v11 + 1056);
+        GameHr_113bfb0((void*)x8_handle_, v11 + 1056);
         GameRoutine_112180(v11 + 1192, (__int64)v54_.v54);
         v21 = v56_.v56;
         *(_DWORD*)(v11 + 1692) = v10;

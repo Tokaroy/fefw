@@ -5,7 +5,9 @@
 __int64 GameRoutine_196e120(_QWORD, _QWORD);
 __int64 SceneCharacter_14020c0(__int64);
 __int64 SceneManager_138e5e0(_QWORD, _QWORD);
-__int64 SceneTalk_1497520(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
+__attribute__((swiftcall)) void SceneTalk_1497520(PSEUDO_X8, _QWORD, _QWORD,
+                                                  _QWORD, _QWORD, _QWORD,
+                                                  _QWORD);
 extern __int64 GameData_21f4000;
 __attribute__((swiftcall)) void ThermaeArgs_Destructor(PSEUDO_X8 x8_,
                                                        __int64 result,
@@ -40,7 +42,7 @@ __attribute__((swiftcall)) void ThermaeArgs_Destructor(PSEUDO_X8 x8_,
     if (result != 0) {
       v8 = SceneCharacter_14020c0(result);
       {
-        SceneTalk_1497520("Thermae", 7, v8, "m01", 3, 3);
+        SceneTalk_1497520(x8_, "Thermae", 7, v8, "m01", 3, 3);
         return;
       }
     }

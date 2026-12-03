@@ -104,7 +104,9 @@ __int64 SceneCharacter_14020c0_alt1(_QWORD) __asm__("SceneCharacter_14020c0");
 __int64 SceneManager_138e5e0(__int64, __int64);
 __int64 SceneManager_138e5e0_alt1(_QWORD,
                                   _QWORD) __asm__("SceneManager_138e5e0");
-__int64 SceneTalk_1497520(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
+__attribute__((swiftcall)) void SceneTalk_1497520(PSEUDO_X8, _QWORD, _QWORD,
+                                                  _QWORD, _QWORD, _QWORD,
+                                                  _QWORD);
 __int64 fw_text_String_CopyTerminated(__int64*, __int64, unsigned __int64);
 __n128 nn_mem_StandardAllocator_Free_alt1(_QWORD) __asm__(
     "nn_mem_StandardAllocator_Free");
@@ -1719,7 +1721,7 @@ __attribute__((swiftcall)) void VolunteerArgs_Unknown13(PSEUDO_X8 x8_,
     if (result != 0) {
       v8 = SceneCharacter_14020c0_alt1(result);
       {
-        SceneTalk_1497520("Serve", 5, v8, "m01", 3, 6);
+        SceneTalk_1497520(x8_, "Serve", 5, v8, "m01", 3, 6);
         return;
       }
     }
@@ -1760,7 +1762,7 @@ __attribute__((swiftcall)) void VolunteerArgs_Destructor(PSEUDO_X8 x8_,
     if (result != 0) {
       v8 = SceneCharacter_14020c0_alt1(result);
       {
-        SceneTalk_1497520("Serve", 5, v8, "m01", 3, 6);
+        SceneTalk_1497520(x8_, "Serve", 5, v8, "m01", 3, 6);
         return;
       }
     }

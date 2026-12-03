@@ -186,7 +186,7 @@ __int64 snd_Voice_hasFeature(_QWORD, _QWORD);
 __int64 snd_a2c9c0(__int64 result, __int64);
 __attribute__((swiftcall)) void
 snd_findSound_alt1(PSEUDO_X8, __int64) __asm__("snd_findSound");
-__int64 snd_findVoice(__int64);
+__attribute__((swiftcall)) void snd_findVoice(PSEUDO_X8, __int64);
 __int64 snd_fnd_WeakHandle_get(_QWORD);
 __int64 snd_fnd_WeakHandle_get_alt1(__int64) __asm__("snd_fnd_WeakHandle_get");
 __int64 snd_fnd_WeakHandle_isValid(_QWORD);
@@ -10098,6 +10098,8 @@ __int64 game_811f20(unsigned __int8 a1)
 {
 
 #pragma clang fp contract(off)
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   float v2;
   __int64 result;
   __int64 v4;
@@ -10114,7 +10116,7 @@ __int64 game_811f20(unsigned __int8 a1)
   snd_Fade_Fade_10c830_alt1((__int64)v7, v2);
   snd_stop_ffbe0((__int64)"ObeliskPreviewVoice", (__int64)v7);
   snd_Fade_Destroy_Fade_alt1(v7);
-  snd_findVoice((__int64)"ObeliskFotVoice");
+  snd_findVoice((void*)x8_handle_, (__int64)"ObeliskFotVoice");
   result = snd_fnd_WeakHandle_isValid_alt1(v6);
   if ((result & 1) != 0) {
     v4 = snd_fnd_WeakHandle_get_alt1((__int64)v6);

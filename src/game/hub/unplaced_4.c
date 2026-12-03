@@ -27,7 +27,8 @@ __int64 GameRoutine_d8b5b0();
 __int64 GameRoutine_d8b680();
 __int64 GameRoutine_d8b6c0();
 __int64 GameRoutine_d8b700();
-__int64 GameRoutine_d95720(__int64, long double);
+__attribute__((swiftcall)) void GameRoutine_d95720(PSEUDO_X8, __int64,
+                                                   long double);
 __int64 GameRoutine_efbda0(_QWORD*);
 __int64 GameRoutine_f71d40(__int64, __int64, __int64);
 __int64 GameRoutine_f72090(__int64, __int64);
@@ -1639,6 +1640,8 @@ void game_hub_d977e0(_QWORD* a1)
 {
 
 #pragma clang fp contract(off)
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v2;
   __int64 v3;
   long double v4;
@@ -1668,7 +1671,7 @@ void game_hub_d977e0(_QWORD* a1)
       v7 = v3;
       if (v6 != 0) {
         LODWORD(v4) = *(_DWORD*)(v6 + 32);
-        GameRoutine_d95720(*(_QWORD*)v6, v4);
+        GameRoutine_d95720((void*)x8_handle_, *(_QWORD*)v6, v4);
         v8 = (float32x4_t*)a1[1];
         game_zview_d12d30(*(_QWORD*)(LANES128(v8[1]).n128_u64[1] + 16),
                           &v17_.v17, 1);

@@ -169,9 +169,7 @@ __int64 sprintf(_QWORD, const char*, ...);
 __int64 std___1___shared_weak_count___release_weak_alt1(_QWORD) __asm__(
     "std___1___shared_weak_count___release_weak");
 __int64 std___1___shared_weak_count_lock(_QWORD);
-__int64 std___1_to_string_1a0acd0(_QWORD, float);
-__int64
-std___1_to_string_1a0acd0_alt1(float) __asm__("std___1_to_string_1a0acd0");
+__attribute__((swiftcall)) void std___1_to_string_1a0acd0(PSEUDO_X8, float);
 __int64 strcmp(_QWORD, _QWORD);
 __int64 strlen(_QWORD);
 __int64 ui_LayoutAccessor_FindPane(__int64*, __int64);
@@ -10085,7 +10083,7 @@ __attribute__((swiftcall)) void game_hub_fa87c0(PSEUDO_X8 x8_)
     return;
   }
   std___1_to_string_1a0acd0(
-      v6, *(float*)(*(_QWORD*)(*(_QWORD*)(v3 + 24) + 16LL) + 560LL));
+      x8_, *(float*)(*(_QWORD*)(*(_QWORD*)(v3 + 24) + 16LL) + 560LL));
 }
 
 __attribute__((swiftcall)) void game_hub_fa8a90(PSEUDO_X8 x8_)
@@ -10125,7 +10123,7 @@ __attribute__((swiftcall)) void game_hub_fa8a90(PSEUDO_X8 x8_)
     return;
   }
   std___1_to_string_1a0acd0(
-      v6, *(float*)(*(_QWORD*)(*(_QWORD*)(v3 + 24) + 16LL) + 564LL));
+      x8_, *(float*)(*(_QWORD*)(*(_QWORD*)(v3 + 24) + 16LL) + 564LL));
 }
 
 __attribute__((swiftcall)) void game_hub_fa8d50(PSEUDO_X8 x8_)
@@ -10165,7 +10163,7 @@ __attribute__((swiftcall)) void game_hub_fa8d50(PSEUDO_X8 x8_)
     return;
   }
   std___1_to_string_1a0acd0(
-      v6, *(float*)(*(_QWORD*)(*(_QWORD*)(v3 + 24) + 16LL) + 568LL));
+      x8_, *(float*)(*(_QWORD*)(*(_QWORD*)(v3 + 24) + 16LL) + 568LL));
 }
 
 __attribute__((swiftcall)) void game_hub_fa9030(PSEUDO_X8 x8_)
@@ -10202,10 +10200,11 @@ __attribute__((swiftcall)) void game_hub_fa9030(PSEUDO_X8 x8_)
     *a1 = 0;
     return;
   }
-  std___1_to_string_1a0acd0_alt1(
+  std___1_to_string_1a0acd0(
+      x8_,
       *(float*)(*(_QWORD*)(*(_QWORD*)(*(_QWORD*)(v3 + 24) + 16LL) + 488LL) +
                 36LL) *
-      0x1.ca5dc20000000p+5);
+          0x1.ca5dc20000000p+5);
 }
 
 __attribute__((swiftcall)) void game_hub_fa9c10(PSEUDO_X8 x8_)

@@ -42,8 +42,9 @@ __int64 CharacterSound_1095750(_QWORD, _QWORD, _QWORD, float);
 __int64 Character_cb01a0(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 Character_cea860(__int64);
 __int64 GameRoutine_10761d0(__int64);
-__int64 GameRoutine_108dd30(__int64, __int64, __int64, float32x4_t*, __int64,
-                            long double);
+__attribute__((swiftcall)) void GameRoutine_108dd30(PSEUDO_X8, __int64, __int64,
+                                                    __int64, float32x4_t*,
+                                                    __int64, long double);
 __int64 GameRoutine_109ecc0(_BYTE*, unsigned __int64, char*, char*);
 __int64 GameRoutine_112180(__int64, __int64);
 __int64 GameRoutine_1a09ce0(_QWORD, _QWORD, _QWORD);
@@ -11231,6 +11232,8 @@ __int64 game_zview_d57520(__int64 result, __int64 a2, char a3, float32x4_t* a4)
 {
 
 #pragma clang fp contract(off)
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   int8x16_t v6;
   char v10;
   __int64 v11;
@@ -11312,8 +11315,10 @@ __int64 game_zview_d57520(__int64 result, __int64 a2, char a3, float32x4_t* a4)
                   v24_.v24 = GameData_1a83610;
                   LODWORD(v21) =
                       COERCE_UNSIGNED_INT((float)(0x1.0000000000000p+0f));
-                  result = GameRoutine_108dd30(result, (__int64)v20, v11, v12,
-                                               (__int64)&v24_.v24, v21);
+                  result = X8CALL_X0(
+                      __int64, GameRoutine_108dd30((void*)x8_handle_, result,
+                                                   (__int64)v20, v11, v12,
+                                                   (__int64)&v24_.v24, v21));
                   v22 = v24_.v25;
                   if (v24_.v25 != 0 &&
                       atomic_fetch_add((atomic_ullong* volatile)(v24_.v25 + 8),
