@@ -43,6 +43,21 @@
 #include "as_texts.h"
 #include "as_context.h"
 
+// The game frees arguments of 5 dwords or more passed by value, so its
+// PrepareSystemFunction asks GetSizeInMemoryDWords for each one.
+#ifndef AS_LARGE_OBJS_PASSED_BY_REF
+#define AS_LARGE_OBJS_PASSED_BY_REF
+#define AS_LARGE_OBJ_MIN_SIZE 5
+#endif
+
+// Only a destructor makes a returned class complex in the game, and it has
+// no simple return in memory rules.
+#undef COMPLEX_RETURN_MASK
+#define COMPLEX_RETURN_MASK (asOBJ_APP_CLASS_DESTRUCTOR)
+#undef THISCALL_RETURN_SIMPLE_IN_MEMORY
+#undef CDECL_RETURN_SIMPLE_IN_MEMORY
+#undef STDCALL_RETURN_SIMPLE_IN_MEMORY
+
 BEGIN_AS_NAMESPACE
 
 // ref: Member Function Pointers and the Fastest Possible C++ Delegates
@@ -298,7 +313,8 @@ int PrepareSystemFunction(asCScriptFunction *func, asSSystemFunctionInterface *i
 			else
 			{
 #ifdef HAS_128_BIT_PRIMITIVES
-				if( func->returnType.GetSizeInMemoryDWords() > 4 )
+				// The game compares against 3, so 4 dwords go in memory too.
+				if( func->returnType.GetSizeInMemoryDWords() > 3 )
 #else
 				if( func->returnType.GetSizeInMemoryDWords() > 2 )
 #endif
@@ -384,7 +400,8 @@ int PrepareSystemFunction(asCScriptFunction *func, asSSystemFunctionInterface *i
 	}
 	// Primitive types can easily be determined
 #ifdef HAS_128_BIT_PRIMITIVES
-	else if( func->returnType.GetSizeInMemoryDWords() > 4 )
+	// The game compares against 3 here too, so the next test never holds.
+	else if( func->returnType.GetSizeInMemoryDWords() > 3 )
 	{
 		// Shouldn't be possible to get here
 		asASSERT(false);
