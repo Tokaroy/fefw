@@ -104,10 +104,13 @@ float SdkRoutine_712760(float*, float*, long double, double, double,
                         long double);
 float atan2f_plt(float, float);
 float cosf_plt(float);
-float nerd_gyro_pointing_GyroPointingCore_GetFusedGyroBiasEstimate_plt(_QWORD,
-                                                                       float,
-                                                                       float,
-                                                                       float);
+// The bias comes back as three floats in s0 to s2.
+struct gyro_bias3 {
+  float x, y, z;
+};
+struct gyro_bias3
+nerd_gyro_pointing_GyroPointingCore_GetFusedGyroBiasEstimate_plt(_QWORD, float,
+                                                                 float, float);
 float nerd_gyro_pointing_GyroPointingCore_GetHeuristicOrientationWithoutAccumulated_plt(
     void*);
 float sinf_plt(float);
@@ -7120,8 +7123,12 @@ float nerd_gyro_pointing_GyroPointingCore_UpdateFusedGyroBiasEstimate(
   v27[5] = v14;
   v27[6] = v18;
   v27[7] = v19;
-  v20 = nerd_gyro_pointing_GyroPointingCore_GetFusedGyroBiasEstimate_plt(
-      v27, v4, v8, v9);
+  struct gyro_bias3 bias =
+      nerd_gyro_pointing_GyroPointingCore_GetFusedGyroBiasEstimate_plt(
+          (_QWORD)v27, v4, v8, v9);
+  v20 = bias.x;
+  v22 = bias.y;
+  v25 = bias.z;
   v21 = *(float*)(a1 + 8420);
   *(float*)(a1 + 15408) = *(float*)(a1 + 8416) + v20;
   v23 = v22 + v21;
