@@ -7364,7 +7364,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 20f1c0,152,verified,src/angelscript/angelscript/source/as_bytecode.cpp,_ZN11asCByteCode21DeleteFirstChangeNextEP18asCByteInstruction10asEBCInstr
 20f260,96,verified,src/angelscript/angelscript/source/as_bytecode.cpp,_ZN11asCByteCode17RemoveInstructionEP18asCByteInstruction
 20f2c0,104,verified,src/angelscript/angelscript/source/as_bytecode.cpp,_ZN11asCByteCode18PostponeInitOfTempEP18asCByteInstructionPS1_
-20f740,2832,disputed,src/game/unnamed/r000_0.c,GameHr_20f740
+20f740,2832,verified,src/game/unnamed/r000_0.c,GameHr_20f740
 210280,136,verified,src/angelscript/angelscript/source/as_bytecode.cpp,_ZN11asCByteCode13IsTempVarReadEP18asCByteInstructioni
 210c60,68,verified,src/angelscript/angelscript/source/as_bytecode.cpp,_ZN11asCByteCode13IsTempRegUsedEP18asCByteInstruction
 210cc0,776,verified,src/angelscript/angelscript/source/as_bytecode.cpp,_ZN11asCByteCode15OptimizeLocallyERK8asCArrayIiE

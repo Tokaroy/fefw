@@ -4964,7 +4964,7 @@ __int64 GameHr_20f740(_QWORD* a1, _QWORD* a2, _QWORD* a3)
   if (v3 == 65) {
     goto LABEL_157;
   }
-  v4 = GameData_1f77368[6 * v3 + 1];
+  v4 = GameData_1f77368[6 * (unsigned __int64)v3 + 1];
   if ((v4 | 2) == 0xA || v3 - 130 < 6 ||
       ((v105 = v4 > 0xC, v10 = (1 << v4) & 0x1208, !v105) ? (v11 = v10 == 0)
                                                           : (v11 = true),
@@ -5512,7 +5512,8 @@ LABEL_113:
   }
 LABEL_157:
   v104 = *((_DWORD*)a2 + 4);
-  v105 = GameData_1f77368[6 * v104 + 1] != 8 && v104 - 130 > 5;
+  v105 =
+      GameData_1f77368[6 * (unsigned __int64)v104 + 1] != 8 && v104 - 130 > 5;
   if (!v105) {
     v106 = *a2;
     if (*a2 != 0 && *(_DWORD*)(v106 + 16) == 80) {
