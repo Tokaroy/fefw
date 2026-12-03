@@ -859,7 +859,7 @@ game_gameui_Util_GetCorpsStatusUnitList(PSEUDO_X8 x8_, char a1, char a2,
 _QWORD* GameRoutine_93eed0(_QWORD* result);
 __attribute__((swiftcall)) void GameRoutine_fa73c0(PSEUDO_X8, __int64*,
                                                    _QWORD*);
-__attribute__((swiftcall)) void game_Unit_GetParams(PSEUDO_X8, __int64);
+__attribute__((swiftcall)) void game_Unit_GetParams(PSEUDO_X8, __int64, int);
 __int64 GameRoutine_93f040(__int64 result, __int64, int);
 __int64 LayoutAccessor_1587520(__int64*, unsigned int, unsigned int,
                                unsigned int, unsigned int, char);
@@ -14699,14 +14699,14 @@ __int64 game_gameui_Util_SetStatusForClassChange(__int64 result, _QWORD* a2,
               if (v90_.v91 != 0) {
                 std___1___shared_weak_count___release_weak_alt2(v90_.v91);
               }
-              game_Unit_GetParams((void*)(v89), (__int64)v99);
+              game_Unit_GetParams((void*)(v89), (__int64)v99, 1);
               v68 = game_Unit_GetJob_alt1((__int64)v56);
               if (v68 != 0) {
                 v69 = v68;
                 GameHr_6c2b50((__int64)&v100_.v100);
                 if ((GameHr_95f500(1, (__int64)&v100_.v100, (__int64)v56, v69) &
                      1) != 0) {
-                  game_Unit_GetParams((void*)(v88), (__int64)&v100_.v100);
+                  game_Unit_GetParams((void*)(v88), (__int64)&v100_.v100, 1);
                   game_Unit_Destroy_Unit((__int64)&v100_.v100);
                   goto LABEL_118;
                 }
@@ -14726,7 +14726,7 @@ __int64 game_gameui_Util_SetStatusForClassChange(__int64 result, _QWORD* a2,
                 GameHr_6c2b50((__int64)&v100_.v100);
                 if ((GameHr_95f500(1, (__int64)&v100_.v100, (__int64)v56, v71) &
                      1) != 0) {
-                  game_Unit_GetParams((void*)(v87), (__int64)&v100_.v100);
+                  game_Unit_GetParams((void*)(v87), (__int64)&v100_.v100, 1);
                   game_Unit_Destroy_Unit((__int64)&v100_.v100);
                   goto LABEL_123;
                 }

@@ -65,7 +65,8 @@ __int64 game_gameui_15dfa40(__int64 a1, __int64 a2, char a3, __int64 a4,
                             char a5);
 _QWORD* FloatingHelp_18ae160_alt1(unsigned int, __int64, _QWORD*, _QWORD*,
                                   __int64*);
-__attribute__((swiftcall)) void GameRoutine_15b71b0_alt1(PSEUDO_X8);
+__attribute__((swiftcall)) void GameRoutine_15b71b0_alt1(PSEUDO_X8, __int64,
+                                                         __int64);
 __int64 FloatingHelp_18ade60_alt1(__int64*);
 __int64 GameRoutine_1a0b950(__int64, __int64, unsigned __int64);
 char* ui_control_1886bc0_alt1(_QWORD*, int);
@@ -910,7 +911,8 @@ LABEL_49:
   }
   v173_.v173 = (__int64 (***)(__int64))v35;
   v173_.v174 = v37;
-  GameRoutine_15b71b0_alt1((void*)((__int64*)&v177_.v177));
+  GameRoutine_15b71b0_alt1((void*)((__int64*)&v177_.v177), (*a2)[10],
+                           (__int64)&v173_.v173);
   if (v177_.v178 == nullptr) {
     v40 = 0;
   LABEL_60:
@@ -1152,7 +1154,8 @@ LABEL_72:
         LODWORD(v107) = 3;
         goto LABEL_249;
       }
-      GameRoutine_15b71b0_alt1((void*)((__int64*)&v167_.v167));
+      GameRoutine_15b71b0_alt1((void*)((__int64*)&v167_.v167), *v101,
+                               (__int64)&v173_.v173);
       v169_.v169 = nullptr;
       if (v167_.v168 == nullptr) {
         goto LABEL_217;

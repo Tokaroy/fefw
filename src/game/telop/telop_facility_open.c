@@ -11,7 +11,8 @@ extern __int64* game_g_frame_clock_ptr[3];
 __int64 TelopFacilityOpen_Unknown37(_QWORD* a1);
 __int64 TelopFacilityOpen_Unknown43(__int64 a1);
 _QWORD* GameRoutine_64df20(_QWORD*, __int64, unsigned __int64);
-__attribute__((swiftcall)) void GameRoutine_1388320(PSEUDO_X8);
+__attribute__((swiftcall)) void GameRoutine_1388320(PSEUDO_X8, __int64,
+                                                    __int64);
 __attribute__((swiftcall)) void LayoutAccessor_1560070(PSEUDO_X8, __int64*,
                                                        __int64);
 __int64* LayoutAccessor_155fbe0(__int64*, __int64);
@@ -554,7 +555,7 @@ LABEL_28:
       v56 = *v53;
       v57 = v55;
       if (v56 != 0) {
-        GameRoutine_1388320((void*)(&v64_.v64));
+        GameRoutine_1388320((void*)(&v64_.v64), v56, (__int64)&v73_.v73);
       }
       if (atomic_fetch_add((atomic_ullong* volatile)(v57 + 8),
                            0xFFFFFFFFFFFFFFFFLL) == 0) {

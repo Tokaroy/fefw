@@ -213,7 +213,7 @@ __int64 game_AIThink_EntrustMoveNearestFriend(__int64, int);
 __int64 game_AIThink_EntrustMoveRetreat(__int64, char);
 __int64 game_AIThink_EntrustMoveTo(__int64, unsigned int, unsigned int, int);
 __int64 game_AIThink_RageCore(__int64);
-__int64 game_Unit_GetParam(__int64);
+__int64 game_Unit_GetParam(__int64, __int64, int);
 bool game_1216b80(__int64, __int64, __int64);
 bool game_AIThink_EntrustGetAttackResult(__int64, _QWORD*);
 bool game_AIThink_GetMagicHealScoreForSingle(__int64, __int64, __int64);
@@ -4985,7 +4985,8 @@ LABEL_55:
     v41 = *(__int16*)(v39 + 492);
     LOBYTE(v305_.v305) = 0;
     v42 = *(unsigned __int8*)(*GameData_212ce90[0] + 25);
-    if (100 * v41 / (int)game_Unit_GetParam(v39) >=
+    if (100 * v41 /
+            (int)game_Unit_GetParam(v39, (__int64)&(unsigned char){0}, 1) >=
         (signed __int32)*(_DWORD*)&GameData_1bb7384[4 * v42]) {
       goto LABEL_83;
     }
@@ -5303,7 +5304,8 @@ LABEL_83:
     v80 = *(__int16*)(v76 + 492);
     LOBYTE(v305_.v305) = 0;
     v81 = *(unsigned __int8*)(*GameData_212ce90[0] + 25);
-    if (100 * v80 / (int)game_Unit_GetParam(v79) >=
+    if (100 * v80 /
+            (int)game_Unit_GetParam(v79, (__int64)&(unsigned char){0}, 1) >=
         (signed __int32)*(_DWORD*)&GameData_1bb7384[4 * v81]) {
       goto LABEL_144;
     }
@@ -6214,7 +6216,8 @@ LABEL_145:
       if (v193 != 0 && *(_BYTE*)(v193 + 16) == 0) {
         v213 = *(__int16*)(v192 + 492);
         LOBYTE(v305_.v305) = 0;
-        v214 = 100 * v213 / (int)game_Unit_GetParam(v192);
+        v214 = 100 * v213 /
+               (int)game_Unit_GetParam(v192, (__int64)&(unsigned char){0}, 1);
         v192 = *(_QWORD*)(v8 + 8);
         if (v214 >= 75) {
           goto LABEL_453;

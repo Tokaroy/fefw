@@ -7,7 +7,7 @@ __int64 SpecialAssistCalculatorForEntrust_Destructor(__int64 a1, int a2,
 __int64 AIThink_129d080(__int64 result, __int64, int, __int64, int, int);
 __int64 GameRoutine_747df0(__int64, int, int, unsigned __int8);
 __int64 game_Unit_GetJob(__int64);
-__int64 game_Unit_GetParam(__int64);
+__int64 game_Unit_GetParam(__int64, __int64, int);
 bool game_HasActiveSkill_843420(_DWORD*, __int64);
 extern __int64* GameData_212c878[6];
 extern __int64* GameData_212ce90[3];
@@ -324,7 +324,8 @@ void game_ai_think_129bb80(__int64 a1, __int64 a2)
       v8 = *(__int16*)(a2 + 492);
       v251_.v252 = 0;
       v9 = *(unsigned __int8*)(*GameData_212ce90[0] + 25);
-      if (100 * v8 / (int)game_Unit_GetParam(a2) <
+      if (100 * v8 /
+              (int)game_Unit_GetParam(a2, (__int64)&(unsigned char){0}, 1) <
           (signed __int32)*(_DWORD*)&GameData_1bb7384[4 * v9]) {
         goto LABEL_249;
       }
@@ -338,7 +339,8 @@ void game_ai_think_129bb80(__int64 a1, __int64 a2)
       v196 = *(__int16*)(v6 + 492);
       v251_.v253 = 0;
       v197 = *(unsigned __int8*)(*GameData_212ce90[0] + 25);
-      if (100 * v196 / (int)game_Unit_GetParam(v6) >=
+      if (100 * v196 /
+              (int)game_Unit_GetParam(v6, (__int64)&(unsigned char){0}, 1) >=
           (signed __int32)*(_DWORD*)&GameData_1bb7384[4 * v197]) {
       LABEL_14:
         v11 = (_BYTE*)(v6 + 847);
@@ -430,7 +432,9 @@ void game_ai_think_129bb80(__int64 a1, __int64 a2)
           *(_QWORD*)(v2 + 104) = 0;
         }
         v251_.v254 = 0;
-        v25 = (float)(int)game_Unit_GetParam(v6) / 0x1.8000000000000p+1f;
+        v25 = (float)(int)game_Unit_GetParam(v6, (__int64)&(unsigned char){0},
+                                             1) /
+              0x1.8000000000000p+1f;
         if (v25 > 0x1.4000000000000p+3f) {
           v25 = 0x1.4000000000000p+3f;
         }

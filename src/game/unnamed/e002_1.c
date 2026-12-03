@@ -223,7 +223,7 @@ __attribute__((swiftcall)) void Dir_70ea50(PSEUDO_X8, __int16* result, __int64);
 __attribute__((swiftcall)) void TelopLevelUp_1748710(PSEUDO_X8, __int64);
 __attribute__((swiftcall)) void
 game_12dd620(PSEUDO_X8, unsigned __int16* result, int, int, int);
-__attribute__((swiftcall)) void game_Unit_GetParams(PSEUDO_X8, __int64);
+__attribute__((swiftcall)) void game_Unit_GetParams(PSEUDO_X8, __int64, int);
 __attribute__((swiftcall)) void snd_BGM_getFirstHandle(PSEUDO_X8, __int64);
 __attribute__((swiftcall)) void snd_BGM_getFirstNameString(PSEUDO_X8, __int64);
 __int64* game_UnitPool_Get(_BYTE*);
@@ -2188,14 +2188,14 @@ LABEL_13:
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     ++v12;
   }
-  game_Unit_GetParams((void*)(v19_.v19), (__int64)v24_.v24),
+  game_Unit_GetParams((void*)(v19_.v19), (__int64)v24_.v24, 1),
       v2 = COERCE_AS(__typeof__(v2),
                      PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
   if (*(_BYTE*)(game_Unit_GetJob((__int64)v24_.v24) + 96) != 2) {
     GameRoutine_93f040_alt1((__int64)v28_.v28, (__int64)v24_.v24, 1),
         v2 = COERCE_AS(__typeof__(v2),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    game_Unit_GetParams((void*)(v19_.v19), (__int64)v24_.v24),
+    game_Unit_GetParams((void*)(v19_.v19), (__int64)v24_.v24, 1),
         v2 = COERCE_AS(__typeof__(v2),
                        PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     GameRoutine_93eed0_alt1(v28_.v28),

@@ -16,7 +16,7 @@ __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_GameVariableTable_Find(_QWORD, _QWORD);
 __int64 game_HashString(_QWORD);
 __int64 game_Unit_GetJob(_QWORD);
-__int64 game_Unit_GetJobUnknown30(void);
+__int64 game_Unit_GetJobUnknown30(__int64);
 __int64 game_map_BattleArea_Impl_Expand_closure_Invoke_alt1(
     _QWORD, _QWORD) __asm__("game_map_BattleArea_Impl_Expand_closure_Invoke");
 __int64 nn_mem_StandardAllocator_Free(_QWORD);
@@ -2777,7 +2777,7 @@ LABEL_11:
   result = *(_QWORD*)(a2 + 24);
   if (result != 0) {
   LABEL_17:
-    result = game_Unit_GetJobUnknown30();
+    result = game_Unit_GetJobUnknown30(result);
   }
 LABEL_18:
   v17 = v11 + v12;

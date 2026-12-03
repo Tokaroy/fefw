@@ -18,7 +18,7 @@ __int64 std___1___shared_weak_count___release_weak(_QWORD);
 __int64 std___1___shared_weak_count_lock(_QWORD);
 __int64 ui_LayoutAccessor_FindAlignment(_QWORD, _QWORD);
 __int64 ui_LayoutAccessor_FindTextBox(_QWORD, _QWORD);
-__int64 ui_LayoutAccessor_SetPaneVisible(_QWORD, _QWORD);
+__int64 ui_LayoutAccessor_SetPaneVisible(_QWORD, _QWORD, _QWORD);
 extern _QWORD game_g_shared_system_skills_ptr;
 extern __int64* GameData_212e348;
 extern __int64* msg_MessageManager_instance__ptr[2];
@@ -188,9 +188,9 @@ LABEL_12:
   }
 LABEL_42:
   v19 = game_util_Format("L_Txt%02d", 0);
-  ui_LayoutAccessor_SetPaneVisible(a1 + 168, v19);
+  ui_LayoutAccessor_SetPaneVisible(a1 + 168, v19, 0);
   v20 = game_util_Format("L_Txt%02d", 1);
-  return ui_LayoutAccessor_SetPaneVisible(a1 + 168, v20);
+  return ui_LayoutAccessor_SetPaneVisible(a1 + 168, v20, 0);
 }
 
 #pragma GCC visibility pop

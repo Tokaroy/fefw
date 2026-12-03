@@ -5,7 +5,7 @@
 __int64 GameRoutine_11f25a0(__int64);
 __int64 GameRoutine_747df0(__int64, int, int, unsigned __int8);
 __int64 Unit_6c9cf0(__int64, __int64);
-__int64 game_Unit_GetParam(__int64);
+__int64 game_Unit_GetParam(__int64, __int64, int);
 __int64 ui_LayoutAccessor_SetPaneVisible(__int64 result, __int64, char);
 bool AIThink_1287870(_QWORD*, __int64);
 bool MapUtil_7536a0(_BOOL8 result);
@@ -341,7 +341,7 @@ void game_11f1960(__int64 a1, __int64 a2)
           v31 = v11;
           LOBYTE(v124_.v124[0]) = 0;
           v120 = *(unsigned __int8*)(v28 + 25);
-          v32 = game_Unit_GetParam(a2);
+          v32 = game_Unit_GetParam(a2, (__int64)&(unsigned char){0}, 1);
           v11 = v31;
           a1 = v123;
           v33 = 100 * v30;

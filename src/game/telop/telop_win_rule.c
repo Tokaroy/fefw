@@ -20,8 +20,6 @@ __int64 Situation_763a80(__int64, __int64);
 __int64 Situation_763c20(__int64, __int64);
 __int64 game_HasSkill(_QWORD, _QWORD);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
-__int64 ui_LayoutAccessor_SetPaneVisible_alt1(_QWORD, _QWORD) __asm__(
-    "ui_LayoutAccessor_SetPaneVisible");
 __n128 nn_mem_StandardAllocator_Free(_QWORD);
 extern _QWORD game_g_shared_system_skills_ptr;
 extern __int64 (*GameData_20329e0[])();
@@ -300,8 +298,8 @@ LABEL_17:
   if ((v14 & 1) != 0) {
     v15 = *(int*)((char*)((int*)0x24LL) + game_g_shared_system_skills_ptr) &
           0xFFF;
-    game_HasSkill(v3 + 1744, &v15);
-    ui_LayoutAccessor_SetPaneVisible_alt1(v7, "IconStrong");
+    ui_LayoutAccessor_SetPaneVisible(v7, "IconStrong",
+                                     game_HasSkill(v3 + 1744, &v15) & 1);
     result = LayoutAccessor_15730d0(v7, v3);
     ++**(_DWORD**)(v5 + 16);
   }

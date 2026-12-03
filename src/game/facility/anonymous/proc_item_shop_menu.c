@@ -31,9 +31,9 @@ __int64 game_VariableManager_SetFlag(_QWORD, _QWORD);
 __int64 game_menu_BasicMenu_Unknown16dd9a0(_QWORD);
 __int64 game_menu_BasicMenu_Unknown16de4d0(_QWORD);
 __int64 game_menu_BasicMenu_Unknown16defa0(_QWORD);
-__int64 game_menu_BasicMenu_Unknown69(void);
-__int64 game_menu_BasicMenu_Unknown78(void);
-__int64 game_menu_BasicMenu_Unknown79(void);
+__int64 game_menu_BasicMenu_Unknown69(__int64);
+__int64 game_menu_BasicMenu_Unknown78(__int64, __int64);
+__int64 game_menu_BasicMenu_Unknown79(__int64, __int64);
 __int64 game_menu_PageTab_Move(_QWORD, _QWORD, _QWORD);
 __int64 game_sound_PlayCursorHorizontalLeftSe(void);
 __int64 game_sound_PlayCursorHorizontalRightSe(void);
@@ -60,10 +60,10 @@ void* ProcItemShopMenu_Unknown67(__int64 a1);
 __int64 ProcItemShopMenu_Unknown151(__int64 a1);
 __int64 ProcItemShopMenu_Unknown24(__int64 a1);
 __int64 ProcItemShopMenu_Unknown69(__int64 result);
-__int64 ProcItemShopMenu_Unknown76(__int64 a1);
-__int64 ProcItemShopMenu_Unknown77(__int64 a1);
-__int64 ProcItemShopMenu_Unknown78(__int64 a1);
-__int64 ProcItemShopMenu_Unknown79(__int64 a1);
+__int64 ProcItemShopMenu_Unknown76(__int64 a1, __int64 a2);
+__int64 ProcItemShopMenu_Unknown77(__int64 a1, __int64 a2);
+__int64 ProcItemShopMenu_Unknown78(__int64 a1, __int64 a2);
+__int64 ProcItemShopMenu_Unknown79(__int64 a1, __int64 a2);
 __int64 ProcItemShopMenu_Unknown84(__int64 a1);
 __int64 ProcItemShopMenu_Unknown85(__int64 a1);
 __int64 ProcItemShopMenu_Unknown104(__int64 a1, char a2);
@@ -335,48 +335,48 @@ __int64 ProcItemShopMenu_Unknown24(__int64 a1)
 __int64 ProcItemShopMenu_Unknown69(__int64 result)
 {
   if ((*(_BYTE*)(result + 1160) & 1) == 0) {
-    return game_menu_BasicMenu_Unknown69();
+    return game_menu_BasicMenu_Unknown69(result);
   }
   return result;
 }
 
-__int64 ProcItemShopMenu_Unknown76(__int64 a1)
+__int64 ProcItemShopMenu_Unknown76(__int64 a1, __int64 a2)
 {
   if (*(_BYTE*)(a1 + 1160) == 1) {
     return game_sound_PlayCursorHorizontalLeftSe();
   }
   else {
-    return game_menu_BasicMenu_Unknown78();
+    return game_menu_BasicMenu_Unknown78(a1, a2);
   }
 }
 
-__int64 ProcItemShopMenu_Unknown77(__int64 a1)
+__int64 ProcItemShopMenu_Unknown77(__int64 a1, __int64 a2)
 {
   if (*(_BYTE*)(a1 + 1160) == 1) {
     return game_sound_PlayCursorHorizontalRightSe();
   }
   else {
-    return game_menu_BasicMenu_Unknown79();
+    return game_menu_BasicMenu_Unknown79(a1, a2);
   }
 }
 
-__int64 ProcItemShopMenu_Unknown78(__int64 a1)
+__int64 ProcItemShopMenu_Unknown78(__int64 a1, __int64 a2)
 {
   if (*(_BYTE*)(a1 + 1160) == 1) {
     return game_sound_PlayCursorHorizontalLeftSe();
   }
   else {
-    return game_menu_BasicMenu_Unknown78();
+    return game_menu_BasicMenu_Unknown78(a1, a2);
   }
 }
 
-__int64 ProcItemShopMenu_Unknown79(__int64 a1)
+__int64 ProcItemShopMenu_Unknown79(__int64 a1, __int64 a2)
 {
   if (*(_BYTE*)(a1 + 1160) == 1) {
     return game_sound_PlayCursorHorizontalRightSe();
   }
   else {
-    return game_menu_BasicMenu_Unknown79();
+    return game_menu_BasicMenu_Unknown79(a1, a2);
   }
 }
 

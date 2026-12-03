@@ -7,7 +7,7 @@ extern char GameData_1ab1a8a[];
 extern char GameData_1accb3c[];
 extern char* GameData_20660e0[8];
 extern char** GameData_212def8;
-__attribute__((swiftcall)) void GameRoutine_7f8880(PSEUDO_X8);
+__attribute__((swiftcall)) void GameRoutine_7f8880(PSEUDO_X8, unsigned __int8);
 
 extern _UNKNOWN GameData_1a89034;
 extern _UNKNOWN GameData_1a9698e;
@@ -5922,7 +5922,7 @@ void GameHr_15930b0(__int64* a1, unsigned __int8 a2, char a3)
   if (v8 == 1) {
     v19 = v6;
     v20 = v7;
-    GameRoutine_7f8880((void*)(&v61_.v61));
+    GameRoutine_7f8880((void*)(&v61_.v61), a2);
     if ((v61_.v61 & 1) != 0) {
       v21 = (char*)v61_.v63;
     }

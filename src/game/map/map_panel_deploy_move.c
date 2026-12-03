@@ -13,7 +13,6 @@ __int64 MapPanelDeployMove_DeletingDestructor_alt1(
     long double a2) __asm__("MapPanelDeployMove_DeletingDestructor");
 __int64 GameRoutine_64dfe0(_QWORD, _QWORD);
 __int64 GameRoutine_f097d0(_QWORD);
-__int64 game_Unit_IsImmobile(void);
 extern __int64 GameData_212d020[5];
 extern __int64* GameData_212f8b0[14];
 _QWORD* MapPanelDeployMove_1045c00_alt2(_QWORD* a1, _QWORD* a2) __asm__(
@@ -1663,7 +1662,9 @@ bool game_map_MapPanelDeployMove_UpdateMesh_lambda0_Invoke(__int64 a1, int* a2,
   v4 = *a3;
   v5 = *(_QWORD*)GameData_212d020[0];
   return GameRoutine_f097d0(*(_QWORD*)GameData_212d020[0]) != 0 &&
-         (game_Unit_IsImmobile() & 1) == 0 &&
+         (game_Unit_IsImmobile_alt1(
+              PSEUDO_REGISTER(unsigned long long, "x0", "=r")) &
+          1) == 0 &&
          ((*(_DWORD*)(v5 + 4408 + 4LL * ((v3 + 32 * v4) >> 5)) >> v3) & 1) != 0;
 }
 

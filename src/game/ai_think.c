@@ -126,7 +126,7 @@ __int64 game_HashString(_QWORD);
 __int64 game_UnitPool_Get(_QWORD);
 __int64 game_Unit_GetJob(_QWORD);
 __int64 game_Unit_GetParam(_QWORD, _QWORD, _QWORD);
-__int64 game_Unit_IsImmobile(void);
+__int64 game_Unit_IsImmobile(__int64);
 __int64 game_Unit_IsLocked(_QWORD);
 __int64 game_Unit_Unknown6c8f90(_QWORD);
 __int64 game_Unit_Unknown6c90c0(_QWORD);
@@ -17438,7 +17438,7 @@ __int64 AIThink_121ce20(__int64 a1)
   if (*(int*)(*(_QWORD*)(a1 + 8) + 592LL) > 1) {
     return 0;
   }
-  if ((game_Unit_IsImmobile() & 1) != 0) {
+  if ((game_Unit_IsImmobile(*(_QWORD*)(a1 + 8)) & 1) != 0) {
     return 0;
   }
   v2 = *(_DWORD*)(GameData_21cd108 + 52);

@@ -55,7 +55,7 @@ __int64 game_6c6ec0(__int64);
 __int64 game_6d7840(__int64);
 __int64 game_UnitItemList_Add(_WORD*, _DWORD*, _WORD*, char);
 __int64 game_Unit_GetJob(__int64);
-__int64 game_Unit_GetParam(__int64);
+__int64 game_Unit_GetParam(__int64, __int64, int);
 __int64 game_Unit_Unknown6c7f10(__int64);
 __int64 game_Unit_Unknown6c8630(__int64);
 __int64 nn_os_LockMutex(__int64);
@@ -1360,9 +1360,9 @@ LABEL_53:
 LABEL_425:
   game_Unit_Unknown6c7f10(v16);
   LOBYTE(v209_.v209[0]) = 0;
-  v202 = game_Unit_GetParam(v16);
+  v202 = game_Unit_GetParam(v16, (__int64)v209_.v209, 1);
   LOBYTE(v209_.v209[0]) = 0;
-  v203 = game_Unit_GetParam(v16);
+  v203 = game_Unit_GetParam(v16, (__int64)v209_.v209, 1);
   if (*(_WORD*)(v16 + 494) != 0 && v202 != *(__int16*)(v16 + 494)) {
     *(_WORD*)(v16 + 494) = 0;
   }

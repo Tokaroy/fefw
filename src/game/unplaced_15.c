@@ -2,7 +2,7 @@
 
 #pragma GCC visibility push(hidden)
 
-__attribute__((swiftcall)) void GameConst_7f8880(PSEUDO_X8);
+__attribute__((swiftcall)) void GameConst_7f8880(PSEUDO_X8, unsigned __int8);
 __attribute__((swiftcall)) void LayoutAccessor_1560070(PSEUDO_X8, __int64*,
                                                        const char*);
 __attribute__((swiftcall)) void game_1366bd0(PSEUDO_X8, __int64, __int64,
@@ -4079,7 +4079,7 @@ __int64 game_19b2e40(_QWORD* a1)
       }
     }
     else if (v26 != 0) {
-      GameConst_7f8880((void*)((__int64*)&v220_.v220)),
+      GameConst_7f8880((void*)((__int64*)&v220_.v220), *(unsigned __int8*)v23),
           v155 =
               COERCE_AS(__typeof__(v155), PSEUDO_REGISTER(float, "s1", "=w")),
           v173 =

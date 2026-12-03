@@ -4,7 +4,7 @@
 
 __attribute__((swiftcall)) void LayoutAccessor_1560070(PSEUDO_X8, __int64*,
                                                        const char*);
-__attribute__((swiftcall)) void game_7f8880(PSEUDO_X8);
+__attribute__((swiftcall)) void game_7f8880(PSEUDO_X8, unsigned __int8);
 __int64 GameHr_1562680(__int64 result, const char*, float);
 __int64 GameRoutine_60a020(__int64, const char*);
 __int64 LayoutAccessor_155e830(__int64 result, char);
@@ -903,7 +903,7 @@ __int64 llvm_libcxx_21_libcxx_include___vector_17265a0(__int64 a1, int a2)
     }
   }
   else if (*(_BYTE*)(v7 + 11) != 0) {
-    game_7f8880((void*)((__int64*)&v75_.v75));
+    game_7f8880((void*)((__int64*)&v75_.v75), *(unsigned __int8*)(a1 + 1200));
     if (((unsigned __int8)v75_.v75 & 1) != 0) {
       v9 = v75_.v77;
     }

@@ -124,7 +124,7 @@ __int64 game_anonymous_ProcClassTrialSeq_ProcClassTrialSeq_closure_Invoke_alt1(
                                         "ProcClassTrialSeq_closure_Invoke");
 _QWORD* GameRoutine_93eed0(_QWORD* result);
 __attribute__((swiftcall)) void TelopLevelUp_1748710(PSEUDO_X8, __int64);
-__attribute__((swiftcall)) void game_Unit_GetParams(PSEUDO_X8, __int64);
+__attribute__((swiftcall)) void game_Unit_GetParams(PSEUDO_X8, __int64, int);
 __int64 GameRoutine_6c2b50(__int64);
 __int64 GameRoutine_6c3980(__int64 result, __int64);
 __int64 GameRoutine_93f040(__int64 result, __int64, int);
@@ -654,14 +654,14 @@ LABEL_13:
     Unit_6ccca0((__int64)v42_.v42, (unsigned int*)&v46_.v46);
     ++v25;
   }
-  game_Unit_GetParams((void*)(&v46_.v46), (__int64)v42_.v42);
+  game_Unit_GetParams((void*)(&v46_.v46), (__int64)v42_.v42, 1);
   v28 = *(__int64 (***)(void))v46_.v47;
   *v11 = v46_.v46;
   v11[1] = v28;
   *(__int64 (***)(void))((char*)v11 + 14) = *(__int64 (***)(void))&v46_.v47[6];
   if (*(_BYTE*)(game_Unit_GetJob((__int64)v42_.v42) + 96) != 2) {
     GameRoutine_93f040((__int64)&v46_.v46, (__int64)v42_.v42, 1);
-    game_Unit_GetParams((void*)(&v36_.v36), (__int64)v42_.v42);
+    game_Unit_GetParams((void*)(&v36_.v36), (__int64)v42_.v42, 1);
     v29 = *(__int64 (***)(void))v36_.v37;
     *v11 = v36_.v36;
     v11[1] = v29;

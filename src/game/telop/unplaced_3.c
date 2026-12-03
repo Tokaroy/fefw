@@ -16,7 +16,7 @@ __attribute__((swiftcall)) void LayoutAccessor_1560070(PSEUDO_X8, __int64*,
                                                        const char*);
 __attribute__((swiftcall)) void TextBoxEx_188aa00(PSEUDO_X8, __int64, int);
 __attribute__((swiftcall)) void game_80c770(PSEUDO_X8, __int64 result);
-__attribute__((swiftcall)) void game_Unit_GetParams(PSEUDO_X8, __int64);
+__attribute__((swiftcall)) void game_Unit_GetParams(PSEUDO_X8, __int64, int);
 __int64* GameHr_17ccf20(__int64, const char*);
 __int64* GameRoutine_1760e40(__int64, unsigned int);
 __int64* LayoutAccessor_155fbe0(__int64*, const char*);
@@ -343,10 +343,10 @@ LABEL_13:
     Unit_6ccca0((__int64)v34_.v34, (__int64)v38_.v38);
     ++v21;
   }
-  game_Unit_GetParams((void*)(v29_.v29), (__int64)v34_.v34);
+  game_Unit_GetParams((void*)(v29_.v29), (__int64)v34_.v34, 1);
   if (*(_BYTE*)(game_Unit_GetJob((__int64)v34_.v34) + 96) != 2) {
     GameRoutine_93f040((__int64)v38_.v38, (__int64)v34_.v34, 1);
-    game_Unit_GetParams((void*)(v29_.v29), (__int64)v34_.v34);
+    game_Unit_GetParams((void*)(v29_.v29), (__int64)v34_.v34, 1);
     GameRoutine_93eed0(v38_.v38);
   }
   v24 = a6[1];

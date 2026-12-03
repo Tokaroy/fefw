@@ -19,7 +19,7 @@ void GameRoutine_1a0a4e0(__int64, __int64);
 __int64 GameRoutine_1a0a6c0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_60a020(__int64, const char*);
 char* GameRoutine_7a7dc0(const char*, ...);
-__attribute__((swiftcall)) void GameRoutine_7f8880(PSEUDO_X8);
+__attribute__((swiftcall)) void GameRoutine_7f8880(PSEUDO_X8, unsigned __int8);
 __int64 GameRoutine_a4dbe0(__int64, const char*, char, void*);
 
 extern __int64 GameData_225b938;
@@ -113,7 +113,8 @@ void ReturnMenuItem_15eaa30(__int64 a1)
         if (v8 != 1) {
           goto LABEL_28;
         }
-        GameRoutine_7f8880((void*)((__int64*)&v22_.v22));
+        GameRoutine_7f8880((void*)((__int64*)&v22_.v22),
+                           *(unsigned __int8*)(GameData_21caab0 + 15));
         if (((unsigned __int8)v22_.v22 & 1) != 0) {
           v9 = v22_.v24;
         }

@@ -61,7 +61,7 @@ __int64 GameRoutine_1753970(__int64, int);
 __int64 ProcInst_657850(__int64, __int64, __int64, char, __int64);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 __int64 game_HasSkill(_QWORD*, unsigned int*);
-__int64 game_Unit_GetParam(__int64);
+__int64 game_Unit_GetParam(__int64, __int64, int);
 extern _QWORD game_g_shared_system_skills_ptr;
 extern _UNKNOWN* GameData_212c730;
 extern __int64 (*game_menu_MenuInput_InputUnknown00_ptr_20bb818[])();
@@ -223,7 +223,7 @@ LABEL_10:
         *(_QWORD*)(v22 + 8) = 0;
         *(_QWORD*)(v22 + 136) = 0;
         *(_QWORD*)(v22 + 144) = 1065353216;
-        v23 = game_Unit_GetParam(v19);
+        v23 = game_Unit_GetParam(v19, (__int64)&(unsigned char){0}, 1);
         v24 = *(_QWORD*)(v22 + 96);
         v25 = *(__int16*)(v24 + 492);
         *(_DWORD*)(v22 + 268) = v21;

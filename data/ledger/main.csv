@@ -49870,7 +49870,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1033670,452,verified,src/game/unnamed/b014_3.c,GameHr_1033670
 1033840,392,verified,src/game/unnamed/b014_2.c,GameHr_1033840
 10339f0,124,verified,src/game/hub/hub_procs.cpp,_ZN4game3hub12_GLOBAL__N_113BuildSceneSeqD0Ev
-1033a80,988,verified,src/game/hub/npc_icon_list.c,game_hub_1033a80
+1033a80,1192,verified,src/game/hub/npc_icon_list.c,game_hub_1033a80
 1034c40,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::cmdbtl::(anonymous namespace)::UpdateMastery(game::Unit*)::$_0, void (game::UnitItem const&)>::deleting destructor"
 1034c70,80,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::cmdbtl::(anonymous namespace)::UpdateMastery(game::Unit*)::$_0, void (game::UnitItem const&)>::__clone()"
 1034cc0,24,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::cmdbtl::(anonymous namespace)::UpdateMastery(game::Unit*)::$_0, void (game::UnitItem const&)>::__clone(__base*)"
@@ -49881,7 +49881,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1034e60,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::cmdbtl::(anonymous namespace)::UpdateMastery(game::Unit*)::$_0, void (game::UnitItem const&)>::target_type()"
 1034e80,460,verified,src/game/unplaced_11.c,game_1034e80
 1035060,308,verified,src/game/unnamed/e006_0.c,GameHr_1035060
-10351a0,680,verified,src/game/hub/npc_icon_list.c,NpcIconList_Unknown2
+10351a0,736,verified,src/game/hub/npc_icon_list.c,NpcIconList_Unknown2
 1035520,220,verified,src/game/hub/npc_icon_list.c,NpcIconList_Unknown3
 1035620,40,verified,src/game/hub/map_icon_list.cpp,_ZN4game3hub11MapIconList7HideAllEv
 1035650,384,verified,src/game/hub/unplaced_2.c,game_hub_1035650
@@ -82193,7 +82193,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 185d460,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::menu::DeployPoolMenu::SetSelectEquipItem()::$_0, bool (game::menu::EquipMenuItemBase*)>::target_type()"
 185d480,504,verified,src/game/unnamed/b025_0.c,GameHr_185d480
 185d6b0,232,verified,src/game/menu/legion_pool_menu.c,LegionPoolMenu_Unknown139
-185d7b0,1352,verified,src/game/menu/legion_pool_menu.c,game_menu_LegionPoolMenu_OnInit
+185d7b0,1376,verified,src/game/menu/legion_pool_menu.c,game_menu_LegionPoolMenu_OnInit
 185dd40,168,verified,src/game/menu/legion_pool_menu.c,LegionPoolMenu_Unknown93
 185ddf0,412,verified,src/game/menu/legion_pool_menu.c,LegionPoolMenu_Unknown85
 185df90,620,verified,src/game/menu/legion_pool_menu.c,game_menu_LegionPoolMenu_UpdateEquipList

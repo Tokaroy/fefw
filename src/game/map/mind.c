@@ -35,7 +35,7 @@ __int64 game_Unit_EquipFirstWeapon(_QWORD);
 __int64 game_Unit_EquipItem_6d8f40(_QWORD, _QWORD);
 __int64 game_Unit_GetJob(_QWORD);
 __int64 game_Unit_GetParam(_QWORD, _QWORD, _QWORD);
-__int64 game_Unit_IsLocked(void);
+__int64 game_Unit_IsLocked(__int64);
 __int64 game_Unit_MoveItem(_QWORD, _QWORD);
 __int64 game_Unit_Unknown6c8f90(_QWORD);
 __int64 game_map_MapUtil_CanEnter(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
@@ -2352,7 +2352,7 @@ __int64 Mind_746340(__int64 a1, char a2)
       return v13 & 1;
     }
     if ((*(_WORD*)(a1 + 12672) & 0x4040) != 0 ||
-        (game_Unit_IsLocked() & 1) != 0) {
+        (game_Unit_IsLocked(v13) & 1) != 0) {
       goto LABEL_32;
     }
     goto LABEL_88;
@@ -2370,7 +2370,7 @@ __int64 Mind_746340(__int64 a1, char a2)
           return v13 & 1;
         }
         if ((*(_WORD*)(a1 + 12672) & 0x4080) == 0 &&
-            (game_Unit_IsLocked() & 1) == 0) {
+            (game_Unit_IsLocked(v13) & 1) == 0) {
         LABEL_88:
           LOBYTE(v13) = game_Unit_Unknown6c8f90(v12);
           return v13 & 1;
@@ -2405,7 +2405,9 @@ __int64 Mind_746340(__int64 a1, char a2)
         v7 = v9;
         if (game_UnitPool_Get(a1 + 8) != 0 &&
             (*(_BYTE*)(a1 + 12673) & 0x44) == 0) {
-          return (game_Unit_IsLocked() & 1) == 0 &&
+          return (game_Unit_IsLocked(
+                      PSEUDO_REGISTER(unsigned long long, "x0", "=r")) &
+                  1) == 0 &&
                  (game_Unit_Unknown6c8f90(v7) & 1) != 0;
         }
       }
@@ -2448,7 +2450,9 @@ __int64 Mind_746340(__int64 a1, char a2)
     if ((*(_BYTE*)(a1 + 12673) & (unsigned __int8)v8) != 0) {
       return 0;
     }
-    return (game_Unit_IsLocked() & 1) == 0 &&
+    return (game_Unit_IsLocked(
+                PSEUDO_REGISTER(unsigned long long, "x0", "=r")) &
+            1) == 0 &&
            (game_Unit_Unknown6c8f90(v7) & 1) != 0;
   case 12:
     if ((GameRoutine_746890(a1) & 1) != 0) {
@@ -2508,7 +2512,9 @@ __int64 Mind_746340(__int64 a1, char a2)
         v4 = 0;
       }
       else {
-        v4 = game_Unit_IsLocked() ^ 1;
+        v4 = game_Unit_IsLocked(
+                 PSEUDO_REGISTER(unsigned long long, "x0", "=r")) ^
+             1;
       }
       v19 = 1;
     }

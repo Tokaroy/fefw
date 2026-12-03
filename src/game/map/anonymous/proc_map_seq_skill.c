@@ -3,7 +3,7 @@
 #pragma GCC visibility push(hidden)
 
 __int64 GameRoutine_18c6200(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 GameRoutine_6dcf40(void);
+__int64 GameRoutine_6dcf40(__int64, int, char);
 __int64 GameRoutine_76c260(_QWORD, _QWORD);
 __int64 GameRoutine_7aaa60(_QWORD, _QWORD);
 __int64 GameRoutine_820d50(_QWORD);
@@ -12,7 +12,7 @@ __int64 GameRoutine_961420(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_961740(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_9619a0(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 MapDrawer_808650(_QWORD, _QWORD, _QWORD);
-__int64 MapDrawer_808760(void);
+__int64 MapDrawer_808760(__int64, __int64, _DWORD*);
 __int64 UnitActor_81b190(_QWORD, double);
 __int64 UnitItemList_710300(_QWORD, _QWORD);
 __int64 Unit_6ca760(_QWORD, _QWORD);
@@ -21,7 +21,7 @@ __int64 game_GameVariableTable_Find(_QWORD, _QWORD);
 __int64 game_Unit_EquipItem_6d8f40(_QWORD, _QWORD);
 __int64 game_Unit_GetParam(_QWORD, _QWORD, _QWORD);
 __int64 game_Unit_OnHpChanged(_QWORD);
-__int64 game_Unit_SetPollution(void);
+__int64 game_Unit_SetPollution(__int64, int);
 extern __int64 (*GameData_1fadd80[])();
 extern __int64 GameData_21c99b0;
 extern __int64 GameData_21ed098;
@@ -127,7 +127,8 @@ __int64 ProcMapSeqSkill_91a5f0(__int64 result)
                  754LL) &
        2) != 0) {
     v1 = result;
-    result = MapDrawer_808760();
+    result = MapDrawer_808760(result, *(_QWORD*)(result + 152),
+                              (_DWORD*)(result + 160));
     if (result != 0) {
       if (game_ProcGameSkipView_instance_ == 0 ||
           *(_BYTE*)(game_ProcGameSkipView_instance_ + 152) != 3 ||
@@ -205,19 +206,29 @@ __int64 ProcMapSeqSkill_91a780(__int64 a1)
   int v11;
   float v12;
   _BYTE v13[4];
+  int v14;
+  int v15;
 
   v2 = *(_QWORD*)(a1 + 152);
   v3 = GameData_212c880[0];
+  v14 = 0;
   if (*(__int16*)(v2 + 492) >= 2) {
     v4 = *(_QWORD*)(*(_QWORD*)(*GameData_212c880[0] + 64) +
                     8LL * (*(_DWORD*)(a1 + 160) & 0xFFF));
-    if (*(_WORD*)(v4 + 256) != 0 && **(__int16**)(v4 + 264) < 0 &&
-        *(_BYTE*)(v4 + 250) == 10) {
-      v13[0] = 0;
-      game_Unit_GetParam(v2, v13, 1);
+    if (*(_WORD*)(v4 + 256) != 0 && **(__int16**)(v4 + 264) < 0) {
+      v15 = **(__int16**)(v4 + 264);
+      if (*(_BYTE*)(v4 + 250) == 10) {
+        v13[0] = 0;
+        v14 = ((int)game_Unit_GetParam(v2, v13, 1) * (unsigned __int16)-v15 +
+               99) /
+              100;
+      }
+      else if (*(_BYTE*)(v4 + 250) == 9) {
+        v14 = -v15;
+      }
     }
   }
-  result = GameRoutine_6dcf40();
+  result = GameRoutine_6dcf40(v2, v14, 0);
   if ((_DWORD)result != 0) {
     v6 = *(_QWORD*)(a1 + 152);
     v7 = *GameData_21309c8[0];
@@ -436,7 +447,7 @@ __int64 ProcMapSeqSkill_91abc0(__int64 result)
   v8 = *(unsigned __int8*)(v7 + 499);
   v9 = GameData_21309c8[0];
   if (v6 != 33) {
-    game_Unit_SetPollution();
+    game_Unit_SetPollution(v7, **(__int16**)(v5 + 264));
   LABEL_23:
     v10 = *(_QWORD*)(v1 + 152);
     v14 = *v9;
@@ -455,7 +466,7 @@ __int64 ProcMapSeqSkill_91abc0(__int64 result)
     goto LABEL_32;
   }
   *(_DWORD*)(v7 + 416) |= 0x8000u;
-  game_Unit_SetPollution();
+  game_Unit_SetPollution(v7, **(__int16**)(v5 + 264) + v8);
   v10 = *(_QWORD*)(v1 + 152);
   v11 = *v9;
   if (*v9 != 0) {
@@ -508,23 +519,25 @@ __int64 game_map_anonymous_ProcMapSeqSkill_TryGiveSkill(__int64 a1)
   __int64 v6;
   __int64 v7;
   __int64 v8;
-  _QWORD v9[4];
-  _QWORD* v10;
+  struct {
+    _QWORD v9[4];
+    _QWORD* v10;
+  } v9_;
 
-  v9[0] = GameData_1fadd80;
-  v9[1] = a1;
+  v9_.v9[0] = GameData_1fadd80;
+  v9_.v9[1] = a1;
   v2 = *(unsigned int*)(a1 + 160);
-  v10 = v9;
-  v3 = GameRoutine_91b020(v2, v9);
-  result = (__int64)v10;
-  if (v10 == v9) {
+  v9_.v10 = v9_.v9;
+  v3 = GameRoutine_91b020(v2, v9_.v9);
+  result = (__int64)v9_.v10;
+  if (v9_.v10 == v9_.v9) {
     v5 = 32;
     goto LABEL_5;
   }
-  if (v10 != nullptr) {
+  if (v9_.v10 != nullptr) {
     v5 = 40;
   LABEL_5:
-    result = (*(__int64 (**)(__int64))(*v10 + v5))((__int64)v10);
+    result = (*(__int64 (**)(__int64))(*v9_.v10 + v5))((__int64)v9_.v10);
   }
   if ((v3 & 1) != 0 && GameData_22400f8 != 0) {
     v6 = *(_QWORD*)(a1 + 152);

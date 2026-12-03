@@ -66,7 +66,8 @@ __int64 LegionPoolMenu_Unknown94(__int64 a1);
 bool game_menu_LegionPoolMenu_SortAndFilter_lambda1_Invoke(__int64 a1,
                                                            __int64* a2,
                                                            __int64* a3);
-__attribute__((swiftcall)) void GameRoutine_15b71b0(PSEUDO_X8);
+__attribute__((swiftcall)) void GameRoutine_15b71b0(PSEUDO_X8, __int64,
+                                                    __int64);
 __int64 LayoutAccessor_1562cf0(__int64 result, const char*);
 __int64 game_menu_PageTab_SetupImage(int*, __int64, __int64, unsigned int,
                                      unsigned int, unsigned int);
@@ -209,6 +210,7 @@ __int64 game_menu_LegionPoolMenu_OnInit(__int64 a1)
     __int64 v54;
     __int64 v55;
   } v54_;
+  const char* v56[2];
 
   LayoutAccessor_1560070((void*)(&v54_.v54), (__int64*)(a1 + 952), "L_PageTab");
   v51_.v51 = GameData_20ef2c0;
@@ -248,7 +250,7 @@ LABEL_6:
     v8 = *v4;
     v9 = v7;
     if (v8 != nullptr) {
-      GameRoutine_15b71b0((void*)(&v49_.v49));
+      GameRoutine_15b71b0((void*)(&v49_.v49), (__int64)v8, (__int64)&v47_.v47);
     }
     if (atomic_fetch_add((atomic_ullong* volatile)(v9 + 8),
                          0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -281,7 +283,8 @@ LABEL_6:
     v15 = *v11;
     v16 = v14;
     if (v15 != nullptr) {
-      GameRoutine_15b71b0((void*)((__int64*)&v47_.v47));
+      GameRoutine_15b71b0((void*)((__int64*)&v47_.v47), (__int64)v15,
+                          (__int64)&v45_.v45);
     }
     if (atomic_fetch_add((atomic_ullong* volatile)(v16 + 8),
                          0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -301,6 +304,8 @@ LABEL_6:
     v17 = std___1___shared_weak_count_lock_alt1(v51_.v52);
     v18 = v51_.v51;
     v19 = v17;
+    v56[0] = "L_LegionInfo/L_MenuItem_Name";
+    v56[1] = (const char*)28;
     v20 = (__int64)v51_.v51[1];
     if (v20 == 0) {
       goto LABEL_37;
@@ -312,7 +317,8 @@ LABEL_6:
     v22 = *v18;
     v23 = v21;
     if (v22 != nullptr) {
-      GameRoutine_15b71b0((void*)((__int64*)&v45_.v45));
+      GameRoutine_15b71b0((void*)((__int64*)&v45_.v45), (__int64)v22,
+                          (__int64)v56);
     }
     if (atomic_fetch_add((atomic_ullong* volatile)(v23 + 8),
                          0xFFFFFFFFFFFFFFFFLL) == 0) {

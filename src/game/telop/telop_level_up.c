@@ -101,7 +101,7 @@ _QWORD* GameRoutine_64df20(_QWORD*, __int64, unsigned __int64);
 __attribute__((swiftcall)) void
 LayoutAccessor_1560070_alt1(PSEUDO_X8, __int64*,
                             const char*) __asm__("LayoutAccessor_1560070");
-__attribute__((swiftcall)) void game_Unit_GetParams(PSEUDO_X8, __int64);
+__attribute__((swiftcall)) void game_Unit_GetParams(PSEUDO_X8, __int64, int);
 __int64* SpineModel_64dde0(__int64*, __int64, unsigned __int64);
 __int64 ControlCreator_13633c0(__int64 result);
 __int64 GameHr_1748c20(_QWORD*, __int64, __int64*, __int64, __int64, __int64,
@@ -254,7 +254,7 @@ void TelopLevelUp_Unknown33(__int64 a1)
       GameRoutine_156c910_alt1(v5, "%d", 1, (unsigned int)(v3 + 1));
     }
   }
-  game_Unit_GetParams((void*)(v97), *(_QWORD*)(a1 + 824));
+  game_Unit_GetParams((void*)(v97), *(_QWORD*)(a1 + 824), 0);
   v6 = *(_QWORD*)(a1 + 824);
   v7 = *(unsigned __int8*)(v6 + 498);
   v8 = v7 - 1;
@@ -272,7 +272,7 @@ void TelopLevelUp_Unknown33(__int64 a1)
   LayoutAccessor_1560070_alt1((void*)(&v95_.v95), (__int64*)(a1 + 168),
                               "L_StatusWdw");
   *(_DWORD*)(a1 + 1316) = 0;
-  game_Unit_GetParams((void*)(&v92_.v92), v10);
+  game_Unit_GetParams((void*)(&v92_.v92), v10, 0);
   TelopLevelUp_1748a00((void*)((__int16*)&v98_.v98), v10, v97);
   GameHr_1748c20((_QWORD*)(a1 + 928), v10, &v95_.v95, (__int64)v97,
                  (__int64)&v92_.v92, (__int64)&v98_.v98, 0, 0);

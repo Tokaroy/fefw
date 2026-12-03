@@ -26,7 +26,7 @@ _QWORD* GameRoutine_eb90a0(_QWORD* result);
 _QWORD* Image_72c060(__int64, __int64, unsigned int, unsigned int, __int64);
 __attribute__((swiftcall)) void
 ForceContinueBGMBinder_1487fc0(PSEUDO_X8, __int64, unsigned __int8);
-__attribute__((swiftcall)) void GameConst_7f8880(PSEUDO_X8);
+__attribute__((swiftcall)) void GameConst_7f8880(PSEUDO_X8, unsigned __int8);
 __attribute__((swiftcall)) void GameRoutine_15b71b0(PSEUDO_X8, _QWORD, _QWORD);
 __attribute__((swiftcall)) void GameRoutine_eb5940(PSEUDO_X8);
 __attribute__((swiftcall)) void LegionPool_936f60(PSEUDO_X8, __int64 result,
@@ -13313,7 +13313,8 @@ char* game_1603e30()
       if (v2 != 1) {
         return nullptr;
       }
-      GameConst_7f8880((void*)(v7_.v7));
+      GameConst_7f8880((void*)(v7_.v7),
+                       *(unsigned __int8*)(game_GameModeData_instance_ + 15));
       if ((v7_.v7[0] & 1) != 0) {
         v3 = v7_.v8;
       }

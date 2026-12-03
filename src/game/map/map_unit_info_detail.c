@@ -215,7 +215,8 @@ __int64* MapUnitInfoDetail_1830fa0(__int64* result, __int64* a2, char* a3,
 _QWORD* game_map_MapUnitInfoDetail_SetupUnit_lambda5_Invoke_1832180(__int64 a1,
                                                                     _DWORD* a2,
                                                                     __int64 a3);
-__attribute__((swiftcall)) void GameRoutine_15b71b0_alt1(PSEUDO_X8);
+__attribute__((swiftcall)) void GameRoutine_15b71b0_alt1(PSEUDO_X8, __int64,
+                                                         __int64);
 __int64 Alignment_56b600(__int64);
 __int64 ControlCreator_13633c0(__int64);
 __int64 GameRoutine_16d1b00(__int64, __int64, unsigned int);
@@ -2458,7 +2459,8 @@ LABEL_15:
   v15 = a1[106];
   v16 = v14;
   if (v15 != 0) {
-    GameRoutine_15b71b0_alt1((void*)((__int64*)&v47_.v47));
+    GameRoutine_15b71b0_alt1((void*)((__int64*)&v47_.v47), v15,
+                             (__int64)&v45_.v45);
   }
   if (atomic_fetch_add((atomic_ullong* volatile)(v16 + 8),
                        0xFFFFFFFFFFFFFFFFLL) == 0) {
@@ -2557,7 +2559,8 @@ LABEL_30:
   v22 = a1[106];
   v23 = v21;
   if (v22 != 0) {
-    GameRoutine_15b71b0_alt1((void*)((__int64*)&v45_.v45));
+    GameRoutine_15b71b0_alt1((void*)((__int64*)&v45_.v45), v22,
+                             (__int64)&v43_.v43);
   }
   if (atomic_fetch_add((atomic_ullong* volatile)(v23 + 8),
                        0xFFFFFFFFFFFFFFFFLL) == 0) {
