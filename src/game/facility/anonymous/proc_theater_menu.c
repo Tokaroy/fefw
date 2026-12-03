@@ -4,7 +4,7 @@
 
 __int64 GameRoutine_15e5b50(__int64, __int64*, __int64);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 game_HashString32(void);
+__int64 game_HashString32(const char* a1);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
 __int64 nn_mem_StandardAllocator_Free(_QWORD, _QWORD);
 __int64 std___1___shared_weak_count___release_weak(_QWORD);
@@ -88,8 +88,11 @@ __int64 ProcTheaterMenu_Unknown102(__int64 a1)
   __int64 v6;
   _BYTE* v7;
   char v8;
-  __int64 v10;
-  __int64 v11;
+  // The shared pointer, its object then its control block.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v10;
+    __int64 v11;
+  } v10_;
 
   v1 = *(unsigned int*)(GameData_21f3ff8 + 8);
   if ((v1 & 0x80000000) == 0) {
@@ -97,12 +100,13 @@ __int64 ProcTheaterMenu_Unknown102(__int64 a1)
     if (v2 != 0) {
       v4 = fw_memory_HeapManager_Allocate(
           *(_QWORD*)fw_memory_g_heap_manager_ptr, 216, 16, 0);
-      v10 = 0;
-      v11 = 0;
-      GameRoutine_15e5b50(v4, &v10, 0);
-      v5 = v11;
-      if (v11 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v11 + 8),
-                                       0xFFFFFFFFFFFFFFFFLL) == 0) {
+      v10_.v10 = 0;
+      v10_.v11 = 0;
+      GameRoutine_15e5b50(v4, &v10_.v10, 0);
+      v5 = v10_.v11;
+      if (v10_.v11 != 0 &&
+          atomic_fetch_add((atomic_ullong* volatile)(v10_.v11 + 8),
+                           0xFFFFFFFFFFFFFFFFLL) == 0) {
         (*(void (**)(__int64))(*(_QWORD*)v5 + 16LL))(v5);
         std___1___shared_weak_count___release_weak(v5);
       }
@@ -116,7 +120,7 @@ __int64 ProcTheaterMenu_Unknown102(__int64 a1)
       *(_QWORD*)(a1 + 40) = v4;
       *(_QWORD*)(v4 + 24) = "ProcTheaterInfo";
       *(_QWORD*)(v4 + 32) = a1;
-      *(_DWORD*)(v4 + 140) = game_HashString32();
+      *(_DWORD*)(v4 + 140) = game_HashString32("ProcTheaterInfo");
       *(_QWORD*)(v4 + 64) = 0;
       *(_QWORD*)(v4 + 72) = 24;
       *(_QWORD*)(v4 + 80) = 1;

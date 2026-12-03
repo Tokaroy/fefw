@@ -18,7 +18,7 @@ __int64 GameRoutine_6fcb20(_QWORD, _QWORD);
 __int64 GameRoutine_7fb7c0(_QWORD);
 __int64 GameRoutine_932360(_QWORD, _QWORD);
 __int64 UnitSkillList_84d980(_QWORD, _QWORD);
-__int64 Unit_6cc580(_QWORD, _QWORD);
+__int64 Unit_6cc580(_QWORD, _QWORD, _QWORD);
 __int64 Unit_6cc9e0(_QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_Unit_Unknown6c4610(_QWORD);
@@ -58,8 +58,8 @@ GameRoutine_7fb7c0_alt1(__int64* result, __int64, __int64,
 __int64
 UnitSkillList_84d980_alt1(__int64*,
                           unsigned int*) __asm__("UnitSkillList_84d980");
-__int64 Unit_6cc580_alt1(__int64, _DWORD*) __asm__("Unit_6cc580");
-__int64 Unit_6cc9e0_alt1(__int64, _DWORD*) __asm__("Unit_6cc9e0");
+__int64 Unit_6cc580_alt1(__int64, _DWORD*, int) __asm__("Unit_6cc580");
+__int64 Unit_6cc9e0_alt1(__int64, _DWORD*, int) __asm__("Unit_6cc9e0");
 __int64 fw_memory_HeapManager_Allocate_alt1(
     __int64, __int64, __int64,
     unsigned int) __asm__("fw_memory_HeapManager_Allocate");
@@ -300,7 +300,7 @@ __int64 ProcGrowSeq_7faa40(__int64 result)
                                                    8LL * (*v16 & 0xFFF)) +
                                         104LL);
               if (v18 == 2) {
-                result = Unit_6cc580(v1, v16);
+                result = Unit_6cc580(v1, v16, 0);
               }
               else if (v18 == 1) {
                 result = Unit_6cc9e0(v1, v16, 0);
@@ -714,10 +714,10 @@ __int64 game_anonymous_ProcGrowSeq_UpdateLearn_closure_Invoke(__int64 result,
                                              8LL * (*(_DWORD*)v21 & 0xFFF)) +
                                   104LL);
         if (v23 == 2) {
-          return Unit_6cc580_alt1(v22, v21);
+          return Unit_6cc580_alt1(v22, v21, 0);
         }
         else if (v23 == 1) {
-          return Unit_6cc9e0_alt1(v22, v21);
+          return Unit_6cc9e0_alt1(v22, v21, 0);
         }
       }
     }

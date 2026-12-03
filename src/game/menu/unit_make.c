@@ -24,7 +24,7 @@ __int64 GameRoutine_7d1480(_QWORD);
 __int64 __cxa_guard_acquire(_QWORD);
 __int64 __cxa_guard_release(_QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 game_HashString32(void);
+__int64 game_HashString32(const char* a1);
 __int64 game_ProcInst_Register(void);
 __int64 game_ProcInst_Unregister(_QWORD);
 __int64 game_util_Format(const char*, ...);
@@ -1844,7 +1844,7 @@ __int64 UnitMake_16325f0(__int64 result, char a2, char a3)
       *(_QWORD*)(v11 + 40) = v8;
       *(_QWORD*)(v8 + 24) = "UnitMakeDitherAlpha";
       *(_QWORD*)(v8 + 32) = v11;
-      *(_DWORD*)(v8 + 140) = game_HashString32();
+      *(_DWORD*)(v8 + 140) = game_HashString32("UnitMakeDitherAlpha");
       *(_QWORD*)(v8 + 64) = 0;
       *(_QWORD*)(v8 + 72) = 24;
       *(_QWORD*)(v8 + 80) = 1;

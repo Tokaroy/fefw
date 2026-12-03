@@ -8,7 +8,7 @@ __int64 GameRoutine_16df7a0(__int64 result);
 __int64 GameRoutine_16e7bd0(__int64);
 __int64 GameRoutine_82dfe0(_QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 game_HashString32(void);
+__int64 game_HashString32(const char* a1);
 __int64 game_menu_BasicMenu_Unknown57(void);
 __int64 memcpy(_QWORD, _QWORD, _QWORD);
 __int64 memmove(_QWORD, _QWORD, _QWORD);
@@ -416,7 +416,7 @@ __int64 ChoiceMenu_16e8140(__int64 a1, __int64* a2)
   *(_QWORD*)(a1 + 40) = v4;
   *(_QWORD*)(v4 + 24) = "ChoiceMenu";
   *(_QWORD*)(v4 + 32) = a1;
-  *(_DWORD*)(v4 + 140) = game_HashString32();
+  *(_DWORD*)(v4 + 140) = game_HashString32("ChoiceMenu");
   *(_QWORD*)(v4 + 64) = 0;
   *(_QWORD*)(v4 + 72) = 24;
   *(_QWORD*)(v4 + 80) = 1;

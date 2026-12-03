@@ -32,7 +32,7 @@ __int64 GmapSituation_14dbeb0(_QWORD);
 __int64 Troop_133ed80(_QWORD, _QWORD);
 __int64 game_GameVariableTable_Find(_QWORD, _QWORD);
 __int64 game_HashString(_QWORD);
-__int64 game_HashString32(void);
+__int64 game_HashString32(const char* a1);
 __int64 nn_mem_StandardAllocator_Free_alt1(_QWORD) __asm__(
     "nn_mem_StandardAllocator_Free");
 __int64 nn_os_LockMutex(_QWORD);
@@ -748,7 +748,7 @@ __int64 ProcGmapFixedEventSeq_14c3ff0(__int64 result)
       *(_QWORD*)(v5 + 40) = v6;
       *(_QWORD*)(v6 + 24) = "talk::Seq";
       *(_QWORD*)(v6 + 32) = v5;
-      *(_DWORD*)(v6 + 140) = game_HashString32();
+      *(_DWORD*)(v6 + 140) = game_HashString32("talk::Seq");
       *(_QWORD*)(v6 + 64) = 0;
       *(_QWORD*)(v6 + 72) = 24;
       *(_QWORD*)(v6 + 80) = 1;

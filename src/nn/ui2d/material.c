@@ -1,4 +1,5 @@
 #include "decomp/pseudo_helpers.h"
+#include "decomp/pseudo_float.h"
 
 #pragma GCC visibility push(hidden)
 
@@ -702,6 +703,7 @@ float Material_588c10(float* a1, float* a2)
   float v10;
   float v11;
   float result;
+  float half;
 
   v2 = (__int64)(float)(a2[2] * 0x1.6c16c20000000p+23f);
   v3 = vcvts_n_f32_u32(v2 & 0xFFFFFF, 0x18u);
@@ -712,9 +714,10 @@ float Material_588c10(float* a1, float* a2)
   v8 = -(float)(v5 * a2[4]);
   *a1 = v7;
   a1[1] = v8;
-  a1[2] = (float)((float)(*a2 + 0x1.0000000000000p-1f) +
-                  (float)(v7 * -0x1.0000000000000p-1f)) +
-          (float)(v8 * -0x1.0000000000000p-1f);
+  // The original multiplies by -0.5 with fmadd, which keeps a NaN's sign.
+  half = PSEUDO_ROUNDED(-0x1.0000000000000p-1f);
+  a1[2] = (float)((float)(*a2 + 0x1.0000000000000p-1f) + (float)(v7 * half)) +
+          (float)(v8 * half);
   v9 = v5 * a2[3];
   v10 = v6 * a2[4];
   a1[3] = v9;
@@ -724,8 +727,8 @@ float Material_588c10(float* a1, float* a2)
   a1[4] = -v10;
   result = 0x1.0000000000000p+0f -
            (float)((float)((float)(v11 + 0x1.0000000000000p-1f) +
-                           (float)(v9 * -0x1.0000000000000p-1f)) +
-                   (float)(v10 * -0x1.0000000000000p-1f));
+                           (float)(v9 * half)) +
+                   (float)(v10 * half));
   a1[5] = result;
   return result;
 }

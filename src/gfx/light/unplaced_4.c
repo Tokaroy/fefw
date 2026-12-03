@@ -1,4 +1,5 @@
 #include "decomp/pseudo_helpers.h"
+#include "decomp/pseudo_float.h"
 
 #pragma GCC visibility push(hidden)
 
@@ -184,7 +185,7 @@ float32x4_t gfx_light_c54f70(_QWORD* a1)
                   .n64_u64[0];
           *(int8x8_t*)&LANES128(v9).n128_i8[8] =
               vqtbl1_s8(v7, COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
-          v12 = vmlsq_f32(v11, v9, v10);
+          v12 = PSEUDO_FMLSQ(v11, v9, v10);
           LANES128(v9).n128_u64[0] =
               LANES64_OF(vqtbl1_s8(COERCE_AS(int8x16_t, GameData_1a82c50),
                                    COERCE_AS(int8x8_t, 0xB0A090807060504LL)))
@@ -213,7 +214,7 @@ float32x4_t gfx_light_c54f70(_QWORD* a1)
           *(int8x8_t*)&LANES128(v15).n128_i8[8] =
               vqtbl1_s8(COERCE_AS(int8x16_t, GameData_1a82d00),
                         COERCE_AS(int8x8_t, 0xF0E0D0C03020100LL));
-          v16 = vmlsq_f32(vmulq_f32(v9, v13), v15, v14);
+          v16 = PSEUDO_FMLSQ(vmulq_f32(v9, v13), v15, v14);
           return vmlaq_f32(
               vmlaq_f32(
                   vmulq_n_f32(

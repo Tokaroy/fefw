@@ -21,7 +21,7 @@ __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate_alt1(
     __int64, __int64, __int64,
     unsigned int) __asm__("fw_memory_HeapManager_Allocate");
-__int64 game_HashString32(void);
+__int64 game_HashString32(const char* a1);
 __int64 game_hub_d97a00(_QWORD, double);
 __int64 game_zview_d12d30_alt1(__int64 result, int32x2_t*,
                                char) __asm__("game_zview_d12d30");
@@ -439,7 +439,7 @@ __int64 game_hub_anonymous_efd680(__int64 result)
     *(_QWORD*)(v3 + 40) = v4;
     *(_QWORD*)(v4 + 24) = "talk::Seq";
     *(_QWORD*)(v4 + 32) = v3;
-    *(_DWORD*)(v4 + 140) = game_HashString32();
+    *(_DWORD*)(v4 + 140) = game_HashString32("talk::Seq");
     *(_QWORD*)(v4 + 64) = 0;
     *(_QWORD*)(v4 + 72) = 24;
     *(_QWORD*)(v4 + 80) = 1;

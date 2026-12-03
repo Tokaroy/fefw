@@ -103,7 +103,7 @@ __int64 ProcDivinationSeq_1964a60(__int64, char);
 __int64 ProcInst_657850(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD);
 __int64 SceneCharacterAnimator_1412540(_QWORD, _QWORD, _QWORD);
 __int64 game_108cc80(_QWORD, _QWORD);
-__int64 game_HashString32(void);
+__int64 game_HashString32(const char* a1);
 __int64 game_HashString32_alt1(_QWORD, _QWORD) __asm__("game_HashString32");
 __int64 nn_mem_StandardAllocator_Free_alt1(_QWORD, _QWORD, _QWORD) __asm__(
     "nn_mem_StandardAllocator_Free");
@@ -633,7 +633,7 @@ __int64 ProcDivinationSceneHost_1966dd0(__int64 result)
       *(_QWORD*)(v4 + 40) = v5;
       *(_QWORD*)(v5 + 24) = "talk::Seq";
       *(_QWORD*)(v5 + 32) = v4;
-      *(_DWORD*)(v5 + 140) = game_HashString32();
+      *(_DWORD*)(v5 + 140) = game_HashString32("talk::Seq");
       *(_QWORD*)(v5 + 64) = 0;
       *(_QWORD*)(v5 + 72) = 24;
       *(_QWORD*)(v5 + 80) = 1;
@@ -833,7 +833,7 @@ __int64 ProcDivinationSceneHost_1967150(__int64 a1)
     *(_QWORD*)(a1 + 40) = v3;
     *(_QWORD*)(v3 + 24) = "talk::Seq";
     *(_QWORD*)(v3 + 32) = a1;
-    *(_DWORD*)(v3 + 140) = game_HashString32();
+    *(_DWORD*)(v3 + 140) = game_HashString32("talk::Seq");
     *(_QWORD*)(v3 + 64) = 0;
     *(_QWORD*)(v3 + 72) = 24;
     *(_QWORD*)(v3 + 80) = 1;
@@ -878,7 +878,7 @@ __int64 ProcDivinationSceneHost_1967270(__int64 a1)
     *(_QWORD*)(a1 + 40) = v3;
     *(_QWORD*)(v3 + 24) = "talk::Seq";
     *(_QWORD*)(v3 + 32) = a1;
-    *(_DWORD*)(v3 + 140) = game_HashString32();
+    *(_DWORD*)(v3 + 140) = game_HashString32("talk::Seq");
     *(_QWORD*)(v3 + 64) = 0;
     *(_QWORD*)(v3 + 72) = 24;
     *(_QWORD*)(v3 + 80) = 1;

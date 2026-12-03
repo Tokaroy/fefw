@@ -196,7 +196,7 @@ __int64 fw_memory_HeapManager_Allocate_alt1(
     unsigned int) __asm__("fw_memory_HeapManager_Allocate");
 __int64 game_GameVariableTable_Find_alt1(_QWORD*, unsigned __int64*) __asm__(
     "game_GameVariableTable_Find");
-__int64 game_HashString32(void);
+__int64 game_HashString32(const char* a1);
 __int64 game_HashString_alt1(__int64 result) __asm__("game_HashString");
 __int64 game_ProcInst_Unregister(__int64 result);
 __int64 game_gmap_1319f40(__int64 result);
@@ -2659,7 +2659,7 @@ LABEL_13:
     *(_QWORD*)(a1 + 40) = v16;
     *(_QWORD*)(v16 + 24) = "talk::Seq";
     *(_QWORD*)(v16 + 32) = a1;
-    *(_DWORD*)(v16 + 140) = game_HashString32();
+    *(_DWORD*)(v16 + 140) = game_HashString32("talk::Seq");
     *(_QWORD*)(v16 + 64) = 0;
     *(_QWORD*)(v16 + 72) = 24;
     *(_QWORD*)(v16 + 80) = 1;

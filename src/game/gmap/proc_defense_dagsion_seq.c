@@ -13,7 +13,7 @@ __int64 ProcDefenseDagsionSeq_DeletingDestructor(__int64 a1);
 __int64 GameRoutine_1130770(_QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_GameVariableTable_Find(_QWORD, _QWORD);
-__int64 game_HashString32(void);
+__int64 game_HashString32(const char* a1);
 __int64 game_HashString32_alt1(_QWORD, _QWORD) __asm__("game_HashString32");
 __int64 game_VariableManager_SetFlag(_QWORD, _QWORD);
 extern _UNKNOWN* GameData_2130228;
@@ -59,7 +59,7 @@ __int64 ProcDefenseDagsionSeq_1521b80(__int64 a1)
       *(_QWORD*)(a1 + 40) = v3;
       *(_QWORD*)(v3 + 24) = "talk::Seq";
       *(_QWORD*)(v3 + 32) = a1;
-      *(_DWORD*)(v3 + 140) = game_HashString32();
+      *(_DWORD*)(v3 + 140) = game_HashString32("talk::Seq");
       *(_QWORD*)(v3 + 64) = 0;
       *(_QWORD*)(v3 + 72) = 24;
       *(_QWORD*)(v3 + 80) = 1;
@@ -110,7 +110,7 @@ __int64 ProcDefenseDagsionSeq_1521ce0(__int64 result)
       *(_QWORD*)(v1 + 40) = v2;
       *(_QWORD*)(v2 + 24) = "talk::Seq";
       *(_QWORD*)(v2 + 32) = v1;
-      *(_DWORD*)(v2 + 140) = game_HashString32();
+      *(_DWORD*)(v2 + 140) = game_HashString32("talk::Seq");
       *(_QWORD*)(v2 + 64) = 0;
       *(_QWORD*)(v2 + 72) = 24;
       *(_QWORD*)(v2 + 80) = 1;

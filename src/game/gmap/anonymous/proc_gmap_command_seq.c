@@ -160,7 +160,7 @@ __int64 TroopMgr_134d2e0_alt1(_QWORD) __asm__("TroopMgr_134d2e0");
 __int64 UnitActor_81a540(__int64, int, __int64);
 __int64 UnitItem_6e8800(__int64 result, unsigned __int64*);
 __int64 Unit_6cfa20(__int64);
-__int64 game_HashString32(void);
+__int64 game_HashString32(const char* a1);
 __int64 game_HashString_alt1(__int64 result) __asm__("game_HashString");
 __int64
 game_VariableManager_SetFlag_alt1(__int64 result,
@@ -2067,7 +2067,7 @@ LABEL_9:
       *(_QWORD*)(v1 + 40) = v19;
       *(_QWORD*)(v19 + 24) = "talk::Seq";
       *(_QWORD*)(v19 + 32) = v1;
-      *(_DWORD*)(v19 + 140) = game_HashString32();
+      *(_DWORD*)(v19 + 140) = game_HashString32("talk::Seq");
       *(_QWORD*)(v19 + 64) = 0;
       *(_QWORD*)(v19 + 72) = 24;
       *(_QWORD*)(v19 + 80) = 1;
@@ -3442,7 +3442,7 @@ __int64 ProcGmapCommandSeq_14b3c00(__int64 result)
       *(_QWORD*)(v4 + 40) = v5;
       *(_QWORD*)(v5 + 24) = "talk::Seq";
       *(_QWORD*)(v5 + 32) = v4;
-      *(_DWORD*)(v5 + 140) = game_HashString32();
+      *(_DWORD*)(v5 + 140) = game_HashString32("talk::Seq");
       *(_QWORD*)(v5 + 64) = 0;
       *(_QWORD*)(v5 + 72) = 24;
       *(_QWORD*)(v5 + 80) = 1;

@@ -16054,7 +16054,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 588320,2200,verified,src/nn/ui2d/material.c,Material_588320
 588bd0,24,verified,src/nn/ui2d/material.c,Material_Unknown2
 588bf0,24,verified,src/nn/ui2d/material.c,Material_Unknown3
-588c10,168,disputed,src/nn/ui2d/material.c,Material_588c10
+588c10,168,verified,src/nn/ui2d/material.c,Material_588c10
 588cc0,292,verified,src/nn/ui2d/material.c,Material_588cc0
 588df0,1224,verified,src/nn/ui2d/material.c,Material_Unknown4
 5892c0,28,verified,src/game/unnamed/b003_0.c,GameHr_5892c0
@@ -22956,7 +22956,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 7fb210,24,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::(anonymous namespace)::ProcGrowSeq::UpdateLearn()::'lambda'(game::LearnData const*), void (game::LearnData const*)>::__clone(__base*)"
 7fb230,4,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::(anonymous namespace)::ProcGrowSeq::UpdateLearn()::'lambda'(game::LearnData const*), void (game::LearnData const*)>::destroy()"
 7fb240,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::(anonymous namespace)::ProcGrowSeq::UpdateLearn()::'lambda'(game::LearnData const*), void (game::LearnData const*)>::destroy_deallocate()"
-7fb250,356,verified,src/game/anonymous/proc_grow_seq.c,game_anonymous_ProcGrowSeq_UpdateLearn_closure_Invoke
+7fb250,500,verified,src/game/anonymous/proc_grow_seq.c,game_anonymous_ProcGrowSeq_UpdateLearn_closure_Invoke
 7fb450,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::(anonymous namespace)::ProcGrowSeq::UpdateLearn()::'lambda'(game::LearnData const*), void (game::LearnData const*)>::target(std::type_info const&)"
 7fb470,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::(anonymous namespace)::ProcGrowSeq::UpdateLearn()::'lambda'(game::LearnData const*), void (game::LearnData const*)>::target_type()"
 7fb480,360,verified,src/game/anonymous/proc_grow_seq.c,ProcGrowSeq_Destructor
@@ -46512,7 +46512,7 @@ f2f8e0,1368,verified,src/game/map/map_draw_effect.c,MapDrawEffect_Destructor
 f2ff70,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xf2ff70
 f2ffc0,936,verified,src/game/unnamed/b013_1.c,GameHr_f2ffc0
 f30440,1436,verified,src/game/unplaced_4.c,game_f30440
-f30a90,1512,disputed,src/game/unplaced_16.c,game_f30a90
+f30a90,1512,verified,src/game/unplaced_16.c,game_f30a90
 f31080,752,verified,src/game/unplaced_4.c,game_f31080
 f313e0,832,verified,src/game/unplaced_11.c,game_f313e0
 f31720,384,verified,src/game/unplaced_16.c,game_f31720
@@ -48810,7 +48810,7 @@ fe28e0,380,verified,src/game/menu/anonymous/unplaced.c,game_menu_anonymous_fe28e
 fe2a60,284,verified,src/game/menu/special_seq_procs_impl.c,SpecialSeqProcs_fe2a60
 fe2ba0,100,verified,src/game/menu/special_seq_procs_impl.c,SpecialSeqProcs_fe2ba0
 fe2c20,404,verified,src/game/unnamed/e005_3.c,GameHr_fe2c20
-fe2dc0,692,verified,src/game/menu/anonymous/unplaced.c,game_menu_anonymous_fe2dc0
+fe2dc0,1460,verified,src/game/menu/anonymous/unplaced.c,game_menu_anonymous_fe2dc0
 fe3390,380,verified,src/game/menu/anonymous/unplaced.c,game_menu_anonymous_fe3390
 fe3510,384,verified,src/game/menu/anonymous/unplaced.c,game_menu_anonymous_fe3510
 fe3690,384,verified,src/game/menu/anonymous/unplaced.c,game_menu_anonymous_fe3690
@@ -49179,7 +49179,7 @@ ffeec0,16,verified,src/game/unnamed/v000_2.c,GameHr_ffeec0
 ffeed0,44,verified,src/memory/new_delete.cpp,deleting destructor at 0xffeed0
 ffef00,184,verified,src/game/zview/character_collision_shape.c,CharacterCollisionShape_Destructor
 ffefc0,204,verified,src/game/zview/character_collision_shape.c,CharacterCollisionShape_DeletingDestructor
-fff0a0,1288,verified,src/game/zview/character_collision_shape.c,CharacterCollisionShape_fff0a0
+fff0a0,1772,verified,src/game/zview/character_collision_shape.c,CharacterCollisionShape_fff0a0
 fff7f0,556,verified,src/game/zview/character_collision_shape.c,CharacterCollisionShape_fff7f0
 fffa20,276,verified,src/game/unnamed/e005_4.c,GameHr_fffa20
 fffb40,16,verified,src/game/templates/shared_ptr.cpp,_ZNSt3__120__shared_ptr_emplaceIN4game5zview23CharacterCollisionShape9ShapeDataENS_9allocatorIS4_EEED2Ev
@@ -68257,7 +68257,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 15bab50,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::menu::(anonymous namespace)::SkillUnitMenu::OnAddArtsMenuItem()::'lambda'(game::UnitSkill), bool (game::UnitSkill)>::target_type()"
 15bab60,152,verified,src/game/menu/menu_item_leaf_dtors.cpp,_ZN4game4menu12_GLOBAL__N_124EquipMenuItem_SkillEquipD0Ev
 15bac00,856,verified,src/game/menu/unplaced_11.c,game_menu_15bac00
-15baf60,1484,verified,src/game/menu/anonymous/unplaced.c,game_menu_anonymous_15baf60
+15baf60,1480,verified,src/game/menu/anonymous/unplaced.c,game_menu_anonymous_15baf60
 15bb560,44,verified,src/game/unnamed/b020_1.c,GameHr_15bb560
 15bb590,16,verified,src/game/unnamed/v000_2.c,GameHr_15bb590
 15bb5a0,152,verified,src/game/menu/menu_item_leaf_dtors.cpp,_ZN4game4menu12_GLOBAL__N_119EquipMenuItem_SkillD0Ev
@@ -69817,10 +69817,10 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 15f9d70,12,verified,src/game/game_trivial.cpp,_Z16GameStub_15f9d70v
 15f9d80,12,verified,src/game/game_trivial.cpp,_Z16GameStub_15f9d80v
 15f9d90,308,verified,src/game/facility/anonymous/proc_theater_menu.c,ProcTheaterMenu_Unknown66
-15f9ed0,344,verified,src/game/facility/anonymous/proc_theater_menu.c,ProcTheaterMenu_Unknown102
+15f9ed0,384,verified,src/game/facility/anonymous/proc_theater_menu.c,ProcTheaterMenu_Unknown102
 15fa050,12,verified,src/game/game_trivial.cpp,_Z16GameStub_15fa050v
 15fa060,8,verified,src/game/game_trivial.cpp,_Z16GameStub_15fa060v
-15fa070,408,verified,src/game/facility/anonymous/proc_theater_menu.c,ProcTheaterMenu_Unknown146
+15fa070,184,verified,src/game/facility/anonymous/proc_theater_menu.c,ProcTheaterMenu_Unknown146
 15fa210,12,verified,src/game/game_trivial.cpp,_Z16GameStub_15fa210v
 15fa220,8,verified,src/game/game_trivial.cpp,_Z16GameStub_15fa220v
 15fa230,8,verified,src/game/facility/proc_dining_unit_menu.cpp,_ZThn1056_N4game8facility12_GLOBAL__N_118ProcDiningUnitMenu13ImplUnknown06Ev
@@ -73546,7 +73546,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 16be480,12,verified,src/game/facility/facility_info.cpp,_ZN4game8facility18StableBreedingInfo16GetLayoutArchiveEv
 16be490,12,verified,src/game/facility/facility_info.cpp,_ZN4game8facility18StableBreedingInfo13GetLayoutNameEv
 16be4a0,340,verified,src/game/facility/stable_breeding_info.c,StableBreedingInfo_16be4a0
-16be620,1464,verified,src/game/facility/stable_breeding_info.c,StableBreedingInfo_Unknown28
+16be620,1528,verified,src/game/facility/stable_breeding_info.c,StableBreedingInfo_Unknown28
 16bec20,4,verified,src/game/facility/facility_info.cpp,_ZN4game8facility18StableBreedingInfo9Unknown29Ev
 16bec40,392,verified,src/game/unnamed/b022_3.c,GameHr_16bec40
 16bede0,388,verified,src/game/facility/stable_breeding_info.c,StableBreedingInfo_16bede0

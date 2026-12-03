@@ -4,7 +4,7 @@
 
 __int64 GameRoutine_16e0c00(_QWORD, _QWORD);
 __int64 GameRoutine_178cae0(_QWORD);
-__int64 GameRoutine_17aad00(_QWORD);
+__int64 GameRoutine_17aad00(_QWORD, __int64);
 __int64 GameRoutine_17b1f70(__int64, __int64);
 __int64 GameRoutine_17b6720(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_654050(_QWORD, _QWORD);
@@ -13,7 +13,7 @@ __int64 _ZN4game4menu9BasicMenu13Unknown16dea40Ebbb(__int64 result, char,
                                                     unsigned __int8);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 game_HashString32(void);
+__int64 game_HashString32(const char* a1);
 __int64 game_IsVibrationEnabled(_QWORD);
 __int64 game_ProcInst_Register(void);
 __int64 game_UnitPool_GetFirst(_QWORD);
@@ -45,7 +45,7 @@ __int64 InventoryUnitTroopListMenu_17b5f20_alt1(__int64 a1) __asm__(
 __int64 InventoryUnitTroopListMenu_17b6290(__int64 a1);
 __int64 InventoryUnitTroopListMenu_17b6320(_QWORD* a1);
 __int64 InventoryUnitTroopListMenu_Unknown128(__int64 a1);
-__int64 InventoryUnitTroopListMenu_Unknown167(__int64 a1);
+__int64 InventoryUnitTroopListMenu_Unknown167(__int64 a1, __int64 a2);
 __int64 GameRoutine_178cf10(_QWORD, _QWORD);
 bool game_menu_anonymous_InventoryUnitTroopListMenu_BCall_closure_Invoke(
     __int64 a1, __int64 a2);
@@ -445,7 +445,7 @@ __int64 InventoryUnitTroopListMenu_17b5cb0(_QWORD* a1)
       v7[5] = v8;
       *(_QWORD*)(v8 + 24) = "ExchangeMenu";
       *(_QWORD*)(v8 + 32) = v7;
-      *(_DWORD*)(v8 + 140) = game_HashString32();
+      *(_DWORD*)(v8 + 140) = game_HashString32("ExchangeMenu");
       *(_QWORD*)(v8 + 64) = 0;
       *(_QWORD*)(v8 + 72) = 24;
       *(_QWORD*)(v8 + 80) = 1;
@@ -837,7 +837,7 @@ __int64 InventoryUnitTroopListMenu_Unknown128(__int64 a1)
   return result;
 }
 
-__int64 InventoryUnitTroopListMenu_Unknown167(__int64 a1)
+__int64 InventoryUnitTroopListMenu_Unknown167(__int64 a1, __int64 a2)
 {
   __int64 v1;
 
@@ -845,7 +845,7 @@ __int64 InventoryUnitTroopListMenu_Unknown167(__int64 a1)
   if (v1 == 0) {
     v1 = a1;
   }
-  return GameRoutine_17aad00(*(_QWORD*)(v1 + 32));
+  return GameRoutine_17aad00(*(_QWORD*)(v1 + 32), a2);
 }
 
 __int64
@@ -902,9 +902,13 @@ bool InventoryUnitTroopListMenu_17b6720(_QWORD* a1, __int64 a2, char a3)
     _QWORD v21[4];
     _QWORD* v22;
   } v21_;
-  __int64 v23;
-  int v24;
-  __int64 v25;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v23;
+    int v24;
+    __int64 v25;
+    char gap14_[4];
+  } v23_;
   struct {
     _QWORD v26[4];
     _QWORD* v27;
@@ -960,11 +964,11 @@ bool InventoryUnitTroopListMenu_17b6720(_QWORD* a1, __int64 a2, char a3)
             (*(void (**)(_QWORD*))(*v7 + v15))(v7);
           LABEL_17:
             v16 = a1[19];
-            v23 = a2;
-            v24 = 1;
+            v23_.v23 = a2;
+            v23_.v24 = 1;
             v26_.v26[0] = GameData_20d75c0;
             v26_.v26[1] = a1;
-            v25 = 0;
+            v23_.v25 = 0;
             if (v16 != 0) {
               v17 = v16;
             }
@@ -975,7 +979,7 @@ bool InventoryUnitTroopListMenu_17b6720(_QWORD* a1, __int64 a2, char a3)
             v21_.v21[0] = GameData_20d76c0;
             v21_.v21[1] = a1;
             v21_.v22 = v21_.v21;
-            GameRoutine_17b1d00(v17, v29, &v23, (__int64)v26_.v26,
+            GameRoutine_17b1d00(v17, v29, &v23_.v23, (__int64)v26_.v26,
                                 (__int64)v21_.v21, v28, 0, a3 & 1);
             if (v21_.v22 == v21_.v21) {
               v18 = 32;

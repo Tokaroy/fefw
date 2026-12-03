@@ -27,12 +27,37 @@
     fmul_; \
   })
 
+// A vector multiply subtract that negates n, as fmls Vd, Vn, Vm does. Clang
+// picks its own Vn for vmlsq_f32, and the sign of a NaN product follows Vn.
+#define PSEUDO_FMLSQ(d, n, m) \
+  ({ \
+    float32x4_t fmls_ = (d); \
+    __asm__("fmls %0.4s, %1.4s, %2.4s" : "+w"(fmls_) : "w"(n), "w"(m)); \
+    fmls_; \
+  })
+
+// A scalar multiply that keeps a as Sn. Clang commutes vmuls_lane_f32 too.
+#define PSEUDO_FMULS(a, b) \
+  ({ \
+    float fmuls_; \
+    __asm__("fmul %s0, %s1, %s2" : "=w"(fmuls_) : "w"(a), "w"(b)); \
+    fmuls_; \
+  })
+
 // A scalar add that keeps a as Sn, for the same NaN payload reason.
 #define PSEUDO_FADDS(a, b) \
   ({ \
     float fadd_; \
     __asm__("fadd %s0, %s1, %s2" : "=w"(fadd_) : "w"(a), "w"(b)); \
     fadd_; \
+  })
+
+// The double form.
+#define PSEUDO_FADDD(a, b) \
+  ({ \
+    double faddd_; \
+    __asm__("fadd %d0, %d1, %d2" : "=w"(faddd_) : "w"(a), "w"(b)); \
+    faddd_; \
   })
 
 // The two lane form, as in the high plus low step of a horizontal sum.

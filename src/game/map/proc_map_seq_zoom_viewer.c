@@ -22,7 +22,7 @@ __int64 __cxa_guard_acquire(_QWORD);
 __int64 __cxa_guard_release(_QWORD);
 __int64 fw_memory_HeapManager_Allocate(_QWORD, _QWORD, _QWORD, _QWORD);
 __int64 game_HashString(_QWORD);
-__int64 game_HashString32(void);
+__int64 game_HashString32(const char* a1);
 __int64 game_ProcInst_Register(void);
 __n128 std___1___shared_weak_count___release_weak(_QWORD);
 extern _UNKNOWN GameData_1ae2edc;
@@ -309,7 +309,7 @@ __int64 game_map_ProcMapSeqZoomViewer_ViewerZoomIn(__int64 a1)
   *(_QWORD*)(a1 + 40) = v7;
   *(_QWORD*)(v7 + 24) = "ProcZoomSeq";
   *(_QWORD*)(v7 + 32) = a1;
-  *(_DWORD*)(v7 + 140) = game_HashString32();
+  *(_DWORD*)(v7 + 140) = game_HashString32("ProcZoomSeq");
   *(_QWORD*)(v7 + 8) = &GameData_21c67a8;
   *(_QWORD*)(v7 + 16) = &GameData_21c67a8;
   *(_QWORD*)(v7 + 64) = 0;

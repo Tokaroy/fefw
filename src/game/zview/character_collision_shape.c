@@ -242,7 +242,7 @@ void CharacterCollisionShape_fff0a0(__int64 a1)
   v16 = fabsf(*(float*)(*(_QWORD*)(v14 + 8) + 228LL));
   if (v15 > 0.0) {
     v15 = v15 - v16;
-    if (v15 >= 0.0) {
+    if (!(v15 < 0.0)) {
       goto LABEL_28;
     }
     goto LABEL_27;
