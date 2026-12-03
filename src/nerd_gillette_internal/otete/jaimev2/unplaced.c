@@ -38,8 +38,8 @@ __int64 nerd_gillette_internal_otete_jaimev2_DecodeHandROK(
 __int64 nerd_gillette_internal_otete_jaimev2_Serialize_746f20(__int64 a1,
                                                               __int64** a2);
 bool nerd_gillette_internal_otete_jaimev2_DecodeHasNextShapeROK(
-    void* this_, bool* a2, const unsigned __int8* a3, unsigned __int64* a4,
-    unsigned __int64* a5);
+    void* this_, const unsigned __int8* a2, const unsigned __int8* a3,
+    unsigned __int64* a4, unsigned __int64* a5);
 __int64 nerd_gillette_internal_otete_jaimev2_DecodeSilhouetteROK(
     __int64 a1, _QWORD* a2, __int64 a3, __int64 a4, __int64 a5,
     unsigned __int64* a6);
@@ -336,7 +336,7 @@ bool nerd_gillette_internal_otete_jaimev2_DecodeHasNextHandROK(
   if (v6 > v5) {
     v8 = v7 >> 3;
     v9 = v7++ & 7;
-    *(_BYTE*)this_ = ((unsigned __int8)a2[v8] >> v9) & 1;
+    *(_BYTE*)this_ = (a2[v8] >> v9) & 1;
   }
   *a4 = v7;
   return v6 > v5;
@@ -1094,8 +1094,8 @@ LABEL_40:
 }
 
 bool nerd_gillette_internal_otete_jaimev2_DecodeHasNextShapeROK(
-    void* this_, bool* a2, const unsigned __int8* a3, unsigned __int64* a4,
-    unsigned __int64* a5)
+    void* this_, const unsigned __int8* a2, const unsigned __int8* a3,
+    unsigned __int64* a4, unsigned __int64* a5)
 {
   unsigned __int64 v5;
   unsigned __int64 v6;
@@ -1114,7 +1114,7 @@ bool nerd_gillette_internal_otete_jaimev2_DecodeHasNextShapeROK(
   if (v6 > v5) {
     v8 = v7 >> 3;
     v9 = v7++ & 7;
-    *(_BYTE*)this_ = ((unsigned __int8)a2[v8] >> v9) & 1;
+    *(_BYTE*)this_ = (a2[v8] >> v9) & 1;
   }
   *a4 = v7;
   return v6 > v5;
