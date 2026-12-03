@@ -53438,7 +53438,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 11359a0,856,verified,src/game/unnamed/b016_0.c,GameHr_11359a0
 1135d20,344,verified,src/game/talk/seq.c,Seq_1135d20
 1135e80,76,verified,src/game/unnamed/e006_0.c,GameHr_1135e80
-1135ee0,3752,verified,src/game/talk/unplaced_6.c,game_talk_1135ee0
+1135ee0,3768,verified,src/game/talk/unplaced_6.c,game_talk_1135ee0
 1136e90,4,verified,src/game/talk/unplaced.c,game_talk_1136e90
 1136ea0,336,verified,src/game/talk/unplaced.c,game_talk_1136ea0
 1136ff0,112,verified,src/game/talk/seq.c,Seq_1136ff0

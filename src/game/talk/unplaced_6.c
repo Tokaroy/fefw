@@ -21,7 +21,7 @@ __int64 GameRoutine_1a0b940(__int64, __int64, unsigned __int64);
 __int64 GameRoutine_a51280(__int64, const char*);
 __int64 GameSideStoryData_12b3d60(__int64 result);
 __int64 Manager_a51640(__int64, __int64, _DWORD*);
-__int64 Message_16f9b50(__int64);
+__int64 Message_16f9b50(__int64, __int64, __int64);
 __int64 Registration_a4da40(__int64, __int64);
 __int64 Registration_a4fa80(__int64, __int64, __int64);
 __int64 Registration_a50100(__int64*, __int64, __int64);
@@ -808,7 +808,7 @@ void game_talk_1135ee0(__int64 a1)
                 v167_.v168 = (const char*)GameRoutine_1a09c70(v157);
                 v171[0] = &GameData_1a9f09e;
                 v171[1] = 0;
-                Message_16f9b50(a1);
+                Message_16f9b50(a1, (__int64)&v167_.v167, (__int64)v171);
               }
               goto LABEL_336;
             }
