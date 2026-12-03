@@ -13,7 +13,8 @@ __attribute__((swiftcall)) void LayoutAccessor_1560070(PSEUDO_X8, __int64*,
 __int64 DecalObject_a91100(__int64*, __int64, __int64, __int64);
 __int64 GameHr_bf85a0(__int64 result, _QWORD*, __int64);
 __int64 GameHr_bf8700(__int64*, __int64*);
-__int64 GameRoutine_1085a10(_QWORD, _QWORD, _QWORD, _QWORD);
+__attribute__((swiftcall)) void GameRoutine_1085a10(PSEUDO_X8, _QWORD, _QWORD,
+                                                    _QWORD, _QWORD);
 __int64 GameRoutine_10aa3c0(_QWORD, _QWORD, _QWORD, _QWORD, float);
 __int64 GameRoutine_1fa0(__int64, int);
 __int64 GameRoutine_1fd0(__int64, __int64);
@@ -2868,16 +2869,21 @@ float llvm_libcxx_21_libcxx_include___functional_10a92a0(float32x4_t* a1,
   int8x16_t* v80;
   float v81;
   float32x4_t v82;
+  // 32-byte results written by 1085a10.
   struct {
     _BYTE v83[4];
     float v84;
+    char gap8_[8];
+    __int64 v85;
+    char gap18_[8];
   } v83_;
-  __int64 v85;
   struct {
     _BYTE v86[4];
     float v87;
+    char gap8_[8];
+    __int64 v88;
+    char gap18_[8];
   } v86_;
-  __int64 v88;
   float32x4_t v89;
   __int128 v90;
   int8x16_t v91;
@@ -2944,14 +2950,14 @@ float llvm_libcxx_21_libcxx_include___functional_10a92a0(float32x4_t* a1,
   v20 = LANES128(a1[7]).n128_f32[3];
   v21 = vaddq_f32(
       v6, vmulq_n_f32(v19, LANES128(v13).n128_f32[0] * 0x1.99999a0000000p-1f));
-  if ((float)((float)(PSEUDO_UNFUSED(
-                  (float)(LANES128(v21).n128_f32[2] - v20) *
-                  (float)(LANES128(v21).n128_f32[2] - v20))) +
-              (float)((float)(LANES128(v21).n128_f32[0] -
-                              LANES128(a1[7]).n128_f32[2]) *
-                      (float)(LANES128(v21).n128_f32[0] -
-                              LANES128(a1[7]).n128_f32[2]))) >=
-      0x1.a36e2e0000000p-12f) {
+  if (!((float)((float)(PSEUDO_UNFUSED(
+                    (float)(LANES128(v21).n128_f32[2] - v20) *
+                    (float)(LANES128(v21).n128_f32[2] - v20))) +
+                (float)((float)(LANES128(v21).n128_f32[0] -
+                                LANES128(a1[7]).n128_f32[2]) *
+                        (float)(LANES128(v21).n128_f32[0] -
+                                LANES128(a1[7]).n128_f32[2]))) <
+        0x1.a36e2e0000000p-12f)) {
     v20 = LANES128(v21).n128_f32[2];
     LANES128(a1[7]).n128_u32[2] = LANES128(v21).n128_u32[0];
     LANES128(a1[7]).n128_u32[3] = LANES128(v21).n128_u32[2];
@@ -2968,17 +2974,18 @@ float llvm_libcxx_21_libcxx_include___functional_10a92a0(float32x4_t* a1,
   v90 = v22;
   LANES128(v21).n128_u64[1] = LODWORD(v20);
   v89 = v21;
-  GameRoutine_1085a10(v11 + 160, &v90, &v89, v12 & 0xFFFFFFFFFFFFFFFDLL);
+  GameRoutine_1085a10((void*)(&v86_), v11 + 160, &v90, &v89,
+                      v12 & 0xFFFFFFFFFFFFFFFDLL);
   v23 = vsubq_f32(v79, vmulq_n_f32(v82, v81));
   v24 = LANES128(a1[8]).n128_f32[1];
-  if ((float)((float)(PSEUDO_UNFUSED(
-                  (float)(LANES128(v23).n128_f32[2] - v24) *
-                  (float)(LANES128(v23).n128_f32[2] - v24))) +
-              (float)((float)(LANES128(v23).n128_f32[0] -
-                              LANES128(a1[8]).n128_f32[0]) *
-                      (float)(LANES128(v23).n128_f32[0] -
-                              LANES128(a1[8]).n128_f32[0]))) >=
-      0x1.a36e2e0000000p-12f) {
+  if (!((float)((float)(PSEUDO_UNFUSED(
+                    (float)(LANES128(v23).n128_f32[2] - v24) *
+                    (float)(LANES128(v23).n128_f32[2] - v24))) +
+                (float)((float)(LANES128(v23).n128_f32[0] -
+                                LANES128(a1[8]).n128_f32[0]) *
+                        (float)(LANES128(v23).n128_f32[0] -
+                                LANES128(a1[8]).n128_f32[0]))) <
+        0x1.a36e2e0000000p-12f)) {
     v24 = LANES128(v23).n128_f32[2];
     LANES128(a1[8]).n128_u32[0] = LANES128(v23).n128_u32[0];
     LANES128(a1[8]).n128_u32[1] = LANES128(v23).n128_u32[2];
@@ -2995,19 +3002,20 @@ float llvm_libcxx_21_libcxx_include___functional_10a92a0(float32x4_t* a1,
   v90 = v25;
   LANES128(v23).n128_u64[1] = LODWORD(v24);
   v89 = v23;
-  GameRoutine_1085a10(v11 + 160, &v90, &v89, v12 & 0xFFFFFFFFFFFFFFFDLL);
+  GameRoutine_1085a10((void*)(&v83_), v11 + 160, &v90, &v89,
+                      v12 & 0xFFFFFFFFFFFFFFFDLL);
   v26 = v86_.v87;
   v27 = v83_.v84;
-  v28 = &v88;
+  v28 = &v86_.v88;
   if (v86_.v87 > v83_.v84) {
     v29 = (float32x4_t*)v83_.v83;
   }
   else {
-    v28 = &v85;
+    v28 = &v83_.v85;
     v29 = (float32x4_t*)v86_.v86;
   }
   v30 = *(_DWORD*)v28;
-  if (v86_.v87 <= v83_.v84) {
+  if (!(v86_.v87 > v83_.v84)) {
     v31 = v83_.v83;
   }
   else {
@@ -3019,7 +3027,7 @@ float llvm_libcxx_21_libcxx_include___functional_10a92a0(float32x4_t* a1,
   v33 = a1[11];
   LANES128(v33).n128_u64[1] = *((unsigned int*)v31 + 6);
   a1[11] = v33;
-  if (a3 > 0x0.0p+0f) {
+  if (!(a3 <= 0x0.0p+0f)) {
     v34 = LANES128(a1[5]).n128_u64[1];
     v35 = *(int8x16_t**)(v34 + 448);
     v36 = (__int64*)GameData_212d270;
@@ -3075,13 +3083,13 @@ float llvm_libcxx_21_libcxx_include___functional_10a92a0(float32x4_t* a1,
       a1[11] = v33;
     }
   }
-  if (v26 <= v27) {
+  if (!(v26 > v27)) {
     v46 = (float32x4_t*)v83_.v83;
   }
   else {
     v46 = (float32x4_t*)v86_.v86;
   }
-  if (v26 <= v27) {
+  if (!(v26 > v27)) {
     v47 = (float*)v86_.v86;
   }
   else {
@@ -3098,7 +3106,7 @@ float llvm_libcxx_21_libcxx_include___functional_10a92a0(float32x4_t* a1,
   v53 = LANES128(*(v46)).n128_f32[1];
   v54 = v53 - v52;
   v55 = v47[1] + -0x1.47ae140000000p-7f;
-  if (v54 >= v55) {
+  if (!(v54 < v55)) {
     v67 = LANES128(v33).n128_f32[2];
   }
   else {
