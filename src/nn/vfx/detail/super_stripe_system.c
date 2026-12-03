@@ -524,7 +524,7 @@ void SuperStripeSystem_5d0320(float a1, __int64 a2, __int64 a3, __int64 a4,
       v61 = (float)(v50 + 0x0.0p+0f) /
             (float)((int)*(float*)(a6 + 24) - 1 +
                     ((int)*(float*)(a6 + 24) - 1) * v38);
-      v60 = (char*)&f_.v115 + 12 * *(int*)(a6 + 16) + 4;
+      v60 = (char*)&f_.v115 + 12LL * *(int*)(a6 + 16) + 4;
       *(float*)&f_.v115 = 0x0.0p+0f / v51;
       *((float*)&f_.v115 + 1) = 0x0.0p+0f / v51;
       if (v61 > 0x1.0000000000000p+0f) {
@@ -537,7 +537,7 @@ void SuperStripeSystem_5d0320(float a1, __int64 a2, __int64 a3, __int64 a4,
     }
     LODWORD(v54) = *(_DWORD*)((char*)&f_.v115 + v59);
     HIDWORD(v54) = *(_DWORD*)v60;
-    v55 = *((_DWORD*)&f_.v115 + 3 * *(int*)(a6 + 20) + 2);
+    v55 = *((_DWORD*)&f_.v115 + 3LL * *(int*)(a6 + 20) + 2);
   LABEL_28:
     v63 = f_.v113;
     v62 = f_.v114;
@@ -617,7 +617,7 @@ void SuperStripeSystem_5d0320(float a1, __int64 a2, __int64 a3, __int64 a4,
               v76 + (float)(LANES128(v74).n128_f32[0] * v8);
           v77 = *(float*)(v72 - 104);
           v78 = 12LL * *(int*)(a6 + 12);
-          v79 = (char*)&f_.v115 + 12 * *(int*)(a6 + 16);
+          v79 = (char*)&f_.v115 + 12LL * *(int*)(a6 + 16);
           f_.v116 = v77 + (float)(LANES128(v74).n128_f32[0] * v8);
           f_.v117 =
               v75 - (float)(0x1.99999a0000000p-4f * LANES128(v74).n128_f32[0]);
@@ -627,7 +627,7 @@ void SuperStripeSystem_5d0320(float a1, __int64 a2, __int64 a3, __int64 a4,
               v77 - (float)(0x1.99999a0000000p-4f * LANES128(v74).n128_f32[0]);
           LODWORD(v80) = *(_DWORD*)((char*)&f_.v115 + v78);
           HIDWORD(v80) = *((_DWORD*)v79 + 1);
-          v81 = *((_DWORD*)&f_.v115 + 3 * *(int*)(a6 + 20) + 2);
+          v81 = *((_DWORD*)&f_.v115 + 3LL * *(int*)(a6 + 20) + 2);
         }
         else if (v91 != 0) {
           v81 = 0;
@@ -651,7 +651,7 @@ void SuperStripeSystem_5d0320(float a1, __int64 a2, __int64 a3, __int64 a4,
           f_.v119 = v95;
           LODWORD(v80) = *(_DWORD*)((char*)&f_.v115 + v96);
           HIDWORD(v80) = *v97;
-          v81 = *((_DWORD*)&f_.v115 + 3 * *(int*)(a6 + 20) + 2);
+          v81 = *((_DWORD*)&f_.v115 + 3LL * *(int*)(a6 + 20) + 2);
         }
         v83 = f_.v113;
         v82 = f_.v114;

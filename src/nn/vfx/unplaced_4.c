@@ -258,9 +258,9 @@ void nn_vfx_5cfd20(float a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5,
     v93_.v94 = 0x0.0p+0f / v39;
     v93_.v95 = v35;
   }
-  LODWORD(v42) = *((_DWORD*)&v93_.v93 + 3 * *(int*)(a6 + 12));
-  HIDWORD(v42) = *((_DWORD*)&v93_.v93 + 3 * *(int*)(a6 + 16) + 1);
-  v43 = *((_DWORD*)&v93_.v93 + 3 * *(int*)(a6 + 20) + 2);
+  LODWORD(v42) = *((_DWORD*)&v93_.v93 + 3LL * *(int*)(a6 + 12));
+  HIDWORD(v42) = *((_DWORD*)&v93_.v93 + 3LL * *(int*)(a6 + 16) + 1);
+  v43 = *((_DWORD*)&v93_.v93 + 3LL * *(int*)(a6 + 20) + 2);
 LABEL_23:
   v44 = *(float32x4_t*)v9;
   v45 = *(float*)(v9 + 80);
@@ -327,9 +327,9 @@ LABEL_23:
       v93_.v97 =
           v60 - (float)(0x1.99999a0000000p-4f * LANES128(v57).n128_f32[0]);
     LABEL_28:
-      LODWORD(v61) = *((_DWORD*)&v93_.v93 + 3 * *(int*)(a6 + 12));
-      HIDWORD(v61) = *((_DWORD*)&v93_.v93 + 3 * *(int*)(a6 + 16) + 1);
-      v62 = *((_DWORD*)&v93_.v93 + 3 * *(int*)(a6 + 20) + 2);
+      LODWORD(v61) = *((_DWORD*)&v93_.v93 + 3LL * *(int*)(a6 + 12));
+      HIDWORD(v61) = *((_DWORD*)&v93_.v93 + 3LL * *(int*)(a6 + 16) + 1);
+      v62 = *((_DWORD*)&v93_.v93 + 3LL * *(int*)(a6 + 20) + 2);
       goto LABEL_29;
     }
     if (v72 == 0) {
