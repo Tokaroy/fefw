@@ -4173,7 +4173,7 @@ __int64 UnitActor_81d880(__int64 a1, long double a2, long double a3)
                           v10;
           *((_QWORD*)&v11 + 1) = v33;
           *(_OWORD*)v37_.v37 = v11;
-          Unit_6c7fa0(v4, v37_.v37);
+          v12 = COERCE_UNSIGNED_INT(Unit_6c7fa0_alt1(v4, (__int64)v37_.v37));
           *(_QWORD*)&v13 = __PAIR64__(v12, v34);
           *((_QWORD*)&v13 + 1) = v33;
           *(_OWORD*)v37_.v37 = v13;

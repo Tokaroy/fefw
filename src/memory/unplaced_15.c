@@ -741,7 +741,7 @@ LABEL_31:
     }
   }
   else {
-    *(float*)&f_.v38 = -0x1.be07800000000p+45f + -0x1.1800000000000p+6f;
+    *(float*)&f_.v38 = *(float*)0x20LL + -0x1.1800000000000p+6f;
   }
   DWORDn(f_.v38, sizeof(f_.v38) / 4 - 1) = -1056964608;
   CmdBtlCameraCutBase_e82510(a1, (__int64)&f_.v37);

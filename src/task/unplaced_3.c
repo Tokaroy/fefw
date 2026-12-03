@@ -74,7 +74,7 @@ void GameRoutine_17d8e00(__int64, int, char, int, unsigned __int16,
                          unsigned __int16);
 float GameRoutine_61c7b0(float, float, float);
 float GameRoutine_61ce90(float, float, float);
-void math_61c4e0(float);
+float math_61c4e0(float, float, float);
 float32x4_t task_618040(float32x4_t*** a1);
 __attribute__((swiftcall)) void task_618220(PSEUDO_X8 x8_, float* a1, float a3);
 __attribute__((swiftcall)) void task_618380(PSEUDO_X8 x8_, float* a1, float a3);
@@ -1564,8 +1564,7 @@ float task_619100(__int64 a1, float a2, float a3)
     case 5:
       v41 = *(_DWORD*)(a1 + 12);
       if (v41 == 3) {
-        math_61c4e0(v12), v14 = COERCE_AS(__typeof__(v14),
-                                          PSEUDO_REGISTER(float, "s0", "=w"));
+        v14 = math_61c4e0(v12, v6, v11);
       }
       else if (v41 == 2) {
         v65 = 0x0.0p+0f;

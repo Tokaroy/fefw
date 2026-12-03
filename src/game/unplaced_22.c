@@ -8428,23 +8428,19 @@ LABEL_43:
   v49 = *(float*)&f_.v97 + *(float*)&f_.v93;
   v50 = fminf(*((float*)&f_.v93 + 1) - *(float*)&f_.v97, 0x1.f400000000000p+8f);
   v51 = *(float*)&f_.v97 + *((float*)&f_.v93 + 1);
-  if (v47 <= (float)(*(float*)&f_.v97 + *(float*)&f_.v93)) {
-    v52 = v47;
-  }
-  else {
+  v52 = v47;
+  if (v47 > (float)(*(float*)&f_.v97 + *(float*)&f_.v93)) {
     v52 = *(float*)&f_.v97 + *(float*)&f_.v93;
   }
   if (!(v48 < v49)) {
     v49 = v48;
   }
-  if (v50 <= v51) {
-    v53 = v50;
-  }
-  else {
+  v53 = v50;
+  if (v50 > v51) {
     v53 = *(float*)&f_.v97 + *((float*)&f_.v93 + 1);
   }
-  if (v52 < *(float*)&f_.v91 || v49 > *(float*)&f_.v92 ||
-      v53 < *((float*)&f_.v91 + 1)) {
+  if (!(v52 >= *(float*)&f_.v91) || !(v49 <= *(float*)&f_.v92) ||
+      !(v53 >= *((float*)&f_.v91 + 1))) {
     v57 = *((float*)&f_.v95 + 1);
     v56 = *((float*)&f_.v92 + 1);
   LABEL_76:
@@ -8453,11 +8449,9 @@ LABEL_43:
     v68 = 0x0.0p+0f;
     v69 = 0x1.0000000000000p+0f;
     v70 = (float)(*((float*)&f_.v93 + 1) + v57) * 0x1.0000000000000p-1f;
-    if ((float)(*(float*)&f_.v92 - *(float*)&f_.v91) <=
+    v71 = 0x0.0p+0f;
+    if ((float)(*(float*)&f_.v92 - *(float*)&f_.v91) >
         (float)(v56 - *((float*)&f_.v91 + 1))) {
-      v71 = 0x0.0p+0f;
-    }
-    else {
       v71 = 0x1.0000000000000p+0f;
     }
     if (!((float)(*(float*)&f_.v92 - *(float*)&f_.v91) >
@@ -8478,21 +8472,21 @@ LABEL_43:
     f_.v93 = __PAIR64__(COERCE_UNSIGNED_INT((float)(v70 - v77)), LODWORD(v78));
     *(float*)&f_.v95 = v80;
     *((float*)&f_.v95 + 1) = v70 + v77;
-    if (!((float)((float)((float)(PSEUDO_UNFUSED(
-                              (float)((float)(v70 - v77) - v46) *
-                              (float)((float)(v70 - v77) - v46))) +
-                          (float)((float)(v78 - v45) * (float)(v78 - v45))) +
-                  (float)((float)(PSEUDO_UNFUSED(
-                              (float)(*((float*)&f_.v95 + 1) - v57) *
-                              (float)(*((float*)&f_.v95 + 1) - v57))) +
-                          (float)((float)(v80 - v66) * (float)(v80 - v66)))) >
-          (float)((float)((float)(PSEUDO_UNFUSED(
-                              (float)(*((float*)&f_.v95 + 1) - v46) *
-                              (float)(*((float*)&f_.v95 + 1) - v46))) +
-                          (float)((float)(v80 - v45) * (float)(v80 - v45))) +
-                  (float)((float)(PSEUDO_UNFUSED((float)(v79 - v57) *
-                                                 (float)(v79 - v57))) +
-                          (float)((float)(v78 - v66) * (float)(v78 - v66)))))) {
+    if (((float)((float)((float)(PSEUDO_UNFUSED(
+                             (float)((float)(v70 - v77) - v46) *
+                             (float)((float)(v70 - v77) - v46))) +
+                         (float)((float)(v78 - v45) * (float)(v78 - v45))) +
+                 (float)((float)(PSEUDO_UNFUSED(
+                             (float)(*((float*)&f_.v95 + 1) - v57) *
+                             (float)(*((float*)&f_.v95 + 1) - v57))) +
+                         (float)((float)(v80 - v66) * (float)(v80 - v66)))) <=
+         (float)((float)((float)(PSEUDO_UNFUSED(
+                             (float)(*((float*)&f_.v95 + 1) - v46) *
+                             (float)(*((float*)&f_.v95 + 1) - v46))) +
+                         (float)((float)(v80 - v45) * (float)(v80 - v45))) +
+                 (float)((float)(PSEUDO_UNFUSED((float)(v79 - v57) *
+                                                (float)(v79 - v57))) +
+                         (float)((float)(v78 - v66) * (float)(v78 - v66)))))) {
       v81 = v70 - v77;
       v79 = v70 + v77;
       v82 = v78;
@@ -8586,8 +8580,8 @@ LABEL_43:
     v62 = v60;
   }
   v64 = !(v61 > v63) ? v61 : *((float*)&f_.v95 + 1) + *((float*)&f_.v97 + 1);
-  if (v59 < *(float*)&f_.v91 || v62 > *(float*)&f_.v92 ||
-      v64 < *((float*)&f_.v91 + 1)) {
+  if (!(v59 >= *(float*)&f_.v91) || !(v62 <= *(float*)&f_.v92) ||
+      !(v64 >= *((float*)&f_.v91 + 1))) {
     goto LABEL_76;
   }
   v65 = fmaxf(*((float*)&f_.v95 + 1) - *((float*)&f_.v97 + 1),

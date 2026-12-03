@@ -7,33 +7,50 @@
 double GameRoutine_1a09f70(double);
 double GameRoutine_1a09f80(double);
 extern _UNKNOWN* GameData_212c2f0;
-void math_61c4e0(float a1);
+float math_61c4e0(float a1, float a2, float a3);
 __attribute__((swiftcall)) void math_622ac0(PSEUDO_X8 x8_, float32x2_t* a1);
 
-void math_61c4e0(float a1)
+float math_61c4e0(float a1, float a2, float a3)
 {
-  float v1;
-  double v2;
-  float v3;
-  double v4;
+#pragma clang fp contract(fast)
+  float mid;
+  float x;
+  float s;
+  float c;
+  double d;
 
-  if (a1 >= 0x1.0000000000000p-1f) {
-    v3 = (float)(a1 + -0x1.0000000000000p-1f) +
-         (float)(a1 + -0x1.0000000000000p-1f);
-    if (v3 != 0x0.0p+0f && v3 != 0x1.0000000000000p+0f) {
-      v4 = v3 * 0x1.921fb54442d18p+0;
-      GameRoutine_1a09f70(v4);
-      GameRoutine_1a09f80(v4);
+  mid = a2 * 0x1.0000000000000p-1f + PSEUDO_ROUNDED(a3 * 0x1.0000000000000p-1f);
+  if (a1 < 0x1.0000000000000p-1f) {
+    x = a1 + a1;
+    s = 0x0.0p+0f;
+    c = 0x1.0000000000000p+0f;
+    if (x != 0x0.0p+0f) {
+      s = 0x1.0000000000000p+0f;
+      c = 0x0.0p+0f;
+      if (x != 0x1.0000000000000p+0f) {
+        d = x * 0x1.921fb54442d18p+0;
+        s = (float)GameRoutine_1a09f70(d);
+        c = (float)GameRoutine_1a09f80(d);
+      }
+    }
+    return ((float)(c + s) + -0x1.0000000000000p+0f) * (a2 - a2) +
+           PSEUDO_ROUNDED((mid - a2) * (0x1.0000000000000p+0f - c));
+  }
+  x = (float)(a1 + -0x1.0000000000000p-1f) +
+      (float)(a1 + -0x1.0000000000000p-1f);
+  s = 0x0.0p+0f;
+  c = 0x1.0000000000000p+0f;
+  if (x != 0x0.0p+0f) {
+    s = 0x1.0000000000000p+0f;
+    c = 0x0.0p+0f;
+    if (x != 0x1.0000000000000p+0f) {
+      d = x * 0x1.921fb54442d18p+0;
+      s = (float)GameRoutine_1a09f70(d);
+      c = (float)GameRoutine_1a09f80(d);
     }
   }
-  else {
-    v1 = a1 + a1;
-    if ((float)(a1 + a1) != 0x0.0p+0f && v1 != 0x1.0000000000000p+0f) {
-      v2 = v1 * 0x1.921fb54442d18p+0;
-      GameRoutine_1a09f70(v2);
-      GameRoutine_1a09f80(v2);
-    }
-  }
+  return mid + (((float)(c + s) + -0x1.0000000000000p+0f) * (a3 - mid) +
+                PSEUDO_ROUNDED((a3 - mid) * (0x1.0000000000000p+0f - c)));
 }
 
 __attribute__((swiftcall)) void math_622ac0(PSEUDO_X8 x8_, float32x2_t* a1)

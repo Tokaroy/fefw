@@ -1684,13 +1684,11 @@ int8x16_t* memory_194ae50(int8x16_t* result, unsigned __int64* a2,
     int v133;
     float v134;
     int v135;
-  } v129_;
-  struct {
     __int64 v136;
     char gap168_[7];
     char v137;
-  } v136_;
-  _QWORD v138[2];
+    _QWORD v138[2];
+  } v129_;
 
   v4 = a2[3];
   LANES128(result[1]).n128_u64[1] = a2[1];
@@ -1846,7 +1844,7 @@ int8x16_t* memory_194ae50(int8x16_t* result, unsigned __int64* a2,
           .n64_u64[0];
   LANES64(v45).n64_u64[0] = LANES64_OF(vmul_f32(v44, v44)).n64_u64[0];
   LANES64(v46).n64_u64[0] = LANES64_OF(vpadd_f32(v45, v45)).n64_u64[0];
-  if (LANES64(v46).n64_f32[0] > 0x1.0000000000000p-23f) {
+  if (!(LANES64(v46).n64_f32[0] <= 0x1.0000000000000p-23f)) {
     LANES64(v47).n64_u64[0] =
         LANES64_OF(
             vsub_f32(
@@ -1867,7 +1865,7 @@ int8x16_t* memory_194ae50(int8x16_t* result, unsigned __int64* a2,
             .n64_u64[0];
     LANES64(v48).n64_u64[0] = LANES64_OF(vmul_f32(v47, v47)).n64_u64[0];
     LANES64(v49).n64_u64[0] = LANES64_OF(vpadd_f32(v48, v48)).n64_u64[0];
-    if (LANES64(v49).n64_f32[0] > 0x1.0000000000000p-23f) {
+    if (!(LANES64(v49).n64_f32[0] <= 0x1.0000000000000p-23f)) {
       LANES64(v50).n64_u64[0] =
           LANES64_OF(
               vsub_f32(
@@ -1890,7 +1888,7 @@ int8x16_t* memory_194ae50(int8x16_t* result, unsigned __int64* a2,
               .n64_u64[0];
       LANES64(v51).n64_u64[0] = LANES64_OF(vmul_f32(v50, v50)).n64_u64[0];
       LANES64(v52).n64_u64[0] = LANES64_OF(vpadd_f32(v51, v51)).n64_u64[0];
-      if (LANES64(v52).n64_f32[0] > 0x1.0000000000000p-23f) {
+      if (!(LANES64(v52).n64_f32[0] <= 0x1.0000000000000p-23f)) {
         LANES64(v53).n64_u64[0] =
             LANES64_OF(
                 vsub_f32(
@@ -1913,7 +1911,7 @@ int8x16_t* memory_194ae50(int8x16_t* result, unsigned __int64* a2,
                 .n64_u64[0];
         LANES64(v54).n64_u64[0] = LANES64_OF(vmul_f32(v53, v53)).n64_u64[0];
         LANES64(v55).n64_u64[0] = LANES64_OF(vpadd_f32(v54, v54)).n64_u64[0];
-        if (LANES64(v55).n64_f32[0] > 0x1.0000000000000p-23f) {
+        if (!(LANES64(v55).n64_f32[0] <= 0x1.0000000000000p-23f)) {
           LANES64(v56).n64_u64[0] = LANES64_OF(vsqrt_f32(v46)).n64_u64[0];
           LANES64(v57).n64_u64[0] = LANES64_OF(vmul_f32(v44, v47)).n64_u64[0];
           v129_.v129 = 0;
@@ -2355,10 +2353,10 @@ int8x16_t* memory_194ae50(int8x16_t* result, unsigned __int64* a2,
                    0x1.921fb60000000p+0f;
           }
         LABEL_57:
-          v136_.v136 = 0;
+          v129_.v136 = 0;
           v129_.v135 = 3;
-          v138[0] = &v136_.v137;
-          v138[1] = &v136_.v136;
+          v129_.v138[0] = &v129_.v137;
+          v129_.v138[1] = &v129_.v136;
           LANES64(v104).n64_u64[0] =
               LANES64_OF(vmul_f32(vmul_f32(v44, vrev64_s32(v53)), v80))
                   .n64_u64[0];
@@ -2366,8 +2364,8 @@ int8x16_t* memory_194ae50(int8x16_t* result, unsigned __int64* a2,
             v102 = -v102;
           }
           v129_.v134 = v102;
-          result = (int8x16_t*)game_194bec0((__int64)&v129_.v129, &v136_.v136,
-                                            (__int64)v138, 4, 1);
+          result = (int8x16_t*)game_194bec0((__int64)&v129_.v129, &v129_.v136,
+                                            (__int64)v129_.v138, 4, 1);
           if ((float)(v129_.v134 - *(float*)&v129_.v129) >=
               0x1.921fb60000000p+1f) {
             LANES128(v58[11]).n128_u8[0] = 0;

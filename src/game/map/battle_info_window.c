@@ -1506,7 +1506,7 @@ void BattleInfoWindow_1833f20(__int64* a1, int a2)
               }
               LayoutAccessor_1562cf0((__int64)(a1 + 3), v93);
               v107_.v107 = (char*)v12;
-              v107_.v108 = ((_DWORD*)0x10LL + 1);
+              v107_.v108 = (_DWORD*)0x11LL;
               GameRoutine_17c77c0_alt2((void*)(&v111_.v111), a1 + 3,
                                        (const char**)&v107_.v107);
               if (v111_.v112 == nullptr) {

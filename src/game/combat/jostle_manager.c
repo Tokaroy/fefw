@@ -427,7 +427,7 @@ __int64 JostleManager_ea0220(__int64** a1, __int64 a2, float* a3, _BYTE* a4,
           v46 = COERCE_AS(__typeof__(v46), PSEUDO_REGISTER(float, "s0", "=w")),
           v53 = COERCE_AS(__typeof__(v53), PSEUDO_REGISTER(float, "s0", "=w"));
       v54 = fmaxf(v53, 0x1.3333340000000p-1f);
-      if (((*(_BYTE*)0x5CLL) & (v54 > -0x1.8004d00000000p-13f)) != 0) {
+      if (((*(_BYTE*)0x5CLL) & (v54 > *(float*)0x58LL)) != 0) {
         v50 = (*(float*)0x58LL);
       }
       else {

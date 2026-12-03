@@ -3115,7 +3115,7 @@ void game_10221c0(__int64 a1)
                                   PSEUDO_REGISTER(float, "s0", "=w"));
               HIBYTE(v186_.v205) |= 1u;
               if (v186_.v201 != 0 && v19 == v186_.v201) {
-                v50 = ((_WORD*)0x10LL + 12);
+                v50 = (_WORD*)0x1CLL;
                 if (v186_.v204 > 0) {
                   v50 = (__int16*)&v186_.v203
                             [8 * (unsigned __int64)(unsigned int)(v186_.v204 -
