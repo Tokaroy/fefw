@@ -3466,6 +3466,7 @@ float32x4_t wld_bd2320(__int64 a1, float32x2_t* a2, char a3)
             .n64_u64[0];
     v27 = vceqq_f32(v21, v24);
     v28 = vceqq_f32(v23, v24);
+    LANES128(v48).n128_u64[0] = LANES128(v23).n128_u64[0];
     LANES128(v48).n128_u64[1] = LANES128(v23).n128_u64[0];
     LANES128(v26).n128_u64[1] = LANES128(v21).n128_u64[0];
     v29 = vceqq_f32(v30, v24);

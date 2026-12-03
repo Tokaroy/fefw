@@ -6672,6 +6672,7 @@ void llvm_libcxx_21_libcxx_include___functional_138f6a0(__int64* result)
             *(int32x2_t*)&LANES128(v37).n128_i8[8] = vdup_lane_s32(
                 COERCE_AS(int32x2_t, LANES128(v34).n128_u64[0]), 1);
             LANES128(v31).n128_u64[1] = LANES128(v36).n128_u64[0];
+            LANES128(v41).n128_u64[0] = LANES128(v36).n128_u64[0];
             LANES128(v41).n128_u64[1] = LANES128(v29).n128_u64[0];
             LANES128(v29).n128_u64[0] =
                 LANES64_OF(
@@ -6689,6 +6690,7 @@ void llvm_libcxx_21_libcxx_include___functional_138f6a0(__int64* result)
                 LANES64_OF(
                     vqtbl1_s8(v39, COERCE_AS(int8x8_t, 0xF0E0D0C0F0E0D0CLL)))
                     .n64_u64[0];
+            LANES128(v45).n128_u64[0] = LANES128(v31).n128_u64[0];
             *(int8x8_t*)&LANES128(v45).n128_i8[8] =
                 vqtbl1_s8(v39, COERCE_AS(int8x8_t, 0x30201000F0E0D0CLL));
             LANES128(v32).n128_u64[0] =
@@ -6703,6 +6705,7 @@ void llvm_libcxx_21_libcxx_include___functional_138f6a0(__int64* result)
                               COERCE_AS(int8x8_t, 0xF0E0D0C0F0E0D0CLL)))
                     .n64_u64[0];
             LANES128(v34).n128_u64[0] = LANES128(v41).n128_u64[0];
+            LANES128(v43).n128_u64[0] = LANES128(v41).n128_u64[0];
             LANES128(v43).n128_u64[1] = LANES128(v41).n128_u64[0];
             v42 = vmulq_f32(v43, v39);
             LANES128(v43).n128_u64[0] =

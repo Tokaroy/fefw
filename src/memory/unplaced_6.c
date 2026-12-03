@@ -1050,6 +1050,7 @@ void memory_e5c540(__int64 a1, unsigned __int8* a2, __int64* a3, float a4,
   LANES128(v22).n128_u64[0] =
       LANES64_OF(vqtbl1_s8(v18, COERCE_AS(int8x8_t, 0xB0A090807060504LL)))
           .n64_u64[0];
+  LANES128(v29).n128_u64[0] = v19;
   LANES128(v29).n128_u64[1] = LANES128(v21).n128_u64[0];
   LANES128(v21).n128_u64[1] = LANES128(v20).n128_u64[0];
   *(int32x2_t*)&LANES128(v20).n128_i8[8] =
