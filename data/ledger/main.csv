@@ -81722,7 +81722,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1850480,588,verified,src/game/menu/reliance_unit_select_menu.cpp,_ZN4game4menu28RelianceCmdBtlUnitSelectMenuD0Ev
 18506e0,152,verified,src/game/game_trivial_shared_owners.cpp,_Z16GameStub_18506e0m
 1850780,388,verified,src/game/menu/anonymous/reliance_menu_item.c,RelianceMenuItem_PlayDecideSe
-1850910,1240,disputed,src/game/menu/anonymous/reliance_menu_item.c,RelianceMenuItem_Unknown55_1850910
+1850910,1240,verified,src/game/menu/anonymous/reliance_menu_item.c,RelianceMenuItem_Unknown55_1850910
 1850e00,8,verified,src/game/game_trivial.cpp,_Z16GameStub_1850e00v
 1850e10,184,verified,src/game/unnamed/b024_3.c,GameHr_1850e10
 1850ed0,8,verified,src/game/menu/reliance_unit_select_menu.cpp,_ZN4game4menu12_GLOBAL__N_124RelianceUnitGridMenuItem9Unknown88Ev

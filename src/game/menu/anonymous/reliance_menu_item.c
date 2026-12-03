@@ -418,8 +418,6 @@ __int64 RelianceMenuItem_Unknown55_1850910(__int64 a1)
                                PSEUDO_REGISTER(unsigned long long, "x8", "=r")),
                v24 = COERCE_AS(__typeof__(v24),
                                PSEUDO_REGISTER(unsigned long long, "x8", "=r")),
-               v45 = COERCE_AS(__typeof__(v45),
-                               PSEUDO_REGISTER(unsigned long long, "x8", "=r")),
                v61 = COERCE_AS(__typeof__(v61),
                                PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
                   v46 = 1;
@@ -649,8 +647,6 @@ __int64 RelianceMenuItem_Unknown55_1850910(__int64 a1)
         v24 = COERCE_AS(__typeof__(v24),
                         PSEUDO_REGISTER(unsigned long long, "x8", "=r")),
         v45 = COERCE_AS(__typeof__(v45),
-                        PSEUDO_REGISTER(unsigned long long, "x8", "=r")),
-        v61 = COERCE_AS(__typeof__(v61),
                         PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
         v62 = 1;
       }
