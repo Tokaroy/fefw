@@ -56,8 +56,6 @@ void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
 void ui_ILayoutControl_UpdatePath_alt1(__int64) __asm__(
     "ui_ILayoutControl_UpdatePath");
-__attribute__((swiftcall)) void
-    GameRoutine_15abc70_alt2(PSEUDO_X8) __asm__("GameRoutine_15abc70");
 const char* GameRoutine_18b3e30_alt2(__int64, __int64, __int64,
                                      __int64) __asm__("GameRoutine_18b3e30");
 __attribute__((swiftcall)) void
@@ -148,7 +146,8 @@ BattleInfoSkillList_18b66c0(PSEUDO_X8 x8_, __int64 a1, __int64 a2, __int64 a3)
     v48 = (__int64*)(v7 + 1064);
     v14 = (__int64*)fw_memory_g_heap_manager_ptr;
     do {
-      GameRoutine_15abc70_alt2((void*)((__int64*)&v49_.v49));
+      GameRoutine_15abc70_alt1((void*)((__int64*)&v49_.v49),
+                               *(_QWORD*)(v7 + 104), v11 - 216);
       if (v49_.v50 != 0) {
         v15 = std___1___shared_weak_count_lock_alt1(v49_.v50);
         v16 = v49_.v49;

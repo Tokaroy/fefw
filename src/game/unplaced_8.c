@@ -69,7 +69,7 @@ __int64 _ZN4game4menu9BasicMenu13Unknown16dea40Ebbb(__int64 result, char,
 __int64 __cxa_guard_acquire(_QWORD);
 __int64 __cxa_guard_release(_QWORD);
 __int64 __dynamic_cast(_QWORD, _QWORD, _QWORD, _QWORD);
-__int64 fmodf(float, float);
+float fmodf(float, float);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
 __int64 fw_memory_HeapManager_Allocate_alt1(
     _QWORD, _QWORD, _QWORD, _QWORD) __asm__("fw_memory_HeapManager_Allocate");
@@ -945,7 +945,9 @@ __int64 game_1679f70(__int64 result)
       }
       else {
         v17 = floorf(v16 / v14);
-        result = fmodf(v15 / 0x1.04ad66p+14f, v14);
+        v18 = fmodf(v15 / 0x1.04ad66p+14f, v14),
+        result = COERCE_AS(__typeof__(result),
+                           PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
         v19 = (unsigned int)(float)(v17 + v17);
         if (v18 > 72.0) {
           ++v19;
