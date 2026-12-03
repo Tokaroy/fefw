@@ -147,9 +147,7 @@ LABEL_19:
                 *(_DWORD*)v13 == GameData_21ed528 &&
                 (v15 = game_GameVariableTable_Find(
                      *(_QWORD**)(v14 + 48), (unsigned __int64*)&f_.v22)) != 0 &&
-                *(_DWORD*)(v15 + 32) != 0,
-            v13 = COERCE_AS(__typeof__(v13),
-                            PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
+                *(_DWORD*)(v15 + 32) != 0;
           }
         }
         f_.v26[0] = v4 & 1;

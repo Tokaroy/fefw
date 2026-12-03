@@ -620,9 +620,7 @@ LABEL_64:
                 v44 = v48, v49 == 0) ||
                *(_DWORD*)(v49 + 32) == 0) &&
               (unsigned __int16)game_anonymous_RuntimeTalk_GetCondition_alt1(
-                  v44) == 0,
-          v46 = COERCE_AS(__typeof__(v46),
-                          PSEUDO_REGISTER(unsigned long long, "x8", "=r"));
+                  v44) == 0;
           v47 = 1;
         }
         else {

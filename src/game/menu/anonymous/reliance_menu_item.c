@@ -333,8 +333,6 @@ __int64 RelianceMenuItem_Unknown55_1850910(__int64 a1)
                *(_DWORD*)(v27 + 32) == 0) &&
               (unsigned __int16)game_anonymous_RuntimeTalk_GetCondition_alt1(
                   v20) == 0,
-          v21 = COERCE_AS(__typeof__(v21),
-                          PSEUDO_REGISTER(unsigned long long, "x8", "=r")),
           v24 = COERCE_AS(__typeof__(v24),
                           PSEUDO_REGISTER(unsigned long long, "x8", "=r")),
           v45 = COERCE_AS(__typeof__(v45),
@@ -544,8 +542,6 @@ __int64 RelianceMenuItem_Unknown55_1850910(__int64 a1)
             (unsigned __int16)game_anonymous_RuntimeTalk_GetCondition_alt1(
                 v23) == 0,
         v21 = COERCE_AS(__typeof__(v21),
-                        PSEUDO_REGISTER(unsigned long long, "x8", "=r")),
-        v24 = COERCE_AS(__typeof__(v24),
                         PSEUDO_REGISTER(unsigned long long, "x8", "=r")),
         v45 = COERCE_AS(__typeof__(v45),
                         PSEUDO_REGISTER(unsigned long long, "x8", "=r")),
