@@ -7,7 +7,7 @@ __int64 GameRoutine_1a0b950(__int64, __int64, unsigned __int64);
 __int64 GameRoutine_1a0ba50(__int64, int, unsigned __int64);
 __int64 asCContext_SetInternalException(__int64 result, __int64, char);
 __int64 asCDataType_GetSizeInMemoryBytes(unsigned int*);
-__int64 asCDataType_GetSizeInMemoryDWords();
+__int64 asCDataType_GetSizeInMemoryDWords(__int64);
 __int64 asCDataType_GetSizeOnStackDWords(__int64);
 __int64 asCScriptEngine_CallFree(__int64, __int64);
 bool asCDataType_IsDoubleType(_DWORD*);
@@ -339,7 +339,7 @@ __int64 angelscript_angelscript_source_1bc0e0(__int64 a1, __int64 a2, int* a3,
         }
         else if ((v21 & 0x1400) != 0) {
           if ((v21 & 0x20000) != 0) {
-            v54 = asCDataType_GetSizeInMemoryDWords(),
+            v54 = asCDataType_GetSizeInMemoryDWords(v20),
             v81 = COERCE_AS(__typeof__(v81),
                             PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
             v55 = asCDataType_GetSizeInMemoryBytes((unsigned int*)v20),
@@ -402,7 +402,7 @@ __int64 angelscript_angelscript_source_1bc0e0(__int64 a1, __int64 a2, int* a3,
           }
         }
         else {
-          v49 = asCDataType_GetSizeInMemoryDWords(),
+          v49 = asCDataType_GetSizeInMemoryDWords(v20),
           v81 = COERCE_AS(__typeof__(v81),
                           PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
           if ((v21 & 0x20000) != 0) {

@@ -10,10 +10,10 @@ __int64 physx_ConvexMeshBuilder_checkExtentRadiusRatio(_QWORD);
 __int64 physx_PxSDFDesc_isValid(_QWORD);
 __int64 cookConvexMeshInternal(__int64 a1, __int64* a2, __int64 a3, __int64 a4,
                                _DWORD* a5);
-__int64 GameRoutine_55c0f0();
+__int64 GameRoutine_55c0f0(__int64);
 __int64 GameRoutine_55c120(_BYTE*);
 __int64 PxGetBroadcastAllocator(_BYTE*);
-__int64 physx_ConvexMeshBuilder_ConvexMeshBuilder(__int64);
+__int64 physx_ConvexMeshBuilder_ConvexMeshBuilder(__int64, unsigned __int8);
 __int64 physx_ConvexMeshBuilder_Destroy_ConvexMeshBuilder(__int64);
 __int64 physx_QuickHullConvexHullLib_QuickHullConvexHullLib(_QWORD*, __int64,
                                                             __int64);
@@ -304,7 +304,7 @@ __int64 physx_source_geomutils_src_cooking_533ef0(
   } v24_;
   _BYTE v27[32];
 
-  GameRoutine_55c0f0();
+  GameRoutine_55c0f0((__int64)v27);
   v8 = *(_QWORD*)(a2 + 24);
   v24_.v24[2] = *(_QWORD*)(a2 + 16);
   v24_.v24[3] = v8;
@@ -354,7 +354,7 @@ __int64 physx_source_geomutils_src_cooking_533ef0(
   else {
     v13 = nullptr;
   }
-  physx_ConvexMeshBuilder_ConvexMeshBuilder((__int64)v23);
+  physx_ConvexMeshBuilder_ConvexMeshBuilder((__int64)v23, *(_BYTE*)(a1 + 14));
   if ((cookConvexMeshInternal(a1, v24_.v24, (__int64)v23, (__int64)v13, a4) &
        1) != 0) {
     v21_.v22 = 0;

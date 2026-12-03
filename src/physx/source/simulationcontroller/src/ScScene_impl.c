@@ -25,7 +25,7 @@ __int64 GameRoutine_3939a0(_QWORD, _QWORD);
 __int64 GameRoutine_393ba0(_QWORD, _QWORD);
 __int64 GameRoutine_393ca0(_QWORD, _QWORD);
 __int64 GameRoutine_393de0(_QWORD, _QWORD);
-__int64 GameRoutine_55b720(void);
+__int64 GameRoutine_55b720(__int64);
 __int64 GameRoutine_55b760(_QWORD);
 __int64 PxGetBroadcastAllocator(_QWORD);
 __int64 PxGetErrorCallback(_QWORD);
@@ -36,7 +36,7 @@ __int64 physx_Bp_AABBManager_AABBManager(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
 __int64 physx_Bp_BroadPhase_create(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                                    _QWORD);
 __int64 physx_Cm_FlushPool_FlushPool(_QWORD, _QWORD);
-__int64 physx_Cm_PreallocatingRegionManager_searchForMemory(void);
+__int64 physx_Cm_PreallocatingRegionManager_searchForMemory(__int64);
 __int64 physx_Dy_createDynamicsContext(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD,
                                        _QWORD, _QWORD, _QWORD, float, float,
                                        _QWORD, _DWORD, _DWORD, _DWORD, _DWORD);
@@ -58,8 +58,8 @@ __int64 physx_Sc_NPhaseCore_NPhaseCore(_QWORD, _QWORD, _QWORD);
 __int64 physx_Sc_RigidCore_RigidCore(_QWORD, _QWORD);
 __int64 physx_Sc_Scene_setCCDContactModifyCallback(_QWORD, _QWORD);
 __int64 physx_Sc_Scene_setCCDMaxPasses(_QWORD, _QWORD);
-__int64 physx_Sc_SimStats_SimStats(void);
-__int64 physx_Sc_SqBoundsManagerEx_SqBoundsManagerEx(void);
+__int64 physx_Sc_SimStats_SimStats(__int64);
+__int64 physx_Sc_SqBoundsManagerEx_SqBoundsManagerEx(__int64);
 __int64 physx_createDefaultMemoryManager(_QWORD);
 __int64 physx_createNphaseImplementationContext(_QWORD, _QWORD, _QWORD, _QWORD);
 extern _UNKNOWN* GameData_2135a28;
@@ -70,6 +70,47 @@ extern __int64 (*GameData_1f85310[])();
 extern __int64 (*GameData_1f863c0[])();
 extern __int64 (*physx_Cm_FanoutTask_Destroy_FanoutTask_2e1850_ptr[])();
 extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr[])();
+extern __int64 (*physx_Cm_FanoutTask_Destroy_FanoutTask_2e1850_ptr_1f82990[])();
+extern __int64 (*physx_Cm_FanoutTask_Destroy_FanoutTask_2e1850_ptr_1f85ca0[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85460[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f854c0[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85520[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85580[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f855e0[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85640[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f856a0[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85700[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85760[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f857c0[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85820[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85880[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f858e0[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85940[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f859a0[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85a00[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85a60[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85ac0[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85b20[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85b80[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85be0[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85c40[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85d00[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85d60[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85dc0[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85e20[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85e80[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85f40[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85fa0[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f86000[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f86060[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f860c0[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f86120[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f86180[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f861e0[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f86240[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f862a0[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f86300[])();
+extern __int64 (*physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f86360[])();
 extern __int64 (
     *physx_PxsSimulationController_Destroy_PxsSimulationController_ptr[])();
 extern __int64* GameData_21359e0;
@@ -231,9 +272,9 @@ __int64 physx_Sc_Scene_Scene(__int64 a1, __int64 a2, __int64 a3)
   char v156;
   bool v157;
   __int64 v158;
-  __int64 v159;
-  __int64 v160;
-  __int64 v161;
+  // One region of a pool, its memory, first free slot and count, which
+  // growAndPushBack copies whole.
+  __int64 v159[3];
   _BYTE v162[4];
 
   v6 = a1 + 4096;
@@ -493,7 +534,8 @@ __int64 physx_Sc_Scene_Scene(__int64 a1, __int64 a2, __int64 a3)
   *(_QWORD*)(a1 + 2016) = a1;
   *(_QWORD*)(a1 + 2048) = 0;
   *(_QWORD*)(a1 + 2056) = 0;
-  *(_QWORD*)(a1 + 1976) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 1976) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85460;
   *(_QWORD*)(a1 + 2024) = "ScScene.finalizationPhase";
   *(_DWORD*)(a1 + 2064) = 0;
   *(_QWORD*)(a1 + 2040) = a3;
@@ -512,149 +554,171 @@ __int64 physx_Sc_Scene_Scene(__int64 a1, __int64 a2, __int64 a3)
   *(_QWORD*)(a1 + 2176) = 0;
   *(_QWORD*)(a1 + 2200) = 0;
   *(_QWORD*)(a1 + 2208) = 0;
-  *(_QWORD*)(a1 + 2032) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 2032) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f854c0;
   *(_QWORD*)(a1 + 2080) = "ScScene.updateCCDMultiPass";
   *(_DWORD*)(a1 + 2216) = 0;
   *(_QWORD*)(a1 + 2192) = a3;
   *(_QWORD*)(a1 + 2224) = a1;
   *(_QWORD*)(a1 + 2256) = 0;
   *(_QWORD*)(a1 + 2264) = 0;
-  *(_QWORD*)(a1 + 2184) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 2184) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85520;
   *(_QWORD*)(a1 + 2232) = "ScScene.afterIntegration";
   *(_DWORD*)(a1 + 2272) = 0;
   *(_QWORD*)(a1 + 2248) = a3;
   *(_QWORD*)(a1 + 2280) = a1;
   *(_QWORD*)(a1 + 2312) = 0;
   *(_QWORD*)(a1 + 2320) = 0;
-  *(_QWORD*)(a1 + 2240) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 2240) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85580;
   *(_QWORD*)(a1 + 2288) = "ScScene.postSolver";
   *(_DWORD*)(a1 + 2328) = 0;
   *(_QWORD*)(a1 + 2304) = a3;
   *(_QWORD*)(a1 + 2336) = a1;
   *(_QWORD*)(a1 + 2368) = 0;
   *(_QWORD*)(a1 + 2376) = 0;
-  *(_QWORD*)(a1 + 2296) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 2296) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f855e0;
   *(_QWORD*)(a1 + 2344) = "ScScene.rigidBodySolver";
   *(_DWORD*)(a1 + 2384) = 0;
   *(_QWORD*)(a1 + 2360) = a3;
   *(_QWORD*)(a1 + 2392) = a1;
   *(_QWORD*)(a1 + 2424) = 0;
   *(_QWORD*)(a1 + 2432) = 0;
-  *(_QWORD*)(a1 + 2352) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 2352) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85640;
   *(_QWORD*)(a1 + 2400) = "ScScene.updateBodies";
   *(_DWORD*)(a1 + 2440) = 0;
   *(_QWORD*)(a1 + 2416) = a3;
   *(_QWORD*)(a1 + 2448) = a1;
   *(_QWORD*)(a1 + 2480) = 0;
   *(_QWORD*)(a1 + 2488) = 0;
-  *(_QWORD*)(a1 + 2408) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 2408) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f856a0;
   *(_QWORD*)(a1 + 2456) = "ScScene.updateShapes";
   *(_DWORD*)(a1 + 2496) = 0;
   *(_QWORD*)(a1 + 2472) = a3;
   *(_QWORD*)(a1 + 2504) = a1;
   *(_QWORD*)(a1 + 2536) = 0;
   *(_QWORD*)(a1 + 2544) = 0;
-  *(_QWORD*)(a1 + 2464) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 2464) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85700;
   *(_QWORD*)(a1 + 2512) = "ScScene.updateSimulationController";
   *(_DWORD*)(a1 + 2552) = 0;
   *(_QWORD*)(a1 + 2528) = a3;
   *(_QWORD*)(a1 + 2560) = a1;
   *(_QWORD*)(a1 + 2592) = 0;
   *(_QWORD*)(a1 + 2600) = 0;
-  *(_QWORD*)(a1 + 2520) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 2520) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85760;
   *(_QWORD*)(a1 + 2568) = "ScScene.updateDynamics";
   *(_DWORD*)(a1 + 2608) = 0;
   *(_QWORD*)(a1 + 2584) = a3;
   *(_QWORD*)(a1 + 2616) = a1;
   *(_QWORD*)(a1 + 2648) = 0;
   *(_QWORD*)(a1 + 2656) = 0;
-  *(_QWORD*)(a1 + 2576) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 2576) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f857c0;
   *(_QWORD*)(a1 + 2624) = "ScScene.updateDynamicsPostPartitioning";
   *(_DWORD*)(a1 + 2664) = 0;
   *(_QWORD*)(a1 + 2640) = a3;
   *(_QWORD*)(a1 + 2672) = a1;
   *(_QWORD*)(a1 + 2704) = 0;
   *(_QWORD*)(a1 + 2712) = 0;
-  *(_QWORD*)(a1 + 2632) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 2632) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85820;
   *(_QWORD*)(a1 + 2680) = "ScScene.processLostContact";
   *(_DWORD*)(a1 + 2720) = 0;
   *(_QWORD*)(a1 + 2696) = a3;
   *(_QWORD*)(a1 + 2728) = a1;
   *(_QWORD*)(a1 + 2760) = 0;
   *(_QWORD*)(a1 + 2768) = 0;
-  *(_QWORD*)(a1 + 2688) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 2688) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85880;
   *(_QWORD*)(a1 + 2736) = "ScScene.processLostContact2";
   *(_DWORD*)(a1 + 2776) = 0;
   *(_QWORD*)(a1 + 2752) = a3;
   *(_QWORD*)(a1 + 2784) = a1;
   *(_QWORD*)(a1 + 2816) = 0;
   *(_QWORD*)(a1 + 2824) = 0;
-  *(_QWORD*)(a1 + 2744) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 2744) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f858e0;
   *(_QWORD*)(a1 + 2792) = "ScScene.processLostContact3";
   *(_DWORD*)(a1 + 2832) = 0;
   *(_QWORD*)(a1 + 2808) = a3;
   *(_QWORD*)(a1 + 2840) = a1;
   *(_QWORD*)(a1 + 2872) = 0;
   *(_QWORD*)(a1 + 2880) = 0;
-  *(_QWORD*)(a1 + 2800) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 2800) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85940;
   *(_QWORD*)(a1 + 2848) = "ScScene.destroyManagers";
   *(_DWORD*)(a1 + 2888) = 0;
   *(_QWORD*)(a1 + 2864) = a3;
   *(_QWORD*)(a1 + 2896) = a1;
   *(_QWORD*)(a1 + 2928) = 0;
   *(_QWORD*)(a1 + 2936) = 0;
-  *(_QWORD*)(a1 + 2856) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 2856) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f859a0;
   *(_QWORD*)(a1 + 2904) = "ScScene.lostTouchReports";
   *(_DWORD*)(a1 + 2944) = 0;
   *(_QWORD*)(a1 + 2920) = a3;
   *(_QWORD*)(a1 + 2952) = a1;
   *(_QWORD*)(a1 + 2984) = 0;
   *(_QWORD*)(a1 + 2992) = 0;
-  *(_QWORD*)(a1 + 2912) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 2912) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85a00;
   *(_QWORD*)(a1 + 2960) = "ScScene.unregisterInteractions";
   *(_DWORD*)(a1 + 3000) = 0;
   *(_QWORD*)(a1 + 2976) = a3;
   *(_QWORD*)(a1 + 3008) = a1;
   *(_QWORD*)(a1 + 3040) = 0;
   *(_QWORD*)(a1 + 3048) = 0;
-  *(_QWORD*)(a1 + 2968) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 2968) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85a60;
   *(_QWORD*)(a1 + 3016) = "ScScene.processNpLostTouchTask";
   *(_DWORD*)(a1 + 3056) = 0;
   *(_QWORD*)(a1 + 3032) = a3;
   *(_QWORD*)(a1 + 3064) = a1;
   *(_QWORD*)(a1 + 3096) = 0;
   *(_QWORD*)(a1 + 3104) = 0;
-  *(_QWORD*)(a1 + 3024) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 3024) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85ac0;
   *(_QWORD*)(a1 + 3072) = "ScScene.processNPLostTouchEvents";
   *(_DWORD*)(a1 + 3112) = 0;
   *(_QWORD*)(a1 + 3088) = a3;
   *(_QWORD*)(a1 + 3120) = a1;
   *(_QWORD*)(a1 + 3152) = 0;
   *(_QWORD*)(a1 + 3160) = 0;
-  *(_QWORD*)(a1 + 3080) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 3080) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85b20;
   *(_QWORD*)(a1 + 3128) = "ScScene.postThirdPassIslandGenTask";
   *(_DWORD*)(a1 + 3168) = 0;
   *(_QWORD*)(a1 + 3144) = a3;
   *(_QWORD*)(a1 + 3176) = a1;
   *(_QWORD*)(a1 + 3208) = 0;
   *(_QWORD*)(a1 + 3216) = 0;
-  *(_QWORD*)(a1 + 3136) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 3136) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85b80;
   *(_QWORD*)(a1 + 3184) = "ScScene.islandGen";
   *(_DWORD*)(a1 + 3224) = 0;
   *(_QWORD*)(a1 + 3200) = a3;
   *(_QWORD*)(a1 + 3232) = a1;
   *(_QWORD*)(a1 + 3264) = 0;
   *(_QWORD*)(a1 + 3272) = 0;
-  *(_QWORD*)(a1 + 3192) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 3192) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85be0;
   *(_QWORD*)(a1 + 3240) = "ScScene.preRigidBodyNarrowPhase";
   *(_DWORD*)(a1 + 3280) = 0;
   *(_QWORD*)(a1 + 3256) = a3;
   *(_QWORD*)(a1 + 3288) = a1;
   *(_QWORD*)(a1 + 3320) = 0;
   *(_QWORD*)(a1 + 3312) = 0;
-  *(_QWORD*)(a1 + 3248) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 3248) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85c40;
   *(_QWORD*)(a1 + 3296) = "ScScene.setEdgesConnectedTask";
-  *(_QWORD*)(a1 + 3304) = physx_Cm_FanoutTask_Destroy_FanoutTask_2e1850_ptr;
+  *(_QWORD*)(a1 + 3304) =
+      physx_Cm_FanoutTask_Destroy_FanoutTask_2e1850_ptr_1f82990;
   *(_DWORD*)(a1 + 3328) = 0;
   *(_QWORD*)(a1 + 3336) = "ScScene.updateBoundsAndShapesTask";
   *(_DWORD*)(a1 + 3392) = 0;
@@ -667,8 +731,8 @@ __int64 physx_Sc_Scene_Scene(__int64 a1, __int64 a2, __int64 a3)
   *(_QWORD*)(a1 + 3384) = a1 + 3344;
   *(_QWORD*)(a1 + 3440) = a1 + 3400;
   v16 = (unsigned int)GameRoutine_55b760(v13);
-  v17 = PxGetBroadcastAllocator(&v159);
-  if ((_BYTE)v159 != 0) {
+  v17 = PxGetBroadcastAllocator(v159);
+  if ((_BYTE)v159[0] != 0) {
     v18 = "static const char "
           "*physx::PxReflectionAllocator<physx::PxMutexImpl>::getName(bool) [T "
           "= physx::PxMutexImpl]";
@@ -683,14 +747,16 @@ __int64 physx_Sc_Scene_Scene(__int64 a1, __int64 a2, __int64 a3)
           "/Inside/Lib/PhysX/O/physx/compiler/vc17ounce64/sdk_source_bin/../../"
           "../include\\foundation/PxMutex.h",
           112);
-  v19 = GameRoutine_55b720();
+  v19 = GameRoutine_55b720(*(_QWORD*)(a1 + 3464));
   *(_QWORD*)(a1 + 3312) = a3;
   *(_QWORD*)(a1 + 3472) = a1;
   *(_QWORD*)(a1 + 3496) = 0;
   *(_QWORD*)(a1 + 3504) = 0;
-  *(_QWORD*)(a1 + 3304) = physx_Cm_FanoutTask_Destroy_FanoutTask_2e1850_ptr;
+  *(_QWORD*)(a1 + 3304) =
+      physx_Cm_FanoutTask_Destroy_FanoutTask_2e1850_ptr_1f85ca0;
   *(_DWORD*)(a1 + 3512) = 0;
-  *(_QWORD*)(a1 + 3480) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 3480) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85d00;
   *(_QWORD*)(a1 + 3528) = "ScScene.rigidBodyNarrowPhase";
   *(_QWORD*)(a1 + 3488) = a3;
   *(_QWORD*)(a1 + 3520) = a1;
@@ -701,29 +767,34 @@ __int64 physx_Sc_Scene_Scene(__int64 a1, __int64 a2, __int64 a3)
   *(_QWORD*)(a1 + 3576) = a1;
   *(_QWORD*)(a1 + 3608) = 0;
   *(_QWORD*)(a1 + 3616) = 0;
-  *(_QWORD*)(a1 + 3536) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 3536) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85d60;
   *(_QWORD*)(a1 + 3584) = "ScScene.unblockNarrowPhase";
   *(_DWORD*)(a1 + 3624) = 0;
   *(_QWORD*)(a1 + 3600) = a3;
   *(_QWORD*)(a1 + 3632) = a1;
   *(_QWORD*)(a1 + 3664) = 0;
   *(_QWORD*)(a1 + 3672) = 0;
-  *(_QWORD*)(a1 + 3592) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 3592) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85dc0;
   *(_QWORD*)(a1 + 3640) = "ScScene.postBroadPhase";
   *(_DWORD*)(a1 + 3680) = 0;
   *(_QWORD*)(a1 + 3656) = a3;
   *(_QWORD*)(a1 + 3688) = a1;
   *(_QWORD*)(a1 + 3720) = 0;
   *(_QWORD*)(a1 + 3728) = 0;
-  *(_QWORD*)(a1 + 3648) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 3648) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85e20;
   *(_QWORD*)(a1 + 3696) = "ScScene.postBroadPhaseCont";
   *(_DWORD*)(a1 + 3736) = 0;
   *(_QWORD*)(a1 + 3712) = a3;
   *(_QWORD*)(a1 + 3744) = a1;
   *(_QWORD*)(a1 + 3776) = 0;
   *(_QWORD*)(a1 + 3768) = 0;
-  *(_QWORD*)(a1 + 3760) = physx_Cm_FanoutTask_Destroy_FanoutTask_2e1850_ptr;
-  *(_QWORD*)(a1 + 3704) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 3760) =
+      physx_Cm_FanoutTask_Destroy_FanoutTask_2e1850_ptr_1f82990;
+  *(_QWORD*)(a1 + 3704) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85e80;
   *(_QWORD*)(a1 + 3752) = "ScScene.postBroadPhase2";
   *(_DWORD*)(a1 + 3784) = 0;
   *(_DWORD*)(a1 + 3848) = 0;
@@ -737,8 +808,8 @@ __int64 physx_Sc_Scene_Scene(__int64 a1, __int64 a2, __int64 a3)
   *(_QWORD*)(a1 + 3840) = a1 + 3800;
   *(_QWORD*)(a1 + 3896) = a1 + 3856;
   v20 = (unsigned int)GameRoutine_55b760(v19);
-  v21 = PxGetBroadcastAllocator(&v159);
-  if ((_BYTE)v159 != 0) {
+  v21 = PxGetBroadcastAllocator(v159);
+  if ((_BYTE)v159[0] != 0) {
     v22 = "static const char "
           "*physx::PxReflectionAllocator<physx::PxMutexImpl>::getName(bool) [T "
           "= physx::PxMutexImpl]";
@@ -753,7 +824,7 @@ __int64 physx_Sc_Scene_Scene(__int64 a1, __int64 a2, __int64 a3)
           "/Inside/Lib/PhysX/O/physx/compiler/vc17ounce64/sdk_source_bin/../../"
           "../include\\foundation/PxMutex.h",
           112);
-  GameRoutine_55b720();
+  GameRoutine_55b720(*(_QWORD*)(a1 + 3920));
   *(_QWORD*)(a1 + 3768) = a3;
   v23 = (char*)GameData_2135b18;
   *(_QWORD*)(a1 + 3928) = a1;
@@ -761,7 +832,8 @@ __int64 physx_Sc_Scene_Scene(__int64 a1, __int64 a2, __int64 a3)
   *(_QWORD*)(a1 + 3960) = 0;
   *(_QWORD*)(a1 + 3760) = v23 + 16;
   *(_DWORD*)(a1 + 3968) = 0;
-  *(_QWORD*)(a1 + 3936) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 3936) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85f40;
   *(_QWORD*)(a1 + 3984) = "ScScene.preallocateContactManagers";
   *(_QWORD*)(a1 + 3944) = a3;
   *(_QWORD*)(a1 + 3976) = a1;
@@ -772,75 +844,86 @@ __int64 physx_Sc_Scene_Scene(__int64 a1, __int64 a2, __int64 a3)
   *(_QWORD*)(a1 + 4032) = a1;
   *(_QWORD*)(a1 + 4064) = 0;
   *(_QWORD*)(a1 + 4072) = 0;
-  *(_QWORD*)(a1 + 3992) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 3992) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f85fa0;
   *(_QWORD*)(a1 + 4040) = "ScScene.islandInsertion";
   *(_DWORD*)(a1 + 4080) = 0;
   *(_QWORD*)(a1 + 4056) = a3;
   *(_QWORD*)(a1 + 4088) = a1;
   *(_QWORD*)(a1 + 4120) = 0;
   *(_QWORD*)(a1 + 4128) = 0;
-  *(_QWORD*)(a1 + 4048) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 4048) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f86000;
   *(_QWORD*)(a1 + 4096) = "ScScene.registerContactManagers";
   *(_DWORD*)(a1 + 4136) = 0;
   *(_QWORD*)(a1 + 4112) = a3;
   *(_QWORD*)(a1 + 4144) = a1;
   *(_QWORD*)(a1 + 4176) = 0;
   *(_QWORD*)(a1 + 4184) = 0;
-  *(_QWORD*)(a1 + 4104) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 4104) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f86060;
   *(_QWORD*)(a1 + 4152) = "ScScene.registerInteractions";
   *(_DWORD*)(a1 + 4192) = 0;
   *(_QWORD*)(a1 + 4168) = a3;
   *(_QWORD*)(a1 + 4200) = a1;
   *(_QWORD*)(a1 + 4232) = 0;
   *(_QWORD*)(a1 + 4240) = 0;
-  *(_QWORD*)(a1 + 4160) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 4160) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f860c0;
   *(_QWORD*)(a1 + 4208) = "ScScene.registerSceneInteractions";
   *(_DWORD*)(a1 + 4248) = 0;
   *(_QWORD*)(a1 + 4224) = a3;
   *(_QWORD*)(a1 + 4256) = a1;
   *(_QWORD*)(a1 + 4288) = 0;
   *(_QWORD*)(a1 + 4296) = 0;
-  *(_QWORD*)(a1 + 4216) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 4216) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f86120;
   *(_QWORD*)(a1 + 4264) = "ScScene.broadPhase";
   *(_DWORD*)(a1 + 4304) = 0;
   *(_QWORD*)(a1 + 4280) = a3;
   *(_QWORD*)(a1 + 4312) = a1;
   *(_QWORD*)(a1 + 4344) = 0;
   *(_QWORD*)(a1 + 4352) = 0;
-  *(_QWORD*)(a1 + 4272) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 4272) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f86180;
   *(_QWORD*)(a1 + 4320) = "ScScene.advanceStep";
   *(_DWORD*)(a1 + 4360) = 0;
   *(_QWORD*)(a1 + 4336) = a3;
   *(_QWORD*)(a1 + 4368) = a1;
   *(_QWORD*)(a1 + 4400) = 0;
   *(_QWORD*)(a1 + 4408) = 0;
-  *(_QWORD*)(a1 + 4328) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 4328) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f861e0;
   *(_QWORD*)(a1 + 4376) = "ScScene.collideStep";
   *(_DWORD*)(a1 + 4416) = 0;
   *(_QWORD*)(a1 + 4392) = a3;
   *(_QWORD*)(a1 + 4424) = a1;
   *(_QWORD*)(a1 + 4456) = 0;
   *(_QWORD*)(a1 + 4464) = 0;
-  *(_QWORD*)(a1 + 4384) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 4384) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f86240;
   *(_QWORD*)(a1 + 4432) = "ScScene.broadPhaseFirstPass";
   *(_DWORD*)(a1 + 4472) = 0;
   *(_QWORD*)(a1 + 4448) = a3;
   *(_QWORD*)(a1 + 4480) = a1;
   *(_QWORD*)(a1 + 4512) = 0;
   *(_QWORD*)(a1 + 4520) = 0;
-  *(_QWORD*)(a1 + 4440) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 4440) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f862a0;
   *(_QWORD*)(a1 + 4488) = "ScScene.broadPhaseSecondPass";
   *(_DWORD*)(a1 + 4528) = 0;
   *(_QWORD*)(a1 + 4504) = a3;
   *(_QWORD*)(a1 + 4536) = a1;
   *(_QWORD*)(a1 + 4568) = 0;
   *(_QWORD*)(a1 + 4576) = 0;
-  *(_QWORD*)(a1 + 4496) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 4496) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f86300;
   *(_QWORD*)(a1 + 4544) = "ScScene.updateBroadPhase";
   *(_DWORD*)(a1 + 4584) = 0;
   *(_QWORD*)(a1 + 4560) = a3;
   *(_QWORD*)(a1 + 4592) = a1;
-  *(_QWORD*)(a1 + 4552) = physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr;
+  *(_QWORD*)(a1 + 4552) =
+      physx_PxLightCpuTask_Destroy_PxLightCpuTask_ptr_1f86360;
   *(_QWORD*)(a1 + 4600) = "ScScene.preIntegrate";
   physx_Cm_FlushPool_FlushPool(a1 + 4608, 0x4000);
   *(_QWORD*)(a1 + 4648) = 0;
@@ -873,8 +956,8 @@ __int64 physx_Sc_Scene_Scene(__int64 a1, __int64 a2, __int64 a3)
   *(_QWORD*)(a1 + 4832) = 0;
   *(_QWORD*)(a1 + 4840) = 0;
   v26 = (unsigned int)GameRoutine_55b760(v25);
-  v27 = PxGetBroadcastAllocator(&v159);
-  if ((_BYTE)v159 != 0) {
+  v27 = PxGetBroadcastAllocator(v159);
+  if ((_BYTE)v159[0] != 0) {
     v28 = "static const char "
           "*physx::PxReflectionAllocator<physx::PxMutexImpl>::getName(bool) [T "
           "= physx::PxMutexImpl]";
@@ -889,7 +972,7 @@ __int64 physx_Sc_Scene_Scene(__int64 a1, __int64 a2, __int64 a3)
           "/Inside/Lib/PhysX/O/physx/compiler/vc17ounce64/sdk_source_bin/../../"
           "../include\\foundation/PxMutex.h",
           112);
-  GameRoutine_55b720();
+  GameRoutine_55b720(*(_QWORD*)(a1 + 4848));
   *(_QWORD*)(a1 + 4856) = 0;
   *(_DWORD*)(a1 + 4864) = 0;
   *(_QWORD*)(a1 + 4872) = 0;
@@ -921,8 +1004,8 @@ LABEL_17:
 LABEL_18:
   *(_QWORD*)(a1 + 152) = 0;
   *(_DWORD*)(a1 + 160) = 0;
-  v29 = PxGetBroadcastAllocator(&v159);
-  if ((_BYTE)v159 != 0) {
+  v29 = PxGetBroadcastAllocator(v159);
+  if ((_BYTE)v159[0] != 0) {
     v30 = "static const char "
           "*physx::PxReflectionAllocator<physx::Sc::SimStats>::getName(bool) "
           "[T = physx::Sc::SimStats]";
@@ -935,10 +1018,10 @@ LABEL_18:
       v29, 304, v30,
       "/Inside/Lib/PhysX/O/physx/source/simulationcontroller/src/ScScene.cpp",
       753);
-  physx_Sc_SimStats_SimStats();
+  physx_Sc_SimStats_SimStats(v31);
   *(_QWORD*)(a1 + 1208) = v31;
-  v32 = PxGetBroadcastAllocator(&v159);
-  if ((_BYTE)v159 != 0) {
+  v32 = PxGetBroadcastAllocator(v159);
+  if ((_BYTE)v159[0] != 0) {
     v33 = "static const char "
           "*physx::PxReflectionAllocator<physx::Sc::ObjectIDTracker>::getName("
           "bool) [T = physx::Sc::ObjectIDTracker]";
@@ -959,8 +1042,8 @@ LABEL_18:
   *(_QWORD*)(v34 + 48) = 0;
   *(_QWORD*)(v34 + 56) = 0;
   *(_QWORD*)(a1 + 1224) = v34;
-  v35 = PxGetBroadcastAllocator(&v159);
-  if ((_BYTE)v159 != 0) {
+  v35 = PxGetBroadcastAllocator(v159);
+  if ((_BYTE)v159[0] != 0) {
     v36 = "static const char "
           "*physx::PxReflectionAllocator<physx::Sc::ObjectIDTracker>::getName("
           "bool) [T = physx::Sc::ObjectIDTracker]";
@@ -981,8 +1064,8 @@ LABEL_18:
   *(_QWORD*)(v37 + 48) = 0;
   *(_QWORD*)(v37 + 56) = 0;
   *(_QWORD*)(a1 + 1232) = v37;
-  v38 = PxGetBroadcastAllocator(&v159);
-  if ((_BYTE)v159 != 0) {
+  v38 = PxGetBroadcastAllocator(v159);
+  if ((_BYTE)v159[0] != 0) {
     v39 = "static const char "
           "*physx::PxReflectionAllocator<physx::Sc::ObjectIDTracker>::getName("
           "bool) [T = physx::Sc::ObjectIDTracker]";
@@ -1012,8 +1095,8 @@ LABEL_18:
   *(_QWORD*)(a1 + 584) = v42;
   *v42 = 0;
   v42[1] = 0;
-  v43 = PxGetBroadcastAllocator(&v159);
-  if ((_BYTE)v159 != 0) {
+  v43 = PxGetBroadcastAllocator(v159);
+  if ((_BYTE)v159[0] != 0) {
     v44 = "static const char "
           "*physx::PxReflectionAllocator<physx::Cm::PreallocatingPool<physx::"
           "Sc::StaticSim>>::getName(b"
@@ -1031,8 +1114,8 @@ LABEL_18:
   *(_QWORD*)(v45 + 16) = 0;
   *(_QWORD*)(v45 + 24) = 0;
   *(_QWORD*)v45 = 0x7000000040LL;
-  v160 = 0;
-  LODWORD(v161) = 0;
+  v159[1] = 0;
+  LODWORD(v159[2]) = 0;
   *(_BYTE*)(v45 + 32) = 1;
   *(_QWORD*)(v45 + 40) = "StaticSim";
   v46 = PxGetBroadcastAllocator(0);
@@ -1044,22 +1127,22 @@ LABEL_18:
       52);
   v48 = *(_DWORD*)(v45 + 24);
   v49 = *(_DWORD*)(v45 + 28);
-  v159 = v47;
+  v159[0] = v47;
   if ((v49 & 0x7FFFFFFFu) <= v48) {
-    GameRoutine_393ca0(v45 + 16, &v159);
+    GameRoutine_393ca0(v45 + 16, v159);
   }
   else {
-    v50 = v161;
+    v50 = v159[2];
     v51 = (__int64*)(*(_QWORD*)(v45 + 16) + 24LL * v48);
-    v52 = v159;
-    v51[1] = v160;
+    v52 = v159[0];
+    v51[1] = v159[1];
     v51[2] = v50;
     *v51 = v52;
     ++*(_DWORD*)(v45 + 24);
   }
   *(_QWORD*)(a1 + 1312) = v45;
-  v53 = PxGetBroadcastAllocator(&v159);
-  if ((_BYTE)v159 != 0) {
+  v53 = PxGetBroadcastAllocator(v159);
+  if ((_BYTE)v159[0] != 0) {
     v54 = "static const char "
           "*physx::PxReflectionAllocator<physx::Cm::PreallocatingPool<physx::"
           "Sc::BodySim>>::getName(boo"
@@ -1077,8 +1160,8 @@ LABEL_18:
   *(_QWORD*)(v55 + 16) = 0;
   *(_QWORD*)(v55 + 24) = 0;
   *(_QWORD*)v55 = 0xE000000040LL;
-  v160 = 0;
-  LODWORD(v161) = 0;
+  v159[1] = 0;
+  LODWORD(v159[2]) = 0;
   *(_BYTE*)(v55 + 32) = 1;
   *(_QWORD*)(v55 + 40) = "BodySim";
   v56 = PxGetBroadcastAllocator(0);
@@ -1090,22 +1173,22 @@ LABEL_18:
       52);
   v58 = *(_DWORD*)(v55 + 24);
   v59 = *(_DWORD*)(v55 + 28);
-  v159 = v57;
+  v159[0] = v57;
   if ((v59 & 0x7FFFFFFFu) <= v58) {
-    GameRoutine_393ca0(v55 + 16, &v159);
+    GameRoutine_393ca0(v55 + 16, v159);
   }
   else {
-    v60 = v161;
+    v60 = v159[2];
     v61 = (__int64*)(*(_QWORD*)(v55 + 16) + 24LL * v58);
-    v62 = v159;
-    v61[1] = v160;
+    v62 = v159[0];
+    v61[1] = v159[1];
     v61[2] = v60;
     *v61 = v62;
     ++*(_DWORD*)(v55 + 24);
   }
   *(_QWORD*)(a1 + 1320) = v55;
-  v63 = PxGetBroadcastAllocator(&v159);
-  if ((_BYTE)v159 != 0) {
+  v63 = PxGetBroadcastAllocator(v159);
+  if ((_BYTE)v159[0] != 0) {
     v64 = "static const char "
           "*physx::PxReflectionAllocator<physx::Cm::PreallocatingPool<physx::"
           "Sc::ShapeSim>>::getName(bo"
@@ -1123,8 +1206,8 @@ LABEL_18:
   *(_QWORD*)(v65 + 16) = 0;
   *(_QWORD*)(v65 + 24) = 0;
   *(_QWORD*)v65 = 0x2000000080LL;
-  v160 = 0;
-  LODWORD(v161) = 0;
+  v159[1] = 0;
+  LODWORD(v159[2]) = 0;
   *(_BYTE*)(v65 + 32) = 1;
   *(_QWORD*)(v65 + 40) = "ShapeSim";
   v66 = PxGetBroadcastAllocator(0);
@@ -1136,22 +1219,22 @@ LABEL_18:
       52);
   v68 = *(_DWORD*)(v65 + 24);
   v69 = *(_DWORD*)(v65 + 28);
-  v159 = v67;
+  v159[0] = v67;
   if ((v69 & 0x7FFFFFFFu) <= v68) {
-    GameRoutine_393ca0(v65 + 16, &v159);
+    GameRoutine_393ca0(v65 + 16, v159);
   }
   else {
-    v70 = v161;
+    v70 = v159[2];
     v71 = (__int64*)(*(_QWORD*)(v65 + 16) + 24LL * v68);
-    v72 = v159;
-    v71[1] = v160;
+    v72 = v159[0];
+    v71[1] = v159[1];
     v71[2] = v70;
     *v71 = v72;
     ++*(_DWORD*)(v65 + 24);
   }
   *(_QWORD*)(a1 + 1304) = v65;
-  v73 = PxGetBroadcastAllocator(&v159);
-  if ((_BYTE)v159 != 0) {
+  v73 = PxGetBroadcastAllocator(v159);
+  if ((_BYTE)v159[0] != 0) {
     v74 = "static const char "
           "*physx::PxReflectionAllocator<physx::Sc::LLArticulationRCPool>::"
           "getName(bool) [T = physx::Sc"
@@ -1172,8 +1255,8 @@ LABEL_18:
   *(_DWORD*)(v75 + 32) = 43008;
   GameRoutine_38eea0(v75 + 8, 64);
   *(_QWORD*)(a1 + 1424) = v75;
-  v76 = PxGetBroadcastAllocator(&v159);
-  if ((_BYTE)v159 != 0) {
+  v76 = PxGetBroadcastAllocator(v159);
+  if ((_BYTE)v159[0] != 0) {
     v77 = "static const char "
           "*physx::PxReflectionAllocator<physx::PxPool<physx::Sc::SimStateData>"
           ">::getName(bool) [T = ph"
@@ -1194,8 +1277,8 @@ LABEL_18:
   *(_DWORD*)(v78 + 32) = 2048;
   GameRoutine_393de0(v78 + 8, 64);
   *(_QWORD*)(a1 + 1536) = v78;
-  v79 = PxGetBroadcastAllocator(&v159);
-  if ((_BYTE)v159 != 0) {
+  v79 = PxGetBroadcastAllocator(v159);
+  if ((_BYTE)v159[0] != 0) {
     v80 = "static const char "
           "*physx::PxReflectionAllocator<physx::Sc::SqBoundsManager>::getName("
           "bool) [T = physx::Sc::SqBoundsManager]";
@@ -1208,7 +1291,7 @@ LABEL_18:
       v79, 32, v80,
       "/Inside/Lib/PhysX/O/physx/source/simulationcontroller/src/ScScene.cpp",
       767);
-  v82 = physx_Sc_SqBoundsManagerEx_SqBoundsManagerEx();
+  v82 = physx_Sc_SqBoundsManagerEx_SqBoundsManagerEx(v81);
   *(_QWORD*)(a1 + 544) = v81;
   v83 = PxGetErrorCallback(v82);
   *(_QWORD*)(a1 + 4648) =
@@ -1220,8 +1303,8 @@ LABEL_18:
   *(_QWORD*)(a1 + 1820) = 0;
   *(_QWORD*)(a1 + 1828) = 0;
   *(_WORD*)(v158 + 569) = 0;
-  v84 = PxGetBroadcastAllocator(&v159);
-  if ((_BYTE)v159 != 0) {
+  v84 = PxGetBroadcastAllocator(v159);
+  if ((_BYTE)v159[0] != 0) {
     v85 = "static const char "
           "*physx::PxReflectionAllocator<physx::PxsContext>::getName(bool) [T "
           "= physx::PxsContext]";
@@ -1252,8 +1335,8 @@ LABEL_18:
       *(unsigned int*)(a2 + 152), *(unsigned int*)(a2 + 156), a3);
   v91 = (*(__int64 (**)(_QWORD))(**(_QWORD**)(a1 + 360) + 16LL))(
       *(_QWORD*)(a1 + 360));
-  v159 = v91;
-  LODWORD(v160) = 0;
+  v159[0] = v91;
+  LODWORD(v159[1]) = 0;
   v92 = PxGetBroadcastAllocator(v162);
   if (v162[0] != 0) {
     v93 = "static const char "
@@ -1271,8 +1354,8 @@ LABEL_18:
   *(_QWORD*)(v94 + 24) = 0;
   *(_QWORD*)(v94 + 32) = 0;
   *(_QWORD*)v94 = GameData_1f852e0;
-  v95 = v160;
-  *(_QWORD*)(v94 + 8) = v159;
+  v95 = v159[1];
+  *(_QWORD*)(v94 + 8) = v159[0];
   *(_QWORD*)(v94 + 16) = v95;
   *(_BYTE*)(v94 + 40) = 1;
   *(_QWORD*)(a1 + 520) = v94;
@@ -1282,8 +1365,8 @@ LABEL_18:
       v96, 32, &GameData_1a9f09e,
       "/Inside/Lib/PhysX/O/physx/source/simulationcontroller/src/ScScene.cpp",
       871);
-  v98 = v159;
-  v99 = v160;
+  v98 = v159[0];
+  v99 = v159[1];
   v97[2] = 0;
   v97[3] = 0;
   *v97 = v98;
@@ -1389,7 +1472,7 @@ LABEL_18:
       588);
   physx_Bp_AABBManager_AABBManager(
       v125, v90, v121, v122, *(unsigned int*)(a2 + 160),
-      (unsigned int)(*(_DWORD*)(a2 + 156) + *(_DWORD*)(a2 + 152)), &v159, a3,
+      (unsigned int)(*(_DWORD*)(a2 + 156) + *(_DWORD*)(a2 + 152)), v159, a3,
       *(_DWORD*)(a2 + 120), *(_DWORD*)(a2 + 124));
   *(_QWORD*)(a1 + 320) = v125;
   v126 = *(_DWORD*)(a2 + 148);
@@ -1438,7 +1521,7 @@ LABEL_18:
     if (v136 == *(_DWORD*)v133 ||
         (v137 = *(_DWORD*)(v133 + 4), *(_DWORD*)(v134 + 16) = v136 + 1,
          (v138 = *(_QWORD*)v134) == 0)) {
-      v135 = (_QWORD*)physx_Cm_PreallocatingRegionManager_searchForMemory();
+      v135 = (_QWORD*)physx_Cm_PreallocatingRegionManager_searchForMemory(v133);
       if (v135 == nullptr) {
         goto LABEL_96;
       }
