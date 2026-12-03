@@ -81724,6 +81724,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1851c00,152,verified,src/game/menu/reliance_unit_select_menu.cpp,_ZN4game4menu12_GLOBAL__N_124RelianceUnitGridMenuItemD0Ev
 1851ca0,168,verified,src/game/unnamed/b024_3.c,GameHr_1851ca0
 1851d60,312,verified,src/game/unnamed/b024_4.c,GameHr_1851d60
+1851ea0,176,verified,src/game/unnamed/b024_3.c,GameHr_1851ea0
 1851f50,108,verified,src/game/unnamed/b024_3.c,GameHr_1851f50
 1851fc0,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::menu::(anonymous namespace)::CountEnableUnitNum(game::menu::RelianceMenuInfo::Mode)::$_0, void (game::Unit*)>::deleting destructor"
 1851ff0,76,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::menu::(anonymous namespace)::CountEnableUnitNum(game::menu::RelianceMenuInfo::Mode)::$_0, void (game::Unit*)>::__clone()"

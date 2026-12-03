@@ -1,6 +1,8 @@
 #include "decomp/pseudo_helpers.h"
 
 #pragma GCC visibility push(hidden)
+extern _DWORD* GameData_212d330;
+__int64 GameRoutine_84cb50(_QWORD*, unsigned int*);
 
 extern _UNKNOWN GameData_1aabf6c;
 extern _UNKNOWN GameData_1abf89f;
@@ -1840,6 +1842,39 @@ __int64 GameHr_185a020(unsigned __int8 a1)
     }
   }
   return 0;
+}
+
+bool GameHr_1851ea0(__int64 a1)
+{
+  __int64 v2;
+  __int64 v3;
+  char v4;
+  bool result;
+  int v6;
+
+  v2 = *(_QWORD*)(a1 + 88);
+  result = false;
+  if (v2 != 0) {
+    if ((*(_DWORD*)(a1 + 96) & 0xFFFFFFFE) == 2) {
+      v6 = *GameData_212d330 & 0xFFF;
+      if ((GameRoutine_84cb50((_QWORD*)(v2 + 1744), (unsigned int*)&v6) & 1) !=
+          0) {
+        v3 = *(_QWORD*)(v2 + 440);
+        if (v3 != 0) {
+          v4 = *(_BYTE*)(v3 + 16);
+        }
+        else {
+          v4 = 9;
+        }
+        result = ((1u << (v4 & 31)) & 0xF1) != 0;
+      }
+    }
+    else {
+      v3 = *(_QWORD*)(v2 + 440);
+      result = v3 != 0 && *(_BYTE*)(v3 + 16) == 8;
+    }
+  }
+  return result;
 }
 
 #pragma GCC visibility pop
