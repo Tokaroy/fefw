@@ -16,8 +16,9 @@ __int64 game_character_1084940(__int64 result, char, float);
 __int64 game_map_VTarget_GetSubDataNextSelect(__int64, unsigned int, char,
                                               char);
 __int64 snd_Fade_Destroy_Fade(_QWORD*);
-__int64 snd_play_ff2d0(__int64, __int64, float, float, __int64, unsigned int,
-                       unsigned int, int);
+__attribute__((swiftcall)) void snd_play_ff2d0(PSEUDO_X8, __int64, __int64,
+                                               float, float, __int64,
+                                               unsigned int, unsigned int, int);
 char* VTarget_778980(__int64*, __int64, int*);
 char* VTarget_778d60(__int64*, int*);
 char* VTarget_779520(_QWORD*, __int16, __int16);
@@ -56,6 +57,8 @@ void game_map_anonymous_15c2c20(_QWORD* a1);
 
 __int64 game_map_anonymous_78ee60(__int64 a1, char a2, char a3)
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   int v3;
   __int64* v7;
   __int64 v8;
@@ -129,7 +132,7 @@ __int64 game_map_anonymous_78ee60(__int64 a1, char a2, char a3)
     }
     v13 = v12;
     snd_Fade_Fade_10c830((__int64)v40, 0x0.0p+0f);
-    snd_play_ff2d0((__int64)"SE_SYS_Cursor_Target",
+    snd_play_ff2d0((void*)x8_handle_, (__int64)"SE_SYS_Cursor_Target",
                    (__int64)"SE_SYS_Cursor_Target", 0x0.0p+0f,
                    0x1.0000000000000p+0f, (__int64)v40, 0, 0x10001u, 0);
     snd_Fade_Destroy_Fade(v40);
@@ -156,7 +159,7 @@ LABEL_16:
     }
     v27 = v26;
     snd_Fade_Fade_10c830((__int64)v40, 0x0.0p+0f);
-    snd_play_ff2d0((__int64)"SE_SYS_Cursor_Target",
+    snd_play_ff2d0((void*)x8_handle_, (__int64)"SE_SYS_Cursor_Target",
                    (__int64)"SE_SYS_Cursor_Target", 0x0.0p+0f,
                    0x1.0000000000000p+0f, (__int64)v40, 0, 0x10001u, 0);
     snd_Fade_Destroy_Fade(v40);
@@ -231,6 +234,8 @@ LABEL_30:
 bool game_map_anonymous_78f220(__int64 a1, int* a2, unsigned __int16* a3,
                                __int64 a4)
 {
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64* v8;
   __int64* v9;
   __int64 v10;
@@ -334,7 +339,7 @@ LABEL_29:
   v28 = GameData_21d3f58;
   if (*(unsigned __int16**)(GameData_21d3f58 + 176) != a3) {
     snd_Fade_Fade_10c830((__int64)v32, 0x0.0p+0f);
-    snd_play_ff2d0((__int64)"SE_SYS_Weapon_Change",
+    snd_play_ff2d0((void*)x8_handle_, (__int64)"SE_SYS_Weapon_Change",
                    (__int64)"SE_SYS_Weapon_Change", 0x0.0p+0f,
                    0x1.0000000000000p+0f, (__int64)v32, 0, 0x10001u, 0);
     snd_Fade_Destroy_Fade(v32);
@@ -347,8 +352,8 @@ LABEL_29:
     else {
       v29 = "SE_SYS_Skill_Remove";
     }
-    snd_play_ff2d0((__int64)v29, (__int64)v29, 0x0.0p+0f, 0x1.0000000000000p+0f,
-                   (__int64)v32, 0, 0x10001u, 0);
+    snd_play_ff2d0((void*)x8_handle_, (__int64)v29, (__int64)v29, 0x0.0p+0f,
+                   0x1.0000000000000p+0f, (__int64)v32, 0, 0x10001u, 0);
     snd_Fade_Destroy_Fade(v32);
   }
   *(_QWORD*)(v28 + 176) = a3;

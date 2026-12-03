@@ -133,9 +133,9 @@ __int64 game_gameui_FloatingHelp_CheckNeedUpdateTargetElement(__int64 result,
                                                               __int64);
 __int64 game_map_748f80(__int64, __int64, unsigned int, unsigned int, int,
                         unsigned int*);
-__int64 snd_play_ff2d0_alt1(__int64, __int64, __int64, unsigned int,
-                            unsigned int, int, float,
-                            float) __asm__("snd_play_ff2d0");
+__attribute__((swiftcall)) void
+snd_play_ff2d0_alt1(PSEUDO_X8, __int64, __int64, __int64, unsigned int,
+                    unsigned int, int, float, float) __asm__("snd_play_ff2d0");
 __int64 ui_1567590(__int64 result, char);
 
 __int64 ProcMapSeqHuman_736ac0(__int64 result, double a2, double a3, double a4,
@@ -144,6 +144,8 @@ __int64 ProcMapSeqHuman_736ac0(__int64 result, double a2, double a3, double a4,
 {
 
 #pragma clang fp contract(off)
+  // The result handle the callee writes through x8.
+  __int64 x8_handle_[2];
   __int64 v9;
   __int64* v10;
   __int64 v11;
@@ -434,10 +436,10 @@ LABEL_54:
                           v54 = COERCE_AS(
                               __typeof__(v54),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-                      snd_play_ff2d0_alt1((__int64)"SE_SYS_Decide_Unit",
-                                          (__int64)"SE_SYS_Decide_Unit",
-                                          (__int64)v95, 0, 0x10001u, 0,
-                                          0x0.0p+0f, 0x1.0000000000000p+0f),
+                      snd_play_ff2d0_alt1(
+                          (void*)x8_handle_, (__int64)"SE_SYS_Decide_Unit",
+                          (__int64)"SE_SYS_Decide_Unit", (__int64)v95, 0,
+                          0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f),
                           v54 = COERCE_AS(
                               __typeof__(v54),
                               PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
@@ -567,7 +569,7 @@ LABEL_112:
     snd_Fade_Fade_10c830((__int64)v95, 0x0.0p+0f),
         v54 = COERCE_AS(__typeof__(v54),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    snd_play_ff2d0_alt1((__int64)"SE_SYS_WarpPoint_Check",
+    snd_play_ff2d0_alt1((void*)x8_handle_, (__int64)"SE_SYS_WarpPoint_Check",
                         (__int64)"SE_SYS_WarpPoint_Check", (__int64)v95, 0,
                         0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f),
         v54 = COERCE_AS(__typeof__(v54),
@@ -746,7 +748,7 @@ LABEL_180:
       snd_Fade_Fade_10c830((__int64)v95, 0x0.0p+0f),
           v54 = COERCE_AS(__typeof__(v54),
                           PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-      snd_play_ff2d0_alt1((__int64)"SE_SYS_Send_Unit",
+      snd_play_ff2d0_alt1((void*)x8_handle_, (__int64)"SE_SYS_Send_Unit",
                           (__int64)"SE_SYS_Send_Unit", (__int64)v95, 0,
                           0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f),
           v54 = COERCE_AS(__typeof__(v54),
@@ -768,7 +770,8 @@ LABEL_180:
     snd_Fade_Fade_10c830((__int64)v95, 0x0.0p+0f),
         v54 = COERCE_AS(__typeof__(v54),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    snd_play_ff2d0_alt1((__int64)"SE_SYS_ConfigurationMenu_Open",
+    snd_play_ff2d0_alt1((void*)x8_handle_,
+                        (__int64)"SE_SYS_ConfigurationMenu_Open",
                         (__int64)"SE_SYS_ConfigurationMenu_Open", (__int64)v95,
                         0, 0x10001u, 0, 0x0.0p+0f, 0x1.0000000000000p+0f),
         v54 = COERCE_AS(__typeof__(v54),
@@ -857,9 +860,9 @@ LABEL_244:
     snd_Fade_Fade_10c830((__int64)v95, 0x0.0p+0f),
         v54 = COERCE_AS(__typeof__(v54),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
-    snd_play_ff2d0_alt1((__int64)"SE_SYS_Cursor_M", (__int64)"SE_SYS_Cursor_M",
-                        (__int64)v95, 0, 0x10001u, 0, 0x0.0p+0f,
-                        0x1.0000000000000p+0f),
+    snd_play_ff2d0_alt1((void*)x8_handle_, (__int64)"SE_SYS_Cursor_M",
+                        (__int64)"SE_SYS_Cursor_M", (__int64)v95, 0, 0x10001u,
+                        0, 0x0.0p+0f, 0x1.0000000000000p+0f),
         v54 = COERCE_AS(__typeof__(v54),
                         PSEUDO_REGISTER(unsigned long long, "x1", "=r"));
     snd_Fade_Destroy_Fade(v95),
