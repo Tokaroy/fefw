@@ -223,7 +223,7 @@ __int64 memchr(__int64, int, unsigned __int64);
 __int64 memcpy(__int64, __int64, unsigned __int64);
 __int64 memmove(__int64, __int64, unsigned __int64);
 __int64 nn_os_FinalizeMutex(__int64);
-__int64 spine_Skeleton_getSkin(void);
+__int64 spine_Skeleton_getSkin(__int64);
 __int64 spine_Skin_getName(_QWORD);
 __int64 ui_LayoutAccessor_FindPane(__int64*, __int64);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
@@ -3429,7 +3429,7 @@ LABEL_8:
   }
   SpineSlotChecker_1923640(v18_.v18, v4);
   if (*(_BYTE*)(a2 + 1041) == 1 && *(_QWORD*)(a2 + 96) != 0) {
-    v5 = spine_Skeleton_getSkin();
+    v5 = spine_Skeleton_getSkin(*(_QWORD*)(a2 + 96));
     if (v5 != 0) {
       v6 = v5;
       if (*(_QWORD*)(spine_Skin_getName(v5) + 8) != 0) {

@@ -215,7 +215,7 @@ unsigned __int64
 GameRoutine_190020_alt1(__int64*, const char*) __asm__("GameRoutine_190020");
 void* SoundVoiceNX_14e360();
 void Voice_143d90(__int64, __int64);
-void spine_MeshAttachment_MeshAttachment(__int64);
+void spine_MeshAttachment_MeshAttachment(__int64, __int64);
 __int64 GameHr_1ad40(__int64 a1);
 __int64 GameHr_1279a0(__int64* a1, int a2);
 __int64 GameHr_127be0(__int64 result);
@@ -493,8 +493,7 @@ __int64 GameHr_1ad40(__int64 a1)
     v52 = GameRoutine_4e800_alt1(
         360, (__int64)"/Program/Externals/Spine/src/spine/MeshAttachment.cpp",
         0xE3u);
-    spine_Attachment_getName(a1);
-    spine_MeshAttachment_MeshAttachment(v52);
+    spine_MeshAttachment_MeshAttachment(v52, spine_Attachment_getName(a1));
     *(_QWORD*)(v52 + 344) = *(_QWORD*)(a1 + 344);
     if (v52 != a1) {
       v53 = *(_QWORD*)(v52 + 288);
@@ -551,8 +550,7 @@ __int64 GameHr_1ad40(__int64 a1)
     v2 = GameRoutine_4e800_alt1(
         360, (__int64)"/Program/Externals/Spine/src/spine/MeshAttachment.cpp",
         0xCFu);
-    spine_Attachment_getName(a1);
-    spine_MeshAttachment_MeshAttachment(v2);
+    spine_MeshAttachment_MeshAttachment(v2, spine_Attachment_getName(a1));
     *(_QWORD*)(v2 + 344) = *(_QWORD*)(a1 + 344);
     v3 = *(_QWORD*)(a1 + 352);
     if (v3 != 0) {

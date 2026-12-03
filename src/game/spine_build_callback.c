@@ -28,7 +28,8 @@ __int64 GameHr_1922310(__int64 result, unsigned __int8*, char);
 __int64 game_191ab90(__int64, unsigned __int8*, _DWORD*);
 __int64 game_191d030();
 __int64 game_191d050();
-__int64 spine_Skeleton_getSlots_alt1(void) __asm__("spine_Skeleton_getSlots");
+__int64
+spine_Skeleton_getSlots_alt1(__int64) __asm__("spine_Skeleton_getSlots");
 __int64
 spine_Skeleton_setPosition_alt1(__int64 result, float,
                                 float) __asm__("spine_Skeleton_setPosition");
@@ -201,7 +202,7 @@ void SpineBuildCallback_Unknown2(__int64 a1, int a2, __int64 a3, char a4)
           if (*(_QWORD*)(a3 + 96) == 0) {
             goto LABEL_144;
           }
-          v30 = spine_Skeleton_getSlots_alt1();
+          v30 = spine_Skeleton_getSlots_alt1(*(_QWORD*)(a3 + 96));
           if (*(_QWORD*)(v30 + 8) == 0) {
             goto LABEL_144;
           }
@@ -230,7 +231,7 @@ void SpineBuildCallback_Unknown2(__int64 a1, int a2, __int64 a3, char a4)
           if (*(_QWORD*)(a3 + 96) == 0) {
             goto LABEL_144;
           }
-          v60 = spine_Skeleton_getSlots_alt1();
+          v60 = spine_Skeleton_getSlots_alt1(*(_QWORD*)(a3 + 96));
           if (*(_QWORD*)(v60 + 8) == 0) {
             goto LABEL_144;
           }
@@ -259,7 +260,7 @@ void SpineBuildCallback_Unknown2(__int64 a1, int a2, __int64 a3, char a4)
       if (*(_QWORD*)(a3 + 96) == 0) {
         goto LABEL_144;
       }
-      v64 = spine_Skeleton_getSlots_alt1();
+      v64 = spine_Skeleton_getSlots_alt1(*(_QWORD*)(a3 + 96));
       if (*(_QWORD*)(v64 + 8) == 0) {
         goto LABEL_144;
       }
@@ -287,7 +288,7 @@ void SpineBuildCallback_Unknown2(__int64 a1, int a2, __int64 a3, char a4)
       if (*(_QWORD*)(a3 + 96) == 0) {
         goto LABEL_144;
       }
-      v48 = spine_Skeleton_getSlots_alt1();
+      v48 = spine_Skeleton_getSlots_alt1(*(_QWORD*)(a3 + 96));
       if (*(_QWORD*)(v48 + 8) == 0) {
         goto LABEL_144;
       }
@@ -315,7 +316,7 @@ void SpineBuildCallback_Unknown2(__int64 a1, int a2, __int64 a3, char a4)
       if (*(_QWORD*)(a3 + 96) == 0) {
         goto LABEL_144;
       }
-      v19 = spine_Skeleton_getSlots_alt1();
+      v19 = spine_Skeleton_getSlots_alt1(*(_QWORD*)(a3 + 96));
       if (*(_QWORD*)(v19 + 8) == 0) {
         goto LABEL_144;
       }
@@ -347,7 +348,7 @@ void SpineBuildCallback_Unknown2(__int64 a1, int a2, __int64 a3, char a4)
     if (*(_QWORD*)(a3 + 96) == 0) {
       goto LABEL_144;
     }
-    v34 = spine_Skeleton_getSlots_alt1();
+    v34 = spine_Skeleton_getSlots_alt1(*(_QWORD*)(a3 + 96));
     if (*(_QWORD*)(v34 + 8) == 0) {
       goto LABEL_144;
     }
@@ -391,7 +392,7 @@ void SpineBuildCallback_Unknown2(__int64 a1, int a2, __int64 a3, char a4)
         if (*(_QWORD*)(a3 + 96) == 0) {
           goto LABEL_144;
         }
-        v44 = spine_Skeleton_getSlots_alt1();
+        v44 = spine_Skeleton_getSlots_alt1(*(_QWORD*)(a3 + 96));
         if (*(_QWORD*)(v44 + 8) == 0) {
           goto LABEL_144;
         }
@@ -420,7 +421,7 @@ void SpineBuildCallback_Unknown2(__int64 a1, int a2, __int64 a3, char a4)
         if (*(_QWORD*)(a3 + 96) == 0) {
           goto LABEL_144;
         }
-        v52 = spine_Skeleton_getSlots_alt1();
+        v52 = spine_Skeleton_getSlots_alt1(*(_QWORD*)(a3 + 96));
         if (*(_QWORD*)(v52 + 8) == 0) {
           goto LABEL_144;
         }
@@ -450,7 +451,7 @@ void SpineBuildCallback_Unknown2(__int64 a1, int a2, __int64 a3, char a4)
       if (*(_QWORD*)(a3 + 96) == 0) {
         goto LABEL_144;
       }
-      v23 = spine_Skeleton_getSlots_alt1();
+      v23 = spine_Skeleton_getSlots_alt1(*(_QWORD*)(a3 + 96));
       if (*(_QWORD*)(v23 + 8) == 0) {
         goto LABEL_144;
       }
@@ -481,7 +482,7 @@ void SpineBuildCallback_Unknown2(__int64 a1, int a2, __int64 a3, char a4)
     if (*(_QWORD*)(a3 + 96) == 0) {
       goto LABEL_144;
     }
-    v38 = spine_Skeleton_getSlots_alt1();
+    v38 = spine_Skeleton_getSlots_alt1(*(_QWORD*)(a3 + 96));
     if (*(_QWORD*)(v38 + 8) == 0) {
       goto LABEL_144;
     }
@@ -527,7 +528,7 @@ void SpineBuildCallback_Unknown2(__int64 a1, int a2, __int64 a3, char a4)
     if (*(_QWORD*)(a3 + 96) == 0) {
       goto LABEL_144;
     }
-    v56 = spine_Skeleton_getSlots_alt1();
+    v56 = spine_Skeleton_getSlots_alt1(*(_QWORD*)(a3 + 96));
     if (*(_QWORD*)(v56 + 8) == 0) {
       goto LABEL_144;
     }
@@ -555,7 +556,7 @@ void SpineBuildCallback_Unknown2(__int64 a1, int a2, __int64 a3, char a4)
     goto LABEL_148;
   }
   if (*(_QWORD*)(a3 + 96) != 0) {
-    v15 = spine_Skeleton_getSlots_alt1();
+    v15 = spine_Skeleton_getSlots_alt1(*(_QWORD*)(a3 + 96));
     if (*(_QWORD*)(v15 + 8) != 0) {
       v16 = v15;
       v17 = 0;

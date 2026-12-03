@@ -1430,7 +1430,7 @@ _QWORD* timeline_3dd0(_QWORD*, unsigned int);
 
 _QWORD* timeline_3fe0(_QWORD*, unsigned int);
 
-_QWORD* timeline_ValueWriter_Key(_QWORD*);
+_QWORD* timeline_ValueWriter_Key(_QWORD*, const char*, unsigned __int64);
 
 __int64**
 GameRoutine_6b7aa0_alt1(__int64** result, __int64*, __int64*,
@@ -4844,8 +4844,8 @@ void GameHr_d94a20(__int64 a1, __int64 a2)
   ++v96_.v101;
   v106_.v106 = 0x6E696F7079617712LL;
   v106_.v107 = 29556;
-  strlen_alt1((const char*)&v106_.v106 + 1);
-  v37 = timeline_ValueWriter_Key(v36);
+  v37 = timeline_ValueWriter_Key(v36, (const char*)&v106_.v106 + 1,
+                                 strlen_alt1((const char*)&v106_.v106 + 1));
   timeline_3dd0(v37, 0);
   if ((v106_.v106 & 1) != 0 && v106_.v108 != 0) {
     v38 = 128;
@@ -4889,8 +4889,8 @@ void GameHr_d94a20(__int64 a1, __int64 a2)
       v106_.v106 = 0x65756C61760ALL;
       v49 = v95;
       ++v96_.v101;
-      strlen_alt1((const char*)&v106_.v106 + 1);
-      v50 = timeline_ValueWriter_Key(v49);
+      v50 = timeline_ValueWriter_Key(v49, (const char*)&v106_.v106 + 1,
+                                     strlen_alt1((const char*)&v106_.v106 + 1));
       timeline_3dd0(v50, 0);
       if ((v106_.v106 & 1) != 0 && v106_.v108 != 0) {
         if (*(_QWORD*)(*(_QWORD*)v23 + 200LL) != 0) {

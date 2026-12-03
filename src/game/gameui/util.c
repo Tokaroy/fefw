@@ -434,7 +434,7 @@ typedef struct {
   float x;
   float y;
 } nn_util_Float2;
-nn_util_Float2 GameRoutine_156c160(__int64);
+nn_util_Float2 GameRoutine_156c160(__int64, char);
 float ui_LayoutAccessor_SetPaneTranslate(__int64*, __int64, __int64);
 int* GameRoutine_932460(unsigned __int8*, __int64*);
 unsigned __int8* Unit_931120(unsigned __int8*);
@@ -13745,7 +13745,7 @@ __int64 Util_1585690(__int64 a1, _QWORD* a2, __int64 a3, __int64 a4)
           if (result != 0) {
             v13 = result;
             v14 = ui_LayoutAccessor_FindPane(v9, "L_ItemList");
-            t_ = GameRoutine_156c160(v14);
+            t_ = GameRoutine_156c160(v14, 0);
             v15 = t_.x;
             v17 = t_.y;
             v18 = Pane_58fac0(v13, "Margin_Width");

@@ -2116,7 +2116,7 @@ __int64 GameRoutine_1a09c00(_QWORD);
 __int64 GameRoutine_1a09c10(_QWORD);
 __int64 GameRoutine_1a09c50(_QWORD);
 __int64 GameRoutine_1a09c70(_QWORD);
-__int64 GameRoutine_1a09ca0(void);
+__int64 GameRoutine_1a09ca0(const char*, unsigned __int64);
 __int64 GameRoutine_1a09cf0(_QWORD, _QWORD, _QWORD);
 __int64 GameRoutine_1a09d30(_QWORD, _QWORD);
 __int64 GameRoutine_1a09fd0(_QWORD);
@@ -3173,7 +3173,7 @@ bool GameHr_f875c0(__int64 a1, __int64 a2, __int64* a3)
           v33 = (unsigned __int64)(unsigned __int8)v87_.v87 >> 1;
         }
         v70 = v32;
-        v34 = GameRoutine_1a09ca0();
+        v34 = GameRoutine_1a09ca0(v32, v33);
         v35 = v30 - 1;
         v36 = v34;
         if ((v30 & (v30 - 1)) != 0) {

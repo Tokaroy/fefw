@@ -179,7 +179,8 @@ CmdbtlPartyNatives_e9c620_alt1(_QWORD*,
 __int64 GameHr_e80e80(__int64, float*);
 __int64 GameRoutine_eab520_alt1(__int64, __int64,
                                 __int64*) __asm__("GameRoutine_eab520");
-__int64 Message_16f9b50_alt1(__int64) __asm__("Message_16f9b50");
+__int64 Message_16f9b50_alt1(__int64, __int64,
+                             __int64) __asm__("Message_16f9b50");
 __int64 game_GameVariableTable_Find_alt1(_QWORD*, unsigned __int64*) __asm__(
     "game_GameVariableTable_Find");
 __int64 snd_Fade_Destroy_Fade_alt1(_QWORD*) __asm__("snd_Fade_Destroy_Fade");
@@ -255,6 +256,7 @@ const char* ProcCmdBtlSeq_e64090(__int64 a1)
     const char* v9;
     void* v10;
   } v9_;
+  const void* v11[2];
 
   result = *(const char**)GameData_212f520[0];
   if (*(_BYTE*)(*(_QWORD*)GameData_212f520[0] + 11LL) != 0) {
@@ -281,7 +283,10 @@ const char* ProcCmdBtlSeq_e64090(__int64 a1)
       CmdBtlSkipInput_1007060_alt1(v5);
       v9_.v9 = "MID_CmdBtl_SkipFailed_Message";
       v9_.v10 = (__int128*)((char*)0x10LL + 13);
-      return (const char*)Message_16f9b50_alt1(v6);
+      v11[0] = &GameData_1a9f09e;
+      v11[1] = nullptr;
+      return (const char*)Message_16f9b50_alt1(v6, (__int64)&v9_.v9,
+                                               (__int64)v11);
     }
   }
   return result;
