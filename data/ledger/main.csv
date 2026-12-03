@@ -1541,7 +1541,7 @@ e2400,384,verified,src/snd/game_alloc_impl.c,GameAlloc_e2400
 e25a0,268,verified,src/snd/env.c,Env_e25a0
 e2920,380,verified,src/snd/game_alloc_impl.c,GameAlloc_e2920
 e2ab0,212,verified,src/snd/env_wind.cpp,_ZN3snd3Env19getListenerPositionEv
-e2b90,372,disputed,src/snd/env.c,Env_e2b90
+e2b90,372,verified,src/snd/env.c,Env_e2b90
 e2d10,284,verified,src/snd/env.c,Env_e2d10
 e2e30,164,verified,src/snd/env.cpp,_ZN3snd3Env9playFieldEPKc
 e2ee0,164,verified,src/snd/env.cpp,_ZN3snd3Env12playFieldSubEPKc

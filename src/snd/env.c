@@ -3336,7 +3336,7 @@ bool Env_e2b90(__int64 a1, float* a2, float* a3, float* a4)
     a4[4] = (float)(PSEUDO_UNFUSED(v4 * (float)(0x1.0000000000000p+0f - v14))) +
             (float)(v14 * v5);
     v16 = a3[3];
-    if (v9 <= v12) {
+    if (!(v9 > v12)) {
       v17 = v9;
     }
     else {
@@ -3360,13 +3360,13 @@ bool Env_e2b90(__int64 a1, float* a2, float* a3, float* a4)
       a4[2] = v11;
       a4[4] = v5;
       v16 = a3[3];
-      if (v9 <= v12) {
+      if (!(v9 > v12)) {
         v17 = v9;
       }
       else {
         v17 = v12;
       }
-      if (v9 <= v12) {
+      if (!(v9 > v12)) {
         v18 = v12;
       }
       else {
@@ -3380,13 +3380,13 @@ bool Env_e2b90(__int64 a1, float* a2, float* a3, float* a4)
       a4[2] = v10;
       a4[4] = v4;
       v16 = a3[3];
-      if (v9 <= v12) {
+      if (!(v9 > v12)) {
         v17 = v9;
       }
       else {
         v17 = v12;
       }
-      if (v9 <= v12) {
+      if (!(v9 > v12)) {
         v18 = v12;
       }
       else {
@@ -3397,7 +3397,7 @@ bool Env_e2b90(__int64 a1, float* a2, float* a3, float* a4)
       }
     }
   }
-  if (v18 >= v16) {
+  if (!(v18 < v16)) {
     a4[3] = v16;
   }
   else {
