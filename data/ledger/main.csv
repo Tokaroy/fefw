@@ -28843,7 +28843,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 9a3180,884,verified,src/game/unplaced_2.c,game_9a3180
 9a3500,844,verified,src/game/unnamed/b008_0.c,GameHr_9a3500
 9a3860,216,verified,src/game/unnamed/b008_0.c,GameHr_9a3860
-9a3940,544,verified,src/game/unplaced_54.c,game_9a3940
+9a3940,572,verified,src/game/unplaced_54.c,game_9a3940
 9a3bc0,1792,verified,src/game/unplaced_16.c,game_9a3bc0
 9a4300,368,verified,src/game/anonymous/proc_load_wait.c,ProcLoadWait_9a4300
 9a44a0,796,verified,src/game/unnamed/b008_1.c,GameHr_9a44a0
@@ -31216,7 +31216,7 @@ a50b20,396,verified,src/fs/unplaced_4.c,fs_a50b20
 a50ce0,396,verified,src/fs/unplaced_4.c,fs_a50ce0
 a50e90,432,verified,src/fs/manager.c,Manager_a50e90
 a51060,520,verified,src/fs/unplaced_7.c,fs_a51060
-a51280,676,verified,src/msg/message_manager.c,MessageManager_a51280
+a51280,680,verified,src/msg/message_manager.c,MessageManager_a51280
 a51530,264,verified,src/fs/unplaced_14.c,fs_Manager_a51530
 a51640,700,verified,src/fs/unplaced_6.c,fs_a51640
 a51900,32,verified,src/fs/manager.c,fs_Manager_createFileSync_msg_ProjectFile
@@ -53444,7 +53444,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1136ff0,112,verified,src/game/talk/seq.c,Seq_1136ff0
 1137060,112,verified,src/game/talk/seq.c,Seq_1137060
 11370d0,112,verified,src/game/talk/seq.c,Seq_11370d0
-1137140,144,verified,src/game/talk/unplaced.c,game_talk_1137140
+1137140,236,verified,src/game/talk/unplaced.c,game_talk_1137140
 1137230,128,verified,src/game/talk/seq.c,Seq_1137230
 11372b0,128,verified,src/game/talk/seq.c,Seq_11372b0
 1137330,108,verified,src/game/talk/seq.c,Seq_1137330
