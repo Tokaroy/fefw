@@ -11756,7 +11756,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 360e60,208,verified,src/physx/source/lowleveldynamics/src/DyDynamics.cpp,_ZN5physx2Dy12_GLOBAL__N_117KinematicCopyTask11runInternalEv
 360f40,28,verified,src/physx/source/lowleveldynamics/src/DyDynamics.cpp,_ZN5physx2Dy21PxsForceThresholdTaskD0Ev
 360f60,12,verified,src/physx/source/lowleveldynamics/src/DyDynamics.cpp,_ZNK5physx2Dy21PxsForceThresholdTask7getNameEv
-360f70,960,verified,src/game/unnamed/b002_1.c,GameHr_360f70
+360f70,972,verified,src/game/unnamed/b002_1.c,GameHr_360f70
 361420,556,verified,src/physx/source/lowleveldynamics/src/DyDynamics.cpp,_ZN5physx2Dy14ThresholdTable5buildERKNS0_15ThresholdStreamE
 361660,272,verified,src/physx/source/lowlevel/software/src/PxsCCD.cpp,_ZN5physx7PxArrayINS_2Dy22ThresholdStreamElementENS_18PxVirtualAllocatorEE15growAndPushBackERKS2_
 3617a0,216,verified,src/physx/source/lowlevel/software/src/PxsCCD.cpp,_ZN5physx7PxArrayINS_2Dy22ThresholdStreamElementENS_18PxVirtualAllocatorEE8recreateEj
@@ -14394,7 +14394,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 4cef60,296,verified,src/physx/source/geomutils/src/common/GuEdgeList.cpp,_ZN5physx2Gu8EdgeList4initERKNS0_14EDGELISTCREATEE
 4cf0a0,1232,verified,src/physx/source/geomutils/src/common/GuEdgeList.cpp,_ZN5physx2Gu8EdgeList18createFacesToEdgesEjPKjPKt
 4cf780,1248,verified,src/physx/source/geomutils/src/common/GuEdgeList.cpp,_ZN5physx2Gu8EdgeList18createEdgesToFacesEjPKjPKt
-4cfc80,3132,verified,src/physx/source/geomutils/src/common/GuEdgeList_impl.c,physx_Gu_EdgeList_computeActiveEdges
+4cfc80,3372,verified,src/physx/source/geomutils/src/common/GuEdgeList_impl.c,physx_Gu_EdgeList_computeActiveEdges
 4d0d90,180,verified,src/physx/source/geomutils/src/mesh/GuTriangleMeshBV4.cpp,_ZNK5physx2Gu15BV4TriangleMesh15getInternalDataERNS_26PxTriangleMeshInternalDataEb
 4d0e50,112,verified,src/physx/source/geomutils/src/mesh/GuTriangleMeshBV4.cpp,_ZN5physx2Gu15BV4TriangleMeshC2EPNS0_11MeshFactoryERNS0_16TriangleMeshDataE
 4d0ec0,56,verified,src/physx/source/geomutils/src/mesh/GuTriangleMeshBV4.cpp,_ZN5physx2Gu15BV4TriangleMesh15exportExtraDataERNS_22PxSerializationContextE
@@ -24005,7 +24005,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 837c40,172,verified,src/game/templates/hash_table.cpp,_ZNSt3__113unordered_mapImPN4game11UnrecoveredILj7EEENS_4hashImEENS_8equal_toImEENS_9allocatorINS_4pairIKmS4_EEEEED2B8nn210108Ev
 837d00,56,verified,src/game/templates/vector.cpp,_ZNSt3__16vectorIPN4game11UnrecoveredILj10EEENS_9allocatorIS4_EEED2B8nn210108Ev
 837d40,220,verified,src/game/templates/hash_table.cpp,_ZNSt3__113unordered_mapImNS_6vectorIPN4game11UnrecoveredILj3EEENS_9allocatorIS5_EEEENS_4hashImEENS_8equal_toImEENS6_INS_4pairIKmS8_EEEEED2B8nn210108Ev
-837e40,3588,verified,src/game/variable_file.c,VariableFile_Unknown4
+837e40,3904,verified,src/game/variable_file.c,VariableFile_Unknown4
 838e10,4,verified,src/game/game_trivial.cpp,_Z15GameStub_838e10v
 838e20,652,verified,src/game/variable_file.c,VariableFile_Unknown5
 8390d0,4,verified,src/game/game_trivial.cpp,_Z15GameStub_8390d0v
@@ -33418,7 +33418,7 @@ b4d7d0,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"st
 b4d7e0,28,verified,src/gfx/flow/resource_builder_impl.c,ResourceBuilder_b4d7e0
 b4d800,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<gfxa::TaskBloom::Impl::Impl(gfx::Manager&)::$_0, void (nn::gfx::SamplerInfo&)>::target(std::type_info const&)"
 b4d820,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<gfxa::TaskBloom::Impl::Impl(gfx::Manager&)::$_0, void (nn::gfx::SamplerInfo&)>::target_type()"
-b4d840,1096,verified,src/gfxa/task_bloom2_d.c,gfxa_TaskBloom2D_Impl_Impl
+b4d840,1148,verified,src/gfxa/task_bloom2_d.c,gfxa_TaskBloom2D_Impl_Impl
 b4dd70,308,verified,src/gfx/flow/resource_builder_impl.c,ResourceBuilder_b4dd70
 b4dee0,420,verified,src/gfx/flow/resource_builder_impl.c,ResourceBuilder_b4dee0
 b4e090,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<gfxa::TaskBloom2D::Impl::Impl(gfx::Manager&)::$_0, void (nn::gfx::SamplerInfo&)>::deleting destructor"
@@ -39130,7 +39130,7 @@ cf4a30,228,verified,src/game/unnamed/b011_1.c,GameHr_cf4a30
 cf4b20,220,verified,src/game/zview/character_model.c,game_zview_CharacterModel_SetupReloadAppearance
 cf4c10,592,verified,src/game/zview/character_model.c,CharacterModel_cf4c10
 cf4e60,1680,verified,src/game/zview/character_model.c,game_zview_CharacterModel_UpdateOutlineBold
-cf55e0,1100,verified,src/game/zview/character_model.c,CharacterModel_cf55e0
+cf55e0,1104,verified,src/game/zview/character_model.c,CharacterModel_cf55e0
 cf5a50,340,verified,src/game/zview/character_model.c,CharacterModel_cf5a50
 cf5c00,380,verified,src/game/zview/character_model.c,CharacterModel_cf5c00
 cf5da0,660,verified,src/game/zview/character_model.c,CharacterModel_cf5da0
@@ -42485,26 +42485,26 @@ e0f2f0,12,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6ca
 e0f300,4,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera23DestructLimitCameraDataEPNS2_15LimitCameraDataE
 e0f310,292,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera17GetSpotCameraDataEv
 e0f440,516,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera15SpotCameraStartERNS2_14SpotCameraDataE
-e0f660,304,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera13SpotCameraEndEf
+e0f660,272,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera13SpotCameraEndEf
 e0f790,216,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera14WaitSpotCameraEv
 e0f870,340,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera19SetCameraTransitionEfffffffff
 e0f9d0,320,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera30SetCameraTransitionFovDistanceEfffffffffff
-e0fb30,356,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera14WaitTransitionEv
+e0fb30,268,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera14WaitTransitionEv
 e0fca0,188,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera19IsActiveEventCameraEv
 e0fd60,220,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera14EventCameraEndEf
 e0fe40,224,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera21EventCameraEndRestoreEf
 e0ff20,212,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera20StartCameraPathEventERKN2as6stringE
 e10000,200,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera18EndCameraPathEventEf
 e100d0,240,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera18SetCameraPathSpeedEf
-e101f0,312,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera18SetCameraPathSpeedEff
-e10340,344,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera28SetCameraPathLookTargetCharaEm
+e101f0,204,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera18SetCameraPathSpeedEff
+e10340,256,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera28SetCameraPathLookTargetCharaEm
 e104d0,240,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera16CameraRefreshYawEff
 e105c0,260,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera21CameraRefreshYawPitchEfff
 e106d0,244,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera13CameraRefreshEv
 e107d0,236,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera25SetListenerCameraPositionEb
 e108c0,216,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera28ReserveCameraResetAtPlayableEf
 e109a0,212,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera28ReserveCameraResetAtPlayableEff
-e10a80,380,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera13SetLimitParamERNS2_15LimitCameraDataE
+e10a80,356,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera13SetLimitParamERNS2_15LimitCameraDataE
 e10c50,244,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera15ClearLimitParamEv
 e10d50,220,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera9QuakeOnceEff
 e10e30,236,verified,src/game/script/hub_camera_natives.cpp,_ZN4game6script3hub6camera9QuakeFadeEfff
@@ -48254,7 +48254,7 @@ fac480,124,verified,src/game/cmdbtl/anonymous/proc_cmd_btl_seq_turn_telop.c,Proc
 fac500,168,verified,src/game/cmdbtl/anonymous/proc_cmd_btl_seq_turn_telop.c,ProcCmdBtlSeqTurnTelop_DeletingDestructor
 fac5b0,4,verified,src/memory/new_delete.cpp,complete destructor at 0xfac5b0
 fac5c0,44,verified,src/memory/new_delete.cpp,deleting destructor at 0xfac5c0
-fac600,1908,verified,src/game/map/unplaced_2.c,game_map_fac600
+fac600,1916,verified,src/game/map/unplaced_2.c,game_map_fac600
 face80,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
 facea0,4136,verified,src/game/unnamed/b028_0.c,GameHr_facea0
 fadfa0,588,verified,src/game/unnamed/b014_0.c,GameHr_fadfa0
@@ -71290,7 +71290,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1655e80,1572,disputed,src/game/gmap/unplaced_2.c,game_gmap_1655e80
 1656640,1024,verified,src/game/gmap/unplaced_2.c,game_gmap_1656640
 1656a50,64,verified,src/game/unnamed/b021_2.c,GameHr_1656a50
-1656a90,768,verified,src/game/gmap/unplaced_19.c,game_gmap_1656a90
+1656a90,772,verified,src/game/gmap/unplaced_19.c,game_gmap_1656a90
 1656db0,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::gmap::(anonymous namespace)::HasPlayer(game::gmap::Troop const*)::$_0, void (game::gmap::Troop*)>::deleting destructor"
 1656de0,76,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::gmap::(anonymous namespace)::HasPlayer(game::gmap::Troop const*)::$_0, void (game::gmap::Troop*)>::__clone()"
 1656e30,24,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::gmap::(anonymous namespace)::HasPlayer(game::gmap::Troop const*)::$_0, void (game::gmap::Troop*)>::__clone(__base*)"
