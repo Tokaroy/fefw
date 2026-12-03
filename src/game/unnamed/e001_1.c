@@ -341,6 +341,9 @@ unsigned __int64 fw_compression_Compress(__int64, __int64, __int64,
 unsigned __int64 strlen(const char*);
 unsigned int* game_6b7f00(unsigned int*, unsigned __int64, unsigned int*,
                           __int64, __int64*);
+unsigned __int128 game_6b7f00_pair(unsigned int*, unsigned __int64,
+                                   unsigned int*, __int64,
+                                   __int64*) __asm__("game_6b7f00");
 unsigned int* game_gmap_SpotMgr_GetCurrentSpot();
 void Cursor_730cb0(__int64, char*);
 void Cursor_730e40(__int64, __int64);
@@ -3341,7 +3344,12 @@ LABEL_24:
     if ((*(_BYTE*)v32 & 0x7F) == 8 &&
         (v33 = strlen((const char*)&v202_.v202 + 1),
          v34 = *(unsigned int**)(v32 + 1), v201[0] = (__int64)&v202_.v202 + 1,
-         v201[1] = v33, v35 = game_6b7f00(v34, 0, v34, v34[1], v201),
+         v201[1] = v33,
+         v35 = ({
+           unsigned __int128 r_ = game_6b7f00_pair(v34, 0, v34, v34[1], v201);
+           v36 = COERCE_AS(__typeof__(v36), (unsigned long long)(r_ >> 64));
+           (__typeof__(v35))(unsigned long long)r_;
+         }),
          v36 != v34[1])) {
       v38 = *v35;
       if (v36 >= v38) {
