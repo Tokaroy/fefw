@@ -645,7 +645,7 @@ LABEL_15:
   }
   Manager_629620_alt1((void*)(&v69_.v69), a1, v19);
   if (v69_.v70 != 0x2000) {
-    v20 = (char*)&as_g_context_slots_alt1[2 * v69_.v70];
+    v20 = (char*)&as_g_context_slots_alt1[2LL * v69_.v70];
     v21 = *((_QWORD*)v20 + 1);
     if (v21 != 0) {
       v22 = *(_QWORD*)v20;
@@ -703,8 +703,9 @@ LABEL_15:
                 }
                 v58 = &v29[v56];
                 v56 += 6;
-                if (as_g_context_slots_alt1[2 * *v58] == *((_QWORD*)v58 - 1)) {
-                  v59 = as_g_context_slots_alt1[2 * *v58 + 1];
+                if (as_g_context_slots_alt1[2LL * *v58] ==
+                    *((_QWORD*)v58 - 1)) {
+                  v59 = as_g_context_slots_alt1[2LL * *v58 + 1];
                 }
                 else {
                   v59 = 0;
@@ -734,7 +735,7 @@ LABEL_15:
           if ((_DWORD)v61 == 0x2000) {
             goto LABEL_107;
           }
-          v62 = &as_g_context_slots_alt1[2 * v61];
+          v62 = &as_g_context_slots_alt1[2LL * v61];
           if ((_DWORD*)v62[1] != v29) {
             goto LABEL_107;
           }
@@ -760,7 +761,7 @@ LABEL_15:
   result =
       (Manager_6297a0_alt1((void*)(&v67_.v67), a1, a2), (void*)(&v67_.v67));
   if (v67_.v68 != 0x2000) {
-    v20 = (char*)&as_g_context_slots_alt1[2 * v67_.v68];
+    v20 = (char*)&as_g_context_slots_alt1[2LL * v67_.v68];
     v26 = *((_QWORD*)v20 + 1);
     if (v26 != 0) {
       v22 = *(_QWORD*)v20;
@@ -796,9 +797,9 @@ LABEL_15:
                   }
                   v34 = &v29[v31];
                   v31 += 6;
-                  if (as_g_context_slots_alt1[2 * *v34] ==
+                  if (as_g_context_slots_alt1[2LL * *v34] ==
                       *((_QWORD*)v34 - 1)) {
-                    v35 = as_g_context_slots_alt1[2 * *v34 + 1];
+                    v35 = as_g_context_slots_alt1[2LL * *v34 + 1];
                   }
                   else {
                     v35 = 0;
@@ -832,7 +833,7 @@ LABEL_15:
   GameRoutine_62ddc0(v39, a1);
   v40 = *(unsigned int*)(v39 + 8);
   if ((_DWORD)v40 != 0x2000 &&
-      (v41 = &as_g_context_slots_alt1[2 * v40])[1] == v39) {
+      (v41 = &as_g_context_slots_alt1[2LL * v40])[1] == v39) {
     v64 = *v41;
     if (v19 != nullptr) {
       goto LABEL_57;
@@ -927,14 +928,14 @@ LABEL_60:
   v33 = v65;
   *(_BYTE*)(v39 + 317) = 1;
   if ((_DWORD)v40 != 0x2000) {
-    v50 = &as_g_context_slots_alt1[2 * (unsigned int)v40];
+    v50 = &as_g_context_slots_alt1[2LL * (unsigned int)v40];
     v29 = (_DWORD*)v50[1];
     if (v29 != nullptr && *v50 == v64) {
       *(_QWORD*)a5 = 0;
       *(_DWORD*)(a5 + 8) = 0x2000;
       v51 = (unsigned int)v29[2];
       if ((_DWORD)v51 == 0x2000 ||
-          (_DWORD*)(v52 = &as_g_context_slots_alt1[2 * v51])[1] != v29) {
+          (_DWORD*)(v52 = &as_g_context_slots_alt1[2LL * v51])[1] != v29) {
       LABEL_107:
         *(_QWORD*)(a5 + 16) = v29;
         if ((v33 & 1) == 0) {
@@ -1208,7 +1209,7 @@ Manager_629f20(__attribute__((swift_indirect_result)) void* x8_, __int64 result,
   v8 = *(unsigned int*)(a3 + 8);
   v10 = result;
   if ((_DWORD)v8 == 0x2000 ||
-      (v11 = &as_g_context_slots_alt1[2 * v8])[1] == 0) {
+      (v11 = &as_g_context_slots_alt1[2LL * v8])[1] == 0) {
     v12 = 0;
     if (a2 == nullptr) {
       goto LABEL_26;
@@ -1255,7 +1256,7 @@ Manager_629f20(__attribute__((swift_indirect_result)) void* x8_, __int64 result,
   while (1) {
     v17 = *(unsigned int*)(v16 + 8);
     if ((_DWORD)v17 != 0x2000) {
-      v18 = v15[2 * v17 + 1];
+      v18 = v15[2LL * v17 + 1];
       if (v18 == v16 && *(_DWORD*)(v18 + 52) == 1) {
         result = strcmp(v16 + 80, a2);
         if ((_DWORD)result == 0) {
@@ -1271,7 +1272,7 @@ Manager_629f20(__attribute__((swift_indirect_result)) void* x8_, __int64 result,
   if ((*(_BYTE*)(v10 + 4785) & 1) == 0 ||
       (result = nn_os_UnlockMutex_alt1(v10 + 4792),
        (_DWORD)(v17 = *(unsigned int*)(v16 + 8)) != 0x2000)) {
-    if (v15[2 * v17 + 1] == v16) {
+    if (v15[2LL * v17 + 1] == v16) {
       goto LABEL_58;
     }
   }
@@ -1382,7 +1383,7 @@ LABEL_26:
   if ((_DWORD)v36 == 0x2000) {
     goto LABEL_39;
   }
-  v37 = &as_g_context_slots_alt1[2 * v36];
+  v37 = &as_g_context_slots_alt1[2LL * v36];
   v38 = v37[1];
   if (v38 == v35) {
     v93 = 0;
@@ -1434,7 +1435,7 @@ LABEL_26:
   }
   v61 = *(unsigned int*)(v19 + 8);
   if ((_DWORD)v61 != 0x2000 &&
-      (v62 = &as_g_context_slots_alt1[2 * v61])[1] == v19) {
+      (v62 = &as_g_context_slots_alt1[2LL * v61])[1] == v19) {
     v91 = *v62;
     *(_DWORD*)(v35 + 64) = v61;
     *(_QWORD*)(v35 + 56) = v91;
@@ -1465,7 +1466,7 @@ LABEL_26:
     }
   }
   strcpy(v35 + 208, a4);
-  if ((v93 & 1) != 0 || (v65 = &as_g_context_slots_alt1[2 * v36])[1] == 0) {
+  if ((v93 & 1) != 0 || (v65 = &as_g_context_slots_alt1[2LL * v36])[1] == 0) {
     v66 = 0;
   }
   else if (*v65 == v92) {
@@ -1533,7 +1534,7 @@ LABEL_26:
     result = nn_os_UnlockMutex_alt1(v10 + 4792);
   }
   if ((v93 & 1) != 0 ||
-      (v86 = &as_g_context_slots_alt1[2 * v36], (v87 = v86[1]) == 0) ||
+      (v86 = &as_g_context_slots_alt1[2LL * v36], (v87 = v86[1]) == 0) ||
       *v86 != v92) {
     v67 = a8;
     *(_DWORD*)(a8 + 8) = 0x2000;
@@ -1544,7 +1545,7 @@ LABEL_26:
   v88 = *(unsigned int*)(v87 + 8);
   *(_QWORD*)a8 = 0;
   if ((_DWORD)v88 != 0x2000) {
-    v89 = &as_g_context_slots_alt1[2 * v88];
+    v89 = &as_g_context_slots_alt1[2LL * v88];
     if (v89[1] == v87) {
       v90 = *v89;
       *(_DWORD*)(a8 + 8) = v88;
@@ -1758,7 +1759,7 @@ __attribute__((swiftcall)) void Manager_62b060(PSEUDO_X8 x8_, __int64 a1,
 
   v9 = *(unsigned int*)(a3 + 8);
   if ((_DWORD)v9 != 0x2000) {
-    v13 = &as_g_context_slots_alt1[2 * v9];
+    v13 = &as_g_context_slots_alt1[2LL * v9];
     v14 = v13[1];
     if (v14 == 0) {
       goto LABEL_8;
@@ -1862,7 +1863,7 @@ LABEL_21:
   GameRoutine_62ec90(v41, a1);
   v46 = *(unsigned int*)(v41 + 8);
   if ((_DWORD)v46 != 0x2000 &&
-      (v47 = &as_g_context_slots_alt1[2 * v46])[1] == v41) {
+      (v47 = &as_g_context_slots_alt1[2LL * v46])[1] == v41) {
     v96 = *v47;
     sprintf(v103, "%s_%16zx", a2, v41);
     v99 = v96;
@@ -1956,7 +1957,7 @@ LABEL_21:
       *(_QWORD*)(as_g_script_manager + v62 +
                  8LL * *(int*)(as_g_script_manager + v63 + 4640) + 288);
   if (v14 != 0 && (_DWORD)(v66 = *(unsigned int*)(v14 + 8)) != 0x2000 &&
-      (v67 = &as_g_context_slots_alt1[2 * v66])[1] == v14) {
+      (v67 = &as_g_context_slots_alt1[2LL * v66])[1] == v14) {
     v97 = *v67;
     *(_DWORD*)(v41 + 64) = v66;
     *(_QWORD*)(v41 + 56) = v97;
@@ -1982,7 +1983,7 @@ LABEL_21:
   }
   else {
     v70 = v99;
-    v71 = &as_g_context_slots_alt1[2 * (unsigned __int64)(unsigned int)v46];
+    v71 = &as_g_context_slots_alt1[2LL * (unsigned __int64)(unsigned int)v46];
     if (v71[1] != 0) {
       if (*v71 == v99) {
         v72 = v71[1];
@@ -2054,7 +2055,8 @@ LABEL_44:
     nn_os_UnlockMutex(a1 + 4792);
   }
   if ((v98 & 1) != 0 ||
-      (v91 = &as_g_context_slots_alt1[2 * (unsigned __int64)(unsigned int)v46],
+      (v91 =
+           &as_g_context_slots_alt1[2LL * (unsigned __int64)(unsigned int)v46],
        (v92 = v91[1]) == 0) ||
       *v91 != v70) {
   LABEL_62:
@@ -2067,7 +2069,7 @@ LABEL_44:
   *(_DWORD*)(a8 + 8) = 0x2000;
   v93 = *(unsigned int*)(v92 + 8);
   if ((_DWORD)v93 != 0x2000) {
-    v94 = &as_g_context_slots_alt1[2 * v93];
+    v94 = &as_g_context_slots_alt1[2LL * v93];
     if (v94[1] == v92) {
       v95 = *v94;
       *(_DWORD*)(a8 + 8) = v93;
@@ -2163,7 +2165,7 @@ __attribute__((swiftcall)) void Manager_62b880(PSEUDO_X8 x8_, __int64 a1,
   GameRoutine_62ec90(v19, a1);
   v20 = *(unsigned int*)(v19 + 8);
   if ((_DWORD)v20 != 0x2000 &&
-      (v21 = &as_g_context_slots_alt2[2 * v20])[1] == v19) {
+      (v21 = &as_g_context_slots_alt2[2LL * v20])[1] == v19) {
     v72 = *v21;
     v74 = *(_DWORD*)(v19 + 8);
     GameRoutine_1a09bf0_alt1((__int64)v77, "%s_%16zx", a2, v19);
@@ -2262,7 +2264,7 @@ __attribute__((swiftcall)) void Manager_62b880(PSEUDO_X8 x8_, __int64 a1,
   *(_QWORD*)(v19 + 56) = *(_QWORD*)a3;
   v43 = *(unsigned int*)(a3 + 8);
   *(_DWORD*)(v19 + 64) = v43;
-  if ((_DWORD)v43 == 0x2000 || (v44 = &v36[2 * v43])[1] == 0) {
+  if ((_DWORD)v43 == 0x2000 || (v44 = &v36[2LL * v43])[1] == 0) {
     v45 = 0;
   }
   else if (*v44 == v42) {
@@ -2272,7 +2274,7 @@ __attribute__((swiftcall)) void Manager_62b880(PSEUDO_X8 x8_, __int64 a1,
     v45 = 0;
   }
   *(_QWORD*)(v19 + 72) = v45;
-  v46 = *(_QWORD*)(v36[2 * *(unsigned int*)(a3 + 8) + 1] + 40LL);
+  v46 = *(_QWORD*)(v36[2LL * *(unsigned int*)(a3 + 8) + 1] + 40LL);
   *(_QWORD*)(v19 + 32) = v46;
   if (v46 == 0) {
   LABEL_46:
@@ -2290,7 +2292,7 @@ __attribute__((swiftcall)) void Manager_62b880(PSEUDO_X8 x8_, __int64 a1,
   }
   else {
     v47 = v75;
-    v48 = &v36[2 * v74];
+    v48 = &v36[2LL * v74];
     if (v48[1] != 0) {
       if (*v48 == v75) {
         v49 = v48[1];
@@ -2364,7 +2366,7 @@ LABEL_28:
   if ((v23 & 1) != 0) {
     goto LABEL_46;
   }
-  v68 = &v36[2 * v74];
+  v68 = &v36[2LL * v74];
   v69 = v68[1];
   if (v69 == 0 || *v68 != v47) {
     goto LABEL_46;
@@ -2373,7 +2375,7 @@ LABEL_28:
   *(_DWORD*)(a9 + 8) = 0x2000;
   v70 = *(unsigned int*)(v69 + 8);
   if ((_DWORD)v70 != 0x2000) {
-    v71 = &v36[2 * v70];
+    v71 = &v36[2LL * v70];
     if (v71[1] == v69) {
       *(_DWORD*)(a9 + 8) = v70;
       *(_QWORD*)a9 = *v71;
@@ -3646,7 +3648,7 @@ __attribute__((swiftcall)) void Manager_d9ba20(PSEUDO_X8 x8_, __int64 a1,
     *(_QWORD*)a4 = v29_.v29;
     *(_DWORD*)(a4 + 8) = v12;
     if ((_DWORD)v12 == 0x2000 ||
-        (v13 = &as_g_context_slots_alt1[2 * v12], (v14 = v13[1]) == 0)) {
+        (v13 = &as_g_context_slots_alt1[2LL * v12], (v14 = v13[1]) == 0)) {
       *(_QWORD*)(a4 + 16) = 0;
     }
     else {
@@ -3663,7 +3665,7 @@ __attribute__((swiftcall)) void Manager_d9ba20(PSEUDO_X8 x8_, __int64 a1,
         v18 = (_QWORD*)*a3;
         v19 = (_QWORD*)a3[1];
         if ((_QWORD*)*a3 != v19) {
-          v20 = &as_g_context_slots_alt1[2 * v12];
+          v20 = &as_g_context_slots_alt1[2LL * v12];
           v21 = 0;
           do {
             if (v18 != nullptr) {
@@ -3881,7 +3883,7 @@ LABEL_24:
   if (v65_.v66 == 0x2000) {
     goto LABEL_34;
   }
-  v14 = &as_g_context_slots_alt1[2 * v65_.v66];
+  v14 = &as_g_context_slots_alt1[2LL * v65_.v66];
   v15 = v14[1];
   if (v15 != 0 && *v14 == v65_.v65 && *(_DWORD*)(v15 + 52) == 1) {
     v68_.v69 = v68_.v68;
