@@ -35,7 +35,7 @@ __int64
 PopupController_d7bf00_alt1(__int64 result) __asm__("PopupController_d7bf00");
 bool PopupController_d7c8b0(__int64 a1, __int64 a2);
 __int64 PopupController_d7c9e0(_QWORD* a1);
-_DWORD* PopupController_d7ca90(_DWORD* result, int a2);
+float PopupController_d7ca90(__int64 a1, int a2);
 _QWORD* PopupController_d7e0e0(_QWORD* result, __int64* a2);
 __int64
 PopupController_d7e7a0_alt1(__int64 result) __asm__("PopupController_d7e7a0");
@@ -373,8 +373,9 @@ __int64 PopupController_d7c000(__int64 result)
       v21 = *(_DWORD*)(result + 32);
       if ((v21 & 0x80000000) != 0) {
       LABEL_41:
-        result = (__int64)PopupController_d7ca90((_DWORD*)v2, 2),
-        v23 = COERCE_AS(__typeof__(v23), PSEUDO_REGISTER(float, "s0", "=w"));
+        v23 = PopupController_d7ca90(v2, 2),
+        result = COERCE_AS(__typeof__(result),
+                           PSEUDO_REGISTER(unsigned long long, "x0", "=r"));
         if (v23 >= 0x0.0p+0f) {
           if (*(_DWORD*)(v2 + 96) == 2) {
             v23 = v23 + 0x1.0000000000000p-1f;
@@ -736,9 +737,7 @@ float32x4_t* game_hub_PopupController_TryScreenRaycast(float32x4_t* result)
             (LANES128(result[14]).n128_u8[0] & 1) == 0) {
           v6 = result;
           v7 = *(_QWORD*)GameData_212dc38[0];
-          PopupController_d7ca90(result, 2),
-              v8 =
-                  COERCE_AS(__typeof__(v8), PSEUDO_REGISTER(float, "s0", "=w"));
+          v8 = PopupController_d7ca90((__int64)result, 2);
           v9 = v8;
           v10 = ((long double (*)(__int64)) *
                  (_QWORD*)(*(_QWORD*)(v7 + 16) + 40LL))(v7 + 16),
@@ -942,67 +941,106 @@ __int64 PopupController_d7c9e0(_QWORD* a1)
   return result;
 }
 
-_DWORD* PopupController_d7ca90(_DWORD* result, int a2)
+float PopupController_d7ca90(__int64 a1, int a2)
 {
-  int v2;
-  int v3;
+#pragma clang fp contract(off)
+  float result;
+  __int64 v3;
   __int64 v4;
+  int v5;
+  int v6;
+  float v7;
+  __int64 v8;
+  float v9;
+  __int64 v10;
+  float v11;
+  __int64 v12;
+  float v13;
+  __int64 v14;
   struct {
-    __int64 v5;
-    void* v6;
-  } v5_;
+    __int64 v15;
+    void* v16;
+  } v15_;
 
-  if (a2 == 2) {
-    v2 = result[52] | result[30];
-    v3 = result[57];
-    if (v3 == 1) {
-      v5_.v6 = &GameData_1ab0bce;
-      v4 = game_HashString_alt1((__int64)&GameData_1ab0bce);
-    }
-    else {
-      if (v3 != 2) {
-        goto LABEL_11;
-      }
-      v5_.v6 = &GameData_1a8df73;
-      v4 = game_HashString_alt1((__int64)&GameData_1a8df73);
-    }
-    v5_.v5 = v4;
-    if (game_GameModeData_instance_ != 0) {
-      game_GameVariableTable_Find_alt1(
-          *(_QWORD**)(game_GameModeData_instance_ + 48),
-          (unsigned __int64*)&v5_.v5);
-    }
-  LABEL_11:
-    if ((v2 & 0x801) == 0x800) {
-      v5_.v6 = &GameData_1ad3616;
-      v5_.v5 = game_HashString_alt1((__int64)&GameData_1ad3616);
+  if (a2 != 2) {
+    result = -0x1.0000000000000p+0f;
+    if (a2 == 1) {
+      v15_.v16 = &GameData_1ab0bb0;
+      v3 = game_HashString_alt1((__int64)&GameData_1ab0bb0);
+      result = 0x0.0p+0f;
+      v15_.v15 = v3;
       if (game_GameModeData_instance_ != 0) {
-        game_GameVariableTable_Find_alt1(
+        v4 = game_GameVariableTable_Find_alt1(
             *(_QWORD**)(game_GameModeData_instance_ + 48),
-            (unsigned __int64*)&v5_.v5);
+            (unsigned __int64*)&v15_.v15);
+        result = 0x0.0p+0f;
+        if (v4 != 0) {
+          return (float)*(int*)(v4 + 32);
+        }
       }
-    }
-    v5_.v6 = &GameData_1ad3634;
-    result = (_DWORD*)game_HashString_alt1((__int64)&GameData_1ad3634);
-    v5_.v5 = (__int64)result;
-    if (game_GameModeData_instance_ != 0) {
-      return (_DWORD*)game_GameVariableTable_Find_alt1(
-          *(_QWORD**)(game_GameModeData_instance_ + 48),
-          (unsigned __int64*)&v5_.v5);
     }
     return result;
   }
-  if (a2 == 1) {
-    v5_.v6 = &GameData_1ab0bb0;
-    result = (_DWORD*)game_HashString_alt1((__int64)&GameData_1ab0bb0);
-    v5_.v5 = (__int64)result;
+  v5 = *(_DWORD*)(a1 + 208) | *(_DWORD*)(a1 + 120);
+  v6 = *(_DWORD*)(a1 + 228);
+  if (v6 == 1) {
+    v15_.v16 = &GameData_1ab0bce;
+    v8 = game_HashString_alt1((__int64)&GameData_1ab0bce);
+  LABEL_10:
+    v15_.v15 = v8;
+    v9 = 0x0.0p+0f;
     if (game_GameModeData_instance_ != 0) {
-      return (_DWORD*)game_GameVariableTable_Find_alt1(
+      v10 = game_GameVariableTable_Find_alt1(
           *(_QWORD**)(game_GameModeData_instance_ + 48),
-          (unsigned __int64*)&v5_.v5);
+          (unsigned __int64*)&v15_.v15);
+      v9 = 0x0.0p+0f;
+      if (v10 != 0) {
+        v9 = (float)*(int*)(v10 + 32);
+      }
+    }
+    v7 = fmaxf(v9, 0x0.0p+0f);
+    goto LABEL_14;
+  }
+  v7 = 0x0.0p+0f;
+  if (v6 == 2) {
+    v15_.v16 = &GameData_1a8df73;
+    v8 = game_HashString_alt1((__int64)&GameData_1a8df73);
+    goto LABEL_10;
+  }
+LABEL_14:
+  if ((v5 & 0x801) == 0x800) {
+    v15_.v16 = &GameData_1ad3616;
+    v11 = 0x0.0p+0f;
+    v15_.v15 = game_HashString_alt1((__int64)&GameData_1ad3616);
+    if (game_GameModeData_instance_ != 0) {
+      v12 = game_GameVariableTable_Find_alt1(
+          *(_QWORD**)(game_GameModeData_instance_ + 48),
+          (unsigned __int64*)&v15_.v15);
+      if (v12 != 0) {
+        v11 = (float)*(int*)(v12 + 32);
+      }
+    }
+    if (v7 < v11) {
+      v7 = v11;
     }
   }
-  return result;
+  v15_.v16 = &GameData_1ad3634;
+  v13 = 0x0.0p+0f;
+  v15_.v15 = game_HashString_alt1((__int64)&GameData_1ad3634);
+  if (game_GameModeData_instance_ != 0) {
+    v14 = game_GameVariableTable_Find_alt1(
+        *(_QWORD**)(game_GameModeData_instance_ + 48),
+        (unsigned __int64*)&v15_.v15);
+    if (v14 != 0) {
+      v13 = (float)*(int*)(v14 + 32);
+    }
+  }
+  if (!(v7 < v13)) {
+    return v7;
+  }
+  else {
+    return v13;
+  }
 }
 
 __int64 PopupController_d7cc30(float32x4_t* a1)
@@ -1287,7 +1325,7 @@ __int64 PopupController_d7cc30(float32x4_t* a1)
   v92 = COERCE_AS(__typeof__(v92), PSEUDO_REGISTER(__n128, "v1", "=w")),
   v95 = COERCE_AS(__typeof__(v95), PSEUDO_REGISTER(__n128, "v1", "=w"));
   v2 = *(_QWORD*)GameData_212dc38[0];
-  PopupController_d7ca90(a1, 2),
+  PopupController_d7ca90((__int64)a1, 2),
       v113 = COERCE_AS(__typeof__(v113), PSEUDO_REGISTER(__n128, "v2", "=w")),
       v114 = COERCE_AS(__typeof__(v114), PSEUDO_REGISTER(__n128, "v3", "=w")),
       v115 = COERCE_AS(__typeof__(v115), PSEUDO_REGISTER(__n128, "v1", "=w")),

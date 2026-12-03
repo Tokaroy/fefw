@@ -40060,7 +40060,7 @@ d27960,388,verified,src/game/unnamed/b011_0.c,GameHr_d27960
 d27af0,576,verified,src/game/unplaced_10.c,game_d27af0
 d27d30,272,verified,src/game/unplaced_10.c,game_d27d30
 d27e60,500,verified,src/game/unnamed/b011_0.c,GameHr_d27e60
-d28060,500,verified,src/game/unnamed/b011_0.c,GameHr_d28060
+d28060,512,verified,src/game/unnamed/b011_0.c,GameHr_d28060
 d28260,4,verified,src/game/singleton/singletons.cpp,_ZN4game9SingletonINS_5zview5InputELb0EE10InitializeEv
 d28270,4,verified,src/game/singleton/singletons.cpp,_ZN4game9SingletonINS_5zview5InputELb0EE8FinalizeEv
 d28280,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
