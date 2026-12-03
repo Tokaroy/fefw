@@ -2980,11 +2980,11 @@ bool nerd_kalman_ExtendedKalmanFilter_ObservationUpdate_7104e0(
   else {
     v55 = __builtin_elementwise_sqrt(v50);
     v56 = 0x0.0p+0f;
-    if (v53 <= 0x0.0p+0f) {
-      v53 = -v55;
+    if (v53 > 0x0.0p+0f) {
+      v53 = v55;
     }
     else {
-      v53 = v55;
+      v53 = -v55;
     }
     v57 = v52 * v54;
     v58 = (float)(v38 * v33) + 0x0.0p+0f;
@@ -2995,11 +2995,11 @@ bool nerd_kalman_ExtendedKalmanFilter_ObservationUpdate_7104e0(
   }
   v61 = __builtin_elementwise_sqrt(v48);
   v60 = 0x0.0p+0f;
-  if (v57 <= 0x0.0p+0f) {
-    v57 = -v61;
+  if (v57 > 0x0.0p+0f) {
+    v57 = v61;
   }
   else {
-    v57 = v61;
+    v57 = -v61;
   }
 LABEL_21:
   v62 = sqrtf(v56);
@@ -3007,15 +3007,15 @@ LABEL_21:
   if (v62 == 0x0.0p+0f) {
     v64 = 0x0.0p+0f * (float)(v63 - (float)(v57 * v53));
     v65 = v64 * v64;
-    if (v60 < (float)(v64 * v64)) {
+    if (!(v60 >= (float)(v64 * v64))) {
     LABEL_23:
       v66 = sqrtf(v60);
       v67 = 0x0.0p+0f;
-      if (v64 <= 0x0.0p+0f) {
-        v64 = -v66;
+      if (v64 > 0x0.0p+0f) {
+        v64 = v66;
       }
       else {
-        v64 = v66;
+        v64 = -v66;
       }
       goto LABEL_28;
     }
@@ -3024,7 +3024,7 @@ LABEL_21:
     v64 = (float)(0x1.0000000000000p+0f / v62) *
           (float)(v63 - (float)(v57 * v53));
     v65 = v64 * v64;
-    if (v60 < (float)(v64 * v64)) {
+    if (!(v60 >= (float)(v64 * v64))) {
       goto LABEL_23;
     }
   }
@@ -3082,7 +3082,7 @@ LABEL_28:
     }
   }
   else {
-    v83 = v82 <= 0x0.0p+0f;
+    v83 = !(v82 > 0x0.0p+0f);
     v82 = __builtin_elementwise_sqrt(v78);
     if (v83) {
       v82 = -v82;
@@ -3095,7 +3095,7 @@ LABEL_28:
       goto LABEL_45;
     }
   }
-  v83 = v86 <= 0x0.0p+0f;
+  v83 = !(v86 > 0x0.0p+0f);
   v86 = __builtin_elementwise_sqrt(v79);
   v88 = 0x0.0p+0f;
   if (v83) {
@@ -3108,7 +3108,7 @@ LABEL_50:
     v91 = 0x0.0p+0f;
     v92 = 0x0.0p+0f * (float)(v90 - (float)(v86 * v82));
     v93 = v92 * v92;
-    if (v88 < (float)(v92 * v92)) {
+    if (!(v88 >= (float)(v92 * v92))) {
       goto LABEL_52;
     }
   LABEL_56:
@@ -3124,11 +3124,11 @@ LABEL_50:
   }
 LABEL_52:
   v94 = sqrtf(v88);
-  if (v92 <= 0x0.0p+0f) {
-    v92 = -v94;
+  if (v92 > 0x0.0p+0f) {
+    v92 = v94;
   }
   else {
-    v92 = v94;
+    v92 = -v94;
   }
   v95 = sqrtf(0x0.0p+0f);
 LABEL_57:
