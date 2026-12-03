@@ -41333,7 +41333,7 @@ d9f100,932,verified,src/game/hub/schedule_manager.c,ScheduleManager_d9f100
 d9f4e0,1576,verified,src/game/hub/schedule_manager.c,ScheduleManager_d9f4e0
 d9fc90,192,verified,src/game/hub/anonymous/hub_menu_item_exit_gmap.c,HubMenuItemExitGmap_d9fc90
 d9fd60,172,verified,src/game/hub/schedule_manager.c,ScheduleManager_d9fd60
-d9fe20,748,verified,src/game/hub/schedule_manager.c,game_hub_ScheduleManager_SetDateChangeEvent
+d9fe20,796,verified,src/game/hub/schedule_manager.c,game_hub_ScheduleManager_SetDateChangeEvent
 da01d0,4,verified,src/game/singleton/singletons.cpp,_ZN4game9SingletonINS_3hub15ScheduleManagerELb0EE10InitializeEv
 da01e0,4,verified,src/game/singleton/singletons.cpp,_ZN4game9SingletonINS_3hub15ScheduleManagerELb0EE8FinalizeEv
 da01f0,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()

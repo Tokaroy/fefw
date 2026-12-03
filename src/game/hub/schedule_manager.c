@@ -1179,20 +1179,24 @@ __int64 game_hub_ScheduleManager_SetDateChangeEvent(_QWORD* a1)
   __int64 v25;
   __int64 v26;
   // One record in the original frame.
-  struct __attribute__((packed, aligned(16))) {
-    __int64 v27;
-    int v28;
-  } v27_;
-  __int64 v29;
-  __int64 v30;
-  __int64 v31;
-  struct {
-    _BYTE v32[32];
-    _BYTE* v33;
-    char gap40_[8];
-    int v34;
-    char v35;
-  } v32_;
+  struct __attribute__((aligned(16))) {
+    struct __attribute__((packed)) {
+      __int64 v27;
+      int v28;
+    } v27_;
+    char gapc_[4];
+    __int64 v29;
+    __int64 v30;
+    __int64 v31;
+    char gap28_[8];
+    struct {
+      _BYTE v32[32];
+      _BYTE* v33;
+      char gap40_[8];
+      int v34;
+      char v35;
+    } v32_;
+  } rec_;
   struct {
     __int64 v36;
     int v37;
@@ -1304,18 +1308,18 @@ LABEL_31:
   LODWORD(v36_.v36) = v17;
   HIDWORD(v36_.v36) = (unsigned __int16)(v18 + 1);
   Dir_70d7a0(&v36_.v36);
-  v29 = 0;
-  v30 = 0;
-  v31 = 0;
-  v32_.v33 = nullptr;
-  v32_.v34 = 0;
-  v32_.v35 = 0;
+  rec_.v29 = 0;
+  rec_.v30 = 0;
+  rec_.v31 = 0;
+  rec_.v32_.v33 = nullptr;
+  rec_.v32_.v34 = 0;
+  rec_.v32_.v35 = 0;
   v40 = (__int64*)&v38;
-  v27_.v27 = v36_.v36;
-  v27_.v28 = v36_.v37;
+  rec_.v27_.v27 = v36_.v36;
+  rec_.v27_.v28 = v36_.v37;
   v38 = GameData_1fdefc0;
   v39 = a1;
-  GameRoutine_654050(&v38, v32_.v32);
+  GameRoutine_654050(&v38, rec_.v32_.v32);
   if (v40 == (__int64*)&v38) {
     v20 = 32;
   }
@@ -1327,9 +1331,9 @@ LABEL_31:
   }
   (*(void (**)(__int64*, __int64))(*v40 + v20))(v40, v19);
 LABEL_39:
-  v32_.v34 = 0;
+  rec_.v32_.v34 = 0;
   v21 = X8CALL_V0(__n128, ScheduleManager_d9f100_alt1((void*)((__int64*)&v38),
-                                                      a1, (__int16*)&v27_.v27));
+                                                      a1, (__int16*)&rec_.v27_.v27));
   v22 = v39;
   v23 = a1[7];
   a1[6] = v38;
@@ -1337,24 +1341,24 @@ LABEL_39:
   if (v23 != 0) {
     v21 = std___1___shared_weak_count___release_weak(v23);
   }
-  result = (__int64)v32_.v33;
-  if (v32_.v33 == v32_.v32) {
+  result = (__int64)rec_.v32_.v33;
+  if (rec_.v32_.v33 == rec_.v32_.v32) {
     v25 = 32;
     goto LABEL_45;
   }
-  if (v32_.v33 != nullptr) {
+  if (rec_.v32_.v33 != nullptr) {
     v25 = 40;
   LABEL_45:
     result =
-        (*(__int64 (**)(void*))(*(_QWORD*)v32_.v33 + v25))((void*)v32_.v33);
+        (*(__int64 (**)(void*))(*(_QWORD*)rec_.v32_.v33 + v25))((void*)rec_.v32_.v33);
   }
-  if ((v29 & 1) != 0 && v31 != 0) {
+  if ((rec_.v29 & 1) != 0 && rec_.v31 != 0) {
     v26 = 128;
     if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr + 200LL) == 0) {
       v26 = 56;
     }
     return nn_mem_StandardAllocator_Free(
-        *(_QWORD*)fw_memory_g_heap_manager_ptr + v26, v31);
+        *(_QWORD*)fw_memory_g_heap_manager_ptr + v26, rec_.v31);
   }
   return result;
 }
