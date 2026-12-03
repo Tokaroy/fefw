@@ -918,7 +918,8 @@ LABEL_64:
     while (1) {
       v100 =
           (_QWORD*)(*((_QWORD*)v4 + 7) +
-                    224LL * *(_QWORD*)&v8[8 * *(unsigned int*)(v95 + 4 * v99)]);
+                    224LL *
+                        *(_QWORD*)&v8[8LL * *(unsigned int*)(v95 + 4 * v99)]);
       v102 = (_DWORD*)v100[2];
       v101 = v100[3];
       if ((unsigned __int64)v102 >= v101) {
