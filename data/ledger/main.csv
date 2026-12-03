@@ -30545,7 +30545,7 @@ a1ca90,16,verified,src/snd/proxy_snd.cpp,_ZN3snd8ProxySnd16getDopplerFactorEv
 a1caa0,340,verified,src/snd/unplaced_17.c,snd_a1caa0
 a1cc20,8,verified,src/snd/proxy_snd.cpp,_ZN3snd8ProxySnd14isSoundEnabledEv
 a1cc40,268,verified,src/snd/proxy_snd.c,ProxySnd_Unknown52
-a1cd50,1180,disputed,src/snd/proxy_snd.c,ProxySnd_Unknown53
+a1cd50,1536,verified,src/snd/proxy_snd.c,ProxySnd_Unknown53
 a1d4e0,1124,verified,src/snd/proxy_snd.c,ProxySnd_Unknown54
 a1da00,296,verified,src/snd/proxy_snd.c,ProxySnd_Unknown55
 a1db40,224,verified,src/snd/proxy_mem_snd.c,ProxySnd_a1db40

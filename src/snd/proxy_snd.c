@@ -60,7 +60,6 @@ __int64 snd_Fade_Fade_10cc10(__int64, __int64);
 __int64 snd_Voice_finish(_BYTE*);
 __int64 snd_Voice_getBufferLabel(_QWORD);
 __int64 snd_Voice_setArchiveName(__int64, __int64);
-__int64 snd_Voice_setLabel_alt1(__int64) __asm__("snd_Voice_setLabel");
 __int64 snd_Voice_setLabel_alt3(__int64, __int64) __asm__("snd_Voice_setLabel");
 __int64 snd_data_findFadeData(_DWORD*);
 __int64 snd_fnd_WeakHandle_get_alt1(__int64) __asm__("snd_fnd_WeakHandle_get");
@@ -583,7 +582,10 @@ LABEL_52:
           if (v55 != 0) {
             v56 = v55;
             snd_Voice_setArchiveName((__int64)a2, (__int64)v51);
-            snd_Voice_setLabel_alt1((__int64)a2);
+            snd_Voice_setLabel_alt3((__int64)a2,
+                                    *(_DWORD*)(v56 + 16) == 1
+                                        ? (__int64)"V_Template_Mono"
+                                        : (__int64)"V_Template_Stereo");
             if (((*(__int64 (**)(__int64, _QWORD))(*(_QWORD*)*v52 + 264LL))(
                      *v52, *(_QWORD*)(v56 + 8)) &
                  1) == 0) {
