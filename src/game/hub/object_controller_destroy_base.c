@@ -49,7 +49,7 @@ void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
 void game_hub_ObjectControllerDestroyBase_InitializeImpl_lambda0_Invoke(
     __int64 a1, __int64* a2);
-__attribute__((swiftcall)) void game_hub_e1b4d0(PSEUDO_X8);
+__attribute__((swiftcall)) void game_hub_e1b4d0(PSEUDO_X8, __int64, int);
 __int64 game_hub_Object_EnableHitAttack_alt1(__int64 result, __int64) __asm__(
     "game_hub_Object_EnableHitAttack");
 
@@ -90,7 +90,9 @@ __int64 game_hub_ObjectControllerDestroyBase_InitializeImpl(__int64 a1)
   if (v3 != 0) {
     Object_dfd7e0((void*)(v17), *(_QWORD*)(a1 + 8), (__int64)"Loc_Eff_Gmc");
     v4 = *(_QWORD*)GameData_212dc48[0];
-    game_hub_e1b4d0((void*)(v18_.v18));
+    // e1b4d0 never reads x0, the original leaves whatever it held there.
+    game_hub_e1b4d0((void*)(v18_.v18),
+                    PSEUDO_REGISTER(unsigned long long, "x0", "=r"), 12);
     game_hub_e1c160((void*)(&v15_.v15), v4, (char*)v18_.v18, v17);
     if ((v18_.v18[0] & 1) != 0 && v18_.v19 != 0) {
       v5 = 128;

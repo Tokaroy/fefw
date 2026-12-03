@@ -94,7 +94,7 @@ void ProcHubSeqFieldKill_da4660(__int64 a1);
 char** ProcHubSeqFieldKill_da4bc0_alt1(char** result) __asm__(
     "ProcHubSeqFieldKill_da4bc0");
 __attribute__((swiftcall)) void game_eb68e0(PSEUDO_X8, int);
-__attribute__((swiftcall)) void game_hub_e1b4d0(PSEUDO_X8);
+__attribute__((swiftcall)) void game_hub_e1b4d0(PSEUDO_X8, __int64, int);
 __int64*
 GameRoutine_d5ffa0_alt1(__int64* result, __int64, __int64,
                         unsigned __int64) __asm__("GameRoutine_d5ffa0");
@@ -493,7 +493,9 @@ void ProcHubSeqFieldKill_da36a0()
           *(float*)(v6 + 548) * 0x1.0000000000000p-1f, 0x1.3333340000000p+0f));
       v12 = vaddq_f32(*(float32x4_t*)(*(_QWORD*)(v6 + 16) + 560LL),
                       COERCE_AS(float32x4_t, v4));
-      game_hub_e1b4d0((void*)(v14_.v14));
+      // e1b4d0 never reads x0, the original leaves whatever it held there.
+      game_hub_e1b4d0((void*)(v14_.v14),
+                      PSEUDO_REGISTER(unsigned long long, "x0", "=r"), 19);
       game_hub_e1bfe0((void*)(&v10_.v10), v5, (__int64)v14_.v14,
                       (__int64*)&v12);
       if ((v14_.v14[0] & 1) != 0 && v14_.v15 != 0) {

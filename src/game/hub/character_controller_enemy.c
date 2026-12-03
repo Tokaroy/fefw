@@ -154,7 +154,7 @@ _QWORD* GameRoutine_dac8c0_alt1(_QWORD* result,
                                 _QWORD*) __asm__("GameRoutine_dac8c0");
 __attribute__((swiftcall)) void
 game_10cab00_alt1(PSEUDO_X8, __int64 result, __int64) __asm__("game_10cab00");
-__attribute__((swiftcall)) void game_hub_e1b4d0(PSEUDO_X8);
+__attribute__((swiftcall)) void game_hub_e1b4d0(PSEUDO_X8, __int64, int);
 __attribute__((swiftcall)) void game_hub_e1bfe0(PSEUDO_X8, __int64, __int64,
                                                 __int64*);
 __int64 Character_cafa30_alt1(__int64, _QWORD*) __asm__("Character_cafa30");
@@ -3721,7 +3721,9 @@ game_hub_CharacterControllerEnemy_CharacterControllerEnemy_lambda1_Invoke(
                                    16LL) +
                         560LL),
         COERCE_AS(float32x4_t, GameData_1a83610));
-    game_hub_e1b4d0((void*)(v18_.v18));
+    // e1b4d0 never reads x0, the original leaves whatever it held there.
+    game_hub_e1b4d0((void*)(v18_.v18),
+                    PSEUDO_REGISTER(unsigned long long, "x0", "=r"), 15);
     game_hub_e1bfe0((void*)(&v16_.v16), v7, (__int64)v18_.v18, (__int64*)&v15);
     if ((v18_.v18[0] & 1) != 0 && v18_.v19 != 0) {
       v8 = 128;

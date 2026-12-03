@@ -211,7 +211,7 @@ __n128 GameHr_f8c4f0();
 void GameHr_f928a0(_QWORD* a1);
 void GameHr_f93280(_QWORD* a1);
 __attribute__((swiftcall)) void LocatorDispos_db1f30(PSEUDO_X8, __int64*);
-__attribute__((swiftcall)) void game_hub_e1b4d0(PSEUDO_X8);
+__attribute__((swiftcall)) void game_hub_e1b4d0(PSEUDO_X8, __int64, int);
 __attribute__((swiftcall)) void game_hub_e1bfe0(PSEUDO_X8, __int64, __int64,
                                                 __int64*);
 __attribute__((swiftcall)) void game_hub_e1c160(PSEUDO_X8, __int64, char*,
@@ -2357,16 +2357,20 @@ __int64 GameHr_fa05c0(__int64 result)
     *(_BYTE*)(result + 20) = 1;
     v2 = (__int64*)GameData_212dc48[0];
     v3 = *(_QWORD*)GameData_212dc48[0];
+    // e1b4d0 never reads x0, the original leaves whatever it held there.
+    v18 = result;
     if ((atomic_load_explicit((atomic_uchar* volatile)&GameData_21a6130,
                               memory_order_acquire) &
-         1) == 0 &&
-        __cxa_guard_acquire_alt1((__int64)&GameData_21a6130) != 0) {
-      v18 = *((_QWORD*)GameData_212c540 + 1);
-      *(_QWORD*)&GameData_21a6120 = *(_QWORD*)GameData_212c540;
-      *((_QWORD*)&GameData_21a6120 + 1) = v18;
-      __cxa_guard_release_alt1((__int64)&GameData_21a6130);
+         1) == 0) {
+      v18 = __cxa_guard_acquire((__int64)&GameData_21a6130);
+      if ((int)v18 != 0) {
+        v17 = *((_QWORD*)GameData_212c540 + 1);
+        *(_QWORD*)&GameData_21a6120 = *(_QWORD*)GameData_212c540;
+        *((_QWORD*)&GameData_21a6120 + 1) = v17;
+        v18 = __cxa_guard_release((__int64)&GameData_21a6130);
+      }
     }
-    game_hub_e1b4d0((void*)(v21_.v21));
+    game_hub_e1b4d0((void*)(v21_.v21), v18, 17);
     game_hub_e1bfe0((void*)(&v19_.v19), v3, (__int64)v21_.v21,
                     (__int64*)&GameData_21a6120);
     if ((v21_.v21[0] & 1) != 0 && v21_.v22 != 0) {
@@ -2423,7 +2427,8 @@ __int64 GameHr_fa05c0(__int64 result)
         *((_QWORD*)&GameData_21a6120 + 1) = v17;
         __cxa_guard_release_alt1((__int64)&GameData_21a6130);
       }
-      game_hub_e1b4d0((void*)(v21_.v21));
+      game_hub_e1b4d0((void*)(v21_.v21),
+                      PSEUDO_REGISTER(unsigned long long, "x0", "=r"), 16);
       game_hub_e1bfe0((void*)(&v19_.v19), v11, (__int64)v21_.v21,
                       (__int64*)&GameData_21a6120);
       if ((v21_.v21[0] & 1) != 0 && v21_.v22 != 0) {
@@ -2658,6 +2663,7 @@ void GameHr_fb5a40()
   __int64 v1;
   __int64 v2;
   __int64 v3;
+  __int64 v4;
   __int64 v5;
   __int64 v6;
   __int64 v7;
@@ -2678,7 +2684,7 @@ void GameHr_fb5a40()
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v0 + 16), 1u,
                               memory_order_relaxed);
     v3 = std___1___shared_weak_count_lock_alt1(v2);
-    std___1___shared_weak_count___release_weak_alt2(v0);
+    v4 = std___1___shared_weak_count___release_weak_alt2(v0);
     if (v3 == 0 || v1 == 0) {
       if (v3 == 0) {
         return;
@@ -2687,7 +2693,8 @@ void GameHr_fb5a40()
     else {
       v5 = *(_QWORD*)GameData_212dc48[0];
       v6 = *(_QWORD*)(*(_QWORD*)(v1 + 24) + 16LL);
-      game_hub_e1b4d0((void*)(v11_.v11));
+      // x0 still holds the release_weak result, e1b4d0 never reads it.
+      game_hub_e1b4d0((void*)(v11_.v11), v4, 0);
       game_hub_e1bfe0((void*)(&v9_.v9), v5, (__int64)v11_.v11,
                       (__int64*)(v6 + 560));
       if ((v11_.v11[0] & 1) != 0 && v11_.v12 != 0) {
@@ -3013,6 +3020,7 @@ void GameHr_fb9850()
   __int64 v1;
   __int64 v2;
   __int64 v3;
+  __int64 v4;
   __int64 v5;
   __int64 v6;
   __int64 v7;
@@ -3033,7 +3041,7 @@ void GameHr_fb9850()
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v0 + 16), 1u,
                               memory_order_relaxed);
     v3 = std___1___shared_weak_count_lock_alt1(v2);
-    std___1___shared_weak_count___release_weak_alt2(v0);
+    v4 = std___1___shared_weak_count___release_weak_alt2(v0);
     if (v3 == 0 || v1 == 0) {
       if (v3 == 0) {
         return;
@@ -3042,7 +3050,8 @@ void GameHr_fb9850()
     else {
       v5 = *(_QWORD*)GameData_212dc48[0];
       v6 = *(_QWORD*)(*(_QWORD*)(v1 + 24) + 16LL);
-      game_hub_e1b4d0((void*)(v11_.v11));
+      // x0 still holds the release_weak result, e1b4d0 never reads it.
+      game_hub_e1b4d0((void*)(v11_.v11), v4, 0);
       game_hub_e1bfe0((void*)(&v9_.v9), v5, (__int64)v11_.v11,
                       (__int64*)(v6 + 560));
       if ((v11_.v11[0] & 1) != 0 && v11_.v12 != 0) {

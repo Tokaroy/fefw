@@ -229,7 +229,7 @@ _QWORD* GameRoutine_f885d0_alt1(_QWORD* result,
 
 __attribute__((swiftcall)) void game_ffd4e0(PSEUDO_X8, const char*);
 
-__attribute__((swiftcall)) void game_hub_e1b4d0(PSEUDO_X8);
+__attribute__((swiftcall)) void game_hub_e1b4d0(PSEUDO_X8, __int64, int);
 
 __attribute__((swiftcall)) void game_hub_e1bfe0(PSEUDO_X8, __int64, __int64,
                                                 __int64*);
@@ -310,6 +310,8 @@ void CmdBtlUnit_e7da80(__int64, __int64*, float);
 void GameHr_667c80(__int64);
 
 void __cxa_guard_release(__int64);
+__int64 __cxa_guard_acquire_x0(__int64) __asm__("__cxa_guard_acquire");
+__int64 __cxa_guard_release_x0(__int64) __asm__("__cxa_guard_release");
 
 void nn_mem_StandardAllocator_Free_alt1(__int64, __int64) __asm__(
     "nn_mem_StandardAllocator_Free");
@@ -2207,16 +2209,20 @@ __int64 GameHr_f5ffc0(__int64 a1)
   v5 = *(_QWORD*)GameData_212dc48[0];
   *(_QWORD*)(v3 + 24) = 0;
   *(_QWORD*)(a1 + 8) = v3 + 24;
+  // e1b4d0 never reads x0, the original leaves whatever it held there.
+  v12 = v3 + 24;
   if ((atomic_load_explicit((atomic_uchar* volatile)&GameData_21a6130,
                             memory_order_acquire) &
-       1) == 0 &&
-      __cxa_guard_acquire((__int64)&GameData_21a6130) != 0) {
-    v13 = *((_QWORD*)GameData_212c540 + 1);
-    *(_QWORD*)&GameData_21a6120 = *(_QWORD*)GameData_212c540;
-    *((_QWORD*)&GameData_21a6120 + 1) = v13;
-    __cxa_guard_release((__int64)&GameData_21a6130);
+       1) == 0) {
+    v12 = __cxa_guard_acquire_x0((__int64)&GameData_21a6130);
+    if ((int)v12 != 0) {
+      v13 = *((_QWORD*)GameData_212c540 + 1);
+      *(_QWORD*)&GameData_21a6120 = *(_QWORD*)GameData_212c540;
+      *((_QWORD*)&GameData_21a6120 + 1) = v13;
+      v12 = __cxa_guard_release_x0((__int64)&GameData_21a6130);
+    }
   }
-  game_hub_e1b4d0((void*)(v16_.v16));
+  game_hub_e1b4d0((void*)(v16_.v16), v12, 14);
   game_hub_e1bfe0((void*)(&v14_.v14), v5, (__int64)v16_.v16,
                   (__int64*)&GameData_21a6120);
   if ((v16_.v16[0] & 1) != 0 && v16_.v17 != 0) {
@@ -3204,6 +3210,7 @@ void GameHr_f8ac20()
   __int64 v1;
   __int64 v2;
   __int64 v3;
+  __int64 v4;
   __int64 v5;
   __int64 v6;
   __int64 v7;
@@ -3224,7 +3231,7 @@ void GameHr_f8ac20()
     atomic_fetch_add_explicit((atomic_ullong* volatile)(v0 + 16), 1u,
                               memory_order_relaxed);
     v3 = std___1___shared_weak_count_lock(v2);
-    std___1___shared_weak_count___release_weak(v0);
+    v4 = std___1___shared_weak_count___release_weak(v0);
     if (v3 == 0 || v1 == 0) {
       if (v3 == 0) {
         return;
@@ -3235,7 +3242,8 @@ void GameHr_f8ac20()
       v8 = vaddq_f32(
           *(float32x4_t*)(*(_QWORD*)(*(_QWORD*)(v1 + 24) + 16LL) + 560LL),
           COERCE_AS(float32x4_t, GameData_1a831c0));
-      game_hub_e1b4d0((void*)(v11_.v11));
+      // x0 still holds the release_weak result, e1b4d0 never reads it.
+      game_hub_e1b4d0((void*)(v11_.v11), v4, 5);
       game_hub_e1bfe0((void*)(&v9_.v9), v5, (__int64)v11_.v11, (__int64*)&v8);
       if ((v11_.v11[0] & 1) != 0 && v11_.v12 != 0) {
         v6 = 128;

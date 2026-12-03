@@ -815,7 +815,7 @@ __attribute__((swiftcall)) void
 game_hub_LocatorDispos_CreateExternalDataImpl_alt1(
     PSEUDO_X8, __int64, const char*, unsigned __int64, __int64**, __int64,
     __int64) __asm__("game_hub_LocatorDispos_CreateExternalDataImpl");
-__attribute__((swiftcall)) void game_hub_e1b4d0(PSEUDO_X8);
+__attribute__((swiftcall)) void game_hub_e1b4d0(PSEUDO_X8, __int64, int);
 __attribute__((swiftcall)) void
 game_hub_e1bfe0_alt1(PSEUDO_X8, __int64, __int64,
                      __int64*) __asm__("game_hub_e1bfe0");
@@ -10822,7 +10822,9 @@ float32x4_t* game_hub_fb6600(float32x4_t* result, unsigned __int32 a2,
                       v42, v30);
       LANES128(v43).n128_u32[3] = 0;
       v70 = vaddq_f32(*a3, v43);
-      game_hub_e1b4d0((void*)(&v72_.v72));
+      // e1b4d0 never reads x0, the original leaves whatever it held there.
+      game_hub_e1b4d0((void*)(&v72_.v72),
+                      PSEUDO_REGISTER(unsigned long long, "x0", "=r"), a2);
       game_hub_e1bfe0_alt1((void*)(&v68_.v68), v29, (__int64)&v72_.v72,
                            (__int64*)&v70);
       if ((LANES128(v72_.v72).n128_u8[0] & 1) != 0 && v72_.v73 != 0) {

@@ -1550,7 +1550,7 @@ __int64 GameHr_ed8240(__int64* a1, int a2);
 _QWORD* GameRoutine_64df20_alt1(_QWORD*, __int64,
                                 unsigned __int64) __asm__("GameRoutine_64df20");
 _QWORD* Manager_66cc20(__int64*, _QWORD*);
-__attribute__((swiftcall)) void game_hub_e1b4d0(PSEUDO_X8);
+__attribute__((swiftcall)) void game_hub_e1b4d0(PSEUDO_X8, __int64, int);
 __attribute__((swiftcall)) void game_hub_e1bfe0(PSEUDO_X8, __int64, __int64,
                                                 __int64*);
 __int64 CmdBtlDispos_f35040(__int64 result);
@@ -8089,6 +8089,7 @@ void GameHr_f2bbf0()
   __int64 v1;
   __int64 v2;
   __int64 v3;
+  __int64 v4;
   __int64 v5;
   __int64 v6;
   __int64 v7;
@@ -8118,11 +8119,12 @@ void GameHr_f2bbf0()
     else {
       LOBYTE(v11_.v11[0]) = 4;
       strcpy((char*)v11_.v11 + 1, "Ex");
-      LocatorDispos_db2560(*(_QWORD*)GameData_212dbb8[0] + 64LL,
-                           (unsigned __int8*)v11_.v11);
+      v4 = LocatorDispos_db2560(*(_QWORD*)GameData_212dbb8[0] + 64LL,
+                                (unsigned __int8*)v11_.v11);
       v5 = *(_QWORD*)GameData_212dc48[0];
       v6 = *(_QWORD*)(*(_QWORD*)(v1 + 24) + 16LL);
-      game_hub_e1b4d0((void*)(v11_.v11));
+      // x0 still holds the db2560 result, e1b4d0 never reads it.
+      game_hub_e1b4d0((void*)(v11_.v11), v4, (v4 & 1) != 0 ? 4 : 2);
       game_hub_e1bfe0((void*)(&v9_.v9), v5, (__int64)v11_.v11,
                       (__int64*)(v6 + 560));
       if ((v11_.v11[0] & 1) != 0 && v11_.v12 != 0) {

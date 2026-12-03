@@ -9,7 +9,7 @@ __attribute__((swiftcall)) void GameRoutine_d9b060(PSEUDO_X8, _QWORD*,
 __attribute__((swiftcall)) void Manager_d9b420(PSEUDO_X8, _QWORD*,
                                                unsigned __int8*);
 __attribute__((swiftcall)) void game_hub_d99f80(PSEUDO_X8, __int64);
-__attribute__((swiftcall)) void game_hub_fb48a0(PSEUDO_X8, _QWORD, _QWORD);
+__attribute__((swiftcall)) void game_hub_fb48a0(PSEUDO_X8, __int64, void*);
 __int64 HubCharacterNatives_cabfc0(__int64 result, char);
 __int64 as_627e70(__int64, __int64, char, __int64, char);
 __int64 fw_memory_HeapManager_Allocate(__int64, __int64, __int64, unsigned int);
@@ -50,7 +50,6 @@ __int64 game_hub_e1dce0();
 __int64 game_hub_f8ad80_alt1(__int64 result);
 bool llvm_libcxx_21_libcxx_include___memory_d2d4e0_alt1(__int64);
 void game_zview_d12d30_alt1(__int64, int32x2_t*, char);
-float game_hub_fb48a0_alt1();
 void game_hub_f8ad80(__int64 a1);
 
 void game_hub_d99d20(__int64 a1)
@@ -818,6 +817,8 @@ void game_hub_f8ad80(__int64 a1)
 {
   int v2;
   int v3;
+  __int64 v4;
+  __int64 v9;
   __int64 v5;
   float32x4_t* v6;
   __int64 v7;
@@ -857,7 +858,10 @@ void game_hub_f8ad80(__int64 a1)
   __int128 v42;
   struct {
     float32x4_t v43;
-    char gap16_[16];
+    int v47;
+    int v48;
+    int v49;
+    char v50;
     int32x2_t v44;
     void* v45;
     float v46;
@@ -867,18 +871,37 @@ void game_hub_f8ad80(__int64 a1)
     if ((*(_BYTE*)(GameData_2212268 + 24) & 1) == 0) {
       GameRoutine_8123d0();
     }
+    v4 = *(_QWORD*)GameData_212dc50[0];
     v2 = *(unsigned __int8*)(GameData_2212268 + 12);
     v3 = *(_DWORD*)(GameData_2212268 + 16);
-    if (v2 != 9 & v3 != 3 && v3 == 2) {
-      f_.v45 = &GameData_1a95d15;
-      LANES64(f_.v44).n64_u64[0] = game_HashString((__int64)&GameData_1a95d15);
-      if (game_GameModeData_instance_ != 0) {
-        game_GameVariableTable_Find(
-            *(_QWORD**)(game_GameModeData_instance_ + 48),
-            LANES64(f_.v44).n64_u64);
+    f_.v48 = v3;
+    f_.v50 = 0;
+    if (v2 == 9 || v3 == 3) {
+      f_.v47 = 9;
+      f_.v49 = 9;
+    }
+    else {
+      f_.v47 = v2;
+      if (v3 == 2) {
+        f_.v45 = &GameData_1a95d15;
+        LANES64(f_.v44).n64_u64[0] =
+            game_HashString((__int64)&GameData_1a95d15);
+        f_.v49 = 8;
+        if (game_GameModeData_instance_ != 0) {
+          v9 = game_GameVariableTable_Find(
+              *(_QWORD**)(game_GameModeData_instance_ + 48),
+              LANES64(f_.v44).n64_u64);
+          if (v9 != 0 && *(int*)(v9 + 32) > 0) {
+            f_.v50 = 1;
+          }
+        }
+      }
+      else {
+        f_.v49 = v2 >= 2 && v2 <= 8 ? v2 - 1 : 0;
       }
     }
-    game_hub_fb48a0_alt1();
+    // The key is the mode and its kind, x0 is passed along unused.
+    game_hub_fb48a0((void*)&f_.v44, v4, &f_.v47);
     v5 = *(_QWORD*)(GameData_21ec7c0 + 80);
     if (v5 == 0) {
       goto LABEL_54;

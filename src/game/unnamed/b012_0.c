@@ -404,7 +404,7 @@ __int64 GameHr_e0a200(__int64 result, unsigned __int64* a2, __int64 a3,
 _QWORD* GameRoutine_64df20_alt1(_QWORD*, __int64,
                                 unsigned __int64) __asm__("GameRoutine_64df20");
 __attribute__((swiftcall)) void game_e5d930(PSEUDO_X8, float);
-__attribute__((swiftcall)) void game_hub_e1b4d0(PSEUDO_X8);
+__attribute__((swiftcall)) void game_hub_e1b4d0(PSEUDO_X8, __int64, int);
 __int64* SpineModel_64dde0(__int64*, __int64, unsigned __int64);
 __int64 CharacterSituation_f98540(__int64, __int64);
 __int64 CombatLegionGroup_e58ae0(__int64, __int64, unsigned __int64);
@@ -6112,7 +6112,9 @@ void GameHr_e1b220()
   v3 = nullptr;
   v4 = (__int64*)fw_memory_g_heap_manager_ptr;
   do {
-    game_hub_e1b4d0((void*)(&v24_.v24));
+    // e1b4d0 never reads x0, the original leaves whatever it held there.
+    game_hub_e1b4d0((void*)(&v24_.v24),
+                    PSEUDO_REGISTER(unsigned long long, "x0", "=r"), v0);
     if ((unsigned __int64)v3 < v2) {
       v5 = v24_.v25;
       v6 = v3;

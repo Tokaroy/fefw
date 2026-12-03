@@ -14,7 +14,7 @@ __attribute__((swiftcall)) void collision_670c60(PSEUDO_X8, float32x4_t* result,
 __attribute__((swiftcall)) void game_108d920(PSEUDO_X8, _QWORD*, __int64,
                                              const char*, float);
 __attribute__((swiftcall)) void game_zview_d234c0(PSEUDO_X8, __int64 result);
-__attribute__((swiftcall)) void game_zview_d95c70(PSEUDO_X8);
+__attribute__((swiftcall)) void game_zview_d95c70(PSEUDO_X8, __int64, __int64);
 __attribute__((swiftcall)) void game_zview_d95da0(PSEUDO_X8, _QWORD, _QWORD,
                                                   _QWORD);
 __int64* fw_containers_BalanceAfterInsert(__int64* result, __int64*);
@@ -1390,7 +1390,7 @@ bool game_zview_d95b30(__int64 a1, __int64 a2, __int64 a3)
     int v21;
   } v20_;
 
-  v6 = X8CALL_X0(void*, game_zview_d95c70((void*)(&v18_.v18)));
+  v6 = X8CALL_X0(void*, game_zview_d95c70((void*)(&v18_.v18), a1, a2));
   game_zview_d95da0((void*)(v16_.v16), v6, a2, a3);
   v7 = snd_g_fileIndex;
   if ((v16_.v16[0] & 1) != 0) {

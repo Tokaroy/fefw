@@ -99,7 +99,7 @@ __int64 std___1___shared_weak_count_lock_alt1(__int64) __asm__(
     "std___1___shared_weak_count_lock");
 extern _DWORD GameData_1b95a60_alt1[3] __asm__("GameData_1b95a60");
 __attribute__((swiftcall)) void
-    game_cmdbtl_ed9ba0_alt1(PSEUDO_X8, _QWORD,
+    game_cmdbtl_ed9ba0_alt1(PSEUDO_X8, _QWORD, _QWORD,
                             _QWORD) __asm__("game_cmdbtl_ed9ba0");
 void GameRoutine_d28880_alt1(__int64*, __int64*) __asm__("GameRoutine_d28880");
 void game_cmdbtl_MindBtlInfo_CalcCmdBtlInfo_lambda0_Invoke(__int64 a1,
@@ -112,39 +112,43 @@ __int64 MindBtlInfo_Destructor(_QWORD* a1)
   __int64 v4;
   __int64 v5;
   __int64 v6;
-  _QWORD v8[4];
-  _QWORD* v9;
-  _QWORD v10[4];
-  _QWORD* v11;
+  struct {
+    _QWORD v8[4];
+    _QWORD* v9;
+  } v8_;
+  struct {
+    _QWORD v10[4];
+    _QWORD* v11;
+  } v10_;
 
   *a1 = game_cmdbtl_MindBtlInfo_vtable;
   v2 = GameData_212ea58;
-  v10[0] = GameData_1fef388;
-  v11 = v10;
-  CmdbtlPartyNatives_e9a800(*GameData_212ea58, v10);
-  if (v11 == v10) {
+  v10_.v10[0] = GameData_1fef388;
+  v10_.v11 = v10_.v10;
+  CmdbtlPartyNatives_e9a800(*GameData_212ea58, v10_.v10);
+  if (v10_.v11 == v10_.v10) {
     v3 = 32;
   }
   else {
-    if (v11 == nullptr) {
+    if (v10_.v11 == nullptr) {
       goto LABEL_6;
     }
     v3 = 40;
   }
-  (*(void (**)(__int64))(*v11 + v3))((__int64)v11);
+  (*(void (**)(__int64))(*v10_.v11 + v3))((__int64)v10_.v11);
 LABEL_6:
   v4 = *v2;
-  v8[0] = GameData_1fef408;
-  v9 = v8;
-  CmdbtlPartyNatives_e9a800(v4, v8);
-  if (v9 == v8) {
+  v8_.v8[0] = GameData_1fef408;
+  v8_.v9 = v8_.v8;
+  CmdbtlPartyNatives_e9a800(v4, v8_.v8);
+  if (v8_.v9 == v8_.v8) {
     v5 = 32;
     goto LABEL_10;
   }
-  if (v9 != nullptr) {
+  if (v8_.v9 != nullptr) {
     v5 = 40;
   LABEL_10:
-    (*(void (**)(__int64))(*v9 + v5))((__int64)v9);
+    (*(void (**)(__int64))(*v8_.v9 + v5))((__int64)v8_.v9);
   }
   v6 = a1[12];
   if (v6 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v6 + 8),
@@ -203,39 +207,43 @@ __int64 MindBtlInfo_edb660(__int64 a1)
   __int64 result;
   __int64 v6;
   _QWORD* v7;
-  _QWORD v8[4];
-  _QWORD* v9;
-  _QWORD v10[4];
-  _QWORD* v11;
+  struct {
+    _QWORD v8[4];
+    _QWORD* v9;
+  } v8_;
+  struct {
+    _QWORD v10[4];
+    _QWORD* v11;
+  } v10_;
 
   v2 = GameData_212ea58;
-  v10[0] = GameData_1fef388;
-  v11 = v10;
-  CmdbtlPartyNatives_e9a800(*GameData_212ea58, v10);
-  if (v11 == v10) {
+  v10_.v10[0] = GameData_1fef388;
+  v10_.v11 = v10_.v10;
+  CmdbtlPartyNatives_e9a800(*GameData_212ea58, v10_.v10);
+  if (v10_.v11 == v10_.v10) {
     v3 = 32;
   }
   else {
-    if (v11 == nullptr) {
+    if (v10_.v11 == nullptr) {
       goto LABEL_6;
     }
     v3 = 40;
   }
-  (*(void (**)(__int64))(*v11 + v3))((__int64)v11);
+  (*(void (**)(__int64))(*v10_.v11 + v3))((__int64)v10_.v11);
 LABEL_6:
   v4 = *v2;
-  v8[0] = GameData_1fef408;
-  v9 = v8;
-  CmdbtlPartyNatives_e9a800(v4, v8);
-  result = (__int64)v9;
-  if (v9 == v8) {
+  v8_.v8[0] = GameData_1fef408;
+  v8_.v9 = v8_.v8;
+  CmdbtlPartyNatives_e9a800(v4, v8_.v8);
+  result = (__int64)v8_.v9;
+  if (v8_.v9 == v8_.v8) {
     v6 = 32;
     goto LABEL_10;
   }
-  if (v9 != nullptr) {
+  if (v8_.v9 != nullptr) {
     v6 = 40;
   LABEL_10:
-    result = (*(__int64 (**)(__int64))(*v9 + v6))((__int64)v9);
+    result = (*(__int64 (**)(__int64))(*v8_.v9 + v6))((__int64)v8_.v9);
   }
   v7 = *(_QWORD**)(a1 + 88);
   v7[3] = v7[2];
@@ -1526,7 +1534,8 @@ void game_cmdbtl_MindBtlInfo_CalcCmdBtlInfo_lambda0_Invoke(__int64 a1,
       LABEL_34:
         if ((*(_BYTE*)(v3 + 186) & 1) != 0) {
           game_cmdbtl_ed9ba0_alt1((void*)(v23), v5,
-                                  *(_QWORD*)(*(_QWORD*)(v3 + 16) + 232LL));
+                                  *(_QWORD*)(*(_QWORD*)(v3 + 16) + 232LL),
+                                  *(_QWORD*)(v3 + 16));
           GameRoutine_d28880_alt1(*(__int64**)(a1 + 8), v23);
         }
         goto LABEL_36;

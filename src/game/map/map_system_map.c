@@ -13,7 +13,8 @@ __attribute__((swiftcall)) void MapSystemMap_1a01880(PSEUDO_X8 x8_,
                                                      unsigned __int8 a1,
                                                      char a2, int a3, int a4);
 __int64 GameRoutine_60a020(__int64, const char*);
-__int64 game_map_1a01550(_QWORD, _QWORD, _QWORD, _QWORD);
+__attribute__((swiftcall)) void game_map_1a01550(PSEUDO_X8, __int64, __int64,
+                                                 char, char);
 __attribute__((swiftcall)) void MapSystemMap_Unknown9(PSEUDO_X8 x8_,
                                                       __int64 result,
                                                       __int64 a2, int a3,
@@ -256,7 +257,7 @@ MapSystemMap_Unknown9(PSEUDO_X8 x8_, __int64 result, __int64 a2, int a3, int a4)
         v22 = true;
       }
     }
-    if (((result = game_map_1a01550(v10, a2, v19 & 1, v22),
+    if (((game_map_1a01550((void*)a5, v10, a2, v19 & 1, v22),
           v23 = *(_QWORD*)(v6 + 16), v24 = v23 + 2 * v11,
           v25 = *(_QWORD*)(v23 + 8), (v26 = *(__int16*)(v24 + 4200)) < 0) ||
          v25 == 0) &&
