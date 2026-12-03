@@ -2547,10 +2547,61 @@ void asCContext::ExecuteNext()
 			m_regs.stackPointer      = l_sp;
 			m_regs.stackFramePointer = l_fp;
 
-			l_sp += CallSystemFunction(i, this);
+			if( unknown_240 == 0 )
+			{
+				l_sp += CallSystemFunction(i, this);
 
-			// Update the program position after the call so that line number is correct
-			l_bc += 2;
+				// Update the program position after the call so that line number is correct
+				l_bc += 2;
+			}
+			else
+			{
+				// The game's pending call hook. The call reports in unknown_238
+				// whether it stays pending, 0, finished, 1, suspends after
+				// finishing, 2, or aborts the script, 3.
+				SetUnknown238(1);
+				l_sp += CallSystemFunction(i, this);
+				int state = GetUnknown238();
+				if( state == 0 )
+				{
+					// Keep the program pointer on the CALLSYS, Abort reads its id.
+					l_bc = m_regs.programPointer;
+					l_sp = m_regs.stackPointer;
+					l_fp = m_regs.stackFramePointer;
+					Suspend();
+					SetUnknown248(false);
+				}
+				else if( state == 1 )
+				{
+					l_bc += 2;
+					SetUnknown248(true);
+					if( m_lineCallback )
+					{
+						m_regs.programPointer    = l_bc;
+						m_regs.stackPointer      = l_sp;
+						m_regs.stackFramePointer = l_fp;
+
+						CallLineCallback();
+					}
+				}
+				else if( state == 2 )
+				{
+					l_bc += 2;
+					Suspend();
+					SetUnknown248(true);
+				}
+				else if( state == 3 )
+				{
+					m_regs.programPointer    = l_bc + 2;
+					m_regs.stackPointer      = l_sp;
+					m_regs.stackFramePointer = l_fp;
+
+					m_status = asEXECUTION_SUSPENDED;
+					Suspend();
+					Abort();
+					return;
+				}
+			}
 
 			if( m_regs.doProcessSuspend )
 			{
