@@ -1,6 +1,7 @@
 #include "decomp/pseudo_helpers.h"
 
 #pragma GCC visibility push(hidden)
+void GameRoutine_660f80_alt1(__int64*) __asm__("GameRoutine_660f80");
 
 extern __int128 GameData_1a82b30;
 extern __int128 GameData_1a833f0;
@@ -9726,140 +9727,166 @@ __int64 GameHr_65fbc0(_QWORD* a1, unsigned int* a2, unsigned int a3)
   return a3;
 }
 
-_QWORD* GameHr_65fe00(_QWORD* result, unsigned int* a2)
+float GameHr_65fe00(_QWORD* a1, unsigned int* a2)
 {
-  _QWORD* v2;
-  unsigned __int64 v3;
-  bool v4;
-  unsigned __int64 v5;
+#pragma clang fp contract(off)
+  float result;
+  _QWORD* v3;
+  unsigned __int64 v4;
+  bool v5;
   unsigned __int64 v6;
-  __int64 v7;
-  __int64** v8;
-  __int64* v9;
-  unsigned __int64 v10;
-  __int64 v11;
+  unsigned __int64 v7;
+  __int64 v8;
+  __int64** v9;
+  __int64* v10;
+  unsigned __int64 v11;
   __int64 v12;
   __int64 v13;
-  int v14;
+  __int64 v14;
   __int64 v15;
-  unsigned __int64 v16;
-  _QWORD* v17;
-  __int64 v18;
+  __int64 v16;
+  unsigned __int64 v17;
+  _QWORD* v18;
   __int64 v19;
   __int64 v20;
-  unsigned __int64 v21;
+  __int64 v21;
   __int64 v22;
-  __int64 v23;
-  __int64 v24;
-  _QWORD* v25;
-  __int64 v26;
+  unsigned __int64 v23;
+  int v24;
+  int v25;
+  int v26;
+  __int64 v27;
+  __int64 v28;
+  __int64 v29;
+  _QWORD* v30;
+  float v31;
+  __int64 v32;
 
-  v2 = (_QWORD*)result[15];
-  v3 = v2[1];
-  v4 = v3 == 0 || v2[3] == 0;
-  if (!v4) {
-    v5 = *a2;
-    v6 = v3 - 1;
-    if ((v3 & (v3 - 1)) != 0) {
-      v7 = *a2;
-      if (v3 <= v5) {
-        v7 = (unsigned int)v5 % (unsigned int)v3;
+  result = COERCE_AS(__typeof__(result), PSEUDO_REGISTER(float, "s0", "=w"));
+  v3 = (_QWORD*)a1[15];
+  v4 = v3[1];
+  v5 = v4 == 0 | v3[3] == 0;
+  if (!v5) {
+    v6 = *a2;
+    v7 = v4 - 1;
+    if ((v4 & (v4 - 1)) != 0) {
+      v8 = *a2;
+      if (v4 <= v6) {
+        v8 = (unsigned int)v6 % (unsigned int)v4;
       }
     }
     else {
-      v7 = ((_DWORD)v3 - 1) & (unsigned int)v5;
+      v8 = ((int)v4 - 1) & (unsigned int)v6;
     }
-    v8 = *(__int64***)(*v2 + 8 * v7);
-    if (v8 != nullptr) {
-      v9 = *v8;
-      if (v9 != nullptr) {
-        if ((v3 & v6) == 0) {
+    v9 = *(__int64***)(*v3 + 8 * v8);
+    if (v9 != nullptr) {
+      v10 = *v9;
+      if (v10 != nullptr) {
+        if ((v4 & v7) == 0) {
           while (1) {
-            v11 = v9[1];
-            if (v11 == v5) {
-              if (*((_DWORD*)v9 + 4) == (_DWORD)v5) {
+            v12 = v10[1];
+            if (v12 == v6) {
+              if (*((_DWORD*)v10 + 4) == (_DWORD)v6) {
                 goto LABEL_25;
               }
             }
-            else if ((v11 & v6) != v7) {
+            else if ((v12 & v7) != v8) {
               return result;
             }
-            v9 = (__int64*)*v9;
-            if (v9 == nullptr) {
+            v10 = (__int64*)*v10;
+            if (v10 == nullptr) {
               return result;
             }
           }
         }
         do {
-          v10 = v9[1];
-          if (v10 == v5) {
-            if (*((_DWORD*)v9 + 4) == (_DWORD)v5) {
+          v11 = v10[1];
+          if (v11 == v6) {
+            if (*((_DWORD*)v10 + 4) == (_DWORD)v6) {
             LABEL_25:
-              v12 = result[4];
-              v13 = result[5];
-              v14 = *((_DWORD*)v9 + 5);
-              v15 = ((v13 - v12) << 7) - 1;
-              if (v13 == v12) {
-                v15 = 0;
+              v13 = a1[4];
+              v14 = a1[5];
+              v15 = *((int*)v10 + 5);
+              v16 = ((v14 - v13) << 7) - 1;
+              if (v14 == v13) {
+                v16 = 0;
               }
-              v16 = result[8] + result[7];
-              if (v15 == v16) {
-                v17 = result;
-                GameRoutine_660f80(result + 3);
-                v12 = v17[4];
-                result = v17;
-                v16 = v17[8] + v17[7];
+              v17 = a1[8] + a1[7];
+              if (v16 == v17) {
+                v18 = a1;
+                GameRoutine_660f80_alt1(a1 + 3),
+                    result = COERCE_AS(__typeof__(result),
+                                       PSEUDO_REGISTER(float, "s0", "=w"));
+                v13 = v18[4];
+                a1 = v18;
+                v17 = v18[8] + v18[7];
               }
-              *(_DWORD*)(*(_QWORD*)(v12 + 8 * (v16 >> 10)) +
-                         4 * (v16 & 0x3FF)) = *((_DWORD*)result + 5);
-              v18 = result[8];
-              v20 = result[4];
-              v19 = result[5];
-              v21 = result[7] + v18;
-              result[8] = v18 + 1;
-              *((_DWORD*)result + 5) = v14 + 1;
-              *((_DWORD*)result + 5) = v14 + 2;
-              *((_DWORD*)result + 5) = v14 + 3;
-              *((_DWORD*)result + 5) = v14 + 4;
-              v4 = v19 == v20;
-              v22 = ((v19 - v20) << 7) - 1;
-              LODWORD(v20) = *(_DWORD*)(*(_QWORD*)(v20 + 8 * (v21 >> 10)) +
-                                        4 * (v21 & 0x3FF));
-              result[8] = v18;
-              *((_DWORD*)result + 5) = v20;
-              if (v4) {
-                v23 = 0;
+              *(_DWORD*)(*(_QWORD*)(v13 + 8 * (v17 >> 10)) +
+                         4 * (v17 & 0x3FF)) = *((_DWORD*)a1 + 5);
+              v19 = a1[8];
+              v20 = a1[1];
+              v22 = a1[4];
+              v21 = a1[5];
+              v23 = a1[7] + v19;
+              a1[8] = v19 + 1;
+              *((_DWORD*)a1 + 5) = v15 + 1;
+              v24 = *(unsigned __int8*)(v20 + v15);
+              *((_DWORD*)a1 + 5) = v15 + 2;
+              v25 = v24 | (*(unsigned __int8*)(v20 + v15 + 1) << 8);
+              *((_DWORD*)a1 + 5) = v15 + 3;
+              v26 = *(unsigned __int8*)(v20 + v15 + 2);
+              *((_DWORD*)a1 + 5) = v15 + 4;
+              v5 = v21 == v22;
+              {
+                __typeof__(result) z_ = (__typeof__(result)){0};
+                LODWORD(z_) = v25 | (v26 << 16) |
+                              (*(unsigned __int8*)(v20 + v15 + 3) << 24);
+                result = z_;
+              }
+              v27 = ((v21 - v22) << 7) - 1;
+              LODWORD(v22) = *(_DWORD*)(*(_QWORD*)(v22 + 8 * (v23 >> 10)) +
+                                        4 * (v23 & 0x3FF));
+              a1[8] = v19;
+              *((_DWORD*)a1 + 5) = v22;
+              if (v5) {
+                v28 = 0;
               }
               else {
-                v23 = v22;
+                v28 = v27;
               }
-              if (v23 - v21 >= 0x800) {
-                v24 = *(_QWORD*)(v19 - 8);
-                if (v24 != 0) {
-                  v25 = result;
-                  v26 = 128;
-                  if (*(_QWORD*)(*(_QWORD*)GameData_212bf68 + 200LL) == 0) {
-                    v26 = 56;
+              if (v28 - v23 >= 0x800) {
+                v29 = *(_QWORD*)(v21 - 8);
+                if (v29 != 0) {
+                  v30 = a1;
+                  v31 = result;
+                  v32 = 128;
+                  if (*(_QWORD*)(*(_QWORD*)fw_memory_g_heap_manager_ptr +
+                                 200LL) == 0) {
+                    v32 = 56;
                   }
-                  GameRoutine_1a0a4e0(*(_QWORD*)GameData_212bf68 + v26, v24);
-                  v19 = v25[5];
-                  result = v25;
+                  nn_mem_StandardAllocator_Free(
+                      *(_QWORD*)fw_memory_g_heap_manager_ptr + v32, v29),
+                      result = COERCE_AS(__typeof__(result),
+                                         PSEUDO_REGISTER(float, "s0", "=w"));
+                  v21 = v30[5];
+                  result = v31;
+                  a1 = v30;
                 }
-                result[5] = v19 - 8;
+                a1[5] = v21 - 8;
               }
               return result;
             }
           }
           else {
-            if (v10 >= v3) {
-              v10 %= v3;
+            if (v11 >= v4) {
+              v11 %= v4;
             }
-            if (v10 != v7) {
+            if (v11 != v8) {
               return result;
             }
           }
-          v9 = (__int64*)*v9;
-        } while (v9 != nullptr);
+          v10 = (__int64*)*v10;
+        } while (v10 != nullptr);
       }
     }
   }
