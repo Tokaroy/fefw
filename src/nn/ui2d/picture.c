@@ -1087,4 +1087,10 @@ __int64 Picture_5b2440(__int64 a1)
   return v2 + v3;
 }
 
+// Sets the byte a2 of the four byte rows at +0xe0.
+void Picture_Unknown9(__int64 a1, int a2, char a3)
+{
+  *(_BYTE*)(a1 + 4LL * (a2 / 4) + a2 % 4 + 224) = a3;
+}
+
 #pragma GCC visibility pop

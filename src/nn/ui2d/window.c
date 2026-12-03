@@ -2448,4 +2448,10 @@ LABEL_34:
   return result;
 }
 
+// Sets one byte of the four vertex colours, picked by colour then channel.
+void Window_Unknown9(__int64 a1, int a2, char a3)
+{
+  *(_BYTE*)(a1 + 4LL * (a2 / 4) + a2 % 4 + 232) = a3;
+}
+
 #pragma GCC visibility pop

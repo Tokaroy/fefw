@@ -1,9 +1,10 @@
 #include "decomp/pseudo_helpers.h"
 
 #pragma GCC visibility push(hidden)
+extern __int64 GameData_2265ee0;
+void __attribute__((noreturn)) GameRoutine_60a1d0();
+__int64 GameRoutine_651b90(__int64, __int64, __int64, unsigned int);
 
-__attribute__((swiftcall)) void GameRoutine_17d75e0(PSEUDO_X8, unsigned int,
-                                                    signed int, char);
 __int64* GameRoutine_a542c0(_QWORD*, const char**);
 __int64 GameRoutine_1a0b950(__int64, __int64, unsigned __int64);
 __int64 GameRoutine_1a0ba50(__int64, int, unsigned __int64);
@@ -18,6 +19,8 @@ extern char* msg_MessageManager_empty_text_;
 unsigned __int64 GameRoutine_1a09c70(const char*);
 void __attribute__((noreturn)) String_60a1d0();
 __attribute__((swiftcall)) void task_17d73a0(PSEUDO_X8 x8_, int a1);
+__attribute__((swiftcall)) void task_17d75e0(PSEUDO_X8 x8_, unsigned int a1,
+                                             signed int a2, char a3);
 __attribute__((swiftcall)) void task_17d7840(PSEUDO_X8 x8_, signed int a1,
                                              int a2, unsigned __int8* a3);
 __attribute__((swiftcall)) void task_17d8560(PSEUDO_X8, int, __int64, _QWORD*);
@@ -1969,8 +1972,7 @@ __attribute__((swiftcall)) void task_17d7840(PSEUDO_X8 x8_, signed int a1,
       v5 = 0;
       v6 = 44;
       {
-        X8CALL_X0(unsigned __int64,
-                  GameRoutine_17d75e0((void*)(a4), a1, v5, v6));
+        X8CALL_X0(unsigned __int64, task_17d75e0((void*)(a4), a1, v5, v6));
         return;
       }
     case 3:
@@ -1986,8 +1988,7 @@ __attribute__((swiftcall)) void task_17d7840(PSEUDO_X8 x8_, signed int a1,
         v6 = 32;
       }
       {
-        X8CALL_X0(unsigned __int64,
-                  GameRoutine_17d75e0((void*)(a4), a1, v5, v6));
+        X8CALL_X0(unsigned __int64, task_17d75e0((void*)(a4), a1, v5, v6));
         return;
       }
     case 6:
@@ -1995,8 +1996,7 @@ __attribute__((swiftcall)) void task_17d7840(PSEUDO_X8 x8_, signed int a1,
       v5 = 10000;
       v6 = 46;
       {
-        X8CALL_X0(unsigned __int64,
-                  GameRoutine_17d75e0((void*)(a4), a1, v5, v6));
+        X8CALL_X0(unsigned __int64, task_17d75e0((void*)(a4), a1, v5, v6));
         return;
       }
     case 7:
@@ -2007,16 +2007,14 @@ __attribute__((swiftcall)) void task_17d7840(PSEUDO_X8 x8_, signed int a1,
     LABEL_25:
       v6 = 32;
       {
-        X8CALL_X0(unsigned __int64,
-                  GameRoutine_17d75e0((void*)(a4), a1, v5, v6));
+        X8CALL_X0(unsigned __int64, task_17d75e0((void*)(a4), a1, v5, v6));
         return;
       }
     case 10:
       v5 = 0;
       v6 = 46;
       {
-        X8CALL_X0(unsigned __int64,
-                  GameRoutine_17d75e0((void*)(a4), a1, v5, v6));
+        X8CALL_X0(unsigned __int64, task_17d75e0((void*)(a4), a1, v5, v6));
         return;
       }
     case 14:
@@ -2169,6 +2167,152 @@ LABEL_47:
   *a4 = v43_.v43;
   a4[1] = v42;
   a4[2] = (__int64)v43_.v45;
+  {
+    result;
+    return;
+  }
+}
+
+__attribute__((swiftcall)) void task_17d75e0(PSEUDO_X8 x8_, unsigned int a1,
+                                             signed int a2, char a3)
+{
+  __int64* a4 = (__int64*)PSEUDO_X8_VALUE(x8_);
+  unsigned __int64 result;
+  int v6;
+  unsigned __int64 v7;
+  bool v8;
+  unsigned int v9;
+  char v10;
+  __int64 v12;
+  __int64 v13;
+  __int64 v14;
+  char* v15;
+  char* v16;
+  char v17;
+  char v18;
+  char v19;
+  char v20;
+  char v21;
+  char v22;
+  char v23;
+  char v24;
+  char* v25;
+  char* v26;
+  char v27;
+  unsigned __int64 v28;
+  __int64 v29;
+  __int64 v30;
+  __int64 v31;
+  struct {
+    char v32[3];
+    _BYTE v33[29];
+  } v32_;
+
+  if ((int)a1 < a2) {
+    X8CALL_X0(unsigned __int64, task_17d73a0((void*)(a4), a1));
+    return;
+  }
+  v6 = 3;
+  v7 = 0;
+  do {
+    v8 = (_DWORD)v7 == v6;
+    if ((_DWORD)v7 == v6) {
+      v6 += 4;
+    }
+    v9 = a1 + 246 * (a1 / 0xA);
+    if (!v8) {
+      a1 /= 0xAu;
+    }
+    v10 = v9 + 48;
+    if (v8) {
+      v10 = a3;
+    }
+    v32_.v32[v7] = v10;
+  } while (a1 != 0 & v7++ < 0x1D);
+  v32_.v32[v7] = 0;
+  if (v7 != 1) {
+    v12 = (v7 >> 1) & 7;
+    if ((v7 >> 1) - 1 < 7) {
+      v13 = 0;
+      if (v12 == 0) {
+        goto LABEL_25;
+      }
+      goto LABEL_23;
+    }
+    v14 = 0;
+    v15 = v32_.v33;
+    do {
+      v16 = &v32_.v32[v7 + v14];
+      v14 -= 8;
+      v17 = *(v16 - 1);
+      *(v16 - 1) = *(v15 - 3);
+      *(v15 - 3) = v17;
+      v18 = *(v16 - 2);
+      *(v16 - 2) = *(v15 - 2);
+      *(v15 - 2) = v18;
+      v19 = *(v16 - 3);
+      *(v16 - 3) = *(v15 - 1);
+      *(v15 - 1) = v19;
+      v20 = *(v16 - 4);
+      *(v16 - 4) = *v15;
+      *v15 = v20;
+      v21 = *(v16 - 5);
+      *(v16 - 5) = v15[1];
+      v15[1] = v21;
+      v22 = *(v16 - 6);
+      *(v16 - 6) = v15[2];
+      v15[2] = v22;
+      v23 = *(v16 - 7);
+      *(v16 - 7) = v15[3];
+      v15[3] = v23;
+      v24 = *(v16 - 8);
+      *(v16 - 8) = v15[4];
+      v15[4] = v24;
+      v15 += 8;
+    } while (-8LL * (v7 >> 4) != v14);
+    v13 = -v14;
+    v7 += v14;
+    if (v12 != 0) {
+    LABEL_23:
+      v25 = &v32_.v32[v13];
+      v26 = &v32_.v32[v7 - 1];
+      do {
+        v27 = *v26;
+        --v12;
+        *v26-- = *v25;
+        *v25++ = v27;
+      } while (v12 != 0);
+    }
+  }
+LABEL_25:
+  result = GameRoutine_1a09c70(v32_.v32);
+  if (result >= 0xFFFFFFFFFFFFFFF7LL) {
+    GameRoutine_60a1d0();
+  }
+  v28 = result;
+  if (result >= 0x17) {
+    if ((result | 7) == 0x17) {
+      v30 = 26;
+    }
+    else {
+      v30 = (result | 7) + 1;
+    }
+    v31 = GameRoutine_651b90(GameData_2265ee0, v30, 16, 0);
+    a4[1] = v28;
+    a4[2] = v31;
+    *a4 = v30 | 1;
+    v29 = v31;
+  }
+  else {
+    *(_BYTE*)a4 = 2 * result;
+    v29 = (__int64)a4 + 1;
+    if (result == 0) {
+      goto LABEL_34;
+    }
+  }
+  result = GameRoutine_1a0b950(v29, (__int64)v32_.v32, v28);
+LABEL_34:
+  *(_BYTE*)(v29 + v28) = 0;
   {
     result;
     return;

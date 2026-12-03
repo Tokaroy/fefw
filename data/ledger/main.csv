@@ -15514,7 +15514,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 5634c0,668,verified,src/game/unnamed/b002_2.c,GameHr_5634c0
 563780,148,verified,src/game/unnamed/b002_3.c,GameHr_563780
 563820,132,verified,src/game/unnamed/b002_3.c,GameHr_563820
-563900,2292,verified,src/task/registration_impl.c,Registration_563900
+563900,2020,verified,src/task/registration_impl.c,Registration_563900
 5642e0,392,verified,src/task/registration_impl.c,Registration_5642e0
 564480,280,verified,src/game/unnamed/b002_2.c,GameHr_564480
 5645a0,304,verified,src/game/unnamed/b002_2.c,GameHr_5645a0
@@ -16222,6 +16222,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 595330,12,verified,src/nn/ui2d/picture.c,Picture_Unknown4
 595340,16,verified,src/nn/ui2d/picture.c,Picture_Unknown5
 595350,40,verified,src/nn/ui2d/picture.c,Picture_Unknown8
+595380,40,verified,src/nn/ui2d/picture.c,Picture_Unknown9
 5953b0,908,verified,src/nn/ui2d/unplaced_9.c,nn_ui2d_5953b0
 595740,1540,verified,src/game/unnamed/b003_1.c,GameHr_595740
 595d60,588,verified,src/nn/ui2d/picture.c,Picture_595d60
@@ -16568,6 +16569,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 5aee60,12,verified,src/nn/ui2d/window.c,Window_Unknown4
 5aee70,16,verified,src/nn/ui2d/window.c,Window_Unknown5
 5aee80,40,verified,src/nn/ui2d/window.c,Window_Unknown8
+5aeeb0,40,verified,src/nn/ui2d/window.c,Window_Unknown9
 5aeee0,12,verified,src/nn/ui2d/window.c,Window_Unknown10
 5aeef0,112,verified,src/nn/ui2d/window.c,Window_Unknown11
 5aef60,260,verified,src/nn/ui2d/window.c,Window_Unknown17
@@ -17644,6 +17646,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 617d00,4,verified,src/game/game_trivial.cpp,_Z15GameStub_617d00v
 617d10,240,verified,src/task/registration_impl.c,Registration_617d10
 617e00,80,verified,src/task/registration_impl.c,Registration_617e00
+617e60,460,verified,src/task/registration_impl.c,Registration_617e60
 618040,452,verified,src/task/unplaced_3.c,task_618040
 618220,352,verified,src/task/unplaced_3.c,task_618220
 618380,340,verified,src/task/unplaced_3.c,task_618380
@@ -23112,6 +23115,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 8096d0,228,verified,src/llvm-libcxx-21/libcxx/include/__functional/unplaced_10.c,llvm_libcxx_21_libcxx_include___functional_8096d0
 8097d0,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::map::MapDrawer::DrawMap()::$_2, void (game::Unit const*, float)>::target(std::type_info const&)"
 8097f0,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::map::MapDrawer::DrawMap()::$_2, void (game::Unit const*, float)>::target_type()"
+809800,400,verified,src/game/unplaced_30.c,game_809800
 809990,520,verified,src/game/unnamed/b006_1.c,GameHr_809990
 809ba0,316,verified,src/game/unplaced.c,game_809ba0
 809ce0,160,verified,src/game/unnamed/b006_1.c,GameHr_809ce0
@@ -31197,7 +31201,7 @@ a4da40,220,verified,src/task/registration_impl.c,Registration_a4da40
 a4db40,132,verified,src/task/registration_impl.c,Registration_a4db40
 a4dbe0,1316,disputed,src/task/unplaced_8.c,task_a4dbe0
 a4f6c0,264,verified,src/task/registration_impl.c,Registration_a4f6c0
-a4f800,560,verified,src/task/registration_impl.c,Registration_a4f800
+a4f800,568,verified,src/task/registration_impl.c,Registration_a4f800
 a4fa80,248,verified,src/task/registration_impl.c,Registration_a4fa80
 a4fba0,368,verified,src/game/unnamed/b008_2.c,GameHr_a4fba0
 a4fd20,992,verified,src/fs/manager.c,Manager_a4fd20
@@ -79007,6 +79011,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 17d70a0,12,verified,src/task/callback.cpp,fw::task::FunctionCallback::Type
 17d70b0,716,verified,src/game/unnamed/b024_0.c,GameHr_17d70b0
 17d73a0,332,disputed,src/task/unplaced_8.c,task_17d73a0
+17d75e0,372,verified,src/task/unplaced_8.c,task_17d75e0
 17d7840,792,disputed,src/task/unplaced_8.c,task_17d7840
 17d7bc0,1924,verified,src/task/unplaced_7.c,task_17d7bc0
 17d8560,496,verified,src/task/unplaced_2.c,task_17d8560
