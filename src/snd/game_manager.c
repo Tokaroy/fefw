@@ -360,8 +360,6 @@ __int64 memcpy_alt1(__int64, __int64, unsigned __int64) __asm__("memcpy");
 __int64
 snd_data_getMuseumDataCount_alt1() __asm__("snd_data_getMuseumDataCount");
 __int64 snd_getUnknown10_alt1() __asm__("snd_getUnknown10");
-bool snd_Voice_hasFeature_alt1(__int64,
-                               unsigned int) __asm__("snd_Voice_hasFeature");
 int memcmp_alt1(__int64, __int64, unsigned __int64) __asm__("memcmp");
 int snprintf_alt1(__int64, unsigned __int64, const char*,
                   ...) __asm__("snprintf");
@@ -9496,7 +9494,7 @@ __int64 snd_GameManager_EndDemo_lambda0_Invoke_a383c0(__int64 a1, __int64* a2)
   v3 = *(_QWORD*)(a1 + 8);
   result = (*(__int64 (**)(__int64, __int64))(*(_QWORD*)v2 + 664LL))(v2, 128);
   if ((result & 1) != 0) {
-    result = snd_Voice_hasFeature_alt1(v2, 0x1Bu);
+    result = snd_Voice_hasFeature(v2, 27);
     if ((result & 1) == 0 || *(_BYTE*)(v3 + 601) == 1) {
       snd_Fade_Fade_10c910_alt1((__int64)v5, 200);
       (*(void (**)(__int64, _QWORD*, __int64, double))(*(_QWORD*)v2 + 248LL))(
