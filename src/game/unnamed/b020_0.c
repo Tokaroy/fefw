@@ -5891,6 +5891,8 @@ __int64 GameHr_152ae80(__int64 a1)
     }
   }
 LABEL_13:
+  // The original reads through a null v14 when no spot matches.
+  __asm__("" : "+r"(v14));
   *(_QWORD*)(v3 + 168) = v14;
   *(_QWORD*)(v3 + 176) = *v14;
   *(_QWORD*)(v3 + 184) = GameRoutine_13300a0(**(_QWORD**)(v8 + 16));
