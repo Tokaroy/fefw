@@ -1,7 +1,9 @@
 #include "decomp/pseudo_helpers.h"
+#include "msg/tag_selector.h"
 
 #pragma GCC visibility push(hidden)
 
+extern __int64* GameData_212e348;
 const char* EventMemoryMenuItem_Unknown3(_QWORD* a1);
 __int64 BasicMenuCursor_16e0c00(_QWORD, _QWORD);
 __int64 GameRoutine_1859ec0(_QWORD, _QWORD);
@@ -50,7 +52,7 @@ void game_facility_anonymous_EventMemoryMenuItem_EventMemoryMenuItem(
 __int64 std___1___shared_weak_count___release_weak(__int64);
 __int64 std___1___shared_weak_count_lock(__int64);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* LayoutAccessor_1562060(char* result, __int64, const char*);
 char* game_util_Format(const char*, ...);
 extern __int64* msg_MessageManager_instance__ptr[2];
@@ -524,7 +526,9 @@ void EventMemoryMenuItem_DrawText(__int64 a1)
   __int64* v24;
   __int64 v25;
   const char* v26;
+  msg_TagSelector tag_;
 
+  msg_TagSelector_Construct(&tag_, GameData_212e348 + 2);
   game_menu_GameMenuItem_DrawText((_QWORD*)a1);
   if (((*(__int64 (**)(__int64))(*(_QWORD*)a1 + 464LL))(a1) & 1) != 0) {
     v2 = *(_DWORD*)(a1 + 104);
@@ -549,7 +553,7 @@ void EventMemoryMenuItem_DrawText(__int64 a1)
             LABEL_7:
               if (v2 == 2) {
                 v6 = GameRoutine_a4dbe0(*msg_MessageManager_instance__ptr[0],
-                                        "MID_Sys_ValueEmptyLong", 0);
+                                        "MID_Sys_ValueEmptyLong", 0, &tag_);
                 if (v6 != nullptr) {
                   v7 = v6;
                   v8 = ui_LayoutAccessor_FindTextBox(v5, (__int64)"T_Chapter");
