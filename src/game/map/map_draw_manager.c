@@ -3497,8 +3497,10 @@ __int64 game_map_MapDrawManager_UpdateMesh(__int64 a1)
   __int64* v22;
   __int64* i;
   __int64 v24;
-  _QWORD v25[4];
-  _QWORD* v26;
+  struct {
+    _QWORD v25[4];
+    _QWORD* v26;
+  } v25_;
 
   v1 = *(_QWORD**)(a1 + 56);
   v2 = *(_QWORD**)(a1 + 64);
@@ -3562,21 +3564,21 @@ __int64 game_map_MapDrawManager_UpdateMesh(__int64 a1)
   atomic_store(v13, v14);
   v17[1] = v8;
   *((_DWORD*)v17 + 4) = v13;
-  v25[2] = v15;
-  v25[0] = GameData_1ff12e8;
-  v25[1] = v7;
-  v26 = v25;
-  fw_world_SwapCallables(v25, v17 + 4);
-  if (v26 == v25) {
+  v25_.v25[2] = v15;
+  v25_.v25[0] = GameData_1ff12e8;
+  v25_.v25[1] = v7;
+  v25_.v26 = v25_.v25;
+  fw_world_SwapCallables(v25_.v25, v17 + 4);
+  if (v25_.v26 == v25_.v25) {
     v20 = 32;
   }
   else {
-    if (v26 == nullptr) {
+    if (v25_.v26 == nullptr) {
       goto LABEL_25;
     }
     v20 = 40;
   }
-  (*(void (**)(__int64))(*v26 + v20))((__int64)v26);
+  (*(void (**)(__int64))(*v25_.v26 + v20))((__int64)v25_.v26);
 LABEL_25:
   fw_world_JobQueue_Submit(*(_QWORD*)(v8 + 16), v13);
   result = fw_world_JobContext_Wait(GameData_226b928, v13);
@@ -4414,26 +4416,28 @@ __int64 game_map_MapDrawManager_GetHash_lambda1_Invoke_f0cf50(__int64 a1,
   __int64 v3;
   __int64 result;
   __int64 v5;
-  _QWORD v6[4];
-  _QWORD* v7;
+  struct {
+    _QWORD v6[4];
+    _QWORD* v7;
+  } v6_;
 
   v2 = *(_QWORD*)(a1 + 8);
   v3 = *a2;
-  v7 = v6;
-  v6[0] = GameData_1ff1548;
-  v6[1] = v2;
-  (*(void (**)(__int64, _QWORD*))(*(_QWORD*)v3 + 744LL))(v3, v6);
-  result = (__int64)v7;
-  if (v7 == v6) {
+  v6_.v7 = v6_.v6;
+  v6_.v6[0] = GameData_1ff1548;
+  v6_.v6[1] = v2;
+  (*(void (**)(__int64, _QWORD*))(*(_QWORD*)v3 + 744LL))(v3, v6_.v6);
+  result = (__int64)v6_.v7;
+  if (v6_.v7 == v6_.v6) {
     v5 = 32;
   }
   else {
-    if (v7 == nullptr) {
+    if (v6_.v7 == nullptr) {
       return result;
     }
     v5 = 40;
   }
-  return (*(__int64 (**)(__int64))(*v7 + v5))((__int64)v7);
+  return (*(__int64 (**)(__int64))(*v6_.v7 + v5))((__int64)v6_.v7);
 }
 
 __int64 game_map_MapDrawManager_GetHash_lambda1_Invoke_f0d0c0(__int64 result,
@@ -4475,26 +4479,28 @@ __int64 game_map_MapDrawManager_GetHash_lambda3_Invoke_f0d360(__int64 a1,
   __int64 v3;
   __int64 result;
   __int64 v5;
-  _QWORD v6[4];
-  _QWORD* v7;
+  struct {
+    _QWORD v6[4];
+    _QWORD* v7;
+  } v6_;
 
   v2 = *(_QWORD*)(a1 + 8);
   v3 = *a2;
-  v7 = v6;
-  v6[0] = GameData_1ff16c8;
-  v6[1] = v2;
-  (*(void (**)(__int64, _QWORD*))(*(_QWORD*)v3 + 744LL))(v3, v6);
-  result = (__int64)v7;
-  if (v7 == v6) {
+  v6_.v7 = v6_.v6;
+  v6_.v6[0] = GameData_1ff16c8;
+  v6_.v6[1] = v2;
+  (*(void (**)(__int64, _QWORD*))(*(_QWORD*)v3 + 744LL))(v3, v6_.v6);
+  result = (__int64)v6_.v7;
+  if (v6_.v7 == v6_.v6) {
     v5 = 32;
   }
   else {
-    if (v7 == nullptr) {
+    if (v6_.v7 == nullptr) {
       return result;
     }
     v5 = 40;
   }
-  return (*(__int64 (**)(__int64))(*v7 + v5))((__int64)v7);
+  return (*(__int64 (**)(__int64))(*v6_.v7 + v5))((__int64)v6_.v7);
 }
 
 __int64 game_map_MapDrawManager_GetHash_lambda3_Invoke_f0d4d0(__int64 result,
