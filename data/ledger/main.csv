@@ -23245,7 +23245,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 812800,392,verified,src/game/map/unplaced.c,game_map_812800
 8129a0,324,verified,src/game/map/unplaced.c,game_map_8129a0
 812b00,308,verified,src/game/map/unplaced.c,game_map_812b00
-812c40,3116,verified,src/game/map/anonymous/impl.c,game_map_anonymous_Impl_Entry
+812c40,3308,verified,src/game/map/anonymous/impl.c,game_map_anonymous_Impl_Entry
 813a80,1128,verified,src/game/unnamed/b006_1.c,GameHr_813a80
 813f40,524,verified,src/game/unnamed/b006_1.c,GameHr_813f40
 814160,3144,verified,src/game/map/anonymous/unplaced.c,game_map_anonymous_814160
@@ -40735,7 +40735,7 @@ d60900,132,verified,src/game/script/hub_event_natives.cpp,_ZNK4game3hub15AreaEve
 d60990,492,verified,src/game/script/hub_event_natives_impl.c,hub_event_GetHandleLabelArea
 d60b80,404,verified,src/game/script/hub_event_natives.cpp,_ZN4game6script3hub5event17GetHandleLabelMapERKNSt3__112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
 d60d20,528,verified,src/game/script/hub_event_natives_impl.c,hub_event_GetHandleGlobalHash
-d60f80,1472,verified,src/game/script/hub_event_natives_impl.c,hub_event_GetCharaExitPosNearest
+d60f80,1808,verified,src/game/script/hub_event_natives_impl.c,hub_event_GetCharaExitPosNearest
 d616f0,348,verified,src/game/script/hub_event_natives_impl.c,hub_event_GetCharaExitPosDefault
 d61850,372,verified,src/game/script/hub_event_natives_impl.c,hub_event_GetPivotPos
 d619d0,232,verified,src/game/script/hub_event_natives.cpp,_ZN4game6script3hub5event7GetRotYENS_3hub15AreaEventHandleE
@@ -45086,7 +45086,7 @@ eb7780,720,verified,src/game/unnamed/e005_0.c,GameHr_eb7780
 eb7a80,404,verified,src/game/script/cmdbtl_party_natives_impl.c,CmdbtlPartyNatives_eb7a80
 eb7c20,236,verified,src/game/unnamed/b013_0.c,GameHr_eb7c20
 eb7d20,300,verified,src/game/unnamed/b013_0.c,GameHr_eb7d20
-eb7e60,2508,verified,src/game/script/unplaced_2.c,game_script_eb7e60
+eb7e60,2572,verified,src/game/script/unplaced_2.c,game_script_eb7e60
 eb8a30,84,verified,src/game/unnamed/b013_0.c,GameHr_eb8a30
 eb8a90,288,verified,src/game/unnamed/b013_0.c,GameHr_eb8a90
 eb8bb0,124,verified,src/game/unnamed/b013_0.c,GameHr_eb8bb0
@@ -49394,7 +49394,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 100a4b0,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<(anonymous namespace)::ProcObeliskClearStatusMenu::CreateBindFile(game::ProcInst*, char const*)::'lambda'(game::ProcInst*), void (game::ProcInst*)>::target_type()"
 100a4c0,180,verified,src/game/hub/popup_bar_manager.c,PopupBarManager_Destructor
 100a580,200,verified,src/game/hub/popup_bar_manager.c,PopupBarManager_DeletingDestructor
-100a660,2000,verified,src/game/unplaced_16.c,game_100a660
+100a660,2044,verified,src/game/unplaced_16.c,game_100a660
 100b000,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
 100b020,104,verified,src/game/unnamed/r005_0.c,GameHr_100b020
 100b090,276,verified,src/game/cmdbtl/cmd_btl_skip_wrapper.c,CmdBtlSkipWrapper_Destructor
@@ -49766,7 +49766,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 102a1a0,84,verified,src/game/cmdbtl/anonymous/proc_cmd_btl_seq_post_grow/post_grow_args.c,PostGrowArgs_Unknown5
 102a220,1516,verified,src/game/unnamed/e005_4.c,GameHr_102a220
 102abb0,336,verified,src/game/unnamed/e005_4.c,GameHr_102abb0
-102ad00,1540,verified,src/game/hub/map_simulator.c,MapSimulator_Destructor
+102ad00,1672,verified,src/game/hub/map_simulator.c,MapSimulator_Destructor
 102b3c0,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x102b3c0
 102b410,200,verified,src/game/hub/map_simulator.c,MapSimulator_102b410
 102b580,1420,verified,src/game/hub/map_simulator.c,game_hub_MapSimulator_Build_MinimapIcon
@@ -55602,7 +55602,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 11fc220,1240,disputed,src/game/ai_battle_simulator.c,AIBattleSimulator_11fc220
 11fc720,448,verified,src/game/unplaced_22.c,game_11fc720
 11fc8f0,4,verified,src/game/ai_battle_simulator.c,AIBattleSimulator_11fc8f0
-11fc900,1992,verified,src/game/ai_think.c,AIThink_11fc900
+11fc900,2128,verified,src/game/ai_think.c,AIThink_11fc900
 11fd3c0,24,verified,src/game/ai_battle_simulator.c,AIBattleSimulator_11fd3c0
 11fd3e0,28,verified,src/game/ai_battle_simulator.c,AIBattleSimulator_11fd3e0
 11fd400,756,verified,src/game/ai_think.c,game_AIThink_GetAttackResult
