@@ -1673,11 +1673,10 @@ void Manager_d53d10(__int64 a1, _BYTE* a2, __int64* a3)
     __int64 v24;
     __int64 v25;
     __int64 v26;
-  } v18_;
-  struct {
+    // The hub data copy reads the position at +0x50.
     _DWORD v27[6];
     __int64 v28;
-  } v27_;
+  } v18_;
 
   v3 = (__int64*)(a1 + 88);
   if (v3 != a3) {
@@ -1722,15 +1721,15 @@ void Manager_d53d10(__int64 a1, _BYTE* a2, __int64* a3)
   v18_.v25 = 0;
   v13 = *(_QWORD*)GameData_212c6a0[0];
   v18_.v26 = 0;
-  memset(v27_.v27, 0, 21);
-  v27_.v28 = 0;
+  memset(v18_.v27, 0, 21);
+  v18_.v28 = 0;
   GameRoutine_dbced0_alt1(v18_.v18, (__int64)(a3 + 47));
   *(_QWORD*)&v14 = a3[20];
   v18_.v23 = 2;
-  *(_QWORD*)v27_.v27 = v14;
+  *(_QWORD*)v18_.v27 = v14;
   *((_QWORD*)&v14 + 1) = *((unsigned int*)a3 + 42);
-  *(_OWORD*)v27_.v27 = v14;
-  v27_.v27[4] = *((_DWORD*)a3 + 43);
+  *(_OWORD*)v18_.v27 = v14;
+  v18_.v27[4] = *((_DWORD*)a3 + 43);
   *(_BYTE*)(v13 + 40) = 1;
   GameRoutine_d5d770_alt1(v13 + 48, (unsigned __int8*)v18_.v18);
   if ((v18_.v24 & 1) != 0 && v18_.v26 != 0) {
