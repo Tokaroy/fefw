@@ -1288,6 +1288,7 @@ unsigned __int8 game_map_Cursor_Impl_Tick(unsigned __int64 a1, __int64 a2,
   char v283[4];
   float32x4_t v284;
   float32x4_t v285;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     int8x16_t v286;
     __int64 v287;
@@ -1304,6 +1305,7 @@ unsigned __int8 game_map_Cursor_Impl_Tick(unsigned __int64 a1, __int64 a2,
     __int64 v298;
     __int64 v299;
     __int64 v300;
+    char gap128_[72];
   } v286_;
 
   v10 = *(_DWORD*)(a1 + 8);
@@ -2830,15 +2832,19 @@ bool Cursor_7339d0(__int64 a1, double a2, double a3, double a4, long double a5,
                    long double a9)
 {
   bool v9;
-  __int64 v11;
+  // One record in the original frame.
+  struct __attribute__((packed, aligned(8))) {
+    __int64 v11;
+    char gap8_[8];
+  } v11_;
   _BYTE v12[200];
 
   v9 = GameRoutine_731b80(*(_QWORD**)(a1 + 48), 0, a2, a3, a4, a5, a6, a7, a8,
                           a9);
   if (v9) {
     snd_Fade_Fade_10c830(v12, 0.0);
-    snd_play_ff2d0((void*)(&v11), "SE_SYS_Cursor_M", "SE_SYS_Cursor_M", v12, 0,
-                   65537, 0, 0.0, 1.0);
+    snd_play_ff2d0((void*)(&v11_.v11), "SE_SYS_Cursor_M", "SE_SYS_Cursor_M",
+                   v12, 0, 65537, 0, 0.0, 1.0);
     snd_Fade_Destroy_Fade(v12);
   }
   return v9;

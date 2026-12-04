@@ -18,7 +18,7 @@ __int64 std___1___shared_weak_count_lock(__int64);
 __int64 ui_LayoutAccessor_FindTextBox(__int64*, __int64);
 __int64 ui_LayoutAccessor_GetPartsLayout(__int64*, const char*);
 __int64 ui_LayoutAccessor_SetPaneVisible(__int64 result, __int64, char);
-char* GameRoutine_a4dbe0(__int64, const char*, char);
+char* GameRoutine_a4dbe0(__int64, const char*, char, void*);
 char* game_util_Format(const char*, ...);
 extern _UNKNOWN* GameData_212dfd0;
 extern _UNKNOWN GameData_1c0dbd8;
@@ -1791,7 +1791,7 @@ LABEL_420:
     v303_.v303 = (__int64)(GameData_212e348 + 2);
     v303_.v304 = 0xFFFF0001FFFF0000LL;
     v303_.v321 = 8;
-    v233 = GameRoutine_a4dbe0(v229, v230, 0),
+    v233 = GameRoutine_a4dbe0(v229, v230, 0, &v303_.v303),
     v19 = COERCE_AS(__typeof__(v19),
                     PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
     if (v233 != nullptr) {
@@ -1825,7 +1825,7 @@ LABEL_420:
     v303_.v321 = 8;
     v303_.v307 = -65529;
     v303_.v308 = -65528;
-    v237 = GameRoutine_a4dbe0(v236, v231, 0),
+    v237 = GameRoutine_a4dbe0(v236, v231, 0, &v303_.v303),
     v19 = COERCE_AS(__typeof__(v19),
                     PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
     if (v237 != nullptr) {

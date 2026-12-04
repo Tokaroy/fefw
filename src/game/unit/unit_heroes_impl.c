@@ -37,8 +37,8 @@ game_UnitPool_Find_6ead60_alt1(__int64*,
                                _DWORD*) __asm__("game_UnitPool_Find_6ead60");
 __int64 GameRoutine_975940_alt1(__int64) __asm__("GameRoutine_975940");
 __int64 game_GetHero_alt1(unsigned __int8) __asm__("game_GetHero");
-char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 void* game_97b2f0(__int64);
 char* UnitHeroes_6828a0(unsigned __int8 a1);
 
@@ -153,7 +153,7 @@ LABEL_12:
   v15_.v31 = 0;
   v15_.v16 = -65529;
   v15_.v17 = -65528;
-  return GameRoutine_a4dbe0_alt1(v10, v12, 0);
+  return GameRoutine_a4dbe0_alt1(v10, v12, 0, v15_.v15);
 }
 
 __int64 UnitHeroes_6d2b90(__int64 a1, unsigned __int8* a2)
