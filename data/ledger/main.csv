@@ -17847,7 +17847,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 62d230,964,verified,src/as/variable_assign.cpp,_ZN2as8Variable11setVariableERKS0_
 62d600,188,verified,src/as/build_thread.c,BuildThread_Unknown2
 62d6f0,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x62d6f0
-62d740,160,verified,src/as/build_thread.c,BuildThread_Unknown4
+62d740,448,verified,src/as/build_thread.c,BuildThread_Unknown4
 62d9a0,228,verified,src/as/variable_assign.cpp,_ZN2as8Variable9setHandleERKNS_13ContextHandleE
 62da90,264,verified,src/as/variable_assign_impl.c,VariableAssign_62da90
 62dbb0,168,verified,src/as/variable_assign_impl.c,VariableAssign_62dbb0
@@ -31760,7 +31760,7 @@ a870e0,380,verified,src/game/unnamed/b009_0.c,GameHr_a870e0
 a87260,676,verified,src/game/unnamed/b009_0.c,GameHr_a87260
 a87520,812,verified,src/wld/object.c,Object_a87520
 a878a0,512,verified,src/game/unnamed/b009_0.c,GameHr_a878a0
-a87c20,1732,verified,src/game/unnamed/b009_0.c,GameHr_a87c20
+a87c20,1816,verified,src/game/unnamed/b009_0.c,GameHr_a87c20
 a88540,460,verified,src/game/unnamed/b009_0.c,GameHr_a88540
 a88b20,612,verified,src/game/unnamed/b009_1.c,GameHr_a88b20
 a88e60,44,verified,src/world/components.cpp,fw::world::GroupCallable::Delete
@@ -50279,7 +50279,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 10512e0,216,verified,src/game/anonymous/converge_impl.c,game_anonymous_ConvergeImpl_TryRunConverge_closure0_CloneInto
 10513c0,104,verified,src/game/anonymous/converge_impl.c,game_anonymous_ConvergeImpl_TryRunConverge_closure0_Destroy
 1051430,12,verified,src/game/game_trivial_forwarders.cpp,_Z16GameStub_1051430m
-1051440,1836,verified,src/game/anonymous/converge_impl.c,game_anonymous_ConvergeImpl_TryRunConverge_closure0_Invoke
+1051440,1900,verified,src/game/anonymous/converge_impl.c,game_anonymous_ConvergeImpl_TryRunConverge_closure0_Invoke
 1051d70,28,verified,src/game/game_trivial_calls.cpp,_Z16GameStub_1051d70mm
 1051d90,12,verified,src/game/game_trivial.cpp,_Z16GameStub_1051d90v
 1051da0,116,verified,src/game/anonymous/converge_impl.c,game_anonymous_ConvergeImpl_RunAutoGrowthDialog_closure_Destructor
@@ -50446,7 +50446,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 105ffe0,412,verified,src/game/combat/action_approach.c,ActionApproach_Unknown6
 1060180,88,verified,src/game/combat/action_attack.c,ActionAttack_DeletingDestructor
 10601e0,132,verified,src/game/combat/action_attack.c,ActionAttack_Unknown2
-1060280,3612,verified,src/game/combat/action_attack.c,ActionAttack_Unknown5
+1060280,3856,verified,src/game/combat/action_attack.c,ActionAttack_Unknown5
 1061280,1784,verified,src/game/combat/action_attack.c,ActionAttack_1061280
 10619d0,696,verified,src/game/combat/action_attack.c,ActionAttack_10619d0
 1061c90,28,verified,src/game/combat/action_attack.c,ActionAttack_Unknown7
@@ -53626,7 +53626,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1142bc0,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x1142bc0
 1142c10,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x1142c10
 1142c60,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x1142c60
-1142cc0,2068,verified,src/game/unplaced_6.c,game_1142cc0
+1142cc0,2136,verified,src/game/unplaced_6.c,game_1142cc0
 1143620,16852,verified,src/game/unplaced_43.c,game_1143620
 1147840,1160,verified,src/game/evt/demo/cmd.c,Cmd_Manager_Destructor
 1147d10,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x1147d10
@@ -65415,7 +65415,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 14c4230,24,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::gmap::ProcGmapFixedEventSeq::LotteryUnit()::'lambda'(game::Unit*), void (game::Unit*)>::__clone(__base*)"
 14c4250,4,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::gmap::ProcGmapFixedEventSeq::LotteryUnit()::'lambda'(game::Unit*), void (game::Unit*)>::destroy()"
 14c4260,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::gmap::ProcGmapFixedEventSeq::LotteryUnit()::'lambda'(game::Unit*), void (game::Unit*)>::destroy_deallocate()"
-14c4280,200,verified,src/game/gmap/proc_gmap_fixed_event_seq.c,game_gmap_ProcGmapFixedEventSeq_LotteryUnit_closure_Invoke
+14c4280,616,verified,src/game/gmap/proc_gmap_fixed_event_seq.c,game_gmap_ProcGmapFixedEventSeq_LotteryUnit_closure_Invoke
 14c4510,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::gmap::ProcGmapFixedEventSeq::LotteryUnit()::'lambda'(game::Unit*), void (game::Unit*)>::target(std::type_info const&)"
 14c4530,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::gmap::ProcGmapFixedEventSeq::LotteryUnit()::'lambda'(game::Unit*), void (game::Unit*)>::target_type()"
 14c4540,148,verified,src/game/proc/member_procs.cpp,_ZN4game4gmap21ProcGmapFixedEventSeqD2Ev
