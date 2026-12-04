@@ -3506,6 +3506,7 @@ __int64 GameHr_5fdce0(__int64 result, unsigned int a2)
 {
   int v2;
   int v3;
+  int v4;
 
   if ((a2 & 0x4020) != 0) {
     v2 = 16;
@@ -3519,9 +3520,10 @@ __int64 GameHr_5fdce0(__int64 result, unsigned int a2)
   else {
     v3 = 0;
   }
-  if (((a2 >> 6) & 0x48 | v2 | v3) != 0) {
-    return (*(__int64 (**)(_QWORD))GameData_2132148[0])(
-        *(_QWORD*)(result + 208));
+  v4 = (a2 >> 6) & 0x48 | v2 | v3;
+  if (v4 != 0) {
+    return (*(__int64 (**)(_QWORD, int))GameData_2132148[0])(
+        *(_QWORD*)(result + 208), v4);
   }
   return result;
 }
