@@ -299,7 +299,7 @@ __int64 fs_detail_17d93c0(__int64 a1, int a2)
           f_.v181 = v171;
           f_.v179 = v21;
           f_.v190[0] = "{}:/{}";
-          f_.v190[1] = "";
+          f_.v190[1] = (__typeof__(f_.v190[1]))((const char*)f_.v190[0] + 6);
           f_.v192 = 0;
           f_.v193 = 2;
           f_.v195 = (const char**)(((_UNKNOWN*)0x0LL) + 2);
@@ -434,7 +434,7 @@ __int64 fs_detail_17d93c0(__int64 a1, int a2)
           f_.v181 = v171;
           f_.v179 = v21;
           f_.v190[0] = "{}:/{}.zst";
-          f_.v190[1] = "";
+          f_.v190[1] = (__typeof__(f_.v190[1]))((const char*)f_.v190[0] + 10);
           f_.v192 = 0;
           f_.v193 = 2;
           f_.v195 = (const char**)(((_UNKNOWN*)0x0LL) + 2);
@@ -569,7 +569,7 @@ __int64 fs_detail_17d93c0(__int64 a1, int a2)
         f_.v181 = v171;
         f_.v179 = v21;
         f_.v190[0] = "{}:/{}.zst";
-        f_.v190[1] = "";
+        f_.v190[1] = (__typeof__(f_.v190[1]))((const char*)f_.v190[0] + 10);
         f_.v192 = 0;
         f_.v193 = 2;
         f_.v195 = (const char**)(((_UNKNOWN*)0x0LL) + 2);
@@ -679,7 +679,7 @@ __int64 fs_detail_17d93c0(__int64 a1, int a2)
         f_.v181 = v171;
         f_.v179 = v74;
         f_.v190[0] = "{}:/{}";
-        f_.v190[1] = "";
+        f_.v190[1] = (__typeof__(f_.v190[1]))((const char*)f_.v190[0] + 6);
         f_.v192 = 0;
         f_.v193 = 2;
         f_.v195 = (const char**)(((_UNKNOWN*)0x0LL) + 2);
@@ -829,7 +829,7 @@ __int64 fs_detail_17d93c0(__int64 a1, int a2)
         f_.v198[0] = 0;
         f_.v199 = 0;
         f_.v179 = "{}.zst";
-        f_.v180 = "";
+        f_.v180 = (__typeof__(f_.v180))((const char*)f_.v179 + 6);
         f_.v182 = 0;
         f_.v183 = 1;
         f_.v196 = (const char**)f_.v190;
@@ -970,7 +970,7 @@ __int64 fs_detail_17d93c0(__int64 a1, int a2)
       f_.v198[0] = 0;
       f_.v199 = 0;
       f_.v179 = "{}.zst";
-      f_.v180 = "";
+      f_.v180 = (__typeof__(f_.v180))((const char*)f_.v179 + 6);
       f_.v182 = 0;
       f_.v183 = 1;
       f_.v196 = (const char**)f_.v190;
