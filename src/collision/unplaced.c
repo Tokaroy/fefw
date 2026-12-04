@@ -926,8 +926,10 @@ __attribute__((swiftcall)) void collision_670c60(PSEUDO_X8 x8_,
     __int64 v346;
   } v59_;
   _QWORD v347[2];
-  _QWORD v348[2];
-  __int16 v349;
+  struct {
+    _QWORD v348[2];
+    __int16 v349;
+  } v348_;
   int v350;
   __int16 v351;
 
@@ -955,7 +957,7 @@ __attribute__((swiftcall)) void collision_670c60(PSEUDO_X8 x8_,
     }
   }
   LANES128(v7).n128_u64[1] = LANES128(v7).n128_u64[0];
-  v348[1] = 0;
+  v348_.v348[1] = 0;
   v47_.v49 = 0;
   v47_.v50 = 0;
   v47_.v51 = (__typeof__(v47_.v51)){0};
@@ -963,8 +965,8 @@ __attribute__((swiftcall)) void collision_670c60(PSEUDO_X8 x8_,
   v347[0] = collision_anonymous_CastFilter_vtable;
   v347[1] = a3;
   v10 = vrsqrteq_f32(v7);
-  v349 = 7;
-  v348[0] = a3;
+  v348_.v349 = 7;
+  v348_.v348[0] = a3;
   v47_.v57 = &v59_.v59;
   v47_.v58 = 32;
   v47_.v53 = 0;
@@ -1301,8 +1303,8 @@ __attribute__((swiftcall)) void collision_670c60(PSEUDO_X8 x8_,
   v350 = 1;
   if (((*(__int64 (**)(__int64, _DWORD*, _BYTE*, __int64 (***)(void), __int16*,
                        _QWORD*, _QWORD*, _QWORD, long double, int*))(
-           *(_QWORD*)v16 + 72LL))(v16, v46, v45, &v47_.v47, &v351, v348, v347,
-                                  0, v44, &v350) &
+           *(_QWORD*)v16 + 72LL))(v16, v46, v45, &v47_.v47, &v351, v348_.v348,
+                                  v347, 0, v44, &v350) &
        1) != 0 &&
       (v47_.v56 & 1) != 0) {
     v17 = *(_QWORD*)(v47_.v55 + 16);
