@@ -325,21 +325,23 @@ __int64 game_UnitSkillList_GetMaxValue(_QWORD* a1, __int64* a2, __int64 a3)
   __int64* v12;
   __int64 v13;
   __int64 v14;
-  _QWORD v16[4];
-  _QWORD* v17;
+  struct {
+    _QWORD v16[4];
+    _QWORD* v17;
+  } v16_;
   unsigned int v18;
 
   v3 = a1[11];
   v4 = *a2;
   v18 = 0;
   if ((v4 & v3) != 0) {
-    v16[0] = GameData_1fa1168;
-    v16[1] = a1;
-    v6 = v16;
-    v16[2] = &v18;
+    v16_.v16[0] = GameData_1fa1168;
+    v16_.v16[1] = a1;
+    v6 = v16_.v16;
+    v16_.v16[2] = &v18;
     v7 = a1[4];
     v8 = a1[5];
-    v17 = v16;
+    v16_.v17 = v16_.v16;
     if ((int)((unsigned __int64)(v8 - v7) >> 2) < 1) {
       goto LABEL_11;
     }
@@ -353,10 +355,10 @@ __int64 game_UnitSkillList_GetMaxValue(_QWORD* a1, __int64* a2, __int64 a3)
                                  8LL * (*(_DWORD*)(v7 + v10) & 0xFFF)) +
                       250LL)) &
            1) != 0) {
-        if (v17 == nullptr) {
+        if (v16_.v17 == nullptr) {
           GameRoutine_60a310(0, a2, a3);
         }
-        (*(void (**)(_QWORD*, __int64))(*v17 + 48LL))(v17, v7 + v10);
+        (*(void (**)(_QWORD*, __int64))(*v16_.v17 + 48LL))(v16_.v17, v7 + v10);
         v13 = *v12;
         v7 = a1[4];
         v8 = a1[5];
@@ -364,13 +366,13 @@ __int64 game_UnitSkillList_GetMaxValue(_QWORD* a1, __int64* a2, __int64 a3)
       ++v11;
       v10 += 4;
     } while (v11 < (int)((unsigned __int64)(v8 - v7) >> 2));
-    v6 = v17;
-    if (v17 == v16) {
+    v6 = v16_.v17;
+    if (v16_.v17 == v16_.v16) {
     LABEL_11:
       v14 = 32;
     }
     else {
-      if (v17 == nullptr) {
+      if (v16_.v17 == nullptr) {
         return v18;
       }
       v14 = 40;
@@ -599,21 +601,23 @@ __int64 game_UnitSkillList_GetTotalValue(_QWORD* a1, __int64* a2, __int64 a3)
   __int64* v12;
   __int64 v13;
   __int64 v14;
-  _QWORD v16[4];
-  _QWORD* v17;
+  struct {
+    _QWORD v16[4];
+    _QWORD* v17;
+  } v16_;
   unsigned int v18;
 
   v3 = a1[11];
   v4 = *a2;
   v18 = 0;
   if ((v4 & v3) != 0) {
-    v16[0] = GameData_1fa11e8;
-    v16[1] = a1;
-    v6 = v16;
-    v16[2] = &v18;
+    v16_.v16[0] = GameData_1fa11e8;
+    v16_.v16[1] = a1;
+    v6 = v16_.v16;
+    v16_.v16[2] = &v18;
     v7 = a1[4];
     v8 = a1[5];
-    v17 = v16;
+    v16_.v17 = v16_.v16;
     if ((int)((unsigned __int64)(v8 - v7) >> 2) < 1) {
       goto LABEL_11;
     }
@@ -627,10 +631,10 @@ __int64 game_UnitSkillList_GetTotalValue(_QWORD* a1, __int64* a2, __int64 a3)
                                  8LL * (*(_DWORD*)(v7 + v10) & 0xFFF)) +
                       250LL)) &
            1) != 0) {
-        if (v17 == nullptr) {
+        if (v16_.v17 == nullptr) {
           GameRoutine_60a310(0, a2, a3);
         }
-        (*(void (**)(_QWORD*, __int64))(*v17 + 48LL))(v17, v7 + v10);
+        (*(void (**)(_QWORD*, __int64))(*v16_.v17 + 48LL))(v16_.v17, v7 + v10);
         v13 = *v12;
         v7 = a1[4];
         v8 = a1[5];
@@ -638,13 +642,13 @@ __int64 game_UnitSkillList_GetTotalValue(_QWORD* a1, __int64* a2, __int64 a3)
       ++v11;
       v10 += 4;
     } while (v11 < (int)((unsigned __int64)(v8 - v7) >> 2));
-    v6 = v17;
-    if (v17 == v16) {
+    v6 = v16_.v17;
+    if (v16_.v17 == v16_.v16) {
     LABEL_11:
       v14 = 32;
     }
     else {
-      if (v17 == nullptr) {
+      if (v16_.v17 == nullptr) {
         return v18;
       }
       v14 = 40;
@@ -666,20 +670,22 @@ float game_UnitSkillList_GetTotalRatio(_QWORD* a1, __int64* a2, __int64 a3)
   __int64* v11;
   __int64 v12;
   __int64 v13;
-  _QWORD v15[4];
-  _QWORD* v16;
+  struct {
+    _QWORD v15[4];
+    _QWORD* v16;
+  } v15_;
   float v17;
 
   v3 = *a2;
   v17 = 1.0;
   if ((v3 & a1[11]) != 0) {
-    v15[0] = GameData_1fa1268;
-    v15[1] = a1;
-    v5 = v15;
-    v15[2] = &v17;
+    v15_.v15[0] = GameData_1fa1268;
+    v15_.v15[1] = a1;
+    v5 = v15_.v15;
+    v15_.v15[2] = &v17;
     v6 = a1[4];
     v7 = a1[5];
-    v16 = v15;
+    v15_.v16 = v15_.v15;
     if ((int)((unsigned __int64)(v7 - v6) >> 2) < 1) {
       goto LABEL_11;
     }
@@ -693,10 +699,10 @@ float game_UnitSkillList_GetTotalRatio(_QWORD* a1, __int64* a2, __int64 a3)
                                  8LL * (*(_DWORD*)(v6 + v9) & 0xFFF)) +
                       250LL)) &
            1) != 0) {
-        if (v16 == nullptr) {
+        if (v15_.v16 == nullptr) {
           GameRoutine_60a310(0, a2, a3);
         }
-        (*(void (**)(_QWORD*, __int64))(*v16 + 48LL))(v16, v6 + v9);
+        (*(void (**)(_QWORD*, __int64))(*v15_.v16 + 48LL))(v15_.v16, v6 + v9);
         v12 = *v11;
         v6 = a1[4];
         v7 = a1[5];
@@ -704,13 +710,13 @@ float game_UnitSkillList_GetTotalRatio(_QWORD* a1, __int64* a2, __int64 a3)
       ++v10;
       v9 += 4;
     } while (v10 < (int)((unsigned __int64)(v7 - v6) >> 2));
-    v5 = v16;
-    if (v16 == v15) {
+    v5 = v15_.v16;
+    if (v15_.v16 == v15_.v15) {
     LABEL_11:
       v13 = 32;
     }
     else {
-      if (v16 == nullptr) {
+      if (v15_.v16 == nullptr) {
         return v17;
       }
       v13 = 40;
@@ -733,21 +739,23 @@ __int64 game_UnitSkillList_GetWorkSkill(_QWORD* a1, __int64* a2, __int64 a3)
   __int64* v12;
   __int64 v13;
   __int64 v14;
-  _QWORD v16[4];
-  _QWORD* v17;
+  struct {
+    _QWORD v16[4];
+    _QWORD* v17;
+  } v16_;
   __int64 v18;
 
   v3 = a1[11];
   v4 = *a2;
   v18 = 0;
   if ((v4 & v3) != 0) {
-    v16[0] = GameData_1fa12e8;
-    v16[1] = a1;
-    v6 = v16;
-    v16[2] = &v18;
+    v16_.v16[0] = GameData_1fa12e8;
+    v16_.v16[1] = a1;
+    v6 = v16_.v16;
+    v16_.v16[2] = &v18;
     v7 = a1[4];
     v8 = a1[5];
-    v17 = v16;
+    v16_.v17 = v16_.v16;
     if ((int)((unsigned __int64)(v8 - v7) >> 2) < 1) {
       goto LABEL_11;
     }
@@ -761,10 +769,10 @@ __int64 game_UnitSkillList_GetWorkSkill(_QWORD* a1, __int64* a2, __int64 a3)
                                  8LL * (*(_DWORD*)(v7 + v10) & 0xFFF)) +
                       250LL)) &
            1) != 0) {
-        if (v17 == nullptr) {
+        if (v16_.v17 == nullptr) {
           GameRoutine_60a310(0, a2, a3);
         }
-        (*(void (**)(_QWORD*, __int64))(*v17 + 48LL))(v17, v7 + v10);
+        (*(void (**)(_QWORD*, __int64))(*v16_.v17 + 48LL))(v16_.v17, v7 + v10);
         v13 = *v12;
         v7 = a1[4];
         v8 = a1[5];
@@ -772,13 +780,13 @@ __int64 game_UnitSkillList_GetWorkSkill(_QWORD* a1, __int64* a2, __int64 a3)
       ++v11;
       v10 += 4;
     } while (v11 < (int)((unsigned __int64)(v8 - v7) >> 2));
-    v6 = v17;
-    if (v17 == v16) {
+    v6 = v16_.v17;
+    if (v16_.v17 == v16_.v16) {
     LABEL_11:
       v14 = 32;
     }
     else {
-      if (v17 == nullptr) {
+      if (v16_.v17 == nullptr) {
         return v18;
       }
       v14 = 40;
@@ -801,21 +809,23 @@ __int64 game_UnitSkillList_IsVanish(__int64 a1, __int64 a2, __int64 a3)
   __int64* v11;
   __int64 v12;
   __int64 v13;
-  _QWORD v15[4];
-  _QWORD* v16;
+  struct {
+    _QWORD v15[4];
+    _QWORD* v16;
+  } v15_;
   char v17;
 
   v3 = *(_BYTE*)(a1 + 93);
   v4 = 0;
   v17 = 0;
   if ((v3 & 0x10) != 0) {
-    v15[0] = GameData_1fa1368;
-    v15[1] = a1;
-    v6 = v15;
-    v15[2] = &v17;
+    v15_.v15[0] = GameData_1fa1368;
+    v15_.v15[1] = a1;
+    v6 = v15_.v15;
+    v15_.v15[2] = &v17;
     v7 = *(_QWORD*)(a1 + 32);
     v8 = *(_QWORD*)(a1 + 40);
-    v16 = v15;
+    v15_.v16 = v15_.v15;
     if ((int)((unsigned __int64)(v8 - v7) >> 2) < 1) {
       goto LABEL_11;
     }
@@ -827,10 +837,10 @@ __int64 game_UnitSkillList_IsVanish(__int64 a1, __int64 a2, __int64 a3)
       if (*(_BYTE*)(*(_QWORD*)(*(_QWORD*)(v12 + 64) +
                                8LL * (*(_DWORD*)(v7 + v9) & 0xFFF)) +
                     250LL) == 44) {
-        if (v16 == nullptr) {
+        if (v15_.v16 == nullptr) {
           GameRoutine_60a310(0, a2, a3);
         }
-        (*(void (**)(_QWORD*, __int64))(*v16 + 48LL))(v16, v7 + v9);
+        (*(void (**)(_QWORD*, __int64))(*v15_.v16 + 48LL))(v15_.v16, v7 + v9);
         v12 = *v11;
         v7 = *(_QWORD*)(a1 + 32);
         v8 = *(_QWORD*)(a1 + 40);
@@ -838,13 +848,13 @@ __int64 game_UnitSkillList_IsVanish(__int64 a1, __int64 a2, __int64 a3)
       ++v10;
       v9 += 4;
     } while (v10 < (int)((unsigned __int64)(v8 - v7) >> 2));
-    v6 = v16;
-    if (v16 == v15) {
+    v6 = v15_.v16;
+    if (v15_.v16 == v15_.v15) {
     LABEL_11:
       v13 = 32;
     }
     else {
-      if (v16 == nullptr) {
+      if (v15_.v16 == nullptr) {
       LABEL_13:
         v4 = v17;
         return v4 & 1;
@@ -872,19 +882,21 @@ __int64 game_UnitSkillList_EachDirectSkill(__int64 a1, _WORD* a2, __int64 a3)
   __int64 v15;
   __int64 result;
   __int64 v17;
-  _BYTE v18[32];
-  _BYTE* v19;
+  struct {
+    _BYTE v18[32];
+    _BYTE* v19;
+  } v18_;
 
   v4 = *(_QWORD*)(a3 + 32);
   if (v4 != 0) {
     if (v4 == a3) {
-      v19 = v18;
-      (*(void (**)(__int64, _BYTE*))(*(_QWORD*)v4 + 24LL))(v4, v18);
-      v6 = v19;
+      v18_.v19 = v18_.v18;
+      (*(void (**)(__int64, _BYTE*))(*(_QWORD*)v4 + 24LL))(v4, v18_.v18);
+      v6 = v18_.v19;
     }
     else {
       v6 = (_BYTE*)(*(__int64 (**)(__int64))(*(_QWORD*)v4 + 16LL))(v4);
-      v19 = v6;
+      v18_.v19 = v6;
     }
     v8 = (_QWORD*)fw_memory_HeapManager_Allocate(
         *(_QWORD*)fw_memory_g_heap_manager_ptr, 64, 16, 0);
@@ -892,9 +904,9 @@ __int64 game_UnitSkillList_EachDirectSkill(__int64 a1, _WORD* a2, __int64 a3)
     *v8 = GameData_1fa13e8;
     v9 = v8 + 2;
     if (v6 != nullptr) {
-      if (v6 == v18) {
+      if (v6 == v18_.v18) {
         v8[6] = v9;
-        (*(void (**)(_BYTE*))(*(_QWORD*)v6 + 24LL))(v6);
+        (*(void (**)(_BYTE*, _QWORD))(*(_QWORD*)v6 + 24LL))(v6, (_QWORD)v9);
       }
       else {
         v8[6] = (*(__int64 (**)(_BYTE*, _QWORD*))(*(_QWORD*)v6 + 16LL))(v6, v9);
@@ -905,7 +917,7 @@ __int64 game_UnitSkillList_EachDirectSkill(__int64 a1, _WORD* a2, __int64 a3)
     }
   }
   else {
-    v19 = nullptr;
+    v18_.v19 = nullptr;
     v7 = (_QWORD*)fw_memory_HeapManager_Allocate(
         *(_QWORD*)fw_memory_g_heap_manager_ptr, 64, 16, 0);
     v7[6] = 0;
@@ -936,17 +948,18 @@ __int64 game_UnitSkillList_EachDirectSkill(__int64 a1, _WORD* a2, __int64 a3)
     }
   }
   (*(void (**)(_QWORD*))(*v7 + 40LL))(v7);
-  result = (__int64)v19;
-  if (v19 == v18) {
+  result = (__int64)v18_.v19;
+  if (v18_.v19 == v18_.v18) {
     v17 = 32;
   }
   else {
-    if (v19 == nullptr) {
+    if (v18_.v19 == nullptr) {
       return result;
     }
     v17 = 40;
   }
-  return (*(__int64 (**)(__int64))(*(_QWORD*)v19 + v17))((__int64)v19);
+  return (*(__int64 (**)(__int64))(*(_QWORD*)v18_.v19 + v17))(
+      (__int64)v18_.v19);
 }
 
 __int64 game_UnitSkillList_EachIndirectSkill(__int64 a1, _WORD* a2, __int64 a3)
@@ -964,19 +977,21 @@ __int64 game_UnitSkillList_EachIndirectSkill(__int64 a1, _WORD* a2, __int64 a3)
   __int64 v15;
   __int64 result;
   __int64 v17;
-  _BYTE v18[32];
-  _BYTE* v19;
+  struct {
+    _BYTE v18[32];
+    _BYTE* v19;
+  } v18_;
 
   v4 = *(_QWORD*)(a3 + 32);
   if (v4 != 0) {
     if (v4 == a3) {
-      v19 = v18;
-      (*(void (**)(__int64, _BYTE*))(*(_QWORD*)v4 + 24LL))(v4, v18);
-      v6 = v19;
+      v18_.v19 = v18_.v18;
+      (*(void (**)(__int64, _BYTE*))(*(_QWORD*)v4 + 24LL))(v4, v18_.v18);
+      v6 = v18_.v19;
     }
     else {
       v6 = (_BYTE*)(*(__int64 (**)(__int64))(*(_QWORD*)v4 + 16LL))(v4);
-      v19 = v6;
+      v18_.v19 = v6;
     }
     v8 = (_QWORD*)fw_memory_HeapManager_Allocate(
         *(_QWORD*)fw_memory_g_heap_manager_ptr, 64, 16, 0);
@@ -984,9 +999,9 @@ __int64 game_UnitSkillList_EachIndirectSkill(__int64 a1, _WORD* a2, __int64 a3)
     *v8 = GameData_1fa1468;
     v9 = v8 + 2;
     if (v6 != nullptr) {
-      if (v6 == v18) {
+      if (v6 == v18_.v18) {
         v8[6] = v9;
-        (*(void (**)(_BYTE*))(*(_QWORD*)v6 + 24LL))(v6);
+        (*(void (**)(_BYTE*, _QWORD))(*(_QWORD*)v6 + 24LL))(v6, (_QWORD)v9);
       }
       else {
         v8[6] = (*(__int64 (**)(_BYTE*, _QWORD*))(*(_QWORD*)v6 + 16LL))(v6, v9);
@@ -997,7 +1012,7 @@ __int64 game_UnitSkillList_EachIndirectSkill(__int64 a1, _WORD* a2, __int64 a3)
     }
   }
   else {
-    v19 = nullptr;
+    v18_.v19 = nullptr;
     v7 = (_QWORD*)fw_memory_HeapManager_Allocate(
         *(_QWORD*)fw_memory_g_heap_manager_ptr, 64, 16, 0);
     v7[6] = 0;
@@ -1028,17 +1043,18 @@ __int64 game_UnitSkillList_EachIndirectSkill(__int64 a1, _WORD* a2, __int64 a3)
     }
   }
   (*(void (**)(_QWORD*))(*v7 + 40LL))(v7);
-  result = (__int64)v19;
-  if (v19 == v18) {
+  result = (__int64)v18_.v19;
+  if (v18_.v19 == v18_.v18) {
     v17 = 32;
   }
   else {
-    if (v19 == nullptr) {
+    if (v18_.v19 == nullptr) {
       return result;
     }
     v17 = 40;
   }
-  return (*(__int64 (**)(__int64))(*(_QWORD*)v19 + v17))((__int64)v19);
+  return (*(__int64 (**)(__int64))(*(_QWORD*)v18_.v19 + v17))(
+      (__int64)v18_.v19);
 }
 
 bool game_UnitSkillList_UpdateLearn(__int64 a1, __int64 a2)
@@ -1124,7 +1140,7 @@ bool game_UnitSkillList_UpdateLearn(__int64 a1, __int64 a2)
   } v77_;
 
   v11 = COERCE_AS(__typeof__(v11),
-                  PSEUDO_REGISTER(unsigned long long, "x1", "=r")),
+                  (unsigned long long)(a2)),
   v12 = COERCE_AS(__typeof__(v12),
                   PSEUDO_REGISTER(unsigned long long, "x2", "=r"));
   if (a2 == 0) {
@@ -2373,7 +2389,8 @@ __int64 game_UnitSkillList_EachDirectSkill_lambda0_Invoke(__int64 result,
     if (v4 == 0) {
       GameRoutine_60a310((unsigned __int8)v4, a2, a3);
     }
-    return (*(__int64 (**)(__int64))(*(_QWORD*)v4 + 48LL))(v4);
+    return (*(__int64 (**)(__int64, __int64))(*(_QWORD*)v4 + 48LL))(
+        v4, (__int64)a2);
   }
   return result;
 }
@@ -2452,8 +2469,10 @@ __int64 game_UnitSkillList_UpdateCommand_lambda0_Invoke(__int64 result,
   int v19;
   __int64 v20;
   __int64 v21;
-  _QWORD v22[4];
-  _QWORD* v23;
+  struct {
+    _QWORD v22[4];
+    _QWORD* v23;
+  } v22_;
 
   v4 = *(__int64**)(result + 8);
   v3 = *(unsigned __int8**)(result + 16);
@@ -2462,9 +2481,9 @@ __int64 game_UnitSkillList_UpdateCommand_lambda0_Invoke(__int64 result,
   v8 = GameData_212c880[0];
   v9 = *(_QWORD*)(*GameData_212c880[0] + 64);
   v10 = *(_QWORD*)(v9 + 8LL * (*a2 & 0xFFF));
-  v22[0] = GameData_1fa14e8;
-  v22[1] = v4;
-  v23 = v22;
+  v22_.v22[0] = GameData_1fa14e8;
+  v22_.v22[1] = v4;
+  v22_.v23 = v22_.v22;
   if (*(_QWORD*)(v10 + 552) != 0) {
     if (*(_BYTE*)(v10 + 560) != 0) {
       v11 = *(_QWORD*)(v10 + 24);
@@ -2472,10 +2491,10 @@ __int64 game_UnitSkillList_UpdateCommand_lambda0_Invoke(__int64 result,
       v13 = *(int**)(v11 + 72);
       if (v12 != v13) {
         do {
-          if (v23 == nullptr) {
+          if (v22_.v23 == nullptr) {
             GameRoutine_60a310(0, a2, a3);
           }
-          (*(void (**)(_QWORD*, int*))(*v23 + 48LL))(v23, v12);
+          (*(void (**)(_QWORD*, int*))(*v22_.v23 + 48LL))(v22_.v23, v12);
           v14 = *v12++;
         } while (v7 >= *(unsigned __int8*)(*(_QWORD*)(*(_QWORD*)(*v8 + 64) +
                                                       8LL * (v14 & 0xFFF)) +
@@ -2503,17 +2522,17 @@ __int64 game_UnitSkillList_UpdateCommand_lambda0_Invoke(__int64 result,
       v16 = 0;
     }
   LABEL_16:
-    result = (__int64)v23;
-    if (v23 == v22) {
+    result = (__int64)v22_.v23;
+    if (v22_.v23 == v22_.v22) {
       v21 = 32;
     }
     else {
-      if (v23 == nullptr) {
+      if (v22_.v23 == nullptr) {
         goto LABEL_21;
       }
       v21 = 40;
     }
-    result = (*(__int64 (**)(_QWORD*, _DWORD*))(*v23 + v21))(v23, a2);
+    result = (*(__int64 (**)(_QWORD*, _DWORD*))(*v22_.v23 + v21))(v22_.v23, a2);
   LABEL_21:
     if ((v16 & 1) != 0) {
       return result;
@@ -2549,8 +2568,10 @@ __int64 game_UnitSkillList_UpdateCommand_lambda1_Invoke(__int64 result,
   int v19;
   __int64 v20;
   __int64 v21;
-  _QWORD v22[4];
-  _QWORD* v23;
+  struct {
+    _QWORD v22[4];
+    _QWORD* v23;
+  } v22_;
 
   v4 = *(__int64**)(result + 8);
   v3 = *(unsigned __int8**)(result + 16);
@@ -2559,9 +2580,9 @@ __int64 game_UnitSkillList_UpdateCommand_lambda1_Invoke(__int64 result,
   v8 = GameData_212c880[0];
   v9 = *(_QWORD*)(*GameData_212c880[0] + 64);
   v10 = *(_QWORD*)(v9 + 8LL * (*a2 & 0xFFF));
-  v22[0] = GameData_1fa14e8;
-  v22[1] = v4;
-  v23 = v22;
+  v22_.v22[0] = GameData_1fa14e8;
+  v22_.v22[1] = v4;
+  v22_.v23 = v22_.v22;
   if (*(_QWORD*)(v10 + 552) != 0) {
     if (*(_BYTE*)(v10 + 560) != 0) {
       v11 = *(_QWORD*)(v10 + 24);
@@ -2569,10 +2590,10 @@ __int64 game_UnitSkillList_UpdateCommand_lambda1_Invoke(__int64 result,
       v13 = *(int**)(v11 + 72);
       if (v12 != v13) {
         do {
-          if (v23 == nullptr) {
+          if (v22_.v23 == nullptr) {
             GameRoutine_60a310(0, a2, a3);
           }
-          (*(void (**)(_QWORD*, int*))(*v23 + 48LL))(v23, v12);
+          (*(void (**)(_QWORD*, int*))(*v22_.v23 + 48LL))(v22_.v23, v12);
           v14 = *v12++;
         } while (v7 >= *(unsigned __int8*)(*(_QWORD*)(*(_QWORD*)(*v8 + 64) +
                                                       8LL * (v14 & 0xFFF)) +
@@ -2600,17 +2621,17 @@ __int64 game_UnitSkillList_UpdateCommand_lambda1_Invoke(__int64 result,
       v16 = 0;
     }
   LABEL_16:
-    result = (__int64)v23;
-    if (v23 == v22) {
+    result = (__int64)v22_.v23;
+    if (v22_.v23 == v22_.v22) {
       v21 = 32;
     }
     else {
-      if (v23 == nullptr) {
+      if (v22_.v23 == nullptr) {
         goto LABEL_21;
       }
       v21 = 40;
     }
-    result = (*(__int64 (**)(_QWORD*, _DWORD*))(*v23 + v21))(v23, a2);
+    result = (*(__int64 (**)(_QWORD*, _DWORD*))(*v22_.v23 + v21))(v22_.v23, a2);
   LABEL_21:
     if ((v16 & 1) != 0) {
       return result;
@@ -2646,8 +2667,10 @@ __int64 game_UnitSkillList_UpdateCommand_lambda2_Invoke(__int64 result,
   int v19;
   __int64 v20;
   __int64 v21;
-  _QWORD v22[4];
-  _QWORD* v23;
+  struct {
+    _QWORD v22[4];
+    _QWORD* v23;
+  } v22_;
 
   v4 = *(__int64**)(result + 8);
   v3 = *(unsigned __int8**)(result + 16);
@@ -2656,9 +2679,9 @@ __int64 game_UnitSkillList_UpdateCommand_lambda2_Invoke(__int64 result,
   v8 = GameData_212c880[0];
   v9 = *(_QWORD*)(*GameData_212c880[0] + 64);
   v10 = *(_QWORD*)(v9 + 8LL * (*a2 & 0xFFF));
-  v22[0] = GameData_1fa14e8;
-  v22[1] = v4;
-  v23 = v22;
+  v22_.v22[0] = GameData_1fa14e8;
+  v22_.v22[1] = v4;
+  v22_.v23 = v22_.v22;
   if (*(_QWORD*)(v10 + 552) != 0) {
     if (*(_BYTE*)(v10 + 560) != 0) {
       v11 = *(_QWORD*)(v10 + 24);
@@ -2666,10 +2689,10 @@ __int64 game_UnitSkillList_UpdateCommand_lambda2_Invoke(__int64 result,
       v13 = *(int**)(v11 + 72);
       if (v12 != v13) {
         do {
-          if (v23 == nullptr) {
+          if (v22_.v23 == nullptr) {
             GameRoutine_60a310(0, a2, a3);
           }
-          (*(void (**)(_QWORD*, int*))(*v23 + 48LL))(v23, v12);
+          (*(void (**)(_QWORD*, int*))(*v22_.v23 + 48LL))(v22_.v23, v12);
           v14 = *v12++;
         } while (v7 >= *(unsigned __int8*)(*(_QWORD*)(*(_QWORD*)(*v8 + 64) +
                                                       8LL * (v14 & 0xFFF)) +
@@ -2697,17 +2720,17 @@ __int64 game_UnitSkillList_UpdateCommand_lambda2_Invoke(__int64 result,
       v16 = 0;
     }
   LABEL_16:
-    result = (__int64)v23;
-    if (v23 == v22) {
+    result = (__int64)v22_.v23;
+    if (v22_.v23 == v22_.v22) {
       v21 = 32;
     }
     else {
-      if (v23 == nullptr) {
+      if (v22_.v23 == nullptr) {
         goto LABEL_21;
       }
       v21 = 40;
     }
-    result = (*(__int64 (**)(_QWORD*, _DWORD*))(*v23 + v21))(v23, a2);
+    result = (*(__int64 (**)(_QWORD*, _DWORD*))(*v22_.v23 + v21))(v22_.v23, a2);
   LABEL_21:
     if ((v16 & 1) != 0) {
       return result;
@@ -2743,8 +2766,10 @@ __int64 game_UnitSkillList_UpdateCommand_lambda3_Invoke(__int64 result,
   int v19;
   __int64 v20;
   __int64 v21;
-  _QWORD v22[4];
-  _QWORD* v23;
+  struct {
+    _QWORD v22[4];
+    _QWORD* v23;
+  } v22_;
 
   v4 = *(__int64**)(result + 8);
   v3 = *(unsigned __int8**)(result + 16);
@@ -2753,9 +2778,9 @@ __int64 game_UnitSkillList_UpdateCommand_lambda3_Invoke(__int64 result,
   v8 = GameData_212c880[0];
   v9 = *(_QWORD*)(*GameData_212c880[0] + 64);
   v10 = *(_QWORD*)(v9 + 8LL * (*a2 & 0xFFF));
-  v22[0] = GameData_1fa14e8;
-  v22[1] = v4;
-  v23 = v22;
+  v22_.v22[0] = GameData_1fa14e8;
+  v22_.v22[1] = v4;
+  v22_.v23 = v22_.v22;
   if (*(_QWORD*)(v10 + 552) != 0) {
     if (*(_BYTE*)(v10 + 560) != 0) {
       v11 = *(_QWORD*)(v10 + 24);
@@ -2763,10 +2788,10 @@ __int64 game_UnitSkillList_UpdateCommand_lambda3_Invoke(__int64 result,
       v13 = *(int**)(v11 + 72);
       if (v12 != v13) {
         do {
-          if (v23 == nullptr) {
+          if (v22_.v23 == nullptr) {
             GameRoutine_60a310(0, a2, a3);
           }
-          (*(void (**)(_QWORD*, int*))(*v23 + 48LL))(v23, v12);
+          (*(void (**)(_QWORD*, int*))(*v22_.v23 + 48LL))(v22_.v23, v12);
           v14 = *v12++;
         } while (v7 >= *(unsigned __int8*)(*(_QWORD*)(*(_QWORD*)(*v8 + 64) +
                                                       8LL * (v14 & 0xFFF)) +
@@ -2794,17 +2819,17 @@ __int64 game_UnitSkillList_UpdateCommand_lambda3_Invoke(__int64 result,
       v16 = 0;
     }
   LABEL_16:
-    result = (__int64)v23;
-    if (v23 == v22) {
+    result = (__int64)v22_.v23;
+    if (v22_.v23 == v22_.v22) {
       v21 = 32;
     }
     else {
-      if (v23 == nullptr) {
+      if (v22_.v23 == nullptr) {
         goto LABEL_21;
       }
       v21 = 40;
     }
-    result = (*(__int64 (**)(_QWORD*, _DWORD*))(*v23 + v21))(v23, a2);
+    result = (*(__int64 (**)(_QWORD*, _DWORD*))(*v22_.v23 + v21))(v22_.v23, a2);
   LABEL_21:
     if ((v16 & 1) != 0) {
       return result;
@@ -2865,8 +2890,10 @@ __int64 game_UnitSkillList_UpdateCommand_lambda4_Invoke(__int64 result,
   __int64 v44;
   __int64 v45;
   int v46;
-  _QWORD v47[4];
-  _QWORD* v48;
+  struct {
+    _QWORD v47[4];
+    _QWORD* v48;
+  } v47_;
 
   v2 = *(_QWORD*)(result + 8);
   v3 = result;
@@ -2893,9 +2920,9 @@ __int64 game_UnitSkillList_UpdateCommand_lambda4_Invoke(__int64 result,
       v26 = *v22;
       v27 = *(_QWORD*)(v24 + 64);
       v28 = *(_QWORD*)(v27 + 8 * v23);
-      v47[0] = v19;
-      v47[1] = v2;
-      v48 = v47;
+      v47_.v47[0] = v19;
+      v47_.v47[1] = v2;
+      v47_.v48 = v47_.v47;
       if (*(_QWORD*)(v28 + 552) == 0) {
         goto LABEL_38;
       }
@@ -2906,11 +2933,11 @@ __int64 game_UnitSkillList_UpdateCommand_lambda4_Invoke(__int64 result,
         v32 = *(int**)(v29 + 72);
         if (v31 != v32) {
           while (1) {
-            v14 = v48;
-            if (v48 == nullptr) {
+            v14 = v47_.v48;
+            if (v47_.v48 == nullptr) {
               break;
             }
-            (*(void (**)(_QWORD*, int*))(*v48 + 48LL))(v48, v31);
+            (*(void (**)(_QWORD*, int*))(*v47_.v48 + 48LL))(v47_.v48, v31);
             v33 = *v31++;
             if (v25 < *(unsigned __int8*)(*(_QWORD*)(*(_QWORD*)(*v4 + 64) +
                                                      8LL * (v33 & 0xFFF)) +
@@ -2944,17 +2971,17 @@ __int64 game_UnitSkillList_UpdateCommand_lambda4_Invoke(__int64 result,
       else {
         v35 = 0;
       }
-      result = (__int64)v48;
-      if (v48 == v47) {
+      result = (__int64)v47_.v48;
+      if (v47_.v48 == v47_.v47) {
         v40 = 32;
       }
       else {
-        if (v48 == nullptr) {
+        if (v47_.v48 == nullptr) {
           goto LABEL_37;
         }
         v40 = 40;
       }
-      result = (*(__int64 (**)(__int64))(*v48 + v40))((__int64)v48);
+      result = (*(__int64 (**)(__int64))(*v47_.v48 + v40))((__int64)v47_.v48);
     LABEL_37:
       if ((v35 & 1) == 0) {
       LABEL_38:
@@ -2975,9 +3002,9 @@ __int64 game_UnitSkillList_UpdateCommand_lambda4_Invoke(__int64 result,
   v7 = *(unsigned __int8**)(result + 16);
   v9 = *v7;
   v10 = *((_DWORD*)v7 + 1);
-  v47[0] = GameData_1fa14e8;
-  v47[1] = v2;
-  v48 = v47;
+  v47_.v47[0] = GameData_1fa14e8;
+  v47_.v47[1] = v2;
+  v47_.v48 = v47_.v47;
   if (*(_QWORD*)(v6 + 552) != 0) {
     if (*(_BYTE*)(v6 + 560) != 0) {
       v11 = *(_QWORD*)(v6 + 24);
@@ -2985,11 +3012,11 @@ __int64 game_UnitSkillList_UpdateCommand_lambda4_Invoke(__int64 result,
       v13 = *(int**)(v11 + 72);
       if (v12 != v13) {
         while (1) {
-          v14 = v48;
-          if (v48 == nullptr) {
+          v14 = v47_.v48;
+          if (v47_.v48 == nullptr) {
             goto LABEL_56;
           }
-          (*(void (**)(_QWORD*, int*))(*v48 + 48LL))(v48, v12);
+          (*(void (**)(_QWORD*, int*))(*v47_.v48 + 48LL))(v47_.v48, v12);
           v15 = *v12++;
           if (v10 < *(unsigned __int8*)(*(_QWORD*)(*(_QWORD*)(*v4 + 64) +
                                                    8LL * (v15 & 0xFFF)) +
@@ -3020,17 +3047,17 @@ __int64 game_UnitSkillList_UpdateCommand_lambda4_Invoke(__int64 result,
       v17 = 0;
     }
   LABEL_46:
-    result = (__int64)v48;
-    if (v48 == v47) {
+    result = (__int64)v47_.v48;
+    if (v47_.v48 == v47_.v47) {
       v45 = 32;
     }
     else {
-      if (v48 == nullptr) {
+      if (v47_.v48 == nullptr) {
         goto LABEL_51;
       }
       v45 = 40;
     }
-    result = (*(__int64 (**)(__int64))(*v48 + v45))((__int64)v48);
+    result = (*(__int64 (**)(__int64))(*v47_.v48 + v45))((__int64)v47_.v48);
   LABEL_51:
     if ((v17 & 1) != 0) {
       return result;
