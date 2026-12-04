@@ -447,6 +447,8 @@ CharacterSound_1095a00(PSEUDO_X8 x8_, __int64 a1, const char* a2,
     __int64 v57;
     char gap48_[8];
     int v58;
+    // The ground raycast fills 0x50 bytes.
+    char gap2c_[36];
   } v55_;
 
   v5 = a2;
