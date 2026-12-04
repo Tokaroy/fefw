@@ -55611,7 +55611,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 11fdab0,248,verified,src/game/ai_think.c,AIThink_11fdab0
 11fdbc0,1152,verified,src/game/unplaced_13.c,game_11fdbc0
 11fe0c0,304,verified,src/game/unnamed/b016_3.c,GameHr_11fe0c0
-11fe200,1696,verified,src/game/unplaced_21.c,game_11fe200
+11fe200,1840,verified,src/game/unplaced_21.c,game_11fe200
 11fed60,404,verified,src/game/ai_support_skill_scope.c,game_AISupportSkillScope_Update
 11fef70,396,verified,src/game/ai_support_skill_scope.c,AISupportSkillScope_11fef70
 11ff100,908,verified,src/game/ai_support_skill_scope.c,AISupportSkillScope_11ff100
@@ -85415,7 +85415,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 190bad0,552,verified,src/spine/unplaced_2.c,spine_190bad0
 190bd20,452,verified,src/spine/unplaced_2.c,spine_190bd20
 190bf00,596,verified,src/game/unnamed/b026_0.c,GameHr_190bf00
-190c180,1488,verified,src/spine/unplaced.c,spine_190c180
+190c180,1548,verified,src/spine/unplaced.c,spine_190c180
 190c900,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
 190c920,400,verified,src/game/unnamed/b026_1.c,GameHr_190c920
 190cb00,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
