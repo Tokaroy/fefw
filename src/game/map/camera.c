@@ -165,6 +165,8 @@ __int64 Camera_7be4c0(__int64 a1, __int64 a2)
   int v13;
   __int64 v14;
   __int64* v15;
+  float v43;
+  float v44;
   long double v16;
   long double v17;
   int v18;
@@ -271,24 +273,28 @@ __int64 Camera_7be4c0(__int64 a1, __int64 a2)
   if (v13 == 1) {
     v14 = *v8;
     v15 = v8;
+    v43 = v12;
+    v44 = v12;
   LABEL_5:
-    (*(void (**)(__int64*))(v14 + 24))(v15);
+    (*(void (**)(__int64*, float, float))(v14 + 24))(v15, v43, v44);
     *(_QWORD*)(a1 + 64) = 0;
     *(_WORD*)(a1 + 80) = 256;
     goto LABEL_6;
   }
   if (*(float*)(a1 + 64) > 0.0) {
-    (*(void (**)(__int64*))(*v8 + 16))(v8);
+    v43 = (*(float (**)(__int64*))(*v8 + 16))(v8);
     v14 = *v8;
     v15 = v8;
+    v44 = v12;
     goto LABEL_5;
   }
   if (((*(__int64 (**)(__int64*, _QWORD*, __int64))(*(_QWORD*)(a1 + 56) + 8LL))(
            v8, v38_.v38, a1 + 88) &
        1) != 0) {
-    (*(void (**)(__int64*))(*v8 + 16))(v8);
+    v43 = (*(float (**)(__int64*))(*v8 + 16))(v8);
     v14 = *v8;
     v15 = v8;
+    v44 = *(float*)v38_.v38;
     goto LABEL_5;
   }
 

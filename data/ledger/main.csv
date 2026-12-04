@@ -18652,7 +18652,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 673460,1520,verified,src/collision/unplaced_3.c,collision_673460
 673f90,4,verified,src/game/game_trivial.cpp,_Z15GameStub_673f90v
 673fa0,4,verified,src/game/game_trivial.cpp,_Z15GameStub_673fa0v
-673fc0,228,verified,src/collision/anonymous/cast_filter.c,CastFilter_Destructor
+673fc0,228,verified,src/collision/anonymous/cast_filter.c,CastFilter_PreFilter
 6740b0,8,verified,src/game/game_trivial.cpp,_Z15GameStub_6740b0v
 6740c0,44,verified,src/memory/new_delete.cpp,deleting destructor at 0x6740c0
 6740f0,8,verified,src/game/game_trivial.cpp,_Z15GameStub_6740f0v

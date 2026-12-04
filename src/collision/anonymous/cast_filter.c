@@ -2,9 +2,9 @@
 
 #pragma GCC visibility push(hidden)
 
-__int64 CastFilter_Destructor(__int64 a1, __int64 a2, _QWORD* a3);
+__int64 CastFilter_PreFilter(__int64 a1, __int64 a2, _QWORD* a3);
 
-__int64 CastFilter_Destructor(__int64 a1, __int64 a2, _QWORD* a3)
+__int64 CastFilter_PreFilter(__int64 a1, __int64 a2, _QWORD* a3)
 {
   __int64 v3;
   __int64 v6;
@@ -13,7 +13,7 @@ __int64 CastFilter_Destructor(__int64 a1, __int64 a2, _QWORD* a3)
   __int64 v9;
   int v10;
   __int64 result;
-  __int64 v12;
+  _QWORD v12[2];
 
   v3 = a3[2];
   if (v3 == 0) {
@@ -26,8 +26,8 @@ __int64 CastFilter_Destructor(__int64 a1, __int64 a2, _QWORD* a3)
     }
   LABEL_12:
     (*(__attribute__((swiftcall)) void (**)(PSEUDO_X8, _QWORD*))(*a3 + 136LL))(
-        (void*)(&v12), a3);
-    if ((*(_QWORD*)(a1 + 8) & v12) != 0) {
+        (void*)v12, a3);
+    if ((*(_QWORD*)(a1 + 8) & v12[0]) != 0) {
       return 2;
     }
     else {
