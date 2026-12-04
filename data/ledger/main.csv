@@ -14645,11 +14645,11 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 50cf60,264,verified,src/physx/source/geomutils/src/GuAABBTree.cpp,_ZN5physx2Gu13NodeAllocator4initEjj
 50d070,288,verified,src/physx/source/geomutils/src/GuAABBTree.cpp,_ZN5physx2Gu13NodeAllocator9getBiNodeEv
 50d1a0,368,verified,src/game/unnamed/b002_2.c,GameHr_50d1a0
-50d320,1476,verified,src/physx/source/geomutils/src/unplaced.c,physx_source_geomutils_src_50d320
+50d320,1548,verified,src/physx/source/geomutils/src/unplaced.c,physx_source_geomutils_src_50d320
 50d970,232,verified,src/physx/source/geomutils/src/GuAABBTree.cpp,_ZN5physx2Gu17AABBTreeBuildNode12subdivideSAHERKNS0_19AABBTreeBuildParamsERNS0_11SAH_BuffersERNS0_10BuildStatsERNS0_13NodeAllocatorEPj
 50da60,1000,verified,src/physx/source/geomutils/src/GuAABBTree.cpp,_ZN5physx2Gu13buildAABBTreeERKNS0_19AABBTreeBuildParamsERNS0_13NodeAllocatorERNS0_10BuildStatsE
 50de80,632,verified,src/game/unnamed/b002_2.c,GameHr_50de80
-50e140,412,verified,src/physx/source/geomutils/src/unplaced.c,physx_source_geomutils_src_50e140
+50e140,764,verified,src/physx/source/geomutils/src/unplaced.c,physx_source_geomutils_src_50e140
 50e4d0,24,verified,src/physx/source/geomutils/src/GuAABBTree.cpp,_ZN5physx2Gu19BVHPartialRefitDataC2Ev
 50e4f0,168,verified,src/physx/source/geomutils/src/GuAABBTree.cpp,_ZN5physx2Gu19BVHPartialRefitDataD2Ev
 50e5a0,256,verified,src/physx/source/geomutils/src/GuAABBTree.cpp,_ZL17createParentArrayjPjPKN5physx2Gu7BVHNodeES4_S4_
@@ -27449,7 +27449,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 928e80,488,verified,src/game/unnamed/b007_2.c,GameHr_928e80
 929080,264,verified,src/game/unnamed/b007_2.c,GameHr_929080
 929190,252,verified,src/game/unnamed/b007_2.c,GameHr_929190
-9292a0,804,verified,src/game/facility/unplaced.c,game_facility_9292a0
+9292a0,1392,verified,src/game/facility/unplaced.c,game_facility_9292a0
 929870,396,verified,src/game/unnamed/b007_2.c,GameHr_929870
 929a00,136,verified,src/game/facility/unplaced_9.c,game_facility_929a00
 929a90,284,verified,src/game/facility/dining_args.c,DiningArgs_Destructor
@@ -32309,7 +32309,7 @@ adc400,3304,verified,src/game/unplaced_26.c,game_adc400
 add220,752,verified,src/gfx/shader/material.cpp,_ZN3gfx6shader8MaterialD2Ev
 add510,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xadd510
 add560,540,verified,src/gfx/shader/material.c,Material_add560
-add7a0,588,verified,src/gfx/shader/material.c,Material_add7a0
+add7a0,812,verified,src/gfx/shader/material.c,Material_add7a0
 addb00,200,verified,src/gfx/shader/material.c,Material_addb00
 addbe0,200,verified,src/gfx/shader/material.c,Material_addbe0
 addcc0,1004,verified,src/gfx/shader/material.c,Material_addcc0
@@ -36983,7 +36983,7 @@ c0f0a0,640,verified,src/wld/ground_module.c,GroundModule_c0f0a0
 c0f340,500,verified,src/wld/ground_module.c,GroundModule_c0f340
 c0f550,8,verified,src/wld/modules.cpp,_ZNK3wld12GroundModule11GetPriorityEv
 c0f560,12,verified,src/wld/modules.cpp,_ZNK3wld12GroundModule7GetNameEv
-c0f580,2840,verified,src/game/unnamed/e003_1.c,GameHr_c0f580
+c0f580,2876,verified,src/game/unnamed/e003_1.c,GameHr_c0f580
 c10300,2532,verified,src/wld/unplaced_7.c,wld_c10300
 c10e10,352,verified,src/game/unnamed/b010_0.c,GameHr_c10e10
 c10f80,108,verified,src/wld/map/layout.c,Layout_c10f80
@@ -42834,7 +42834,7 @@ e2b060,4,verified,src/game/singleton/singletons.cpp,_ZN4game9SingletonINS_3hub20
 e2b070,4,verified,src/game/singleton/singletons.cpp,_ZN4game9SingletonINS_3hub20TimelineEventManagerELb0EE8FinalizeEv
 e2b080,52,verified,src/game/singleton/singletons.cpp,_ZN4game9SingletonINS_3hub20TimelineEventManagerELb0EED2Ev
 e2b0c0,88,verified,src/game/singleton/singletons.cpp,_ZN4game9SingletonINS_3hub20TimelineEventManagerELb0EED0Ev
-e2b120,2060,verified,src/game/combat/combat_legion_manager.c,game_combat_CombatLegionManager_CombatLegionManager
+e2b120,2096,verified,src/game/combat/combat_legion_manager.c,game_combat_CombatLegionManager_CombatLegionManager
 e2bb40,820,verified,src/game/combat/combat_legion_manager.c,CombatLegionManager_Destructor
 e2bf50,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xe2bf50
 e2bfa0,292,verified,src/game/combat/combat_legion_manager.c,CombatLegionManager_e2bfa0
@@ -51714,7 +51714,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 10c8b60,652,verified,src/game/hub/character_controller_player.c,CharacterControllerPlayer_Destructor
 10c8e20,312,verified,src/game/hub/character_controller_player.c,CharacterControllerPlayer_10c8e20
 10c8f60,80,verified,src/memory/new_delete.cpp,deleting destructor at 0x10c8f60
-10c8fc0,2532,verified,src/game/hub/character_controller_player.c,game_hub_CharacterControllerPlayer_UpdateAccessLookTo
+10c8fc0,2360,verified,src/game/hub/character_controller_player.c,game_hub_CharacterControllerPlayer_UpdateAccessLookTo
 10c9b80,360,verified,src/game/hub/character_controller_player.c,CharacterControllerPlayer_10c9b80
 10c9cf0,80,verified,src/game/hub/character_controller_player.c,CharacterControllerPlayer_10c9cf0
 10c9d40,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::hub::CharacterControllerPlayer::CharacterControllerPlayer(game::hub::Character*)::$_0, game::zview::CharacterAction::RecieveDamageCallbackType (std::__1::shared_ptr<game::zview::RecieveHitbox const>)>::deleting destructor"
@@ -51730,7 +51730,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 10ca1d0,32,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::hub::CharacterControllerPlayer::UpdateAccessLookTo()::$_0, void (std::__1::shared_ptr<game::hub::AreaEvent> const&)>::__clone(__base*)"
 10ca1f0,4,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::hub::CharacterControllerPlayer::UpdateAccessLookTo()::$_0, void (std::__1::shared_ptr<game::hub::AreaEvent> const&)>::destroy()"
 10ca200,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::hub::CharacterControllerPlayer::UpdateAccessLookTo()::$_0, void (std::__1::shared_ptr<game::hub::AreaEvent> const&)>::destroy_deallocate()"
-10ca210,972,verified,src/game/hub/character_controller_player.c,game_hub_CharacterControllerPlayer_UpdateAccessLookTo_lambda0_Invoke
+10ca210,948,verified,src/game/hub/character_controller_player.c,game_hub_CharacterControllerPlayer_UpdateAccessLookTo_lambda0_Invoke
 10ca600,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::hub::CharacterControllerPlayer::UpdateAccessLookTo()::$_0, void (std::__1::shared_ptr<game::hub::AreaEvent> const&)>::target(std::type_info const&)"
 10ca620,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::hub::CharacterControllerPlayer::UpdateAccessLookTo()::$_0, void (std::__1::shared_ptr<game::hub::AreaEvent> const&)>::target_type()"
 10ca630,16,verified,src/llvm-libcxx-21/libcxx/include/__memory/shared_ptr.h,"std::__1::__shared_ptr_emplace<game::zview::CharacterLookTo::AroundPos, std::__1::allocator<game::zview::CharacterLookTo::AroundPos>>::destructor"
@@ -72146,7 +72146,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1683ec0,1892,verified,src/game/unnamed/b022_1.c,GameHr_1683ec0
 1684780,2276,verified,src/llvm-libcxx-21/libcxx/include/__vector/unplaced.c,llvm_libcxx_21_libcxx_include___vector_1684780
 1685230,300,verified,src/ui/game/control_lookup.cpp,_ZN2ui6Layout10GetControlIN4game6gameui7control13GmapTroopInfoEEENSt3__18weak_ptrIT_EERKNS6_17basic_string_viewIcNS6_11char_traitsIcEEEE
-1685360,808,verified,src/ui/layout.c,Layout_1685360
+1685360,824,verified,src/ui/layout.c,Layout_1685360
 1685800,792,verified,src/ui/unplaced_4.c,ui_1685800
 1685c40,1212,verified,src/ui/unplaced_3.c,ui_1685c40
 1686120,672,verified,src/game/unnamed/b022_0.c,GameHr_1686120
