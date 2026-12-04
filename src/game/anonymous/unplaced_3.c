@@ -30,7 +30,7 @@ bool GameRoutine_19bc360(__int64);
 bool ProcAfterEpisodeSeq_19bcbf0(__int64);
 bool game_877f00(const char**, __int64, __int64);
 char* GameRoutine_60a020(char*, const char*);
-char* GameRoutine_a4dbe0(__int64, _BYTE*, char);
+char* GameRoutine_a4dbe0(__int64, _BYTE*, char, void*);
 char* Registration_a4db40(__int64, _BYTE*);
 char* game_util_Format(const char*, ...);
 const char* game_HashString32(const char* result);
@@ -727,7 +727,7 @@ __int64 game_anonymous_19b9520(__int64 a1)
           v197_.v198 = 256;
           v202_.v214 = v202_.v202;
           v192_.v192 = "MID_END_Solo_1Dead_{}_001";
-          v192_.v193 = "";
+          v192_.v193 = (__typeof__(v192_.v193))((const char*)v192_.v192 + 25);
           v215_.v215[0] = v16;
           v192_.v195 = 0;
           v192_.v196 = 1;
@@ -789,7 +789,7 @@ __int64 game_anonymous_19b9520(__int64 a1)
           v197_.v198 = 256;
           v202_.v214 = v202_.v202;
           v192_.v192 = "MID_END_Solo_1Lost_{}_001";
-          v192_.v193 = "";
+          v192_.v193 = (__typeof__(v192_.v193))((const char*)v192_.v192 + 25);
           v215_.v215[0] = v53;
           v219_.v221 = (const char**)v215_.v215;
           v219_.v222 = 12;
@@ -851,7 +851,7 @@ __int64 game_anonymous_19b9520(__int64 a1)
           v197_.v198 = 256;
           v202_.v214 = v202_.v202;
           v192_.v192 = "MID_END_Solo_2Dead_{}_001";
-          v192_.v193 = "";
+          v192_.v193 = (__typeof__(v192_.v193))((const char*)v192_.v192 + 25);
           v215_.v215[0] = v60;
           v219_.v221 = (const char**)v215_.v215;
           v219_.v222 = 12;
@@ -913,7 +913,7 @@ __int64 game_anonymous_19b9520(__int64 a1)
           v197_.v198 = 256;
           v202_.v214 = v202_.v202;
           v192_.v192 = "MID_END_Solo_2Lost_{}_001";
-          v192_.v193 = "";
+          v192_.v193 = (__typeof__(v192_.v193))((const char*)v192_.v192 + 25);
           v215_.v215[0] = v67;
           v219_.v221 = (const char**)v215_.v215;
           v219_.v222 = 12;
@@ -975,7 +975,7 @@ __int64 game_anonymous_19b9520(__int64 a1)
           v197_.v198 = 256;
           v202_.v214 = v202_.v202;
           v192_.v192 = "MID_END_Solo_3Dead_{}_001";
-          v192_.v193 = "";
+          v192_.v193 = (__typeof__(v192_.v193))((const char*)v192_.v192 + 25);
           v215_.v215[0] = v74;
           v219_.v221 = (const char**)v215_.v215;
           v219_.v222 = 12;
@@ -1402,7 +1402,7 @@ __int64 game_anonymous_19b9520(__int64 a1)
                         v197_.v200 = (__int64 (*)())0xFFFF0006FFFF0005LL;
                         v202_.v213 = 8;
                         v197_.v201 = 0xFFFF0008FFFF0007LL;
-                        v173 = GameRoutine_a4dbe0(v171, v172, 0);
+                        v173 = GameRoutine_a4dbe0(v171, v172, 0, &v197_.v197);
                       }
                       else {
                         v173 = (char*)*v158;
@@ -1434,7 +1434,7 @@ __int64 game_anonymous_19b9520(__int64 a1)
                       v202_.v213 = 8;
                       v197_.v201 = 0xFFFF0008FFFF0007LL;
                       result = (__int64)GameRoutine_a4dbe0(
-                          v175, "MID_END_Solo_XDead_Cmn_001", 0);
+                          v175, "MID_END_Solo_XDead_Cmn_001", 0, &v197_.v197);
                       goto LABEL_357;
                     }
                   LABEL_291:
@@ -1550,7 +1550,7 @@ __int64 game_anonymous_19b9520(__int64 a1)
           v197_.v200 = (__int64 (*)())0xFFFF0006FFFF0005LL;
           v202_.v213 = 8;
           v197_.v201 = 0xFFFF0008FFFF0007LL;
-          return (__int64)GameRoutine_a4dbe0(v49, v47, 0);
+          return (__int64)GameRoutine_a4dbe0(v49, v47, 0, &v197_.v197);
         }
         return (__int64)*msg_MessageManager_empty_text__ptr;
       }
@@ -1567,7 +1567,7 @@ __int64 game_anonymous_19b9520(__int64 a1)
     v197_.v198 = 256;
     v202_.v214 = v202_.v202;
     v192_.v192 = "MID_END_Solo_Living_{}_001";
-    v192_.v193 = "";
+    v192_.v193 = (__typeof__(v192_.v193))((const char*)v192_.v192 + 26);
     v215_.v215[0] = v32;
     v192_.v195 = 0;
     v192_.v196 = 1;
@@ -1652,7 +1652,7 @@ __int64 game_anonymous_19b9520(__int64 a1)
       v197_.v200 = (__int64 (*)())0xFFFF0006FFFF0005LL;
       v202_.v213 = 8;
       v197_.v201 = 0xFFFF0008FFFF0007LL;
-      result = (__int64)GameRoutine_a4dbe0(v43, v44, 0);
+      result = (__int64)GameRoutine_a4dbe0(v43, v44, 0, &v197_.v197);
     }
     if (((unsigned __int8)v219_.v219 & 1) != 0 && v219_.v221 != nullptr) {
       v45 = result;
@@ -1681,7 +1681,7 @@ __int64 game_anonymous_19b9520(__int64 a1)
   v9 = v6[5];
   v202_.v214 = v202_.v202;
   v215_.v215[0] = "MID_END_Pair_{}_{}_001";
-  v215_.v215[1] = "";
+  v215_.v215[1] = (__typeof__(v215_.v215[1]))((const char*)v215_.v215[0] + 22);
   v223_.v224 = 0;
   v192_.v192 = v8;
   v215_.v217 = 0;
@@ -1745,7 +1745,7 @@ LABEL_170:
   v197_.v198 = 256;
   v202_.v214 = v202_.v202;
   v215_.v215[0] = "MID_END_Pair_{}_{}_001";
-  v215_.v215[1] = "";
+  v215_.v215[1] = (__typeof__(v215_.v215[1]))((const char*)v215_.v215[0] + 22);
   v192_.v192 = v92;
   v192_.v194 = (_BYTE*)v93;
   v215_.v217 = 0;
@@ -1878,7 +1878,7 @@ LABEL_255:
   v197_.v200 = (__int64 (*)())0xFFFF0006FFFF0005LL;
   v202_.v213 = 8;
   v197_.v201 = 0xFFFF0008FFFF0007LL;
-  result = (__int64)GameRoutine_a4dbe0(v135, v136, 0);
+  result = (__int64)GameRoutine_a4dbe0(v135, v136, 0, &v197_.v197);
   if (((unsigned __int8)v192_.v192 & 1) != 0 && v192_.v194 != nullptr) {
     v137 = result;
     v138 = 128;
