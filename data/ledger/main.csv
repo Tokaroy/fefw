@@ -5612,7 +5612,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 173480,152,verified,src/game/unnamed/b001_0.c,GameHr_173480
 173550,140,verified,src/nn/atk/fx_final_mix.c,FxFinalMix_Destructor
 173600,48,verified,src/memory/new_delete.cpp,deleting destructor at 0x173600
-173640,244,verified,src/nn/atk/fx_final_mix.c,FxFinalMix_Unknown5
+173640,772,verified,src/nn/atk/fx_final_mix.c,FxFinalMix_Unknown5
 173a50,696,verified,src/nn/atk/fx_final_mix.c,FxFinalMix_173a50
 173db0,316,verified,src/nn/atk/fx_final_mix/bi_quad4.c,BiQuad4_Destructor_173db0
 173f90,48,verified,src/memory/new_delete.cpp,deleting destructor at 0x173f90
@@ -20338,7 +20338,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 73c460,404,verified,src/game/unnamed/b005_1.c,GameHr_73c460
 73c610,424,verified,src/game/unnamed/e001_1.c,GameHr_73c610
 73c7c0,672,verified,src/game/map/unplaced.c,game_map_73c7c0
-73ca80,1520,verified,src/game/unnamed/e001_1.c,GameHr_73ca80
+73ca80,1524,verified,src/game/unnamed/e001_1.c,GameHr_73ca80
 73d420,836,verified,src/game/unnamed/b005_1.c,GameHr_73d420
 73d860,972,verified,src/game/unnamed/b005_2.c,GameHr_73d860
 73dc80,1276,verified,src/game/unnamed/b005_1.c,GameHr_73dc80
@@ -42328,7 +42328,7 @@ e02300,92,verified,src/llvm-libcxx-21/libcxx/include/__memory/shared_ptr.h,"std:
 e02360,12,verified,src/llvm-libcxx-21/libcxx/include/__memory/shared_ptr.h,"std::__1::__shared_ptr_emplace<game::hub::Object, std::__1::allocator<game::hub::Object>>::__on_zero_shared()"
 e02370,44,verified,src/llvm-libcxx-21/libcxx/include/__memory/shared_ptr.h,"std::__1::__shared_ptr_emplace<game::hub::Object, std::__1::allocator<game::hub::Object>>::__on_zero_shared_weak()"
 e023a0,28,verified,src/game/game_trivial_misc.cpp,_Z15GameStub_e023a0v
-e023c0,412,verified,src/game/hub/unplaced.c,game_hub_e023c0
+e023c0,496,verified,src/game/hub/unplaced.c,game_hub_e023c0
 e02840,488,verified,src/game/unnamed/b012_0.c,GameHr_e02840
 e02a30,4,verified,src/memory/new_delete.cpp,complete destructor at 0xe02a30
 e02a40,272,verified,src/game/unnamed/b012_0.c,GameHr_e02a40
@@ -56377,7 +56377,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1232250,4,verified,src/game/game_trivial.cpp,_Z16GameStub_1232250v
 1232260,4,verified,src/game/map/history/unplaced.c,game_map_history_1232260
 1232280,364,verified,src/game/unnamed/b017_0.c,GameHr_1232280
-1232400,4232,verified,src/game/unnamed/r007_2.c,GameHr_1232400
+1232400,4252,verified,src/game/unnamed/r007_2.c,GameHr_1232400
 12337e0,452,verified,src/game/unnamed/b017_1.c,GameHr_12337e0
 1233a00,460,verified,src/game/unnamed/b017_0.c,GameHr_1233a00
 1233be0,768,verified,src/game/unnamed/b017_1.c,GameHr_1233be0
