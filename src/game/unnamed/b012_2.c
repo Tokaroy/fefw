@@ -94,8 +94,8 @@ __int64 snd_Fade_Destroy_Fade(_QWORD*);
 __int64 snd_fnd_WeakHandle_get(__int64);
 __int64 snd_fnd_WeakHandle_isValid(__int64*);
 __int64 std___1___shared_weak_count___release_weak(__int64);
-char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*,
-                              char) __asm__("GameRoutine_a4dbe0");
+char* GameRoutine_a4dbe0_alt1(__int64, _BYTE*, char,
+                              void*) __asm__("GameRoutine_a4dbe0");
 extern _BYTE GameData_1abbaec_alt1[] __asm__("GameData_1abbaec");
 extern __int64* game_g_frame_clock_ptr[3];
 extern __int64* msg_MessageManager_instance__ptr[2];
@@ -130,8 +130,11 @@ char* GameHr_e39fe0(__int64 a1, int* a2)
   char* v7;
   char* result;
   __int64 v9;
-  __int64 v10;
-  __int64 v11;
+  // The shared pointer, its object then its control block.
+  struct __attribute__((packed, aligned(16))) {
+    __int64 v10;
+    __int64 v11;
+  } v10_;
 
   v2 = *(_QWORD*)(a1 + 8);
   v4 = *(_QWORD*)(v2 + 176);
@@ -148,8 +151,8 @@ char* GameHr_e39fe0(__int64 a1, int* a2)
   *(_BYTE*)(v5 + 84) = 0;
   *(_QWORD*)(v5 + 24) = GameData_1fe4398;
   v6 = *a2;
-  v10 = v5 + 24;
-  v11 = v5;
+  v10_.v10 = v5 + 24;
+  v10_.v11 = v5;
   *a2 = v6 + 1;
   if (v6 <= 0) {
     v7 = *(char**)(v2 + 136);
@@ -157,10 +160,11 @@ char* GameHr_e39fe0(__int64 a1, int* a2)
   else {
     v7 = (char*)(*(_QWORD*)(v2 + 136) + 16LL * (unsigned int)(v6 - 1) + 16);
   }
-  result = GameRoutine_e37f80((signed __int64*)(v2 + 136), v7, (char*)&v10);
-  v9 = v11;
-  if (v11 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v11 + 8),
-                                   0xFFFFFFFFFFFFFFFFLL) == 0) {
+  result =
+      GameRoutine_e37f80((signed __int64*)(v2 + 136), v7, (char*)&v10_.v10);
+  v9 = v10_.v11;
+  if (v10_.v11 != 0 && atomic_fetch_add((atomic_ullong* volatile)(v10_.v11 + 8),
+                                        0xFFFFFFFFFFFFFFFFLL) == 0) {
     (*(void (**)(__int64))(*(_QWORD*)v9 + 16LL))(v9);
     return (char*)GameRoutine_1a09c50(v9);
   }
@@ -273,9 +277,11 @@ __int64 GameHr_e4bf40(__int64 result)
   __int64 v105;
   __int64 v106;
   _DWORD* v107;
+  // The record holds a snd::Fade, which is 0xc8 bytes.
   struct {
     __int64 v108;
     int v109;
+    char gap12_[188];
   } v108_;
 
   v89 = COERCE_AS(__typeof__(v89), PSEUDO_REGISTER(__n128, "v0", "=w"));
@@ -662,7 +668,9 @@ __int64 GameHr_e4bf40(__int64 result)
                                 memory_order_relaxed);
       v85 = *(_QWORD*)(v83 + 40);
       v86 = *(_QWORD*)(v84 + 8) == -1 || v85 == 0;
-      if (v86 || (v87 = *(_QWORD*)(v85 + 80)) == 0 ||
+      if (v86 ||
+          ((void)*(volatile __int64*)(v84 + 8),
+           (v87 = *(_QWORD*)(v85 + 80)) == 0) ||
           (*(_QWORD*)(v87 + 8) != -1 ? (v88 = *(_QWORD*)(v85 + 88) == 0)
                                      : (v88 = true),
            v88 || *(_QWORD*)(v84 + 8) == -1)) {
@@ -1149,7 +1157,7 @@ _QWORD* GameHr_e92660(__int64 a1, _BYTE** a2, const char* a3, __int64 a4,
     v20_.v35 = 8;
     v20_.v21 = -65529;
     v20_.v22 = -65528;
-    v14 = GameRoutine_a4dbe0_alt1(v13, v6, 0);
+    v14 = GameRoutine_a4dbe0_alt1(v13, v6, 0, v20_.v20);
     a1 = v10;
   }
   else {
