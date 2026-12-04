@@ -15852,7 +15852,7 @@ fff90,116,verified,src/snd/api.cpp,_ZN3snd10startPitchERKNS_3fnd10WeakHandleERKN
 57be90,16,verified,src/nn/ui2d/layout_ex.c,LayoutEx_Unknown5
 57bea0,88,verified,src/nn/ui2d/layout_ex.c,LayoutEx_Unknown6
 57bf00,72,verified,src/nn/ui2d/layout_ex.c,LayoutEx_Unknown7
-57bf60,700,verified,src/nn/ui2d/layout_ex.c,LayoutEx_Unknown8
+57bf60,720,verified,src/nn/ui2d/layout_ex.c,LayoutEx_Unknown8
 57c460,156,verified,src/nn/ui2d/layout_ex.c,LayoutEx_Unknown12
 57c500,136,verified,src/nn/ui2d/layout_ex.c,LayoutEx_Unknown13
 57c5a0,148,verified,src/game/unnamed/b003_0.c,GameHr_57c5a0
@@ -41298,8 +41298,8 @@ d97ff0,936,verified,src/game/unnamed/b011_2.c,GameHr_d97ff0
 d983a0,976,verified,src/game/hub/hub_script.c,HubScript_Destructor
 d987d0,80,verified,src/memory/new_delete.cpp,deleting destructor at 0xd987d0
 d98820,300,verified,src/game/hub/unplaced_4.c,game_hub_d98820
-d98960,760,verified,src/game/hub/hub_script.c,HubScript_d98960
-d98e20,1252,verified,src/game/unnamed/b011_4.c,GameHr_d98e20
+d98960,936,verified,src/game/hub/hub_script.c,HubScript_d98960
+d98e20,1556,verified,src/game/unnamed/b011_4.c,GameHr_d98e20
 d99480,1064,verified,src/game/hub/unplaced_17.c,game_hub_d99480
 d99940,940,verified,src/game/hub/hub_script.c,HubScript_d99940
 d99d20,568,verified,src/game/hub/unplaced_8.c,game_hub_d99d20
@@ -43975,7 +43975,7 @@ e6e090,4,verified,src/game/game_trivial.cpp,_Z15GameStub_e6e090v
 e6e0a0,436,verified,src/game/unnamed/b012_1.c,GameHr_e6e0a0
 e6e280,236,verified,src/game/unnamed/b012_3.c,GameHr_e6e280
 e6e3c0,164,verified,src/game/cmdbtl/anonymous/unplaced.c,game_cmdbtl_anonymous_e6e3c0
-e6e480,620,verified,src/game/unnamed/b012_3.c,GameHr_e6e480
+e6e480,908,verified,src/game/unnamed/b012_3.c,GameHr_e6e480
 e6e890,84,verified,src/game/unnamed/b012_1.c,GameHr_e6e890
 e6e8f0,808,verified,src/game/cmdbtl/anonymous/unplaced_5.c,game_cmdbtl_anonymous_e6e8f0
 e6ec90,184,verified,src/game/unnamed/b012_1.c,GameHr_e6ec90
@@ -52237,7 +52237,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 10e4840,824,verified,src/game/character/ik_foot.c,IKFoot_Unknown4
 10e4b90,12,verified,src/game/game_trivial.cpp,_Z16GameStub_10e4b90v
 10e4ba0,8,verified,src/game/game_trivial.cpp,_Z16GameStub_10e4ba0v
-10e4bc0,1728,verified,src/game/character/ik_foot.c,IKFoot_10e4bc0
+10e4bc0,1884,verified,src/game/character/ik_foot.c,IKFoot_10e4bc0
 10e53f0,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
 10e5410,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
 10e5430,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::character::IKFoot::IKFoot(game::character::CharacterBuilder const*, game::character::DisabledBy const&)::$_0, void (float)>::deleting destructor"
@@ -59873,7 +59873,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1331ca0,2132,verified,src/game/gmap/spot_mgr.c,SpotMgr_1331ca0
 1332660,648,verified,src/game/gmap/spot_mgr.c,SpotMgr_1332660
 1332940,488,verified,src/game/gmap/spot_mgr.c,SpotMgr_1332940
-1332b40,756,verified,src/game/gmap/spot_mgr.c,game_gmap_SpotMgr_CalcExcludedDisposSpot
+1332b40,900,verified,src/game/gmap/spot_mgr.c,game_gmap_SpotMgr_CalcExcludedDisposSpot
 1332f00,1016,verified,src/game/gmap/spot_mgr.c,SpotMgr_1332f00
 1333340,1184,verified,src/game/gmap/spot_mgr.c,SpotMgr_1333340
 1333820,192,verified,src/game/gmap/spot_mgr.c,SpotMgr_1333820
@@ -65460,7 +65460,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 14c92a0,648,verified,src/game/gmap/proc_gmap_phase_seq.c,ProcGmapPhaseSeq_14c92a0
 14c9540,220,verified,src/game/gmap/proc_gmap_phase_seq.c,ProcGmapPhaseSeq_14c9540
 14c9620,472,verified,src/game/gmap/proc_gmap_phase_seq.c,ProcGmapPhaseSeq_14c9620
-14c9820,332,verified,src/game/gmap/proc_gmap_phase_seq.c,ProcGmapPhaseSeq_14c9820
+14c9820,400,verified,src/game/gmap/proc_gmap_phase_seq.c,ProcGmapPhaseSeq_14c9820
 14c9af0,4,verified,src/game/game_trivial.cpp,_Z16GameStub_14c9af0v
 14c9b00,4,verified,src/game/game_trivial.cpp,_Z16GameStub_14c9b00v
 14c9b20,516,verified,src/game/gmap/proc_gmap_phase_seq.c,ProcGmapPhaseSeq_14c9b20
