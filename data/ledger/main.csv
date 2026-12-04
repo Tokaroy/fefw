@@ -36576,7 +36576,7 @@ bd8f80,400,verified,src/game/character/unplaced_2.c,game_character_bd8f80
 bd9120,376,verified,src/game/unnamed/r003_0.c,GameHr_bd9120
 bd92c0,216,verified,src/game/unnamed/b010_0.c,GameHr_bd92c0
 bd93a0,376,verified,src/game/unnamed/r003_0.c,GameHr_bd93a0
-bd9540,1120,verified,src/game/unnamed/b010_0.c,GameHr_bd9540
+bd9540,1396,verified,src/game/unnamed/b010_0.c,GameHr_bd9540
 bd9c40,192,verified,src/game/character/unplaced_12.c,game_character_bd9c40
 bd9d00,240,verified,src/game/character/character_material_body.c,CharacterMaterialBody_Unknown7
 bd9e00,192,verified,src/game/character/unplaced_12.c,game_character_bd9e00
@@ -37136,7 +37136,7 @@ c26640,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"st
 c26660,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<wld::map::ObjectGroup::FadeMapEffects(wld::map::EffectTags const*, unsigned int, unsigned int, float)::$_0, wld::EffectFadeResult (wld::EffectHandle&)>::target_type()"
 c26680,276,verified,src/game/unnamed/b010_0.c,GameHr_c26680
 c267a0,5036,verified,src/wld/unplaced.c,wld_c267a0
-c27c00,1704,verified,src/game/unnamed/b010_0.c,GameHr_c27c00
+c27c00,1740,verified,src/game/unnamed/b010_0.c,GameHr_c27c00
 c284a0,2108,verified,src/game/unnamed/b010_1.c,GameHr_c284a0
 c28e40,3404,verified,src/game/unnamed/b010_1.c,GameHr_c28e40
 c29c40,884,verified,src/game/unnamed/b010_1.c,GameHr_c29c40
@@ -60239,7 +60239,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1351140,28,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::gmap::TroopMgr::Impl::OnDeserialize(game::Stream&, int)::'lambda'(game::gmap::Troop*), void (game::gmap::Troop*)>::target(std::type_info const&)"
 1351160,12,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::gmap::TroopMgr::Impl::OnDeserialize(game::Stream&, int)::'lambda'(game::gmap::Troop*), void (game::gmap::Troop*)>::target_type()"
 1351170,328,verified,src/game/unnamed/b018_3.c,GameHr_1351170
-13512c0,2096,verified,src/game/unnamed/b018_0.c,GameHr_13512c0
+13512c0,2128,verified,src/game/unnamed/b018_0.c,GameHr_13512c0
 1351d00,376,verified,src/game/gmap/unplaced_4.c,game_gmap_1351d00
 1351e80,684,verified,src/game/gmap/unplaced_4.c,game_gmap_1351e80
 1352160,4628,verified,src/game/unnamed/b028_0.c,GameHr_1352160
@@ -65610,7 +65610,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 14ce6e0,68,verified,src/game/unnamed/b019_2.c,GameHr_14ce6e0
 14ce740,128,verified,src/game/unnamed/r008_0.c,GameHr_14ce740
 14ce7c0,124,verified,src/game/gmap/gmap_procs.cpp,_ZN4game4gmap12_GLOBAL__N_118ProcGmapOpenMapSeqD0Ev
-14ce840,4116,verified,src/game/unnamed/r008_1.c,GameHr_14ce840
+14ce840,4312,verified,src/game/unnamed/r008_1.c,GameHr_14ce840
 14cfad0,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
 14cfaf0,24,verified,src/llvm-libcxx-21/libcxx/include/__vector/vector.h,std::vector<T>::__throw_length_error()
 14cfb10,1220,verified,src/game/unnamed/b019_2.c,GameHr_14cfb10
