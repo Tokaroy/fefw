@@ -157,7 +157,7 @@ __int64 CharacterBuilder_1089270(__int64 result, _BYTE* a2);
 void CharacterBuilder_1089370(__int64 a1, _DWORD* a2);
 void game_character_CharacterBuilder_CommitMaterialParams_lambda2_Invoke(
     __int64 a1, __int64 a2);
-__int64 CharacterBuilder_1089680(__int64 a1, _QWORD* a2);
+float32x4x2_t CharacterBuilder_1089680(__int64 a1, _QWORD* a2);
 __int64 game_character_CharacterBuilder_SetupLOD_lambda0_Invoke_alt1(
     __int64 result, __int64 a2,
     long double
@@ -6131,9 +6131,10 @@ void game_character_CharacterBuilder_CommitMaterialParams_lambda2_Invoke(
   }
 }
 
-__int64 CharacterBuilder_1089680(__int64 a1, _QWORD* a2)
+// The bounding box callback returns min and max in q0 and q1.
+float32x4x2_t CharacterBuilder_1089680(__int64 a1, _QWORD* a2)
 {
-  return (*(__int64 (**)(_QWORD))(a1 + 8))(*a2);
+  return (*(float32x4x2_t(**)(_QWORD))(a1 + 8))(*a2);
 }
 
 __int64 game_character_CharacterBuilder_SetupLOD_lambda0_Invoke(__int64 result,

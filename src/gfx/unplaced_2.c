@@ -8,12 +8,12 @@ __int64 std___1___next_prime(_QWORD);
 extern __int128 GameData_1a82ea0;
 extern __int128 GameData_1a82f20;
 extern __int64 fw_memory_g_heap_manager_ptr;
-float32x4_t gfx_a9c260(__int64 a1);
-__n64 gfx_a9c3e0(__int64 a1);
-__n64 gfx_a9c5a0(__int64 a1);
+float32x4x2_t gfx_a9c260(__int64 a1);
+float32x4x2_t gfx_a9c3e0(__int64 a1);
+float32x4x2_t gfx_a9c5a0(__int64 a1);
 _QWORD* gfx_ad4540(__int64 a1, unsigned __int64* a2, __int64 a3, __int64** a4);
 
-float32x4_t gfx_a9c260(__int64 a1)
+float32x4x2_t gfx_a9c260(__int64 a1)
 {
 
 #pragma clang fp contract(off)
@@ -56,6 +56,7 @@ float32x4_t gfx_a9c260(__int64 a1)
   float32x4_t v37;
   int32x4_t v38;
   unsigned __int64 v39;
+  float32x4x2_t result;
 
   v1 = *(_QWORD**)(a1 + 32);
   v2 = *(unsigned __int16*)(*v1 + 58LL);
@@ -135,10 +136,12 @@ LABEL_11:
           .n128_f32[0]);
   LANES128(v38).n128_u64[0] = v39 | (v39 << 32);
   LANES128(v38).n128_u64[1] = v39;
-  return vsubq_f32(v7, v38);
+  result.val[0] = vsubq_f32(v7, v38);
+  result.val[1] = vaddq_f32(v6, v38);
+  return result;
 }
 
-__n64 gfx_a9c3e0(__int64 a1)
+float32x4x2_t gfx_a9c3e0(__int64 a1)
 {
 
 #pragma clang fp contract(off)
@@ -181,7 +184,8 @@ __n64 gfx_a9c3e0(__int64 a1)
   float32x4_t v37;
   int32x4_t v38;
   unsigned __int64 v39;
-  __n64 result;
+  float v40;
+  float32x4x2_t result;
 
   v1 = *(_QWORD**)(a1 + 32);
   v2 = *(unsigned __int16*)(*v1 + 58LL);
@@ -261,16 +265,18 @@ LABEL_11:
           .n128_f32[0]);
   LANES128(v38).n128_u64[0] = v39 | (v39 << 32);
   LANES128(v38).n128_u64[1] = v39;
-  LANES64(result).n64_u64[0] = LANES128_OF(vsubq_f32(v7, v38)).n128_u64[0];
-  LANES64(result).n64_f32[1] =
-      LANES64(result).n64_f32[1] +
-      (float)((float)(LANES128_OF(vaddq_f32(v6, v38)).n128_f32[1] -
-                      LANES64(result).n64_f32[1]) *
-              0x1.47ae140000000p-5f);
+  v7 = vsubq_f32(v7, v38);
+  v6 = vaddq_f32(v6, v38);
+  v40 = (float)(LANES128(v6).n128_f32[1] - LANES128(v7).n128_f32[1]) *
+        0x1.47ae140000000p-5f;
+  LANES128(v6).n128_f32[1] = LANES128(v6).n128_f32[1] + v40;
+  LANES128(v7).n128_f32[1] = LANES128(v7).n128_f32[1] + v40;
+  result.val[0] = v7;
+  result.val[1] = v6;
   return result;
 }
 
-__n64 gfx_a9c5a0(__int64 a1)
+float32x4x2_t gfx_a9c5a0(__int64 a1)
 {
 
 #pragma clang fp contract(off)
@@ -313,7 +319,8 @@ __n64 gfx_a9c5a0(__int64 a1)
   float32x4_t v37;
   int32x4_t v38;
   unsigned __int64 v39;
-  __n64 result;
+  float v40;
+  float32x4x2_t result;
 
   v1 = *(_QWORD**)(a1 + 32);
   v2 = *(unsigned __int16*)(*v1 + 58LL);
@@ -393,12 +400,14 @@ LABEL_11:
           .n128_f32[0]);
   LANES128(v38).n128_u64[0] = v39 | (v39 << 32);
   LANES128(v38).n128_u64[1] = v39;
-  LANES64(result).n64_u64[0] = LANES128_OF(vsubq_f32(v7, v38)).n128_u64[0];
-  LANES64(result).n64_f32[1] =
-      LANES64(result).n64_f32[1] +
-      (float)((float)(LANES128_OF(vaddq_f32(v6, v38)).n128_f32[1] -
-                      LANES64(result).n64_f32[1]) *
-              0x1.eb851e0000000p-5f);
+  v7 = vsubq_f32(v7, v38);
+  v6 = vaddq_f32(v6, v38);
+  v40 = (float)(LANES128(v6).n128_f32[1] - LANES128(v7).n128_f32[1]) *
+        0x1.eb851e0000000p-5f;
+  LANES128(v6).n128_f32[1] = LANES128(v6).n128_f32[1] + v40;
+  LANES128(v7).n128_f32[1] = LANES128(v7).n128_f32[1] + v40;
+  result.val[0] = v7;
+  result.val[1] = v6;
   return result;
 }
 
