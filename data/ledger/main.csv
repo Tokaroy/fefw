@@ -40692,7 +40692,7 @@ d5cfd0,852,verified,src/game/hub/hub_character_dispos_manager.c,HubCharacterDisp
 d5d3c0,720,verified,src/game/unnamed/b011_1.c,GameHr_d5d3c0
 d5d770,376,verified,src/game/unnamed/b011_1.c,GameHr_d5d770
 d5d900,204,verified,src/game/hub/hub_character_dispos_manager.c,HubCharacterDisposManager_d5d900
-d5da40,2692,verified,src/game/unplaced_20.c,game_d5da40
+d5da40,2828,verified,src/game/unplaced_20.c,game_d5da40
 d5e6a0,4,verified,src/game/singleton/singletons.cpp,_ZN4game9SingletonINS_3hub25HubCharacterDisposManagerELb0EE10InitializeEv
 d5e6b0,4,verified,src/game/singleton/singletons.cpp,_ZN4game9SingletonINS_3hub25HubCharacterDisposManagerELb0EE8FinalizeEv
 d5e6c0,340,verified,src/game/unnamed/b011_1.c,GameHr_d5e6c0
@@ -49870,7 +49870,7 @@ fffcb0,1244,verified,src/game/unnamed/b014_1.c,GameHr_fffcb0
 1033670,452,verified,src/game/unnamed/b014_3.c,GameHr_1033670
 1033840,392,verified,src/game/unnamed/b014_2.c,GameHr_1033840
 10339f0,124,verified,src/game/hub/hub_procs.cpp,_ZN4game3hub12_GLOBAL__N_113BuildSceneSeqD0Ev
-1033a80,1192,verified,src/game/hub/npc_icon_list.c,game_hub_1033a80
+1033a80,1492,verified,src/game/hub/npc_icon_list.c,game_hub_1033a80
 1034c40,44,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::cmdbtl::(anonymous namespace)::UpdateMastery(game::Unit*)::$_0, void (game::UnitItem const&)>::deleting destructor"
 1034c70,80,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::cmdbtl::(anonymous namespace)::UpdateMastery(game::Unit*)::$_0, void (game::UnitItem const&)>::__clone()"
 1034cc0,24,verified,src/llvm-libcxx-21/libcxx/include/__functional/function.h,"std::__1::__function::__func<game::cmdbtl::(anonymous namespace)::UpdateMastery(game::Unit*)::$_0, void (game::UnitItem const&)>::__clone(__base*)"
